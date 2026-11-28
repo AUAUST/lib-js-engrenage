@@ -17,25 +17,28 @@ import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
 /**
  * Collects the `import.meta` uses `meta` is passed and, once `charge` runs,
  * passes to `append` what each use of a global charges, by the function or class
- * running it: a static member path `globals` or the ECMAScript data rank, reached
- * directly or through `globalThis` or a host alias `aliases` names, charges its
- * rank once invoked and its member's rank once read.
+ * running it: a static member path the configured globals, `globals` or the
+ * ECMAScript data rank, reached directly or through `globalThis` or a host alias
+ * `aliases` names, charges its rank once invoked and its member's rank once read;
+ * a global none ranks charges what `rankUnranked` returns for its name.
  */
 export function createGlobalCharger({
   sourceCode,
   effects,
   globals,
   aliases,
+  rankUnranked,
   append,
 }: {
   sourceCode: SourceCode;
   effects: ResolvedEffects;
   globals: readonly EffectGlobals[];
   aliases: readonly string[];
+  rankUnranked(name: string): string | undefined;
   append(runner: SyntaxNode | undefined, pending: PendingCharge): void;
 }) {
   const hosts = new Set([globalObject, ...aliases]);
-  const sources = [...globals, ecmascriptGlobals];
+  const sources = [effects.globals, ...globals, ecmascriptGlobals];
   const roots: SyntaxNode[] = [];
 
   function chargeGlobal(root: SyntaxNode, name: string) {
@@ -60,8 +63,16 @@ export function createGlobalCharger({
     }
 
     const ranked = rankGlobal(effects, sources, path);
+    const [global = name] = path;
+
     // @debt a read takes the rank of a member key alone, so reading a ranked method without calling it (`const now = Date.now`) charges what calling it does
-    const level = access.invoked ? ranked?.level : ranked?.member;
+    const level = ranked === undefined
+      ? root.type === "Identifier"
+        ? rankUnranked(global)
+        : undefined
+      : access.invoked
+        ? ranked.level
+        : ranked.member;
 
     if (level !== undefined) {
       append(access.runner, {
@@ -70,7 +81,7 @@ export function createGlobalCharger({
         sideEffect: false,
         hint: undefined,
         binding: written.join("."),
-        unit: `the global \`${path[0] ?? name}\``,
+        unit: `the global \`${global}\``,
         target: { evaluation: effects.levels[0], invocation: level },
       });
     }

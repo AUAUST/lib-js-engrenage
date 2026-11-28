@@ -25,6 +25,7 @@ export const noEffects = freeze({
   levels: defaultEffectLevels,
   purposes: effectLevelPurposes,
   ranks: freeze([]),
+  globals: freeze({}),
   fallback: undefined,
 }) satisfies DeepReadonly<ResolvedEffects>;
 

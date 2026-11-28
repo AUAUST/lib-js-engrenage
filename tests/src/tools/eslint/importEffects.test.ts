@@ -88,6 +88,7 @@ async function createLinter({
       'declare module "node:path" { export function join(): void; }',
       'declare module "node:console" { export function log(): void; }',
       'declare module "node:process" { export const env: Record<string, string | undefined>; }',
+      "declare var packaged: { write(): void };",
     ].join("\n"),
     "node_modules/my-db/package.json": JSON.stringify({
       name: "my-db",
@@ -101,6 +102,7 @@ async function createLinter({
       types: "index.d.ts",
     }),
     "node_modules/valibot/index.d.ts": "export declare function string(): void;\n",
+    "src/env.d.ts": "declare const shopify: { i18n: { locale: string } };\n",
     "src/foundation/base/index.ts": 'export { helper } from "#foundation/base/utils/helper";\nexport { act } from "#foundation/base/operations/act";\nexport { define } from "#foundation/base/operations/define";\n',
     "src/foundation/base/operations/define.ts": "/**\n * @confined\n */\nexport function define() {}\n",
     "src/foundation/base/entry.ts": 'export * from "#foundation/base/index";\n',
@@ -746,6 +748,36 @@ describe("import effects", () => {
         "export function now(name: string) {\n  return Math.max(1, 2) + String(globalThis[name]);\n}\n",
       ),
     ).toEqual([]);
+  });
+
+  test("rank configured globals, and charge the fallback to globals no library declares", async () => {
+    const reading = "export function own() {\n  return shopify.i18n.locale;\n}\n";
+
+    const strict = await createLinter({ effects: 'fallback: "effectful"' });
+
+    expect(await strict(utility, reading)).toEqual([
+      expect.stringContaining("`shopify.i18n.locale`"),
+    ]);
+
+    expect(
+      await strict(
+        utility,
+        "export function own() {\n  return nowhere.value;\n}\n",
+      ),
+    ).toEqual([expect.stringContaining("the global `nowhere`")]);
+
+    expect(
+      await strict(
+        utility,
+        "export function own(value: unknown) {\n  packaged.write();\n\n  return [JSON.stringify(value), globalThis, undefined];\n}\n",
+      ),
+    ).toEqual([]);
+
+    const ranked = await createLinter({
+      effects: 'fallback: "effectful", globals: { "shopify.i18n": "pure" }',
+    });
+
+    expect(await ranked(utility, reading)).toEqual([]);
   });
 
   test("charge a write the level of the state it changes, by position", async () => {

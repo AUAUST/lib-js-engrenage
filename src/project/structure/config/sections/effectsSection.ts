@@ -44,6 +44,7 @@ export const effectsSection = declareSection({
         ? undefined
         : withBareTwins(effects.modules),
       defaults,
+      globals: effects?.globals,
       fallback: effects?.fallback,
     });
   },

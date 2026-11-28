@@ -27,7 +27,8 @@ import type { Directory } from "#types/Directory";
  * Ranks the modules and bindings a file imports: one a bundler erases by
  * `erased`, keyed by glob over its specifier's last segment, an internal one by
  * its entity's ceilings, a binding its effect doc tag invokes at, an external one
- * by the configured and shipped ranks, and one nothing resolves at `fallback`.
+ * by the configured and shipped ranks, and one nothing resolves at `fallback`,
+ * as a global no library declares.
  */
 export function createEffectRanker({
   program,
@@ -90,6 +91,43 @@ export function createEffectRanker({
       program.isSourceFileFromExternalLibrary(file) ||
       file.fileName.includes("/node_modules/")
     );
+  }
+
+  function isLibrary(file: SourceFile) {
+    return program.isSourceFileDefaultLibrary(file) || isExternal(file);
+  }
+
+  /**
+   * The configured `fallback` level of the global `name` when no source ranks
+   * it, `undefined` while unset or when TypeScript's libraries, a package or the
+   * checker itself declares it.
+   */
+  function rankUnrankedGlobal(name: string): string | undefined {
+    const { fallback } = effects;
+
+    if (fallback === undefined) {
+      return;
+    }
+
+    const symbol = checker.resolveName(
+      name,
+      undefined,
+      SymbolFlags.Value,
+      false,
+    );
+
+    if (symbol === undefined) {
+      return fallback;
+    }
+
+    const declarations = symbol.getDeclarations() ?? [];
+
+    return declarations.length > 0 &&
+      declarations.every((declaration) => {
+        return !isLibrary(declaration.getSourceFile());
+      })
+      ? fallback
+      : undefined;
   }
 
   const declaredLevels = new Map<TsNode, string | undefined>();
@@ -252,6 +290,7 @@ export function createEffectRanker({
   return {
     rankErased,
     rankUnrankable,
+    rankUnrankedGlobal,
     rankModule,
     rankAccess,
     rankDeclared,

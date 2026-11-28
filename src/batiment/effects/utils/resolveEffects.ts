@@ -11,7 +11,9 @@ import {
   defaultEffectLevels,
   effectLevelPurposes,
 } from "#batiment/effects/constants";
+import type { EffectGlobals } from "#batiment/effects/types/EffectGlobals";
 import type { EffectLevel } from "#batiment/effects/types/EffectLevel";
+import type { EffectRank } from "#batiment/effects/types/EffectRank";
 import type { EffectRanks } from "#batiment/effects/types/EffectRanks";
 import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects";
 
@@ -32,18 +34,20 @@ function describeLevel(level: EffectLevel): readonly [string, string] {
 }
 
 /**
- * Resolves the configured effect levels and ranks over the `defaults` ranks,
- * checking every level they state against the scale once.
+ * Resolves the configured effect levels, unit ranks over the `defaults` ranks,
+ * and global ranks, checking every level they state against the scale once.
  */
 export function resolveEffects({
   levels: declared = defaultEffectLevels,
   ranks,
   defaults,
+  globals = {},
   fallback,
 }: {
   levels?: readonly EffectLevel[] | undefined;
   ranks?: EffectRanks | undefined;
   defaults?: EffectRanks | undefined;
+  globals?: EffectGlobals | undefined;
   fallback?: string | undefined;
 }): ResolvedEffects {
   const described = declared.map(describeLevel);
@@ -62,27 +66,35 @@ export function resolveEffects({
     }
   }
 
+  function assertRank(rank: EffectRank, kind: string, pattern: string) {
+    if (isString(rank)) {
+      return void assertLevel(rank, `The ${kind} ${pattern}`);
+    }
+
+    assertLevel(rank.level, `The ${kind} ${pattern}`);
+
+    if (rank.evaluation !== undefined) {
+      assertLevel(rank.evaluation, `The evaluation of ${pattern}`);
+    }
+
+    for (const level of values(rank.symbols ?? {})) {
+      assertLevel(level, `A symbol of ${pattern}`);
+    }
+  }
+
   if (fallback !== undefined) {
     assertLevel(fallback, "The fallback");
   }
 
   for (const source of sources) {
     for (const [pattern, rank] of entries(source)) {
-      if (isString(rank)) {
-        assertLevel(rank, `The unit ${pattern}`);
+      assertRank(rank, "unit", pattern);
+    }
+  }
 
-        continue;
-      }
-
-      assertLevel(rank.level, `The unit ${pattern}`);
-
-      if (rank.evaluation !== undefined) {
-        assertLevel(rank.evaluation, `The evaluation of ${pattern}`);
-      }
-
-      for (const level of values(rank.symbols ?? {})) {
-        assertLevel(level, `A symbol of ${pattern}`);
-      }
+  for (const [name, rank] of entries(globals)) {
+    if (isString(rank) || !("unit" in rank)) {
+      assertRank(rank, "global", name);
     }
   }
 
@@ -90,6 +102,7 @@ export function resolveEffects({
     levels: freeze(levels),
     purposes: freeze(purposes),
     ranks: freeze(sources),
+    globals: freeze(globals),
     fallback,
   });
 }

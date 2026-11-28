@@ -6,7 +6,7 @@
  */
 export interface StructureInput {
   /**
-   * Effect levels of roles and of the external modules they import, shared by every environment.
+   * Effect levels of roles and of the external modules and globals they use, shared by every environment.
    */
   effects?: ({
     /**
@@ -31,8 +31,24 @@ export interface StructureInput {
       })
     } | undefined)
     /**
-     * Level of an external module that nothing else ranks. Unset, such a module is unchecked.
-     * @default none, so unranked modules are unchecked
+     * Levels of globals, as a record of a global's name or dotted member path to entry, ranked before the bundler's and the host's tables. An entry is a level, `{ level, symbols?: { [memberPath]: level } }`, or `{ unit, member? }` standing for a module entry or a member of it. A member path takes the level of the longest key or `symbols` member path starting it.
+     * @default none, so only the bundler's and the shipped tables apply
+     */
+    globals?: ({
+      [k: string]: ((string | {
+        level: string
+        evaluation?: string
+        symbols?: {
+          [k: string]: string
+        }
+      }) | {
+        unit: string
+        member?: (string | undefined)
+      })
+    } | undefined)
+    /**
+     * Level of what nothing else ranks: an import nothing resolves, an external module, or a global the project declares or nothing declares. Unset, these are unchecked. A global TypeScript's libraries or a package declares never takes it.
+     * @default none, so unranked imports and globals are unchecked
      */
     fallback?: (string | undefined)
   } | undefined)
