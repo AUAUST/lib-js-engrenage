@@ -1,13 +1,15 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Rule } from "eslint";
 
-import { parseJsdoc, type JsdocTag } from "#foundation/jsdoc/index";
 import { readDocTag, type TagDeclaration } from "#project/docs/index";
 import { defineConvention } from "#tools/eslint/utils/defineConvention";
 import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock";
 import { isJsdocBlock } from "#tools/eslint/utils/isJsdocBlock";
 import { readDocumentedSignature } from "#tools/eslint/utils/readDocumentedSignature";
+import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock";
 import { readOverload } from "#tools/eslint/utils/readOverload";
+import type { JsdocTag } from "#foundation/jsdoc/index";
+import type { SourceComment } from "#tools/eslint/types/SourceComment";
 
 type Range = readonly [start: number, end: number];
 
@@ -53,10 +55,9 @@ function createChecker(
   const { sourceCode } = context;
 
   const byName = new Map(declarations.map((tag) => [tag.name, tag] as const));
-  const documented = new Map<number, Documented>();
+  const documented = new Map<SourceComment, Documented>();
   const groups = new Map<string, OverloadGroup>();
-  const blocks = new Map<TSESTree.Node, Range>();
-  const parsed = new Map<number, readonly JsdocTag[]>();
+  const blocks = new Map<TSESTree.Node, SourceComment>();
 
   function report(
     range: Range,
@@ -73,29 +74,13 @@ function createChecker(
     });
   }
 
-  function readTags(block: Range): readonly JsdocTag[] {
-    const known = parsed.get(block[0]);
-
-    if (known !== undefined) {
-      return known;
-    }
-
-    const {
-      tags,
-    } = parseJsdoc(sourceCode.text.slice(block[0], block[1]), block[0]);
-
-    parsed.set(block[0], tags);
-
-    return tags;
-  }
-
   function document(
-    block: Range,
+    block: SourceComment,
     parameters: readonly string[] | undefined,
     typeParameters: readonly string[],
   ) {
     const entry: Documented = (
-      documented.get(block[0]) ?? {
+      documented.get(block) ?? {
         parameters: new Set(),
         typeParameters: new Set(),
         open: false,
@@ -112,7 +97,7 @@ function createChecker(
       entry.typeParameters.add(name);
     }
 
-    documented.set(block[0], entry);
+    documented.set(block, entry);
   }
 
   function group(holder: TSESTree.Node) {
@@ -143,7 +128,7 @@ function createChecker(
 
     const { holder, parameters, typeParameters } = signature;
 
-    const block = findJsdocBlock(sourceCode, holder)?.range;
+    const block = findJsdocBlock(sourceCode, holder);
 
     if (block !== undefined) {
       blocks.set(holder, block);
@@ -157,13 +142,13 @@ function createChecker(
     tag: JsdocTag,
     subject: string,
     { subject: kind }: TagDeclaration,
-    block: Range,
+    block: SourceComment,
   ) {
     if (kind !== "parameter" && kind !== "typeParameter") {
       return;
     }
 
-    const entry = documented.get(block[0]);
+    const entry = documented.get(block);
 
     if (kind === "parameter" && entry?.open === true) {
       return;
@@ -200,8 +185,8 @@ function createChecker(
     });
   }
 
-  function checkBlock(block: Range) {
-    const tags = readTags(block);
+  function checkBlock(block: SourceComment) {
+    const { tags } = readJsdocBlock(sourceCode, block);
 
     const seen = new Set<string>();
 
@@ -242,7 +227,10 @@ function createChecker(
       : blocks.get(implementation);
 
     if (signatures.length > 0 && implementationBlock !== undefined) {
-      report(implementationBlock, "implementation");
+      report(
+        readJsdocBlock(sourceCode, implementationBlock).range,
+        "implementation",
+      );
     }
 
     const documentedBlocks = signatures
@@ -250,7 +238,7 @@ function createChecker(
       .filter((block) => block !== undefined);
 
     for (const block of documentedBlocks.slice(1)) {
-      for (const tag of readTags(block)) {
+      for (const tag of readJsdocBlock(sourceCode, block).tags) {
         if (byName.get(tag.name)?.scope === "export") {
           report(tag.range, "exportScope", { name: tag.name });
         }
@@ -260,8 +248,8 @@ function createChecker(
 
   function finish() {
     for (const comment of sourceCode.getAllComments()) {
-      if (isJsdocBlock(comment) && comment.range !== undefined) {
-        checkBlock(comment.range);
+      if (isJsdocBlock(comment)) {
+        checkBlock(comment);
       }
     }
 

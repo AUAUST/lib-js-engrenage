@@ -1126,3 +1126,8 @@ entries:
     need: spawned programs resolving the engrenage condition
     reason: leaks to every Node process, tools included; issue fixed explicit --conditions
     created: 2026-11-28T09:59:30Z
+  - id: DS-1672d8
+    subject: hand-written Markdown fence state machine in parseJsdoc
+    need: JSDoc tag splitting honouring fence rules
+    reason: repo bans fence regexes outside foundation/markdown; listCodeRanges is exact
+    created: 2026-11-28T21:37:37Z

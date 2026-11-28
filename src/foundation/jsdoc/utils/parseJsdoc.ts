@@ -1,12 +1,19 @@
-import { parse, tokenizers, type Block, type Line } from "comment-parser";
-
 import { min } from "@auaust/toolkit/math";
 
 import { isJsdocComment } from "#foundation/jsdoc/utils/isJsdocComment";
+import { listCodeRanges } from "#foundation/markdown/index";
 import type { JsdocBlock } from "#foundation/jsdoc/types/JsdocBlock";
 
 const indentPattern = /^[\t ]*/;
-const tagStartPattern = /`[^`]*`|(?<!\S)@[^\s@]/g;
+const spacePattern = /^\s*/;
+const tagStartPattern = /(?<!\S)@[^\s@]/g;
+const opening = "/**";
+const closing = "*/";
+
+interface CommentLine {
+  content: string;
+  start: number;
+}
 
 interface SplitTag {
   name: string;
@@ -20,69 +27,105 @@ export function parseJsdoc(text: string, offset = 0): JsdocBlock {
 
   if (
     !isJsdocComment(text.slice(indent.length)) ||
-    text.indexOf("*/", indent.length + 3) !== text.length - 2
+    text.indexOf(closing, indent.length + opening.length) !==
+      text.length - closing.length
   ) {
-    throw new Error(`Expected one JSDoc comment, got: ${text}`);
-  }
-
-  // @debt comment-parser now only splits lines while its tokenizers' tags are discarded and splitTags re-tokenizes every line; a plain line splitter could replace the dependency.
-  const blocks = parse(text, {
-    spacing: "preserve",
-    tokenizers: [tokenizers.tag(), tokenizers.description("preserve")],
-  });
-
-  const block = blocks[0];
-
-  if (blocks.length !== 1 || block == null) {
     throw new Error(`Expected one JSDoc comment, got: ${text}`);
   }
 
   return {
     range: [offset + indent.length, offset + text.length],
     indent,
-    ...splitTags(block, getLineStarts(text), offset),
+    ...splitTags(splitLines(text), offset),
   };
 }
 
-function getLineStarts(text: string): number[] {
-  const starts = [0];
+function splitLines(text: string): CommentLine[] {
+  const lines = text.split("\n");
+  const split: CommentLine[] = [];
 
-  for (
-    let index = text.indexOf("\n");
-    index !== -1;
-    index = text.indexOf("\n", index + 1)
-  ) {
-    starts.push(index + 1);
+  let lineStart = 0;
+
+  for (const [index, line] of lines.entries()) {
+    const leading = line.match(spacePattern)?.[0].length ?? 0;
+
+    let rest = line.replace(/\r+$/, "").slice(leading);
+
+    const delimiter = index === 0 ? opening : readDelimiter(rest);
+
+    rest = rest.slice(delimiter.length);
+
+    const spacing = delimiter === ""
+      ? 0
+      : min(rest.match(spacePattern)?.[0].length ?? 0, 1);
+
+    rest = rest.slice(spacing);
+
+    if (index === lines.length - 1) {
+      rest = rest.trimEnd().slice(0, -closing.length);
+    }
+
+    split.push({
+      content: rest,
+      start: lineStart + leading + delimiter.length + spacing,
+    });
+
+    lineStart += line.length + 1;
   }
 
-  return starts;
+  return split;
+}
+
+function readDelimiter(rest: string): string {
+  return rest.startsWith("*") && !rest.startsWith(closing) ? "*" : "";
+}
+
+function listTagStarts(lines: readonly CommentLine[]): number[][] {
+  const body = lines.map(({ content }) => content).join("\n");
+  const code = listCodeRanges(body);
+
+  const starts = [...body.matchAll(tagStartPattern)]
+    .map(({ index }) => index)
+    .filter((index) => {
+      return !code.some(({ start, end }) => {
+        return start <= index && index < end;
+      });
+    });
+
+  const perLine: number[][] = [];
+
+  let lineStart = 0;
+
+  for (const { content } of lines) {
+    const from = lineStart;
+    const to = from + content.length;
+
+    perLine.push(
+      starts
+        .filter((index) => {
+          return from <= index && index < to;
+        })
+        .map((index) => index - from),
+    );
+
+    lineStart = to + 1;
+  }
+
+  return perLine;
 }
 
 function splitTags(
-  block: Block,
-  lineStarts: number[],
+  lines: readonly CommentLine[],
   offset: number,
 ): Pick<JsdocBlock, "description" | "tags"> {
   const descriptionLines: string[] = [];
   const tags: SplitTag[] = [];
 
-  let fenced = false;
+  const lineTagStarts = listTagStarts(lines);
 
-  for (const line of block.source) {
-    const contentStart = offset + getContentStart(line, lineStarts);
-    const content = getContent(line);
-    // @debt fences indented by up to three spaces, valid in Markdown, are not recognized, so an `@` inside them starts a tag
-    const isFence = content.startsWith("```");
-
-    const tagStarts = fenced || isFence
-      ? []
-      : [...content.matchAll(tagStartPattern)]
-          .filter((match) => match[0].startsWith("@"))
-          .map((match) => match.index);
-
-    if (isFence) {
-      fenced = !fenced;
-    }
+  for (const [lineIndex, { content, start }] of lines.entries()) {
+    const contentStart = offset + start;
+    const tagStarts = lineTagStarts[lineIndex] ?? [];
 
     if (tagStarts[0] !== 0) {
       const piece = content.slice(0, tagStarts[0]);
@@ -96,15 +139,15 @@ function splitTags(
       }
     }
 
-    for (const [index, start] of tagStarts.entries()) {
-      const piece = content.slice(start, tagStarts[index + 1]);
+    for (const [index, tagStart] of tagStarts.entries()) {
+      const piece = content.slice(tagStart, tagStarts[index + 1]);
       const [name = ""] = piece.slice(1).split(/\s/, 1);
 
       tags.push({
         name,
         lines: [piece.slice(name.length + 1).trimStart()],
-        start: contentStart + start,
-        end: contentStart + start + piece.trimEnd().length,
+        start: contentStart + tagStart,
+        end: contentStart + tagStart + piece.trimEnd().length,
       });
     }
   }
@@ -122,25 +165,6 @@ function splitTags(
       };
     }),
   };
-}
-
-function getContentStart(line: Line, lineStarts: number[]): number {
-  const { start, delimiter, postDelimiter } = line.tokens;
-  const lineStart = lineStarts[line.number];
-
-  if (lineStart == null) {
-    throw new Error(`JSDoc line ${line.number} is outside its text`);
-  }
-
-  return (
-    lineStart + start.length + delimiter.length + min(postDelimiter.length, 1)
-  );
-}
-
-function getContent(line: Line): string {
-  const { postDelimiter, tag, postTag, description } = line.tokens;
-
-  return `${postDelimiter.slice(1)}${tag}${postTag}${description}`;
 }
 
 function getPieceEnd(piece: string, pieceStart: number): number | undefined {

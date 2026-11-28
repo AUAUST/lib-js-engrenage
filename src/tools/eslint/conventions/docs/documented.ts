@@ -7,12 +7,12 @@ import {
 } from "typescript";
 import type { Rule } from "eslint";
 
-import { parseJsdoc } from "#foundation/jsdoc/index";
 import { splitDocTag, type TagDeclaration } from "#project/docs/index";
 import { defineConvention } from "#tools/eslint/utils/defineConvention";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
 import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock";
 import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex";
+import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock";
 import { readOverload } from "#tools/eslint/utils/readOverload";
 import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex";
 
@@ -24,16 +24,13 @@ function isDocumented(
   node: TSESTree.Node,
   declarations: ReadonlyMap<string, TagDeclaration>,
 ): boolean {
-  const block = findJsdocBlock(sourceCode, node)?.range;
+  const comment = findJsdocBlock(sourceCode, node);
 
-  if (block === undefined) {
+  if (comment === undefined) {
     return false;
   }
 
-  const {
-    description,
-    tags,
-  } = parseJsdoc(sourceCode.text.slice(block[0], block[1]), block[0]);
+  const { description, tags } = readJsdocBlock(sourceCode, comment);
 
   return (
     description.trim() !== "" ||

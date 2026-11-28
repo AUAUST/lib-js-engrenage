@@ -16,3 +16,10 @@ entries:
     why: the planned doc budgets cap descriptions per role and location, leaving each tag body uncapped
     want: a per-tag budget axis, defaulted and configurable like the description budgets
     created: 2026-11-28T20:20:52Z
+  - id: BL-907dff
+    title: parseJsdoc pays Markdown code detection on every uncached call
+    sites:
+      - src/foundation/jsdoc/utils/parseJsdoc.ts:25
+    why: about 54 µs per block; canonicalJsdoc (prettier), trimInternalTags (tsdown) and declarationsSection (typescript) parse without a cache
+    want: measured against the gate and builds, cached or cheapened where it shows
+    created: 2026-11-28T21:38:41Z

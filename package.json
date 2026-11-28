@@ -315,7 +315,6 @@
     "@standard-schema/spec": "^1.1.0",
     "@typescript-eslint/types": "^8.72.0",
     "c12": "4.0.0-rc.3",
-    "comment-parser": "1.4.9",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import-x": "^4.17.1",
     "eslint-plugin-package-json": "^1.11.0",

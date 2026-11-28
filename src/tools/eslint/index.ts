@@ -76,6 +76,7 @@ export type * from "#tools/eslint/types/ScopeReference";
 export type * from "#tools/eslint/types/ScopeReferences";
 export type * from "#tools/eslint/types/ScopeSources";
 export type * from "#tools/eslint/types/SelectedConvention";
+export type * from "#tools/eslint/types/SourceComment";
 export type * from "#tools/eslint/types/SurfaceReach";
 // @end
 

@@ -98,6 +98,31 @@ describe("parseJsdoc", () => {
     );
   });
 
+  test("starts no tag inside a fence indented up to three spaces", () => {
+    const text = `/**
+ * Example:
+ *
+ *    ~~~~ts
+ * @notATag inside the fence
+ *    ~~~
+ * @stillNotATag, since a shorter marker closes no fence
+ *    ~~~~
+ * @tag value
+ */`;
+
+    const parsed = parseJsdoc(text);
+
+    expect(parsed.description).toBe(
+      "Example:\n\n   ~~~~ts\n@notATag inside the fence\n   ~~~\n@stillNotATag, since a shorter marker closes no fence\n   ~~~~",
+    );
+
+    expect(
+      parsed.tags.map(({ name, text }) => {
+        return { name, text };
+      }),
+    ).toEqual([{ name: "tag", text: "value" }]);
+  });
+
   test("rejects text other than one JSDoc comment", () => {
     expect(() => parseJsdoc("/** a */ /** b */")).toThrow();
     expect(() => parseJsdoc("/* a */")).toThrow();

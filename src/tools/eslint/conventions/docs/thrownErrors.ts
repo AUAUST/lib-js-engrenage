@@ -1,7 +1,8 @@
-import { parseJsdoc } from "#foundation/jsdoc/index";
 import { throws } from "#project/docs/index";
 import { defineConvention } from "#tools/eslint/utils/defineConvention";
 import { isJsdocBlock } from "#tools/eslint/utils/isJsdocBlock";
+import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock";
+import type { SourceComment } from "#tools/eslint/types/SourceComment";
 
 // @debt prose detection is heuristic: it misses errors stated in other words and flags prose that mentions throwing without documenting an error
 const throwing = /throw|raise/i;
@@ -31,14 +32,14 @@ export default defineConvention({
 
         const { sourceCode } = context;
 
-        function check(range: readonly [number, number]) {
-          const text = sourceCode.text.slice(range[0], range[1]);
+        function check(comment: SourceComment) {
+          const { value } = comment;
 
-          if (!throwing.test(text) && !text.includes("Error")) {
+          if (!throwing.test(value) && !value.includes("Error")) {
             return;
           }
 
-          const { tags } = parseJsdoc(text, range[0]);
+          const { range, tags } = readJsdocBlock(sourceCode, comment);
 
           if (tags.some(({ name }) => name === throwsTag)) {
             return;
@@ -56,8 +57,8 @@ export default defineConvention({
         return {
           "Program:exit"() {
             for (const comment of sourceCode.getAllComments()) {
-              if (isJsdocBlock(comment) && comment.range !== undefined) {
-                check(comment.range);
+              if (isJsdocBlock(comment)) {
+                check(comment);
               }
             }
           },
