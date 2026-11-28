@@ -8,7 +8,7 @@ import { binaryTimeout } from "#tests/utils/binaryTimeout";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { mockCwd } from "#tests/utils/mockCwd";
 import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
-import { listInfoMessages } from "#tools/eslint/operations/listInfoMessages";
+import { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages";
 
 function sourcePath(path: string): string {
   return fileURLToPath(new URL(`../../../../${path}`, import.meta.url));
@@ -48,7 +48,7 @@ async function createProject() {
   const config = await loadConfig(project.root);
 
   return async (file: string) => {
-    const messages = await listInfoMessages(config, project.resolve(file));
+    const messages = await listAdvisoryMessages(config, project.resolve(file));
 
     return messages
       .filter(({ ruleId }) => ruleId === "auaust/documented")

@@ -19,3 +19,8 @@ entries:
     why: project/structure contributes the effect tags; a list replaces them, so @pure becomes unknown
     want: contributed tags survive a replacing list, or the loss is reported
     created: 2026-11-27T10:22:11Z
+  - id: BL-c86723
+    title: Doc tag bodies have no length budget
+    why: the planned doc budgets cap descriptions per role and location, leaving each tag body uncapped
+    want: a per-tag budget axis, defaulted and configurable like the description budgets
+    created: 2026-11-28T20:20:52Z

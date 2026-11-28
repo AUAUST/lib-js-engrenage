@@ -21,12 +21,15 @@ async function describeEdit(
   file: File,
 ): Promise<string | undefined> {
   const {
-    formatInfoMessages,
-    listInfoMessages,
+    formatAdvisoryMessages,
+    listAdvisoryMessages,
   } = await import("#tools/eslint/index");
 
   try {
-    return formatInfoMessages(file, await listInfoMessages(config, file));
+    return formatAdvisoryMessages(
+      file,
+      await listAdvisoryMessages(config, file),
+    );
   } catch (error) {
     if (error instanceof MissingEslintError) {
       return;
@@ -37,8 +40,8 @@ async function describeEdit(
 }
 
 /**
- * PostToolUse on Edit, MultiEdit and Write: suggests the info lint messages of
- * the edited file, nothing when the project lacks ESLint.
+ * PostToolUse on Edit, MultiEdit and Write: shows the unfixable `warn` and `info`
+ * lint reports of the edited file, nothing when the project lacks ESLint.
  */
 export async function lintClaudeEdit(
   payload: unknown,

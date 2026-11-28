@@ -7,13 +7,13 @@ import { binaryTimeout } from "#tests/utils/binaryTimeout";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { mockCwd } from "#tests/utils/mockCwd";
 import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError";
-import { listInfoMessages } from "#tools/eslint/operations/listInfoMessages";
+import { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages";
 
 function sourcePath(path: string): string {
   return fileURLToPath(new URL(`../../../../${path}`, import.meta.url));
 }
 
-function createLintedProject(configArguments: string, source: string) {
+async function listEditedMessages(configArguments: string, source: string) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
       type: "module",
@@ -30,21 +30,19 @@ function createLintedProject(configArguments: string, source: string) {
 
   mockCwd(project.root);
 
-  return project;
+  return listAdvisoryMessages(
+    await loadConfig(project.root),
+    project.resolve("src/edited.ts"),
+  );
 }
 
-describe("listInfoMessages", () => {
+describe("listAdvisoryMessages", () => {
   test(
     "lists info messages without a fix",
     async () => {
-      const project = createLintedProject(
+      const messages = await listEditedMessages(
         "",
         "const leftover = 1;\n\nconst snake_case = 2;\n\nexport const doubled = snake_case * 2;\n",
-      );
-
-      const messages = await listInfoMessages(
-        await loadConfig(project.root),
-        project.resolve("src/edited.ts"),
       );
 
       expect(messages).toEqual([
@@ -53,6 +51,7 @@ describe("listInfoMessages", () => {
           column: 7,
           ruleId: "auaust/no-unused-vars",
           message: "'leftover' is assigned a value but never used.",
+          severity: "info",
         },
       ]);
     },
@@ -60,19 +59,22 @@ describe("listInfoMessages", () => {
   );
 
   test(
-    "skips a rule a later config object resets from info",
+    "labels warn a rule a later config object resets from info, skipping errors",
     async () => {
-      const project = createLintedProject(
-        '{}, { rules: { "auaust/no-unused-vars": "warn" } }',
-        "const leftover = 1;\n\nexport const value = 2;\n",
+      const messages = await listEditedMessages(
+        '{}, { rules: { "auaust/no-unused-vars": "warn", "no-debugger": "error" } }',
+        "const leftover = 1;\n\ndebugger;\n\nexport const value = 2;\n",
       );
 
-      const messages = await listInfoMessages(
-        await loadConfig(project.root),
-        project.resolve("src/edited.ts"),
-      );
-
-      expect(messages).toEqual([]);
+      expect(messages).toEqual([
+        {
+          line: 1,
+          column: 7,
+          ruleId: "auaust/no-unused-vars",
+          message: "'leftover' is assigned a value but never used.",
+          severity: "warn",
+        },
+      ]);
     },
     binaryTimeout,
   );
@@ -87,7 +89,7 @@ describe("listInfoMessages", () => {
     mockCwd(project.root);
 
     await expect(
-      listInfoMessages(
+      listAdvisoryMessages(
         await loadConfig(project.root),
         project.resolve("src/edited.ts"),
       ),
