@@ -46,6 +46,7 @@ export const roleContractDefaults = freeze({
   unique: false,
   required: false,
   subpath: false,
+  docs: "standard",
 } as const);
 
 // @debt a TypeScript file name hardcoded in the language-agnostic structure model; belongs to a language port

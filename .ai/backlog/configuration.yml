@@ -213,3 +213,10 @@ entries:
       - src/foundation/options/utils/applyInputDefaults.ts:121
     want: option and layer paths held as segment arrays, so dotted keys merge per key across layers and trace to their origin
     created: 2026-11-28T21:03:44Z
+  - id: BL-eaff24
+    title: Role doc tiers missing from docs.budgets fail only when lint reaches a file
+    sites:
+      - src/tools/eslint/conventions/docs/documented.ts:161
+    why: auaust/documented throws per file; batiment cannot validate the tier, sitting below project/docs
+    want: the composed config rejects a role naming an unknown tier at load
+    created: 2026-11-28T21:49:08Z

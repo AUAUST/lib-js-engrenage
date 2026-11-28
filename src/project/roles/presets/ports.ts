@@ -11,4 +11,5 @@ export const ports = createRolePreset({
   public: true,
   typeOnly: true,
   effects: "pure",
+  docs: "spec",
 });

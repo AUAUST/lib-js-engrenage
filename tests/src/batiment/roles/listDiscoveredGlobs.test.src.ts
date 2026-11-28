@@ -33,6 +33,7 @@ function contract(
     debt: undefined,
     effects: { evaluation: undefined, invocation: undefined },
     rules: undefined,
+    docs: "standard",
     ...overrides,
   };
 }

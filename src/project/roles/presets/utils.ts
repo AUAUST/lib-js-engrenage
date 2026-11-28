@@ -9,4 +9,5 @@ export const utils = createRolePreset({
   purpose: "Confined functions, one per module.",
   exports: { values: "named-match", types: "named" },
   effects: "confined",
+  docs: "helper",
 });

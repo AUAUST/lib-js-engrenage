@@ -8,4 +8,5 @@ export const fixtures = createRolePreset({
   purpose: "Static test inputs.",
   nesting: "any",
   effects: "pure",
+  docs: "helper",
 });

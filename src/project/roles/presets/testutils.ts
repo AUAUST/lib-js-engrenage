@@ -11,4 +11,5 @@ export const testutils = createRolePreset({
   exports: "named-match",
   // @debt make it observing once the type is added, and add mocks/other roles for genuinely impactful utils; a test utility may read the environment's mocks or context, but it must not produce side effects that'd fail in non-isolated tests.
   effects: { evaluation: "confined", invocation: "effectful" },
+  docs: "helper",
 });

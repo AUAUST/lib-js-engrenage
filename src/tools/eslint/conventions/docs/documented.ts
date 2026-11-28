@@ -7,6 +7,9 @@ import {
 } from "typescript";
 import type { Rule } from "eslint";
 
+import { getOwn } from "@auaust/toolkit/object";
+
+import { specDocTier } from "#project/docs/constants";
 import { splitDocTag, type TagDeclaration } from "#project/docs/index";
 import { defineConvention } from "#tools/eslint/utils/defineConvention";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
@@ -15,9 +18,6 @@ import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock";
 import { readOverload } from "#tools/eslint/utils/readOverload";
 import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex";
-
-// @debt the contract roles are found by their preset names, while a preset's `name` option lets a project rename them
-const contractRoles: ReadonlySet<string> = new Set(["ports", "apis"]);
 
 function isDocumented(
   sourceCode: Rule.RuleContext["sourceCode"],
@@ -148,13 +148,21 @@ export default defineConvention({
 
     return defineStructureRule({
       entities,
-      description: "Each member of a `ports` or `apis` interface and each declaration a package entry exports has a JSDoc description or a public `text` doc tag with a body.",
+      description: "Each member of an interface a spec-tier role exports and each declaration a package entry exports has a JSDoc description or a public `text` doc tag with a body.",
       messages: {
         member: "Document `{{name}}`: its implementations live elsewhere, so state the behavior its name and signature leave open.",
         export: "Document `{{name}}`: a package entry exports it and consumers never see its source, so state the behavior its name and signature leave open.",
       },
-      create(context, { role }) {
+      create(context, { role, contract }) {
         const { sourceCode } = context;
+
+        const tier = contract?.docs;
+
+        if (tier !== undefined && getOwn(docs.budgets, tier) === undefined) {
+          throw new Error(
+            `The role ${role} names the doc tier "${tier}", which \`docs.budgets\` lacks`,
+          );
+        }
 
         // @debt ESLint types its AST as ESTree, without the TypeScript nodes the parser produces
         function report(node: TSESTree.Node, messageId: string, name: string) {
@@ -165,7 +173,8 @@ export default defineConvention({
           });
         }
 
-        if (role !== undefined && contractRoles.has(role)) {
+        // @debt the member requirement belongs to the tier named `spec`, while a budget states nothing a project's own contract tier could set to get it
+        if (tier === specDocTier) {
           return {
             TSInterfaceDeclaration(node: Rule.Node) {
               // @debt ESLint types its AST as ESTree, without the TypeScript nodes the parser produces

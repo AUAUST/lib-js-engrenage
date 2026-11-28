@@ -30,7 +30,7 @@ export interface BuiltinConfigInput {
    */
   extensions?: (ExtensionOption[] | undefined)
   /**
-   * Documentation comments of the project: the doc tags they may carry.
+   * Documentation comments of the project: the doc tags they may carry and the budgets they keep to.
    */
   docs?: (DocsInput | undefined)
   /**

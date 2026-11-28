@@ -50,6 +50,7 @@ export { virtual } from "#project/docs/presets/virtual";
 // @end
 
 // @barrel types
+export type * from "#project/docs/types/DocBudget";
 export type * from "#project/docs/types/DocSignature";
 export type * from "#project/docs/types/DocsInput";
 export type * from "#project/docs/types/DocTag";

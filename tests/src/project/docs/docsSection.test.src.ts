@@ -114,4 +114,73 @@ describe("docs section", () => {
       await expect(resolveTags({ docs })).rejects.toThrow(error);
     },
   );
+
+  test("replaces each budget value given and keeps the others", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+    });
+
+    const config = createProjectConfig({
+      root: project.root,
+      raw: withSourceRuntime({
+        docs: {
+          budgets: {
+            helper: {
+              declaration: 40,
+            },
+            prose: {
+              declaration: 200,
+              member: 80,
+              require: "off",
+              reach: "package",
+            },
+          },
+        },
+      }),
+      configFile: undefined,
+    });
+
+    const { budgets, overrun } = await config.resolve("docs");
+
+    expect(budgets).toEqual({
+      spec: {
+        declaration: 100,
+        member: 50,
+        require: "warn",
+        reach: "module",
+      },
+      standard: {
+        declaration: 50,
+        member: 25,
+        require: "info",
+        reach: "surface",
+      },
+      helper: {
+        declaration: 40,
+        member: 20,
+        require: "info",
+        reach: "surface",
+      },
+      prose: {
+        declaration: 200,
+        member: 80,
+        require: "off",
+        reach: "package",
+      },
+    });
+
+    expect(overrun).toBe(2);
+  });
+
+  test("fails on a tier without a default missing a value", async () => {
+    await expect(
+      resolveTags({
+        docs: {
+          budgets: {
+            prose: { declaration: 200 },
+          },
+        },
+      }),
+    ).rejects.toThrow(/docs\.budgets\.prose has no default tier/);
+  });
 });

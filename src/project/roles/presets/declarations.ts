@@ -7,4 +7,5 @@ export const declarations = createRolePreset({
   name: "declarations",
   purpose: "Ambient type declarations.",
   file: ["*.d.ts"],
+  docs: "helper",
 });

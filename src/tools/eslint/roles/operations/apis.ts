@@ -11,4 +11,5 @@ export const apis = createRolePreset({
   typeOnly: true,
   public: true,
   effects: "pure",
+  docs: "spec",
 });

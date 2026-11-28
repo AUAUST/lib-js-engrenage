@@ -141,6 +141,10 @@ export function declareRoleContractEntries<Nested>(
       description: "Holds at least one file in each owning location: each domain where it is active, each directory of its owner role for a nested file role, each of its directories for a directory role.",
       optional: describedDefault(roleContractDefaults.required),
     }),
+    docs: declare(string(), {
+      description: "The doc tier of its modules, a name of `docs.budgets`: the budget their docs keep to.",
+      optional: describedDefault(roleContractDefaults.docs),
+    }),
     rules: declare(roleRulesSchema, {
       description: [
         "ESLint rules applied to the role's files only, never to the files of its nested roles.",

@@ -125,5 +125,6 @@ export function completeRole(
     typeOnly,
     unique: definition.unique ?? roleContractDefaults.unique,
     required: definition.required ?? roleContractDefaults.required,
+    docs: definition.docs ?? roleContractDefaults.docs,
   });
 }

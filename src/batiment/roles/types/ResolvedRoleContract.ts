@@ -36,4 +36,5 @@ export interface ResolvedRoleContract {
   readonly purpose: string | undefined;
   readonly debt: string | undefined;
   readonly rules: RoleRules | undefined;
+  readonly docs: string;
 }

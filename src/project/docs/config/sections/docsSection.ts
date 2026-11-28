@@ -5,13 +5,19 @@ import {
   isNonEmptyArray,
   map,
 } from "@auaust/toolkit/array";
-import { freeze } from "@auaust/toolkit/object";
+import { entries, freeze, getOwn } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules/index";
 import { declareSection } from "#foundation/options/index";
 import { docsSchema } from "#project/docs/config/schemas/docsSchema";
+import { docBudgets } from "#project/docs/constants";
 import type { ConfigResolver } from "#project/config/index";
+import type { DocBudget } from "#project/docs/types/DocBudget";
 import type { TagDeclaration } from "#project/docs/types/TagDeclaration";
+
+type DocBudgetInput = {
+  readonly [Key in keyof DocBudget]: DocBudget[Key] | undefined;
+};
 
 async function collectTags(
   config: ConfigResolver,
@@ -116,18 +122,63 @@ function adjustTags(
   return [...kept, ...added];
 }
 
+function completeBudgets(
+  given: Readonly<Record<string, DocBudgetInput>>,
+): Readonly<Record<string, DocBudget>> {
+  const budgets: Record<string, DocBudget> = { ...docBudgets };
+
+  for (const [tier, budget] of entries(given)) {
+    const fallback = getOwn(docBudgets, tier);
+
+    const declaration = budget.declaration ?? fallback?.declaration;
+    const member = budget.member ?? fallback?.member;
+    const require = budget.require ?? fallback?.require;
+    const reach = budget.reach ?? fallback?.reach;
+
+    if (
+      declaration === undefined ||
+      member === undefined ||
+      require === undefined ||
+      reach === undefined
+    ) {
+      throw new Error(
+        `docs.budgets.${tier} has no default tier, so it needs \`declaration\`, \`member\`, \`require\` and \`reach\``,
+      );
+    }
+
+    budgets[tier] = freeze({
+      declaration,
+      member,
+      require,
+      reach,
+    });
+  }
+
+  return freeze(budgets);
+}
+
 export const docsSection = declareSection({
   declaration: docsSchema,
   async resolve(
     input,
     config: ConfigResolver,
-  ): Promise<{ tags: readonly TagDeclaration[] }> {
-    const { tags } = docsSchema.resolve(input, undefined, "docs");
+  ): Promise<{
+    tags: readonly TagDeclaration[];
+    budgets: Readonly<Record<string, DocBudget>>;
+    overrun: number;
+  }> {
+    const {
+      tags,
+      budgets,
+      overrun,
+    } = docsSchema.resolve(input, undefined, "docs");
+
+    const budgeted = { budgets: completeBudgets(budgets), overrun };
 
     if (isArray(tags)) {
       assertUniqueNames(tags, "docs.tags");
 
-      return freeze({ tags: freeze([...tags]) });
+      return freeze({ tags: freeze([...tags]), ...budgeted });
     }
 
     const contributed = await collectTags(config);
@@ -136,6 +187,7 @@ export const docsSection = declareSection({
       tags: freeze(
         tags === undefined ? [...contributed] : adjustTags(contributed, tags),
       ),
+      ...budgeted,
     });
   },
 });

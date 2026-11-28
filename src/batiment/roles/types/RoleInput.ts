@@ -138,6 +138,11 @@ export interface RoleInput {
    */
   required?: (boolean | undefined)
   /**
+   * The doc tier of its modules, a name of `docs.budgets`: the budget their docs keep to.
+   * @default `standard`
+   */
+  docs?: (string | undefined)
+  /**
    * ESLint rules applied to the role's files only, never to the files of its nested roles.
    * Each value is a rule entry for a rule already registered; `defineEslintConfig`'s `roleRules` option gives a role its rule modules.
    * @default none

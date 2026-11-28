@@ -10,4 +10,5 @@ export const adapters = createRolePreset({
   exports: "named-match",
   effects: { evaluation: "confined", invocation: "effectful" },
   public: true,
+  docs: "helper",
 });

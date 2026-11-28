@@ -3,7 +3,7 @@
 import type { TagDeclaration } from "#project/docs/types/TagDeclaration";
 
 /**
- * Documentation comments of the project: the doc tags they may carry.
+ * Documentation comments of the project: the doc tags they may carry and the budgets they keep to.
  */
 export interface DocsInput {
   /**
@@ -15,4 +15,41 @@ export interface DocsInput {
     append?: TagDeclaration[]
     exclude?: string[]
   }) | undefined)
+  /**
+   * Doc budgets by tier, the tier each role's `docs` names.
+   * Each value given replaces its default tier's, and a tier without a default gives every value.
+   * @default `{"spec":{"declaration":100,"member":50,"require":"warn","reach":"module"},"standard":{"declaration":50,"member":25,"require":"info","reach":"surface"},"helper":{"declaration":30,"member":20,"require":"info","reach":"surface"}}`
+   */
+  budgets?: ({
+    /**
+     * The doc budget of a tier.
+     */
+    [k: string]: {
+      /**
+       * Words the description of a declaration's doc may run, its tags left out.
+       * @default the tier's default, which a tier without one needs
+       */
+      declaration?: (number | undefined)
+      /**
+       * Words the description of a member's doc may run, its tags left out.
+       * @default the tier's default, which a tier without one needs
+       */
+      member?: (number | undefined)
+      /**
+       * Severity of the report on a user-facing symbol without a doc.
+       * @default the tier's default, which a tier without one needs
+       */
+      require?: (("off" | "info" | "warn") | undefined)
+      /**
+       * What makes a symbol user-facing: a package entry exporting it with `package`, its domain's index with `domain`, its module with `module`; `surface` reads as `package` in a published package and `domain` in a private one.
+       * @default the tier's default, which a tier without one needs
+       */
+      reach?: (("package" | "domain" | "module" | "surface") | undefined)
+    }
+  } | undefined)
+  /**
+   * Factor of its cap past which a doc over its cap reports `warn` instead of `info`.
+   * @default 2
+   */
+  overrun?: (number | undefined)
 }
