@@ -135,6 +135,7 @@ describe("environments", () => {
     expect((await config.resolve("files")).discovered).toEqual([
       "tests/**/setup.ts",
       "scripts/**/*.ts",
+      "scripts/**/program.ts",
     ]);
   });
 

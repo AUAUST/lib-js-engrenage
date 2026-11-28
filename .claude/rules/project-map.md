@@ -106,5 +106,6 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `testutils` | Reusable test utilities. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `fixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
 | `testsetup` | Test runner setup file. | `setup.ts` |  |  | effectful |  | `tests` |
-| `executable` | A program's executable: it loads the program's root group and runs it. | `executable.ts` |  |  | effectful |  | `bin`, `scripts` |
+| `executable` | A program's executable, whose importing is its behavior: it loads its domain's program and runs it. | `executable.ts` |  |  | effectful |  | `bin`, `scripts` |
 | `actions` | The behavior of one command, without its name, aliases or argument structure, loaded when it runs. |  |  | values `default`, types `none` | evaluation confined, invocation effectful |  | `bin`, `scripts` |
+| `program` | A program a directory source mounts, default-exported unexecuted; a directory without one is a domain the programs share. | `program.ts` |  | values `default`, types `none` | evaluation confined |  | `scripts` |

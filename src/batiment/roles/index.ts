@@ -36,6 +36,7 @@ export { fillRolePlaceholders } from "#batiment/roles/utils/fillRolePlaceholders
 export { getEntryFile } from "#batiment/roles/utils/getEntryFile";
 export { getExecutableFile } from "#batiment/roles/utils/getExecutableFile";
 export { getIndexFile } from "#batiment/roles/utils/getIndexFile";
+export { getProgramFile } from "#batiment/roles/utils/getProgramFile";
 export { isLocatedRoleFile } from "#batiment/roles/utils/isLocatedRoleFile";
 export { listDiscoveredGlobs } from "#batiment/roles/utils/listDiscoveredGlobs";
 export { listNamespaceRoles } from "#batiment/roles/utils/listNamespaceRoles";

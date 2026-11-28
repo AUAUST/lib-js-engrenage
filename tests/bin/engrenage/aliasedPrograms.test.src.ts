@@ -20,7 +20,7 @@ async function createAliasedProject() {
     "tsconfig.json": "{}",
     "engrenage.config.ts": `export default ${bundledConfig};\n`,
     "src/core/index.ts": 'export const greeting: string = "aliased";\n',
-    "scripts/greet/index.ts": `import { command, program } from "${nexusModule}";
+    "scripts/greet/program.ts": `import { command, program } from "${nexusModule}";
 import { greeting } from "#core";
 
 export default program({

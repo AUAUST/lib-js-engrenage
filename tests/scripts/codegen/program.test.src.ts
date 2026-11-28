@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import { runDefinition } from "#tests/utils/runDefinition";
 
-import codegen from "#scripts/codegen/index";
+import codegen from "#scripts/codegen/program";
 
 const { runs } = vi.hoisted(() => {
   return {

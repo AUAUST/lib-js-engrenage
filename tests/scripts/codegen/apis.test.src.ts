@@ -5,7 +5,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { mockCwd } from "#tests/utils/mockCwd";
 import { runDefinition } from "#tests/utils/runDefinition";
 
-import codegen from "#scripts/codegen/index";
+import codegen from "#scripts/codegen/program";
 
 function createProject(files: Record<string, string> = {}) {
   const project = createTemporaryProject({

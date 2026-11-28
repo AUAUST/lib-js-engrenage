@@ -81,17 +81,15 @@ async function mountDirectory(
     entry,
     executable,
     conditions,
-  }: { entry: File; executable: File; conditions: readonly string[] },
+  }: {
+    entry: File;
+    executable: File | undefined;
+    conditions: readonly string[];
+  },
 ): Promise<CommandMount | undefined> {
   const entryFile = join(directory, name, entry);
-  const executableFile = join(directory, name, executable);
 
-  const [
-    hasEntry,
-    hasExecutable,
-  ] = await Promise.all([pathExists(entryFile), pathExists(executableFile)]);
-
-  if (hasEntry) {
+  if (await pathExists(entryFile)) {
     return commandMount({
       name,
       origin: entryFile,
@@ -101,7 +99,13 @@ async function mountDirectory(
     });
   }
 
-  if (hasExecutable) {
+  if (executable === undefined) {
+    return;
+  }
+
+  const executableFile = join(directory, name, executable);
+
+  if (await pathExists(executableFile)) {
     return commandMount({
       name,
       origin: executableFile,
@@ -121,11 +125,11 @@ async function mountDirectory(
  * error where every subcommand of its group loads: one holding `entry` mounts
  * the root of the program the module default-exports, loaded only on a match
  * or where every subcommand of its group loads, to run in the current run; one
- * holding only `executable` runs that module in a Node process of its own,
- * resolving modules under `conditions` too, passing it every argument after its
- * name as a package script would, its exit code the run's. A missing directory
- * holds no command; with `shadowable`, a name an earlier subcommand or loader
- * provides yields to it.
+ * holding only `executable`, when given, runs that module in a Node process of
+ * its own, resolving modules under `conditions` too, passing it every argument
+ * after its name as a package script would, its exit code the run's. A missing
+ * directory holds no command; with `shadowable`, a name an earlier subcommand or
+ * loader provides yields to it.
  *
  * @pure
  */
@@ -138,7 +142,7 @@ export function directorySource({
 }: {
   directories: Directories | (() => MaybePromise<Directories>);
   entry: File;
-  executable: File;
+  executable?: File | undefined;
   conditions?: readonly string[];
   shadowable?: boolean;
 }): CommandLoader {

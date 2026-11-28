@@ -11,6 +11,8 @@ export const entryRoleName = "entrypoint";
 
 export const executableRoleName = "executable";
 
+export const programRoleName = "program";
+
 export const reexportModes = freeze(["namespace", "flat"] as const);
 
 export const roleExportStyles = freeze([

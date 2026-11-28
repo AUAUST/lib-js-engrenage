@@ -11,11 +11,13 @@ function useScripts() {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ name: "project", type: "module" }),
     "engrenage.config.ts": "export default {};\n",
-    "scripts/pnpm/index.ts": `import { command, program } from "${nexusModule}";
+    "scripts/seeds/index.ts": 'export const shared = "shared";\n',
+    "scripts/pnpm/program.ts": `import { command, program } from "${nexusModule}";
 
 export default program({
   root: command({
     name: "script",
+    description: "Runs the project script.",
     action() {
       return Promise.resolve(() => {
         process.exitCode = 7;
@@ -43,6 +45,17 @@ describe("engrenage run", () => {
     await run("run", "pnpm");
 
     expect(process.exitCode).toBe(7);
+  });
+
+  test("lists the programs, never the domains they share", async () => {
+    useScripts();
+
+    await run("--help");
+
+    expect(printed()).toContain("Runs the project script.");
+    expect(printed()).not.toContain("seeds");
+    expect(printed()).not.toContain("failed to load");
+    expect(process.exitCode).toBeUndefined();
   });
 
   test("names a command neither a built-in nor a script provides", async () => {

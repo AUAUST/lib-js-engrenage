@@ -7,7 +7,7 @@ import { createRolePreset } from "#batiment/roles/index";
  */
 export const executable = createRolePreset({
   name: executableRoleName,
-  purpose: "A program's executable: it loads the program's root group and runs it.",
+  purpose: "A program's executable, whose importing is its behavior: it loads its domain's program and runs it.",
   file: ["executable.ts"],
   effects: "effectful",
 });

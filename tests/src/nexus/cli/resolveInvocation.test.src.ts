@@ -11,7 +11,7 @@ import {
 } from "#nexus/cli/index";
 
 import engrenage from "#bin/engrenage/index";
-import codegen from "#scripts/codegen/index";
+import codegen from "#scripts/codegen/program";
 
 function createLeaf(
   load = vi.fn<

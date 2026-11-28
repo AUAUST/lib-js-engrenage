@@ -15,9 +15,9 @@ async function createLinter() {
       type: "module",
     }),
     "engrenage.config.ts": 'export default { preset: "library" };\n',
-    "scripts/index.ts": "export default 1;\n",
-    "scripts/executable.ts": "await Promise.resolve();\n",
-    "scripts/codegen/index.ts": "export default 1;\n",
+    "scripts/codegen/program.ts": "export default 1;\n",
+    "scripts/codegen/executable.ts": "await Promise.resolve();\n",
+    "scripts/codegen/generate/index.ts": "export default 1;\n",
     "scripts/codegen/actions/apis.ts": command,
     "scripts/codegen/operations/generateThing.ts": "export const generateThing = 1;\n",
     "bin/index.ts": "export default 1;\n",
@@ -64,8 +64,8 @@ describe("command trees", () => {
     );
 
     for (const file of [
-      "scripts/index.ts",
-      "scripts/codegen/index.ts",
+      "scripts/codegen/program.ts",
+      "scripts/codegen/generate/index.ts",
       "scripts/codegen/actions/apis.ts",
     ]) {
       expect(await lint(file, command)).toEqual([]);

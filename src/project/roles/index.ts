@@ -23,6 +23,7 @@ export { index } from "#project/roles/presets/index";
 export { operations } from "#project/roles/presets/operations";
 export { pages } from "#project/roles/presets/pages";
 export { ports } from "#project/roles/presets/ports";
+export { program } from "#project/roles/presets/program";
 export { schemas } from "#project/roles/presets/schemas";
 export { styles } from "#project/roles/presets/styles";
 export { testsetup } from "#project/roles/presets/testsetup";

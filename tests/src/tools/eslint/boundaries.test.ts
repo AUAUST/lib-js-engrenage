@@ -740,6 +740,37 @@ describe("structure boundaries", () => {
     expect(await tests("tests/a.test.src.ts", tooling)).toEqual([]);
   });
 
+  test("lets a program's executable import its program, and the program a shared domain", async () => {
+    const lint = await createLinter(
+      "auaust/import-",
+      createTemporaryProject({
+        "package.json": JSON.stringify({
+          name: "app",
+          type: "module",
+          imports: { "#scripts/*": "./scripts/*.ts" },
+        }),
+        "engrenage.config.ts": "export default {};\n",
+        "tsconfig.json": "{}",
+        "scripts/seeds/index.ts": exported,
+        "scripts/app/program.ts": "export default 1;\n",
+      }),
+    );
+
+    expect(
+      await lint(
+        "scripts/app/executable.ts",
+        'const { default: program } = await import("#scripts/app/program");\n\nprocess.stdout.write(String(program));\n',
+      ),
+    ).toEqual([]);
+
+    expect(
+      await lint(
+        "scripts/app/program.ts",
+        'import { value } from "#scripts/seeds/index";\n\nexport default value;\n',
+      ),
+    ).toEqual([]);
+  });
+
   test("keeps code from importing the static environment", async () => {
     const lint = await createLinter(
       "auaust/import-",

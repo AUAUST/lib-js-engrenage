@@ -40,7 +40,7 @@ entries:
   - id: BL-a4b87d
     title: Generator order is hand-kept
     sites:
-      - scripts/codegen/index.ts:15
+      - scripts/codegen/program.ts:15
     why: "`scripts/codegen/index.ts` runs `editions, apis, config, rules, schemas` in an order derived from nothing, and the gate runs generators in declaration order"
     want: order generators from their declared inputs and outputs
     done: generator order derives from declarations
