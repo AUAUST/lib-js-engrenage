@@ -1,5 +1,9 @@
 import type { GlobGroup } from "#types/GlobGroup";
 
+/**
+ * Awaits the preset's groups now, deferring a rejection to the first read, so
+ * only a block using the preset fails.
+ */
 export async function settlePreset(
   groups: Promise<readonly GlobGroup[]>,
 ): Promise<() => readonly GlobGroup[]> {

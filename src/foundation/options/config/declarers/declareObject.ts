@@ -15,14 +15,7 @@ import type { ObjectResolution } from "#foundation/options/types/ObjectResolutio
 
 /**
  * Declares an object option resolving each of `entries` from its key, and
- * rejecting unknown keys unless `loose` is set, which accepts them unvalidated
- * and leaves them out of the resolved value. A missing input resolves, with
- * `optional` `true`, the entries from an empty object, and with a default, from
- * its value. With `disable`, a `false` input resolves to `disable.value` with
- * `enabled: false`, and any other input adds `enabled: true`. `assert` checks
- * the input before its entries resolve; the unknown-key error of a former
- * key in `renamed` names the key replacing it, and of one in `removed`, the
- * reason it was removed.
+ * rejecting unknown keys unless `loose` is set.
  *
  * @throws {Error} At resolve, when the input is missing and `optional` unset.
  * @throws {TypeError} At resolve, when the input is no plain object.
@@ -38,7 +31,14 @@ export function declareObject<
 >(
   entries: Entries,
   options?: {
+    /**
+     * Describes the option in its schema.
+     */
     description?: Description;
+    /**
+     * Lets the input be missing: `true` resolves the entries from an empty
+     * object, a default from its value.
+     */
     optional?: Optional &
       (
         | true
@@ -47,10 +47,32 @@ export function declareObject<
             DefaultContext
           >
       );
-    disable?: { readonly value: Disabled };
+    /**
+     * Lets a `false` input disable the option; the value of any other input
+     * gets `enabled: true`.
+     */
+    disable?: {
+      /**
+       * The option's value when disabled, given `enabled: false`.
+       */
+      readonly value: Disabled;
+    };
+    /**
+     * Rejects an invalid input before its entries resolve.
+     */
     assert?(input: ObjectInput<Entries>, path: string): void;
+    /**
+     * Former keys, each with the key replacing it, named in its unknown-key error.
+     */
     renamed?: Readonly<Record<string, keyof Entries & string>>;
+    /**
+     * Former keys, each with the reason it was removed, given in its
+     * unknown-key error.
+     */
     removed?: Readonly<Record<string, string>>;
+    /**
+     * Accepts unknown keys unvalidated, leaving them out of the resolved value.
+     */
     loose?: Loose;
   },
 ): ObjectDeclaration<

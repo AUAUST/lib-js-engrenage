@@ -1,5 +1,9 @@
 import type { ShellCommand } from "#foundation/shell/types/ShellCommand";
 
+/**
+ * A word's text when static, as `literal`, ANSI-C quoting decoded; otherwise its
+ * source, with the commands of a `substitution`.
+ */
 export type ShellWord =
   | { readonly kind: "literal"; readonly text: string }
   | {

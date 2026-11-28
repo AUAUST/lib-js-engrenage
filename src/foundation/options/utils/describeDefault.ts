@@ -26,6 +26,10 @@ function describeValue(value: unknown): string {
   return `\`${String(value)}\``;
 }
 
+/**
+ * The text of a default's `@default` line: its explanation, otherwise its value
+ * in code spans, `none` when empty.
+ */
 export function describeDefault(fallback: Default<unknown, never>): string {
   return "explain" in fallback
     ? fallback.explain

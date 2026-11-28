@@ -20,7 +20,13 @@ import type { WarningContext } from "#foundation/options/types/WarningContext";
 export function declareList<Item extends string, Context = unknown>(
   item: GenericSchema<Item>,
   options: {
+    /**
+     * Describes the option in its schema.
+     */
     description?: Description;
+    /**
+     * The list a missing input resolves to, and adjustments apply to.
+     */
     optional: Default<readonly Item[], Context>;
   },
 ): Declaration<

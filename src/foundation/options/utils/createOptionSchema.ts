@@ -11,12 +11,28 @@ import { describeDefault } from "#foundation/options/utils/describeDefault";
 import type { Default } from "#foundation/options/ports/Default";
 import type { Description } from "#foundation/options/types/Description";
 
+/**
+ * Wraps `core` into an option's schema, its description ending with the
+ * default's `@default` line.
+ */
 export function createOptionSchema(
   core: GenericSchema,
   options: {
+    /**
+     * Lines describing the option.
+     */
     description: Description | undefined;
+    /**
+     * The default the `@default` line describes.
+     */
     fallback: Default<unknown, never> | undefined;
+    /**
+     * Whether the schema accepts a missing input.
+     */
     optional: boolean;
+    /**
+     * Whether the schema accepts `false`, disabling the option.
+     */
     disabled: boolean;
   },
 ): GenericSchema {

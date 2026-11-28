@@ -24,6 +24,13 @@ async function importNatively(id: string): Promise<unknown> {
   }
 }
 
+/**
+ * Loads the config file through c12 without rc files, `package.json`, dotenv or
+ * `extends`, importing it afresh on each call so edits take effect.
+ *
+ * @throws When the file fails to import, explaining what Node's type
+ * stripping accepts.
+ */
 export async function importConfigFile(directory: Directory, configFile: File) {
   return loadConfig({
     cwd: directory,

@@ -12,6 +12,10 @@ type ContextOf<Source> = Source extends Declaration<
     : Context
   : unknown;
 
+/**
+ * The resolve context an object option needs: the intersection of its
+ * entries' contexts.
+ */
 export type ObjectContext<Entries extends DeclarationEntries> = {
   [Key in keyof Entries]: (context: ContextOf<Entries[Key]>) => void;
 }[keyof Entries] extends (context: infer Context) => void

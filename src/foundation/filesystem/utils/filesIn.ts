@@ -6,6 +6,10 @@ import type { Directory } from "#types/Directory";
 import type { Glob } from "#types/Glob";
 import type { Globs } from "#types/Globs";
 
+/**
+ * Each glob of `files` under each of `directories`, a `.` directory leaving
+ * the globs as they are.
+ */
 export function filesIn(
   directories: Directory | Directories,
   files: Glob | Globs,

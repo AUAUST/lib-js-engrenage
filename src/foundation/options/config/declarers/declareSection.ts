@@ -6,9 +6,7 @@ import type { Section } from "#foundation/options/ports/Section";
 
 // @debt `Config` takes the section's `config` annotation unchecked against the resolver `createResolver` passes, so no-unnecessary-type-parameters reports its single use; typing `config` as `Resolver` instead makes annotations that read `ConfigSections` circular, and the sound fix is sections typed by the resolver they receive
 /**
- * Declares a section reading the input `declaration` validates; `resolve`
- * receives that validated input and the resolver. The resolver caches the value
- * unless `live` is set, in which case it recomputes it on each read.
+ * Declares a section computed from the input `declaration` validates.
  *
  * @stable
  */
@@ -17,14 +15,22 @@ export function declareSection<
   Output,
   Config extends Resolver<unknown, object> = Resolver,
 >(options: {
+  /**
+   * Validates the input the section reads.
+   */
   declaration: Declaration<Input, unknown, unknown>;
+  /**
+   * Recomputes the value on each read instead of caching it.
+   */
   live?: boolean;
+  /**
+   * Computes the value from the validated input, reading other sections
+   * through `config`.
+   */
   resolve(input: Input, config: Config): Output | Promise<Output>;
 }): Section<Output>;
 /**
- * Declares a section reading no input: `resolve` receives `undefined` and the
- * resolver. The resolver caches the value unless `live` is set, in which case it
- * recomputes it on each read.
+ * Declares a section reading no input.
  *
  * @stable
  */
@@ -32,7 +38,13 @@ export function declareSection<
   Output,
   Config extends Resolver<unknown, object> = Resolver,
 >(options: {
+  /**
+   * Recomputes the value on each read instead of caching it.
+   */
   live?: boolean;
+  /**
+   * Computes the value, reading other sections through `config`.
+   */
   resolve(input: undefined, config: Config): Output | Promise<Output>;
 }): Section<Output>;
 export function declareSection({

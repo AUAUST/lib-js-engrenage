@@ -3,13 +3,12 @@ import { min } from "@auaust/toolkit/math";
 
 import { matchTiered } from "#foundation/matching/utils/matchTiered";
 import { weighLeaf } from "#foundation/matching/utils/weighLeaf";
+import type { LeafWeight } from "#foundation/matching/types/LeafWeight";
 import type { Matcher } from "#foundation/matching/types/Matcher";
 import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments";
 import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf";
 import type { QueryNode } from "#foundation/matching/types/QueryNode";
 import type { RankedDocument } from "#foundation/matching/types/RankedDocument";
-
-type LeafWeight = ReturnType<typeof weighLeaf>;
 
 function collectLeaves(node: QueryNode, leaves: Set<QueryLeaf>) {
   if (node.kind === "all" || node.kind === "any") {
@@ -84,10 +83,8 @@ function scoreCeiling(
 }
 
 /**
- * The documents of `prepared` matching `query`, each with its score and its
- * similarity, the score over the one a document matching every leaf at exact tier
- * in its heaviest field would get, capped at `1`; ordered by score descending,
- * then in the order of `prepared`.
+ * The documents of `prepared` matching `query`, by score descending, then
+ * in their order.
  *
  * @throws {Error} when a leaf names a field `prepared` does not declare.
  */

@@ -7,6 +7,10 @@ import type { OwnedDeclaration } from "#foundation/extensions/types/OwnedDeclara
 import type { PayloadOf } from "#foundation/extensions/types/PayloadOf";
 import type { SlotOf } from "#foundation/extensions/types/SlotOf";
 
+/**
+ * The extensions collected together, answering who declares each key of a kind
+ * and who contributes to each slot; activation is evaluated in a `Scope`.
+ */
 export interface Registry<Extension extends ExtensionShape, Scope = unknown> {
   /**
    * Every collected extension in registration order, active or not.

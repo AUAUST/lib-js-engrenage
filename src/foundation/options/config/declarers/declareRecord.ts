@@ -11,8 +11,7 @@ import type { Description } from "#foundation/options/types/Description";
 
 /**
  * Declares a record option whose keys `key` validates and whose members `value`
- * resolves, each with its key appended to the error path. A missing input resolves
- * to the `optional` default. `assertResolved` checks the resolved record.
+ * resolves, each with its key appended to the error path.
  *
  * @throws {TypeError} At resolve, when the input, or its default, is no plain
  * object, a missing input without `optional` included.
@@ -28,8 +27,17 @@ export function declareRecord<
   key: GenericSchema<string>,
   value: Declaration<Input, Output, Context>,
   options?: {
+    /**
+     * Describes the option in its schema.
+     */
     description?: Description;
+    /**
+     * The record a missing input resolves to.
+     */
     optional?: Default<Fallback, Context>;
+    /**
+     * Rejects an invalid resolved record.
+     */
     assertResolved?(
       output: Readonly<Record<string, Output>>,
       path: string,

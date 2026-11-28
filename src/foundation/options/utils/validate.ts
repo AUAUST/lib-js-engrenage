@@ -52,9 +52,8 @@ function describeIssue(issue: BaseIssue<unknown>): BaseIssue<unknown> {
 }
 
 /**
- * The input `schema` validates, its issues named after `subject`; `locate` names
- * the source of the value at an issue's dotted path, `""` for the input itself,
- * appended to its message when it returns one.
+ * Issues name `subject`, plus the source `locate` returns for each issue's dotted
+ * path, `""` being the input itself.
  *
  * @throws Listing every issue, when `schema` rejects `input`.
  */

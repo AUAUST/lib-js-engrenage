@@ -14,6 +14,10 @@ interface ValidatedInput {
   readonly origins: ReadonlyMap<string, string>;
 }
 
+/**
+ * Validates each named input of `input` against a declaration, caching the result
+ * per declaration once valid.
+ */
 export function createInputReader<Context>(
   input: Readonly<Record<string, unknown>>,
   {
@@ -21,13 +25,23 @@ export function createInputReader<Context>(
     defaults,
     reporter,
   }: {
+    /**
+     * Where the input comes from, such as a config file, named in
+     * validation messages.
+     */
     source: string | undefined;
+    /**
+     * The default layers of an input name, highest precedence first.
+     */
     defaults:
       | ((
           name: string,
           reader: Resolver<Context>,
         ) => Promise<readonly InputLayer[]>)
       | undefined;
+    /**
+     * Receives the warnings from applying default layers.
+     */
     reporter: WarningReporter;
   },
 ): InputReader<Context> {

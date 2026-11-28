@@ -2,7 +2,11 @@ import type { Resolver } from "#foundation/options/apis/Resolver";
 import type { Declaration } from "#foundation/options/ports/Declaration";
 
 // @debt the resolver context is typed `unknown`, so sections narrow it by annotating their `config` parameter, which method bivariance accepts unchecked
-/** @stable */
+/**
+ * The value of a config key, computed from the input it reads and other sections.
+ *
+ * @stable
+ */
 export interface Section<Output = unknown> {
   /**
    * The declaration validating the section's input; `undefined` when the

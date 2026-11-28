@@ -12,12 +12,8 @@ import type { Description } from "#foundation/options/types/Description";
 type Unless<Flag, Value> = [Flag] extends [never] ? never : Value;
 
 /**
- * Declares an option whose input `base` validates and `adjust` turns into
- * its value; `fallback` returns the `optional` default for `adjust` to build
- * on. A missing input resolves to the `optional` default, a `false` input to
- * `disable.value` when `disable` is set. `schema` narrows the input against
- * the resolve context. `description` and the default's explanation describe
- * the option in its schema.
+ * Declares an option whose input `base` validates and `adjust` turns
+ * into its value.
  *
  * @throws {Error} At resolve, when `schema` fails.
  * @stable
@@ -30,10 +26,31 @@ export function declare<
 >(
   base: Base,
   options: {
+    /**
+     * Describes the option in its schema, above the default's explanation.
+     */
     description?: Description;
+    /**
+     * Narrows the input against the resolve context, at resolve.
+     */
     schema?(context: Context): GenericSchema<InferInput<Base>>;
+    /**
+     * The value of a missing input, and the default `fallback` returns
+     * to `adjust`.
+     */
     optional: Default<Resolved, Context>;
-    disable?: { readonly value: Disabled };
+    /**
+     * Lets a `false` input disable the option.
+     */
+    disable?: {
+      /**
+       * The option's value when disabled.
+       */
+      readonly value: Disabled;
+    };
+    /**
+     * Turns the validated input into the option's value.
+     */
     adjust(
       input: InferOutput<Base>,
       fallback: () => Resolved,
@@ -47,11 +64,7 @@ export function declare<
   NoInfer<Context>
 >;
 /**
- * Declares an option whose value is its input as `base` validates it. A
- * missing input resolves to the `optional` default; a `false` input resolves
- * to `disable.value` when `disable` is set. `schema` narrows the input against
- * the resolve context. `description` and the default's explanation describe
- * the option in its schema.
+ * Declares an option whose value is its input as `base` validates it.
  *
  * @throws {Error} At resolve, when the input is missing without `optional`,
  * or `schema` fails.
@@ -65,10 +78,27 @@ export function declare<
 >(
   base: Base,
   options?: {
+    /**
+     * Describes the option in its schema, above the default's explanation.
+     */
     description?: Description;
+    /**
+     * Narrows the input against the resolve context, at resolve.
+     */
     schema?(context: Context): GenericSchema<InferInput<Base>>;
+    /**
+     * The value of a missing input; without it, the input is required.
+     */
     optional?: Default<Fallback, Context>;
-    disable?: { readonly value: Disabled };
+    /**
+     * Lets a `false` input disable the option.
+     */
+    disable?: {
+      /**
+       * The option's value when disabled.
+       */
+      readonly value: Disabled;
+    };
   },
 ): Declaration<
   | InferInput<Base>

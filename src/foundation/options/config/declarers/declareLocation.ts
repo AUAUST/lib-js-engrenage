@@ -7,16 +7,33 @@ import type { ResolvedLocation } from "#foundation/options/types/ResolvedLocatio
 import type { File } from "#types/File";
 
 /**
- * Declares a file option resolving to the file with whether the user configured
- * it; a missing input resolves to `optional.value`, unconfigured. `assert` checks
- * only a configured file.
+ * Declares a file option resolving to the file with whether the user
+ * configured it.
  *
  * @throws At resolve, whatever `assert` throws to reject a configured file.
  * @stable
  */
 export function declareLocation(options: {
+  /**
+   * Describes the option in its schema.
+   */
   description: Description;
-  optional: { readonly value: File; readonly explain?: string };
+  /**
+   * The default a missing input resolves to, unconfigured.
+   */
+  optional: {
+    /**
+     * The default file.
+     */
+    readonly value: File;
+    /**
+     * Describes the default in the schema, in place of the file path.
+     */
+    readonly explain?: string;
+  };
+  /**
+   * Rejects a configured file it finds invalid.
+   */
   assert?(file: File): void;
 }): Declaration<File | undefined, ResolvedLocation, unknown> {
   const { value } = options.optional;

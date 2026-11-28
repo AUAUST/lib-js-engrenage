@@ -52,6 +52,10 @@ function warnDuplicates<Item extends string>(
   return items;
 }
 
+/**
+ * The defaults, the option's items, or the defaults it adjusts; warns through
+ * `reporter` of duplicated items and excluded items the defaults lack.
+ */
 export function resolveListOption<Item extends string>(
   option: ListOption<Item> | undefined,
   defaults: () => readonly Item[],

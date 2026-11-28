@@ -1,5 +1,9 @@
 import type { ValueOrigin } from "#foundation/options/types/ValueOrigin";
 
+/**
+ * Resolves config sections by key over one input object, each section reading
+ * the input it names and other sections.
+ */
 export interface Resolver<
   Context = unknown,
   Sections extends object = Readonly<Record<string, unknown>>,

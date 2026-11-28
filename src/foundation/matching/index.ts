@@ -1,5 +1,6 @@
 // @barrel types
 export type * from "#foundation/matching/types/DocumentField";
+export type * from "#foundation/matching/types/LeafWeight";
 export type * from "#foundation/matching/types/Matcher";
 export type * from "#foundation/matching/types/PreparedDocuments";
 export type * from "#foundation/matching/types/PreparedText";

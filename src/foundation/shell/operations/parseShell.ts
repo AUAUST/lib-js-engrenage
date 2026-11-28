@@ -416,13 +416,9 @@ function createReader(
 }
 
 /**
- * Lists every simple command the Bash `source` runs, in source order, each
- * command nested in a substitution following the command holding it. A `for`
- * loop over literal words lists its body once per word, the loop variable read
- * as that word. A command word holding an unquoted glob reads as a pattern; one
- * holding an unquoted brace expansion, or starting with an unquoted `~` or with
- * an unquoted `=`, which zsh replaces with a command's path, as an expansion. An
- * ANSI-C quoted `$'…'` part reads as the text it decodes to.
+ * Lists every simple command the Bash `source` runs, in source order, each command
+ * nested in a substitution following the command holding it. A `for` loop over
+ * literal words lists its body once per word, the loop variable read as that word.
  *
  * @throws {ShellSyntaxError} `source` is no valid Bash, asking for POSIX sh when
  * it uses another shell's feature.

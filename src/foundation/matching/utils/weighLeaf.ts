@@ -1,5 +1,6 @@
 import { log, max } from "@auaust/toolkit/math";
 
+import type { LeafWeight } from "#foundation/matching/types/LeafWeight";
 import type { Matcher } from "#foundation/matching/types/Matcher";
 import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments";
 import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf";
@@ -36,11 +37,7 @@ function listTargets<Document>(
 }
 
 /**
- * The BM25 inverse document frequency of `leaf` over `prepared` as its weight,
- * its document frequency, the heaviest weight of the fields it may match, and
- * per document its field-weighted score before its weight: the best field's
- * tier score times that field's weight, plus a tenth of that per other matching
- * field, `undefined` when it matches no field.
+ * Weighs `leaf` over `prepared` with BM25, for ranking queries holding it.
  *
  * @throws {Error} when `leaf` names a field `prepared` does not declare.
  */
@@ -48,7 +45,7 @@ export function weighLeaf<Document>(
   prepared: PreparedDocuments<Document>,
   leaf: QueryLeaf,
   matcher: Matcher,
-) {
+): LeafWeight {
   const targets = listTargets(prepared, leaf);
 
   const scores = prepared.texts.map((texts) => {

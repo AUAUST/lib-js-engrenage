@@ -14,6 +14,13 @@ function isModuleNamespace<T>(
   return isObject(loaded) && getOwn(loaded, "__esModule") === true;
 }
 
+/**
+ * The value `lazy` loads, unwrapping a module namespace, native or marking
+ * `__esModule`, to its `default` export, else its only export.
+ *
+ * @throws {TypeError} When a namespace has no `default` export and several
+ * exports or none.
+ */
 export async function loadLazy<T>(lazy: Lazy<T>): Promise<T> {
   const loaded = await lazy.load();
 

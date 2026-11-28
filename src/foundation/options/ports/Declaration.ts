@@ -1,5 +1,9 @@
 import type { GenericSchema } from "valibot";
 
+/**
+ * An option's contract: the schema its input must pass, and how that input
+ * resolves into the option's value.
+ */
 export interface Declaration<Input, Output, Context> {
   /**
    * Validates the option's input without the resolve context; the resolver

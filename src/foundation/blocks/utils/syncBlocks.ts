@@ -4,6 +4,13 @@ import { listBlockMarkers } from "#foundation/blocks/utils/listBlockMarkers";
 import type { BlockFillers } from "#types/BlockFillers";
 import type { BlockSyntax } from "#types/BlockSyntax";
 
+/**
+ * Replaces each block's content with what its directive's filler returns, keeping
+ * it when the filler returns `undefined`.
+ *
+ * @throws Naming the marker's line, on an unknown directive, an unclosed block,
+ * a stray `@end`, a filler failure or filled content holding a marker.
+ */
 export async function syncBlocks(
   content: string,
   syntax: BlockSyntax,
@@ -11,7 +18,17 @@ export async function syncBlocks(
   {
     markers: mode = "keep",
     known = new Set(),
-  }: { markers?: "keep" | "drop"; known?: ReadonlySet<string> } = {},
+  }: {
+    /**
+     * Whether markers stay around each block, or are removed, leaving
+     * only its content.
+     */
+    markers?: "keep" | "drop";
+    /**
+     * Directives another pass fills, whose blocks are left as they are.
+     */
+    known?: ReadonlySet<string>;
+  } = {},
 ): Promise<string> {
   const markers = listBlockMarkers(content, syntax);
 

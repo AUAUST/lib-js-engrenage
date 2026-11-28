@@ -45,6 +45,12 @@ function splitPath(path: string, under: string): string[] | undefined {
     : undefined;
 }
 
+/**
+ * Where the value at `path` comes from: the input, the first of `layers` that
+ * `origins` shows setting it, or the declaration.
+ *
+ * @throws When `path` is not under `name`.
+ */
 export function findValueOrigin(
   input: unknown,
   name: string,

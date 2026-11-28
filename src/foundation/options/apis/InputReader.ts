@@ -2,6 +2,10 @@ import type { Resolver } from "#foundation/options/apis/Resolver";
 import type { Declaration } from "#foundation/options/ports/Declaration";
 import type { ValueOrigin } from "#foundation/options/types/ValueOrigin";
 
+/**
+ * Reads named inputs out of one input object, each with its default layers
+ * applied, for the sections of a resolver.
+ */
 export interface InputReader<Context = unknown> {
   /**
    * The input `name`, with its default layers applied and validated against

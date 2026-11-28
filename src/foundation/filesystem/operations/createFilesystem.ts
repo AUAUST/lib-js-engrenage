@@ -98,6 +98,10 @@ function isBelow(directory: File, file: File): boolean {
   return directory === "" || file.startsWith(`${directory}/`);
 }
 
+/**
+ * Starts with nothing staged; each file is read from disk once, then served from
+ * memory, so edits made outside it go unseen.
+ */
 export function createFilesystem(root: Directory): Filesystem {
   const contents = new Map<File, string | undefined>();
   const originals = new Map<File, string | undefined>();

@@ -71,11 +71,8 @@ function isTreeSegment(segment: string): boolean {
 }
 
 /**
- * Compiles `globs` into a predicate answering, for a normalized relative path, as
- * `matchesGlob` with any of them would: a literal glob, one without glob syntax
- * but the classes `escapeGlob` writes, matches the path it names by set lookup,
- * and so does a literal `<directory>/**` one, without its `**` reaching dot
- * segments, as in `matchesGlob`; only the other globs are matched one by one.
+ * Matches a normalized relative path as `matchesGlob` with any of `globs` would,
+ * looking literal globs and literal `<directory>/**` globs up in sets instead.
  */
 export function createGlobMatcher(globs: Globs): (path: File) => boolean {
   const exact = new Set<string>();

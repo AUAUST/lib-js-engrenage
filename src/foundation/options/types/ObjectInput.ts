@@ -3,6 +3,10 @@ import type { Simplify } from "@auaust/toolkit/types";
 import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries";
 import type { InputOf } from "#foundation/options/types/InputOf";
 
+/**
+ * An object option's input: each entry's input under its key, optional when that
+ * input accepts `undefined`.
+ */
 export type ObjectInput<Entries extends DeclarationEntries> = Simplify<
   {
     [

@@ -182,9 +182,9 @@ function matchWord(field: PreparedText, leafWord: LeafWord) {
 }
 
 /**
- * The default matcher: scores `leaf` in `field` at the best of the exact, word,
- * regex, stem and prefix tiers, `0` when none matches. Leaves holding punctuation
- * match only at the exact and word tiers, and no tier matches inside a word.
+ * The default matcher: `leaf`'s best tier score in `field`, exact, word, regex,
+ * stem or prefix, else `0`. Punctuated leaves match only exact or word; no tier
+ * matches inside words.
  */
 export function matchTiered(leaf: QueryLeaf, field: PreparedText) {
   if (leaf.kind === "regex") {

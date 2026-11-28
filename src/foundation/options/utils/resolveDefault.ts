@@ -1,5 +1,8 @@
 import type { Default } from "#foundation/options/ports/Default";
 
+/**
+ * The default's fixed value, otherwise the one it computes for `context`.
+ */
 export function resolveDefault<Value, Context>(
   fallback: Default<Value, Context>,
   context: Context,

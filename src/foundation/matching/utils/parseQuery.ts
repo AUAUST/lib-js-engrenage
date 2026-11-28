@@ -423,11 +423,9 @@ function dropStopwords(node: QueryNode): QueryNode | undefined {
 }
 
 /**
- * The query tree of `query` in the query syntax, its qualifiers restricted to
- * `fields`, for any string: unbalanced parentheses, unknown fields, invalid
- * regexes and operators missing an operand read as literal terms; bare
- * stopword terms are dropped unless every leaf is one; a query leaving no
- * leaf is an empty `all`.
+ * Reads unbalanced parentheses, qualifiers outside `fields`, invalid regexes and
+ * operand-less operators as literal terms; drops bare stopwords unless all are;
+ * yields an empty `all` without leaves.
  */
 export function parseQuery(query: string, fields: Iterable<string>): QueryNode {
   const tokens = tokenize(readSegments(query, new Set(fields)));

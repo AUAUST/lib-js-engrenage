@@ -8,6 +8,10 @@ import {
 
 import type { ListOption } from "#foundation/options/types/ListOption";
 
+/**
+ * Accepts one item or a list of items, or an object of `prepend`, `append` and
+ * `exclude` items, rejecting other keys.
+ */
 export function listOptionSchema<Item>(
   item: GenericSchema<Item>,
 ): GenericSchema<ListOption<Item>> {

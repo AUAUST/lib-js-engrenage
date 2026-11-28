@@ -23,6 +23,10 @@ interface Chain<Context> {
   settled: boolean;
 }
 
+/**
+ * Caches each section's value, reads its input with its default layers applied,
+ * and rejects keys depending on each other in a cycle.
+ */
 export function createResolver<
   Context,
   Sections extends object = Readonly<Record<string, unknown>>,
@@ -38,17 +42,46 @@ export function createResolver<
     reporter,
     parent,
   }: {
+    /**
+     * Where the input comes from, such as a config file, named in
+     * validation messages.
+     */
     source?: string;
+    /**
+     * Loads the section of each key, and refuses keys.
+     */
     sections: SectionSource<Context>;
+    /**
+     * The default layers of an input name, highest precedence first.
+     */
     defaults?(
       name: string,
       reader: Resolver<Context>,
     ): Promise<readonly InputLayer[]>;
+    /**
+     * A line closing the unknown-key error when `describeUnknown` leaves
+     * a key undescribed.
+     */
     unknownNote?: string;
+    /**
+     * Explains an unknown input key in its error, such as why it was removed.
+     */
     describeUnknown?(key: string, value: unknown): string | undefined;
+    /**
+     * Receives the warnings from applying default layers.
+     */
     reporter: WarningReporter;
+    /**
+     * A resolver answering some keys in place of this one.
+     */
     parent?: {
+      /**
+       * The resolver answering the delegated keys.
+       */
       readonly resolver: Resolver<Context>;
+      /**
+       * Whether `resolver` answers `key`.
+       */
       delegates(key: string): boolean;
     };
   },

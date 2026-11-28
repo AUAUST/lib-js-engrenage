@@ -1,5 +1,9 @@
 import type { Resolver } from "#foundation/options/apis/Resolver";
 
+/**
+ * The resolver owning its input: it also validates that input as a whole and
+ * drops its cached values.
+ */
 export interface InputResolver<
   Context = unknown,
   Sections extends object = Readonly<Record<string, unknown>>,

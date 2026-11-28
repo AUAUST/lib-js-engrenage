@@ -20,6 +20,11 @@ const identifierMark = /[/._\-#]/u;
 const sentencePunctuation = /^[("'[{]+|[)"'\]},.;:!?]+$/gu;
 const minimumWordLength = 3;
 
+/**
+ * Raw `text`'s leaves: backtick spans and tokens holding `/`, `.`, `_`, `-`
+ * or `#` as phrases, other words as terms, but stopwords and words under
+ * three characters.
+ */
 function listLeaves(text: string) {
   const leaves: QueryLeaf[] = [];
 
@@ -80,11 +85,9 @@ function listLeaves(text: string) {
 }
 
 /**
- * The text query for raw `text`, never parsed as query syntax: its backtick spans
- * and the tokens holding `/`, `.`, `_`, `-` or `#` as phrases, its other words
- * without stopwords and words under three characters as terms; of those, the
- * ones in at most half the documents of `prepared`, the heaviest twelve kept,
- * joined under `any` needing two of them, or one when one remains.
+ * Queries raw `text`, never parsed as query syntax: its twelve heaviest
+ * leaves found in at most half the documents, under an `any` needing two,
+ * or one when alone.
  */
 export function createTextQuery<Document>(
   text: string,

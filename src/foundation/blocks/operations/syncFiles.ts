@@ -1,12 +1,21 @@
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { FileSync } from "#types/FileSync";
 
+/**
+ * Stages each update's new content, all at once; a missing file stays missing.
+ */
 export async function syncFiles(
   {
     filesystem,
     resolve,
   }: {
+    /**
+     * Reads the files and stages their new content.
+     */
     filesystem: Filesystem;
+    /**
+     * Turns a file into the absolute path its update receives.
+     */
     resolve(...paths: string[]): string;
   },
   files: readonly FileSync[],

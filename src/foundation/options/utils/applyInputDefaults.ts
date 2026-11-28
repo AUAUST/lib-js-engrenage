@@ -119,6 +119,10 @@ function place(
 }
 
 // @debt a layer path splits on every dot, so a layer names a key holding a dot only inside the value of its parent's path
+/**
+ * `input` with each layer's values under `name` filling what is missing and
+ * composing list adjustments, and the layer placing each dotted path.
+ */
 export function applyInputDefaults(
   input: unknown,
   name: string,

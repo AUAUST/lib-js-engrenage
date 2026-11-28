@@ -1,6 +1,10 @@
 import type { Filesystem } from "#foundation/filesystem/apis/Filesystem";
 import type { Directories } from "#types/Directories";
 
+/**
+ * Those of `directories` existing on disk or holding a staged file,
+ * in their order.
+ */
 export async function findDirectories(
   filesystem: Filesystem,
   directories: Directories,
