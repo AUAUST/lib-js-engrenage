@@ -7,10 +7,10 @@ import {
   classNodeTypes,
   functionNodeTypes,
 } from "#tools/eslint/effects/constants";
-import { chargeImportBindings } from "#tools/eslint/effects/operations/chargeImportBindings";
 import { chargeThrough } from "#tools/eslint/effects/operations/chargeThrough";
 import { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker";
 import { createGlobalCharger } from "#tools/eslint/effects/operations/createGlobalCharger";
+import { createImportCharger } from "#tools/eslint/effects/operations/createImportCharger";
 import { createStateCharger } from "#tools/eslint/effects/operations/createStateCharger";
 import { accessesOf } from "#tools/eslint/effects/utils/accessesOf";
 import { appendEntry } from "#tools/eslint/effects/utils/appendEntry";
@@ -93,7 +93,6 @@ export function collectEffectCharges({
     rankErased,
     rankUnrankable,
     rankModule,
-    rankBinding,
     rankAccess,
     rankDeclared,
   } = createEffectRanker({
@@ -217,6 +216,14 @@ export function collectEffectCharges({
     append,
   });
 
+  const importCharger = createImportCharger({
+    sourceCode,
+    checker,
+    symbolOf,
+    rankAccess,
+    append,
+  });
+
   const stateCharger = createStateCharger({
     sourceCode,
     append,
@@ -235,14 +242,7 @@ export function collectEffectCharges({
         declaration.specifiers.length === 0,
       );
 
-      chargeImportBindings({
-        sourceCode,
-        checker,
-        declaration,
-        symbolOf,
-        rankAccess,
-        append,
-      });
+      importCharger.declaration(declaration);
     },
     "ImportExpression"(expression) {
       const runner = runnerOf([
@@ -270,20 +270,7 @@ export function collectEffectCharges({
         return;
       }
 
-      for (const exported of checker.getExportsOfModule(module)) {
-        const ranked = rankBinding(exported, specifier, [exported.name]);
-
-        if (ranked !== undefined) {
-          append(runner, {
-            node: expression,
-            operation: "invoke",
-            binding: exported.name,
-            sideEffect: false,
-            hint: undefined,
-            ...ranked,
-          });
-        }
-      }
+      importCharger.expression(expression, module, specifier);
     },
     "ExportAllDeclaration"(declaration) {
       if (!isTypeOnlyNode(declaration)) {

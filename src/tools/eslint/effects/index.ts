@@ -1,10 +1,10 @@
 // @barrel operations
 export { chargeAccesses } from "#tools/eslint/effects/operations/chargeAccesses";
-export { chargeImportBindings } from "#tools/eslint/effects/operations/chargeImportBindings";
 export { chargeThrough } from "#tools/eslint/effects/operations/chargeThrough";
 export { collectEffectCharges } from "#tools/eslint/effects/operations/collectEffectCharges";
 export { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker";
 export { createGlobalCharger } from "#tools/eslint/effects/operations/createGlobalCharger";
+export { createImportCharger } from "#tools/eslint/effects/operations/createImportCharger";
 export { createStateCharger } from "#tools/eslint/effects/operations/createStateCharger";
 // @end
 

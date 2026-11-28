@@ -253,7 +253,6 @@ export function createEffectRanker({
     rankErased,
     rankUnrankable,
     rankModule,
-    rankBinding,
     rankAccess,
     rankDeclared,
   };

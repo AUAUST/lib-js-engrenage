@@ -34,6 +34,7 @@ taps:
   - {id: FR-a80e57, at: 2026-11-27T19:07:45Z, note: removing hook writers broke the hooks barrel until sync and hostCheck caught up}
   - {id: FR-990e2d, at: 2026-11-27T20:08:03Z, note: sync needs barrels the bin already imports}
   - {id: FR-169e5d, at: 2026-11-28T09:17:41Z, note: plain eslint in engrenage}
+  - {id: FR-990e2d, at: 2026-11-28T09:29:59Z, note: "renamed module: sync fails on the stale barrel entry"}
 entries:
   - id: FR-bf941d
     subject: npm in the repository

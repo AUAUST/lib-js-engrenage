@@ -1,9 +1,8 @@
-import { isString } from "@auaust/toolkit";
-
 import { classNodeTypes } from "#tools/eslint/effects/constants";
 import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy";
 import { isWritten } from "#tools/eslint/effects/utils/isWritten";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf";
+import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
 
 const transparentTypes: ReadonlySet<string> = new Set([
@@ -16,15 +15,7 @@ function memberName(member: SyntaxNode): string | undefined {
     return;
   }
 
-  const { computed, property } = member;
-
-  if (!computed && property.type === "Identifier") {
-    return property.name;
-  }
-
-  return computed && property.type === "Literal" && isString(property.value)
-    ? property.value
-    : undefined;
+  return staticKeyName({ computed: member.computed, key: member.property });
 }
 
 /**

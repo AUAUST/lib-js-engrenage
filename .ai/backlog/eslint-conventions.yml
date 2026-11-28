@@ -198,13 +198,6 @@ entries:
     why: "Follows #1036, which charges only project-declared globals"
     want: Built-in, DOM and @types/node globals ranked, so every unranked global can be charged the fallback
     created: 2026-11-28T09:13:47Z
-  - id: BL-3ea038
-    title: A dynamic import charges every export as an invocation, so a value an index declares reads unranked
-    sites:
-      - src/tools/eslint/effects/operations/collectEffectCharges.ts:257
-      - src/project/roles/presets/index.ts:12
-    why: "Part of #1035 independent of the programs layout design"
-    created: 2026-11-28T09:18:36Z
   - id: BL-97e48c
     title: Role and effect conventions skip bin, leaving its stated ceilings unenforced
     sites:

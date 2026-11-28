@@ -107,6 +107,7 @@ async function createLinter({
     "src/foundation/base/utils/helper.ts": "export function helper() {}\n",
     "src/foundation/base/operations/act.ts": "export function act() {}\n",
     "src/foundation/base/bootstrap/boot.ts": "export function boot() {}\n",
+    "src/foundation/program/index.ts": 'export default { name: "program" };\n',
     "src/foundation/base/bootstrap/polyfill.ts": "Object.assign(globalThis, { polyfilled: true });\n",
     "src/project/feature/index.ts": "export {};\n",
     "src/project/feature/utils/own.ts": "export function own() {}\n",
@@ -272,7 +273,6 @@ describe("import effects", () => {
 
     expect(messages).toEqual([
       expect.stringContaining("(effectful evaluation)"),
-      expect.stringContaining("`boot`"),
     ]);
 
     const strict = await createLinter({ effects: 'fallback: "effectful"' });
@@ -282,6 +282,46 @@ describe("import effects", () => {
     expect(await strict(handler, loading)).toEqual([]);
     expect(await strict(utility, loading)).toHaveLength(1);
     expect(await lint(utility, loading)).toEqual([]);
+  });
+
+  test("charge only the exports a dynamic import's module is seen invoking", async () => {
+    const lint = await createLinter();
+
+    const base = "#foundation/base/index";
+
+    function within(body: string) {
+      return `export async function own() {\n  ${body}\n}\n`;
+    }
+
+    expect(
+      await lint(
+        utility,
+        within('return (await import("#foundation/program/index")).default;'),
+      ),
+    ).toEqual([]);
+
+    for (const body of [
+      `return (await import("${base}")).act();`,
+      `const { act: run } = await import("${base}");\n\n  return run();`,
+      `const module = await import("${base}");\n\n  return module.act();`,
+      `const { helper, ...rest } = await import("${base}");\n\n  return rest.act();`,
+    ]) {
+      expect(await lint(utility, within(body))).toEqual([
+        expect.stringContaining("from operations (act.ts) (effectful)"),
+      ]);
+    }
+
+    expect(
+      await lint(utility, within(`return (await import("${base}")).helper();`)),
+    ).toEqual([]);
+
+    const escaping = within(`return import("${base}");`);
+
+    expect(await lint(utility, escaping)).toEqual([]);
+
+    expect(await lint(utility, escaping, "auaust/import-effect-hints")).toEqual(
+      [expect.stringContaining("passes `act`")],
+    );
   });
 
   test("charge a barrel's evaluation ceiling and rank a namespace import's members", async () => {
