@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import {
+  countDescriptionWords,
   findCommentLines,
   isJsdocComment,
   parseJsdoc,
@@ -166,5 +167,15 @@ describe("findCommentLines", () => {
 
   test("returns nothing when code shares a line with the comment", () => {
     expect(findCommentLines("a; /** Doc. */", [3, 14])).toBeUndefined();
+  });
+});
+
+describe("countDescriptionWords", () => {
+  test("counts a code span as one word, a link by its text and a code block as none", () => {
+    expect(
+      countDescriptionWords(
+        "Reads `a.b c` from [the docs](https://example.com/a) or {@link Store}.\n\n```ts\nconst value = 1;\n```\n\n- See {@link https://example.com its page} —",
+      ),
+    ).toBe(10);
   });
 });

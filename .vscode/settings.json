@@ -126,6 +126,10 @@
     {
       "rule": "auaust/import-effect-hints",
       "severity": "info"
+    },
+    {
+      "rule": "auaust/doc-length",
+      "severity": "info"
     }
   ],
   "js/ts.tsdk.path": "node_modules/typescript/lib",

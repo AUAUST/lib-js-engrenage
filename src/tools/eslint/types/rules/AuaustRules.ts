@@ -51,6 +51,17 @@ export interface AuaustRules {
    */
   "auaust/debt-markers"?: Rule<AuaustDebtMarkers>;
   /**
+   * The JSDoc description of a declaration or member runs no more words than
+   * its doc tier's cap for that position; reported up to `docs.overrun`
+   * times that cap.
+   */
+  "auaust/doc-length"?: Rule<[]>;
+  /**
+   * The JSDoc description of a declaration or member runs no more words than its
+   * doc tier's cap for that position; reported past `docs.overrun` times that cap.
+   */
+  "auaust/doc-overrun"?: Rule<[]>;
+  /**
    * In files whose doc tier requires `warn`, each user-facing declaration,
    * member of an exported spec-tier interface and member of an inline options
    * type a user-facing function takes has a JSDoc description or a public `text`

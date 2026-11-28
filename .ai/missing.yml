@@ -71,3 +71,8 @@ entries:
     need: see a file role, ceilings and enabled structure rules
     instead: print-config greps and stdin lint probes; batiment map lists directories only
     created: 2026-11-28T09:17:36Z
+  - id: MI-c492e7
+    subject: markdown word count with code spans as words
+    need: doc budgets count a code span as one word
+    instead: own split and link handling in src/foundation/jsdoc/utils/countDescriptionWords.ts beside countWords
+    created: 2026-11-28T22:34:50Z

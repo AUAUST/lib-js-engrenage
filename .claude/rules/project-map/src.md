@@ -20,7 +20,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ data  Resolve files shipped with the package.
 │  ├─ extensions  Collect extensions, check their ownership and order their contributions.
 │  ├─ filesystem  Read, stage and write project files.
-│  ├─ jsdoc  Parse and print JSDoc blocks.
+│  ├─ jsdoc  Parse, print and measure JSDoc blocks.
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
 │  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose.
 │  ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.

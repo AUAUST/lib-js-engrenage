@@ -1,9 +1,6 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Program, Node as TsNode, TypeChecker } from "typescript";
 
-import { getOwn } from "@auaust/toolkit/object";
-
-import { roleContractDefaults } from "#batiment/roles/constants";
 import { specDocTier } from "#project/docs/constants";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
 import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex";
@@ -12,6 +9,7 @@ import { isNamedList } from "#tools/eslint/utils/isNamedList";
 import { listInlineOptions } from "#tools/eslint/utils/listInlineOptions";
 import { listModuleExports } from "#tools/eslint/utils/listModuleExports";
 import { listOverloadSignatures } from "#tools/eslint/utils/listOverloadSignatures";
+import { readDocBudget } from "#tools/eslint/utils/readDocBudget";
 import { readOverload } from "#tools/eslint/utils/readOverload";
 import { unwrapExport } from "#tools/eslint/utils/unwrapExport";
 import type { EntityIndex } from "#batiment/structure/index";
@@ -55,17 +53,10 @@ export function defineDocRequirementRule({
       required: "`{{name}}` is user-facing: document what its signature cannot state.",
       option: "`{{name}}` configures `{{owner}}`: document what it changes.",
     },
-    create(context, { role, contract }) {
+    create(context, entity) {
       const { sourceCode } = context;
 
-      const tier = contract?.docs ?? roleContractDefaults.docs;
-      const budget = getOwn(docs.budgets, tier);
-
-      if (budget === undefined) {
-        throw new Error(
-          `The role ${role} names the doc tier "${tier}", which \`docs.budgets\` lacks`,
-        );
-      }
+      const { tier, budget } = readDocBudget(docs.budgets, entity);
 
       const services = sourceCode.parserServices;
 
