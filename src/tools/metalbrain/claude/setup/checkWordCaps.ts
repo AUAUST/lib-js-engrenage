@@ -115,10 +115,9 @@ async function readWordCaps({
 
 /**
  * Measures each Claude role's words loaded at start, `CLAUDE.md`, `AGENTS.md`
- * and the rules without `paths`, plus its agent file or skill, against
- * its word cap in `.engrenage/word-caps.json`: moves the caps there from
- * `.engrenage/word-budgets.json`, seeds the file when absent, lowers each cap
- * its role went under and drops the roles gone. Does nothing unless `claude`
+ * and the rules without `paths`, plus its agent file or skill, against its
+ * cap in `.engrenage/word-caps.json`: seeds the file when absent, lowers each
+ * cap its role went under and drops gone roles. Does nothing unless `claude`
  * is a preferred agent.
  *
  * @throws {Error} When a role exceeds its word cap or has none, or both

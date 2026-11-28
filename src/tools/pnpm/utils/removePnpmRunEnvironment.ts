@@ -7,8 +7,8 @@ import { pnpmRunVariables } from "#tools/pnpm/constants";
 
 /**
  * Removes from an environment what pnpm sets for the package it runs a binary
- * in: its `npm_` and `pnpm_` variables and its `node_modules/.bin` path entries,
- * so a process started in another package resolves that package's own.
+ * in, so a process started in another package resolves that package's own
+ * binaries and variables.
  */
 export function removePnpmRunEnvironment(
   environment: NodeJS.ProcessEnv,

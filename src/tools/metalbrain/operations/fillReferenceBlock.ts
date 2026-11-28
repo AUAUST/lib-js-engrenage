@@ -116,10 +116,10 @@ async function findReference(
 
 /**
  * Fills a `<!-- @reference <reference> -->` block with the rendered body of the
- * instruction fragment the reference resolves to. A reference that cannot be
- * resolved leaves its block untouched and logs a warning. A skill's fragments, or
- * the snippets overriding them, filled in a runtime's skills or agents directory
- * also render `@skill-file` and `@shared-file`.
+ * instruction fragment the reference resolves to. An unresolvable reference leaves
+ * its block untouched, with a warning. A skill's fragments, or the snippets
+ * overriding them, filled in a runtime's skills or agents directory also render
+ * `@skill-file` and `@shared-file`.
  *
  * @throws {Error} The marker names no single reference.
  */

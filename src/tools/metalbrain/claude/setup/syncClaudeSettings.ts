@@ -125,7 +125,14 @@ async function syncSubagentCacheTtl(
  */
 export async function syncClaudeSettings(
   { resolve, context }: LoadedConfig,
-  { settings = false }: { settings?: boolean } = {},
+  {
+    settings = false,
+  }: {
+    /**
+     * Creates `.claude/settings.json` when it is missing.
+     */
+    settings?: boolean;
+  } = {},
 ) {
   const config = {
     filesystem: context.filesystem,

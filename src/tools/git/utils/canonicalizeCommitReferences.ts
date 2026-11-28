@@ -104,11 +104,9 @@ function isCanonical(rest: readonly string[], references: readonly string[]) {
 }
 
 /**
- * Gathers the lines of a commit message's body that hold only `Closes` or
- * `Towards` references, written in any case, with or without `#`, across lines
- * and paragraphs, into one paragraph of `Closes #<n>` then `Towards #<n>` lines
- * ending the body, before its trailers. Every other line, comment lines and the
- * scissors section are kept.
+ * Gathers the body lines holding only `Closes` or `Towards` references, however
+ * written, into one paragraph of `Closes #<n>` then `Towards #<n>` lines ending
+ * the body, before its trailers.
  *
  * @returns The rewritten message, or `undefined` when the body holds no reference
  * or already holds them in that form.

@@ -9,6 +9,10 @@ import type { Options } from "#tools/prettier/types/Options";
 import type { GlobGroup } from "#types/GlobGroup";
 import type { Globs } from "#types/Globs";
 
+/**
+ * Prettier options no convention derives, alike in every project, applied before
+ * the project's own options.
+ */
 export const fixedOptions = freeze({
   arrowParens: "always",
   bracketSameLine: true,
@@ -26,16 +30,32 @@ export const fixedOptions = freeze({
   vueIndentScriptAndStyle: false,
 } as const satisfies Options);
 
+/**
+ * Value of `package.json`'s `prettier` field pointing Prettier at
+ * engrenage's config.
+ */
 export const presetSpecifier = `${engrenage}/prettier/config` as const;
 
+/**
+ * Former `prettier` field value, which sync rewrites to `presetSpecifier`.
+ */
 export const replacedPresetSpecifier = `${engrenage}/prettier` as const;
 
+/**
+ * Title of the `.prettierignore` group listing generated files.
+ */
 export const codegenTitle = "Codegen";
 
+/**
+ * Groups the `defaults` block of `.prettierignore` holds.
+ */
 export const defaultIgnores = freeze([
   lockfileIgnores,
 ] as const) satisfies readonly GlobGroup[];
 
+/**
+ * Paths Prettier ignores on its own, left out of `.prettierignore`.
+ */
 export const prettierDefaultIgnores = freeze([
   ".git",
   ".jj",
@@ -46,6 +66,10 @@ export const prettierDefaultIgnores = freeze([
 ] as const) satisfies Globs;
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+/**
+ * Shape of each entry contributed to the `prettier.plugins` slot: a named plugin
+ * loader, with the files it formats and its options.
+ */
 export const prettierPluginEntry: StandardSchemaV1 = looseObject({
   name: string(),
   files: optional(array(string())),

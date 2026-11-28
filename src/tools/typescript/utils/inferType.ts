@@ -58,9 +58,9 @@ function renderObject(
 }
 
 /**
- * Renders the TypeScript type of a JSON value: widened to `string`, `number`,
- * `boolean` and arrays of their union, or, when `exact`, as readonly literal
- * types and tuples. `indent` prefixes the lines of nested object types.
+ * Renders a JSON value's TypeScript type: widened to `string`, `number`, `boolean`
+ * and arrays of their union, or, when `exact`, readonly literals and tuples;
+ * `indent` prefixes nested object lines.
  */
 export function inferType(
   value: JsonValue,

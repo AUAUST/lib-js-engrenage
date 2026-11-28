@@ -7,6 +7,10 @@ import type { BlockSyntax } from "#types/BlockSyntax";
 import type { File } from "#types/File";
 import type { GlobGroup } from "#types/GlobGroup";
 
+/**
+ * Default ignore group for dependencies, package archives and build caches
+ * of JavaScript tooling.
+ */
 export const javascriptIgnores = freeze({
   title: "JavaScript",
   globs: freeze([
@@ -20,6 +24,9 @@ export const javascriptIgnores = freeze({
   ] as const),
 } as const) satisfies GlobGroup;
 
+/**
+ * Default ignore group for the lockfiles of package managers other than pnpm.
+ */
 export const lockfileIgnores = freeze({
   title: "Package locks",
   globs: freeze([
@@ -30,6 +37,10 @@ export const lockfileIgnores = freeze({
   ] as const),
 } as const) satisfies GlobGroup;
 
+/**
+ * Default ignore group for the metadata files macOS and Windows leave
+ * in directories.
+ */
 export const osIgnores = freeze({
   title: "Operating systems",
   globs: freeze([
@@ -42,16 +53,26 @@ export const osIgnores = freeze({
   ] as const),
 } as const) satisfies GlobGroup;
 
+/**
+ * Default ignore group for environment files holding secrets, keeping
+ * `.env.example` tracked.
+ */
 export const envIgnores = freeze({
   title: "Environment",
   globs: freeze([".env", ".env.*", "!.env.example"] as const),
 } as const) satisfies GlobGroup;
 
+/**
+ * Default ignore group for log files and the root `logs` directory.
+ */
 export const logIgnores = freeze({
   title: "Logs",
   globs: freeze(["/logs", "*.log"] as const),
 } as const) satisfies GlobGroup;
 
+/**
+ * Default ignore group for the workspace files of editors and IDEs.
+ */
 export const editorIgnores = freeze({
   title: "Editors",
   globs: freeze([
@@ -69,6 +90,9 @@ export const editorIgnores = freeze({
   ] as const),
 } as const) satisfies GlobGroup;
 
+/**
+ * Groups every ignore file gets in its `@ignore defaults` block, in order.
+ */
 export const defaultIgnores: readonly GlobGroup[] = freeze([
   javascriptIgnores,
   lockfileIgnores,
@@ -78,25 +102,53 @@ export const defaultIgnores: readonly GlobGroup[] = freeze([
   editorIgnores,
 ] as const) satisfies readonly GlobGroup[];
 
+/**
+ * Block syntax of files commented with `#`, such as `.gitignore` and
+ * `.gitattributes`.
+ */
 export const hashBlocks = freeze({
   open: "# ",
   close: "",
   padding: "\n\n",
 } as const) satisfies BlockSyntax;
 
+/**
+ * Content of a new ignore file: an empty block for the defaults, then one for
+ * the project's own globs.
+ */
 export const ignoreBlocks = "# @ignore defaults\n\n# @ignore project\n\n# @end\n";
 
+/**
+ * Git attributes file sync fills from resource flags.
+ */
 export const gitattributesFile = ".gitattributes" satisfies File;
 
+/**
+ * Content of a new `.gitattributes`: the empty block sync fills.
+ */
 export const attributesBlock = "# @attributes\n\n# @end\n";
 
+/**
+ * Entry whose presence marks a directory as a repository root.
+ */
 export const gitDirectory = ".git";
 
+/**
+ * Longest commit subject, in characters, the message gate accepts, since GitHub
+ * cuts a longer first line.
+ */
 export const commitSubjectLimit = 72;
 
+/**
+ * Line past which git drops the rest of a commit message, as
+ * `git commit --verbose` writes it.
+ */
 export const commitScissors = "# ------------------------ >8 ------------------------";
 
 // @debt the git rule's type table (`data/metalbrain/rules/git.md`) restates this list by hand instead of being rendered from it
+/**
+ * Types a commit subject may open with, as `<type>: <summary>`.
+ */
 export const commitTypes = freeze([
   "feat",
   "fix",
@@ -117,6 +169,10 @@ export const commitTypes = freeze([
 ] as const);
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+/**
+ * Shape of each entry contributed to the `ignore.files` slot: a named loader
+ * of ignore presets.
+ */
 export const ignoreFileEntry: StandardSchemaV1 = looseObject({
   name: string(),
   load: function_(),

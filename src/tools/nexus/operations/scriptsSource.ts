@@ -42,12 +42,11 @@ async function loadScripts(): ReturnType<CommandLoader> {
 }
 
 /**
- * Declares the loader of the project's scripts: a command per directory of its
- * scripts environment's directories holding a program, by the files of its
- * `program` and `executable` roles, loading the project's config only once
- * called, its executables resolving modules under engrenage's Node condition;
- * shadowable, so a command engrenage provides keeps its name. Without a `program`
- * role the environment holds no script.
+ * Declares the loader of the project's scripts: a command per scripts environment
+ * directory holding its `program` role file, with its `executable` role file,
+ * resolving modules under engrenage's Node condition and loading the config
+ * once called; shadowable, so a command engrenage provides keeps its name. None
+ * without a `program` role.
  *
  * @pure
  */

@@ -12,11 +12,11 @@ import type { Options } from "#tools/tsdown/types/Options";
 import type { Resolvable } from "#types/Resolvable";
 
 /**
- * Returns a tsdown config function building the config of the project in the
- * current working directory, then merging `configs` over it in order. `options`
- * and `configs` resolve with the loaded config and tsdown's inline config and
- * context. `.at(root)` loads the config of the project holding `root` instead,
- * a directory or a file URL such as `import.meta.url`.
+ * Returns a tsdown config function building the working directory's project
+ * config, then merging `configs` over it in order, `options` and `configs`
+ * resolving with the loaded config and tsdown's inline config and context.
+ * `.at(root)` loads the project holding `root` instead, a directory or file URL
+ * like `import.meta.url`.
  */
 export const defineTsdownConfig = createDefiner(defineTsdownConfigAt);
 

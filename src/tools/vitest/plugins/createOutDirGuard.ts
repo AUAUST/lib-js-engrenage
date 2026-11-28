@@ -13,7 +13,13 @@ export function createOutDirGuard(
     packageName,
     outDir,
   }: {
+    /**
+     * Name whose imports, bare or by subpath, are self-imports.
+     */
     packageName: PackageName;
+    /**
+     * Build output no self-import may resolve into.
+     */
     outDir: Directory;
   },
 ): Plugin {

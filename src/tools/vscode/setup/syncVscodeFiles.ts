@@ -349,7 +349,13 @@ export async function syncVscodeFiles(
     settings = false,
     extensions = false,
   }: {
+    /**
+     * Writes `.vscode/settings.json` even when it is missing.
+     */
     settings?: boolean;
+    /**
+     * Writes `.vscode/extensions.json` even when it is missing.
+     */
     extensions?: boolean;
   } = {},
 ) {

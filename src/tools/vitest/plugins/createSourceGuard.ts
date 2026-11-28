@@ -11,6 +11,9 @@ export function createSourceGuard(
   {
     sourceDirs,
   }: {
+    /**
+     * Directories no import may resolve into.
+     */
     sourceDirs: Directories;
   },
 ): Plugin {

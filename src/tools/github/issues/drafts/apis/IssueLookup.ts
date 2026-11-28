@@ -1,5 +1,9 @@
 import type { IssueLocation } from "#tools/github/issues/contract/index";
 
+/**
+ * The ids and types of the issues a publication links, each fetched from
+ * GitHub at most once.
+ */
 export interface IssueLookup {
   /**
    * Caches an issue's id and, when given, its type, so `find` skips the request.

@@ -114,7 +114,7 @@ function resolveMinify(minify: boolean | "keepNames") {
 /**
  * Builds the tsdown config of a loaded config: ESM entries from the package
  * exports, commands and workspaces, declarations, plugins and packaging checks
- * of the installed tools. The build fails when it changes `package.json`.
+ * of the installed tools.
  *
  * @throws {Error} No `package.json` exists or it does not declare
  * `"type": "module"`, no output directory is set, an option is invalid,
@@ -122,7 +122,14 @@ function resolveMinify(minify: boolean | "keepNames") {
  */
 export async function createTsdownConfig(
   config: LoadedConfig,
-  { ci }: { ci: boolean },
+  {
+    ci,
+  }: {
+    /**
+     * Fails the build when it changes `package.json`.
+     */
+    ci: boolean;
+  },
   options?: Maybe<Options>,
 ): Promise<Config> {
   const {

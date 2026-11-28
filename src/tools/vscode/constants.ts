@@ -11,10 +11,19 @@ import { eslintFlags } from "#tools/eslint/constants";
 import type { Integration } from "#tools/vscode/types/Integration";
 import type { File } from "#types/File";
 
+/**
+ * Workspace file recommending VS Code extensions, which sync fills.
+ */
 export const extensionsFile = ".vscode/extensions.json" satisfies File;
 
+/**
+ * Workspace file of VS Code settings, which sync fills.
+ */
 export const settingsFile = ".vscode/settings.json" satisfies File;
 
+/**
+ * JSON schema VS Code validates each structure metadata file with.
+ */
 export const metadataSchemas = freeze([
   {
     file: namespaceMetadataFile,
@@ -34,6 +43,10 @@ export const metadataSchemas = freeze([
   },
 ] as const);
 
+/**
+ * VS Code setup for ESLint: fixing problems on save and running with
+ * engrenage's flags.
+ */
 export const eslintIntegration = freeze({
   requires: [eslint],
   settings: {
@@ -50,6 +63,9 @@ export const eslintIntegration = freeze({
   extensions: ["dbaeumer.vscode-eslint"],
 } as const) satisfies Integration;
 
+/**
+ * VS Code setup for Prettier: formatting on save with the project's config only.
+ */
 export const prettierIntegration = freeze({
   requires: [prettier],
   settings: {
@@ -60,6 +76,10 @@ export const prettierIntegration = freeze({
   extensions: ["esbenp.prettier-vscode"],
 } as const) satisfies Integration;
 
+/**
+ * VS Code setup for TypeScript: the project's compiler and non-relative
+ * import paths.
+ */
 export const typescriptIntegration = freeze({
   requires: [typescript],
   settings: freeze({
@@ -70,6 +90,9 @@ export const typescriptIntegration = freeze({
   extensions: [],
 } as const) satisfies Integration;
 
+/**
+ * Integrations sync applies, each when its tool is installed.
+ */
 export const integrations = freeze([
   eslintIntegration,
   prettierIntegration,

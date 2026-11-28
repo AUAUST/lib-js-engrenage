@@ -4,12 +4,26 @@ import { changesetsCli, engrenage } from "#constants";
 import type { WorkflowSet } from "#tools/github/types/WorkflowSet";
 import type { Directory } from "#types/Directory";
 
+/**
+ * Hex color, without `#`, of each declared label that sets none.
+ */
 export const defaultLabelColor = "f1f3f6";
 
+/**
+ * Where GitHub reads a repository's Actions workflows.
+ */
 export const workflowsDirectory = ".github/workflows" satisfies Directory;
 
+/**
+ * Data path of the workflow templates, one directory per set, rendered
+ * into each project.
+ */
 export const workflowTemplates = `${engrenage}/github/workflows`;
 
+/**
+ * Workflows of a published package: checks, tests and builds on branches, a
+ * changesets release from `main`.
+ */
 export const libraryWorkflows = freeze({
   trait: "published",
   files: freeze(["ci.yml", "publish.yml"] as const),
@@ -17,8 +31,14 @@ export const libraryWorkflows = freeze({
   scripts: freeze(["ci:check", "ci:test", "ci:build", "ci:publish"] as const),
 } as const) satisfies WorkflowSet;
 
+/**
+ * Workflow sets a project's `github.workflows` may select, by name.
+ */
 export const workflowSets = freeze({
   library: libraryWorkflows,
 } as const) satisfies Record<string, WorkflowSet>;
 
+/**
+ * Names `github.workflows` accepts.
+ */
 export const workflowSetNames = freeze(keys(workflowSets));

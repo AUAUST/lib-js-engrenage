@@ -8,9 +8,9 @@ import type { PackageManifest } from "#tools/pnpm/types/PackageManifest";
 import type { Directory } from "#types/Directory";
 
 /**
- * The executables `root` installs for the package `name` declaring `bin`, each a
- * path in `node_modules/.bin` and the relative target reaching its file through
- * the package's symlink, so it runs whatever the symlink points at.
+ * Each executable of `bin` as `root` installs it: its path in `node_modules/.bin`
+ * and its target relative to it, through the package's symlink so it
+ * follows a relink.
  */
 export function listExecutableLinks(
   root: Directory,

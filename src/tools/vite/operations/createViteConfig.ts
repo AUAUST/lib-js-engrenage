@@ -55,19 +55,24 @@ function resolveViteRoot(
 }
 
 /**
- * Builds the Vite config of a loaded config: root, tsconfig paths, defined
- * globals, public directory and build output, emptying the output directory only
- * when `build.clean` is `all`. The root is the src environment's only directory,
- * or the project root under tests, without an active src directory or with
- * several src directories. The output and env directories are absolute from the
- * project root, so a native config setting `root` never moves them. `isTesting`
- * drops build-only globals instead of test-only ones.
+ * Builds the Vite config of a loaded config: tsconfig paths, defined globals,
+ * public directory, build output, emptied only when `build.clean` is `all`, and
+ * root, the src environment's single active directory, else the project root.
+ * Output and env directories stay absolute, so a native `root` never moves them.
  *
  * @throws {Error} The static environment has several directories.
  */
 export async function createViteConfig(
   config: LoadedConfig,
-  { isTesting }: { isTesting: boolean },
+  {
+    isTesting,
+  }: {
+    /**
+     * Roots the config at the project root and drops build-only globals instead
+     * of test-only ones.
+     */
+    isTesting: boolean;
+  },
 ): Promise<Config> {
   const root = config.context.root;
 
