@@ -4,13 +4,19 @@ import type { ExecutionGlobals } from "#project/environments/types/ExecutionGlob
 import type { ModuleFormat } from "#project/environments/types/ModuleFormat";
 
 /**
- * The execution engrenage's environments state: a `YYYY-MM` baseline snapshot as
- * the syntax level of `isomorphic` or `browser` globals, a Node major as that of
- * `node` globals, and API groups only beside a baseline snapshot.
+ * Batiment's execution narrowed to engrenage's hosts, API groups and
+ * module formats.
  */
 export interface Execution extends EnvironmentExecution {
   readonly globals?: ExecutionGlobals;
+  /**
+   * Allowed only beside a baseline snapshot.
+   */
   readonly apis?: readonly ApiGroup[];
+  /**
+   * A `YYYY-MM` baseline snapshot for `isomorphic` or `browser` globals, a Node
+   * major for `node` globals.
+   */
   readonly syntax?: number | string;
   readonly module?: ModuleFormat;
 }

@@ -1437,3 +1437,8 @@ entries:
     tried: gate on doc-only edits failed auaust/max-lines (351)
     stopped: moved stateOfReceiver to effects/utils
     created: 2026-11-28T23:00:51Z
+  - id: FR-ac34bb
+    subject: vitest cache race in concurrent worktree gates
+    tried: pnpm engrenage gate --worktree while another process ran its gate
+    stopped: vitest startup ENOTEMPTY rmdir node_modules/.vitest-cache; rerun passed
+    created: 2026-11-28T23:57:44Z

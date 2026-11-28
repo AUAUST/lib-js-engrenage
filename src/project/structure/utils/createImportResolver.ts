@@ -97,10 +97,9 @@ function packageNameOf(specifier: string): string {
 }
 
 /**
- * Resolves a relative or `#` alias specifier to the module file it names: the
- * expanded path itself, then with each of `extensions` appended, replacing
- * its extension, or as its directory's index, the first `isFile` accepts; the
- * expanded path when none does.
+ * Resolves a relative or `#` alias specifier to the first of its expanded
+ * path and the candidates `extensions` give that `isFile` accepts, else to
+ * the expanded path.
  */
 export function createImportResolver({
   root,
@@ -110,6 +109,10 @@ export function createImportResolver({
 }: {
   root: Directory;
   scopes: Readonly<Record<string, ScopeImports>>;
+  /**
+   * Each tried appended to the expanded path, replacing its extension, or as
+   * its directory's index.
+   */
   extensions: readonly string[];
   isFile(file: File): boolean;
 }): (specifier: string, from: File) => ResolvedSpecifier | undefined {

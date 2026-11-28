@@ -22,15 +22,13 @@ export interface TagDeclaration {
    */
   readonly subject?: "parameter" | "typeParameter" | "name";
   /**
-   * The text after the tag's head: `none` rejects any, `inline` takes one line,
-   * `text` wrapped prose and `code` lines kept verbatim. A non-empty `text` body
-   * of a `public` tag documents its declaration for lint's `documented`.
+   * Text after the tag's head: `none` rejects any, `inline` takes one line,
+   * `text` wrapped prose, `code` verbatim lines.
    */
   readonly body: "none" | "inline" | "text" | "code";
   /**
-   * Validates the body synchronously: its output becomes the read tag's value
-   * and its issues are reported. Reading the tag fails when it validates
-   * asynchronously.
+   * Validates the body synchronously, its output becoming the tag's value and
+   * its issues reported; an asynchronous validation fails the read.
    */
   readonly schema?: StandardSchemaV1<string>;
   /**
@@ -42,13 +40,13 @@ export interface TagDeclaration {
    */
   readonly excludes?: readonly string[];
   /**
-   * `export` for a tag of the whole export, carried only by its first overload;
-   * `signature`, the default, for a tag of each signature.
+   * `export` for a tag of the whole export, carried by its first overload only;
+   * `signature`, the default, per signature.
    */
   readonly scope?: "signature" | "export";
   /**
-   * `internal` trims the tag from built declarations; `public`, the
-   * default, keeps it.
+   * `internal` trims the tag from built declarations; `public`, the default,
+   * keeps it, and its non-empty `text` body documents its declaration.
    */
   readonly output?: "public" | "internal";
 }

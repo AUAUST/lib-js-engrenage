@@ -7,9 +7,8 @@ import type { Extension } from "#project/config/types/Extension";
 import type { InputScope } from "#project/config/types/InputScope";
 
 /**
- * The scope of each config input, by input name, with a key reading it in that
- * scope: `project` when every key reading it is a project key, else the scope
- * its other keys share.
+ * Each config input's scope, by input name, with a key reading it in that scope:
+ * `project` only when every key reading it is a project key.
  *
  * @throws When two keys reading one input declare different scopes, neither
  * of them `project`.

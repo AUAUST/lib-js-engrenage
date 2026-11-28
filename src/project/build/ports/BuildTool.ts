@@ -3,6 +3,9 @@ import type { EntryShape } from "#foundation/extensions/index";
 import type { Directory } from "#types/Directory";
 import type { PackageName } from "#types/PackageName";
 
+/**
+ * A tool building the project's packages, contributed to the `build.tools` slot.
+ */
 export interface BuildTool extends EntryShape {
   /**
    * The value of the `build.tool` option that selects the tool; with the option

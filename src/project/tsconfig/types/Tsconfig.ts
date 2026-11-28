@@ -6,16 +6,19 @@ import type { Directory } from "#types/Directory";
 import type { File } from "#types/File";
 
 /**
- * The project's tsconfig, parsed on first access with its `extends` chain read
- * through the staging filesystem. A field read directly fails when no tsconfig
- * is found or it leaves the field unset; its counterpart under `optional` is
- * `undefined` instead. `outDir` is relative to the project root and fails when
- * it is the root itself; `references` lists the referenced projects' paths,
- * empty when there are none.
+ * The project's tsconfig, parsed on first access, its `extends` chain read
+ * from staged files; a field read directly fails when unset, its `optional`
+ * counterpart reading `undefined`.
  */
 export type Tsconfig = Accessors<{
   compilerOptions: CompilerOptions | undefined;
+  /**
+   * Relative to the project root; fails when it is the root itself.
+   */
   outDir: Directory | undefined;
   paths: Paths | undefined;
+  /**
+   * Paths of the referenced projects, empty without references.
+   */
   references: readonly File[];
 }>;

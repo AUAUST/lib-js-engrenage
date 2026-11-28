@@ -1,6 +1,10 @@
 import type { EntryShape } from "#foundation/extensions/index";
 import type { Trait } from "#project/presets/types/Trait";
 
+/**
+ * A project preset, contributed to the `presets` slot: the traits and defaults
+ * a project's `preset` selects.
+ */
 export interface PresetEntry extends EntryShape {
   /**
    * The `preset` value selecting this preset.

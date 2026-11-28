@@ -206,3 +206,10 @@ entries:
     why: Nothing imports it; `indexRoleName` in `batiment/roles/constants` is the source
     want: Dropped in a minor release, with a changeset
     created: 2026-11-28T23:00:50Z
+  - id: BL-8237ee
+    title: auaust/thrown-errors reads "throwing" or "raises" in any doc as error prose
+    sites:
+      - src/tools/eslint/conventions/docs/thrownErrors.ts:1
+    why: flags member docs about warnings or callbacks
+    want: only error-describing prose triggers it
+    created: 2026-11-28T23:45:11Z

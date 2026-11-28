@@ -1,6 +1,10 @@
 import type { EntryShape } from "#foundation/extensions/index";
 import type { Directories } from "#types/Directories";
 
+/**
+ * An environment, contributed to the `environments` slot: a kind of code with
+ * its own directories, import rights and execution.
+ */
 export interface EnvironmentEntry extends EntryShape {
   /**
    * Names the environment, its import category and the config key that

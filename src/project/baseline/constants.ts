@@ -7,6 +7,10 @@ import { freeze, keys } from "@auaust/toolkit/object";
 export const apiSourceLibrary = "lib.webworker.d.ts";
 
 // @debt Timer handles are typed `number`, the DOM signature, while Node returns an object; `setTimeout` results are not isomorphic.
+/**
+ * Web API groups an environment's `apis` may select, each by the globals its
+ * declarations start from in `apiSourceLibrary`.
+ */
 export const apiGroupRoots = freeze({
   abort: ["AbortController", "AbortSignal"],
   blob: ["Blob", "File"],
@@ -32,20 +36,38 @@ export const apiGroupRoots = freeze({
   url: ["URL", "URLSearchParams"],
 } as const) satisfies Record<string, readonly string[]>;
 
+/**
+ * Web API groups an environment's `apis` may select that a whole TypeScript lib
+ * declares, each by that lib's file.
+ */
 export const apiLibraryGroups = freeze({
   disposable: "lib.esnext.disposable.d.ts",
   float16: "lib.es2025.float16.d.ts",
 } as const) satisfies Record<string, string>;
 
+/**
+ * Every group name an environment's `apis` accepts.
+ */
 export const apiGroups = freeze([
   ...keys(apiGroupRoots),
   ...keys(apiLibraryGroups),
 ]);
 
+/**
+ * Months after a feature becomes newly available before Baseline counts
+ * it widely available.
+ */
 export const baselineWidelyAvailableMonths = 30;
 
+/**
+ * Divisor turning a month count into years when shifting dates.
+ */
 export const monthsPerYear = 12;
 
+/**
+ * Build target name of each browser Baseline tracks, keyed by its
+ * `baseline-browser-mapping` name.
+ */
 export const targetBrowsers: Readonly<Record<string, string>> = freeze({
   chrome: "chrome",
   edge: "edge",

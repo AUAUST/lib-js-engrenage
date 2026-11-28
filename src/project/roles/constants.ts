@@ -11,6 +11,9 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { traits } from "#project/presets/constants";
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+/**
+ * Shape a `roles` contribution is validated against.
+ */
 export const rolePresetEntry: StandardSchemaV1 = looseObject({
   name: string(),
   load: function_(),

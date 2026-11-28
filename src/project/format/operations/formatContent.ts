@@ -13,7 +13,20 @@ export async function formatContent(
     path,
     config,
     formatter,
-  }: { path: File; config: LoadedConfig; formatter: Formatter },
+  }: {
+    /**
+     * File whose formatting rules apply to `content`; it need not exist.
+     */
+    path: File;
+    /**
+     * Config whose `format` section the formatter follows.
+     */
+    config: LoadedConfig;
+    /**
+     * Formats the content, or leaves it unchanged by resolving `undefined`.
+     */
+    formatter: Formatter;
+  },
 ): Promise<string> {
   return (await formatter(content, { path, config })) ?? content;
 }

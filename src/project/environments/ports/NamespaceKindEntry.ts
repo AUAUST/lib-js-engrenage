@@ -1,6 +1,9 @@
 import type { NamespaceKind } from "#batiment/scopes/index";
 import type { EntryShape } from "#foundation/extensions/index";
 
+/**
+ * A namespace kind, contributed to the `namespaceKinds` slot.
+ */
 export interface NamespaceKindEntry extends EntryShape, NamespaceKind {
   /**
    * Names the kind, which the top-level namespace of the same name takes.

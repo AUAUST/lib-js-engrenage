@@ -7,9 +7,7 @@ export interface KeyDeclaration<Output = unknown> extends Lazy<
 > {
   readonly input?: string;
   /**
-   * Where the key resolves, `scoped` by default: `project` keys resolve once,
-   * through the root, in every scope; `scoped` keys in each scope from its own
-   * layers; `inherited` keys too, over the root's merged input.
+   * Where the key resolves, `scoped` by default.
    */
   readonly scope?: KeyScope;
 }

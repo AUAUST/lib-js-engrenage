@@ -16,10 +16,7 @@ export interface GateStepEntry extends EntryShape, Lazy<GateRun> {
    */
   readonly name: string;
   /**
-   * When the step runs: `generate` one after another first, restaging the
-   * tracked files it changes, then `fixes` one after another before the changed
-   * files are restaged, then `checks` and `warnings` concurrently and `commands`
-   * one after another. A `warnings` step only warns; any other step that does
+   * When the step runs. A `warnings` step only warns; any other step that does
    * not pass fails the gate.
    */
   readonly stage: GateStage;

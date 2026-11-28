@@ -2,6 +2,10 @@ import type { Layout } from "#batiment/structure/index";
 import type { EntryShape } from "#foundation/extensions/index";
 import type { Loadable } from "#foundation/modules/index";
 
+/**
+ * A layout, contributed to the `layouts` slot: the shape of an environment's
+ * tree, in place of the namespace and domain walk.
+ */
 export interface LayoutEntry extends EntryShape {
   /**
    * The name of the layout, which environment kinds and options select it by.

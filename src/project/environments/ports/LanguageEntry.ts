@@ -1,6 +1,10 @@
 import type { EntryShape } from "#foundation/extensions/index";
 import type { LanguageConfigurer } from "#project/environments/ports/LanguageConfigurer";
 
+/**
+ * A language the project's source files may be written in, contributed to
+ * the `languages` slot.
+ */
 export interface LanguageEntry extends EntryShape {
   /**
    * Names the language; ESLint's files and the import aliases target the one

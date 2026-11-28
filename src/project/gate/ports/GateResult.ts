@@ -1,4 +1,8 @@
-/** @experimental */
+/**
+ * What a gate step's run reports back.
+ *
+ * @experimental
+ */
 export interface GateResult {
   /**
    * Whether the step passed; a step that fails unexpectedly counts as not passing.

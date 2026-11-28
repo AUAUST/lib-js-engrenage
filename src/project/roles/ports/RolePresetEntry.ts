@@ -3,6 +3,10 @@ import type { EntryShape } from "#foundation/extensions/index";
 import type { Loadable } from "#foundation/modules/index";
 import type { Trait } from "#project/presets/index";
 
+/**
+ * A role preset, contributed to the `roles` slot, with the conditions making its
+ * role a default of a namespace.
+ */
 export interface RolePresetEntry extends EntryShape {
   /**
    * The name of the role the preset creates.

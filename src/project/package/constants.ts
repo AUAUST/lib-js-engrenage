@@ -1,5 +1,8 @@
 import { freeze, values } from "@auaust/toolkit/object";
 
+/**
+ * Manifest fields describing the package, in their canonical order.
+ */
 export const metadataFields = freeze([
   "$schema",
   "name",
@@ -16,6 +19,10 @@ export const metadataFields = freeze([
   "contributors",
 ] as const);
 
+/**
+ * Manifest fields stating how the package's modules load and run, in their
+ * canonical order.
+ */
 export const moduleFields = freeze([
   "type",
   "bin",
@@ -29,6 +36,9 @@ export const moduleFields = freeze([
   "workspaces",
 ] as const);
 
+/**
+ * Manifest fields listing dependencies, by kind.
+ */
 export const dependencyFields = freeze([
   "dependencies",
   "devDependencies",
@@ -36,6 +46,9 @@ export const dependencyFields = freeze([
   "peerDependencies",
 ] as const);
 
+/**
+ * Manifest fields tuning how dependencies install, in their canonical order.
+ */
 export const dependencyOptionFields = freeze([
   "peerDependenciesMeta",
   "inlinedDependencies",
@@ -44,16 +57,28 @@ export const dependencyOptionFields = freeze([
   "resolutions",
 ] as const);
 
+/**
+ * Manifest fields tools read their settings from.
+ */
 export const toolFields = freeze(["sideEffects", "prettier"] as const);
 
+/**
+ * Manifest fields pinning the package manager and runtimes the package needs.
+ */
 export const environmentFields = freeze([
   "packageManager",
   "engines",
   "devEngines",
 ] as const);
 
+/**
+ * Manifest fields applied only when publishing or installing with pnpm.
+ */
 export const publishingFields = freeze(["publishConfig", "pnpm"] as const);
 
+/**
+ * Canonical order of the manifest's top-level fields, by group.
+ */
 export const packageJsonPropertyOrder = freeze([
   ...metadataFields,
   ...moduleFields,
@@ -64,23 +89,48 @@ export const packageJsonPropertyOrder = freeze([
   ...publishingFields,
 ] as const);
 
+/**
+ * Version a package manifest created by init starts at.
+ */
 export const initialVersion = "0.0.0";
 
+/**
+ * License init gives a public package.
+ */
 export const publicLicense = "GPL-3.0-only";
 
+/**
+ * License init gives a private package, granting no rights.
+ */
 export const privateLicense = "UNLICENSED";
 
+/**
+ * Values the `visibility` option accepts.
+ */
 export const visibilities = freeze(["public", "private"] as const);
 
+/**
+ * npm publish access of each visibility.
+ */
 export const accessByVisibility = freeze({
   public: "public",
   private: "restricted",
 } as const);
 
+/**
+ * Every npm publish access a visibility maps to.
+ */
 export const publishAccess = freeze(values(accessByVisibility));
 
+/**
+ * Module systems a manifest's `type` field selects.
+ */
 export const packageTypes = freeze(["module", "commonjs"] as const);
 
+/**
+ * Export condition under which a package's entries resolve to their sources,
+ * in place of their build.
+ */
 export const sourceCondition = "source";
 
 export { packageJsonFile } from "#constants";

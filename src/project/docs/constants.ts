@@ -6,19 +6,39 @@ import { freeze } from "@auaust/toolkit/object";
 import { roleContractDefaults } from "#batiment/roles/constants";
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+/**
+ * Shape of a `docs.tags` contribution: a named loader of the tag
+ * declarations it adds.
+ */
 export const tagSetEntry: StandardSchemaV1 = looseObject({
   name: string(),
   load: function_(),
 });
 
+/**
+ * Reaches naming one fixed surface: a package entry, a domain's index or a module.
+ */
 export const surfaceReaches = freeze(["package", "domain", "module"] as const);
 
+/**
+ * Every reach a tier may set; `surface` reads as `package` in a published package
+ * and `domain` in a private one.
+ */
 export const docReaches = freeze([...surfaceReaches, "surface"] as const);
 
+/**
+ * Severities a tier may report a missing doc at, `off` reporting none.
+ */
 export const docRequirements = freeze(["off", "info", "warn"] as const);
 
+/**
+ * Tier of contract roles, the only one requiring member docs.
+ */
 export const specDocTier = "spec";
 
+/**
+ * Default budget of each tier, which the `docs.budgets` option overrides.
+ */
 export const docBudgets = freeze({
   [specDocTier]: freeze({
     declaration: 100,
@@ -40,4 +60,7 @@ export const docBudgets = freeze({
   }),
 } as const);
 
+/**
+ * Default factor of its cap past which an over-cap doc reports `warn`.
+ */
 export const docOverrun = 2;

@@ -14,7 +14,17 @@ const validated = new WeakSet<LoadedConfig>();
  */
 export async function loadValidatedConfig(
   cwd?: Directory | URL,
-  options?: { searchParents?: boolean; reporter?: Reporter },
+  options?: {
+    /**
+     * Whether to look upwards from `cwd` for the project root, as
+     * `loadConfig` does.
+     */
+    searchParents?: boolean;
+    /**
+     * Where the config reports, defaulting as in `loadConfig`.
+     */
+    reporter?: Reporter;
+  },
 ): Promise<LoadedConfig> {
   const config = await loadConfig(cwd, options);
 

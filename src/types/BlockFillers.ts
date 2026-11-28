@@ -2,8 +2,8 @@ import type { MaybePromise } from "@auaust/toolkit/types";
 
 /**
  * Fills generated blocks by directive: each `@<directive>` marker calls the
- * filler of that name with the marker's arguments. The returned content replaces
- * the block's; `undefined` leaves the block as it is.
+ * filler of that name with its arguments; the returned content replaces the
+ * block's, `undefined` keeping it.
  */
 export type BlockFillers = Record<
   string,

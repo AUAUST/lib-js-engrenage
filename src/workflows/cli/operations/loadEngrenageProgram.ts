@@ -14,6 +14,10 @@ import { detectPrinter } from "#nexus/scenarios/index";
 import { explainStaleBarrel, resolveConfiguredDebug } from "#tools/nexus/index";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun";
 
+/**
+ * Reports `error` with its hand fix, its stack shown when the program's debug
+ * variable is on, and fails the run.
+ */
 async function reportStaleBarrel(
   name: string,
   error: unknown,
@@ -41,14 +45,11 @@ async function reportStaleBarrel(
 
 // @debt takes the program's name apart from its root declaration's, since a stale barrel can keep that declaration from loading
 /**
- * Loads the engrenage program named `name` for nexus's `launch`: imports the
- * linked checkout's executable instead when the project in the working directory
- * links another copy of its package, else resolves the modules it loads next
- * under engrenage's Node condition and declares the program over the root `load`
- * resolves to, run with its failure handler, the `debug` config key and the
- * hand fix of a stale barrel leading its error. A stale barrel keeping it from
- * loading is reported with its hand fix, its stack shown when the program's
- * debug variable is on.
+ * Loads the engrenage program named `name` for nexus's `launch`: the linked
+ * checkout's executable when the working project links another copy of the
+ * package, else the program `load` declares, under engrenage's Node condition,
+ * with the configured debug and stale-barrel explanation. Reports a stale barrel
+ * blocking it with its hand fix.
  *
  * @returns The program to launch, or `undefined` once the run is over.
  * @throws {Error} When the linked checkout's build is older than its sources or

@@ -12,6 +12,9 @@ export interface FormatterEntry extends EntryShape, Lazy<Formatter> {
    */
   readonly name: string;
   // @debt `package` is validated but read by no consumer, so its contract beyond naming the formatter's package is unknown
+  /**
+   * npm package providing the formatter.
+   */
   readonly package: PackageName;
 }
 

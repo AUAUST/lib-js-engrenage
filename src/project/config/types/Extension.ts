@@ -8,9 +8,9 @@ import type { FileResource } from "#project/config/types/FileResource";
 import type { KeyDeclaration } from "#project/config/types/KeyDeclaration";
 
 /**
- * An engrenage extension: the config keys, slots, file resources, file parts,
- * block directives and line markers it owns, and the entries it contributes to
- * slots. With `when`, it is active only in the scopes its activation holds in.
+ * An engrenage extension: the config keys, slots, file resources and parts,
+ * block directives and line markers it owns, and its slot entries; with `when`,
+ * active only where its activation holds.
  *
  * @stable
  */
@@ -29,15 +29,13 @@ export interface Extension extends ExtensionShape<
   ExtensionActivation
 > {
   /**
-   * URL of the extension package's root directory, with a trailing slash: its
-   * `./metalbrain/<kind>/*.md` package exports hold the bodies of the sections,
-   * rules and skills it registers in `agents.instructions`.
+   * Package root URL, slash-terminated; its `./metalbrain/<kind>/*.md` exports
+   * hold the bodies of what it registers in `agents.instructions`.
    */
   readonly root?: URL;
   /**
-   * The semver range of engrenage versions the extension supports, prereleases
-   * included; loading the config fails when the installed version is outside it
-   * or the range is invalid.
+   * Engrenage versions supported, as a semver range including prereleases;
+   * loading fails outside it or on an invalid range.
    */
   readonly compatibility?: { readonly engrenage: string };
 }

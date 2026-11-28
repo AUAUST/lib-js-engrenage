@@ -256,12 +256,9 @@ async function readScopeRegistry(
 }
 
 /**
- * Answers the context port from the config resolver: the root's facts from the
- * raw options keys, each with the option it comes from where a metafile may
- * override it, each workspace's registry from its child resolver, created from
- * the workspace's facts, and each scope's declarations from its config, the
- * root's or a workspace's child resolver, for its active top-level namespaces
- * named after an environment entry.
+ * Answers the context port from the config: root facts from the raw options
+ * keys, noting those a metafile may override, and each scope's registry and
+ * declarations from its own config.
  */
 export function createResolverContext(config: ConfigResolver): ContextPort {
   async function root(): Promise<RootFacts> {
@@ -284,6 +281,10 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
     return readScopeRegistry(await config.context.workspace(workspace));
   }
 
+  /**
+   * Declares only the active top-level namespaces named after an
+   * environment entry.
+   */
   async function scope(dir: Directory): Promise<ScopeDeclarations> {
     const scoped = await config.context.scope(dir);
 

@@ -18,8 +18,8 @@ export interface DocTag {
    */
   readonly subject?: string;
   /**
-   * `true` for a tag without a body, the body text when its declaration has no
-   * schema, and the schema's output otherwise.
+   * `true` for a bodiless tag, else the body text, or its schema's output when
+   * its declaration has one.
    */
   readonly value: unknown;
 }

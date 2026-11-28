@@ -13,7 +13,20 @@ import type { File } from "#types/File";
  */
 export async function formatFile(
   path: File,
-  { config, formatter }: { config: LoadedConfig; formatter: Formatter },
+  {
+    config,
+    formatter,
+  }: {
+    /**
+     * Config whose `format` section the formatter follows, and whose root
+     * `path` resolves from.
+     */
+    config: LoadedConfig;
+    /**
+     * Formats the content, or leaves the file untouched by resolving `undefined`.
+     */
+    formatter: Formatter;
+  },
 ): Promise<void> {
   const file = resolve(config.context.root, path);
 

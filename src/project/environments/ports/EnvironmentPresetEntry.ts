@@ -2,6 +2,10 @@ import type { EnvironmentPreset } from "#batiment/environments/index";
 import type { EntryShape } from "#foundation/extensions/index";
 import type { Execution } from "#project/environments/types/Execution";
 
+/**
+ * An environment preset, contributed to the `environmentPresets` slot: the
+ * defaults the environments naming it start from.
+ */
 export interface EnvironmentPresetEntry extends EntryShape, EnvironmentPreset {
   /**
    * Names the preset, which each registered environment tuning it names

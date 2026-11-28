@@ -10,12 +10,9 @@ import type { PackageName } from "#types/PackageName";
 import type { PackageNames } from "#types/PackageNames";
 
 /**
- * The project's package manifest, each field read and validated on first access
- * and failing when invalid. A field read directly fails when the manifest is
- * missing or leaves it unset; its counterpart under `optional` is `undefined`
- * instead. `dependencies` lists the names `dependencies`, `devDependencies`,
- * `optionalDependencies` and `peerDependencies` declare, and `inlinedDependencies`
- * the names that field declares.
+ * The project's package manifest, each field validated on first access and failing
+ * when invalid; a field read directly also fails when missing, its `optional`
+ * counterpart reading `undefined` instead.
  */
 export type PackageJson = Accessors<{
   manifest: Record<string, unknown> | undefined;
@@ -44,6 +41,10 @@ export type PackageJson = Accessors<{
   types: File | undefined;
   files: Globs | undefined;
   workspaces: Globs | undefined;
+  /**
+   * Names `dependencies`, `devDependencies`, `optionalDependencies` and
+   * `peerDependencies` declare.
+   */
   dependencies: PackageNames | undefined;
   inlinedDependencies: PackageNames | undefined;
   sideEffects: boolean | Globs | undefined;

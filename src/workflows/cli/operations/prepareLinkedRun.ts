@@ -101,11 +101,10 @@ async function findLinkedPackage(manifest: string, links: Links) {
 }
 
 /**
- * Restores the links the project in the working directory records, which an
- * install may have replaced, then, when the running package is linked, checks that
- * the checkout's build matches its sources and finds the checkout's executable to
- * run instead of the running one when that one is another copy of its package;
- * loads nothing more when the project records no link.
+ * Restores the links the working project records, which an install may have
+ * replaced; when the running package is linked, checks the checkout's build
+ * is fresh and finds its executable to run in place of this other copy. Loads
+ * nothing more without recorded links.
  *
  * @returns The checkout executable's URL, or `undefined` to run on.
  * @throws {Error} When the checkout's build is older than its sources or

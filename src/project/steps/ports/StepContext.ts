@@ -13,7 +13,12 @@ import type { Prompter } from "#project/steps/ports/Prompter";
 import type { Invocation } from "#project/steps/types/Invocation";
 import type { PackageName } from "#types/PackageName";
 
-/** @experimental */
+/**
+ * What an init step reads and stages: the config, the user's answers, the package
+ * manifest and the commands to run after the writes.
+ *
+ * @experimental
+ */
 export interface StepContext
   extends
     LoadedConfig,

@@ -8,11 +8,12 @@ import type { File } from "#types/File";
  */
 export interface Declarations {
   /**
-   * Lists the declarations `file` exports itself, in source order, reading it
-   * through the staged filesystem so files written earlier in the same sync are
-   * seen; re-exports from other modules are left out. Memoized per file for the
-   * lifetime of the resolved config. Rejects when the file does not exist or a
-   * JSDoc block carries an undeclared or invalid doc tag.
+   * Lists the declarations `file` itself exports, in source order, re-exports
+   * left out, reading the staged filesystem so earlier writes of the same sync
+   * show. Memoized per file for the resolved config's lifetime.
+   *
+   * @throws When the file does not exist or a JSDoc block carries an undeclared
+   * or invalid doc tag.
    */
   of(file: File): Promise<readonly SourceDeclaration[]>;
 }

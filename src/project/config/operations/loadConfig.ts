@@ -77,7 +77,18 @@ function load(
   {
     searchParents = true,
     reporter = findRunContext()?.reporter ?? defaultReporter,
-  }: { searchParents?: boolean; reporter?: Reporter } = {},
+  }: {
+    /**
+     * Whether to look upwards from `cwd` for the project root; `false` takes
+     * `cwd` as the root.
+     */
+    searchParents?: boolean;
+    /**
+     * Where the config reports; by default the running program's reporter, else
+     * a shared console reporter.
+     */
+    reporter?: Reporter;
+  } = {},
 ): Promise<LoadedConfig> {
   const start = resolve(cwd);
   const root = searchParents ? roots.get(start) : start;
@@ -107,6 +118,10 @@ function load(
 }
 
 // @debt a read pending when `refresh` runs still caches the config it read before the refresh
+/**
+ * Drops the configs loaded for `root` under every reporter, so the next
+ * load reads it again.
+ */
 function refresh(root: Directory): void {
   loadedConfigs.delete(root);
 
@@ -119,16 +134,13 @@ function refresh(root: Directory): void {
 
 // @debt `refresh` rides on `loadConfig` because an operations module exports one name and both need the cache; a role for module-level state would let it stand alone
 /**
- * Loads the config of the project holding `cwd`, the process's by default:
- * the nearest directory from `cwd` upwards with an engrenage config file or a
- * `package.json`, else `cwd`; with `searchParents: false`, `cwd` only. Warns
- * once per root and reporter when no config file is found and rejects when the
- * file exports no object. Sections are validated only when resolved. The config
- * reports through `reporter`, by default the reporter of the program run it loads
- * within, else a shared console reporter. Memoized per reporter and project root,
- * concurrent loads sharing one read; `refresh(root)` drops the root's entries
- * under every reporter so the next load reads it again.
+ * Loads the config of the project holding `cwd`, the process's by default: the
+ * nearest directory upwards with an engrenage config file or `package.json`,
+ * else `cwd`; warns once per root and reporter without a config file. Sections
+ * validate only when resolved. Memoized per reporter and root, concurrent
+ * loads sharing one read.
  *
+ * @throws When the config file exports no object.
  * @stable
  */
 export const loadConfig = assign(load, {

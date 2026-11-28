@@ -5,6 +5,9 @@ import { freeze } from "@auaust/toolkit/object";
 
 import type { Conventions } from "#project/format/types/Conventions";
 
+/**
+ * Default formatting conventions, which the `format` section overrides.
+ */
 export const conventions: Readonly<Conventions> = freeze({
   indent: "spaces",
   indentWidth: 2,
@@ -15,12 +18,19 @@ export const conventions: Readonly<Conventions> = freeze({
   endOfLine: "lf",
 });
 
+/**
+ * Default caps on function complexity and function and module length, which the
+ * `format` section overrides.
+ */
 export const complexityLimits = freeze({
   cognitiveComplexity: 20, // @debt target is 15 max
   functionLines: 125, // @debt target is 100
   fileLines: 350,
 } as const);
 
+/**
+ * Groups splitting a generated barrel's exports, in the order they appear.
+ */
 export const exportGroups = freeze([
   freeze({
     name: "value-export",
@@ -45,12 +55,19 @@ export const exportGroups = freeze([
 ] as const);
 
 // @debt maps conventions onto jsonc-parser input, yet JSON has no tool domain to map at its boundary; thirteen callers import it and pass it on, so JSON files ignore the configurable `format` section
+/**
+ * Indentation jsonc-parser edits apply, following the default conventions.
+ */
 export const jsonIndentation = freeze({
   insertSpaces: conventions.indent === "spaces",
   tabSize: conventions.indentWidth,
 } as const);
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+/**
+ * Shape of a `format.formatters` contribution: a named loader of the formatter
+ * a package provides.
+ */
 export const formatterEntry: StandardSchemaV1 = looseObject({
   name: string(),
   package: string(),

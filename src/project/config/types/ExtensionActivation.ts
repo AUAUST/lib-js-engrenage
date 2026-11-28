@@ -3,12 +3,29 @@ import type { PackageName } from "#types/PackageName";
 type PresetName = (string & {}) | keyof Engrenage.Presets;
 
 /**
- * When an extension is active in a scope: `installed` while the scope depends on
- * that package; `preset` while the scope's input selects that preset, and the
- * package installed when both are set; `config`, a dotted config key path, while
- * that key resolves to `true`.
+ * When an extension is active in a scope: while every condition its
+ * variant sets holds.
  */
 export type ExtensionActivation =
-  | { readonly installed: PackageName; readonly preset?: PresetName }
-  | { readonly preset: PresetName }
-  | { readonly config: string };
+  | {
+      /**
+       * Package the scope must depend on.
+       */
+      readonly installed: PackageName;
+      /**
+       * Preset the scope's input must select.
+       */
+      readonly preset?: PresetName;
+    }
+  | {
+      /**
+       * Preset the scope's input must select.
+       */
+      readonly preset: PresetName;
+    }
+  | {
+      /**
+       * Dotted path of a config key that must resolve to `true`.
+       */
+      readonly config: string;
+    };

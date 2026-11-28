@@ -1,6 +1,10 @@
 import type { LoadedConfig } from "#project/config/index";
 
-/** @experimental */
+/**
+ * What the `sync.done` hook receives once every selected target ran.
+ *
+ * @experimental
+ */
 export interface SyncDone {
   /**
    * The config the targets ran against, its sections forgotten since the last

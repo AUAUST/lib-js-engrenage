@@ -7,14 +7,13 @@ export interface ResolvedExecution {
   readonly apis: readonly ApiGroup[];
   readonly module: ModuleFormat | undefined;
   /**
-   * Whether the environment runs through a bundler pass: its registration's,
-   * else its preset's, else the build tool's for an environment on the package
-   * entries, else `false`.
+   * Whether a bundler pass runs: set by its registration, else preset, else the
+   * build tool on package entries, else `false`.
    */
   readonly bundled: boolean;
   /**
-   * The runtime its globals and syntax level give; `undefined` without globals
-   * or, for a baseline host, without a syntax level, which warns once read.
+   * Runtime its globals and syntax level give; `undefined` without globals or a
+   * baseline host's syntax level, warning once read.
    */
   readonly runtime: Runtime | undefined;
 }

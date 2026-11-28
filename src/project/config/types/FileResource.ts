@@ -12,14 +12,13 @@ import type { FileLocation } from "#project/config/types/FileLocation";
  */
 export interface FileResource {
   /**
-   * Locates the resource in the scope `config` resolves, `undefined` when the
-   * scope has none. A rejection fails only the reads of this resource and the
-   * listings its flags match.
+   * Locates the resource in `config`'s scope, `undefined` for none; rejecting
+   * fails only its reads and the listings its flags match.
    */
   locate(config: ConfigResolver): MaybePromise<FileLocation | undefined>;
   /**
-   * Where the resource is located, `project` by default: `project` resources
-   * once, through the root; `scoped` resources in each scope, through its config.
+   * `project` resources are located once, through the root, `scoped` ones in
+   * each scope, through its config; defaults to `project`.
    */
   readonly scope?: "project" | "scoped";
   /**

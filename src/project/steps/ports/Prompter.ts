@@ -1,4 +1,9 @@
-/** @experimental */
+/**
+ * Asks the user the questions of init steps, or answers each with its initial
+ * value when every question is accepted up front.
+ *
+ * @experimental
+ */
 export interface Prompter {
   /**
    * Asks a yes-or-no question, `initial` defaulting to `true`. Resolves to

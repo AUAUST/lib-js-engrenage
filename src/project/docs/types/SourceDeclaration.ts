@@ -8,8 +8,8 @@ import type { DocTag } from "#project/docs/types/DocTag";
  */
 export interface SourceDeclaration {
   /**
-   * The exported name: `default` for a default export, the alias for a renamed
-   * export specifier, and one entry per name a destructuring declaration binds.
+   * `default` for a default export, the alias of a renamed specifier, one entry
+   * per name a destructuring binds.
    */
   readonly name: string;
   /**
