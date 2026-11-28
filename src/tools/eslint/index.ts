@@ -53,6 +53,7 @@ export type * from "#tools/eslint/types/ConfigWithExtends";
 export type * from "#tools/eslint/types/ConventionSections";
 export type * from "#tools/eslint/types/ConventionValues";
 export type * from "#tools/eslint/types/DebtMarker";
+export type * from "#tools/eslint/types/ModuleExport";
 export type * from "#tools/eslint/types/Options";
 export type * from "#tools/eslint/types/Plugin";
 export type * from "#tools/eslint/types/ReportDescriptor";

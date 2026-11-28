@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig";
-import { entrypoint, ports } from "#project/roles/index";
+import { entrypoint, operations, ports } from "#project/roles/index";
 import { binaryTimeout } from "#tests/utils/binaryTimeout";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { mockCwd } from "#tests/utils/mockCwd";
@@ -14,7 +14,7 @@ function sourcePath(path: string): string {
   return fileURLToPath(new URL(`../../../../${path}`, import.meta.url));
 }
 
-async function createProject() {
+async function createProject(settings = 'preset: "library"') {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
       name: "library",
@@ -26,10 +26,10 @@ async function createProject() {
       extends: sourcePath("data/tsconfig/base.json"),
       include: ["src"],
     }),
-    "engrenage.config.ts": `export default { preset: "library", src: { roles: ${renderCodeRoles(entrypoint(), ports({ name: "contracts" }), ports({ name: "shapes", docs: "standard" }))}, structure: { layers: ["project"] } } };\n`,
+    "engrenage.config.ts": `export default { ${settings}, src: { roles: ${renderCodeRoles(entrypoint(), operations(), ports({ name: "contracts" }), ports({ name: "shapes", docs: "standard" }))}, structure: { layers: ["project"] } } };\n`,
     "eslint.config.ts": `import { defineEslintConfig } from ${JSON.stringify(sourcePath("src/tools/eslint/index.ts"))};\n\nexport default defineEslintConfig();\n`,
-    "src/project/feature/index.ts": 'export { exposed } from "#project/feature/utils/exposed";\nexport { local, renamed } from "#project/feature/utils/local";\nexport { bounds, upper } from "#project/feature/utils/bounds";\nexport { default as fallback } from "#project/feature/utils/fallback";\nexport { overloaded } from "#project/feature/utils/overloaded";\nexport { bare } from "#project/feature/utils/bare";\nexport { grouped } from "#project/feature/utils/grouped";\nexport { asserted } from "#project/feature/utils/asserted";\nexport { flagged } from "#project/feature/utils/flagged";\nexport type * from "#project/feature/ports/Store";\n',
-    "src/project/feature/entry.ts": 'export { exposed, local, renamed, bounds, upper, fallback, overloaded, bare, grouped, asserted, flagged } from "#project/feature/index";\nexport type { Store } from "#project/feature/index";\n',
+    "src/project/feature/index.ts": 'export { exposed } from "#project/feature/utils/exposed";\nexport { local, renamed } from "#project/feature/utils/local";\nexport { bounds, upper } from "#project/feature/utils/bounds";\nexport { default as fallback } from "#project/feature/utils/fallback";\nexport { overloaded } from "#project/feature/utils/overloaded";\nexport { bare } from "#project/feature/utils/bare";\nexport { grouped } from "#project/feature/utils/grouped";\nexport { asserted } from "#project/feature/utils/asserted";\nexport { flagged } from "#project/feature/utils/flagged";\nexport type * from "#project/feature/ports/Store";\nexport { internal } from "#project/feature/operations/internal";\nexport { configure } from "#project/feature/utils/configure";\nexport type * from "#project/feature/types/Strings";\nexport type * from "#project/feature/types/Moment";\n',
+    "src/project/feature/entry.ts": 'export { exposed, local, renamed, bounds, upper, fallback, overloaded, bare, grouped, asserted, flagged, configure } from "#project/feature/index";\nexport type { Store, Strings, Moment } from "#project/feature/index";\n',
     "src/project/feature/utils/local.ts": "function local(): number {\n  return 1;\n}\n\n/**\n * Returns two.\n */\nfunction documented(): number {\n  return 2;\n}\n\nexport { local, documented as renamed };\n",
     "src/project/feature/utils/bounds.ts": "export const { bounds, limits: [upper] } = { bounds: 0, limits: [1] };\n",
     "src/project/feature/utils/fallback.ts": "const fallback = 1;\n\nexport default fallback;\n",
@@ -42,6 +42,11 @@ async function createProject() {
     "src/project/feature/utils/grouped.ts": "/**\n * Echoes its input.\n */\nfunction grouped(value: string): string;\nfunction grouped(value: number): number;\nfunction grouped(value: unknown): unknown {\n  return value;\n}\n\nexport { grouped };\n",
     "src/project/feature/utils/asserted.ts": "/**\n * @throws {TypeError} when the value is no string.\n */\nexport function asserted(value: unknown): asserts value is string {}\n",
     "src/project/feature/utils/flagged.ts": "/**\n * @experimental\n * @privateRemarks Kept for the next release.\n */\nexport function flagged(): void {}\n",
+    "src/project/feature/operations/internal.ts": "export function internal(): number {\n  return 1;\n}\n",
+    "src/project/feature/ports/Shop.ts": 'import type { Store } from "#project/feature/ports/Store";\n\n/**\n * A named store.\n */\nexport interface Shop extends Store {\n  get(key: string): string | undefined;\n  name: string;\n}\n',
+    "src/project/feature/types/Moment.ts": "export type Moment = Date;\n",
+    "src/project/feature/types/Strings.ts": "export type Strings = readonly string[];\n",
+    "src/project/feature/utils/configure.ts": "/**\n * Applies the settings.\n */\nexport function configure(options: {\n  /**\n   * Whether output is quiet.\n   */\n  quiet?: boolean;\n  depth: number;\n  nested: { flag: boolean };\n}): void {}\n",
     "src/project/feature/utils/hidden.ts": "export function hidden(): number {\n  return 1;\n}\n",
   });
 
@@ -49,35 +54,29 @@ async function createProject() {
 
   const config = await loadConfig(project.root);
 
-  return async (file: string) => {
+  return async (file: string, rule = "auaust/documented") => {
     const messages = await listAdvisoryMessages(config, project.resolve(file));
 
     return messages
-      .filter(({ ruleId }) => ruleId === "auaust/documented")
+      .filter(({ ruleId }) => ruleId === rule)
       .map(({ line, message }) => {
         return { line, message };
       });
   };
 }
 
+function required(name: string): string {
+  return `\`${name}\` is user-facing: document what its signature cannot state.`;
+}
+
 describe("docs.documented", () => {
   test(
-    "report undocumented contract members and entry exports to agents",
+    "report undocumented user-facing declarations of info-tier files",
     async () => {
       const list = await createProject();
 
-      expect(await list("src/project/feature/ports/Store.ts")).toEqual([
-        {
-          line: 6,
-          message: "Document `set`: its implementations live elsewhere, so state the behavior its name and signature leave open.",
-        },
-      ]);
-
       expect(await list("src/project/feature/utils/exposed.ts")).toEqual([
-        {
-          line: 1,
-          message: "Document `exposed`: a package entry exports it and consumers never see its source, so state the behavior its name and signature leave open.",
-        },
+        { line: 1, message: required("exposed") },
       ]);
 
       expect(await list("src/project/feature/utils/hidden.ts")).toEqual([]);
@@ -89,24 +88,15 @@ describe("docs.documented", () => {
       expect(await list("src/project/feature/utils/asserted.ts")).toEqual([]);
 
       expect(await list("src/project/feature/utils/flagged.ts")).toEqual([
-        {
-          line: 5,
-          message: "Document `flagged`: a package entry exports it and consumers never see its source, so state the behavior its name and signature leave open.",
-        },
+        { line: 5, message: required("flagged") },
       ]);
 
       expect(await list("src/project/feature/utils/bare.ts")).toEqual([
-        {
-          line: 1,
-          message: "Document `bare`: a package entry exports it and consumers never see its source, so state the behavior its name and signature leave open.",
-        },
+        { line: 1, message: required("bare") },
       ]);
 
       expect(await list("src/project/feature/utils/local.ts")).toEqual([
-        {
-          line: 12,
-          message: "Document `local`: a package entry exports it and consumers never see its source, so state the behavior its name and signature leave open.",
-        },
+        { line: 12, message: required("local") },
       ]);
 
       expect(
@@ -115,15 +105,38 @@ describe("docs.documented", () => {
             return message;
           },
         ),
-      ).toEqual([
-        "Document `bounds`: a package entry exports it and consumers never see its source, so state the behavior its name and signature leave open.",
-        "Document `upper`: a package entry exports it and consumers never see its source, so state the behavior its name and signature leave open.",
-      ]);
+      ).toEqual([required("bounds"), required("upper")]);
 
       expect(await list("src/project/feature/utils/fallback.ts")).toEqual([
+        { line: 3, message: required("default") },
+      ]);
+
+      expect(await list("src/project/feature/types/Strings.ts")).toEqual([]);
+
+      expect(await list("src/project/feature/types/Moment.ts")).toEqual([]);
+
+      expect(await list("src/project/feature/ports/Store.ts")).toEqual([]);
+    },
+    binaryTimeout,
+  );
+
+  test(
+    "report undocumented inline options members, nested ones included",
+    async () => {
+      const list = await createProject();
+
+      expect(await list("src/project/feature/utils/configure.ts")).toEqual([
         {
-          line: 3,
-          message: "Document `default`: a package entry exports it and consumers never see its source, so state the behavior its name and signature leave open.",
+          line: 9,
+          message: "`depth` configures `configure`: document what it changes.",
+        },
+        {
+          line: 10,
+          message: "`nested` configures `configure`: document what it changes.",
+        },
+        {
+          line: 10,
+          message: "`flag` configures `configure.nested`: document what it changes.",
         },
       ]);
     },
@@ -131,18 +144,66 @@ describe("docs.documented", () => {
   );
 
   test(
-    "require member docs by the role's doc tier, whatever its name",
+    "read the surface reach from the published trait",
+    async () => {
+      const published = await createProject();
+
+      expect(
+        await published("src/project/feature/operations/internal.ts"),
+      ).toEqual([]);
+
+      const unpublished = await createProject(
+        'preset: "library", traits: { disable: ["published"] }',
+      );
+
+      expect(
+        await unpublished("src/project/feature/operations/internal.ts"),
+      ).toEqual([{ line: 1, message: required("internal") }]);
+    },
+    binaryTimeout,
+  );
+});
+
+describe("docs.docRequired", () => {
+  test(
+    "report undocumented module exports and interface members of warn-tier files, whatever the tier's name",
     async () => {
       const list = await createProject();
 
-      expect(await list("src/project/feature/contracts/Cache.ts")).toEqual([
-        {
-          line: 2,
-          message: "Document `clear`: its implementations live elsewhere, so state the behavior its name and signature leave open.",
-        },
+      expect(
+        await list("src/project/feature/ports/Store.ts", "auaust/doc-required"),
+      ).toEqual([
+        { line: 1, message: required("Store") },
+        { line: 6, message: required("set") },
       ]);
 
-      expect(await list("src/project/feature/shapes/Point.ts")).toEqual([]);
+      expect(
+        await list(
+          "src/project/feature/contracts/Cache.ts",
+          "auaust/doc-required",
+        ),
+      ).toEqual([
+        { line: 1, message: required("Cache") },
+        { line: 2, message: required("clear") },
+      ]);
+
+      expect(
+        await list("src/project/feature/ports/Shop.ts", "auaust/doc-required"),
+      ).toEqual([{ line: 8, message: required("name") }]);
+
+      expect(
+        await list(
+          "src/project/feature/shapes/Point.ts",
+          "auaust/doc-required",
+        ),
+      ).toEqual([]);
+
+      expect(
+        await list(
+          "src/project/feature/utils/exposed.ts",
+          "auaust/doc-required",
+        ),
+      ).toEqual([]);
     },
     binaryTimeout,
   );

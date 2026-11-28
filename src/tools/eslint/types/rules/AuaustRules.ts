@@ -51,15 +51,23 @@ export interface AuaustRules {
    */
   "auaust/debt-markers"?: Rule<AuaustDebtMarkers>;
   /**
+   * In files whose doc tier requires `warn`, each user-facing declaration,
+   * member of an exported spec-tier interface and member of an inline options
+   * type a user-facing function takes has a JSDoc description or a public `text`
+   * doc tag with a body.
+   */
+  "auaust/doc-required"?: Rule<[]>;
+  /**
    * Doc tags are declared, well formed, used once unless `multiple`, never
    * alongside a tag they exclude, and name the documented declaration's
    * parameters.
    */
   "auaust/doc-tags"?: Rule<[]>;
   /**
-   * Each member of an interface a spec-tier role exports and each declaration
-   * a package entry exports has a JSDoc description or a public `text` doc
-   * tag with a body.
+   * In files whose doc tier requires `info`, each user-facing declaration,
+   * member of an exported spec-tier interface and member of an inline options
+   * type a user-facing function takes has a JSDoc description or a public `text`
+   * doc tag with a body.
    */
   "auaust/documented"?: Rule<[]>;
   /**
