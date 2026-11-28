@@ -3,7 +3,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { stateDirectory } from "#project/config/constants";
 import type { File } from "#types/File";
 
-export const githubApiVersion = "2022-11-28";
+export const githubApiVersion = "2026-03-10";
 
 export const scopesHeader = "x-oauth-scopes";
 

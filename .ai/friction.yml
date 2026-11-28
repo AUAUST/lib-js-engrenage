@@ -39,6 +39,7 @@ taps:
   - {id: FR-80d076, at: 2026-11-28T09:45:47Z, note: plain eslint without the flag crashes with typescriptOptionsSchema undefined}
   - {id: FR-80d076, at: 2026-11-28T09:45:54Z, note: plain eslint crashes on repo config}
   - {id: FR-7db798, at: 2026-11-28T09:59:36Z, note: also on adding an operation the CLI imports}
+  - {id: FR-7db798, at: 2026-11-28T20:44:04Z, note: also on rename via git mv}
 entries:
   - id: FR-bf941d
     subject: npm in the repository
@@ -1425,3 +1426,8 @@ entries:
     tried: stash -u to reproduce pre-fix build
     stopped: pop refused; diffed and dropped stash
     created: 2026-11-28T19:42:08Z
+  - id: FR-f65606
+    subject: backlog add argument shape
+    tried: --category/--title options; site path without line
+    stopped: "read --help: positional category/title, sites need :line"
+    created: 2026-11-28T20:51:50Z

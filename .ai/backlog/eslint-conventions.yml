@@ -74,11 +74,6 @@ entries:
     why: TypeScript's `isMatchedByConfig` scans every solution reference's file names per opened file, quadratic in project size; per-environment `parserOptions.project` cut a full lint from 30.5 s to 23.9 s.
     want: per-environment `project` (against typescript-eslint's recommendation), or an upstream TypeScript fix (question).
     created: 2026-11-22T00:00:00Z
-  - id: BL-dae876
-    title: "`auaust/documented` reports aliases whose signature states their whole contract"
-    why: "#541's pass answered with filler restating the alias (`Directories`, `Files`, `Globs`, `PackageNames`, eslint `Config`, `Plugin`, `RuleModule`, vscode `Setting`), which its Decisions forbid."
-    want: the rule skips plain aliases of a list or an upstream type, or the convention names the comment they take.
-    created: 2026-11-22T00:00:00Z
   - id: BL-761252
     title: Rules mirror upstream rule internals
     sites:
@@ -198,3 +193,9 @@ entries:
     why: "Follows #1036, which charges only project-declared globals"
     want: Built-in, DOM and @types/node globals ranked, so every unranked global can be charged the fallback
     created: 2026-11-28T09:13:47Z
+  - id: BL-edb17f
+    title: "External modules declaring sideEffects: false still evaluate at the fallback level"
+    sites:
+      - src/tools/eslint/effects/operations/createEffectRanker.ts:211
+    want: a package's sideEffects manifest field ranks its modules' evaluation where no data ranks them
+    created: 2026-11-28T20:51:45Z

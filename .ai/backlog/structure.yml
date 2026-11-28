@@ -372,3 +372,9 @@ entries:
       - src/batiment/context/operations/createStructureDomainResolver.ts:160
     want: Report a blocking diagnostic for a declared `exports` file that does not exist, dropping it
     created: 2026-11-27T11:06:25Z
+  - id: BL-130ddf
+    title: The shipped module effect table ranks no third-party library
+    sites:
+      - data/effects/modules.json:1
+    want: valibot, preact, typescript and other common libraries ranked, so a packages-side fallback reports little
+    created: 2026-11-28T20:51:44Z

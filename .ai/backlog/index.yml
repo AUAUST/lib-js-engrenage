@@ -100,7 +100,6 @@ cli:
     - BL-efac74
     - BL-b46a5f
     - BL-26fcd2
-    - BL-6c9693
     - BL-58e88e
     - BL-d71eff
     - BL-bf599d
@@ -150,7 +149,6 @@ docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:
     - BL-aba8dc
-    - BL-75bbcd
     - BL-8b070a
     - BL-c86723
 eslint-conventions:
@@ -162,7 +160,6 @@ eslint-conventions:
     - BL-6ce2fc
     - BL-2e0823
     - BL-ea6108
-    - BL-dae876
     - BL-761252
     - BL-8d4cf7
     - BL-1eadd2
@@ -180,6 +177,7 @@ eslint-conventions:
     - BL-92f66c
     - BL-2d178d
     - BL-97de68
+    - BL-edb17f
 eslint-import-context:
   purpose: Upstream eslint-import-context dependency and type issues.
   entries:
@@ -243,7 +241,6 @@ github:
   entries:
     - BL-6b9297
     - BL-059932
-    - BL-9d535a
 init:
   purpose: Init steps and their step context.
   entries:
@@ -386,6 +383,7 @@ structure:
     - BL-a3d287
     - BL-3eeda9
     - BL-bc816e
+    - BL-130ddf
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

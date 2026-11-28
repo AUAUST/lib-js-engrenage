@@ -9,11 +9,10 @@ import type { GithubClient } from "#tools/github/issues/api/types/GithubClient";
 const PaginatingOctokit = Octokit.plugin(paginateRest);
 
 export async function createGithubClient(): Promise<GithubClient> {
-  const client = new PaginatingOctokit({
-    auth: await resolveGithubToken(),
-    request: {
-      headers: { "x-github-api-version": githubApiVersion },
-    },
+  const client = new PaginatingOctokit({ auth: await resolveGithubToken() });
+
+  client.hook.before("request", (options) => {
+    options.headers["x-github-api-version"] = githubApiVersion;
   });
 
   client.hook.error("request", (error, { method }) => {
