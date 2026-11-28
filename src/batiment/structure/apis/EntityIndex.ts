@@ -15,6 +15,11 @@ export interface EntityIndex {
    */
   specifierOf(file: File): string | undefined;
   /**
+   * The package subpath, `.` or `./…`, whose entry is `file`; `undefined` when
+   * no package entry is.
+   */
+  entrySubpathOf(file: File): string | undefined;
+  /**
    * Whether `file` lies under the directory of a top-level namespace, a scope or
    * the build output, even one `entityOf` leaves uncovered.
    */

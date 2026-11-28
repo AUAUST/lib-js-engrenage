@@ -378,3 +378,10 @@ entries:
       - data/effects/modules.json:1
     want: valibot, preact, typescript and other common libraries ranked, so a packages-side fallback reports little
     created: 2026-11-28T20:51:44Z
+  - id: BL-f0b217
+    title: createEntityIndex.ts sits at the 350-line cap
+    sites:
+      - src/batiment/structure/utils/createEntityIndex.ts:396
+    why: entrySubpathOf was compressed into a one-line property to fit the cap
+    want: the entity index split by concern, so the next addition needs no compression
+    created: 2026-11-28T21:26:53Z

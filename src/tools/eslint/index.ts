@@ -42,6 +42,7 @@ export type * from "#tools/eslint/ports/RoleRule";
 // @barrel apis
 export type * from "#tools/eslint/apis/ImportGraph";
 export type * from "#tools/eslint/apis/ModuleResolver";
+export type * from "#tools/eslint/apis/SurfaceIndex";
 // @end
 
 // @barrel types
@@ -75,6 +76,7 @@ export type * from "#tools/eslint/types/ScopeReference";
 export type * from "#tools/eslint/types/ScopeReferences";
 export type * from "#tools/eslint/types/ScopeSources";
 export type * from "#tools/eslint/types/SelectedConvention";
+export type * from "#tools/eslint/types/SurfaceReach";
 // @end
 
 export { optionsSchema } from "#tools/eslint/config/schemas/optionsSchema";

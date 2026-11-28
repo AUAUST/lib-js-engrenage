@@ -1,63 +1,23 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import {
   isExportSpecifier,
-  SymbolFlags,
-  type Program,
   type Symbol,
   type Node as TsNode,
   type TypeChecker,
 } from "typescript";
 import type { Rule } from "eslint";
 
-import { entryRoleName } from "#batiment/roles/constants";
 import { parseJsdoc } from "#foundation/jsdoc/index";
 import { splitDocTag, type TagDeclaration } from "#project/docs/index";
 import { defineConvention } from "#tools/eslint/utils/defineConvention";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
 import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock";
+import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex";
 import { readOverload } from "#tools/eslint/utils/readOverload";
-import type { EntityIndex } from "#batiment/structure/index";
+import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex";
 
 // @debt the contract roles are found by their preset names, while a preset's `name` option lets a project rename them
 const contractRoles: ReadonlySet<string> = new Set(["ports", "apis"]);
-
-const entryExports = new WeakMap<Program, ReadonlySet<Symbol>>();
-
-function listEntryExports(
-  program: Program,
-  entities: EntityIndex,
-): ReadonlySet<Symbol> {
-  const known = entryExports.get(program);
-
-  if (known !== undefined) {
-    return known;
-  }
-
-  const checker = program.getTypeChecker();
-  const exported = new Set<Symbol>();
-
-  for (const file of program.getSourceFiles()) {
-    if (entities.entityOf(file.fileName)?.role !== entryRoleName) {
-      continue;
-    }
-
-    const module = checker.getSymbolAtLocation(file);
-
-    for (const symbol of module === undefined
-      ? []
-      : checker.getExportsOfModule(module)) {
-      exported.add(
-        (symbol.flags & SymbolFlags.Alias) === 0
-          ? symbol
-          : checker.getAliasedSymbol(symbol),
-      );
-    }
-  }
-
-  entryExports.set(program, exported);
-
-  return exported;
-}
 
 function isDocumented(
   sourceCode: Rule.RuleContext["sourceCode"],
@@ -324,13 +284,13 @@ export default defineConvention({
         function checkLocal(
           node: TSESTree.Node,
           name: string,
-          exported: ReadonlySet<Symbol>,
+          surface: SurfaceIndex,
         ) {
           const symbol = localTargetOf(node);
 
           if (
             symbol !== undefined &&
-            exported.has(symbol) &&
+            surface.isExported(symbol, "package") &&
             !isLocalDocumented(symbol)
           ) {
             report(node, "export", name);
@@ -339,13 +299,13 @@ export default defineConvention({
 
         function checkLocalExports(
           statement: TSESTree.ProgramStatement,
-          exported: ReadonlySet<Symbol>,
+          surface: SurfaceIndex,
         ): boolean {
           if (
             statement.type === AST_NODE_TYPES.ExportDefaultDeclaration &&
             statement.declaration.type === AST_NODE_TYPES.Identifier
           ) {
-            checkLocal(statement.declaration, "default", exported);
+            checkLocal(statement.declaration, "default", surface);
 
             return true;
           }
@@ -363,7 +323,7 @@ export default defineConvention({
               ? specifier.exported.name
               : specifier.exported.value;
 
-            checkLocal(specifier, name, exported);
+            checkLocal(specifier, name, surface);
           }
 
           return true;
@@ -371,12 +331,12 @@ export default defineConvention({
 
         function check(
           statement: TSESTree.ProgramStatement,
-          exported: ReadonlySet<Symbol>,
+          surface: SurfaceIndex,
         ) {
           if (statement.type === AST_NODE_TYPES.ExportDefaultDeclaration) {
             const symbol = defaultSymbol();
 
-            if (symbol !== undefined && exported.has(symbol)) {
+            if (symbol !== undefined && surface.isExported(symbol, "package")) {
               report(statement, "export", "default");
             }
 
@@ -390,7 +350,7 @@ export default defineConvention({
           for (const name of listDeclaredNames(statement.declaration)) {
             const symbol = symbolOf(name);
 
-            if (symbol !== undefined && exported.has(symbol)) {
+            if (symbol !== undefined && surface.isExported(symbol, "package")) {
               report(name, "export", name.name);
             }
           }
@@ -398,17 +358,17 @@ export default defineConvention({
 
         return {
           Program() {
-            const exported = listEntryExports(program, entities);
+            const surface = getSurfaceIndex(program, entities);
 
             for (const statement of root.body) {
-              if (checkLocalExports(statement, exported)) {
+              if (checkLocalExports(statement, surface)) {
                 continue;
               }
 
               const reported = signaturesOf(statement)?.[0] ?? statement;
 
               if (reported === statement && !isStatementDocumented(statement)) {
-                check(statement, exported);
+                check(statement, surface);
               }
             }
           },
