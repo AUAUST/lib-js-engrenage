@@ -10,6 +10,7 @@ import {
 import { isHidden } from "#tools/eslint/effects/utils/isHidden";
 import { isWritten } from "#tools/eslint/effects/utils/isWritten";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf";
+import { runsWithin } from "#tools/eslint/effects/utils/runsWithin";
 import { unwrapExpression } from "#tools/eslint/effects/utils/unwrapExpression";
 import type { EffectState } from "#batiment/effects/index";
 import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge";
@@ -39,13 +40,14 @@ type StateRoot = { variable: Scope.Variable | null } | { receiver: SyntaxNode };
 /**
  * Collects the `this` expressions `receiver` is passed and the member expressions
  * `member` is passed and, once `charge` runs, passes to `append` what each read
- * and write of state charges, by the function or class running it: a write by
- * who owns the state it changes, the root of a `const` alias or loop variable
- * followed to what its initializer or iterated expression names, and a read of a
- * `let` or `var` by who declares it. A write to its own variable holding a value
- * a call result or a reassignment hides, or to a member of an expression naming
- * no variable, such as a call result, is hinted as `hidden`, charged as writing
- * state outside its module; a fresh value charges nothing.
+ * and write of state charges, by the function or class running it: a write by who
+ * owns the state it changes, the root of a `const` alias or loop variable followed
+ * to what its initializer or iterated expression names, and a read of a `let` or
+ * `var` by who declares it, a local function that runs only inside its declarer's
+ * invocations owning what its declarer owns. A write to its own variable holding
+ * a value a call result or a reassignment hides, or to a member of an expression
+ * naming no variable, such as a call result, is hinted as `hidden`, charged as
+ * writing state outside its module; a fresh value charges nothing.
  */
 export function createStateCharger({
   sourceCode,
@@ -120,7 +122,17 @@ export function createStateCharger({
       return isExported(variable) ? "unit-shared" : "unit-private";
     }
 
-    if (runnerOfScope(variableScope) !== runner) {
+    const owner = runnerOfScope(variableScope);
+
+    if (
+      owner !== runner &&
+      (owner === undefined ||
+        !runsWithin({
+          sourceCode,
+          runner,
+          owner,
+        }))
+    ) {
       return "closure";
     }
 

@@ -5,3 +5,9 @@ entries:
     why: "waits on #1042 fallback split landing"
     owner: AUAUST/lib-js-engrenage#1042
     created: 2026-11-28T20:51:29Z
+  - id: PD-ebc431
+    subject: "#1042 fallback split dispatch"
+    what: "dispatch debugger: fallback becomes { project, packages? }, packages unset exempts external modules, minor changeset"
+    why: "K=1: waits on #1040 and #1041"
+    owner: AUAUST/lib-js-engrenage#1042
+    created: 2026-11-28T20:53:59Z

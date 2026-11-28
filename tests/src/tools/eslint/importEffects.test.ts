@@ -895,6 +895,24 @@ describe("import effects", () => {
       ),
     ).toEqual([]);
 
+    expect(
+      await lint(
+        utility,
+        'export function own(s: string) {\n  let buffer = "";\n\n  const flush = () => {\n    const out = buffer;\n\n    buffer = "";\n\n    return out;\n  };\n\n  for (const c of s) buffer += c;\n\n  return flush();\n}\n',
+      ),
+    ).toEqual([]);
+
+    expect(
+      await lint(
+        utility,
+        "export function own() {\n  let n = 0;\n\n  const get = () => n;\n\n  return () => get();\n}\n",
+      ),
+    ).toEqual([
+      expect.stringContaining(
+        "`n` from a variable of an enclosing function (observing)",
+      ),
+    ]);
+
     const home = 'import { env } from "node:process";\n\nexport function now() {\n  return env.HOME;\n}\n';
 
     expect(await lint("src/project/feature/computing/now.ts", home)).toEqual([
