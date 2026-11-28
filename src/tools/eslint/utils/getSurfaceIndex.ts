@@ -1,14 +1,10 @@
-import {
-  SymbolFlags,
-  type Program,
-  type SourceFile,
-  type Symbol,
-} from "typescript";
+import type { Program, SourceFile, Symbol } from "typescript";
 
 import { findLast } from "@auaust/toolkit/array";
 import { memoize, once } from "@auaust/toolkit/function";
 
 import { indexRoleName } from "#batiment/roles/constants";
+import { resolveExportedSymbol } from "#tools/eslint/utils/resolveExportedSymbol";
 import type { EntityIndex } from "#batiment/structure/index";
 import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex";
 import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach";
@@ -26,11 +22,7 @@ function createSurfaceIndex(
   const checker = program.getTypeChecker();
 
   function resolve(symbol: Symbol): Symbol {
-    return checker.getExportSymbolOfSymbol(
-      (symbol.flags & SymbolFlags.Alias) === 0
-        ? symbol
-        : checker.getAliasedSymbol(symbol),
-    );
+    return resolveExportedSymbol(checker, symbol);
   }
 
   const moduleExports = memoize((file: SourceFile): ReadonlySet<Symbol> => {

@@ -1,12 +1,12 @@
 import {
   getNameOfDeclaration,
-  SymbolFlags,
   type Node,
   type Symbol,
   type TypeChecker,
 } from "typescript";
 import type { TSESTree } from "@typescript-eslint/types";
 
+import { resolveExportedSymbol } from "#tools/eslint/utils/resolveExportedSymbol";
 import type { ModuleExport } from "#tools/eslint/types/ModuleExport";
 
 /**
@@ -18,14 +18,6 @@ export function listModuleExports(
   root: TSESTree.Program,
   file: Node,
 ): ModuleExport[] {
-  function resolve(symbol: Symbol): Symbol {
-    return checker.getExportSymbolOfSymbol(
-      (symbol.flags & SymbolFlags.Alias) === 0
-        ? symbol
-        : checker.getAliasedSymbol(symbol),
-    );
-  }
-
   function statementsOf(symbol: Symbol): TSESTree.ProgramStatement[] {
     return (symbol.declarations ?? []).flatMap((declaration) => {
       if (declaration.getSourceFile() !== file) {
@@ -49,7 +41,7 @@ export function listModuleExports(
   const found: ModuleExport[] = [];
 
   for (const symbol of exported) {
-    const target = resolve(symbol);
+    const target = resolveExportedSymbol(checker, symbol);
     const statements = statementsOf(target);
     const [declaration] = symbol.declarations ?? [];
 
