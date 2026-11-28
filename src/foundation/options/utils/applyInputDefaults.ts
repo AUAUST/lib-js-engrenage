@@ -118,6 +118,7 @@ function place(
   };
 }
 
+// @debt a layer path splits on every dot, so a layer names a key holding a dot only inside the value of its parent's path
 export function applyInputDefaults(
   input: unknown,
   name: string,

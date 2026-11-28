@@ -211,6 +211,72 @@ describe("workspace child resolvers", () => {
     });
   });
 
+  test("inherits a record whose keys hold dots as the root states it", async () => {
+    const globals = {
+      "shopify": {
+        level: "observing",
+        symbols: { "intents.invoke": "effectful" },
+      },
+      "Shopify.analytics": "observing",
+    };
+
+    const config = loadProject({
+      input: {
+        structure: {
+          effects: { globals },
+        },
+      },
+    });
+
+    const child = await config.context.scope("theme");
+
+    await expect(config.resolve("structure.options")).resolves.toMatchObject({
+      effects: { globals },
+    });
+
+    await expect(child.resolve("structure.options")).resolves.toMatchObject({
+      effects: { globals },
+    });
+  });
+
+  test("keeps the root's dotted keys beside the keys a workspace adds to the same record", async () => {
+    const config = loadProject({
+      input: {
+        structure: {
+          effects: {
+            globals: {
+              shopify: {
+                level: "observing",
+                symbols: { "intents.invoke": "effectful" },
+              },
+            },
+          },
+        },
+      },
+      metafile: {
+        structure: {
+          effects: {
+            globals: { fetch: "effectful" },
+          },
+        },
+      },
+    });
+
+    const child = await config.context.scope("theme");
+
+    await expect(child.resolve("structure.options")).resolves.toMatchObject({
+      effects: {
+        globals: {
+          fetch: "effectful",
+          shopify: {
+            level: "observing",
+            symbols: { "intents.invoke": "effectful" },
+          },
+        },
+      },
+    });
+  });
+
   test("resolves each scope's Node instance at its own runtime.node", async () => {
     const config = loadProject({
       input: {

@@ -34,6 +34,7 @@ function covers(
   );
 }
 
+// @debt option paths join segments with dots, so a path into a key holding a dot splits wrong and its value is traced to no layer
 function splitPath(path: string, under: string): string[] | undefined {
   if (path === under) {
     return [];
