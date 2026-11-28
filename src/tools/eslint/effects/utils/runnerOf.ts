@@ -3,10 +3,9 @@ import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
 
 /**
- * The function or class whose invocation runs the last node of `chain`, its
- * ancestors before it, or `undefined` when it runs while the module evaluates;
- * a constructor and instance fields run when their class is invoked, an IIFE
- * where it is written.
+ * The function or class whose invocation runs the last node of `chain`, ancestors
+ * first; `undefined` at module evaluation. Constructors and instance fields run
+ * with their class, IIFEs in place.
  */
 export function runnerOf(chain: readonly SyntaxNode[]): SyntaxNode | undefined {
   for (let index = chain.length - 2; index >= 0; index -= 1) {

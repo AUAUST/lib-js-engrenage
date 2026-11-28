@@ -1,24 +1,21 @@
 import type { Rule } from "eslint";
 
 import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import type { Trait } from "#project/presets/index";
 import type { Convention } from "#tools/eslint/ports/Convention";
-import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences";
-import type { PackageNames } from "#types/PackageNames";
 
 export function defineRestriction({
   selector,
   message,
   ...forward
 }: {
+  /**
+   * ESLint selector of the nodes to report.
+   */
   selector: string;
   message: string;
-  files?: ScopeReferences;
-  ignores?: ScopeReferences;
-  enabled?: boolean;
-  traits?: readonly Trait[];
-  requires?: PackageNames;
-}): Convention {
+} & Partial<
+  Pick<Convention, "files" | "ignores" | "enabled" | "traits" | "requires">
+>): Convention {
   return defineConvention({
     rule: {
       meta: {

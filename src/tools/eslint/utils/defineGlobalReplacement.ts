@@ -1,9 +1,7 @@
 import { join } from "@auaust/toolkit/array";
 
 import { defineReplacement } from "#tools/eslint/utils/defineReplacement";
-import type { Trait } from "#project/presets/index";
 import type { Convention } from "#tools/eslint/ports/Convention";
-import type { PackageNames } from "#types/PackageNames";
 
 function createSelector(
   name: string,
@@ -54,13 +52,18 @@ export function defineGlobalReplacement({
   properties,
   ...forward
 }: {
+  /**
+   * Name of the global to report.
+   */
   global: string;
+  /**
+   * Properties of `global` to report; every read when unset.
+   */
   properties?: readonly string[];
-  replacement: string;
-  enabled?: boolean;
-  traits?: readonly Trait[];
-  requires?: PackageNames;
-}): Convention {
+} & Omit<
+  Parameters<typeof defineReplacement>[0],
+  "selector" | "target" | "files" | "ignores"
+>): Convention {
   return defineReplacement({
     selector: createSelector(global, properties),
     target: createTarget(global, properties),

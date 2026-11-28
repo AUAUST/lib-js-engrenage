@@ -1,10 +1,7 @@
 import { iterable } from "@auaust/toolkit";
 
 import { defineReplacement } from "#tools/eslint/utils/defineReplacement";
-import type { Trait } from "#project/presets/index";
 import type { Convention } from "#tools/eslint/ports/Convention";
-import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences";
-import type { PackageNames } from "#types/PackageNames";
 
 function createImportSelectors(source: string, name: string): string[] {
   const imported = `ImportDeclaration[source.value='${source}']`;
@@ -93,8 +90,7 @@ function createTarget(
 
 /**
  * Creates a convention reporting imports and re-exports from `source`, or only
- * its listed `imports` (`default` and `*` naming default and namespace imports),
- * with a message naming `replacement`.
+ * its listed `imports`, with a message naming `replacement`.
  *
  * @experimental
  */
@@ -103,15 +99,19 @@ export function defineImportReplacement({
   imports,
   ...forward
 }: {
+  /**
+   * Specifier of the module to report.
+   */
   source: string;
+  /**
+   * Names to report, `default` and `*` naming default and namespace imports;
+   * every import when unset.
+   */
   imports?: readonly string[];
-  replacement: string;
-  files?: ScopeReferences;
-  ignores?: ScopeReferences;
-  enabled?: boolean;
-  traits?: readonly Trait[];
-  requires?: PackageNames;
-}): Convention {
+} & Omit<
+  Parameters<typeof defineReplacement>[0],
+  "selector" | "target"
+>): Convention {
   return defineReplacement({
     selector: createSelector(source, imports),
     target: createTarget(source, imports),

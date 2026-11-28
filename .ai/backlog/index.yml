@@ -182,6 +182,7 @@ eslint-conventions:
     - BL-2d178d
     - BL-97de68
     - BL-edb17f
+    - BL-a80625
 eslint-import-context:
   purpose: Upstream eslint-import-context dependency and type issues.
   entries:

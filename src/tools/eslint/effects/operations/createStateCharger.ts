@@ -11,6 +11,7 @@ import { isHidden } from "#tools/eslint/effects/utils/isHidden";
 import { isWritten } from "#tools/eslint/effects/utils/isWritten";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf";
 import { runsWithin } from "#tools/eslint/effects/utils/runsWithin";
+import { stateOfReceiver } from "#tools/eslint/effects/utils/stateOfReceiver";
 import { unwrapExpression } from "#tools/eslint/effects/utils/unwrapExpression";
 import type { EffectState } from "#batiment/effects/index";
 import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge";
@@ -38,16 +39,9 @@ const exportTypes: ReadonlySet<string> = new Set([
 type StateRoot = { variable: Scope.Variable | null } | { receiver: SyntaxNode };
 
 /**
- * Collects the `this` expressions `receiver` is passed and the member expressions
- * `member` is passed and, once `charge` runs, passes to `append` what each read
- * and write of state charges, by the function or class running it: a write by who
- * owns the state it changes, the root of a `const` alias or loop variable followed
- * to what its initializer or iterated expression names, and a read of a `let` or
- * `var` by who declares it, a local function that runs only inside its declarer's
- * invocations owning what its declarer owns. A write to its own variable holding
- * a value a call result or a reassignment hides, or to a member of an expression
- * naming no variable, such as a call result, is hinted as `hidden`, charged as
- * writing state outside its module; a fresh value charges nothing.
+ * Collects the nodes `receiver` and `member` are passed and, once `charge` runs,
+ * passes to `append` what each write of state charges by who owns that state,
+ * and each read of a `let` or `var` by who declares it.
  */
 export function createStateCharger({
   sourceCode,
@@ -102,6 +96,10 @@ export function createStateCharger({
     );
   }
 
+  /**
+   * Who owns `variable` as `runner` sees it: a local function that runs only
+   * inside its declarer's invocations owns what its declarer owns.
+   */
   function stateOfVariable(
     variable: Scope.Variable | null,
     runner: SyntaxNode | undefined,
@@ -144,53 +142,6 @@ export function createStateCharger({
         definition.type === "CatchClause")
       ? "received"
       : "own";
-  }
-
-  function stateOfReceiver(receiver: SyntaxNode): EffectState {
-    const ancestors = sourceCode.getAncestors(receiver);
-
-    for (let index = ancestors.length - 1; index >= 0; index -= 1) {
-      const ancestor = ancestors[index];
-
-      if (ancestor === undefined) {
-        break;
-      }
-
-      if (
-        ancestor.type === "FunctionDeclaration" ||
-        ancestor.type === "FunctionExpression"
-      ) {
-        const method = ancestors[index - 1];
-
-        // @debt `this` in a function other than a class member counts as received, though a function bound or called as a constructor owns it
-        if (method?.type !== "MethodDefinition") {
-          return "received";
-        }
-
-        return method.kind === "constructor"
-          ? "own"
-          : method.static
-            ? "unit-private"
-            : "received";
-      }
-
-      if (ancestor.type === "StaticBlock") {
-        return "unit-private";
-      }
-
-      const type: string = ancestor.type;
-
-      if (
-        (type === "PropertyDefinition" || type === "AccessorProperty") &&
-        "value" in ancestor &&
-        ancestor.value === (ancestors[index + 1] ?? receiver)
-      ) {
-        // @debt `this` in an arrow function an instance field holds counts as the field's own, though the arrow runs as a method does, on a received instance
-        return "static" in ancestor && ancestor.static ? "unit-private" : "own";
-      }
-    }
-
-    return "own";
   }
 
   function pathRoot(expression: SyntaxNode): SyntaxNode | undefined {
@@ -246,6 +197,10 @@ export function createStateCharger({
       : undefined;
   }
 
+  /**
+   * The root whose state a member write through `variable` changes, following
+   * `const` aliases and loop variables to the expression they take values from.
+   */
   function rootOf(variable: Scope.Variable | null): StateRoot {
     const seen = new Set<Scope.Variable>();
 
@@ -276,6 +231,12 @@ export function createStateCharger({
     return { variable: root };
   }
 
+  /**
+   * A write to its own variable holding a value a call result or a reassignment
+   * hides, or to a member of an expression naming no variable, such as a call
+   * result, is hinted `hidden`, charged as writing state outside its module; one
+   * to a fresh value charges nothing.
+   */
   function chargeWrite(
     node: SyntaxNode,
     origin: Scope.Variable | null | "receiver" | "expression",
@@ -326,7 +287,7 @@ export function createStateCharger({
         : { variable: origin };
 
     const state = "receiver" in root
-      ? stateOfReceiver(root.receiver)
+      ? stateOfReceiver(chainOf(root.receiver))
       : stateOfVariable(root.variable, runner, reached);
 
     const hidden = (

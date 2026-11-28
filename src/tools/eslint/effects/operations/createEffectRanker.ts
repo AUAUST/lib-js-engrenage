@@ -25,11 +25,9 @@ import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit";
 import type { Directory } from "#types/Directory";
 
 /**
- * Ranks the modules and bindings a file imports: one a bundler erases by
- * `erased`, keyed by glob over its specifier's last segment, an internal one by
- * its entity's ceilings, a binding its effect doc tag invokes at, an external one
- * by the configured and shipped ranks, else at the `packages` fallback, and one
- * nothing resolves at the `project` fallback, as a global no library declares.
+ * Ranks the modules and bindings a file imports, and the globals no source ranks,
+ * against the configured effects; a module a bundler erases ranks by `erased`,
+ * keyed by glob over its specifier's last segment.
  */
 export function createEffectRanker({
   program,

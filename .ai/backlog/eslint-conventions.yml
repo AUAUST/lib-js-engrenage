@@ -199,3 +199,10 @@ entries:
       - src/tools/eslint/effects/operations/createEffectRanker.ts:211
     want: a package's sideEffects manifest field ranks its modules' evaluation where no data ranks them
     created: 2026-11-28T20:51:45Z
+  - id: BL-a80625
+    title: Unused `indexRole` constant published by `@auaust/engrenage/eslint/constants`
+    sites:
+      - src/tools/eslint/constants.ts:292
+    why: Nothing imports it; `indexRoleName` in `batiment/roles/constants` is the source
+    want: Dropped in a minor release, with a changeset
+    created: 2026-11-28T23:00:50Z

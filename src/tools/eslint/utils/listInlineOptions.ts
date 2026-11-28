@@ -70,9 +70,8 @@ function listFunctions(
 }
 
 /**
- * The object types written inline, alone or in a union or intersection, in the
- * type of `holder`: a property signature, or a statement whose functions declared
- * under `name` take them as parameters.
+ * The object type literals, alone or in a union or intersection, typing `holder`,
+ * a property signature, or the parameters of its functions named `name`.
  */
 export function listInlineOptions(
   holder: TSESTree.ProgramStatement | TSESTree.TSPropertySignature,

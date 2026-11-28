@@ -21,9 +21,8 @@ import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach";
 
 /**
  * Creates the rule reporting undocumented user-facing declarations, members of
- * exported spec-tier interfaces and members of inline options types, in the files
- * whose tier's `require` is `require`. A tier reaching `surface` reads `package`
- * when `published`, else `domain`.
+ * exported spec-tier interfaces and of inline options types, in files whose
+ * tier's `require` is `require`.
  */
 export function defineDocRequirementRule({
   entities,
@@ -37,6 +36,10 @@ export function defineDocRequirementRule({
     readonly tags: readonly TagDeclaration[];
     readonly budgets: Readonly<Record<string, DocBudget>>;
   };
+  /**
+   * Whether the package is published, making a `surface` reach read `package`,
+   * else `domain`.
+   */
   published: boolean;
   require: Exclude<DocBudget["require"], "off">;
   description: string;

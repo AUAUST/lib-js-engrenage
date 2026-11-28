@@ -16,11 +16,9 @@ import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
 
 /**
  * Collects the `import.meta` uses `meta` is passed and, once `charge` runs,
- * passes to `append` what each use of a global charges, by the function or class
- * running it: a static member path the configured globals, `globals` or the
- * ECMAScript data rank, reached directly or through `globalThis` or a host alias
- * `aliases` names, charges its rank once invoked and its member's rank once read;
- * a global none ranks charges what `rankUnranked` returns for its name.
+ * passes to `append` what each use of a global charges: a ranked static member
+ * path, reached directly or through `globalThis`, charges its rank once invoked
+ * and its member's rank once read.
  */
 export function createGlobalCharger({
   sourceCode,
@@ -32,8 +30,17 @@ export function createGlobalCharger({
 }: {
   sourceCode: SourceCode;
   effects: ResolvedEffects;
+  /**
+   * Ranks checked after the configured globals and before ECMAScript's.
+   */
   globals: readonly EffectGlobals[];
+  /**
+   * Host names for `globalThis`, through which a global is reached too.
+   */
   aliases: readonly string[];
+  /**
+   * Level charged for the global `name` when no source ranks it.
+   */
   rankUnranked(name: string): string | undefined;
   append(runner: SyntaxNode | undefined, pending: PendingCharge): void;
 }) {

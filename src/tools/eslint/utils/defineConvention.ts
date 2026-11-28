@@ -2,21 +2,17 @@ import { value, type ResolvableValue } from "@auaust/toolkit";
 import { values } from "@auaust/toolkit/object";
 
 import type { ConfigContext } from "#project/config/index";
-import type { Trait } from "#project/presets/index";
 import type { Convention } from "#tools/eslint/ports/Convention";
 import type { Delegate } from "#tools/eslint/ports/Delegate";
 import type { ConventionSections } from "#tools/eslint/types/ConventionSections";
 import type { ConventionValues } from "#tools/eslint/types/ConventionValues";
 import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections";
 import type { RuleModule } from "#tools/eslint/types/RuleModule";
-import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences";
-import type { PackageNames } from "#types/PackageNames";
 
 /**
- * Creates a convention from its rule or delegates, each a value or a function
- * of the picked `sections` values and the config context. Defaults: code
- * files, no ignores, `error` severity, enabled with no trait or package
- * required, not type-aware.
+ * Creates a convention whose rule and delegates may be functions of the picked
+ * `sections` values and the config context. Defaults: code files, `error`
+ * severity, enabled, not type-aware.
  *
  * @experimental
  */
@@ -34,23 +30,39 @@ export function defineConvention<
   traits = [],
   requires = [],
 }: {
+  /**
+   * Config keys to resolve, by the names their values reach `rule` and
+   * `delegates` under.
+   */
   sections?: Sections;
+  /**
+   * Upstream rules the convention wraps, each turned off and replaced
+   * by its delegate.
+   */
   delegates?: ResolvableValue<
     readonly Delegate[],
     [ConventionValues<Sections>, ConfigContext]
   >;
+  /**
+   * The convention's own rule, registered as
+   * `auaust/<kebab-case convention name>`.
+   */
   rule?: ResolvableValue<
     RuleModule,
     [ConventionValues<Sections>, ConfigContext]
   >;
-  files?: ScopeReferences;
-  ignores?: ScopeReferences;
-  typeAware?: boolean;
-  severity?: "error" | "warn" | "info";
-  enabled?: boolean;
-  traits?: readonly Trait[];
-  requires?: PackageNames;
-}): Convention {
+} & Partial<
+  Pick<
+    Convention,
+    | "files"
+    | "ignores"
+    | "typeAware"
+    | "severity"
+    | "enabled"
+    | "traits"
+    | "requires"
+  >
+>): Convention {
   function resolveDelegates(
     resolved: ResolvedSections,
     context: ConfigContext,

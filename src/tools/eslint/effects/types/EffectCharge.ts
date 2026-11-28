@@ -7,22 +7,34 @@ import type { EffectHint } from "#tools/eslint/effects/types/EffectHint";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
 
 /**
- * An operation on `target`, the unit `unit` names, run in `position`, by a
- * side-effect import when `sideEffect`, loading its target for its effect
- * alone; at evaluation, `through` names the local function whose call runs it;
- * at invocation, `declared` is the level the effect doc tag of the function
- * running it declares; `hint` is why lint cannot prove it, `undefined` for a
- * charge the code proves.
+ * An operation the linted code runs on a ranked target, judged by the
+ * position running it.
  */
 export interface EffectCharge {
   node: SyntaxNode;
   operation: EffectOperation;
   position: EffectPosition;
   target: EffectTarget;
+  /**
+   * How messages name the unit `target` ranks.
+   */
   unit: string;
   binding: string;
+  /**
+   * Whether a side-effect import runs it, loading its target for its effect alone.
+   */
   sideEffect: boolean;
+  /**
+   * At evaluation, the local function whose call runs it.
+   */
   through: string | undefined;
+  /**
+   * At invocation, the level the effect doc tag of the function running
+   * it declares.
+   */
   declared: string | undefined;
+  /**
+   * Why lint cannot prove it; `undefined` when the code proves it.
+   */
   hint: EffectHint | undefined;
 }

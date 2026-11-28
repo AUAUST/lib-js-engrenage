@@ -43,13 +43,9 @@ function bindingOf(local: string | undefined, members: readonly string[]) {
 }
 
 /**
- * Charges what each use of a module's exports costs, by the function or class
- * running it, passing it to `append`: an invocation or a read of a ranked member
- * path at its rank, and a callable export passed or stored without being invoked,
- * outside a type or a re-export, as a `pass` hint charging what invoking it costs.
- * `declaration` reads the bindings an import declaration names; `expression`
- * follows the module `import()` loads through its `await` into the binding or
- * member it reaches, a module it cannot follow passing every callable export.
+ * Passes to `append` what each use of a module's exports charges: an invocation
+ * or a read of a ranked member path at its rank, and a callable export passed or
+ * stored uninvoked, outside a type or re-export, as a `pass` hint.
  */
 export function createImportCharger({
   sourceCode,
@@ -351,6 +347,10 @@ export function createImportCharger({
     }
   }
 
+  /**
+   * Follows the module `node` loads through its `await` into the binding or
+   * member it reaches; a module it cannot follow passes every callable export.
+   */
   function expression(
     node: ImportExpressionNode,
     module: Symbol,

@@ -1,0 +1,7 @@
+entries:
+  - id: PD-d73115
+    subject: walk branch onto main
+    what: fast-forward main to walk/issue-1043, every commit kept, then remove the walk worktree and branch
+    why: user asked for it once the walk ends
+    owner: "#1043"
+    created: 2026-11-28T22:52:21Z

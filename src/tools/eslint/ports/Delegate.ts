@@ -2,6 +2,10 @@ import type { Rule } from "eslint";
 
 import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor";
 
+/**
+ * An upstream rule re-registered under engrenage's plugin, its reports and fixes
+ * filtered, so a convention owns its severity and scope.
+ */
 export interface Delegate {
   /**
    * Name of the wrapping rule, registered as `auaust/<name>`.

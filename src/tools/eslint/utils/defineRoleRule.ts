@@ -1,27 +1,23 @@
-import type { Rule } from "eslint";
-
 import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta";
-import type { Entity, NamespaceFileNames } from "#batiment/structure/index";
-import type { ModuleResolver } from "#tools/eslint/apis/ModuleResolver";
 import type { RoleRule } from "#tools/eslint/ports/RoleRule";
 
 /**
- * Creates a role rule, with `description` and `messages` as its metadata.
+ * Builds a role rule of type `problem`, taking no options.
  */
 export function defineRoleRule({
   description,
   messages,
   create,
 }: {
+  /**
+   * What the rule checks, as editors and documentation show it.
+   */
   description: string;
+  /**
+   * Report messages by message id, with `{{placeholder}}` data.
+   */
   messages: Record<string, string>;
-  create(
-    context: Rule.RuleContext,
-    entity: Entity,
-    files: NamespaceFileNames,
-    modules: ModuleResolver,
-  ): Rule.RuleListener;
-}): RoleRule {
+} & Pick<RoleRule["rule"], "create">): RoleRule {
   return {
     rule: {
       meta: createRuleMeta({ description, messages }),

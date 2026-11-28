@@ -1431,3 +1431,8 @@ entries:
     tried: --category/--title options; site path without line
     stopped: "read --help: positional category/title, sites need :line"
     created: 2026-11-28T20:51:50Z
+  - id: FR-18a64c
+    subject: createStateCharger max-lines at base
+    tried: gate on doc-only edits failed auaust/max-lines (351)
+    stopped: moved stateOfReceiver to effects/utils
+    created: 2026-11-28T23:00:51Z

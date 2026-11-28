@@ -10,16 +10,35 @@ import type { UnicornRules } from "#tools/eslint/types/rules/UnicornRules";
 import type { File } from "#types/File";
 import type { Glob } from "#types/Glob";
 
+/**
+ * Matches every file at any depth below the directory it is joined to.
+ */
 export const anyFile = "**" satisfies Glob;
 
+/**
+ * Language whose selection in the project config makes lint cover
+ * TypeScript files.
+ */
 export const typescriptLanguage = "typescript";
 
+/**
+ * Prefix of engrenage's own rules and of the names of the configs it builds.
+ */
 export const pluginName = "auaust";
 
+/**
+ * Tag opening a comment that records debt.
+ */
 export const debtMarker = "@debt";
 
+/**
+ * Prefix of the rules roles load, as `roles/<rule>`.
+ */
 export const rolesPluginName = "roles";
 
+/**
+ * Report message of each import boundary cause, with `{{placeholder}}` data.
+ */
 export const boundaryMessages = freeze({
   higherLayer: "`{{domain}}` imports `{{targetDomain}}`; {{order}}. Move the code down, or inject it.",
   isolatedPeer: "`{{domain}}` imports `{{targetDomain}}`; peers of the isolated `{{boundary}}` never import each other. Move the shared code to `{{boundary}}` or lower.",
@@ -41,18 +60,30 @@ export const boundaryMessages = freeze({
   unclassifiedPath: "`{{unknown}}` sits in `{{unclassified}}`, a directory the structure leaves unclassified; classify it.",
 } as const satisfies Record<BoundaryCause, string>);
 
+/**
+ * Feature flags every ESLint run enables, from the CLI and the editor alike.
+ */
 export const eslintFlags = freeze([
   "unstable_native_nodejs_ts_config",
 ] as const);
 
+/**
+ * `eslintFlags` as ESLint command-line arguments.
+ */
 export const eslintFlagArguments = freeze(
   eslintFlags.flatMap((flag) => {
     return ["--flag", flag];
   }),
 );
 
+/**
+ * Settings key listing the rules set to `info`, which ESLint runs as warnings.
+ */
 export const infoRulesSetting = `${pluginName}/info-rules`;
 
+/**
+ * ESLint core rule entries the recommended config sets over `eslint:recommended`.
+ */
 export const coreRules = freeze({
   "array-callback-return": "error",
   "default-case-last": "error",
@@ -66,10 +97,17 @@ export const coreRules = freeze({
   "radix": "error",
 } as const satisfies CoreRules);
 
+/**
+ * ESLint core rule entries the recommended config sets for test files.
+ */
 export const testRules = freeze({
   "no-constant-condition": "off",
 } as const satisfies CoreRules);
 
+/**
+ * typescript-eslint rule entries the recommended config sets over its recommended
+ * and stylistic configs.
+ */
 export const typescriptRules = freeze({
   "@typescript-eslint/ban-ts-comment": "info",
   "@typescript-eslint/no-empty-function": "off",
@@ -80,6 +118,10 @@ export const typescriptRules = freeze({
   "@typescript-eslint/consistent-indexed-object-style": "off",
 } as const satisfies TypescriptEslintRules);
 
+/**
+ * typescript-eslint rule entries the type-aware config sets over its
+ * type-checked rules.
+ */
 export const typescriptTypeAwareRules = freeze({
   "@typescript-eslint/no-base-to-string": "off",
   "@typescript-eslint/no-mixed-enums": "error",
@@ -105,6 +147,9 @@ export const typescriptTypeAwareRules = freeze({
   "@typescript-eslint/unbound-method": "off",
 } as const satisfies TypescriptEslintRules);
 
+/**
+ * Unicorn rule entries the recommended config sets.
+ */
 export const unicornRules = freeze({
   "unicorn/better-dom-traversing": "info",
   "unicorn/new-for-builtins": "error",
@@ -224,15 +269,24 @@ export const unicornRules = freeze({
 } as const satisfies UnicornRules);
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+/**
+ * Validates an entry an extension contributes to the `eslint.conventions` slot.
+ */
 export const conventionEntry: StandardSchemaV1 = looseObject({
   name: string(),
   category: string(),
   load: function_(),
 });
 
+/**
+ * File ESLint keeps suppressions in by default, at the project root.
+ */
 export const defaultSuppressionsFile = "eslint-suppressions.json" satisfies File;
 
 export { eslint } from "#constants";
 
 // @debt the key of the index role repeats the one in `batiment/roles`, which a utility cannot import at runtime
+/**
+ * Role of a domain's `index` module.
+ */
 export const indexRole = "index";

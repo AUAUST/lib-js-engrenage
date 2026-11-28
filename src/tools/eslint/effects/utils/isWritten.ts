@@ -7,9 +7,8 @@ const patternTypes: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Whether the last node of `chain`, its ancestors before it, is written: the
- * left side of an assignment or of a `for … of` or `for … in` declaring nothing,
- * a destructuring assignment's leaf, or the operand of `++`, `--` or `delete`.
+ * Whether the last node of `chain`, ancestors first, is assigned, destructured
+ * into, updated or deleted.
  */
 export function isWritten(chain: readonly SyntaxNode[]): boolean {
   const child = chain.at(-1);

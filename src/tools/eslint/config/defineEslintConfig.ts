@@ -11,11 +11,10 @@ import type { Options } from "#tools/eslint/types/Options";
 import type { Resolvable } from "#types/Resolvable";
 
 /**
- * Builds the ESLint config of the project in the current working directory from
- * engrenage's options, then appends `configs`, each resolved with the loaded
- * config. Rule entries set to `info` in `configs` are reported as warnings and
- * listed as info rules. `.at(root)` loads the config of the project holding
- * `root` instead, a directory or a file URL such as `import.meta.url`.
+ * Builds the ESLint config of the working directory's project from engrenage's
+ * options, then appends `configs`, each resolved with the loaded config; their
+ * `info` rule entries run as warnings, listed as info rules. `.at(root)` loads the
+ * project holding `root` instead, a directory or file URL like `import.meta.url`.
  */
 export const defineEslintConfig = createDefiner(defineEslintConfigAt);
 

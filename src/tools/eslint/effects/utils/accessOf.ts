@@ -20,9 +20,8 @@ function memberName(member: SyntaxNode): string | undefined {
 }
 
 /**
- * How `identifier`, `ancestors` its ancestors, is used through the static
- * members it names: the outermost node naming them, whether it is invoked, and
- * the function or class running that use; `undefined` when it is written.
+ * How `identifier`, `ancestors` its ancestors, is used; `undefined` when
+ * it is written.
  */
 export function accessOf(
   ancestors: readonly SyntaxNode[],

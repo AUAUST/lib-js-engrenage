@@ -5,6 +5,9 @@ import type {
 } from "#batiment/structure/index";
 import type { File } from "#types/File";
 
+/**
+ * What the boundary and role rules resolve each import against.
+ */
 export interface ImportGraph {
   /**
    * The project structure the graph checks imports against.

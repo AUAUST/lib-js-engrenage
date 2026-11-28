@@ -3,6 +3,9 @@ import type { Rule } from "eslint";
 import type { Entity, ImportEdge } from "#batiment/structure/index";
 import type { File } from "#types/File";
 
+/**
+ * Places in the structure the modules a role rule meets while linting a file.
+ */
 export interface ModuleResolver {
   /**
    * Describes where the module at `file`, absolute or relative to the project

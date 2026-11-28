@@ -6,6 +6,10 @@ import type { RuleModule } from "#tools/eslint/types/RuleModule";
 import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences";
 import type { PackageNames } from "#types/PackageNames";
 
+/**
+ * A lint convention: where and when it applies, and the rules it registers, built
+ * from the config sections it reads.
+ */
 export interface Convention {
   /**
    * Whether the convention applies when the project's options leave it unset,

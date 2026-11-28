@@ -18,11 +18,8 @@ import type { Convention } from "#tools/eslint/ports/Convention";
 
 /**
  * Creates a convention judging the effect charges of each file of a ranked role:
- * `create` receives the file's role, its ceilings, `exceeds`, whether a level
- * lies above a ceiling, `exceeding`, the cost of a charge above the ceiling it
- * is judged against, at the invocation level its `declared` tag states when it
- * has one, and `bound`, how a message names that ceiling, and returns what judges
- * each charge and each effect doc tag.
+ * `create` receives the file's role, its ceilings and the helpers judging against
+ * them, and returns what judges each charge and each effect doc tag.
  *
  * @confined
  */
@@ -42,8 +39,18 @@ export function defineEffectConvention({
     unit: {
       role: string;
       ceilings: EffectCeilings;
+      /**
+       * Whether `level` lies above `ceiling`; an unranked level does.
+       */
       exceeds(level: string | undefined, ceiling: string): boolean;
+      /**
+       * The cost of `charge` above the ceiling it is judged against, its
+       * `declared` level standing for the invocation ceiling.
+       */
       exceeding(charge: EffectCharge): EffectCost | undefined;
+      /**
+       * How a message names the ceiling `charge` is judged against.
+       */
       bound(charge: EffectCharge, ceiling: string): string;
     },
   ): {

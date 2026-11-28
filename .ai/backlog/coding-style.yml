@@ -42,10 +42,9 @@ entries:
     want: "both counted in #557/#558 before planning a switch."
     created: 2026-11-22T00:00:00Z
   - id: BL-2b8d11
-    title: Full-repo lint fails on two committed files
+    title: Full-repo lint fails on a committed test file
     sites:
-      - src/tools/eslint/effects/operations/createStateCharger.ts:1
       - tests/src/tools/github/issues/api/githubClient.test.src.ts:1
-    why: "`auaust/max-lines` and `auaust/no-complex-concise-arrows` errors at the walk base ab4fcc794"
+    why: "`auaust/no-complex-concise-arrows` error at the walk base ab4fcc794; the `auaust/max-lines` one in createStateCharger.ts cleared by #1054"
     done: "`pnpm engrenage eslint` exits 0"
     created: 2026-11-28T22:22:25Z
