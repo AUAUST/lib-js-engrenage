@@ -632,7 +632,27 @@ describe("import effects", () => {
         utility,
         "/**\n * @effectful\n */\nexport const own = () => {};\n",
       ),
-    ).toEqual([expect.stringContaining("tags a function or class effectful")]);
+    ).toEqual([
+      expect.stringContaining("tags a function, class or binding effectful"),
+    ]);
+
+    expect(
+      await lint(
+        utility,
+        "function wrap() {\n  return () => {};\n}\n\n/**\n * @effectful\n */\nexport const own = wrap();\n",
+      ),
+    ).toEqual([
+      expect.stringContaining("tags a function, class or binding effectful"),
+    ]);
+
+    expect(
+      await lint(
+        utility,
+        "function wrap() {\n  return () => {};\n}\n\n/**\n * @effectful\n */\nexport default wrap();\n",
+      ),
+    ).toEqual([
+      expect.stringContaining("tags a function, class or binding effectful"),
+    ]);
 
     expect(
       await lint(

@@ -35,19 +35,26 @@ function isGenerator(node: SyntaxNode): boolean {
   return "generator" in node && node.generator === true;
 }
 
+function isFunctionOrClass(node: { type: string }): boolean {
+  return (
+    functionNodeTypes.includes(node.type) || classNodeTypes.includes(node.type)
+  );
+}
+
 /**
  * Collects what each use of an imported binding charges, by the position running
  * it: a charge belongs to the innermost function whose body runs it, and a local
  * function or class invoked while the module evaluates charges there what its
- * own body runs, through the local calls it makes in turn. A function or class
- * carrying an effect doc tag is passed to `declare`, and what its own body runs
- * at invocation carries its tag. A static member path of a global `globals` or
- * the ECMAScript data rank, reached directly or through `globalThis` or a host
- * alias `aliases` names, charges its rank once invoked and its member's rank once
- * read, as does a member path the data ranks of an external binding. A write
- * charges by who owns the state it changes, and a read of a `let` or `var` by who
- * declares it. A module a bundler erases ranks by `erased`, keyed by glob over
- * its specifier's last segment, and a module nothing resolves charges `fallback`.
+ * own body runs, through the local calls it makes in turn. A function, class,
+ * variable, default export, enum or namespace carrying an effect doc tag is passed
+ * to `declare`, and what a function's or class's own body runs at invocation
+ * carries its tag. A static member path of a global `globals` or the ECMAScript
+ * data rank, reached directly or through `globalThis` or a host alias `aliases`
+ * names, charges its rank once invoked and its member's rank once read, as does
+ * a member path the data ranks of an external binding. A write charges by who
+ * owns the state it changes, and a read of a `let` or `var` by who declares it. A
+ * module a bundler erases ranks by `erased`, keyed by glob over its specifier's
+ * last segment, and a module nothing resolves charges `fallback`.
  */
 export function collectEffectCharges({
   context,
@@ -117,12 +124,22 @@ export function collectEffectCharges({
     return rankDeclared(esTreeNodeToTSNodeMap.get(runner) as TsNode);
   }
 
+  /**
+   * Passes `node` to `declare` when it carries an effect doc tag. A function or
+   * class a declaration holds as its value reads that declaration's tag too, so
+   * only the value is passed.
+   */
+  function declareTagged(node: SyntaxNode) {
+    const level = declaredOf(node);
+
+    if (level !== undefined) {
+      declare({ node, level });
+    }
+  }
+
   function creatorOf(runner: SyntaxNode): string | undefined {
     for (const ancestor of sourceCode.getAncestors(runner).toReversed()) {
-      if (!(
-        functionNodeTypes.includes(ancestor.type) ||
-        classNodeTypes.includes(ancestor.type)
-      )) {
+      if (!isFunctionOrClass(ancestor)) {
         continue;
       }
 
@@ -308,20 +325,22 @@ export function collectEffectCharges({
         declarator.parent.kind === "const" &&
         id.type === "Identifier" &&
         init != null &&
-        (functionNodeTypes.includes(init.type) ||
-          classNodeTypes.includes(init.type)) &&
+        isFunctionOrClass(init) &&
         !isGenerator(init)
       ) {
         recordLocal(sourceCode.getDeclaredVariables(declarator), init, id.name);
       }
-    },
-    ":function, ClassDeclaration, ClassExpression"(node: SyntaxNode) {
-      const level = declaredOf(node);
 
-      if (level !== undefined) {
-        declare({ node, level });
+      if (init == null || !isFunctionOrClass(init)) {
+        declareTagged(declarator);
       }
     },
+    "ExportDefaultDeclaration"(declaration) {
+      if (!isFunctionOrClass(declaration.declaration)) {
+        declareTagged(declaration);
+      }
+    },
+    ":function, ClassDeclaration, ClassExpression, TSEnumDeclaration, TSModuleDeclaration": declareTagged,
     "MetaProperty": globalCharger.meta,
     "ThisExpression": stateCharger.receiver,
     "MemberExpression": stateCharger.member,

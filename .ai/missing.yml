@@ -66,3 +66,8 @@ entries:
     need: split loader and mount results into values and failures
     instead: splitSettled in src/nexus/cli/operations/createCommandLookup.ts
     created: 2026-11-27T20:39:45Z
+  - id: MI-82b84a
+    subject: file classification probe
+    need: see a file role, ceilings and enabled structure rules
+    instead: print-config greps and stdin lint probes; batiment map lists directories only
+    created: 2026-11-28T09:17:36Z

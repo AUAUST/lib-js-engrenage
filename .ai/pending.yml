@@ -1,0 +1,7 @@
+entries:
+  - id: PD-f10b26
+    subject: nexus constants debt marker
+    what: "@debt at src/tools/nexus/constants.ts:2 — entry file names repeat role presets"
+    why: debugger changing files in main checkout
+    owner: "#1033"
+    created: 2026-11-28T09:18:38Z

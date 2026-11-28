@@ -16,7 +16,7 @@ export default defineEffectConvention({
     invoke: "A module of {{role}} invokes `{{binding}}` from {{unit}} ({{level}}){{through}} during {{position}}, above {{bound}}; invoke only {{ceiling}} or purer code there, or move the call.",
     read: "A module of {{role}} reads `{{binding}}` from {{unit}} ({{level}}){{through}} during {{position}}, above {{bound}}; read only {{ceiling}} or purer state there, or move the read.",
     write: "A module of {{role}} writes `{{binding}}`, changing {{unit}} ({{level}}){{through}} during {{position}}, above {{bound}}; change only state costing {{ceiling}} or purer there, or move the write.",
-    declare: "A module of {{role}} tags a function or class {{level}}, above its invocation ceiling ({{ceiling}}); tag it {{ceiling}} or purer, or move it to a role allowing {{level}}.",
+    declare: "A module of {{role}} tags a function, class or binding {{level}}, above its invocation ceiling ({{ceiling}}); tag it {{ceiling}} or purer, or move it to a role allowing {{level}}.",
   },
   create(context, { role, ceilings, exceeds, exceeding, bound }) {
     function charge(found: EffectCharge) {

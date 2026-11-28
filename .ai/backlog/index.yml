@@ -106,6 +106,7 @@ cli:
     - BL-bf599d
     - BL-8b4933
     - BL-a84f98
+    - BL-c99498
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
@@ -176,6 +177,9 @@ eslint-conventions:
     - BL-38bbb2
     - BL-92f66c
     - BL-2d178d
+    - BL-97de68
+    - BL-3ea038
+    - BL-97e48c
 eslint-import-context:
   purpose: Upstream eslint-import-context dependency and type issues.
   entries:

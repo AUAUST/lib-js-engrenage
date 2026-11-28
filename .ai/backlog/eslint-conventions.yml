@@ -190,3 +190,25 @@ entries:
       - src/metalbrain/runtimes/utils/summarizeAgentCalls.ts:121
     want: a write through results[k] ??= {} charges local state, with no hidden hint
     created: 2026-11-27T10:22:21Z
+  - id: BL-97de68
+    title: import-effects leaves globals declared by TypeScript's libs or by packages unranked, so they escape effect ceilings
+    sites:
+      - src/tools/eslint/effects/operations/createGlobalCharger.ts:62
+      - src/tools/eslint/effects/constants.ts:27
+    why: "Follows #1036, which charges only project-declared globals"
+    want: Built-in, DOM and @types/node globals ranked, so every unranked global can be charged the fallback
+    created: 2026-11-28T09:13:47Z
+  - id: BL-3ea038
+    title: A dynamic import charges every export as an invocation, so a value an index declares reads unranked
+    sites:
+      - src/tools/eslint/effects/operations/collectEffectCharges.ts:257
+      - src/project/roles/presets/index.ts:12
+    why: "Part of #1035 independent of the programs layout design"
+    created: 2026-11-28T09:18:36Z
+  - id: BL-97e48c
+    title: Role and effect conventions skip bin, leaving its stated ceilings unenforced
+    sites:
+      - src/tools/eslint/operations/defineEffectConvention.ts:55
+      - src/tools/eslint/conventions/structure/roleExports.ts:36
+    want: Convention file lists derived from the environments, bin included
+    created: 2026-11-28T09:18:37Z

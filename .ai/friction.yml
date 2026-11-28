@@ -33,6 +33,7 @@ taps:
   - {id: FR-46be1a, at: 2026-11-27T17:58:37Z, note: one missing ID suppresses the found entries too; git log -S finds the closing commit}
   - {id: FR-a80e57, at: 2026-11-27T19:07:45Z, note: removing hook writers broke the hooks barrel until sync and hostCheck caught up}
   - {id: FR-990e2d, at: 2026-11-27T20:08:03Z, note: sync needs barrels the bin already imports}
+  - {id: FR-169e5d, at: 2026-11-28T09:17:41Z, note: plain eslint in engrenage}
 entries:
   - id: FR-bf941d
     subject: npm in the repository
@@ -1404,3 +1405,18 @@ entries:
     tried: --category and --title flags
     stopped: unknown option; read backlog add --help
     created: 2026-11-27T20:59:21Z
+  - id: FR-5c9747
+    subject: auto mode debugger dispatch
+    tried: debugger brief asking to comment on an externally filed issue
+    stopped: classifier denied; dropped the GitHub-comment clause and named the user request
+    created: 2026-11-28T09:11:16Z
+  - id: FR-877058
+    subject: stdin lint of an absent file
+    tried: eslint --stdin-filename for a new scripts/app/executable.ts
+    stopped: project service rejects unknown paths; probed under existing file names
+    created: 2026-11-28T09:17:35Z
+  - id: FR-9d9c9b
+    subject: plain eslint crashes on repo config
+    tried: pnpm exec eslint src -f unix
+    stopped: typescriptOptionsSchema undefined in listTypescriptExtensions; used pnpm engrenage eslint
+    created: 2026-11-28T09:20:36Z
