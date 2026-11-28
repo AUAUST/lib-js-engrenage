@@ -1,5 +1,8 @@
 import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding";
 
+/**
+ * The line reporting `finding` in the agent setup check's output.
+ */
 export function formatAgentCheck({
   agent,
   status,

@@ -9,12 +9,12 @@ import { toRecordValue } from "#metalbrain/records/utils/toRecordValue";
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind";
 import type { RecordValues } from "#metalbrain/records/types/RecordValues";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
 
 /**
- * Stages a new entry at the end of the `kind` group file `<group>.yml`, leaving
- * its other entries as they are, then regenerates the kind's index: an ID of the
- * kind no entry holds, the current time as its `created`, then each field in the
- * kind's order, a detail of one item written as text.
+ * Stages a new entry at the end of the `kind` group file `<group>.yml`, then
+ * regenerates the kind's index: a free ID of the kind, the current time as its
+ * `created`, then each field in the kind's order, a one-item detail as text.
  *
  * @returns The new entry's ID.
  * @throws {Error} When the group is missing or unparsable, or the entry or its
@@ -25,7 +25,7 @@ export async function addRecord<Kind extends RecordKind>(
   kind: Kind,
   group: string,
   values: RecordValues<Kind["fields"]>,
-  { wordCap }: { wordCap: number },
+  { wordCap }: RecordWriteOptions,
 ): Promise<string> {
   const record = await readRecordDocument(filesystem, kind, group);
 

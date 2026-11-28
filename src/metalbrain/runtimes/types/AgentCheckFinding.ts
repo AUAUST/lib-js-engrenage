@@ -1,5 +1,8 @@
 import type { Agent } from "#metalbrain/runtimes/types/Agent";
 
+/**
+ * A state the agent setup check found in a preferred agent's synced files.
+ */
 export interface AgentCheckFinding {
   readonly agent: Agent;
   readonly status:

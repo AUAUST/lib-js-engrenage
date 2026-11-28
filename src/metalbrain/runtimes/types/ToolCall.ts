@@ -1,9 +1,8 @@
 import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens";
 
 /**
- * One line of a `.calls.jsonl` log: a tool call, its output size and the
- * assistant message issuing it, priced in dollars. `tier` and `cost` are `null`
- * for a model the model facts do not price.
+ * One line of a `.calls.jsonl` log: a tool call, its output size and the assistant
+ * message issuing it, priced in dollars.
  */
 export interface ToolCall {
   readonly start?: string;
@@ -23,6 +22,9 @@ export interface ToolCall {
   };
   readonly message?: {
     readonly model: string;
+    /**
+     * `null` for a model the model facts do not price, as is `cost`.
+     */
     readonly tier: string | null;
     readonly tokens: MessageTokens;
     readonly context: number;

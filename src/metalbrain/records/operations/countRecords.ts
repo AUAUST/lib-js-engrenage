@@ -6,14 +6,18 @@ import type { Filesystem } from "#foundation/filesystem/index";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind";
 
 /**
- * The entries of `kind` and their taps counted by the value of its `groupBy`
- * field, ignoring case and surrounding spaces, highest count first: each
- * value as its first entry spells it, and whether it is recurring, counted
- * `recurringEntryCount` times or more.
+ * The entries of `kind` and their taps counted by field value, ignoring case and
+ * surrounding spaces, highest count first: each value as its first entry spells
+ * it, and whether it is recurring, counted `recurringEntryCount` times or more.
  */
 export async function countRecords(
   filesystem: Filesystem,
-  kind: RecordKind & { readonly groupBy: string },
+  kind: RecordKind & {
+    /**
+     * The field whose values the entries are counted by.
+     */
+    readonly groupBy: string;
+  },
 ): Promise<{ value: string; count: number; recurring: boolean }[]> {
   const counts = new Map<string, { value: string; count: number }>();
 

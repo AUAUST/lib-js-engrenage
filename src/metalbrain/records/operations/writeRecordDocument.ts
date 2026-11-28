@@ -6,6 +6,7 @@ import { throwViolations } from "#metalbrain/records/utils/throwViolations";
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { RecordDocument } from "#metalbrain/records/types/RecordDocument";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
 
 /**
  * Stages `record`'s group file once the group and its entry `id`, which an edit
@@ -18,7 +19,7 @@ export async function writeRecordDocument(
   filesystem: Filesystem,
   kind: RecordKind,
   { file, document }: RecordDocument,
-  { id, wordCap }: { id: string; wordCap: number },
+  { id, wordCap }: { id: string } & RecordWriteOptions,
 ): Promise<void> {
   const content = formatRecordDocument(document);
 

@@ -3,6 +3,10 @@ import type { Lazy } from "#foundation/modules/index";
 import type { AgentDispatcher } from "#metalbrain/runtimes/ports/AgentDispatcher";
 import type { Directory } from "#types/Directory";
 
+/**
+ * An agent client a project contributes to the `agents.runtimes` slot: how to
+ * name it in config, dispatch its agents and install its skills.
+ */
 export interface AgentRuntime extends EntryShape {
   /**
    * Agent name `agents.preferred` accepts; declare it in `Engrenage.AgentRuntimes`

@@ -31,10 +31,10 @@ async function findGroup(
 }
 
 /**
- * The `kind` entry `given` names, a former ID resolved in the kind's namespace
- * as `resolveRecordId` resolves it, found through the kind's index, or in its
- * one file: its current ID, its group file as an editable document, the entry's
- * position in its `entries` list, its node, and the entry as the file holds it.
+ * The `kind` entry `given` names, a former ID resolved as `resolveRecordId`
+ * does, found through the kind's index or in its one file: its current ID, its
+ * group file as an editable document, its position in `entries`, its node, and
+ * the entry as the file holds it.
  *
  * @throws {Error} When the resolved ID is not one of `kind`'s, the index or the
  * kind's one file lists no such entry, or its group file lacks it.

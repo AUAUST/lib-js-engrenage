@@ -1,6 +1,10 @@
 import { thoroughnessLevels } from "#metalbrain/runtimes/hooks/constants";
 import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel";
 
+/**
+ * Judged against `thoroughnessLevels`, so a level only the thoroughness
+ * limits declare fails.
+ */
 export function isThoroughnessLevel(
   value: unknown,
 ): value is ThoroughnessLevel {

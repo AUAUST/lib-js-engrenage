@@ -7,9 +7,8 @@ import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens";
 import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts";
 
 /**
- * Prices one assistant message: the tier whose condition its `speed` and context
- * meet, the most specific one when several do, and its dollar cost. Returns
- * nothing for a model, or a speed and context, no tier prices.
+ * Prices one assistant message: its tier as `findPriceTier` picks it, and its
+ * dollar cost; nothing when no tier prices its model, speed and context.
  */
 export function priceMessage(
   facts: ModelFacts,

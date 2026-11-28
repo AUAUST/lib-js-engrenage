@@ -8,6 +8,7 @@ import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps";
 import { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps";
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
 
 /**
  * Stages the `kind` entry `id`, its ID, `created` and taps kept, at the end
@@ -25,7 +26,7 @@ export async function moveRecord(
   kind: GroupedRecordKind,
   id: string,
   group: string,
-  { wordCap }: { wordCap: number },
+  { wordCap }: RecordWriteOptions,
 ): Promise<{ id: string; group: string; removed: boolean }> {
   const found = await findRecord(filesystem, kind, id);
 

@@ -1,6 +1,10 @@
 import { tokenWeights } from "#metalbrain/runtimes/constants";
 import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage";
 
+/**
+ * `entries`' tokens in the units `tokenWeights` sets, a measure of cost that
+ * no price change moves.
+ */
 export function weighAgentUsage(entries: readonly AgentModelUsage[]): number {
   return entries.reduce((sum, { tokens }) => {
     return (

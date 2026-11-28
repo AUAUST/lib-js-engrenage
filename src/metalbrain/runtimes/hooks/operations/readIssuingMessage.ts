@@ -5,10 +5,9 @@ import type { File } from "#types/File";
 
 /**
  * Reads, from a transcript's tail, the assistant message issuing a tool use and
- * the context it gained over the message before it. Reads a longer tail until
- * both show; the gain stays unknown past the largest tail. Returns nothing for
- * a missing transcript or a tool use the tail lacks, as at PreToolUse, before
- * Claude Code writes the issuing message.
+ * the context it gained over the previous message, lengthening the tail until
+ * both show; the gain stays unknown past the largest tail. Nothing for a missing
+ * transcript or a tool use the tail lacks, as at PreToolUse.
  */
 export function readIssuingMessage(
   transcript: File,

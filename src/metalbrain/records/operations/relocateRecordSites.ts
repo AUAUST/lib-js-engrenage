@@ -9,6 +9,7 @@ import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordInde
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind";
 import type { RecordSiteRelocation } from "#metalbrain/records/types/RecordSiteRelocation";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
 
 function normalizePath(path: string): string {
   return path.replace(/^(?:\.\/)+/u, "").replace(/\/+$/u, "");
@@ -39,7 +40,7 @@ export async function relocateRecordSites(
   filesystem: Filesystem,
   kind: RecordKind,
   { from, to }: { from: string; to: string },
-  { wordCap }: { wordCap: number },
+  { wordCap }: RecordWriteOptions,
 ): Promise<RecordSiteRelocation[]> {
   const source = normalizePath(from);
 

@@ -6,10 +6,9 @@ import { claudeVariables } from "#metalbrain/runtimes/constants";
 const clientVariables = [claudeVariables];
 
 /**
- * The environment of a headless agent run: the caller's, without what its
- * own client set for its session and what `removeHostEnvironment` removes of
- * what the host set for the caller, which would otherwise leak into the run's
- * identity, effort and binaries.
+ * The environment of a headless agent run: the caller's, without what its client
+ * set for its session or `removeHostEnvironment` removes, either leaking into
+ * the run's identity, effort and binaries.
  */
 export function createDispatchEnvironment(
   environment: NodeJS.ProcessEnv,

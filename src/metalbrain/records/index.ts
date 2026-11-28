@@ -49,6 +49,7 @@ export type * from "#metalbrain/records/types/RecordSearch";
 export type * from "#metalbrain/records/types/RecordSiteRelocation";
 export type * from "#metalbrain/records/types/RecordTap";
 export type * from "#metalbrain/records/types/RecordValues";
+export type * from "#metalbrain/records/types/RecordWriteOptions";
 export type * from "#metalbrain/records/types/SearchedRecord";
 export type * from "#metalbrain/records/types/SimilarRecord";
 export type * from "#metalbrain/records/types/WordCapFinding";

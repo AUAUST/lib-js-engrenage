@@ -105,13 +105,10 @@ async function writeState(file: File, state: ThoroughnessState): Promise<void> {
 }
 
 /**
- * PreToolUse, for a subagent: measures the context it gained since the first
- * measured call of its current contact, opened by its brief or its caller's latest
- * message, from the latest assistant message its transcript holds, against the
- * token limit of its brief's `Thoroughness:` level, or of `fallback`, and returns
- * a thoroughness warning, logged in its state, each time the gain crosses the
- * limit or a further half of it within the contact: the first letting it finish a
- * remainder the thoroughness-level rules allow, each later one telling it to stop.
+ * PreToolUse, for a subagent: measures the context gained since its current
+ * contact opened, at its brief or its caller's latest message, against its
+ * `Thoroughness:` level's token limit, else `fallback`'s, and warns each time the
+ * gain crosses the limit or each further half: first to finish, then to stop.
  */
 // @debt runs synchronously on every subagent tool call, and a metalbrain hook takes ~167 ms per call; its share of agent wall time is unmeasured
 export function checkThoroughness(fallback: ThoroughnessLevel): HookAction {

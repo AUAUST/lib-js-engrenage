@@ -6,10 +6,10 @@ import { toRecordValue } from "#metalbrain/records/utils/toRecordValue";
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { RecordChanges } from "#metalbrain/records/types/RecordChanges";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
 
 /**
- * Stages the `kind` entry `id` with each field `values` gives replaced, written
- * as `addRecord` writes it, and each `unset` field removed, its ID, `created`,
+ * Stages the `kind` entry `id` with its fields changed, its ID, `created`,
  * taps and other fields kept as written, its keys in the kind's order, then
  * regenerates the kind's index.
  *
@@ -26,10 +26,16 @@ export async function updateRecord<Kind extends RecordKind>(
     values,
     unset,
   }: {
+    /**
+     * Fields to replace, each written as `addRecord` writes it.
+     */
     values: RecordChanges<Kind["fields"]>;
+    /**
+     * Optional fields to remove.
+     */
     unset: readonly string[];
   },
-  { wordCap }: { wordCap: number },
+  { wordCap }: RecordWriteOptions,
 ): Promise<string> {
   const fields: Readonly<
     Record<string, string | readonly string[] | undefined>

@@ -3,6 +3,10 @@ import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage
 import type { AgentPrice } from "#metalbrain/runtimes/types/AgentPrice";
 import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts";
 
+/**
+ * The dollar cost of `entries` at their recorded tiers, listing each model whose
+ * tier the facts lack instead of pricing it.
+ */
 export function priceAgentUsage(
   facts: ModelFacts,
   entries: readonly AgentModelUsage[],

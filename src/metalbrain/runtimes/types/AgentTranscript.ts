@@ -1,6 +1,9 @@
 import type { AgentCall } from "#metalbrain/runtimes/types/AgentCall";
 import type { AgentCompaction } from "#metalbrain/runtimes/types/AgentCompaction";
 
+/**
+ * An agent's transcript reduced to what its stats and task summary need.
+ */
 export interface AgentTranscript {
   readonly calls: readonly AgentCall[];
   readonly compactions: readonly AgentCompaction[];

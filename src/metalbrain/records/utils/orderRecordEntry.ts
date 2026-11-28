@@ -1,9 +1,9 @@
 import type { RecordKind } from "#metalbrain/records/types/RecordKind";
 
 /**
- * `entry`'s defined keys in the order `kind` writes them: its `id`, each field
- * in the kind's order, its `created`, last so the lines closing two entries
- * appended apart differ for a union merge, then any key the kind lacks.
+ * `entry`'s defined keys as `kind` orders them: `id`, its fields, `created`,
+ * so two entries appended apart close on different lines for a union merge,
+ * then keys the kind lacks.
  */
 export function orderRecordEntry(
   kind: RecordKind,

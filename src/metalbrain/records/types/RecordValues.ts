@@ -6,10 +6,8 @@ type KeysOf<Fields extends RecordFields, Type extends RecordFieldType> = {
 }[keyof Fields];
 
 /**
- * The field values of a new entry of a kind declaring `Fields`: a text per `text`
- * field, an optional text per `line` field, an optional list of items per other
- * field; any text or list per name when the fields are known only at runtime,
- * which the kind's schema then checks.
+ * A new entry's field values: a text per `text` field, an optional one per `line`
+ * field, an optional list per other; loose for fields known only at runtime.
  */
 export type RecordValues<
   Fields extends RecordFields,

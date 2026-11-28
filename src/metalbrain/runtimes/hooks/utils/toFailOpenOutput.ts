@@ -2,9 +2,9 @@ import { contextEvents } from "#metalbrain/runtimes/hooks/constants";
 import type { FailOpenOutput } from "#metalbrain/runtimes/types/FailOpenOutput";
 
 /**
- * The Claude Code hook output failing open the hook `command` runs, the words
- * of its command line, on `error`: its failure as the `systemMessage`, also as
- * `additionalContext` when `command` names an event accepting it.
+ * The Claude Code hook output failing open on `error` for the hook command line
+ * `command`: the failure as `systemMessage`, also as `additionalContext` when
+ * `command` names an event accepting it.
  */
 export function toFailOpenOutput(
   command: readonly string[],

@@ -4,9 +4,9 @@ import type { RecordDocument } from "#metalbrain/records/types/RecordDocument";
 import type { RecordTap } from "#metalbrain/records/types/RecordTap";
 
 /**
- * Appends `taps` to the `taps` list of `record`, each on one line, creating the
- * list before `entries` when missing, so taps and appended entries never share
- * the lines a union merge combines.
+ * Appends `taps` to the document's `taps` list, one per line, creating
+ * it before `entries`, so taps and appended entries never share lines a
+ * union merge combines.
  */
 export function appendRecordTaps(
   { document }: RecordDocument,

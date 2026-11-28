@@ -1,12 +1,17 @@
 import type { WordCapKind } from "#metalbrain/facts/index";
 
 /**
- * A `## ` section of an agent-written text whose word count exceeds the word cap
- * of its kind; `subject` is the section heading.
+ * A text whose word count exceeds the word cap of its `Kind`.
  */
-export interface WordCapFinding {
+export interface WordCapFinding<Kind extends string = WordCapKind> {
+  /**
+   * Names the text, such as a `## ` section heading or a record entry.
+   */
   readonly subject: string;
-  readonly kind: WordCapKind;
+  /**
+   * The config word cap key bounding the text.
+   */
+  readonly kind: Kind;
   readonly words: number;
   readonly cap: number;
 }

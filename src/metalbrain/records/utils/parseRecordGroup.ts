@@ -154,12 +154,9 @@ function createEntrySchemas({ namespace, fields }: RecordKind) {
 }
 
 /**
- * A `kind` group file's `content` read through the kind's schema, a `purpose`
- * required only of a kind keeping a directory, `taps` allowed only of a kind
- * taking taps: its parse error, or its schema issues, its taps of valid form and
- * each entry checked on its own, keeping the purpose and each entry's keys read
- * loosely, its ID and details checked for form only, so a departure from the
- * schema hides none of them.
+ * A `kind` group file's `content`: its parse error, or its schema issues beside
+ * its purpose, valid taps and each entry read loosely and checked alone, so no
+ * departure hides another.
  */
 export function parseRecordGroup(kind: RecordKind, content: string) {
   let data: unknown;

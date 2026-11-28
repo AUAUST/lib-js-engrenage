@@ -5,6 +5,10 @@ import type { AgentLargestResult } from "#metalbrain/runtimes/types/AgentLargest
 import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage";
 import type { AgentResultTotals } from "#metalbrain/runtimes/types/AgentResultTotals";
 
+/**
+ * What an agent run consumed, and the call patterns behind its cost, summarized
+ * from its transcript.
+ */
 export interface AgentUsage {
   readonly started?: string;
   readonly ended?: string;

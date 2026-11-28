@@ -8,12 +8,21 @@ function countConditions({ condition }: PriceTier): number {
 }
 
 /**
- * The tier of a model whose condition a call's `speed` and context meet, the
- * most specific one when several do.
+ * The tier of a model whose condition a call meets, the most specific one
+ * when several do.
  */
 export function findPriceTier(
   fact: ModelFact,
-  call: { readonly speed?: string | undefined; readonly context: number },
+  call: {
+    /**
+     * Matched against each tier's speed, `standard` when absent.
+     */
+    readonly speed?: string | undefined;
+    /**
+     * Tokens in the call's context, matched against each tier's `contextAbove`.
+     */
+    readonly context: number;
+  },
 ): PriceTier | undefined {
   const { speed = standardSpeed, context } = call;
 

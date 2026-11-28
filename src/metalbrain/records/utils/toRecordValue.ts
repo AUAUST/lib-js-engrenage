@@ -3,8 +3,8 @@ import { isString } from "@auaust/toolkit";
 import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType";
 
 /**
- * The value an entry stores for a field of `type` given `value`: a text as is,
- * no value for a missing or empty list, a detail of one item as text.
+ * The value an entry stores for a field of `type`: a text as is, none for an
+ * empty list, a one-item detail as text.
  */
 export function toRecordValue(
   type: RecordFieldType,
