@@ -93,7 +93,17 @@ describe("effect levels", () => {
   });
 
   test("checks every stated level once, where effects resolve", () => {
-    expect(() => resolveEffects({ fallback: "shaky" })).toThrow("shaky");
+    expect(() => {
+      return resolveEffects({
+        fallback: { project: "shaky" },
+      });
+    }).toThrow("shaky");
+
+    expect(() => {
+      return resolveEffects({
+        fallback: { packages: "shaky" },
+      });
+    }).toThrow("shaky");
 
     for (const rank of [
       {
@@ -161,7 +171,9 @@ describe("unit ranks", () => {
           symbols: { readFileSync: "observing" },
         },
       },
-      fallback: "confined",
+      fallback: {
+        packages: "confined",
+      },
     });
 
     expect(rankMember(effects, "custom", ["default"]).level).toBe("pure");
@@ -202,7 +214,9 @@ describe("unit ranks", () => {
       defaults: {
         stated: { level: "pure", evaluation: "observing" },
       },
-      fallback: "confined",
+      fallback: {
+        packages: "confined",
+      },
     });
 
     expect(rankUnit(effects, "stated")).toMatchObject({

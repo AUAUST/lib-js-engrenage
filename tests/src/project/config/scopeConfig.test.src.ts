@@ -239,6 +239,34 @@ describe("workspace child resolvers", () => {
     });
   });
 
+  test("resolves the effects fallback by who declares the unit, rejecting a single level", async () => {
+    const fallback = { project: "effectful" };
+
+    const config = loadProject({
+      input: {
+        structure: {
+          effects: { fallback },
+        },
+      },
+    });
+
+    await expect(config.resolve("structure.options")).resolves.toMatchObject({
+      effects: { fallback },
+    });
+
+    const single = loadProject({
+      input: {
+        structure: {
+          effects: { fallback: "effectful" },
+        },
+      },
+    });
+
+    await expect(single.resolve("structure.options")).rejects.toThrow(
+      "fallback",
+    );
+  });
+
   test("keeps the root's dotted keys beside the keys a workspace adds to the same record", async () => {
     const config = loadProject({
       input: {

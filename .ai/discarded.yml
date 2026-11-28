@@ -1,3 +1,5 @@
+taps:
+  - {id: DS-833d22, at: 2026-11-28T21:05:56Z, note: "callback timing dimension proposed in #1049"}
 entries:
   - id: DS-ced0b7
     subject: init step for `.ai/discarded.md`

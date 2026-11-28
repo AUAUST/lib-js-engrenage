@@ -51,11 +51,12 @@ function isFunctionOrClass(node: { type: string }): boolean {
  * carries its tag. A static member path of a global the configured globals,
  * `globals` or the ECMAScript data rank, reached directly or through `globalThis`
  * or a host alias `aliases` names, charges its rank once invoked and its member's
- * rank once read, as does a member path the data ranks of an external binding;
- * a global none ranks that no library declares charges `fallback`. A write
- * charges by who owns the state it changes, and a read of a `let` or `var` by who
- * declares it. A module a bundler erases ranks by `erased`, keyed by glob over
- * its specifier's last segment, and a module nothing resolves charges `fallback`.
+ * rank once read, as does a member path the data ranks of an external binding; a
+ * global none ranks that no library declares charges the `project` fallback, and
+ * an external binding none ranks the `packages` fallback. A write charges by who
+ * owns the state it changes, and a read of a `let` or `var` by who declares it. A
+ * module a bundler erases ranks by `erased`, keyed by glob over its specifier's
+ * last segment, and a module nothing resolves charges the `project` fallback.
  */
 export function collectEffectCharges({
   context,

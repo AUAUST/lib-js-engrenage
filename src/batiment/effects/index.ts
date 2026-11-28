@@ -11,6 +11,7 @@ export { effectRanksSchema } from "#batiment/effects/config/schemas/effectRanksS
 // @barrel types
 export type * from "#batiment/effects/types/EffectCeilings";
 export type * from "#batiment/effects/types/EffectCost";
+export type * from "#batiment/effects/types/EffectFallback";
 export type * from "#batiment/effects/types/EffectGlobal";
 export type * from "#batiment/effects/types/EffectGlobals";
 export type * from "#batiment/effects/types/EffectLevel";

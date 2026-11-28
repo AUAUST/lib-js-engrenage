@@ -277,7 +277,9 @@ describe("import effects", () => {
       expect.stringContaining("(effectful evaluation)"),
     ]);
 
-    const strict = await createLinter({ effects: 'fallback: "effectful"' });
+    const strict = await createLinter({
+      effects: 'fallback: { project: "effectful" }',
+    });
 
     const loading = "export function run(name: string) {\n  return import(name);\n}\n";
 
@@ -427,7 +429,7 @@ describe("import effects", () => {
     expect(message).toContain("(observing)");
   });
 
-  test("rank external modules by configured entry, with an opt-in fallback", async () => {
+  test("rank external modules by configured entry, with an opt-in packages fallback the project fallback leaves unset", async () => {
     const ranked = await createLinter({
       effects: 'modules: { "my-db": "effectful" }',
     });
@@ -451,15 +453,21 @@ describe("import effects", () => {
     expect(await open(utility, importing("my-db", "connect"))).toEqual([]);
 
     const strict = await createLinter({
-      effects: 'fallback: "effectful"',
+      effects: 'fallback: { packages: "effectful" }',
     });
 
     expect(await strict(utility, importing("my-db", "connect"))).toHaveLength(
       2,
     );
 
+    const project = await createLinter({
+      effects: 'fallback: { project: "effectful" }',
+    });
+
+    expect(await project(utility, importing("my-db", "connect"))).toEqual([]);
+
     const listed = await createLinter({
-      effects: 'fallback: "effectful", modules: { valibot: "pure" }',
+      effects: 'fallback: { packages: "effectful" }, modules: { valibot: "pure" }',
     });
 
     expect(await listed(utility, importing("valibot", "string"))).toEqual([]);
@@ -565,7 +573,9 @@ describe("import effects", () => {
   });
 
   test("report a side-effect import above the evaluation ceiling, and charge an unresolved one the fallback", async () => {
-    const lint = await createLinter({ effects: 'fallback: "effectful"' });
+    const lint = await createLinter({
+      effects: 'fallback: { project: "effectful" }',
+    });
 
     const polyfill = 'import "#foundation/base/bootstrap/polyfill";\n';
 
@@ -586,7 +596,7 @@ describe("import effects", () => {
 
   test("charge nothing for the imports a Vite project's bundler erases", async () => {
     const lint = await createLinter({
-      effects: 'fallback: "effectful"',
+      effects: 'fallback: { project: "effectful" }',
       devDependencies: { vite: "*" },
     });
 
@@ -753,7 +763,9 @@ describe("import effects", () => {
   test("rank configured globals, and charge the fallback to globals no library declares", async () => {
     const reading = "export function own() {\n  return shopify.i18n.locale;\n}\n";
 
-    const strict = await createLinter({ effects: 'fallback: "effectful"' });
+    const strict = await createLinter({
+      effects: 'fallback: { project: "effectful" }',
+    });
 
     expect(await strict(utility, reading)).toEqual([
       expect.stringContaining("`shopify.i18n.locale`"),
@@ -774,7 +786,7 @@ describe("import effects", () => {
     ).toEqual([]);
 
     const ranked = await createLinter({
-      effects: 'fallback: "effectful", globals: { "shopify.i18n": "pure" }',
+      effects: 'fallback: { project: "effectful" }, globals: { "shopify.i18n": "pure" }',
     });
 
     expect(await ranked(utility, reading)).toEqual([]);

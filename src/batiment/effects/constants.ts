@@ -21,12 +21,17 @@ export const effectLevelPurposes = freeze({
   effectful: "Do what `observing` does, and change state later operations can read, including staged writes, spawned processes and scheduled work: timers, microtasks and finalization callbacks.",
 }) satisfies Readonly<Record<(typeof defaultEffectLevels)[number], string>>;
 
+export const noFallback = freeze({
+  project: undefined,
+  packages: undefined,
+});
+
 export const noEffects = freeze({
   levels: defaultEffectLevels,
   purposes: effectLevelPurposes,
   ranks: freeze([]),
   globals: freeze({}),
-  fallback: undefined,
+  fallback: noFallback,
 }) satisfies DeepReadonly<ResolvedEffects>;
 
 /**

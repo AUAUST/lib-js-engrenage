@@ -1,6 +1,7 @@
 import { isString } from "@auaust/toolkit";
 import { getOwn } from "@auaust/toolkit/object";
 
+import { noFallback } from "#batiment/effects/constants";
 import { rankMember } from "#batiment/effects/utils/rankMember";
 import type { EffectGlobal } from "#batiment/effects/types/EffectGlobal";
 import type { EffectGlobals } from "#batiment/effects/types/EffectGlobals";
@@ -18,7 +19,7 @@ function rankEntry(
       {
         ...effects,
         ranks: [{ [key]: entry }],
-        fallback: undefined,
+        fallback: noFallback,
       },
       key,
       rest,

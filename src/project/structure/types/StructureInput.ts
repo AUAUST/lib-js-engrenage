@@ -18,7 +18,7 @@ export interface StructureInput {
       purpose: string
     })[] | undefined)
     /**
-     * Levels of external modules, as a record of specifier glob to entry. A `node:` key also ranks its bare specifier. An entry is a level or `{ level, evaluation?, symbols?: { [memberPath]: level } }`, each member path an export name followed by the dotted members below it; `symbols.default` ranks the default export. An export or a member below it takes the level of the longest member path starting it that an entry lists in `symbols`, the first entry listing it winning, configured entries before the shipped table, else the level of the first entry matching its module, an exact specifier before any glob, else `fallback`. A member invoked through a namespace import takes its export's level. A module evaluates at the `evaluation` of the first entry stating one, configured entries before the shipped table, else at the purest level; a module nothing ranks evaluates at `fallback`.
+     * Levels of external modules, as a record of specifier glob to entry. A `node:` key also ranks its bare specifier. An entry is a level or `{ level, evaluation?, symbols?: { [memberPath]: level } }`, each member path an export name followed by the dotted members below it; `symbols.default` ranks the default export. An export or a member below it takes the level of the longest member path starting it that an entry lists in `symbols`, the first entry listing it winning, configured entries before the shipped table, else the level of the first entry matching its module, an exact specifier before any glob, else `fallback.packages`. A member invoked through a namespace import takes its export's level. A module evaluates at the `evaluation` of the first entry stating one, configured entries before the shipped table, else at the purest level; a module nothing ranks evaluates at `fallback.packages`.
      * @default none, so only the shipped table applies
      */
     modules?: ({
@@ -47,10 +47,20 @@ export interface StructureInput {
       })
     } | undefined)
     /**
-     * Level of what nothing else ranks: an import nothing resolves, an external module, or a global the project declares or nothing declares. Unset, these are unchecked. A global TypeScript's libraries or a package declares never takes it.
-     * @default none, so unranked imports and globals are unchecked
+     * Levels of what nothing else ranks, by who declares it. A global TypeScript's libraries or a package declares takes neither.
      */
-    fallback?: (string | undefined)
+    fallback?: ({
+      /**
+       * Level of what the project declares or nothing declares that nothing else ranks: an import nothing resolves, and a global the project declares or nothing declares.
+       * @default none, so unresolved imports and the project's unranked globals are unchecked
+       */
+      project?: (string | undefined)
+      /**
+       * Level of what a package declares that nothing else ranks: an external module.
+       * @default none, so unranked external modules are unchecked
+       */
+      packages?: (string | undefined)
+    } | undefined)
   } | undefined)
   /**
    * Whether every domain exposes its index under `<subpath>/internals`, with no stability guarantee.

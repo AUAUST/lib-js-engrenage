@@ -191,7 +191,7 @@ entries:
       - src/tools/eslint/effects/operations/createGlobalCharger.ts:62
       - src/tools/eslint/effects/constants.ts:27
     why: "Follows #1036, which charges only project-declared globals"
-    want: Built-in, DOM and @types/node globals ranked, so every unranked global can be charged the fallback
+    want: Built-in, DOM and @types/node globals ranked, and globals that libraries declare charged the fallback.packages level
     created: 2026-11-28T09:13:47Z
   - id: BL-edb17f
     title: "External modules declaring sideEffects: false still evaluate at the fallback level"

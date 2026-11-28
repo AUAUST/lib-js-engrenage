@@ -9,6 +9,7 @@ import {
   type TypeChecker,
 } from "typescript";
 
+import { noFallback } from "#batiment/effects/constants";
 import {
   rankMember,
   rankUnit,
@@ -27,8 +28,8 @@ import type { Directory } from "#types/Directory";
  * Ranks the modules and bindings a file imports: one a bundler erases by
  * `erased`, keyed by glob over its specifier's last segment, an internal one by
  * its entity's ceilings, a binding its effect doc tag invokes at, an external one
- * by the configured and shipped ranks, and one nothing resolves at `fallback`,
- * as a global no library declares.
+ * by the configured and shipped ranks, else at the `packages` fallback, and one
+ * nothing resolves at the `project` fallback, as a global no library declares.
  */
 export function createEffectRanker({
   program,
@@ -51,7 +52,7 @@ export function createEffectRanker({
   const erasing: ResolvedEffects = {
     ...effects,
     ranks: [erased],
-    fallback: undefined,
+    fallback: noFallback,
   };
 
   function rankedModule(specifier: string, target: RankedTarget): RankedUnit {
@@ -71,11 +72,11 @@ export function createEffectRanker({
   }
 
   /**
-   * The configured `fallback` rank of code lint cannot rank, `undefined`
-   * while unset.
+   * The configured `project` fallback rank of code lint cannot rank,
+   * `undefined` while unset.
    */
   function rankUnrankable(): RankedUnit | undefined {
-    const { fallback } = effects;
+    const { project: fallback } = effects.fallback;
 
     return fallback === undefined
       ? undefined
@@ -98,12 +99,12 @@ export function createEffectRanker({
   }
 
   /**
-   * The configured `fallback` level of the global `name` when no source ranks
-   * it, `undefined` while unset or when TypeScript's libraries, a package or the
-   * checker itself declares it.
+   * The configured `project` fallback level of the global `name` when no source
+   * ranks it, `undefined` while unset or when TypeScript's libraries, a package
+   * or the checker itself declares it.
    */
   function rankUnrankedGlobal(name: string): string | undefined {
-    const { fallback } = effects;
+    const { project: fallback } = effects.fallback;
 
     if (fallback === undefined) {
       return;
@@ -191,8 +192,8 @@ export function createEffectRanker({
 
   /**
    * The rank of the module `specifier` loads, `module` once resolved: its role's
-   * ceilings, else its configured rank, `undefined` for an external module
-   * nothing ranks; `fallback` when nothing resolves it.
+   * ceilings, else its configured rank, else the `packages` fallback for an
+   * external module; the `project` fallback when nothing resolves it.
    */
   function rankModule(
     module: Symbol | undefined,
@@ -217,8 +218,8 @@ export function createEffectRanker({
 
   /**
    * The rank of the member path `path` of the binding `specifier` exports, its
-   * export's name first, that `symbol` declares, `undefined` for an external
-   * binding nothing ranks.
+   * export's name first, that `symbol` declares, the `packages` fallback for an
+   * external binding nothing ranks.
    */
   function rankBinding(
     symbol: Symbol | undefined,

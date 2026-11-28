@@ -205,3 +205,11 @@ entries:
     why: "~20 ms of each config load, e.g. metalbrain --help at ~280 ms: the workspace file is parsed before checking the start directory for a config"
     want: pnpm-workspace.yaml read only when climbing past a directory without a config, semver loaded only for an extension declaring a range
     created: 2026-11-28T02:08:14Z
+  - id: BL-9303dc
+    title: Option paths joined with dots cannot name a key holding a dot
+    sites:
+      - src/project/config/utils/flattenInput.ts:4
+      - src/foundation/options/utils/findValueOrigin.ts:37
+      - src/foundation/options/utils/applyInputDefaults.ts:121
+    want: option and layer paths held as segment arrays, so dotted keys merge per key across layers and trace to their origin
+    created: 2026-11-28T21:03:44Z

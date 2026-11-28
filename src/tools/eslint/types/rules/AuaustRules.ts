@@ -81,16 +81,17 @@ export interface AuaustRules {
    * evaluates, side-effect imports included, and what invoking a binding does
    * against the ceiling of the position invoking it, inside a function the level
    * its effect doc tag declares, else the invocation ceiling. An effect doc tag
-   * stays within the invocation ceiling, and invoking a tagged binding costs
-   * its tag. A global the environment ranks costs its rank once invoked, and
-   * its member's rank once read, as does a ranked member path of an external
-   * binding. A write costs a fixed level by who owns the state it changes,
-   * and reading a `let` or `var` another function declares costs `observing`,
-   * unless the reader runs only inside that function's invocations, as a local
-   * function it only calls directly, which owns that state as its declarer
-   * does. A module nothing resolves costs the configured fallback, and one the
-   * environment's bundler erases costs nothing. What lint cannot prove passes,
-   * left to `auaust/import-effect-hints`.
+   * stays within the invocation ceiling, and invoking a tagged binding costs its
+   * tag. A global the environment ranks costs its rank once invoked, and its
+   * member's rank once read, as does a ranked member path of an external binding.
+   * A write costs a fixed level by who owns the state it changes, and reading
+   * a `let` or `var` another function declares costs `observing`, unless the
+   * reader runs only inside that function's invocations, as a local function it
+   * only calls directly, which owns that state as its declarer does. An external
+   * module nothing ranks costs the configured `packages` fallback, a module
+   * nothing resolves and a global the project declares or nothing declares the
+   * `project` fallback, and a module the environment's bundler erases costs
+   * nothing. What lint cannot prove passes, left to `auaust/import-effect-hints`.
    */
   "auaust/import-effects"?: Rule<[]>;
   /**

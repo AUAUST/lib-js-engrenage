@@ -42,13 +42,18 @@ export function resolveEffects({
   ranks,
   defaults,
   globals = {},
-  fallback,
+  fallback: { project, packages } = {},
 }: {
   levels?: readonly EffectLevel[] | undefined;
   ranks?: EffectRanks | undefined;
   defaults?: EffectRanks | undefined;
   globals?: EffectGlobals | undefined;
-  fallback?: string | undefined;
+  fallback?:
+    | {
+        project?: string | undefined;
+        packages?: string | undefined;
+      }
+    | undefined;
 }): ResolvedEffects {
   const described = declared.map(describeLevel);
   const purposes = record(described);
@@ -82,8 +87,12 @@ export function resolveEffects({
     }
   }
 
-  if (fallback !== undefined) {
-    assertLevel(fallback, "The fallback");
+  if (project !== undefined) {
+    assertLevel(project, "The project fallback");
+  }
+
+  if (packages !== undefined) {
+    assertLevel(packages, "The packages fallback");
   }
 
   for (const source of sources) {
@@ -103,6 +112,6 @@ export function resolveEffects({
     purposes: freeze(purposes),
     ranks: freeze(sources),
     globals: freeze(globals),
-    fallback,
+    fallback: freeze({ project, packages }),
   });
 }
