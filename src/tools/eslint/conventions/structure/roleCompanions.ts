@@ -8,7 +8,6 @@ import { defineConvention } from "#tools/eslint/utils/defineConvention";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
 
 export default defineConvention({
-  files: ["files.src", "files.scripts", "files.tooling", "files.tests"],
   sections: { entities: "entities" },
   rule: ({ entities }, { root }) => {
     return defineStructureRule({

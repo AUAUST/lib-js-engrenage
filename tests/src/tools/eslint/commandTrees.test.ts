@@ -20,6 +20,9 @@ async function createLinter() {
     "scripts/codegen/index.ts": "export default 1;\n",
     "scripts/codegen/actions/apis.ts": command,
     "scripts/codegen/operations/generateThing.ts": "export const generateThing = 1;\n",
+    "bin/index.ts": "export default 1;\n",
+    "bin/executable.ts": "await Promise.resolve();\n",
+    "bin/actions/apis.ts": command,
   });
 
   const eslint = new ESLint({
@@ -75,5 +78,15 @@ describe("command trees", () => {
     for (const file of ["scripts/pnpm.ts", "scripts/codegen/apis.ts"]) {
       expect(await lint(file, "export const apis = 1;\n")).toEqual([]);
     }
+  });
+
+  test("hold bin's roles to their contracts", async () => {
+    const { lint } = await createLinter();
+
+    expect(await lint("bin/actions/apis.ts", command)).toEqual([]);
+
+    expect(
+      await lint("bin/actions/apis.ts", "export const apis = 1;\n"),
+    ).toEqual(["auaust/role-exports"]);
   });
 });

@@ -5,7 +5,6 @@ import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
 const metadata = /^[A-Z][A-Z0-9_]*$/;
 
 export default defineConvention({
-  files: ["files.src", "files.scripts", "files.tooling"],
   sections: { entities: "entities" },
   rule: ({ entities }) => {
     return defineStructureRule({

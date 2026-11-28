@@ -52,7 +52,6 @@ export function defineEffectConvention({
   };
 }): Convention {
   return defineConvention({
-    files: ["files.src", "files.scripts", "files.tooling", "files.tests"],
     typeAware: true,
     severity,
     sections: {

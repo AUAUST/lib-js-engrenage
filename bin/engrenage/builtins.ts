@@ -5,10 +5,10 @@ import {
   option,
   type CommandDeclaration,
 } from "#nexus/cli/index";
+import { scriptsSource } from "#tools/nexus/index";
 import { defineToolCommand } from "#workflows/cli/index";
 
 import pnpm from "#bin/engrenage/pnpm/index";
-import scripts from "#bin/engrenage/scripts";
 
 const builtins: readonly CommandDeclaration[] = [
   command({
@@ -103,7 +103,7 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "run",
     description: "Run a project script: a program a directory of the scripts environment holds, whatever engrenage's own commands are named.",
-    subcommands: [scripts],
+    subcommands: [scriptsSource()],
   }),
   command({
     name: "link",

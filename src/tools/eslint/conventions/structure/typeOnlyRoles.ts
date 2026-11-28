@@ -11,7 +11,6 @@ const allowed = new Set([
 ]);
 
 export default defineConvention({
-  files: ["files.src", "files.scripts", "files.tooling", "files.tests"],
   sections: { entities: "entities" },
   rule: ({ entities }) => {
     return defineStructureRule({

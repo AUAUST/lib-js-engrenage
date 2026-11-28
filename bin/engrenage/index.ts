@@ -1,7 +1,6 @@
 import { command } from "#nexus/cli/index";
+import { extensionsSource, scriptsSource } from "#tools/nexus/index";
 
-import extensions from "#bin/engrenage/extensions";
-import scripts from "#bin/engrenage/scripts";
 import packageJson from "#package.json" with { type: "json" };
 
 export default command({
@@ -12,7 +11,7 @@ export default command({
     () => {
       return import("#bin/engrenage/builtins");
     },
-    extensions,
-    scripts,
+    extensionsSource(),
+    scriptsSource(),
   ],
 });

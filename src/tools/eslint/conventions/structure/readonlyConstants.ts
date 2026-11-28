@@ -3,7 +3,6 @@ import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
 import { isDeeplyReadonly } from "#tools/eslint/utils/isDeeplyReadonly";
 
 export default defineConvention({
-  files: ["files.src", "files.scripts", "files.tooling"],
   typeAware: true,
   sections: { entities: "entities" },
   rule: ({ entities }) => {

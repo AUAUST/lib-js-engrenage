@@ -24,7 +24,6 @@ function findNode(
 }
 
 export default defineConvention({
-  files: ["files.src", "files.scripts", "files.tooling", "files.tests"],
   sections: { entities: "entities", structure: "structure" },
   rule: ({ entities, structure: structures }, { root }) => {
     return defineStructureRule({
