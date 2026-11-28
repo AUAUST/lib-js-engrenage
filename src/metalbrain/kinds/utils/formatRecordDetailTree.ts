@@ -60,9 +60,9 @@ function createEntryNode(
 }
 
 /**
- * The tree of `records` as `createRecordTree` makes it, every entry headed by
- * its ID and its kind's title field, then each other field, its `created` and
- * its taps on a line under it, a list's items under their field.
+ * The tree `createRecordTree` makes of `records`, each entry headed by its
+ * ID and title, its other fields, `created` and taps on lines under it, list
+ * items under their field.
  */
 export function formatRecordDetailTree(
   records: readonly SearchedRecord[],

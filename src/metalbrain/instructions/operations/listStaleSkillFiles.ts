@@ -12,7 +12,17 @@ import type { File } from "#types/File";
 export async function listStaleSkillFiles(
   filesystem: Filesystem,
   skillFile: File,
-  skill: { reference: string; files: readonly { file: File }[] },
+  skill: {
+    /**
+     * Reference of the skill's body, which the references of its supporting
+     * files sit beside.
+     */
+    reference: string;
+    /**
+     * Files the skill's rendering generates, never stale.
+     */
+    files: readonly { file: File }[];
+  },
 ): Promise<readonly File[]> {
   const stale: File[] = [];
 

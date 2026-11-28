@@ -9,13 +9,20 @@ import type { ListedRecord, RecordKind } from "#metalbrain/records/index";
 // @debt the `category` flag branches backlog's line format only; a kind declaring its own line parts would let trees and lists compose them
 /**
  * A listed entry of `kind` on one line, as its kind's `list` prints it, its tap
- * count closing the line once it has taps; `category: false` leaves out the
- * category output shows above the line.
+ * count closing the line once it has taps.
  */
 export function formatRecordLine(
   kind: RecordKind,
   record: ListedRecord,
-  { category = true }: { category?: boolean } = {},
+  {
+    category = true,
+  }: {
+    /**
+     * `false` leaves out the backlog entry's category, for output showing
+     * it above the line.
+     */
+    category?: boolean;
+  } = {},
 ): string {
   const formatBacklog = category
     ? formatBacklogEntryLine

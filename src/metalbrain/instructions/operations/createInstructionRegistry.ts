@@ -60,7 +60,13 @@ export async function createInstructionRegistry({
   facts,
   contributions,
 }: {
+  /**
+   * Values the entries' conditions are evaluated against.
+   */
   facts: MetalbrainFacts;
+  /**
+   * Entries extensions register, each with the package shipping its body.
+   */
   contributions: readonly ContributedInstruction[];
 }): Promise<InstructionRegistry> {
   const root = resolveMetalbrainRoot();

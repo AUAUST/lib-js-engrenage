@@ -9,6 +9,13 @@ const metadataSchema = looseObject({
   paths: optional(array(string())),
 });
 
+/**
+ * Splits an instruction file into its frontmatter, as written, as YAML and
+ * parsed, and its body, with the `paths` its frontmatter scopes it to.
+ *
+ * @throws {Error} The frontmatter is unclosed, invalid YAML, or holds `paths`
+ * other than a list of strings.
+ */
 export function parseInstruction(content: string, file: File) {
   const split = splitFrontmatter(content);
 

@@ -25,9 +25,9 @@ function groupNodes(
 }
 
 /**
- * The compact tree of `records`: each kind under its name, then, for a kind
- * keeping categories, each category under it, then each entry as `toNode` makes
- * it, in the order they first appear.
+ * The compact tree of `records`: each kind under its name, the categories
+ * of a kind keeping them under it, then each entry as `toNode` makes it,
+ * in first-seen order.
  */
 export function createRecordTree(
   records: readonly SearchedRecord[],

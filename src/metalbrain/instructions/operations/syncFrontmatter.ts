@@ -32,6 +32,12 @@ function readPreserved(comments: readonly string[]): Set<string> {
   return preserved;
 }
 
+/**
+ * `content` with its generated frontmatter keys synced, unchanged when they
+ * already are, and without frontmatter once none is left.
+ *
+ * @throws {Error} The frontmatter is invalid YAML or no mapping.
+ */
 export function syncFrontmatter(
   content: string,
   { keys: generatedKeys, values }: GeneratedFrontmatter,

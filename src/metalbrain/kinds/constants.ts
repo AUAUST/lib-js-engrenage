@@ -11,6 +11,9 @@ export const recordKinds = freeze([
   ...logKinds,
 ] as const) satisfies readonly RecordKind[];
 
+/**
+ * Globs of every agent record file, the legacy logs included.
+ */
 export const recordFiles = freeze([
   ...legacyLogs.map(({ file }) => file),
   ...recordKinds.map(({ location }) => {

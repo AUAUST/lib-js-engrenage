@@ -10,7 +10,13 @@ export function listReferenceFiles({
   filesystem,
   instructionFiles,
 }: {
+  /**
+   * Project filesystem the globs match in.
+   */
   filesystem: Filesystem;
+  /**
+   * Globs of the instruction files, from the `agents` config.
+   */
   instructionFiles: Globs;
 }): Promise<readonly File[]> {
   return filesystem.glob(instructionFiles);

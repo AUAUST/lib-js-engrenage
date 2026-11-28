@@ -89,12 +89,11 @@ async function rewriteQuotes(
 }
 
 /**
- * Gives each entry of every record kind still holding a former `YYMMDD-xxxx`
- * ID a new ID of its kind, adds each former ID with its new ones to
- * `.ai/renamed-ids.yml`, rewrites each quote of a renamed ID, then regenerates
- * each kind's index. A kind's own files quote its own entry for a former ID
- * entries of several kinds shared; the agent records and `instructionFiles` keep
- * such a quote, which names no single entry.
+ * Gives each entry holding a former `YYMMDD-xxxx` ID a new ID of its kind,
+ * records each mapping in `renamedRecordIdsFile`, rewrites the quotes of renamed
+ * IDs in the records, `backlogReferenceFiles` and `instructionFiles`, then
+ * regenerates each kind's index. A former ID several kinds shared is rewritten
+ * only in each kind's own files.
  *
  * @returns Each former ID renamed, with its new IDs.
  * @throws {Error} When two entries of one kind hold the same former ID,

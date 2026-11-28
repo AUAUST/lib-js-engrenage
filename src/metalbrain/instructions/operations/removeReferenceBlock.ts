@@ -1,6 +1,10 @@
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction";
 import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers";
 
+/**
+ * `content` without the blocks of `reference`, each up to its end marker or the
+ * next block, nor the blank lines they leave; `undefined` when no body remains.
+ */
 export function removeReferenceBlock(
   content: string,
   reference: string,

@@ -34,9 +34,7 @@ function isKind<Kind extends InstructionKind>(kind: Kind) {
 /**
  * The active registry entries of a kind, in registry order, each with its
  * file's title and description and its body, rendered when a renderer is given.
- * `conditional` marks an entry a host contributed or a condition gates. With
- * `supporting`, each also lists the files its package ships in the directory
- * named after it beside its body, rendered alike.
+ * `conditional` marks an entry a host contributed or a condition gates.
  *
  * @throws {Error} A body's frontmatter holds more than its title and description.
  */
@@ -49,6 +47,10 @@ export async function getRegisteredTemplates<Kind extends InstructionKind>(
   }: {
     instructions: InstructionRegistry;
     renderer?: FragmentRenderer | undefined;
+    /**
+     * Also lists, for each entry, the files its package ships in the directory
+     * named after it beside its body, rendered alike.
+     */
     supporting?: boolean;
   },
 ) {

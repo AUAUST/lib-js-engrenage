@@ -1,9 +1,8 @@
 import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers";
 
 /**
- * The `@reference` blocks of an instruction file with an argument, in order, each
- * with the text from its marker line to the next marker, leaving out markers
- * inside code, which show markers rather than open blocks.
+ * The `@reference` blocks naming a reference in an instruction file, each with the
+ * text from its marker's next line to the next marker; markers in code open none.
  */
 export function listReferenceBlocks(
   content: string,

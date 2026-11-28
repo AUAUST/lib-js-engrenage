@@ -2,17 +2,30 @@ import type { InstructionEntry } from "#metalbrain/instructions/ports/Instructio
 import type { File } from "#types/File";
 
 /**
- * An instruction registry entry resolved to its Markdown body: the file, its
- * package specifier, the root of the package shipping it, whether its condition
- * holds and whether a host contributed it.
+ * An instruction registry entry resolved to its Markdown body.
  */
 export interface RegisteredInstruction<
   Entry extends InstructionEntry = InstructionEntry,
 > {
   readonly entry: Entry;
+  /**
+   * File of the body.
+   */
   readonly source: File;
+  /**
+   * Package specifier of the body.
+   */
   readonly reference: string;
+  /**
+   * Root of the package shipping the body.
+   */
   readonly origin: URL;
+  /**
+   * Whether the entry's condition holds.
+   */
   readonly active: boolean;
+  /**
+   * Whether a host contributed the entry.
+   */
   readonly contributed: boolean;
 }

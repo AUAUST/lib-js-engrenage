@@ -1,5 +1,8 @@
 import type { Globs } from "#types/Globs";
 
+/**
+ * A rule file a rule generator asks sync to write.
+ */
 export interface GeneratedRule {
   /**
    * Path of the rule file in the rules directory, without `.md`: the generator's

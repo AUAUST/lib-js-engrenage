@@ -35,8 +35,20 @@ export async function resolveAgentReference(
     resolve,
     agents,
   }: {
+    /**
+     * Resolves paths against the project root.
+     */
     resolve(...paths: string[]): string;
-    agents: { snippetsDir: Directory | undefined };
+    /**
+     * Resolved `agents` config section, read for its snippets directory.
+     */
+    agents: {
+      /**
+       * Directory of the project's snippets, overriding the references
+       * named after them.
+       */
+      snippetsDir: Directory | undefined;
+    };
   },
   reference: string,
   from: File,

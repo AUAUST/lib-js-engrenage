@@ -1,20 +1,29 @@
+import type { SkillRendering } from "#metalbrain/instructions/types/SkillRendering";
 import type { BlockFillers } from "#types/BlockFillers";
-import type { Directory } from "#types/Directory";
 
 /**
- * Fills a block naming one of `files`, a skill's supporting or shared files,
- * with the repository-relative path of its copy beside the skill in the given
- * skills directory, and passes the name to `onFill`.
+ * Fills a block naming one of `files` with the repository-relative path of its
+ * copy beside the installed skill, and passes the name to `onFill`.
  */
 export function createSkillFileFiller(
-  { directory, skill }: { directory: Directory; skill: string },
+  { directory, skill }: Pick<SkillRendering, "directory" | "skill">,
   {
     kind,
     files,
     onFill,
   }: {
+    /**
+     * Whether `files` are the skill's supporting or shared files, as
+     * errors name them.
+     */
     kind: "supporting" | "shared";
+    /**
+     * Files of that kind a block may name.
+     */
     files: readonly string[];
+    /**
+     * Called with each file a block names.
+     */
     onFill?: ((file: string) => void) | undefined;
   },
 ): BlockFillers[string] {

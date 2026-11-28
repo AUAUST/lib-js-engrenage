@@ -3,9 +3,16 @@ import { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenc
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { File } from "#types/File";
 
+/**
+ * Each reference the blocks of the installed rule files name, with the files
+ * holding its blocks.
+ */
 export async function getRuleReferences({
   filesystem,
 }: {
+  /**
+   * Project filesystem the rule files are read from.
+   */
   filesystem: Filesystem;
 }): Promise<ReadonlyMap<string, readonly File[]>> {
   const references = new Map<string, File[]>();
