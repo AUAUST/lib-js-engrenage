@@ -11,6 +11,7 @@ import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode";
 import type { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker";
 import type { HintedUnit } from "#tools/eslint/effects/types/HintedUnit";
 import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge";
+import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
 
 type ImportNode = Parameters<
@@ -25,8 +26,6 @@ type VariableDeclaratorNode = Extract<
   SyntaxNode,
   { type: "VariableDeclarator" }
 >;
-
-type Access = NonNullable<ReturnType<typeof accessOf>>;
 
 function localName(pattern: SyntaxNode): string | undefined {
   if (pattern.type === "Identifier") {
@@ -130,7 +129,7 @@ export function createImportCharger({
     local,
   }: {
     specifier: string;
-    accesses: Iterable<Access>;
+    accesses: Iterable<SyntaxAccess>;
     symbol: Symbol | undefined;
     name: string;
     local: string;
@@ -167,7 +166,7 @@ export function createImportCharger({
     local,
   }: {
     specifier: string;
-    accesses: Iterable<Access>;
+    accesses: Iterable<SyntaxAccess>;
     module: Symbol | undefined;
     local: string | undefined;
   }) {
@@ -273,7 +272,7 @@ export function createImportCharger({
     declarator: VariableDeclaratorNode,
     module: Symbol,
     specifier: string,
-    escape: (site: SyntaxNode) => Access,
+    escape: (site: SyntaxNode) => SyntaxAccess,
   ) {
     const { id } = declarator;
 
@@ -360,7 +359,7 @@ export function createImportCharger({
     const ancestors = sourceCode.getAncestors(node);
     const runner = runnerOf([...ancestors, node]);
 
-    function escape(site: SyntaxNode): Access {
+    function escape(site: SyntaxNode): SyntaxAccess {
       return {
         site,
         members: [],

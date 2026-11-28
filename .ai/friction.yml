@@ -1420,3 +1420,8 @@ entries:
     tried: eslint --stdin-filename for a new scripts/app/executable.ts
     stopped: project service rejects unknown paths; probed under existing file names
     created: 2026-11-28T09:17:35Z
+  - id: FR-4d981f
+    subject: untracked file recreated during stash
+    tried: stash -u to reproduce pre-fix build
+    stopped: pop refused; diffed and dropped stash
+    created: 2026-11-28T19:42:08Z

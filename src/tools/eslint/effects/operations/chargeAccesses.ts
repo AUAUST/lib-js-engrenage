@@ -1,7 +1,7 @@
 import type { HintedUnit } from "#tools/eslint/effects/types/HintedUnit";
 import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge";
+import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
-import type { accessOf } from "#tools/eslint/effects/utils/accessOf";
 
 /**
  * Passes to `append`, by the function or class running it, what each of `accesses`
@@ -10,7 +10,7 @@ import type { accessOf } from "#tools/eslint/effects/utils/accessOf";
  * `pass` charges what invoking it costs.
  */
 export function chargeAccesses(
-  accesses: Iterable<NonNullable<ReturnType<typeof accessOf>>>,
+  accesses: Iterable<SyntaxAccess>,
   append: (runner: SyntaxNode | undefined, pending: PendingCharge) => void,
   rank: (
     members: readonly string[],

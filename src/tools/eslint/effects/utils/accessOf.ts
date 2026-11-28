@@ -3,6 +3,7 @@ import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy";
 import { isWritten } from "#tools/eslint/effects/utils/isWritten";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf";
 import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName";
+import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
 
 const transparentTypes: ReadonlySet<string> = new Set([
@@ -26,7 +27,7 @@ function memberName(member: SyntaxNode): string | undefined {
 export function accessOf(
   ancestors: readonly SyntaxNode[],
   identifier: SyntaxNode,
-) {
+): SyntaxAccess | undefined {
   const members: string[] = [];
 
   let child = identifier;

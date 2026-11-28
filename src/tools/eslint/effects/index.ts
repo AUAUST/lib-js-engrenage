@@ -16,5 +16,6 @@ export type * from "#tools/eslint/effects/types/HintedUnit";
 export type * from "#tools/eslint/effects/types/LocalCall";
 export type * from "#tools/eslint/effects/types/PendingCharge";
 export type * from "#tools/eslint/effects/types/RankedUnit";
+export type * from "#tools/eslint/effects/types/SyntaxAccess";
 export type * from "#tools/eslint/effects/types/SyntaxNode";
 // @end
