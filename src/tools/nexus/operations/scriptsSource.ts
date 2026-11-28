@@ -1,5 +1,6 @@
 import { join } from "node:path";
 
+import { nodeCondition } from "#constants";
 import { directorySource, type CommandLoader } from "#nexus/cli/index";
 import { scriptEntry, scriptExecutable } from "#tools/nexus/constants";
 import type { Directories } from "#types/Directories";
@@ -24,8 +25,9 @@ async function readScriptsDirectories(): Promise<Directories> {
 /**
  * Declares the loader of the project's scripts: a command per directory of its
  * scripts environment's directories holding a program, by the `programs` layout,
- * loading the project's config only once called; shadowable, so a command
- * engrenage provides keeps its name.
+ * loading the project's config only once called, its executables resolving
+ * modules under engrenage's Node condition; shadowable, so a command engrenage
+ * provides keeps its name.
  *
  * @pure
  */
@@ -34,6 +36,7 @@ export function scriptsSource(): CommandLoader {
     directories: readScriptsDirectories,
     entry: scriptEntry,
     executable: scriptExecutable,
+    conditions: [nodeCondition],
     shadowable: true,
   });
 }

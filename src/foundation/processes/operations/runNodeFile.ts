@@ -4,9 +4,9 @@ import type { Directory } from "#types/Directory";
 import type { File } from "#types/File";
 
 /**
- * Runs `file` with `args` in a Node process of the running Node, sharing
- * the terminal, in `cwd` when given; a signal ending it is raised again on
- * the running process.
+ * Runs `file` with `args` in a Node process of the running Node, sharing the
+ * terminal, in `cwd` when given and resolving modules under `conditions` too; a
+ * signal ending it is raised again on the running process.
  *
  * @returns The exit code, 1 when a signal ended it.
  * @throws {unknown} The reason of `signal` when it aborts the run, or
@@ -15,9 +15,15 @@ import type { File } from "#types/File";
 export function runNodeFile(
   file: File,
   args: readonly string[],
-  { cwd, signal }: { cwd?: Directory; signal: AbortSignal },
+  {
+    cwd,
+    conditions = [],
+    signal,
+  }: { cwd?: Directory; conditions?: readonly string[]; signal: AbortSignal },
 ): Promise<number> {
-  const child = spawn(process.execPath, [file, ...args], {
+  const options = conditions.map((condition) => `--conditions=${condition}`);
+
+  const child = spawn(process.execPath, [...options, file, ...args], {
     stdio: "inherit",
     signal,
     ...(cwd === undefined ? {} : { cwd }),

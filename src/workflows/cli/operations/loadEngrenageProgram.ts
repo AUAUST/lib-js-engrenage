@@ -1,3 +1,5 @@
+import { nodeCondition } from "#constants";
+import { addImportConditions } from "#foundation/modules/index";
 import {
   isDebugEnvironment,
   program,
@@ -41,10 +43,11 @@ async function reportStaleBarrel(
 /**
  * Loads the engrenage program named `name` for nexus's `launch`: imports the
  * linked checkout's executable instead when the project in the working directory
- * links another copy of its package, else declares the program over the root
- * `load` resolves to, run with its failure handler, the `debug` config key and
- * the hand fix of a stale barrel leading its error. A stale barrel keeping it
- * from loading is reported with its hand fix, its stack shown when the program's
+ * links another copy of its package, else resolves the modules it loads next
+ * under engrenage's Node condition and declares the program over the root `load`
+ * resolves to, run with its failure handler, the `debug` config key and the
+ * hand fix of a stale barrel leading its error. A stale barrel keeping it from
+ * loading is reported with its hand fix, its stack shown when the program's
  * debug variable is on.
  *
  * @returns The program to launch, or `undefined` once the run is over.
@@ -66,6 +69,8 @@ export async function loadEngrenageProgram(
     if (deferred !== undefined) {
       return void (await import(deferred));
     }
+
+    addImportConditions([nodeCondition]);
 
     const { root, ...settings } = await load();
 

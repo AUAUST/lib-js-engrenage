@@ -121,6 +121,7 @@ describe("aliases", () => {
       "#data/*": "./data/*",
       "#utils/*": {
         types: ["./src/utils/*.ts", "./src/utils/*.tsx"],
+        engrenage: "./src/utils/*.ts",
         default: "./src/utils/*",
       },
       "#constants": {
@@ -178,6 +179,7 @@ describe("aliases", () => {
 
     expect((await read("package.json")).imports["#ui/*"]).toEqual({
       types: ["./admin/ui/*.ts", "./admin/ui/*.tsx"],
+      engrenage: "./admin/ui/*.ts",
       default: "./admin/ui/*",
     });
   });
@@ -317,6 +319,7 @@ describe("aliases", () => {
       JSON.parse(project.read("package.json")).imports["#config/*"],
     ).toEqual({
       types: ["./src/config/*.ts"],
+      engrenage: "./src/config/*.ts",
       default: "./src/config/*",
     });
 

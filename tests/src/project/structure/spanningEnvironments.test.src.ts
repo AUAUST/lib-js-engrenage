@@ -76,6 +76,7 @@ describe("namespaces spanning several environments", () => {
 
     expect(JSON.parse(project.read("package.json")).imports["#ui/*"]).toEqual({
       types: ["./admin/ui/*.ts", "./admin/ui/*.tsx"],
+      engrenage: "./admin/ui/*.ts",
       default: "./admin/ui/*",
     });
 

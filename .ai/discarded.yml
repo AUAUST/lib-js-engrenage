@@ -1119,3 +1119,8 @@ entries:
     need: a Node-only .ts target beside the extensionless default
     reason: Vite resolves module-sync, and node for SSR and Vitest, so .tsx aliases would break there
     created: 2026-11-28T09:14:46Z
+  - id: DS-59c0b7
+    subject: NODE_OPTIONS --conditions for spawned processes
+    need: spawned programs resolving the engrenage condition
+    reason: leaks to every Node process, tools included; issue fixed explicit --conditions
+    created: 2026-11-28T09:59:30Z

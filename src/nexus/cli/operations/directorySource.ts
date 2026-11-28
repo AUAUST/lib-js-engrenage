@@ -54,7 +54,11 @@ async function loadProgramRoot(file: File): Promise<CommandDeclaration> {
   return declared.root;
 }
 
-function forwardExecutable(name: string, file: File): CommandDeclaration {
+function forwardExecutable(
+  name: string,
+  file: File,
+  conditions: readonly string[],
+): CommandDeclaration {
   return forwardingCommand({
     name,
     async action() {
@@ -62,6 +66,7 @@ function forwardExecutable(name: string, file: File): CommandDeclaration {
 
       return async (args: string[]) => {
         process.exitCode = await runNodeFile(file, args, {
+          conditions,
           signal: getRunContext().signal,
         });
       };
@@ -72,7 +77,11 @@ function forwardExecutable(name: string, file: File): CommandDeclaration {
 async function mountDirectory(
   directory: Directory,
   name: string,
-  { entry, executable }: { entry: File; executable: File },
+  {
+    entry,
+    executable,
+    conditions,
+  }: { entry: File; executable: File; conditions: readonly string[] },
 ): Promise<CommandMount | undefined> {
   const entryFile = join(directory, name, entry);
   const executableFile = join(directory, name, executable);
@@ -97,7 +106,9 @@ async function mountDirectory(
       name,
       origin: executableFile,
       load() {
-        return Promise.resolve(forwardExecutable(name, executableFile));
+        return Promise.resolve(
+          forwardExecutable(name, executableFile, conditions),
+        );
       },
     });
   }
@@ -106,14 +117,15 @@ async function mountDirectory(
 /**
  * Declares a loader of the commands the subdirectories of `directories` hold,
  * relative to the working directory, listed when it loads, each named after its
- * subdirectory, two directories holding one name failing as a configuration error
- * where every subcommand of its group loads: one holding `entry` mounts the root
- * of the program the module default-exports, loaded only on a match or where
- * every subcommand of its group loads, to run in the current run; one holding
- * only `executable` runs that module in a Node process of its own, passing it
- * every argument after its name as a package script would, its exit code the
- * run's. A missing directory holds no command; with `shadowable`, a name an
- * earlier subcommand or loader provides yields to it.
+ * subdirectory, two directories holding one name failing as a configuration
+ * error where every subcommand of its group loads: one holding `entry` mounts
+ * the root of the program the module default-exports, loaded only on a match
+ * or where every subcommand of its group loads, to run in the current run; one
+ * holding only `executable` runs that module in a Node process of its own,
+ * resolving modules under `conditions` too, passing it every argument after its
+ * name as a package script would, its exit code the run's. A missing directory
+ * holds no command; with `shadowable`, a name an earlier subcommand or loader
+ * provides yields to it.
  *
  * @pure
  */
@@ -121,11 +133,13 @@ export function directorySource({
   directories,
   entry,
   executable,
+  conditions = [],
   shadowable = false,
 }: {
   directories: Directories | (() => MaybePromise<Directories>);
   entry: File;
   executable: File;
+  conditions?: readonly string[];
   shadowable?: boolean;
 }): CommandLoader {
   return async () => {
@@ -137,7 +151,11 @@ export function directorySource({
 
         return Promise.all(
           names.map((name) => {
-            return mountDirectory(directory, name, { entry, executable });
+            return mountDirectory(directory, name, {
+              entry,
+              executable,
+              conditions,
+            });
           }),
         );
       }),

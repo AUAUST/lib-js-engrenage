@@ -1,3 +1,7 @@
+// @barrel operations
+export { addImportConditions } from "#foundation/modules/operations/addImportConditions";
+// @end
+
 // @barrel utils
 export { loadLazy } from "#foundation/modules/utils/loadLazy";
 // @end

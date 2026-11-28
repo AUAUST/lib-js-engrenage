@@ -21,6 +21,8 @@ export const changesetsConfig = "@changesets/config";
 
 export const engrenage = `${organization}/${project}` as const;
 
+export const nodeCondition = project;
+
 export const eslint = "eslint";
 
 export const jscpd = "jscpd";
