@@ -41,6 +41,7 @@ taps:
   - {id: FR-7db798, at: 2026-11-28T09:59:36Z, note: also on adding an operation the CLI imports}
   - {id: FR-7db798, at: 2026-11-28T20:44:04Z, note: also on rename via git mv}
   - {id: FR-b6be75, at: 2026-11-28T23:30:50Z, note: eslint unix formatter removed}
+  - {id: FR-bc6670, at: 2026-11-29T12:33:30Z, note: vitest run hides console output}
 entries:
   - id: FR-bf941d
     subject: npm in the repository

@@ -24,9 +24,11 @@ function isExposed({ namespaces }: Scope): boolean {
 export async function resolveScopeExports(
   config: ConfigResolver,
 ): Promise<ReadonlyMap<Directory, Readonly<Record<string, string>>>> {
+  const root = await config.context.scope(rootScope);
+
   const [groups, traits, tree] = await Promise.all([
     config.resolve("workspaces"),
-    config.resolve("traits"),
+    root.resolve("traits"),
     config.resolve("scopes"),
   ]);
 

@@ -94,6 +94,17 @@ async function syncPlacedProject(
   };
 }
 
+const adminEnvironments = {
+  src: {
+    dirs: ["src"],
+  },
+  admin: {
+    preset: "src",
+    dirs: ["admin"],
+    execution: { syntax: "2026-10" },
+  },
+};
+
 describe("produceTsconfigInclude", () => {
   test("includes the globs of the environment", async () => {
     const read = await syncProject({});
@@ -497,6 +508,132 @@ describe("produceTsconfigInclude", () => {
       "src/web/pages/kept.ts",
     ]);
   });
+
+  test("includes the declarations of an imported environment, never in a namespace not granted its directory", async () => {
+    const files = {
+      "admin/env.d.ts": "",
+      "admin/index.ts": "",
+      "scripts/index.ts": "",
+    };
+
+    const layered = {
+      environments: adminEnvironments,
+      src: {
+        dirs: ["src", "admin"],
+        structure: { layers: ["src", "*"] },
+      },
+    };
+
+    const whole = await syncProject(layered, files);
+
+    expect(whole("tsconfig.scripts.json").include).toEqual([
+      "scripts/**/*.ts",
+      "admin/env.d.ts",
+    ]);
+
+    expect(whole("tsconfig.src.json").include).toEqual(["src/**/*.ts"]);
+
+    const scoped = await syncProject(layered, {
+      ...files,
+      "scripts/.namespace.json": JSON.stringify({
+        imports: {
+          src: { relation: "surface", dirs: ["src"] },
+        },
+      }),
+    });
+
+    expect(scoped("tsconfig.scripts.json").include).toEqual([
+      "scripts/**/*.ts",
+    ]);
+  });
+
+  test("leaves out the declarations at a directory the importer's grants do not list, its environment importable through another", async () => {
+    const read = await syncProject(
+      {
+        environments: adminEnvironments,
+        src: {
+          dirs: ["src", "admin"],
+        },
+      },
+      {
+        "src/env.d.ts": "",
+        "admin/env.d.ts": "",
+        "admin/index.ts": "",
+        "scripts/index.ts": "",
+        "scripts/.namespace.json": JSON.stringify({
+          imports: {
+            src: { relation: "surface", dirs: ["src"] },
+          },
+        }),
+      },
+    );
+
+    expect(read("tsconfig.scripts.json").include).toEqual([
+      "scripts/**/*.ts",
+      "src/env.d.ts",
+    ]);
+  });
+
+  test.each([
+    ["an unpublished", "disable", ["admin/env.d.ts"]],
+    ["a published", "enable", []],
+  ])(
+    "includes in a workspace the declarations of an environment %s root exposes",
+    async (_name, published, expected) => {
+      const project = createTemporaryProject({
+        "package.json": JSON.stringify({ name: "root", type: "module" }),
+        "tsconfig.json": "{}",
+        "src/index.ts": "",
+        "admin/env.d.ts": "",
+        "admin/index.ts": "",
+        "packages/app/package.json": JSON.stringify({
+          name: "app",
+          type: "module",
+          dependencies: { root: "workspace:*" },
+        }),
+        "packages/app/.workspace.json": JSON.stringify({
+          environments: {
+            src: {
+              execution: { syntax: "2026-10" },
+            },
+          },
+        }),
+        "packages/app/src/index.ts": 'export * from "root";\n',
+      });
+
+      const config = createProjectConfig({
+        root: project.root,
+        raw: withSourceRuntime({
+          traits: {
+            [published]: ["published"],
+          },
+          environments: adminEnvironments,
+          src: {
+            dirs: ["src", "admin"],
+            exports: { ".": "admin/index.ts" },
+          },
+          workspaces: {
+            globs: {
+              "packages/*": { name: "{dir}" },
+            },
+          },
+        }),
+        configFile: undefined,
+      });
+
+      await syncTsconfigFiles(config);
+
+      await config.context.filesystem.flush();
+
+      const include: readonly string[] = JSON.parse(
+        project.read("packages/app/tsconfig.src.json"),
+      ).include;
+
+      expect(include.filter((glob) => glob.endsWith("env.d.ts"))).toEqual(
+        expected.map((file) => `../../${file}`),
+      );
+    },
+  );
 
   test("writes globs relative to a tsconfig in a subdirectory", async () => {
     const read = await syncProject({
