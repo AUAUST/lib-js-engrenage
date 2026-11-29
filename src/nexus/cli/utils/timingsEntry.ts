@@ -34,10 +34,8 @@ function findParent(
 }
 
 /**
- * The marks and measures of a run as a table, in the order they started: each
- * named `<parent>:<name>` nests under the latest one named `<parent>` started
- * before it, showing its name past its parent's, then its duration, blank for a
- * mark, and when it started since the process did.
+ * A run's marks and measures as a table, in start order, each named
+ * `<parent>:<name>` nested under the latest `<parent>` started before it.
  *
  * @confined
  */

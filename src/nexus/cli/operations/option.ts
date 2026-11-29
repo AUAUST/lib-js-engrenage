@@ -19,10 +19,22 @@ interface StringOptionInput {
   readonly placeholder?: string;
   readonly default?: unknown;
   readonly required?: boolean;
+  /**
+   * Whether each repeat of the option adds its items to its value.
+   */
   readonly multiple?: boolean;
+  /**
+   * Splits each value given into trimmed items, dropping empty ones.
+   */
   readonly separator?: string;
+  /**
+   * The only items the option accepts.
+   */
   readonly choices?: readonly string[];
   readonly conflicts?: readonly string[];
+  /**
+   * Maps each item given, after the `choices` check.
+   */
   parse?(item: string): unknown;
 }
 
@@ -57,11 +69,8 @@ type OptionValue<Input> =
   | Presence<Input>;
 
 /**
- * Declares an option keyed by its name, its long flag: a boolean flag, `true`
- * when given, or a string option whose value lists its items when `multiple`,
- * each repeat adding its own, or given a `separator`: each value given, split by
- * the `separator` into trimmed items, empty ones dropped, each item in `choices`
- * when it has them and mapped by `parse`. Its value is `undefined` when not
+ * Declares an option: a boolean flag, `true` when given, or a string option,
+ * listing items when `multiple` or given a `separator`; `undefined` when not
  * given, unless it has a `default` or is `required`.
  *
  * @pure

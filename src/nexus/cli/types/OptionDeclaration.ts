@@ -1,3 +1,7 @@
+/**
+ * An option of a command, given as `--<name>` or its `short` flag, its parsed
+ * value typed `Value`.
+ */
 export interface OptionDeclaration<
   Name extends string = string,
   Value = unknown,

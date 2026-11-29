@@ -4,10 +4,8 @@ import type { Directory } from "#types/Directory";
 import type { File } from "#types/File";
 
 /**
- * One finding of the structure check: an `error` fails it, a `warning` does not;
- * a `blocking` one also stops sync. `namespace` names the top-level namespace
- * it belongs to, absent on an import cycle; `path` the directory it concerns;
- * `files` the files it names; `config` the option it names.
+ * One finding of the structure check, which an `error` fails and a
+ * `warning` does not.
  *
  * @experimental
  */
@@ -15,9 +13,24 @@ export interface StructureDiagnostic {
   readonly severity: "error" | "warning";
   readonly code: StructureDiagnosticCode;
   readonly message: string;
+  /**
+   * Whether the finding also stops sync.
+   */
   readonly blocking?: true;
+  /**
+   * The top-level namespace of the finding, absent on an import cycle.
+   */
   readonly namespace?: string;
+  /**
+   * The directory the finding concerns.
+   */
   readonly path?: Directory;
+  /**
+   * The files the finding names.
+   */
   readonly files: readonly File[];
+  /**
+   * The option the finding names.
+   */
   readonly config?: OptionSource;
 }

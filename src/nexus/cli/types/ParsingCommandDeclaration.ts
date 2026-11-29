@@ -22,19 +22,19 @@ export interface ParsingCommandDeclaration {
     readonly after?: string | LayerLoader<string>;
   };
   /**
-   * The group's subcommands, mounted ones included, and the loaders of those
-   * known only once loaded, in the order routing tries them.
+   * The group's subcommands, and loaders of those known only once loaded, in the
+   * order routing tries them.
    */
   readonly subcommands: readonly (CommandEntry | CommandLoader)[];
   readonly printers?: ScenarioPrinters;
   /**
-   * The output scenario a run invoking the command or one below it prints for
-   * when `--output` names none, instead of the detected one.
+   * The output scenario a run invoking the command or one below prints for,
+   * unless `--output` names one.
    */
   readonly scenario?: string;
   /**
-   * Whether a run may chain an invocation of the command with others through
-   * `--next`; `false` also makes every command below the group unchainable.
+   * Whether a run may chain the command through `--next`; `false` also covers
+   * every command below the group.
    */
   readonly chainable: boolean;
   action?(): Promise<unknown>;

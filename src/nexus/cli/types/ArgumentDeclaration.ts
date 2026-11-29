@@ -1,5 +1,9 @@
 import type { LayerLoader } from "#nexus/cli/types/LayerLoader";
 
+/**
+ * A positional argument of a command, its value an `Item`, a list of them when
+ * `List`, else possibly `undefined` when `Optional`.
+ */
 export interface ArgumentDeclaration<
   Item = unknown,
   List extends boolean = boolean,

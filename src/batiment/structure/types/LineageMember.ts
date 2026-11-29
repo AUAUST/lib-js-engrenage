@@ -1,15 +1,22 @@
 import type { Directory } from "#types/Directory";
 
 /**
- * A member of a file's lineage: its top-level namespace, the directory of that
- * namespace holding it, then each namespace and domain above it, with its layer
- * among its parent's layers, the layers it orders its own children into, and
- * whether its children are isolated from each other.
+ * A structure node above a file: its top-level namespace, the namespace's
+ * directory holding it, then each namespace and domain down to it.
  */
 export interface LineageMember {
   readonly path: Directory;
   readonly kind: "namespace" | "directory" | "domain";
+  /**
+   * Its index among its parent's layers.
+   */
   readonly layer: number | undefined;
+  /**
+   * The layers it orders its children into.
+   */
   readonly layers: readonly string[] | undefined;
+  /**
+   * Whether its children never import each other.
+   */
   readonly isolated: boolean;
 }

@@ -22,21 +22,18 @@ export interface NamespaceInstance {
   readonly title: string;
   readonly kind: NamespaceKind;
   /**
-   * The namespaces of its scope the namespace imports besides its kind's
-   * `imports`, by name, from its `.namespace.json`: each names an existing
-   * namespace whose kind is not sealed, and only directories of it.
+   * Imports beyond its kind's, by namespace name, from its `.namespace.json`:
+   * each an existing unsealed namespace, granted only its own directories.
    */
   readonly imports?: Readonly<Record<string, NamespaceGrant>>;
   /**
-   * The runtime and constraints the namespace maps to, from its `.namespace.json`,
-   * for a namespace whose kind has no `structure`; a structured namespace's
-   * purpose is its structure root's.
+   * The runtime and constraints the namespace maps to, from the `.namespace.json`
+   * of an unstructured kind's namespace.
    */
   readonly purpose?: string;
   /**
-   * Why the namespace does not fit the project's Compass, from its
-   * `.namespace.json`, for a namespace whose kind has no `structure`; a structured
-   * namespace's debt is its structure root's.
+   * Why the namespace does not fit the project's Compass, from the
+   * `.namespace.json` of an unstructured kind's namespace.
    */
   readonly debt?: string;
   readonly dirs: Directories;

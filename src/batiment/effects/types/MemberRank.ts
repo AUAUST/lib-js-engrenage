@@ -1,9 +1,14 @@
 /**
- * What a member path costs: `level` to invoke it, its member's rank else its
- * unit's; `member` to read it, the rank of the longest ranked member path starting
- * it, `undefined` when none ranks it.
+ * What invoking and reading a member path cost.
  */
 export interface MemberRank {
+  /**
+   * Cost of invoking the path: its member's rank, else its unit's.
+   */
   readonly level: string | undefined;
+  /**
+   * Cost of reading the path: the rank of the longest ranked member
+   * path starting it.
+   */
   readonly member: string | undefined;
 }

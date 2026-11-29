@@ -1,6 +1,10 @@
 import type { EnvironmentExecution } from "#batiment/environments/ports/EnvironmentExecution";
 import type { LanguageChoice } from "#batiment/environments/types/LanguageChoice";
 
+/**
+ * Defaults a family of environments shares, each registration naming it and
+ * overriding any field.
+ */
 export interface EnvironmentPreset {
   /**
    * Names the preset, which each registered environment tuning it names

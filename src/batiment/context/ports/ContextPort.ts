@@ -4,6 +4,10 @@ import type { ScopeDeclarations } from "#batiment/context/types/ScopeDeclaration
 import type { ScopeRegistry } from "#batiment/context/types/ScopeRegistry";
 import type { Directory } from "#types/Directory";
 
+/**
+ * The facts a host answers about a project's root and scopes, which discovery
+ * and each scope's walk read.
+ */
 export interface ContextPort {
   /**
    * The root's registries, environment placements and workspace expectations,

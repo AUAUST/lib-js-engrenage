@@ -4,7 +4,7 @@ import type { TableEntry } from "#nexus/reports/types/TableEntry";
 import type { TableRow } from "#nexus/reports/types/TableRow";
 
 /**
- * A table aligning the cells of `rows` in `columns`, under its `title`.
+ * A table entry, its cells aligned in columns.
  *
  * @pure
  */
@@ -13,8 +13,17 @@ export function tableEntry({
   columns,
   rows,
 }: {
+  /**
+   * The text printed above the table.
+   */
   title?: ReportText;
+  /**
+   * How each column aligns its cells, in order.
+   */
   columns: readonly TableColumn[];
+  /**
+   * The rows, each holding one cell per column.
+   */
   rows: readonly TableRow[];
 }): TableEntry {
   return {

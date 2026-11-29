@@ -3,9 +3,9 @@ import { closestMatch } from "leven";
 import { floor } from "@auaust/toolkit/math";
 
 /**
- * The suggestion a usage error about the unknown `name` ends with: the closest
- * of `candidates` within a third of its length in edits, on a line of its own,
- * or nothing when none is that close.
+ * The line a usage error about the unknown `name` ends with, suggesting
+ * the closest of `candidates` within a third of its length in edits;
+ * empty when none is.
  *
  * @pure
  */

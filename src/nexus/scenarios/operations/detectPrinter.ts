@@ -16,7 +16,13 @@ export function detectPrinter({
   scenarios = nexusScenarios,
   detectors = nexusDetectors,
 }: {
+  /**
+   * The scenarios to pick from, nexus's by default.
+   */
   scenarios?: ScenarioPrinters;
+  /**
+   * Tried in order, the first naming a scenario winning; nexus's by default.
+   */
   detectors?: readonly ScenarioDetector[];
 } = {}): Promise<Printer> {
   return loadScenarioPrinter(detectScenario(detectors, scenarios), {

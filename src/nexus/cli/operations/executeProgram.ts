@@ -102,13 +102,8 @@ async function execute(
 }
 
 /**
- * Runs `resolution`, what an invocation resolves to against `program`, within
- * the caller's run context: prints the help or version it requests through the
- * run's reporter, the help followed, from the `info` level, by the commands
- * unavailable with their reasons, then by a warning for each command failing to
- * load, or loads the command's action and runs it; records the time spent loading
- * the action and executing as one measure each in the performance timeline,
- * behind `scope` when given. Never exits the process.
+ * Prints the help or version `resolution` requests, or loads and runs its
+ * command's action, within the caller's run context, never exiting the process.
  *
  * @throws {CommandUsageError} Every usage error the resolution holds, joined in
  * one when several, after the help of a group it names no command of.
@@ -117,7 +112,14 @@ async function execute(
 export async function executeProgram(
   program: ProgramDeclaration,
   resolution: Resolution,
-  { scope }: { scope?: string } = {},
+  {
+    scope,
+  }: {
+    /**
+     * Prefixes the names of the action loading and execution measures.
+     */
+    scope?: string;
+  } = {},
 ): Promise<void> {
   const timer = createPhaseTimer(scope);
 

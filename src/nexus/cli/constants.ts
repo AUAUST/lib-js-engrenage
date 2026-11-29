@@ -4,10 +4,20 @@ import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
 import type { HelpOption } from "#nexus/cli/types/HelpOption";
 import type { Verbosity } from "#nexus/reports/index";
 
+/**
+ * The bare argument splitting a run into chained invocations.
+ */
 export const invocationSeparator = "--next";
 
+/**
+ * The command nexus adds to every root group, printing the help of the path
+ * its arguments name.
+ */
 export const helpCommandName = "help";
 
+/**
+ * What help lists for nexus's `help` command.
+ */
 export const helpCommandFacts: HelpFacts = freeze({
   description: "print the contract of every command under <path>, the whole program without one",
   aliases: freeze([]),
@@ -23,6 +33,10 @@ export const helpCommandFacts: HelpFacts = freeze({
   subcommands: freeze([]),
 });
 
+/**
+ * Flags nexus reserves on every command but a forwarding one, which help lists
+ * among the run options.
+ */
 export const reservedHelpOptions: readonly HelpOption[] = freeze([
   freeze({
     flags: "-h, --help",
@@ -40,6 +54,9 @@ export const reservedHelpOptions: readonly HelpOption[] = freeze([
   }),
 ]);
 
+/**
+ * What help lists for the version flag of a root command declaring a `version`.
+ */
 export const versionHelpOption: HelpOption = freeze({
   flags: "-V, --version",
   description: "print the version",
@@ -48,6 +65,9 @@ export const versionHelpOption: HelpOption = freeze({
   conflicts: freeze([]),
 });
 
+/**
+ * The verbosity each run option flag sets, by flag name.
+ */
 export const verbosityFlags = {
   silent: "silent",
   quiet: "important",
@@ -55,6 +75,9 @@ export const verbosityFlags = {
   debug: "debug",
 } as const satisfies Record<string, Verbosity>;
 
+/**
+ * The names a run measures its phases under in the performance timeline.
+ */
 export const runPhases = {
   startup: "startup",
   routing: "routing",
@@ -65,4 +88,7 @@ export const runPhases = {
   execution: "execution",
 } as const;
 
+/**
+ * Joins a scope and the phase measured behind it in a measure's name.
+ */
 export const phaseSeparator = ":";

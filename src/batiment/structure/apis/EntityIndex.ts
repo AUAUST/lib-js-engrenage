@@ -1,6 +1,10 @@
 import type { Entity } from "#batiment/structure/types/Entity";
 import type { File } from "#types/File";
 
+/**
+ * Answers where each project file sits in the structure and how other
+ * modules import it.
+ */
 export interface EntityIndex {
   /**
    * Describes where `file`, absolute or relative to the project root, sits in

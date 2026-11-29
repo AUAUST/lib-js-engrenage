@@ -30,11 +30,9 @@ function listNested(
 }
 
 /**
- * Forms one instance per registered environment name and scope its placements
- * reach, in registration order, then in the order of `scopes`, the workspace
- * directories beside the root's: each placement belongs to the nearest scope at
- * or above it. An instance is active when it has a file placement or one of its
- * directories is in `activeDirs`.
+ * One instance per registered environment and scope its placements reach,
+ * in registration then `scopes` order, active with a file placement or a
+ * directory in `activeDirs`.
  */
 export function listEnvironmentInstances(
   registered: readonly RegisteredEnvironment[],

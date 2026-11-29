@@ -43,9 +43,8 @@ function matchTarget(key: string, target: string, path: string) {
 }
 
 /**
- * The key of the first of `aliases` whose target names `path`, its `*` filled
- * in; a target ending in one of the module `extensions` names the module of any
- * of them, as `extensions` resolve an import of it.
+ * The first alias key targeting `path`, its `*` filled in; a target with one of
+ * the module `extensions` matches the module under any of them.
  */
 export function getAliasSpecifier(
   aliases: readonly Alias[],

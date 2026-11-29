@@ -2,6 +2,10 @@ import type { Role } from "#batiment/roles/index";
 import type { NamespaceDeclaration } from "#batiment/scopes/index";
 import type { Directory } from "#types/Directory";
 
+/**
+ * The structure option an environment resolves to: disabled, or the roles, layout
+ * and declarations its walk applies.
+ */
 export type NamespaceStructureOption =
   | { readonly enabled: false }
   | {

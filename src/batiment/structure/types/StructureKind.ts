@@ -1,7 +1,6 @@
 /**
- * What a directory of the structure is: a namespace, one of the directories a
- * namespace spans when it spans several, a domain, a role, a `tests` directory
- * mirroring another environment's, or a directory nothing classifies.
+ * What a structure directory is; a `directory` is one of several a namespace
+ * spans, a `mirror` a `tests` directory mirroring another environment's.
  *
  * @experimental
  */

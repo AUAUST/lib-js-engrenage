@@ -33,10 +33,8 @@ function rankEntry(
 }
 
 /**
- * Ranks the member path `path` of a name a host provides by the longest name
- * or member path `globals` key that starts it, the first source keying it
- * winning; a key naming a member path ranks reading it too. `undefined` when
- * no source ranks its name.
+ * Ranks a path into a host-provided name by the longest `globals` key starting it,
+ * the first source keying it winning; a member path key also ranks reading it.
  */
 export function rankGlobal(
   effects: ResolvedEffects,

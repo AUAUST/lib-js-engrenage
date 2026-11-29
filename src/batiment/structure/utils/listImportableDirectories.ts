@@ -4,8 +4,7 @@ import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStru
 import type { Directory } from "#types/Directory";
 
 /**
- * Lists the directories of `structure` whose modules the code of `directory`
- * may import under the boundary rules: itself, those in lower layers of the
+ * The directories `directory` may import: itself, those in lower layers of the
  * namespace's root, and its peers unless the root isolates them.
  *
  * @throws When `directory` is none of the namespace's directories.

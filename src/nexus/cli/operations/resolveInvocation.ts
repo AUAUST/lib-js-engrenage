@@ -402,23 +402,11 @@ async function resolvePath(
 }
 
 /**
- * Resolves `args`, the arguments after a program's name, against `program`
- * without loading any action: routes them to a command, trying the subcommands
- * and sources of each group in order and loading a source only when every earlier
- * one misses the name, each option binding to the command it follows and every
- * argument after a forwarding command's name reaching it raw; loads the layers of
- * each command on the path; then parses and validates each option and argument,
- * the run options at any level of the path. A root group reserves the `help`
- * command, whose arguments name the path of the command whose help it requests.
- * Resolves to the invocation, unchainable when forwarding or on a path declaring
- * itself so, a request for help or the version, or every usage error found, an
- * unknown command or option suggesting the closest known name, and one below the
- * root of a help path naming the group it was looked up in, once every source
- * of its group loads, failing sources apart; a name no source provides after
- * a loader fails is unknown even to a group with an action, since the failing
- * source may provide it; a path stopping at a group without an action that names
- * no command fails with that group's help. Measures routing, source and layer
- * loading and validation in the performance timeline, behind `scope` if given.
+ * Resolves `args`, the arguments after a program's name, to one invocation
+ * without loading any action: routes them, loads each command's layers, then
+ * validates every option and argument, each option binding to the command
+ * it follows, measuring each phase behind `scope`. Usage errors suggest the
+ * closest known name.
  *
  * @throws {TypeError} When two sources of a group that load provide one name,
  * the later not shadowable.

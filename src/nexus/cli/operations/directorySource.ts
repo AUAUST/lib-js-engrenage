@@ -119,17 +119,9 @@ async function mountDirectory(
 }
 
 /**
- * Declares a loader of the commands the subdirectories of `directories` hold,
- * relative to the working directory, listed when it loads, each named after its
- * subdirectory, two directories holding one name failing as a configuration
- * error where every subcommand of its group loads: one holding `entry` mounts
- * the root of the program the module default-exports, loaded only on a match
- * or where every subcommand of its group loads, to run in the current run; one
- * holding only `executable`, when given, runs that module in a Node process of
- * its own, resolving modules under `conditions` too, passing it every argument
- * after its name as a package script would, its exit code the run's. A missing
- * directory holds no command; with `shadowable`, a name an earlier subcommand or
- * loader provides yields to it.
+ * Declares a loader of one command per subdirectory of `directories`, named
+ * after it; two subdirectories sharing a name fail as a configuration error
+ * where the whole group loads.
  *
  * @pure
  */
@@ -140,10 +132,29 @@ export function directorySource({
   conditions = [],
   shadowable = false,
 }: {
+  /**
+   * Relative to the working directory, listed when the loader runs; a missing
+   * one holds no command.
+   */
   directories: Directories | (() => MaybePromise<Directories>);
+  /**
+   * The subdirectory's module default-exporting a program, whose root mounts
+   * into the current run, loaded only once routing needs it.
+   */
   entry: File;
+  /**
+   * The module a subdirectory lacking `entry` runs in a Node process of its own,
+   * receiving the arguments after its name, its exit code the run's.
+   */
   executable?: File | undefined;
+  /**
+   * Extra conditions an `executable` resolves modules under.
+   */
   conditions?: readonly string[];
+  /**
+   * Whether its names that an earlier subcommand or loader provides yield,
+   * instead of failing as a configuration error.
+   */
   shadowable?: boolean;
 }): CommandLoader {
   return async () => {

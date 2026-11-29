@@ -106,14 +106,10 @@ function placeMetafiles({
 }
 
 /**
- * Places each registered environment on its directories, a glob placing it on
- * each directory it matches, and on the files its `files` globs match, each
- * placement kept only within its scope, `scopes` the workspace directories, nested
- * ones excluded; keeping the first in registration order where two place one
- * directory or file, each such clash an error diagnostic; then on each directory
- * an `.environment.json` names it on, when the directory's scope registers
- * that name, replacing the config's placement there, an error diagnostic when
- * the config input sets it.
+ * Places each registered environment on the directories and files it matches
+ * within its scope, `scopes` being the workspace directories. A clash keeps the
+ * first registered, reporting an error; an `.environment.json` replaces the
+ * config's placement, reporting an error when the config input sets it.
  */
 export async function discoverEnvironmentPlacements({
   registered,

@@ -21,10 +21,9 @@ function findRank(ranks: EffectRanks, unit: string): EffectRank | undefined {
 }
 
 /**
- * Ranks `unit` from the first source ranking it, an exact key before any glob,
- * else the `packages` fallback; each member takes the rank of the first source
- * listing it, whatever source ranks the unit. A ranked unit evaluates at the
- * first source's `evaluation` stating one, else at the purest level.
+ * Ranks `unit` and each member from the first source listing it, an exact key
+ * before a glob, else the `packages` fallback; it evaluates at the first stated
+ * `evaluation`, else purest.
  */
 export function rankUnit(
   { levels, ranks, fallback }: ResolvedEffects,

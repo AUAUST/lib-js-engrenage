@@ -23,9 +23,7 @@ interface ResolvedChain {
 }
 
 /**
- * What a run's argv resolves to against a program, every invocation resolved: the
- * chain of several chainable invocations, the one invocation of a run holding no
- * `--next`, a request for help or the version, or every usage error found, each
- * with the command path of the run's first invocation, as far as it resolved.
+ * What a run's argv resolves to: a single invocation's resolution, or the chain
+ * of several, `--next` separating them.
  */
 export type RunResolution = Resolution | ResolvedChain;

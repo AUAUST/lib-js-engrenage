@@ -24,30 +24,38 @@ interface CommandInput<
   readonly description?: string;
   readonly version?: string;
   readonly arguments?: Arguments;
+  /**
+   * Options, or loaders of those known only at run time; every loader runs before
+   * the command parses or shows its help.
+   */
   readonly options?: Options;
   readonly help?: {
+    /**
+     * Text help prints after the command's contract.
+     */
     readonly after?: string | LayerLoader<string>;
   };
+  /**
+   * Commands, mounts and loaders of commands known only once loaded, which
+   * routing tries in order.
+   */
   readonly subcommands?: readonly (CommandEntry | CommandLoader)[];
   readonly printers?: ScenarioPrinters;
+  /**
+   * The output scenario a run invoking the command or one below prints for, usage
+   * failures included, unless `--output` names another.
+   */
   readonly scenario?: string;
+  /**
+   * With `false`, a run never chains the command or one below through `--next`,
+   * such as one reading stdin.
+   */
   readonly chainable?: boolean;
 }
 
 /**
- * Declares a command running the action `action` loads, or a group of
- * `subcommands` running it when no subcommand is named: commands, mounts loading
- * theirs on a match, and loaders of those known only once loaded, which routing
- * tries in order. The action receives the parameters `parse` maps from the
- * declared values and the invocation, else the declared values themselves: each
- * argument's, then the options' keyed by name when any is declared. An `options`
- * element is an option, or a loader of the options known only at run time;
- * loaders, those of argument choices and of `help.after` included, run before the
- * command parses or shows its help. With `scenario`, a run invoking the command
- * or one below it, or failing on their usage, prints for that scenario unless
- * `--output` names another, skipping detection. With `chainable: false`, a run
- * never chains an invocation of the command or one below it with others through
- * `--next`, such as one reading its input from stdin.
+ * Declares a command, or a group of `subcommands` running its action when no
+ * subcommand is named.
  *
  * @pure
  */
@@ -58,7 +66,14 @@ export function command<
   ActionParameters extends unknown[] | [] = [],
 >(
   input: CommandInput<Arguments, Options> & {
+    /**
+     * Loads the action, which receives what `parse` returns.
+     */
     action(): Promise<Loadable<(...parameters: ActionParameters) => unknown>>;
+    /**
+     * Maps each argument's value, the options' keyed by name when any is declared,
+     * and the invocation to the action's parameters.
+     */
     parse(
       ...parameters: NoInfer<
         [...DeclaredParameters<Arguments, Options>, CommandInvocation]
@@ -71,6 +86,10 @@ export function command<
   const Options extends readonly OptionEntry[] = [],
 >(
   input: CommandInput<Arguments, Options> & {
+    /**
+     * Loads the action, which receives each argument's value, then the options'
+     * keyed by name when any is declared.
+     */
     action?(): Promise<
       Loadable<
         (

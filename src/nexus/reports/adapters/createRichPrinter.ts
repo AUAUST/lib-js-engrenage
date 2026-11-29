@@ -120,11 +120,9 @@ function decorate(
 }
 
 /**
- * Creates a printer of colored, spaced text for a person: semantic styles as
- * colors through `util.styleText` on the stream each entry goes to, errors and
- * warnings led by a glyph, debug reports dimmed and a blank line around each
- * entry but a line or a stack; results and completion lines go to stdout, every
- * other report to stderr.
+ * Creates a printer of colored, spaced text for a person, errors and warnings
+ * led by a glyph, debug dimmed; results and completion lines go to stdout,
+ * the rest to stderr.
  */
 export function createRichPrinter(): Printer {
   let printed: "nothing" | "line" | "block" = "nothing";

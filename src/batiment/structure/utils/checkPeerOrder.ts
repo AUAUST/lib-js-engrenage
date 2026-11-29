@@ -2,9 +2,9 @@ import type { BoundaryCause } from "#batiment/structure/types/BoundaryCause";
 import type { LineageMember } from "#batiment/structure/types/LineageMember";
 
 /**
- * Checks whether `from` may import its sibling `to` under the layers and isolation
- * of `container`, their shared parent: a lower layer is reachable, a higher one
- * never, and the same layer unless `container` isolates its children.
+ * Why `from` may not import its sibling `to` under their parent `container`:
+ * a higher layer, or the same layer when `container` isolates its children;
+ * `undefined` when it may.
  */
 export function checkPeerOrder(
   container: LineageMember,

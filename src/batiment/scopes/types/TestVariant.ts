@@ -5,8 +5,8 @@
 export interface TestVariant {
   readonly name: string;
   /**
-   * The glob part telling the variant's files apart, between the test suffix and
-   * the extension; empty for test files no other variant marks.
+   * The glob part between test suffix and extension marking the variant's files;
+   * empty for unmarked test files.
    */
   readonly marker: string;
   /**
@@ -15,9 +15,8 @@ export interface TestVariant {
    */
   readonly against: readonly ("source" | "dist")[];
   /**
-   * The import category through which the variant's files reach the namespaces
-   * holding the package entries in a published package: `public-entries` the
-   * package name only, `internal-aliases` their `#…` aliases only.
+   * How the variant's files reach the package entries' namespaces in a published
+   * package: by package name, or `#…` aliases.
    */
   readonly through: "public-entries" | "internal-aliases";
 }

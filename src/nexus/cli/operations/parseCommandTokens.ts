@@ -110,12 +110,8 @@ function suggestOption(
 }
 
 /**
- * Parses the tokens `args` holds for one command, with `routing` up to its
- * first positional argument, the name of a subcommand it may route to, unless
- * an unknown option comes first: its own `options` and the `runOptions`, whose
- * values `runValues` collects across the command path, `--help`, and `--version`
- * when it declares one; an unknown option, a missing or invalid value adds a
- * usage error to `errors`.
+ * Parses one command's tokens in `args`, `--help` and its `--version` included; an
+ * unknown option, or a missing or invalid value, adds a usage error to `errors`.
  *
  * @throws {TypeError} When two options, run and reserved ones included, share a
  * name, or one is named after the `--next` separator.
@@ -129,9 +125,22 @@ export function parseCommandTokens(
     runValues,
     routing,
   }: {
+    /**
+     * The command's own options, layers' included.
+     */
     options: readonly OptionDeclaration[];
+    /**
+     * The options every command of the path accepts.
+     */
     runOptions: readonly OptionDeclaration[];
+    /**
+     * Collects the run options' values across the command path.
+     */
     runValues: Map<OptionDeclaration, unknown>;
+    /**
+     * Whether parsing stops at the first positional argument, a subcommand name,
+     * unless an unknown option comes first.
+     */
     routing: boolean;
   },
   args: readonly string[],

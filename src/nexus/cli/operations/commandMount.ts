@@ -5,11 +5,8 @@ import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
 import type { CommandMount } from "#nexus/cli/types/CommandMount";
 
 /**
- * Declares a subcommand named `name` and `aliases`, whose declaration `load`
- * loads only once routing matches one of them or every subcommand of its group
- * loads, mounted under them; `origin` names where it loads from in configuration
- * and load errors, and `check`, when given, resolves to the reason the command
- * is unavailable, if it is, before any load.
+ * Declares a subcommand loading its declaration only once routing matches its
+ * names or its whole group loads, mounted under those names.
  *
  * @pure
  */
@@ -20,10 +17,26 @@ export function commandMount({
   check,
   load,
 }: {
+  /**
+   * The name routing matches before any load.
+   */
   name: string;
+  /**
+   * Other names routing matches before any load.
+   */
   aliases?: readonly string[];
+  /**
+   * Where the declaration loads from, named in configuration and load errors.
+   */
   origin: string;
+  /**
+   * Resolves, before any load, to the reason the command is unavailable, or
+   * `undefined` when it is available.
+   */
   check?(): Promise<string | undefined>;
+  /**
+   * Loads the declaration once routing needs it.
+   */
   load(): Promise<Loadable<CommandDeclaration>>;
 }): CommandMount {
   return freeze({

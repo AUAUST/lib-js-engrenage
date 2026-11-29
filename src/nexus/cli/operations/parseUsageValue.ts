@@ -14,11 +14,9 @@ function splitValue(value: string, separator: string | undefined): string[] {
 }
 
 /**
- * Parses `value` given to an option or argument into its items: split by
- * `separator` into trimmed items, empty ones dropped, each item in `choices`
- * and mapped by `parse`. An item outside `choices`, or one `parse` rejects with
- * a usage error, adds a usage error led by `invalid` with that item to `errors`
- * and leaves the items `undefined`.
+ * Parses `value` given to an option or argument into its items; an item outside
+ * `choices`, or one `parse` rejects with a usage error, adds a usage error to
+ * `errors` and leaves the items `undefined`.
  *
  * @confined
  */
@@ -29,9 +27,21 @@ export function parseUsageValue(
     choices,
     parse,
   }: {
+    /**
+     * Leads the usage error of an invalid item.
+     */
     invalid(item: string): string;
+    /**
+     * Splits `value` into trimmed items, dropping empty ones.
+     */
     separator: string | undefined;
+    /**
+     * The only items accepted.
+     */
     choices: readonly string[] | undefined;
+    /**
+     * Maps each accepted item.
+     */
     parse: ((item: string) => unknown) | undefined;
   },
   value: string,

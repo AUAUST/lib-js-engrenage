@@ -2,10 +2,8 @@ import type { Loadable } from "#foundation/modules/index";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
 
 /**
- * A subcommand whose name and aliases are known up front and whose declaration
- * loads only once routing matches one of them, or every subcommand of its group
- * loads and its check finds it available; it mounts under its own name and
- * aliases whatever the declaration names.
+ * A subcommand named up front, its declaration loaded only once matched or its
+ * whole group loads, mounted under its own names whatever the declaration names.
  */
 export interface CommandMount {
   readonly kind: "mount";

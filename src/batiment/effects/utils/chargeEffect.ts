@@ -20,9 +20,9 @@ function levelOf(
 }
 
 /**
- * The level `operation` on `target` costs and the ceiling of `position` it is
- * charged against, or nothing when `ceilings` leave that position unranked or
- * the state `target` names charges nothing there.
+ * What `operation` on `target` costs against the ceiling of `position`;
+ * `undefined` when that position is unranked or the target's state charges
+ * nothing there.
  */
 export function chargeEffect({
   operation,

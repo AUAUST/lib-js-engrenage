@@ -334,15 +334,9 @@ function readKind({ declaration }: Mounted): HelpListing["kind"] {
 }
 
 /**
- * Describes the contract of every command under the command `declaration` at
- * `path` of `program`, from their declarations, the sources of each group, the
- * layers each command loads at each of its paths and the program's run options,
- * loading no action: each declaration listed once with every path mounting it,
- * sibling groups mounting the same commands folded into one listing, and nexus's
- * `help` command listed last when `path` is the program's root; apart from it,
- * each command a mount's check reports unavailable, and the error of each loader,
- * check, mount and layer failing to load, once each, the contract listing every
- * other command and fact.
+ * Describes the contract of every command under `declaration` at `path`, loading
+ * their sources and layers but no action; nexus's `help` command lists last
+ * at the program's root.
  *
  * @throws {TypeError} When two sources of a group that load provide one name,
  * the later not shadowable, or one source provides a name twice.

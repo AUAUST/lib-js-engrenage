@@ -73,9 +73,8 @@ function readFields(
 }
 
 /**
- * Prints each entry as one JSON line: a data entry as its value, any other as
- * the reporter method it came through, its kind and its fields, text read plain;
- * results and completion lines go to stdout, every other report to stderr.
+ * Prints each entry as one JSON line, a data entry as its value; results and
+ * completion lines go to stdout, the rest to stderr.
  */
 export const jsonPrinter: Printer = {
   /** @printing */

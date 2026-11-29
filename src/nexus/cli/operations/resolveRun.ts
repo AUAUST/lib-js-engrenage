@@ -130,17 +130,9 @@ function checkChainable(
 }
 
 /**
- * Resolves `args`, the arguments after a program's name, against `program`
- * without loading any action: splits them into invocations on each bare `--next`,
- * a `--` ending the split, and resolves each from the program's root, each
- * naming its full command path. A run of one invocation resolves as it alone
- * does; several resolve to their chain, each one chainable. Their run options
- * apply to the whole run, a verbosity flag conflicting with another given in an
- * earlier invocation, or an `--output` disagreeing with an earlier one, failing
- * it. With several invocations, each usage error names the invocation holding
- * it, the resolution carries the first one's path and scenario, and each one's
- * resolution is measured in the performance timeline as `invocation <n>`, holding
- * the measures of its phases.
+ * Resolves `args`, the arguments after a program's name, without loading any
+ * action: each invocation `--next` separates, before any `--`, resolves from the
+ * program's root; their run options apply to the whole run and must agree.
  */
 export async function resolveRun(
   program: ProgramDeclaration,

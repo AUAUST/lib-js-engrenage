@@ -11,9 +11,8 @@ import type { File } from "#types/File";
 import type { Globs } from "#types/Globs";
 
 /**
- * One directory of an environment's structure, with its classification and the
- * options its declaration or inference sets; violations sit on the node holding
- * them, as `cardinality` or, for an unclassified node, `reason`.
+ * One directory of an environment's structure, with the options its declaration
+ * or inference sets and the violations it holds, as `cardinality` or `reason`.
  *
  * @experimental
  */

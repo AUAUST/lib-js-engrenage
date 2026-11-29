@@ -225,11 +225,8 @@ function listingEntry(listing: HelpListing, program: string): ReportContent {
 }
 
 /**
- * The entry reporting `contract`, a program's help: its value for machines,
- * and for people and agents the usage line, the run options, `--next` and the
- * reserved flags among them, then each listing, an unchainable one marked so,
- * with its paths in brace notation, its usage, arguments and options, and below
- * each mount's paths what only they state.
+ * The entry reporting a program's help: `contract` as data, and as text the usage
+ * line, the run options, then each listing with its paths in brace notation.
  *
  * @pure
  */

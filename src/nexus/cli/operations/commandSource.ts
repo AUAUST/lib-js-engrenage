@@ -4,9 +4,7 @@ import type { CommandEntry } from "#nexus/cli/types/CommandEntry";
 import type { CommandSource } from "#nexus/cli/types/CommandSource";
 
 /**
- * Declares `commands`, commands and mounts, for a command loader to load, a
- * name an earlier subcommand or loader of their group provides yielding to
- * it with `shadowable`.
+ * Declares commands for a command loader to provide together.
  *
  * @pure
  */
@@ -14,7 +12,14 @@ export function commandSource({
   commands,
   shadowable = false,
 }: {
+  /**
+   * The commands and mounts provided.
+   */
   commands: readonly CommandEntry[];
+  /**
+   * Whether its names that an earlier subcommand or loader of the group provides
+   * yield, instead of failing as a configuration error.
+   */
   shadowable?: boolean;
 }): CommandSource {
   return freeze({

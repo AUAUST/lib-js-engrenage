@@ -12,9 +12,8 @@ import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
 import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration";
 
 /**
- * Declares a program running `root`, printing for one of `scenarios`, nexus's by
- * default, which `--output` names or else the first of `detectors` does. A root
- * group holds nexus's `help` command besides its own subcommands.
+ * Declares a program running `root`; a root group holds nexus's `help` command
+ * besides its own subcommands.
  *
  * @throws {TypeError} When `root` declares a `help` subcommand.
  * @pure
@@ -24,8 +23,18 @@ export function program({
   scenarios = nexusScenarios,
   detectors = nexusDetectors,
 }: {
+  /**
+   * The command or group the program's name runs.
+   */
   root: CommandDeclaration;
+  /**
+   * The output scenarios a run may print for, nexus's by default.
+   */
   scenarios?: ScenarioPrinters;
+  /**
+   * Tried in order when `--output` names no scenario, the first naming
+   * one winning.
+   */
   detectors?: readonly ScenarioDetector[];
 }): ProgramDeclaration {
   if (findSubcommand(root, helpCommandName) !== undefined) {

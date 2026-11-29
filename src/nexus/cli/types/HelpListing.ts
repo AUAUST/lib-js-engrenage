@@ -3,9 +3,8 @@ import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
 import type { HelpMount } from "#nexus/cli/types/HelpMount";
 
 /**
- * A command help lists once at every path mounting it, or sibling groups mounting
- * the same commands listed as one: the facts every path shares, then the mounts
- * stating what only some paths have.
+ * A command listed once for every path mounting it, or sibling groups mounting
+ * the same commands as one, its facts shared by every path.
  */
 export interface HelpListing extends HelpFacts {
   readonly paths: readonly CommandPath[];
@@ -15,10 +14,12 @@ export interface HelpListing extends HelpFacts {
    */
   readonly usage: string;
   /**
-   * Whether a run may chain the command with others through `--next`: `false`
-   * for a forwarding command or one declaring itself unchainable, which makes
-   * every command below it unchainable too.
+   * Whether a run may chain the command through `--next`: not when forwarding or
+   * below a command declaring itself unchainable.
    */
   readonly chainable: boolean;
+  /**
+   * What only some of its paths have.
+   */
   readonly mounts: readonly HelpMount[];
 }

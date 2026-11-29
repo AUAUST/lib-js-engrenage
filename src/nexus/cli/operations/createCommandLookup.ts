@@ -339,12 +339,9 @@ export function createCommandLookup(
   }
 
   /**
-   * The subcommand of `group`, at `path` from the program's name, that `name`
-   * names, by its name or an alias, from the first of its subcommands and loaders
-   * providing it, calling a loader only when every earlier one misses and loading
-   * a mount only once it matches; a shadowable source's command whose name an
-   * earlier one provides yields whole, its aliases included. A failing loader
-   * leaves the name unresolved, never missing, since its source may provide it.
+   * The subcommand of `group` at `path` named `name`, from the first source
+   * providing it, loading each only once earlier ones miss; a shadowed command
+   * yields with its aliases. After a failing loader, a miss is unresolved.
    *
    * @throws {Error} When a later source provides the name after a loader fails,
    * that loader's error; when the mount it matches is unavailable, naming
@@ -400,12 +397,9 @@ export function createCommandLookup(
   }
 
   /**
-   * Every subcommand of `group`, at `path` from the program's name, calling all
-   * its loaders and loading all its available mounts: the name of each from the
-   * first source providing it, after the `reserved` names of the program's own
-   * commands, among the sources that load, apart from each mount its check reports
-   * unavailable and from the error of each loader, check and mount failing to
-   * load, so one failing source hides no other subcommand.
+   * Every subcommand of `group` at `path`, each name from the first source
+   * providing it after the `reserved` names, with unavailable mounts and failures
+   * apart, so one failing source hides no other.
    *
    * @throws {TypeError} When two sources that load provide one name, the later
    * not shadowable, or one source provides a name twice.

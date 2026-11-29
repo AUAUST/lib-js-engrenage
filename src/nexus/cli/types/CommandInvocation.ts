@@ -1,5 +1,8 @@
 import type { CommandPath } from "#nexus/cli/types/CommandPath";
 
+/**
+ * What a command's `parse` receives last, beside the declared values.
+ */
 export interface CommandInvocation {
   readonly path: CommandPath;
   /**

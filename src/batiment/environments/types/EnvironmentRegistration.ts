@@ -28,8 +28,8 @@ export interface EnvironmentRegistration {
    */
   readonly dirs: Directories;
   /**
-   * The option `dirs` comes from, with the layer that set it; unset, `dirs`
-   * yields to an `.environment.json` silently, as a default layer's does.
+   * The option and layer setting `dirs`; unset, `dirs` yields silently to an
+   * `.environment.json`, as from a default layer.
    */
   readonly dirsSource?: OptionSource;
   /**

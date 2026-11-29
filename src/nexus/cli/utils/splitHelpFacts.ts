@@ -52,9 +52,8 @@ function readShared(
 }
 
 /**
- * Splits the facts of each of a listing's `paths`, in order, into those every
- * path shares and the mounts holding what only some paths state, paths stating
- * the same grouped into one mount.
+ * Splits the facts `all` of each of a listing's `paths` into those every path
+ * shares and mounts holding the rest, one per group of paths stating the same.
  *
  * @pure
  */
