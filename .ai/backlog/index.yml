@@ -475,6 +475,7 @@ vite:
   purpose: Generated Vite configuration and the defineViteConfig definer.
   entries:
     - BL-891fdf
+    - BL-3ed192
 vitest:
   purpose: Generated Vitest configuration.
   entries:

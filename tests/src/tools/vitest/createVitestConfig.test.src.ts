@@ -16,9 +16,12 @@ import { testsetup } from "#project/roles/index";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { createTestReporter } from "#tests/utils/createTestReporter";
 import { getFixture } from "#tests/utils/getFixture";
+import { defineViteConfig } from "#tools/vite/config/defineViteConfig";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig";
 import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig";
 import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig";
+import { createVitestLayer } from "#tools/vitest/operations/createVitestLayer";
+import type { Options } from "#tools/vitest/types/Options";
 
 const root = getFixture("vitest");
 
@@ -32,6 +35,7 @@ const vitestPackage = fileURLToPath(
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
 });
 
 function listRunFiles(vitest: Vitest): string[] {
@@ -447,6 +451,7 @@ describe("createVitestConfig with workspaces", () => {
 
   function createScopedProject(
     files: Record<string, string>,
+    appOptions: readonly string[] = [],
   ): ReturnType<typeof createTemporaryProject> {
     return createTemporaryProject({
       "package.json": JSON.stringify({ name: "root", type: "module" }),
@@ -459,6 +464,7 @@ describe("createVitestConfig with workspaces", () => {
         "    globs: {",
         "      app: {",
         '        name: "app",',
+        ...appOptions,
         `        tests: { roles: ${JSON.stringify([testsetup()])} },`,
         '        define: { values: { __APP__: "app" } },',
         "      },",
@@ -473,12 +479,14 @@ describe("createVitestConfig with workspaces", () => {
     });
   }
 
-  async function runScopedProject(
+  async function runScopedProject<Result>(
     project: ReturnType<typeof createTemporaryProject>,
-  ): Promise<string[]> {
+    read: (vitest: Vitest) => Result,
+    options?: Options,
+  ): Promise<Result> {
     vi.stubEnv("VITEST", "true");
 
-    const vitestConfig = await defineVitestConfig.at(project.root)()({
+    const vitestConfig = await defineVitestConfig.at(project.root)(options)({
       command: "serve",
       mode: "test",
     });
@@ -497,7 +505,7 @@ describe("createVitestConfig with workspaces", () => {
     );
 
     try {
-      return listRunFiles(vitest);
+      return read(vitest);
     } finally {
       await vitest.close();
 
@@ -548,7 +556,7 @@ describe("createVitestConfig with workspaces", () => {
       test: { name: "app" },
     });
 
-    expect(await runScopedProject(project)).toEqual([
+    expect(await runScopedProject(project, listRunFiles)).toEqual([
       "app tests/app.test.ts pass",
       "root tests/root.test.ts pass",
     ]);
@@ -570,9 +578,112 @@ describe("createVitestConfig with workspaces", () => {
       "app/tests/app.test.ts": loaded.replace("SCOPE", '"app"'),
     });
 
-    expect(await runScopedProject(project)).toEqual([
+    expect(await runScopedProject(project, listRunFiles)).toEqual([
       "app tests/app.test.ts pass",
       "root tests/root.test.ts pass",
+    ]);
+  });
+
+  test("runs a workspace with the run's options and the Vite config its own file resolves", async () => {
+    const pluginName = "app:virtual";
+
+    const project = createScopedProject({
+      "app/vite.config.ts": "export default globalThis.__appViteConfig__;\n",
+      "tests/extra.ts": "",
+      "tests/root.test.ts": 'import { test } from "vitest";\ntest("root", () => {});\n',
+      "app/tests/app.test.ts": [
+        'import { expect, test } from "vitest";',
+        'import value from "virtual:app";',
+        'test("app", () => {',
+        '  expect(value).toBe("app");',
+        '  expect(__APP__).toBe("app");',
+        "});",
+        "",
+      ].join("\n"),
+    });
+
+    vi.stubGlobal(
+      "__appViteConfig__",
+      defineViteConfig.at(project.resolve("app"))(undefined, {
+        plugins: [
+          {
+            name: pluginName,
+            resolveId(id) {
+              return id === "virtual:app" ? "\0virtual:app" : undefined;
+            },
+            load(id) {
+              return id === "\0virtual:app"
+                ? 'export default "app";'
+                : undefined;
+            },
+          },
+        ],
+      }),
+    );
+
+    const run = await runScopedProject(
+      project,
+      (vitest) => {
+        return {
+          files: listRunFiles(vitest),
+          projects: map(vitest.projects, ({ name, config, vite }) => {
+            const plugins = vite.config.plugins.filter((plugin) => {
+              return plugin.name === pluginName;
+            });
+
+            return `${name} isolate:${config.isolate} plugins:${plugins.length} setup:${config.setupFiles.length}`;
+          }).toSorted(),
+        };
+      },
+      {
+        isolate: false,
+        setupFiles: ["tests/extra.ts"],
+      },
+    );
+
+    expect(run).toEqual({
+      files: ["app tests/app.test.ts pass", "root tests/root.test.ts pass"],
+      projects: [
+        "app isolate:false plugins:1 setup:0",
+        "root isolate:false plugins:0 setup:1",
+      ],
+    });
+  });
+
+  test("leaves out a workspace file's own test option, holding engrenage's Vitest config once", async () => {
+    const project = createScopedProject(
+      {
+        "app/vite.config.ts": "export default globalThis.__appViteConfig__;\n",
+        "app/tests/workspace.ts": "",
+        "app/tests/app.test.ts": 'import { test } from "vitest";\ntest("app", () => {});\n',
+      },
+      ['        build: { outDir: "dist" },'],
+    );
+
+    vi.stubGlobal(
+      "__appViteConfig__",
+      defineViteConfig.at(project.resolve("app"))({
+        test: createVitestLayer({
+          setupFiles: ["tests/workspace.ts"],
+        }),
+      }),
+    );
+
+    const run = await runScopedProject(project, (vitest) => {
+      return map(vitest.projects, ({ name, config, vite }) => {
+        const guards = vite.config.plugins.filter((plugin) => {
+          return plugin.name.startsWith("engrenage:");
+        });
+
+        return `${name} ${map(guards, ({ name }) => {
+          return name;
+        }).join(",")} setup:${config.setupFiles.length}`;
+      }).toSorted();
+    });
+
+    expect(run).toEqual([
+      "app engrenage:out-dir-guard setup:0",
+      "root  setup:0",
     ]);
   });
 });

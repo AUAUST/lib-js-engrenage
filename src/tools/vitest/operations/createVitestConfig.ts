@@ -23,8 +23,10 @@ import {
 import { resolveDistTsconfig } from "#tools/typescript/index";
 import {
   createViteConfig,
+  loadViteConfigWithoutTest,
   type ConfigEnv,
   type Plugin,
+  type Config as ViteConfig,
 } from "#tools/vite/index";
 import { optionsSchema } from "#tools/vitest/config/schemas/optionsSchema";
 import {
@@ -236,21 +238,44 @@ async function resolveProjectName(config: LoadedConfig): Promise<string> {
 }
 
 /**
- * The Vitest project of a workspace, built from its own config alone: its Vite
- * config with its test globals, and its Vitest config with default options.
+ * The Vite config of a workspace's tests: the one its own Vite config
+ * file resolves without its `test` option, else engrenage's Vite config
+ * for that workspace.
+ */
+async function resolveWorkspaceViteConfig(
+  config: LoadedConfig,
+  env: ConfigEnv,
+): Promise<ViteConfig> {
+  // @debt Vitest never watches the workspace's Vite config file and its dependencies, which Vite's config loading returns, so editing them needs a restart
+  const loaded = await loadViteConfigWithoutTest(config.context.root, env);
+
+  return (
+    loaded ??
+    (await createViteConfig(config, {
+      isTesting: true,
+    }))
+  );
+}
+
+/**
+ * The Vitest project of a workspace: the Vite config its tests resolve and its
+ * Vitest config with the run's options, but the run's own setup files.
  */
 async function createWorkspaceProject(
   config: LoadedConfig,
   testsBuild: boolean,
+  env: ConfigEnv,
+  options: ValidatedOptions,
 ): Promise<TestProjectInlineConfiguration> {
-  const viteConfig = await createViteConfig(config, {
-    isTesting: true,
-  });
+  const viteConfig = await resolveWorkspaceViteConfig(config, env);
 
   const scopeConfig = await createScopeConfig(
     config,
     testsBuild,
-    validate(optionsSchema, {}, "Vitest options"),
+    {
+      ...options,
+      setupFiles: [],
+    },
     [],
   );
 
@@ -270,19 +295,19 @@ async function createWorkspaceProject(
  * Builds the Vitest config of a loaded config, testing sources, or the build
  * output in `build` mode, with guards against importing the other. Each workspace
  * with an active tests environment runs as a Vitest project built from its own
- * config, beside the scope's own.
+ * config and Vite config file with the run's options, beside the scope's own.
  *
  * @throws {Error} An option is invalid, or in `build` mode, the dist tsconfig
  * engrenage owns does not exist.
  */
 export async function createVitestConfig(
   config: LoadedConfig,
-  { mode }: ConfigEnv,
+  env: ConfigEnv,
   options?: Maybe<Options>,
 ): Promise<Config> {
   const validated = validate(optionsSchema, options ?? {}, "Vitest options");
 
-  const testsBuild = mode === buildMode;
+  const testsBuild = env.mode === buildMode;
 
   const workspaces = config.context.scopeDir === "."
     ? await listTestedWorkspaces(config)
@@ -299,7 +324,12 @@ export async function createVitestConfig(
 
   const projects = await Promise.all(
     tested.map((workspace) => {
-      return createWorkspaceProject(workspace.config, testsBuild);
+      return createWorkspaceProject(
+        workspace.config,
+        testsBuild,
+        env,
+        validated,
+      );
     }),
   );
 

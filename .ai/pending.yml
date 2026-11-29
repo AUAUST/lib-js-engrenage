@@ -1,0 +1,7 @@
+entries:
+  - id: PD-8fddc2
+    subject: walk-end full CI and debugger
+    what: walk-end merger runs full CI suite; on failure, debugger until it passes
+    why: user instruction for walk end, 2026-11-30
+    owner: "#966"
+    created: 2026-11-29T14:49:38Z

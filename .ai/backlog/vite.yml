@@ -6,3 +6,10 @@ entries:
       - src/tools/vite/operations/createViteConfig.ts:143
     want: Several static.dirs no longer throw before a native layer can set publicDir; several src.dirs now fall back to the project root for Vite root instead
     created: 2026-11-26T19:46:04Z
+  - id: BL-3ed192
+    title: "The vite.config.ts setup step writes a `test: createVitestLayer()` option a workspace never applies"
+    sites:
+      - src/tools/vite/setup/createViteConfigStep.ts:28
+    why: Vitest runs once from the root, which leaves out a workspace file's `test` option (#966 Workspace test settings)
+    want: Workspace vite.config.ts files generated without the test option
+    created: 2026-11-29T14:51:59Z
