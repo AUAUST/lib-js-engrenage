@@ -6,6 +6,7 @@ export { resolveScopeExports } from "#project/structure/operations/resolveScopeE
 
 // @barrel types
 export type * from "#project/structure/types/AliasesOption";
+export type * from "#project/structure/types/ImportableEnvironment";
 export type * from "#project/structure/types/ResolvedFiles";
 export type * from "#project/structure/types/ScopeImports";
 export type * from "#project/structure/types/StructureInput";

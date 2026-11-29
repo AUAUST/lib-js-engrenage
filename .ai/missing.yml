@@ -76,3 +76,8 @@ entries:
     need: doc budgets count a code span as one word
     instead: own split and link handling in src/foundation/jsdoc/utils/countDescriptionWords.ts beside countWords
     created: 2026-11-28T22:34:50Z
+  - id: MI-e27f86
+    subject: array deduplication by key
+    need: dedupe scoped environment pairs
+    instead: Map keyed by scope and name in listImportableEnvironments
+    created: 2026-11-29T12:25:02Z

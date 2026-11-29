@@ -1,6 +1,12 @@
-import { map, toDeduplicated } from "@auaust/toolkit/array";
-import { getOwn, keys } from "@auaust/toolkit/object";
+import { posix } from "node:path";
 
+import { map, toDeduplicated } from "@auaust/toolkit/array";
+import { freeze, getOwn, keys, values } from "@auaust/toolkit/object";
+
+import {
+  getFileEnvironment,
+  type EnvironmentPlacements,
+} from "#batiment/environments/index";
 import { getNamespaceId } from "#batiment/scopes/index";
 import {
   getNamespaceCategory,
@@ -12,9 +18,10 @@ import {
   listNamespaceEnvironments,
   readScopeNamespaces,
 } from "#project/environments/index";
+import { resolveScopeExports } from "#project/structure/operations/resolveScopeExports";
 import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments";
-import type { EnvironmentPlacements } from "#batiment/environments/index";
 import type { ConfigResolver } from "#project/config/index";
+import type { ImportableEnvironment } from "#project/structure/types/ImportableEnvironment";
 import type { Directories } from "#types/Directories";
 import type { Directory } from "#types/Directory";
 
@@ -57,7 +64,7 @@ function listReachableDirectoryEnvironments(
  * its namespaces its own may import, and those of the directories of other
  * namespaces its namespaces' grants reach, with the directories those import.
  */
-export async function listImportableEnvironments(
+async function listScopeEnvironments(
   config: ConfigResolver,
   environment: string,
 ): Promise<readonly string[]> {
@@ -175,7 +182,7 @@ export async function listImportableEnvironments(
         );
   }
 
-  // @debt reads grants per namespace within one scope: per-variant file grants and workspace dependencies on other scopes are ignored, so a workspace reaching another scope's modules (Interscript's extensions/* importing admin) gets none of their environments
+  // @debt reads grants per namespace: per-variant file grants are ignored, so a test variant gets the environments of every namespace its namespace's grants reach
   const reached = names.flatMap((target) => {
     return importers.includes(target)
       ? listOwnEnvironments(target)
@@ -183,4 +190,93 @@ export async function listImportableEnvironments(
   });
 
   return toDeduplicated([environment, ...reached]);
+}
+
+/**
+ * Lists the environments of the workspace dependency at `scope` its package
+ * exposes: those of the files its `exports` map.
+ */
+function listExposedEnvironments(
+  placements: EnvironmentPlacements,
+  scope: Directory,
+  exports: Readonly<Record<string, string>> | undefined,
+): readonly string[] {
+  // @debt locates a `*` pattern target by its directory above the first `*`, so an environment placed only below that directory is missed
+  return toDeduplicated(
+    values(exports ?? {}).flatMap((target) => {
+      return getFileEnvironment(placements, posix.join(scope, target)) ?? [];
+    }),
+  );
+}
+
+/**
+ * Lists the environments whose modules the code of `environment`, registered in
+ * the scope `config` resolves, may import: those of its scope, then, for each
+ * workspace dependency of the scope, the environments its package exposes with
+ * those they may import in turn, each scope's dependencies included.
+ */
+export async function listImportableEnvironments(
+  config: ConfigResolver,
+  environment: string,
+): Promise<readonly ImportableEnvironment[]> {
+  const [{ scopes }, exposed, context] = await Promise.all([
+    config.resolve("importGrants"),
+    resolveScopeExports(config),
+    config.resolve("structure.context"),
+  ]);
+
+  const { environments } = await context.discover();
+
+  const walked = new Set<string>();
+
+  async function walk(
+    scoped: ConfigResolver,
+    name: string,
+  ): Promise<readonly ImportableEnvironment[]> {
+    const { scopeDir } = scoped.context;
+    const key = `${scopeDir}\0${name}`;
+
+    if (walked.has(key)) {
+      return [];
+    }
+
+    walked.add(key);
+
+    const own = await listScopeEnvironments(scoped, name);
+
+    const reached = await Promise.all(
+      map(scopes.get(scopeDir) ?? [], async (dependency) => {
+        const names = listExposedEnvironments(
+          environments.placements,
+          dependency,
+          exposed.get(dependency),
+        );
+
+        const dependencyConfig = await config.context.scope(dependency);
+
+        const walks = await Promise.all(
+          map(names, (exposedName) => walk(dependencyConfig, exposedName)),
+        );
+
+        return walks.flat();
+      }),
+    );
+
+    return [
+      ...map(own, (ownName) => {
+        return freeze({ scope: scopeDir, environment: ownName });
+      }),
+      ...reached.flat(),
+    ];
+  }
+
+  const listed = await walk(config, environment);
+
+  return [
+    ...new Map(
+      map(listed, (entry) => {
+        return [`${entry.scope}\0${entry.environment}`, entry] as const;
+      }),
+    ).values(),
+  ];
 }

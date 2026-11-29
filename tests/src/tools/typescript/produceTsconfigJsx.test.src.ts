@@ -174,6 +174,71 @@ describe("produceTsconfigJsx", () => {
     });
   });
 
+  test("gives a workspace the JSX settings of the environments its workspace dependency exposes", async () => {
+    const project = createTemporaryProject({
+      "package.json": JSON.stringify({ name: "root", type: "module" }),
+      "tsconfig.json": "{}",
+      "src/index.ts": "",
+      "packages/ui/package.json": JSON.stringify({
+        name: "ui",
+        type: "module",
+      }),
+      "packages/ui/.workspace.json": JSON.stringify({
+        environments: {
+          src: {
+            languages: preact(),
+            execution: { syntax: "2026-10" },
+          },
+        },
+        src: {
+          exports: { ".": "src/Panel.tsx" },
+        },
+      }),
+      "packages/ui/src/Panel.tsx": "export const Panel = () => <div />;\n",
+      "packages/app/package.json": JSON.stringify({
+        name: "app",
+        type: "module",
+        dependencies: { ui: "workspace:*" },
+      }),
+      "packages/app/.workspace.json": JSON.stringify({
+        environments: {
+          src: {
+            execution: { syntax: "2026-10" },
+          },
+        },
+      }),
+      "packages/app/src/index.ts": 'export { Panel } from "ui";\n',
+    });
+
+    const config = createProjectConfig({
+      root: project.root,
+      raw: withSourceRuntime({
+        workspaces: {
+          globs: {
+            "packages/*": { name: "{dir}" },
+          },
+        },
+      }),
+      configFile: undefined,
+    });
+
+    await syncTsconfigFiles(config);
+
+    await config.context.filesystem.flush();
+
+    expect(
+      JSON.parse(project.read("packages/app/tsconfig.src.json"))
+        .compilerOptions,
+    ).toMatchObject({
+      jsx: "react-jsx",
+      jsxImportSource: "preact",
+    });
+
+    expect(
+      JSON.parse(project.read("tsconfig.src.json")).compilerOptions,
+    ).not.toHaveProperty("jsx");
+  });
+
   test("fails when the environments an environment may import set different JSX flavours", async () => {
     await expect(
       syncProject({

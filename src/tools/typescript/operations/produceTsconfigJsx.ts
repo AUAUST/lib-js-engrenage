@@ -2,7 +2,10 @@ import { map } from "@auaust/toolkit/array";
 
 import { validate } from "#foundation/options/index";
 import { readEnvironmentLanguages } from "#project/environments/index";
-import { listImportableEnvironments } from "#project/structure/index";
+import {
+  listImportableEnvironments,
+  type ImportableEnvironment,
+} from "#project/structure/index";
 import { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema";
 import { jsxFlavours, typescript } from "#tools/typescript/constants";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment";
@@ -14,9 +17,12 @@ type JsxFlavour = keyof typeof jsxFlavours;
 
 async function readJsxFlavour(
   config: ConfigResolver,
-  environment: string,
+  { scope, environment }: ImportableEnvironment,
 ): Promise<JsxFlavour | undefined> {
-  const languages = await readEnvironmentLanguages(config, environment);
+  const languages = await readEnvironmentLanguages(
+    await config.context.scope(scope),
+    environment,
+  );
 
   const language = languages.find(({ name }) => name === typescript);
 
@@ -42,9 +48,15 @@ async function resolveJsxFlavour(
 ): Promise<JsxFlavour | undefined> {
   const importable = await listImportableEnvironments(config, environment);
 
+  const { scopeDir } = config.context;
+
   const flavours = await Promise.all(
-    map(importable, async (name) => {
-      return [name, await readJsxFlavour(config, name)] as const;
+    map(importable, async (entry) => {
+      const name = entry.scope === scopeDir
+        ? entry.environment
+        : `${entry.scope} ${entry.environment}`;
+
+      return [name, await readJsxFlavour(config, entry)] as const;
     }),
   );
 
