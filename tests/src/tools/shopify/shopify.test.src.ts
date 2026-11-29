@@ -22,12 +22,17 @@ interface AppOptions {
   readonly config?: string;
   readonly cli?: boolean;
   readonly app?: boolean;
+  /**
+   * Whether the extension `a` depends on Vite, which builds it.
+   */
+  readonly vite?: boolean;
 }
 
 function createApp({
   config = 'export default { preset: "shopify-app" };\n',
   cli = true,
   app = true,
+  vite = false,
 }: AppOptions = {}) {
   const project = createTemporaryProject({
     "engrenage.config.ts": config,
@@ -43,7 +48,13 @@ function createApp({
     ...(app ? { "shopify.app.toml": "" } : {}),
     ".prettierignore": "# @ignore project\n# @end\n",
     "extensions/a/.workspace.json": "{}",
-    "extensions/a/package.json": JSON.stringify({}),
+    "extensions/a/package.json": JSON.stringify(
+      vite
+        ? {
+            devDependencies: { vite: "*" },
+          }
+        : {},
+    ),
     "extensions/a/src/index.tsx": "",
     "extensions/b/.workspace.json": "{}",
     "extensions/b/package.json": JSON.stringify({}),
@@ -169,6 +180,47 @@ describe("shopify-app", () => {
         "../../src/env.d.ts",
       ]),
     );
+  });
+
+  test("gives Vite's types and an output directory only to the extensions Vite builds", async () => {
+    const project = createApp({
+      vite: true,
+      config: `export default {
+  preset: "shopify-app",
+  workspaces: { globs: {
+    "extensions/*": {
+      environments: {
+        "shopify-extensions": { execution: { syntax: "2026-10" } },
+      },
+    },
+  } },
+  typescript: { tsconfig: { extends: false } },
+};
+`,
+    });
+
+    const config = await loadConfig(project.root);
+
+    await runSync(config, { names: ["tsconfig"] });
+
+    await config.context.filesystem.flush();
+
+    function readTypes(extension: string) {
+      return JSON.parse(project.read(`extensions/${extension}/tsconfig.json`))
+        .compilerOptions.types;
+    }
+
+    expect(readTypes("a")).toEqual(["vite/client", "@shopify/polaris-types"]);
+
+    expect(readTypes("b")).toEqual(["@shopify/polaris-types"]);
+
+    const built = await config.context.scope("extensions/a");
+
+    const unbuilt = await config.context.scope("extensions/b");
+
+    expect(await built.resolve("build.outDir")).toBe("dist");
+
+    expect(await unbuilt.resolve("build.outDir")).toBeUndefined();
   });
 
   test("keeps the preset beside the paths a config sets", async () => {

@@ -28,7 +28,8 @@ export interface BuildTool extends EntryShape {
    */
   readonly bundled?: boolean;
   /**
-   * Types appended to the src tsconfig default `types`.
+   * Types appended to the default `types` of the tsconfig of each environment it
+   * bundles, in the scope that selects it.
    */
   readonly types?: readonly string[];
   /**

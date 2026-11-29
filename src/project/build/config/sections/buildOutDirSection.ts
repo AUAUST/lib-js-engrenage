@@ -10,6 +10,7 @@ export const buildOutDirSection = declareSection({
       input?.outDir,
       {
         root: config.context.root,
+        // @debt a workspace's fallback reads the inherited base tsconfig, the root's, whose `outDir` lies outside the workspace and is skipped only by the within-root check
         tsconfig() {
           return config.resolve("tsconfig");
         },

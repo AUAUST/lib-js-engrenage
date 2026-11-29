@@ -16,6 +16,7 @@ import type { JsonEdit } from "#foundation/json/index";
 import type { Reporter } from "#nexus/reports/index";
 import type { LoadedConfig } from "#project/config/index";
 import type { ResolvedExecution } from "#project/environments/index";
+import type { Directory } from "#types/Directory";
 
 const apiTypesPrefix = `${engrenage}/apis/`;
 
@@ -25,13 +26,18 @@ async function createDefaultTypes(
   {
     runtime,
     apis,
-  }: { runtime: Runtime | undefined; apis: ResolvedExecution["apis"] },
+    bundled,
+  }: {
+    runtime: Runtime | undefined;
+    apis: ResolvedExecution["apis"];
+    bundled: boolean;
+  },
 ): Promise<() => readonly string[]> {
   if (runtime === undefined) {
     return () => [];
   }
 
-  const tool = await resolveToolTypes(config, target);
+  const tool = bundled ? await resolveToolTypes(config, target.scope) : [];
 
   if (runtime.kind === "node") {
     return () => {
@@ -51,15 +57,17 @@ async function createDefaultTypes(
   };
 }
 
+/**
+ * The types of the build tool selected in `scope`, which bundles the environments
+ * its execution marks `bundled` there.
+ */
 async function resolveToolTypes(
   config: LoadedConfig,
-  target: TsconfigTarget,
+  scope: Directory,
 ): Promise<readonly string[]> {
-  if (target.key !== "src") {
-    return [];
-  }
+  const scoped = await config.context.scope(scope);
 
-  const tool = await config.resolve("build.tool");
+  const tool = await scoped.resolve("build.tool");
 
   return tool === false ? [] : (tool.types ?? []);
 }
@@ -158,6 +166,7 @@ export async function produceTsconfigTypes(
     await createDefaultTypes(config, target, {
       runtime,
       apis: execution?.apis ?? [],
+      bundled: execution?.bundled ?? false,
     }),
     `${toTsconfigOptionPath(key)}.types`,
     config.context.reporter,

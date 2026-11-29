@@ -1447,3 +1447,8 @@ entries:
     tried: console.log in a probe test
     stopped: nothing printed; used a failing assertion diff instead
     created: 2026-11-29T11:53:52Z
+  - id: FR-ce2e35
+    subject: workspace test base tsconfig extends
+    tried: syncing a Shopify app fixture whose workspace resolves a build tool
+    stopped: build.outDir parsed the root tsconfig extending an uninstalled engrenage base; set typescript.tsconfig.extends false
+    created: 2026-11-29T12:05:05Z
