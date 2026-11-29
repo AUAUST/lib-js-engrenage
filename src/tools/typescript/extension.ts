@@ -47,20 +47,13 @@ export default {
       },
       "typescript.env": {
         title: "TypeScript",
+        scope: "scoped",
         async locate(config): Promise<FileLocation | undefined> {
-          const { types } = await config.resolve("define");
-
-          if (!types) {
-            return;
-          }
-
           const {
-            resolveSourceDeclarationsFile,
-          } = await import("#tools/typescript/operations/resolveSourceDeclarationsFile");
+            locateDefineDeclarations,
+          } = await import("#tools/typescript/operations/locateDefineDeclarations");
 
-          const file = await resolveSourceDeclarationsFile(config);
-
-          return file === undefined ? undefined : { file };
+          return locateDefineDeclarations(config);
         },
       },
       "tsconfig.environments": {

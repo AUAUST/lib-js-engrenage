@@ -241,7 +241,6 @@ export default {
         },
       },
       "define": {
-        scope: "project",
         input: "define",
         async load() {
           const {

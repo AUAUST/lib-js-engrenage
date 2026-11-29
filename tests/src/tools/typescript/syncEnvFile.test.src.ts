@@ -86,4 +86,42 @@ describe("syncEnvFile", () => {
       return project.read("src/env.d.ts");
     }).toThrow("ENOENT");
   });
+
+  test("declares each workspace's globals in its own declarations file", async () => {
+    const project = await createProject(
+      {
+        define: {
+          values: { __ROOT__: true },
+        },
+        workspaces: {
+          globs: {
+            app: {
+              name: "app",
+              define: {
+                values: { __APP__: "app" },
+              },
+            },
+          },
+        },
+      },
+      {
+        "package.json": JSON.stringify({ name: "root" }),
+        "pnpm-workspace.yaml": "packages:\n  - app\n",
+        "app/.workspace.json": "{}",
+        "app/package.json": JSON.stringify({ name: "app" }),
+      },
+    );
+
+    expect(project.read("src/env.d.ts")).toBe(
+      ["// @define", "declare const __ROOT__: boolean;", "// @end", ""].join(
+        "\n",
+      ),
+    );
+
+    expect(project.read("app/src/env.d.ts")).toBe(
+      ["// @define", "declare const __APP__: string;", "// @end", ""].join(
+        "\n",
+      ),
+    );
+  });
 });

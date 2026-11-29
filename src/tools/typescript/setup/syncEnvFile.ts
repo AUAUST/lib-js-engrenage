@@ -6,8 +6,10 @@ import {
   identifierPattern,
   typescriptBlocks,
 } from "#tools/typescript/constants";
-import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile";
+import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations";
+import type { Filesystem } from "#foundation/filesystem/index";
 import type { LoadedConfig } from "#project/config/index";
+import type { DefineDeclarations } from "#tools/typescript/types/DefineDeclarations";
 
 const marker = formatBlockMarker(typescriptBlocks, "define");
 
@@ -19,32 +21,17 @@ function appendBlock(content: string): string {
   return content.trim() === "" ? block : `${content.trimEnd()}\n\n${block}`;
 }
 
-/**
- * Appends an empty `@define` block to the `src` declarations file, creating the
- * file when absent, for the `blocks` target to fill. Does nothing when defined
- * globals are not typed, when `src` has no directory, when the file has the
- * block, or when no global needs a declaration.
- */
-export async function syncEnvFile(config: LoadedConfig) {
-  const { types, values } = await config.resolve("define");
-
-  if (!types) {
-    return;
-  }
-
-  const file = await resolveSourceDeclarationsFile(config);
-
-  if (file === undefined) {
-    return;
-  }
-
-  const filesystem = config.context.filesystem;
-
+async function syncScopeEnvFile(
+  filesystem: Filesystem,
+  { file, config }: DefineDeclarations,
+) {
   const current = (await filesystem.read(file)) ?? "";
 
   if (markerLine.test(current)) {
     return;
   }
+
+  const { values } = await config.resolve("define");
 
   const declared = keys(values).filter((name) => {
     return identifierPattern.test(name);
@@ -55,4 +42,22 @@ export async function syncEnvFile(config: LoadedConfig) {
   }
 
   await filesystem.write(file, appendBlock(current));
+}
+
+/**
+ * Appends an empty `@define` block to each scope's `src` declarations file,
+ * creating the file when absent, for the `blocks` target to fill. Skips a scope
+ * whose defined globals are not typed, whose `src` has no directory, whose file
+ * has the block, or whose globals need no declaration.
+ */
+export async function syncEnvFile(config: LoadedConfig) {
+  const { filesystem } = config.context;
+
+  const declarations = await listDefineDeclarations(config);
+
+  await Promise.all(
+    declarations.map((declaration) => {
+      return syncScopeEnvFile(filesystem, declaration);
+    }),
+  );
 }

@@ -157,6 +157,48 @@ describe("defineViteConfig", () => {
     });
   });
 
+  test("passes each scope only the globals it defines", async () => {
+    const project = createTemporaryProject({
+      "package.json": JSON.stringify({ name: "root", type: "module" }),
+      "pnpm-workspace.yaml": "packages:\n  - app\n",
+      "engrenage.config.ts": [
+        "export default {",
+        "  define: { values: { __ROOT__: true } },",
+        "  workspaces: {",
+        "    globs: {",
+        "      app: {",
+        '        name: "app",',
+        "        define: {",
+        "          values: ({ packageJson }) => ({ __APP__: packageJson.name }),",
+        "        },",
+        "      },",
+        "    },",
+        "  },",
+        "};",
+        "",
+      ].join("\n"),
+      "app/.workspace.json": "{}",
+      "app/package.json": JSON.stringify({ name: "app", type: "module" }),
+    });
+
+    vi.stubEnv("VITEST", undefined);
+
+    const env = {
+      command: "build",
+      mode: "production",
+    } as const;
+
+    const rootConfig = await defineViteConfig.at(project.root)()(env);
+
+    const appConfig = await defineViteConfig.at(join(project.root, "app"))()(
+      env,
+    );
+
+    expect(rootConfig.define).toEqual({ __ROOT__: "true" });
+
+    expect(appConfig.define).toEqual({ __APP__: '"app"' });
+  });
+
   test("passes test-scoped globals only when Vitest runs the config", async () => {
     const project = createTemporaryProject({
       "package.json": '{ "type": "module" }',

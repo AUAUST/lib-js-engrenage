@@ -1,17 +1,15 @@
-import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile";
+import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations";
 import type { LoadedConfig } from "#project/config/index";
 import type { File } from "#types/File";
 
 /**
- * The `src` declarations file the `@define` directive fills, while defined
- * globals are typed.
+ * The `src` declarations file of each scope the `@define` directive fills, while
+ * the scope's defined globals are typed.
  */
 export async function listDefineFiles(
   config: LoadedConfig,
 ): Promise<readonly File[]> {
-  const { types } = await config.resolve("define");
+  const declarations = await listDefineDeclarations(config);
 
-  const file = types ? await resolveSourceDeclarationsFile(config) : undefined;
-
-  return file === undefined ? [] : [file];
+  return declarations.map(({ file }) => file);
 }
