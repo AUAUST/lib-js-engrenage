@@ -180,11 +180,6 @@ entries:
     why: Interscript's theme glob warned as if the root tests environment lacked syntax, though the root sets none and needs none
     want: Diagnostics from a workspace scope name the option where that scope states it, such as workspaces.globs.theme.environments.tests or its .workspace.json
     created: 2026-11-24T00:00:00Z
-  - id: BL-364f46
-    title: Custom globals cannot be scoped to one environment
-    why: "Interscript declares the shopify global for all of src and appends it by hand to admin and the extensions; the rest of environment composition is #959–#962"
-    done: "Item in #966"
-    created: 2026-11-26T10:59:20Z
   - id: BL-d8c551
     title: An empty record written over an inherited or preset one clears nothing
     why: "input layering merges records per key, so a written {} keeps every inherited key; no consumer needs it once #959 drops same-key inheritance"

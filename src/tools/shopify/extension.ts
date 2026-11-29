@@ -60,6 +60,7 @@ export default {
               "dist/**",
               "generated/**",
               "schema.graphql",
+              "manifest.json",
               extensionTypesFile,
             ],
             [`${extensionsEnvironmentKey}.preset`]: "src",

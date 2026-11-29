@@ -1442,3 +1442,8 @@ entries:
     tried: pnpm engrenage gate --worktree while another process ran its gate
     stopped: vitest startup ENOTEMPTY rmdir node_modules/.vitest-cache; rerun passed
     created: 2026-11-28T23:57:44Z
+  - id: FR-9fcd59
+    subject: engrenage vitest hides test console output
+    tried: console.log in a probe test
+    stopped: nothing printed; used a failing assertion diff instead
+    created: 2026-11-29T11:53:52Z

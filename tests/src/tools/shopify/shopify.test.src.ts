@@ -199,6 +199,14 @@ describe("shopify-app", () => {
     }
   });
 
+  test("ignores each extension's built manifest as generated", async () => {
+    const ignores = await syncPrettierignore(createApp());
+
+    for (const extension of ["a", "b"]) {
+      expect(ignores).toContain(`/extensions/${extension}/manifest.json\n`);
+    }
+  });
+
   test("ignores no host file without an app configuration", async () => {
     const ignores = await syncPrettierignore(createApp({ app: false }));
 
