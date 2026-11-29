@@ -116,7 +116,6 @@ coding-style:
     - BL-0804d2
     - BL-4f1e5d
     - BL-68c559
-    - BL-2b8d11
 configuration:
   purpose: "Project configuration contract: loading, environments, option shapes and list options."
   entries:

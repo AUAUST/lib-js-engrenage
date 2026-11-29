@@ -14,9 +14,9 @@ function stubFetch(json: unknown) {
 }
 
 function sentVersions(fetch: ReturnType<typeof stubFetch>) {
-  return fetch.mock.calls.map(([, init]) =>
-    new Headers(init.headers).get("x-github-api-version"),
-  );
+  return fetch.mock.calls.map(([, init]) => {
+    return new Headers(init.headers).get("x-github-api-version");
+  });
 }
 
 describe("createGithubClient", () => {
