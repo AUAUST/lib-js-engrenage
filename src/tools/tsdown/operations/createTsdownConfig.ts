@@ -8,7 +8,6 @@ import { keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants";
-import { rootScope } from "#batiment/scopes/constants";
 import { arethetypeswrongCore, packageJsonFile, publint } from "#constants";
 import { readJsonFile, resolveWithin } from "#foundation/filesystem/index";
 import { validate } from "#foundation/options/index";
@@ -40,9 +39,7 @@ import { createTsdownEntries } from "#tools/tsdown/utils/createTsdownEntries";
 import { resolveDataExports } from "#tools/tsdown/utils/resolveDataExports";
 import type { LoadedConfig } from "#project/config/index";
 import type { PathAliases } from "#project/tsconfig/index";
-import type { ResolvedWorkspaceGroup } from "#project/workspaces/index";
 import type { Config } from "#tools/tsdown/types/Config";
-import type { Entries } from "#tools/tsdown/types/Entries";
 import type { Options } from "#tools/tsdown/types/Options";
 import type { Directory } from "#types/Directory";
 import type { File } from "#types/File";
@@ -65,23 +62,6 @@ const pluginFactories = {
     );
   },
 } satisfies Record<(typeof pluginNames)[number], (name: string, context: PluginContext) => TsdownPlugin[]>;
-
-function resolveWorkspaceEntries(
-  groups: readonly ResolvedWorkspaceGroup[],
-): Entries {
-  const entries: Entries = {};
-
-  for (const { dir, entry } of flatMap(
-    groups,
-    ({ workspaces }) => workspaces,
-  )) {
-    if (entry !== undefined) {
-      entries[dir] = entry;
-    }
-  }
-
-  return entries;
-}
 
 async function readPackageSnapshot(path: File): Promise<string> {
   return JSON.stringify(await readJsonFile(path));
@@ -114,8 +94,8 @@ function resolveMinify(minify: boolean | "keepNames") {
 
 /**
  * Builds the tsdown config of a loaded config: ESM entries from the package
- * exports, commands and, at the project root, workspaces, declarations, plugins
- * and packaging checks of the installed tools.
+ * exports and commands, declarations, plugins and packaging checks of the
+ * installed tools.
  *
  * @throws {Error} No `package.json` exists or it does not declare
  * `"type": "module"`, no output directory is set, an option is invalid,
@@ -194,10 +174,6 @@ export async function createTsdownConfig(
     filesystem: config.context.filesystem,
   });
 
-  const workspaceEntries = config.context.scopeDir === rootScope
-    ? resolveWorkspaceEntries(await config.resolve("workspaces"))
-    : {};
-
   const customExports = resolveDataExports(
     { data: await config.resolve("data") },
     sourceEntries,
@@ -217,7 +193,7 @@ export async function createTsdownConfig(
 
   return {
     cwd: root,
-    entry: createTsdownEntries(sourceEntries, bins, workspaceEntries),
+    entry: createTsdownEntries(sourceEntries, bins),
     format: "esm",
     ...(runtime === undefined
       ? {}
@@ -255,7 +231,7 @@ export async function createTsdownConfig(
           }
         : {}),
       packageJson: false,
-      exclude: [...keys(bins), ...keys(workspaceEntries)],
+      exclude: keys(bins),
       customExports,
     },
     sourcemap,

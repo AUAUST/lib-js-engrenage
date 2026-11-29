@@ -4,15 +4,13 @@ import type { PathAliases } from "#project/tsconfig/index";
 import type { Entries } from "#tools/tsdown/types/Entries";
 
 /**
- * Merges package entries, command entries and workspace entries into one record.
+ * Merges package entries and command entries into one record.
  *
- * @throws {Error} A command or workspace entry takes the name of an
- * entry before it.
+ * @throws {Error} A command entry takes the name of a package entry.
  */
 export function createTsdownEntries(
   pathAliases: PathAliases,
   bins: Entries,
-  workspaces: Entries,
 ): Entries {
   const tsdownEntries: Entries = {};
 
@@ -20,21 +18,16 @@ export function createTsdownEntries(
     tsdownEntries[name] = path;
   }
 
-  for (const [kind, extra] of [
-    ["Bin", bins],
-    ["Workspace", workspaces],
-  ] as const) {
-    for (const [name, path] of entries(extra)) {
-      const entryPath = tsdownEntries[name];
+  for (const [name, path] of entries(bins)) {
+    const entryPath = tsdownEntries[name];
 
-      if (entryPath !== undefined) {
-        throw new Error(
-          `${kind} entry '${name}' conflicts with the package entry '${entryPath}'`,
-        );
-      }
-
-      tsdownEntries[name] = path;
+    if (entryPath !== undefined) {
+      throw new Error(
+        `Bin entry '${name}' conflicts with the package entry '${entryPath}'`,
+      );
     }
+
+    tsdownEntries[name] = path;
   }
 
   return tsdownEntries;

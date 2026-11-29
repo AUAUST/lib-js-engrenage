@@ -193,6 +193,30 @@ describe("createTsdownConfig", () => {
     expect(existsSync(project.resolve("dist/index.d.mts"))).toBe(true);
   });
 
+  test("leaves a declared workspace's files out of the root entries", async () => {
+    const project = createProject({
+      config: {
+        workspaces: {
+          globs: {
+            app: { name: "app" },
+          },
+        },
+      },
+      files: {
+        "pnpm-workspace.yaml": "packages:\n  - app\n",
+        "app/.workspace.json": "{}",
+        "app/package.json": JSON.stringify({ name: "app", type: "module" }),
+        "app/src/index.ts": "export {};\n",
+      },
+    });
+
+    const {
+      entry,
+    } = await createTsdownConfig(await loadConfig(project.root), { ci: false });
+
+    expect(entry).toEqual({ index: "src/index.ts" });
+  });
+
   test("builds entries from the tsconfig paths and wires the project options", async () => {
     const config = await loadConfig(root);
 

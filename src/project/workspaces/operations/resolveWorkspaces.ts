@@ -10,7 +10,6 @@ import type { workspacesSchema } from "#project/workspaces/config/schemas/worksp
 import type { ResolvedWorkspace } from "#project/workspaces/types/ResolvedWorkspace";
 import type { ResolvedWorkspaceGroup } from "#project/workspaces/types/ResolvedWorkspaceGroup";
 import type { Directory } from "#types/Directory";
-import type { Glob } from "#types/Glob";
 import type { Globs } from "#types/Globs";
 import type { PackageName } from "#types/PackageName";
 
@@ -20,7 +19,6 @@ export async function resolveWorkspaces({
   filesystem,
   globs,
   typescriptFiles,
-  entryGlob,
   expected,
 }: {
   root: Directory;
@@ -28,7 +26,6 @@ export async function resolveWorkspaces({
   filesystem: Filesystem;
   globs: OutputOf<typeof workspacesSchema>["globs"];
   typescriptFiles: Globs;
-  entryGlob: Glob;
   expected: readonly ExpectedWorkspaces[];
 }): Promise<readonly ResolvedWorkspaceGroup[]> {
   const matched = map(expected, ({ glob, dirs, missing }) => {
@@ -51,10 +48,7 @@ export async function resolveWorkspaces({
   async function describe(dir: Directory): Promise<ResolvedWorkspace> {
     const packageJson = `${dir}/package.json`;
 
-    const [content, entries] = await Promise.all([
-      filesystem.read(packageJson),
-      filesystem.glob(`${dir}/${entryGlob}`),
-    ]);
+    const content = await filesystem.read(packageJson);
 
     const dependencies = createPackageJson({
       root,
@@ -66,7 +60,6 @@ export async function resolveWorkspaces({
       dir,
       name: names.get(dir) ?? "",
       packageJson,
-      entry: entries[0],
       globs: filesIn(dir, typescriptFiles),
       dependencies: names
         .entries()

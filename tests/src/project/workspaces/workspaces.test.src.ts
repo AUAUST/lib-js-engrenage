@@ -215,22 +215,6 @@ describe("workspaces", () => {
     process.exitCode = undefined;
   });
 
-  test("detects the entry of a workspace holding only JavaScript", async () => {
-    const project = createTemporaryProject({
-      ...files,
-      "extensions/action-d/.workspace.json": "{}",
-      "extensions/action-d/src/index.js": "",
-    });
-
-    const groups = await (await loadConfig(project.root)).resolve("workspaces");
-
-    expect(
-      groups
-        .flatMap(({ workspaces }) => workspaces)
-        .find(({ dir }) => dir === "extensions/action-d")?.entry,
-    ).toBe("extensions/action-d/src/index.js");
-  });
-
   test("accepts a literal name for a glob without wildcard", async () => {
     const project = createTemporaryProject({
       ...files,
