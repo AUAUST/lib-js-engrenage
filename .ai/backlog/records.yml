@@ -31,3 +31,10 @@ entries:
       - bin/metalbrain/actions/tap.ts:10
     want: one shared step every record write action calls
     created: 2026-11-27T19:28:32Z
+  - id: BL-f7ccb8
+    title: Log update cannot remove an optional field once set
+    sites:
+      - bin/metalbrain/logs/actions/update.ts:31
+    why: discarded facts and pending owner can only be replaced
+    want: an --unset option as backlog update has
+    created: 2026-11-29T22:26:35Z

@@ -1,6 +1,7 @@
 import { isArray, isString } from "@auaust/toolkit";
 
 import { countWords } from "#foundation/markdown/index";
+import { factWordCap } from "#metalbrain/records/constants";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues";
 import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding";
 import type { Filesystem } from "#foundation/filesystem/index";
@@ -45,8 +46,8 @@ function countDetails(kind: RecordKind, { loose }: RecordEntry): number {
 /**
  * Each departure of one `kind` entry, named `subject`, from the kind's schema,
  * apart from an ID another entry holds: more detail items than the kind's limit,
- * a key the schema lacks, a value of the wrong form, a site naming no file or
- * more than `wordCap` words.
+ * a key the schema lacks, a value of the wrong form, a site naming no file, a
+ * fact over `factWordCap` words or more than `wordCap` words in the other fields.
  */
 export async function findRecordEntryViolations(
   filesystem: Filesystem,
@@ -89,8 +90,24 @@ export async function findRecordEntryViolations(
     }
   }
 
+  for (const key of listKeys(kind, "facts")) {
+    for (const [index, fact] of toItems(output[key]).entries()) {
+      const words = countWords(fact);
+
+      if (words > factWordCap) {
+        violations.push(
+          `${subject}: ${key} item ${index + 1}: ${words} words, over the fact cap of ${factWordCap}. State one fact with its source; split several apart.`,
+        );
+      }
+    }
+  }
+
   const prose = Object.keys(kind.fields)
-    .filter((key) => kind.fields[key]?.type !== "sites")
+    .filter((key) => {
+      const type = kind.fields[key]?.type;
+
+      return type !== "sites" && type !== "facts";
+    })
     .flatMap((key) => toItems(output[key]));
 
   const words = countWords(prose.join("\n"));

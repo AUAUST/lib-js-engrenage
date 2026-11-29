@@ -15,7 +15,9 @@ export default function (path: CommandPath): readonly OptionDeclaration[] {
 
   return Object.entries(fields).map(
     ([key, { type, description, requiredOnAdd }]) => {
-      const collects = type === "sites" || type === "detail";
+      const collects = (
+        type === "sites" || type === "detail" || type === "facts"
+      );
 
       return option({
         name: key,

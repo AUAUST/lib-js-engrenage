@@ -15,6 +15,7 @@ export default async function (
     why?: string[] | undefined;
     want?: string[] | undefined;
     done?: string[] | undefined;
+    facts?: string[] | undefined;
     unset: string[];
   },
 ): Promise<void> {

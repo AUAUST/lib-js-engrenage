@@ -47,11 +47,14 @@ const sitesSchema = pipe(
   minLength(1, "expected sites"),
 );
 
+const factsSchema = pipe(array(lineSchema), minLength(1, "expected facts"));
+
 const fieldSchemas = {
   text: textSchema,
   line: exactOptional(lineSchema),
   sites: exactOptional(sitesSchema),
   detail: exactOptional(detailSchema),
+  facts: exactOptional(factsSchema),
 } satisfies Record<RecordFieldType, GenericSchema<unknown, FieldValue | undefined>>;
 
 const looseDetailSchema = fallback(

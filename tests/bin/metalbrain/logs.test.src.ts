@@ -359,6 +359,52 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
   });
 });
 
+describe("metalbrain discarded", { timeout: binaryTimeout }, () => {
+  test("add writes facts, which list leaves to show", async () => {
+    const project = createProject();
+
+    const discarded = defineLogGroup({ name: "discarded", taps: true });
+
+    const { messages } = await runCommand(
+      "discarded",
+      discarded,
+      "add",
+      "--subject",
+      "deepmerge",
+      "--need",
+      "merge config layers",
+      "--reason",
+      "unmaintained",
+      "--facts",
+      "last release in 2019, per npm",
+    );
+
+    const id = messages.at(-1)?.text ?? "";
+
+    expect(parse(project.read(".ai/discarded.yml")).entries[0]).toEqual({
+      id,
+      created: expect.stringMatching(recordTime),
+      subject: "deepmerge",
+      need: "merge config layers",
+      reason: "unmaintained",
+      facts: ["last release in 2019, per npm"],
+    });
+
+    const listed = await runCommand("discarded", discarded, "list");
+
+    expect(listed.messages.map(({ text }) => text)).toEqual([
+      "discarded:",
+      `└ ${id} deepmerge: merge config layers — unmaintained`,
+    ]);
+
+    const shown = await runCommand("discarded", discarded, "show", id);
+
+    expect(shown.messages.map(({ text }) => text)).toContain(
+      "  └ last release in 2019, per npm",
+    );
+  });
+});
+
 describe("metalbrain missing", { timeout: binaryTimeout }, () => {
   test("add writes the capability, its need and what was done instead", async () => {
     const project = createProject();

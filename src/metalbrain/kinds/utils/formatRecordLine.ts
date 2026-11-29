@@ -30,7 +30,7 @@ export function formatRecordLine(
 
   const line = kind.name === backlog.name
     ? formatBacklog(record)
-    : formatLogEntryLine(record);
+    : formatLogEntryLine(kind, record);
 
   const { length } = record.taps;
 

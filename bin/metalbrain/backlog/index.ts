@@ -1,5 +1,45 @@
 import { merge, search, tap } from "#bin/metalbrain/logs/index";
+import { facts } from "#metalbrain/records/constants";
 import { argument, command, option } from "#nexus/cli/index";
+
+const fieldOptions = [
+  option({
+    name: "sites",
+    type: "string",
+    placeholder: "sites",
+    description: "code sites as `<path>:<line>`, each naming an existing file",
+    multiple: true,
+    separator: ",",
+  }),
+  option({
+    name: "why",
+    type: "string",
+    placeholder: "text",
+    description: "context",
+    multiple: true,
+  }),
+  option({
+    name: "want",
+    type: "string",
+    placeholder: "text",
+    description: "expected outcome",
+    multiple: true,
+  }),
+  option({
+    name: "done",
+    type: "string",
+    placeholder: "text",
+    description: "completion or obsolescence condition",
+    multiple: true,
+  }),
+  option({
+    name: "facts",
+    type: "string",
+    placeholder: "fact",
+    description: facts.description,
+    multiple: true,
+  }),
+] as const;
 
 export default command({
   name: "backlog",
@@ -75,35 +115,7 @@ export default command({
         argument({ name: "title", description: "the problem or need" }),
       ],
       options: [
-        option({
-          name: "sites",
-          type: "string",
-          placeholder: "sites",
-          description: "code sites as `<path>:<line>`, each naming an existing file",
-          multiple: true,
-          separator: ",",
-        }),
-        option({
-          name: "why",
-          type: "string",
-          placeholder: "text",
-          description: "context",
-          multiple: true,
-        }),
-        option({
-          name: "want",
-          type: "string",
-          placeholder: "text",
-          description: "expected outcome",
-          multiple: true,
-        }),
-        option({
-          name: "done",
-          type: "string",
-          placeholder: "text",
-          description: "completion or obsolescence condition",
-          multiple: true,
-        }),
+        ...fieldOptions,
         option({
           name: "keywords",
           type: "string",
@@ -136,40 +148,12 @@ export default command({
           placeholder: "title",
           description: "the problem or need",
         }),
-        option({
-          name: "sites",
-          type: "string",
-          placeholder: "sites",
-          description: "code sites as `<path>:<line>`, each naming an existing file",
-          multiple: true,
-          separator: ",",
-        }),
-        option({
-          name: "why",
-          type: "string",
-          placeholder: "text",
-          description: "context",
-          multiple: true,
-        }),
-        option({
-          name: "want",
-          type: "string",
-          placeholder: "text",
-          description: "expected outcome",
-          multiple: true,
-        }),
-        option({
-          name: "done",
-          type: "string",
-          placeholder: "text",
-          description: "completion or obsolescence condition",
-          multiple: true,
-        }),
+        ...fieldOptions,
         option({
           name: "unset",
           type: "string",
           placeholder: "field",
-          description: "fields to remove: `sites`, `why`, `want` or `done`",
+          description: "fields to remove: `sites`, `why`, `want`, `done` or `facts`",
           default: [],
           multiple: true,
           separator: ",",

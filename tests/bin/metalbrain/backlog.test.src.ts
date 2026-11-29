@@ -272,6 +272,97 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     ]);
   });
 
+  test("add and update write facts as a list, and show prints each one", async () => {
+    const project = createProject();
+
+    await runCommand(
+      "backlog",
+      backlog,
+      "update",
+      "BL-3fa9c1",
+      "--facts",
+      "src/a.ts is empty, per its file",
+      "--facts",
+      "the gate warns only, per its config",
+    );
+
+    expect(
+      parse(project.read(".ai/backlog/tools.yml")).entries[0].facts,
+    ).toEqual([
+      "src/a.ts is empty, per its file",
+      "the gate warns only, per its config",
+    ]);
+
+    await runCommand(
+      "backlog",
+      backlog,
+      "update",
+      "BL-3fa9c1",
+      "--facts",
+      "one fact, per a source",
+    );
+
+    const {
+      messages,
+    } = await runCommand("backlog", backlog, "show", "BL-3fa9c1");
+
+    expect(messages.map(({ text }) => text)).toEqual([
+      "backlog:",
+      "└ tools:",
+      "  BL-3fa9c1 A claim",
+      "  ├ sites:",
+      "  │ src/a.ts:3",
+      "  ├ want:",
+      "  │ one",
+      "  │ two",
+      "  ├ facts:",
+      "  │ one fact, per a source",
+      "  └ created: 2026-11-20T00:00:00Z",
+    ]);
+
+    const listed = await runCommand("backlog", backlog, "list", "tools");
+
+    expect(listed.messages.map(({ text }) => text).join("\n")).not.toContain(
+      "one fact",
+    );
+  });
+
+  test("add refuses a fact over the fact cap, outside the entry's word cap", async () => {
+    const project = createProject();
+
+    const fact = Array.from({ length: 20 }, () => "word").join(" ");
+
+    await runCommand(
+      "backlog",
+      backlog,
+      "add",
+      "tools",
+      "Another claim",
+      "--why",
+      Array.from({ length: 90 }, () => "word").join(" "),
+      "--facts",
+      fact,
+      "--facts",
+      fact,
+    );
+
+    const written = project.read(".ai/backlog/tools.yml");
+
+    await expect(
+      runCommand(
+        "backlog",
+        backlog,
+        "add",
+        "tools",
+        "A third claim",
+        "--facts",
+        `${fact} ${fact}`,
+      ),
+    ).rejects.toThrow("facts item 1: 40 words, over the fact cap of 25");
+
+    expect(project.read(".ai/backlog/tools.yml")).toBe(written);
+  });
+
   test("add into a missing category fails loudly, naming backlog create", () => {
     const project = createProject();
 

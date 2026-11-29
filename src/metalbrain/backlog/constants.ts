@@ -1,6 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import {
+  facts,
   recordFileExtension,
   recordIndexName,
 } from "#metalbrain/records/constants";
@@ -36,6 +37,7 @@ export const backlog = freeze({
       type: "detail",
       description: "completion or obsolescence condition",
     }),
+    facts,
   }),
   detailLimit: 3,
   wordCap: "backlogEntry",
@@ -49,6 +51,7 @@ export const backlog = freeze({
       why: 1,
       done: 1,
       sites: 1,
+      facts: 1,
     }),
     group: "category",
   }),

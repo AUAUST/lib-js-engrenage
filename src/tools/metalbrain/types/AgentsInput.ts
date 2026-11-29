@@ -97,12 +97,12 @@ export interface AgentsInput {
      */
     comment?: (number | undefined)
     /**
-     * Words of the prose of one entry of `.ai/backlog/*.yml`.
+     * Words of the prose of one entry of `.ai/backlog/*.yml`, its sites and facts aside.
      * @default 100
      */
     backlogEntry?: (number | undefined)
     /**
-     * Words of one friction, discarded, pending or missing entry, written through `metalbrain friction|discarded|pending|missing add`.
+     * Words of one friction, discarded, pending or missing entry, written through `metalbrain friction|discarded|pending|missing add`, its facts aside.
      * @default 60
      */
     logEntry?: (number | undefined)

@@ -3,8 +3,8 @@
  */
 export interface RecordWriteOptions {
   /**
-   * Most words the entry's fields but its sites may hold together, from the
-   * config word cap its kind names.
+   * Most words the entry's fields but its sites and facts may hold together,
+   * from the config word cap its kind names.
    */
   readonly wordCap: number;
 }

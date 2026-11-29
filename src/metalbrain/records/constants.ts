@@ -1,4 +1,21 @@
+import { freeze } from "@auaust/toolkit/object";
+
 import type { File } from "#types/File";
+
+/**
+ * Most words of one item of a `facts` field: room for a fact and its source,
+ * too few for an argument.
+ */
+export const factWordCap = 25;
+
+/**
+ * The `facts` field of the kinds whose entries rest on facts a later agent
+ * rechecks before acting on them.
+ */
+export const facts = freeze({
+  type: "facts",
+  description: `a fact the entry rests on, with its source, on one line of at most ${factWordCap} words`,
+} as const);
 
 /**
  * Extension of every group file and index in a kind's directory.

@@ -1,5 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
+import { facts } from "#metalbrain/records/constants";
 import type { RecordKind } from "#metalbrain/records/index";
 import type { Globs } from "#types/Globs";
 
@@ -43,6 +44,7 @@ export const discarded = freeze({
     subject,
     need: freeze({ type: "text", description: "the need it would meet" }),
     reason: freeze({ type: "text", description: "why it was set aside" }),
+    facts,
   }),
   detailLimit: 0,
   wordCap: "logEntry",
@@ -54,6 +56,7 @@ export const discarded = freeze({
       subject: 3,
       need: 1.5,
       reason: 1,
+      facts: 1,
     }),
   }),
   taps: true,
