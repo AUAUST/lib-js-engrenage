@@ -27,11 +27,6 @@ entries:
     want: a finding per **Steps** item naming no path or identifier in code spans, and per **Tests** case without an expected outcome.
     done: "obsolete once #809's spec leaves land; then a finding per leaf without **Done when** or a contract line per dependent."
     created: 2026-11-22T00:00:00Z
-  - id: BL-221aeb
-    title: Skills have no rank against the project's own rules
-    why: "`precedence.md` says a skill refines these instructions, but skills are shared text (rank 3) acting on project rules (rank 2)."
-    want: "user decision; proposed: a skill refines shared rules for its role; project rules still win."
-    created: 2026-11-22T00:00:00Z
   - id: BL-2b2967
     title: Always-loaded context carries rules only some edits need
     why: the TypeScript section and structure design rows (~110 words each) load for every agent; cold starts are a third of worker and planner cost (#654); a `paths` rule misses files written without a matching Read.
@@ -251,3 +246,11 @@ entries:
     why: "User: commits must pass, no held branches; the plan advances by working"
     want: A strained diff returns to a writer or a fresh agent until it holds or a decision is needed
     created: 2026-11-29T21:24:57Z
+  - id: BL-c0d149
+    title: "One agent's worth is defined twice: for workers in issue-drafts, for every role in dispatching"
+    sites:
+      - data/metalbrain/rules/issue-drafts.md:95
+      - data/metalbrain/shared/dispatching.md:20
+    why: issue-drafts loads only on .ai/issues paths, so dispatching restates the unit; the copies can drift
+    want: one definition of the unit for every role, loaded by every dispatcher and drafter
+    created: 2026-11-29T22:34:55Z

@@ -7,6 +7,9 @@ description: Thoroughness levels, dependency choices and the main session's anal
 
 Take the smallest step toward the ideal that meets the current need and that no later step toward it must undo.
 
+- **Before building on a premise** your work stands on, a fact from outside the repository or the belief at a request's root included, verify it, confirming that root before treating its symptoms; one a written record settles, reopen only on a finding (Precedence and conflicts › Doubt). Check what you can; ask the user only what only they know.
+- **A statement you may have misread.** State your reading and the one you suspect before building on it, in whatever mode your harness runs.
+
 In the main session, before acting on any request, follow `.claude/shared/request-analysis.md`.
 
 <!-- @file .claude/skills/analysis/analysis.md -->
@@ -22,7 +25,7 @@ To weigh options or examine material: `.claude/skills/analysis/analysis.md`.
 | `scoped`   | The material the brief names, and only what answering or applying it needs     | Gatherers, analysers, mergers |
 | `standard` | Also the sources sharing the task's subject, and the leads they open within it | Every other dispatched agent  |
 
-A caller message with a `Thoroughness:` line, your brief included, opens a window at that level; a brief without one, at your default; other messages continue the window. As a dispatched agent, take your window's level as a ceiling on the work since it opened, never a target; it bounds every rule asking you to go further. When you reach it or get a first thoroughness warning, list what remains:
+A dispatch brief always carries a `Thoroughness:` line; it, and any later caller message with one, opens a window at that level; other messages continue the window. As a dispatched agent, take your window's level as a ceiling on the work since it opened, never a target; it bounds every rule asking you to go further. When you reach it or get a first thoroughness warning, list what remains:
 
 - **Each item is inside your task or a check failure your changes caused, with its change decided.** Finish that list only.
 - **Otherwise, or on an item off the list, a fix its check rejects twice or a second warning.** Stop with your changes' checks passing; open your report with `Thoroughness stop:`, then your progress in the stop-record shape (Writing › Stop records) without its steps.

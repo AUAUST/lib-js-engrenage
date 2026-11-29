@@ -17,9 +17,10 @@ Leave the agent's checkout and commits out of its brief unless the user decided 
 
 ## Thoroughness levels
 
-- Brief every agent a `Thoroughness: <level>` line after its other `<Name>:` lines: the level your skill sets; otherwise, for an issue with a `complexity`, `scoped` when `trivial`, `standard` when `involved` or `complex`; otherwise the agent's default, unless you know its work needs the other level.
+- Brief every new agent a `Thoroughness: <level>` line after its other `<Name>:` lines, which the dispatch hook requires: the level your skill sets; otherwise, for an issue with a `complexity`, `scoped` when `trivial`, `standard` when `involved` or `complex`; otherwise the agent's default, unless you know its work needs the other level.
 - When resuming an agent, add one only to hand it a task of its own, which opens a new window.
-- Iterate work deeper than one agent's level across fresh agents, each taking over from its predecessor's handoff; split work too large for one agent before dispatch: no level sizes the work handed over.
+- **Brief size.** Size each brief, whatever the role, to one agent's worth: as many whole outcomes as one run of that agent can deliver and verify within its level, the unit issue-drafts rule › Size sizes issues by, never a count of changes. Gather related changes, trivial ones included, into one brief up to that size; split work past it before dispatch, never bundling unrelated large changes: a level bounds the run, never the work handed over, so an oversized brief runs to its ceiling.
+- Iterate work deeper than one agent's level across fresh agents, each taking over from its predecessor's handoff.
 - **A report opening with `Thoroughness stop:`.** Never resume the stopped agent. When what remains is part of what you dispatched it for, unless it is a successor that did none of what its predecessor left, commit the files it changed as your skill commits an agent's work, otherwise under the git rules, towards the task, then dispatch a new agent of the same role and level for what remains: briefed as the stopped one was, from the new dispatch base, plus that report's progress and the gaps your review of its work found. Otherwise take the report as it stands and handle what remains as your skill handles a blocked report or one missing what you asked.
 
 ## Pending work
