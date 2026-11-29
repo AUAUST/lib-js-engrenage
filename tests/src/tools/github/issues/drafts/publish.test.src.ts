@@ -129,7 +129,7 @@ g
 
 ## Decisions
 
-d
+- d
 
 ## Done when
 
@@ -867,7 +867,7 @@ ${planBody}
     expect(findIssue(12).subIssues).toEqual([]);
 
     expect(findIssue(10).body).toMatch(
-      /\n## Decisions\n\nd\n\n## Re-split log\n\n- \d{4}-\d{2}-\d{2} · #12: the step folds into the task\n\n## Done when\n/,
+      /\n## Decisions\n\n- d\n\n## Re-split log\n\n- \d{4}-\d{2}-\d{2} · #12: the step folds into the task\n\n## Done when\n/,
     );
   });
 
@@ -1157,7 +1157,7 @@ ${segmentDoneWhen}
 
     await config.context.filesystem.write(
       ".ai/issues/new-other.draft.md",
-      `---\ntitle: Other\ntype: Plan\nsubIssues:\n  - ref: "#11"\n    gist: the segment\n    sections: []\n---\n\n## Compass\n\ng\n\n## Decisions\n\nd\n`,
+      `---\ntitle: Other\ntype: Plan\nsubIssues:\n  - ref: "#11"\n    gist: the segment\n    sections: []\n---\n\n## Compass\n\ng\n\n## Decisions\n\n- d\n`,
     );
 
     await config.context.filesystem.flush();

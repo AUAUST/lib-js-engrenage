@@ -204,11 +204,25 @@ export const stepsSection = "Steps";
 
 export const checkpointPrefix = "Checkpoint:";
 
+export const factsSection = "Facts";
+
+export const decisionsSection = "Decisions";
+
+export const entrySections = freeze({
+  [factsSection]: "one fact with its source",
+  [decisionsSection]: "one decision with its premise",
+} as const);
+
 export const pendingPlanningSections = freeze([
   "Fix",
   housekeepingSection,
   "Done when",
 ] as const);
+
+// @debt the skeleton hints restate what the issue-drafts rule defines for each section, two sources an edit to either can split
+const factsHint = "Facts only for inputs this issue's work rests on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise.";
+
+const decisionsHint = "Decisions only for choices this issue settles for its own work; delete it otherwise.";
 
 const housekeepingHint = "Housekeeping only on a parent whose own work, once its sub-issues land, is commands, checks or record edits applied without an agent; delete it otherwise.";
 
@@ -244,6 +258,8 @@ export const issueContracts = freeze({
   task: freeze({
     sections: freeze([
       "Context",
+      factsSection,
+      decisionsSection,
       "Prerequisites",
       "Provides",
       housekeepingSection,
@@ -262,6 +278,8 @@ export const issueContracts = freeze({
       }),
     ] as const),
     hints: freeze({
+      [factsSection]: factsHint,
+      [decisionsSection]: decisionsHint,
       Provides: "Provides only for what a plan's Model contracts or a user-facing surface expect from this issue; delete it otherwise.",
       [housekeepingSection]: housekeepingHint,
     } as const),
@@ -272,6 +290,8 @@ export const issueContracts = freeze({
   problem: freeze({
     sections: freeze([
       "Context",
+      factsSection,
+      decisionsSection,
       "Prerequisites",
       "Leads",
       "Fix",
@@ -302,6 +322,8 @@ export const issueContracts = freeze({
       }),
     ] as const),
     hints: freeze({
+      [factsSection]: factsHint,
+      [decisionsSection]: decisionsHint,
       Leads: "Leads only when genuine directions to investigate exist, for a debugger: symptoms, reproductions, suspected sites. Keep at most one of Leads and Fix.",
       Fix: "Fix exactly when the cause is identified and its fix decided: that fix, for a worker. Keep at most one of Leads and Fix.",
       [housekeepingSection]: housekeepingHint,
@@ -313,6 +335,8 @@ export const issueContracts = freeze({
   segment: freeze({
     sections: freeze([
       "Context",
+      factsSection,
+      decisionsSection,
       "Prerequisites",
       "Done when",
       planningSection,
@@ -326,10 +350,13 @@ export const issueContracts = freeze({
         forbidden: freeze({
           Provides: "A segment provides nothing of its own: write **Provides** in the sub-issue that owns it.",
           Tests: "A segment has no **Tests**: write them in the sub-issue that owns them.",
-          Decisions: "A segment has no **Decisions**: write them in the plan, or the sub-issue that owns them.",
         }),
       }),
     ] as const),
+    hints: freeze({
+      [factsSection]: "Facts only for inputs its sub-issues' work rests on that stay true whatever any decision says, beyond its ancestors' facts, each holding for every issue below; delete it otherwise.",
+      [decisionsSection]: "Decisions only for choices binding every sub-issue that the plan does not settle; delete it otherwise.",
+    } as const),
     externalSections: freeze(["Context", "Done when"] as const),
     hasHeader: true,
     subIssues: "references",
@@ -337,8 +364,9 @@ export const issueContracts = freeze({
   plan: freeze({
     sections: freeze([
       "Compass",
+      factsSection,
       roadmapSection,
-      "Decisions",
+      decisionsSection,
       resplitSection,
       "Done when",
       planningSection,
@@ -351,7 +379,7 @@ export const issueContracts = freeze({
         required: freeze([
           "Compass",
           roadmapSection,
-          "Decisions",
+          decisionsSection,
           "Done when",
         ] as const),
         forbidden: freeze({
@@ -359,6 +387,9 @@ export const issueContracts = freeze({
         }),
       }),
     ] as const),
+    hints: freeze({
+      [factsSection]: "Facts only for inputs this tree's work rests on that stay true whatever any decision says, each holding for every issue below; delete it otherwise.",
+    } as const),
     modelsAfter: roadmapSection,
     hasHeader: false,
     generated: freeze({

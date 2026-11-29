@@ -85,7 +85,7 @@ g
 
 ## Decisions
 
-d
+- d
 
 ## Done when
 
@@ -233,6 +233,14 @@ blockedBy: []
 <sections>: <gist>
 
 ## Context
+
+## Facts
+
+<!-- Facts only for inputs this issue's work rests on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise. -->
+
+## Decisions
+
+<!-- Decisions only for choices this issue settles for its own work; delete it otherwise. -->
 
 ## Prerequisites
 
@@ -483,6 +491,8 @@ Compass: the segment
     expect(empty.lines.filter((line) => line.includes("is empty"))).toEqual(
       [
         "Context",
+        "Facts",
+        "Decisions",
         "Prerequisites",
         "Provides",
         "Housekeeping",
@@ -506,6 +516,8 @@ Compass: the segment
         .replace("Complexity: null", "Complexity: Involved")
         .replace("<sections>: <gist>", "Compass: fresh")
         .replace("## Context\n", "## Context\n\nc\n")
+        .replace(/## Facts\n[^#]*/, "## Facts\n\n- f, per `package.json`.\n\n")
+        .replace(/## Decisions\n[^#]*/, "## Decisions\n\n- x, because p.\n\n")
         .replace("## Prerequisites\n", "## Prerequisites\n\n- #12: x.\n")
         .replace(/## Provides\n[^#]*/, "")
         .replace(/## Housekeeping\n[^#]*/, "")
@@ -517,6 +529,23 @@ Compass: the segment
     await expect(checkIssues(config, ["new-fresh"], "worker")).resolves.toEqual(
       { lines: ["new-fresh: ready"], passed: true },
     );
+  });
+
+  test("fails Facts and Decisions that are not a flat bulleted list", async () => {
+    const config = await createProject({
+      ".ai/issues/new-x.draft.md": first.replace(
+        "## Done when",
+        "## Facts\n\n- f\n  - g\n\n## Decisions\n\nx, because p.\n\n## Done when",
+      ),
+    });
+
+    await expect(checkIssues(config, ["new-x"], "worker")).resolves.toEqual({
+      lines: [
+        "new-x: **Facts** must be a flat bulleted list, each item one fact with its source: rewrite it.",
+        "new-x: **Decisions** must be a flat bulleted list, each item one decision with its premise: rewrite it.",
+      ],
+      passed: false,
+    });
   });
 
   test("writes a fresh Problem with both Leads and Fix, each under its comment, which check reads as empty", async () => {

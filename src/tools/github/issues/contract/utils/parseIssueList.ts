@@ -2,9 +2,12 @@ import { listCodeRanges } from "#foundation/markdown/index";
 
 const numberedPattern = /^\d+\.\s+(.*)$/;
 const bulletPattern = /^[-*]\s+(.*)$/;
+const nestedPattern = /^\s+(?:[-*]|\d+\.)\s/;
 
 export function parseIssueList(content: string): {
   readonly numbered: boolean;
+  readonly bulleted: boolean;
+  readonly nested: boolean;
   readonly items: readonly string[];
 } {
   const items: string[] = [];
@@ -14,6 +17,8 @@ export function parseIssueList(content: string): {
   });
 
   let numbered = true;
+  let bulleted = true;
+  let nested = false;
   let offset = 0;
 
   for (const line of content.split("\n")) {
@@ -36,15 +41,20 @@ export function parseIssueList(content: string): {
     if (item !== null) {
       items.push(item[1] ?? "");
       numbered &&= number !== null;
+      bulleted &&= bullet !== null;
     } else if (/^\s/.test(line) && items.length > 0) {
       items.push(`${items.pop() ?? ""}\n${line.trim()}`);
+      nested ||= nestedPattern.test(line);
     } else {
       numbered = false;
+      bulleted = false;
     }
   }
 
   return {
     numbered: numbered && items.length > 0,
+    bulleted: bulleted && items.length > 0,
+    nested,
     items,
   };
 }

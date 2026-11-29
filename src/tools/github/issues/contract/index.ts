@@ -22,6 +22,7 @@ export { resolveLocalCheckout } from "#tools/github/issues/contract/operations/r
 // @barrel utils
 export { checkBlockersField } from "#tools/github/issues/contract/utils/checkBlockersField";
 export { checkContractNames } from "#tools/github/issues/contract/utils/checkContractNames";
+export { checkEntrySections } from "#tools/github/issues/contract/utils/checkEntrySections";
 export { checkIssueAudience } from "#tools/github/issues/contract/utils/checkIssueAudience";
 export { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody";
 export { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract";

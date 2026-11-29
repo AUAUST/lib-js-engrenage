@@ -217,6 +217,30 @@ describe("checkIssueBody", () => {
     ]);
   });
 
+  test.each([
+    [
+      "task",
+      "## Context\n\nx\n\n## Facts\n\n- f\n\n## Decisions\n\n- d\n\n## Done when\n\n- d\n",
+    ],
+    [
+      "problem",
+      "## Context\n\nx\n\n## Facts\n\n- f\n\n## Decisions\n\n- d\n\n## Done when\n\n- d\n",
+    ],
+    [
+      "segment",
+      "## Facts\n\n- f\n\n## Decisions\n\n- d\n\n## Done when\n\n- d\n",
+    ],
+    [
+      "plan",
+      "## Compass\n\nx\n\n## Facts\n\n- f\n\n## Roadmap\n\n1. #11\n\n## Decisions\n\n- d\n\n## Done when\n\n- d\n",
+    ],
+  ] as const)(
+    "accepts Facts and Decisions on a %s, in contract order",
+    (meaning, body) => {
+      expect(checkIssueBody(body, meaning, contractNames, 1)).toEqual([]);
+    },
+  );
+
   test("rejects Goal on a plan, naming Compass", () => {
     expect(
       checkIssueBody(

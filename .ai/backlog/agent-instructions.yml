@@ -166,7 +166,7 @@ entries:
     title: Decide whether the writer still asks before a style rule lengthening existing instructions
     sites:
       - data/metalbrain/skills/instruction-writing.md:1
-    want: The user decides keep or drop, now that caps rise as needed and brevity is judged at the plan end
+    want: "Drop the sentence holding back a style rule that lengthens written text, the user decided 2026-11-29: the cap policy reports growth"
     created: 2026-11-22T00:00:00Z
   - id: BL-6b22ea
     title: The model fact to name specific behaviors justifies lists of cases

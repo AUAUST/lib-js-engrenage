@@ -3,6 +3,7 @@ import { entries } from "@auaust/toolkit/object";
 import { issueContracts } from "#tools/github/issues/contract/constants";
 import {
   checkBlockersField,
+  checkEntrySections,
   checkIssueAudience,
   checkIssueContract,
   listOpenSections,
@@ -55,6 +56,7 @@ export function checkDraftBody(
           contractNames,
         )),
     ...checkBlockersField(listOpenSections(parsed), blockers, contractNames),
+    ...(meaning === undefined ? [] : checkEntrySections(parsed)),
     ...sections
       .filter(({ content }) => content === "")
       .map(({ name }) => {
