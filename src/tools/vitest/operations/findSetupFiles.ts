@@ -1,15 +1,15 @@
 import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles/index";
 import { filesIn, type Filesystem } from "#foundation/filesystem/index";
 import { testsetup } from "#project/roles/index";
-import type { ResolvedTests } from "#project/environments/index";
+import type { Directories } from "#types/Directories";
 import type { Files } from "#types/Files";
 
 export async function findSetupFiles({
-  tests,
+  dirs,
   roles,
   filesystem,
 }: {
-  tests: ResolvedTests;
+  dirs: Directories;
   roles: ResolvedRoles;
   filesystem: Filesystem;
 }): Promise<Files> {
@@ -19,5 +19,5 @@ export async function findSetupFiles({
     return [];
   }
 
-  return filesystem.glob(filesIn(tests.dirs, globs));
+  return filesystem.glob(filesIn(dirs, globs));
 }

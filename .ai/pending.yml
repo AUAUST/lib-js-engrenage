@@ -1,7 +1,0 @@
-entries:
-  - id: PD-337876
-    subject: imported env define globals undefined
-    what: importer build lacks define globals its imported env.d.ts declares; produceTsconfigInclude.ts @debt
-    why: no open leaf covers it; consultant left it unsent
-    owner: "#966"
-    created: 2026-11-29T14:18:35Z

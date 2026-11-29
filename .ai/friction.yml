@@ -1458,3 +1458,8 @@ entries:
     tried: check a plan child draft alone
     stopped: reported no Model headings; claimed the plan too
     created: 2026-11-29T12:59:17Z
+  - id: FR-07f115
+    subject: console.log hidden in test runs
+    tried: logging a probe from a scratch test
+    stopped: output never shown; wrote JSON to a scratch file instead
+    created: 2026-11-29T14:27:48Z

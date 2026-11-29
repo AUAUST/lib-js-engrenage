@@ -5,9 +5,9 @@ import { Writable } from "node:stream";
 import { fileURLToPath } from "node:url";
 
 import { createServer, mergeConfig } from "vite";
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { configDefaults } from "vitest/config";
-import { startVitest } from "vitest/node";
+import { startVitest, type Vitest } from "vitest/node";
 
 import { flatMap, map } from "@auaust/toolkit/array";
 
@@ -17,6 +17,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { createTestReporter } from "#tests/utils/createTestReporter";
 import { getFixture } from "#tests/utils/getFixture";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig";
+import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig";
 import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig";
 
 const root = getFixture("vitest");
@@ -28,6 +29,16 @@ const typescriptPackage = fileURLToPath(
 const vitestPackage = fileURLToPath(
   new URL("../../../../node_modules/vitest", import.meta.url),
 );
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+function listRunFiles(vitest: Vitest): string[] {
+  return map(vitest.state.getFiles(), ({ projectName, name, result }) => {
+    return `${projectName} ${name} ${result?.state}`;
+  }).toSorted();
+}
 
 describe("createVitestConfig", () => {
   test("returns only the test layer: sources through the tsconfig paths and the project tsconfig outside build mode", async () => {
@@ -387,7 +398,7 @@ describe("createVitestConfig with workspaces", () => {
   test("collects the tests of the root and of each workspace with a tests environment, by its own patterns, whatever the traits", async () => {
     const project = createTemporaryProject({
       "package.json": '{ "name": "app", "type": "module" }',
-      "engrenage.config.ts": `export default { workspaces: { globs: { "theme": { name: "@scope/theme" }, "packages/one": { name: "@scope/one", tests: { suffix: ".spec" } } } } };\n`,
+      "engrenage.config.ts": `export default { workspaces: { globs: { "theme": { name: "@scope/theme" }, "packages/one": { name: "@scope/one", tests: { suffix: ".spec" }, environments: { src: { execution: { syntax: "2026-10" } } } } } } };\n`,
       "tests/root.test.ts": 'import { test } from "vitest";\ntest("root", () => {});\n',
       "theme/.workspace.json": "{}",
       "theme/src/index.ts": "",
@@ -405,7 +416,9 @@ describe("createVitestConfig with workspaces", () => {
       },
     );
 
-    expect(vitestConfig.test?.exclude).toContain("theme/**");
+    expect(vitestConfig.test?.exclude).toEqual(
+      expect.arrayContaining(["theme/**", "packages/one/**"]),
+    );
 
     const vitest = await startVitest(
       "test",
@@ -421,13 +434,145 @@ describe("createVitestConfig with workspaces", () => {
     );
 
     try {
-      expect(
-        map(vitest.state.getFiles(), ({ name }) => name).toSorted(),
-      ).toEqual(["packages/one/tests/one.spec.ts", "tests/root.test.ts"]);
+      expect(listRunFiles(vitest)).toEqual([
+        "@scope/one tests/one.spec.ts pass",
+        "app tests/root.test.ts pass",
+      ]);
     } finally {
       await vitest.close();
 
       process.exitCode = undefined;
     }
+  });
+
+  function createScopedProject(
+    files: Record<string, string>,
+  ): ReturnType<typeof createTemporaryProject> {
+    return createTemporaryProject({
+      "package.json": JSON.stringify({ name: "root", type: "module" }),
+      "pnpm-workspace.yaml": "packages:\n  - app\n",
+      "engrenage.config.ts": [
+        "export default {",
+        `  tests: { roles: ${JSON.stringify([testsetup()])} },`,
+        "  define: { values: { __ROOT__: true } },",
+        "  workspaces: {",
+        "    globs: {",
+        "      app: {",
+        '        name: "app",',
+        `        tests: { roles: ${JSON.stringify([testsetup()])} },`,
+        '        define: { values: { __APP__: "app" } },',
+        "      },",
+        "    },",
+        "  },",
+        "};",
+        "",
+      ].join("\n"),
+      "app/.workspace.json": "{}",
+      "app/package.json": JSON.stringify({ name: "app", type: "module" }),
+      ...files,
+    });
+  }
+
+  async function runScopedProject(
+    project: ReturnType<typeof createTemporaryProject>,
+  ): Promise<string[]> {
+    vi.stubEnv("VITEST", "true");
+
+    const vitestConfig = await defineVitestConfig.at(project.root)()({
+      command: "serve",
+      mode: "test",
+    });
+
+    const vitest = await startVitest(
+      "test",
+      [],
+      {
+        root: project.root,
+        config: false,
+        run: true,
+        watch: false,
+        reporters: [],
+      },
+      vitestConfig,
+    );
+
+    try {
+      return listRunFiles(vitest);
+    } finally {
+      await vitest.close();
+
+      process.exitCode = undefined;
+    }
+  }
+
+  test("defines in each scope's project only that scope's globals", async () => {
+    const project = createScopedProject({
+      "tests/root.test.ts": [
+        'import { expect, test } from "vitest";',
+        'test("root", () => {',
+        "  expect(__ROOT__).toBe(true);",
+        '  expect(typeof __APP__).toBe("undefined");',
+        "});",
+        "",
+      ].join("\n"),
+      "app/tests/app.test.ts": [
+        'import { expect, test } from "vitest";',
+        'test("app", () => {',
+        '  expect(__APP__).toBe("app");',
+        '  expect(typeof __ROOT__).toBe("undefined");',
+        "});",
+        "",
+      ].join("\n"),
+    });
+
+    vi.stubEnv("VITEST", "true");
+
+    const vitestConfig = await defineVitestConfig.at(project.root)()({
+      command: "serve",
+      mode: "test",
+    });
+
+    const [rootProject, appProject] = vitestConfig.test?.projects ?? [];
+
+    expect(vitestConfig.define).toEqual({ __ROOT__: "true" });
+
+    expect(rootProject).toEqual({
+      extends: true,
+      test: { name: "root" },
+    });
+
+    expect(appProject).toMatchObject({
+      extends: false,
+      root: project.resolve("app"),
+      define: { __APP__: '"app"' },
+      test: { name: "app" },
+    });
+
+    expect(await runScopedProject(project)).toEqual([
+      "app tests/app.test.ts pass",
+      "root tests/root.test.ts pass",
+    ]);
+  });
+
+  test("loads a workspace's setup file for its own tests only", async () => {
+    const loaded = [
+      'import { expect, test } from "vitest";',
+      'test("setup", () => {',
+      "  expect(globalThis.loaded).toEqual([SCOPE]);",
+      "});",
+      "",
+    ].join("\n");
+
+    const project = createScopedProject({
+      "tests/setup.ts": 'globalThis.loaded = [...(globalThis.loaded ?? []), "root"];\n',
+      "tests/root.test.ts": loaded.replace("SCOPE", '"root"'),
+      "app/tests/setup.ts": 'globalThis.loaded = [...(globalThis.loaded ?? []), "app"];\n',
+      "app/tests/app.test.ts": loaded.replace("SCOPE", '"app"'),
+    });
+
+    expect(await runScopedProject(project)).toEqual([
+      "app tests/app.test.ts pass",
+      "root tests/root.test.ts pass",
+    ]);
   });
 });
