@@ -44,6 +44,7 @@ taps:
   - {id: FR-bc6670, at: 2026-11-29T12:33:30Z, note: vitest run hides console output}
   - {id: FR-990e2d, at: 2026-11-29T15:01:59Z, note: barrel export before sync}
   - {id: FR-7db798, at: 2026-11-29T15:17:07Z, note: also on adding a barrelled util}
+  - {id: FR-c7247f, at: 2026-11-29T15:20:53Z, note: agents stats limit error}
 entries:
   - id: FR-bf941d
     subject: npm in the repository
@@ -1465,3 +1466,8 @@ entries:
     tried: logging a probe from a scratch test
     stopped: output never shown; wrote JSON to a scratch file instead
     created: 2026-11-29T14:27:48Z
+  - id: FR-4ea985
+    subject: Draft line must be bare absolute path
+    tried: "Draft: relative path plus parenthetical note"
+    stopped: dispatch guard refused; resent bare absolute path, note moved below
+    created: 2026-11-29T18:49:07Z

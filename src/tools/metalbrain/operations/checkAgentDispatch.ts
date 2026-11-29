@@ -1,3 +1,4 @@
+import { findBriefLevel, thoroughnessLevels } from "#metalbrain/runtimes/index";
 import {
   checkDraftFile,
   checkIssue,
@@ -114,8 +115,9 @@ async function checkBriefedIssue(
 }
 
 /**
- * Checks a worker or debugger brief whose first line names an issue or a local
- * draft, and denies one naming either on a later line.
+ * Denies a brief naming no thoroughness level, then checks a worker or debugger
+ * brief whose first line names an issue or a local draft, and denies one naming
+ * either on a later line.
  */
 export async function checkAgentDispatch(
   config: LoadedConfig,
@@ -123,6 +125,10 @@ export async function checkAgentDispatch(
   brief: string,
   root: Directory,
 ): Promise<string | undefined> {
+  if (findBriefLevel(brief) === undefined) {
+    return `add a \`Thoroughness: <level>\` line to the brief, after its other \`<Name>:\` lines, naming one of: ${thoroughnessLevels.join(", ")}`;
+  }
+
   if (role !== "worker" && role !== "debugger") {
     return;
   }

@@ -144,7 +144,7 @@ describe("createDispatchEnvironment", () => {
 });
 
 describe("dispatchAgent", () => {
-  test("runs the named client whatever agents.preferred lists, refusing a brief naming its issue past the first line before running anything", async () => {
+  test("runs the named client whatever agents.preferred lists, refusing a brief naming its issue past the first line or no thoroughness level before running anything", async () => {
     const caller = createTemporaryProject();
     const checkout = createTemporaryProject();
 
@@ -160,10 +160,19 @@ describe("dispatchAgent", () => {
       dispatchAgent(config, "claude", {
         directory: checkout.root,
         run: { agent: "worker" },
-        brief: "Do the thing.\nIssue: AUAUST/repo#1",
+        brief: "Do the thing.\nIssue: AUAUST/repo#1\nThoroughness: scoped",
         effort: undefined,
       }),
     ).rejects.toThrow("move the `Issue:` line to the first line");
+
+    await expect(
+      dispatchAgent(config, "claude", {
+        directory: checkout.root,
+        run: { agent: "analyser" },
+        brief: "Weigh the options.",
+        effort: undefined,
+      }),
+    ).rejects.toThrow("add a `Thoroughness: <level>` line to the brief");
   });
 
   test("refuses a client no active extension contributes, naming the runtimes it accepts", async () => {

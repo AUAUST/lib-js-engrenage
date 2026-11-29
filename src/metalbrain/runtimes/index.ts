@@ -1,5 +1,6 @@
 export {
   checkThoroughness,
+  findBriefLevel,
   findIssuingMessage,
   findModelFact,
   findPriceTier,

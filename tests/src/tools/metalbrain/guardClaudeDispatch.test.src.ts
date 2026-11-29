@@ -45,7 +45,10 @@ beforeEach(() => {
   vi.mocked(checkIssue).mockClear();
 });
 
-test.each(["Context\nIssue: o/r#1", "Context\nDraft: /x.draft.md"])(
+test.each([
+  "Context\nIssue: o/r#1\nThoroughness: scoped",
+  "Context\nDraft: /x.draft.md\nThoroughness: scoped",
+])(
   "denies a brief naming its issue or draft past the first line: %s",
   async (prompt) => {
     await expect(guard(process.cwd(), "worker", prompt)).resolves.toEqual(
@@ -56,16 +59,37 @@ test.each(["Context\nIssue: o/r#1", "Context\nDraft: /x.draft.md"])(
   },
 );
 
+test.each([
+  ["Explore", "Find the hook."],
+  [
+    "worker",
+    "Issue: o/r#1\nThoroughness: deep\nQuote `Thoroughness: <level>`.",
+  ],
+])(
+  "denies a %s brief naming no known thoroughness level before any other check",
+  async (agent, prompt) => {
+    await expect(guard(process.cwd(), agent, prompt)).resolves.toEqual(
+      denial(
+        "add a `Thoroughness: <level>` line to the brief, after its other `<Name>:` lines, naming one of: scoped, standard",
+      ),
+    );
+
+    expect(checkIssue).not.toHaveBeenCalled();
+  },
+);
+
 test("accepts a first-line CRLF brief and bare requests", async () => {
-  expect(findBriefedIssue("Issue: o/r#1\r\nContext")).toEqual({
+  expect(
+    findBriefedIssue("Issue: o/r#1\r\nThoroughness: scoped\r\nContext"),
+  ).toEqual({
     repository: "o/r",
     number: 1,
   });
 
   for (const [agent, prompt] of [
-    ["worker", "Issue: o/r#1\r\nContext"],
-    ["debugger", "A direct user failure"],
-    ["worker", "implement it"],
+    ["worker", "Issue: o/r#1\r\nThoroughness: scoped\r\nContext"],
+    ["debugger", "A direct user failure. Thoroughness: standard."],
+    ["worker", "Thoroughness: standard\n\nimplement it"],
   ] as const) {
     await expect(guard(process.cwd(), agent, prompt)).resolves.toBeUndefined();
   }
@@ -107,7 +131,11 @@ test("denies a brief whose issue cannot be read, naming the registered repositor
     .mockRejectedValueOnce(new Error("token missing"));
 
   await expect(
-    guard(process.cwd(), "worker", "Issue: o/r#1\nContext"),
+    guard(
+      process.cwd(),
+      "worker",
+      "Issue: o/r#1\nThoroughness: scoped\nContext",
+    ),
   ).resolves.toEqual(
     denial(
       /o\/r#1 could not be checked for a worker: Not Found; `o\/r` is not a registered repository: /,
@@ -115,7 +143,11 @@ test("denies a brief whose issue cannot be read, naming the registered repositor
   );
 
   await expect(
-    guard(process.cwd(), "worker", "Issue: o/r#1\nContext"),
+    guard(
+      process.cwd(),
+      "worker",
+      "Issue: o/r#1\nThoroughness: scoped\nContext",
+    ),
   ).resolves.toEqual(denial("token missing"));
 });
 
@@ -155,7 +187,11 @@ test("passes the checkouts the project links with the local one", async () => {
 
   await filesystem.flush();
 
-  await guard(project.root, "worker", "Issue: o/r#1\nContext");
+  await guard(
+    project.root,
+    "worker",
+    "Issue: o/r#1\nThoroughness: scoped\nContext",
+  );
 
   expect(checkIssue).toHaveBeenCalledWith(expect.anything(), 1, "worker", {
     dispatch: true,
@@ -181,7 +217,7 @@ test("checks a first-line draft of the checkout, denying its findings or another
     guard(
       project.root,
       "worker",
-      `Draft: ${project.resolve(".ai/issues/new-x.draft.md")}\nContext`,
+      `Draft: ${project.resolve(".ai/issues/new-x.draft.md")}\nThoroughness: scoped\nContext`,
     ),
   ).resolves.toEqual(denial("The draft has no manifest"));
 
@@ -189,7 +225,7 @@ test("checks a first-line draft of the checkout, denying its findings or another
     guard(
       project.root,
       "worker",
-      `Draft: ${project.resolve("new-x.draft.md")}\nContext`,
+      `Draft: ${project.resolve("new-x.draft.md")}\nThoroughness: scoped\nContext`,
     ),
   ).resolves.toEqual(denial("is not a draft of this checkout"));
 

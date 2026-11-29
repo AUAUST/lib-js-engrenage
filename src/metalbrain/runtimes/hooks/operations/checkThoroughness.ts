@@ -9,9 +9,9 @@ import { readAppendedLines } from "#metalbrain/runtimes/hooks/operations/readApp
 import { readFirstPrompt } from "#metalbrain/runtimes/hooks/operations/readFirstPrompt";
 import { readLatestContext } from "#metalbrain/runtimes/hooks/operations/readLatestContext";
 import { readThoroughnessLimits } from "#metalbrain/runtimes/hooks/operations/readThoroughnessLimits";
+import { findBriefLevel } from "#metalbrain/runtimes/hooks/utils/findBriefLevel";
 import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile";
 import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord";
-import { isThoroughnessLevel } from "#metalbrain/runtimes/hooks/utils/isThoroughnessLevel";
 import { parseThoroughnessState } from "#metalbrain/runtimes/hooks/utils/parseThoroughnessState";
 import { parseTranscriptLine } from "#metalbrain/runtimes/hooks/utils/parseTranscriptLine";
 import { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText";
@@ -20,10 +20,6 @@ import type { HookAction } from "#metalbrain/runtimes/types/HookAction";
 import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel";
 import type { ThoroughnessState } from "#metalbrain/runtimes/types/ThoroughnessState";
 import type { File } from "#types/File";
-
-const thoroughnessLine = /^Thoroughness:\s*(?<level>\w+)\s*$/gmv;
-
-const thoroughnessMention = /\bThoroughness:\s*(?<level>\w+)\b/gv;
 
 async function readState(file: File): Promise<ThoroughnessState | undefined> {
   try {
@@ -37,37 +33,14 @@ async function readState(file: File): Promise<ThoroughnessState | undefined> {
   }
 }
 
-function findLastLevel(
-  prompt: string,
-  pattern: RegExp,
-  known: readonly string[],
-): string | undefined {
-  return Array.from(prompt.matchAll(pattern), (match) => {
-    return match.groups?.level;
-  })
-    .filter((level) => {
-      return level !== undefined && known.includes(level);
-    })
-    .at(-1);
-}
-
 /**
- * The level a brief names: the last known level on a `Thoroughness:` line of its
- * own, otherwise the last one named anywhere, otherwise `fallback`.
+ * The level a brief names, otherwise `fallback`.
  */
 async function readLevel(
   transcript: File,
-  known: readonly string[],
   fallback: ThoroughnessLevel,
 ): Promise<ThoroughnessLevel> {
-  const prompt = (await readFirstPrompt(transcript)) ?? "";
-
-  const level = (
-    findLastLevel(prompt, thoroughnessLine, known) ??
-    findLastLevel(prompt, thoroughnessMention, known)
-  );
-
-  return isThoroughnessLevel(level) ? level : fallback;
+  return findBriefLevel((await readFirstPrompt(transcript)) ?? "") ?? fallback;
 }
 
 /**
@@ -143,7 +116,7 @@ export function checkThoroughness(fallback: ThoroughnessLevel): HookAction {
     if (stored === undefined) {
       const { levels } = await readThoroughnessLimits();
 
-      const level = await readLevel(transcript, Object.keys(levels), fallback);
+      const level = await readLevel(transcript, fallback);
 
       await mkdir(directory, { recursive: true });
 

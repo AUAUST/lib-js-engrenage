@@ -20,6 +20,7 @@ export { scanTranscriptTail } from "#metalbrain/runtimes/hooks/operations/scanTr
 // @end
 
 // @barrel utils
+export { findBriefLevel } from "#metalbrain/runtimes/hooks/utils/findBriefLevel";
 export { findIssuingMessage } from "#metalbrain/runtimes/hooks/utils/findIssuingMessage";
 export { findModelFact } from "#metalbrain/runtimes/hooks/utils/findModelFact";
 export { findPriceTier } from "#metalbrain/runtimes/hooks/utils/findPriceTier";
