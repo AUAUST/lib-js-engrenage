@@ -95,8 +95,10 @@ describe("define", () => {
       value: "2026-01-01T00:00:00.000Z",
     });
 
-    expect((await config.resolve("define")).values.__OPTIONS__?.value).toEqual({
-      url: "https://auaust.ch/",
+    expect((await config.resolve("define")).values.__OPTIONS__).toMatchObject({
+      value: {
+        url: "https://auaust.ch/",
+      },
     });
 
     await expect(async () => {
@@ -133,9 +135,9 @@ describe("define", () => {
       },
     });
 
-    expect((await config.resolve("define")).values.__NAME__?.expression).toBe(
-      '"@scope/package"',
-    );
+    expect((await config.resolve("define")).values.__NAME__).toMatchObject({
+      expression: '"@scope/package"',
+    });
 
     await expect(async () => {
       return await resolveConfig({

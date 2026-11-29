@@ -9,9 +9,9 @@ export interface DefineInput {
    */
   types?: (boolean | undefined)
   /**
-   * Compile-time globals, by identifier or dotted path (such as `import.meta.env.NAME`) with a JSON-serializable value, optionally wrapped by `define()` for a type, scope and documentation.
+   * Compile-time globals, by identifier or dotted path (such as `import.meta.env.NAME`) with a JSON-serializable value, optionally wrapped by `define()` for a type, scope and documentation, or `declare()` for one a build tool's own config sets.
    * A function receives the `package.json` and the filesystem and returns them.
-   * They feed the `define` option of tsdown and Vite (hence Vitest) according to their scope, and the declarations in `env.d.ts` at the root of the first `src.dirs` directory.
+   * Those with a value feed the `define` option of tsdown and Vite (hence Vitest) according to their scope; all feed the declarations in `env.d.ts` at the root of the first `src.dirs` directory.
    * @default none
    */
   values?: ((GlobalsFactory | {

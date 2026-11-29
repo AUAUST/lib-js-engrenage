@@ -42,6 +42,7 @@ taps:
   - {id: FR-7db798, at: 2026-11-28T20:44:04Z, note: also on rename via git mv}
   - {id: FR-b6be75, at: 2026-11-28T23:30:50Z, note: eslint unix formatter removed}
   - {id: FR-bc6670, at: 2026-11-29T12:33:30Z, note: vitest run hides console output}
+  - {id: FR-990e2d, at: 2026-11-29T15:01:59Z, note: barrel export before sync}
 entries:
   - id: FR-bf941d
     subject: npm in the repository

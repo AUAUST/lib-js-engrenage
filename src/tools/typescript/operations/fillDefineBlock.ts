@@ -25,13 +25,18 @@ function renderDescription(description: string | undefined): string {
   return `/**\n${iterable.join(body, "\n")}\n */\n`;
 }
 
-function renderDeclaration([name, { value, exact, type, description }]: [
-  string,
-  ResolvedGlobal,
-]): string {
-  const declaration = `declare const ${name}: ${type ?? inferType(value, exact)};`;
+function renderType(global: ResolvedGlobal): string {
+  if (global.kind === "declaration") {
+    return global.type;
+  }
 
-  return `${renderDescription(description)}${declaration}`;
+  return global.type ?? inferType(global.value, global.exact);
+}
+
+function renderDeclaration([name, global]: [string, ResolvedGlobal]): string {
+  const declaration = `declare const ${name}: ${renderType(global)};`;
+
+  return `${renderDescription(global.description)}${declaration}`;
 }
 
 /**

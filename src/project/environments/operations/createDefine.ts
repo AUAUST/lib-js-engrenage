@@ -12,9 +12,9 @@ export async function createDefine(
 
   const define = await resolve("define");
 
-  for (const [name, { expression, scope }] of entries(define.values)) {
-    if (scope !== excludedScope) {
-      expressions[name] = expression;
+  for (const [name, global] of entries(define.values)) {
+    if (global.kind === "definition" && global.scope !== excludedScope) {
+      expressions[name] = global.expression;
     }
   }
 

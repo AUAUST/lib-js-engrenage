@@ -14,5 +14,6 @@ export type * from "#workflows/config/types/ConfigInput";
 // @end
 
 // @barrel utils
+export { declare } from "#workflows/config/utils/declare";
 export { define } from "#workflows/config/utils/define";
 // @end

@@ -11,7 +11,9 @@ import {
 
 import { globalNamePattern } from "#project/config/constants";
 import {
+  isDeclaration,
   isDefinition,
+  isValidDeclaration,
   isValidDefinition,
   resolveGlobal,
   type ResolvedGlobal,
@@ -23,6 +25,9 @@ const globalValueSchema: GenericSchema<unknown, ResolvedGlobal> = pipe(
   check((input) => {
     return !isDefinition(input) || isValidDefinition(input);
   }, "Expected a valid top-level definition"),
+  check((input) => {
+    return !isDeclaration(input) || isValidDeclaration(input);
+  }, "Expected a valid top-level declaration"),
   rawTransform(({ dataset, addIssue, NEVER }) => {
     try {
       return resolveGlobal(dataset.value);

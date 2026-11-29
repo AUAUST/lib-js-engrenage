@@ -14,6 +14,8 @@ export const globalScopes = freeze(["all", "test", "build"] as const);
 
 export const definitionKey = "~definition";
 
+export const declarationKey = "~declaration";
+
 export const globalNamePattern = freeze(
   /^(?:import\.meta|[$A-Z_a-z][\w$]*)(?:\.[$A-Z_a-z][\w$]*)*$/,
 );
