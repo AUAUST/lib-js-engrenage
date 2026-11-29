@@ -13,6 +13,10 @@ export function defineReplacement({
   ...forward
 }: {
   /**
+   * ESLint selector of the nodes to report.
+   */
+  selector: string;
+  /**
    * How the message names what to replace.
    */
   target: string;
@@ -20,7 +24,9 @@ export function defineReplacement({
    * How the message names what to use instead.
    */
   replacement: string;
-} & Omit<Parameters<typeof defineRestriction>[0], "message">): Convention {
+} & Partial<
+  Pick<Convention, "files" | "ignores" | "enabled" | "traits" | "requires">
+>): Convention {
   return defineRestriction({
     ...forward,
     message: `Use ${replacement} instead of ${target}.`,

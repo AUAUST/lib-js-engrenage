@@ -233,3 +233,14 @@ entries:
     why: "#972 planned shielding suppressed code from ESLint fixes after a fix broke type checking, instead of reproducing that fix as the bug"
     want: Before planning a change from a consumer symptom, agents locate the layer owning the defect and route it there
     created: 2026-11-26T16:19:09Z
+  - id: BL-0a7c43
+    title: Modules rule leaves unstated whether function arguments may pick fields from the type the function builds or delegates to
+    sites:
+      - .claude/rules/modules.md:18
+      - src/tools/eslint/utils/defineConvention.ts:54
+      - src/tools/eslint/utils/delegateRule.ts:17
+      - src/metalbrain/facts/operations/createMetalbrainFacts.ts:13
+      - src/foundation/options/utils/createResolver.ts:93
+    why: "The #1043 walk-end merger read Pick from a port as breaking the rule; the consultant settled it as composing from the concept type, forbidding only picks from another function's parameters"
+    want: The user decides both readings, and whether createResolver may take createInputReader's source, defaults and reporter without restating their docs
+    created: 2026-11-29T00:22:57Z

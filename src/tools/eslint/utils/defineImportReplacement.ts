@@ -108,9 +108,12 @@ export function defineImportReplacement({
    * every import when unset.
    */
   imports?: readonly string[];
-} & Omit<
-  Parameters<typeof defineReplacement>[0],
-  "selector" | "target"
+  /**
+   * How the message names what to use instead.
+   */
+  replacement: string;
+} & Partial<
+  Pick<Convention, "files" | "ignores" | "enabled" | "traits" | "requires">
 >): Convention {
   return defineReplacement({
     selector: createSelector(source, imports),

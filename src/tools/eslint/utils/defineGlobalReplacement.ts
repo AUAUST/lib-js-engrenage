@@ -60,10 +60,11 @@ export function defineGlobalReplacement({
    * Properties of `global` to report; every read when unset.
    */
   properties?: readonly string[];
-} & Omit<
-  Parameters<typeof defineReplacement>[0],
-  "selector" | "target" | "files" | "ignores"
->): Convention {
+  /**
+   * How the message names what to use instead.
+   */
+  replacement: string;
+} & Partial<Pick<Convention, "enabled" | "traits" | "requires">>): Convention {
   return defineReplacement({
     selector: createSelector(global, properties),
     target: createTarget(global, properties),
