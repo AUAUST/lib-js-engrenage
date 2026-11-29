@@ -2,6 +2,7 @@ purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
 taps:
   - {id: BL-aab2db, at: 2026-11-27T20:52:16Z, note: "met again on #1017; fitted the cap by cutting instead"}
   - {id: BL-71865f, at: 2026-11-29T00:42:24Z, note: "still failing at 5364b38a0, blocked walk #1043 final stats"}
+  - {id: BL-71865f, at: 2026-11-29T15:20:52Z, note: '`metalbrain agents stats` fails with "Thoroughness state: limit must be a number" when run without options'}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing
@@ -216,3 +217,10 @@ entries:
     why: "seen at the #881 walk's end, 2026-11-24: the command aborts, so walk reports lose their agent-run table"
     want: agents stats tolerates or reports per file a thoroughness state lacking a numeric limit
     created: 2026-11-24T00:00:00Z
+  - id: BL-aa2833
+    title: SubagentStart hook is async, so it likely cannot inject context
+    sites:
+      - .claude/settings.json:1
+    why: unverified against the hooks docs
+    want: known whether role-keyed injection needs a separate sync hook
+    created: 2026-11-29T20:01:35Z

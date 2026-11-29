@@ -244,3 +244,17 @@ entries:
     why: "The #1043 walk-end merger read Pick from a port as breaking the rule; the consultant settled it as composing from the concept type, forbidding only picks from another function's parameters"
     want: The user decides both readings, and whether createResolver may take createInputReader's source, defaults and reporter without restating their docs
     created: 2026-11-29T00:22:57Z
+  - id: BL-8f4ed5
+    title: Debuggers skip the analysis method their agent body points to
+    sites:
+      - data/metalbrain/skills/debugging.md:1
+    why: read in 6 of 37 debugger runs since 2026-11-26, per PostToolUse logs
+    want: the method reaches every debugger run
+    created: 2026-11-29T20:01:34Z
+  - id: BL-476e44
+    title: Consultant analysis method sits under the architecture-review condition
+    sites:
+      - data/metalbrain/skills/consultant.md:1
+    why: "never loaded: 0 of 41 consultant runs read analysis.md"
+    want: the analysis method loads whatever the review condition
+    created: 2026-11-29T20:01:34Z

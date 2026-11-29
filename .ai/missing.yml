@@ -87,3 +87,8 @@ entries:
     need: Vite root and public dir in a workspace
     instead: resolveScopeDirectory in src/tools/vite/operations/createViteConfig.ts
     created: 2026-11-29T12:57:34Z
+  - id: MI-997c41
+    subject: Referenced-file read rate report
+    need: measure how often agents read a pointed-to instruction file
+    instead: ad-hoc analyser scripts over .ai/stats calls logs
+    created: 2026-11-29T20:01:35Z

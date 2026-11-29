@@ -39,6 +39,8 @@ agent-instructions:
     - BL-c5e806
     - BL-2799d1
     - BL-0a7c43
+    - BL-8f4ed5
+    - BL-476e44
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -75,6 +77,7 @@ agents:
     - BL-aab2db
     - BL-559e80
     - BL-71865f
+    - BL-aa2833
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
