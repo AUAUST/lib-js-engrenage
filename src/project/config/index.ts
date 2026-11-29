@@ -71,6 +71,7 @@ export { locateFile } from "#project/config/utils/locateFile";
 export { memoizeByContext } from "#project/config/utils/memoizeByContext";
 export { readConfigPath } from "#project/config/utils/readConfigPath";
 export { readGlobLayers } from "#project/config/utils/readGlobLayers";
+export { relativeToScope } from "#project/config/utils/relativeToScope";
 export { resolveGlobal } from "#project/config/utils/resolveGlobal";
 export { serialize } from "#project/config/utils/serialize";
 // @end

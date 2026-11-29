@@ -471,6 +471,7 @@ utils:
     - BL-7a7336
     - BL-2692c9
     - BL-0c1548
+    - BL-e410b4
 vite:
   purpose: Generated Vite configuration and the defineViteConfig definer.
   entries:

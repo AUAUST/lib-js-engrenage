@@ -1,4 +1,4 @@
-import { basename, extname, posix } from "node:path";
+import { basename, extname } from "node:path";
 
 import {
   array,
@@ -14,11 +14,11 @@ import { camel } from "@auaust/toolkit";
 import { toSorted } from "@auaust/toolkit/array";
 
 import { validate } from "#foundation/options/index";
+import { relativeToScope, type LoadedConfig } from "#project/config/index";
 import { exportGroups } from "#project/format/index";
 import { identifierPattern } from "#tools/typescript/constants";
 import { compareNaturally } from "#tools/typescript/utils/compareNaturally";
 import { resolveImportSpecifier } from "#tools/typescript/utils/resolveImportSpecifier";
-import type { LoadedConfig } from "#project/config/index";
 import type { SubpathImports } from "#project/package/index";
 import type { BarrelExportsResolver } from "#tools/typescript/ports/BarrelExportsResolver";
 import type { BarrelExport } from "#tools/typescript/types/BarrelExport";
@@ -268,7 +268,7 @@ export async function renderBarrel({
       exported,
       specifier: resolveImportSpecifier(
         imports,
-        posix.relative(config.context.scopeDir, exported.file),
+        relativeToScope(config.context, exported.file),
       ),
     };
   });

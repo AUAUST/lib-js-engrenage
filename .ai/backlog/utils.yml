@@ -27,3 +27,10 @@ entries:
     why: "`createRequire` returns `any`, so `sh-syntax/sync` is trusted to match its declarations; a redirect `operator` is source text, so comparing it to `<` misses an explicit `0<`."
     want: the module validated or typed by import; a typed operator and descriptor.
     created: 2026-11-22T00:00:00Z
+  - id: BL-e410b4
+    title: Nearest-ancestor directory lookup reimplemented for namespaces
+    sites:
+      - src/tools/typescript/operations/produceTsconfigInclude.ts:56
+      - src/batiment/scopes/utils/createScopeFinder.ts:10
+    want: One generic nearest-ancestor directory lookup both use
+    created: 2026-11-29T15:17:17Z

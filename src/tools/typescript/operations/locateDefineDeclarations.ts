@@ -1,7 +1,9 @@
-import { posix } from "node:path";
-
+import {
+  relativeToScope,
+  type ConfigResolver,
+  type FileLocation,
+} from "#project/config/index";
 import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile";
-import type { ConfigResolver, FileLocation } from "#project/config/index";
 
 /**
  * The scope's `src` declarations file, relative to the scope, while its defined
@@ -14,8 +16,7 @@ export async function locateDefineDeclarations(
 
   const file = types ? await resolveSourceDeclarationsFile(config) : undefined;
 
-  // @debt the declarations file is project-root-relative, as environment dirs are, so the locator rebases it onto the scope
   return file === undefined
     ? undefined
-    : { file: posix.relative(config.context.scopeDir, file) };
+    : { file: relativeToScope(config.context, file) };
 }

@@ -1,5 +1,4 @@
 import { realpath } from "node:fs/promises";
-import { posix } from "node:path";
 
 import { mergeConfig } from "vite";
 import {
@@ -16,6 +15,7 @@ import type { Maybe } from "@auaust/toolkit/types";
 import { noRoles } from "#batiment/roles/constants";
 import { filesIn, resolve } from "#foundation/filesystem/index";
 import { validate } from "#foundation/options/index";
+import { relativeToScope, type LoadedConfig } from "#project/config/index";
 import {
   composeTestsPatterns,
   resolveEnvironmentTsconfig,
@@ -40,7 +40,6 @@ import {
 import { findSetupFiles } from "#tools/vitest/operations/findSetupFiles";
 import { createOutDirGuard } from "#tools/vitest/plugins/createOutDirGuard";
 import { createSourceGuard } from "#tools/vitest/plugins/createSourceGuard";
-import type { LoadedConfig } from "#project/config/index";
 import type { Config } from "#tools/vitest/types/Config";
 import type { Options } from "#tools/vitest/types/Options";
 import type { Directory } from "#types/Directory";
@@ -123,11 +122,10 @@ async function listScopeTestPatterns(
   ];
 }
 
-// @debt environment dirs stay project-root-relative while a scope's `context.root` is its own directory, so each consumer rebases them; the scope config could resolve them itself
 async function listScopeTestDirs(config: LoadedConfig): Promise<Directory[]> {
   const { dirs } = await config.resolve("tests");
 
-  return dirs.map((dir) => posix.relative(config.context.scopeDir, dir));
+  return dirs.map((dir) => relativeToScope(config.context, dir));
 }
 
 async function listTestedWorkspaces(

@@ -1,4 +1,4 @@
-import { join, posix } from "node:path";
+import { join } from "node:path";
 
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
@@ -6,6 +6,7 @@ import { project as pluginPrefix } from "#constants";
 import { resolveWithin } from "#foundation/filesystem/index";
 import { resolveBuildTarget } from "#project/baseline/index";
 import { emittedManifestFile } from "#project/build/constants";
+import { relativeToScope, type LoadedConfig } from "#project/config/index";
 import {
   createDefine,
   resolveEntriesRuntime,
@@ -13,19 +14,18 @@ import {
 } from "#project/environments/index";
 import { listImportedScopes } from "#project/structure/index";
 import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin";
-import type { LoadedConfig } from "#project/config/index";
 import type { Config } from "#tools/vite/types/Config";
 import type { Directories } from "#types/Directories";
 import type { Directory } from "#types/Directory";
 
-// @debt environment dirs stay project-root-relative while a scope's `context.root` is its own directory, so each consumer rebases them; the scope config could resolve them itself
 function resolveScopeDirectory(
   config: LoadedConfig,
   directory: Directory,
 ): Directory {
-  const { root, scopeDir } = config.context;
-
-  return resolveWithin(root, posix.relative(scopeDir, directory));
+  return resolveWithin(
+    config.context.root,
+    relativeToScope(config.context, directory),
+  );
 }
 
 function resolveOnlyDirectory(
