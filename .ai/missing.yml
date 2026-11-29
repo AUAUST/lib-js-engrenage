@@ -81,3 +81,8 @@ entries:
     need: dedupe scoped environment pairs
     instead: Map keyed by scope and name in listImportableEnvironments
     created: 2026-11-29T12:25:02Z
+  - id: MI-09eea1
+    subject: rebase project-relative dirs onto a scope
+    need: Vite root and public dir in a workspace
+    instead: resolveScopeDirectory in src/tools/vite/operations/createViteConfig.ts
+    created: 2026-11-29T12:57:34Z

@@ -1,4 +1,4 @@
-import { join } from "node:path";
+import { join, posix } from "node:path";
 
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
@@ -17,8 +17,18 @@ import type { Config } from "#tools/vite/types/Config";
 import type { Directories } from "#types/Directories";
 import type { Directory } from "#types/Directory";
 
+// @debt environment dirs stay project-root-relative while a scope's `context.root` is its own directory, so each consumer rebases them; the scope config could resolve them itself
+function resolveScopeDirectory(
+  config: LoadedConfig,
+  directory: Directory,
+): Directory {
+  const { root, scopeDir } = config.context;
+
+  return resolveWithin(root, posix.relative(scopeDir, directory));
+}
+
 function resolveOnlyDirectory(
-  root: Directory,
+  config: LoadedConfig,
   dirs: Directories,
   failure: string,
 ): Directory | undefined {
@@ -32,11 +42,11 @@ function resolveOnlyDirectory(
     throw new Error(failure);
   }
 
-  return resolveWithin(root, directory);
+  return resolveScopeDirectory(config, directory);
 }
 
 function resolveViteRoot(
-  root: Directory,
+  config: LoadedConfig,
   source: ResolvedSource,
   isTesting: boolean,
 ): Directory {
@@ -48,16 +58,16 @@ function resolveViteRoot(
     directory === undefined ||
     isNonEmptyArray(others)
   ) {
-    return root;
+    return config.context.root;
   }
 
-  return resolveWithin(root, directory);
+  return resolveScopeDirectory(config, directory);
 }
 
 /**
  * Builds the Vite config of a loaded config: tsconfig paths, defined globals,
  * public directory, build output, emptied only when `build.clean` is `all`, and
- * root, the src environment's single active directory, else the project root.
+ * root, the src environment's single active directory, else the scope's root.
  * Output and env directories stay absolute, so a native `root` never moves them.
  *
  * @throws {Error} The static environment has several directories.
@@ -89,7 +99,7 @@ export async function createViteConfig(
   const runtime = await resolveEntriesRuntime(config);
 
   return {
-    root: resolveViteRoot(root, source, isTesting),
+    root: resolveViteRoot(config, source, isTesting),
     envDir: root,
     publicDir: await resolvePublicDir(config),
     ...(tsconfig === undefined
@@ -143,7 +153,7 @@ async function resolvePublicDir(
 
   return (
     resolveOnlyDirectory(
-      config.context.root,
+      config,
       dirs,
       `Vite serves a single static directory, but \`static.dirs\` lists ${dirs.length}`,
     ) ?? false

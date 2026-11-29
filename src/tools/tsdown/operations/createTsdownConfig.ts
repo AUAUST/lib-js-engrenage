@@ -8,6 +8,7 @@ import { keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants";
+import { rootScope } from "#batiment/scopes/constants";
 import { arethetypeswrongCore, packageJsonFile, publint } from "#constants";
 import { readJsonFile, resolveWithin } from "#foundation/filesystem/index";
 import { validate } from "#foundation/options/index";
@@ -113,8 +114,8 @@ function resolveMinify(minify: boolean | "keepNames") {
 
 /**
  * Builds the tsdown config of a loaded config: ESM entries from the package
- * exports, commands and workspaces, declarations, plugins and packaging checks
- * of the installed tools.
+ * exports, commands and, at the project root, workspaces, declarations, plugins
+ * and packaging checks of the installed tools.
  *
  * @throws {Error} No `package.json` exists or it does not declare
  * `"type": "module"`, no output directory is set, an option is invalid,
@@ -193,9 +194,9 @@ export async function createTsdownConfig(
     filesystem: config.context.filesystem,
   });
 
-  const workspaceEntries = resolveWorkspaceEntries(
-    await config.resolve("workspaces"),
-  );
+  const workspaceEntries = config.context.scopeDir === rootScope
+    ? resolveWorkspaceEntries(await config.resolve("workspaces"))
+    : {};
 
   const customExports = resolveDataExports(
     { data: await config.resolve("data") },

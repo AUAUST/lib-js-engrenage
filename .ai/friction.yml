@@ -1453,3 +1453,8 @@ entries:
     tried: syncing a Shopify app fixture whose workspace resolves a build tool
     stopped: build.outDir parsed the root tsconfig extending an uninstalled engrenage base; set typescript.tsconfig.extends false
     created: 2026-11-29T12:05:05Z
+  - id: FR-7683d0
+    subject: issue check offline Model headings
+    tried: check a plan child draft alone
+    stopped: reported no Model headings; claimed the plan too
+    created: 2026-11-29T12:59:17Z

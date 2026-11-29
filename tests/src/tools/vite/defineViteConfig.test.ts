@@ -115,6 +115,48 @@ describe("defineViteConfig", () => {
     });
   });
 
+  test("builds a workspace defining its config into its own output directory", async () => {
+    const project = createTemporaryProject({
+      "package.json": JSON.stringify({ name: "root", type: "module" }),
+      "pnpm-workspace.yaml": "packages:\n  - app\n",
+      "engrenage.config.ts": `export default ${JSON.stringify({
+        workspaces: {
+          globs: {
+            app: {
+              name: "app",
+              environments: {
+                src: {
+                  execution: { syntax: "2026-10" },
+                },
+              },
+            },
+          },
+        },
+      })};\n`,
+      "app/.workspace.json": "{}",
+      "app/package.json": JSON.stringify({
+        name: "app",
+        type: "module",
+        devDependencies: { vite: "*" },
+      }),
+      "app/src/index.ts": "",
+    });
+
+    const app = join(project.root, "app");
+
+    vi.stubEnv("VITEST", undefined);
+
+    const viteConfig = await defineViteConfig.at(app)()({
+      command: "build",
+      mode: "production",
+    });
+
+    expect(viteConfig).toMatchObject({
+      root: join(app, "src"),
+      build: { outDir: join(app, "dist") },
+    });
+  });
+
   test("passes test-scoped globals only when Vitest runs the config", async () => {
     const project = createTemporaryProject({
       "package.json": '{ "type": "module" }',
