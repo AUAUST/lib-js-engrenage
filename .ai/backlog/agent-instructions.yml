@@ -244,3 +244,10 @@ entries:
     why: "never loaded: 0 of 41 consultant runs read analysis.md"
     want: the analysis method loads whatever the review condition
     created: 2026-11-29T20:01:34Z
+  - id: BL-127979
+    title: The dispatch lifecycle holds work after two resumes for one cause, while the user wants work continued
+    sites:
+      - data/metalbrain/shared/worktree-dispatch.md:11
+    why: "User: commits must pass, no held branches; the plan advances by working"
+    want: A strained diff returns to a writer or a fresh agent until it holds or a decision is needed
+    created: 2026-11-29T21:24:57Z
