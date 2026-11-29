@@ -382,3 +382,52 @@ describe("createVitestConfig in a Git repository", () => {
     expect(vitestConfig.test?.exclude).not.toContain("tests/**");
   });
 });
+
+describe("createVitestConfig with workspaces", () => {
+  test("collects the tests of the root and of each workspace with a tests environment, by its own patterns, whatever the traits", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "app", "type": "module" }',
+      "engrenage.config.ts": `export default { workspaces: { globs: { "theme": { name: "@scope/theme" }, "packages/one": { name: "@scope/one", tests: { suffix: ".spec" } } } } };\n`,
+      "tests/root.test.ts": 'import { test } from "vitest";\ntest("root", () => {});\n',
+      "theme/.workspace.json": "{}",
+      "theme/src/index.ts": "",
+      "theme/src/node.test.ts": 'import { test } from "node:test";\ntest("node", () => {});\n',
+      "packages/one/.workspace.json": "{}",
+      "packages/one/src/index.ts": "",
+      "packages/one/tests/one.spec.ts": 'import { test } from "vitest";\ntest("one", () => {});\n',
+    });
+
+    const vitestConfig = await createVitestConfig(
+      await loadConfig(project.root),
+      {
+        command: "serve",
+        mode: "test",
+      },
+    );
+
+    expect(vitestConfig.test?.exclude).toContain("theme/**");
+
+    const vitest = await startVitest(
+      "test",
+      [],
+      {
+        root: project.root,
+        config: false,
+        run: true,
+        watch: false,
+        reporters: [],
+      },
+      vitestConfig,
+    );
+
+    try {
+      expect(
+        map(vitest.state.getFiles(), ({ name }) => name).toSorted(),
+      ).toEqual(["packages/one/tests/one.spec.ts", "tests/root.test.ts"]);
+    } finally {
+      await vitest.close();
+
+      process.exitCode = undefined;
+    }
+  });
+});

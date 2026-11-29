@@ -2,7 +2,8 @@ import { realpath } from "node:fs/promises";
 
 import { configDefaults, coverageConfigDefaults } from "vitest/config";
 
-import { flatMap, unique } from "@auaust/toolkit/iterable";
+import { flatMap } from "@auaust/toolkit/array";
+import { unique } from "@auaust/toolkit/iterable";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants";
@@ -29,6 +30,7 @@ import type { LoadedConfig } from "#project/config/index";
 import type { ConfigEnv, Plugin } from "#tools/vite/index";
 import type { Config } from "#tools/vitest/types/Config";
 import type { Options } from "#tools/vitest/types/Options";
+import type { Directory } from "#types/Directory";
 
 type PluginSwitches = NonNullable<Options["plugins"]>;
 
@@ -79,7 +81,7 @@ async function createDistPlugins(
   ];
 }
 
-async function createTestsPatterns(
+async function listScopeTestPatterns(
   config: LoadedConfig,
   testsBuild: boolean,
 ): Promise<string[]> {
@@ -89,7 +91,7 @@ async function createTestsPatterns(
 
   const vitestPatterns = composeTestsPatterns(option, vitestTestExtension);
 
-  const patterns = [
+  return [
     ...unique([
       ...tests.patterns.plain,
       ...(testsBuild ? tests.patterns.dist : tests.patterns.source),
@@ -97,13 +99,45 @@ async function createTestsPatterns(
       ...(testsBuild ? vitestPatterns.dist : vitestPatterns.source),
     ]),
   ];
+}
 
-  return [
-    ...patterns,
-    ...flatMap(await config.resolve("workspaces"), ({ dirs }) => {
-      return filesIn(dirs, patterns);
+/**
+ * The test file patterns of the root scope and of each workspace whose tests
+ * environment is active, each by its own options, and the workspaces whose tests
+ * environment is inactive, which Vitest runs none of.
+ */
+async function createTestsPatterns(
+  config: LoadedConfig,
+  testsBuild: boolean,
+): Promise<{ include: string[]; excludedDirs: Directory[] }> {
+  const groups = await config.resolve("workspaces");
+
+  const workspaces = await Promise.all(
+    flatMap(groups, ({ dirs }) => dirs).map(async (dir) => {
+      const scoped = await config.context.scope(dir);
+
+      const { active } = await scoped.resolve("tests");
+
+      return {
+        dir,
+        active,
+        patterns: active ? await listScopeTestPatterns(scoped, testsBuild) : [],
+      };
     }),
-  ];
+  );
+
+  // @debt the root patterns reach into every workspace, so an active workspace's files matching them run even when its own patterns differ; a Vitest project per scope would bound each to its own
+  return {
+    include: [
+      ...unique([
+        ...(await listScopeTestPatterns(config, testsBuild)),
+        ...flatMap(workspaces, ({ dir, patterns }) => filesIn(dir, patterns)),
+      ]),
+    ],
+    excludedDirs: workspaces
+      .filter(({ active }) => !active)
+      .map(({ dir }) => dir),
+  };
 }
 
 /**
@@ -127,6 +161,7 @@ export async function createVitestConfig(
     setupFiles: addedSetupFiles = [],
   } = validate(optionsSchema, options ?? {}, "Vitest options");
 
+  // @debt only the root tests environment's setup files load, never a workspace's, as one config runs every scope's tests
   const discoveredSetupFiles = await findSetupFiles({
     tests: await config.resolve("tests"),
     roles: roles.tests ?? noRoles,
@@ -153,11 +188,10 @@ export async function createVitestConfig(
 
   const typecheckTsconfig = await checked.path;
 
-  const testsPatterns = await createTestsPatterns(config, testsBuild);
-
-  const { published } = await config.resolve("traits");
-
-  const include = published ? testsPatterns : undefined;
+  const {
+    include,
+    excludedDirs,
+  } = await createTestsPatterns(config, testsBuild);
 
   const [
     { fixtures },
@@ -168,6 +202,7 @@ export async function createVitestConfig(
     ...configDefaults.exclude,
     ...(await git.ignored),
     ...fixtures,
+    ...filesIn(excludedDirs, "**"),
   ];
 
   return {
@@ -183,7 +218,7 @@ export async function createVitestConfig(
       ? await createDistPlugins(config, plugins)
       : await createSourcePlugins(config, plugins),
     test: {
-      ...(include === undefined ? {} : { include }),
+      include,
       isolate,
       restoreMocks,
       setupFiles,
@@ -198,9 +233,7 @@ export async function createVitestConfig(
         reportsDirectory: tests.coverageDir,
       },
       typecheck: {
-        include: [
-          ...unique([...configDefaults.typecheck.include, ...testsPatterns]),
-        ],
+        include: [...unique([...configDefaults.typecheck.include, ...include])],
         exclude,
         ...(typecheckTsconfig === undefined
           ? {}
