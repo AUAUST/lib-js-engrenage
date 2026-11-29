@@ -24,7 +24,7 @@ Change agent instructions (`AGENTS.md` sections, rule files, skills, agent files
 ## Writing
 
 - Apply these rules to everything you write but code.
-- An issue or backlog entry asking for an agent instruction change states the concern, the behavior wanted and the cases to cover, never the rule, its wording or placement.
+- An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it; the result, as the state agents end in, never an action; the current text's sites; and each point the user explicitly decided, wording included, with the premise they gave, asked of them when they gave none. It never holds the cases a rule must cover, nor a rule, wording or location the user did not decide. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
 - State each idea exactly, with its reason in one clause, in the fewest words that keep a single reading: no hedging, vague wording, repetition or sentence the reader would not miss, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
 
@@ -232,7 +232,7 @@ A finding outside your task that no agent record holds:
 Filing an entry:
 
 - **Category.** The one owning the dependency family or project subsystem that must change, from `categories`: upstream work under its dependency's product family, one per tool, never per vendor or integration; local coding conventions and linting under `coding-style`. When none owns it, create one without asking, its purpose naming the product or behavior it owns.
-- **Entry.** Add, merge and tap it as the agent-records rule has you handle log entries. Title: the problem or need, stated exactly; then `--sites` for its code sites and at most three items across `--why`, `--want` and `--done`, none restating the title.
+- **Entry.** Add, merge and tap it as the agent-records rule has you handle log entries. Title: the problem or need, stated exactly; then `--sites` for the sites it concerns and at most three items across `--why`, `--want` and `--done`, none restating the title; for an agent instruction change, only what Writing sets, filed as an issue when it needs more.
 - **Closing.** Close an entry once resolved, obsolete or tracked in full by a GitHub issue; reduce one an issue tracks in part to what the issue leaves, linking it.
 - Cite an entry by its ID, only within this repository.
 

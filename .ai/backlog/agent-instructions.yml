@@ -139,9 +139,8 @@ entries:
     want: Finishing requires each role's start-loaded words at or below their count before the change, unless the user decided the growth
     created: 2026-11-22T00:00:00Z
   - id: BL-f2991b
-    title: Sync and the writer can raise word caps without a user decision
+    title: Sync can write and grow word caps without a user decision
     sites:
-      - data/metalbrain/skills/instruction-writing.md:62
       - src/tools/metalbrain/claude/setup/checkWordCaps.ts:170
     want: Only a step the user takes raises a cap; sync only lowers caps
     created: 2026-11-22T00:00:00Z
@@ -151,24 +150,11 @@ entries:
       - data/metalbrain/skills/instruction-writing.md:61
     want: Each changed passage counted before and after, any growth naming the failure it prevents
     created: 2026-11-22T00:00:00Z
-  - id: BL-bcad4c
-    title: instruction-writing's catches miss enumerations standing in for a rule, implied reasons, restatements of loaded rules and rules split into case lists
-    sites:
-      - data/metalbrain/skills/instruction-writing.md:65
-    want: The cold read must clear those four catches, restatements searched beyond the subject inventory
-    created: 2026-11-22T00:00:00Z
   - id: BL-359cd9
     title: No warning flags illustrative markers in changed instruction lines
     sites:
       - data/metalbrain/skills/instruction-writing.md:63
     want: A mechanical warning on changed instruction lines holding parenthesized lists or illustrative markers, catching what the cold read misses
-    created: 2026-11-22T00:00:00Z
-  - id: BL-cf9582
-    title: AGENTS.md Writing asks a reason for each idea while instruction-writing asks one only when it changes how the rule applies
-    sites:
-      - data/metalbrain/sections/writing.md:14
-      - data/metalbrain/skills/instruction-writing.md:113
-    want: One source decides whether an instruction rule carries its reason
     created: 2026-11-22T00:00:00Z
   - id: BL-5b35ff
     title: instruction-writing's request step can be read as writing the cases a request names into the rule
@@ -177,10 +163,10 @@ entries:
     want: Named cases, site lists included, are tests the general rule must pass without naming them
     created: 2026-11-22T00:00:00Z
   - id: BL-345c48
-    title: A style rule that rewrites existing text toward longer forms can be adopted without a user decision
+    title: Decide whether the writer still asks before a style rule lengthening existing instructions
     sites:
-      - data/metalbrain/skills/instruction-writing.md:61
-    want: Such a rule needs the user's decision first, with its estimated word effect
+      - data/metalbrain/skills/instruction-writing.md:1
+    want: The user decides keep or drop, now that caps rise as needed and brevity is judged at the plan end
     created: 2026-11-22T00:00:00Z
   - id: BL-6b22ea
     title: The model fact to name specific behaviors justifies lists of cases

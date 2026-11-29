@@ -1,4 +1,6 @@
 purpose: The commit gate and its process locks.
+taps:
+  - {id: BL-79f585, at: 2026-11-29T21:06:16Z, note: "met again holding a writer diff whose only failure is word caps, its expected delivery state"}
 entries:
   - id: BL-a5cebb
     title: Gate checks leave unchecked paths

@@ -1471,3 +1471,8 @@ entries:
     tried: "Draft: relative path plus parenthetical note"
     stopped: dispatch guard refused; resent bare absolute path, note moved below
     created: 2026-11-29T18:49:07Z
+  - id: FR-306d5f
+    subject: snap commit refused on word caps
+    tried: holding a writer diff on a hold branch as snap
+    stopped: commit gate fails on word-caps overrun; work left uncommitted in main
+    created: 2026-11-29T21:05:42Z

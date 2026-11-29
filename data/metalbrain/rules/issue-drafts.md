@@ -80,6 +80,7 @@ State each decision, constraint or no-go with the concern it protects, in one cl
 - Other sections: as complete as the item's agent needs.
 - A segment's **Done when**: never the next item's or the parent's requirement, nor a restatement of its members' facts.
 - Never restate the project's instructions: agents follow them for everything an issue does not say.
+- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the user did not decide. Its code and the checks it adds take **Tests** as any item.
 
 <!-- @file .ai/backlog/index.yml -->
 
