@@ -11,6 +11,7 @@ import {
   resolveEntriesRuntime,
   type ResolvedSource,
 } from "#project/environments/index";
+import { listImportedScopes } from "#project/structure/index";
 import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin";
 import type { LoadedConfig } from "#project/config/index";
 import type { Config } from "#tools/vite/types/Config";
@@ -109,6 +110,7 @@ export async function createViteConfig(
         }),
     define: await createDefine(config, {
       isTesting,
+      imported: await listImportedScopes(config),
     }),
     ...(clean === "emitted" && outDir !== undefined
       ? {

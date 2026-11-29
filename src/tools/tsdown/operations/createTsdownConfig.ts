@@ -19,6 +19,7 @@ import {
   resolveEnvironmentTsconfig,
 } from "#project/environments/index";
 import { sourceCondition } from "#project/package/constants";
+import { listImportedScopes } from "#project/structure/index";
 import { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema";
 import {
   emptyNamespaces,
@@ -268,6 +269,7 @@ export async function createTsdownConfig(
     ],
     define: await createDefine(config, {
       isTesting: false,
+      imported: await listImportedScopes(config),
     }),
     report: false,
     publint: dependencies.hasDependency(publint),

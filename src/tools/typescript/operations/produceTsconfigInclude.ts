@@ -82,7 +82,6 @@ async function createDirectoryReach(
   };
 }
 
-// @debt Imported environments' `env.d.ts` declare their `define` globals in the importer, whose build does not define them.
 /**
  * Lists the `env.d.ts` at the root of each directory of the environments
  * `name`, registered in the scope at `scope`, may import, when it exists and,
