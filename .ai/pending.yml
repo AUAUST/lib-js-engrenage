@@ -1,7 +1,7 @@
 entries:
-  - id: PD-90adda
-    subject: backlog add positional trap
-    what: "worker: backlog add field shape and unknown-option hint"
-    why: waits for the writer commit, K=1
-    owner: user request 2026-11-30
-    created: 2026-11-30T19:58:02Z
+  - id: PD-ec844e
+    subject: report file whenever a report exceeds a confirmation
+    what: "writer: any dispatcher briefs a Report path unless the expected report is a short confirmation; no per-role rule"
+    why: waits for the backlog add worker, K=1
+    owner: user consent 2026-11-30, IL-307bfd
+    created: 2026-11-30T20:11:52Z

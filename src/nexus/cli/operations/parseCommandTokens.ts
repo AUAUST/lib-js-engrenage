@@ -5,9 +5,11 @@ import { keys, record } from "@auaust/toolkit/object";
 
 import { invocationSeparator } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
+import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
 import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue";
 import { suggestName } from "#nexus/cli/utils/suggestName";
+import type { CommandPath } from "#nexus/cli/types/CommandPath";
 import type { CommandTokens } from "#nexus/cli/types/CommandTokens";
 import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
 import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration";
@@ -109,9 +111,35 @@ function suggestOption(
     : "";
 }
 
+function describeUnknownOption(
+  token: Extract<ParseToken, { kind: "option" }>,
+  raw: string,
+  declaration: ParsingCommandDeclaration,
+  {
+    known,
+    path,
+  }: { known: ReadonlyMap<string, OptionDeclaration>; path: CommandPath },
+): string {
+  const named = token.rawName.startsWith("--")
+    ? declaration.arguments.find((argument) => {
+        return argument.name === token.name;
+      })
+    : undefined;
+
+  if (named !== undefined) {
+    return `unknown option '${token.rawName}': '${named.name}' is a positional argument; usage: ${[...path, describeCommandUsage(declaration)].join(" ")}`;
+  }
+
+  return token.inlineValue === true
+    ? `unknown option '${raw}'`
+    : `unknown option '${token.rawName}'${suggestOption(token.rawName, declaration, known)}`;
+}
+
 /**
- * Parses one command's tokens in `args`, `--help` and its `--version` included; an
- * unknown option, or a missing or invalid value, adds a usage error to `errors`.
+ * Parses one command's tokens in `args`, `--help` and its `--version` included;
+ * an unknown option, or a missing or invalid value, adds a usage error to
+ * `errors`, that of an unknown option named after one of the command's positional
+ * arguments printing the command's usage line.
  *
  * @throws {TypeError} When two options, run and reserved ones included, share a
  * name, or one is named after the `--next` separator.
@@ -124,6 +152,7 @@ export function parseCommandTokens(
     runOptions,
     runValues,
     routing,
+    path,
   }: {
     /**
      * The command's own options, layers' included.
@@ -142,6 +171,11 @@ export function parseCommandTokens(
      * unless an unknown option comes first.
      */
     routing: boolean;
+    /**
+     * The command's names from the program's name, its own included, leading
+     * its usage line.
+     */
+    path: CommandPath;
   },
   args: readonly string[],
   errors: CommandUsageError[],
@@ -225,9 +259,7 @@ export function parseCommandTokens(
 
       errors.push(
         new CommandUsageError(
-          token.inlineValue === true
-            ? `unknown option '${raw}'`
-            : `unknown option '${token.rawName}'${suggestOption(token.rawName, declaration, known)}`,
+          describeUnknownOption(token, raw, declaration, { known, path }),
         ),
       );
 

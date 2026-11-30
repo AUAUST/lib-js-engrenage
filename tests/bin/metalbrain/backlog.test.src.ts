@@ -37,7 +37,15 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
   test("create writes the category and lists it in index.yml, refusing it once it exists", async () => {
     const project = createProject();
 
-    await runCommand("backlog", backlog, "create", "cli", "Command handling.");
+    await runCommand(
+      "backlog",
+      backlog,
+      "create",
+      "--category",
+      "cli",
+      "--purpose",
+      "Command handling.",
+    );
 
     expect(project.read(".ai/backlog/cli.yml")).toBe(
       "purpose: Command handling.\nentries: []\n",
@@ -50,7 +58,15 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     });
 
     await expect(
-      runCommand("backlog", backlog, "create", "cli", "Again."),
+      runCommand(
+        "backlog",
+        backlog,
+        "create",
+        "--category",
+        "cli",
+        "--purpose",
+        "Again.",
+      ),
     ).rejects.toThrow('Backlog category "cli" already exists');
   });
 
@@ -61,7 +77,9 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       "backlog",
       backlog,
       "add",
+      "--category",
       "tools",
+      "--title",
       "Another claim",
       "--sites",
       "src/a.ts:1,src/index.ts",
@@ -100,7 +118,9 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
         "backlog",
         backlog,
         "add",
+        "--category",
         "tools",
+        "--title",
         "A claim",
         "--sites",
         "src/missing.ts:3",
@@ -139,7 +159,9 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
         "backlog",
         backlog,
         "add",
+        "--category",
         "tools",
+        "--title",
         "A claim",
         "--why",
         Array.from({ length: 120 }, () => "word").join(" "),
@@ -152,7 +174,14 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
   test("move keeps the ID in the new category and drops it from the old one", async () => {
     const project = createProject();
 
-    await runCommand("backlog", backlog, "move", "BL-3fa9c1", "docs");
+    await runCommand(
+      "backlog",
+      backlog,
+      "move",
+      "BL-3fa9c1",
+      "--category",
+      "docs",
+    );
 
     expect(parse(project.read(".ai/backlog/docs.yml"))).toEqual({
       purpose: "Docs.",
@@ -175,7 +204,9 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
 
     expect(existsSync(project.resolve(".ai/backlog/tools.yml"))).toBe(false);
 
-    const { messages } = await runCommand("backlog", backlog, "list", "docs");
+    const {
+      messages,
+    } = await runCommand("backlog", backlog, "list", "--category", "docs");
 
     expect(messages.map(({ text }) => text)).toEqual([
       "backlog:",
@@ -320,7 +351,13 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       "  └ created: 2026-11-20T00:00:00Z",
     ]);
 
-    const listed = await runCommand("backlog", backlog, "list", "tools");
+    const listed = await runCommand(
+      "backlog",
+      backlog,
+      "list",
+      "--category",
+      "tools",
+    );
 
     expect(listed.messages.map(({ text }) => text).join("\n")).not.toContain(
       "one fact",
@@ -336,7 +373,9 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       "backlog",
       backlog,
       "add",
+      "--category",
       "tools",
+      "--title",
       "Another claim",
       "--why",
       Array.from({ length: 90 }, () => "word").join(" "),
@@ -353,7 +392,9 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
         "backlog",
         backlog,
         "add",
+        "--category",
         "tools",
+        "--title",
         "A third claim",
         "--facts",
         `${fact} ${fact}`,
@@ -368,7 +409,15 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
 
     const result = spawnSync(
       process.execPath,
-      [getExecutable("metalbrain"), "backlog", "add", "cli", "A claim"],
+      [
+        getExecutable("metalbrain"),
+        "backlog",
+        "add",
+        "--category",
+        "cli",
+        "--title",
+        "A claim",
+      ],
       {
         cwd: project.root,
         encoding: "utf-8",
@@ -376,6 +425,9 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     );
 
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain("pnpm metalbrain backlog create cli");
+
+    expect(result.stderr).toContain(
+      "pnpm metalbrain backlog create --category cli",
+    );
   });
 });

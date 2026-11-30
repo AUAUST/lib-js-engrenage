@@ -22,8 +22,9 @@ export async function readRecordDocument(
   const content = await filesystem.read(file);
 
   if (content === undefined && "directory" in kind.location) {
+    // @debt the record core spells out a backlog command's syntax, which the command's declaration owns
     throw new Error(
-      `No ${kind.name} category "${group}": create it first with \`pnpm metalbrain ${kind.name} create ${group} "<purpose>"\``,
+      `No ${kind.name} category "${group}": create it first with \`pnpm metalbrain ${kind.name} create --category ${group} --purpose "<purpose>"\``,
     );
   }
 

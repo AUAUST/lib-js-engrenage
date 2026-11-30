@@ -215,6 +215,7 @@ async function resolvePath(
 
   for (;;) {
     const path = freeze([...names]);
+    const programPath = [root.name, ...path];
 
     if (declaration.kind === "forwarding") {
       return finish({
@@ -248,6 +249,7 @@ async function resolvePath(
             runOptions,
             runValues: values,
             routing,
+            path: programPath,
           },
           rest,
           found,
@@ -272,7 +274,7 @@ async function resolvePath(
       (names.length === 0 && candidate.name === helpCommandName)
     )
       ? undefined
-      : await lookup.find(current, [root.name, ...names], candidate.name);
+      : await lookup.find(current, programPath, candidate.name);
 
     const route = match?.kind === "found" ? match.command : undefined;
 
@@ -359,9 +361,7 @@ async function resolvePath(
       }
 
       errors.push(
-        await rejectCommand(lookup, current, name, {
-          path: [root.name, ...names],
-        }),
+        await rejectCommand(lookup, current, name, { path: programPath }),
       );
 
       return finish(undefined);

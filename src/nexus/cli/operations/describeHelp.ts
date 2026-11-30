@@ -9,10 +9,11 @@ import {
 } from "#nexus/cli/constants";
 import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions";
+import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage";
+import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
 import { loadHelpLayer } from "#nexus/cli/operations/loadHelpLayer";
 import { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts";
-import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
 import type { CommandPath } from "#nexus/cli/types/CommandPath";
 import type { HelpArgument } from "#nexus/cli/types/HelpArgument";
@@ -61,32 +62,6 @@ function describeOption(option: OptionDeclaration): HelpOption {
       }),
     ),
   });
-}
-
-function describeArgumentUsage({
-  name,
-  optional,
-  variadic,
-}: ArgumentDeclaration): string {
-  const shown = variadic ? `${name}...` : name;
-
-  return optional ? `[${shown}]` : `<${shown}>`;
-}
-
-function describeUsage(declaration: CommandDeclaration): string {
-  if (declaration.kind === "forwarding") {
-    return "[arguments...]";
-  }
-
-  const parts = [
-    ...(declaration.subcommands.length === 0
-      ? []
-      : [declaration.action === undefined ? "<command>" : "[command]"]),
-    ...declaration.arguments.map(describeArgumentUsage),
-    ...(declaration.options.length > 0 ? ["[options]"] : []),
-  ];
-
-  return parts.join(" ");
 }
 
 function isFoldable(declaration: CommandDeclaration): boolean {
@@ -387,7 +362,7 @@ export async function describeHelp(
         return freeze({
           paths,
           kind: readKind(first),
-          usage: describeUsage(first.declaration),
+          usage: describeCommandUsage(first.declaration),
           chainable: (
             first.declaration.kind === "parsing" && first.declaration.chainable
           ),

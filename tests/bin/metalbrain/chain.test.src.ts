@@ -56,7 +56,16 @@ describe("metalbrain chains", { timeout: binaryTimeout }, () => {
   test("lands the entry of each invocation", async () => {
     const project = createProject();
 
-    await run("backlog", "add", "tools", "A claim", "--next", ...friction);
+    await run(
+      "backlog",
+      "add",
+      "--category",
+      "tools",
+      "--title",
+      "A claim",
+      "--next",
+      ...friction,
+    );
 
     expect(parse(project.read(".ai/backlog/tools.yml")).entries).toMatchObject([
       { title: "A claim" },
@@ -75,17 +84,23 @@ describe("metalbrain chains", { timeout: binaryTimeout }, () => {
     const printed = await run(
       "backlog",
       "add",
+      "--category",
       "tools",
+      "--title",
       "A claim",
       "--next",
       ...friction,
       "--next",
       "backlog",
       "add",
+      "--category",
       "tools",
     );
 
-    expect(printed).toContain("invocation 3: missing required argument");
+    expect(printed).toContain(
+      "invocation 3: required option '--title <title>' not specified",
+    );
+
     expect(existsSync(project.resolve(".ai/friction.yml"))).toBe(false);
     expect(project.read(".ai/backlog/tools.yml")).toContain("entries: []");
   });
@@ -96,12 +111,16 @@ describe("metalbrain chains", { timeout: binaryTimeout }, () => {
     const printed = await run(
       "backlog",
       "add",
+      "--category",
       "tools",
+      "--title",
       "A claim",
       "--next",
       "backlog",
       "add",
+      "--category",
       "unknown",
+      "--title",
       "Another claim",
       "--next",
       ...friction,

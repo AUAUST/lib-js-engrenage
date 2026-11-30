@@ -113,6 +113,21 @@ describe("resolveInvocation", () => {
     ]);
   });
 
+  test("names an unknown option matching a positional argument as positional, with the command's usage line", async () => {
+    const group = command({ name: "program", subcommands: [createLeaf()] });
+
+    await expect(
+      resolve(group, "leaf", "--count", "3", "--note", "hi"),
+    ).resolves.toMatchObject({
+      kind: "failure",
+      errors: [
+        new CommandUsageError(
+          "unknown option '--count': 'count' is a positional argument; usage: program leaf <count> [options]",
+        ),
+      ],
+    });
+  });
+
   test("fails on an unknown command", async () => {
     const group = command({ name: "program", subcommands: [createLeaf()] });
 

@@ -55,15 +55,19 @@ export default command({
     command({
       name: "list",
       description: "List the backlog entries.",
-      arguments: [
-        argument({
+      options: [
+        option({
           name: "category",
+          type: "string",
+          placeholder: "name",
           description: "list only this category's entries",
-          optional: true,
         }),
       ],
       action() {
         return import("#bin/metalbrain/backlog/actions/list");
+      },
+      parse({ category }, _invocation) {
+        return [category];
       },
     }),
     search,
@@ -90,31 +94,47 @@ export default command({
     command({
       name: "create",
       description: "Create an empty backlog category.",
-      arguments: [
-        argument({
+      options: [
+        option({
           name: "category",
+          type: "string",
+          placeholder: "name",
           description: "lowercase words joined by dashes",
+          required: true,
         }),
-        argument({
+        option({
           name: "purpose",
+          type: "string",
+          placeholder: "text",
           description: "the product or behavior the category owns",
+          required: true,
         }),
       ],
       action() {
         return import("#bin/metalbrain/backlog/actions/create");
       },
+      parse({ category, purpose }, _invocation) {
+        return [category, purpose];
+      },
     }),
     command({
       name: "add",
       description: "Add a backlog entry and print its ID.",
-      arguments: [
-        argument({
-          name: "category",
-          description: "an existing category's name",
-        }),
-        argument({ name: "title", description: "the problem or need" }),
-      ],
       options: [
+        option({
+          name: "category",
+          type: "string",
+          placeholder: "name",
+          description: "an existing category's name",
+          required: true,
+        }),
+        option({
+          name: "title",
+          type: "string",
+          placeholder: "title",
+          description: "the problem or need",
+          required: true,
+        }),
         ...fieldOptions,
         option({
           name: "keywords",
@@ -133,8 +153,8 @@ export default command({
       action() {
         return import("#bin/metalbrain/backlog/actions/add");
       },
-      parse(category, title, options, _invocation) {
-        return [category, title, options];
+      parse({ category, title, ...fields }, _invocation) {
+        return [category, title, fields];
       },
     }),
     command({
@@ -169,17 +189,20 @@ export default command({
     command({
       name: "move",
       description: "Move a backlog entry to another category, keeping its ID; deletes a category left empty.",
-      arguments: [
-        argument({ name: "id", description: "the entry's ID" }),
-        argument({
+      arguments: [argument({ name: "id", description: "the entry's ID" })],
+      options: [
+        option({
           name: "category",
+          type: "string",
+          placeholder: "name",
           description: "an existing category's name",
+          required: true,
         }),
       ],
       action() {
         return import("#bin/metalbrain/backlog/actions/move");
       },
-      parse(id, category, _invocation) {
+      parse(id, { category }, _invocation) {
         return [id, category];
       },
     }),

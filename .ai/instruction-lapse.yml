@@ -334,3 +334,13 @@ entries:
     happened: shape saw MarkdownBlock inline-object union, committed as is
     expected: mark debt or resume worker
     created: 2026-11-30T19:52:38Z
+  - id: IL-307bfd
+    subject: reports returned inline
+    happened: every worker and writer report came as a long final message; user asked why again
+    expected: long agent reports land in files, read by heading
+    created: 2026-11-30T20:09:03Z
+  - id: IL-37791f
+    subject: consent reach restated by role
+    happened: shape framed the report-file change as gatherers and file-changing agents
+    expected: "one size criterion for any dispatch: beyond a short confirmation, a file"
+    created: 2026-11-30T20:14:18Z
