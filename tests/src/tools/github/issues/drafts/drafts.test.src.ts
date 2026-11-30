@@ -236,11 +236,11 @@ blockedBy: []
 
 ## Facts
 
-<!-- Facts only for inputs this issue's work rests on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise. -->
+<!-- Facts only for inputs this issue's work and its sub-issues' rest on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise. -->
 
 ## Decisions
 
-<!-- Decisions only for choices this issue settles for its own work; delete it otherwise. -->
+<!-- Decisions only for choices binding this issue's work and every issue below it that no ancestor settles; delete it otherwise. -->
 
 ## Prerequisites
 

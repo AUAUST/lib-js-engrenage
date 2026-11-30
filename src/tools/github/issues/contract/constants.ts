@@ -220,9 +220,9 @@ export const pendingPlanningSections = freeze([
 ] as const);
 
 // @debt the skeleton hints restate what the issue-drafts rule defines for each section, two sources an edit to either can split
-const factsHint = "Facts only for inputs this issue's work rests on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise.";
+const factsHint = "Facts only for inputs this issue's work and its sub-issues' rest on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise.";
 
-const decisionsHint = "Decisions only for choices this issue settles for its own work; delete it otherwise.";
+const decisionsHint = "Decisions only for choices binding this issue's work and every issue below it that no ancestor settles; delete it otherwise.";
 
 const housekeepingHint = "Housekeeping only on a parent whose own work, once its sub-issues land, is commands, checks or record edits applied without an agent; delete it otherwise.";
 
