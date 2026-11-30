@@ -223,3 +223,33 @@ entries:
     happened: Read-only reviewer ran pnpm engrenage sync to measure word counts; auto mode denied it
     expected: Read-only work measures without commands that write files
     created: 2026-11-30T15:30:56Z
+  - id: IL-b475d5
+    subject: dispatch before Compass settled
+    happened: shape dispatched a gatherer before the session Compass was settled with the user
+    expected: Compass settled with the user before the next steps
+    created: 2026-11-30T18:37:34Z
+  - id: IL-fa3c42
+    subject: unverified tool claim in report
+    happened: gatherer reported pending log has no store from the deleted file, without running pending list, which works
+    expected: claim verified by running the command
+    created: 2026-11-30T18:37:35Z
+  - id: IL-081416
+    subject: unfounded correction in report
+    happened: gatherer reported a scan friction ID as unrelated though it records friction met during the scan
+    expected: correction only on a finding
+    created: 2026-11-30T18:37:35Z
+  - id: IL-1f3c0a
+    subject: gatherer exceeded scoped brief
+    happened: gatherer briefed to search records also verified scan fixes against instruction text
+    expected: scoped work on the named material only
+    created: 2026-11-30T18:37:35Z
+  - id: IL-4035a0
+    subject: cold read missed consent conflict
+    happened: writer worded Basis rows so who made a statement never decides whether it binds, contradicting User consent, after dropping the permission clause the issue decided for a cell cap
+    expected: cold read catches Conflict; issue decision kept or its drop raised
+    created: 2026-11-30T18:41:28Z
+  - id: IL-61b4ac
+    subject: changeset line joins changes
+    happened: writer wrote two user-facing changes as one changeset line joined by and
+    expected: one line per user-facing change
+    created: 2026-11-30T18:41:28Z

@@ -69,6 +69,7 @@ Audit mode, for step 2:
 | Example     | Holds an example, or a parenthetical or list §Wording bars                                          |
 | Premise     | Gives a premise §Wording bars, as a clause or folded into a condition that changes no action        |
 | Noise       | Holds a statement §Wording would not keep                                                           |
+| Authority   | Lets who made a statement, entry or choice settle anything but who may permit or control an action  |
 
 ## Placement
 
