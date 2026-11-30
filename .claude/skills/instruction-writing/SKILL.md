@@ -44,7 +44,7 @@ Rank sources, bound an audit and grade findings by this method:
 4. **Placement.** Apply §Placement to each rule you write and to each rule the sources you edit hold on the subject.
 5. **Enforcement.** Apply §Form to each rule a lint rule, type, hook or test could check.
 6. **Draft.** Delete before adding: within the consent's reach, replace each text whose concern your change takes over, never adding beside it, and remove or merge each rule on the subject that a check enforces or §Wording would not keep; then add only what the behavior still lacks. Group the rules by shape, pick each group's form under §Form, write under §Wording, resolving each step-2 finding under §Conflicts, then diff against the previous version: account for each removed rule as merged, moved or dropped on purpose.
-7. **Growth.** Run `pnpm engrenage sync`: its `word-caps` check caps each role's words loaded at start (`AGENTS.md`, rules without `paths`, its agent file or skill) in `.engrenage/word-caps.json`, fails past a cap leaving every cap unchanged, and otherwise lowers each cap its role went under. For each role your change grows past its cap: move to a supporting file what only some modes or steps need (§Placement), cut what the request does not need, then report the role, its cap and its count. Raise a cap only where the user decided it, to the count sync measures after your change; otherwise a sync and gate failing on word caps alone is the expected state you deliver, a thoroughness stop included. A style rule that would lengthen instruction text already written: leave it out and report it with its estimated word effect, for the user's decision, unless the request decides it. Never make a rule vaguer or less complete to fit a cap.
+7. **Growth.** Run `pnpm engrenage sync`: its `word-caps` check caps each role's words loaded at start (`AGENTS.md`, rules without `paths`, its agent file or skill) in `.engrenage/word-caps.json`, fails past a cap leaving every cap unchanged, and otherwise lowers each cap its role went under. For each role your change grows past its cap: move to a supporting file what only some modes or steps need (§Placement), cut what the request does not need, then report the role, its cap and its count. Raise a cap only where the user decided it, to the count sync measures after your change; otherwise a sync and gate failing on word caps alone is the expected state you deliver, a thoroughness stop included. Never make a rule vaguer or less complete to fit a cap.
 8. **Cold read.** For each target agent, read only what it has loaded when the rule should fire (`AGENTS.md`, its skill or agent file, the rules loaded by then, its brief) and list every catch of §Catches. Rewrite until a full cold read of the final text finds none.
 
 ## Catches
@@ -57,9 +57,9 @@ Rank sources, bound an audit and grade findings by this method:
 | Misplaced   | Loads for agents that never act on it, against §Placement                                         |
 | Overreach   | Fires in contexts it was not meant for, or words a rule so strongly that the model overapplies it |
 | Unbounded   | Leaves fan-out, batching, waiting or retries without a stop where time or cost can grow           |
-| Transferred | Carries a reason, limit or mode that holds for one role or mode into another where it does not    |
+| Transferred | Carries a premise, limit or mode that holds for one role or mode into another where it does not   |
 | Example     | Holds an example or a list §Wording bars                                                          |
-| Reason      | Gives a reason §Wording bars, as a clause or folded into a condition that changes no action       |
+| Premise     | Gives a premise §Wording bars, as a clause or folded into a condition that changes no action      |
 | Noise       | Holds a statement §Wording would not keep                                                         |
 
 ## Placement
@@ -97,8 +97,8 @@ Refines the Writing section's structure table:
 Refines the Writing section for instructions.
 
 - Write each rule as its trigger and the behavior it must produce; cut connectives and subjects the rule's heading, column or list already states.
-- A statement belongs in instructions only where some target agent would act differently without it: what a reader of instructions would miss (Writing). Missing evidence of that is no reason to remove one.
-- Give a rule a reason, the failure it prevents included, in one clause, only where it lets agents serve the rule's goal in situations the rule does not name, or lets them recognize where applying the rule would defeat its goal. Leave out one naming situations agents would take as the rule's whole reach.
+- A statement belongs in instructions only where some target agent would act differently without it: what a reader of instructions would miss (Writing). Missing evidence of that is no ground for removing one.
+- Give a rule a premise, the failure it prevents included, in one clause, only where it lets agents serve the rule's goal in situations the rule does not name, or lets them recognize where applying the rule would defeat its goal. Leave out one naming situations agents would take as the rule's whole reach.
 - State what a rule covers by the principle deciding it, so that applying it precisely produces the right outcome: a list a principle could replace reads as closed, and its copies drift. List only what no principle decides, each item with its own action or meaning (§Form). Replace a list only by a principle admitting exactly its members; ask the sender about one admitting more or fewer.
 - Give no example: name each behavior wanted or to avoid as itself. A format template or placeholder syntax the reader fills is the rule's form, no example.
 - Merge a rule into any rule sharing its trigger or its action instead of adding it alongside.
@@ -118,7 +118,7 @@ Checked 2026-11-18.
 | Models             | Fact                                                                                                                    | Source           |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | Current Claude     | Follows instructions precisely: ask explicitly for any behavior beyond the literal task                                 | [Claude][claude] |
-| Current Claude     | Generalizes a rule from its stated reason to cases it does not name                                                     | [Claude][claude] |
+| Current Claude     | Generalizes a rule from its stated premise to cases it does not name                                                    | [Claude][claude] |
 | Current Claude     | Overtriggers on emphasis and thoroughness prompts written for earlier models: state rules plainly, without intensifiers | [Claude][claude] |
 | Current Claude     | Copies examples' patterns                                                                                               | [Claude][claude] |
 | Claude Opus 5, 5.5 | Delegates to subagents readily: state when delegation is and is not warranted                                           | [Claude][claude] |

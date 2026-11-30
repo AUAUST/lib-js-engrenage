@@ -88,7 +88,7 @@ Read this file with it, for parallel agents, the brief lines, thoroughness stops
 - Brief a leaf's agent with `Issue: <owner>/<repo>#<n>` as the first line, which the dispatch hook checks, then `Walk: <owner>/<repo>#<walked issue>`, then `Base: <dispatch base>`, then one `Concurrent: <owner>/<repo>#<n>` line per leaf in flight sharing a contract with it, then its `Thoroughness:` line. Never paste issue or plan content: the agent reads it itself.
 - Two leaves share a contract when their `walk check` `Model:` lines name a common section.
 - Commit a completion without reviewing it: the boundary merger reviews it (§Boundary reviews).
-- Send a completion naming a deviation, or a discovery for sibling work or the plan, to the consultant before committing it, then handle the leaf by its answer: a rejection, resume the agent with the gap it returns; a question, the leaf waits until the consultant settles the user's answer; an acceptance, as a completion.
+- Before committing a completion, send the consultant each of these it names: a deviation; a discovery for sibling work or the plan; a finding against a fact or premise the plan or its issues state; a suspected mismatch between an issue and what its plan means. Then handle the leaf by its answer: a rejection, resume the agent with the gap it returns; a question, the leaf waits until the consultant settles the user's answer; an acceptance, as a completion.
 - Send a scope stop, a worker report opening with `Scope stop:`, to the consultant with the worker's leads. Once the consultant has handled the issue, drop the leaf's work under `worktree-dispatch.md` › Dropping work instead of resuming the agent, then run `walk check`, which routes the issues it edited to new agents.
 - A leaf's thoroughness stop, in place of the successor `dispatching.md` › Thoroughness levels dispatches: commit its work as a handover commit (§Commit), then send the consultant the report, to split what remains into sub-issues, and run `walk check`, which routes them.
 - Treat a report that leaves a light gap, an action the instructions already decide, as a completion, even when worded as a blocked report or a question: resume the agent once with it. When a permission refuses the action again, name it in the commit line and brief it to the next boundary merger. Never ask the user about it.
@@ -101,6 +101,10 @@ Read this file with it, for parallel agents, the brief lines, thoroughness stops
 4. Send the user one commit line: issue · consequences · decisions and deviations. Never re-send an earlier line or the table: the final report rebuilds it from the commits.
 
 A handover commit, after a thoroughness stop: steps 2 to 4, with `Towards #<n>` for the issue instead of closing anything.
+
+## Walk record
+
+Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review once the walk ends, adding each item as it arises. It is no stop record: no agent deletes it. It holds what that review needs beyond the commits: each decision the consultant settled or revised, with its premise and, revised, the premise the finding defeated; each finding against a premise or fact and each suspected mismatch a report raised, with where it went; each accepted deviation; each fact worth knowing the walk revealed.
 
 ## Housekeeping
 
@@ -164,10 +168,10 @@ In each linked checkout holding foreign leaves, run steps 1–3 as well, by `cro
 
 Every turn re-reads your whole context, and a long walk outgrows it.
 
-- Read only `walk check` output and agent reports, an issue's **Housekeeping** with the files and output its steps name, the listings §Stops and restarts names, the pending log, and the backlog category Backlog has you check for a bug an agent reported; never plans, diffs or code.
+- Read only `walk check` output and agent reports, an issue's **Housekeeping** with the files and output its steps name, the listings §Stops and restarts names, the walk record, the pending log, and the backlog category Backlog has you check for a bug an agent reported; never plans, diffs or code.
 - Make the commands of one step one call, chained with `&&` so a failure stops the rest: a leaf's record stash, cherry-picks and apply; its log entries' adds and commit; its worktree removal and the next `walk check`.
 - Message the user only with the commit lines, held work, set-aside issues and questions your mode allows, and the final report: no progress or status messages in between.
-- Keep only the latest carry-over of each consultant and merger; rebuild everything else after a compaction from `walk check`, the walk's commits, the held leaves' branches and the pending log.
+- Keep only the latest carry-over of each consultant and merger; rebuild everything else after a compaction from `walk check`, the walk's commits, the walk record, the held leaves' branches and the pending log.
 
 ## Report
 
@@ -177,3 +181,4 @@ End once no leaf is in flight and the ready set is empty, at the end of the tree
 2. Each merger run's findings and where each went.
 3. What is set aside, pending or blocked, and why, with each held leaf's branch.
 4. The walk's agent runs from `pnpm metalbrain agents stats`, when the client records them.
+5. The walk record's path.

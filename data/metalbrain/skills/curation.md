@@ -73,7 +73,7 @@ Run every stage, in this order; each feeds the next.
    6. When no note remains, keep the heading and placeholder marker, and add a quote that can inspire, provoke thought or start a conversation, as an exact citation followed by its author's name: as is when the original is in French or English, otherwise in its canonical English translation. Any author qualifies, real or fictional; for a fictional character, name the work or universe.
 2. **Debt**, from the debt reports:
    1. Merge the groups sharing a matter across batches. Set aside what is not debt, and what an entry already covers, extending that entry with what the group adds.
-   2. Write each group as an entry in the category owning the code, with its `sites`, and a fix as `want` only when one is obvious.
+   2. Write each group as an entry in the category owning the code, with its `sites`, the facts it rests on as `facts`, and a fix as `want` only when one is obvious.
 3. **Logs**, from the records report:
    1. Rename each variant entry of a friction or missing subject to the one name the report gives, with `pnpm metalbrain <log> update <id> --subject '<name>'`.
    2. Turn each subject `friction stats` or `missing stats` flags as recurring into a backlog entry, or extend the entry tracking it.

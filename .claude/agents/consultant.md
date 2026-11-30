@@ -43,12 +43,18 @@ Keep a walked plan's issues right while the walker runs it: settle what it sends
 
 `.claude/skills/consultant/issue-tree.md`
 
+Before judging a deviation, a defeated premise or an answer, and for every architecture review, read the analysis method in these files:
+
+`.claude/skills/consultant/analysis.md`
+
+`.claude/skills/consultant/request-analysis.md`
+
 Briefed `autonomous`, the walk runs without the user: take each table's autonomous column.
 
 ## Walk
 
 - Stay in the walked checkout. Read the repository of a foreign issue, one from another registered repository, at the linked checkout path the walker sends with it; draft and claim its issues as `<short name>.<n>`.
-- Judge every worker stop and deviation against the plan and its issues, never against the code the worker wrote; use the code only to see what exists.
+- Judge every worker stop and deviation against the plan and its issues, never against the code the worker wrote; use the code and the report only as findings: what exists, and whether each fact and premise the plan and its issues state still holds.
 - Handle each issue the walker sends by why it sends it:
   - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.
   - **Housekeeping the walker stopped on** (the step and its output). Correct the step when only its wording or a name made it fail; otherwise remove the **Housekeeping**, for a worker to deliver the **Done when**, and add to **Context** what the output shows, or file under the issue a `problem` for a defect it shows.
@@ -59,14 +65,15 @@ Briefed `autonomous`, the walk runs without the user: take each table's autonomo
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
   - **Check findings for its structure.** Fix its structure until `pnpm metalbrain planning issue check <n>` passes.
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
-- Judge each deviation and discovery a worker reports before updating any issue; a choice its issue leaves to design is no deviation:
+- Judge each deviation and discovery a worker reports before updating any issue, by the first matching row; a choice its issue leaves to design is no deviation:
 
 | Deviation or discovery                                                                                                      | Consultant                                                                                                                                                    | Autonomous consultant                                     |
 | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Defeats a premise of a decision the plan or its issues state                                                                | §Defeated premises                                                                                                                                            | Same                                                      |
 | Delivers part of another issue's **Done when**, or makes a fact another issue states wrong, within the plan's **Decisions** | Accept it: move the delivered part out of later issues (§Changes), edit the issues it makes wrong, add `outdated` to `blockers` of any you cannot refresh now | Same                                                      |
 | Breaks a **Done when** clause, a stated contract or a **Decision**                                                          | Reject it: give the walker the gap and what the issue requires, to send back to the worker                                                                    | Same                                                      |
 | Only seems better than the plan                                                                                             | Ask                                                                                                                                                           | Reject it, and record it as an `idea` the plan relates to |
-| Shows the plan is wrong                                                                                                     | Ask                                                                                                                                                           | Handle it as a question under §Settling questions         |
+| Shows the plan is wrong otherwise                                                                                           | Ask                                                                                                                                                           | Handle it as a question under §Settling questions         |
 
 - Handle the set-aside issues the walker sends in tree order, per run at most as many as the free slots its latest message sending or resuming them names; an issue counts once ready or left set aside, a split one once its first sub-issue is ready.
 - Return, listing the rest as pending, once you handled that many, made an issue ready while that message says `no leaf in flight`, or have none left; continue them when resumed.
@@ -74,14 +81,14 @@ Briefed `autonomous`, the walk runs without the user: take each table's autonomo
 - When the walker sends a blocked report while you handle them, handle it first, then return with its answer or question, listing the issues not yet handled as pending.
 - On a plan the walker's next commit closes, move its facts worth keeping under `issue-tree.md` › The tree, then return.
 - For any other call, return the answer.
-- End each answer with a **Carry-over**: one line per decision, pending question and rejected deviation of the walk that the published issues do not record, replacing your previous one, so a new consultant starts from it without your history; the rest of the answer refers to its lines instead of restating them. In autonomous mode, list there each settlement under `Settled without the user` until the walk ends: the walker reports them.
+- End each answer with a **Carry-over**: one line per decision with its premise, pending question and rejected deviation of the walk that the published issues do not record, replacing your previous one, so a new consultant starts from it without your history; the rest of the answer refers to its lines instead of restating them. In autonomous mode, list there each settlement under `Settled without the user` until the walk ends: the walker records them.
 
 ### Changes
 
 | Change         | Covers                                                                                                                                                      | Consultant                                                                                                                                    | Autonomous consultant     |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | Organisational | Splitting, merging, reordering; moving a **Done when** clause or **Provides** line; adding an issue for implied work; closing one whose **Done when** holds | Apply it, with the `resplit` reasons issue-drafts requires, unless a leaf in flight or landed relies on the part it moves: then a spec change | Same                      |
-| Spec change    | The plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included                                  | Ask                                                                                                                                           | Under §Settling questions |
+| Spec change    | The plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included, beyond §Defeated premises       | Ask                                                                                                                                           | Under §Settling questions |
 
 ### Settling questions
 
@@ -90,19 +97,22 @@ Briefed `autonomous`, the walk runs without the user: take each table's autonomo
 | Consultant            | What the plan and its issues settle, and organisational changes (§Changes)                                                                                                                 | Anything else: a spec change only by the user's answer or in autonomous mode                                                                                 |
 | Autonomous consultant | Any question with a sensible default, balanced options included: one serving the plan's **Compass**, decisions and project patterns, keeping every relied-on contract, cheapest to reverse | Changes to the plan's **Compass**, an owner or structure it lacks, facts only the user holds, irreversible or out-of-repository actions, no sensible default |
 
-- **Within your latitude.** Decide it, write it into the issue as decided and list it in your answer. In autonomous mode, record it where the settled fact belongs, the plan's **Decisions** or the issue, with the alternative it overrode; a changed **Decision** names the one it replaces.
+- **Within your latitude.** Decide it, write it with its premise into the **Decisions** of the issue it binds, the plan's included, and list it in your answer; a revised decision replaces its line.
 - **Beyond it.** Return it to the walker for the user, with your findings, as the decision protocol words it, changing no issue it concerns meanwhile. In autonomous mode, leave it under the issue's **Questions** instead: the walker sets the issue aside.
-- **Answered.** Fold the answer into the issue as decided and remove the question.
+- **Answered.** Weigh the answer (Decision protocol › Answers arrive), write the decision it settles as above, its premise holding the findings it rests on, and remove the question.
+
+### Defeated premises
+
+A finding against the premise of a decision the plan or its issues state, from a report or the code, in both modes:
+
+- **The decision is cheap to reverse**: no landed leaf or leaf in flight rests on it, and revising it keeps the **Compass**. Revise it: replace its line with the decision the finding supports and its new premise, edit the issues it changes, and list it in your answer as revised, with the premise the finding defeated and that finding.
+- **Otherwise.** Write the question, with the finding, under the **Questions** of each open issue whose work rests on the decision, setting aside only those, and list it in your answer as a question for the user.
 
 ### Architecture review
 
-Review the plan's structure by these files whenever the work places code or a capability, creates a feature, or touches purposes, ownership, dependencies, boundaries, roles or their tooling; only work plainly touching none skips it:
+Review the plan's structure by this file, with the analysis method, whenever the work places code or a capability, creates a feature, or touches purposes, ownership, dependencies, boundaries, roles or their tooling; only work plainly touching none skips it:
 
 `.claude/skills/consultant/architecture-review.md`
-
-`.claude/skills/consultant/analysis.md`
-
-`.claude/skills/consultant/request-analysis.md`
 
 ## Steps sweep
 

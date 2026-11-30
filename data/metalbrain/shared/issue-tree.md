@@ -53,7 +53,7 @@ Deepen an item until it is ready for its agent (§Readiness).
 
 1. **Read** the item, its ancestors, the nearest plan's **Compass**, the plan sections its header names, its prerequisites and its siblings' gists.
 2. **Ground** in code only what the item states, the rest left to its worker: each path, name and shape in its **Context**, and each contract it fixes or relies on, against the code providing it; each owner against the project maps.
-3. **Write** **Done when**, the **Tests** cases it needs and its **Provides** (issue-drafts rule › Bodies); for a `problem`, **Fix** or **Leads**; for an item whose own work after its sub-issues is only housekeeping, **Housekeeping**; splitting the item under §Splitting a task with sub-issues under it only. Remove **Planning** once settled; keep under it design resting on code another open item writes beyond Model-section contracts, which that code's landing would rewrite.
+3. **Write** its **Facts** and **Decisions**, **Done when**, the **Tests** cases it needs and its **Provides** (issue-drafts rule › Bodies); for a `problem`, **Fix** or **Leads**; for an item whose own work after its sub-issues is only housekeeping, **Housekeeping**; splitting the item under §Splitting a task with sub-issues under it only. Remove **Planning** once settled; keep under it design resting on code another open item writes beyond Model-section contracts, which that code's landing would rewrite.
 4. **Review** the item and each sub-issue you wrote under §Readiness.
 
 ## Readiness
@@ -63,7 +63,7 @@ An issue is ready for a worker when `pnpm metalbrain planning issue check <n>` p
 - its **Done when** states an observable end state serving the plan's **Done when** within its **Compass** and **Decisions**;
 - each contract other items or users rely on is stated, in a Model section or the item's **Provides**;
 - it names each capability's owner and fixes no procedure (issue-drafts rule › Bodies, Owners);
-- its **Context** states only verified facts.
+- its **Context** and **Facts** state only verified facts, each with its source, and each of its decisions states its premise.
 
 Move whatever falls short under **Planning** or **Questions**.
 

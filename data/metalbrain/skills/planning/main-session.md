@@ -19,7 +19,7 @@ Lay the groundwork in breadth: the plan, the tree, and each item's context, vali
 1. **Compass.** Settle the plan's **Compass** with the user (`request-analysis.md` › Compass), then state what done means for the whole plan. Create the plan issue as soon as the user confirms the **Compass**.
 2. **Load.** Load the open-issue index (issue-drafts rule › Filing). Read the project maps the compass needs (issue-drafts rule › Owners), the backlog categories and the agent records covering what the compass touches.
 3. **Implications.** Find everything the compass touches (domains, entry points, models, conventions, contracts, call sites, issues, backlog entries, debt markers) and how the plan relates to each: extends, supersedes, conflicts with or depends on it.
-4. **Design.** Write into the plan its **Done when**, the Model sections and the **Decisions** several items share (issue-drafts rule › Bodies). A fact two items would each decide belongs here.
+4. **Design.** Write into the plan its **Facts**, **Done when**, Model sections and **Decisions** (issue-drafts rule › Bodies).
 5. **Items.** Create, split, order and link each item as soon as its need is settled. Give it its header, its **Context** with the reach **Implications** found, its **Prerequisites**, its **Done when**, and under **Planning** the design left to settle.
 6. **Reconcile.** Extend an overlapping issue instead of creating one, mark duplicates, relate the issues the plan supersedes, and track the backlog entries it takes up.
 
@@ -48,7 +48,7 @@ Once the groundwork holds:
 
 - the plan has no **Planning** or **Questions**, and the user confirmed its **Compass**, **Done when**, Model sections and **Decisions**;
 - every item states its **Context** and, under **Planning**, what is left to design;
-- every fact more than one item would decide is in the plan;
+- every decision more than one item would make, and every fact more than one rests on, is in the plan;
 - every draft is published.
 
 1. Run inner planners side by side only as `dispatching.md` › Parallel agents allows for agents costing an analyser's run, at most K when the user's request sets `pool <K>`, dispatching the next item as each reports. Dispatch a new `planner` per item §Waves sends to one, in the background and in the main checkout, briefed `inner` with `Issue: <owner>/<repo>#<n>` as the first line and the plan number. A segment whose members share their design is one item; group no other items: every turn re-reads a planner's whole context, so its cost grows faster than its items.

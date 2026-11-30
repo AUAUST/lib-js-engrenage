@@ -8,7 +8,7 @@ description: Write every text densely, once, in the structure its content has.
 - Apply these rules to everything you write but code.
 - An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it; the result, as the state agents end in, never an action; the current text's sites; and each point the user explicitly decided, wording included, with the premise they gave, asked of them when they gave none. It never holds the cases a rule must cover, nor a rule, wording or location the user did not decide. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
-- State each idea exactly, with its reason in one clause, in the fewest words that keep a single reading: no hedging, vague wording, repetition or sentence the reader would not miss, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
+- State each idea exactly, with its premise in one clause, in the fewest words that keep a single reading: no hedging, vague wording, repetition or sentence the reader would not miss, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
 
 ### Structure
 
@@ -30,7 +30,7 @@ description: Write every text densely, once, in the structure its content has.
 
 Texts another agent or a later session acts on, pauses and blocked reports included.
 
-- **Hold** what is wrong or wanted, the target state, facts costly to re-derive and open questions; references over excerpts, quoting only what no durable source keeps.
+- **Hold** what is wrong or wanted, the target state, facts costly to re-derive with their sources, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, recommendations no finding supports, how you found the facts unless your skill asks for it.
 - A handoff is a chat reply in a Markdown code block; a file only when the user asks, or as a stop record.
 
@@ -57,4 +57,4 @@ Shape: goal; last operation; what is ready, and where; what is half-done, where,
 Write one when you stop with unfinished work no commit or issue holds, in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
-2. Write the record into your final report as a subagent, otherwise into `.ai/handoffs/<topic>.md`, local-only, deleted by whoever resumes the work.
+2. Write the record into your final report as a subagent, otherwise into `.ai/handoffs/<topic>.md`, local-only, deleted by whoever resumes the work; never delete another file there.

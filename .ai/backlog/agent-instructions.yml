@@ -157,12 +157,6 @@ entries:
       - data/metalbrain/skills/instruction-writing.md:43
     want: Named cases, site lists included, are tests the general rule must pass without naming them
     created: 2026-11-22T00:00:00Z
-  - id: BL-345c48
-    title: Decide whether the writer still asks before a style rule lengthening existing instructions
-    sites:
-      - data/metalbrain/skills/instruction-writing.md:1
-    want: "Drop the sentence holding back a style rule that lengthens written text, the user decided 2026-11-29: the cap policy reports growth"
-    created: 2026-11-22T00:00:00Z
   - id: BL-6b22ea
     title: The model fact to name specific behaviors justifies lists of cases
     sites:
@@ -232,13 +226,6 @@ entries:
     why: read in 6 of 37 debugger runs since 2026-11-26, per PostToolUse logs
     want: the method reaches every debugger run
     created: 2026-11-29T20:01:34Z
-  - id: BL-476e44
-    title: Consultant analysis method sits under the architecture-review condition
-    sites:
-      - data/metalbrain/skills/consultant.md:1
-    why: "never loaded: 0 of 41 consultant runs read analysis.md"
-    want: the analysis method loads whatever the review condition
-    created: 2026-11-29T20:01:34Z
   - id: BL-127979
     title: The dispatch lifecycle holds work after two resumes for one cause, while the user wants work continued
     sites:
@@ -254,3 +241,11 @@ entries:
     why: issue-drafts loads only on .ai/issues paths, so dispatching restates the unit; the copies can drift
     want: one definition of the unit for every role, loaded by every dispatcher and drafter
     created: 2026-11-29T22:34:55Z
+  - id: BL-290298
+    title: Worker reads an issue's intent and facts without its Facts and Decisions sections
+    sites:
+      - data/metalbrain/skills/implement.md:31
+    why: Items now hold facts and decisions in Facts and Decisions, not Context
+    facts:
+      - "issue-drafts rule › Bodies moves item facts and decisions out of Context (pass 3 of #1073 batch 1)"
+    created: 2026-11-30T00:36:49Z

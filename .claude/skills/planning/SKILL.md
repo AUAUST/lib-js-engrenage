@@ -40,7 +40,7 @@ An issue edit undoes a wrong guess before any worker builds on it, so your own q
 
 - Count as costly any reach that changes the plan's **Compass**, **Done when**, Model sections or **Decisions**. Splitting, merging and reordering items under them is not costly (issue-drafts rule › Size).
 - When pausing on a request's reach, name the issues and decisions it rewrites, and compare it with a change confined to the concern the request raises.
-- Record each costly reach the user confirms in the plan's **Decisions** with the alternative it overrode.
+- Record each costly reach the user confirms in the plan's **Decisions** with its premise.
 - Write what no open question affects without waiting for answers.
 
 Investigate every question in the code, configuration, history, documentation, dependencies and issues it touches, by the analysis method in these files, and work out its candidate answers, before handling it below:
@@ -58,10 +58,10 @@ Investigate every question in the code, configuration, history, documentation, d
 
 Handle each question, after investigation:
 
-- **Within your latitude**: decide it, write it into the issue as decided, and list it in your reply so the user can correct it.
+- **Within your latitude**: decide it, write it into the **Decisions** of the issue it binds with its premise, and list it in your reply so the user can correct it.
 - **Beyond it**: ask through your mode's channel, batched with your findings, as the decision protocol words questions, and change neither the plan nor the code meanwhile.
 - **Still open once the item's need is settled**: create the issue with what is known, the rest under **Questions** with your findings and candidate answers.
-- **Answered**: fold the answer into the body as decided and remove the question.
+- **Answered**: weigh the answer (Decision protocol › Answers arrive), write the decision it settles into the **Decisions** of the issue it binds, its premise holding the findings it rests on, and remove the question.
 
 ## Nested plans
 
