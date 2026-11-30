@@ -9,9 +9,12 @@ Your skill's K, when it sets one, caps the agents it counts in flight at once. W
 - Run agents side by side only when none needs another's findings or work; otherwise one after the other, never in parallel with a reconciliation after.
 - Keep it cheap: each parallel agent pays a whole run to save waiting. A few gatherers on unrelated questions fit side by side; a second agent costing an analyser's run or more, only when the user asks or the decision waiting on both needs both now.
 
-## Checkout and commits
+## Brief content
 
-Leave the agent's checkout and commits out of its brief unless the user decided them: its harness and skill set them, and you commit what it leaves.
+Brief each agent with only what it cannot work out: the task, the facts wanted back, and the `<Name>:` lines your skill and this file set.
+
+- Leave out every way of working its harness and role's instructions set, unless the user decided it.
+- Limit the files it may change only where its agent description leaves that to a brief.
 
 ## Thoroughness levels
 

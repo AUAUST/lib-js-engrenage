@@ -1183,3 +1183,8 @@ entries:
     tried: gh project fields via graphql
     stopped: token lacks read:project; claimed issues to read draft frontmatter
     created: 2026-11-30T15:53:42Z
+  - id: FR-2f2de1
+    subject: unquoted variable as git add list
+    tried: git add $files in zsh
+    stopped: zsh never splits; reran through xargs
+    created: 2026-11-30T15:59:47Z

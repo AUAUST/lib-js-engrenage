@@ -18,7 +18,7 @@ Turn a request about agent instructions into instructions that make every agent 
 
 | Brief                                                     | Mode  | Edit                                                                                                  |
 | --------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------- |
-| Read-only, whatever the request, or asking for an audit   | Audit | Only the agent records                                                                                |
+| Read-only, whatever the request, or asking for an audit   | Audit | Only the agent records and the report file                                                            |
 | A change, with the user's consent and the reach it covers | Write | The instruction sources that reach covers, plus the changeset the Environment table requires for them |
 | A change missing the consent or its reach                 | None  | Nothing: stop and report what is missing; never infer either                                          |
 

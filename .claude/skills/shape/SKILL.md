@@ -93,7 +93,7 @@ Beyond the diffs you review, the backlog and the project maps an issue draft (is
 
 ## Briefing
 
-Brief each agent with only what it cannot work out: what we are working on, the facts wanted back, and what it may change (read-only for analysers). Dispatch by this file:
+Dispatch by this file:
 
 `.claude/skills/shape/dispatching.md`
 

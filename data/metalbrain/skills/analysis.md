@@ -25,11 +25,11 @@ Read `.claude/rules/issues.md` before deciding the outcome or writing anything u
 
 ## Outcome
 
-| Request or brief                      | Edit                                                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Read-only brief, whatever the request | Only the agent records; report every finding, the issues and backlog entries it would have led to included, for your caller to record |
-| An answer, an assessment or a review  | Issues, the backlog and the agent records                                                                                             |
-| A change                              | Issues, the backlog, the agent records, and the change itself when the issues rule › Outcome lets you apply it                        |
+| Request or brief                      | Edit                                                                                                                                 |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Read-only brief, whatever the request | Agent records and report file; report every finding, with the issues and backlog entries it would lead to, for your caller to record |
+| An answer, an assessment or a review  | Issues, the backlog and the agent records                                                                                            |
+| A change                              | Issues, the backlog, the agent records, and the change itself when the issues rule › Outcome lets you apply it                       |
 
 Give a `report` issue the parts of your report as `##` sections, linking each issue it leads to.
 

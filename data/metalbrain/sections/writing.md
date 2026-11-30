@@ -36,7 +36,7 @@ Texts another agent or a later session acts on, pauses and blocked reports inclu
 
 ### Reports
 
-A subagent's report, per dispatch or resume: the file at the report path its brief gives, otherwise its final message.
+A subagent's report, per dispatch or resume: the file at the report path its brief gives, whatever your write scope; otherwise its final message.
 
 - One final message, sent once every command you started has finished.
 - Each item once, since your caller keeps every report: other parts refer to it.
