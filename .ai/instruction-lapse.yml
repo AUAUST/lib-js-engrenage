@@ -227,8 +227,3 @@ entries:
     happened: Ran gh issue edit to replace Questions on an issue; the dispatch guard flagged the Open questions blocker and the draft was claimed and published instead.
     expected: Issue content changes go through drafts.
     created: 2026-11-30T14:53:44Z
-  - id: IL-361658
-    subject: friction and lapse boundary misapplied
-    happened: "Shell and tool slips (BSD sed, ls flag order, unquoted glob) moved from friction to the lapse log during the #1103 move"
-    expected: Slips operating a tool stay friction; the lapse log holds only conduct departing from instructions or requests
-    created: 2026-11-30T15:10:45Z

@@ -1172,3 +1172,13 @@ entries:
     tried: shared git fixture built in beforeAll
     stopped: onTestFinished throws outside a test; merged cases into one test
     created: 2026-11-30T13:45:19Z
+  - id: FR-88fbf6
+    subject: auto mode denies deleting consumed reports
+    tried: rm of two untracked .ai/reports files a handoff marks consumed
+    stopped: classifier denial; left for the user
+    created: 2026-11-30T15:23:27Z
+  - id: FR-98ed18
+    subject: zsh unquoted grep include glob
+    tried: grep --include=*.md
+    stopped: zsh no-match abort; quoted the glob
+    created: 2026-11-30T15:26:36Z
