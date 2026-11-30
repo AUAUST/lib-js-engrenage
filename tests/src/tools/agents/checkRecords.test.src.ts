@@ -31,7 +31,7 @@ describe("checkRecords", () => {
   test("passes an entry matching the backlog file schema", async () => {
     await expect(
       check(
-        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/a.ts:3]\n    why: reason\n    want: [one, two]\n",
+        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/a.ts:3, src/index.ts]\n    why: reason\n    want: [one, two]\n",
       ),
     ).resolves.toBeUndefined();
   });
@@ -59,7 +59,7 @@ describe("checkRecords", () => {
   test("fails on a site naming no file", async () => {
     await expect(
       check(
-        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/b.ts:3]\n",
+        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/b.ts]\n",
       ),
     ).rejects.toThrow("site `src/b.ts` names no file");
   });

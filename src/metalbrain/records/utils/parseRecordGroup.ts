@@ -43,7 +43,12 @@ const detailSchema = union(
 );
 
 const sitesSchema = pipe(
-  array(pipe(string(), regex(/^[^\s:]+:[1-9]\d*$/u, "expected <path>:<line>"))),
+  array(
+    pipe(
+      string(),
+      regex(/^[^\s:]+(?::[1-9]\d*)?$/u, "expected <path> or <path>:<line>"),
+    ),
+  ),
   minLength(1, "expected sites"),
 );
 

@@ -41,6 +41,7 @@ taps:
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-c53453: GNU 0,/re/ address no-op"}
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e77c57: sed -E with \\b matched nothing"}
   - {id: IL-5c5a40, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e3ec6b: leaf over standard, warning before first edit"}
+  - {id: IL-2cfc43, at: 2026-11-30T15:53:07Z, note: "recurred again: shape skill names the Issue line, not its owner/repo form"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

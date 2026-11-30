@@ -29,7 +29,7 @@ export const backlog = freeze({
     }),
     sites: freeze({
       type: "sites",
-      description: "code sites as `<path>:<line>`",
+      description: "code sites as `<path>` or `<path>:<line>`",
     }),
     why: freeze({ type: "detail", description: "context" }),
     want: freeze({ type: "detail", description: "expected outcome" }),

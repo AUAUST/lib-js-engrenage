@@ -593,11 +593,6 @@ entries:
     tried: commit while another session edited `.ai/scratchpad.md`
     stopped: gate refused "files changed while the gate verified them"; retried
     created: 2026-11-23T00:00:00Z
-  - id: FR-4bb0f0
-    subject: "`pnpm engrenage sync` backlog-sites"
-    tried: another session's uncommitted `BL-4d7278` sites bullet lacked a line number
-    stopped: sync and gate failed; added `:64`
-    created: 2026-11-23T00:00:00Z
   - id: FR-08da5c
     subject: "`pnpm engrenage gate --worktree` verification"
     tried: another session edited `.ai/backlog/agents.md` mid-run
@@ -858,11 +853,6 @@ entries:
     tried: several paths after one --sites
     stopped: commander took them as arguments; repeat --sites per path
     created: 2026-11-25T06:11:56Z
-  - id: FR-71303e
-    subject: backlog add --sites
-    tried: file path without line
-    stopped: refused, needs path:line; added lines
-    created: 2026-11-25T06:40:39Z
   - id: FR-d28299
     subject: codegen rules unrelated drift
     tried: pnpm support codegen rules after a rule description change
@@ -1108,11 +1098,6 @@ entries:
     tried: stash -u to reproduce pre-fix build
     stopped: pop refused; diffed and dropped stash
     created: 2026-11-28T19:42:08Z
-  - id: FR-f65606
-    subject: backlog add argument shape
-    tried: --category/--title options; site path without line
-    stopped: "read --help: positional category/title, sites need :line"
-    created: 2026-11-28T20:51:50Z
   - id: FR-18a64c
     subject: createStateCharger max-lines at base
     tried: gate on doc-only edits failed auaust/max-lines (351)
@@ -1193,3 +1178,8 @@ entries:
     tried: echo ==== as a separator
     stopped: hook refused; quoted the separator
     created: 2026-11-30T15:42:31Z
+  - id: FR-d1e9b9
+    subject: issue complexity lookup
+    tried: gh project fields via graphql
+    stopped: token lacks read:project; claimed issues to read draft frontmatter
+    created: 2026-11-30T15:53:42Z

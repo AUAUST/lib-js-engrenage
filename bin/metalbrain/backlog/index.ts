@@ -7,7 +7,7 @@ const fieldOptions = [
     name: "sites",
     type: "string",
     placeholder: "sites",
-    description: "code sites as `<path>:<line>`, each naming an existing file",
+    description: "code sites as `<path>` or `<path>:<line>`, each naming an existing file",
     multiple: true,
     separator: ",",
   }),

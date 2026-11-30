@@ -64,7 +64,7 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       "tools",
       "Another claim",
       "--sites",
-      "src/a.ts:1,src/index.ts:1",
+      "src/a.ts:1,src/index.ts",
       "--why",
       "reason",
       "--want",
@@ -83,7 +83,7 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     expect(created).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/u);
 
     expect(project.read(".ai/backlog/tools.yml")).toBe(
-      `${tools}  - id: ${id}\n    title: Another claim\n    sites:\n      - src/a.ts:1\n      - src/index.ts:1\n    why: reason\n    want:\n      - first\n      - second\n    created: ${created}\n`,
+      `${tools}  - id: ${id}\n    title: Another claim\n    sites:\n      - src/a.ts:1\n      - src/index.ts\n    why: reason\n    want:\n      - first\n      - second\n    created: ${created}\n`,
     );
 
     expect(parse(project.read(".ai/backlog/index.yml"))).toEqual({
