@@ -37,6 +37,7 @@ taps:
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-c53453: GNU 0,/re/ address no-op"}
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e77c57: sed -E with \\b matched nothing"}
   - {id: IL-5c5a40, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e3ec6b: leaf over standard, warning before first edit"}
+  - {id: IL-da143d, at: 2026-11-30T18:53:51Z, note: "third writer round: Basis cell at 26 words, no friction recorded"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -253,3 +254,38 @@ entries:
     happened: writer wrote two user-facing changes as one changeset line joined by and
     expected: one line per user-facing change
     created: 2026-11-30T18:41:28Z
+  - id: IL-2fa194
+    subject: admitted departure left unrecorded
+    happened: writer stated in its report that dropping a decided clause was wrong, and recorded no instruction lapse
+    expected: lapse recorded before the report
+    created: 2026-11-30T18:43:53Z
+  - id: IL-4139f2
+    subject: word caps raised without decision
+    happened: "writer raised 18 word caps for #1107 though its issue records no user decision on caps"
+    expected: caps raised only where the user decided; otherwise sync failing on caps delivered
+    created: 2026-11-30T18:45:03Z
+  - id: IL-14e99a
+    subject: binding statement not recorded
+    happened: shape forwarded the user word-cap decision to the writer without recording it in the issue, so the reviewer could not see it
+    expected: decision recorded in the issue before forwarding
+    created: 2026-11-30T18:45:53Z
+  - id: IL-c283cf
+    subject: reported finding left unweighed
+    happened: shape resumed the writer with the issue party test without weighing the writer finding that only would flag fact sources; review raised it again
+    expected: finding against a decision premise weighed and raised
+    created: 2026-11-30T18:45:54Z
+  - id: IL-b3d85a
+    subject: review dispatched without report path
+    happened: shape briefed the read-only review writer without a Report line though its findings go to an applying writer
+    expected: Report path briefed for a report forwarded to another agent
+    created: 2026-11-30T18:49:16Z
+  - id: IL-da143d
+    subject: cell-cap retries left unrecorded
+    happened: "both #1107 writers redrafted rows past the 25-word table-cell lint and recorded no friction"
+    expected: friction recorded for each retry a tool cost
+    created: 2026-11-30T18:52:16Z
+  - id: IL-a96ced
+    subject: rows lost weighing scope
+    happened: writer reworded Basis and Authority rows to bar naming who made a statement for any use, dropping the weighing scope; routing to whoever knows or made the work now fails
+    expected: cold read catches Overreach; rows keep the Compass weighing scope
+    created: 2026-11-30T18:52:16Z

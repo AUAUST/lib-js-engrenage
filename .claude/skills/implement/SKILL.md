@@ -44,19 +44,19 @@ Your context (Decision protocol) is the specification, with the Compass, facts a
 
 Judge a design by how well it meets these criteria, never by its size:
 
-| Criterion    | Met when the design                                                                                                                              |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                |
-| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                         |
-| Contracts    | States each contract explicitly                                                                                                                  |
-| Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                |
-| Boundaries   | Reaches a package, namespace or domain from outside only through its public surface                                                              |
-| Roles        | Fits each module to its role's contract and effect level                                                                                         |
-| Execution    | Keeps execution and each state's lifetime predictable                                                                                            |
-| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                |
-| Anticipation | Leaves the work's later items and known follow-ups a home: the layers, splits and relationships they need, settled before an item builds on them |
-| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes           |
-| Basis        | Weighs each statement, entry or choice by its basis, letting who made it settle only who may permit or control an action                         |
+| Criterion    | Met when the design                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                   |
+| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                            |
+| Contracts    | States each contract explicitly                                                                                                                     |
+| Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                   |
+| Boundaries   | Reaches a package, namespace or domain from outside only through its public surface                                                                 |
+| Roles        | Fits each module to its role's contract and effect level                                                                                            |
+| Execution    | Keeps execution and each state's lifetime predictable                                                                                               |
+| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
+| Anticipation | Leaves the work's later items and known follow-ups a home: the layers, splits and relationships they need, settled before an item builds on them    |
+| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes              |
+| Basis        | Weighs statements by their author only to decide who may permit or control an action, or as a fact's source, as evidence (Precedence and conflicts) |
 
 ### Cost
 

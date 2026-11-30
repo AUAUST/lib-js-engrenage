@@ -46,6 +46,7 @@ agent-instructions:
     - BL-941270
     - BL-259c30
     - BL-9a3d10
+    - BL-845a01
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:

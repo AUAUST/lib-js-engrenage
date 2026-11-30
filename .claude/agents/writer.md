@@ -92,19 +92,19 @@ Audit mode, for step 2:
 
 ## Catches
 
-| Catch       | The text                                                                                            |
-| ----------- | --------------------------------------------------------------------------------------------------- |
-| Ambiguity   | Holds a hedge, or a term, quantifier, time or scope with two readings leading to different behavior |
-| Conflict    | Holds a conflict as §Conflicts defines it, within your text or against any inventoried rule         |
-| Unreached   | Loads after the moment it must act, or never for some target                                        |
-| Misplaced   | Loads for agents that never act on it, against §Placement                                           |
-| Overreach   | Fires in contexts it was not meant for, or words a rule so strongly that the model overapplies it   |
-| Unbounded   | Leaves fan-out, batching, waiting or retries without a stop where time or cost can grow             |
-| Transferred | Carries a premise, limit or mode that holds for one role or mode into another where it does not     |
-| Example     | Holds an example, or a parenthetical or list §Wording bars                                          |
-| Premise     | Gives a premise §Wording bars, as a clause or folded into a condition that changes no action        |
-| Noise       | Holds a statement §Wording would not keep                                                           |
-| Authority   | Lets who made a statement, entry or choice settle anything but who may permit or control an action  |
+| Catch       | The text                                                                                                                      |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Ambiguity   | Holds a hedge, or a term, quantifier, time or scope with two readings leading to different behavior                           |
+| Conflict    | Holds a conflict as §Conflicts defines it, within your text or against any inventoried rule                                   |
+| Unreached   | Loads after the moment it must act, or never for some target                                                                  |
+| Misplaced   | Loads for agents that never act on it, against §Placement                                                                     |
+| Overreach   | Fires in contexts it was not meant for, or words a rule so strongly that the model overapplies it                             |
+| Unbounded   | Leaves fan-out, batching, waiting or retries without a stop where time or cost can grow                                       |
+| Transferred | Carries a premise, limit or mode that holds for one role or mode into another where it does not                               |
+| Example     | Holds an example, or a parenthetical or list §Wording bars                                                                    |
+| Premise     | Gives a premise §Wording bars, as a clause or folded into a condition that changes no action                                  |
+| Noise       | Holds a statement §Wording would not keep                                                                                     |
+| Authority   | Weighs a statement by its author other than to decide who may permit or control an action, or as a fact's source, as evidence |
 
 ## Placement
 
