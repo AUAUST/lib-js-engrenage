@@ -3,6 +3,7 @@ taps:
   - {id: BL-aab2db, at: 2026-11-27T20:52:16Z, note: "met again on #1017; fitted the cap by cutting instead"}
   - {id: BL-71865f, at: 2026-11-29T00:42:24Z, note: "still failing at 5364b38a0, blocked walk #1043 final stats"}
   - {id: BL-71865f, at: 2026-11-29T15:20:52Z, note: '`metalbrain agents stats` fails with "Thoroughness state: limit must be a number" when run without options'}
+  - {id: BL-93956a, at: 2026-11-30T14:25:27Z, note: Also hits `@skill-file` markers (#1102)}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing

@@ -29,6 +29,7 @@ Writing › Reports sets a report file's form.
 
 - **Briefing.** Give each dispatch or resume whose report would run past three sentences a `Report: <path>` line, under `.ai/reports/` relative to the repository root, naming the task and agent and held by no other report. The agent writes it in its own checkout, where you read it.
 - **Reading.** Forward a report to the agent acting on it by its absolute path, never its content; read only the parts you act on, by its `## ` headings.
+- **A writer's report ending with `Review suggested:`.** Once that writer's work is committed, dispatch a new writer briefed read-only with the issues or requests served and the commit range from the dispatch base of that change, or of the series' first change when it names a series, with `Thoroughness: scoped`. Brief a writer to apply the findings with that review's report path, under the reach the reviewed change's consent covered. Dispatch no such review otherwise, unless the user asks.
 - **Deleting.** Delete the file once each finding in it is applied or moved to the durable record owning it, and every agent briefed with its path has reported.
 
 ## Pending work
