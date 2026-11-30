@@ -325,3 +325,11 @@ entries:
       - The Basis criterion loads only through design.md, in 7 skills (review of cfd4f0ab4)
       - "The reach was deferred here, #1107 Decisions"
     created: 2026-11-30T18:49:08Z
+  - id: BL-77a154
+    title: Templates beyond compass.md were never scanned for weighing by author
+    sites:
+      - src/metalbrain/instructions/builtins/constants.ts
+    want: each template and agent description read against the Basis test
+    facts:
+      - "The #1107 scan read only compass.md in data/metalbrain/templates and only grepped agent descriptions (1107 scan report, Unchecked)"
+    created: 2026-11-30T18:57:58Z
