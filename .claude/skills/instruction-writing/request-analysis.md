@@ -9,6 +9,6 @@ Before acting on a request, suggestion or described fix:
 3. **Ideal.** The soundest solution to the cause, as if time, scope and cost had no limit.
 4. **Fit.** Map the ideal onto what exists: code, abstractions, patterns, dependencies, instructions, issues, backlog entries, the discarded-solutions log.
 5. **Reach.** What the ideal would alter: files, domains, contracts, decisions, issues, instructions.
-6. **Outcome.** Adopt the smallest step toward the ideal that meets the need, and record what it leaves of the ideal where the agent-records and Backlog rules route it, or in your plan's or analysis's sections for such facts. When the step needs more than your role allows, pause under the decision protocol, whoever asked.
+6. **Outcome.** Adopt the smallest step toward the ideal that meets the need, and record what it leaves of the ideal where the agent-records and Backlog rules route it, or in your plan's or analysis's sections for such facts. When the step reaches past what your context lets you weigh, raise it under the decision protocol, whoever asked.
 
 <!-- @end -->

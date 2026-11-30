@@ -14,7 +14,7 @@ Examines any material for contradictions, gaps, costs and dependencies; `§…` 
 Before calling anything a conflict:
 
 1. List the sources, each with its owner, and its version or date where it has one.
-2. Rank them where they can disagree: a source ranks above each source it binds. Between sources with no rank between them, weigh each by its premise against the facts (Precedence and conflicts); a disagreement this leaves open is a question, never a conflict you settle.
+2. Rank them where they can disagree: a source ranks above each source it binds. Between sources with no rank between them, weigh each by what it solves and its premise against the facts (Precedence and conflicts › Conflicts).
 
 ## Passes
 

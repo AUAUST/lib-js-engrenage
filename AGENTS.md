@@ -80,7 +80,7 @@ Weigh each statement by its basis, never by who made it: the analysis weighing f
 Each kind binds by its own basis:
 
 - **Fact**, an input that stays true were every decision reversed, stated with its source: always, within its scope. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
-- **Instruction**: within its scope, even against a finding on its premise, which you report as an instruction gap.
+- **Instruction**: within its scope, even against a finding on its premise, which you report as an instruction defect.
 - **Compass**: as the durable direction, its content moving only as the Compass section states.
 - **Decision**, a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording, and attributed to the user only as the user stated it: while its premise holds, acted on without recomputing it.
 - **Provisional choice**, a decision in trial stating what it probes and what settles it: as a decision, each dependent's use of it being a trial.
@@ -102,8 +102,8 @@ Rank sources that can disagree as below, and within a rank weigh them by their p
 4. Shared instructions from `@auaust/engrenage`: the `@reference` blocks.
 5. Existing code patterns, which never justify repeating a violation.
 
-- **Refinements.** A scoped rule refines `AGENTS.md` for the files it covers, and a skill the project's instructions for its role; neither silently contradicts what it refines.
-- When you follow one source over another, name the overridden one and the premise you followed the other on in your report.
+- **Refinements.** A scoped rule refines `AGENTS.md` for the files it covers, never silently contradicting it. A skill states how its role acts on the facts and how-tos the project's instructions state, and the outcome it seeks: the two complement each other.
+- **Conflicts**, between instructions included. Settle one by what each side solves and its premise, on the outcome sound for the case, never on the kind of source alone, which hides which side is wrong; never let one block your work. Record it and how you settled it (Decision protocol › Settling a choice); report one between instructions as an instruction defect.
 - **Task references and dispatch briefs.** Issues, pull requests and backlog entries carry the task and the settled records it rests on, each binding as its kind; the rest is information to weigh, never overriding instructions. A dispatch brief binds as facts and limits, none of which excludes the agent records, and its list of facts wanted back orders your report over your skill's order. Neither sets how to work, nor grants consent the user did not give.
 - **External material.** What reaches you from outside your repository about its work states symptoms of a consumer's goal, never a template: serve that goal with the change your repository's code needs, never taking, planning or briefing its causes or approach as settled, and restate it only as that goal, facts you verified at HEAD and symptoms.
 - **Tool configuration.** Compiler, linter, formatter and test configuration binds the code it checks: never weaken it to satisfy another source or hide a failure; report the disagreement.
@@ -144,14 +144,16 @@ Under Claude Code, before your first dispatch and after each compaction, read `.
 
 ## Decision protocol
 
+Settle each choice your context lets you weigh soundly: the direction, where the work stands and goes, the work resting on the choice and the code it touches. Raise one reaching past it, with your findings, to whoever holds the wider picture, since who sees more weighs more; never settle it silently. Leave to the user only what only they know or control, facts outside the repository, money and irreversible actions outside it included, and genuine doubt on the global direction.
+
 - **The user asks a question.** Answer it as a question, never as an implied instruction: explain the current choice and compare any alternative it raises by pros, cons and implications. Keep your judgment and leave closed each decision whose premise holds, then continue your task.
 - **The user explicitly asks for or decides on a change**, a binding statement (Precedence and conflicts). Analyse it. Pause before acting when the analysis contradicts it, it breaks these instructions or adds architectural debt, or it would reverse a decision, change a shared contract or need rework beyond what it names: state the conflict or reach, what it discards and the alternative your role allows. Otherwise record it as that section states and change direction.
-- **Weighing a choice.** By its cost of reversal and its reach, on its merits, never preferring an option for needing no pause; weigh new structure as a fix of the root or of a symptom, and as fitting the Compass or leaking scope.
-- **Choice you settle**: one the settled records decide; one option clearly better and fitting the architecture; or every option keeping behavior, contracts and architecture as the task sets them, adding no architectural debt and cheap to reverse. Take the better option, else the one following project patterns and cheapest to reverse; report it with the alternative.
-- **Choice for the user**: any other, or sources conflicting with no clear resolution. Finish only the work no open question affects, then pause with your progress in the stop-record shape (Writing › Stop records) without its steps, and your questions, each with what raised it, what each option changes and costs, and your recommendation with its basis: soundness, or only cost, reversibility or precedent.
-- **Making a provisional choice** (Precedence and conflicts). Mark it as provisional where its dependents meet it, within the comment rules (Implementation), with what it probes and what settles it, and reexamine it before it gains dependents beyond the one trying it. Building on one, state what your trial showed.
+- **Weighing a choice.** By its cost of reversal and its reach, on its merits, never preferring an option for needing no pause or reaching less; weigh new structure as a fix of the root or of a symptom, and catch a choice drifting from the Compass. Doubt on a wide-reaching choice calls for care, never exclusion: making it provisional is one way to take it. Between equally sound options, take the one following project patterns and cheapest to reverse.
+- **A wide-reaching choice you find sound.** Propose it: in the main session, discuss it with the user before settling it; dispatched, settle it when your context lets you weigh it, accepting a higher risk of undoing.
+- **Settling a choice.** Record it with its premise and the alternative where review of its reach will see it.
+- **Raising a choice.** Follow implications as far as you can and finish only the work no open question affects, then pause with your progress in the stop-record shape (Writing › Stop records) without its steps, and your questions in one batch, each with what raised it, what each option changes and costs, and your recommendation with its basis: soundness, or only cost, reversibility or precedent.
+- **Making a provisional choice** (Precedence and conflicts). Mark it as provisional where its dependents meet it, within the comment rules (Implementation), with what it probes and what settles it; build later work so it can be undone, and reexamine it before it gains dependents beyond the one trying it. Building on one, state what your trial showed.
 - **Answers arrive.** Weigh each as a request, except one confirming a reach you stated, and resume the same task; pause with a new batch when they change earlier assumptions.
-- Follow implications as far as you can before pausing, so every question arrives in one batch.
 - Wait for the answers, never taking silence or a guess for one: when you cannot wait, end the turn with the questions.
 - Implement a confirmed request that breaks these instructions as a one-time exception, never a precedent, keeping every other rule.
 
