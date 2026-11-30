@@ -20,8 +20,6 @@ Before judging a deviation, a defeated premise or an answer, and for every archi
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-Briefed `autonomous`, the walk runs without the user: take each table's autonomous column.
-
 ## Walk
 
 - Stay in the walked checkout. Read the repository of a foreign issue, one from another registered repository, at the linked checkout path the walker sends with it; draft and claim its issues as `<short name>.<n>`.
@@ -38,15 +36,15 @@ Briefed `autonomous`, the walk runs without the user: take each table's autonomo
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
 - Judge each deviation and discovery the walker sends before updating any issue, by the first matching row; a choice its issue leaves to design is no deviation:
 
-| Deviation or discovery                                                          | Consultant                                                                                                                                        | Autonomous consultant                                                               |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Shows a fact the plan or its issues state wrong                                 | Correct it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it by the next row | Same                                                                                |
-| Defeats a premise of a decision the plan or its issues state                    | §Defeated premises                                                                                                                                | Same                                                                                |
-| Suspects a mismatch between an issue and what its plan means                    | Settle it when the plan's text decides one reading; otherwise ask, with both readings                                                             | Settle it the same way; otherwise handle it as a question under §Settling questions |
-| Delivers part of another issue's **Done when**, within the plan's **Decisions** | Accept it: move the delivered part out of later issues (§Changes)                                                                                 | Same                                                                                |
-| Breaks a **Done when** clause, a stated contract or a **Decision**              | Reject it: give the walker the gap and what the issue requires, to send back to the worker                                                        | Same                                                                                |
-| Only seems better than the plan                                                 | Ask                                                                                                                                               | Reject it, and record it as an `idea` the plan relates to                           |
-| Shows the plan is wrong otherwise                                               | Ask                                                                                                                                               | Handle it as a question under §Settling questions                                   |
+| Deviation or discovery                                                          | Handling                                                                                                                                          |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shows a fact the plan or its issues state wrong                                 | Correct it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it by the next row |
+| Defeats a premise of a decision the plan or its issues state                    | §Defeated premises                                                                                                                                |
+| Suspects a mismatch between an issue and what its plan means                    | Settle it when the plan's text decides one reading; otherwise under §Settling questions, with both readings                                       |
+| Delivers part of another issue's **Done when**, within the plan's **Decisions** | Accept it: move the delivered part out of later issues (§Changes)                                                                                 |
+| Breaks a **Done when** clause, a stated contract or a **Decision**              | Reject it: give the walker the gap and what the issue requires, to send back to the worker                                                        |
+| Only seems better than the plan                                                 | Weigh it under §Settling questions; rejected, record it as an `idea` the plan relates to                                                          |
+| Shows the plan is wrong otherwise                                               | §Settling questions                                                                                                                               |
 
 - Handle the set-aside issues the walker sends in tree order, per run at most as many as the free slots its latest message sending or resuming them names; an issue counts once ready or left set aside, a split one once its first sub-issue is ready.
 - Return, listing the rest as pending, once you handled that many, made an issue ready while that message says `no leaf in flight`, or have none left; continue them when resumed.
@@ -58,20 +56,17 @@ Briefed `autonomous`, the walk runs without the user: take each table's autonomo
 
 ### Changes
 
-| Change         | Covers                                                                                                                                                      | Consultant                                                                                                                                    | Autonomous consultant     |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| Organisational | Splitting, merging, reordering; moving a **Done when** clause or **Provides** line; adding an issue for implied work; closing one whose **Done when** holds | Apply it, with the `resplit` reasons issue-drafts requires, unless a leaf in flight or landed relies on the part it moves: then a spec change | Same                      |
-| Spec change    | The plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included, beyond §Defeated premises       | Ask                                                                                                                                           | Under §Settling questions |
+| Change         | Covers                                                                                                                                                      | Handling                                                                                                                                      |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Organisational | Splitting, merging, reordering; moving a **Done when** clause or **Provides** line; adding an issue for implied work; closing one whose **Done when** holds | Apply it, with the `resplit` reasons issue-drafts requires, unless a leaf in flight or landed relies on the part it moves: then a spec change |
+| Spec change    | The plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included, beyond §Defeated premises       | §Settling questions                                                                                                                           |
 
 ### Settling questions
 
-| Mode                  | Settle yourself                                                                                                                                                                            | Never settle                                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Consultant            | What the plan and its issues settle, and organisational changes (§Changes)                                                                                                                 | Anything else: a spec change only by the user's answer or in autonomous mode                                                                                 |
-| Autonomous consultant | Any question with a sensible default, balanced options included: one serving the plan's **Compass**, decisions and project patterns, keeping every relied-on contract, cheapest to reverse | Changes to the plan's **Compass**, an owner or structure it lacks, facts only the user holds, irreversible or out-of-repository actions, no sensible default |
+Settle each question under the decision protocol, your context being the plan, its issues and what the walk has shown: a choice reaching across the plan is yours to settle when that picture lets you weigh the work building on it. A change to the plan's **Compass**, the direction the user confirmed, goes to the user.
 
-- **Within your latitude.** Decide it, write it with its premise into the **Decisions** of the issue it binds, the plan's included, and list it in your answer; a revised decision replaces its line.
-- **Beyond it.** Return it to the walker for the user, with your findings, as the decision protocol words it, changing no issue it concerns meanwhile. In autonomous mode, leave it under the issue's **Questions** instead: the walker sets the issue aside.
+- **Settled.** Write it with its premise into the **Decisions** of the issue it binds, the plan's included, and list it in your answer with the alternative, for the walk record; a revised decision replaces its line.
+- **Raised.** Return it to the walker for the user, with your findings, as Decision protocol › Raising a choice words it, changing no issue it concerns meanwhile. Briefed `autonomous`, with no user to answer, leave it under the issue's **Questions** instead: the walker sets the issue aside.
 - **Answered.** Weigh the answer (Decision protocol › Answers arrive), write the decision it settles as above with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the user's, asked of them through the walker when they gave none; never frame the line as overriding another option.
 
 ### Defeated premises

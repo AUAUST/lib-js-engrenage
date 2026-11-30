@@ -143,6 +143,6 @@ Write and edit issues as local drafts in `.ai/issues/`, revised as the work and 
 - Order children only through their parent's `subIssues`: `publish` attaches and orders sub-issues and renders a plan's **Roadmap**, each header's ancestor chain and the **Re-split log**, refusing a re-split without its `resplit` reason. Write none of them by hand.
 - End each round with the drafts it changed and the changes waiting on each question you asked.
 - Run `pnpm metalbrain planning issue check <refs>` on the drafts you changed before publishing them.
-- Publish when your skill says, by default before ending each turn, holding back the drafts any question you ask in that turn, to the user or your caller, concerns; an issue's own **Questions** never delay it. Run `pnpm metalbrain planning issue publish <refs>` on every draft due in one call. With the user in the conversation, report each claimed issue's change from `git diff --no-index <ref>.md <ref>.draft.md` before publishing it; as a subagent, publish without reporting first and put the diffs `publish` prints in your next report.
+- Publish when your skill says, by default before ending each turn, drafts with open questions included, since publishing records each decision for later reference and **Questions** keep an issue from dispatch: write each question you ask that concerns a draft under its **Questions**. Run `pnpm metalbrain planning issue publish <refs>` on every draft due in one call, and put the diffs it prints in your next message or report.
 
 <!-- @end -->

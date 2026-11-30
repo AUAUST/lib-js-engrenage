@@ -1493,3 +1493,8 @@ entries:
     tried: publish parent alone
     stopped: needs child claimed, its header line removed, and resplit set; three retries
     created: 2026-11-30T10:19:10Z
+  - id: FR-70a517
+    subject: word-caps lowered by intermediate sync
+    tried: sync mid-edit, then edit further within HEAD budget
+    stopped: cap failed below HEAD value; reset caps file to HEAD and resynced
+    created: 2026-11-30T10:28:49Z

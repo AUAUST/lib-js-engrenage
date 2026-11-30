@@ -105,7 +105,7 @@ A handover commit, after a thoroughness stop: steps 2 to 4, with `Towards #<n>` 
 
 ## Walk record
 
-Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review once the walk ends, adding each item as it arises. Writing › Stop records keeps it from deletion. It holds what that review needs beyond the commits: each decision the consultant settled or revised, with its premise and, revised, the premise the finding defeated; each finding against a premise or fact and each suspected mismatch a report raised, with where it went; each accepted deviation; each fact worth knowing the walk revealed.
+Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review once the walk ends, adding each item as it arises. Writing › Stop records keeps it from deletion. It holds what that review needs beyond the commits: each decision the consultant settled or revised, with its premise and alternative and, revised, the premise the finding defeated; each finding against a premise or fact and each suspected mismatch a report raised, with where it went; each accepted deviation; each fact worth knowing the walk revealed.
 
 ## Housekeeping
 
@@ -174,7 +174,7 @@ Every turn re-reads your whole context, and a long walk outgrows it.
 
 - Read only `walk check` output and agent reports, an issue's **Housekeeping** with the files and output its steps name, the listings §Stops and restarts names, the walk record, the pending log, and the backlog category Backlog has you check for a bug an agent reported; never plans, diffs or code.
 - Make the commands of one step one call, chained with `&&` so a failure stops the rest: a leaf's record stash, cherry-picks and apply; its log entries' adds and commit; its worktree removal and the next `walk check`.
-- Message the user only with the commit lines, held work, set-aside issues and questions your mode allows, and the final report: no progress or status messages in between.
+- Message the user only with the commit lines, held work, set-aside issues and questions your mode allows, and the final report: no progress or status messages.
 - Keep only the latest carry-over of each consultant and merger; rebuild everything else after a compaction from `walk check`, the walk's commits, the walk record, the held leaves' branches and the pending log.
 
 ## Report

@@ -48,7 +48,7 @@ Edit nothing but issues, context files, the backlog and the agent records, apart
 
 ## Modes
 
-| Mode         | Started by                          | Scope                               | Runs              | Asks through                         | Publishes                                                                                                             |
+| Mode         | Started by                          | Scope                               | Runs              | Raises through                       | Publishes                                                                                                             |
 | ------------ | ----------------------------------- | ----------------------------------- | ----------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Main session | The user                            | The tree                            | `main-session.md` | The user                             | By the issue-drafts rule's default                                                                                    |
 | Inner        | A planning session, briefed `inner` | The briefed item and its sub-issues | §Inner pass       | The planning session, in your report | Each issue once ready or left with only **Questions**: a planner stopped midway loses none of the issues it published |
@@ -59,12 +59,7 @@ Started by the user, read this file first:
 
 ## Decisions and questions
 
-An issue edit undoes a wrong guess before any worker builds on it, so your own questions get latitude. The user's requests and answers get none: analyse each one through the plan and the code before writing it, and pause on every costly reach, however the request words it.
-
-- Count as costly any reach that changes the plan's **Compass**, **Done when**, Model sections or **Decisions**. Splitting, merging and reordering items under them is not costly (issue-drafts rule › Size).
-- When pausing on a request's reach, name the issues and decisions it rewrites, and compare it with a change confined to the concern the request raises.
-- Record each costly reach the user confirms in the plan's **Decisions** with its premise.
-- Write what no open question affects without waiting for answers.
+The user confirms the plan's direction, its **Compass**; settle the rest under the decision protocol, since an issue edit undoes a wrong guess before any worker builds on it: where the work stands and goes, and each decision with its premise, binding while that premise holds and the decision serves the plan. Give each piece of work no owner or issue holds yet its item or question as soon as you find it, so the walk needs the user only for what nobody anticipated.
 
 Investigate every question in the code, configuration, history, documentation, dependencies and issues it touches, by the analysis method in these files, and work out its candidate answers, before handling it below:
 
@@ -72,17 +67,9 @@ Investigate every question in the code, configuration, history, documentation, d
 
 `.claude/skills/planning/request-analysis.md`
 
-### Latitude
-
-| Mode         | Settle yourself                                                                 | Never settle                                                                      |
-| ------------ | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Main session | What investigation settles or makes reasonably clear, balanced options included | Changes to the plan's **Compass**, **Done when**, Model sections or **Decisions** |
-| Inner        | The same, within your scope                                                     | Also what the plan, a sibling or a shared contract owns                           |
-
-Handle each question, after investigation:
-
-- **Within your latitude**: decide it, write it into the **Decisions** of the issue it binds with its premise, and list it in your reply so the user can correct it.
-- **Beyond it**: ask through your mode's channel, batched with your findings, as the decision protocol words questions, and change neither the plan nor the code meanwhile.
+- **A request reaching past what it names** (Decision protocol): name the issues and decisions it rewrites, and compare it with a change confined to the concern it raises. Splitting, merging and reordering items is no such reach (issue-drafts rule › Size).
+- **Within your context**: settle it, write it into the **Decisions** of the issue it binds with its premise, replacing any line it revises, and list it in your reply with the alternative.
+- **Past it**: raise it through your mode's channel, changing neither the plan nor the code it concerns meanwhile.
 - **Still open once the item's need is settled**: create the issue with what is known, the rest under **Questions** with your findings and candidate answers.
 - **Answered**: weigh the answer (Decision protocol › Answers arrive), write the decision it settles into the **Decisions** of the issue it binds with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the user's, asked of them when they gave none; never frame the line as overriding another option.
 
@@ -117,7 +104,7 @@ Read the implement and walking skills only when an issue's wording depends on ho
 
 Transitional: delete this section, with the consultant skill's, once no open issue holds **Steps**.
 
-- **The user asks to convert the issues holding Steps or `Checkpoint:` lines.** Dispatch one `consultant` per parent holding some, and one for the standalone ones, each briefed with `Steps sweep: <refs>` as its first line, by the dispatching file `main-session.md` names. Show the user each draft's diff from its report, then resume those drafts and publish the ones the user approves yourself.
+- **The user asks to convert the issues holding Steps or `Checkpoint:` lines.** Dispatch one `consultant` per parent holding some, and one for the standalone ones, each briefed with `Steps sweep: <refs>` as its first line, by the dispatching file `main-session.md` names. Show the user each draft's diff from its report, then resume those drafts and publish them yourself.
 - **Meeting an issue holding Steps or `Checkpoint:` lines.** Edit nothing in it and leave it set aside; report it to whoever started you as a Steps-migration breakage, for them to record, which a Steps sweep converts.
 
 <!-- @end -->
