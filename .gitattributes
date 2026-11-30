@@ -47,5 +47,6 @@
 /.ai/discarded.yml merge=union
 /.ai/pending.yml merge=union
 /.ai/missing.yml merge=union
+/.ai/instruction-lapse.yml merge=union
 
 # @end

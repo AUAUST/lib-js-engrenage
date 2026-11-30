@@ -121,11 +121,39 @@ export const missing = freeze({
   taps: true,
 } as const) satisfies RecordKind;
 
+export const instructionLapse = freeze({
+  name: "instruction-lapse",
+  namespace: "IL",
+  location: freeze({ file: ".ai/instruction-lapse.yml" }),
+  fields: freeze({
+    subject,
+    happened: freeze({ type: "text", description: "what happened" }),
+    expected: freeze({
+      type: "text",
+      description: "what should have happened",
+    }),
+  }),
+  detailLimit: 0,
+  wordCap: "logEntry",
+  title: "subject",
+  groupBy: "subject",
+  search: freeze({
+    weights: freeze({
+      id: 4,
+      subject: 3,
+      happened: 1.5,
+      expected: 1.5,
+    }),
+  }),
+  taps: true,
+} as const) satisfies RecordKind;
+
 export const logKinds = freeze([
   friction,
   discarded,
   pending,
   missing,
+  instructionLapse,
 ] as const);
 
 export const legacyLogs = freeze([

@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { defineLogGroup } from "#bin/metalbrain/logs/index";
+import { defineLogGroup, search } from "#bin/metalbrain/logs/index";
 import { logKinds } from "#metalbrain/logs/constants";
 import { CommandUsageError } from "#nexus/cli/index";
 import { binaryTimeout } from "#tests/utils/binaryTimeout";
@@ -436,5 +436,72 @@ describe("metalbrain missing", { timeout: binaryTimeout }, () => {
         },
       ],
     });
+  });
+});
+
+describe("metalbrain instruction-lapse", { timeout: binaryTimeout }, () => {
+  const lapses = defineLogGroup({ name: "instruction-lapse", taps: true });
+
+  test("add writes what happened and what should have, which the search of every kind finds", async () => {
+    const project = createProject();
+
+    const { messages } = await runCommand(
+      "instruction-lapse",
+      lapses,
+      "add",
+      "--subject",
+      "npm used",
+      "--happened",
+      "ran npx vitest",
+      "--expected",
+      "ran pnpm exec vitest",
+    );
+
+    const id = messages.at(-1)?.text ?? "";
+
+    expect(id).toMatch(/^IL-[\da-f]{6}$/u);
+
+    expect(parse(project.read(".ai/instruction-lapse.yml"))).toEqual({
+      entries: [
+        {
+          id,
+          created: expect.stringMatching(recordTime),
+          subject: "npm used",
+          happened: "ran npx vitest",
+          expected: "ran pnpm exec vitest",
+        },
+      ],
+    });
+
+    const searched = await runCommand("search", search, "npx");
+
+    expect(searched.messages.map(({ text }) => text)).toEqual([
+      "instruction-lapse:",
+      `└ ${id} npm used: ran npx vitest — ran pnpm exec vitest`,
+    ]);
+  });
+
+  test("add without --expected is a usage error, writing nothing", async () => {
+    const project = createProject();
+
+    await expect(
+      runCommand(
+        "instruction-lapse",
+        lapses,
+        "add",
+        "--subject",
+        "a",
+        "--happened",
+        "b",
+      ),
+    ).rejects.toThrow(
+      new CommandUsageError(
+        "required option '--expected <text>' not specified",
+      ),
+    );
+
+    expect(existsSync(project.resolve(".ai/instruction-lapse.yml"))).toBe(
+      false,
+    );
   });
 });

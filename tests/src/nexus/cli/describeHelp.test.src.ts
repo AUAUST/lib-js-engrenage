@@ -124,11 +124,14 @@ describe("describeHelp", () => {
   test("states each log's own fields under the shared add of metalbrain", async () => {
     const help = await printHelp(program({ root: metalbrain }), "help");
 
-    expect(help).toContain("{friction,discarded,pending,missing} <command>");
+    expect(help).toContain(
+      "{friction,discarded,pending,missing,instruction-lapse} <command>",
+    );
+
     expect(help).toMatch(/^ {2}friction add:\n {4}--subject <text>/mu);
 
     expect(help).toMatch(
-      /^\{friction,discarded,pending,missing\} add \[options\] {2}Add an entry and print its ID\.\n {2}--keywords .*\n {2}friction add:/mu,
+      /^\{friction,discarded,pending,missing,instruction-lapse\} add \[options\] {2}Add an entry and print its ID\.\n {2}--keywords .*\n {2}friction add:/mu,
     );
 
     expect(help).toMatch(
