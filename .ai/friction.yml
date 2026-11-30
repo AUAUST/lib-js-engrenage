@@ -1188,3 +1188,8 @@ entries:
     tried: git add $files in zsh
     stopped: zsh never splits; reran through xargs
     created: 2026-11-30T15:59:47Z
+  - id: FR-795247
+    subject: cut -c splits multibyte characters
+    tried: cut -c1-400 on grep output of instructions
+    stopped: Read flagged output non-UTF-8; content still readable
+    created: 2026-11-30T16:16:44Z
