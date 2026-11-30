@@ -234,7 +234,10 @@ describe("skill supporting files", () => {
   });
 });
 
-function createSharedProject() {
+function createSharedProject({
+  guide = "",
+  steps = "# Steps\n\nShared.\n",
+}: { guide?: string; steps?: string } = {}) {
   function skill(name: string, body: string) {
     return [
       "---",
@@ -254,7 +257,7 @@ function createSharedProject() {
     "engrenage.config.ts": [
       "export default {",
       '  agents: { preferred: ["claude"] },',
-      '  extensions: [{ name: "fixture-skills", root: new URL("./skills/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture" }, { kind: "skill", name: "other", category: "fixture" }] } }],',
+      '  extensions: [{ name: "fixture-skills", root: new URL("./skills/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture", agent: { name: "guider", description: "Guider" } }, { kind: "skill", name: "other", category: "fixture" }] } }],',
       "};",
     ].join("\n"),
     "AGENTS.md": "Instructions\n",
@@ -265,12 +268,12 @@ function createSharedProject() {
         "./metalbrain/shared/*.md": "./metalbrain/shared/*.md",
       },
     }),
-    "skills/metalbrain/skills/guide.md": skill("Guide", shared),
+    "skills/metalbrain/skills/guide.md": skill("Guide", guide || shared),
     "skills/metalbrain/skills/other.md": skill(
       "Other",
       `${shared}\n\n<!-- @extension absent -->\n<!-- @shared-file gone.md -->\n<!-- @end -->\n<!-- @end -->`,
     ),
-    "skills/metalbrain/shared/steps.md": "# Steps\n\nShared.\n",
+    "skills/metalbrain/shared/steps.md": steps,
     "skills/metalbrain/shared/unused.md": "# Unused\n",
   });
 }
@@ -302,6 +305,40 @@ describe("shared skill files", () => {
     expect(
       await config.context.filesystem.glob(".claude/skills/*/unused.md"),
     ).toEqual([]);
+  });
+
+  test("inlines a shared file's rendered body into the skill and its agent, installing no copy", async () => {
+    const project = createSharedProject({
+      guide: "Steps:\n\n<!-- @shared-body steps.md -->\n<!-- @end -->",
+    });
+
+    const config = await loadConfig(project.root);
+
+    await addAgentSkills(await loadAgentInputs(config), ["guide"]);
+
+    await config.context.filesystem.flush();
+
+    for (const file of [
+      ".claude/skills/guide/SKILL.md",
+      ".claude/agents/guider.md",
+    ]) {
+      expect(project.read(file)).toContain("Steps:\n\n# Steps\n\nShared.\n");
+    }
+
+    expect(existsSync(project.resolve(".claude/skills/guide/steps.md"))).toBe(
+      false,
+    );
+  });
+
+  test("fails on a shared file inlining itself, naming the chain", async () => {
+    const project = createSharedProject({
+      guide: "<!-- @shared-body steps.md -->\n<!-- @end -->",
+      steps: "# Steps\n\n<!-- @shared-body steps.md -->\n<!-- @end -->\n",
+    });
+
+    await expect(sync(project)).rejects.toThrow(
+      "Shared file steps.md inlines itself: steps.md > steps.md",
+    );
   });
 
   test("fails on an unknown shared file and removes a copy once its skill no longer references it", async () => {

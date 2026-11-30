@@ -224,3 +224,11 @@ entries:
     why: unverified against the hooks docs
     want: known whether role-keyed injection needs a separate sync hook
     created: 2026-11-29T20:01:35Z
+  - id: BL-274397
+    title: A shared file installed beside a skill cannot use @shared-file or @skill-file
+    sites:
+      - src/metalbrain/runtimes/operations/getSkillDefinitions.ts:104
+    want: a shared copy renders skill-scoped directives against the skill it sits beside, or the error names that limit
+    facts:
+      - "the installed copy renders without skill context, so those directives fail as unknown directives (getSkillDefinitions.ts:104, seen while testing #1096)"
+    created: 2026-11-30T11:24:20Z

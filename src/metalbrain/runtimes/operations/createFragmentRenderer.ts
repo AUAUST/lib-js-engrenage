@@ -1,6 +1,7 @@
 import {
   createSkillFileFiller,
   createWordCapsFiller,
+  getSharedFiles,
   renderFragment,
   type FragmentConditions,
   type FragmentRenderer,
@@ -35,10 +36,10 @@ function createAgentLimitsFiller(
 }
 
 /**
- * Creates the renderer of agent instruction fragments for a manifest, its
- * instruction registry and the host's contributed fillers, adding the built-in
- * `@word-caps`, `@agent-limits`, `@skill-file` and `@shared-file` fillers, and
- * filtering its `@extension` and `@file` blocks.
+ * Creates the renderer of agent instruction fragments, adding the built-in
+ * `@word-caps`, `@agent-limits`, `@shared-body`, `@skill-file` and `@shared-file`
+ * fillers and filtering `@extension` and `@file` blocks. `@shared-body` inlines
+ * the named shared file's body, rendered in the including fragment's context.
  */
 export function createFragmentRenderer({
   facts,
@@ -62,15 +63,64 @@ export function createFragmentRenderer({
     exists: (file) => filesystem.exists(file),
   };
 
-  async function render(body: string, source: File, skill?: SkillRendering) {
+  let shared: ReturnType<typeof getSharedFiles> | undefined;
+
+  function createSharedBodyFiller(
+    inlined: readonly string[],
+    skill: SkillRendering | undefined,
+  ): BlockFillers[string] {
+    return async (...args) => {
+      shared ??= getSharedFiles(facts.fragments);
+
+      const files = await shared;
+
+      const [name, ...others] = args;
+
+      const file = files.find((candidate) => candidate.name === name);
+
+      if (name === undefined || others.length > 0 || file === undefined) {
+        throw new Error(
+          `Expected one shared file: ${
+            files.length === 0
+              ? "none"
+              : files
+                  .map((candidate) => {
+                    return candidate.name;
+                  })
+                  .join(", ")
+          }`,
+        );
+      }
+
+      if (inlined.includes(name)) {
+        throw new Error(
+          `Shared file ${name} inlines itself: ${[...inlined, name].join(" > ")}`,
+        );
+      }
+
+      return renderInlining(file.body, file.source, [...inlined, name], skill);
+    };
+  }
+
+  async function renderInlining(
+    body: string,
+    source: File,
+    inlined: readonly string[],
+    skill: SkillRendering | undefined,
+  ) {
+    const shareable = {
+      ...fillers,
+      "shared-body": createSharedBodyFiller(inlined, skill),
+    };
+
     return renderFragment(
       body,
       source,
       conditions,
       skill === undefined
-        ? fillers
+        ? shareable
         : {
-            ...fillers,
+            ...shareable,
             "skill-file": createSkillFileFiller(skill, {
               kind: "supporting",
               files: skill.files,
@@ -82,6 +132,10 @@ export function createFragmentRenderer({
             }),
           },
     );
+  }
+
+  async function render(body: string, source: File, skill?: SkillRendering) {
+    return renderInlining(body, source, [], skill);
   }
 
   return { render };

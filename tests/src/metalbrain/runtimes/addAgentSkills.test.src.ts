@@ -24,6 +24,7 @@ describe("addAgentSkills", () => {
       [
         ".claude/skills/debugging/SKILL.md",
         ".claude/skills/debugging/analysis.md",
+        ".claude/skills/debugging/design.md",
         ".claude/skills/debugging/request-analysis.md",
         ".claude/agents/debugger.md",
       ].map((file) => expect.objectContaining({ file })),

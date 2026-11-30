@@ -85,6 +85,7 @@ export const agentsTemplate = `${engrenage}/${metalbrain}/templates/${agentsFile
 export const builtInFillers = freeze([
   "word-caps",
   "agent-limits",
+  "shared-body",
   "skill-file",
   "shared-file",
   "extension",
