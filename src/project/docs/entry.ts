@@ -24,6 +24,7 @@ export {
   privateTag,
   property,
   protectedTag,
+  provisional,
   publicTag,
   readonly,
   remarks,

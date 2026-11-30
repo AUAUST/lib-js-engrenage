@@ -5,3 +5,15 @@ entries:
     why: "K=1, worker #1096 in flight; runs after #1091 pass"
     owner: "#1073 batch 2"
     created: 2026-11-30T11:22:16Z
+  - id: PD-c0ea65
+    subject: "#1096 design.md site swap"
+    what: 'writer pass: @shared-body design.md at 7 skill sites, reword "in these files", architecture-review.md:13,18 pointer, design.md H1 and "this file"; analysis.md in debugging.md for BL-8f4ed5; sync, test expectations'
+    why: code first; worker cannot change skill sources
+    owner: "#1096"
+    created: 2026-11-30T11:25:20Z
+  - id: PD-74acda
+    subject: "provisional: settles vs decides"
+    what: 'batch writer resume: decision-protocol.md says "what settles it", the @provisional preset message says "what decides it"; align on one term'
+    why: instruction change, writer only
+    owner: "#1073 batch 2 resume"
+    created: 2026-11-30T11:42:42Z

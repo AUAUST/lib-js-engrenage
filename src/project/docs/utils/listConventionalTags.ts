@@ -25,6 +25,7 @@ import { privateRemarks } from "#project/docs/presets/privateRemarks";
 import { privateTag } from "#project/docs/presets/privateTag";
 import { property } from "#project/docs/presets/property";
 import { protectedTag } from "#project/docs/presets/protectedTag";
+import { provisional } from "#project/docs/presets/provisional";
 import { publicTag } from "#project/docs/presets/publicTag";
 import { readonly } from "#project/docs/presets/readonly";
 import { remarks } from "#project/docs/presets/remarks";
@@ -82,6 +83,7 @@ const docTagPresets = freeze([
   beta,
   stable,
   experimental,
+  provisional,
 ] as const);
 
 export function listConventionalTags(): readonly TagDeclaration[] {

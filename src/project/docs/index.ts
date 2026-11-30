@@ -32,6 +32,7 @@ export { privateRemarks } from "#project/docs/presets/privateRemarks";
 export { privateTag } from "#project/docs/presets/privateTag";
 export { property } from "#project/docs/presets/property";
 export { protectedTag } from "#project/docs/presets/protectedTag";
+export { provisional } from "#project/docs/presets/provisional";
 export { publicTag } from "#project/docs/presets/publicTag";
 export { readonly } from "#project/docs/presets/readonly";
 export { remarks } from "#project/docs/presets/remarks";

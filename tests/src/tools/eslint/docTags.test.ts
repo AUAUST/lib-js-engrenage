@@ -81,6 +81,32 @@ describe("docs.docTags", () => {
     expect(await lintDocTags(source)).toStrictEqual([]);
   });
 
+  test("requires a body on @provisional, on any declaration, never alongside @stable", async () => {
+    const source = [
+      "/**",
+      " * @provisional Probes whether one pass suffices; decided by the next caller.",
+      " */",
+      "function probe(): void {}",
+      "/**",
+      " * @provisional",
+      " */",
+      "export function empty(): void {}",
+      "/**",
+      " * @stable",
+      " * @provisional Probes the shape.",
+      " */",
+      "export function settled(): void {",
+      "  probe();",
+      "}",
+      "",
+    ].join("\n");
+
+    const messages = await lintDocTags(source);
+
+    expect(messages.map(({ line }) => line)).toStrictEqual([6, 11]);
+    expect(messages[0]?.message).toContain("@provisional");
+  });
+
   test("accepts an effect tag naming a configured level and reports one naming none", async () => {
     const config = 'export default { structure: { effects: { levels: ["pure", { name: "logging", purpose: "Write logs." }, "printing", "confined", "observing", "effectful"] } } };\n';
 
