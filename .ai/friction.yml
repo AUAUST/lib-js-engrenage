@@ -1217,3 +1217,8 @@ entries:
     tried: scripted string replace after gate
     stopped: replace missed rewrapped text; edited directly
     created: 2026-11-30T20:05:00Z
+  - id: FR-e54971
+    subject: report file write refused
+    tried: Write tool to briefed Report path
+    stopped: harness refuses subagent report files; report sent as final message
+    created: 2026-11-30T20:18:13Z
