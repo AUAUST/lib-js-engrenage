@@ -39,7 +39,7 @@ Report each item as ready, with its inner planner, or left under **Planning** wi
 
 ## Inner dispatch
 
-Read this file before the first inner dispatch, for parallel agents, the brief lines, thoroughness stops, pending work and the findings a report names:
+Read this file before the first inner dispatch:
 
 <!-- @shared-file dispatching.md -->
 <!-- @end -->

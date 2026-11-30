@@ -2,8 +2,6 @@
 
 # Planning draft
 
-Read `.claude/rules/issues.md` and `.claude/rules/issue-drafts.md` before your first draft.
-
 1. Create a `plan` draft holding the session's Compass as its **Compass**, and the items found so far as child drafts, each with its **Context**. Leave the backlog entry needing planning instead only when the user defers the planning.
 2. Write each fact found under **Facts** and each settled decision under **Decisions**, in the form and place the issue-drafts rule › Bodies sets; put the implications found and what a planner must still design under **Planning**, and what investigation could not settle under **Questions**.
 3. Update it as the discussion settles points; drop from it each item a dispatched fix or groundwork commit finishes.

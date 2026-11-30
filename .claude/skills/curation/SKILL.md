@@ -20,14 +20,14 @@ Read `.claude/rules/issues.md` before writing anything up. Your findings become 
 - Stage 3.2 extends the issue tracking a recurring subject, when one exists, instead of creating an entry.
 - The triage brief adds stage 5's search.
 - Run in the main checkout, one run at a time.
-- Where an entry or a note needs more than recording (choosing between options, designing a change, breaking it into coordinated steps, implementing it), leave that part in the entry and report it.
+- Where an entry or a note needs more than recording, leave that part in the entry and report it.
 
 ## Scope
 
 | Target           | Allowed                                                                                            |
 | ---------------- | -------------------------------------------------------------------------------------------------- |
 | Backlog and logs | Backlog entries and categories, and agent-log entries, through their commands; `.ai/scratchpad.md` |
-| Code             | Only new `@debt` markers: existing ones stay until their fix lands, as its list of sites           |
+| Code             | Only new `@debt` markers                                                                           |
 | Other local file | A configuration value or trivial edit a note explicitly asks for; anything larger becomes an entry |
 | GitHub           | A comment, pull request, label, push or message a note asks for: an entry                          |
 
@@ -35,7 +35,7 @@ Read `.claude/rules/issues.md` before writing anything up. Your findings become 
 
 Dispatch each as an `analyser` briefed read-only, in the main checkout and in the background; dispatch no other agent. Without an `analyser` agent, run its part of the stages yourself. Beyond the stage-0 files, read only what a report points to, at the lines it names.
 
-Read this file before the first dispatch, for parallel agents, the brief lines, thoroughness stops, pending work and the findings a report names:
+Read this file before the first dispatch:
 
 `.claude/skills/curation/dispatching.md`
 
@@ -86,8 +86,6 @@ Run every stage, in this order; each feeds the next.
    - Ready entry: needs no further decision, as a located bug with its expected behavior, a settled single task or a settled request to another repository. Leave work needing several ordered tasks in its entry and report it as needing planning.
    - Create an issue draft for each ready entry, writing for a maintainer of the target repository.
    - Turn stage-5 findings into draft edits: `state: completed` only when the issue's **Done when** holds on `origin/<default branch>`; `duplicate` with the duplicate linked; parent moves through `subIssues`.
-
-Every backlog change follows Backlog, and every log change the agent-records rule.
 
 ## Report
 

@@ -6,7 +6,7 @@ description: Implement changes with clear ownership and boundaries.
 ## Implementation
 
 - Do the work a request asks of you yourself; dispatch an agent only when your skill or these instructions direct it, or the user asks for one.
-- Quality takes precedence over completion: a workaround that adds architectural debt is not done. Judge quality by the design criteria your skill loads.
+- Quality takes precedence over completion: a workaround that adds architectural debt is not done.
 - Write only these comments: tool directives, within each directive's rules; `@debt` markers; `@provisional` and `@experimental` doc tags where the project declares them; the JSDoc lint asks for; comments the user explicitly requests.
 
 - **Before editing.** Inspect the execution path; place code with its owner, reusing or extending what it provides.

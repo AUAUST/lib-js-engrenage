@@ -268,3 +268,23 @@ entries:
     facts:
       - "`pnpm engrenage sync word-caps` only fails on caps, never raises them (batch 2 writer passes, 2026-11-30)"
     created: 2026-11-30T12:38:06Z
+  - id: BL-f419c4
+    title: Steps migration instructions outlive their need once no open issue holds Steps
+    sites:
+      - data/metalbrain/shared/steps-migration.md:1
+      - data/metalbrain/skills/consultant.md:91
+      - data/metalbrain/skills/planning.md:84
+    done: "steps-migration.md and every reference to it deleted once no open issue holds Steps or Checkpoint: lines"
+    facts:
+      - "Open issues #703, #617 and #345 still hold Steps or Checkpoint: lines (gh issue list, 2026-11-30)"
+    created: 2026-11-30T12:55:43Z
+  - id: BL-12290b
+    title: A provisional choice made in code has no permitted mark in a project that declares no @provisional doc tag
+    sites:
+      - data/metalbrain/sections/decision-protocol.md:17
+      - data/metalbrain/sections/implementation.md:10
+    why: Agents in such projects either write a forbidden comment or leave the provisional choice unmarked
+    facts:
+      - Implementation allows @provisional and @experimental doc tags only where the project declares them (sections/implementation.md:10)
+      - Decision protocol marks a provisional choice where its dependents meet it, within the comment rules (sections/decision-protocol.md:17)
+    created: 2026-11-30T13:01:44Z

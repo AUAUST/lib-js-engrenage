@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 # Walking
 
-Walk an issue tree in the main session: route each issue by the handling table, have each leaf implemented and reviewed, commit it and report. You own sequencing, routing, commits and applying issues' **Housekeeping** (§Housekeeping); you design and implement nothing. §Context bounds what you read.
+Walk an issue tree in the main session: route each issue by the handling table, have each leaf implemented and reviewed, commit it and report. You own sequencing, routing, commits and applying issues' **Housekeeping** (§Housekeeping); you design and implement nothing.
 
 ## Modes
 
@@ -46,7 +46,7 @@ walk check ──► route the ready set (§Handling table)
 
 ## Handling table
 
-Run `pnpm metalbrain planning walk check <n> --depth <plan depth>` on the issue the user names: at the start, and after each commit, consultant return, debugger write-up and drop of a leaf's work, never in between. It reports every issue of the tree in tree order with its state, `blockers`, check findings, open **Planning** and **Questions** and local commits; the ready set, every issue actionable in turn within the plan depth, each `task` and `problem` with the agent its shape sends it to, `worker`, `debugger`, or `orchestrator` (you) when it holds **Housekeeping**; and the next issue, or `Next: none, walk finished` once the walked issue is closed. It exits 1 only on a stuck walk: the walked issue open with an empty ready set.
+Run `pnpm metalbrain planning walk check <n> --depth <plan depth>` on the issue the user names: at the start, and after each commit, consultant return, debugger write-up and drop of a leaf's work, never in between. It reports the ready set, every issue actionable in turn within the plan depth, each `task` and `problem` with the agent its shape sends it to, `worker`, `debugger`, or `orchestrator` (you) when it holds **Housekeeping**; and the next issue, or `Next: none, walk finished` once the walked issue is closed. It exits 1 only on a stuck walk: the walked issue open with an empty ready set.
 
 A leaf is an issue a row of the table below dispatches to a worker or a debugger; a foreign leaf, one of another registered repository. On a foreign leaf or a worker report opening with `Linked defect:`, first read this file, which replaces each step of this skill it covers:
 
@@ -80,24 +80,24 @@ Before the first `walk check`, and again after each compaction, read this file: 
 
 `.claude/skills/walking/worktree-dispatch.md`
 
-Read this file with it, for parallel agents, the brief lines, thoroughness stops, pending work and the findings a report names:
+Read this file with it:
 
 `.claude/skills/walking/dispatching.md`
 
 - Keep up to K leaves of the ready set in flight.
-- Dispatch every leaf to a new agent: a worker under the implement skill, a debugger under the debugging skill.
+- Dispatch every leaf to a new agent.
 - Brief a leaf's agent with `Issue: <owner>/<repo>#<n>` as the first line, then `Walk: <owner>/<repo>#<walked issue>`, then `Base: <dispatch base>`, then one `Concurrent: <owner>/<repo>#<n>` line per leaf in flight sharing a contract with it, then its `Thoroughness:` line. Never paste issue or plan content: the agent reads it itself.
 - Two leaves share a contract when their `walk check` `Model:` lines name a common section.
 - Commit a completion without reviewing it: the boundary merger reviews it (§Boundary reviews).
-- Send the consultant, never following or rewriting the issue yourself, each deviation, discovery for sibling work or the plan, finding against a fact or premise the plan or its issues state, and suspected mismatch between an issue and what its plan means: one a completion names before committing it, any other before dispatching work resting on it. Handle such a completion by the answer: a rejection, resume the agent with the gap it returns; a question, the leaf waits until the consultant settles the user's answer; an acceptance, as a completion.
+- Send the consultant, never following or rewriting the issue yourself, each deviation, discovery for sibling work or the plan, finding against a fact or premise the plan or its issues state, and suspected mismatch between an issue and what its plan means: one a completion names before committing it, any other before dispatching work resting on it.
 - Send a scope stop, a worker report opening with `Scope stop:`, to the consultant with the worker's leads. Once the consultant has handled the issue, drop the leaf's work under `worktree-dispatch.md` › Dropping work instead of resuming the agent, then run `walk check`, which routes the issues it edited to new agents.
-- A leaf's thoroughness stop, in place of the successor `dispatching.md` › Thoroughness levels dispatches: commit its work as a handover commit (§Commit), then send the consultant the report, to split what remains into sub-issues, and run `walk check`, which routes them.
+- A leaf's thoroughness stop, in place of the successor `dispatching.md` › Thoroughness levels dispatches: commit its work as a handover commit (§Commit).
 - Treat a report that leaves a light gap, an action the instructions already decide, as a completion, even when worded as a blocked report or a question: resume the agent once with it. When a permission refuses the action again, name it in the commit line and brief it to the next boundary merger. Never ask the user about it.
 
 ## Commit
 
 1. When the closing commit will close a nested plan, first send that plan to the consultant to move its facts worth keeping, and go on once it returns.
-2. Commit the leaf by `worktree-dispatch.md` › Committing work, its commit being the closing commit: made under the project's git rules, closing the issue and every segment or parent it completes but the walked issue. Do not run the checks: the commit gate runs them.
+2. Commit the leaf by `worktree-dispatch.md` › Committing work, its commit being the closing commit: made under the project's git rules, closing the issue and every segment or parent it completes but the walked issue. Run no checks before it, in place of Verification's delivery row: the commit gate runs them.
 3. Once the closing commit exists, run `walk check` and refill the pool, except when the commit closes a boundary: §Boundary reviews runs first, and what is ordered after it waits.
 4. Send the user one commit line: issue · consequences · decisions and deviations. Never re-send an earlier line or the table: the final report rebuilds it from the commits.
 
@@ -105,7 +105,7 @@ A handover commit, after a thoroughness stop: steps 2 to 4, with `Towards #<n>` 
 
 ## Walk record
 
-Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review once the walk ends, adding each item as it arises. Writing › Stop records keeps it from deletion. It holds what that review needs beyond the commits: each decision the consultant settled or revised, with its premise and alternative and, revised, the premise the finding defeated; each finding against a premise or fact and each suspected mismatch a report raised, with where it went; each accepted deviation; each fact worth knowing the walk revealed.
+Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review once the walk ends, adding each item as it arises. It holds what that review needs beyond the commits: each decision the consultant settled or revised, with its premise and alternative and, revised, the premise the finding defeated; each finding against a premise or fact and each suspected mismatch a report raised, with where it went; each accepted deviation; each fact worth knowing the walk revealed.
 
 ## Housekeeping
 
@@ -150,7 +150,7 @@ In each linked checkout holding foreign leaves, run steps 1–3 as well, by `cro
 ## Resumed agents
 
 - Resume the consultant through the client's messaging or resume tool instead of starting a new one.
-- Start a new consultant instead when a segment closes, or once its context exceeds its agent's **Fresh up to** in §Agent limits: past that, every resumed turn re-reads more history than a fresh start costs. A hook refuses such a resume: on a refusal, start a new one as below, never retrying the resume.
+- Start a new consultant instead when a segment closes, or once its context exceeds its agent's **Fresh up to** in §Agent limits. A hook refuses such a resume: on a refusal, start a new one as below, never retrying the resume.
 - Brief a new consultant as the first one was briefed, adding the previous one's last carry-over.
 
 ## Agent limits

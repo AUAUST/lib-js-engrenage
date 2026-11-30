@@ -1,8 +1,8 @@
 # Cross-repository walks
 
-Applies on top of the walking skill to foreign leaves, leaves of another registered repository, and to linked defects. Where a section here covers a step of the walking skill, it replaces that step; `walking §…` names the skill's sections, a bare `§…` this file's.
+Applies on top of the walking skill to foreign leaves, leaves of another registered repository, and to linked defects; `walking §…` names the skill's sections, a bare `§…` this file's.
 
-A foreign leaf runs, is reviewed and is committed in its linked checkout (walking §Handling table), under that repository's instructions and gates, by this file, which replaces steps of `worktree-dispatch.md` as it states; read it with this one:
+A foreign leaf runs, is reviewed and is committed in its linked checkout (walking §Handling table), by this file; read it with this one:
 
 <!-- @shared-file linked-checkouts.md -->
 <!-- @end -->

@@ -41,6 +41,8 @@ agent-instructions:
     - BL-669345
     - BL-df9230
     - BL-126927
+    - BL-f419c4
+    - BL-12290b
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:

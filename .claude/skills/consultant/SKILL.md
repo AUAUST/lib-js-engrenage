@@ -13,7 +13,7 @@ disable-model-invocation: true
 
 Keep a walked plan's issues right while the walker runs it: settle what it sends against the plan and its issues, edit the issues that changes, and return the answer. Never implement.
 
-`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md` and `.claude/rules/issue-drafts.md`; before deepening, splitting, reordering or closing one, read this file:
+`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md`; before deepening, splitting, reordering or closing one, read this file:
 
 `.claude/skills/consultant/issue-tree.md`
 
@@ -108,7 +108,7 @@ Settle each question under the decision protocol, your context being the plan, i
 
 - **Settled.** Write it with its premise into the **Decisions** of the issue it binds, the plan's included, and list it in your answer with the alternative, for the walk record; a revised decision replaces its line.
 - **Raised.** Return it to the walker for the user, with your findings, as Decision protocol › Raising a choice words it, changing no issue it concerns meanwhile. Briefed `autonomous`, with no user to answer, leave it under the issue's **Questions** instead: the walker sets the issue aside.
-- **Answered.** Weigh the answer (Decision protocol › Answers arrive), write the decision it settles as above with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the one the user gave; never frame the line as overriding another option.
+- **Answered.** Write the decision it settles as above (issue-drafts rule › Bodies) and remove the question.
 
 ### Defeated premises
 
@@ -119,13 +119,11 @@ A finding against the premise of a decision the plan or its issues state, from a
 
 ### Architecture review
 
-Review the plan's structure by this file, with the analysis method, each time you settle a design, as its opening scopes it:
+Review the plan's structure by this file:
 
 `.claude/skills/consultant/architecture-review.md`
 
 ## Steps sweep
-
-Transitional: delete this section with `steps-migration.md` once no open issue holds **Steps**.
 
 Briefed `Steps sweep: <refs>`, follow this section instead of §Walk: convert each open issue holding **Steps** or `Checkpoint:` lines among the refs and in their sub-issue trees by this file, changing nothing else, and publish none. Report each converted draft with its `git diff --no-index <ref>.md <ref>.draft.md` output, and each conversion needing a decision as a question with its candidate answers.
 

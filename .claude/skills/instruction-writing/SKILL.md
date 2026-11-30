@@ -97,7 +97,7 @@ Refines the Writing section's structure table:
 Refines the Writing section for instructions.
 
 - Write each rule as its trigger and the behavior it must produce; cut connectives and subjects the rule's heading, column or list already states.
-- A statement belongs in instructions only where some target agent would act differently without it: what a reader of instructions would miss (Writing). Missing evidence of that is no ground for removing one.
+- A statement belongs in instructions only where some target agent would act differently without it. Missing evidence of that is no ground for removing one.
 - Give a rule a premise, the failure it prevents included, in one clause, only where it lets agents serve the rule's goal in situations the rule does not name, or lets them recognize where applying the rule would defeat its goal. Leave out one naming situations agents would take as the rule's whole reach.
 - State what a rule covers by the principle deciding it, so that applying it precisely produces the right outcome: a list a principle could replace reads as closed, and its copies drift. List only what no principle decides, each item with its own action or meaning (§Form). Replace a list only by a principle admitting exactly its members; ask the sender about one admitting more or fewer.
 - Give no example: name each behavior wanted or to avoid as itself. A format template or placeholder syntax the reader fills is the rule's form, no example.
@@ -107,7 +107,7 @@ Refines the Writing section for instructions.
 
 ## Conflicts
 
-- A conflict is two rules prescribing different behavior for one context, or one rule stated in two places that can drift apart.
+- A conflict: as `analysis.md` › Passes › Contradictions defines it.
 - Resolve every conflict you find, in your text or beyond it: in the same change when the consent's reach covers it, under §Request when your change takes over its concern, otherwise as a backlog entry you report; in audit mode, report it. Never leave one unrecorded.
 - Where a conflict can recur, propose a check that fails on it.
 

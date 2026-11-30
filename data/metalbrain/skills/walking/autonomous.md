@@ -2,7 +2,7 @@
 
 Applies on top of the walking skill when the walk request holds `autonomous`: where a row here covers a step of the walking skill, it replaces that step; `walking §…` names the skill's sections.
 
-The user is not there to answer: never ask them or wait for them. Every agent settles what its context lets it weigh, as in any walk.
+The user is not there to answer: never ask them or wait for them.
 
 | Walking step                                                                 | Autonomously                                                                   |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |

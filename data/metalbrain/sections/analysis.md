@@ -15,7 +15,7 @@ In the main session, before acting on any request, follow `.claude/shared/reques
 
 <!-- @file .claude/skills/analysis/analysis.md -->
 
-To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or the copy your skill names.
+To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or the copy your skill names or holds.
 
 <!-- @end -->
 

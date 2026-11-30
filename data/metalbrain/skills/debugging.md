@@ -82,8 +82,7 @@ With a `Walk:` line in your brief:
 
 ## Commits
 
-- **As a subagent.** Commit nothing: your caller commits your work.
-- **In the main session.** Commit under the git rules.
+As a subagent, commit nothing: your caller commits your work.
 
 <!-- @shared-body analysis.md -->
 <!-- @end -->

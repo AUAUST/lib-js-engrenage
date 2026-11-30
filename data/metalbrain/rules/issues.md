@@ -5,7 +5,7 @@ description: Decide what to apply and what to record, then record findings as is
 
 # Issues
 
-This rule applies to every finding you record under a skill sending you here, and to every issue draft in `.ai/issues/`. Outcome binds only under a skill naming it, Recording only under a skill sending you here; that skill refines this rule for its role, and this rule refines the decision protocol for that role: answering a question still leaves its findings to record.
+This rule applies to every finding you record under a skill sending you here, and to every issue draft in `.ai/issues/`. Outcome binds only under a skill naming it, Recording only under a skill sending you here.
 
 <!-- @file .claude/rules/issue-drafts.md -->
 

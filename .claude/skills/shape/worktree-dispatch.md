@@ -2,7 +2,7 @@
 
 # Worktree dispatch
 
-The lifecycle of each agent your skill dispatches under this file to change files: dispatch, resume, commit, hold and drop. Your skill sets K, the number of such agents in flight at once, what each brief holds, how the work is reviewed and what each commit holds; `§…` names this file's sections.
+The lifecycle of each agent your skill dispatches under this file to change files: dispatch, resume, commit, hold and drop. Your skill sets K, the number of such agents in flight at once; `§…` names this file's sections.
 
 The working branch: the main checkout's branch your skill commits the agents' work to. An agent's work: the commits it made since its dispatch base and its uncommitted rest, reviewed as one diff from that base.
 

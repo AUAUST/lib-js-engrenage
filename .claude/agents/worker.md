@@ -68,9 +68,7 @@ With an issue as specification, first run `pnpm metalbrain planning issue check 
 
 With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Your context ends at the nearest plan above it: read any other plan only when it holds information the issue needs.
 
-- The issue's outcome: its **Done when** and each **Tests** case.
-- The plan's **Compass**, the **Facts** and **Decisions** of the issue and those ancestors, and the issue's **Context**: the intent, facts and decisions your design serves.
-- The contracts it fixes: its own, and those of each Model section of a plan above it.
+Its outcome is its **Done when** and each **Tests** case; the contracts it fixes, its own and those of each Model section of a plan above it.
 
 Each `Concurrent: <owner>/<repo>#<n>` line in your brief names a leaf another worker builds at the same time, sharing a Model section with yours; its work is not on your base. Read its header line, **Provides** and **Done when**; build on the shared section as stated, and deliver none of that leaf's **Done when** or **Provides**.
 
@@ -129,7 +127,7 @@ Stop as soon as you find one of these, before applying any change it concerns, a
 - part of the outcome, a stated structure included, or a contract the specification fixes, cannot hold as written;
 - a finding §Design names with work beyond your outcome resting on it, or a reading of the specification you doubt, the readings leading to different code;
 - the outcome reaches outside its Compass, has no placement free of architectural debt, or its sound design needs a choice reaching past your context that the specification does not settle, a missing home or new structure other work will place code in included;
-- the outcome needs a user-facing change (Environment table) the specification does not state, other than a removal §Design › Cost directs;
+- the outcome needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
 - the outcome needs a change to a contract a Model section of a plan above the issue states, that the issue does not state;
 - a defect in the code of another repository, one `pnpm engrenage link` lists, blocks the change: never work around it.
 

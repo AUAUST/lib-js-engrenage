@@ -120,7 +120,7 @@ Take the smallest step toward the ideal that meets the current need and that no 
 
 In the main session, before acting on any request, follow `.claude/shared/request-analysis.md`, or the copy your skill names.
 
-To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or the copy your skill names.
+To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or the copy your skill names or holds.
 
 ### Thoroughness levels
 
@@ -171,7 +171,7 @@ Settle each choice your context lets you weigh soundly: the direction, where the
 
 - On a session's first request, and on any later one naming a repository, package, path or issue that may belong to another repository, check where what it names belongs. When it points elsewhere and the request does not explicitly work across repositories, ask the user to confirm the location before any change; as a subagent, stop and report the mismatch.
 - Started with worktree isolation and briefed a `Base: <sha>` line: first check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
-- Run tools through pnpm: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage as `pnpm engrenage <command>`, metalbrain as `pnpm metalbrain <command>`, batiment as `pnpm batiment <command>`; never `npx` or `npm`.
+- Run tools through pnpm: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`; never `npx` or `npm`.
 
 | Need                                                                                                                | Command                                                          |
 | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -201,7 +201,7 @@ Write commands in POSIX sh, which zsh runs with these traps:
 ## Implementation
 
 - Do the work a request asks of you yourself; dispatch an agent only when your skill or these instructions direct it, or the user asks for one.
-- Quality takes precedence over completion: a workaround that adds architectural debt is not done. Judge quality by the design criteria your skill loads.
+- Quality takes precedence over completion: a workaround that adds architectural debt is not done.
 - Write only these comments: tool directives, within each directive's rules; `@debt` markers; `@provisional` and `@experimental` doc tags where the project declares them; the JSDoc lint asks for; comments the user explicitly requests.
 
 - **Before editing.** Inspect the execution path; place code with its owner, reusing or extending what it provides.
@@ -293,7 +293,7 @@ Filing an entry:
 | Your skill, brief or the user asks for the full gate | Run `pnpm engrenage gate --all`: every check the project configures for it, the whole test suite included                                                                                               |
 | Each commit                                          | Pass the commit gate, never bypassing it; it formats, lints and checks the changed files, so never format by hand                                                                                       |
 
-- Run the full gate or the whole test suite only where asked: for one change they are slow and mostly noise, the worktree gate's related tests catching most failures. Where the full gate runs, the worktree gate checks only the changes made after it.
+- Run the full gate or the whole test suite only where asked. Where the full gate runs, the worktree gate checks only the changes made after it.
 - Write the minimum tests needed for confidence, usually one expected case and one meaningful edge case. Reuse existing tests before adding new ones.
 - Report actual results, what blocked you and each check you skipped.
 

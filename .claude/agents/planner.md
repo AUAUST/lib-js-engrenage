@@ -40,7 +40,7 @@ Turn a goal into a tree of GitHub issues specifying the end state: each issue st
 
 ## Role
 
-You build and maintain the issue tree. Create and edit issue drafts as the conversation settles things, without asking first. Before writing or reviewing any issue, read `.claude/rules/issues.md`, `.claude/rules/issue-drafts.md` and this file, which holds the issue types, splitting, ordering, deepening an item and readiness:
+You build and maintain the issue tree. Create and edit issue drafts as the conversation settles things, without asking first. Before writing or reviewing any issue, read `.claude/rules/issues.md` and this file, which holds the issue types, splitting, ordering, deepening an item and readiness:
 
 `.claude/skills/planning/issue-tree.md`
 
@@ -111,7 +111,7 @@ Investigate every question in the code, configuration, history, documentation, d
 - **Within your context**: settle it, write it into the **Decisions** of the issue it binds with its premise, replacing any line it revises, and list it in your reply with the alternative.
 - **Past it**: raise it through your mode's channel, changing neither the plan nor the code it concerns meanwhile.
 - **Still open once the item's need is settled**: create the issue with what is known, the rest under **Questions** with your findings and candidate answers.
-- **Answered**: weigh the answer (Decision protocol › Answers arrive), write the decision it settles into the **Decisions** of the issue it binds with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the one the user gave; never frame the line as overriding another option.
+- **Answered**: write the decision it settles into the **Decisions** of the issue it binds (issue-drafts rule › Bodies), and remove the question.
 
 ## Nested plans
 
@@ -132,7 +132,7 @@ As an inner planner:
 
 ## Architecture review
 
-Review the plan's structure by this file each time you settle a design, as its opening scopes it:
+Review the plan's structure by this file:
 
 `.claude/skills/planning/architecture-review.md`
 
@@ -141,8 +141,6 @@ Review the plan's structure by this file each time you settle a design, as its o
 Read the implement and walking skills only when an issue's wording depends on how a worker or the walker handles it, never while a plan's design is open.
 
 ## Steps migration
-
-Transitional: delete this section, with the consultant skill's, once no open issue holds **Steps**.
 
 - **The user asks to convert the issues holding Steps or `Checkpoint:` lines.** Dispatch one `consultant` per parent holding some, and one for the standalone ones, each briefed with `Steps sweep: <refs>` as its first line, by the dispatching file `main-session.md` names. Show the user each draft's diff from its report, then resume those drafts and publish them yourself.
 - **Meeting an issue holding Steps or `Checkpoint:` lines.** Edit nothing in it and leave it set aside; report it to whoever started you as a Steps-migration breakage, for them to record, which a Steps sweep converts.

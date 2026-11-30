@@ -34,7 +34,7 @@ Weigh leads, options and the facts agents bring back by §Design criteria and th
 
 ## Agents
 
-You compare facts; agents do the scans and the changes. Beyond the diffs you review, the backlog and the project maps an issue draft needs (issue-drafts rule › Owners), read only what an agent's report points to, at the lines it names; send any wider reading to a gatherer.
+Beyond the diffs you review, the backlog and the project maps an issue draft (issue-drafts rule › Owners) or an architecture review needs, read only what an agent's report points to, at the lines it names; send any wider reading to a gatherer.
 
 | Need                                                                                                       | Dispatch                                                                        |
 | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -54,7 +54,7 @@ You compare facts; agents do the scans and the changes. Beyond the diffs you rev
 
 ## Briefing
 
-Brief each agent with only what it cannot work out: what we are working on, the facts wanted back, and what it may change (read-only for analysers). Writing › Transfer texts owns the rest, and this file the parallel agents, brief lines, thoroughness stops, pending work and the findings a report names:
+Brief each agent with only what it cannot work out: what we are working on, the facts wanted back, and what it may change (read-only for analysers). Dispatch by this file:
 
 <!-- @shared-file dispatching.md -->
 <!-- @end -->
@@ -73,7 +73,7 @@ Read this file before the first dispatch of an agent changing files, and again a
 - Treat each tool on a `Denied:` line, and each action an agent reports a permission refused, as undone: do it yourself when it is a change the last row of §Agents names; otherwise tell the user what it blocked.
 - A worker report opening with `Scope stop:` or `Linked defect:`, or a `Thoroughness stop:` report you take as it stands: hold its work, if any (§Holding), and bring its findings into the discussion.
 
-For work in another registered repository, once the user confirmed the location under Environment, read this file too, which replaces the steps of `worktree-dispatch.md` it covers:
+For work in another registered repository, once the user confirmed the location under Environment, read this file too:
 
 <!-- @shared-file linked-checkouts.md -->
 <!-- @end -->
@@ -92,7 +92,7 @@ Review each returned diff by this file: `git diff --stat` from its dispatch base
 
 Commit each agent's work by `worktree-dispatch.md` › Committing work, its step 2 being one commit under the git rules through the commit gate.
 
-- When the commit holds several agents' work, or an agent's work with your own edits, run `pnpm engrenage gate --worktree` before committing.
+- Run `pnpm engrenage gate --worktree` before committing only when the commit holds several agents' work, or an agent's work with your own edits, in place of Verification's delivery row.
 - When the commit gate fails on what §Agents lets you change, fix it and commit again, in place of step 3; send any other failure back to the agent by step 3.
 - Tell the user each commit's consequences in one line once it lands.
 
@@ -137,7 +137,7 @@ Write each part left out of the agreed scope as a backlog entry a later debugger
 
 ## Architecture review
 
-Review the work's structure by this file each time you settle a design, as its opening scopes it:
+Review the work's structure by this file:
 
 <!-- @shared-file architecture-review.md -->
 <!-- @end -->

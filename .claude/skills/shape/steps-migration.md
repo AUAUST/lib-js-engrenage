@@ -2,7 +2,7 @@
 
 # Steps migration
 
-An open issue still holding **Steps** or `Checkpoint:` lines predates the issue-drafts rule's current shapes: `planning issue check` fails on it and no worker takes it. Deleted, with each reference to it, once no open issue holds **Steps**.
+An open issue still holding **Steps** or `Checkpoint:` lines predates the issue-drafts rule's current shapes: `planning issue check` fails on it and no worker takes it.
 
 Convert such an issue before any other edit to it or any dispatch of it, as a draft under the issue-drafts rule:
 
