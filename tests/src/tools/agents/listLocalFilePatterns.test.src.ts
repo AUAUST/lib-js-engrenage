@@ -5,7 +5,7 @@ import { createGitRepository } from "#tests/utils/createGitRepository";
 import { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns";
 
 describe("listLocalFilePatterns", () => {
-  test("appends the drafts and handoffs directories to the .gitignore patterns", async () => {
+  test("appends the drafts, handoffs and reports directories to the .gitignore patterns", async () => {
     const { project } = await createGitRepository(
       {
         "package.json": '{"type":"module"}',
@@ -15,7 +15,7 @@ describe("listLocalFilePatterns", () => {
     );
 
     expect(await listLocalFilePatterns(await loadConfig(project.root))).toEqual(
-      ["node_modules", ".ai/issues/", ".ai/handoffs/"],
+      ["node_modules", ".ai/issues/", ".ai/handoffs/", ".ai/reports/"],
     );
   });
 });

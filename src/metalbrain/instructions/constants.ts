@@ -98,6 +98,12 @@ export const builtInFillers = freeze([
 export const handoffsDirectory = ".ai/handoffs/" satisfies Directory;
 
 /**
+ * Directory of dispatched agents' report files, shown by git but kept
+ * out of commits.
+ */
+export const reportsDirectory = ".ai/reports/" satisfies Directory;
+
+/**
  * Frontmatter keys sync writes into installed rule files.
  */
 export const ruleFrontmatterKeys = freeze(["paths"] as const);

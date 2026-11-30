@@ -12,9 +12,15 @@ describe("runGate", { timeout: binaryTimeout }, () => {
     const { project, git, commit } = await createGateRepository();
 
     project.write(".ai/issues/1.md", "draft\n");
+    project.write(".ai/reports/1.md", "report\n");
     project.write(".env.local", "SECRET=value\n");
 
+    expect(git("status", "--porcelain", "--", ".ai/reports/")).toContain(
+      ".ai/reports/",
+    );
+
     git("add", "--force", ".ai/issues/1.md", ".env.local");
+    git("add", ".ai/reports/1.md");
 
     const config = await loadConfig(project.root);
 
@@ -30,20 +36,23 @@ describe("runGate", { timeout: binaryTimeout }, () => {
     ]);
 
     expect(failures[0]?.output).toContain(".env.local");
+    expect(failures[0]?.output).toContain(".ai/reports/1.md");
     expect(failures[0]?.output).toContain("git restore --staged");
     expect(failures[0]?.output).toContain("git rm --cached");
 
     commit("fixture");
 
     project.write(".ai/issues/1.md", "modified\n");
+    project.write(".ai/reports/1.md", "modified\n");
 
-    git("add", ".ai/issues/1.md");
+    git("add", ".ai/issues/1.md", ".ai/reports/1.md");
 
-    expect((await runGate(config, options)).failures[0]?.output).toContain(
-      ".ai/issues/1.md",
-    );
+    const modified = (await runGate(config, options)).failures[0]?.output;
 
-    git("rm", "--force", ".ai/issues/1.md", ".env.local");
+    expect(modified).toContain(".ai/issues/1.md");
+    expect(modified).toContain(".ai/reports/1.md");
+
+    git("rm", "--force", ".ai/issues/1.md", ".ai/reports/1.md", ".env.local");
 
     expect(await runGate(config, options)).toMatchObject({
       failures: [],

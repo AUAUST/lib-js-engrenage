@@ -1514,3 +1514,8 @@ entries:
     tried: pnpm engrenage sync word-caps, as briefed
     stopped: sync only lowers caps; edited .engrenage/word-caps.json to measured counts
     created: 2026-11-30T11:49:37Z
+  - id: FR-1d1b6a
+    subject: claim before dispatch blocks worker
+    tried: claimed freshly published issues, then dispatched a worker
+    stopped: dispatch hook refused on Drafting blocker; republished to release
+    created: 2026-11-30T13:12:17Z
