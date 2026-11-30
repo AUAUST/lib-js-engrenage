@@ -50,7 +50,7 @@ Read this file before the first dispatch:
 
 - Debt batches: the markers grouped by directory, each batch one analyser's worth (`dispatching.md` › Thoroughness levels), one batch when all fit; each clone joins its first file's batch.
 - Brief each with the paths of the files it reads and the commands it runs, never their content, its scope (those inputs and the code and history they cite), for the triage analyser a `Backlog:` line per entry the run touched and `Thoroughness: standard`, and the facts wanted back:
-  - **Records.** Reads the scratchpad, the output of `list` and `stats` for the `friction` and `missing` logs and of `pnpm metalbrain discarded stats`, and the backlog. Back: per note, the project context it touches, the entries covering or overlapping it, and any conflict with them or missing context, as a question; per friction and missing subject, its variant names, the one name to merge them under, its entry IDs and count and the backlog entry tracking it; per discarded subject, its entry count.
+  - **Records.** Reads the scratchpad, the output of `list` and `stats` for the `friction`, `instruction-lapse` and `missing` logs and of `pnpm metalbrain discarded stats`, and the backlog. Back: per note, the project context it touches, the entries covering or overlapping it, and any conflict with them or missing context, as a question; per listed subject, its variant names, the one name to merge them under, its entry IDs and count and the backlog entry tracking it; per discarded subject, its entry count.
   - **Debt.** Reads the marker and clone files, its batch and the backlog. Back: its markers and clones grouped by matter, across wording and files, each group with its sites, the other sites the fix would benefit, the entry covering it, and a fix only when obvious; each marker or clone that is not debt, with why; each group whose matter reaches past the batch.
   - **Triage.** Reads the entries its `Backlog:` lines name, the request and the backlog, against the default branch. Back: per entry, the related entries and what they explain together, and what the request and the project's current state add to it, each with its site; per question, its answer with evidence, or the findings and candidate answers when the code, configuration, history, documentation and dependencies cannot settle it; the entries that are one matter, and each entry holding several.
 - Apply the stage-0 reports in stage order, checking each finding also against the entries this run already wrote: each analyser saw the backlog as it stood at its dispatch.
@@ -61,7 +61,7 @@ Read this file before the first dispatch:
 Run every stage, in this order; each feeds the next.
 
 0. **Load.**
-   - Run `pnpm metalbrain backlog categories`, `pnpm metalbrain friction stats` and `pnpm metalbrain missing stats`, and read `.ai/scratchpad.md`.
+   - Run `pnpm metalbrain backlog categories` and `pnpm metalbrain <log> stats` for the `friction`, `instruction-lapse` and `missing` logs, and read `.ai/scratchpad.md`.
    - Write the output of `pnpm metalbrain debt --output json`, one `{ file, line, column, statement }` per marker, and of `pnpm engrenage jscpd`, which lists code clones, to temporary files outside the repository; keep in context only the marker count per directory, to cut the debt batches.
    - Dispatch the records and debt analysers.
 1. **Notes**, from the records report:
@@ -75,8 +75,8 @@ Run every stage, in this order; each feeds the next.
    1. Merge the groups sharing a matter across batches. Set aside what is not debt, and what an entry already covers, extending that entry with what the group adds.
    2. Write each group as an entry in the category owning the code, with its `sites`, the facts it rests on as `facts`, and a fix as `want` only when one is obvious.
 3. **Logs**, from the records report:
-   1. Rename each variant entry of a friction or missing subject to the one name the report gives, with `pnpm metalbrain <log> update <id> --subject '<name>'`.
-   2. Turn each subject `friction stats` or `missing stats` flags as recurring into a backlog entry, or extend the entry tracking it.
+   1. Rename each variant entry of a subject to the one name the report gives, with `pnpm metalbrain <log> update <id> --subject '<name>'`.
+   2. Turn each subject a stage-0 `stats` flags as recurring into a backlog entry, or extend the entry tracking it.
    3. Report the recurring discarded subjects; never file work from them.
 4. **Triage**, over every entry the run touched, against the default branch:
    1. Dispatch the triage analyser.
@@ -99,7 +99,7 @@ Your only message, at most five lines:
 
 ```
 Notes: <n> → <entry IDs> · <n> kept (<question>)
-Debt: +<n> entries, <n> merged · Friction: <subject> ×<n> → <ref>
+Debt: +<n> entries, <n> merged · Logs: <log> <subject> ×<n> → <ref>
 Open: <questions, and what remains with the kind of work it needs, or "none">
 ```
 
