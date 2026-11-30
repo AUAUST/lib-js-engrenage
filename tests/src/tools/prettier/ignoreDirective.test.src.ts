@@ -87,6 +87,7 @@ describe("ignore directive", () => {
         "/.ai/discarded.yml",
         "/.ai/pending.yml",
         "/.ai/missing.yml",
+        "/.ai/instruction-lapse.yml",
         "",
         "# Agent rules",
         "/.claude/rules/project-map.md",
