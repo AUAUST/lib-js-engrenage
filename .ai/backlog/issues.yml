@@ -173,3 +173,12 @@ entries:
       - readBlockers in checkDrafts and readFieldValue in listPublishedFieldValues each narrow a manifest field value, the first a subset of the second (code at HEAD 3df41821d)
       - "Set aside as DS-98bae3 as outside leaf #511's scope; design criterion Ownership now asks one definition (#1087)"
     created: 2026-11-30T14:32:10Z
+  - id: BL-e6103c
+    title: Facts and Decisions entry check refuses tables
+    sites:
+      - src/tools/github/issues/contract/utils/checkEntrySections.ts
+    want: a table of facts accepted where Writing calls for one
+    facts:
+      - Writing › Structure puts three or more facts sharing dimensions in a table (AGENTS.md)
+      - checkEntrySections refuses any block but list, lead and code (df2699719)
+    created: 2026-11-30T19:52:50Z

@@ -289,3 +289,48 @@ entries:
     happened: writer reworded Basis and Authority rows to bar naming who made a statement for any use, dropping the weighing scope; routing to whoever knows or made the work now fails
     expected: cold read catches Overreach; rows keep the Compass weighing scope
     created: 2026-11-30T18:52:16Z
+  - id: IL-07e502
+    subject: rule copied check limits
+    happened: writer wrote 300/150 caps from code into rule
+    expected: rule names the shape, code owns the values
+    created: 2026-11-30T19:52:07Z
+  - id: IL-4d8151
+    subject: trivial rule change lengthened
+    happened: one-line format change grew to several clauses
+    expected: "fewest words: numbered entries, optional sections with intro"
+    created: 2026-11-30T19:52:26Z
+  - id: IL-d5a3b3
+    subject: rule restated check detail
+    happened: writer spelled out leads, caps, prose placement
+    expected: state the shape; the check reports the rest
+    created: 2026-11-30T19:52:27Z
+  - id: IL-e917f8
+    subject: recommendation written as mandate
+    happened: rule says write numbered lists
+    expected: numbered recommended, any list accepted
+    created: 2026-11-30T19:52:29Z
+  - id: IL-e35899
+    subject: writer self-review passed bloat
+    happened: cold read kept copied facts and length
+    expected: self-review rejects restated facts and excess words
+    created: 2026-11-30T19:52:30Z
+  - id: IL-390149
+    subject: brief forwarded check limits
+    happened: shape brief gave writer the 300/150 caps
+    expected: brief points to the owner, not its values
+    created: 2026-11-30T19:52:33Z
+  - id: IL-b3b626
+    subject: instruction diff accepted on content only
+    happened: shape reviewed rule against user points, not Writing
+    expected: review checks fact ownership and word economy too
+    created: 2026-11-30T19:52:35Z
+  - id: IL-45e63e
+    subject: closing note endorsed duplication
+    happened: shape told user to change limits in both places
+    expected: flag the duplication as a defect
+    created: 2026-11-30T19:52:36Z
+  - id: IL-f16053
+    subject: review left noticed debt unmarked
+    happened: shape saw MarkdownBlock inline-object union, committed as is
+    expected: mark debt or resume worker
+    created: 2026-11-30T19:52:38Z

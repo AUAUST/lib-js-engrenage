@@ -1,3 +1,4 @@
+// @debt a union of inline object shapes where the TypeScript rule asks for interfaces; the types role's one type per module forced it
 export type MarkdownBlock =
   | {
       readonly kind: "heading";

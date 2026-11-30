@@ -292,6 +292,7 @@ issues:
     - BL-1ae1ff
     - BL-1b1304
     - BL-fa7a6a
+    - BL-e6103c
 lefthook:
   purpose: Lefthook integration.
   entries:
