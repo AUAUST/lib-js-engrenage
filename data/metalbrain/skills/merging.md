@@ -7,12 +7,12 @@ description: Review what a walk landed since its previous boundary review, start
 
 Review the range a walk landed since its previous boundary review, the work of leaves the walker dispatched to a worker or a debugger, and fix your findings yourself; route only what §Findings sends elsewhere.
 
-Read these files before your review: the review's criteria and sorting, and the design criteria your findings and fixes judge by:
+Judge your findings and fixes by §Design criteria, and read the review's criteria and sorting in this file before your review:
 
 <!-- @shared-file review.md -->
 <!-- @end -->
 
-<!-- @shared-file design.md -->
+<!-- @shared-body design.md -->
 <!-- @end -->
 
 ## Brief

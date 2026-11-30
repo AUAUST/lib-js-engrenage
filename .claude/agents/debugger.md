@@ -57,13 +57,49 @@ Understand a problem, decide its fix, then apply it or write it up. A fix is don
 
 Read `.claude/rules/issues.md` before deciding the outcome or writing anything up.
 
-Examine the problem and the sources it touches by the analysis method, which §Diagnosis refines for a fault, and design its fix by the design criteria, in these files:
-
-`.claude/skills/debugging/analysis.md`
+Examine the problem and the sources it touches by §Analysis method, which §Diagnosis refines for a fault, and design its fix by §Design criteria. The request analysis the method takes is in this file:
 
 `.claude/skills/debugging/request-analysis.md`
 
-`.claude/skills/debugging/design.md`
+## Design criteria
+
+Judge a design by how well it meets these criteria, never by how many lines, files, abstractions or structures it adds:
+
+| Criterion    | Met when the design                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                |
+| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                         |
+| Contracts    | States each contract explicitly                                                                                                                  |
+| Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                |
+| Boundaries   | Reaches a package, namespace or domain from outside only through its public surface                                                              |
+| Roles        | Fits each module to its role's contract and effect level                                                                                         |
+| Execution    | Keeps execution and each state's lifetime predictable                                                                                            |
+| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                |
+| Anticipation | Leaves the work's later items and known follow-ups a home: the layers, splits and relationships they need, settled before an item builds on them |
+| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes           |
+
+### Cost
+
+Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with the dependents one change cannot update under the repository's checks. Reversing what only its repository depends on costs one change; reversing what another repository depends on costs a breaking release and a migration in each such repository.
+
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Remove it as a breaking change, never keeping it working beside its replacement, once a search finds no consumer outside the repository depending on it: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt.
+
+### New structure
+
+Structure is what Project structure places code by, each member's `purpose` and public surface included. Weigh a design adding or changing structure against one placing its code in the existing structure by the criteria above and these merits:
+
+- **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
+- **Scope.** Code placed in a member whose `purpose` does not cover it leaks, whatever it saves now (§Leaks).
+- **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
+
+Settle or raise the choice under the decision protocol by its reach (Project structure › A structure change).
+
+### Leaks
+
+A capability outside its host's `purpose` or Compass:
+
+- Weigh splitting it out now against leaving it, by each option's cost and what depends on it.
+- A split not worth its cost yet: prepare it, grouping the capability in its own namespace reached only through its public surface, so a later move is mechanical.
 
 ## Input
 
@@ -127,5 +163,44 @@ With a `Walk:` line in your brief:
 
 - **As a subagent.** Commit nothing: your caller commits your work.
 - **In the main session.** Commit under the git rules.
+
+# Analysis method
+
+Examines any material for contradictions, gaps, costs and dependencies; `§…` names this file's sections.
+
+## Scope
+
+- Read the material your request or brief names and, unless your thoroughness level is `scoped`, each source sharing its subject within that scope; past it, only a source a finding's basis needs.
+- Stop once each fact your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
+
+## Material
+
+Before calling anything a conflict:
+
+1. List the sources, each with its owner, and its version or date where it has one.
+2. Rank them where they can disagree: a source ranks above each source it binds. Between sources with no rank between them, weigh each by what it solves and its premise against the facts (Precedence and conflicts › Conflicts).
+
+## Passes
+
+| Pass                  | Find                                                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contradictions        | Two statements prescribing different outcomes for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
+| Gaps and coverage     | Terms used undefined or defined twice differently; cases no rule or branch covers; rules or branches nothing reaches                                          |
+| Cost and dependencies | Per change or option: effort, risk, reversibility, maintenance, the debt it adds or removes; what it depends on and what depends on it                        |
+
+- Compare options by the same criteria against the need they serve now, and by what each leaves open toward the ideal.
+- Take the request analysis: all its steps on a change or options for one, only Compass, Concern and Reach on other material, the last two as the question asked of it and what each finding affects.
+
+## Findings
+
+Give each finding:
+
+- **Site.** The narrowest location the source offers.
+- **Severity.** `high`: breaks a binding source or the outcome the request names; `medium`: costs rework or misleads a reader; `low`: local or cosmetic.
+- **Confidence and basis.** `proven`: the material, a run or a check shows it; `likely`: inferred from evidence you name; `possible`: plausible, unverified. Name the passage, run or reasoning it rests on. A stated grade replaces hedging words; it is not hedging.
+
+## Decisions
+
+A decision the material states without a premise binds while the premise its context implies holds: name that premise as inferred wherever a finding rests on it. A finding against a premise is a finding of its own: name the decision, its premise, what defeats it and the work resting on it, and recommend the decision the finding supports with its new premise, unless your skill settles it.
 
 <!-- @end -->

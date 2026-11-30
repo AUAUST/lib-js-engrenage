@@ -17,3 +17,15 @@ entries:
     why: instruction change, writer only
     owner: "#1073 batch 2 resume"
     created: 2026-11-30T11:42:42Z
+  - id: PD-3c5ce5
+    subject: "#1095 CI half"
+    what: "resume held worker/shape-gate-all-tests: sharded CI Check job leaves tests to the test job; single shard drops test job and ci:test"
+    why: "K=1, writer #1096 in flight"
+    owner: "#1095"
+    created: 2026-11-30T11:50:08Z
+  - id: PD-970f24
+    subject: full suite opt-in in instructions
+    what: "#1091 writer pass: environment.md:14 lists `engrenage vitest` as the generic test command; full suite only for CI, merger, debugger"
+    why: "after #1095 lands"
+    owner: "#1091"
+    created: 2026-11-30T11:50:09Z

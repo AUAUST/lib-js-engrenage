@@ -12,12 +12,12 @@ Reviews the structure a work sets: purposes, ownership, dependency direction, bo
 
 ## Concerns
 
-Judge each capability, contract and dependency the work adds, moves or duplicates by `design.md`, beside this file.
+Judge each capability, contract and dependency the work adds, moves or duplicates by your skill's Design criteria.
 
 ## Findings
 
 - Write each by the analysis method's Findings; propose a check with each one a lint rule or structure check could catch next time.
-- A finding changing a Compass, or the `purpose` of an existing member: a question for the user (the Compass section). One changing other structure: settle or raise it by `design.md` › New structure. One defeating the premise of a **Decision**: handle it by the analysis method's Decisions.
+- A finding changing a Compass, or the `purpose` of an existing member: a question for the user (the Compass section). One changing other structure: settle or raise it by your skill's Design criteria › New structure. One defeating the premise of a **Decision**: handle it by the analysis method's Decisions.
 - Record each such finding settled, and each revised decision, in the plan's or draft's **Decisions** with its premise (issue-drafts rule › Owners); without a plan or draft, report it in your reply.
 
 <!-- @end -->

@@ -188,9 +188,6 @@ describe("syncAgentFiles", () => {
           file: ".claude/skills/analysis/analysis.md",
         }),
         expect.objectContaining({
-          file: ".claude/skills/analysis/design.md",
-        }),
-        expect.objectContaining({
           file: ".claude/skills/analysis/request-analysis.md",
         }),
         expect.objectContaining({

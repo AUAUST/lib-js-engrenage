@@ -9,15 +9,12 @@ Understand a problem, decide its fix, then apply it or write it up. A fix is don
 
 Read `.claude/rules/issues.md` before deciding the outcome or writing anything up.
 
-Examine the problem and the sources it touches by the analysis method, which §Diagnosis refines for a fault, and design its fix by the design criteria, in these files:
-
-<!-- @shared-file analysis.md -->
-<!-- @end -->
+Examine the problem and the sources it touches by §Analysis method, which §Diagnosis refines for a fault, and design its fix by §Design criteria. The request analysis the method takes is in this file:
 
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-<!-- @shared-file design.md -->
+<!-- @shared-body design.md -->
 <!-- @end -->
 
 ## Input
@@ -86,3 +83,6 @@ With a `Walk:` line in your brief:
 
 - **As a subagent.** Commit nothing: your caller commits your work.
 - **In the main session.** Commit under the git rules.
+
+<!-- @shared-body analysis.md -->
+<!-- @end -->

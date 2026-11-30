@@ -37,17 +37,17 @@ Each `Concurrent: <owner>/<repo>#<n>` line in your brief names a leaf another wo
 
 ## Design
 
-Read the specification by the request analysis, and design the code by the design criteria, in these files:
+Design the code by §Design criteria. Read the specification by the request analysis in this file:
 
 <!-- @shared-file request-analysis.md -->
-<!-- @end -->
-
-<!-- @shared-file design.md -->
 <!-- @end -->
 
 Deliver the specification's outcome and write each test case it lists. Place and reuse code where the specification or Project structure assigns its owner; design the rest. A finding showing wrong a fact, or defeating a decision's premise, that the specification or its ancestors state, with only your outcome resting on it: design from the code or the decision the finding supports, and report the difference.
 
 Your context (Decision protocol) is the specification, with the Compass, facts and decisions above it inside a plan: settle each choice whose reach stays within your outcome; one resting on direction none of them states reaches past it.
+
+<!-- @shared-body design.md -->
+<!-- @end -->
 
 ## Stops
 

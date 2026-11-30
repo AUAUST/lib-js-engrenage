@@ -1508,3 +1508,8 @@ entries:
     tried: full vitest run
     stopped: two tests hardcoded installed skill files; added design.md entries
     created: 2026-11-30T11:24:21Z
+  - id: FR-6b5091
+    subject: raising word caps
+    tried: pnpm engrenage sync word-caps, as briefed
+    stopped: sync only lowers caps; edited .engrenage/word-caps.json to measured counts
+    created: 2026-11-30T11:49:37Z

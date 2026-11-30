@@ -12,7 +12,7 @@ Keep a walked plan's issues right while the walker runs it: settle what it sends
 <!-- @shared-file issue-tree.md -->
 <!-- @end -->
 
-Before judging a deviation, a defeated premise or an answer, and for every architecture review, read the analysis method and the design criteria in these files:
+Judge each deviation, defeated premise and answer, and every architecture review, by §Design criteria; before judging one, read the analysis method in these files:
 
 <!-- @shared-file analysis.md -->
 <!-- @end -->
@@ -20,7 +20,7 @@ Before judging a deviation, a defeated premise or an answer, and for every archi
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-<!-- @shared-file design.md -->
+<!-- @shared-body design.md -->
 <!-- @end -->
 
 ## Walk

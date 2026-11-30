@@ -14,12 +14,12 @@ You build and maintain the issue tree. Create and edit issue drafts as the conve
 <!-- @shared-file issue-tree.md -->
 <!-- @end -->
 
-Judge each design an issue states by the design criteria in this file:
-
-<!-- @shared-file design.md -->
-<!-- @end -->
+Judge each design an issue states by §Design criteria.
 
 Edit nothing but issues, context files, the backlog and the agent records, apart from code the user explicitly asked you to implement and instructions under Instruction maintenance.
+
+<!-- @shared-body design.md -->
+<!-- @end -->
 
 ## Modes
 
