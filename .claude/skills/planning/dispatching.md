@@ -2,7 +2,7 @@
 
 # Dispatching
 
-Rules for each agent you dispatch: when it runs beside others, its brief lines, its thoroughness stop and the findings its report names; and the pending work you log meanwhile. Your skill refines them; Analysis › Thoroughness levels defines the levels and each agent's default.
+Rules for each agent you dispatch and the pending work you log meanwhile. Your skill refines them; Analysis › Thoroughness levels defines the levels and each agent's default.
 
 ## Parallel agents
 
@@ -21,7 +21,15 @@ Leave the agent's checkout and commits out of its brief unless the user decided 
 - When resuming an agent, add one only to hand it a task of its own, which opens a new window.
 - **Brief size.** Size each brief, whatever the role, to one agent's worth: as many whole outcomes as one run of that agent can deliver and verify within its level. Brief only related work, trivial changes included, up to that size, never adding unrelated work however small; split work past it before dispatch: a level bounds the run, never the work handed over, so an oversized brief runs to its ceiling. Your skill's batching or dispatch timing refines this where it sets one.
 - Iterate work deeper than one agent's level across fresh agents, each taking over from its predecessor's handoff.
-- **A report opening with `Thoroughness stop:`.** Never resume the stopped agent. When what remains is part of what you dispatched it for, unless it is a successor that did none of what its predecessor left, commit the files it changed as your skill commits an agent's work, otherwise under the git rules, towards the task, then dispatch a new agent of the same role and level for what remains: briefed as the stopped one was, from the new dispatch base, plus that report's progress and the gaps your review of its work found. Otherwise take the report as it stands and handle what remains as your skill handles a blocked report or one missing what you asked.
+- **A report opening with `Thoroughness stop:`.** Never resume the stopped agent. When what remains is part of what you dispatched it for, unless it is a successor that did none of what its predecessor left, commit the files it changed as your skill commits an agent's work, otherwise under the git rules, towards the task, then dispatch a new agent of the same role and level for what remains: briefed as the stopped one was, from the new dispatch base, plus that report's path and the gaps your review of its work found. Otherwise take the report as it stands and handle what remains as your skill handles a blocked report or one missing what you asked.
+
+## Reports
+
+Writing › Reports sets a report file's form.
+
+- **Briefing.** Give each dispatch or resume whose report would run past three sentences a `Report: <path>` line, under `.ai/reports/` relative to the repository root, naming the task and agent and held by no other report. The agent writes it in its own checkout, where you read it.
+- **Reading.** Forward a report to the agent acting on it by its absolute path, never its content; read only the parts you act on, by its `## ` headings.
+- **Deleting.** Delete the file once each finding in it is applied or moved to the durable record owning it, and every agent briefed with its path has reported.
 
 ## Pending work
 

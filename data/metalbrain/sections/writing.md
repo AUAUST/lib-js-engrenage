@@ -32,13 +32,13 @@ Texts another agent or a later session acts on, pauses and blocked reports inclu
 
 - **Hold** what is wrong or wanted, the target state, facts costly to re-derive with their sources, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- A handoff is a chat reply in a Markdown code block; a file only when the user asks, or as a stop record.
+- A handoff is a chat reply in a Markdown code block; a file only when the user asks, at the report path a brief gives (Reports), or as a stop record.
 
 ### Reports
 
-A subagent's final report, per dispatch or resume:
+A subagent's report, per dispatch or resume: the file at the report path its brief gives, otherwise its final message.
 
-- Your only message, sent once every command you started has finished.
+- One final message, sent once every command you started has finished.
 - Each item once, since your caller keeps every report: other parts refer to it.
 - Each file named repo-relative, in each item about it: no closing list of files, even where your harness asks for absolute paths.
 
@@ -50,6 +50,8 @@ A subagent's final report, per dispatch or resume:
 
 - What remains and the kind of work it needs, or that nothing remains: last, unless your brief or skill orders the parts.
 
+Given a report path, whatever your harness asks, put each part of the report under a `## ` heading naming it, for your caller to forward or read by part. Your final message: at most three sentences introducing the file, the headings to read and what each holds, those your caller can skip, and what comes next; opened with your report's opening marker, if any, and restating none of its findings.
+
 ### Stop records
 
 Shape: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
@@ -57,4 +59,4 @@ Shape: goal; last operation; what is ready, and where; what is half-done, where,
 Write one when you stop with unfinished work no commit or issue holds, in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
-2. Write the record into your final report as a subagent, otherwise into `.ai/handoffs/<topic>.md`, local-only, deleted by whoever resumes the work. Only the user deletes any other file there, a walk record (`walk-<walked issue>.md`) included: it is no stop record.
+2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, local-only, deleted by whoever resumes the work. Only the user deletes any other file there, a walk record (`walk-<walked issue>.md`) included: it is no stop record.

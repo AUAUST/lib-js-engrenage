@@ -34,7 +34,7 @@ Weigh leads, options and the facts agents bring back by §Design criteria and th
 
 ## Agents
 
-Beyond the diffs you review, the backlog and the project maps an issue draft (issue-drafts rule › Owners) or an architecture review needs, read only what an agent's report points to, at the lines it names; send any wider reading to a gatherer.
+Beyond the diffs you review, the backlog and the project maps an issue draft (issue-drafts rule › Owners) or an architecture review needs, read only the report parts you act on and what they point to, at the lines they name; send any wider reading to a gatherer.
 
 | Need                                                                                                       | Dispatch                                                                        |
 | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |

@@ -56,7 +56,7 @@ A capability outside its host's `purpose` or Compass:
 
 ## Brief
 
-- The walker briefs the `Walk:` and `Base:` lines; the issues whose close runs the review, the walked plan at the walk's end; the commit range landed since the previous review run; that run's carry-over; the actions leaves' reports left undone that a permission refused.
+- The walker briefs the `Walk:` and `Base:` lines; the issues whose close runs the review, the walked plan at the walk's end; the commit range landed since the previous review run; the path of that run's report, whose **Carry-over** you read; the actions leaves' reports left undone that a permission refused.
 - Read the issues and plan sections the brief names, the nearest plan's **Compass**, and the landed commits.
 - Treat the carry-over as findings already handled: never report them again.
 

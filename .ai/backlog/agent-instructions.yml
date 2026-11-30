@@ -288,3 +288,12 @@ entries:
       - Implementation allows @provisional and @experimental doc tags only where the project declares them (sections/implementation.md:10)
       - Decision protocol marks a provisional choice where its dependents meet it, within the comment rules (sections/decision-protocol.md:17)
     created: 2026-11-30T13:01:44Z
+  - id: BL-9f7733
+    title: Dispatchers deleting a consumed report left by an earlier session may hit the auto-mode deletion denial
+    sites:
+      - data/metalbrain/shared/dispatching.md:24
+    why: Auto mode denies deleting a pre-session file with uncommitted changes unless the user names it (AGENTS.md › Shell); reports are never committed
+    want: Dispatchers delete consumed reports without a permission stop
+    facts:
+      - "Worktree-isolated agents cannot write to the main checkout: the Write tool refuses (probe, 2026-11-30)"
+    created: 2026-11-30T13:20:57Z
