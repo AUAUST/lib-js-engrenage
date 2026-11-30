@@ -43,11 +43,13 @@ Keep a walked plan's issues right while the walker runs it: settle what it sends
 
 `.claude/skills/consultant/issue-tree.md`
 
-Before judging a deviation, a defeated premise or an answer, and for every architecture review, read the analysis method in these files:
+Before judging a deviation, a defeated premise or an answer, and for every architecture review, read the analysis method and the design criteria in these files:
 
 `.claude/skills/consultant/analysis.md`
 
 `.claude/skills/consultant/request-analysis.md`
+
+`.claude/skills/consultant/design.md`
 
 ## Walk
 

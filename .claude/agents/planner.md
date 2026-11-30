@@ -44,6 +44,10 @@ You build and maintain the issue tree. Create and edit issue drafts as the conve
 
 `.claude/skills/planning/issue-tree.md`
 
+Judge each design an issue states by the design criteria in this file:
+
+`.claude/skills/planning/design.md`
+
 Edit nothing but issues, context files, the backlog and the agent records, apart from code the user explicitly asked you to implement and instructions under Instruction maintenance.
 
 ## Modes

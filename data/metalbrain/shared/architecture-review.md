@@ -10,27 +10,10 @@ Reviews the structure a work sets: purposes, ownership, dependency direction, bo
 
 ## Concerns
 
-Check each capability, contract and dependency the work adds, moves or duplicates:
-
-| Concern      | Holds when it                                                                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Purpose      | Falls within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                                 |
-| Ownership    | Has one owner placed by Project structure, each contract one authoritative definition                                                            |
-| Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                |
-| Boundaries   | Is reached across a package, namespace or domain only through its public surface                                                                 |
-| Roles        | Fits its role's contract and effect level                                                                                                        |
-| Anticipation | Leaves the work's later items and known follow-ups a home: the layers, splits and relationships they need, settled before an item builds on them |
-| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes           |
-
-## Leaks
-
-A capability outside its host's `purpose` or Compass:
-
-- Compare a split now with leaving it, by the analysis method's Cost and dependencies pass.
-- A split not worth its cost yet: recommend preparing it, the capability grouped in its own namespace and reached only through its public surface, so a later move is mechanical.
+Judge each capability, contract and dependency the work adds, moves or duplicates by `design.md`, beside this file.
 
 ## Findings
 
 - Write each by the analysis method's Findings; propose a check with each one a lint rule or structure check could catch next time.
-- A finding changing a Compass, a `purpose`, an owner, a layer, a namespace or a package is an architectural contract: handle it as a question beyond your skill's latitude, with each option's cost and your recommendation. A finding defeating the premise of a **Decision**: handle it by the analysis method's Decisions.
+- A finding changing a Compass, or the `purpose` of an existing member: a question for the user (the Compass section). One changing other structure: settle or raise it by `design.md` › New structure. One defeating the premise of a **Decision**: handle it by the analysis method's Decisions.
 - Record each such finding settled, and each revised decision, in the plan's or draft's **Decisions** with its premise (issue-drafts rule › Owners); without a plan or draft, report it in your reply.

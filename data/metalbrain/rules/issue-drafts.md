@@ -91,7 +91,7 @@ Write **Facts** and **Decisions** as flat bulleted lists, one fact with its sour
 
 ## Owners
 
-Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the project maps (Project structure): the root map and each touched environment's. No purpose covers one, or it needs a new layer, namespace, role or public domain: unless the plan's **Decisions** settle it, ask the user, then record the settled structure in the plan's **Decisions**, when there is one, and the **Done when** of the issue building it.
+Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the project maps (Project structure): the root map and each touched environment's. A capability no `purpose` covers, or needing new structure: unless the plan's **Decisions** settle its placement, settle or raise it under the decision protocol, then record the settled structure with its premise in the plan's **Decisions**, when there is one, and the **Done when** of the issue building it. Work other items build on, new structure included, is its own item before the first one building on it, listed as their prerequisite.
 
 ## Size
 

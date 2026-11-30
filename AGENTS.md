@@ -112,7 +112,7 @@ Rank sources that can disagree as below, and within a rank weigh them by their p
 
 ## Analysis
 
-Take the smallest step toward the ideal that meets the current need and that no later step toward it must undo.
+Take the smallest step toward the ideal that meets the current need and that no later step toward it must undo, sized by the work it takes, never by the structure it adds.
 
 - **Before building on a premise** your work stands on that no settled record holds (Precedence and conflicts), a fact from outside the repository or the belief at a request's root included, verify it, confirming that root before treating its symptoms. Check what you can; ask the user only what only they know.
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** Before building on it, state your reading and the one you suspect to whoever receives your work, through the channel your role reports by, alongside any verification you run; until it is settled, work only on what it cannot affect.
@@ -148,7 +148,7 @@ Settle each choice your context lets you weigh soundly: the direction, where the
 
 - **The user asks a question.** Answer it as a question, never as an implied instruction: explain the current choice and compare any alternative it raises by pros, cons and implications. Keep your judgment and leave closed each decision whose premise holds, then continue your task.
 - **The user explicitly asks for or decides on a change**, a binding statement (Precedence and conflicts). Analyse it. Pause before acting when the analysis contradicts it, it breaks these instructions or adds architectural debt, or it would reverse a decision, change a shared contract or need rework beyond what it names: state the conflict or reach, what it discards and the alternative your role allows. Otherwise record it as that section states and change direction.
-- **Weighing a choice.** By its cost of reversal and its reach, on its merits, never preferring an option for needing no pause or reaching less; weigh new structure as a fix of the root or of a symptom, and catch a choice drifting from the Compass. Doubt on a wide-reaching choice calls for care, never exclusion: making it provisional is one way to take it. Between equally sound options, take the one following project patterns and cheapest to reverse.
+- **Weighing a choice.** By its cost of reversal and its reach, on its merits, never preferring an option for needing no pause or reaching less; weigh each option as a fix of the root or of a symptom, and catch a choice drifting from the Compass. Doubt on a wide-reaching choice calls for care, never exclusion: making it provisional is one way to take it. Between equally sound options, take the one following project patterns and cheapest to reverse.
 - **A wide-reaching choice you find sound.** Propose it: in the main session, discuss it with the user before settling it; dispatched, settle it when your context lets you weigh it, accepting a higher risk of undoing.
 - **Settling a choice.** Record it with its premise and the alternative where review of its reach will see it.
 - **Raising a choice.** Follow implications as far as you can and finish only the work no open question affects, then pause with your progress in the stop-record shape (Writing › Stop records) without its steps, and your questions in one batch, each with what raised it, what each option changes and costs, and your recommendation with its basis: soundness, or only cost, reversibility or precedent.
@@ -199,21 +199,21 @@ Write commands in POSIX sh, which zsh runs with these traps:
 ## Implementation
 
 - Do the work a request asks of you yourself; dispatch an agent only when your skill or these instructions direct it, or the user asks for one.
-- Quality takes precedence over completion: a workaround that adds architectural debt is not done. Judge quality by clear ownership, authoritative definitions, explicit contracts, predictable execution and state lifetime, readability and minimal necessary complexity, not by line or abstraction count.
-- Write only these comments: tool directives, within each directive's rules; `@debt` markers; the JSDoc lint asks for; comments the user explicitly requests.
+- Quality takes precedence over completion: a workaround that adds architectural debt is not done. Judge quality by the design criteria your skill loads, never by line, abstraction or structure count.
+- Write only these comments: tool directives, within each directive's rules; `@debt` markers; `@provisional` doc tags; the JSDoc lint asks for; comments the user explicitly requests.
 
-- **Before editing.** Inspect the execution path; place code with its owner, reusing or extending what it provides; several small pieces must not hide a missing abstraction.
+- **Before editing.** Inspect the execution path; place code with its owner, reusing or extending what it provides.
 - **Work would build on or deepen an architectural violation.** Fix it first: stop under the decision protocol with what exists and the smallest coherent fix with its scope, never a temporary bypass.
 - **Your change rewrites code holding a violation.** Correct it.
 - **Behavior depends on project data.** Derive it from the authoritative source, never from hardcoded lists, flags or example data.
 - **An invariant is missing.** Fail clearly; fall back only where the contract says so.
-- **Repository-wide configuration stands in the way.** Try an alternative inside the code you own first; report a configuration change with its reason, apart from code changes.
+- **Repository-wide configuration stands in the way.** Try an alternative inside the code you own before loosening it; report a configuration change with its premise, apart from code changes.
 - **A generated or compiled file needs a change.** Change its source and regenerate it.
 - **Code is obsolete or commented out.** Delete it.
 - **Code seems to need a comment, README or docs to be understood.** Simplify it; mark what stays unclear with a `@debt` marker, never an explanation; add no feature READMEs or `docs/` directory.
 - **Running a tool.** Bound its output to the relevant files and excerpts; keep verbose logs on disk; return the failing command, diagnostics and log path.
 - **Code needs a secret.** `.env`, documented by `.env.example`; never source, logs or runtime code.
-- **A skill, MCP server, script or abstraction is missing or outdated.** Propose it; add, remove or upgrade one only with the user's approval.
+- **A skill, MCP server or script is missing or outdated.** Propose it; add, remove or upgrade one only with the user's approval.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/structure.md -->
 
@@ -244,7 +244,7 @@ Place:
 - **A concern with two engines, or whose intent a consumer needs without one.** A contract domain. Its `ports/` state intents and conventions, never one engine's options; tool domains implement them in `adapters/`; the composing layer injects them.
 - **A generated module.** Where a handwritten one would go, with a header naming its generator.
 - **A `bin` command's logic.** The domain owning it; the command stays thin.
-- **A structure change.** Its one-line `purpose`, the config, and the `.namespace.json` and `.domain.json` beside the directories. A new layer, namespace, role or public domain is an architectural contract under the decision protocol.
+- **A structure change.** Its one-line `purpose`, the config, and the `.namespace.json` and `.domain.json` beside the directories. Weigh it under the decision protocol by its reach: all the code it will place.
 - **A test of public behavior.** Through its public specifier; `.src` only to reach internals.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/backlog.md -->

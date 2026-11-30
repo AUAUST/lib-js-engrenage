@@ -97,3 +97,8 @@ entries:
     need: plan decision lets caps follow measured size each commit
     instead: hand-edited .engrenage/word-caps.json from writer reports, five commits
     created: 2026-11-30T09:09:21Z
+  - id: MI-1221b8
+    subject: listing @provisional markers
+    need: following trials in code, as metalbrain debt lists debt
+    instead: "instructions alone, #1075"
+    created: 2026-11-30T10:47:31Z

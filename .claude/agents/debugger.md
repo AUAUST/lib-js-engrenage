@@ -57,11 +57,13 @@ Understand a problem, decide its fix, then apply it or write it up. A fix is don
 
 Read `.claude/rules/issues.md` before deciding the outcome or writing anything up.
 
-Examine the problem and the sources it touches by the analysis method in these files, which §Diagnosis refines for a fault:
+Examine the problem and the sources it touches by the analysis method, which §Diagnosis refines for a fault, and design its fix by the design criteria, in these files:
 
 `.claude/skills/debugging/analysis.md`
 
 `.claude/skills/debugging/request-analysis.md`
+
+`.claude/skills/debugging/design.md`
 
 ## Input
 
@@ -77,7 +79,7 @@ Examine the problem and the sources it touches by the analysis method in these f
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract. The site of the symptom is not the cause.
 3. **Sites.** Find every other site sharing the cause: the same assumption, pattern or caller. Fix the class of bug, not the reported instance.
-4. **Contract.** Take the expected behavior from authoritative sources: types, schemas, documentation, tests and recorded decisions. When the expected behavior is itself undecided, it is a question, not a choice for you.
+4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, or a finding defeats the premise of the decision stating it, settle or raise it under the decision protocol by its reach.
 
 ## A sound fix
 
@@ -118,6 +120,8 @@ With a `Walk:` line in your brief:
   | Fixed      | The cause, the sites the fix covers, the invariant now enforced, and the debt markers left |
   | Written up | The issue URL or backlog entry ID, ready to implement or needing planning                  |
   | Blocked    | `Blocked:`, then a stop record (Writing › Stop records) and the batched questions          |
+
+- In every outcome, also report each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
 
 ## Commits
 

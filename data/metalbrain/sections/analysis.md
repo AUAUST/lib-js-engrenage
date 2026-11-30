@@ -5,7 +5,7 @@ description: Thoroughness levels, dependency choices and the main session's anal
 
 ## Analysis
 
-Take the smallest step toward the ideal that meets the current need and that no later step toward it must undo.
+Take the smallest step toward the ideal that meets the current need and that no later step toward it must undo, sized by the work it takes, never by the structure it adds.
 
 - **Before building on a premise** your work stands on that no settled record holds (Precedence and conflicts), a fact from outside the repository or the belief at a request's root included, verify it, confirming that root before treating its symptoms. Check what you can; ask the user only what only they know.
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** Before building on it, state your reading and the one you suspect to whoever receives your work, through the channel your role reports by, alongside any verification you run; until it is settled, work only on what it cannot affect.

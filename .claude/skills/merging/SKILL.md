@@ -12,9 +12,11 @@ disable-model-invocation: true
 
 Review the range a walk landed since its previous boundary review, the work of leaves the walker dispatched to a worker or a debugger, and fix your findings yourself; route only what §Findings sends elsewhere.
 
-Read this file before your review, for its criteria and sorting:
+Read these files before your review: the review's criteria and sorting, and the design criteria your findings and fixes judge by:
 
 `.claude/skills/merging/review.md`
+
+`.claude/skills/merging/design.md`
 
 ## Brief
 
@@ -38,14 +40,14 @@ Each action the brief lists as undone is a finding once you confirm its trigger 
 
 ## Findings
 
-- Base each finding on a defect or on a project rule no tool enforces, and name it.
+- Base each finding on a defect, a design criterion or project rule no tool enforces, a fact or decision premise the plan or its issues state that the landed code shows wrong, or a mismatch you suspect between an issue and what its plan means, and name it.
 - A finding lies in the reviewed files when its fix stays in the files the range changes, or extracts a helper they share into their domain.
 
 Sort each finding by the first matching row:
 
 | Finding                                                                     | Handling                                                                 |
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| A plan finding (`review.md`)                                                | Report it: the walker sends it to the consultant                         |
+| A plan finding (`review.md`) or a suspected mismatch                        | Report it: the walker sends it to the consultant                         |
 | In the reviewed files, its fix one the issues rule › Outcome lets you apply | Fix it at every site sharing its cause, with a regression test for a bug |
 | In the reviewed files, its fix going past what that rule lets you apply     | A plan finding, in place of the write-up that rule asks for              |
 | Beyond the reviewed files                                                   | The fitting agent record or backlog entry (agent-records rule, Backlog)  |
@@ -56,7 +58,7 @@ Sort each finding by the first matching row:
 
 Report for the run, under Writing › Reports:
 
-- **Carry-over**, for the walker and the next run: the fixes you applied, each with its file and the defect or rule it resolves; then the plan findings, each with its file, the defect or rule, and the expected change.
+- **Carry-over**, for the walker and the next run: the fixes you applied, each with its file and what it resolves; then the plan findings, each with its file, what it rests on, and the change you find sound, any new structure it needs included, with its premise.
 - The agent records and backlog entries you added.
 
 <!-- @end -->

@@ -21,13 +21,13 @@ Proposals are `idea` issues the plan relates to, never sub-issues. Before a plan
 
 A task covers its option or contract, implementation, tests and whatever the project requires to release it; closing it leaves the codebase coherent, tested and with no half-wired pieces.
 
-Split a task holding more than one agent's worth (issue-drafts rule › Size), and extract from a task any new architecture, new design pattern or refactor across several domains it needs. Place each extracted part by what it is:
+Split a task holding more than one agent's worth (issue-drafts rule › Size), and extract from a task each part it needs beyond its own result. Place each extracted part by what it is:
 
-| Extracted part                                                                                            | Becomes                                                    |
-| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Stands on its own: a new pattern, architecture other work builds on, a change meaningful beyond this task | Its own task earlier in the tree, listed as a prerequisite |
-| Only meaningful as a part of this task's result                                                           | A sub-issue, split and grouped by the same rules           |
-| Cannot be verified without another candidate task                                                         | Merged with it                                             |
+| Extracted part                                                                   | Becomes                                                                                 |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Stands on its own: other work builds on it, or it is meaningful beyond this task | Its own task earlier in the tree, listed as a prerequisite (issue-drafts rule › Owners) |
+| Only meaningful as a part of this task's result                                  | A sub-issue, split and grouped by the same rules                                        |
+| Cannot be verified without another candidate task                                | Merged with it                                                                          |
 
 - Design the final shape before migrating to it, so each call site moves once.
 - Split one level at a time: a sub-issue still over one agent's worth keeps its split under **Planning** until the walk reaches it.

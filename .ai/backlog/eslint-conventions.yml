@@ -213,3 +213,11 @@ entries:
     why: flags member docs about warnings or callbacks
     want: only error-describing prose triggers it
     created: 2026-11-28T23:45:11Z
+  - id: BL-7b52f2
+    title: Tests wait fixed delays without a lint check
+    sites:
+      - data/metalbrain/rules/tests.md:1
+    want: An ESLint rule scoped to test files rejecting an awaited timer-based sleep
+    facts:
+      - rules/tests.md forbids fixed-delay waits in prose only (#1089 writer pass)
+    created: 2026-11-30T11:05:42Z

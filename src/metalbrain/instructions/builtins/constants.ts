@@ -181,6 +181,14 @@ export const builtInInstructions = freeze([
     paths: ["**/*.ts"],
   },
   {
+    kind: "rule",
+    name: "tests",
+    category: "coding-style",
+    default: true,
+    // @debt fixed globs follow the tests environment's default `dirs` and `suffix`, missing a project configuring others; deriving them from the tests config needs facts-based rule paths
+    paths: ["tests/**", "**/*.test.*"],
+  },
+  {
     kind: "skill",
     name: "shape",
     category: "workflow",
