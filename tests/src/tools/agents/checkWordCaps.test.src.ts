@@ -17,6 +17,7 @@ async function check(files: Record<string, string>) {
     "AGENTS.md": "one two three\n",
     ".claude/rules/always.md": "four five\n",
     ".claude/rules/scoped.md": "---\npaths:\n  - src/**\n---\n\nnot loaded at start\n",
+    ".claude/rules/project-map.md": "---\npaths:\n  - src/**\n---\n\ngenerated from the structure\n",
     ".claude/agents/worker.md": "---\nname: worker\n---\n\nsix seven\n",
     ...files,
   });
@@ -39,36 +40,91 @@ async function check(files: Record<string, string>) {
 }
 
 describe("checkWordCaps", () => {
-  test("lowers a cap its role went under, counting only rules without paths", async () => {
+  test("seeds a cap per role and per authored rule with paths", async () => {
+    const { failure, caps } = await check({});
+
+    expect(failure).toBeUndefined();
+
+    expect(caps).toEqual({
+      "agent:worker": 7,
+      "main": 5,
+      "rule:scoped": 4,
+    });
+  });
+
+  test("lowers a cap its role or rule went under, counting only rules without paths at start", async () => {
     const { failure, caps } = await check({
-      [capsFile]: JSON.stringify({ "agent:worker": 9, "main": 6 }),
+      [capsFile]: JSON.stringify({
+        "agent:worker": 9,
+        "main": 6,
+        "rule:gone": 3,
+        "rule:scoped": 8,
+      }),
     });
 
     expect(failure).toBeUndefined();
 
-    expect(caps).toEqual({ "agent:worker": 7, "main": 5 });
+    expect(caps).toEqual({
+      "agent:worker": 7,
+      "main": 5,
+      "rule:scoped": 4,
+    });
   });
 
-  test("fails on a role over its cap, keeping the cap", async () => {
+  test("fails on a role or rule over its cap, keeping the cap", async () => {
     const { failure, caps } = await check({
-      [capsFile]: JSON.stringify({ "agent:worker": 6, "main": 5 }),
+      [capsFile]: JSON.stringify({
+        "agent:worker": 6,
+        "main": 5,
+        "rule:scoped": 3,
+      }),
     });
 
     expect(String(failure?.error)).toContain(
       "agent:worker: 7 words, 1 over its word cap of 6",
     );
 
-    expect(caps).toEqual({ "agent:worker": 6, "main": 5 });
+    expect(String(failure?.error)).toContain(
+      "rule:scoped: 4 words, 1 over its word cap of 3",
+    );
+
+    expect(caps).toEqual({
+      "agent:worker": 6,
+      "main": 5,
+      "rule:scoped": 3,
+    });
   });
 
-  test("moves the caps of the former word-budgets file to word-caps", async () => {
-    const { failure, caps, former } = await check({
-      [formerCapsFile]: JSON.stringify({ "agent:worker": 7, "main": 5 }),
+  test("seeds a missing rule cap beside existing caps", async () => {
+    const { failure, caps } = await check({
+      [capsFile]: JSON.stringify({ "agent:worker": 7, "main": 5 }),
     });
 
     expect(failure).toBeUndefined();
 
-    expect(caps).toEqual({ "agent:worker": 7, "main": 5 });
+    expect(caps).toEqual({
+      "agent:worker": 7,
+      "main": 5,
+      "rule:scoped": 4,
+    });
+  });
+
+  test("moves the caps of the former word-budgets file to word-caps", async () => {
+    const { failure, caps, former } = await check({
+      [formerCapsFile]: JSON.stringify({
+        "agent:worker": 7,
+        "main": 5,
+        "rule:scoped": 4,
+      }),
+    });
+
+    expect(failure).toBeUndefined();
+
+    expect(caps).toEqual({
+      "agent:worker": 7,
+      "main": 5,
+      "rule:scoped": 4,
+    });
 
     expect(former).toBe(false);
   });

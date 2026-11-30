@@ -4,7 +4,7 @@ import { integer, minValue, number, pipe, record, string } from "valibot";
 
 import { parseJson } from "#foundation/json/index";
 import { validate } from "#foundation/options/index";
-import { agentsFile } from "#metalbrain/instructions/constants";
+import { agentsFile, rulesDirectory } from "#metalbrain/instructions/constants";
 import { parseInstruction } from "#metalbrain/instructions/index";
 import { throwViolations } from "#metalbrain/records/index";
 import {
@@ -14,11 +14,11 @@ import {
   claudeSkillsDir,
   mainRole,
 } from "#metalbrain/runtimes/constants";
+import { listLocationGlobs, type LoadedConfig } from "#project/config/index";
 import {
   formerWordCapsFile,
   wordCapsFile,
 } from "#tools/metalbrain/claude/constants";
-import type { LoadedConfig } from "#project/config/index";
 import type { File } from "#types/File";
 
 const wordCapsSchema = record(string(), pipe(number(), integer(), minValue(0)));
@@ -31,19 +31,73 @@ function countLoadedWords(text: string): number {
   return trimmed === "" ? 0 : trimmed.split(/\s+/).length;
 }
 
-async function readStartWords(
+interface LoadedWords {
+  words: number;
+  scoped: boolean;
+}
+
+async function readLoadedWords(
   { filesystem }: LoadedConfig["context"],
   file: File,
-): Promise<number> {
+): Promise<LoadedWords> {
   const content = await filesystem.read(file);
 
   if (content == null) {
-    return 0;
+    return { words: 0, scoped: false };
   }
 
   const { body, paths } = parseInstruction(content, file);
 
-  return paths === undefined ? countLoadedWords(body) : 0;
+  return { words: countLoadedWords(body), scoped: paths !== undefined };
+}
+
+async function readStartWords(
+  context: LoadedConfig["context"],
+  file: File,
+): Promise<number> {
+  const { words, scoped } = await readLoadedWords(context, file);
+
+  return scoped ? 0 : words;
+}
+
+async function listGeneratedRules(config: LoadedConfig): Promise<Set<File>> {
+  const resources = await config.resolve("resources");
+
+  const located = resources.get("agents.generatedRules");
+
+  if (located === undefined) {
+    return new Set();
+  }
+
+  return new Set(
+    await config.context.filesystem.glob(listLocationGlobs(located.location)),
+  );
+}
+
+async function measureScopedRules(config: LoadedConfig): Promise<WordCaps> {
+  const { context } = config;
+
+  const generated = await listGeneratedRules(config);
+
+  const rules: WordCaps = {};
+
+  for (const file of await context.filesystem.glob(claudeRulesGlob)) {
+    if (generated.has(file)) {
+      continue;
+    }
+
+    const { words, scoped } = await readLoadedWords(context, file);
+
+    if (!scoped) {
+      continue;
+    }
+
+    const name = posix.relative(rulesDirectory, file).replace(/\.md$/, "");
+
+    rules[`rule:${name}`] = words;
+  }
+
+  return rules;
 }
 
 // @debt the main session also loads every skill and agent description through its listings, which no role counts
@@ -114,14 +168,13 @@ async function readWordCaps({
 }
 
 /**
- * Measures each Claude role's words loaded at start, `CLAUDE.md`, `AGENTS.md`
- * and the rules without `paths`, plus its agent file or skill, against its
- * cap in `.engrenage/word-caps.json`: seeds the file when absent, lowers each
- * cap its role went under and drops gone roles. Does nothing unless `claude`
- * is a preferred agent.
+ * Caps in `.engrenage/word-caps.json` each Claude role's words loaded
+ * at start, and each rule with `paths` sync does not generate, as
+ * `rule:<path under the rules directory>`: seeds the file and each missing rule
+ * cap, lowers caps and drops gone keys. Does nothing unless `claude` is preferred.
  *
- * @throws {Error} When a role exceeds its word cap or has none, or both
- * cap files exist.
+ * @throws {Error} When a role or rule exceeds its word cap, a role has none,
+ * or both cap files exist.
  */
 export async function checkWordCaps(config: LoadedConfig): Promise<void> {
   const { context } = config;
@@ -132,7 +185,9 @@ export async function checkWordCaps(config: LoadedConfig): Promise<void> {
     return;
   }
 
-  const measured = await measureRoles(context);
+  const rules = await measureScopedRules(config);
+
+  const measured = { ...(await measureRoles(context)), ...rules };
 
   const content = await readWordCaps(context);
 
@@ -143,11 +198,13 @@ export async function checkWordCaps(config: LoadedConfig): Promise<void> {
     ));
   }
 
-  const caps: WordCaps = validate(
+  const recorded: WordCaps = validate(
     wordCapsSchema,
     parseJson(content, wordCapsFile),
     wordCapsFile,
   );
+
+  const caps: WordCaps = { ...rules, ...recorded };
 
   const settled: WordCaps = {};
 
@@ -179,5 +236,8 @@ export async function checkWordCaps(config: LoadedConfig): Promise<void> {
     await context.filesystem.write(wordCapsFile, next);
   }
 
-  throwViolations(`Roles over their word caps in ${wordCapsFile}:`, violations);
+  throwViolations(
+    `Roles and rules over their word caps in ${wordCapsFile}:`,
+    violations,
+  );
 }

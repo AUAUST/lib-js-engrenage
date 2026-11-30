@@ -1212,3 +1212,8 @@ entries:
     tried: filtered chained add output to ID lines
     stopped: nothing written, error hidden; reran unfiltered
     created: 2026-11-30T19:58:00Z
+  - id: FR-15cc14
+    subject: gate fixer rewraps edited JSDoc
+    tried: scripted string replace after gate
+    stopped: replace missed rewrapped text; edited directly
+    created: 2026-11-30T20:05:00Z
