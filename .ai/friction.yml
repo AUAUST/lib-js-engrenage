@@ -1477,3 +1477,8 @@ entries:
     tried: holding a writer diff on a hold branch as snap
     stopped: commit gate fails on word-caps overrun; work left uncommitted in main
     created: 2026-11-29T21:05:42Z
+  - id: FR-db3eaa
+    subject: echo separator starting with =
+    tried: echo ===== between cat calls
+    stopped: shell-trap hook refused it; quoted the separator
+    created: 2026-11-30T00:53:17Z

@@ -34,13 +34,13 @@ Give a `report` issue the parts of your report as `##` sections, linking each is
 
 A brief listing the facts wanted back sets your report's parts. Otherwise report these, dropping a part that would be empty:
 
-| Part           | Holds                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------ |
-| Concern        | The question asked of the material, or the concern behind the request, and its cause                   |
-| Ideal          | For a change: the soundest solution, and how far what exists already supports it                       |
-| Reach          | For a change, what the ideal alters against what the request names; otherwise what the findings affect |
-| Recommendation | What to adopt now, with the alternatives discarded and why                                             |
-| Findings       | The findings of the method's passes                                                                    |
-| Questions      | Worded by the decision protocol                                                                        |
+| Part           | Holds                                                                                                                             |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Concern        | The question asked of the material, or the concern behind the request, and its cause; any reading of them you doubt, beside yours |
+| Ideal          | For a change: the soundest solution, and how far what exists already supports it                                                  |
+| Reach          | For a change, what the ideal alters against what the request names; otherwise what the findings affect                            |
+| Recommendation | What to adopt now and the premise it rests on, with the alternatives discarded and why                                            |
+| Findings       | The findings of the method's passes                                                                                               |
+| Questions      | Worded by the decision protocol                                                                                                   |
 
 Name each issue and backlog entry you created or edited with what it now records, or with its diff where the issue-drafts rule has you report one.

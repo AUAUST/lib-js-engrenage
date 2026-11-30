@@ -249,3 +249,12 @@ entries:
     facts:
       - "issue-drafts rule › Bodies moves item facts and decisions out of Context (pass 3 of #1073 batch 1)"
     created: 2026-11-30T00:36:49Z
+  - id: BL-89dddf
+    title: Decisions recorded without a premise have no stated reading
+    sites:
+      - data/metalbrain/sections/precedence.md:15
+    why: Issues and records written before premises keep premise-less decisions until next edited; Precedence binds a decision only while its premise holds
+    want: Every role reads a premise-less decision the same way; the analysis method alone states one reading
+    facts:
+      - shared/analysis.md › Decisions reads it by the premise its context implies, named as inferred (#1085 writer pass)
+    created: 2026-11-30T00:53:10Z

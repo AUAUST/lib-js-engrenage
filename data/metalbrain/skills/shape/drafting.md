@@ -8,7 +8,7 @@ An issue still holding **Steps**: convert it by this file before editing or disp
 <!-- @end -->
 
 1. Create the issue draft as soon as a request's scope is clear, and update it each time the discussion settles a point, so the user follows the direction in the draft as it forms.
-2. Once the draft is settled, check it against the issue-drafts rule › Size: when it holds more than one agent's worth, follow the shape skill's §Growing scope instead of splitting it yourself. Otherwise offer the user in one message the choice between publishing it then dispatching, and dispatching straight from the draft. Publish only on that choice: it replaces the issue-drafts rule's default publishing.
+2. Once the draft is settled, check it against the issue-drafts rule › Size: when it holds more than one agent's worth, follow the shape skill's §Growing scope instead of splitting it yourself. Otherwise publish it and dispatch it, or dispatch it straight from the draft when the user asked for that. This replaces when the issue-drafts rule has you publish and report diffs: each claimed issue's diff goes into your next message once published, since the user followed the draft as it formed.
 3. Dispatch only issues of one agent's worth: an issue with sub-issues through them one at a time in order, then, unless it holds **Housekeeping** (below), the issue itself, whose worker completes its **Done when** on what they landed. Brief the worker with `Issue: <owner>/<repo>#<n>` for a published issue, `Draft: <absolute path>` for a draft.
 4. Commit a published issue's work with `Closes #<n>`. Delete a draft never published once its work's review and commit are done; the worker never deletes it.
 

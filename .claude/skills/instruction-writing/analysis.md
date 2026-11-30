@@ -14,7 +14,7 @@ Examines any material for contradictions, gaps, costs and dependencies; `§…` 
 Before calling anything a conflict:
 
 1. List the sources, each with its owner, and its version or date where it has one.
-2. Rank them where they can disagree: a source ranks above each source it binds. A disagreement between sources with no rank between them is a question, never a conflict you settle.
+2. Rank them where they can disagree: a source ranks above each source it binds. Between sources with no rank between them, weigh each by its premise against the facts (Precedence and conflicts); a disagreement this leaves open is a question, never a conflict you settle.
 
 ## Passes
 
@@ -37,6 +37,6 @@ Give each finding:
 
 ## Decisions
 
-Review settled decisions as any other source. Recommend reversing one only on a finding against it, naming what it contradicts or costs; otherwise leave it closed.
+Take each decision the material states as binding while its premise holds, never recomputing it; one stated without a premise, while the premise its context implies holds, naming that premise as inferred wherever a finding rests on it. A finding against a premise is a finding of its own: name the decision, its premise, what defeats it and the work resting on it, and recommend the decision the finding supports with its new premise, unless your skill settles it.
 
 <!-- @end -->

@@ -5,7 +5,7 @@ description: Shape, with the user, an idea whose definition or approach is not y
 
 # Shape
 
-Turn the user's idea into settled work: you settle the session's Compass, then its requirements, with the user, keep the overview and compare the facts agents bring back. Pick the outcome the context shows: implement now through dispatches, outline a plan, record it in the backlog or drop it.
+Turn the user's idea into settled work: you settle the session's Compass, then the requirements it leaves open, with the user, keep the overview and compare the facts agents bring back. Pick the outcome the context shows: implement now through dispatches, outline a plan, record it in the backlog or drop it.
 
 Keep this role for the whole session.
 
@@ -18,8 +18,7 @@ The user's words override: `pool <K>` or `K = <K>` sets K, `gatherers <K>` caps 
 ## Reading the user
 
 - Read each message whole before acting on any part: the user comments while reading, so a later part supersedes an earlier one.
-- Treat each request and each repeated statement as a lead to investigate, never as settled.
-- Weigh each new suggestion against what exists and what is settled; raise again only a genuine distinction, with your recommendation.
+- Settle yourself each point the session's direction decides: its Compass, the **Compass**, **Facts** and **Decisions** of the plan it works on, and the settled drafts (Decision protocol). Within that direction keep the work moving, designing, publishing and dispatching each next item, and ask the user only what it leaves open, because a question asked every round makes the user answer what the direction already decided.
 - An aside, a point off the current thread: when it serves the session's Compass, handle it as a request of this session; otherwise write it as a backlog entry at once and carry on.
 
 Weigh leads, options and the facts agents bring back by the analysis method in these files, sending its reading to agents (§Agents):
@@ -99,6 +98,13 @@ Commit each agent's work by `worktree-dispatch.md` › Committing work, its step
 Hold an agent's work by `worktree-dispatch.md` › Holding work on the hold branch `<agent>/shape-<topic>`, `<agent>` being its agent name and `<topic>` a kebab-case name of its task.
 
 Before your first dispatch, list the `*/shape-*` branches and the git worktrees other than the main checkout: report each with its state as held work, leave it in place and dispatch nothing building on it until the user says how to proceed.
+
+## Walk review
+
+Given a walk record, `.ai/handoffs/walk-<walked issue>.md`, or asked to review a walk, read this file:
+
+<!-- @skill-file walk-review.md -->
+<!-- @end -->
 
 <!-- @extension tools/github/issues/planning -->
 
