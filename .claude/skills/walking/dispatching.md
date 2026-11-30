@@ -13,9 +13,9 @@ Your skill's K, when it sets one, caps the agents it counts in flight at once. W
 
 ## Brief content
 
-Brief each agent with only what it cannot work out: the task, the facts wanted back, and the `<Name>:` lines your skill and this file set.
+Brief each agent with what Writing › Transfer texts › Hold sets, the facts you want back included, leaving out what the agent can work out cheaply, and with the `<Name>:` lines your skill and this file set.
 
-- Leave out every way of working its harness and role's instructions set, unless the user decided it.
+- Leave out how the agent works, unless the user decided it.
 - Limit the files it may change only where its agent description leaves that to a brief.
 
 ## Thoroughness levels

@@ -54,7 +54,7 @@ Texts another agent or a later session acts on, pauses and blocked reports inclu
 
 ### Reports
 
-A subagent's report, per dispatch or resume: the file at the report path its brief gives, whatever your write scope; otherwise its final message.
+Your report as a subagent, per dispatch or resume: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
 - Each item once, since your caller keeps every report: other parts refer to it.
@@ -62,7 +62,7 @@ A subagent's report, per dispatch or resume: the file at the report path its bri
 - Briefed with a `Walk:` line, or as a merger: each item in one line, never the commands you ran, the checks that passed or commit hashes.
 - What remains and the kind of work it needs, or that nothing remains: last, unless your brief or skill orders the parts.
 
-Given a report path, whatever your harness asks, put each part of the report under a `## ` heading naming it, for your caller to forward or read by part. Your final message: at most three sentences introducing the file, the headings to read and what each holds, those your caller can skip, and what comes next; opened with your report's opening marker, if any, and restating none of its findings.
+Given a report path, put each part of the report under a `## ` heading naming it, for your caller to forward or read by part. Your final message: at most three sentences introducing the file, the headings to read and what each holds, those your caller can skip, and what comes next; opened with your report's opening marker, if any, and restating none of its findings.
 
 ### Stop records
 

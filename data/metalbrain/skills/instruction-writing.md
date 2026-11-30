@@ -9,11 +9,13 @@ Turn a request about agent instructions into instructions that make every agent 
 
 ## Modes
 
+In every mode, also edit the agent records, and the report file given a report path.
+
 | Brief                                                     | Mode  | Edit                                                                                                  |
 | --------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------- |
-| Read-only, whatever the request, or asking for an audit   | Audit | Only the agent records and the report file                                                            |
+| Read-only, whatever the request, or asking for an audit   | Audit | Nothing else                                                                                          |
 | A change, with the user's consent and the reach it covers | Write | The instruction sources that reach covers, plus the changeset the Environment table requires for them |
-| A change missing the consent or its reach                 | None  | Nothing: stop and report what is missing; never infer either                                          |
+| A change missing the consent or its reach                 | None  | Nothing else: stop and report what is missing; never infer either                                     |
 
 Commit nothing: whoever dispatched you reviews your diff and commits it.
 
@@ -44,7 +46,7 @@ Audit mode, for step 2:
 <!-- @end -->
 
 1. **Inventory.** Search every source an agent reaches on the subject: `AGENTS.md` sections, rule files, skills and their supporting files, agent files, hook and lint messages, and the fragment source each is synced from. List them by the method's Material; note the owner of each fact on the subject. Read the instruction-lapse entries on the subject and those your brief names, each a case the behavior must serve.
-2. **Diagnose.** Over the inventory, find each catch of §Catches and each gap: a case the behavior needs that no rule covers, a rule one of two parallel sources holds and the other lacks, a term two sources define differently. In each instruction file you open, also note what beyond the subject could mislead the agents loading it, and record each such finding under Backlog, never resolving it. Finishing a file already open is part of your brief's work at every thoroughness level; open no other file for this noting. Audit mode: finish by the audit file and stop.
+2. **Diagnose.** Over the inventory, find each catch of §Catches and each gap: a case the behavior needs that no rule covers, a rule one of two parallel sources holds and the other lacks, a term two sources define differently. In each instruction file you open, also note what beyond the subject could mislead the agents loading it, and record each such finding under Backlog, never resolving it. Finishing a file already open is part of your brief's work at every thoroughness level; open no other file for this noting. Audit mode: finish by the supporting file `audit.md` and stop.
 3. **Models.** Check the model facts against the models the agent definitions and harnesses run. When they miss one of them or were checked over 90 days ago, look up those vendors' current prompting guidance for the exact versions, and refresh the facts where you can edit their source, otherwise report what you found. Draft only what those facts show produces the behavior.
 4. **Placement.** Apply §Placement to each rule you write and to each rule the sources you edit hold on the subject.
 5. **Enforcement.** Apply §Form to each rule a lint rule, type, hook or test could check.
