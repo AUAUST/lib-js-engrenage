@@ -81,7 +81,7 @@ Write **Facts** and **Decisions** as flat bulleted lists, one fact with its sour
 - Other sections: as complete as the item's agent needs.
 - A segment's **Done when**: never the next item's or the parent's requirement, nor a restatement of its members' facts.
 - Never restate the project's instructions: agents follow them for everything an issue does not say.
-- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Decisions** each point the user decided, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the user did not decide. Its code and the checks it adds take **Tests** as any item.
+- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Decisions** the points Writing names as decided, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the user did not decide. Its code and the checks it adds take **Tests** as any item.
 
 <!-- @file .ai/backlog/index.yml -->
 
@@ -138,7 +138,7 @@ Write and edit issues as local drafts in `.ai/issues/`, revised as the work and 
 - Read an issue from `.ai/issues/` when it holds a copy, and fetch it from GitHub only otherwise.
 - Create an issue with `pnpm metalbrain planning issue create <type> [--slug <slug>] [--repo <name>] [--parent <ref> [--after <ref>]]`: it writes the manifest and body skeleton and lists the draft in its parent's `subIssues`.
 - Claim an issue on its first edit with `pnpm metalbrain planning issue claim <refs>`. Claim another repository's issue as `<repo>.123`: it takes no `drafting` lock. When it records `claim: existing`, report it and keep working.
-- An issue whose body predates its type's current sections: bring that issue alone to them when you edit it, migrating no other. A decision stating no premise takes the one its issue, ancestors or linked discussion give; when none does, ask the user for it, never inventing one.
+- An issue whose body predates its type's current sections: bring that issue alone to them when you edit it, migrating no other.
 - Fill or remove every section `create` writes, to match the §Bodies shape you mean the item to take.
 - Order children only through their parent's `subIssues`: `publish` attaches and orders sub-issues and renders a plan's **Roadmap**, each header's ancestor chain and the **Re-split log**, refusing a re-split without its `resplit` reason. Write none of them by hand.
 - End each round with the drafts it changed and the changes waiting on each question you asked.

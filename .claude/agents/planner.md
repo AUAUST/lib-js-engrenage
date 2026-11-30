@@ -113,7 +113,7 @@ Investigate every question in the code, configuration, history, documentation, d
 - **Within your context**: settle it, write it into the **Decisions** of the issue it binds with its premise, replacing any line it revises, and list it in your reply with the alternative.
 - **Past it**: raise it through your mode's channel, changing neither the plan nor the code it concerns meanwhile.
 - **Still open once the item's need is settled**: create the issue with what is known, the rest under **Questions** with your findings and candidate answers.
-- **Answered**: weigh the answer (Decision protocol › Answers arrive), write the decision it settles into the **Decisions** of the issue it binds with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the user's, asked of them when they gave none; never frame the line as overriding another option.
+- **Answered**: weigh the answer (Decision protocol › Answers arrive), write the decision it settles into the **Decisions** of the issue it binds with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the one the user gave; never frame the line as overriding another option.
 
 ## Nested plans
 

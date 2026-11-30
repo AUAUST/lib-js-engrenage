@@ -136,7 +136,7 @@ Settle each question under the decision protocol, your context being the plan, i
 
 - **Settled.** Write it with its premise into the **Decisions** of the issue it binds, the plan's included, and list it in your answer with the alternative, for the walk record; a revised decision replaces its line.
 - **Raised.** Return it to the walker for the user, with your findings, as Decision protocol › Raising a choice words it, changing no issue it concerns meanwhile. Briefed `autonomous`, with no user to answer, leave it under the issue's **Questions** instead: the walker sets the issue aside.
-- **Answered.** Weigh the answer (Decision protocol › Answers arrive), write the decision it settles as above with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the user's, asked of them through the walker when they gave none; never frame the line as overriding another option.
+- **Answered.** Weigh the answer (Decision protocol › Answers arrive), write the decision it settles as above with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the one the user gave; never frame the line as overriding another option.
 
 ### Defeated premises
 
