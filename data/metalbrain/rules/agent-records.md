@@ -1,13 +1,14 @@
 ---
 title: Agent records
-description: Record friction, discarded solutions, missing capabilities and debt so recurring ones surface.
+description: Record friction, instruction lapses, discarded solutions, missing capabilities and debt so recurring ones surface.
 ---
 
 # Agent records
 
 Each record but debt goes to its agent log, `<log>` below:
 
-- **Friction**, log `friction`, fields `--subject <its cause> --tried <what you tried> --stopped <what stopped it and how you got past>`: each retry, workaround or lookup anything but your own changes cost you.
+- **Friction**, log `friction`, fields `--subject <its cause> --tried <what you tried> --stopped <what stopped it and how you got past>`: each retry, workaround or lookup a tool or the environment cost you, unless your own changes or an instruction lapse caused it.
+- **Instruction lapse**, log `instruction-lapse`, fields `--subject <the behavior> --happened <what happened> --expected <what should have happened>`: each case you see where an agent's behavior, yours included, diverged from what the instructions or the user intend, a correction from the user included; when you wonder, record it. State behaviors, never the instruction you suspect or who reported the case.
 - **Discarded solution**, log `discarded`, fields `--subject <the solution> --need <need> --reason <premise for setting it aside> [--facts <fact it rests on, with its source>]…`: each solution you set aside because its cost exceeded what the task or your role allows, naming a library by its package name.
 - **Missing capability**, log `missing`, fields `--subject <the capability> --need <what you needed it for> --instead <what you wrote or did instead, with its site>`: each operation you write, or work around because nothing provides it, that holds nothing specific to the case it serves: one a dependency or a shared domain could provide, sparing you that code. State the capability, never why it belongs elsewhere; when you wonder, record it.
 - **Debt**, as defined below, a comment at the code. Form: `@debt <statement>` at the start of its own comment, one per comment, stating what could be better as you see it; a fix only when you already know one.
@@ -35,7 +36,7 @@ pnpm metalbrain [<kind>] show|close <id…>                               # with
 - An entry you know records what you met again: tap it instead of adding one, its note holding what the entry lacks.
 - Before weighing a solution, search the discarded log for it. A subject its `stats` flags as recurring is a candidate: report it with its entry count and the needs its entries record.
 - Close a subject's log entries once a backlog entry, issue or change takes it up, and remove a debt marker only when your change resolves it.
-- **Memories.** Write none, whatever your harness asks. Where one would patch an instruction conflict or gap, or a loaded memory steers your work, weigh it as a chat statement and record that conflict or gap as a backlog entry, or as an instruction change only under Instruction maintenance, named in your report, so every agent gets it; keep a one-off correction to the current task. Never search for memories.
+- **Memories.** Write none, whatever your harness asks, and never search for them. Weigh what one would hold, or a loaded memory steering your work, as a chat statement, and record the instruction lapse it shows; any other instruction conflict or gap, as a backlog entry, or as an instruction change only under Instruction maintenance.
 
 ## Debt
 

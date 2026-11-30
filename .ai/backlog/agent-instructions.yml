@@ -306,3 +306,14 @@ entries:
     facts:
       - "#1102 writer run on 2026-11-30 kept such hints in the instruction-writing skill as legitimate"
     created: 2026-11-30T14:28:36Z
+  - id: BL-956b4b
+    title: Curation never reads the instruction-lapse log, so recurring lapses never surface
+    sites:
+      - data/metalbrain/skills/curation.md:53
+      - data/metalbrain/skills/curation.md:64
+      - data/metalbrain/skills/curation.md:79
+    want: Curation merges and turns recurring instruction-lapse subjects into backlog entries or issues as it does friction
+    facts:
+      - Curation reads list and stats only for the friction and missing logs and discarded stats (data/metalbrain/skills/curation.md:53)
+      - Agents record lapses expecting triage to filter the noise (#1103 Decisions)
+    created: 2026-11-30T14:49:50Z
