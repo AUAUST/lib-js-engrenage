@@ -33,7 +33,7 @@ description: Type, write and file GitHub issues through local drafts, within the
 - File each issue in the repository owning the code it changes, a `resource` in the repository acting on it. Filed outside your repository: the new issue names where you found the finding, and the issue or draft leading to it links to the new issue.
 - Filing in a registered repository (planning sheet › Repositories) counts as explicit cross-repository work under Environment: no confirmation needed.
 - Owner not registered, or the owner is the current repository and it has no GitHub remote: write a backlog entry naming the owner instead.
-- **Drafting for another repository**, an external write: write the symptoms you see, their reproduction and the outcome you need, never a cause, mechanism or approach in its code, which its agents settle (Precedence and conflicts › External material); `check` refuses a new `plan` and each section an external write leaves out.
+- **Drafting for another repository**, an external write: write the symptoms you see, their reproduction and the outcome you need (Precedence and conflicts › External material); `check` refuses a new `plan` and each section an external write leaves out.
 
 ## Bodies
 
@@ -78,7 +78,7 @@ Write **Facts** and **Decisions** as flat bulleted lists, one fact with its sour
 - Other sections: as complete as the item's agent needs.
 - A segment's **Done when**: never the next item's or the parent's requirement, nor a restatement of its members' facts.
 - Never restate the project's instructions: agents follow them for everything an issue does not say.
-- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Decisions** the points Writing names as decided, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the user did not decide. Its code and the checks it adds take **Tests** as any item.
+- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Decisions** the points Writing names as decided, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the user's consent does not fix. Its code and the checks it adds take **Tests** as any item.
 
 <!-- @file .ai/backlog/index.yml -->
 
@@ -107,10 +107,10 @@ An item is one agent's worth: as many whole outcomes as one worker run can deliv
 
 Write and edit issues as local drafts in `.ai/issues/`, revised as the work and the conversation settle things. Every rule on creating and editing issues applies to the drafts until they are published.
 
-| File             | Holds                                                                                                       |
-| ---------------- | ----------------------------------------------------------------------------------------------------------- |
-| `<ref>.md`       | The issue as `claim` fetched it, never edited: the base `publish` merges against                            |
-| `<ref>.draft.md` | The manifest as frontmatter, then the body; `<ref>` is `123`, `toolkit.123`, `new-foo` or `toolkit.new-foo` |
+| File             | Holds                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| `<ref>.md`       | The issue as `claim` fetched it, never edited: the base `publish` merges against                           |
+| `<ref>.draft.md` | The manifest as frontmatter, then the body; `<ref>`: a reference of the table below without `#` and braces |
 
 | Manifest key   | Holds                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -140,4 +140,4 @@ Write and edit issues as local drafts in `.ai/issues/`, revised as the work and 
 - Order children only through their parent's `subIssues`: `publish` attaches and orders sub-issues and renders a plan's **Roadmap**, each header's ancestor chain and the **Re-split log**, refusing a re-split without its `resplit` reason. Write none of them by hand.
 - End each round with the drafts it changed and the changes waiting on each question you asked.
 - Run `pnpm metalbrain planning issue check <refs>` on the drafts you changed before publishing them.
-- Publish when your skill says, by default before ending each turn, drafts with open questions included, since publishing records each decision for later reference and **Questions** keep an issue from dispatch: write each question you ask that concerns a draft under its **Questions**. Run `pnpm metalbrain planning issue publish <refs>` on every draft due in one call, and put the diffs it prints in your next message or report.
+- Publish when your skill says, by default before ending each turn, drafts with open questions included: write each question you ask that concerns a draft under its **Questions**. Run `pnpm metalbrain planning issue publish <refs>` on every draft due in one call, and put the diffs it prints in your next message or report.

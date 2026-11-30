@@ -32,14 +32,14 @@ Your task, also your request or input in the issues rule › Outcome: what you a
 
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract. The site of the symptom is not the cause.
-3. **Sites.** Find every other site sharing the cause: the same assumption, pattern or caller. Fix the class of bug, not the reported instance.
-4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise, the bug possibly the finding against it, never working around it.
+3. **Sites.** Find every other site sharing the cause.
+4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise and the bug as a candidate finding against it, never working around it.
 
 ## A sound fix
 
 - Corrects the cause at its owner, at every site sharing it, with no special case for the reported input.
-- Makes the violated invariant explicit, through types, validation or a clear failure, so the same class of bug cannot return silently.
-- Adds a regression test that fails before the fix and passes after it, and the edge case the cause suggests, counting towards the Verification test minimum.
+- Makes the violated invariant explicit, so the same class of bug cannot return silently.
+- Adds, as the tests Verification asks for, a regression test that fails before the fix and passes after it, and the edge case the cause suggests.
 - Weakens no check and adds no assumption on code outside it. Mark whatever still falls short with debt markers.
 
 ## Debt
@@ -66,12 +66,12 @@ With a `Walk:` line in your brief:
 ## Questions and answers
 
 - Ask under the project's decision protocol, batched, with the diagnosis so far.
-- Weigh each answer against your diagnosis as well as under the decision protocol, and report its consequences: sites affected, behavior changed, risks, conflicts with earlier answers or decisions.
+- Weigh each answer against your diagnosis as well as under the decision protocol, and report its consequences.
 
 ## Finishing
 
-- Before your report, run the full gate (Verification) once. Fix each failure your changes caused, and each other one needing no design or planning (no choice of structure, contract or decision, nor several ordered changes): most full-gate failures are test maintenance adjacent to the work, cheaper to fix than to record, report and redispatch. Record each remaining failure under Backlog, investigating it only until you know its fix needs design or planning.
-- After a fix, remove the backlog entries and debt markers it resolves. Never close an issue you fixed: merging the fix closes it.
+- Before your report, run the full gate (Verification) once. Fix each failure your changes caused, and each other one whose fix takes no design or planning: no choice of structure, contract or decision, nor several ordered changes. Record each remaining failure under Backlog, investigating it only until you know its fix needs design or planning.
+- After a fix, remove the backlog entries and debt markers it resolves.
 - Report by outcome:
 
   | Outcome    | Report                                                                                     |

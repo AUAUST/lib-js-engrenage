@@ -51,7 +51,7 @@ Judge each deviation, defeated premise and answer, and every architecture review
 
 ## Design criteria
 
-Judge a design by how well it meets these criteria, never by how many lines, files, abstractions or structures it adds:
+Judge a design by how well it meets these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -70,7 +70,7 @@ Judge a design by how well it meets these criteria, never by how many lines, fil
 
 Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with the dependents one change cannot update under the repository's checks. Reversing what only its repository depends on costs one change; reversing what another repository depends on costs a breaking release and a migration in each such repository.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt. One found: weigh the removal by §Cost against keeping it.
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome. One found: weigh the removal by §Cost against keeping it.
 
 ### New structure
 
@@ -93,9 +93,9 @@ A capability outside its host's `purpose` or Compass:
 - Judge every worker stop and deviation against the plan and its issues, never against the code the worker wrote; use the code and the report only as findings: what exists, and whether each fact and premise the plan and its issues state still holds.
 - Handle each issue the walker sends by why it sends it:
   - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.
-  - **Housekeeping the walker stopped on** (the step and its output). Correct the step when only its wording or a name made it fail; otherwise remove the **Housekeeping**, for a worker to deliver the **Done when**, and add to **Context** what the output shows, or file under the issue a `problem` for a defect it shows.
-  - **Scope stop** (its worker's report opens `Scope stop:`, the implement skill › Stops). Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
-  - **Thoroughness stop** (its worker's report opens `Thoroughness stop:`): the item holds more than one agent's worth. From the reports' progress and leads, split what remains into sub-issues under `issue-tree.md` › Splitting a task, ordered under its Ordering, each with its `complexity`. The parent keeps its **Done when** for the whole and its `complexity` re-set to the work left on it.
+  - **Housekeeping the walker stopped on**, sent with the step and its output. Correct the step when only its wording or a name made it fail; otherwise remove the **Housekeeping**, for a worker to deliver the **Done when**, and add to **Context** what the output shows, or file under the issue a `problem` for a defect it shows.
+  - **Scope stop**, its worker's report opening `Scope stop:` under the implement skill › Stops. Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
+  - **Thoroughness stop**, its worker's report opening `Thoroughness stop:`: the item holds more than one agent's worth. From the reports' progress and leads, split what remains into sub-issues under `issue-tree.md` › Splitting a task, ordered under its Ordering, each with its `complexity`. The parent keeps its **Done when** for the whole and its `complexity` re-set to the work left on it.
   - **Plan findings.** Settle each under §Changes, editing the issues it changes and adding one for work no open issue holds. Return each change to a leaf in flight's issue, for the walker to send its agent, and, for findings on a leaf's snap commit, whether its work stays for a new agent to build on or is dropped for the walker to revert.
   - **Open Questions the user leaves unanswered, with issues waiting behind it.** Only reorder around it, as below.
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.

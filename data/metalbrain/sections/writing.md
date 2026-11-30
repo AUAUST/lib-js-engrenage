@@ -6,9 +6,10 @@ description: Write every text densely, once, in the structure its content has.
 ## Writing
 
 - Apply these rules to everything you write but code.
-- An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user explicitly decided, wording included, as a decision with its premise (Precedence and conflicts). It never holds the cases a rule must cover, nor a rule, wording or location the user did not decide. Confirm with the user a concern you inferred from cases alone before filing.
+- An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent to the change fixes, wording included, as a decision with its premise (Precedence and conflicts). It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
-- State each idea exactly, with its premise in one clause, in the fewest words that keep a single reading: no hedging, vague wording, repetition or sentence the reader would not miss, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
+- State each decision with its premise in one clause (Precedence and conflicts).
+- State each idea exactly, in the fewest words that keep a single reading: no hedging, vague wording, repetition or sentence the reader would not miss, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
 
 ### Structure
 
@@ -23,7 +24,7 @@ description: Write every text densely, once, in the structure its content has.
 
 - Choose a table for the mapping it makes visible, never for density alone: rows that need sentences to read, or columns most rows leave empty, belong in a list.
 - Draw any hierarchy or flow before describing it, and describe only what the figure does not show.
-- Never use images or inline SVG: agents cannot read them back. Use other diagram languages only where the project already does.
+- Never use images or inline SVG. Use other diagram languages only where the project already does.
 - Report consequences and results, never what the diff already shows: what now behaves differently and what the reader must know or do.
 
 ### Transfer texts
@@ -39,7 +40,7 @@ Texts another agent or a later session acts on, pauses and blocked reports inclu
 Your report as a subagent, per dispatch or resume: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
-- Each item once, since your caller keeps every report: other parts refer to it.
+- Each item once: other parts refer to it.
 - Each file named repo-relative, in each item about it: no closing list of files, even where your harness asks for absolute paths.
 
 <!-- @extension tools/github/issues/planning -->

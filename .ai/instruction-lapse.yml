@@ -30,10 +30,6 @@ taps:
   - {id: IL-6d6694, at: 2026-11-30T14:54:11Z, note: "carried tap on FR-20c216: zsh = word in echo separator"}
   - {id: IL-6d6694, at: 2026-11-30T14:54:11Z, note: "carried tap on FR-db3eaa: zsh equals-word hook"}
   - {id: IL-6d6694, at: 2026-11-30T14:54:12Z, note: "carried tap on FR-db3eaa: zsh hook on echo of a word starting with ="}
-  - {id: IL-2cfc43, at: 2026-11-30T14:54:12Z, note: "recurred as FR-b62470: Issue: #809 brief line"}
-  - {id: IL-2cfc43, at: 2026-11-30T14:54:12Z, note: "recurred as FR-675ee6: Issue: #n, then slug plus title"}
-  - {id: IL-2cfc43, at: 2026-11-30T14:54:13Z, note: "carried tap on FR-457d6f: shape main session wrote Issue: #n again; dispatch guard refused"}
-  - {id: IL-2cfc43, at: 2026-11-30T14:54:13Z, note: "carried tap on FR-675ee6: debugger dispatch on a plan issue"}
   - {id: IL-956c24, at: 2026-11-30T14:54:13Z, note: "recurred as FR-7f3b3e: brief citing a non-leaf Resource issue, Issue line refused"}
   - {id: IL-dfa6d8, at: 2026-11-30T14:54:14Z, note: recurred as FR-7bd821}
   - {id: IL-dfa6d8, at: 2026-11-30T14:54:14Z, note: recurred as FR-63987a}
@@ -41,7 +37,6 @@ taps:
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-c53453: GNU 0,/re/ address no-op"}
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e77c57: sed -E with \\b matched nothing"}
   - {id: IL-5c5a40, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e3ec6b: leaf over standard, warning before first edit"}
-  - {id: IL-2cfc43, at: 2026-11-30T15:53:07Z, note: "recurred again: shape skill names the Issue line, not its owner/repo form"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -88,11 +83,6 @@ entries:
     happened: Ran echo with a separator word of = characters; the shell-trap hook refused it as zsh = command-path expansion and the separator was quoted, changed or dropped.
     expected: A separator word starting with = is quoted, or the commands run separately.
     created: 2026-11-30T14:53:34Z
-  - id: IL-2cfc43
-    subject: dispatch Issue line without owner and repo
-    happened: "Wrote Issue: #n, or a slug with a title, in a dispatch brief; the dispatch hook refused and wanted Issue: owner/repo#n."
-    expected: The Issue line carries owner/repo#n alone.
-    created: 2026-11-30T14:53:35Z
   - id: IL-956c24
     subject: Issue line for an issue that is no ready Task or Problem
     happened: Briefed an Issue line for a decision of a Resource, or a non-leaf issue; the dispatch hook refused as not a ready Task or Problem and the brief went without it.
@@ -233,23 +223,3 @@ entries:
     happened: Read-only reviewer ran pnpm engrenage sync to measure word counts; auto mode denied it
     expected: Read-only work measures without commands that write files
     created: 2026-11-30T15:30:56Z
-  - id: IL-0d12a1
-    subject: standing user decision missing from brief
-    happened: "writer for #1106 stopped on word caps; the measured-caps decision lived only in the handoff"
-    expected: dispatcher forwards standing user decisions the work rests on
-    created: 2026-11-30T16:17:37Z
-  - id: IL-fc2ee6
-    subject: relation judgment briefed to a gatherer
-    happened: shape had a gatherer label records as easing or taking up issues; labels stretched
-    expected: gatherer locates records; relating them is analyser or shaper work
-    created: 2026-11-30T16:17:37Z
-  - id: IL-778300
-    subject: closing an issue landed on unpushed main
-    happened: no rule says how shape closes an issue whose Closes line fires only on push; closed with gh by hand
-    expected: shape knows when and how to close an issue landed locally
-    created: 2026-11-30T16:17:38Z
-  - id: IL-7ee645
-    subject: changeset for published instruction text
-    happened: "writer for #1109 changed shipped instruction text without a changeset; one #1106 writer added one"
-    expected: writer adds a changeset when instruction sources ship in a package
-    created: 2026-11-30T16:17:38Z

@@ -48,10 +48,10 @@ Read this file before the first dispatch:
 | Triage   | Stage 4       | The run touched no entry | One           | Stage 4        |
 
 - Debt batches: the markers grouped by directory, each batch one analyser's worth (`dispatching.md` › Thoroughness levels), one batch when all fit; each clone joins its first file's batch.
-- Brief each with the paths of the files it reads and the commands it runs, never their content, its scope (those inputs and the code and history they cite), for the triage analyser a `Backlog:` line per entry the run touched and `Thoroughness: standard`, and the facts wanted back:
+- Brief each with the paths of the files it reads and the commands it runs, never their content; its scope, those inputs and the code and history they cite; for the triage analyser a `Backlog:` line per entry the run touched and `Thoroughness: standard`, and the facts wanted back:
   - **Records.** Reads the scratchpad, the output of `list` and `stats` for the `friction`, `instruction-lapse` and `missing` logs and of `pnpm metalbrain discarded stats`, and the backlog. Back: per note, the project context it touches, the entries covering or overlapping it, and any conflict with them or missing context, as a question; per listed subject, its variant names, the one name to merge them under, its entry IDs and count, and for a friction or missing subject the backlog entry tracking it; per discarded subject, its entry count.
   - **Debt.** Reads the marker and clone files, its batch and the backlog. Back: its markers and clones grouped by matter, across wording and files, each group with its sites, the other sites the fix would benefit, the entry covering it, and a fix only when obvious; each marker or clone that is not debt, with why; each group whose matter reaches past the batch.
-  - **Triage.** Reads the entries its `Backlog:` lines name, the request and the backlog, against the default branch. Back: per entry, the related entries and what they explain together, and what the request and the project's current state add to it, each with its site; per question, its answer with evidence, or the findings and candidate answers when the code, configuration, history, documentation and dependencies cannot settle it; the entries that are one matter, and each entry holding several.
+  - **Triage.** Reads the entries its `Backlog:` lines name, the request and the backlog, against the default branch. Back: per entry, the related entries and what they explain together, and what the request and the project's current state add to it, each with its site; per question, its answer with evidence, or the findings and candidate answers when the repository cannot settle it; the entries that are one matter, and each entry holding several.
 - Apply the stage-0 reports in stage order, checking each finding also against the entries this run already wrote: each analyser saw the backlog as it stood at its dispatch.
 - A report missing what its brief asked: resume that analyser once with what is missing; past that, keep the gap as an open question.
 
@@ -83,7 +83,7 @@ Run every stage, in this order; each feeds the next.
    3. Apply only what it found, merging entries that prove to be one matter and splitting one that holds several.
 5. **Overlaps**, from the triage report: the duplicates, overlaps, misplaced parents and issues the pushed default branch already satisfies, found from the index plus a grep of the issue file for the paths and names entries and issues cite, reading only those candidates' bodies.
 6. **File** under the issues and issue-drafts rules:
-   - Ready entry: needs no further decision, as a located bug with its expected behavior, a settled single task or a settled request to another repository. Leave work needing several ordered tasks in its entry and report it as needing planning.
+   - Ready entry: needs no further decision. Leave work needing several ordered tasks in its entry and report it as needing planning.
    - Create an issue draft for each ready entry, writing for a maintainer of the target repository.
    - Turn stage-5 findings into draft edits: `state: completed` only when the issue's **Done when** holds on `origin/<default branch>`; `duplicate` with the duplicate linked; parent moves through `subIssues`.
 

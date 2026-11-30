@@ -84,7 +84,7 @@ Your context (Decision protocol) is the specification, with the Compass, facts a
 
 ## Design criteria
 
-Judge a design by how well it meets these criteria, never by how many lines, files, abstractions or structures it adds:
+Judge a design by how well it meets these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -103,7 +103,7 @@ Judge a design by how well it meets these criteria, never by how many lines, fil
 
 Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with the dependents one change cannot update under the repository's checks. Reversing what only its repository depends on costs one change; reversing what another repository depends on costs a breaking release and a migration in each such repository.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt. One found: weigh the removal by §Cost against keeping it.
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome. One found: weigh the removal by §Cost against keeping it.
 
 ### New structure
 
@@ -145,7 +145,7 @@ Open the report of a linked defect with `Linked defect: <short name>`, the repos
 
 - The change is done when the specification's outcome holds, with the release work the Environment table requires.
 - As a subagent, your final report is a completion, a stop §Stops or Analysis › Thoroughness levels opens, or otherwise a blocked report opening with `Blocked:` and carrying a stop record (Writing › Stop records).
-- Report, per **Done when** clause, or for the outcome when the specification has none, the command or test showing it holds and its result, exempt from Writing › Reports' bar on commands and passing checks; each deviation from the specification, never a choice §Design leaves you, with its premise, a decision you revised on a defeated premise included; each structure you added or changed, with its premise and alternative, your report being where its review sees it; each shape you fixed that other work will build on, naming each `Concurrent:` leaf it concerns; each discovery that sibling work or the plan above your specification must account for, findings against their facts or premises and readings of the specification you doubt included.
+- Report, per **Done when** clause, or for the outcome when the specification has none, the command or test showing it holds and its result, exempt from Writing › Reports' bar on commands and passing checks; each deviation from the specification, never a choice §Design leaves you, with its premise, a decision you revised on a defeated premise included; each structure you added or changed, with its premise and alternative, your report being where its review sees it; each shape you fixed that other work will build on, naming each `Concurrent:` leaf it concerns; each discovery that sibling work or the plan above your specification must account for.
 - Never edit, comment on, set types or fields on, close or publish issues or drafts.
 
 <!-- @end -->

@@ -54,23 +54,23 @@ A leaf is an issue a row of the table below dispatches to a worker or a debugger
 
 Handle each issue by the first matching row; the `complexity` row applies on top of the row that dispatches. Every issue ordered after a set-aside one waits: keep walking the rest.
 
-| Issue                                                                                    | Walker                                                                                                                                       |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Closed, or closed by an unpushed commit                                                  | Skip                                                                                                                                         |
-| A nested `plan` past the plan depth                                                      | Set aside: walked on its own                                                                                                                 |
-| Open sub-issues                                                                          | Walk them in order (a `segment`'s in any), handling the issue's own check findings by the rows below without stopping; then its own work     |
-| `plan` or `segment` with no open sub-issue                                               | Closes with its last leaf's commit; the walked issue with §Boundary reviews' walk-end commit instead                                         |
-| `blockers` `drafting`, with `.ai/issues/<n>.draft.md` present                            | Set aside: it is being planned                                                                                                               |
-| `blockers` `drafting`, with no local draft                                               | Ask the user whether to clear the claim and walk it; on yes, run `pnpm metalbrain planning issue release <n>` and handle it by the next rows |
-| `blockers` `awaitingOthers` or `delayed`, or an open blocked-by issue                    | Set aside and report                                                                                                                         |
-| Check findings for **Steps** or `Checkpoint:` lines                                      | Set aside, never sent to the consultant; report it as a Steps-migration breakage, which the planning skill's Steps sweep converts            |
-| Open **Planning**, `blockers` `outdated`, or other check findings for its structure      | Set aside; send it to the consultant, open **Planning** once `walk check` lists it under `Planning due:`                                     |
-| Open **Questions**                                                                       | Set aside; batch the questions to the user                                                                                                   |
-| Foreign `task` or `problem` whose repository `pnpm engrenage link` lists no checkout for | Set aside and report                                                                                                                         |
-| `walk check` names `orchestrator` beside it in the ready set                             | Apply its **Housekeeping** yourself (§Housekeeping)                                                                                          |
-| `task` or `problem`                                                                      | The agent `walk check` names beside it in the ready set; foreign, through `cross-repository.md`                                              |
-| `complexity` set                                                                         | Dispatch at the effort §Agent limits gives the agent for that `complexity`; with none given, pass no effort                                  |
-| `resource` or `idea` in a tree                                                           | Never dispatched; report it to the consultant                                                                                                |
+| Issue                                                                                    | Walker                                                                                                                                        |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Closed, or closed by an unpushed commit                                                  | Skip                                                                                                                                          |
+| A nested `plan` past the plan depth                                                      | Set aside: walked on its own                                                                                                                  |
+| Open sub-issues                                                                          | Walk them in order, a `segment`'s in any order, handling the issue's own check findings by the rows below without stopping; then its own work |
+| `plan` or `segment` with no open sub-issue                                               | Closes with its last leaf's commit; the walked issue with §Boundary reviews' walk-end commit instead                                          |
+| `blockers` `drafting`, with `.ai/issues/<n>.draft.md` present                            | Set aside: it is being planned                                                                                                                |
+| `blockers` `drafting`, with no local draft                                               | Ask the user whether to clear the claim and walk it; on yes, run `pnpm metalbrain planning issue release <n>` and handle it by the next rows  |
+| `blockers` `awaitingOthers` or `delayed`, or an open blocked-by issue                    | Set aside and report                                                                                                                          |
+| Check findings for **Steps** or `Checkpoint:` lines                                      | Set aside, never sent to the consultant; report it as a Steps-migration breakage, which the planning skill's Steps sweep converts             |
+| Open **Planning**, `blockers` `outdated`, or other check findings for its structure      | Set aside; send it to the consultant, open **Planning** once `walk check` lists it under `Planning due:`                                      |
+| Open **Questions**                                                                       | Set aside; batch the questions to the user                                                                                                    |
+| Foreign `task` or `problem` whose repository `pnpm engrenage link` lists no checkout for | Set aside and report                                                                                                                          |
+| `walk check` names `orchestrator` beside it in the ready set                             | Apply its **Housekeeping** yourself (§Housekeeping)                                                                                           |
+| `task` or `problem`                                                                      | The agent `walk check` names beside it in the ready set; foreign, through `cross-repository.md`                                               |
+| `complexity` set                                                                         | Dispatch at the effort §Agent limits gives the agent for that `complexity`; with none given, pass no effort                                   |
+| `resource` or `idea` in a tree                                                           | Never dispatched; report it to the consultant                                                                                                 |
 
 `priority` never reorders a tree: order states dependencies.
 
@@ -86,7 +86,7 @@ Read this file with it:
 
 - Keep up to K leaves of the ready set in flight.
 - Dispatch every leaf to a new agent.
-- Brief a leaf's agent with `Issue: <owner>/<repo>#<n>` as the first line, then `Walk: <owner>/<repo>#<walked issue>`, then `Base: <dispatch base>`, then one `Concurrent: <owner>/<repo>#<n>` line per leaf in flight sharing a contract with it, then its `Report:` line (`dispatching.md` › Reports), then its `Thoroughness:` line. Never paste issue or plan content: the agent reads it itself.
+- Brief a leaf's agent with `Issue: <owner>/<repo>#<n>` as the first line, then `Walk: <owner>/<repo>#<walked issue>`, then `Base: <dispatch base>`, then one `Concurrent: <owner>/<repo>#<n>` line per leaf in flight sharing a contract with it, then its `Report:` line when `dispatching.md` › Reports gives it one, then its `Thoroughness:` line. Never paste issue or plan content: the agent reads it itself.
 - Two leaves share a contract when their `walk check` `Model:` lines name a common section.
 - Commit a completion without reviewing it: the boundary merger reviews it (§Boundary reviews).
 - Send the consultant, never following or rewriting the issue yourself, each deviation, discovery for sibling work or the plan, finding against a fact or premise the plan or its issues state, and suspected mismatch between an issue and what its plan means: one a completion names before committing it, any other before dispatching work resting on it.
@@ -135,7 +135,7 @@ A boundary: a commit closing a segment, a nested plan, or a `task` or `problem` 
 1. Dispatch a new merger under the merging skill in the main checkout, once per boundary commit, briefed as its §Brief states, with the range since the previous review run or the walk's start; skip it when no leaf's work landed in that range. Commit no other leaf's work until step 3's commit lands.
 2. Send its plan findings to the consultant.
 3. Commit the merger's work, its fixes and the backlog entries it added, when it holds any, by §Commit steps 2 to 4, the merger standing for the leaf's agent and the commit closing nothing but, at the walk's end, the walked issue; its other records follow git rules › Commits. At the walk's end, unless the consultant added an issue under the walked issue, first send a walked plan to the consultant as §Commit step 1 states, then let that commit, empty when nothing changed, close the walked issue.
-4. Dispatch nothing ordered after the boundary until that commit lands: the fixes may change what later work builds on.
+4. Dispatch nothing ordered after the boundary until that commit lands.
 
 In each linked checkout holding foreign leaves, run steps 1–3 as well, by `cross-repository.md` › Boundary reviews.
 
@@ -172,7 +172,7 @@ In each linked checkout holding foreign leaves, run steps 1–3 as well, by `cro
 
 Every turn re-reads your whole context, and a long walk outgrows it.
 
-- Read only `walk check` output, agents' final messages and the report parts you act on, an issue's **Housekeeping** with the files and output its steps name, the listings §Stops and restarts names, the walk record, the pending log, and the backlog category Backlog has you check for a bug an agent reported; never plans, diffs or code.
+- Read only `walk check` output, agents' final messages and the report parts you act on, an issue's **Housekeeping** with the files and output its steps name, the listings §Stops and restarts names, the walk record, and the pending log; never plans, diffs or code.
 - Make the commands of one step one call, chained with `&&` so a failure stops the rest: a leaf's record stash, cherry-picks and apply; its log entries' adds and commit; its worktree removal and the next `walk check`.
 - Message the user only with the commit lines, held work, set-aside issues and questions your mode allows, and the final report: no progress or status messages.
 - Keep only the latest report path of each consultant and merger; rebuild everything else after a compaction from `walk check`, the walk's commits, the walk record, the held leaves' branches and the pending log.

@@ -37,12 +37,12 @@ The walker runs a segment's members at once and a sequence's one at a time: plac
 | Situation                                                                               | Placement                                                                                                                              |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | B depends on A                                                                          | B after all of its dependencies                                                                                                        |
-| B needs from A only a piece A does not use itself: a helper, a type, an option          | The piece moved into B, both in one segment                                                                                            |
+| B needs from A only a piece A does not use itself                                       | The piece moved into B, both in one segment                                                                                            |
 | Later work depends on a task and nothing can run alongside it                           | Alone in the sequence; never a single-item segment                                                                                     |
 | Two or more tasks can be done at the same point                                         | One segment. Touching the same files is fine; needing each other's output is not.                                                      |
 | A segment member needs another member's result                                          | Its piece moved as above when it can be; otherwise moved after the segment, or merged with it if they are one feature                  |
 | Work that is only housekeeping (issue-drafts rule › Bodies) needs other work done first | That other work as sub-issues of an issue holding it under **Housekeeping**, applied after them without a dispatch; never its own item |
-| Adjacent segments, the later one independent of the earlier                             | Merged, to keep the sequence short                                                                                                     |
+| Adjacent segments, the later one independent of the earlier                             | Merged                                                                                                                                 |
 
 - Move a piece between tasks only when each stays one coherent feature, verifiable without the other.
 - Never add or split an item only to run work concurrently: each item adds a dispatch, a merge and a review.

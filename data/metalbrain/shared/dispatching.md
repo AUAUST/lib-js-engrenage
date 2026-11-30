@@ -7,18 +7,19 @@ Rules for each agent you dispatch and the pending work you log meanwhile. Your s
 Your skill's K, when it sets one, caps the agents it counts in flight at once. Within it, and for every other agent:
 
 - Run agents side by side only when none needs another's findings or work; otherwise one after the other, never in parallel with a reconciliation after.
-- Keep it cheap: each parallel agent pays a whole run to save waiting. A few gatherers on unrelated questions fit side by side; a second agent costing an analyser's run or more, only when the user asks or the decision waiting on both needs both now.
+- Keep it cheap: each parallel agent pays a whole run to save waiting. Run a second agent costing an analyser's run or more side by side only when the user asks or the decision waiting on both needs both now.
 
 ## Brief content
 
 Brief each agent with what Writing › Transfer texts › Hold sets, the facts you want back included, leaving out what the agent can work out cheaply, and with the `<Name>:` lines your skill and this file set.
 
-- Leave out how the agent works, unless the user decided it.
+- Brief each decision the work rests on whose premise holds, with that premise, wherever it is recorded, unless the issue or draft you brief holds it. Leave out how the agent works, unless such a decision sets it.
+- Write a brief's `Issue:` line as `Issue: <owner>/<repo>#<n>` alone, never with a bare number or a title.
 - Limit the files it may change only where its agent description leaves that to a brief.
 
 ## Thoroughness levels
 
-- Put the `Thoroughness:` line after the brief's other `<Name>:` lines, at the level your skill sets; otherwise `standard` for work whose cause is unknown, since finding it reaches past the material a brief names; otherwise, for an issue with a `complexity`, `scoped` when `trivial`, `standard` when `involved` or `complex`; otherwise the agent's default, unless you know its work needs the other level.
+- Put the `Thoroughness:` line after the brief's other `<Name>:` lines, at the level your skill sets; otherwise `standard` for work whose cause is unknown; otherwise, for an issue with a `complexity`, `scoped` when `trivial`, `standard` when `involved` or `complex`; otherwise the agent's default, unless you know its work needs the other level.
 - When resuming an agent, add one only to hand it a task of its own, which opens a new window.
 - **Brief size.** Size each brief, whatever the role, to one agent's worth: as many whole outcomes as one run of that agent can deliver and verify within its level. Brief only related work, trivial changes included, up to that size, never adding unrelated work however small; split work past it before dispatch: a level bounds the run, never the work handed over, so an oversized brief runs to its ceiling. Your skill's batching or dispatch timing refines this where it sets one.
 - Iterate work deeper than one agent's level across fresh agents, each taking over from its predecessor's handoff.
@@ -28,7 +29,7 @@ Brief each agent with what Writing › Transfer texts › Hold sets, the facts y
 
 Writing › Reports sets a report file's form.
 
-- **Briefing.** Give each dispatch or resume whose report would run past three sentences a `Report: <path>` line, under `.ai/reports/` relative to the repository root, naming the task and agent and held by no other report. The agent writes it in its own checkout, where you read it.
+- **Briefing.** Give a dispatch or resume a `Report: <path>` line only when you will forward its report to another agent or read only some of its parts; otherwise take its report as its final message. Its path: under `.ai/reports/` relative to the repository root, naming the task and agent, held by no other report. The agent writes it in its own checkout, where you read it.
 - **Reading.** Forward a report to the agent acting on it by its absolute path, never its content; read only the parts you act on, by its `## ` headings.
 - **A writer's final message ending with `Review suggested:`.** Once that writer's work is committed, dispatch a new writer briefed read-only, with `Thoroughness: scoped`, the issues or requests served and the commit range to review: from the parent of the series' first commit changing instructions when the line names a series, otherwise of the commit holding that change, to the commit holding that change. Brief that range as material, never as a `Base:` line, which names the commit an agent's own work starts from. Raise each finding whose fix needs a behavior decision (Decision protocol); once each is decided, brief a writer to apply the findings with that review's report path and those decisions, under the reach the reviewed change's consent covered, unless the review found none. Dispatch no such review otherwise, unless the user asks.
 - **Deleting.** Delete the file once each finding in it is applied or moved to the durable record owning it, and every agent briefed with its path has reported.

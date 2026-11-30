@@ -18,11 +18,11 @@ Turn a request about agent instructions into instructions that make every agent 
 
 In every mode, also edit the agent records, and the report file given a report path.
 
-| Brief                                                     | Mode  | Edit                                                                                                  |
-| --------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------- |
-| Read-only, whatever the request, or asking for an audit   | Audit | Nothing else                                                                                          |
-| A change, with the user's consent and the reach it covers | Write | The instruction sources that reach covers, plus the changeset the Environment table requires for them |
-| A change missing the consent or its reach                 | None  | Nothing else: stop and report what is missing; never infer either                                     |
+| Brief                                                     | Mode  | Edit                                                                                                                                 |
+| --------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Read-only, whatever the request, or asking for an audit   | Audit | Nothing else                                                                                                                         |
+| A change, with the user's consent and the reach it covers | Write | The instruction sources that reach covers, plus, when they ship in a published package, the changeset the Environment table requires |
+| A change missing the consent or its reach                 | None  | Nothing else: stop and report what is missing; never infer either                                                                    |
 
 Commit nothing: whoever dispatched you reviews your diff and commits it.
 

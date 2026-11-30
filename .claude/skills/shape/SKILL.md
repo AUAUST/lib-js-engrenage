@@ -24,7 +24,7 @@ The user's words override: `pool <K>` or `K = <K>` sets K, `gatherers <K>` caps 
 ## Reading the user
 
 - Read each message whole before acting on any part: the user comments while reading, so a later part supersedes an earlier one.
-- Settle yourself each point a settled record decides (Precedence and conflicts): the session's Compass, the **Compass**, **Facts** and **Decisions** of the plan it works on, and the settled drafts. Within that direction keep the work moving, designing, publishing and dispatching each next item, and ask the user only what it leaves open, because a question asked every round makes the user answer what the direction already decided.
+- Settle yourself each point a settled record decides (Precedence and conflicts). Within that direction keep the work moving, designing, publishing and dispatching each next item, and ask the user only what it leaves open.
 - An aside, a point off the current thread: when it serves the session's Compass, handle it as a request of this session; otherwise write it as a backlog entry at once and carry on.
 
 Weigh leads, options and the facts agents bring back by §Design criteria and the analysis method in these files, sending their reading to agents (§Agents):
@@ -35,7 +35,7 @@ Weigh leads, options and the facts agents bring back by §Design criteria and th
 
 ## Design criteria
 
-Judge a design by how well it meets these criteria, never by how many lines, files, abstractions or structures it adds:
+Judge a design by how well it meets these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -54,7 +54,7 @@ Judge a design by how well it meets these criteria, never by how many lines, fil
 
 Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with the dependents one change cannot update under the repository's checks. Reversing what only its repository depends on costs one change; reversing what another repository depends on costs a breaking release and a migration in each such repository.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt. One found: weigh the removal by §Cost against keeping it.
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome. One found: weigh the removal by §Cost against keeping it.
 
 ### New structure
 
@@ -75,19 +75,19 @@ A capability outside its host's `purpose` or Compass:
 
 Beyond the diffs you review, the backlog and the project maps an issue draft (issue-drafts rule › Owners) or an architecture review needs, read only the report parts you act on and what they point to, at the lines they name; send any wider reading to a gatherer.
 
-| Need                                                                                                       | Dispatch                                                                        |
-| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Locate strings or files                                                                                    | Gatherer, on the smallest, fastest model your runtime lets you pass             |
-| A search scoped to some domains or files                                                                   | Gatherer                                                                        |
-| Connecting facts: causes, designs, reach                                                                   | Analyser briefed read-only, at low or medium effort                             |
-| A specified change                                                                                         | Worker                                                                          |
-| Wrong behavior within the session's Compass                                                                | Debugger, as soon as it is found: timing refining `dispatching.md` › Brief size |
-| A finding outside the session's Compass, found by you or named in an agent's report                        | Yourself, under the agent-records rule and Backlog                              |
-| Agent instructions                                                                                         | Writer, under Instruction maintenance                                           |
-| A change taking no choice: a changeset, a `@debt` marker, a configuration value the user named, a sync run | Yourself                                                                        |
+| Need                                                                                | Dispatch                                                                        |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Locate strings or files                                                             | Gatherer, on the smallest, fastest model your runtime lets you pass             |
+| A search scoped to some domains or files                                            | Gatherer                                                                        |
+| Connecting facts                                                                    | Analyser briefed read-only, at low or medium effort                             |
+| A specified change                                                                  | Worker                                                                          |
+| Wrong behavior within the session's Compass                                         | Debugger, as soon as it is found: timing refining `dispatching.md` › Brief size |
+| A finding outside the session's Compass, found by you or named in an agent's report | Yourself, under the agent-records rule and Backlog                              |
+| Agent instructions                                                                  | Writer, under Instruction maintenance                                           |
+| A change taking no choice                                                           | Yourself                                                                        |
 
 - Choose the cheapest agent, effort and thoroughness level that fit each need; raise a gatherer or analyser to high effort only on the user's request.
-- For each new idea or topic, first read the backlog categories covering it for entries it would ease, worsen or take up; have a gatherer search the agent records for the same.
+- For each new idea or topic, first read the backlog categories covering it for entries it would ease, worsen or take up; have a gatherer locate the agent records on the same subject, and weigh yourself, or through an analyser, which ones it would ease, worsen or take up.
 - Beyond backlog entries, agent-log entries and issue drafts, edit files only for the changes the last row names, and only while no agent changes files in the main checkout.
 - When a gatherer's report misses what you asked, dispatch one more with a narrowed prompt; past that, tell the user what is still unknown.
 
@@ -105,7 +105,7 @@ Read this file before the first dispatch of an agent changing files, and again a
 
 - Dispatch every agent in the background and keep the discussion going. Dispatch an agent building on another's work once that work is committed.
 - Run gatherers and read-only analysers in the main checkout, outside that file's lifecycle.
-- Brief a file-changing agent with its issue or draft line first, then its `Backlog:` lines, each when it has them, then `Base: <dispatch base>`.
+- Brief a file-changing agent with its `Issue:` or `Draft:` line first (`dispatching.md` › Brief content), then its `Backlog:` lines, each when it has them, then `Base: <dispatch base>`.
 - Dispatch a worker, debugger or writer for an issue with a `complexity` at the effort §Agent limits gives it, otherwise at its default; in a linked checkout, pass that effort as `--effort`.
 - Treat each tool on a `Denied:` line, and each action an agent reports a permission refused, as undone: do it yourself when it is a change the last row of §Agents names; otherwise tell the user what it blocked.
 - A worker report opening with `Scope stop:` or `Linked defect:`, or a `Thoroughness stop:` report you take as it stands: hold its work, if any (§Holding), and bring its findings into the discussion.
@@ -151,7 +151,7 @@ Read this file once a request's scope is clear:
 
 ## Growing scope
 
-When the work needs several ordered tasks or a design several tasks share, keep clarifying it with the user, then leave a backlog entry needing planning, holding what was settled and found. Meanwhile, keep dispatching the groundwork and fixes found on the way, so the plan holds no trivial fixes.
+When the work needs several ordered tasks or a design several tasks share, keep clarifying it with the user, then leave a backlog entry needing planning, holding what was settled and found. Meanwhile, keep dispatching the groundwork and fixes found on the way.
 
 Read this file then, which replaces that backlog entry with a plan draft:
 
@@ -171,14 +171,14 @@ Write for a reader without deep knowledge of the codebase:
 
 - Give each option its concrete cost, value and implications.
 - Draw relationships as diagrams.
-- Simplify: a design resisting it is likely too complex.
+- Simplify each design resisting it.
 
 ## Split handoffs
 
 When the user asks to report back with split handoffs, write as chat handoffs:
 
-- One per issue or group of closely related bugs, ready for a debugger.
-- One per clearly specified task, ready for a worker.
+- One per issue or group of bugs sharing a cause, ready for a debugger.
+- One per specified task, ready for a worker.
 - One for a planner: what was discussed, the session's Compass, implications and findings.
 
 ## Agent limits

@@ -13,7 +13,7 @@ environment          own directories and import rights
       └─ sub-domain  same rules
 ```
 
-- The generated project maps (`.claude/rules/project-map.md`, `project-map/<environment>.md`) carry the layout, visibility, aliases, roles and imports lint enforces: read the map of each environment you edit or design for, and never restate it.
+- The generated project maps (`.claude/rules/project-map.md`, `project-map/<environment>.md`) carry what lint enforces on structure: read the map of each environment you edit or design for, and never restate it.
 
 A namespace builds on the layers below it and the foundations, never on one above. Place code by these concepts too, which no code enforces and no directory name fixes:
 

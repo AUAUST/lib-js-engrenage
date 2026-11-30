@@ -245,13 +245,6 @@ entries:
     facts:
       - shared/analysis.md › Decisions reads it by the premise its context implies, named as inferred (#1085 writer pass)
     created: 2026-11-30T00:53:10Z
-  - id: BL-669345
-    title: Writing asks a premise for every idea in every text
-    sites:
-      - data/metalbrain/sections/writing.md:11
-    why: instruction-writing asks a premise only where it steers how a rule applies
-    want: reports and issues carry a premise only where it changes how the idea applies
-    created: 2026-11-30T01:02:16Z
   - id: BL-df9230
     title: Path-scoped built-in rules miss consumers with other test dirs or suffixes
     sites:

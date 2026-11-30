@@ -13,5 +13,5 @@ description: Verify and report changes.
 | Each commit                                          | Pass the commit gate, never bypassing it; it formats, lints and checks the changed files, so never format by hand                                                                                       |
 
 - Run the full gate or the whole test suite only where asked. Where the full gate runs, the worktree gate checks only the changes made after it.
-- Write the minimum tests needed for confidence, usually one expected case and one meaningful edge case. Reuse existing tests before adding new ones.
+- Write the fewest tests covering each behavior your change adds or alters, a meaningful edge case included. Reuse existing tests before adding new ones.
 - Report actual results, what blocked you and each check you skipped.

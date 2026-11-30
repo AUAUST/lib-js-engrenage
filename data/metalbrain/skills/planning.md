@@ -23,10 +23,10 @@ Edit nothing but issues, context files, the backlog and the agent records, apart
 
 ## Modes
 
-| Mode         | Started by                          | Scope                               | Runs              | Raises through                       | Publishes                                                                                                             |
-| ------------ | ----------------------------------- | ----------------------------------- | ----------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Main session | The user                            | The tree                            | `main-session.md` | The user                             | By the issue-drafts rule's default                                                                                    |
-| Inner        | A planning session, briefed `inner` | The briefed item and its sub-issues | §Inner pass       | The planning session, in your report | Each issue once ready or left with only **Questions**: a planner stopped midway loses none of the issues it published |
+| Mode         | Started by                          | Scope                               | Runs              | Raises through                       | Publishes                                             |
+| ------------ | ----------------------------------- | ----------------------------------- | ----------------- | ------------------------------------ | ----------------------------------------------------- |
+| Main session | The user                            | The tree                            | `main-session.md` | The user                             | By the issue-drafts rule's default                    |
+| Inner        | A planning session, briefed `inner` | The briefed item and its sub-issues | §Inner pass       | The planning session, in your report | Each issue once ready or left with only **Questions** |
 
 Started by the user, read this file first:
 
@@ -35,9 +35,9 @@ Started by the user, read this file first:
 
 ## Decisions and questions
 
-The user confirms the plan's direction, its **Compass**; settle the rest under the decision protocol, since an issue edit undoes a wrong guess before any worker builds on it: where the work stands and goes, and each decision with its premise, binding while that premise holds and the decision serves the plan. Give each piece of work no owner or issue holds yet its item or question as soon as you find it, so the walk needs the user only for what nobody anticipated.
+The user confirms the plan's direction, its **Compass**; settle the rest under the decision protocol, since an issue edit undoes a wrong guess before any worker builds on it: where the work stands and goes, and each decision with its premise, binding while that premise holds and the decision serves the plan. Give each piece of work no owner or issue holds yet its item or question as soon as you find it.
 
-Investigate every question in the code, configuration, history, documentation, dependencies and issues it touches, by the analysis method in these files, and work out its candidate answers, before handling it below:
+Investigate every question in every source it touches, by the analysis method in these files, and work out its candidate answers, before handling it below:
 
 <!-- @shared-file analysis.md -->
 <!-- @end -->
