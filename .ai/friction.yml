@@ -1483,3 +1483,8 @@ entries:
     tried: echo ===== between cat calls
     stopped: shell-trap hook refused it; quoted the separator
     created: 2026-11-30T00:53:17Z
+  - id: FR-7cf74e
+    subject: audit read my pending log
+    tried: kept a blind test case as a pending entry
+    stopped: audit cited it; test primed; keep test notes in scratchpad
+    created: 2026-11-30T09:09:22Z

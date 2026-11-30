@@ -92,3 +92,8 @@ entries:
     need: measure how often agents read a pointed-to instruction file
     instead: ad-hoc analyser scripts over .ai/stats calls logs
     created: 2026-11-29T20:01:35Z
+  - id: MI-e795d1
+    subject: raise word caps to measured
+    need: plan decision lets caps follow measured size each commit
+    instead: hand-edited .engrenage/word-caps.json from writer reports, five commits
+    created: 2026-11-30T09:09:21Z
