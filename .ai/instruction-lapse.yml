@@ -227,3 +227,8 @@ entries:
     happened: Ran gh issue edit to replace Questions on an issue; the dispatch guard flagged the Open questions blocker and the draft was claimed and published instead.
     expected: Issue content changes go through drafts.
     created: 2026-11-30T14:53:44Z
+  - id: IL-47e9e7
+    subject: read-only review ran a writing command
+    happened: Read-only reviewer ran pnpm engrenage sync to measure word counts; auto mode denied it
+    expected: Read-only work measures without commands that write files
+    created: 2026-11-30T15:30:56Z

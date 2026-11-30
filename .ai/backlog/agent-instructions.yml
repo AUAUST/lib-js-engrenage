@@ -5,6 +5,7 @@ taps:
   - {id: BL-f2991b, at: 2026-11-26T13:53:17Z, note: met again on the external-write and architecture-review instruction change}
   - {id: BL-914217, at: 2026-11-30T01:01:57Z, note: same hook-restating clause at data/metalbrain/skills/walking.md:88}
   - {id: BL-914217, at: 2026-11-30T14:29:08Z, note: "#1100 (hint check, 3df41821d) takes none of it: hints never enforce"}
+  - {id: BL-126927, at: 2026-11-30T15:28:42Z, note: "#1110 raised 20 caps by hand from sync output, 2026-11-30"}
 entries:
   - id: BL-46f0f0
     title: Attribution rule conflicts go unreported
@@ -306,3 +307,19 @@ entries:
     facts:
       - "#1102 writer run on 2026-11-30 kept such hints in the instruction-writing skill as legitimate"
     created: 2026-11-30T14:28:36Z
+  - id: BL-941270
+    title: Curation report has no slot for recurring discarded and instruction-lapse subjects reported unfiled
+    sites:
+      - data/metalbrain/skills/curation.md:102
+      - data/metalbrain/skills/curation.md:80
+    facts:
+      - "Stage 3.3 reports recurring discarded and lapse subjects without filing; the Logs: line holds only <subject> ×<n> → <ref> (curation.md)"
+    created: 2026-11-30T15:36:06Z
+  - id: BL-259c30
+    title: Curation description says it turns agent logs into backlog entries, covering the instruction-lapse log it never files from
+    sites:
+      - data/metalbrain/skills/curation.md:3
+      - data/metalbrain/skills/curation.md:8
+    facts:
+      - Stage 3.3 never files work from instruction-lapse or discarded subjects (curation.md:80)
+    created: 2026-11-30T15:36:06Z

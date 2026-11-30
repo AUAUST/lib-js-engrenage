@@ -46,6 +46,7 @@ taps:
   - {id: FR-0d5e52, at: 2026-11-30T12:56:11Z, note: backlog add argument shape}
   - {id: FR-a5d46d, at: 2026-11-30T14:25:21Z, note: indented skill-file marker}
   - {id: FR-84532a, at: 2026-11-30T14:27:15Z, note: met again in a for loop over commits}
+  - {id: FR-98ed18, at: 2026-11-30T15:31:01Z, note: "recurred in #1110 review"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
