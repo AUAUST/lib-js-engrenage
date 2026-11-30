@@ -53,9 +53,8 @@ Investigate every question in every source it touches, by the analysis method in
 
 ## Nested plans
 
-Extract a part of a plan into its own plan when the Roadmap grows too long to scan or the part is clearly distinct from the rest. Do it when obvious; otherwise propose it with the part's scope.
+Extract a part of a plan into its own plan when its compass, design and decisions hold without reading the rest of the plan. When unsure, propose the extraction with the part's scope.
 
-- A nested plan works on its own: its compass, design and decisions cover its part without reading the plans that reference it.
 - Move into it every fact only its part uses; link with their gist the facts it shares with other plans.
 - Other plans treat it as a task: one Roadmap entry, never expanded, with a gist stating what it contributes there.
 

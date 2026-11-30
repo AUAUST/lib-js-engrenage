@@ -7,7 +7,7 @@ paths:
 
 # Issues
 
-Outcome binds only under a skill naming it, Recording only under a skill sending you here; both cover every issue draft in `.ai/issues/`.
+Every issue draft in `.ai/issues/` follows this rule, under any skill or none. Otherwise, Outcome binds only under a skill naming it, Recording only under a skill sending you here.
 
 Read `.claude/rules/issue-drafts.md` too before writing any issue: it holds how issues are typed, written and filed.
 

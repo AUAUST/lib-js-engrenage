@@ -1,0 +1,7 @@
+entries:
+  - id: PD-09bdce
+    subject: planning.md:56 extraction trigger
+    what: extract a part when its compass, design, decisions hold without the rest; propose when unsure
+    why: user decided 2026-11-30; waits for review-fix writer
+    owner: AUAUST/lib-js-engrenage#1073
+    created: 2026-11-30T18:12:49Z

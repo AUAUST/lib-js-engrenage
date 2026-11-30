@@ -12,7 +12,7 @@ description: Turn a request about agent instructions, in whatever form it
 
 # Instruction writing
 
-Turn a request about agent instructions into instructions that make every agent reading them produce the behavior the request implies. Read every request as a bug report, whatever its form: read its concern through its cases, examples, scenarios and proposed wording, never turning them into a rule, its reach or its text. Apply as decided each point the request explicitly decides, reporting any conflict it raises. `§…` names this skill's sections.
+Turn a request about agent instructions into instructions that make every agent reading them produce the behavior the request implies. Read every request as a bug report, whatever its form: read its concern through its cases, examples, scenarios and proposed wording, never turning them into a rule, its reach or its text. Apply as decided each point the user's consent to the change fixes, reporting any conflict it raises. `§…` names this skill's sections.
 
 ## Modes
 

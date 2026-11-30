@@ -1,6 +1,6 @@
 # Architecture review
 
-Reviews the structure a work sets, as the design criteria judge it, which member each capability the work adds or moves lands in included, never the design inside the member owning it: run it each time you settle a design setting any structure. Apply it as the question the analysis method in `analysis.md`, beside this file, asks of the material, never as a process of its own.
+Reviews the structure a work sets, as the design criteria judge it, which member each capability the work adds or moves lands in included, never the design inside the member owning it: run it each time you settle a design setting what the design criteria's Purpose to Roles rows or Tooling row judge. Apply it as the question the analysis method in `analysis.md`, beside this file, asks of the material, never as a process of its own.
 
 ## Material
 

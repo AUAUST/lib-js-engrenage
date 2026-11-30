@@ -32,7 +32,7 @@ description: Write every text densely, once, in the structure its content has.
 Texts another agent or a later session acts on, pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts costly to re-derive with their sources, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
-- **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, recommendations no finding supports, how you found the facts unless your skill asks for it.
+- **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
 - A handoff is a chat reply in a Markdown code block; a file only when the user asks, at the report path a brief gives (Reports), or as a stop record.
 
 ### Reports

@@ -78,7 +78,7 @@ Write **Facts** and **Decisions** as flat bulleted lists, one fact with its sour
 - Other sections: as complete as the item's agent needs.
 - A segment's **Done when**: never the next item's or the parent's requirement, nor a restatement of its members' facts.
 - Never restate the project's instructions: agents follow them for everything an issue does not say.
-- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Decisions** the points Writing names as decided, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the user's consent does not fix. Its code and the checks it adds take **Tests** as any item.
+- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Decisions** each point the user's consent to the change fixes, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the user's consent does not fix. Its code and the checks it adds take **Tests** as any item.
 
 <!-- @file .ai/backlog/index.yml -->
 

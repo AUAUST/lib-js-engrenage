@@ -20,7 +20,7 @@ Lay the groundwork in breadth: the plan, the tree, and each item's context, vali
 
 1. **Compass.** Settle the plan's **Compass** with the user (`request-analysis.md` › Compass), then state what done means for the whole plan. Create the plan issue as soon as the user confirms the **Compass**.
 2. **Load.** Load the open-issue index (issue-drafts rule › Filing). Read the project maps the compass needs (issue-drafts rule › Owners), the backlog categories and the agent records covering what the compass touches.
-3. **Implications.** Find everything in code and records the compass touches and how the plan relates to each: extends, supersedes, conflicts with or depends on it.
+3. **Implications.** Find everything in code, issues, the backlog and the agent records the compass touches and how the plan relates to each: extends, supersedes, conflicts with or depends on it.
 4. **Design.** Write into the plan its **Facts**, **Done when**, Model sections and **Decisions** (issue-drafts rule › Bodies).
 5. **Items.** Create, split, order and link each item as soon as its need is settled. Give it its header, its **Context** with the reach **Implications** found, its **Prerequisites**, its **Done when**, and under **Planning** the design left to settle.
 6. **Reconcile.** Extend an overlapping issue instead of creating one, mark duplicates, relate the issues the plan supersedes, and track the backlog entries it takes up.

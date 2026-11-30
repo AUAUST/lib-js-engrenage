@@ -5,7 +5,7 @@ description: Decide what to apply and what to record, then record findings as is
 
 # Issues
 
-Outcome binds only under a skill naming it, Recording only under a skill sending you here; both cover every issue draft in `.ai/issues/`.
+Every issue draft in `.ai/issues/` follows this rule, under any skill or none. Otherwise, Outcome binds only under a skill naming it, Recording only under a skill sending you here.
 
 <!-- @file .claude/rules/issue-drafts.md -->
 

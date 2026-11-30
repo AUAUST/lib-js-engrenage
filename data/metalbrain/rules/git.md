@@ -55,6 +55,6 @@ Records here are uncommitted changes to the files of the agent logs (agent-recor
 
 - Write to GitHub only in repositories owned by the AUAUST organization.
 - Pass `--repo <owner>/<repo>` to a `gh` command only when it targets another repository than the current one.
-- An issue a commit resolves closes when that commit's `Closes` line reaches GitHub on push, never by hand. As the session dispatching an issue's work, close it by hand only when no commit resolves it, or when leaving it open until the push would block other work.
+- An issue a commit resolves closes when that commit, with its `Closes` line, reaches the default branch on GitHub, never by hand, whatever branch or pull request carries it first. As the session dispatching an issue's work, close it by hand only when no commit resolves it, or, judged for each issue, when leaving it open until then would block other work.
 - Read an issue with `gh issue view <n> --json title,body,state,labels,comments`, never plain `--comments`.
 - List an issue's sub-issues in order with `gh api repos/{owner}/{repo}/issues/<n>/sub_issues --jq '.[] | "\(.number) \(.state) \(.title)"'`.

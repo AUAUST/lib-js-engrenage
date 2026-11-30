@@ -26,18 +26,18 @@ Examine the problem and the sources it touches by §Analysis method, which §Dia
 | A `@debt` marker                                       | The marked code and its callers                                                                                                       |
 | A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                       |
 
-Your task, also your request or input in the issues rule › Outcome: what you are given, every site sharing its cause, and §Finishing's full-gate run and fixes, at any thoroughness level.
+Your task, also your request or input in the issues rule › Outcome: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
 
 ## Diagnosis
 
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract. The site of the symptom is not the cause.
-3. **Sites.** Find every other site sharing the cause.
+3. **Sites.** Find every other site holding the same faulty assumption or pattern, or fed by the same faulty caller.
 4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise and the bug as a candidate finding against it, never working around it.
 
 ## A sound fix
 
-- Corrects the cause at its owner, at every site sharing it, with no special case for the reported input.
+- Corrects the cause at its owner, at every site §Diagnosis › Sites finds, with no special case for the reported input.
 - Makes the violated invariant explicit, so the same class of bug cannot return silently.
 - Adds, as the tests Verification asks for, a regression test that fails before the fix and passes after it, and the edge case the cause suggests.
 - Weakens no check and adds no assumption on code outside it. Mark whatever still falls short with debt markers.
