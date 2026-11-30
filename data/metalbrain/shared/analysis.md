@@ -35,4 +35,4 @@ Give each finding:
 
 ## Decisions
 
-Take each decision the material states as binding while its premise holds, never recomputing it; one stated without a premise, while the premise its context implies holds, naming that premise as inferred wherever a finding rests on it. A finding against a premise is a finding of its own: name the decision, its premise, what defeats it and the work resting on it, and recommend the decision the finding supports with its new premise, unless your skill settles it.
+A decision the material states without a premise binds while the premise its context implies holds: name that premise as inferred wherever a finding rests on it. A finding against a premise is a finding of its own: name the decision, its premise, what defeats it and the work resting on it, and recommend the decision the finding supports with its new premise, unless your skill settles it.

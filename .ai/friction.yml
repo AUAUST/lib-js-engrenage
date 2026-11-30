@@ -46,6 +46,7 @@ taps:
   - {id: FR-7db798, at: 2026-11-29T15:17:07Z, note: also on adding a barrelled util}
   - {id: FR-c7247f, at: 2026-11-29T15:20:53Z, note: agents stats limit error}
   - {id: FR-990e2d, at: 2026-11-29T22:17:48Z, note: barrel export before sync}
+  - {id: FR-0d5e52, at: 2026-11-30T01:02:23Z, note: "the chained call printed no error, exit looked clean"}
 entries:
   - id: FR-bf941d
     subject: npm in the repository

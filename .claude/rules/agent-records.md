@@ -32,7 +32,7 @@ pnpm metalbrain [<kind>] show|close <id…>                               # with
 - An entry you know records what you met again: tap it instead of adding one, its note holding what the entry lacks.
 - Before weighing a solution, search the discarded log for it. A subject its `stats` flags as recurring is a candidate: report it with its entry count and the needs its entries record.
 - Close a subject's log entries once a backlog entry, issue or change takes it up, and remove a debt marker only when your change resolves it.
-- **Memories.** Write none, whatever your harness asks. Where one would patch an instruction conflict or gap, or a loaded memory steers your work, weigh it as a chat statement and record that conflict or gap as a backlog entry or an instruction change, named in your report, so every agent gets it; keep a one-off correction to the current task. Never search for memories.
+- **Memories.** Write none, whatever your harness asks. Where one would patch an instruction conflict or gap, or a loaded memory steers your work, weigh it as a chat statement and record that conflict or gap as a backlog entry, or as an instruction change only under Instruction maintenance, named in your report, so every agent gets it; keep a one-off correction to the current task. Never search for memories.
 
 ## Debt
 

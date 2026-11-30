@@ -39,7 +39,7 @@ A brief listing the facts wanted back sets your report's parts. Otherwise report
 | Concern        | The question asked of the material, or the concern behind the request, and its cause; any reading of them you doubt, beside yours |
 | Ideal          | For a change: the soundest solution, and how far what exists already supports it                                                  |
 | Reach          | For a change, what the ideal alters against what the request names; otherwise what the findings affect                            |
-| Recommendation | What to adopt now and the premise it rests on, with the alternatives discarded and why                                            |
+| Recommendation | What to adopt now and the premise it rests on, with the alternatives discarded, each with the premise it was set aside on         |
 | Findings       | The findings of the method's passes                                                                                               |
 | Questions      | Worded by the decision protocol                                                                                                   |
 

@@ -47,7 +47,7 @@ Read this file before the first dispatch, for parallel agents, the brief lines, 
 | Debt     | Stage 0       | No marker and no clone   | One per batch | Stage 2        |
 | Triage   | Stage 4       | The run touched no entry | One           | Stage 4        |
 
-- Debt batches: the markers grouped by directory, at most about 100 per batch, one batch when all fit; each clone joins its first file's batch.
+- Debt batches: the markers grouped by directory, each batch one analyser's worth (`dispatching.md` › Thoroughness levels), one batch when all fit; each clone joins its first file's batch.
 - Brief each with the paths of the files it reads and the commands it runs, never their content, its scope (those inputs and the code and history they cite), for the triage analyser a `Backlog:` line per entry the run touched and `Thoroughness: standard`, and the facts wanted back:
   - **Records.** Reads the scratchpad, the output of `list` and `stats` for the `friction` and `missing` logs and of `pnpm metalbrain discarded stats`, and the backlog. Back: per note, the project context it touches, the entries covering or overlapping it, and any conflict with them or missing context, as a question; per friction and missing subject, its variant names, the one name to merge them under, its entry IDs and count and the backlog entry tracking it; per discarded subject, its entry count.
   - **Debt.** Reads the marker and clone files, its batch and the backlog. Back: its markers and clones grouped by matter, across wording and files, each group with its sites, the other sites the fix would benefit, the entry covering it, and a fix only when obvious; each marker or clone that is not debt, with why; each group whose matter reaches past the batch.

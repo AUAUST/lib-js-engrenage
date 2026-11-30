@@ -40,6 +40,7 @@ agent-instructions:
     - BL-c0d149
     - BL-290298
     - BL-89dddf
+    - BL-669345
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:

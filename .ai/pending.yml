@@ -1,7 +1,7 @@
 entries:
   - id: PD-c9075e
     subject: hook clause cold-review case
-    what: check whether cold check or audit flags "which the dispatch hook requires" in data/metalbrain/shared/dispatching.md; report the layer to the user
+    what: cold check flagged it (1093-7) as a fact stated twice that can drift, not as a no-op clause; await audit, then report the layer to the user
     why: user kept it as a test of the review layers
     owner: "#1073 batch 1"
     created: 2026-11-30T00:31:55Z
@@ -17,3 +17,21 @@ entries:
     why: batch 2 scope
     owner: "#1084 #1087"
     created: 2026-11-30T00:42:46Z
+  - id: PD-115b21
+    subject: batch 1 resume B, role files
+    what: resume pass-3 writer with /private/tmp/claude-501/-Users-aurianaubert-Developer-AUAUST-libraries-javascript-engrenage/cd9a5f47-b944-4798-94f4-764bd7aef436/scratchpad/resume-b.md
+    why: after resume A commits, K=1
+    owner: "#1073 batch 1"
+    created: 2026-11-30T01:03:28Z
+  - id: PD-711f1b
+    subject: batch 1 open user questions
+    what: audit 14 planner exit gate confirms every Decision; audit 16 shape plan drafts on user word vs momentum; audit 24 skill vs project rule rank
+    why: user AFK
+    owner: "#1073"
+    created: 2026-11-30T01:03:28Z
+  - id: PD-08a7a9
+    subject: cold gaps for batch 2
+    what: "1080-9 inline-brief latitude, 1080-13 new domain on merits, 1081-10 one term, 1083-1 worker premise channel, 1083-5 prerequisite for all planning roles: add to #1084/#1087"
+    why: batch 2 scope
+    owner: "#1084 #1087"
+    created: 2026-11-30T01:03:29Z
