@@ -1,10 +1,4 @@
 entries:
-  - id: PD-c4c251
-    subject: missing premise by dispatch mode
-    what: "writer pass applying #1073 decision: one general rule, drop per-site handling at issue-drafts.md and shared/analysis.md"
-    why: "K=1, worker #1096 in flight; runs after #1091 pass"
-    owner: "#1073 batch 2"
-    created: 2026-11-30T11:22:16Z
   - id: PD-74acda
     subject: "provisional: settles vs decides"
     what: 'batch writer resume: decision-protocol.md says "what settles it", the @provisional preset message says "what decides it"; align on one term'
@@ -17,15 +11,3 @@ entries:
     why: "K=1, writer #1096 in flight"
     owner: "#1095"
     created: 2026-11-30T11:50:08Z
-  - id: PD-e57d4f
-    subject: user attribution only for sole preference
-    what: 'writer pass with PD-c4c251: "user decision" written only when the user asked, or when no premise but their preference exists and they approved writing it so; user otherwise source of the facts they gave; sites precedence.md:15, issue-drafts.md:89, AGENTS.md Writing'
-    why: "K=1, #1091 writer in flight"
-    owner: "#1073 batch 2"
-    created: 2026-11-30T12:18:23Z
-  - id: PD-063b57
-    subject: debugger gate order
-    what: "resume #1091 writer: debugging.md:71 full gate in place of the worktree gate; worktree gate only rechecks changes made after the full gate"
-    why: K=1, attribution writer in flight; both regenerate debugging skill and word caps
-    owner: "#1091"
-    created: 2026-11-30T12:27:36Z
