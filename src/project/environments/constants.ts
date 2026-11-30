@@ -34,6 +34,10 @@ export const defaultStaticDirectories = freeze([
   "public",
 ] as const) satisfies Directories;
 
+export const defaultReferenceDirectories = freeze([
+  "reference",
+] as const) satisfies Directories;
+
 export const defaultTestsDirectories = freeze([
   "tests",
 ] as const) satisfies Directories;
@@ -123,6 +127,52 @@ export const dataNamespaceKind = freeze({
   inward: "open",
 } as const) satisfies NamespaceKind;
 
+export const builtinNamespaceKinds = freeze([
+  freeze({
+    name: "src",
+    level: "enforced",
+    structure: "domains",
+    code: "published",
+    imports: freeze({ data: "whole" }),
+    inward: "open",
+    entries: true,
+  } as const),
+  testsNamespaceKind,
+  freeze({
+    name: "bin",
+    level: "enforced",
+    structure: "roles",
+    layout: "commands",
+    code: "published",
+    imports: freeze({ src: "surface" }),
+    inward: "open",
+  } as const),
+  freeze({
+    name: "scripts",
+    level: "enforced",
+    structure: "domains",
+    layout: "programs",
+    code: "private",
+    imports: freeze({ src: "surface", data: "whole" }),
+    inward: "open",
+  } as const),
+  freeze({
+    name: "tooling",
+    level: "enforced",
+    structure: "domains",
+    imports: freeze({ src: "surface" }),
+    inward: "open",
+  } as const),
+  dataNamespaceKind,
+  freeze({ name: "static", level: "enforced" } as const),
+  freeze({
+    name: "reference",
+    level: "enforced",
+    structure: "domains",
+  } as const),
+  freeze({ name: "shipped", level: "enforced" } as const),
+] as const) satisfies readonly NamespaceKind[];
+
 // @debt built as frozen data rather than with `createEnvironmentPreset`, since an extension imports statically only its constants, which import no confined util
 // @debt the Node presets state no module format, so their tsconfigs keep the base tsconfig's `module` and `moduleResolution` rather than Node's
 export const builtinEnvironmentPresets = freeze([
@@ -158,6 +208,7 @@ export const builtinEnvironmentPresets = freeze([
   } as const),
   freeze({ name: "data" } as const),
   freeze({ name: "static" } as const),
+  freeze({ name: "reference" } as const),
 ] as const) satisfies readonly EnvironmentPresetEntry[];
 
 export const builtinLanguages = freeze([

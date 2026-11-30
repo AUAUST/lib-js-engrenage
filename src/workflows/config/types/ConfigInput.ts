@@ -5,7 +5,7 @@ import type { BuildInput } from "#project/build/index";
 import type { CacheInput } from "#project/cache/index";
 import type { ExtensionOption } from "#project/config/index";
 import type { DocsInput } from "#project/docs/index";
-import type { AliasesInput, BinInput, DataInput, DefineInput, RuntimeInput, ScriptsInput, SourceInput, StaticInput, TestsInput, ToolingInput } from "#project/environments/index";
+import type { AliasesInput, BinInput, DataInput, DefineInput, ReferenceInput, RuntimeInput, ScriptsInput, SourceInput, StaticInput, TestsInput, ToolingInput } from "#project/environments/index";
 import type { FormatInput } from "#project/format/index";
 import type { TraitsInput } from "#project/presets/index";
 import type { StructureInput } from "#project/structure/index";
@@ -223,6 +223,12 @@ export interface BuiltinConfigInput {
    * @default disabled when the project is `published`
    */
   static?: ((false | StaticInput) | undefined)
+  /**
+   * The environment documenting the outside platforms the project relies on, each child directory of its root a domain.
+   * Only an explicit entry enables it, whether its directories exist or not.
+   * @default false
+   */
+  reference?: ((false | ReferenceInput) | undefined)
   define?: (DefineInput | undefined)
   runtime?: (RuntimeInput | undefined)
   /**

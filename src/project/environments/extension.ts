@@ -1,12 +1,11 @@
 import {
   builtinEnvironmentPresets,
   builtinLanguages,
-  dataNamespaceKind,
+  builtinNamespaceKinds,
   environmentEntry,
   environmentPresetEntry,
   languageEntry,
   namespaceKindEntry,
-  testsNamespaceKind,
 } from "#project/environments/constants";
 import type { Extension, FileLocation } from "#project/config/index";
 
@@ -15,11 +14,12 @@ import type { Extension, FileLocation } from "#project/config/index";
  * `languages` slots, the config keys of each built-in environment and its
  * options, `namespaceKinds`, `namespaceKinds.overrides`, `environmentPresets`,
  * `environments`, `environments.claims`, `environments.execution`,
- * `environments.tsconfig`, `environments.globals`, `define` and `runtime`, the
- * uncommitted coverage directory and the unlinted static directories. Contributes
- * the `src`, `tests`, `bin`, `scripts`, `tooling`, `data` and `static` namespace
- * kinds and environment presets, one environment of each, named after it, the
- * `shipped` namespace kind and the `javascript` and `json` languages.
+ * `environments.tsconfig`, `environments.globals`, `define` and `runtime`,
+ * the uncommitted coverage directory and the unlinted static directories.
+ * Contributes the `src`, `tests`, `bin`, `scripts`, `tooling`, `data`, `static`
+ * and `reference` namespace kinds and environment presets, one environment
+ * of each, named after it, the `shipped` namespace kind and the `javascript`
+ * and `json` languages.
  */
 export default {
   name: "project/environments",
@@ -240,6 +240,25 @@ export default {
           return staticOptionsSection;
         },
       },
+      "reference": {
+        async load() {
+          const {
+            referenceSection,
+          } = await import("#project/environments/config/sections/referenceSection");
+
+          return referenceSection;
+        },
+      },
+      "reference.options": {
+        input: "reference",
+        async load() {
+          const {
+            referenceOptionsSection,
+          } = await import("#project/environments/config/sections/referenceOptionsSection");
+
+          return referenceOptionsSection;
+        },
+      },
       "define": {
         input: "define",
         async load() {
@@ -293,52 +312,7 @@ export default {
     },
   },
   contributes: {
-    namespaceKinds: [
-      {
-        name: "src",
-        level: "enforced",
-        structure: "domains",
-        code: "published",
-        imports: { data: "whole" },
-        inward: "open",
-        entries: true,
-      },
-      testsNamespaceKind,
-      {
-        name: "bin",
-        level: "enforced",
-        structure: "roles",
-        layout: "commands",
-        code: "published",
-        imports: { src: "surface" },
-        inward: "open",
-      },
-      {
-        name: "scripts",
-        level: "enforced",
-        structure: "domains",
-        layout: "programs",
-        code: "private",
-        imports: { src: "surface", data: "whole" },
-        inward: "open",
-      },
-      {
-        name: "tooling",
-        level: "enforced",
-        structure: "domains",
-        imports: { src: "surface" },
-        inward: "open",
-      },
-      dataNamespaceKind,
-      {
-        name: "static",
-        level: "enforced",
-      },
-      {
-        name: "shipped",
-        level: "enforced",
-      },
-    ],
+    namespaceKinds: builtinNamespaceKinds,
     environmentPresets: builtinEnvironmentPresets,
     environments: [
       {
@@ -369,6 +343,10 @@ export default {
         name: "static",
         title: "the static environment's files",
       },
+      {
+        name: "reference",
+        title: "the reference environment's files",
+      },
     ],
     languages: builtinLanguages,
   },
@@ -384,6 +362,7 @@ declare global {
       tooling: true;
       data: true;
       static: true;
+      reference: true;
     }
   }
 }

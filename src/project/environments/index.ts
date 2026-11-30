@@ -36,6 +36,7 @@ export type * from "#project/environments/types/GlobalsFactory";
 export type * from "#project/environments/types/LanguageExtensions";
 export type * from "#project/environments/types/LanguageFileMatcher";
 export type * from "#project/environments/types/ModuleFormat";
+export type * from "#project/environments/types/ReferenceInput";
 export type * from "#project/environments/types/ResolvedBin";
 export type * from "#project/environments/types/ResolvedCodeEnvironment";
 export type * from "#project/environments/types/ResolvedData";
@@ -65,6 +66,7 @@ export { environmentTsconfigSchema } from "#project/environments/config/schemas/
 export { executionSchema } from "#project/environments/config/schemas/executionSchema";
 export { globalsSchema } from "#project/environments/config/schemas/globalsSchema";
 export { namespaceKindsSchema } from "#project/environments/config/schemas/namespaceKindsSchema";
+export { referenceSchema } from "#project/environments/config/schemas/referenceSchema";
 export { runtimeSchema } from "#project/environments/config/schemas/runtimeSchema";
 export { scriptsSchema } from "#project/environments/config/schemas/scriptsSchema";
 export { sourceSchema } from "#project/environments/config/schemas/sourceSchema";
@@ -113,6 +115,8 @@ export { environmentTsconfigsSection } from "#project/environments/config/sectio
 export { executionSection } from "#project/environments/config/sections/executionSection";
 export { namespaceKindOverridesSection } from "#project/environments/config/sections/namespaceKindOverridesSection";
 export { namespaceKindsSection } from "#project/environments/config/sections/namespaceKindsSection";
+export { referenceOptionsSection } from "#project/environments/config/sections/referenceOptionsSection";
+export { referenceSection } from "#project/environments/config/sections/referenceSection";
 export { runtimeSection } from "#project/environments/config/sections/runtimeSection";
 export { scriptsOptionsSection } from "#project/environments/config/sections/scriptsOptionsSection";
 export { scriptsSection } from "#project/environments/config/sections/scriptsSection";
