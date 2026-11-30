@@ -216,7 +216,7 @@ Write commands in POSIX sh, which zsh runs with these traps:
 - **Repository-wide configuration stands in the way.** Try an alternative inside the code you own before loosening it; report a configuration change with its premise, apart from code changes.
 - **A generated or compiled file needs a change.** Change its source and regenerate it.
 - **Code is obsolete or commented out.** Delete it.
-- **Code seems to need a comment, README or docs to be understood.** Simplify it; mark what stays unclear with a `@debt` marker, never an explanation; add no feature READMEs or `docs/` directory.
+- **Code seems to need a comment, README or docs to be understood.** Simplify it; mark what stays unclear with a `@debt` marker, never an explanation; add no README or `docs/` for it.
 - **Running a tool.** Bound its output to the relevant files and excerpts; keep verbose logs on disk; return the failing command, diagnostics and log path.
 - **Code needs a secret.** `.env`, documented by `.env.example`; never source, logs or runtime code.
 - **A skill, MCP server or script is missing or outdated.** Propose it; add, remove or upgrade one only with the user's approval.

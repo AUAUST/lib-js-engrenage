@@ -8,7 +8,7 @@ description: Type, write and file GitHub issues through local drafts, within the
 ## Filing
 
 - Search the target repository's issues for one on the concern, with `gh issue list --state all --search "<keywords>"`, and extend it before creating one.
-- Input issue whose fix the current repository owns: write the fix into that issue rather than a new one, condensing its original report into **Context**.
+- Input issue whose fix the current repository owns: write the fix into it, condensing its original report into **Context**.
 - Open-issue index, under a skill loading one: write `gh issue list --state open --limit 500 --json number,title,labels,body` to a temporary file outside the repository, and keep in context only each issue's number, title, labels, parent and header gist.
 
 | Finding                                                               | Type                                   |
@@ -19,6 +19,8 @@ description: Type, write and file GitHub issues through local drafts, within the
 | An analysis later work draws on                                       | `resource`, `material` `report`        |
 | An internal behavior or contract the project keeps track of           | `resource`, `material` `specification` |
 | Outside documentation the project relies on                           | `resource`, `material` `reference`     |
+
+- **That outside documentation, where the project enables the `reference` environment.** Write it in the `reference` domain of its platform, within its `purpose`, filing no issue.
 
 | Field or part          | Set                                                                                                                       |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
