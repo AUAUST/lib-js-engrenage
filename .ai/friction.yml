@@ -1520,3 +1520,8 @@ entries:
     tried: claimed freshly published issues, then dispatched a worker
     stopped: dispatch hook refused on Drafting blocker; republished to release
     created: 2026-11-30T13:12:17Z
+  - id: FR-59a747
+    subject: createGitRepository unusable in beforeAll
+    tried: shared git fixture built in beforeAll
+    stopped: onTestFinished throws outside a test; merged cases into one test
+    created: 2026-11-30T13:45:19Z

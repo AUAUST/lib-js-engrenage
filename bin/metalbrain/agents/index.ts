@@ -6,7 +6,7 @@ import skills from "#bin/metalbrain/agents/skills/index";
 
 export default command({
   name: "agents",
-  description: "Check agent integration, dispatch agents, report their runs and install shared rules and skills.",
+  description: "Check agent integration, dispatch agents, report their runs, hint at defects in the instructions and install shared rules and skills.",
   subcommands: [
     command({
       name: "check",
@@ -63,6 +63,30 @@ export default command({
       ],
       action() {
         return import("#bin/metalbrain/agents/actions/dispatch");
+      },
+    }),
+    command({
+      name: "hints",
+      description: "Render the agent instructions, then list per generated file and line each candidate example marker, parenthetical holding a list or definition, rationale clause and hedge word in their prose, with the pattern it matched: on the text the working tree changed against a base, or across every instruction with --all. Hints are for weighing, so it never fails on them.",
+      options: [
+        option({
+          name: "base",
+          type: "string",
+          placeholder: "commit",
+          description: "commit to compare the working tree with",
+          default: "HEAD",
+          conflicts: ["all"],
+        }),
+        option({
+          name: "all",
+          type: "boolean",
+          description: "hint on every line of every instruction file",
+          default: false,
+          conflicts: ["base"],
+        }),
+      ],
+      action() {
+        return import("#bin/metalbrain/agents/actions/hints");
       },
     }),
     rules,

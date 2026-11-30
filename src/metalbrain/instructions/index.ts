@@ -33,6 +33,8 @@ export type * from "#metalbrain/instructions/types/ContributedInstruction";
 export type * from "#metalbrain/instructions/types/FragmentConditions";
 export type * from "#metalbrain/instructions/types/FragmentRenderer";
 export type * from "#metalbrain/instructions/types/GeneratedFrontmatter";
+export type * from "#metalbrain/instructions/types/HintPattern";
+export type * from "#metalbrain/instructions/types/InstructionHint";
 export type * from "#metalbrain/instructions/types/InstructionKind";
 export type * from "#metalbrain/instructions/types/InstructionRegistry";
 export type * from "#metalbrain/instructions/types/RegisteredInstruction";
@@ -49,6 +51,7 @@ export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatRefe
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference";
 export { listFormerReferences } from "#metalbrain/instructions/utils/listFormerReferences";
+export { listInstructionHints } from "#metalbrain/instructions/utils/listInstructionHints";
 export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers";
 export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles";
 export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks";

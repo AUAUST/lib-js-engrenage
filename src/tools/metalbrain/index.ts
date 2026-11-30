@@ -32,6 +32,7 @@ export { guardClaudeGithub } from "#tools/metalbrain/operations/guardClaudeGithu
 export { guardClaudeResume } from "#tools/metalbrain/operations/guardClaudeResume";
 export { guardClaudeShell } from "#tools/metalbrain/operations/guardClaudeShell";
 export { guardClaudeToolUse } from "#tools/metalbrain/operations/guardClaudeToolUse";
+export { hintInstructions } from "#tools/metalbrain/operations/hintInstructions";
 export { limitClaudeOutput } from "#tools/metalbrain/operations/limitClaudeOutput";
 export { lintClaudeEdit } from "#tools/metalbrain/operations/lintClaudeEdit";
 export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions";
@@ -45,6 +46,7 @@ export { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstru
 export { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts";
 export { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand";
 export { recordClaudeStop } from "#tools/metalbrain/operations/recordClaudeStop";
+export { renderInstructions } from "#tools/metalbrain/operations/renderInstructions";
 export { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks";
 export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissingCompass";
 export { reportMissingExtensionRules } from "#tools/metalbrain/operations/reportMissingExtensionRules";

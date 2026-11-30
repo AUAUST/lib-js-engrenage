@@ -20,6 +20,7 @@ export { findHookBypass } from "#tools/git/operations/findHookBypass";
 export { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot";
 export { hashTrees } from "#tools/git/operations/hashTrees";
 export { listChangedFiles } from "#tools/git/operations/listChangedFiles";
+export { listChangedLines } from "#tools/git/operations/listChangedLines";
 export { listExcludeFiles } from "#tools/git/operations/listExcludeFiles";
 export { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs";
 export { listIgnoreFiles } from "#tools/git/operations/listIgnoreFiles";
@@ -49,6 +50,7 @@ export type * from "#tools/git/ports/IgnoreFileEntry";
 // @end
 
 // @barrel types
+export type * from "#tools/git/types/ChangedLines";
 export type * from "#tools/git/types/ChangeMode";
 export type * from "#tools/git/types/CommitMessage";
 export type * from "#tools/git/types/GitInput";
