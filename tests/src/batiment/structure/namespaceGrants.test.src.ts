@@ -54,6 +54,7 @@ describe("resolveNamespaceGrants", () => {
       "scripts",
       "tooling",
       "static",
+      "reference",
       "shipped",
     ]);
   });
