@@ -37,7 +37,8 @@ pnpm metalbrain [<kind>] show|close <id…>                               # with
 ## Debt
 
 - Debt is any gap between the code as it is and the code as it would be with complete knowledge and no limits of time, scope or instructions, including code that holds only while something outside it stays true and any change that makes a tool accept the code instead of making it right.
-- Judge against that ideal, never against the task: code your issue, a decision, instructions or scope dictated is still debt when it falls short. Doubt settles it: if you wonder, it is debt.
+- Judge against that ideal, never against the task: code your issue, a decision, instructions or scope dictated is still debt when it falls short. Doubt settles it: if you wonder whether code falls short, it is debt.
+- Doubt on fit, sound code whose approach may not be the one needed, makes a provisional choice (Decision protocol), and an export whose approach is settled but whose contract may still change takes `@experimental`: neither is debt by that doubt alone.
 - A likely or proven bug outside your task is no debt: it goes to the backlog. Code that may or may not be a bug is debt.
 - Mark debt wherever you notice it, as a backlog entry where it has no site in code: a vague marker beats a dropped concern. Never search for it beyond what your task shows. Debt never fails a check.
 

@@ -69,7 +69,7 @@ Judge a design by how well it meets these criteria, never by how many lines, fil
 
 Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with the dependents one change cannot update under the repository's checks. Reversing what only its repository depends on costs one change; reversing what another repository depends on costs a breaking release and a migration in each such repository.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Remove it as a breaking change, never keeping it working beside its replacement, once a search finds no consumer outside the repository depending on it: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt.
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt. One found: weigh the removal by §Cost against keeping it.
 
 ### New structure
 
@@ -78,8 +78,6 @@ Structure is what Project structure places code by, each member's `purpose` and 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
 - **Scope.** Code placed in a member whose `purpose` does not cover it leaks, whatever it saves now (§Leaks).
 - **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
-
-Settle or raise the choice under the decision protocol by its reach (Project structure › A structure change).
 
 ### Leaks
 
@@ -129,12 +127,12 @@ Deepen the item by `issue-tree.md` › Deepening an item.
 
 As an inner planner:
 
-- Edit only the briefed item and its sub-issues. A finding against the plan, a sibling or a shared contract goes into your report with a recommendation: the planning session owns it.
+- Edit only the briefed item and its sub-issues. Settle each choice your picture lets you weigh, structure other items build on included, under §Decisions and questions: one binding past the issues you edit goes into your report with its premise and alternative, for the planning session to record. A finding against a decision the plan, a sibling or a shared contract states goes into your report with a recommendation: the planning session owns it.
 - Report the issues you published, each decision you settled, the batched questions and the plan findings.
 
 ## Architecture review
 
-Review the plan's structure by this file whenever the work places code or a capability, creates a feature, or touches purposes, ownership, dependencies, boundaries, roles or their tooling; only work plainly touching none skips it:
+Review the plan's structure by this file each time you settle a design, as its opening scopes it:
 
 `.claude/skills/planning/architecture-review.md`
 

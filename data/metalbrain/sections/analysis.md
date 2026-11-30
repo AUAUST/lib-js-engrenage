@@ -11,11 +11,11 @@ Take the smallest step toward the ideal that meets the current need and that no 
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** Before building on it, state your reading and the one you suspect to whoever receives your work, through the channel your role reports by, alongside any verification you run; until it is settled, work only on what it cannot affect.
 - **A request, draft or decision missing the premise it rests on.** Settle that premise before work on it starts, since a misqualified request cannot be handled soundly. When no source it comes with states it: in the main session, ask whoever knows it; as a dispatcher, settle it before dispatching. Dispatched, infer it and mark it inferred wherever you state it, unless it would shift your whole work: then stop before working and report it, for your dispatcher to settle before resuming you.
 
-In the main session, before acting on any request, follow `.claude/shared/request-analysis.md`.
+In the main session, before acting on any request, follow `.claude/shared/request-analysis.md`, or the copy your skill names.
 
 <!-- @file .claude/skills/analysis/analysis.md -->
 
-To weigh options or examine material: `.claude/skills/analysis/analysis.md`.
+To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or the copy your skill names.
 
 <!-- @end -->
 
@@ -33,7 +33,7 @@ A dispatch brief always carries a `Thoroughness:` line; it, and any later caller
 
 <!-- @file .claude/skills/shape/dispatching.md -->
 
-Under Claude Code, before your first dispatch and after each compaction, read `.claude/skills/shape/dispatching.md`.
+Under Claude Code, before your first dispatch and after each compaction, read `.claude/skills/shape/dispatching.md`, or the copy your skill names.
 
 <!-- @end -->
 

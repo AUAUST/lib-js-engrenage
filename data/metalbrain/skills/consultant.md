@@ -81,7 +81,7 @@ A finding against the premise of a decision the plan or its issues state, from a
 
 ### Architecture review
 
-Review the plan's structure by this file, with the analysis method, whenever the work places code or a capability, creates a feature, or touches purposes, ownership, dependencies, boundaries, roles or their tooling; only work plainly touching none skips it:
+Review the plan's structure by this file, with the analysis method, each time you settle a design, as its opening scopes it:
 
 <!-- @shared-file architecture-review.md -->
 <!-- @end -->

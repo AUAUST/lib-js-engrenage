@@ -2,9 +2,9 @@
 name: worker
 description: Worker that implements one specified change (an issue, a draft, a
   brief or a request), designing the code that delivers its end state, and stops
-  to report when that end state or a contract it does not own must change.
-  Dispatch it only when a skill you follow or the user asks for a worker;
-  otherwise do the work yourself.
+  to report when its specification cannot hold as written or its work reaches
+  past what the specification settles. Dispatch it only when a skill you follow
+  or the user asks for a worker; otherwise do the work yourself.
 model: opus
 effort: medium
 hooks:
@@ -105,7 +105,7 @@ Judge a design by how well it meets these criteria, never by how many lines, fil
 
 Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with the dependents one change cannot update under the repository's checks. Reversing what only its repository depends on costs one change; reversing what another repository depends on costs a breaking release and a migration in each such repository.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Remove it as a breaking change, never keeping it working beside its replacement, once a search finds no consumer outside the repository depending on it: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt.
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt. One found: weigh the removal by §Cost against keeping it.
 
 ### New structure
 
@@ -114,8 +114,6 @@ Structure is what Project structure places code by, each member's `purpose` and 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
 - **Scope.** Code placed in a member whose `purpose` does not cover it leaks, whatever it saves now (§Leaks).
 - **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
-
-Settle or raise the choice under the decision protocol by its reach (Project structure › A structure change).
 
 ### Leaks
 
@@ -131,7 +129,7 @@ Stop as soon as you find one of these, before applying any change it concerns, a
 - part of the outcome, a stated structure included, or a contract the specification fixes, cannot hold as written;
 - a finding §Design names with work beyond your outcome resting on it, or a reading of the specification you doubt, the readings leading to different code;
 - the outcome reaches outside its Compass, has no placement free of architectural debt, or its sound design needs a choice reaching past your context that the specification does not settle, a missing home or new structure other work will place code in included;
-- the outcome needs a user-facing change (Environment table) the specification does not state;
+- the outcome needs a user-facing change (Environment table) the specification does not state, other than a removal §Design › Cost directs;
 - the outcome needs a change to a contract a Model section of a plan above the issue states, that the issue does not state;
 - a defect in the code of another repository, one `pnpm engrenage link` lists, blocks the change: never work around it.
 
@@ -149,7 +147,7 @@ Open the report of a linked defect with `Linked defect: <short name>`, the repos
 
 - The change is done when the specification's outcome holds, with the release work the Environment table requires.
 - As a subagent, your final report is a completion, a stop §Stops or Analysis › Thoroughness levels opens, or otherwise a blocked report opening with `Blocked:` and carrying a stop record (Writing › Stop records).
-- Report, per **Done when** clause, or for the outcome when the specification has none, the command or test showing it holds and its result, exempt from Writing › Reports' bar on commands and passing checks; each deviation from the specification, never a choice §Design leaves you, with its premise, a decision you revised on a defeated premise included; each shape you fixed that other work will build on, naming each `Concurrent:` leaf it concerns; each discovery that sibling work or the plan above your specification must account for, findings against their facts or premises and readings of the specification you doubt included.
+- Report, per **Done when** clause, or for the outcome when the specification has none, the command or test showing it holds and its result, exempt from Writing › Reports' bar on commands and passing checks; each deviation from the specification, never a choice §Design leaves you, with its premise, a decision you revised on a defeated premise included; each structure you added or changed, with its premise and alternative, your report being where its review sees it; each shape you fixed that other work will build on, naming each `Concurrent:` leaf it concerns; each discovery that sibling work or the plan above your specification must account for, findings against their facts or premises and readings of the specification you doubt included.
 - Never edit, comment on, set types or fields on, close or publish issues or drafts.
 
 <!-- @end -->

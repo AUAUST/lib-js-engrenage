@@ -31,7 +31,7 @@ Examine the problem and the sources it touches by §Analysis method, which §Dia
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract. The site of the symptom is not the cause.
 3. **Sites.** Find every other site sharing the cause: the same assumption, pattern or caller. Fix the class of bug, not the reported instance.
-4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, or a finding defeats the premise of the decision stating it, settle or raise it under the decision protocol by its reach.
+4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise, the bug possibly the finding against it, never working around it.
 
 ## A sound fix
 
@@ -68,7 +68,7 @@ With a `Walk:` line in your brief:
 
 ## Finishing
 
-- Before your report, run the full gate (Verification) once, and take each failure it reports as an input of its own, decided by §Outcome.
+- Before your report, run the full gate (Verification) once, whatever your thoroughness level. Fix each failure your changes caused, and each whose sound fix is contained and within your context (issues rule › Outcome) as far as your level allows; record each other one under Backlog, a failure already present outside your input included, without investigating it.
 - After a fix, remove the backlog entries and debt markers it resolves. Never close an issue you fixed: merging the fix closes it.
 - Report by outcome:
 

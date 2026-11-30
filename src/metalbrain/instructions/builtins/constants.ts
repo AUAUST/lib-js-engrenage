@@ -261,7 +261,7 @@ export const builtInInstructions = freeze([
     formerly: ["issue-implementation"],
     agent: {
       name: "worker",
-      description: "Worker that implements one specified change (an issue, a draft, a brief or a request), designing the code that delivers its end state, and stops to report when that end state or a contract it does not own must change. Dispatch it only when a skill you follow or the user asks for a worker; otherwise do the work yourself.",
+      description: "Worker that implements one specified change (an issue, a draft, a brief or a request), designing the code that delivers its end state, and stops to report when its specification cannot hold as written or its work reaches past what the specification settles. Dispatch it only when a skill you follow or the user asks for a worker; otherwise do the work yourself.",
       model: "opus",
       effort: "medium",
       thoroughness: "standard",

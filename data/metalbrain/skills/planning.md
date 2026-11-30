@@ -65,12 +65,12 @@ Deepen the item by `issue-tree.md` › Deepening an item.
 
 As an inner planner:
 
-- Edit only the briefed item and its sub-issues. A finding against the plan, a sibling or a shared contract goes into your report with a recommendation: the planning session owns it.
+- Edit only the briefed item and its sub-issues. Settle each choice your picture lets you weigh, structure other items build on included, under §Decisions and questions: one binding past the issues you edit goes into your report with its premise and alternative, for the planning session to record. A finding against a decision the plan, a sibling or a shared contract states goes into your report with a recommendation: the planning session owns it.
 - Report the issues you published, each decision you settled, the batched questions and the plan findings.
 
 ## Architecture review
 
-Review the plan's structure by this file whenever the work places code or a capability, creates a feature, or touches purposes, ownership, dependencies, boundaries, roles or their tooling; only work plainly touching none skips it:
+Review the plan's structure by this file each time you settle a design, as its opening scopes it:
 
 <!-- @shared-file architecture-review.md -->
 <!-- @end -->

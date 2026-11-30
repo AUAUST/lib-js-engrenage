@@ -39,7 +39,7 @@ Judge a design by how well it meets these criteria, never by how many lines, fil
 
 Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with the dependents one change cannot update under the repository's checks. Reversing what only its repository depends on costs one change; reversing what another repository depends on costs a breaking release and a migration in each such repository.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Remove it as a breaking change, never keeping it working beside its replacement, once a search finds no consumer outside the repository depending on it: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt.
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search for consumers depending on it outside the repository, in each repository you can reach, those the planning sheet registers included; an absence you could not check is no finding. None found: remove it as a breaking change with its changeset, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome: a version below `1.0.0` promises no stable contract, and a shim no consumer needs is debt. One found: weigh the removal by §Cost against keeping it.
 
 ### New structure
 
@@ -48,8 +48,6 @@ Structure is what Project structure places code by, each member's `purpose` and 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
 - **Scope.** Code placed in a member whose `purpose` does not cover it leaks, whatever it saves now (§Leaks).
 - **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
-
-Settle or raise the choice under the decision protocol by its reach (Project structure › A structure change).
 
 ### Leaks
 
@@ -72,7 +70,7 @@ A capability outside its host's `purpose` or Compass:
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract. The site of the symptom is not the cause.
 3. **Sites.** Find every other site sharing the cause: the same assumption, pattern or caller. Fix the class of bug, not the reported instance.
-4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, or a finding defeats the premise of the decision stating it, settle or raise it under the decision protocol by its reach.
+4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise, the bug possibly the finding against it, never working around it.
 
 ## A sound fix
 
@@ -105,7 +103,7 @@ With a `Walk:` line in your brief:
 
 ## Finishing
 
-- Before your report, run the full gate (Verification) once, and take each failure it reports as an input of its own, decided by §Outcome.
+- Before your report, run the full gate (Verification) once, whatever your thoroughness level. Fix each failure your changes caused, and each whose sound fix is contained and within your context (issues rule › Outcome) as far as your level allows; record each other one under Backlog, a failure already present outside your input included, without investigating it.
 - After a fix, remove the backlog entries and debt markers it resolves. Never close an issue you fixed: merging the fix closes it.
 - Report by outcome:
 
@@ -129,7 +127,7 @@ Examines any material for contradictions, gaps, costs and dependencies; `§…` 
 ## Scope
 
 - Read the material your request or brief names and, unless your thoroughness level is `scoped`, each source sharing its subject within that scope; past it, only a source a finding's basis needs.
-- Stop once each fact your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
+- Stop the examination, never the rest of your task, once each fact your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
 
 ## Material
 
