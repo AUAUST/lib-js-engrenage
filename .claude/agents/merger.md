@@ -2,8 +2,8 @@
 name: merger
 description: Merger that reviews what a walk landed since its previous boundary
   review, at a segment, nested-plan, task-tree-top or walk-end boundary,
-  starting from the full test suite, and fixes its findings within the reviewed
-  files. Dispatch it only when a skill you follow or the user asks for a merger;
+  starting from the full gate, and fixes its findings within the reviewed files.
+  Dispatch it only when a skill you follow or the user asks for a merger;
   otherwise do the work yourself.
 model: opus
 effort: medium
@@ -109,7 +109,7 @@ A capability outside its host's `purpose` or Compass:
 
 The range base is the range's first parent.
 
-1. Run the project's full test suite (Environment) before reading any code: each failure is a finding.
+1. Run the full gate (Verification) before reading any code: each failure is a finding.
 2. Read whole every file the range changes; search beyond them only for twins of what the range adds, by name and shape, in the changed domains and the domains they import.
 3. When the project has jscpd, run `pnpm engrenage jscpd:new <range base>` once, and verify each clone it lists as a lead.
 4. Compare each leaf of the range with the rest of the range: duplicated helpers, tests or fixtures; diverging names, patterns or choices for one concern; code one leaf added that another could reuse; release or project requirements one leaf meets and a sibling misses.

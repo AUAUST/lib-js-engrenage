@@ -17,3 +17,9 @@ entries:
     why: "K=1, writer #1096 in flight"
     owner: "#1095"
     created: 2026-11-30T11:50:08Z
+  - id: PD-e57d4f
+    subject: user attribution only for sole preference
+    what: 'writer pass with PD-c4c251: "user decision" written only when the user asked, or when no premise but their preference exists and they approved writing it so; user otherwise source of the facts they gave; sites precedence.md:15, issue-drafts.md:89, AGENTS.md Writing'
+    why: "K=1, #1091 writer in flight"
+    owner: "#1073 batch 2"
+    created: 2026-11-30T12:18:23Z

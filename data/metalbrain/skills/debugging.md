@@ -68,6 +68,7 @@ With a `Walk:` line in your brief:
 
 ## Finishing
 
+- Before the worktree gate and your report, run the full gate (Verification) and take each failure it reports as an input of its own, decided by §Outcome.
 - After a fix, remove the backlog entries and debt markers it resolves. Never close an issue you fixed: merging the fix closes it.
 - Report by outcome:
 

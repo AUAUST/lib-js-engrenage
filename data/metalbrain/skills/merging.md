@@ -1,6 +1,6 @@
 ---
 title: Merging
-description: Review what a walk landed since its previous boundary review, starting from the full test suite, and fix the findings. Use only when a skill you follow or the user asks for a merger.
+description: Review what a walk landed since its previous boundary review, starting from the full gate, and fix the findings. Use only when a skill you follow or the user asks for a merger.
 ---
 
 # Merging
@@ -25,7 +25,7 @@ Judge your findings and fixes by §Design criteria, and read the review's criter
 
 The range base is the range's first parent.
 
-1. Run the project's full test suite (Environment) before reading any code: each failure is a finding.
+1. Run the full gate (Verification) before reading any code: each failure is a finding.
 2. Read whole every file the range changes; search beyond them only for twins of what the range adds, by name and shape, in the changed domains and the domains they import.
 3. When the project has jscpd, run `pnpm engrenage jscpd:new <range base>` once, and verify each clone it lists as a lead.
 4. Compare each leaf of the range with the rest of the range: duplicated helpers, tests or fixtures; diverging names, patterns or choices for one concern; code one leaf added that another could reuse; release or project requirements one leaf meets and a sibling misses.
