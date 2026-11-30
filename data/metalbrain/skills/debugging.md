@@ -26,6 +26,8 @@ Examine the problem and the sources it touches by §Analysis method, which §Dia
 | A `@debt` marker                                       | The marked code and its callers                                                                                                       |
 | A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                       |
 
+Your task, also your request or input in the issues rule › Outcome: what you are given, every site sharing its cause, and §Finishing's full-gate run and fixes, at any thoroughness level.
+
 ## Diagnosis
 
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
@@ -46,13 +48,13 @@ Mark the debt you notice while diagnosing, on the execution path, its callers an
 
 ## Outcome
 
-Decide it by the issues rule › Outcome, and record any write-up under that rule: fixing every site that shares the cause stays within your input.
+Decide it by the issues rule › Outcome, and record any write-up under that rule.
 
 <!-- @extension tools/github/issues/planning -->
 
 With a `Walk:` line in your brief:
 
-- With a `Leaf:` line too, write the defect up, never fix it: the walker routes it before the leaf.
+- With a `Leaf:` line too, write up the reported defect, never fix it: the walker routes it before the leaf.
 - Create each new issue by the first matching case:
   - **A `Leaf:` line in your brief, the defect owned by the current repository or a registered one.** A `problem` in the repository owning the defect, `--parent <the Leaf: issue>`, adding `--repo <short name>` when it is not the current repository.
   - **The current repository.** In the walked tree, `--parent <its parent> --after <it>`, right after your input issue; without one, last under the walked issue.
@@ -68,7 +70,7 @@ With a `Walk:` line in your brief:
 
 ## Finishing
 
-- Before your report, run the full gate (Verification) once, whatever your thoroughness level. Fix each failure your changes caused, and each whose sound fix is contained and within your context (issues rule › Outcome) as far as your level allows; record each other one under Backlog, a failure already present outside your input included, without investigating it.
+- Before your report, run the full gate (Verification) once. Fix each failure your changes caused, and each other one needing no design or planning (no choice of structure, contract or decision, nor several ordered changes): most full-gate failures are test maintenance adjacent to the work, cheaper to fix than to record, report and redispatch. Record each remaining failure under Backlog, investigating it only until you know its fix needs design or planning.
 - After a fix, remove the backlog entries and debt markers it resolves. Never close an issue you fixed: merging the fix closes it.
 - Report by outcome:
 
@@ -78,7 +80,7 @@ With a `Walk:` line in your brief:
   | Written up | The issue URL or backlog entry ID, ready to implement or needing planning                  |
   | Blocked    | `Blocked:`, then a stop record (Writing › Stop records) and the batched questions          |
 
-- In every outcome, also report each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
+- In every outcome, also report, apart from it, each full-gate failure you recorded, each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
 
 ## Commits
 
