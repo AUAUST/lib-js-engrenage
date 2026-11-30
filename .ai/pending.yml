@@ -1,0 +1,7 @@
+entries:
+  - id: PD-c0594e
+    subject: issue-drafts entry format rule
+    what: "writer: Facts/Decisions accept leads, subsections, nesting; recommend numbered lists"
+    why: waits for the check change commit, K=1
+    owner: structured Facts/Decisions check task
+    created: 2026-11-30T19:40:05Z

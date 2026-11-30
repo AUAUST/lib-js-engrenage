@@ -531,18 +531,24 @@ Compass: the segment
     );
   });
 
-  test("fails Facts and Decisions that are not a flat bulleted list", async () => {
+  test("passes Facts and Decisions made of entries, nested lists included, and fails prose around them", async () => {
     const config = await createProject({
       ".ai/issues/new-x.draft.md": first.replace(
         "## Done when",
-        "## Facts\n\n- f\n  - g\n\n## Decisions\n\nx, because p.\n\n## Done when",
+        "## Facts\n\nLead.\n\n1. f, per `a`.\n   - g\n\n## Decisions\n\nx, because p.\n\n## Done when",
+      ),
+      ".ai/issues/new-y.draft.md": first.replace(
+        "## Done when",
+        "## Decisions\n\n### Order\n\n- x, because p.\n\ny, because q.\n\n## Done when",
       ),
     });
 
-    await expect(checkIssues(config, ["new-x"], "worker")).resolves.toEqual({
+    await expect(
+      checkIssues(config, ["new-x", "new-y"], "worker"),
+    ).resolves.toEqual({
       lines: [
-        "new-x: **Facts** must be a flat bulleted list, each item one fact with its source: rewrite it.",
-        "new-x: **Decisions** must be a flat bulleted list, each item one decision with its premise: rewrite it.",
+        "new-x: **Decisions** holds no entry: rewrite it as a list, each item one decision with its premise.",
+        "new-y: **Decisions** › Order holds prose after its first entry: make it an entry, one decision with its premise, or indent it under the entry it belongs to.",
       ],
       passed: false,
     });

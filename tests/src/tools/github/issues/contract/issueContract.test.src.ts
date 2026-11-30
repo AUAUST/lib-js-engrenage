@@ -13,6 +13,7 @@ import { checkGithubWrite } from "#tools/github/issues/contract/operations/check
 import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue";
 import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue";
 import { parseGithubCommand } from "#tools/github/issues/contract/operations/parseGithubCommand";
+import { checkEntrySections } from "#tools/github/issues/contract/utils/checkEntrySections";
 import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody";
 import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract";
 import { formatIssueCheck } from "#tools/github/issues/contract/utils/formatIssueCheck";
@@ -146,6 +147,94 @@ describe("parseIssueBody", () => {
     const parsed = parseIssueBody("## Context\n\n```md\n## Steps\n```\n");
 
     expect(parsed.sections.map(({ name }) => name)).toEqual(["Context"]);
+  });
+});
+
+describe("checkEntrySections", () => {
+  function check(content: string) {
+    return checkEntrySections({
+      sections: [{ name: "Decisions", content: content.trim() }],
+    }).map(({ message }) => message);
+  }
+
+  test("passes a lead, subsections with leads, nested and numbered lists and a fenced tree", () => {
+    expect(
+      check(`
+Settled by the architecture review #83, accepted in full with two amendments (the console and the toolkit below); the project Compass is final as of bb9151dd.
+
+### Order
+
+- **Three phases, in this order**, so each later change lands on paths that no longer move:
+  1. **Moves**: code relocated to the homes below (#70).
+  2. **Renames**: role names to their canonical form (#84).
+  3. **Declarations**, then the core work on them (#68).
+- The licensing model is out of scope: #75 keeps its place.
+
+### Homes
+
+\`\`\`
+root package
+├─ src          core
+└─ tests        mirrors each environment it tests
+\`\`\`
+
+1. **Environments per runtime**, so a concern stays traceable.
+2. **The core stays root \`src\`**, prepared for a split.
+
+### Core layers
+
+Settled while shaping #68.
+
+- **\`src/\` is ordered by layers**, so each layer builds on lower ones.
+
+#### Foundation
+
+- **A \`foundation\` namespace holds the primitives**, so the lowest layer stays one entry.
+`),
+    ).toEqual([]);
+  });
+
+  test("passes a subsection whose entries sit under a deeper heading", () => {
+    expect(check("### Core\n\n#### Layers\n\n- x, because p.")).toEqual([]);
+  });
+
+  test("refuses prose after an entry, a second lead, a long lead, other blocks and subsections without entries", () => {
+    expect(
+      check(`
+${"a".repeat(301)}
+
+b
+
+- x, because p.
+
+c
+
+> d
+
+### Order
+
+${"e".repeat(151)}
+
+- y, because q.
+
+### Empty
+
+f
+`),
+    ).toEqual([
+      "**Decisions** opens with a lead of 301 characters, over 300: cut it to general grounding and move what it settles into entries, each one decision with its premise.",
+      "**Decisions** holds more than one paragraph before its first entry: keep one lead paragraph and make the rest entries, each one decision with its premise.",
+      "**Decisions** holds prose after its first entry: make it an entry, one decision with its premise, or indent it under the entry it belongs to.",
+      "**Decisions** holds a block other than a list, a lead paragraph or a code block: rewrite it as entries, each one decision with its premise.",
+      "**Decisions** › Order opens with a lead of 151 characters, over 150: cut it to general grounding and move what it settles into entries, each one decision with its premise.",
+      "**Decisions** › Empty holds no entry: add its entries, each one decision with its premise, or remove the heading.",
+    ]);
+  });
+
+  test("refuses a section holding no entry", () => {
+    expect(check("x, because p.")).toEqual([
+      "**Decisions** holds no entry: rewrite it as a list, each item one decision with its premise.",
+    ]);
   });
 });
 

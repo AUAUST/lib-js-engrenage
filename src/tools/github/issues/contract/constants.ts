@@ -213,6 +213,10 @@ export const entrySections = freeze({
   [decisionsSection]: "one decision with its premise",
 } as const);
 
+export const entrySectionLeadLimit = 300;
+
+export const entrySubsectionLeadLimit = 150;
+
 export const pendingPlanningSections = freeze([
   "Fix",
   housekeepingSection,

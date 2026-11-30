@@ -1201,3 +1201,8 @@ entries:
     tried: backlog add --sites with a directory
     stopped: EISDIR; named a file and moved the directory into a fact
     created: 2026-11-30T18:57:58Z
+  - id: FR-7693af
+    subject: toolkit hasOwn value typing
+    tried: hasOwn guard then indexing a frozen record
+    stopped: value typed unknown; switched to getOwn
+    created: 2026-11-30T19:45:35Z

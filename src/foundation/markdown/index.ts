@@ -1,5 +1,6 @@
 // @barrel utils
 export { countWords } from "#foundation/markdown/utils/countWords";
+export { listBlocks } from "#foundation/markdown/utils/listBlocks";
 export { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges";
 export { listProseLines } from "#foundation/markdown/utils/listProseLines";
 export { listTableCells } from "#foundation/markdown/utils/listTableCells";
@@ -12,6 +13,7 @@ export { stripComments } from "#foundation/markdown/utils/stripComments";
 
 // @barrel types
 export type * from "#foundation/markdown/types/CodeRange";
+export type * from "#foundation/markdown/types/MarkdownBlock";
 export type * from "#foundation/markdown/types/MarkdownFrontmatter";
 export type * from "#foundation/markdown/types/MarkdownSection";
 export type * from "#foundation/markdown/types/ProseLine";
