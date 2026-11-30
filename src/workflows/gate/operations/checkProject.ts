@@ -10,14 +10,33 @@ import type { GateRunReport } from "#workflows/gate/types/GateRunReport";
 
 const noChanges: GateChanges = { files: [], removed: [] };
 
+function assertSkippable(
+  skip: readonly string[],
+  steps: readonly GateStep[],
+): void {
+  const names = new Set(steps.map(({ name }) => name));
+
+  const unknown = skip.filter((name) => !names.has(name));
+
+  if (unknown.length > 0) {
+    throw new Error(
+      `No whole-project check is named ${unknown.join(", ")}; the checks are ${[...names].join(", ")}`,
+    );
+  }
+}
+
 /**
- * Runs each step's whole-project check: the `generate` stage's one after another
- * first, ending the run when one fails, then the others concurrently, beside the
- * agents' commands, recording each group's timing into `groups`.
+ * Runs each step's whole-project check but those `skip` names: the `generate`
+ * stage's one after another first, ending the run when one fails, then the
+ * others concurrently, beside the agents' commands, recording each group's
+ * timing into `groups`.
+ *
+ * @throws {Error} `skip` names no step with a check nor configured command.
  */
 export async function checkProject(
   config: LoadedConfig,
   groups: GateGroupTiming[],
+  skip: readonly string[] = [],
 ): Promise<Omit<GateRunReport, "timings">> {
   const contributions = await config.context.registry.contributions(
     "gate.steps",
@@ -45,9 +64,19 @@ export async function checkProject(
     });
   }
 
-  const commands = await listCommandSteps(config);
+  const configured = await listCommandSteps(config);
 
-  const generateOutcome = await runSteps(generators, noChanges, {
+  assertSkippable(skip, [...generators, ...steps, ...configured]);
+
+  function kept(step: GateStep): boolean {
+    return !skip.includes(step.name);
+  }
+
+  const generating = generators.filter(kept);
+  const checking = steps.filter(kept);
+  const commands = configured.filter(kept);
+
+  const generateOutcome = await runSteps(generating, noChanges, {
     group: "generate",
     concurrent: false,
   });
@@ -58,12 +87,12 @@ export async function checkProject(
     return {
       failures: generateOutcome.failures,
       warnings: [],
-      checked: coverSteps([generators], "project"),
+      checked: coverSteps([generating], "project"),
     };
   }
 
   const [stepOutcome, commandOutcome] = await Promise.all([
-    runSteps(steps, noChanges, { group: "checks", concurrent: true }),
+    runSteps(checking, noChanges, { group: "checks", concurrent: true }),
     runSteps(commands, noChanges, { group: "commands", concurrent: false }),
   ]);
 
@@ -72,6 +101,6 @@ export async function checkProject(
   return {
     failures: [...stepOutcome.failures, ...commandOutcome.failures],
     warnings: [],
-    checked: coverSteps([generators, steps, commands], "project"),
+    checked: coverSteps([generating, checking, commands], "project"),
   };
 }

@@ -11,15 +11,20 @@ import {
 
 import { isString } from "@auaust/toolkit";
 
+import { vitest } from "#constants";
 import { resolveDataFile } from "#foundation/data/index";
-import { workflowTemplates } from "#tools/github/constants";
+import { testScript, workflowTemplates } from "#tools/github/constants";
 import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName";
 import type { Directory } from "#types/Directory";
 import type { File } from "#types/File";
 
+const checkJob = "check";
+
 const testJob = "test";
 
-const testCommand = "pnpm run ci:test";
+const checkCommand = "pnpm run ci:check";
+
+const testCommand = `pnpm run ${testScript}`;
 
 function readMap(node: unknown, location: string): YAMLMap {
   if (!isMap(node)) {
@@ -68,9 +73,42 @@ function listSteps(jobs: YAMLMap): readonly YAMLMap[] {
   });
 }
 
-function shardTests(document: Document, jobs: YAMLMap, shards: number): void {
-  if (shards === 1 || !jobs.has(testJob)) {
+function dropTestJob(jobs: YAMLMap): void {
+  jobs.delete(testJob);
+
+  for (const { key, value } of jobs.items) {
+    const needs = readMap(value, `job ${String(key)}`).get("needs");
+
+    if (isSeq(needs)) {
+      needs.items = needs.items.filter((need) => {
+        return !isScalar(need) || need.value !== testJob;
+      });
+    }
+  }
+}
+
+function setStepCommand(
+  jobs: YAMLMap,
+  name: string,
+  command: string,
+  replacement: string,
+): void {
+  const job = readMap(jobs.get(name), `job ${name}`);
+
+  for (const step of listJobSteps(job, name)) {
+    if (step.get("run") === command) {
+      step.set("run", replacement);
+    }
+  }
+}
+
+function placeTests(document: Document, jobs: YAMLMap, shards: number): void {
+  if (!jobs.has(testJob)) {
     return;
+  }
+
+  if (shards === 1) {
+    return void dropTestJob(jobs);
   }
 
   const job = readMap(jobs.get(testJob), `job ${testJob}`);
@@ -88,14 +126,20 @@ function shardTests(document: Document, jobs: YAMLMap, shards: number): void {
     spaced: true,
   });
 
-  for (const step of listJobSteps(job, testJob)) {
-    if (step.get("run") === testCommand) {
-      step.set(
-        "run",
-        `${testCommand} --shard=\${{ matrix.shard }}/\${{ strategy.job-total }}`,
-      );
-    }
-  }
+  setStepCommand(
+    jobs,
+    testJob,
+    testCommand,
+    `${testCommand} --shard=\${{ matrix.shard }}/\${{ strategy.job-total }}`,
+  );
+
+  // @debt names the test gate step by the vitest package name, holding only while `tools/vitest` names its step so
+  setStepCommand(
+    jobs,
+    checkJob,
+    checkCommand,
+    `${checkCommand} --skip=${vitest}`,
+  );
 }
 
 // @debt the pnpm lockfile name repeats `tools/pnpm`'s `pnpm-lock.yaml` resource instead of reading its location
@@ -162,7 +206,7 @@ export async function renderWorkflow(
 
   const jobs = readMap(document.get("jobs"), "jobs");
 
-  shardTests(document, jobs, testShards);
+  placeTests(document, jobs, testShards);
 
   if (directory !== ".") {
     relocate(document, listSteps(jobs), directory);

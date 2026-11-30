@@ -61,8 +61,10 @@ export default async function ({
   worktree,
   everyone,
   message,
+  skip = [],
 }: {
   all?: true | undefined;
+  skip?: string[] | undefined;
   worktree?: true | undefined;
   everyone?: true | undefined;
   message?: string | undefined;
@@ -86,6 +88,7 @@ export default async function ({
   const report = await runGate(await loadConfig(), {
     mode: all === true ? "all" : worktree === true ? "worktree" : "staged",
     audience,
+    skip,
   });
 
   if (printReport(report)) {

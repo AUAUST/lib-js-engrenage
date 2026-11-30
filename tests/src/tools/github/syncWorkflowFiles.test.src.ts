@@ -91,10 +91,18 @@ describe("syncWorkflowFiles", () => {
     ]);
   });
 
-  test("requires the ci scripts and skips disabled or absent workflows", async () => {
+  test("requires the ci scripts, ci:test only with shards, and skips disabled or absent workflows", async () => {
     const { "ci:test": _, ...withoutTest } = libraryScripts;
 
-    const missingScript = createLibrary(withoutTest);
+    const unsharded = createLibrary(withoutTest);
+
+    const unshardedConfig = await loadConfig(unsharded.root);
+
+    await syncWorkflowFiles(unshardedConfig);
+
+    expect(unshardedConfig.context.filesystem.changes()).not.toEqual([]);
+
+    const missingScript = createLibrary(withoutTest, "{ testShards: 2 }");
 
     const config = await loadConfig(missingScript.root);
 

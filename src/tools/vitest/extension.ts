@@ -3,7 +3,8 @@ import type { Extension } from "#project/config/index";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
- * Active when `vitest` is installed; runs the tests in the agents' gate.
+ * Active when `vitest` is installed; runs the changed files' tests in the agents'
+ * gate and the whole suite in `gate --all`.
  */
 export default {
   name: "tools/vitest",
@@ -13,7 +14,7 @@ export default {
   contributes: {
     "gate.steps": [
       {
-        name: "vitest",
+        name: vitest,
         stage: "checks",
         audience: "agents",
         async load() {
@@ -22,6 +23,15 @@ export default {
           } = await import("#tools/vitest/operations/runGateTests");
 
           return runGateTests;
+        },
+        check: {
+          async load() {
+            const {
+              checkWithVitest,
+            } = await import("#tools/vitest/operations/checkWithVitest");
+
+            return checkWithVitest;
+          },
         },
       },
     ],

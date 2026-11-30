@@ -31,6 +31,7 @@ import type { GateStep } from "#workflows/gate/apis/GateStep";
 import type { GateChanges } from "#workflows/gate/types/GateChanges";
 import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming";
 import type { GateMode } from "#workflows/gate/types/GateMode";
+import type { GateRunOptions } from "#workflows/gate/types/GateRunOptions";
 import type { GateRunReport } from "#workflows/gate/types/GateRunReport";
 import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming";
 import type { GateWarning } from "#workflows/gate/types/GateWarning";
@@ -361,11 +362,12 @@ async function verify(
 
 export async function runGate(
   config: LoadedConfig,
-  {
-    mode,
-    audience = "agents",
-  }: { mode: GateMode; audience?: GateStep["audience"] },
+  { mode, audience = "agents", skip = [] }: GateRunOptions,
 ): Promise<GateRunReport> {
+  if (skip.length > 0 && mode !== "all") {
+    throw new Error("Only the whole-project gate leaves out steps");
+  }
+
   const resources = await config.resolve("resources");
 
   const lock = resolveWithin(resources.path("cache.gate"), lockFile);
@@ -390,7 +392,7 @@ export async function runGate(
 
         const { result, duration } = await measureGateTask([], () => {
           return mode === "all"
-            ? checkProject(config, groups)
+            ? checkProject(config, groups, skip)
             : verify(config, mode, audience, groups);
         });
 

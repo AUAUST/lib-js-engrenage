@@ -38,7 +38,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
 
       - name: Check
-        run: pnpm run ci:check
+        run: pnpm run ci:check --skip=vitest
 
   test:
     name: Test (${{ matrix.shard }}/4)

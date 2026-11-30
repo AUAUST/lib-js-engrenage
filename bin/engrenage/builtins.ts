@@ -94,6 +94,14 @@ const builtins: readonly CommandDeclaration[] = [
         description: "check the whole project without fixing anything: every step and the configured commands",
         conflicts: ["staged", "worktree", "everyone", "message"],
       }),
+      option({
+        name: "skip",
+        type: "string",
+        placeholder: "step",
+        description: "with --all, leave out the step or configured command named <step>",
+        multiple: true,
+        conflicts: ["staged", "worktree", "everyone", "message"],
+      }),
     ],
     action() {
       return import("#bin/engrenage/actions/gate");

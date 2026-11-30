@@ -69,7 +69,7 @@ describe("renderWorkflow", () => {
   test("releases only after every check job, with the build job's output", async () => {
     const { jobs } = await render("publish.yml", { directory: "packages/app" });
 
-    expect(jobs.release?.needs).toEqual(["check", "test", "build"]);
+    expect(jobs.release?.needs).toEqual(["check", "build"]);
 
     const artifacts = values(jobs).flatMap(({ steps }) => {
       return steps
@@ -93,13 +93,21 @@ describe("renderWorkflow", () => {
     expect(jobs.test?.steps.at(-1)?.run).toBe(
       "pnpm run ci:test --shard=${{ matrix.shard }}/${{ strategy.job-total }}",
     );
+
+    expect(jobs.check?.steps.at(-1)?.run).toBe(
+      "pnpm run ci:check --skip=vitest",
+    );
   });
 
-  test("runs the tests in one job without --shard by default", async () => {
-    const { jobs } = await render("ci.yml");
+  test("leaves the tests to the full gate without shards", async () => {
+    const { jobs } = await render("publish.yml");
 
-    expect(jobs.test?.strategy).toBeUndefined();
-    expect(jobs.test?.steps.at(-1)?.run).toBe("pnpm run ci:test");
+    expect(jobs.test).toBeUndefined();
+    expect(jobs.check?.steps.at(-1)?.run).toBe("pnpm run ci:check");
+
+    const sharded = await render("publish.yml", { testShards: 2 });
+
+    expect(sharded.jobs.release?.needs).toEqual(["check", "test", "build"]);
   });
 
   test("relocates a nested project's commands and files", async () => {

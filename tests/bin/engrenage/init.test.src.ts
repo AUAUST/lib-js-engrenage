@@ -219,7 +219,7 @@ describe("engrenage init", () => {
       license: "UNLICENSED",
       author: manifest.author,
       scripts: {
-        "ci": "pnpm run ci:check && pnpm run ci:test",
+        "ci": "pnpm run ci:check",
         "ci:check": "engrenage gate --all",
         "test": "engrenage vitest && engrenage typecheck",
         "typecheck": "engrenage typecheck",
@@ -570,8 +570,8 @@ describe("engrenage init", () => {
         scripts: {
           "build": "engrenage tsdown && engrenage typecheck:dist && engrenage vitest:dist",
           "ci:build": "pnpm run build",
+          "ci": "pnpm run ci:check && pnpm run ci:build",
           "ci:publish": "changeset publish",
-          "ci:test": "engrenage vitest",
         },
         devDependencies: {
           tsdown: manifest.peerDependencies.tsdown,
@@ -583,6 +583,11 @@ describe("engrenage init", () => {
       expect(JSON.parse(project.read("package.json"))).not.toHaveProperty(
         "private",
       );
+
+      expect(JSON.parse(project.read("package.json"))).not.toHaveProperty([
+        "scripts",
+        "ci:test",
+      ]);
 
       expect(project.read("engrenage.config.ts")).toContain(
         'visibility: "public"',

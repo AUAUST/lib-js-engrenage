@@ -21,6 +21,12 @@ export const workflowsDirectory = ".github/workflows" satisfies Directory;
 export const workflowTemplates = `${engrenage}/github/workflows`;
 
 /**
+ * Script the workflows' sharded test job runs, needed only when
+ * `github.testShards` is above 1.
+ */
+export const testScript = "ci:test";
+
+/**
  * Workflows of a published package: checks, tests and builds on branches, a
  * changesets release from `main`.
  */
@@ -28,7 +34,7 @@ export const libraryWorkflows = freeze({
   trait: "published",
   files: freeze(["ci.yml", "publish.yml"] as const),
   requires: freeze([changesetsCli] as const),
-  scripts: freeze(["ci:check", "ci:test", "ci:build", "ci:publish"] as const),
+  scripts: freeze(["ci:check", "ci:build", "ci:publish"] as const),
 } as const) satisfies WorkflowSet;
 
 /**

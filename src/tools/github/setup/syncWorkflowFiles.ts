@@ -2,7 +2,7 @@ import { hasOwn } from "@auaust/toolkit/object";
 
 import { syncFiles } from "#foundation/blocks/index";
 import { resolveWithin } from "#foundation/filesystem/index";
-import { workflowSets } from "#tools/github/constants";
+import { testScript, workflowSets } from "#tools/github/constants";
 import { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet";
 import type { LoadedConfig } from "#project/config/index";
 import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName";
@@ -32,7 +32,7 @@ async function assertScripts(
  * @throws {Error} `package.json` lacks a script the workflows run.
  */
 export async function syncWorkflowFiles(config: LoadedConfig) {
-  const { workflows: name } = await config.resolve("github");
+  const { workflows: name, testShards } = await config.resolve("github");
 
   if (name === false) {
     return;
@@ -59,7 +59,10 @@ export async function syncWorkflowFiles(config: LoadedConfig) {
     return;
   }
 
-  await assertScripts(config, name, workflowSets[name].scripts);
+  await assertScripts(config, name, [
+    ...workflowSets[name].scripts,
+    ...(testShards > 1 ? [testScript] : []),
+  ]);
 
   await syncFiles(
     {

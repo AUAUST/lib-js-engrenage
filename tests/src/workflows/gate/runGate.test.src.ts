@@ -280,6 +280,50 @@ describe("runGate", { timeout: binaryTimeout }, () => {
     ]);
   });
 
+  test("leaves out the checks --skip names under --all", async () => {
+    const { project } = await createGateRepository(["exit 3"]);
+
+    project.write("src/index.ts", 'export const value: number = "text";\n');
+
+    const config = await loadConfig(project.root);
+
+    const { failures, checked } = await runGate(config, {
+      mode: "all",
+      skip: ["typecheck", "prettier", "exit 3"],
+    });
+
+    expect(failures).toEqual([]);
+    expect(checked.steps).not.toContain("typecheck");
+
+    await expect(
+      runGate(config, { mode: "all", skip: ["absent"] }),
+    ).rejects.toThrow("No whole-project check is named absent");
+
+    await expect(
+      runGate(config, { mode: "worktree", skip: ["typecheck"] }),
+    ).rejects.toThrow("Only the whole-project gate leaves out steps");
+  });
+
+  test("fails --all on a failing test outside the changed files", async () => {
+    const {
+      project,
+    } = await createGateRepository([], ["typescript", "vitest"]);
+
+    project.write(
+      "tests/value.test.ts",
+      'import { expect, test } from "vitest";\n\ntest("value", () => {\n  expect(1).toBe(2);\n});\n',
+    );
+
+    const { failures } = await runGate(await loadConfig(project.root), {
+      mode: "all",
+    });
+
+    expect(failures).toContainEqual({
+      step: "vitest",
+      output: expect.stringContaining("value"),
+    });
+  });
+
   test("reports a failing check before a failing command", async () => {
     const { project } = await createGateRepository(["exit 3"]);
 

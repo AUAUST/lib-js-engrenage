@@ -56,7 +56,7 @@ export const githubSchema = declareObject(
     testShards: declare(pipe(number(), integer(), minValue(1)), {
       description: [
         "Parallel CI jobs the workflows split the tests into.",
-        "Above 1, `ci:test` receives Vitest's `--shard` option.",
+        "At 1, the check job's `ci:check` runs them; above 1, a test job runs `ci:test` with Vitest's `--shard` option, and `ci:check` runs without the `vitest` step.",
       ],
       optional: { value: 1 },
     }),

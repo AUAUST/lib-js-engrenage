@@ -12,6 +12,7 @@ import {
   vitest,
   vitestCoverageIstanbul,
 } from "#constants";
+import { testScript } from "#tools/github/constants";
 import type { Step, StepContext } from "#project/steps/index";
 import type { PackageName } from "#types/PackageName";
 
@@ -67,11 +68,10 @@ function createBuildCommand(hasDependency: HasDependency): Command {
   return hasDependency(vite) && "engrenage vite build";
 }
 
-async function collectScripts({
-  getTraits,
-  hasDependency: hasInstalledDependency,
-}: StepContext): Promise<readonly Script[]> {
-  const hasDependency = await resolveDependencies(hasInstalledDependency);
+async function collectScripts(
+  context: StepContext,
+): Promise<readonly Script[]> {
+  const hasDependency = await resolveDependencies(context.hasDependency);
 
   const build = createBuildCommand(hasDependency);
 
@@ -81,21 +81,19 @@ async function collectScripts({
 
   const test = hasDependency(vitest) && "engrenage vitest";
 
-  const traits = await getTraits();
+  const traits = await context.getTraits();
 
   const publishes = traits.published && hasDependency(changesetsCli);
 
+  const { testShards } = await context.resolve("github");
+
   const scripts = {
     "build": build,
-    "ci": chain([
-      "pnpm run ci:check",
-      test && "pnpm run ci:test",
-      build && "pnpm run ci:build",
-    ]),
+    "ci": chain(["pnpm run ci:check", build && "pnpm run ci:build"]),
     "ci:build": build && "pnpm run build",
     "ci:check": "engrenage gate --all",
     "ci:publish": publishes && "changeset publish",
-    "ci:test": test,
+    [testScript]: testShards > 1 && test,
     "coverage": (
       hasDependency(vitest) &&
       hasDependency(vitestCoverageIstanbul) &&

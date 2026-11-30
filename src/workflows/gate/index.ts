@@ -25,6 +25,7 @@ export type * from "#workflows/gate/types/GateFailure";
 export type * from "#workflows/gate/types/GateGroupTiming";
 export type * from "#workflows/gate/types/GateMode";
 export type * from "#workflows/gate/types/GateReport";
+export type * from "#workflows/gate/types/GateRunOptions";
 export type * from "#workflows/gate/types/GateRunReport";
 export type * from "#workflows/gate/types/GateStepTiming";
 export type * from "#workflows/gate/types/GateTimings";

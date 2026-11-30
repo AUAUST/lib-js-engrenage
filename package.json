@@ -21,7 +21,7 @@
   "scripts": {
     "batiment": "node bin/batiment/executable.ts",
     "build": "pnpm run engrenage tsdown && pnpm run engrenage typecheck:dist && pnpm run engrenage vitest:dist",
-    "ci": "pnpm run ci:check && pnpm run ci:test && pnpm run ci:build",
+    "ci": "pnpm run ci:check && pnpm run ci:build",
     "ci:build": "pnpm run build",
     "ci:check": "pnpm run engrenage gate --all",
     "ci:publish": "changeset publish",
