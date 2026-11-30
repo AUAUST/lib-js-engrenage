@@ -1,0 +1,229 @@
+taps:
+  - {id: IL-f6c729, at: 2026-11-30T14:54:01Z, note: "recurred as FR-1eb8aa: inspected a formatter from the repository, packed from /private/tmp"}
+  - {id: IL-f6c729, at: 2026-11-30T14:54:01Z, note: "carried tap: npm checks devEngines on every command, npm/cli#10301; tracked by #971"}
+  - {id: IL-f6c729, at: 2026-11-30T14:54:02Z, note: "carried tap: same cause on the second entry"}
+  - {id: IL-30a9d3, at: 2026-11-30T14:54:02Z, note: "recurred as FR-9d27a7: pnpm exec engrenage planning issue claim"}
+  - {id: IL-9ec1ee, at: 2026-11-30T14:54:02Z, note: "recurred as FR-d03473: grep -rn --include=*.ts src, no matches found"}
+  - {id: IL-9a0bcd, at: 2026-11-30T14:54:03Z, note: "recurred as FR-a2a7a4: added an export and synced, package.json exports stale"}
+  - {id: IL-6c474b, at: 2026-11-30T14:54:03Z, note: "recurred as FR-0a4c35: staged a deletion already in the index, pathspec aborted the add"}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:04Z, note: recurred as FR-fff36f}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:04Z, note: recurred as FR-7e15df}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:04Z, note: recurred as FR-55247e}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:05Z, note: recurred as FR-94f374}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:05Z, note: recurred as FR-93f7d9}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:05Z, note: recurred as FR-d371aa}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:06Z, note: recurred as FR-4ef823}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:06Z, note: recurred as FR-15b342}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:06Z, note: recurred as FR-2d8374}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:07Z, note: recurred as FR-4bec8f}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:07Z, note: recurred as FR-936b49}
+  - {id: IL-49dcd0, at: 2026-11-30T14:54:07Z, note: recurred as FR-581733}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:08Z, note: recurred as FR-c5f03d}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:08Z, note: recurred as FR-0a067e}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:08Z, note: recurred as FR-20c216}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:09Z, note: recurred as FR-622863}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:09Z, note: recurred as FR-db3eaa}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:09Z, note: recurred as FR-fa6b22}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:10Z, note: recurred as FR-f1367a}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:10Z, note: recurred as FR-03a07f}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:10Z, note: recurred as FR-d833fa}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:11Z, note: "carried tap on FR-20c216: zsh = word in echo separator"}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:11Z, note: "carried tap on FR-db3eaa: zsh equals-word hook"}
+  - {id: IL-6d6694, at: 2026-11-30T14:54:12Z, note: "carried tap on FR-db3eaa: zsh hook on echo of a word starting with ="}
+  - {id: IL-2cfc43, at: 2026-11-30T14:54:12Z, note: "recurred as FR-b62470: Issue: #809 brief line"}
+  - {id: IL-2cfc43, at: 2026-11-30T14:54:12Z, note: "recurred as FR-675ee6: Issue: #n, then slug plus title"}
+  - {id: IL-2cfc43, at: 2026-11-30T14:54:13Z, note: "carried tap on FR-457d6f: shape main session wrote Issue: #n again; dispatch guard refused"}
+  - {id: IL-2cfc43, at: 2026-11-30T14:54:13Z, note: "carried tap on FR-675ee6: debugger dispatch on a plan issue"}
+  - {id: IL-956c24, at: 2026-11-30T14:54:13Z, note: "recurred as FR-7f3b3e: brief citing a non-leaf Resource issue, Issue line refused"}
+  - {id: IL-dfa6d8, at: 2026-11-30T14:54:14Z, note: recurred as FR-7bd821}
+  - {id: IL-dfa6d8, at: 2026-11-30T14:54:14Z, note: recurred as FR-63987a}
+  - {id: IL-5b2d38, at: 2026-11-30T14:54:14Z, note: "recurred as FR-dc4512: basic-regex alternation matched nothing"}
+  - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-c53453: GNU 0,/re/ address no-op"}
+  - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e77c57: sed -E with \\b matched nothing"}
+  - {id: IL-5c5a40, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e3ec6b: leaf over standard, warning before first edit"}
+entries:
+  - id: IL-f6c729
+    subject: npm run in the repository
+    happened: Ran npm for a registry query or to inspect a package; it aborted on the devEngines pnpm requirement and the command reran from the scratchpad.
+    expected: Every package command runs through pnpm.
+    created: 2026-11-30T14:52:45Z
+  - id: IL-30a9d3
+    subject: pnpm exec engrenage
+    happened: Ran engrenage as pnpm exec engrenage in the engrenage repository; the binary is not linked, and pnpm engrenage worked.
+    expected: Engrenage runs as pnpm engrenage.
+    created: 2026-11-30T14:53:32Z
+  - id: IL-9ec1ee
+    subject: unquoted glob in grep include
+    happened: Ran grep with an unquoted --include=*.ts glob; zsh aborted with no matches found.
+    expected: Globs passed as arguments are quoted.
+    created: 2026-11-30T14:53:32Z
+  - id: IL-9a0bcd
+    subject: sync after changing exports
+    happened: Ran engrenage sync after moving or adding data.exports without building; package.json exports stayed stale, sync deleted generated files or the new subpath failed to resolve, until tsdown or build ran.
+    expected: pnpm build runs after changing exports, before relying on them.
+    created: 2026-11-30T14:53:32Z
+  - id: IL-c1f100
+    subject: typecheck before build after renaming entries
+    happened: Ran typecheck after renaming entries while package.json exports named the old ones; 83 circular-type errors appeared until pnpm build rewrote them.
+    expected: pnpm build runs after changing entries, before typecheck.
+    created: 2026-11-30T14:53:33Z
+  - id: IL-6c474b
+    subject: git add of a staged deletion
+    happened: Staged paths by name from git status including a deletion already staged; the pathspec did not match and aborted the whole add.
+    expected: Staging by path handles deletions already in the index.
+    created: 2026-11-30T14:53:33Z
+  - id: IL-94b0db
+    subject: changeset written without its rule
+    happened: Wrote a changeset through a Bash heredoc; the path-scoped changesets rule never loaded and its summary style was found only later.
+    expected: A changeset follows the changesets rule when written.
+    created: 2026-11-30T14:53:33Z
+  - id: IL-49dcd0
+    subject: worktree Bash refusal of compound commands and heredocs
+    happened: In a worktree-isolated session, ran heredocs writing files, loops, or chained commands naming git; Claude Code refused them as unverifiable or too complex and the work was redone through edit tools and single commands.
+    expected: In a worktree-isolated session, each git command runs alone and files are written through the edit tools.
+    created: 2026-11-30T14:53:34Z
+  - id: IL-6d6694
+    subject: echo separator starting with =
+    happened: Ran echo with a separator word of = characters; the shell-trap hook refused it as zsh = command-path expansion and the separator was quoted, changed or dropped.
+    expected: A separator word starting with = is quoted, or the commands run separately.
+    created: 2026-11-30T14:53:34Z
+  - id: IL-2cfc43
+    subject: dispatch Issue line without owner and repo
+    happened: "Wrote Issue: #n, or a slug with a title, in a dispatch brief; the dispatch hook refused and wanted Issue: owner/repo#n."
+    expected: The Issue line carries owner/repo#n alone.
+    created: 2026-11-30T14:53:35Z
+  - id: IL-956c24
+    subject: Issue line for an issue that is no ready Task or Problem
+    happened: Briefed an Issue line for a decision of a Resource, or a non-leaf issue; the dispatch hook refused as not a ready Task or Problem and the brief went without it.
+    expected: The Issue line cites only a ready Task or Problem.
+    created: 2026-11-30T14:53:35Z
+  - id: IL-078f83
+    subject: debugger briefed on a Task
+    happened: Briefed a debugger with an Issue line on a Task; the hook refused because a debugger takes only a Problem.
+    expected: A debugger is briefed only on a Problem.
+    created: 2026-11-30T14:53:35Z
+  - id: IL-44747b
+    subject: worker dispatched with blocker open
+    happened: Dispatched a worker on an issue whose blocker stayed open; the dispatch hook refused.
+    expected: A worker is dispatched only once its blockers are closed.
+    created: 2026-11-30T14:53:36Z
+  - id: IL-4a7940
+    subject: Draft line not a bare absolute path
+    happened: Wrote a Draft line with a relative path and a parenthetical note; the dispatch guard refused.
+    expected: The Draft line holds one bare absolute path.
+    created: 2026-11-30T14:53:36Z
+  - id: IL-9c33c5
+    subject: Budget line inside prose
+    happened: "Ended a prose line with Budget: standard.; the hook read only a whole Budget line and silently fell back to scoped, forcing a budget stop."
+    expected: The Budget line stands alone with the level only.
+    created: 2026-11-30T14:53:36Z
+  - id: IL-cb3872
+    subject: leaf dispatched under plan with open Questions
+    happened: Dispatched a published leaf while its parent plan was claimed with open Questions; the hook refused on the ancestor Questions and Drafting blocker.
+    expected: A leaf is dispatched only after its plan Questions are settled.
+    created: 2026-11-30T14:53:37Z
+  - id: IL-9dc834
+    subject: ancestor sections the dispatch hook checks
+    happened: Shaped a tree so a leaf dispatches while its plan has open Questions; no instruction named which ancestor sections and blockers the hook checks, found by reading checkIssueReadiness.ts.
+    expected: The planning instructions state which ancestor sections gate a dispatch.
+    created: 2026-11-30T14:53:37Z
+  - id: IL-dfa6d8
+    subject: dispatch under plan with open Planning
+    happened: Dispatched a ready item under a plan whose Planning section was open or held finished batches; the dispatch hook refused on the ancestor Planning.
+    expected: Items under a plan are dispatched only once its Planning is closed.
+    created: 2026-11-30T14:53:37Z
+  - id: IL-9cb271
+    subject: dispatch right after claim
+    happened: Claimed freshly published issues then dispatched a worker; the hook refused on the Drafting blocker and the issues were republished.
+    expected: Issues are published, not left claimed, before a worker is dispatched.
+    created: 2026-11-30T14:53:38Z
+  - id: IL-bdf025
+    subject: walker stopped near done
+    happened: A worker stopped at its budget ceiling with only checks, changeset and a dependency removal left, the second near-done stop in one walk; the user had the walker finish it.
+    expected: A stop leaves work finishable within its budget, or the near-done remainder is finished.
+    created: 2026-11-30T14:53:38Z
+  - id: IL-a7b965
+    subject: parallel dispatch beyond K=1
+    happened: Ran a writer and a second worker beside a worker at K=1; the shared checkout broke config load and hooks for all and the user restored K=1.
+    expected: Parallel dispatch stays within the concurrency the user set.
+    created: 2026-11-30T14:53:38Z
+  - id: IL-6bf754
+    subject: skill example rejected by GitHub
+    happened: Posted "value":["Improvement"] for a single-select field as the skill example shows; GitHub answered 422 and a bare string worked.
+    expected: The skill example posts a value GitHub accepts.
+    created: 2026-11-30T14:53:39Z
+  - id: IL-5b2d38
+    subject: GNU sed on macOS
+    happened: Used GNU sed forms (-i without a suffix, basic-regex alternation, \b, 0,/re/); BSD sed failed or silently matched nothing.
+    expected: Commands use forms that work with the macOS tools.
+    created: 2026-11-30T14:53:39Z
+  - id: IL-46e1ad
+    subject: ls flag after path on macOS
+    happened: Listed a tree with ls <dir> -R; macOS ls read -R as a file.
+    expected: Flags precede paths, or find is used.
+    created: 2026-11-30T14:53:39Z
+  - id: IL-0bf027
+    subject: scratchpad files overwritten by parallel worker
+    happened: Wrote spec files under generic names in the shared session scratchpad; a parallel worker overwrote them.
+    expected: Scratchpad files carry names unique to the work.
+    created: 2026-11-30T14:53:40Z
+  - id: IL-f9620b
+    subject: guessed config and plugin paths
+    happened: Guessed config and plugin paths, then read the file inventory and installed package sources instead.
+    expected: Paths are read from the project map before use.
+    created: 2026-11-30T14:53:40Z
+  - id: IL-8c4f9a
+    subject: sync before codegen of a new schema
+    happened: Ran engrenage sync after adding a metadataSchemas entry before pnpm run support codegen schemas; sync failed on the missing schema file.
+    expected: Codegen runs before sync when it generates a file sync reads.
+    created: 2026-11-30T14:53:40Z
+  - id: IL-e7e7ce
+    subject: commit subject over 72 characters
+    happened: Wrote a 77-character commit subject; the commit-msg hook rejected it.
+    expected: Commit subjects stay within the hook limit.
+    created: 2026-11-30T14:53:41Z
+  - id: IL-f29229
+    subject: settled decision kept in a Planning section
+    happened: Kept a settled decision in a Planning section; planning issue check read it as open and demanded Open questions.
+    expected: A settled decision sits outside the Planning section.
+    created: 2026-11-30T14:53:41Z
+  - id: IL-4525b5
+    subject: bare issue number in cross-repo comment
+    happened: "Posted a note with bare #936 on another repository; the reference resolved to the wrong repository."
+    expected: Cross-repository references carry owner/repo.
+    created: 2026-11-30T14:53:42Z
+  - id: IL-0d919b
+    subject: sub_issues numbers claimed in wrong repository
+    happened: Claimed a tree from gh sub_issues numbers; a number was claimed for another repository sharing it.
+    expected: Claims use the repository-qualified issue.
+    created: 2026-11-30T14:53:42Z
+  - id: IL-5c5a40
+    subject: brief exceeding its thoroughness ceiling
+    happened: Briefed standard work too large for it (about 14 items in one brief, a leaf over standard); the agent hit a budget stop or warning and a second dispatch finished it.
+    expected: A brief holds work that fits its thoroughness level.
+    created: 2026-11-30T14:53:42Z
+  - id: IL-7bbf16
+    subject: handover commit refused while resume forbidden
+    happened: After a budget stop, the handover commit was refused by the gate while the skill forbids resuming the stopped agent; the user was asked.
+    expected: Instructions leave a stopped agent a committable handover.
+    created: 2026-11-30T14:53:43Z
+  - id: IL-04e0cf
+    subject: configuration changed as briefed
+    happened: Edited .engrenage/word-caps.json to measured counts as briefed because sync only lowers caps, without reporting the configuration change apart.
+    expected: A configuration change is reported with its premise, apart from code changes.
+    created: 2026-11-30T14:53:43Z
+  - id: IL-97a4da
+    subject: test notes kept in a pending log entry
+    happened: Kept a blind test case as a pending log entry; an audit cited it and the test was primed.
+    expected: Test notes stay in the scratchpad, not agent logs.
+    created: 2026-11-30T14:53:43Z
+  - id: IL-e11eb8
+    subject: gh comment with notes user did not name
+    happened: Ran gh issue comment posting scratchpad notes the user did not name; auto mode denied it.
+    expected: Comments post only what the user named.
+    created: 2026-11-30T14:53:44Z
+  - id: IL-897f77
+    subject: gh issue edit bypassing drafts
+    happened: Ran gh issue edit to replace Questions on an issue; the dispatch guard flagged the Open questions blocker and the draft was claimed and published instead.
+    expected: Issue content changes go through drafts.
+    created: 2026-11-30T14:53:44Z

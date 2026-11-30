@@ -102,3 +102,8 @@ entries:
     need: following trials in code, as metalbrain debt lists debt
     instead: "instructions alone, #1075"
     created: 2026-11-30T10:47:31Z
+  - id: MI-81fda3
+    subject: log close with a note
+    need: close moved friction entries naming their new IL IDs (#1103)
+    instead: mapping kept in .ai/reports/1103-lapse-move.md only
+    created: 2026-11-30T14:56:47Z
