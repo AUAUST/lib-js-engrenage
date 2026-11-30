@@ -47,6 +47,7 @@ agent-instructions:
     - BL-597412
     - BL-941270
     - BL-259c30
+    - BL-9a3d10
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -406,6 +407,7 @@ structure:
     - BL-bc816e
     - BL-130ddf
     - BL-f0b217
+    - BL-c0ec47
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

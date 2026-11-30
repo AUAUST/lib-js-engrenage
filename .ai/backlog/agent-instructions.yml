@@ -323,3 +323,11 @@ entries:
     facts:
       - Stage 3.3 never files work from instruction-lapse or discarded subjects (curation.md:80)
     created: 2026-11-30T15:36:06Z
+  - id: BL-9a3d10
+    title: agents hints flags hint words used for time or quoted as terms
+    sites:
+      - src/metalbrain/instructions/utils/listInstructionHints.ts:1
+    want: Skip hint words inside quotes or backticks, and 'since' not followed by a clause
+    facts:
+      - "1073 whole-set audit, 2026-11-30: 'since' for time in merging.md, walking.md, worktree-dispatch.md; quoted 'to avoid', 'often' in instruction-writing"
+    created: 2026-11-30T15:48:37Z

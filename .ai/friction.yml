@@ -1183,3 +1183,13 @@ entries:
     tried: grep --include=*.md
     stopped: zsh no-match abort; quoted the glob
     created: 2026-11-30T15:26:36Z
+  - id: FR-fc63cc
+    subject: agents hints temporal since
+    tried: mapping rationale hints to sources
+    stopped: hints flag temporal since and quoted terms; read each line by hand
+    created: 2026-11-30T15:42:30Z
+  - id: FR-fdcc37
+    subject: zsh equals-word hook
+    tried: echo ==== as a separator
+    stopped: hook refused; quoted the separator
+    created: 2026-11-30T15:42:31Z
