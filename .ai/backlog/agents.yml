@@ -233,3 +233,19 @@ entries:
     facts:
       - "the installed copy renders without skill context, so those directives fail as unknown directives (getSkillDefinitions.ts:104, seen while testing #1096)"
     created: 2026-11-30T11:24:20Z
+  - id: BL-883782
+    title: Instruction hints name only the generated line, not the source line it renders from
+    sites:
+      - src/tools/metalbrain/operations/hintInstructions.ts:27
+    want: Each hint also names its fragment source path and line, so writers edit the source
+    facts:
+      - agents hints lists lines of generated .claude files, e.g. writer.md:144 (.ai/reports/1100-review-writer.md, finding 8)
+    created: 2026-11-30T14:31:39Z
+  - id: BL-da6745
+    title: Instruction hints cannot bound a reviewed range's end
+    sites:
+      - src/tools/metalbrain/operations/hintInstructions.ts:27
+    want: An optional head ref limiting hints to lines changed in base..head
+    facts:
+      - hints compares the working tree against --base, so a range ending before HEAD lists later lines too (.ai/reports/1100-review-writer.md, findings 4 and 9)
+    created: 2026-11-30T14:31:40Z

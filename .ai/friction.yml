@@ -50,6 +50,8 @@ taps:
   - {id: FR-0d5e52, at: 2026-11-30T12:56:11Z, note: backlog add argument shape}
   - {id: FR-db3eaa, at: 2026-11-30T13:21:10Z, note: zsh equals-word hook}
   - {id: FR-a5d46d, at: 2026-11-30T14:25:21Z, note: indented skill-file marker}
+  - {id: FR-84532a, at: 2026-11-30T14:27:15Z, note: met again in a for loop over commits}
+  - {id: FR-db3eaa, at: 2026-11-30T14:28:09Z, note: zsh hook on echo of a word starting with =}
 entries:
   - id: FR-bf941d
     subject: npm in the repository

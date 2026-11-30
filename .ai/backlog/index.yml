@@ -44,6 +44,7 @@ agent-instructions:
     - BL-f419c4
     - BL-12290b
     - BL-9f7733
+    - BL-597412
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -82,6 +83,8 @@ agents:
     - BL-71865f
     - BL-aa2833
     - BL-274397
+    - BL-883782
+    - BL-da6745
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -154,6 +157,7 @@ configuration:
     - BL-750c11
     - BL-9303dc
     - BL-eaff24
+    - BL-781fa6
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:
@@ -284,6 +288,7 @@ issues:
     - BL-f4306f
     - BL-1ae1ff
     - BL-1b1304
+    - BL-fa7a6a
 lefthook:
   purpose: Lefthook integration.
   entries:
@@ -332,6 +337,7 @@ records:
     - BL-3aa775
     - BL-459f7b
     - BL-f7ccb8
+    - BL-cfc8c2
 spec-migration:
   purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is expected to break and what must be handled before walks resume."
   entries:

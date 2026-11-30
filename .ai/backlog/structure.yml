@@ -5,6 +5,7 @@ taps:
   - {id: BL-f9a67b, at: 2026-11-25T19:55:17Z, note: "Source namespace hard-coded as src: resolveScopeExports.ts:10, aliasesSection.ts:55, createTsdownConfig.ts:142, produceTsconfigInclude.ts:45, syncPackageJson.ts:71; #933 weighs directory nodes instead"}
   - {id: BL-a4b87d, at: 2026-11-27T15:20:38Z, note: scripts/codegen/actions/all.ts now repeats the order for bare codegen (0ce9d1a2f)}
   - {id: BL-825eaa, at: 2026-11-28T19:28:18Z, note: program role also found by fixed programRoleName (getProgramFile)}
+  - {id: BL-600a9b, at: 2026-11-30T14:32:19Z, note: "Re-weighed for #1073 (DS-a80101): the done gate 'second contributed field' rests on a consumer count; Design criteria › New structure › Root and §Leaks weigh the slot against patching each site: debt is declared in scopes, roles and workspace. #916 Decisions › Member debt in batiment needs revalidating."}
 entries:
   - id: BL-8a4f63
     title: Naming rules of the roles are broken by many modules (#141 findings).

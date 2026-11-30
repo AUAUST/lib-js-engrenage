@@ -4,6 +4,7 @@ taps:
   - {id: BL-2b2967, at: 2026-11-25T11:55:05Z, note: "main cap raised to 4865 for the 65-word Compass (#917); cut back to 4800 in #921"}
   - {id: BL-f2991b, at: 2026-11-26T13:53:17Z, note: met again on the external-write and architecture-review instruction change}
   - {id: BL-914217, at: 2026-11-30T01:01:57Z, note: same hook-restating clause at data/metalbrain/skills/walking.md:88}
+  - {id: BL-914217, at: 2026-11-30T14:29:08Z, note: "#1100 (hint check, 3df41821d) takes none of it: hints never enforce"}
 entries:
   - id: BL-46f0f0
     title: Attribution rule conflicts go unreported
@@ -297,3 +298,11 @@ entries:
     facts:
       - "Worktree-isolated agents cannot write to the main checkout: the Write tool refuses (probe, 2026-11-30)"
     created: 2026-11-30T13:20:57Z
+  - id: BL-597412
+    title: Instruction hints flag "to avoid" naming a behavior as a rationale clause
+    sites:
+      - src/metalbrain/instructions/utils/listInstructionHints.ts:1
+    want: the rationale pattern matches only purpose clauses
+    facts:
+      - "#1102 writer run on 2026-11-30 kept such hints in the instruction-writing skill as legitimate"
+    created: 2026-11-30T14:28:36Z

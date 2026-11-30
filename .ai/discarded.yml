@@ -16,11 +16,6 @@ entries:
     need: keeping `namespaces` and `domains` beside `structure` (#322)
     reason: two shapes for one concept and a merge check between them
     created: 2026-11-23T00:00:00Z
-  - id: DS-7ac13a
-    subject: lazy declaration declarer
-    need: recursive option declarations in `foundation/options` (#322)
-    reason: one consumer; kept private in `declareStructureNodes`
-    created: 2026-11-23T00:00:00Z
   - id: DS-5f31ef
     subject: optional structure wrapper
     need: "`structure` optional without child records accepting `undefined` (#322)"
@@ -295,11 +290,6 @@ entries:
     subject: one consultant-merger agent (#516)
     need: fewer agents
     reason: one judges against the plan, the other against the code
-    created: 2026-11-23T00:00:00Z
-  - id: DS-98bae3
-    subject: shared draft manifest field reader (#511)
-    need: "`checkDrafts` `readBlockers` and `listPublishedFieldValues` `readFieldValue` both read manifest field values"
-    reason: one Blockers read, outside the leaf's scope
     created: 2026-11-23T00:00:00Z
   - id: DS-129f0f
     subject: Blockers-only issue fetch (#512)

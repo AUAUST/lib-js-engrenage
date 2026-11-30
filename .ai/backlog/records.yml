@@ -30,3 +30,14 @@ entries:
     why: discarded facts and pending owner can only be replaced
     want: an --unset option as backlog update has
     created: 2026-11-29T22:26:35Z
+  - id: BL-cfc8c2
+    title: The @debt marker form has two definitions and no owner in metalbrain
+    sites:
+      - src/workflows/gate/operations/listRelatedRecords.ts:12
+      - src/tools/eslint/conventions/structure/debtMarkers.ts:49
+      - src/tools/eslint/constants.ts:32
+    want: metalbrain owns the marker form and its parser; lint and commit hints read it from there
+    facts:
+      - The debtMarkers convention and listRelatedRecords' regex each parse '@debt <statement>'; the marker constant sits in tools/eslint (code at HEAD 3df41821d)
+      - "#916 Decisions make debt a tools/metalbrain concept; DS-2fa997 set aside eslint utils as its owner"
+    created: 2026-11-30T14:32:18Z

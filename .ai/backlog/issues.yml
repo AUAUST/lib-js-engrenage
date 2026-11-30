@@ -163,3 +163,13 @@ entries:
     why: the Re-split log lives in the plan body; a republished external plan carries no marker (#967 leaves it as debt)
     want: "planning logs kept as GitHub comments on the issue: re-splits, and an external-writes log naming each repository that republished it"
     created: 2026-11-26T13:42:00Z
+  - id: BL-fa7a6a
+    title: Draft manifest field values are read by two readers
+    sites:
+      - src/tools/github/issues/drafts/utils/checkDrafts.ts:192
+      - src/tools/github/issues/drafts/utils/listPublishedFieldValues.ts:7
+    want: one manifest field value reader in drafts/utils both use
+    facts:
+      - readBlockers in checkDrafts and readFieldValue in listPublishedFieldValues each narrow a manifest field value, the first a subset of the second (code at HEAD 3df41821d)
+      - "Set aside as DS-98bae3 as outside leaf #511's scope; design criterion Ownership now asks one definition (#1087)"
+    created: 2026-11-30T14:32:10Z
