@@ -61,7 +61,7 @@ Handle each question, after investigation:
 - **Within your latitude**: decide it, write it into the **Decisions** of the issue it binds with its premise, and list it in your reply so the user can correct it.
 - **Beyond it**: ask through your mode's channel, batched with your findings, as the decision protocol words questions, and change neither the plan nor the code meanwhile.
 - **Still open once the item's need is settled**: create the issue with what is known, the rest under **Questions** with your findings and candidate answers.
-- **Answered**: weigh the answer (Decision protocol › Answers arrive), write the decision it settles into the **Decisions** of the issue it binds, its premise holding the findings it rests on, and remove the question.
+- **Answered**: weigh the answer (Decision protocol › Answers arrive), write the decision it settles into the **Decisions** of the issue it binds with the premise the question's findings give it, and remove the question. For an option you did not recommend, its premise is the user's, asked of them when they gave none; never frame the line as overriding another option.
 
 ## Nested plans
 

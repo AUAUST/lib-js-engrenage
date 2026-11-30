@@ -48,9 +48,9 @@ Once the groundwork holds:
 
 - the plan has no **Planning** or **Questions**, and the user confirmed its **Compass**, **Done when**, Model sections and **Decisions**;
 - every item states its **Context** and, under **Planning**, what is left to design;
-- every decision more than one item would make, and every fact more than one rests on, is in the plan;
+- every fact and decision several items share is placed by the issue-drafts rule › Bodies;
 - every draft is published.
 
-1. Run inner planners side by side only as `dispatching.md` › Parallel agents allows for agents costing an analyser's run, at most K when the user's request sets `pool <K>`, dispatching the next item as each reports. Dispatch a new `planner` per item §Waves sends to one, in the background and in the main checkout, briefed `inner` with `Issue: <owner>/<repo>#<n>` as the first line and the plan number. A segment whose members share their design is one item; group no other items: every turn re-reads a planner's whole context, so its cost grows faster than its items.
+1. Run inner planners side by side only as `dispatching.md` › Parallel agents allows for agents costing an analyser's run, at most K when the user's request sets `pool <K>`, dispatching the next item as each reports. Dispatch a new `planner` per item §Waves sends to one, in the background and in the main checkout, briefed `inner` with `Issue: <owner>/<repo>#<n>` as the first line and the plan number. A segment whose members share their design is one item; group no other items, refining `dispatching.md` › Brief size: every turn re-reads a planner's whole context, so its cost grows faster than its items.
 2. Batch the inner planners' questions to the user, apply their plan findings yourself, and resume every inner planner whose item an answer or a plan change affects, already deepened or not, each resume counting as a planner in flight.
 3. Once every inner planner has reported, review the items they deepened under `issue-tree.md` › Readiness.

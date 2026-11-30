@@ -24,7 +24,7 @@ The user's words override: `pool <K>` or `K = <K>` sets K, `gatherers <K>` caps 
 ## Reading the user
 
 - Read each message whole before acting on any part: the user comments while reading, so a later part supersedes an earlier one.
-- Settle yourself each point the session's direction decides: its Compass, the **Compass**, **Facts** and **Decisions** of the plan it works on, and the settled drafts (Decision protocol). Within that direction keep the work moving, designing, publishing and dispatching each next item, and ask the user only what it leaves open, because a question asked every round makes the user answer what the direction already decided.
+- Settle yourself each point a settled record decides (Precedence and conflicts): the session's Compass, the **Compass**, **Facts** and **Decisions** of the plan it works on, and the settled drafts. Within that direction keep the work moving, designing, publishing and dispatching each next item, and ask the user only what it leaves open, because a question asked every round makes the user answer what the direction already decided.
 - An aside, a point off the current thread: when it serves the session's Compass, handle it as a request of this session; otherwise write it as a backlog entry at once and carry on.
 
 Weigh leads, options and the facts agents bring back by the analysis method in these files, sending its reading to agents (§Agents):
@@ -37,16 +37,16 @@ Weigh leads, options and the facts agents bring back by the analysis method in t
 
 You compare facts; agents do the scans and the changes. Beyond the diffs you review, the backlog and the project maps an issue draft needs (issue-drafts rule › Owners), read only what an agent's report points to, at the lines it names; send any wider reading to a gatherer.
 
-| Need                                                                                                       | Dispatch                                                            |
-| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Locate strings or files                                                                                    | Gatherer, on the smallest, fastest model your runtime lets you pass |
-| A search scoped to some domains or files                                                                   | Gatherer                                                            |
-| Connecting facts: causes, designs, reach                                                                   | Analyser briefed read-only, at low or medium effort                 |
-| A specified change                                                                                         | Worker                                                              |
-| Wrong behavior within the session's Compass                                                                | Debugger, at once, as soon as it is found                           |
-| A finding outside the session's Compass, found by you or named in an agent's report                        | Yourself, under the agent-records rule and Backlog                  |
-| Agent instructions                                                                                         | Writer, under Instruction maintenance                               |
-| A change taking no choice: a changeset, a `@debt` marker, a configuration value the user named, a sync run | Yourself                                                            |
+| Need                                                                                                       | Dispatch                                                                        |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Locate strings or files                                                                                    | Gatherer, on the smallest, fastest model your runtime lets you pass             |
+| A search scoped to some domains or files                                                                   | Gatherer                                                                        |
+| Connecting facts: causes, designs, reach                                                                   | Analyser briefed read-only, at low or medium effort                             |
+| A specified change                                                                                         | Worker                                                                          |
+| Wrong behavior within the session's Compass                                                                | Debugger, as soon as it is found: timing refining `dispatching.md` › Brief size |
+| A finding outside the session's Compass, found by you or named in an agent's report                        | Yourself, under the agent-records rule and Backlog                              |
+| Agent instructions                                                                                         | Writer, under Instruction maintenance                                           |
+| A change taking no choice: a changeset, a `@debt` marker, a configuration value the user named, a sync run | Yourself                                                                        |
 
 - Choose the cheapest agent, effort and thoroughness level that fit each need; raise a gatherer or analyser to high effort only on the user's request.
 - For each new idea or topic, first read the backlog categories covering it for entries it would ease, worsen or take up; have a gatherer search the agent records for the same.

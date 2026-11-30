@@ -7,7 +7,7 @@ Reviews the structure a work sets: purposes, ownership, dependency direction, bo
 ## Material
 
 - **Reviewed.** The plan's or draft's **Compass**, **Done when**, Model sections and **Decisions**, and the owners its items' **Context** names; without a plan or draft, the work as discussed.
-- **Judged against**, in the order Precedence and conflicts ranks them: the work's Compass, with the `purpose` of each environment, namespace and domain in the project maps, and its facts first; then the work's decisions whose premises hold; then Project structure's placement rules.
+- **Judged against**, in the order Precedence and conflicts ranks them: the work's Compass, with the `purpose` of each environment, namespace and domain in the project maps; then the work's decisions whose premises hold, by those premises, never by who made them; then Project structure's placement rules. Check each against the facts the work rests on.
 - **A capability no `purpose` or Compass places precisely enough**, a repository's, package's or environment's included. Ask the user to confirm the purpose the code and history suggest, as a question, and judge nothing against it until confirmed; record the confirmed purpose where its owner states it (the Compass section).
 
 ## Concerns
@@ -34,7 +34,7 @@ A capability outside its host's `purpose` or Compass:
 ## Findings
 
 - Write each by the analysis method's Findings; propose a check with each one a lint rule or structure check could catch next time.
-- A finding changing a Compass, a `purpose`, an owner, a layer, a namespace, a package is an architectural contract: handle it as a question beyond your skill's latitude, with each option's cost and your recommendation. A finding defeating the premise of a **Decision**: revise the decision when it is cheap to reverse and your skill lets you settle its reach, otherwise handle it as such a question.
+- A finding changing a Compass, a `purpose`, an owner, a layer, a namespace or a package is an architectural contract: handle it as a question beyond your skill's latitude, with each option's cost and your recommendation. A finding defeating the premise of a **Decision**: handle it by the analysis method's Decisions.
 - Record each such finding settled, and each revised decision, in the plan's or draft's **Decisions** with its premise (issue-drafts rule › Owners); without a plan or draft, report it in your reply.
 
 <!-- @end -->

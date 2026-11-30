@@ -63,9 +63,9 @@ An issue is ready for a worker when `pnpm metalbrain planning issue check <n>` p
 - its **Done when** states an observable end state serving the plan's **Done when** within its **Compass** and **Decisions**;
 - each contract other items or users rely on is stated, in a Model section or the item's **Provides**;
 - it names each capability's owner and fixes no procedure (issue-drafts rule › Bodies, Owners);
-- its **Context** and **Facts** state only verified facts, each with its source, and each of its decisions states its premise.
+- its **Context** and **Facts** state only verified facts, each with its source.
 
-Move whatever falls short under **Planning** or **Questions**.
+Move whatever falls short under **Planning** or **Questions**. Write each decision you add or edit with its premise; one lacking a premise never holds an issue back from dispatch.
 
 A `problem` without **Fix** is ready for a debugger once `check` passes, it holds one agent's worth and its **Leads** state only what you verified, suspected sites marked as such.
 
