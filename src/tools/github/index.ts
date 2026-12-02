@@ -46,6 +46,11 @@ export {
   searchIssues,
   type IssueSearchState,
 } from "#tools/github/issues/reads/index";
+export {
+  closeIssue,
+  commentIssue,
+  type CloseReason,
+} from "#tools/github/issues/writes/index";
 
 // @barrel setup
 export { createWorkflowsStep } from "#tools/github/setup/createWorkflowsStep";

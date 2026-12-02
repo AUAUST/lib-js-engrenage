@@ -21,6 +21,7 @@ import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody";
 import {
   locateDraft,
   parseStem,
+  refreshAfterWrites,
   resolveStem,
 } from "#tools/github/issues/reads/index";
 import type { LoadedConfig } from "#project/config/index";
@@ -62,62 +63,66 @@ export async function claimIssues(
 
   const drafting = context.contractNames.options.drafting;
 
-  for (const { repository, stem, number } of claimed) {
-    const access: IssueAccess = {
-      repository,
-      client,
-      contractNames: context.contractNames,
-    };
+  await refreshAfterWrites(config, async (wrote) => {
+    for (const { repository, stem, number } of claimed) {
+      const access: IssueAccess = {
+        repository,
+        client,
+        contractNames: context.contractNames,
+      };
 
-    const target = resolveManifestTarget(context.snapshot, repository);
+      const target = resolveManifestTarget(context.snapshot, repository);
 
-    const issue = await fetchIssue(access, number);
+      const issue = await fetchIssue(access, number);
 
-    const fields = (
-      target.types.find(({ name }) => {
-        return name === issue.type;
-      })?.fields ?? []
-    );
-
-    const meaning = findContractMeaning(context.contractNames, issue.type);
-
-    const contract:
-      | IssueContract
-      | undefined = meaning === undefined ? undefined : issueContracts[meaning];
-
-    const manifest = readIssueManifest(issue, target, context);
-
-    await filesystem.write(
-      locateFetchedIssue(stem),
-      renderDraft(new Document(manifest), issue.body),
-    );
-
-    await filesystem.write(
-      locateDraft(stem),
-      renderDraft(
-        new Document(manifest),
-        toDraftBody(issue.body, repository, context, contract),
-        listManifestOptions(target.labels, fields),
-      ),
-    );
-
-    if (
-      repository === context.repository &&
-      !issue.blockers.includes(drafting)
-    ) {
-      await writeFieldValue(
-        access,
-        number,
-        findBlockersField(target, context.contractNames),
-        issue.blockers,
-        [...issue.blockers, drafting],
+      const fields = (
+        target.types.find(({ name }) => {
+          return name === issue.type;
+        })?.fields ?? []
       );
+
+      const meaning = findContractMeaning(context.contractNames, issue.type);
+
+      const contract: IssueContract | undefined = meaning === undefined
+        ? undefined
+        : issueContracts[meaning];
+
+      const manifest = readIssueManifest(issue, target, context);
+
+      await filesystem.write(
+        locateFetchedIssue(stem),
+        renderDraft(new Document(manifest), issue.body),
+      );
+
+      await filesystem.write(
+        locateDraft(stem),
+        renderDraft(
+          new Document(manifest),
+          toDraftBody(issue.body, repository, context, contract),
+          listManifestOptions(target.labels, fields),
+        ),
+      );
+
+      if (
+        repository === context.repository &&
+        !issue.blockers.includes(drafting)
+      ) {
+        wrote({ repository, number });
+
+        await writeFieldValue(
+          access,
+          number,
+          findBlockersField(target, context.contractNames),
+          issue.blockers,
+          [...issue.blockers, drafting],
+        );
+      }
+
+      await formatChanges(config);
+
+      await filesystem.flush();
     }
-
-    await formatChanges(config);
-
-    await filesystem.flush();
-  }
+  });
 
   return claimed.map(({ stem }) => stem);
 }

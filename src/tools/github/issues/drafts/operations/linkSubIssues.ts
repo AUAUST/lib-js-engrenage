@@ -7,6 +7,7 @@ import {
   type IssueLocation,
 } from "#tools/github/issues/contract/index";
 import type { IssueLookup } from "#tools/github/issues/drafts/apis/IssueLookup";
+import type { IssueWriteRecorder } from "#tools/github/issues/reads/index";
 
 function includes(list: readonly IssueLocation[], location: IssueLocation) {
   return list.some((entry) => isSameIssue(entry, location));
@@ -18,6 +19,7 @@ export async function linkSubIssues(
   parent: number,
   current: readonly IssueLocation[],
   desired: readonly IssueLocation[],
+  wrote: IssueWriteRecorder,
 ): Promise<void> {
   const route = {
     ...splitRepository(repository),
@@ -31,6 +33,8 @@ export async function linkSubIssues(
 
   for (const location of desired.filter((child) => !includes(current, child))) {
     const { id } = await lookup.find(location);
+
+    wrote(location);
 
     await client.request(
       "POST /repos/{owner}/{repo}/issues/{issue_number}/sub_issues",

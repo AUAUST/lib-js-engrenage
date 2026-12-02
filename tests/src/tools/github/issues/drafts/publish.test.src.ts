@@ -20,6 +20,7 @@ import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues"
 import { claimIssues } from "#tools/github/issues/drafts/operations/claimIssues";
 import { publishIssues } from "#tools/github/issues/drafts/operations/publishIssues";
 import { releaseIssues } from "#tools/github/issues/drafts/operations/releaseIssues";
+import { readIssue } from "#tools/github/issues/reads/operations/readIssue";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -202,10 +203,20 @@ function renderIssue(issue: MockIssue) {
     body: issue.body,
     state: issue.state,
     state_reason: null,
-    type: { name: issue.type },
+    type: {
+      name: issue.type,
+    },
     labels: issue.labels.map((name) => {
       return { name };
     }),
+    comments: 0,
+    sub_issues_summary: {
+      total: issue.subIssues.length + issue.toolkitSubIssues.length,
+    },
+    issue_dependencies_summary: {
+      total_blocked_by: issue.blockedBy.length,
+    },
+    issue_field_values: renderFields(issue),
   };
 }
 
@@ -296,6 +307,10 @@ function route(method: string, path: string, body: Record<string, unknown>) {
       issue.body = String(body.body);
 
       issue.labels = (body.labels as string[] | undefined) ?? issue.labels;
+
+      issue.state = (
+        (body.state as MockIssue["state"] | undefined) ?? issue.state
+      );
 
       return respond(renderIssue(issue));
     }
@@ -1792,6 +1807,69 @@ describe("releaseIssues", () => {
     await expect(releaseIssues(config, ["12"])).rejects.toThrow(
       ".ai/issues/12.draft.md exists",
     );
+
+    expect(requests).toEqual([]);
+  });
+});
+
+describe("cached copies after writes", () => {
+  test("claim, release and publish leave the written issue's copy and its cached parent's as GitHub holds them", async () => {
+    const root = createProject();
+
+    const config = await loadConfig(root);
+
+    await readIssue(config, "10");
+
+    await readIssue(config, "12");
+
+    await claimIssues(config, ["12"]);
+
+    requests = [];
+
+    expect((await readIssue(config, "12")).issue.fields).toEqual({
+      Nature: "Feature",
+      Blockers: ["Drafting"],
+    });
+
+    await config.context.filesystem.remove(".ai/issues/12.draft.md");
+
+    await config.context.filesystem.flush();
+
+    await releaseIssues(config, ["12"]);
+
+    requests = [];
+
+    expect((await readIssue(config, "12")).issue.fields).toEqual({
+      Nature: "Feature",
+    });
+
+    expect(requests).toEqual([]);
+
+    await claimIssues(config, ["12"]);
+
+    await config.context.filesystem.write(
+      ".ai/issues/12.draft.md",
+      read(root, "12.draft.md").replace("state: open", "state: completed"),
+    );
+
+    await config.context.filesystem.flush();
+
+    expect((await publishIssues(config, ["12"])).passed).toBe(true);
+
+    requests = [];
+
+    expect((await readIssue(config, "12")).issue.state).toBe("closed");
+
+    expect(
+      (await readIssue(config, "10")).issue.subIssues.map(
+        ({ number, state }) => {
+          return [number, state];
+        },
+      ),
+    ).toEqual([
+      [11, "open"],
+      [12, "closed"],
+    ]);
 
     expect(requests).toEqual([]);
   });

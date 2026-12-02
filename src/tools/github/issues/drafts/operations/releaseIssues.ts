@@ -13,6 +13,7 @@ import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolve
 import {
   locateDraft,
   parseStem,
+  refreshAfterWrites,
   resolveStem,
 } from "#tools/github/issues/reads/index";
 import type { LoadedConfig } from "#project/config/index";
@@ -76,23 +77,27 @@ export async function releaseIssues(
 
   const released: ReleasedIssue[] = [];
 
-  for (const number of numbers) {
-    const issue = await fetchIssue(access, number);
+  await refreshAfterWrites(config, async (wrote) => {
+    for (const number of numbers) {
+      const issue = await fetchIssue(access, number);
 
-    const claimed = issue.blockers.includes(drafting);
+      const claimed = issue.blockers.includes(drafting);
 
-    if (claimed) {
-      await writeFieldValue(
-        access,
-        number,
-        blockersField,
-        issue.blockers,
-        issue.blockers.filter((blocker) => blocker !== drafting),
-      );
+      if (claimed) {
+        wrote({ repository: current, number });
+
+        await writeFieldValue(
+          access,
+          number,
+          blockersField,
+          issue.blockers,
+          issue.blockers.filter((blocker) => blocker !== drafting),
+        );
+      }
+
+      released.push({ number, released: claimed });
     }
-
-    released.push({ number, released: claimed });
-  }
+  });
 
   return released;
 }

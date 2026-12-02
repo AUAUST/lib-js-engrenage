@@ -183,6 +183,12 @@ export const closeReasonMeanings = freeze({
   }),
 } as const) satisfies Readonly<Record<string, NamedMeaning>>;
 
+export const closeReasonParameters = freeze({
+  "completed": "completed",
+  "not planned": "not_planned",
+  "duplicate": "duplicate",
+} as const) satisfies Readonly<Record<(typeof closeReasonMeanings)[keyof typeof closeReasonMeanings]["name"], string>>;
+
 export const debuggerBlockingOptions = freeze([
   "awaitingOthers",
   "delayed",

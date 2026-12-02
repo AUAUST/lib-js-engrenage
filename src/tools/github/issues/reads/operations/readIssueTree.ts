@@ -57,5 +57,5 @@ export async function readIssueTree(
 ): Promise<IssueTreeRead> {
   const context = await resolveIssueReadContext(config);
 
-  return readBranch(context, resolveIssueReference(reference, context));
+  return readBranch(context, resolveIssueReference(reference, "read", context));
 }

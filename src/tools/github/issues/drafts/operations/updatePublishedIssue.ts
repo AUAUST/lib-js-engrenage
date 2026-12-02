@@ -1,8 +1,6 @@
 import { splitRepository } from "#tools/github/issues/api/index";
-import {
-  closeReasonParameters,
-  issueTypeMutation,
-} from "#tools/github/issues/drafts/constants";
+import { closeReasonParameters } from "#tools/github/issues/contract/constants";
+import { issueTypeMutation } from "#tools/github/issues/drafts/constants";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
 import { findTypeNodeId } from "#tools/github/issues/drafts/utils/findTypeNodeId";

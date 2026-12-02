@@ -71,13 +71,14 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  ├─ effects  The ECMAScript application of the effects model: turning syntax into effect charges.
 │  │  └─ roles*  Role presets with their own lint rules, and those rules' loaders by role name, loadable without ESLint.
 │  ├─ git*  Configure Git conventions and repository files.
-│  ├─ github*{issues/{api contract drafts planning reads}}  Generate GitHub repository workflows; holds the GitHub issue namespace.
-│  │  └─ issues/  api < contract < reads < drafts < planning  GitHub issues: API access, the issue contract, issue reads and local drafts.
+│  ├─ github*{issues/{api contract drafts planning reads writes}}  Generate GitHub repository workflows; holds the GitHub issue namespace.
+│  │  └─ issues/  api < contract < reads < writes < drafts < planning  GitHub issues: API access, the issue contract, issue reads, direct writes and local drafts.
 │  │     ├─ api  Reach GitHub's API: token, repositories and requests.
 │  │     ├─ contract  Parse, fetch and check issues against the issue contract, including direct `gh` writes.
 │  │     ├─ drafts  Read, check and publish local issue drafts.
 │  │     ├─ planning  Activate GitHub planning: the snapshot, the planning sheet and the skills gated on it.
-│  │     └─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
+│  │     ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
+│  │     └─ writes  Write issues of registered repositories outside drafts: comments and closing.
 │  ├─ jscpd  Detect duplicate code.
 │  ├─ lefthook  Configure local Git hooks.
 │  ├─ metalbrain*{claude*}  Engrenage's wrapper around metalbrain: the agents config section, init steps, sync targets and the host checks agent hooks call.  [debt: Wraps metalbrain beyond the agent setup engrenage syncs, such as the host checks agent hooks call, only because metalbrain lives here by an earlier decision outside engrenage's Compass.]

@@ -1,4 +1,4 @@
 {
-  "purpose": "GitHub issues: API access, the issue contract, issue reads and local drafts.",
-  "layers": ["api", "contract", "reads", "drafts", "planning"]
+  "purpose": "GitHub issues: API access, the issue contract, issue reads, direct writes and local drafts.",
+  "layers": ["api", "contract", "reads", "writes", "drafts", "planning"]
 }

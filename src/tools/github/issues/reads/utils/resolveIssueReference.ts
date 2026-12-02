@@ -4,19 +4,20 @@ import type { IssueLocation } from "#tools/github/issues/contract/index";
 import type { StemContext } from "#tools/github/issues/reads/types/StemContext";
 
 /**
- * The issue `reference` names, as `claim` takes it.
+ * The issue `reference` names, as `claim` takes it, for `command`.
  *
  * @throws {Error} When it names no published issue or an unknown repository.
  */
 export function resolveIssueReference(
   reference: string,
+  command: string,
   context: StemContext,
 ): IssueLocation {
   const parsed = parseStem(reference);
 
   if (parsed?.kind !== "issue") {
     throw new Error(
-      `${reference}: read takes published issues, such as 123 or <repo>.123`,
+      `${reference}: ${command} takes published issues, such as 123 or <repo>.123`,
     );
   }
 

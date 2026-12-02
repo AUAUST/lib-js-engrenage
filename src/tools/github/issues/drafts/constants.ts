@@ -26,12 +26,6 @@ export const draftStates = object.freeze([
 
 export const claimStates = object.freeze(["existing"] as const);
 
-export const closeReasonParameters = object.freeze({
-  "completed": "completed",
-  "not planned": "not_planned",
-  "duplicate": "duplicate",
-} as const) satisfies Readonly<Record<Exclude<(typeof draftStates)[number], "open">, string>>;
-
 export const issueTypeMutation = `mutation($issueId: ID!, $issueTypeId: ID!) {
   updateIssueIssueType(input: { issueId: $issueId, issueTypeId: $issueTypeId }) {
     issue { number }

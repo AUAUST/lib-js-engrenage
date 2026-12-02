@@ -1,7 +1,9 @@
 // @barrel operations
+export { createIssueCache } from "#tools/github/issues/reads/operations/createIssueCache";
 export { readCachedIssue } from "#tools/github/issues/reads/operations/readCachedIssue";
 export { readIssue } from "#tools/github/issues/reads/operations/readIssue";
 export { readIssueTree } from "#tools/github/issues/reads/operations/readIssueTree";
+export { refreshAfterWrites } from "#tools/github/issues/reads/operations/refreshAfterWrites";
 export { refreshIssue } from "#tools/github/issues/reads/operations/refreshIssue";
 export { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext";
 export { searchIssues } from "#tools/github/issues/reads/operations/searchIssues";
@@ -25,6 +27,10 @@ export { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveS
 export { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections";
 // @end
 
+// @barrel apis
+export type * from "#tools/github/issues/reads/apis/IssueCache";
+// @end
+
 // @barrel types
 export type * from "#tools/github/issues/reads/types/CachedComment";
 export type * from "#tools/github/issues/reads/types/CachedIssue";
@@ -41,5 +47,8 @@ export type * from "#tools/github/issues/reads/types/IssueSearchState";
 export type * from "#tools/github/issues/reads/types/IssueSummary";
 export type * from "#tools/github/issues/reads/types/IssueTreeEntry";
 export type * from "#tools/github/issues/reads/types/IssueTreeRead";
+export type * from "#tools/github/issues/reads/types/IssueWriteRecorder";
+export type * from "#tools/github/issues/reads/types/LocatedCopy";
 export type * from "#tools/github/issues/reads/types/StemContext";
+export type * from "#tools/github/issues/reads/types/StoredCopy";
 // @end

@@ -13,5 +13,8 @@ export async function readIssue(
 ): Promise<IssueRead> {
   const context = await resolveIssueReadContext(config);
 
-  return readCachedIssue(context, resolveIssueReference(reference, context));
+  return readCachedIssue(
+    context,
+    resolveIssueReference(reference, "read", context),
+  );
 }

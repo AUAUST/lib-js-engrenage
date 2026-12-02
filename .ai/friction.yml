@@ -59,6 +59,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-02T17:33:08Z, note: zsh unquoted grep --include glob}
   - {id: FR-990e2d, at: 2026-12-02T17:41:25Z, note: "Moving findShortName from drafts to reads, and adding reads exports, needed two hand edits of barrels before sync ran"}
   - {id: FR-98ed18, at: 2026-12-02T17:46:37Z, note: unquoted grep --include glob in zsh}
+  - {id: FR-fdcc37, at: 2026-12-02T18:04:59Z, note: echo separator starting with =}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1235,3 +1236,13 @@ entries:
     tried: pnpm metalbrain backlog list issues
     stopped: takes --category <name>; reran with it
     created: 2026-12-02T16:17:56Z
+  - id: FR-3b577e
+    subject: planning issue tool broken by in-flight worker edits
+    tried: planning issue check in the main checkout while a worker edits reads
+    stopped: reads barrel lacked a new export; ran the tool from a detached worktree at HEAD
+    created: 2026-12-02T17:58:38Z
+  - id: FR-024719
+    subject: nexus option keys keep dashes
+    tried: destructured --duplicate-of as duplicateOf in an action
+    stopped: value stayed undefined; options key by flag name, found in OptionDeclaration
+    created: 2026-12-02T18:04:40Z

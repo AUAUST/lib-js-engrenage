@@ -6,10 +6,12 @@ import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraft
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
+import type { IssueWriteRecorder } from "#tools/github/issues/reads/index";
 
 export async function linkPublishedIssue(
   { context, lookup, numbers }: Publication,
   draft: PublishedDraft,
+  wrote: IssueWriteRecorder,
 ): Promise<void> {
   const { manifest, remote, access } = draft;
 
@@ -29,7 +31,7 @@ export async function linkPublishedIssue(
       return desired.some((location) => isSameIssue(location, child));
     });
 
-    await linkSubIssues(access, lookup, number, current, desired);
+    await linkSubIssues(access, lookup, number, current, desired, wrote);
   }
 
   if (manifest.blockedBy === undefined) {

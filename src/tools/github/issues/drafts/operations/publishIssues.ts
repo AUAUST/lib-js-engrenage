@@ -39,7 +39,9 @@ import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolve
 import {
   locateDraft,
   parseStem,
+  refreshAfterWrites,
   resolveStem,
+  type IssueWriteRecorder,
 } from "#tools/github/issues/reads/index";
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { LoadedConfig } from "#project/config/index";
@@ -283,7 +285,9 @@ export async function publishIssues(
   }
 
   try {
-    return await writeDrafts(publication, resplits);
+    return await refreshAfterWrites(config, (wrote) => {
+      return writeDrafts(publication, resplits, wrote);
+    });
   } catch (error) {
     throw explainRefusal(error, context.repository);
   }
@@ -328,11 +332,14 @@ function explainRefusal(error: unknown, current: string | undefined) {
 async function writeDrafts(
   publication: Publication,
   resplits: readonly Resplit[],
+  wrote: IssueWriteRecorder,
 ): Promise<IssuesCheck> {
   const { drafts, context, numbers } = publication;
 
   for (const draft of drafts.filter(({ stem }) => !isClaimedStem(stem))) {
     await createPublishedIssue(publication, draft);
+
+    wrote(findPublishedLocation(draft, context, numbers));
   }
 
   const logs = listResplitLogs(
@@ -357,18 +364,20 @@ async function writeDrafts(
 
     bodies.set(draft, body);
 
+    wrote(location);
+
     await updatePublishedIssue(publication, draft, body);
   }
 
   for (const draft of drafts) {
-    await detachSubIssues(publication, draft);
+    await detachSubIssues(publication, draft, wrote);
   }
 
   for (const draft of drafts) {
-    await linkPublishedIssue(publication, draft);
+    await linkPublishedIssue(publication, draft, wrote);
   }
 
-  await writeResplitLogs(publication, logs);
+  await writeResplitLogs(publication, logs, wrote);
 
   const diffs: string[] = [];
 

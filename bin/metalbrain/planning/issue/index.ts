@@ -2,7 +2,7 @@ import { argument, command, option } from "#nexus/cli/index";
 
 export default command({
   name: "issue",
-  description: "Read published issues and their sub-issue trees, search them, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
+  description: "Read published issues and their sub-issue trees, search, comment on and close them, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
   subcommands: [
     command({
       name: "read",
@@ -167,6 +167,74 @@ export default command({
       ],
       action() {
         return import("#bin/metalbrain/planning/issue/actions/publish");
+      },
+    }),
+    command({
+      name: "comment",
+      description: "Post a comment on a published issue, or with --edit replace one of its comments, by the id `read --comments` prints; then refresh the cached copy of the issue and of each cached issue listing it.",
+      arguments: [
+        argument({
+          name: "ref",
+          description: "an issue number of the current repository or `<repo>.<n>` of a registered repository, such as `toolkit.124`",
+        }),
+      ],
+      options: [
+        option({
+          name: "body",
+          type: "string",
+          placeholder: "text",
+          description: "the comment's body",
+        }),
+        option({
+          name: "body-file",
+          type: "string",
+          placeholder: "file",
+          description: "a file holding the comment's body, `-` for stdin",
+        }),
+        option({
+          name: "edit",
+          type: "string",
+          placeholder: "id",
+          description: "id of the issue's comment to replace",
+        }),
+      ],
+      action() {
+        return import("#bin/metalbrain/planning/issue/actions/comment");
+      },
+    }),
+    command({
+      name: "close",
+      description: "Close a published issue as completed, not planned or duplicate, after posting --comment on it when given; then refresh the cached copy of the issue and of each cached issue listing it. Fails before any request when the issue has a local draft: close it through the draft's `state` instead.",
+      arguments: [
+        argument({
+          name: "ref",
+          description: "an issue number of the current repository or `<repo>.<n>` of a registered repository, such as `toolkit.124`",
+        }),
+      ],
+      options: [
+        option({
+          name: "reason",
+          type: "string",
+          placeholder: "reason",
+          description: "why the issue closes; `duplicate` takes --duplicate-of",
+          choices: ["completed", "not planned", "duplicate"],
+          default: "completed",
+        }),
+        option({
+          name: "duplicate-of",
+          type: "string",
+          placeholder: "ref",
+          description: "the canonical issue of a duplicate, as an issue number or `<repo>.<n>`",
+        }),
+        option({
+          name: "comment",
+          type: "string",
+          placeholder: "text",
+          description: "a comment to post before closing",
+        }),
+      ],
+      action() {
+        return import("#bin/metalbrain/planning/issue/actions/close");
       },
     }),
     command({

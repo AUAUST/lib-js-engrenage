@@ -1,6 +1,9 @@
 import { entries, record } from "@auaust/toolkit/object";
 
-import { issueContracts } from "#tools/github/issues/contract/constants";
+import {
+  closeReasonParameters,
+  issueContracts,
+} from "#tools/github/issues/contract/constants";
 import {
   findContractMeaning,
   isSameIssue,
@@ -9,7 +12,6 @@ import {
   type IssueContract,
   type RoadmapEntry,
 } from "#tools/github/issues/contract/index";
-import { closeReasonParameters } from "#tools/github/issues/drafts/constants";
 import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem";
