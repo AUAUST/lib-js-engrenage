@@ -74,7 +74,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ github*{issues/{api contract drafts planning reads writes}}  Generate GitHub repository workflows; holds the GitHub issue namespace.
 │  │  └─ issues/  api < contract < reads < writes < drafts < planning  GitHub issues: API access, the issue contract, issue reads, direct writes and local drafts.
 │  │     ├─ api  Reach GitHub's API: token, repositories and requests.
-│  │     ├─ contract  Parse, fetch and check issues against the issue contract, including direct `gh` writes.
+│  │     ├─ contract  Parse, fetch and check issues against the issue contract, including direct `gh` issue reads and writes.
 │  │     ├─ drafts  Read, check and publish local issue drafts.
 │  │     ├─ planning  Activate GitHub planning: the snapshot, the planning sheet and the skills gated on it.
 │  │     ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.

@@ -21,7 +21,27 @@ await launch(async () => {
       root: metalbrain,
       async onError(error, { args, path, reporter, report }) {
         if (path?.[0] !== hook.name) {
-          return report();
+          await report();
+
+          const [group, command, name] = path ?? [];
+
+          if (
+            group !== "planning" ||
+            command !== "issue" ||
+            name === undefined
+          ) {
+            return;
+          }
+
+          const { explainIssueBypass } = await import("#tools/github/index");
+
+          const bypass = explainIssueBypass(name, error);
+
+          if (bypass !== undefined) {
+            reporter.log(bypass);
+          }
+
+          return;
         }
 
         const {

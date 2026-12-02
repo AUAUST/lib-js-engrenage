@@ -37,7 +37,7 @@ async function guardBash(
     }
   }
 
-  if (!/\bgh\b/.test(command) || !/\bissue\b/.test(command)) {
+  if (!/\bgh\b/.test(command) || !/issue/i.test(command)) {
     return;
   }
 

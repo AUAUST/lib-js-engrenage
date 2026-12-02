@@ -7,11 +7,7 @@ import {
   type HookVerdict,
 } from "#metalbrain/runtimes/index";
 import { loadValidatedConfig } from "#project/config/index";
-import {
-  checkGithubWrite,
-  checkIssueViews,
-  resolveCurrentRepository,
-} from "#tools/github/index";
+import { checkGithubCommand } from "#tools/github/index";
 import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand";
 
 const payloadSchema = object({
@@ -22,8 +18,8 @@ const payloadSchema = object({
 });
 
 /**
- * PreToolUse on a Bash `gh issue` command: denies a write breaking the issue
- * contract or an issue view missing its fields, else judges the written text
+ * PreToolUse on a Bash command naming `gh` and issues: denies it for what
+ * the issue gate of `tools/github` finds, else judges the written text
  * against the word caps.
  */
 export async function guardClaudeGithub(
@@ -41,12 +37,11 @@ export async function guardClaudeGithub(
     contract: contractNames,
   } = await config.resolve("github");
 
-  const reason = (
-    (await checkGithubWrite(command, cwd, repositories, contractNames)) ??
-    (await checkIssueViews(command, config.context.root, {
-      repository: await resolveCurrentRepository(config.context.root),
-      registry: await repositories(),
-    }))
+  const reason = await checkGithubCommand(
+    command,
+    cwd,
+    repositories,
+    contractNames,
   );
 
   if (reason !== undefined) {

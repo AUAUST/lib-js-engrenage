@@ -3,6 +3,7 @@
 // @end
 
 // @barrel operations
+export { checkGithubCommand } from "#tools/github/issues/contract/operations/checkGithubCommand";
 export { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite";
 export { checkIssue } from "#tools/github/issues/contract/operations/checkIssue";
 export { checkIssueTree } from "#tools/github/issues/contract/operations/checkIssueTree";
@@ -12,8 +13,8 @@ export { fetchIssueTree } from "#tools/github/issues/contract/operations/fetchIs
 export { findAncestors } from "#tools/github/issues/contract/operations/findAncestors";
 export { findMissingReferences } from "#tools/github/issues/contract/operations/findMissingReferences";
 export { listLocalCommits } from "#tools/github/issues/contract/operations/listLocalCommits";
+export { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls";
 export { parseGithubCommand } from "#tools/github/issues/contract/operations/parseGithubCommand";
-export { parseGithubViews } from "#tools/github/issues/contract/operations/parseGithubViews";
 export { readGithubBody } from "#tools/github/issues/contract/operations/readGithubBody";
 export { resolveIssueCheckouts } from "#tools/github/issues/contract/operations/resolveIssueCheckouts";
 export { resolveLocalCheckout } from "#tools/github/issues/contract/operations/resolveLocalCheckout";
@@ -29,6 +30,7 @@ export { checkIssueContract } from "#tools/github/issues/contract/utils/checkIss
 export { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIssueReadiness";
 export { checkIssueSpec } from "#tools/github/issues/contract/utils/checkIssueSpec";
 export { checkNesting } from "#tools/github/issues/contract/utils/checkNesting";
+export { explainIssueBypass } from "#tools/github/issues/contract/utils/explainIssueBypass";
 export { findBriefedIssue } from "#tools/github/issues/contract/utils/findBriefedIssue";
 export { findClosingCommits } from "#tools/github/issues/contract/utils/findClosingCommits";
 export { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning";
@@ -64,10 +66,10 @@ export { stripHeaderChain } from "#tools/github/issues/contract/utils/stripHeade
 // @barrel types
 export type * from "#tools/github/issues/contract/types/ContractMeaning";
 export type * from "#tools/github/issues/contract/types/ContractNames";
+export type * from "#tools/github/issues/contract/types/DirectIssueCall";
 export type * from "#tools/github/issues/contract/types/FetchedIssue";
 export type * from "#tools/github/issues/contract/types/GithubBodySource";
 export type * from "#tools/github/issues/contract/types/GithubIssue";
-export type * from "#tools/github/issues/contract/types/GithubView";
 export type * from "#tools/github/issues/contract/types/GithubWrite";
 export type * from "#tools/github/issues/contract/types/IssueAccess";
 export type * from "#tools/github/issues/contract/types/IssueAudience";

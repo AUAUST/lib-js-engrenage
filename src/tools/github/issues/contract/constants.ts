@@ -422,3 +422,5 @@ export const externalWritePrefix = "External write from";
 export const externalWriteNotice = "all it states is symptoms of a consumer's goal, not a template; find the local change for that need, never trusting its stated approach";
 
 export const qualifiedReferenceSource = String.raw`(?:([\w.-]+\/[\w.-]+))?#(\d+)`;
+
+export const issueBypassVariable = "METALBRAIN_ISSUE_BYPASS";

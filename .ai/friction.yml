@@ -1249,3 +1249,8 @@ entries:
     tried: destructured --duplicate-of as duplicateOf in an action
     stopped: value stayed undefined; options key by flag name, found in OptionDeclaration
     created: 2026-12-02T18:04:40Z
+  - id: FR-5d1e89
+    subject: git rm staged deletions
+    tried: git rm to delete superseded modules while leaving work uncommitted
+    stopped: staged the deletions; unstaged with git reset
+    created: 2026-12-02T18:39:13Z

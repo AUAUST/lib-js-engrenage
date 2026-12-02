@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 
+import { RequestError } from "@octokit/request-error";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
@@ -9,6 +10,7 @@ import {
   externalWriteNotice,
   externalWritePrefix,
 } from "#tools/github/issues/contract/constants";
+import { checkGithubCommand } from "#tools/github/issues/contract/operations/checkGithubCommand";
 import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite";
 import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue";
 import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue";
@@ -16,6 +18,7 @@ import { parseGithubCommand } from "#tools/github/issues/contract/operations/par
 import { checkEntrySections } from "#tools/github/issues/contract/utils/checkEntrySections";
 import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody";
 import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract";
+import { explainIssueBypass } from "#tools/github/issues/contract/utils/explainIssueBypass";
 import { formatIssueCheck } from "#tools/github/issues/contract/utils/formatIssueCheck";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody";
 import { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/renderExternalWriteMarker";
@@ -1580,34 +1583,6 @@ describe("checkGithubWrite", () => {
     ).resolves.toBeUndefined();
   });
 
-  test("denies `gh issue create`, naming the planning commands", async () => {
-    const project = createTemporaryProject({
-      [draft]: `${task}\n## Scope\n\nx\n`,
-    });
-
-    const reason = await checkGithubWrite(
-      `gh issue create --title y --body '## Scope'`,
-      project.root,
-      registry,
-      contractNames,
-    );
-
-    expect(reason).toContain("gh issue create:");
-
-    expect(reason).toContain("pnpm metalbrain planning issue create");
-
-    mockProblem();
-
-    await expect(
-      checkGithubWrite(
-        `gh issue create --title y --body 'free'\n${command}`,
-        project.root,
-        registry,
-        contractNames,
-      ),
-    ).resolves.toContain("gh issue create:");
-  });
-
   test("reads a body file relative to a literal `cd`", async () => {
     mockProblem();
 
@@ -1632,5 +1607,172 @@ describe("checkGithubWrite", () => {
         contractNames,
       ),
     ).resolves.toContain(`\`${draft}\` does not exist`);
+  });
+});
+
+describe("checkGithubCommand", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  function check(command: string) {
+    return checkGithubCommand(
+      command,
+      createTemporaryProject().root,
+      registry,
+      contractNames,
+    );
+  }
+
+  test.each([
+    ["gh issue view 5 --json body", "planning issue read"],
+    ["gh issue view 5 --comments", "`--comments`"],
+    ["gh api repos/{owner}/{repo}/issues/5", "planning issue read"],
+    [
+      "for n in 4 5; do gh api repos/o/r/issues/$n/sub_issues; done",
+      "`--tree`",
+    ],
+    ["gh api repos/o/r/issues/5/parent --jq .number", "planning issue read"],
+    [
+      "gh api repos/o/r/issues/5/dependencies/blocked_by",
+      "planning issue read",
+    ],
+    ["gh api repos/o/r/issues/5/comments", "`--comments`"],
+    [
+      'gh api graphql -f query=\'{ repository(owner:"o", name:"r") { issue(number: 5) { title } } }\'',
+      "planning issue read",
+    ],
+    ["x=$(gh issue view 5 --json body)", "planning issue read"],
+    ["gh issue list --state all --search cache", "planning issue search"],
+    ["gh issue status", "planning issue search"],
+    ["gh search issues cache --repo o/r", "planning issue search"],
+    ["gh api 'search/issues?q=cache'", "planning issue search"],
+    [
+      "gh api graphql -f query='{ search(query: \"x\", type: ISSUE, first: 5) { nodes { __typename } } }'",
+      "planning issue search",
+    ],
+    ["gh issue create --title x --body y", "planning issue create"],
+    ["gh api repos/o/r/issues -f title=x", "planning issue create"],
+    ["gh issue edit 5 --add-label CLI", "planning issue claim"],
+    ["gh issue reopen 5", "planning issue claim"],
+    ["gh api -X PATCH repos/o/r/issues/5 -f body=x", "planning issue claim"],
+    [
+      "gh api -X DELETE repos/o/r/issues/5/sub_issue -F sub_issue_id=7",
+      "planning issue claim",
+    ],
+    [
+      "gh api graphql -f query='mutation { addSubIssue(input: {}) { issue { id } } }'",
+      "planning issue claim",
+    ],
+    ["gh issue comment 5 --body x", "planning issue comment"],
+    [
+      "gh api -X PATCH repos/o/r/issues/comments/9 -f body=x",
+      "planning issue comment",
+    ],
+    [
+      "gh api graphql -f query='mutation { addComment(input: {}) { clientMutationId } }'",
+      "planning issue comment",
+    ],
+    ["gh issue close 5 --comment done", "planning issue close"],
+    [
+      "gh api -X PATCH repos/o/r/issues/5 -f state=closed",
+      "planning issue close",
+    ],
+    ["gh issue delete 5", "only the user"],
+    ["gh issue pin 5", "only the user"],
+    ["gh api -X PUT repos/o/r/issues/5/lock", "only the user"],
+    [
+      "gh api graphql -f query='mutation { transferIssue(input: {}) { issue { id } } }'",
+      "only the user",
+    ],
+  ])("refuses `%s`, naming %s", async (command, named) => {
+    const reason = await check(command);
+
+    expect(reason).toContain(named);
+
+    expect(reason).not.toContain("METALBRAIN_ISSUE_BYPASS");
+  });
+
+  test.each([
+    "gh api repos/{owner}/{repo}/issues/12/timeline",
+    "gh api repos/o/r/issues/12/reactions",
+    "gh api repos/o/r/issues/events",
+    "gh pr view 5",
+    "METALBRAIN_ISSUE_BYPASS='planning issue read' gh issue view 5",
+    "METALBRAIN_ISSUE_BYPASS='planning issue search' gh api search/issues -f q=x | head",
+    "METALBRAIN_ISSUE_BYPASS='planning issue publish' gh api -X DELETE repos/o/r/issues/5/sub_issue -F sub_issue_id=7",
+    "METALBRAIN_ISSUE_BYPASS='planning issue close' gh api -X PATCH repos/o/r/issues/5 -f state=closed",
+  ])("lets `%s` pass", async (command) => {
+    await expect(check(command)).resolves.toBeUndefined();
+  });
+
+  test.each([
+    [
+      "METALBRAIN_ISSUE_BYPASS='planning issue publish' gh api -X PATCH repos/{owner}/{repo}/issues/12 -f body=x",
+      "`gh issue edit`",
+    ],
+    [
+      "METALBRAIN_ISSUE_BYPASS='planning issue create' gh api repos/o/r/issues -f title=x",
+      "`gh issue create`",
+    ],
+    [
+      "METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api repos/o/r/issues/12/comments --input c.json",
+      "`gh issue comment`",
+    ],
+    [
+      "METALBRAIN_ISSUE_BYPASS='planning issue publish' gh api graphql -f query='mutation { updateIssue(input: {id: \"I\", body: \"x\"}) { clientMutationId } }'",
+      "`gh issue edit`",
+    ],
+  ])(
+    "refuses the bypassed text write `%s`, naming %s",
+    async (command, form) => {
+      const reason = await check(command);
+
+      expect(reason).toContain(form);
+
+      expect(reason).not.toContain("METALBRAIN_ISSUE_BYPASS");
+    },
+  );
+
+  test("judges a bypassed write against the issue contract", async () => {
+    vi.stubEnv("GH_TOKEN", "t");
+
+    mockGithub({
+      12: { body: "", type: "Problem" },
+    });
+
+    const project = createTemporaryProject({
+      "b.md": `${task}\n## Scope\n\nx\n`,
+    });
+
+    const reason = await checkGithubCommand(
+      "METALBRAIN_ISSUE_BYPASS='planning issue publish' gh issue edit 12 --repo o/r --body-file b.md",
+      project.root,
+      registry,
+      contractNames,
+    );
+
+    expect(reason).toContain("breaks the issue contract");
+
+    expect(reason).not.toContain("planning issue claim");
+  });
+});
+
+describe("explainIssueBypass", () => {
+  test("names the escape marker only when a GitHub request failed", () => {
+    const request = new RequestError("Bad gateway", 502, {
+      request: {
+        method: "GET",
+        url: "https://api.github.com",
+        headers: {},
+      },
+    });
+
+    expect(
+      explainIssueBypass("comment", new Error("failed", { cause: request })),
+    ).toContain("`METALBRAIN_ISSUE_BYPASS='planning issue comment'`");
+
+    expect(explainIssueBypass("comment", new Error("no body"))).toBeUndefined();
   });
 });

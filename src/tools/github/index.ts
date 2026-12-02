@@ -11,9 +11,10 @@ export {
   type GithubSnapshot,
 } from "#tools/github/issues/api/index";
 export {
-  checkGithubWrite,
+  checkGithubCommand,
   checkIssue,
   checkIssueTree,
+  explainIssueBypass,
   findBriefedIssue,
   formatIssueCheck,
   formatIssueTreeCheck,
@@ -30,7 +31,6 @@ export {
 export {
   checkDraftFile,
   checkIssues,
-  checkIssueViews,
   claimIssues,
   createDraft,
   publishIssues,
