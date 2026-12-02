@@ -68,9 +68,13 @@ describe("word caps", () => {
       return `gh issue create --title "tools: x" --body-file - <<'EOF'\n#1 · [Gates](#gates): x\n\n## Context\n\n${context}\n\n## Prerequisites\n\n- ${words(300)}\n\n## Tests\n\n- x\nEOF`;
     };
 
-    expect(measureGithubCommand(task(words(40)), wordCaps)).toEqual([]);
+    function measure(command: string) {
+      return measureGithubCommand(command, project.root, wordCaps);
+    }
 
-    expect(measureGithubCommand(task(words(200)), wordCaps)).toEqual([
+    await expect(measure(task(words(40)))).resolves.toEqual([]);
+
+    await expect(measure(task(words(200)))).resolves.toEqual([
       {
         subject: "gh issue create, Context",
         kind: "context",
@@ -79,21 +83,17 @@ describe("word caps", () => {
       },
     ]);
 
-    expect(
-      measureGithubCommand(
+    await expect(
+      measure(
         task(`${words(100)} \`${words(30)}\`\n\n\`\`\`\n${words(30)}\n\`\`\``),
-        wordCaps,
       ),
-    ).toEqual([]);
+    ).resolves.toEqual([]);
 
-    expect(
-      measureGithubCommand(
-        `gh issue comment 3 --body "${words(200)}"`,
-        wordCaps,
-      ),
-    ).toMatchObject([{ kind: "comment", words: 200 }]);
+    await expect(
+      measure(`gh issue comment 3 --body "${words(200)}"`),
+    ).resolves.toMatchObject([{ kind: "comment", words: 200 }]);
 
-    expect(measureGithubCommand("git status", wordCaps)).toEqual([]);
+    await expect(measure("git status")).resolves.toEqual([]);
   });
 
   test("notices in warn mode and denies in deny mode", () => {

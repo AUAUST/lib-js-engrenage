@@ -54,7 +54,7 @@ export async function guardClaudeGithub(
   const { wordCaps } = await config.resolve("agents");
 
   return findWordCapVerdict(
-    measureGithubCommand(command, wordCaps),
+    await measureGithubCommand(command, cwd, wordCaps),
     wordCaps.mode,
   );
 }

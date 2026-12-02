@@ -29,7 +29,7 @@ async function checkWrite(
   }
 
   if (body === undefined) {
-    return "the hook reads only a literal `--body`, a literal `--body-file` path (after literal `cd`s), or a heredoc, here-string or `cat` pipe into `--body-file -`; variables, substitutions and other pipes cannot be checked";
+    return "the hook reads only a literal `--body` or `-f body=` value, a literal `--body-file` or `-F body=@` path (after literal `cd`s), or a heredoc, here-string or `cat` pipe into `--body-file -` or `-F body=@-`; variables, substitutions and other pipes cannot be checked";
   }
 
   const issue = write.action === "edit" && write.number !== undefined
@@ -84,9 +84,7 @@ export async function checkGithubWrite(
     writes.map(async (write) => {
       const reason = await checkWrite(write, cwd, repositories, contractNames);
 
-      return reason === undefined
-        ? undefined
-        : `gh issue ${write.action}${write.number === undefined ? "" : ` ${write.number}`}: ${reason}`;
+      return reason === undefined ? undefined : `${write.label}: ${reason}`;
     }),
   );
 

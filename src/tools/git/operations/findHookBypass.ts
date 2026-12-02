@@ -1,7 +1,8 @@
 import {
   parseShell,
+  readShellProgram,
+  readShellText,
   type ShellCommand,
-  type ShellWord,
 } from "#foundation/shell/index";
 
 const assignmentPattern = /^[A-Za-z_]\w*=/;
@@ -121,20 +122,16 @@ function findGitBypass(words: readonly string[]) {
   }
 }
 
-function readText(word: ShellWord) {
-  return word.kind === "literal" ? word.text : word.source;
-}
-
 function findCommandBypass({ assignments, words: shellWords }: ShellCommand) {
   for (const { name, value } of assignments) {
-    const bypass = findEnvironmentBypass(`${name}=${readText(value)}`);
+    const bypass = findEnvironmentBypass(`${name}=${readShellText(value)}`);
 
     if (bypass !== undefined) {
       return bypass;
     }
   }
 
-  const words = shellWords.map(readText);
+  const words = shellWords.map(readShellText);
 
   let index = 0;
 
@@ -160,10 +157,8 @@ function findCommandBypass({ assignments, words: shellWords }: ShellCommand) {
     index++;
   }
 
-  const rest = words.slice(index);
-
-  if (rest[0]?.split("/").pop() === "git") {
-    return findGitBypass(rest);
+  if (readShellProgram(shellWords[index]) === "git") {
+    return findGitBypass(words.slice(index));
   }
 }
 

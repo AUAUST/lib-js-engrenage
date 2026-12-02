@@ -1,6 +1,5 @@
+import { readShellLiteral, type ShellWord } from "#foundation/shell/index";
 import { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag";
-import { readShellLiteral } from "#tools/github/issues/contract/utils/readShellLiteral";
-import type { ShellWord } from "#foundation/shell/index";
 
 const repositoryPattern = /([\w.-]+\/[\w.-]+)$/;
 

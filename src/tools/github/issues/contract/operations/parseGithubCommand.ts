@@ -4,13 +4,17 @@ import { isString } from "@auaust/toolkit";
 
 import {
   parseShell,
+  readShellLiteral,
+  readShellProgram,
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell/index";
+import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest";
+import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint";
 import { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber";
 import { readRepositoryFlag } from "#tools/github/issues/contract/utils/readRepositoryFlag";
 import { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag";
-import { readShellLiteral } from "#tools/github/issues/contract/utils/readShellLiteral";
+import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField";
 import type { GithubBodySource } from "#tools/github/issues/contract/types/GithubBodySource";
 import type { GithubWrite } from "#tools/github/issues/contract/types/GithubWrite";
 
@@ -178,35 +182,143 @@ function readBody(
   return path === undefined ? unreadable : resolvePath(path, directory);
 }
 
+function readIssueWrite(
+  command: ShellCommand,
+  words: readonly ShellWord[],
+  directory: ShellDirectory,
+): GithubWrite | undefined {
+  const action = actions.find((candidate) => {
+    return candidate === readShellLiteral(words[0]);
+  });
+
+  if (action === undefined) {
+    return;
+  }
+
+  const args = words.slice(1);
+
+  const number = action === "create"
+    ? undefined
+    : readIssueNumber(args, valueFlags);
+
+  return {
+    action,
+    label: `gh issue ${action}${number === undefined ? "" : ` ${number}`}`,
+    number,
+    repository: readRepositoryFlag(args),
+    title: readShellLiteral(readShellFlag(args, ["--title", "-t"])),
+    body: readBody(command, args, directory),
+  };
+}
+
+function readApiTarget(
+  path: readonly string[],
+): Pick<GithubWrite, "action" | "number"> | undefined {
+  const [first, second, ...rest] = path;
+
+  if (rest.length > 0) {
+    return;
+  }
+
+  if (first === undefined) {
+    return { action: "create" };
+  }
+
+  if (first === "comments") {
+    return second === undefined ? undefined : { action: "comment" };
+  }
+
+  if (!/^\d+$/.test(first)) {
+    return;
+  }
+
+  const number = Number(first);
+
+  if (second === undefined) {
+    return { action: "edit", number };
+  }
+
+  return second === "comments" ? { action: "comment", number } : undefined;
+}
+
+function readFieldBody(
+  command: ShellCommand,
+  { value, literal, typed }: GithubApiField,
+  directory: ShellDirectory,
+): GithubBodySource {
+  if (!literal) {
+    return unreadable;
+  }
+
+  if (!typed || !value.startsWith("@")) {
+    return { kind: "text", text: value };
+  }
+
+  const path = value.slice(1);
+
+  return path === "-"
+    ? readStandardInput(command, directory)
+    : resolvePath(path, directory);
+}
+
+function readApiWrite(
+  command: ShellCommand,
+  words: readonly ShellWord[],
+  directory: ShellDirectory,
+): GithubWrite | undefined {
+  const request = readApiRequest(words);
+
+  if (request === undefined || request.method === "GET") {
+    return;
+  }
+
+  const { fields, label } = request;
+  const endpoint = readIssueEndpoint(request.endpoint);
+
+  const target = endpoint === undefined
+    ? undefined
+    : readApiTarget(endpoint.path);
+
+  const body = fields.get("body");
+  const title = fields.get("title");
+
+  if (target === undefined || (body === undefined && title === undefined)) {
+    return;
+  }
+
+  return {
+    ...target,
+    label,
+    repository: endpoint?.repository,
+    title: title?.literal === true ? title.value : undefined,
+    body: body === undefined
+      ? undefined
+      : readFieldBody(command, body, directory),
+  };
+}
+
 function readWrite(
   command: ShellCommand,
   directory: ShellDirectory,
 ): GithubWrite | undefined {
-  const texts = command.words.map(readShellLiteral);
+  const { words } = command;
 
-  const start = texts.findIndex((text, index) => {
-    return text === "gh" && texts[index + 1] === "issue";
+  const start = words.findIndex((word, index) => {
+    return (
+      readShellProgram(word) === "gh" &&
+      ["issue", "api"].includes(readShellLiteral(words[index + 1]) ?? "")
+    );
   });
 
-  const action = actions.find((candidate) => {
-    return candidate === texts[start + 2];
-  });
-
-  if (start === -1 || action === undefined) {
+  if (start === -1) {
     return;
   }
 
-  const words = command.words.slice(start + 3);
+  const args = words.slice(start + 2);
 
-  return {
-    action,
-    number: action === "create"
-      ? undefined
-      : readIssueNumber(words, valueFlags),
-    repository: readRepositoryFlag(words),
-    title: readShellLiteral(readShellFlag(words, ["--title", "-t"])),
-    body: readBody(command, words, directory),
-  };
+  return readShellLiteral(words[start + 1]) === "issue"
+    ? readIssueWrite(command, args, directory)
+    : readApiWrite(command, args, directory);
 }
 
 // @debt the hook parses shell, through the shared `foundation/shell` parser, because agents may still write issues through `gh` directly (#207 › Decisions).

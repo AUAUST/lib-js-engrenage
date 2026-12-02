@@ -21,6 +21,7 @@ export {
   isBlockingFinding,
   parseGithubCommand,
   parseIssueBody,
+  readGithubBody,
   resolveIssueCheckouts,
   resolveLocalCheckout,
   type ContractNames,

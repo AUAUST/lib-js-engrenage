@@ -1714,12 +1714,8 @@ describe("checkGithubCommand", () => {
 
   test.each([
     [
-      "METALBRAIN_ISSUE_BYPASS='planning issue publish' gh api -X PATCH repos/{owner}/{repo}/issues/12 -f body=x",
+      "METALBRAIN_ISSUE_BYPASS='planning issue publish' gh api -X PATCH repos/o/r/issues/12 --input b.json",
       "`gh issue edit`",
-    ],
-    [
-      "METALBRAIN_ISSUE_BYPASS='planning issue create' gh api repos/o/r/issues -f title=x",
-      "`gh issue create`",
     ],
     [
       "METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api repos/o/r/issues/12/comments --input c.json",
@@ -1740,27 +1736,49 @@ describe("checkGithubCommand", () => {
     },
   );
 
-  test("judges a bypassed write against the issue contract", async () => {
-    vi.stubEnv("GH_TOKEN", "t");
+  describe("judges a bypassed write against the issue contract", () => {
+    const broken = `${task}\n## Scope\n\nx\n`;
 
-    mockGithub({
-      12: { body: "", type: "Problem" },
+    function judge(command: string) {
+      vi.stubEnv("GH_TOKEN", "t");
+
+      mockGithub({
+        12: { body: "", type: "Problem" },
+      });
+
+      const project = createTemporaryProject({
+        "broken.md": broken,
+        "valid.md": task,
+      });
+
+      return checkGithubCommand(
+        `METALBRAIN_ISSUE_BYPASS='planning issue publish' ${command}`,
+        project.root,
+        registry,
+        contractNames,
+      );
+    }
+
+    test.each([
+      "gh issue edit 12 --repo o/r --body-file broken.md",
+      `/opt/homebrew/bin/gh issue edit 12 --repo o/r --body '${broken}'`,
+      "gh api -X PATCH repos/o/r/issues/12 -F body=@broken.md",
+      `gh api -X PATCH repos/o/r/issues/12 -f title=t -f body='${broken}'`,
+    ])("denies `%s` for its finding", async (command) => {
+      const reason = await judge(command);
+
+      expect(reason).toContain("breaks the issue contract");
+
+      expect(reason).not.toContain("planning issue claim");
     });
 
-    const project = createTemporaryProject({
-      "b.md": `${task}\n## Scope\n\nx\n`,
+    test.each([
+      "gh api -X PATCH repos/o/r/issues/12 -F body=@valid.md",
+      `gh api -X PATCH repos/o/r/issues/12 -f body='${task}'`,
+      "gh api repos/o/r/issues -f title=t -F body=@valid.md",
+    ])("lets `%s` pass", async (command) => {
+      await expect(judge(command)).resolves.toBeUndefined();
     });
-
-    const reason = await checkGithubCommand(
-      "METALBRAIN_ISSUE_BYPASS='planning issue publish' gh issue edit 12 --repo o/r --body-file b.md",
-      project.root,
-      registry,
-      contractNames,
-    );
-
-    expect(reason).toContain("breaks the issue contract");
-
-    expect(reason).not.toContain("planning issue claim");
   });
 });
 

@@ -1,5 +1,4 @@
-import { readShellLiteral } from "#tools/github/issues/contract/utils/readShellLiteral";
-import type { ShellWord } from "#foundation/shell/index";
+import { readShellLiteral, type ShellWord } from "#foundation/shell/index";
 
 const numberPattern = /^(?:\S*\/issues\/|#)?(\d+)$/;
 

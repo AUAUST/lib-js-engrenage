@@ -1,5 +1,8 @@
 import {
   parseShell,
+  readShellLiteral,
+  readShellProgram,
+  readShellText,
   ShellSyntaxError,
   type ShellCommand,
   type ShellWord,
@@ -21,10 +24,6 @@ const pnpmValueOptions = new Set([
   "--changed-files-ignore-pattern",
 ]);
 
-function readText(word: ShellWord | undefined) {
-  return word?.kind === "literal" ? word.text : undefined;
-}
-
 function findWordTrap(word: ShellWord) {
   if (word.kind === "expansion" && word.source.startsWith("=")) {
     return `zsh expands the word \`${word.source}\`, starting with \`=\`, as a command path: quote it or reword it`;
@@ -33,7 +32,7 @@ function findWordTrap(word: ShellWord) {
 
 function findSedTrap(args: readonly ShellWord[]) {
   for (const [index, arg] of args.entries()) {
-    const text = readText(arg);
+    const text = readShellLiteral(arg);
 
     if (text === "--") {
       return;
@@ -45,7 +44,7 @@ function findSedTrap(args: readonly ShellWord[]) {
 
     const next = args[index + 1];
 
-    if (next === undefined || readText(next) !== "") {
+    if (next === undefined || readShellLiteral(next) !== "") {
       return "BSD `sed` reads the word after `-i` as the backup suffix: write `sed -i '' …`";
     }
 
@@ -60,7 +59,7 @@ const killValueOptions = new Set(["-n", "-s"]);
 const killListOptions = new Set(["-L", "-l"]);
 
 function findKillOperandsStart(args: readonly ShellWord[]) {
-  const option = readText(args[0]);
+  const option = readShellLiteral(args[0]);
 
   if (option !== undefined && killListOptions.has(option)) {
     return;
@@ -74,7 +73,7 @@ function findKillOperandsStart(args: readonly ShellWord[]) {
       ? 2
       : 1;
 
-  return readText(args[start]) === "--" ? start + 1 : start;
+  return readShellLiteral(args[start]) === "--" ? start + 1 : start;
 }
 
 function isSingleProcess(word: ShellWord) {
@@ -82,7 +81,7 @@ function isSingleProcess(word: ShellWord) {
     return true;
   }
 
-  return word.kind === "literal" && /^(?:[1-9]\d*|%.+)$/.test(word.text);
+  return /^(?:[1-9]\d*|%.+)$/.test(readShellLiteral(word) ?? "");
 }
 
 function findKillTrap(args: readonly ShellWord[]) {
@@ -100,18 +99,18 @@ function findKillTrap(args: readonly ShellWord[]) {
     return;
   }
 
-  const source = target.kind === "literal" ? target.text : target.source;
+  const source = readShellText(target);
 
   return `\`kill ${source}\` may signal processes you did not start, apps included: name each process by its PID, such as \`$!\`, or let the tool's timeout end a hung command`;
 }
 
 function skipPnpmOptions(args: readonly ShellWord[], start: number) {
   let index = start;
-  let text = readText(args[index]);
+  let text = readShellLiteral(args[index]);
 
   while (text?.startsWith("-") === true) {
     index += pnpmValueOptions.has(text) ? 2 : 1;
-    text = readText(args[index]);
+    text = readShellLiteral(args[index]);
   }
 
   return index;
@@ -120,11 +119,11 @@ function skipPnpmOptions(args: readonly ShellWord[], start: number) {
 function readPnpmBinary(args: readonly ShellWord[]) {
   const first = skipPnpmOptions(args, 0);
 
-  const start = pnpmRunners.has(readText(args[first]) ?? "")
+  const start = pnpmRunners.has(readShellLiteral(args[first]) ?? "")
     ? skipPnpmOptions(args, first + 1)
     : first;
 
-  return { name: readText(args[start]), args: args.slice(start + 1) };
+  return { name: readShellLiteral(args[start]), args: args.slice(start + 1) };
 }
 
 function isEslintFix({ name, args }: ReturnType<typeof readPnpmBinary>) {
@@ -132,9 +131,9 @@ function isEslintFix({ name, args }: ReturnType<typeof readPnpmBinary>) {
 
   return (
     name === "engrenage" &&
-    readText(command) === "eslint:fix" &&
+    readShellLiteral(command) === "eslint:fix" &&
     files.every((arg) => {
-      return readText(arg)?.startsWith("-");
+      return readShellLiteral(arg)?.startsWith("-");
     })
   );
 }
@@ -157,7 +156,7 @@ function findCommandTrap({ words }: ShellCommand) {
   }
 
   const [name, ...args] = words;
-  const program = readText(name)?.split("/").pop();
+  const program = readShellProgram(name);
 
   if (program === "timeout") {
     return "macOS has no `timeout`: use the tool's own timeout, such as the Bash tool's `timeout` parameter";

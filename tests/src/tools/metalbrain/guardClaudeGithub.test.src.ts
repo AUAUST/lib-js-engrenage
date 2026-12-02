@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { guardClaudeGithub } from "#tools/metalbrain/operations/guardClaudeGithub";
@@ -40,5 +40,51 @@ test("routes `gh api` issue reads to the issue gate", async () => {
   expect(verdict).toEqual({
     decision: "deny",
     reason: expect.stringContaining("planning issue read"),
+  });
+});
+
+describe("a bypassed comment edit by id through `gh api`", () => {
+  const words = (count: number) => {
+    return Array.from({ length: count }, () => "word").join(" ");
+  };
+
+  function guard(body: string) {
+    const project = createTemporaryProject({
+      "package.json": '{"type":"module"}',
+      "engrenage.config.ts": "export default { agents: { wordCaps: { mode: 'deny' } } };",
+      "long.md": words(200),
+      "short.md": words(20),
+    });
+
+    return guardClaudeGithub({
+      cwd: project.root,
+      tool_input: {
+        command: `METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api -X PATCH repos/o/r/issues/comments/9 ${body}`,
+      },
+    });
+  }
+
+  test.each(["-F body=@short.md", `-f body='${words(20)}'`])(
+    "passes with %s within the word caps",
+    async (body) => {
+      await expect(guard(body)).resolves.toBeUndefined();
+    },
+  );
+
+  test.each(["-F body=@long.md", `-f body='${words(200)}'`])(
+    "is denied for the word caps with %s",
+    async (body) => {
+      await expect(guard(body)).resolves.toEqual({
+        decision: "deny",
+        reason: expect.stringContaining("200"),
+      });
+    },
+  );
+
+  test("is denied through `--input`", async () => {
+    await expect(guard("--input c.json")).resolves.toEqual({
+      decision: "deny",
+      reason: expect.stringContaining("`gh issue comment`"),
+    });
   });
 });

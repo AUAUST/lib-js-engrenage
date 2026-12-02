@@ -14,3 +14,6 @@ export { parseShell } from "#foundation/shell/operations/parseShell";
 // @end
 
 export { quoteShellWord } from "#foundation/shell/utils/quoteShellWord";
+export { readShellLiteral } from "#foundation/shell/utils/readShellLiteral";
+export { readShellProgram } from "#foundation/shell/utils/readShellProgram";
+export { readShellText } from "#foundation/shell/utils/readShellText";

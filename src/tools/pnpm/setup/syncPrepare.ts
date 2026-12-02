@@ -3,7 +3,11 @@ import { isString } from "@auaust/toolkit/string";
 import { packageJsonFile } from "#constants";
 import { syncFiles } from "#foundation/blocks/index";
 import { readJsonValue } from "#foundation/json/index";
-import { parseShell, type ShellCommand } from "#foundation/shell/index";
+import {
+  parseShell,
+  readShellLiteral,
+  type ShellCommand,
+} from "#foundation/shell/index";
 import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package/index";
 import { restoreLinksCommand } from "#tools/pnpm/constants";
@@ -16,9 +20,7 @@ const restoreScript = `pnpm ${restoreLinksCommand}`;
 const restoreWords = restoreLinksCommand.split(" ");
 
 function isRestore({ words }: ShellCommand) {
-  const texts = words.map((word) => {
-    return word.kind === "literal" ? word.text : undefined;
-  });
+  const texts = words.map(readShellLiteral);
 
   const command = texts[0] === "pnpm" ? texts.slice(1) : texts;
 

@@ -2,23 +2,18 @@ import { isNotUndefined } from "@auaust/toolkit";
 
 import {
   parseShell,
+  readShellProgram,
+  readShellText,
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell/index";
 import { issueBypassVariable } from "#tools/github/issues/contract/constants";
+import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest";
+import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint";
 import type { DirectIssueCall } from "#tools/github/issues/contract/types/DirectIssueCall";
+import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest";
 
 type DirectIssueShape = Omit<DirectIssueCall, "bypass" | "label">;
-
-interface ApiCall {
-  readonly endpoint: string;
-  readonly method: string;
-  readonly fields: ReadonlyMap<string, string>;
-  /**
-   * Whether `--input` sends a request body the parser does not read.
-   */
-  readonly input: boolean;
-}
 
 const issueSubcommands: ReadonlyMap<string, DirectIssueCall["kind"]> = new Map([
   ["view", "read"],
@@ -37,30 +32,6 @@ const issueSubcommands: ReadonlyMap<string, DirectIssueCall["kind"]> = new Map([
   ["unpin", "user"],
   ["develop", "user"],
 ]);
-
-const apiValueFlags = new Set([
-  "-X",
-  "--method",
-  "-f",
-  "--raw-field",
-  "-F",
-  "--field",
-  "-H",
-  "--header",
-  "--input",
-  "-q",
-  "--jq",
-  "-t",
-  "--template",
-  "--hostname",
-  "--cache",
-  "-p",
-  "--preview",
-]);
-
-const fieldFlags = new Set(["-f", "--raw-field", "-F", "--field"]);
-
-const issuePath = /^repos\/[^/]+\/[^/]+\/issues(?:\/(.+))?$/;
 
 const relationPaths: ReadonlyMap<string, DirectIssueShape["option"]> = new Map([
   ["sub_issues", "--tree"],
@@ -86,66 +57,24 @@ const graphqlMutations: readonly (readonly [
   [/\b(?:\w*Issue\w*|\w*Labelable)\s*\(/, "edit"],
 ];
 
-function readText(word: ShellWord | undefined): string {
-  if (word === undefined) {
-    return "";
-  }
-
-  return word.kind === "literal" ? word.text : word.source;
-}
-
-function readApiCall(words: readonly ShellWord[]): ApiCall | undefined {
-  const fields = new Map<string, string>();
-
-  let endpoint: string | undefined;
-  let method: string | undefined;
-  let input = false;
-
-  for (let index = 0; index < words.length; index++) {
-    const text = readText(words[index]);
-    const equals = text.startsWith("--") ? text.indexOf("=") : -1;
-    const flag = equals === -1 ? text : text.slice(0, equals);
-
-    if (!apiValueFlags.has(flag)) {
-      if (!text.startsWith("-")) {
-        endpoint ??= text;
-      }
-
-      continue;
-    }
-
-    const value = equals === -1
-      ? readText(words[++index])
-      : text.slice(equals + 1);
-
-    if (flag === "-X" || flag === "--method") {
-      method = value.toUpperCase();
-    } else if (fieldFlags.has(flag)) {
-      const [name = "", ...rest] = value.split("=");
-
-      fields.set(name, rest.join("="));
-    } else if (flag === "--input") {
-      input = true;
-    }
-  }
-
-  if (endpoint !== undefined) {
-    return {
-      endpoint: endpoint.replace(/^\//, "").replace(/\?.*$/s, ""),
-      method: method ?? (fields.size > 0 || input ? "POST" : "GET"),
-      fields,
-      input,
-    };
-  }
-}
-
-function writesText({ fields, input }: ApiCall): boolean {
+function writesText({ fields, input }: GithubApiRequest): boolean {
   return input || fields.has("body") || fields.has("title");
+}
+
+/**
+ * The `gh issue` form to name for a REST write whose text the checks cannot
+ * read, sent through `--input`.
+ */
+function judgeInput(
+  { input }: GithubApiRequest,
+  form: NonNullable<DirectIssueCall["judgedForm"]>,
+): DirectIssueCall["judgedForm"] {
+  return input ? form : undefined;
 }
 
 function classifyMutation(
   query: string,
-  api: ApiCall,
+  api: GithubApiRequest,
 ): DirectIssueShape | undefined {
   const kind = graphqlMutations.find(([pattern]) => pattern.test(query))?.[1];
 
@@ -165,8 +94,8 @@ function classifyMutation(
       : { kind };
 }
 
-function classifyGraphql(api: ApiCall): DirectIssueShape | undefined {
-  const query = api.fields.get("query");
+function classifyGraphql(api: GithubApiRequest): DirectIssueShape | undefined {
+  const query = api.fields.get("query")?.value;
 
   if (query === undefined) {
     return;
@@ -189,9 +118,11 @@ function classifyGraphql(api: ApiCall): DirectIssueShape | undefined {
 }
 
 function classifyComment(
-  method: string,
+  api: GithubApiRequest,
   segments: readonly string[],
 ): DirectIssueShape | undefined {
+  const { method } = api;
+
   if (segments.length !== 1) {
     return;
   }
@@ -202,49 +133,45 @@ function classifyComment(
 
   return method === "GET"
     ? { kind: "read", option: "--comments" }
-    : { kind: "comment", judgedForm: "gh issue comment" };
+    : { kind: "comment", judgedForm: judgeInput(api, "gh issue comment") };
 }
 
-function classifyIssueWrite(api: ApiCall): DirectIssueShape {
-  const state = api.fields.get("state");
+function classifyIssueWrite(api: GithubApiRequest): DirectIssueShape {
+  const state = api.fields.get("state")?.value;
 
   return {
     kind: api.method === "PATCH" && state !== undefined && state !== "open"
       ? "close"
       : "edit",
-    judgedForm: writesText(api) ? "gh issue edit" : undefined,
+    judgedForm: judgeInput(api, "gh issue edit"),
   };
 }
 
-function classifyRest(api: ApiCall): DirectIssueShape | undefined {
+function classifyRest(api: GithubApiRequest): DirectIssueShape | undefined {
   const { endpoint, method } = api;
 
   if (endpoint === "search/issues") {
     return { kind: "search" };
   }
 
-  const match = issuePath.exec(endpoint);
+  const path = readIssueEndpoint(endpoint)?.path;
 
-  if (match === null) {
+  if (path === undefined) {
     return;
   }
 
   const read = method === "GET";
-  const path = match[1];
 
-  if (path === undefined) {
+  if (path.length === 0) {
     return read
       ? { kind: "search" }
-      : {
-          kind: "create",
-          judgedForm: writesText(api) ? "gh issue create" : undefined,
-        };
+      : { kind: "create", judgedForm: judgeInput(api, "gh issue create") };
   }
 
-  const [first = "", ...segments] = path.split("/");
+  const [first = "", ...segments] = path;
 
   if (first === "comments") {
-    return classifyComment(method, segments);
+    return classifyComment(api, segments);
   }
 
   if (first === "events") {
@@ -260,7 +187,7 @@ function classifyRest(api: ApiCall): DirectIssueShape | undefined {
   if (relation === "comments") {
     return read
       ? { kind: "read", option: "--comments" }
-      : { kind: "comment", judgedForm: "gh issue comment" };
+      : { kind: "comment", judgedForm: judgeInput(api, "gh issue comment") };
   }
 
   if (relation === "lock") {
@@ -281,11 +208,11 @@ function classifyRest(api: ApiCall): DirectIssueShape | undefined {
 function readCall(
   words: readonly ShellWord[],
 ): Omit<DirectIssueCall, "bypass"> | undefined {
-  const texts = words.map(readText);
+  const texts = words.map(readShellText);
 
-  const start = texts.findIndex((text, index) => {
+  const start = words.findIndex((word, index) => {
     return (
-      text.split("/").pop() === "gh" &&
+      readShellProgram(word) === "gh" &&
       ["issue", "api", "search"].includes(texts[index + 1] ?? "")
     );
   });
@@ -316,7 +243,7 @@ function readCall(
       : undefined;
   }
 
-  const api = readApiCall(words.slice(start + 2));
+  const api = readApiRequest(words.slice(start + 2));
 
   if (api === undefined) {
     return;
@@ -332,12 +259,7 @@ function readCall(
 
   const shape = classifyRest(api);
 
-  return shape === undefined
-    ? undefined
-    : {
-        ...shape,
-        label: `gh api ${api.method === "GET" ? "" : `-X ${api.method} `}${api.endpoint}`,
-      };
+  return shape === undefined ? undefined : { ...shape, label: api.label };
 }
 
 function readDirectCall({
@@ -354,7 +276,7 @@ function readDirectCall({
     return name === issueBypassVariable;
   });
 
-  const reason = bypass === undefined ? "" : readText(bypass.value).trim();
+  const reason = bypass === undefined ? "" : readShellText(bypass.value).trim();
 
   return { ...call, bypass: reason === "" ? undefined : reason };
 }

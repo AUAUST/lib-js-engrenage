@@ -1,5 +1,8 @@
-import type { ShellWord } from "#foundation/shell/index";
+import type { ShellWord } from "#foundation/shell/types/ShellWord";
 
+/**
+ * The text `word` stands for, only when static.
+ */
 export function readShellLiteral(
   word: ShellWord | undefined,
 ): string | undefined {

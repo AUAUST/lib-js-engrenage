@@ -3,10 +3,12 @@ import { ShellSyntaxError } from "#foundation/shell/index";
 import {
   parseGithubCommand,
   parseIssueBody,
+  readGithubBody,
   type GithubWrite,
 } from "#tools/github/index";
 import type { WordCapKind, WordCaps } from "#metalbrain/facts/index";
 import type { WordCapFinding } from "#metalbrain/records/index";
+import type { Directory } from "#types/Directory";
 
 const sectionKinds: Readonly<Partial<Record<string, WordCapKind>>> = {
   "Compass": "compass",
@@ -16,13 +18,10 @@ const sectionKinds: Readonly<Partial<Record<string, WordCapKind>>> = {
 
 function measureWrite(
   write: GithubWrite,
-  command: string,
+  body: string,
   wordCaps: WordCaps,
 ): WordCapFinding[] {
-  // @debt a body passed with `--body-file <path>`, piped from a draft or unreadable is not read here, so the whole command's text stands in for it.
-  const body = write.body?.kind === "text" ? write.body.text : command;
-
-  const subject = `gh issue ${write.action}`;
+  const subject = write.label;
 
   if (write.action === "comment") {
     const words = countWords(body);
@@ -58,10 +57,28 @@ function measureWrite(
   return findings;
 }
 
-export function measureGithubCommand(
+async function readMeasuredBody(
+  write: GithubWrite,
   command: string,
+  cwd: Directory,
+): Promise<string> {
+  const body = write.body === undefined
+    ? undefined
+    : await readGithubBody(write.body, cwd);
+
+  // @debt a body piped from a draft, unreadable or missing when the hook runs is not read, so the whole command's text stands in for it
+  return body ?? command;
+}
+
+/**
+ * Measures the text each issue write of `command` sends against the word caps,
+ * reading body files relative to `cwd`.
+ */
+export async function measureGithubCommand(
+  command: string,
+  cwd: Directory,
   wordCaps: WordCaps,
-): WordCapFinding[] {
+): Promise<WordCapFinding[]> {
   let writes;
 
   try {
@@ -74,7 +91,13 @@ export function measureGithubCommand(
     throw error;
   }
 
-  return writes.flatMap((write) => {
-    return measureWrite(write, command, wordCaps);
-  });
+  const findings = await Promise.all(
+    writes.map(async (write) => {
+      const body = await readMeasuredBody(write, command, cwd);
+
+      return measureWrite(write, body, wordCaps);
+    }),
+  );
+
+  return findings.flat();
 }

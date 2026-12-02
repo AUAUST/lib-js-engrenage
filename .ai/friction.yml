@@ -1260,3 +1260,18 @@ entries:
     tried: "commit of #1116 work"
     stopped: transient index.lock from another git process; gone on recheck, retried
     created: 2026-12-02T18:45:52Z
+  - id: FR-212f19
+    subject: cat waiting on stdin before heredoc
+    tried: "`cat > /dev/null && python3 - <<EOF` hung 121 s until timeout"
+    stopped: agent ran a pkill that closed every app
+    created: 2026-12-02T19:16:40Z
+  - id: FR-8b0307
+    subject: live hooks load edited source
+    tried: moved a contract util imported by the guard
+    stopped: PreToolUse guard failed to load until imports were repointed; hook checks off meanwhile
+    created: 2026-12-02T19:29:47Z
+  - id: FR-82aa13
+    subject: stray stdin read in shell call
+    tried: cat > /dev/null before a heredoc python call
+    stopped: call hung to timeout; killed it, applied edit with the edit tool
+    created: 2026-12-02T19:29:48Z

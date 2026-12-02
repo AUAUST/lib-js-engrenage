@@ -43,9 +43,9 @@ function describeRefusal({
 
 /**
  * Judges a command's direct `gh` issue calls: refuses each one without the escape
- * marker, naming the tool command serving it, and each bypassed `gh api` write
- * of a body, title or comment, naming the `gh issue` form the checks judge; then
- * checks `gh issue` writes against the issue contract.
+ * marker, naming the tool command serving it, and each bypassed text write sent
+ * through `--input` or GraphQL, naming the `gh issue` form the checks read; then
+ * checks every issue write against the issue contract.
  *
  * @returns The reason to deny the command, or `undefined` to let it run.
  */

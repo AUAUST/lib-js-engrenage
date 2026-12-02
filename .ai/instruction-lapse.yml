@@ -344,3 +344,8 @@ entries:
     happened: "walk check named worker for #1117, an agent instruction change"
     expected: routing to writer, which Instruction maintenance requires for instruction changes
     created: 2026-12-02T18:57:57Z
+  - id: IL-3c3204
+    subject: broad pkill to end a hung cat
+    happened: worker killed processes by command-line pattern machine-wide
+    expected: end only its own process, by PID or the tool timeout
+    created: 2026-12-02T19:16:40Z
