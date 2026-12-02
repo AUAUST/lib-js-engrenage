@@ -5,10 +5,10 @@ import { isString } from "@auaust/toolkit";
 import {
   parseShell,
   readShellLiteral,
-  readShellProgram,
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell/index";
+import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand";
 import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest";
 import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint";
 import { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber";
@@ -159,13 +159,13 @@ function readBody(
   words: readonly ShellWord[],
   directory: ShellDirectory,
 ): GithubBodySource | undefined {
-  const body = readShellFlag(words, ["--body", "-b"]);
+  const body = readShellFlag(words, ["--body", "-b"], valueFlags);
 
   if (body !== undefined) {
     return readBodyText(body);
   }
 
-  const file = readShellFlag(words, ["--body-file", "-F"]);
+  const file = readShellFlag(words, ["--body-file", "-F"], valueFlags);
 
   if (file === undefined) {
     const input = readStandardInput(command, directory);
@@ -205,8 +205,8 @@ function readIssueWrite(
     action,
     label: `gh issue ${action}${number === undefined ? "" : ` ${number}`}`,
     number,
-    repository: readRepositoryFlag(args),
-    title: readShellLiteral(readShellFlag(args, ["--title", "-t"])),
+    repository: readRepositoryFlag(args, valueFlags),
+    title: readShellLiteral(readShellFlag(args, ["--title", "-t"], valueFlags)),
     body: readBody(command, args, directory),
   };
 }
@@ -303,12 +303,7 @@ function readWrite(
 ): GithubWrite | undefined {
   const { words } = command;
 
-  const start = words.findIndex((word, index) => {
-    return (
-      readShellProgram(word) === "gh" &&
-      ["issue", "api"].includes(readShellLiteral(words[index + 1]) ?? "")
-    );
-  });
+  const start = findGhCommand(words, ["issue", "api"]);
 
   if (start === -1) {
     return;

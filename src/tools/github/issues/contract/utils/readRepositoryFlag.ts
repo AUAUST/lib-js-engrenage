@@ -5,8 +5,11 @@ const repositoryPattern = /([\w.-]+\/[\w.-]+)$/;
 
 export function readRepositoryFlag(
   words: readonly ShellWord[],
+  valueFlags: ReadonlySet<string>,
 ): string | undefined {
-  const repository = readShellLiteral(readShellFlag(words, ["--repo", "-R"]));
+  const repository = readShellLiteral(
+    readShellFlag(words, ["--repo", "-R"], valueFlags),
+  );
 
   return repository === undefined
     ? undefined

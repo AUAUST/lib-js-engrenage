@@ -34,6 +34,7 @@ export { explainIssueBypass } from "#tools/github/issues/contract/utils/explainI
 export { findBriefedIssue } from "#tools/github/issues/contract/utils/findBriefedIssue";
 export { findClosingCommits } from "#tools/github/issues/contract/utils/findClosingCommits";
 export { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning";
+export { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand";
 export { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape";
 export { findTypeMeaning } from "#tools/github/issues/contract/utils/findTypeMeaning";
 export { formatIssueCheck } from "#tools/github/issues/contract/utils/formatIssueCheck";
@@ -48,6 +49,7 @@ export { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBo
 export { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList";
 export { parseProvides } from "#tools/github/issues/contract/utils/parseProvides";
 export { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest";
+export { readAttachedValue } from "#tools/github/issues/contract/utils/readAttachedValue";
 export { readFieldValues } from "#tools/github/issues/contract/utils/readFieldValues";
 export { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint";
 export { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber";

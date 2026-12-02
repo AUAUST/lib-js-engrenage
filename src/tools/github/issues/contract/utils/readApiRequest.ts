@@ -1,4 +1,9 @@
-import { readShellText, type ShellWord } from "#foundation/shell/index";
+import {
+  readShellLiteral,
+  readShellText,
+  type ShellWord,
+} from "#foundation/shell/index";
+import { readAttachedValue } from "#tools/github/issues/contract/utils/readAttachedValue";
 import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField";
 import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest";
 
@@ -25,6 +30,16 @@ const valueFlags = new Set([
 const rawFieldFlags = new Set(["-f", "--raw-field"]);
 
 const typedFieldFlags = new Set(["-F", "--field"]);
+
+function readAttachedFlag(text: string): readonly [string, string] | undefined {
+  for (const flag of valueFlags) {
+    const value = readAttachedValue(text, flag);
+
+    if (value !== undefined) {
+      return [flag, value];
+    }
+  }
+}
 
 function readField(
   value: string,
@@ -67,8 +82,8 @@ export function readApiRequest(
   for (let index = 0; index < words.length; index++) {
     const word = words[index];
     const text = readShellText(word);
-    const equals = text.startsWith("--") ? text.indexOf("=") : -1;
-    const flag = equals === -1 ? text : text.slice(0, equals);
+    const attached = readAttachedFlag(text);
+    const flag = attached?.[0] ?? text;
 
     if (!valueFlags.has(flag)) {
       if (!text.startsWith("-")) {
@@ -78,14 +93,12 @@ export function readApiRequest(
       continue;
     }
 
-    const valueWord = equals === -1 ? words[++index] : word;
-    const literal = valueWord?.kind === "literal";
+    const valueWord = attached === undefined ? words[++index] : word;
+    const literal = readShellLiteral(valueWord) !== undefined;
 
-    const value = equals === -1
-      ? valueWord === undefined
-        ? ""
-        : readShellText(valueWord)
-      : text.slice(equals + 1);
+    const value = (
+      attached?.[1] ?? (valueWord === undefined ? "" : readShellText(valueWord))
+    );
 
     if (flag === "-X" || flag === "--method") {
       method = value.toUpperCase();

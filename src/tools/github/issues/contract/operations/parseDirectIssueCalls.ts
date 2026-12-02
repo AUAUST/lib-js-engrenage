@@ -2,12 +2,12 @@ import { isNotUndefined } from "@auaust/toolkit";
 
 import {
   parseShell,
-  readShellProgram,
   readShellText,
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell/index";
 import { issueBypassVariable } from "#tools/github/issues/contract/constants";
+import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand";
 import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest";
 import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint";
 import type { DirectIssueCall } from "#tools/github/issues/contract/types/DirectIssueCall";
@@ -210,12 +210,7 @@ function readCall(
 ): Omit<DirectIssueCall, "bypass"> | undefined {
   const texts = words.map(readShellText);
 
-  const start = words.findIndex((word, index) => {
-    return (
-      readShellProgram(word) === "gh" &&
-      ["issue", "api", "search"].includes(texts[index + 1] ?? "")
-    );
-  });
+  const start = findGhCommand(words, ["issue", "api", "search"]);
 
   if (start === -1) {
     return;

@@ -1267,6 +1267,8 @@ describe("parseGithubCommand", () => {
     `gh issue create --title t --body '${body}'`,
     `gh issue create --title t --body "${body}"`,
     `gh issue create --title t --body="${body}"`,
+    `gh issue create --title t -b"${body}"`,
+    `gh issue create -t -bad -b="${body}"`,
   ])("reads the body of %s", (command) => {
     expect(readBody(command)).toEqual({ kind: "text", text: body });
   });
@@ -1764,6 +1766,8 @@ describe("checkGithubCommand", () => {
       `/opt/homebrew/bin/gh issue edit 12 --repo o/r --body '${broken}'`,
       "gh api -X PATCH repos/o/r/issues/12 -F body=@broken.md",
       `gh api -X PATCH repos/o/r/issues/12 -f title=t -f body='${broken}'`,
+      `gh api -XPATCH repos/o/r/issues/12 -fbody='${broken}'`,
+      "gh api -X PATCH repos/o/r/issues/12 -F=body=@broken.md",
     ])("denies `%s` for its finding", async (command) => {
       const reason = await judge(command);
 
