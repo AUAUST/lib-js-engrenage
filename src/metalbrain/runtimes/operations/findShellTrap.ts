@@ -53,6 +53,58 @@ function findSedTrap(args: readonly ShellWord[]) {
   }
 }
 
+const patternSignallers = new Set(["killall", "pkill"]);
+
+const killValueOptions = new Set(["-n", "-s"]);
+
+const killListOptions = new Set(["-L", "-l"]);
+
+function findKillOperandsStart(args: readonly ShellWord[]) {
+  const option = readText(args[0]);
+
+  if (option !== undefined && killListOptions.has(option)) {
+    return;
+  }
+
+  const start = (
+    option === undefined || !option.startsWith("-") || option === "--"
+  )
+    ? 0
+    : killValueOptions.has(option)
+      ? 2
+      : 1;
+
+  return readText(args[start]) === "--" ? start + 1 : start;
+}
+
+function isSingleProcess(word: ShellWord) {
+  if (word.kind === "expansion") {
+    return true;
+  }
+
+  return word.kind === "literal" && /^(?:[1-9]\d*|%.+)$/.test(word.text);
+}
+
+function findKillTrap(args: readonly ShellWord[]) {
+  const start = findKillOperandsStart(args);
+
+  if (start === undefined) {
+    return;
+  }
+
+  const target = args.slice(start).find((word) => {
+    return !isSingleProcess(word);
+  });
+
+  if (target === undefined) {
+    return;
+  }
+
+  const source = target.kind === "literal" ? target.text : target.source;
+
+  return `\`kill ${source}\` may signal processes you did not start, apps included: name each process by its PID, such as \`$!\`, or let the tool's timeout end a hung command`;
+}
+
 function skipPnpmOptions(args: readonly ShellWord[], start: number) {
   let index = start;
   let text = readText(args[index]);
@@ -111,6 +163,14 @@ function findCommandTrap({ words }: ShellCommand) {
     return "macOS has no `timeout`: use the tool's own timeout, such as the Bash tool's `timeout` parameter";
   }
 
+  if (program !== undefined && patternSignallers.has(program)) {
+    return `\`${program}\` signals every process of yours its pattern matches, apps included, and BSD \`pkill\` reads options after the pattern as more patterns: signal only a process you started, with \`kill <pid>\`, or let the tool's timeout end a hung command`;
+  }
+
+  if (program === "kill") {
+    return findKillTrap(args);
+  }
+
   if (program === "sed") {
     return findSedTrap(args);
   }
@@ -136,8 +196,9 @@ function findCommandTrap({ words }: ShellCommand) {
 
 /**
  * Finds the first shell trap the Bash `command` falls into under zsh on macOS,
- * a `metalbrain` argument the shell expands included, returning its fix, or
- * `undefined` when it falls into none or is no valid Bash.
+ * a `metalbrain` argument the shell expands and a signal reaching processes
+ * beyond one PID included, returning its fix, or `undefined` when it falls into
+ * none or is no valid Bash.
  */
 export function findShellTrap(command: string) {
   let commands;

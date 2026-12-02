@@ -39,6 +39,16 @@ describe("findShellTrap", () => {
       'pnpm --silent -C . exec --shell-mode metalbrain backlog search "$(x)"',
       "single quotes",
     ],
+    [
+      "pkill with options after its pattern",
+      'pkill -f "cat" -U $(id -u) -x',
+      "more patterns",
+    ],
+    ["killall by path", "/usr/bin/killall node", "every process"],
+    ["pkill in a substitution", 'echo "$(pkill node)"', "every process"],
+    ["kill of every process", "kill -9 -1", "PID"],
+    ["kill of a process group", "kill -s TERM -- -4242", "PID"],
+    ["kill of what pgrep finds", "kill $(pgrep -f vitest)", "PID"],
   ])("refuses %s", (_case, command, fix) => {
     expect(findShellTrap(command)).toContain(fix);
   });
@@ -66,6 +76,11 @@ describe("findShellTrap", () => {
       'for n in a b; do pnpm metalbrain backlog show "$n"; done',
     ],
     ["an expansion outside metalbrain", 'gh issue view "$n"'],
+    ["kill of a started process", "sleep 9 & kill $!"],
+    ["kill of numbered processes", "kill -9 4242 4243"],
+    ["kill of a job", "kill -s INT %1"],
+    ["kill listing signals", "kill -l"],
+    ["pgrep alone", "pgrep -f vitest"],
   ])("passes %s", (_case, command) => {
     expect(findShellTrap(command)).toBeUndefined();
   });
