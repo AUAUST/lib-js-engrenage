@@ -57,6 +57,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-02T17:20:16Z, note: zsh = word in echo separator}
   - {id: FR-fdcc37, at: 2026-12-02T17:23:25Z, note: echo separator starting with =}
   - {id: FR-98ed18, at: 2026-12-02T17:33:08Z, note: zsh unquoted grep --include glob}
+  - {id: FR-990e2d, at: 2026-12-02T17:41:25Z, note: "Moving findShortName from drafts to reads, and adding reads exports, needed two hand edits of barrels before sync ran"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

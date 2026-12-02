@@ -11,11 +11,15 @@ import { join } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { isNumber } from "@auaust/toolkit";
+
 import { loadConfig } from "#project/config/operations/loadConfig";
 import { workflowTimeout } from "#tests/constants";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { respondJson } from "#tests/utils/respondJson";
 import { readIssue } from "#tools/github/issues/reads/operations/readIssue";
+import { readIssueTree } from "#tools/github/issues/reads/operations/readIssueTree";
+import { renderIssueTree } from "#tools/github/issues/reads/utils/renderIssueTree";
 import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
@@ -36,7 +40,21 @@ function renderSubIssue(number: number) {
   };
 }
 
-let subIssues: number[];
+function renderLeaf(title: string) {
+  return {
+    number: 11,
+    title,
+    body: "#10 · Context: a leaf\n\n## Done when\n\n- leaf\n",
+    state: "open",
+    comments: 0,
+    sub_issues_summary: { total: 0 },
+    issue_dependencies_summary: { total_blocked_by: 0 },
+  };
+}
+
+let subIssues: (number | object)[];
+
+let routes: Record<string, unknown>;
 
 let comments: { id: number; body: string }[];
 
@@ -76,7 +94,9 @@ function respond(path: string): unknown {
   }
 
   if (path === "/repos/AUAUST/app/issues/10/sub_issues") {
-    return subIssues.map(renderSubIssue);
+    return subIssues.map((sub) => {
+      return isNumber(sub) ? renderSubIssue(sub) : sub;
+    });
   }
 
   if (path === "/repos/AUAUST/app/issues/10/comments") {
@@ -90,6 +110,10 @@ function respond(path: string): unknown {
     });
   }
 
+  if (path in routes) {
+    return routes[path];
+  }
+
   throw new Error(`no mock route ${path}`);
 }
 
@@ -101,6 +125,8 @@ beforeEach(() => {
   comments = [];
 
   requests = [];
+
+  routes = {};
 
   vi.stubGlobal(
     "fetch",
@@ -139,6 +165,11 @@ async function createProject() {
       name: "@auaust/app",
       type: "module",
       repository: "github:AUAUST/app",
+      dependencies: { "@auaust/toolkit": "1.0.0" },
+    }),
+    "node_modules/@auaust/toolkit/package.json": JSON.stringify({
+      name: "@auaust/toolkit",
+      repository: "github:AUAUST/lib-js-toolkit",
     }),
   });
 
@@ -354,5 +385,58 @@ describe("readIssue", () => {
     expect(read.comments.map(({ id }) => id)).toEqual([1]);
 
     expect(listCommentFiles(root)).toEqual(["1.md"]);
+  });
+});
+
+describe("readIssueTree", () => {
+  test("prints a closed sub-issue as one line from its parent's copy, requesting nothing for it or below it", async () => {
+    const { config } = await createProject();
+
+    subIssues = [11, { ...renderSubIssue(12), state: "closed" }];
+
+    routes = { "/repos/AUAUST/app/issues/11": renderLeaf("Open leaf") };
+
+    const tree = await readIssueTree(config, "10");
+
+    expect(requests.filter((request) => request.includes("/12"))).toEqual([]);
+
+    expect(renderIssueTree(tree, { sections: ["Done when"], comments: false }))
+      .toBe(`10
+## Done when
+
+- d
+
+10 › 11
+## Done when
+
+- leaf
+
+10 › 12 closed: Issue 12`);
+  });
+
+  test("reads a sub-issue of another registered repository from that repository", async () => {
+    const { config } = await createProject();
+
+    subIssues = [
+      {
+        ...renderSubIssue(11),
+        repository_url: "https://api.github.com/repos/AUAUST/lib-js-toolkit",
+      },
+    ];
+
+    routes = {
+      "/repos/AUAUST/app/issues/11": renderLeaf("App leaf"),
+      "/repos/AUAUST/lib-js-toolkit/issues/11": renderLeaf("Toolkit leaf"),
+    };
+
+    const tree = await readIssueTree(config, "10");
+
+    const [sub] = tree.subIssues;
+
+    expect(sub?.kind === "read" && sub.read.issue.title).toBe("Toolkit leaf");
+
+    expect(sub?.reference).toBe("toolkit.11");
+
+    expect(requests).not.toContain("/repos/AUAUST/app/issues/11 200");
   });
 });

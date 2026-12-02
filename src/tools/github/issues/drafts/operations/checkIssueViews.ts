@@ -6,8 +6,8 @@ import {
   parseGithubViews,
   type GithubView,
 } from "#tools/github/issues/contract/index";
-import { findShortName } from "#tools/github/issues/drafts/utils/findShortName";
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
+import { findShortName } from "#tools/github/issues/reads/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
 import type { Directory } from "#types/Directory";
 

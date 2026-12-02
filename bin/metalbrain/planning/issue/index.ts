@@ -2,11 +2,11 @@ import { argument, command, option } from "#nexus/cli/index";
 
 export default command({
   name: "issue",
-  description: "Read and search published issues, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
+  description: "Read published issues and their sub-issue trees, search them, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
   subcommands: [
     command({
       name: "read",
-      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, sections with their lines in the copy, and any local draft; with section names, print those sections only; with --comments, print each comment with its id and the path of its cached file. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
+      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, sections with their lines in the copy, and any local draft; with section names, print those sections only; with --comments, print each comment with its id and the path of its cached file; with --tree, do so for the issue and each open sub-issue at any depth, in tree order, each under its path from the root, printing each closed sub-issue as one line from its parent's copy, unread with everything below it, and each issue's named sections it holds. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
       arguments: [
         argument({
           name: "ref",
@@ -24,6 +24,12 @@ export default command({
           name: "comments",
           type: "boolean",
           description: "print the issue's comments, each with its id and file",
+          default: false,
+        }),
+        option({
+          name: "tree",
+          type: "boolean",
+          description: "read the issue's whole sub-issue tree, sub-issues of registered repositories included",
           default: false,
         }),
       ],

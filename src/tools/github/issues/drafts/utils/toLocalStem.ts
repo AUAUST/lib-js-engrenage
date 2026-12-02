@@ -1,4 +1,4 @@
-import { findShortName } from "#tools/github/issues/drafts/utils/findShortName";
+import { findShortName } from "#tools/github/issues/reads/index";
 import type { IssueLocation } from "#tools/github/issues/contract/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
 

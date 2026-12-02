@@ -39,11 +39,11 @@ export {
 export { issueDraftsDirectory } from "#tools/github/issues/reads/constants";
 export {
   readIssue,
-  renderIssueComments,
-  renderIssueGist,
+  readIssueTree,
+  renderIssueRead,
   renderIssueSearch,
+  renderIssueTree,
   searchIssues,
-  selectIssueSections,
 } from "#tools/github/issues/reads/index";
 
 // @barrel setup

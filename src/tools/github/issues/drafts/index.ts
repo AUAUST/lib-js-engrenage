@@ -32,7 +32,6 @@ export { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExter
 export { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
 export { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
 export { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
-export { findShortName } from "#tools/github/issues/drafts/utils/findShortName";
 export { findTypeNodeId } from "#tools/github/issues/drafts/utils/findTypeNodeId";
 export { insertResplitLog } from "#tools/github/issues/drafts/utils/insertResplitLog";
 export { insertSection } from "#tools/github/issues/drafts/utils/insertSection";

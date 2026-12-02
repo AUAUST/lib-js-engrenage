@@ -1,8 +1,8 @@
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
+import type { StemContext } from "#tools/github/issues/reads/types/StemContext";
 
 export function findShortName(
   repository: string,
-  { registry }: Pick<DraftsContext, "registry">,
+  { registry }: Pick<StemContext, "registry">,
 ): string | undefined {
   const name = repository.toLowerCase();
 
