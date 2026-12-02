@@ -27,7 +27,6 @@ export {
   type IssueAudience,
   type LinkedCheckout,
 } from "#tools/github/issues/contract/index";
-export { issueDraftsDirectory } from "#tools/github/issues/drafts/constants";
 export {
   checkDraftFile,
   checkIssues,
@@ -37,6 +36,13 @@ export {
   publishIssues,
   releaseIssues,
 } from "#tools/github/issues/drafts/index";
+export { issueDraftsDirectory } from "#tools/github/issues/reads/constants";
+export {
+  readIssue,
+  renderIssueComments,
+  renderIssueGist,
+  selectIssueSections,
+} from "#tools/github/issues/reads/index";
 
 // @barrel setup
 export { createWorkflowsStep } from "#tools/github/setup/createWorkflowsStep";

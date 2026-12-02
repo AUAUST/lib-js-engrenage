@@ -4,18 +4,21 @@ import { entries } from "@auaust/toolkit/object";
 import { validate } from "#foundation/options/index";
 import { formatContent, loadFormatter } from "#project/format/index";
 import { fetchIssue, isSameIssue } from "#tools/github/issues/contract/index";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
-import { locateDraft } from "#tools/github/issues/drafts/utils/locateDraft";
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
 import { mergeDraftBody } from "#tools/github/issues/drafts/utils/mergeDraftBody";
 import { mergeDraftManifest } from "#tools/github/issues/drafts/utils/mergeDraftManifest";
-import { parseStem } from "#tools/github/issues/drafts/utils/parseStem";
 import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
 import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody";
+import {
+  locateDraft,
+  parseStem,
+  resolveStem,
+} from "#tools/github/issues/reads/index";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
 
@@ -87,7 +90,8 @@ async function checkSegment(
         parsed?.kind === "issue" &&
         isSameIssue(
           {
-            repository: resolveStem(parsed, context).repository,
+            repository: resolveStem(parsed, context, backlogFallbackHint)
+              .repository,
             number: parsed.number,
           },
           parent,

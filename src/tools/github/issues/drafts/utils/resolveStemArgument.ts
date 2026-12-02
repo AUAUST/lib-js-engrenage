@@ -1,8 +1,11 @@
-import { newDraftPrefix } from "#tools/github/issues/drafts/constants";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { parseStem } from "#tools/github/issues/drafts/utils/parseStem";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
-import type { DraftReference } from "#tools/github/issues/drafts/types/DraftReference";
+import { newDraftPrefix } from "#tools/github/issues/reads/constants";
+import {
+  parseStem,
+  resolveStem,
+  type DraftReference,
+} from "#tools/github/issues/reads/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
 
 function parseSlug(argument: string): DraftReference | undefined {
@@ -33,5 +36,5 @@ export function resolveStemArgument(
     );
   }
 
-  return resolveStem(parsed, context).stem;
+  return resolveStem(parsed, context, backlogFallbackHint).stem;
 }

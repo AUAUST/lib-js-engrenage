@@ -21,7 +21,7 @@ bin/  The `engrenage`, `metalbrain` and `batiment` CLIs: Node programs published
    │  └─ claude  Claude hook events of metalbrain.
    ├─ logs  Add, find, update, tap, merge, close and count the entries of one log record kind; registered once per kind, under the kind's name.
    └─ planning{issue walk}  Draft, publish and walk planned GitHub issues.
-      ├─ issue  Create, claim, check and publish issue drafts, and check published issues.
+      ├─ issue  Read published issues, create, claim, check and publish issue drafts, and check published issues.
       └─ walk  Check a walked issue tree.
 ```
 

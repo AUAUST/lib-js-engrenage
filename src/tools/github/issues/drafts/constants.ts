@@ -1,15 +1,8 @@
 import { iterable, object } from "@auaust/toolkit";
 
 import { closeReasonMeanings } from "#tools/github/issues/contract/constants";
-import type { Directory } from "#types/Directory";
-
-export const issueDraftsDirectory = ".ai/issues/" satisfies Directory;
-
-export const draftExtension = ".draft.md";
 
 export const fetchedExtension = ".md";
-
-export const newDraftPrefix = "new-";
 
 export const quoteReferenceHint = 'write the reference quoted, as `"#{new-<slug>}"` or `"#123"`: YAML reads an unquoted `#` as a comment';
 

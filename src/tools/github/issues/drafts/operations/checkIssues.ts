@@ -14,13 +14,16 @@ import {
   type IssueLocation,
   type LinkedCheckout,
 } from "#tools/github/issues/contract/index";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
 import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
 import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts";
-import { locateDraft } from "#tools/github/issues/drafts/utils/locateDraft";
-import { parseStem } from "#tools/github/issues/drafts/utils/parseStem";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
+import {
+  locateDraft,
+  parseStem,
+  resolveStem,
+} from "#tools/github/issues/reads/index";
 import type { LoadedConfig } from "#project/config/index";
 import type { Draft } from "#tools/github/issues/drafts/types/Draft";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
@@ -74,7 +77,7 @@ function locatePublished(
 
   try {
     return {
-      repository: resolveStem(parsed, context).repository,
+      repository: resolveStem(parsed, context, backlogFallbackHint).repository,
       number: parsed.number,
     };
   } catch (error) {

@@ -2,8 +2,35 @@ import { argument, command, option } from "#nexus/cli/index";
 
 export default command({
   name: "issue",
-  description: "Create, claim, check and publish issue drafts, release stale claims, and check published issues.",
+  description: "Read published issues, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
   subcommands: [
+    command({
+      name: "read",
+      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, sections with their lines in the copy, and any local draft; with section names, print those sections only; with --comments, print the comments. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
+      arguments: [
+        argument({
+          name: "ref",
+          description: "an issue number of the current repository or `<repo>.<n>` of a registered repository, such as `toolkit.124`",
+        }),
+        argument({
+          name: "sections",
+          description: "names of the sections to print, such as `Context` or `Done when`",
+          optional: true,
+          variadic: true,
+        }),
+      ],
+      options: [
+        option({
+          name: "comments",
+          type: "boolean",
+          description: "print the issue's comments",
+          default: false,
+        }),
+      ],
+      action() {
+        return import("#bin/metalbrain/planning/issue/actions/read");
+      },
+    }),
     command({
       name: "create",
       description: "Write `.ai/issues/new-<slug>.draft.md`, or `<repo>.new-<slug>.draft.md` with --repo, with the type's manifest, each option listed as a comment, and its contract's body skeleton; with --parent, list it in the parent draft's `subIssues`.",

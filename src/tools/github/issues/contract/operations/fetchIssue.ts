@@ -5,12 +5,10 @@ import {
   object,
   picklist,
   string,
-  union,
   type InferOutput,
 } from "valibot";
 
 import { isArray } from "@auaust/toolkit";
-import { record } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/options/index";
 import {
@@ -18,6 +16,7 @@ import {
   splitRepository,
 } from "#tools/github/issues/api/index";
 import { fetchIssueParent } from "#tools/github/issues/contract/operations/fetchIssueParent";
+import { readFieldValues } from "#tools/github/issues/contract/utils/readFieldValues";
 import type { FetchedIssue } from "#tools/github/issues/contract/types/FetchedIssue";
 import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess";
 
@@ -57,29 +56,6 @@ const issueSchema = object({
   labels: nullish(array(object({ name: string() })), []),
 });
 
-const namedSchema = object({ name: string() });
-
-const fieldValuesSchema = array(
-  object({
-    issue_field_name: string(),
-    value: nullish(union([string(), number()])),
-    single_select_option: nullish(namedSchema),
-    multi_select_options: nullish(array(namedSchema)),
-  }),
-);
-
-function readFieldValue({
-  value,
-  single_select_option,
-  multi_select_options,
-}: InferOutput<typeof fieldValuesSchema>[number]) {
-  if (multi_select_options != null) {
-    return multi_select_options.map(({ name }) => name);
-  }
-
-  return single_select_option?.name ?? value ?? undefined;
-}
-
 export async function fetchIssue(
   access: IssueAccess,
   number: number,
@@ -91,7 +67,7 @@ export async function fetchIssue(
     issue_number: number,
   };
 
-  const [issue, fields, subIssues, parent, blockedBy] = await Promise.all([
+  const [issue, fieldValues, subIssues, parent, blockedBy] = await Promise.all([
     client.request("GET /repos/{owner}/{repo}/issues/{issue_number}", route),
     client.paginate(
       "GET /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values",
@@ -110,19 +86,9 @@ export async function fetchIssue(
 
   const checked = validate(issueSchema, issue.data, `issue #${number}`);
 
-  const values = new Map(
-    validate(fieldValuesSchema, fields, `fields of #${number}`).flatMap(
-      (field) => {
-        const value = readFieldValue(field);
+  const fields = readFieldValues(fieldValues, `fields of #${number}`);
 
-        return value === undefined
-          ? []
-          : [[field.issue_field_name, value] as const];
-      },
-    ),
-  );
-
-  const blockers = values.get(contractNames.fields.blockers);
+  const blockers = fields[contractNames.fields.blockers];
 
   return {
     id: checked.id,
@@ -134,7 +100,7 @@ export async function fetchIssue(
     stateReason: checked.state_reason ?? undefined,
     type: checked.type?.name,
     labels: checked.labels.map(({ name }) => name),
-    fields: record([...values]),
+    fields,
     blockers: isArray(blockers) ? blockers : [],
     subIssues: toRelated(
       validate(relatedSchema, subIssues, `sub-issues of #${number}`),

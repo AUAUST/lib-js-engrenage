@@ -15,6 +15,7 @@ import {
   isSameIssue,
   type IssueContract,
 } from "#tools/github/issues/contract/index";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup";
 import { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue";
 import { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues";
@@ -34,11 +35,13 @@ import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPub
 import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
 import { listResplitLogs } from "#tools/github/issues/drafts/utils/listResplitLogs";
-import { locateDraft } from "#tools/github/issues/drafts/utils/locateDraft";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { parseStem } from "#tools/github/issues/drafts/utils/parseStem";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
+import {
+  locateDraft,
+  parseStem,
+  resolveStem,
+} from "#tools/github/issues/reads/index";
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { LoadedConfig } from "#project/config/index";
 import type { Draft } from "#tools/github/issues/drafts/types/Draft";
@@ -86,7 +89,7 @@ function toPublished(
     throw new Error(`${stem} is not a draft stem`);
   }
 
-  const { repository } = resolveStem(parsed, context);
+  const { repository } = resolveStem(parsed, context, backlogFallbackHint);
   const value: unknown = draft.manifest.toJS();
 
   const type = draft.manifest.get("type");
@@ -155,7 +158,10 @@ async function checkNestedSegments({ drafts, context, lookup }: Publication) {
             .map((reference) => parseReference(reference))
             .filter((parsed) => parsed?.kind === "issue")
             .map((parsed) => {
-              return { parsed, ...resolveStem(parsed, context) };
+              return {
+                parsed,
+                ...resolveStem(parsed, context, backlogFallbackHint),
+              };
             })
             .filter(({ stem }) => !stems.has(stem))
             .map(async ({ repository, parsed }) => {

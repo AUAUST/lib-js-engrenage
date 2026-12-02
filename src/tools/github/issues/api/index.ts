@@ -16,6 +16,7 @@ export { resolveRepository } from "#tools/github/issues/api/operations/resolveRe
 export { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScopes";
 export { findRegisteredRepository } from "#tools/github/issues/api/utils/findRegisteredRepository";
 export { isMissingResource } from "#tools/github/issues/api/utils/isMissingResource";
+export { readApiIssue } from "#tools/github/issues/api/utils/readApiIssue";
 export { readApiRepository } from "#tools/github/issues/api/utils/readApiRepository";
 export { requireCurrentRepository } from "#tools/github/issues/api/utils/requireCurrentRepository";
 export { splitRepository } from "#tools/github/issues/api/utils/splitRepository";

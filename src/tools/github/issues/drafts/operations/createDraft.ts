@@ -14,19 +14,22 @@ import {
   type RoadmapEntry,
 } from "#tools/github/issues/contract/index";
 import {
+  backlogFallbackHint,
   headerPlaceholder,
-  newDraftPrefix,
 } from "#tools/github/issues/drafts/constants";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
-import { isSlug } from "#tools/github/issues/drafts/utils/isSlug";
 import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions";
-import { locateDraft } from "#tools/github/issues/drafts/utils/locateDraft";
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft";
-import { resolveDraftRepository } from "#tools/github/issues/drafts/utils/resolveDraftRepository";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
 import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
+import { newDraftPrefix } from "#tools/github/issues/reads/constants";
+import {
+  isSlug,
+  locateDraft,
+  resolveStemRepository,
+} from "#tools/github/issues/reads/index";
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { LoadedConfig } from "#project/config/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
@@ -214,10 +217,11 @@ export async function createDraft(
 
   const meaning = findMeaning(contractNames, type);
 
-  const repository = resolveDraftRepository(
+  const repository = resolveStemRepository(
     repo,
     "A draft without --repo",
     context,
+    backlogFallbackHint,
   );
 
   const prefix = `${repository === context.repository || repo === undefined ? "" : `${repo}.`}${newDraftPrefix}`;

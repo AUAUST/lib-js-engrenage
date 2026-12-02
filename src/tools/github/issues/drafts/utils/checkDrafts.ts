@@ -15,15 +15,18 @@ import {
   type IssueAudience,
   type IssueFinding,
 } from "#tools/github/issues/contract/index";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody";
 import { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader";
 import { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { parseStem } from "#tools/github/issues/drafts/utils/parseStem";
-import { resolveDraftRepository } from "#tools/github/issues/drafts/utils/resolveDraftRepository";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
+import {
+  parseStem,
+  resolveStem,
+  resolveStemRepository,
+} from "#tools/github/issues/reads/index";
 import type { Draft } from "#tools/github/issues/drafts/types/Draft";
 import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
@@ -45,7 +48,7 @@ function resolveReference(reference: string, context: DraftsContext) {
   }
 
   try {
-    return { parsed, ...resolveStem(parsed, context) };
+    return { parsed, ...resolveStem(parsed, context, backlogFallbackHint) };
   } catch (error) {
     return {
       parsed,
@@ -132,8 +135,8 @@ function findDraftRepository(stem: string, context: DraftsContext) {
   const parsed = parseStem(stem);
 
   return parsed === undefined
-    ? resolveDraftRepository(undefined, stem, context)
-    : resolveStem(parsed, context).repository;
+    ? resolveStemRepository(undefined, stem, context, backlogFallbackHint)
+    : resolveStem(parsed, context, backlogFallbackHint).repository;
 }
 
 function checkManifest(

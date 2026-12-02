@@ -9,18 +9,21 @@ import {
   type IssueAccess,
   type IssueContract,
 } from "#tools/github/issues/contract/index";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
 import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions";
-import { locateDraft } from "#tools/github/issues/drafts/utils/locateDraft";
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
-import { parseStem } from "#tools/github/issues/drafts/utils/parseStem";
 import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest";
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
 import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody";
+import {
+  locateDraft,
+  parseStem,
+  resolveStem,
+} from "#tools/github/issues/reads/index";
 import type { LoadedConfig } from "#project/config/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
 
@@ -33,7 +36,7 @@ function toClaimedIssue(stem: string, context: DraftsContext) {
     );
   }
 
-  const resolved = resolveStem(parsed, context);
+  const resolved = resolveStem(parsed, context, backlogFallbackHint);
 
   return { ...resolved, number: parsed.number };
 }

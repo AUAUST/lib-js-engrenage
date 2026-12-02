@@ -1,5 +1,7 @@
-import { parseStem } from "#tools/github/issues/drafts/utils/parseStem";
-import type { DraftReference } from "#tools/github/issues/drafts/types/DraftReference";
+import {
+  parseStem,
+  type DraftReference,
+} from "#tools/github/issues/reads/index";
 
 export function parseReference(text: string): DraftReference | undefined {
   const issue = /^#(\d+)$/.exec(text)?.[1];

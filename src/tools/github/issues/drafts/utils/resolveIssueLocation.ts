@@ -1,5 +1,6 @@
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
+import { resolveStem } from "#tools/github/issues/reads/index";
 import type { IssueLocation } from "#tools/github/issues/contract/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
 
@@ -14,7 +15,10 @@ export function resolveIssueLocation(
     throw new Error(`${reference} is not a reference`);
   }
 
-  const { repository, stem } = resolveStem(parsed, context);
+  const {
+    repository,
+    stem,
+  } = resolveStem(parsed, context, backlogFallbackHint);
 
   const location = parsed.kind === "issue"
     ? { repository, number: parsed.number }

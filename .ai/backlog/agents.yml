@@ -134,7 +134,7 @@ entries:
   - id: BL-a03e39
     title: "Open questions on token spend from #771"
     why: "#771 closed with these open; desktop base context is ~43k tokens against the CLI's 22k (#791)."
-    want: 'a decision on each: a hook flagging `gh issue view` on drafted issues and long outputs, or wording; a "batch independent calls" rule for every agent; which base-context parts to disable; mergers on Sonnet (#809 H9).'
+    want: 'a decision on each: a "batch independent calls" rule for every agent; which base-context parts to disable; mergers on Sonnet (#809 H9). The `gh issue view` hook is taken up by #1116'
     created: 2026-11-22T00:00:00Z
   - id: BL-ad6729
     title: "`agents stats --all` costs disagree between role and model views"

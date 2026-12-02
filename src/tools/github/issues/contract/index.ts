@@ -44,6 +44,7 @@ export { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSe
 export { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody";
 export { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList";
 export { parseProvides } from "#tools/github/issues/contract/utils/parseProvides";
+export { readFieldValues } from "#tools/github/issues/contract/utils/readFieldValues";
 export { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber";
 export { readRepositoryFlag } from "#tools/github/issues/contract/utils/readRepositoryFlag";
 export { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag";

@@ -14,11 +14,6 @@ entries:
     why: a rule file at the wanted path without its reference silently drops the rule.
     want: sync reports the conflict.
     created: 2026-11-22T00:00:00Z
-  - id: BL-c9f520
-    title: Walked agents read whole plan issues for the sections their header names
-    why: over 20 walks, `gh issue view` was 14% of worker tool output, mostly whole plans re-read by each leaf.
-    want: a `planning issue` command printing an issue with only the ancestor sections its header names, for workers and debuggers.
-    created: 2026-11-22T00:00:00Z
   - id: BL-189820
     title: "`walk check` reprints the whole tree after every commit"
     why: the walker runs it after each commit; closed subtrees and their `Closes` lines grow with the walk and stay in its context.

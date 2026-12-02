@@ -8,15 +8,18 @@ import {
   renderReference,
   type IssueLocation,
 } from "#tools/github/issues/contract/index";
-import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
+import {
+  backlogFallbackHint,
+  headerPlaceholder,
+} from "#tools/github/issues/drafts/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
 import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation";
 import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem";
+import { resolveStem } from "#tools/github/issues/reads/index";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
 
@@ -35,7 +38,8 @@ async function listDescendants(
     return parsed?.kind === "issue"
       ? [
           {
-            repository: resolveStem(parsed, context).repository,
+            repository: resolveStem(parsed, context, backlogFallbackHint)
+              .repository,
             number: parsed.number,
           },
         ]

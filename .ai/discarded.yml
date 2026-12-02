@@ -156,11 +156,6 @@ entries:
     need: publish drafts (#323)
     reason: "keeps the shell quoting behind the hook friction; Octokit decided in #316"
     created: 2026-11-23T00:00:00Z
-  - id: DS-832572
-    subject: denying agents direct issue writes
-    need: steer agents to the publisher (#323)
-    reason: the user keeps GitHub open to agents
-    created: 2026-11-23T00:00:00Z
   - id: DS-e41e67
     subject: per-repository GitHub snapshot files
     need: cross-repository metadata (#323)

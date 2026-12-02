@@ -6,16 +6,16 @@ import { isString } from "@auaust/toolkit";
 import { replaceOutsideCode } from "#foundation/markdown/index";
 import { validate } from "#foundation/options/index";
 import { splitRepository } from "#tools/github/issues/api/index";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
-import { locateDraft } from "#tools/github/issues/drafts/utils/locateDraft";
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
 import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest";
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem";
+import { locateDraft, resolveStem } from "#tools/github/issues/reads/index";
 import type { FetchedIssue } from "#tools/github/issues/contract/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication";
@@ -39,7 +39,8 @@ function rewriteReference(
     const parsed = parseReference(reference);
 
     return (
-      parsed?.kind === "draft" && resolveStem(parsed, context).stem === stem
+      parsed?.kind === "draft" &&
+      resolveStem(parsed, context, backlogFallbackHint).stem === stem
     );
   }
 

@@ -3,7 +3,6 @@ agent-instructions:
   purpose: Shared agent instructions, skills and the backlog conventions.
   entries:
     - BL-46f0f0
-    - BL-c9f520
     - BL-189820
     - BL-fd105a
     - BL-2b2967
@@ -285,7 +284,6 @@ issues:
     - BL-c72639
     - BL-4e53c9
     - BL-f760c2
-    - BL-3f11df
     - BL-073588
     - BL-088353
     - BL-f4306f

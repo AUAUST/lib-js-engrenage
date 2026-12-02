@@ -6,13 +6,16 @@ import {
   fetchIssue,
   type IssueAccess,
 } from "#tools/github/issues/contract/index";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
-import { locateDraft } from "#tools/github/issues/drafts/utils/locateDraft";
-import { parseStem } from "#tools/github/issues/drafts/utils/parseStem";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
-import { resolveStem } from "#tools/github/issues/drafts/utils/resolveStem";
+import {
+  locateDraft,
+  parseStem,
+  resolveStem,
+} from "#tools/github/issues/reads/index";
 import type { LoadedConfig } from "#project/config/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
 import type { ReleasedIssue } from "#tools/github/issues/drafts/types/ReleasedIssue";
@@ -29,7 +32,7 @@ function toReleasedNumber(
     throw new Error(`${stem}: release takes the numbers of published issues`);
   }
 
-  const { repository } = resolveStem(parsed, context);
+  const { repository } = resolveStem(parsed, context, backlogFallbackHint);
 
   if (repository !== current) {
     throw new Error(

@@ -29,4 +29,5 @@ export { importConfigFile } from "#foundation/filesystem/operations/importConfig
 export { pathExists } from "#foundation/filesystem/operations/pathExists";
 export { readJsonFile } from "#foundation/filesystem/operations/readJsonFile";
 export { readTextFile } from "#foundation/filesystem/operations/readTextFile";
+export { writeFileAtomically } from "#foundation/filesystem/operations/writeFileAtomically";
 // @end
