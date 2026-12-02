@@ -1,3 +1,4 @@
+import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections";
 import { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead";
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead";
@@ -11,7 +12,11 @@ function listReads(entry: IssueTreeEntry): readonly IssueRead[] {
 }
 
 function listSectionNames(read: IssueRead): ReadonlySet<string> {
-  return new Set(listIssueSections(read).map(({ name }) => name));
+  return new Set(
+    [...listIssueSections(read), ...listIssueLogs(read)].map(({ name }) => {
+      return name;
+    }),
+  );
 }
 
 /**

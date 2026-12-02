@@ -41,7 +41,6 @@ export function checkExternalDraft(
   const allowed = contract.externalSections;
 
   if (allowed === undefined) {
-    // @debt A published Plan of another repository republishes with no section refusals and no marker, so the consumer's own issues in its tree stay publishable; logging the external write elsewhere, such as a GitHub comment, would close this gap.
     return [];
   }
 

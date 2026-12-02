@@ -2,6 +2,7 @@ import { isArray } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 
 import { renderReference } from "#tools/github/issues/contract/index";
+import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections";
 import type { CachedRelation } from "#tools/github/issues/reads/types/CachedRelation";
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead";
@@ -38,6 +39,12 @@ export function renderIssueGist(read: IssueRead): string {
     ...renderList("sub-issues", issue.subIssues.map(renderRelation)),
     ...renderList("blocked by", issue.blockedBy.map(renderRelation)),
     `comments: ${read.comments.length}`,
+    ...renderList(
+      "logs",
+      listIssueLogs(read).map(({ name, comment }) => {
+        return `${name}: ${comment.file}`;
+      }),
+    ),
     ...renderList(
       "sections",
       listIssueSections(read).map(({ name, start, end }) => {

@@ -60,6 +60,9 @@ taps:
   - {id: FR-990e2d, at: 2026-12-02T17:41:25Z, note: "Moving findShortName from drafts to reads, and adding reads exports, needed two hand edits of barrels before sync ran"}
   - {id: FR-98ed18, at: 2026-12-02T17:46:37Z, note: unquoted grep --include glob in zsh}
   - {id: FR-fdcc37, at: 2026-12-02T18:04:59Z, note: echo separator starting with =}
+  - {id: FR-4f1bf0, at: 2026-12-02T18:13:09Z, note: "grep is ugrep, bounded repeats fail"}
+  - {id: FR-990e2d, at: 2026-12-02T18:26:31Z, note: "also after renaming modules: stale barrel lines removed by hand"}
+  - {id: FR-fdcc37, at: 2026-12-02T18:28:50Z, note: zsh = word expansion}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -12,7 +12,6 @@ import {
   checkNesting,
   findContractMeaning,
   isBlockingFinding,
-  isSameIssue,
   type IssueContract,
 } from "#tools/github/issues/contract/index";
 import { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup";
@@ -27,12 +26,14 @@ import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/res
 import { resolvePublishedAncestors } from "#tools/github/issues/drafts/operations/resolvePublishedAncestors";
 import { resolveResplits } from "#tools/github/issues/drafts/operations/resolveResplits";
 import { updatePublishedIssue } from "#tools/github/issues/drafts/operations/updatePublishedIssue";
-import { writeResplitLogs } from "#tools/github/issues/drafts/operations/writeResplitLogs";
+import { writePlanningLogs } from "#tools/github/issues/drafts/operations/writePlanningLogs";
 import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
 import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem";
+import { listBodyLogs } from "#tools/github/issues/drafts/utils/listBodyLogs";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
+import { listExternalWriteLogs } from "#tools/github/issues/drafts/utils/listExternalWriteLogs";
 import { listResplitLogs } from "#tools/github/issues/drafts/utils/listResplitLogs";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
@@ -334,7 +335,7 @@ async function writeDrafts(
   resplits: readonly Resplit[],
   wrote: IssueWriteRecorder,
 ): Promise<IssuesCheck> {
-  const { drafts, context, numbers } = publication;
+  const { drafts, context, client, numbers } = publication;
 
   for (const draft of drafts.filter(({ stem }) => !isClaimedStem(stem))) {
     await createPublishedIssue(publication, draft);
@@ -342,25 +343,12 @@ async function writeDrafts(
     wrote(findPublishedLocation(draft, context, numbers));
   }
 
-  const logs = listResplitLogs(
-    resplits,
-    context,
-    numbers,
-    new Date().toISOString().slice(0, 10),
-  );
-
   const bodies = new Map<PublishedDraft, string>();
 
   for (const draft of drafts) {
     const location = findPublishedLocation(draft, context, numbers);
 
-    const log = logs.find(({ plan }) => isSameIssue(plan, location));
-
-    const body = await renderPublishedBody(
-      publication,
-      draft,
-      log?.lines ?? [],
-    );
+    const body = await renderPublishedBody(publication, draft);
 
     bodies.set(draft, body);
 
@@ -377,7 +365,17 @@ async function writeDrafts(
     await linkPublishedIssue(publication, draft, wrote);
   }
 
-  await writeResplitLogs(publication, logs, wrote);
+  const date = new Date().toISOString().slice(0, 10);
+
+  await writePlanningLogs(
+    client,
+    [
+      ...listBodyLogs(drafts, context, numbers),
+      ...listResplitLogs(resplits, context, numbers, date),
+      ...listExternalWriteLogs(drafts, context, numbers, date),
+    ],
+    wrote,
+  );
 
   const diffs: string[] = [];
 

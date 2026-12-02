@@ -181,4 +181,5 @@ entries:
       - publish sends state_reason duplicate without duplicate_issue_id (updatePublishedIssue.ts)
       - REST issues/update takes duplicate_issue_id with state_reason duplicate (@octokit/openapi-types 29.0.1)
       - planning sheet says a duplicate is linked as its duplicate-of; curation drafts `duplicate` with the duplicate linked
+      - "planning issue close --duplicate-of links the canonical issue, but refuses an issue with a local draft (writes/operations/closeIssue.ts, #1115)"
     created: 2026-12-02T17:18:48Z

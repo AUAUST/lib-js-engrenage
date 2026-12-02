@@ -8,5 +8,10 @@ export interface IssueContract {
   readonly externalSections?: readonly string[];
   readonly hasHeader: boolean;
   readonly generated?: Readonly<Record<string, string>>;
+  /**
+   * Planning logs kept in one comment each, which an older body may still
+   * hold as sections.
+   */
+  readonly logs?: readonly string[];
   readonly subIssues: "roadmap" | "references";
 }

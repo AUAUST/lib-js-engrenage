@@ -19,6 +19,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { respondJson } from "#tests/utils/respondJson";
 import { readIssue } from "#tools/github/issues/reads/operations/readIssue";
 import { readIssueTree } from "#tools/github/issues/reads/operations/readIssueTree";
+import { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist";
 import { renderIssueTree } from "#tools/github/issues/reads/utils/renderIssueTree";
 import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections";
 
@@ -57,6 +58,7 @@ let subIssues: (number | object)[];
 let routes: Record<string, unknown>;
 
 let comments: { id: number; body: string }[];
+let issueBody: string;
 
 let requests: string[];
 
@@ -65,7 +67,7 @@ function respond(path: string): unknown {
     return {
       number: 10,
       title: "Plan",
-      body: "#1 · Compass: the plan\n\n## Context\n\nc\n\n## Done when\n\n- d\n",
+      body: issueBody,
       state: "open",
       state_reason: null,
       type: {
@@ -123,6 +125,8 @@ beforeEach(() => {
   subIssues = [11, 12];
 
   comments = [];
+
+  issueBody = "#1 · Compass: the plan\n\n## Context\n\nc\n\n## Done when\n\n- d\n";
 
   requests = [];
 
@@ -288,7 +292,28 @@ describe("readIssue", () => {
     );
 
     expect(() => selectIssueSections(read, ["Tests"])).toThrow(
-      "AUAUST/app#10 has no section `Tests`; its sections: Context, Done when",
+      "AUAUST/app#10 has no section `Tests`; its sections: Context, Done when; its logs: none",
+    );
+  });
+
+  test("prints a planning log's comment by its name after the body section of that name, and lists it in the gist", async () => {
+    const { config } = await createProject();
+
+    comments = [
+      { id: 1, body: "first" },
+      { id: 2, body: "Re-split log\n\n- 2026-12-02 · #12: new" },
+    ];
+
+    issueBody = `${issueBody}\n## Re-split log\n\n- 2026-12-01 · #11: old\n`;
+
+    const read = await readIssue(config, "10");
+
+    expect(selectIssueSections(read, ["Re-split log"])).toBe(
+      `## Re-split log\n\n- 2026-12-01 · #11: old\n\n${copyDirectory}/10/comments/2.md\n\nRe-split log\n\n- 2026-12-02 · #12: new`,
+    );
+
+    expect(renderIssueGist(read)).toContain(
+      `\nlogs:\n- Re-split log: ${copyDirectory}/10/comments/2.md\n`,
     );
   });
 

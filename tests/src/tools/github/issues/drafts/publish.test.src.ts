@@ -39,6 +39,12 @@ interface MockIssue {
   subIssues: number[];
   toolkitSubIssues: number[];
   blockedBy: number[];
+  comments: MockComment[];
+}
+
+interface MockComment {
+  id: number;
+  body: string;
 }
 
 function entity(id: number, name: string) {
@@ -159,6 +165,7 @@ let toolkitIssues: Map<number, MockIssue>;
 let requests: string[];
 let links: Record<string, unknown>[];
 let failing: string | undefined;
+let commentIds: number;
 
 function createIssue(number: number, values: Partial<MockIssue>): MockIssue {
   const type = values.type ?? "Task";
@@ -175,6 +182,7 @@ function createIssue(number: number, values: Partial<MockIssue>): MockIssue {
     subIssues: [],
     toolkitSubIssues: [],
     blockedBy: [],
+    comments: [],
     ...values,
   };
 }
@@ -209,7 +217,7 @@ function renderIssue(issue: MockIssue) {
     labels: issue.labels.map((name) => {
       return { name };
     }),
-    comments: 0,
+    comments: issue.comments.length,
     sub_issues_summary: {
       total: issue.subIssues.length + issue.toolkitSubIssues.length,
     },
@@ -236,6 +244,15 @@ function renderFields(issue: MockIssue) {
           }),
         };
   });
+}
+
+function renderComment({ id, body }: MockComment) {
+  return {
+    id,
+    user: { login: "ana" },
+    created_at: "2026-12-02T10:00:00Z",
+    body,
+  };
 }
 
 function respond(data: unknown, status = 200) {
@@ -267,6 +284,24 @@ function route(method: string, path: string, body: Record<string, unknown>) {
     return respond({
       data: {},
     });
+  }
+
+  const edited = /^\/repos\/AUAUST\/(?:app|toolkit)\/issues\/comments\/(\d+)$/.exec(
+    path,
+  )?.[1];
+
+  if (method === "PATCH" && edited !== undefined) {
+    const comment = [...issues.values(), ...toolkitIssues.values()]
+      .flatMap(({ comments }) => comments)
+      .find(({ id }) => id === Number(edited));
+
+    if (comment === undefined) {
+      return respond({ message: "Not Found" }, 404);
+    }
+
+    comment.body = String(body.body);
+
+    return respond(renderComment(comment));
   }
 
   const created = /^\/repos\/AUAUST\/(app|toolkit)\/issues$/.exec(path)?.[1];
@@ -313,6 +348,20 @@ function route(method: string, path: string, body: Record<string, unknown>) {
       );
 
       return respond(renderIssue(issue));
+    }
+
+    case "GET /comments": {
+      return respond(issue.comments.map(renderComment));
+    }
+
+    case "POST /comments": {
+      commentIds += 1;
+
+      const comment = { id: commentIds, body: String(body.body) };
+
+      issue.comments.push(comment);
+
+      return respond(renderComment(comment), 201);
     }
 
     case "GET /issue-field-values": {
@@ -419,6 +468,7 @@ beforeEach(() => {
   requests = [];
   links = [];
   failing = undefined;
+  commentIds = 0;
 
   issues = new Map([
     [
@@ -837,7 +887,7 @@ ${planBody}
 
     expect({ lines, passed }).toEqual({
       lines: [
-        "12: removes a published child from its `subIssues` without a reason: set `resplit:` to why, which publish logs in the Plan's **Re-split log**",
+        "12: removes a published child from its `subIssues` without a reason: set `resplit:` to why, which publish logs in the Plan's `Re-split log` comment",
       ],
       passed: false,
     });
@@ -871,19 +921,85 @@ ${planBody}
     );
   });
 
-  test("logs a re-split under a Plan outside the set in its Re-split log", async () => {
-    const {
-      lines,
-      passed,
-    } = await claimTaskWithoutChild("the step folds into the task");
+  test("adds a re-split to a Plan outside the set in its one re-split log comment across publishes", async () => {
+    const first = await claimTaskWithoutChild("the step folds into the task");
 
-    expect({ lines, passed }).toMatchObject({ passed: true });
+    expect(first).toMatchObject({ passed: true });
 
     expect(findIssue(12).subIssues).toEqual([]);
 
-    expect(findIssue(10).body).toMatch(
-      /\n## Decisions\n\n- d\n\n## Re-split log\n\n- \d{4}-\d{2}-\d{2} · #12: the step folds into the task\n\n## Done when\n/,
+    expect(findIssue(10).body).toBe(planBody);
+
+    const second = await claimTaskWithoutChild("the step folds again");
+
+    expect(second).toMatchObject({ passed: true });
+
+    expect(findIssue(10).comments).toEqual([
+      {
+        id: 1,
+        body: expect.stringMatching(
+          /^Re-split log\n\n- \d{4}-\d{2}-\d{2} · #12: the step folds into the task\n- \d{4}-\d{2}-\d{2} · #12: the step folds again$/,
+        ),
+      },
+    ]);
+  });
+
+  test("writes no log comment when publish fails before any write", async () => {
+    const comment = {
+      id: 7,
+      body: "Re-split log\n\n- 2026-11-01 · #11: earlier",
+    };
+
+    findIssue(10).comments.push(comment);
+
+    const { passed } = await claimTaskWithoutChild();
+
+    expect(passed).toBe(false);
+
+    expect(findIssue(10).comments).toEqual([comment]);
+
+    expect(
+      requests.filter((request) => {
+        return /^(?:POST|PATCH) .*\/comments/.test(request);
+      }),
+    ).toEqual([]);
+  });
+
+  test("moves a republished Plan's Re-split log section into its re-split log comment", async () => {
+    const legacy = "- 2026-11-01 · #11: earlier";
+
+    findIssue(10).body = planBody.replace(
+      "\n\n## Done when",
+      () => `\n\n## Re-split log\n\n${legacy}\n\n## Done when`,
     );
+
+    findIssue(10).comments.push({
+      id: 7,
+      body: "Re-split log\n\n- 2026-11-20 · #12: later",
+    });
+
+    const root = createProject();
+
+    const check = await checkIssues(await loadConfig(root), ["10"], "worker");
+
+    expect(check).toMatchObject({ passed: true });
+
+    await claimIssues(await loadConfig(root), ["10"]);
+
+    expect(read(root, "10.draft.md")).not.toContain("Re-split log");
+
+    const { passed } = await publishIssues(await loadConfig(root), ["10"]);
+
+    expect(passed).toBe(true);
+
+    expect(findIssue(10).body).toBe(planBody);
+
+    expect(findIssue(10).comments).toEqual([
+      {
+        id: 7,
+        body: `Re-split log\n\n- 2026-11-20 · #12: later\n${legacy}`,
+      },
+    ]);
   });
 
   test("fails a set changing a Segment's subIssues without its Plan before any request", async () => {
@@ -1669,6 +1785,15 @@ ${planBody}
     expect({ lines, passed }).toMatchObject({ passed: true });
 
     expect(findIssue(10).body).not.toContain(externalWritePrefix);
+
+    expect(findIssue(10).comments).toEqual([
+      {
+        id: 1,
+        body: expect.stringMatching(
+          /^External write log\n\n- \d{4}-\d{2}-\d{2} · AUAUST\/toolkit$/,
+        ),
+      },
+    ]);
 
     expect(findIssue(14).body.split("\n").slice(0, 3)).toEqual([
       renderExternalWriteMarker("AUAUST/toolkit"),

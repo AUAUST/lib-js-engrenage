@@ -13,6 +13,7 @@ export { searchIssues } from "#tools/github/issues/reads/operations/searchIssues
 export { findIssueStem } from "#tools/github/issues/reads/utils/findIssueStem";
 export { findShortName } from "#tools/github/issues/reads/utils/findShortName";
 export { isSlug } from "#tools/github/issues/reads/utils/isSlug";
+export { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs";
 export { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections";
 export { locateDraft } from "#tools/github/issues/reads/utils/locateDraft";
 export { parseStem } from "#tools/github/issues/reads/utils/parseStem";

@@ -6,7 +6,7 @@ export default command({
   subcommands: [
     command({
       name: "read",
-      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, sections with their lines in the copy, and any local draft; with section names, print those sections only; with --comments, print each comment with its id and the path of its cached file; with --tree, do so for the issue and each open sub-issue at any depth, in tree order, each under its path from the root, printing each closed sub-issue as one line from its parent's copy, unread with everything below it, and each issue's named sections it holds. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
+      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, planning logs with their comment files, sections with their lines in the copy, and any local draft; with section or planning log names, print those sections only, a planning log's name printing its comment with its file after any body section of that name; with --comments, print each comment with its id and the path of its cached file; with --tree, do so for the issue and each open sub-issue at any depth, in tree order, each under its path from the root, printing each closed sub-issue as one line from its parent's copy, unread with everything below it, and each issue's named sections it holds. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
       arguments: [
         argument({
           name: "ref",
@@ -14,7 +14,7 @@ export default command({
         }),
         argument({
           name: "sections",
-          description: "names of the sections to print, such as `Context` or `Done when`",
+          description: "names of the sections or planning logs to print, such as `Context`, `Done when` or `Re-split log`",
           optional: true,
           variadic: true,
         }),

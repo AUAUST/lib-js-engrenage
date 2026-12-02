@@ -16,6 +16,7 @@ import {
   resolveIssueReadContext,
   resolveIssueReference,
 } from "#tools/github/issues/reads/index";
+import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment";
 import type { LoadedConfig } from "#project/config/index";
 import type { CommentWrite } from "#tools/github/issues/writes/types/CommentWrite";
 
@@ -79,39 +80,9 @@ export async function commentIssue(
     await checkCommentIssue(client, location, edit);
   }
 
-  const route = splitRepository(location.repository);
-
-  return refreshAfterWrites(config, async (wrote) => {
+  return refreshAfterWrites(config, (wrote) => {
     wrote(location);
 
-    const { data } = edit === undefined
-      ? await client.request(
-          "POST /repos/{owner}/{repo}/issues/{issue_number}/comments",
-          {
-            ...route,
-            issue_number: location.number,
-            body,
-          },
-        )
-      : await client.request(
-          "PATCH /repos/{owner}/{repo}/issues/comments/{comment_id}",
-          {
-            ...route,
-            comment_id: edit,
-            body,
-          },
-        );
-
-    const { id } = validate(
-      commentSchema,
-      data,
-      `comment on ${location.repository}#${location.number}`,
-    );
-
-    return {
-      location,
-      id,
-      edited: edit !== undefined,
-    };
+    return writeIssueComment(client, location, { body, edit });
   });
 }

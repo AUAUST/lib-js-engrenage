@@ -21,7 +21,7 @@ export { resolvePublishedAncestors } from "#tools/github/issues/drafts/operation
 export { resolveResplits } from "#tools/github/issues/drafts/operations/resolveResplits";
 export { updatePublishedIssue } from "#tools/github/issues/drafts/operations/updatePublishedIssue";
 export { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
-export { writeResplitLogs } from "#tools/github/issues/drafts/operations/writeResplitLogs";
+export { writePlanningLogs } from "#tools/github/issues/drafts/operations/writePlanningLogs";
 // @end
 
 // @barrel utils
@@ -33,11 +33,12 @@ export { createManifestSchema } from "#tools/github/issues/drafts/utils/createMa
 export { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
 export { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
 export { findTypeNodeId } from "#tools/github/issues/drafts/utils/findTypeNodeId";
-export { insertResplitLog } from "#tools/github/issues/drafts/utils/insertResplitLog";
 export { insertSection } from "#tools/github/issues/drafts/utils/insertSection";
 export { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem";
 export { isExternalWrite } from "#tools/github/issues/drafts/utils/isExternalWrite";
+export { listBodyLogs } from "#tools/github/issues/drafts/utils/listBodyLogs";
 export { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
+export { listExternalWriteLogs } from "#tools/github/issues/drafts/utils/listExternalWriteLogs";
 export { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions";
 export { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues";
 export { listResplitLogs } from "#tools/github/issues/drafts/utils/listResplitLogs";
@@ -72,9 +73,9 @@ export type * from "#tools/github/issues/drafts/types/DraftsContext";
 export type * from "#tools/github/issues/drafts/types/FieldValue";
 export type * from "#tools/github/issues/drafts/types/IssuesCheck";
 export type * from "#tools/github/issues/drafts/types/ManifestTarget";
+export type * from "#tools/github/issues/drafts/types/PlanLog";
 export type * from "#tools/github/issues/drafts/types/Publication";
 export type * from "#tools/github/issues/drafts/types/PublishedDraft";
 export type * from "#tools/github/issues/drafts/types/ReleasedIssue";
 export type * from "#tools/github/issues/drafts/types/Resplit";
-export type * from "#tools/github/issues/drafts/types/ResplitLog";
 // @end

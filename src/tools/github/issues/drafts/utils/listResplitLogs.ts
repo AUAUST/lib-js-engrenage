@@ -1,3 +1,4 @@
+import { resplitLog } from "#tools/github/issues/contract/constants";
 import {
   isSameIssue,
   renderReference,
@@ -6,15 +7,15 @@ import {
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
+import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog";
 import type { Resplit } from "#tools/github/issues/drafts/types/Resplit";
-import type { ResplitLog } from "#tools/github/issues/drafts/types/ResplitLog";
 
 export function listResplitLogs(
   resplits: readonly Resplit[],
   context: DraftsContext,
   numbers: ReadonlyMap<string, IssueLocation>,
   date: string,
-): readonly ResplitLog[] {
+): readonly PlanLog[] {
   const plans: { plan: IssueLocation; reasons: Map<string, string[]> }[] = [];
 
   for (const { draft, plan, reason } of resplits) {
@@ -45,6 +46,7 @@ export function listResplitLogs(
   return plans.map(({ plan, reasons }) => {
     return {
       plan,
+      name: resplitLog,
       lines: [...reasons].map(([reason, references]) => {
         return `- ${date} · ${references.join(", ")}: ${reason}`;
       }),

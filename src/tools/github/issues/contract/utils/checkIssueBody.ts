@@ -61,6 +61,10 @@ export function checkIssueBody(
       continue;
     }
 
+    if (contract.logs?.includes(name) === true) {
+      continue;
+    }
+
     const reason = forbidden[name];
 
     if (reason !== undefined) {

@@ -73,5 +73,13 @@ export function checkDraftBody(
           message: `**${name}** is generated at publish from ${source}: remove it from the body.`,
         };
       }),
+    ...(contract?.logs ?? [])
+      .filter((name) => names.has(name))
+      .map((name) => {
+        return {
+          rule: "log-section",
+          message: `**${name}** is a planning log, which publish keeps in a comment on the issue: remove it from the body.`,
+        };
+      }),
   ];
 }

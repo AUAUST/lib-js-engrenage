@@ -204,7 +204,11 @@ export const housekeepingSection = "Housekeeping";
 
 export const roadmapSection = "Roadmap";
 
-export const resplitSection = "Re-split log";
+export const resplitLog = "Re-split log";
+
+export const externalWriteLog = "External write log";
+
+export const planningLogs = freeze([resplitLog, externalWriteLog] as const);
 
 export const stepsSection = "Steps";
 
@@ -377,7 +381,6 @@ export const issueContracts = freeze({
       factsSection,
       roadmapSection,
       decisionsSection,
-      resplitSection,
       "Done when",
       planningSection,
       questionsSection,
@@ -404,8 +407,8 @@ export const issueContracts = freeze({
     hasHeader: false,
     generated: freeze({
       [roadmapSection]: "`subIssues`",
-      [resplitSection]: "the `resplit:` reasons of its tree's drafts",
     }),
+    logs: planningLogs,
     subIssues: "roadmap",
   } as const),
 } as const) satisfies Partial<Record<IssueType, IssueContract>>;

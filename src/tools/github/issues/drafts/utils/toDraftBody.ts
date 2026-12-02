@@ -15,11 +15,14 @@ export function toDraftBody(
   context: Pick<DraftsContext, "repository" | "registry">,
   contract: IssueContract | undefined,
 ): string {
-  const generated = new Set(keys(contract?.generated ?? {}));
+  const dropped = new Set([
+    ...keys(contract?.generated ?? {}),
+    ...(contract?.logs ?? []),
+  ]);
 
   const kept = splitBodySections(body)
     .filter(({ name }) => {
-      return name === undefined || !generated.has(name);
+      return name === undefined || !dropped.has(name);
     })
     .flatMap(({ lines }) => lines)
     .join("\n");

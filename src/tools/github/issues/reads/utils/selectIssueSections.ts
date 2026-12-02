@@ -1,10 +1,13 @@
+import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections";
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead";
 
 /**
- * The named sections' sources, in the order `names` gives.
+ * The named sections' sources, in the order `names` gives, a planning log's
+ * name giving the body section of that name if any, then the log's comment
+ * under its file's path.
  *
- * @throws {Error} When the issue lacks one, listing its sections.
+ * @throws {Error} When the issue lacks one, listing its sections and logs.
  */
 export function selectIssueSections(
   read: IssueRead,
@@ -12,14 +15,24 @@ export function selectIssueSections(
 ): string {
   const sections = listIssueSections(read);
 
+  const logs = listIssueLogs(read);
+
   return names
     .map((name) => {
       const section = sections.find((candidate) => candidate.name === name);
 
-      if (section === undefined) {
+      const log = logs.find((candidate) => candidate.name === name);
+
+      if (section === undefined && log === undefined) {
         throw new Error(
           `${read.issue.repository}#${read.issue.number} has no section \`${name}\`; its sections: ${
             sections
+              .map((listed) => {
+                return listed.name;
+              })
+              .join(", ") || "none"
+          }; its logs: ${
+            logs
               .map((listed) => {
                 return listed.name;
               })
@@ -28,7 +41,12 @@ export function selectIssueSections(
         );
       }
 
-      return section.source;
+      return [
+        ...(section === undefined ? [] : [section.source]),
+        ...(log === undefined
+          ? []
+          : [`${log.comment.file}\n\n${log.comment.body}`]),
+      ].join("\n\n");
     })
     .join("\n\n");
 }

@@ -1,4 +1,4 @@
-import { resplitSection } from "#tools/github/issues/contract/constants";
+import { resplitLog } from "#tools/github/issues/contract/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation";
 import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem";
@@ -125,7 +125,7 @@ export async function resolveResplits(publication: Publication): Promise<{
       });
     } else if (plan !== undefined) {
       lines.push(
-        `${draft.stem}: ${changes.join(" and ")} without a reason: set \`resplit:\` to why, which publish logs in the Plan's **${resplitSection}**`,
+        `${draft.stem}: ${changes.join(" and ")} without a reason: set \`resplit:\` to why, which publish logs in the Plan's \`${resplitLog}\` comment`,
       );
     } else if (reason !== undefined && changes.length === 0) {
       lines.push(
