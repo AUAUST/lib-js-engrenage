@@ -14,6 +14,7 @@ import { checkGithubCommand } from "#tools/github/issues/contract/operations/che
 import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite";
 import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue";
 import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue";
+import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls";
 import { parseGithubCommand } from "#tools/github/issues/contract/operations/parseGithubCommand";
 import { checkEntrySections } from "#tools/github/issues/contract/utils/checkEntrySections";
 import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody";
@@ -1760,6 +1761,16 @@ describe("checkGithubCommand", () => {
     expect(reason).toContain("breaks the issue contract");
 
     expect(reason).not.toContain("planning issue claim");
+  });
+});
+
+describe("parseDirectIssueCalls", () => {
+  test("lists a call in a command substitution once", () => {
+    expect(
+      parseDirectIssueCalls(
+        "x=$(gh issue view 5) echo $(gh api repos/o/r/issues/5)",
+      ),
+    ).toHaveLength(2);
   });
 });
 

@@ -1,3 +1,5 @@
+import { isNotUndefined } from "@auaust/toolkit";
+
 import {
   parseShell,
   type ShellCommand,
@@ -338,31 +340,23 @@ function readCall(
       };
 }
 
-function collectCalls(
-  commands: readonly ShellCommand[],
-  calls: DirectIssueCall[],
-): void {
-  for (const { words, assignments } of commands) {
-    for (const word of [...assignments.map(({ value }) => value), ...words]) {
-      if (word.kind === "substitution") {
-        collectCalls(word.commands, calls);
-      }
-    }
+function readDirectCall({
+  words,
+  assignments,
+}: ShellCommand): DirectIssueCall | undefined {
+  const call = readCall(words);
 
-    const call = readCall(words);
-
-    if (call === undefined) {
-      continue;
-    }
-
-    const bypass = assignments.find(({ name }) => {
-      return name === issueBypassVariable;
-    });
-
-    const reason = bypass === undefined ? "" : readText(bypass.value).trim();
-
-    calls.push({ ...call, bypass: reason === "" ? undefined : reason });
+  if (call === undefined) {
+    return;
   }
+
+  const bypass = assignments.find(({ name }) => {
+    return name === issueBypassVariable;
+  });
+
+  const reason = bypass === undefined ? "" : readText(bypass.value).trim();
+
+  return { ...call, bypass: reason === "" ? undefined : reason };
 }
 
 /**
@@ -376,9 +370,5 @@ function collectCalls(
 export function parseDirectIssueCalls(
   command: string,
 ): readonly DirectIssueCall[] {
-  const calls: DirectIssueCall[] = [];
-
-  collectCalls(parseShell(command), calls);
-
-  return calls;
+  return parseShell(command).map(readDirectCall).filter(isNotUndefined);
 }
