@@ -50,9 +50,12 @@ function parseHeader(line: string): ParsedIssueBody["header"] {
 
   const colon = text.indexOf(":");
 
+  const gist = text.slice(colon + 1).trim();
+
   return {
     ancestors: [...ancestors.matchAll(chainPattern)].map(toLocation),
     sections: colon === -1 ? [] : parseSectionNames(text.slice(0, colon)),
+    gist: gist === "" ? undefined : gist,
   };
 }
 

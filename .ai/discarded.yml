@@ -1123,3 +1123,10 @@ entries:
     facts:
       - "user chose criterion + catch, #1107 Decisions"
     created: 2026-11-30T18:37:36Z
+  - id: DS-16865b
+    subject: REST issue list endpoint for open-issue listing
+    need: list every open issue for the open-issue index
+    reason: omitted issues created 20 minutes earlier; GraphQL repository.issues listed them
+    facts:
+      - "gh api repos/AUAUST/lib-js-engrenage/issues?state=open lacked #1118 and #1119 at 17:17Z, created 16:56Z; gh issue list (GraphQL) held them, 2026-12-02"
+    created: 2026-12-02T17:20:57Z

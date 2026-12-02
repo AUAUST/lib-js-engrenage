@@ -41,6 +41,8 @@ export {
   readIssue,
   renderIssueComments,
   renderIssueGist,
+  renderIssueSearch,
+  searchIssues,
   selectIssueSections,
 } from "#tools/github/issues/reads/index";
 

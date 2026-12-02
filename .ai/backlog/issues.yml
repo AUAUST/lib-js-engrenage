@@ -157,6 +157,8 @@ entries:
     title: Plan logs clutter the plan body, and external writes to a plan leave no record
     why: the Re-split log lives in the plan body; a republished external plan carries no marker (#967 leaves it as debt)
     want: "planning logs kept as GitHub comments on the issue: re-splits, and an external-writes log naming each repository that republished it"
+    facts:
+      - "plan #1113 Decision 11 caches each comment as its own file (#1120) and #1115 adds planning issue comment, 2026-12-02"
     created: 2026-11-26T13:42:00Z
   - id: BL-fa7a6a
     title: Draft manifest field values are read by two readers
@@ -177,3 +179,13 @@ entries:
       - Writing › Structure puts three or more facts sharing dimensions in a table (AGENTS.md)
       - checkEntrySections refuses any block but list, lead and code (df2699719)
     created: 2026-11-30T19:52:50Z
+  - id: BL-e91cc1
+    title: A draft closed as `duplicate` links no canonical issue
+    sites:
+      - src/tools/github/issues/drafts/operations/updatePublishedIssue.ts
+    want: a draft closed as duplicate names its canonical issue, publish linking it
+    facts:
+      - publish sends state_reason duplicate without duplicate_issue_id (updatePublishedIssue.ts)
+      - REST issues/update takes duplicate_issue_id with state_reason duplicate (@octokit/openapi-types 29.0.1)
+      - planning sheet says a duplicate is linked as its duplicate-of; curation drafts `duplicate` with the duplicate linked
+    created: 2026-12-02T17:18:48Z

@@ -7,6 +7,7 @@ export interface ParsedIssueBody {
           readonly number: number;
         }[];
         readonly sections: readonly string[];
+        readonly gist?: string | undefined;
       }
     | undefined;
   readonly sections: readonly {

@@ -99,6 +99,7 @@ describe("parseIssueBody", () => {
         { repository: "AUAUST/lib-js-toolkit", number: 2 },
       ],
       sections: ["Compass"],
+      gist: "gist",
     });
 
     expect(stripHeaderChain(`${header}\n\n## Context`)).toBe(

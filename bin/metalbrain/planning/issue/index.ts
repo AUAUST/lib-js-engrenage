@@ -2,7 +2,7 @@ import { argument, command, option } from "#nexus/cli/index";
 
 export default command({
   name: "issue",
-  description: "Read published issues, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
+  description: "Read and search published issues, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
   subcommands: [
     command({
       name: "read",
@@ -29,6 +29,36 @@ export default command({
       ],
       action() {
         return import("#bin/metalbrain/planning/issue/actions/read");
+      },
+    }),
+    command({
+      name: "search",
+      description: "Print one line per issue of the current or a registered repository matching a query in GitHub's issue search syntax, or per issue in the state without one: number, state, type, title, labels, parent and header gist. Searches GitHub on each call, never the cache.",
+      arguments: [
+        argument({
+          name: "query",
+          description: "a query in GitHub's issue search syntax, such as `cache in:title label:CLI`; lists every issue in the state without one",
+          optional: true,
+        }),
+      ],
+      options: [
+        option({
+          name: "state",
+          type: "string",
+          placeholder: "state",
+          description: "state of the issues to search",
+          choices: ["open", "closed", "all"],
+          default: "open",
+        }),
+        option({
+          name: "repo",
+          type: "string",
+          placeholder: "repo",
+          description: "registered short name of the repository to search; defaults to the current one",
+        }),
+      ],
+      action() {
+        return import("#bin/metalbrain/planning/issue/actions/search");
       },
     }),
     command({
