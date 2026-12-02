@@ -34,15 +34,6 @@ entries:
       - src/batiment/scopes/utils/createScopeFinder.ts:10
     want: One generic nearest-ancestor directory lookup both use
     created: 2026-11-29T15:17:17Z
-  - id: BL-56f1da
-    title: Shell word text, literal or its source, and program-name matching are restated per guard
-    sites:
-      - src/tools/github/issues/contract/operations/parseDirectIssueCalls.ts
-      - src/tools/git/operations/findHookBypass.ts
-    want: foundation/shell exports both, used by each guard
-    facts:
-      - Both define readText as literal text else source and match a program by its path basename (both files)
-    created: 2026-12-02T18:55:51Z
   - id: BL-423fa9
     title: Markdown documents with YAML frontmatter are rendered by hand at each site
     sites:

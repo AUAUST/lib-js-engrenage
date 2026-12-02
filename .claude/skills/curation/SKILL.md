@@ -15,7 +15,7 @@ Turn the scratchpad, `@debt` markers, code clones and agent logs into backlog en
 Read `.claude/rules/issues.md` before writing anything up. Your findings become backlog entries.
 
 - Only stage 6's ready entries become issues, as drafts, where the git rule allows GitHub writes.
-- Stage 0 also reads `.ai/issues/` and loads the open-issue index as `.claude/rules/issue-drafts.md` › Filing states: the issues in a temporary file, only an index in context. Every analyser brief names that file.
+- Stage 0 also reads `.ai/issues/` and loads the open-issue index as `.claude/rules/issue-drafts.md` › Filing states, into a temporary file every analyser brief names.
 - Stages 1, 2 and 4 check the open issues as well as the entries: an open issue covering a note or group counts as covering it.
 - Stage 3.2 extends the issue tracking a recurring subject, when one exists, instead of creating an entry.
 - The triage brief adds stage 5's search.

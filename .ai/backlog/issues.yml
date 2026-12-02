@@ -183,16 +183,6 @@ entries:
       - planning sheet says a duplicate is linked as its duplicate-of; curation drafts `duplicate` with the duplicate linked
       - "planning issue close --duplicate-of links the canonical issue, but refuses an issue with a local draft (writes/operations/closeIssue.ts, #1115)"
     created: 2026-12-02T17:18:48Z
-  - id: BL-75910f
-    title: A bypassed issue write through a path-qualified gh skips the contract and word-cap checks
-    sites:
-      - src/tools/github/issues/contract/operations/parseGithubCommand.ts
-      - src/tools/github/issues/contract/operations/parseDirectIssueCalls.ts
-    want: "parseGithubCommand recognises gh as the shape guard does, so #1116 Decision 3 holds for every bypassed write"
-    facts:
-      - parseDirectIssueCalls matches gh by basename; parseGithubCommand only by the bare word gh (both files, readCall and readWrite)
-      - "Probe: METALBRAIN_ISSUE_BYPASS=x /opt/homebrew/bin/gh issue edit 12 --body y passes the shape guard and parseGithubCommand returns no write"
-    created: 2026-12-02T18:55:50Z
   - id: BL-945811
     title: closeIssue fetches an issue id with its own request, twin of createIssueLookup.find
     sites:

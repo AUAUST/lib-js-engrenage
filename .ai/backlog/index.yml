@@ -291,7 +291,6 @@ issues:
     - BL-fa7a6a
     - BL-e6103c
     - BL-e91cc1
-    - BL-75910f
     - BL-945811
 lefthook:
   purpose: Lefthook integration.
@@ -491,7 +490,6 @@ utils:
     - BL-2692c9
     - BL-0c1548
     - BL-e410b4
-    - BL-56f1da
     - BL-423fa9
 vite:
   purpose: Generated Vite configuration and the defineViteConfig definer.
