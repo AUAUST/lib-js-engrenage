@@ -1,5 +1,42 @@
 # @auaust/engrenage
 
+## 0.19.0
+
+### Minor Changes
+
+- [`c07023a`](https://github.com/AUAUST/lib-js-engrenage/commit/c07023a2165e123e63a816d9d53146624eb6bcac) Thanks [@apademide](https://github.com/apademide)! - - Keep a plan's re-split log in one comment on the plan, which each publish extends, instead of its **Re-split log** section
+  - Record each publish of a plan from another repository in the plan's external-write log comment
+  - Read a planning log by name with `planning issue read <plan> <log>`, and list a plan's logs in its gist
+
+### Patch Changes
+
+- [`294d29e`](https://github.com/AUAUST/lib-js-engrenage/commit/294d29ef383c2e2b9414f9f1173895bb4356a13c) Thanks [@apademide](https://github.com/apademide)! - - Judge a bypassed `gh api` issue or comment write against the issue contract and word caps when its text comes from `-f` or `-F` field values, `-F body=@<file>` included, refusing only `--input` and GraphQL text writes
+  - Judge a write through a path-qualified `gh`, such as `/opt/homebrew/bin/gh`, as through `gh`
+  - Measure a body file's text against the word caps instead of the command's
+  - Name the `gh` call in each `GithubWrite` through its `label`
+  - Read option values attached to their short flag, such as `-fbody=…`, `-XPATCH` or `-b"…"`, when judging a bypassed issue write
+
+- [`8da408a`](https://github.com/AUAUST/lib-js-engrenage/commit/8da408af2e6e806eb624f89eefb5ab1a7d24cff4) Thanks [@apademide](https://github.com/apademide)! - - Cache each issue comment as a Markdown file of its own, named by its id, and print each comment's id and file with `metalbrain planning issue read --comments`
+
+- [`c904ee3`](https://github.com/AUAUST/lib-js-engrenage/commit/c904ee38eaa11e70ca8172ab20f87e7ff8b7512a) Thanks [@apademide](https://github.com/apademide)! - - Refuse direct `gh` issue reads and writes in the Claude guard, `gh api` and GraphQL forms included, naming the `metalbrain planning issue` command to use or that the user performs it
+  - Let a `gh` call prefixed with `METALBRAIN_ISSUE_BYPASS=<failed command>` past that refusal, still checking its body against the issue contract and word caps
+  - Name that escape when a `metalbrain planning issue` command fails on a GitHub request
+
+- [`5d03f00`](https://github.com/AUAUST/lib-js-engrenage/commit/5d03f0008ebc41d87097181b92dbef6ab8affa08) Thanks [@apademide](https://github.com/apademide)! - - Add `metalbrain planning issue read`, printing an issue's gist, named sections or comments from a local cache it refreshes with conditional requests
+
+- [`9a5b6bb`](https://github.com/AUAUST/lib-js-engrenage/commit/9a5b6bb85b36bc996c0f2a0dee12479bc8eb881b) Thanks [@apademide](https://github.com/apademide)! - - Add `metalbrain planning issue search`, printing one line per issue a GitHub issue search matches, or per issue in a state, with its type, labels, parent and header gist
+
+- [`184a1b8`](https://github.com/AUAUST/lib-js-engrenage/commit/184a1b845ed110b9a9ce26680f7204e6fb748cd5) Thanks [@apademide](https://github.com/apademide)! - - Name the `metalbrain planning issue` commands in the git and issue-drafts rules for every issue read, search, comment and close, in place of the `gh issue` forms the guard refuses
+  - State that `publish` keeps a plan's re-split and external-write logs in comments on the plan
+
+- [`72f73b4`](https://github.com/AUAUST/lib-js-engrenage/commit/72f73b4e79d94defc9d37af46285f57ce2beb3b8) Thanks [@apademide](https://github.com/apademide)! - - Read an issue with its whole sub-issue tree through `metalbrain planning issue read --tree`
+
+- [`3d57cad`](https://github.com/AUAUST/lib-js-engrenage/commit/3d57cad5d42a6415b1d327d34fb0f1106a992557) Thanks [@apademide](https://github.com/apademide)! - - Add `metalbrain planning issue comment`, posting a comment on an issue or replacing one by its id
+  - Add `metalbrain planning issue close`, closing an issue as completed, not planned or duplicate of a canonical issue, with an optional comment
+  - Refresh the cached copy of each issue `claim`, `release`, `publish`, `comment` and `close` write, and of each cached issue listing one
+
+- [`0c538e0`](https://github.com/AUAUST/lib-js-engrenage/commit/0c538e0556113623662c8a83ffa3aa828200afb1) Thanks [@apademide](https://github.com/apademide)! - - Refuse agent Bash commands running `pkill` or `killall`, or `kill` on anything but single PIDs and jobs
+
 ## 0.18.0
 
 ### Minor Changes
