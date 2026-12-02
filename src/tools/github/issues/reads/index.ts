@@ -22,6 +22,7 @@ export type * from "#tools/github/issues/reads/types/CachedComment";
 export type * from "#tools/github/issues/reads/types/CachedIssue";
 export type * from "#tools/github/issues/reads/types/CachedList";
 export type * from "#tools/github/issues/reads/types/CachedRelation";
+export type * from "#tools/github/issues/reads/types/CommentRead";
 export type * from "#tools/github/issues/reads/types/DraftReference";
 export type * from "#tools/github/issues/reads/types/IssueCopy";
 export type * from "#tools/github/issues/reads/types/IssueRead";

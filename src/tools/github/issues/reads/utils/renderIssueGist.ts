@@ -37,7 +37,7 @@ export function renderIssueGist(read: IssueRead): string {
     `parent: ${issue.parent === undefined ? "none" : renderReference(issue.parent, issue.repository)}`,
     ...renderList("sub-issues", issue.subIssues.map(renderRelation)),
     ...renderList("blocked by", issue.blockedBy.map(renderRelation)),
-    `comments: ${issue.comments.length}`,
+    `comments: ${read.comments.length}`,
     ...renderList(
       "sections",
       listIssueSections(read).map(({ name, start, end }) => {

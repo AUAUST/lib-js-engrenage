@@ -2,8 +2,10 @@ import {
   existsSync,
   readdirSync,
   readFileSync,
+  rmSync,
   statSync,
   utimesSync,
+  writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
 
@@ -36,6 +38,8 @@ function renderSubIssue(number: number) {
 
 let subIssues: number[];
 
+let comments: { id: number; body: string }[];
+
 let requests: string[];
 
 function respond(path: string): unknown {
@@ -61,7 +65,7 @@ function respond(path: string): unknown {
         },
       ],
       parent_issue_url: null,
-      comments: 0,
+      comments: comments.length,
       sub_issues_summary: {
         total: subIssues.length,
       },
@@ -75,6 +79,17 @@ function respond(path: string): unknown {
     return subIssues.map(renderSubIssue);
   }
 
+  if (path === "/repos/AUAUST/app/issues/10/comments") {
+    return comments.map(({ id, body }) => {
+      return {
+        id,
+        user: { login: "ana" },
+        created_at: "2026-12-02T10:00:00Z",
+        body,
+      };
+    });
+  }
+
   throw new Error(`no mock route ${path}`);
 }
 
@@ -82,6 +97,8 @@ beforeEach(() => {
   vi.stubEnv("GH_TOKEN", "t");
 
   subIssues = [11, 12];
+
+  comments = [];
 
   requests = [];
 
@@ -126,6 +143,10 @@ async function createProject() {
   });
 
   return { root: project.root, config: await loadConfig(project.root) };
+}
+
+function listCommentFiles(root: string) {
+  return readdirSync(join(root, copyDirectory, "10/comments")).toSorted();
 }
 
 function age(root: string) {
@@ -238,5 +259,100 @@ describe("readIssue", () => {
     expect(() => selectIssueSections(read, ["Tests"])).toThrow(
       "AUAUST/app#10 has no section `Tests`; its sections: Context, Done when",
     );
+  });
+
+  test("removes the file of a comment deleted on GitHub, keeping the others", async () => {
+    const { root, config } = await createProject();
+
+    comments = [
+      { id: 1, body: "first" },
+      { id: 2, body: "second" },
+      { id: 3, body: "third" },
+    ];
+
+    await readIssue(config, "10");
+
+    expect(
+      readFileSync(join(root, copyDirectory, "10/comments/1.md"), "utf-8"),
+    ).toBe("---\nauthor: ana\ncreated: 2026-12-02T10:00:00Z\n---\nfirst");
+
+    age(root);
+
+    comments = [comments[0], comments[2]];
+
+    requests = [];
+
+    const read = await readIssue(config, "10");
+
+    expect(requests).toContain("/repos/AUAUST/app/issues/10/comments 200");
+
+    expect(listCommentFiles(root)).toEqual(["1.md", "3.md"]);
+
+    expect(read.comments.map(({ id, file }) => [id, file])).toEqual([
+      [1, `${copyDirectory}/10/comments/1.md`],
+      [3, `${copyDirectory}/10/comments/3.md`],
+    ]);
+
+    expect(readFileSync(join(root, copy), "utf-8")).not.toContain("first");
+  });
+
+  test("leaves the copy and its comment files as one refresh after two concurrent reads of a stale issue", async () => {
+    const { root, config } = await createProject();
+
+    comments = [
+      { id: 1, body: "first" },
+      { id: 2, body: "second" },
+    ];
+
+    await readIssue(config, "10");
+
+    age(root);
+
+    comments = [
+      { id: 1, body: "edited" },
+      { id: 3, body: "third" },
+    ];
+
+    const [
+      first,
+      second,
+    ] = await Promise.all([readIssue(config, "10"), readIssue(config, "10")]);
+
+    expect(second.comments).toEqual(first.comments);
+
+    expect(listCommentFiles(root)).toEqual(["1.md", "3.md"]);
+
+    requests = [];
+
+    const read = await readIssue(config, "10");
+
+    expect(requests).toEqual([]);
+
+    expect(read.comments.map(({ body }) => body)).toEqual(["edited", "third"]);
+  });
+
+  test("refetches a copy holding its comments in its frontmatter", async () => {
+    const { root, config } = await createProject();
+
+    comments = [{ id: 1, body: "first" }];
+
+    await readIssue(config, "10");
+
+    const content = readFileSync(join(root, copy), "utf-8").replace(
+      "comments:\n  - 1",
+      "comments:\n  - author: ana\n    created: 2026-12-02T10:00:00Z\n    body: first",
+    );
+
+    expect(content).toContain("body: first");
+
+    writeFileSync(join(root, copy), content);
+
+    rmSync(join(root, copyDirectory, "10"), { recursive: true });
+
+    const read = await readIssue(config, "10");
+
+    expect(read.comments.map(({ id }) => id)).toEqual([1]);
+
+    expect(listCommentFiles(root)).toEqual(["1.md"]);
   });
 });

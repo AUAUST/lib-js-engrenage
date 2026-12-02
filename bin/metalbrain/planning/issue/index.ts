@@ -6,7 +6,7 @@ export default command({
   subcommands: [
     command({
       name: "read",
-      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, sections with their lines in the copy, and any local draft; with section names, print those sections only; with --comments, print the comments. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
+      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, sections with their lines in the copy, and any local draft; with section names, print those sections only; with --comments, print each comment with its id and the path of its cached file. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
       arguments: [
         argument({
           name: "ref",
@@ -23,7 +23,7 @@ export default command({
         option({
           name: "comments",
           type: "boolean",
-          description: "print the issue's comments",
+          description: "print the issue's comments, each with its id and file",
           default: false,
         }),
       ],

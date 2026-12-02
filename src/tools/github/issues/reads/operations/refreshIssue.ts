@@ -55,6 +55,7 @@ const relationsSchema = array(
 
 const commentsSchema = array(
   object({
+    id: number(),
     user: nullish(object({ login: string() })),
     created_at: string(),
     body: nullish(string()),
@@ -152,8 +153,9 @@ function readRelations(data: unknown, subject: string): CachedRelation[] {
 
 function readComments(data: unknown, subject: string): CachedComment[] {
   return validate(commentsSchema, data, subject).map(
-    ({ user, created_at, body }) => {
+    ({ id, user, created_at, body }) => {
       return {
+        id,
         author: user?.login ?? "ghost",
         created: created_at,
         body: body ?? "",
@@ -237,7 +239,7 @@ export async function refreshIssue(
   const held = {
     subIssues: cached?.issue.subIssues ?? [],
     blockedBy: cached?.issue.blockedBy ?? [],
-    comments: cached?.issue.comments ?? [],
+    comments: cached?.comments ?? [],
   };
 
   function requestHeld(list: CachedList) {
@@ -324,7 +326,6 @@ export async function refreshIssue(
   const lists = {
     subIssues: settledSubIssues.items,
     blockedBy: settledBlockedBy.items,
-    comments: settledComments.items,
     etags: record(etagEntries.filter(([, etag]) => etag !== undefined)),
   };
 
@@ -336,6 +337,7 @@ export async function refreshIssue(
     return {
       issue: { ...cached.issue, ...lists },
       body: cached.body,
+      comments: settledComments.items,
     };
   }
 
@@ -355,5 +357,6 @@ export async function refreshIssue(
       ...lists,
     },
     body: fetched.body ?? "",
+    comments: settledComments.items,
   };
 }
