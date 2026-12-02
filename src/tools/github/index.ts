@@ -44,6 +44,7 @@ export {
   renderIssueSearch,
   renderIssueTree,
   searchIssues,
+  type IssueSearchState,
 } from "#tools/github/issues/reads/index";
 
 // @barrel setup

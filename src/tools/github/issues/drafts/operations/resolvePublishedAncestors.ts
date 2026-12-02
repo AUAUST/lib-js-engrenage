@@ -8,10 +8,7 @@ import {
   renderReference,
   type IssueLocation,
 } from "#tools/github/issues/contract/index";
-import {
-  backlogFallbackHint,
-  headerPlaceholder,
-} from "#tools/github/issues/drafts/constants";
+import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
 import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader";
@@ -38,8 +35,7 @@ async function listDescendants(
     return parsed?.kind === "issue"
       ? [
           {
-            repository: resolveStem(parsed, context, backlogFallbackHint)
-              .repository,
+            repository: resolveStem(parsed, context).repository,
             number: parsed.number,
           },
         ]

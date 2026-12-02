@@ -1,4 +1,3 @@
-import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
 import { newDraftPrefix } from "#tools/github/issues/reads/constants";
 import {
@@ -36,5 +35,5 @@ export function resolveStemArgument(
     );
   }
 
-  return resolveStem(parsed, context, backlogFallbackHint).stem;
+  return resolveStem(parsed, context).stem;
 }

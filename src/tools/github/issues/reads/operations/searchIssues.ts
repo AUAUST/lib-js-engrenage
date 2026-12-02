@@ -11,13 +11,12 @@ import {
 
 import { validate } from "#foundation/options/index";
 import {
-  createGithubClient,
-  resolveCurrentRepository,
   splitRepository,
   type GithubClient,
 } from "#tools/github/issues/api/index";
 import { parseIssueBody } from "#tools/github/issues/contract/index";
 import { listPageSize } from "#tools/github/issues/reads/constants";
+import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext";
 import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository";
 import type { LoadedConfig } from "#project/config/index";
 import type { IssueSearch } from "#tools/github/issues/reads/types/IssueSearch";
@@ -187,18 +186,16 @@ export async function searchIssues(
     short: string | undefined;
   },
 ): Promise<IssueSearch> {
-  const [{ repositories }, current, client] = await Promise.all([
-    config.resolve("github"),
-    resolveCurrentRepository(config.context.root),
-    createGithubClient(),
-  ]);
+  const context = await resolveIssueReadContext(config);
 
-  const repository = resolveStemRepository(short, "search", {
-    repository: current,
-    registry: await repositories(),
-  });
+  const repository = resolveStemRepository(short, "search", context);
 
-  const issues = await fetchIssues(client, repository, query, state);
+  const issues = await fetchIssues(
+    await context.client(),
+    repository,
+    query,
+    state,
+  );
 
   return {
     repository,

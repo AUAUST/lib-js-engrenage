@@ -2,6 +2,7 @@ import {
   ensureGithubSnapshot,
   resolveCurrentRepository,
 } from "#tools/github/issues/api/index";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import type { LoadedConfig } from "#project/config/index";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
 
@@ -26,5 +27,6 @@ export async function resolveDraftsContext(
     contractNames,
     repository,
     registry,
+    unresolvedHint: backlogFallbackHint,
   };
 }

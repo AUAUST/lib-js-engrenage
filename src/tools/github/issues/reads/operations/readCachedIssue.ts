@@ -48,6 +48,7 @@ const relationSchema = object({
   title: string(),
 });
 
+// @debt `CachedIssue`, `CachedRelation` and `CachedComment` restate these schemas by hand instead of inferring from them; no role holds schemas of cache files
 const issueSchema = object({
   ...locationSchema.entries,
   title: string(),

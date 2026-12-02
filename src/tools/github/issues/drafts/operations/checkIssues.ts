@@ -14,7 +14,6 @@ import {
   type IssueLocation,
   type LinkedCheckout,
 } from "#tools/github/issues/contract/index";
-import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
 import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
@@ -77,7 +76,7 @@ function locatePublished(
 
   try {
     return {
-      repository: resolveStem(parsed, context, backlogFallbackHint).repository,
+      repository: resolveStem(parsed, context).repository,
       number: parsed.number,
     };
   } catch (error) {

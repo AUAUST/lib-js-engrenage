@@ -15,7 +15,6 @@ import {
   type IssueAudience,
   type IssueFinding,
 } from "#tools/github/issues/contract/index";
-import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody";
 import { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader";
 import { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft";
@@ -48,7 +47,7 @@ function resolveReference(reference: string, context: DraftsContext) {
   }
 
   try {
-    return { parsed, ...resolveStem(parsed, context, backlogFallbackHint) };
+    return { parsed, ...resolveStem(parsed, context) };
   } catch (error) {
     return {
       parsed,
@@ -135,8 +134,8 @@ function findDraftRepository(stem: string, context: DraftsContext) {
   const parsed = parseStem(stem);
 
   return parsed === undefined
-    ? resolveStemRepository(undefined, stem, context, backlogFallbackHint)
-    : resolveStem(parsed, context, backlogFallbackHint).repository;
+    ? resolveStemRepository(undefined, stem, context)
+    : resolveStem(parsed, context).repository;
 }
 
 function checkManifest(

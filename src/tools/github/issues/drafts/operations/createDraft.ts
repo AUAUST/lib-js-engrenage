@@ -13,10 +13,7 @@ import {
   type IssueContract,
   type RoadmapEntry,
 } from "#tools/github/issues/contract/index";
-import {
-  backlogFallbackHint,
-  headerPlaceholder,
-} from "#tools/github/issues/drafts/constants";
+import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
 import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions";
@@ -221,7 +218,6 @@ export async function createDraft(
     repo,
     "A draft without --repo",
     context,
-    backlogFallbackHint,
   );
 
   const prefix = `${repository === context.repository || repo === undefined ? "" : `${repo}.`}${newDraftPrefix}`;

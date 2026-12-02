@@ -7,10 +7,9 @@ import type { StemContext } from "#tools/github/issues/reads/types/StemContext";
 export function resolveStemRepository(
   short: string | undefined,
   subject: string,
-  { repository, registry }: StemContext,
-  hint?: string,
+  { repository, registry, unresolvedHint }: StemContext,
 ): string {
   return short === undefined
-    ? requireCurrentRepository(repository, subject, hint)
-    : findRegisteredRepository(registry, short, hint);
+    ? requireCurrentRepository(repository, subject, unresolvedHint)
+    : findRegisteredRepository(registry, short, unresolvedHint);
 }

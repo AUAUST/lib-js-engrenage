@@ -1,13 +1,14 @@
 import { getRunContext } from "#nexus/cli/index";
-import { renderIssueSearch, searchIssues } from "#tools/github/index";
+import {
+  renderIssueSearch,
+  searchIssues,
+  type IssueSearchState,
+} from "#tools/github/index";
 import { loadValidatedConfig } from "#workflows/config/index";
 
 export default async function (
   query: string | undefined,
-  {
-    state,
-    repo,
-  }: { state: "open" | "closed" | "all"; repo?: string | undefined },
+  { state, repo }: { state: IssueSearchState; repo?: string | undefined },
 ): Promise<void> {
   const { reporter } = getRunContext();
 

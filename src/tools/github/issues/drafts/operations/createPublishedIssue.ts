@@ -6,7 +6,6 @@ import { isString } from "@auaust/toolkit";
 import { replaceOutsideCode } from "#foundation/markdown/index";
 import { validate } from "#foundation/options/index";
 import { splitRepository } from "#tools/github/issues/api/index";
-import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
@@ -39,8 +38,7 @@ function rewriteReference(
     const parsed = parseReference(reference);
 
     return (
-      parsed?.kind === "draft" &&
-      resolveStem(parsed, context, backlogFallbackHint).stem === stem
+      parsed?.kind === "draft" && resolveStem(parsed, context).stem === stem
     );
   }
 

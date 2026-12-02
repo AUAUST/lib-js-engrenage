@@ -15,7 +15,6 @@ import {
   isSameIssue,
   type IssueContract,
 } from "#tools/github/issues/contract/index";
-import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup";
 import { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue";
 import { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues";
@@ -89,7 +88,7 @@ function toPublished(
     throw new Error(`${stem} is not a draft stem`);
   }
 
-  const { repository } = resolveStem(parsed, context, backlogFallbackHint);
+  const { repository } = resolveStem(parsed, context);
   const value: unknown = draft.manifest.toJS();
 
   const type = draft.manifest.get("type");
@@ -160,7 +159,7 @@ async function checkNestedSegments({ drafts, context, lookup }: Publication) {
             .map((parsed) => {
               return {
                 parsed,
-                ...resolveStem(parsed, context, backlogFallbackHint),
+                ...resolveStem(parsed, context),
               };
             })
             .filter(({ stem }) => !stems.has(stem))

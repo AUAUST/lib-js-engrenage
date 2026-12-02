@@ -4,7 +4,6 @@ import { entries } from "@auaust/toolkit/object";
 import { validate } from "#foundation/options/index";
 import { formatContent, loadFormatter } from "#project/format/index";
 import { fetchIssue, isSameIssue } from "#tools/github/issues/contract/index";
-import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
@@ -90,8 +89,7 @@ async function checkSegment(
         parsed?.kind === "issue" &&
         isSameIssue(
           {
-            repository: resolveStem(parsed, context, backlogFallbackHint)
-              .repository,
+            repository: resolveStem(parsed, context).repository,
             number: parsed.number,
           },
           parent,

@@ -9,7 +9,6 @@ import {
   type IssueAccess,
   type IssueContract,
 } from "#tools/github/issues/contract/index";
-import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
@@ -36,7 +35,7 @@ function toClaimedIssue(stem: string, context: DraftsContext) {
     );
   }
 
-  const resolved = resolveStem(parsed, context, backlogFallbackHint);
+  const resolved = resolveStem(parsed, context);
 
   return { ...resolved, number: parsed.number };
 }
