@@ -65,9 +65,10 @@ const relationPaths: ReadonlyMap<string, DirectIssueShape["option"]> = new Map([
   ["parent", undefined],
   ["dependencies/blocked_by", undefined],
   ["labels", undefined],
+  ["issue-field-values", undefined],
 ]);
 
-const relationWritePath = /^(?:sub_issues?|dependencies\/blocked_by|labels)(?:\/|$)/;
+const relationWritePath = /^(?:sub_issues?|dependencies\/blocked_by|labels|issue-field-values)(?:\/|$)/;
 
 const graphqlMutations: readonly (readonly [
   RegExp,

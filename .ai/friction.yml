@@ -63,6 +63,7 @@ taps:
   - {id: FR-4f1bf0, at: 2026-12-02T18:13:09Z, note: "grep is ugrep, bounded repeats fail"}
   - {id: FR-990e2d, at: 2026-12-02T18:26:31Z, note: "also after renaming modules: stale barrel lines removed by hand"}
   - {id: FR-fdcc37, at: 2026-12-02T18:28:50Z, note: zsh = word expansion}
+  - {id: FR-fdcc37, at: 2026-12-02T18:50:13Z, note: zsh equals-word expansion}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1254,3 +1255,8 @@ entries:
     tried: git rm to delete superseded modules while leaving work uncommitted
     stopped: staged the deletions; unstaged with git reset
     created: 2026-12-02T18:39:13Z
+  - id: FR-9ad958
+    subject: git index.lock during commit
+    tried: "commit of #1116 work"
+    stopped: transient index.lock from another git process; gone on recheck, retried
+    created: 2026-12-02T18:45:52Z

@@ -13,6 +13,7 @@ import {
   resolveIssueReadContext,
   resolveIssueReference,
 } from "#tools/github/issues/reads/index";
+import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment";
 import type { LoadedConfig } from "#project/config/index";
 import type { IssueLocation } from "#tools/github/issues/contract/index";
 import type { CloseReason } from "#tools/github/issues/writes/types/CloseReason";
@@ -108,10 +109,10 @@ export async function closeIssue(
     wrote(location);
 
     if (comment !== undefined) {
-      await client.request(
-        "POST /repos/{owner}/{repo}/issues/{issue_number}/comments",
-        { ...route, body: comment },
-      );
+      await writeIssueComment(client, location, {
+        body: comment,
+        edit: undefined,
+      });
     }
 
     await client.request("PATCH /repos/{owner}/{repo}/issues/{issue_number}", {

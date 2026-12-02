@@ -1665,6 +1665,10 @@ describe("checkGithubCommand", () => {
       "gh api graphql -f query='mutation { addSubIssue(input: {}) { issue { id } } }'",
       "planning issue claim",
     ],
+    [
+      "gh api -X DELETE repos/o/r/issues/5/issue-field-values/3",
+      "planning issue claim",
+    ],
     ["gh issue comment 5 --body x", "planning issue comment"],
     [
       "gh api -X PATCH repos/o/r/issues/comments/9 -f body=x",
