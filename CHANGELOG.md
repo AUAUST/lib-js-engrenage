@@ -1,5 +1,29 @@
 # @auaust/engrenage
 
+## 0.20.1
+
+### Patch Changes
+
+- [`579af81`](https://github.com/AUAUST/lib-js-engrenage/commit/579af8115318588e56c80f0f664ba5ac3939401a) Thanks [@apademide](https://github.com/apademide)! - - Print record details for people as an aligned field body: content wrapped to the terminal, then sites joined per file and one dated line folding `created` and taps
+  - Show times relative then dated, backtick spans in the accent color and item titles in bold in human output
+  - Add field bodies, `time` spans and their helpers to the reports surface
+
+- [`7d0a71f`](https://github.com/AUAUST/lib-js-engrenage/commit/7d0a71f24768e543c6828da57446747f9018f4a9) Thanks [@apademide](https://github.com/apademide)! - - Add `--full` to `metalbrain backlog list` and each log's `list`, printing the listed entries as `show` prints them
+  - Deepen human trees by two columns per level
+  - Draw human tree branches without rules, each heading's and record ID's children aligned under its text
+
+- [`5f9032b`](https://github.com/AUAUST/lib-js-engrenage/commit/5f9032b5c06ed5c979958ed6f39a5034b3c42878) Thanks [@apademide](https://github.com/apademide)! - - Print `--help` for people as a tree: each command's usage, then its arguments and options as aligned fields with wrapped descriptions and dim qualifiers
+  - Fold the run options under a command's help to one line, listing them in full with the usage legend at the program's root
+
+- [`234dd63`](https://github.com/AUAUST/lib-js-engrenage/commit/234dd634203e8f7210ff8e4142349ea618b4991c) Thanks [@apademide](https://github.com/apademide)! - - Inset human output by one space and frame it with a blank line before and after
+  - Paint titles and tree group headings in human output as bold badges on a colored background
+  - Set tree group headings in human output apart by gap lines
+  - Branch every level of human trees, record IDs drawn as gray badges
+  - Add the optional `heading` flag and `tag` identifier to `TreeNode` and the optional `finish` method to `Printer`
+  - Report record kinds and categories in JSON output as heading nodes without a trailing colon, and record IDs as node tags apart from their text
+
+- [`f0ca6c3`](https://github.com/AUAUST/lib-js-engrenage/commit/f0ca6c3204813433dcad7d554c0431e10acad856) Thanks [@apademide](https://github.com/apademide)! - - Apply run options given after `--help` or `--version`, such as `--output`
+
 ## 0.20.0
 
 ### Minor Changes
