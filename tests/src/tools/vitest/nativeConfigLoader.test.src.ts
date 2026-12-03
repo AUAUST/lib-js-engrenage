@@ -13,7 +13,6 @@ test("loads the Vitest config natively whenever Node strips types", () => {
 
   expect(resolveVitestArguments(["--", "a.test.ts"])).toEqual([
     "run",
-    "--typecheck",
     "--silent=false",
     "--configLoader",
     "native",
@@ -36,7 +35,6 @@ test("reads a leading Vitest mode as the mode, never as a file filter", () => {
   expect(resolveVitestArguments(["run", "a.test.ts"])).toEqual([
     "run",
     "a.test.ts",
-    "--typecheck",
     "--silent=false",
     "--configLoader",
     "native",
@@ -44,7 +42,6 @@ test("reads a leading Vitest mode as the mode, never as a file filter", () => {
 
   expect(resolveVitestWatchArguments(["dev"])).toEqual([
     "watch",
-    "--typecheck",
     "--silent=false",
     "--configLoader",
     "native",
@@ -59,7 +56,6 @@ test("shows every test's console output unless the run sets --silent", () => {
   expect(resolveVitestArguments(["--silent=passed-only"])).toEqual([
     "run",
     "--silent=passed-only",
-    "--typecheck",
     "--configLoader",
     "native",
   ]);

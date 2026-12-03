@@ -1,21 +1,20 @@
 import { listInstanceTsconfigs } from "#tools/typescript/operations/listInstanceTsconfigs";
-import { describeSkippedInstance } from "#tools/typescript/utils/describeSkippedInstance";
 import type { ConfigResolver } from "#project/config/index";
+import type { SkippedInstance } from "#tools/typescript/types/SkippedInstance";
 import type { File } from "#types/File";
 
 /**
  * Splits the instance tsconfigs into the ones the base tsconfig references, which
- * `engrenage typecheck` checks, and a description of each instance it skips,
- * naming the environment, its scope outside the root, and why.
+ * `engrenage typecheck` checks, and each instance it skips, with why.
  */
 export async function partitionInstanceTsconfigs(
   config: ConfigResolver,
 ): Promise<{
   checked: readonly File[];
-  skipped: readonly string[];
+  skipped: readonly SkippedInstance[];
 }> {
   const checked: File[] = [];
-  const skipped: string[] = [];
+  const skipped: SkippedInstance[] = [];
 
   for (const { instance, tsconfig, file } of await listInstanceTsconfigs(
     config,
@@ -26,12 +25,10 @@ export async function partitionInstanceTsconfigs(
       continue;
     }
 
-    skipped.push(
-      describeSkippedInstance(
-        instance,
-        file === undefined ? "tsconfig disabled" : "check: false",
-      ),
-    );
+    skipped.push({
+      instance,
+      reason: file === undefined ? "tsconfig disabled" : "check: false",
+    });
   }
 
   return {

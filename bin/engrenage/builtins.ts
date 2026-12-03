@@ -170,7 +170,7 @@ const builtins: readonly CommandDeclaration[] = [
   }),
   defineToolCommand({
     name: "vitest",
-    description: "Run the tests once, with type tests unless --no-typecheck.",
+    description: "Run the tests once; `typecheck` checks their types.",
     packageName: packages.vitest,
     message: "Running the tests...",
     action() {
@@ -179,7 +179,7 @@ const builtins: readonly CommandDeclaration[] = [
   }),
   defineToolCommand({
     name: "vitest:watch",
-    description: "Run the tests in watch mode, with type tests unless --no-typecheck.",
+    description: "Run the tests in watch mode; `typecheck` checks their types.",
     packageName: packages.vitest,
     action() {
       return import("#bin/engrenage/actions/vitestWatch");

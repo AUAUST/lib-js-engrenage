@@ -12,12 +12,11 @@ entries:
     done: colocated tests are supported, or explicitly rejected with a reason.
     created: 2026-11-22T00:00:00Z
   - id: BL-657743
-    title: '`vitest --typecheck` summary prints "Type Errors no errors" beside unhandled TypeCheckErrors'
-    why: friction ×1, maybe ×3 with the "type check of tests" lines; the run fails while the summary says it passed.
-    want: the summary counting errors in source files; investigate the engrenage Vitest config or reporter.
+    title: Vitest's typecheck summary always prints "Type Errors no errors"
+    want: an upstream Vitest issue, filed by the user since agents write only to AUAUST repositories
     facts:
-      - "Vitest's summary counts tests whose meta.typecheck is set, which only file tasks carry: never counts (vitest 5.0.5 to 5.1.2 summary, astCollectFileInformation)"
-      - engrenage vitest adds --typecheck by default; the gate's typecheck step checks the same test files with tsc
+      - The summary counts tests whose meta.typecheck is set, which only file tasks carry (vitest 5.0.5 to 5.1.2, astCollectFileInformation)
+      - Engrenage stopped adding --typecheck (#1132), so this affects only runs that opt in
     created: 2026-11-22T00:00:00Z
   - id: BL-e7a4a2
     title: Vitest typecheck drops a test file's file-level type errors once a test in it fails

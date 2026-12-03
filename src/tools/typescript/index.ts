@@ -17,6 +17,7 @@ export { resolveSourceDeclarationsFile } from "#tools/typescript/operations/reso
 export { resolveTscArguments } from "#tools/typescript/operations/resolveTscArguments";
 export { resolveTscDistArguments } from "#tools/typescript/operations/resolveTscDistArguments";
 export { describeUncheckedInstances } from "#tools/typescript/utils/describeUncheckedInstances";
+export { describeUncheckedTests } from "#tools/typescript/utils/describeUncheckedTests";
 export { inferType } from "#tools/typescript/utils/inferType";
 export { resolveImportSpecifier } from "#tools/typescript/utils/resolveImportSpecifier";
 export { typescript } from "#tools/typescript/utils/typescript";
@@ -33,6 +34,7 @@ export type * from "#tools/typescript/types/BarrelPlan";
 export type * from "#tools/typescript/types/DefineDeclarations";
 export type * from "#tools/typescript/types/ImportTarget";
 export type * from "#tools/typescript/types/ModuleMatcher";
+export type * from "#tools/typescript/types/SkippedInstance";
 export type * from "#tools/typescript/types/TypescriptOptions";
 // @end
 export type { ApiGroup } from "#project/baseline/index";

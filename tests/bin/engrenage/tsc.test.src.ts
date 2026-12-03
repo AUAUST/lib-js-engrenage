@@ -199,13 +199,20 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
 describe("engrenage typecheck environments", { timeout: binaryTimeout }, () => {
   test("names an environment with check: false as not type-checked", async () => {
     createSolution(
-      'import { value } from "../src/index.ts";\n\nexport const text: string = value;\n',
+      'import { value } from "../src/index.ts";\n\nexport const text: number = value;\n',
       {
-        "engrenage.config.ts": "export default { environments: { tests: { tsconfig: { check: false } } }, tooling: false };\n",
+        "engrenage.config.ts": "export default { environments: { src: { tsconfig: { check: false } } }, tooling: false };\n",
         "tsconfig.json": JSON.stringify({
-          compilerOptions: { noEmit: true },
+          compilerOptions: {
+            allowImportingTsExtensions: true,
+            noEmit: true,
+          },
           files: [],
-          references: [{ path: "./tsconfig.src.json" }],
+          references: [
+            {
+              path: "./tsconfig.tests.json",
+            },
+          ],
         }),
       },
     );
@@ -217,8 +224,40 @@ describe("engrenage typecheck environments", { timeout: binaryTimeout }, () => {
     expect(reporter.messages).toContainEqual(
       expect.objectContaining({
         level: "info",
+        text: "Not type-checked: src (check: false)",
+      }),
+    );
+  });
+
+  test("warns that nothing type-checks a skipped tests environment, and carries on", async () => {
+    createSolution("export const text: string = 1;\n", {
+      "engrenage.config.ts": "export default { environments: { tests: { tsconfig: { check: false } } }, tooling: false };\n",
+      "tsconfig.json": JSON.stringify({
+        compilerOptions: { noEmit: true },
+        files: [],
+        references: [{ path: "./tsconfig.src.json" }],
+      }),
+    });
+
+    const reporter = await runDefinition(engrenage, "typecheck");
+
+    expect(process.exitCode).toBe(0);
+
+    expect(reporter.messages).toContainEqual(
+      expect.objectContaining({
+        level: "warn",
+        text: "Test files not type-checked, and no other check types them: tests (check: false)",
+      }),
+    );
+
+    expect(reporter.messages).not.toContainEqual(
+      expect.objectContaining({
         text: "Not type-checked: tests (check: false)",
       }),
+    );
+
+    expect((await checkTypes(await loadValidatedConfig())).warnings).toBe(
+      "Test files not type-checked, and no other check types them: tests (check: false)",
     );
   });
 

@@ -11,13 +11,14 @@ import { partitionInstanceTsconfigs } from "#tools/typescript/operations/partiti
 import { resolveTscProjectArguments } from "#tools/typescript/operations/resolveTscProjectArguments";
 import { describeSkippedInstance } from "#tools/typescript/utils/describeSkippedInstance";
 import type { LoadedConfig } from "#project/config/index";
+import type { SkippedInstance } from "#tools/typescript/types/SkippedInstance";
 
 async function listUnconfiguredInstances(
   config: LoadedConfig,
-): Promise<readonly string[]> {
+): Promise<readonly SkippedInstance[]> {
   const { placements, instances } = await listActiveInstances(config);
 
-  const described = await Promise.all(
+  const unconfigured = await Promise.all(
     instances
       .filter(({ tsconfig }) => !tsconfig)
       .map(async ({ instance }) => {
@@ -35,18 +36,23 @@ async function listUnconfiguredInstances(
           }))
         );
 
-        return holdsTypescript
-          ? [describeSkippedInstance(instance, "no tsconfig")]
-          : [];
+        return holdsTypescript ? [{ instance, reason: "no tsconfig" }] : [];
       }),
   );
 
-  return described.flat();
+  return unconfigured.flat();
 }
 
-async function listSkippedTsconfigs(
-  config: LoadedConfig,
-): Promise<readonly string[]> {
+function describe(skipped: readonly SkippedInstance[]): string[] {
+  return skipped.map(({ instance, reason }) => {
+    return describeSkippedInstance(instance, reason);
+  });
+}
+
+async function listSkippedTsconfigs(config: LoadedConfig): Promise<{
+  skipped: readonly string[];
+  skippedTests: readonly string[];
+}> {
   const [{ checked, skipped }, unconfigured] = await Promise.all([
     partitionInstanceTsconfigs(config),
     listUnconfiguredInstances(config),
@@ -54,22 +60,31 @@ async function listSkippedTsconfigs(
 
   const unchecked = [...skipped, ...unconfigured];
 
-  if (checked.length > 0) {
-    return unchecked;
+  if (checked.length === 0) {
+    throw new Error(
+      unchecked.length === 0
+        ? "No environment is type-checked: none holds a file in its languages"
+        : `No environment is type-checked: ${describe(unchecked).join(", ")}`,
+    );
   }
 
-  throw new Error(
-    unchecked.length === 0
-      ? "No environment is type-checked: none holds a file in its languages"
-      : `No environment is type-checked: ${unchecked.join(", ")}`,
-  );
+  // @debt the tests environment is matched by its literal name, as across the codebase: no constant or registration field marks the environment Vitest runs
+  function isTests({ instance }: SkippedInstance): boolean {
+    return instance.environment === "tests";
+  }
+
+  return {
+    skipped: describe(unchecked.filter((entry) => !isTests(entry))),
+    skippedTests: describe(unchecked.filter(isTests)),
+  };
 }
 
 /**
  * The arguments of each `tsc` run checking an instance tsconfig the base tsconfig
  * references, with a description of each instance it skips, those holding
- * TypeScript files without a tsconfig included; `args` naming a project run
- * alone, as given, skipping none.
+ * TypeScript files without a tsconfig included, the tests environment's apart
+ * since nothing else checks their types; `args` naming a project run alone,
+ * as given, skipping none.
  *
  * @throws When `args` name no project and no instance tsconfig is checked.
  */
@@ -79,9 +94,12 @@ export async function resolveTscArguments(
 ): Promise<{
   runs: string[][];
   skipped: readonly string[];
+  skippedTests: readonly string[];
 }> {
-  const skipped = hasOption(args, [...tscBuildOptions, ...tscProjectOptions])
-    ? []
+  const { skipped, skippedTests } = (
+    hasOption(args, [...tscBuildOptions, ...tscProjectOptions])
+  )
+    ? { skipped: [], skippedTests: [] }
     : await listSkippedTsconfigs(config);
 
   return {
@@ -91,5 +109,6 @@ export async function resolveTscArguments(
       await config.resolve("tsconfigPath"),
     ),
     skipped,
+    skippedTests,
   };
 }
