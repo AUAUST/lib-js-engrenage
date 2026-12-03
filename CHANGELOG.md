@@ -1,5 +1,58 @@
 # @auaust/engrenage
 
+## 0.20.0
+
+### Minor Changes
+
+- [`e52f45c`](https://github.com/AUAUST/lib-js-engrenage/commit/e52f45c318e2b36f59c69751e76183cb576e7597) Thanks [@apademide](https://github.com/apademide)! - - Key command option values by their names in camelCase, `--duplicate-of` as `duplicateOf`
+  - Accept directories, `<path>:<start>-<end>` ranges, issues and whole repositories as backlog sites, storing issues as `<owner>/<repo>#<n>`
+  - Accept the category of `metalbrain backlog list` and the category and title of `metalbrain backlog add` as arguments or options
+  - Name the flag to repeat when a value follows a list option's value
+
+- [`25775b0`](https://github.com/AUAUST/lib-js-engrenage/commit/25775b08b3b33dab12ee7ba776ced85809357690) Thanks [@apademide](https://github.com/apademide)! - - Pass a gate step's changes to its `GateRun` as one `GateChanges` value, `{ files, removed }`, exported from `@auaust/engrenage/extensions`
+  - Show again the warnings of the passing gate run whose stamp a later run reuses
+
+- [`c8fdad1`](https://github.com/AUAUST/lib-js-engrenage/commit/c8fdad1a2792c3d49fea169954853f410616034e) Thanks [@apademide](https://github.com/apademide)! - - Apply the `debug` config key from the run's first config load, so `debug: true` also prints info reports and the run's timings, not only a failure's stack
+  - Resolve the config once per CLI run, every command of a chain and the failure report reading it
+  - Give the run context a `run` shared by every invocation of a chain, holding the run's reporter, `enableDebug` and `read`, which holds each `RunSlot`'s value once per run
+  - Pass the run context to `RunSettings.resolveDebug`, which now settles the level through `run.enableDebug` instead of returning it
+
+- [`48cf2df`](https://github.com/AUAUST/lib-js-engrenage/commit/48cf2df34c83e3f2dddd0913c445286adfb272cd) Thanks [@apademide](https://github.com/apademide)! - - Stop adding `--typecheck` to `engrenage vitest`, `vitest:watch`, `vitest:dist` and the gate's Vitest check, leaving type errors to `engrenage typecheck`
+  - Warn in `engrenage typecheck` and the gate when no check types the tests environment's files
+
+### Patch Changes
+
+- [`7169293`](https://github.com/AUAUST/lib-js-engrenage/commit/7169293c1ef99bdf5fc2839d6a28f3031de85995) Thanks [@apademide](https://github.com/apademide)! - - Name the line listing the missing module in the stale-barrel error, not the first line naming a module of that name
+  - Report the loaders and layers failing on one cause, an invalid config included, in one warning naming each
+  - Name the extensions and scripts loaders in their errors, and let a command loader take a `label` naming it
+  - Print a command's help when one of its layers fails, warning for that layer
+  - Fail on a run option given twice in one invocation with different values
+
+- [`3b2e39b`](https://github.com/AUAUST/lib-js-engrenage/commit/3b2e39b5c99fd05133a37e6c12a8be9ef5c1d692) Thanks [@apademide](https://github.com/apademide)! - - Accept a draft as `<slug>`, `new-<slug>` or `#{new-<slug>}` in `metalbrain planning issue check` and `publish`
+  - Refuse a slug made only of digits in `metalbrain planning issue create`
+  - Print the issue's gist before its comments in `metalbrain planning issue read --comments`
+  - Judge **Provides** lines in `publish` against the local drafts `check` reads
+  - Skip **Provides** lines whose plan is not local in `check` and `publish`, printing an info line naming the issue it is above
+
+- [`3a97ed3`](https://github.com/AUAUST/lib-js-engrenage/commit/3a97ed30391290ed376e82d49917dc747e1275f5) Thanks [@apademide](https://github.com/apademide)! - - Print the entries `metalbrain show` finds and list the IDs naming no open entry, without failing
+  - Add `tap` and `merge` to the `pending` log
+  - Remove optional log fields with `<log> update <id> --unset <field>`
+  - Name an unknown command before the options following it
+  - Record agent runs whose thoroughness state file is unreadable, warning with the file in `metalbrain agents stats`
+
+- [`234dd63`](https://github.com/AUAUST/lib-js-engrenage/commit/234dd634203e8f7210ff8e4142349ea618b4991c) Thanks [@apademide](https://github.com/apademide)! - - Inset human output by two spaces and frame it with a blank line before and after
+  - Paint titles and tree group headings in human output as bold badges on a colored background
+  - Set tree group headings in human output apart by gap lines, each joined to its branch by a rule
+  - Branch every level of human trees, record IDs drawn as gray badges
+  - Add the optional `heading` flag and `tag` identifier to `TreeNode` and the optional `finish` method to `Printer`
+  - Report record kinds and categories in JSON output as heading nodes without a trailing colon, and record IDs as node tags apart from their text
+
+- [`038a3e2`](https://github.com/AUAUST/lib-js-engrenage/commit/038a3e2c31611342fa9f5ea8c71ef2ef0153704e) Thanks [@apademide](https://github.com/apademide)! - - Resolve the paths, directories and globs given to tool commands from the directory the command was invoked from, a package script's included
+  - Skip the paths that match no file in `eslint:fix`, `prettier` and `prettier:check`
+  - Fail on a command group's own option given before its subcommand instead of ignoring it
+
+- [`18054bb`](https://github.com/AUAUST/lib-js-engrenage/commit/18054bb6f3871c990e3579b5c08525b2b904649c) Thanks [@apademide](https://github.com/apademide)! - - Show every test's console output in `engrenage vitest`, `vitest:watch`, `vitest:coverage` and `vitest:dist` unless `--silent` is given
+
 ## 0.19.0
 
 ### Minor Changes
