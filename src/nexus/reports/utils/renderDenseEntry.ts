@@ -5,7 +5,8 @@ import type { ReportEntry } from "#nexus/reports/types/ReportEntry";
 
 const plain: EntryPainter = {
   text: readReportText,
-  heading: (line) => line,
+  heading: readReportText,
+  group: (text) => `${readReportText(text)}:`,
   mark: (mark) => mark,
 };
 

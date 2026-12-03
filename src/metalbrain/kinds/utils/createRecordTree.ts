@@ -15,7 +15,8 @@ function groupNodes(
   return [...Map.groupBy(records, ({ group }) => group)].map(
     ([group, entries]) => {
       return {
-        label: `${group}:`,
+        label: group,
+        heading: true,
         children: entries.map((record) => {
           return toNode(kind, record);
         }),
@@ -36,7 +37,8 @@ export function createRecordTree(
   const kinds = [...Map.groupBy(records, ({ kind }) => kind)].map(
     ([kind, entries]) => {
       return {
-        label: `${kind.name}:`,
+        label: kind.name,
+        heading: true,
         children: groupNodes(kind, entries, toNode),
       };
     },

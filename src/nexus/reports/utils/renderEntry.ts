@@ -44,7 +44,7 @@ function renderNodes(
     after,
   } = glyphs[compact ? "compact" : "ruled"];
 
-  return nodes.flatMap(({ label, children }, index) => {
+  return nodes.flatMap(({ label, children, heading = false }, index) => {
     const isLast = index === nodes.length - 1;
 
     const lead = branched ? `${prefix}${isLast ? last : branch}` : prefix;
@@ -52,7 +52,7 @@ function renderNodes(
     const nested = branched ? `${prefix}${isLast ? after : through}` : prefix;
 
     return [
-      `${painter.mark(lead)}${painter.text(label)}`,
+      `${painter.mark(lead)}${heading ? painter.group(label) : painter.text(label)}`,
       ...renderNodes(
         children,
         {
@@ -104,9 +104,7 @@ function renderTable(
     return `${prefix}${padded.join(indent)}`.trimEnd();
   });
 
-  return title === undefined
-    ? lines
-    : [painter.heading(painter.text(title)), ...lines];
+  return title === undefined ? lines : [painter.heading(title), ...lines];
 }
 
 /**
@@ -135,7 +133,7 @@ export function renderEntry(
     }
 
     case "title": {
-      return [painter.heading(painter.text(entry.text))];
+      return [painter.heading(entry.text)];
     }
 
     case "completion": {

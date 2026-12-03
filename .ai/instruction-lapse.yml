@@ -349,3 +349,13 @@ entries:
     happened: worker killed processes by command-line pattern machine-wide
     expected: end only its own process, by PID or the tool timeout
     created: 2026-12-02T19:16:40Z
+  - id: IL-d37cef
+    subject: accept-only deviation sent to consultant
+    happened: "walk #1113: consultants 4, 5b, 7, 8b only accepted worker deviations, no issue or decision changed"
+    expected: walker accepts a deviation within the leaf Done when without a consultant run
+    created: 2026-12-02T19:56:17Z
+  - id: IL-ebd59f
+    subject: plan size estimate without basis
+    happened: 'shaper (session "Generalizing issue planning tool") sized plan #1113: domain ~150-250 lines, guard ~20 lines; read alone landed +1120 source, guard ~+1230'
+    expected: size estimate derived from a measured basis, or none
+    created: 2026-12-02T19:56:18Z

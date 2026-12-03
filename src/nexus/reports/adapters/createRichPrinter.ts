@@ -24,6 +24,14 @@ const spanFormats = {
   muted: "dim",
 } as const satisfies Record<SpanStyle, TextFormat>;
 
+const badgeFormat = [
+  "bold",
+  "bgBlue",
+  "whiteBright",
+] as const satisfies TextFormat;
+
+const margin = "  ";
+
 const leads = {
   error: { glyph: "✖", format: "red" },
   warn: { glyph: "⚠", format: "yellow" },
@@ -51,7 +59,7 @@ function createPainter(
   dimmed: boolean,
 ): EntryPainter {
   function style(format: TextFormat, text: string): string {
-    return styleText(format, text, { stream });
+    return text === "" ? text : styleText(format, text, { stream });
   }
 
   function text(reported: ReportText): string {
@@ -70,8 +78,10 @@ function createPainter(
           .join("");
   }
 
-  function heading(line: string): string {
-    return style("bold", line);
+  function heading(reported: ReportText): string {
+    const plain = readReportText(reported);
+
+    return dimmed ? style("dim", plain) : style(badgeFormat, ` ${plain} `);
   }
 
   function mark(line: string): string {
@@ -81,6 +91,7 @@ function createPainter(
   return {
     text,
     heading,
+    group: heading,
     mark,
   };
 }
@@ -120,12 +131,14 @@ function decorate(
 }
 
 /**
- * Creates a printer of colored, spaced text for a person, errors and warnings
- * led by a glyph, debug dimmed; results and completion lines go to stdout,
+ * Creates a printer for a person: colored text inset and framed by blank lines,
+ * titles as badges, debug dimmed; results and completion lines to stdout,
  * the rest to stderr.
  */
-export function createRichPrinter(): Printer {
+export function createRichPrinter(): Required<Printer> {
   let printed: "nothing" | "line" | "block" = "nothing";
+
+  let last: NodeJS.WriteStream | undefined;
 
   /** @observing */
   function print(entry: ReportEntry, kind: ReportKind) {
@@ -143,12 +156,33 @@ export function createRichPrinter(): Printer {
 
     const block = entry.kind !== "line" && entry.kind !== "stack";
 
-    const spaced = printed === "block" || (printed === "line" && block);
+    const spaced = printed !== "line" || block;
 
-    stream.write(`${spaced ? "\n" : ""}${lines.join("\n")}\n`);
+    const inset = lines
+      .join("\n")
+      .split("\n")
+      .map((line) => {
+        return line === "" ? line : `${margin}${line}`;
+      });
+
+    stream.write(`${spaced ? "\n" : ""}${inset.join("\n")}\n`);
 
     printed = block ? "block" : "line";
+
+    last = stream;
   }
 
-  return { print };
+  /** @observing */
+  function finish() {
+    last?.write("\n");
+
+    printed = "nothing";
+
+    last = undefined;
+  }
+
+  return {
+    print,
+    finish,
+  };
 }

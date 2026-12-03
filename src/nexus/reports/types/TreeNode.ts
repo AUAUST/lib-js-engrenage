@@ -6,4 +6,8 @@ import type { ReportText } from "#nexus/reports/types/ReportText";
 export interface TreeNode {
   readonly label: ReportText;
   readonly children: readonly TreeNode[];
+  /**
+   * Whether the label names the group its children form, rather than an item.
+   */
+  readonly heading?: boolean;
 }

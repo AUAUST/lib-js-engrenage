@@ -371,7 +371,7 @@ export async function runProgram(
     );
   } catch (error) {
     if (runSignal.aborted) {
-      return;
+      return void printer?.finish?.();
     }
 
     if (!output.settled) {
@@ -411,4 +411,6 @@ export async function runProgram(
   if (!runSignal.aborted) {
     reportTimings();
   }
+
+  printer?.finish?.();
 }

@@ -1275,3 +1275,8 @@ entries:
     tried: cat > /dev/null before a heredoc python call
     stopped: call hung to timeout; killed it, applied edit with the edit tool
     created: 2026-12-02T19:29:48Z
+  - id: FR-37dbe0
+    subject: cat -A on macOS
+    tried: cat -A to show escape codes
+    stopped: BSD cat lacks -A; used cat -v
+    created: 2026-12-03T14:12:34Z

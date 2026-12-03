@@ -118,7 +118,7 @@ describe("jsonPrinter", () => {
 });
 
 describe("createRichPrinter", () => {
-  test("colors semantic styles and spaces blocks apart from lines", () => {
+  test("colors semantic styles, insets lines and spaces blocks apart from lines", () => {
     vi.stubEnv("FORCE_COLOR", "1");
     vi.stubEnv("NO_COLOR", undefined);
 
@@ -135,7 +135,7 @@ describe("createRichPrinter", () => {
     printer.print(completionEntry([styled("failure", "Failed")]), "complete");
 
     expect(stdout()).toBe(
-      "\u001B[32mok\u001B[39m \u001B[36ma.ts\u001B[39m\nplain\n\n\u001B[31m✖\u001B[39m \u001B[31mFailed\u001B[39m\n",
+      "\n  \u001B[32mok\u001B[39m \u001B[36ma.ts\u001B[39m\n  plain\n\n  \u001B[31m✖\u001B[39m \u001B[31mFailed\u001B[39m\n",
     );
   });
 
@@ -147,6 +147,33 @@ describe("createRichPrinter", () => {
 
     createRichPrinter().print(lineEntry([styled("path", "a.ts")]), "warn");
 
-    expect(stderr()).toBe("⚠ a.ts\n");
+    expect(stderr()).toBe("\n  ⚠ a.ts\n");
+  });
+
+  test("paints titles and tree headings as badges and closes the output with a blank line", () => {
+    vi.stubEnv("FORCE_COLOR", "1");
+    vi.stubEnv("NO_COLOR", undefined);
+
+    const { stdout } = captureWrites();
+
+    const printer = createRichPrinter();
+
+    printer.print(
+      treeEntry([
+        {
+          label: "backlog",
+          heading: true,
+          children: [],
+        },
+      ]),
+      "log",
+    );
+
+    printer.print(lineEntry("broken", { fix: "do x" }), "log");
+    printer.finish();
+
+    expect(stdout()).toBe(
+      "\n  \u001B[1m\u001B[44m\u001B[97m backlog \u001B[39m\u001B[49m\u001B[22m\n\n  broken\n    do x\n\n",
+    );
   });
 });

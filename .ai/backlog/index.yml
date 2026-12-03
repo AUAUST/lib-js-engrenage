@@ -341,6 +341,7 @@ records:
     - BL-459f7b
     - BL-f7ccb8
     - BL-cfc8c2
+    - BL-2ae6a8
 spec-migration:
   purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is expected to break and what must be handled before walks resume."
   entries:

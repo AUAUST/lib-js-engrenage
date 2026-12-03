@@ -9,9 +9,13 @@ export interface EntryPainter {
    */
   text(text: ReportText): string;
   /**
-   * Paints a heading line.
+   * Paints a title: a title entry's or a table's.
    */
-  heading(line: string): string;
+  heading(text: ReportText): string;
+  /**
+   * Paints the label of a tree node heading the group its children form.
+   */
+  group(text: ReportText): string;
   /**
    * Paints the marks around reported text: glyphs, bullets and durations.
    */

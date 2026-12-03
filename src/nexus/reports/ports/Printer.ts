@@ -10,4 +10,8 @@ export interface Printer {
    * Renders `entry`, reported through `kind`; never filters it.
    */
   print(entry: ReportEntry, kind: ReportKind): void;
+  /**
+   * Ends the run's output, once it prints no more entries.
+   */
+  finish?(): void;
 }
