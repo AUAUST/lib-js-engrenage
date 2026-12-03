@@ -27,11 +27,7 @@ describe("runGate", { timeout: binaryTimeout }, () => {
 
     expect(failures).toEqual([]);
 
-    expect(checked).toMatchObject({
-      steps: expect.arrayContaining(["typecheck"]),
-      scope: 1,
-      reused: false,
-    });
+    expect(checked).toEqual({ scope: 1, reused: false });
 
     expect(map(timings.groups, ({ name }) => name)).toEqual([
       "local",
@@ -287,13 +283,16 @@ describe("runGate", { timeout: binaryTimeout }, () => {
 
     const config = await loadConfig(project.root);
 
-    const { failures, checked } = await runGate(config, {
+    const { failures, timings } = await runGate(config, {
       mode: "all",
       skip: ["typecheck", "prettier", "exit 3"],
     });
 
     expect(failures).toEqual([]);
-    expect(checked.steps).not.toContain("typecheck");
+
+    expect(
+      timings.groups.flatMap(({ steps }) => steps.map(({ name }) => name)),
+    ).not.toContain("typecheck");
 
     await expect(
       runGate(config, { mode: "all", skip: ["absent"] }),
@@ -423,7 +422,7 @@ describe("runGate", { timeout: binaryTimeout }, () => {
     );
   });
 
-  test("passes a synced project with a pnpm warning under sync --check", async () => {
+  test("passes a synced project with a pnpm warning under sync --check, shown again from the stamp", async () => {
     const { project } = await createGateRepository();
 
     project.write(
@@ -470,6 +469,13 @@ describe("runGate", { timeout: binaryTimeout }, () => {
     expect(warnings).toContainEqual({
       step: "sync --check",
       output: expect.stringContaining("engrenage pnpm upgrade"),
+    });
+
+    expect(
+      await runGate(await loadConfig(project.root), { mode: "worktree" }),
+    ).toMatchObject({
+      warnings,
+      checked: { reused: true },
     });
   });
 });

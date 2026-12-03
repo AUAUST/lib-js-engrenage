@@ -1,9 +1,5 @@
-import type { GateFailure } from "#workflows/gate/types/GateFailure";
-import type { GateWarning } from "#workflows/gate/types/GateWarning";
+import type { GateEntry } from "#workflows/gate/types/GateEntry";
 
-export function formatGateEntry({
-  step,
-  output,
-}: GateFailure | GateWarning): string {
+export function formatGateEntry({ step, output }: GateEntry): string {
   return `${step}\n${output.trimEnd()}\n`;
 }

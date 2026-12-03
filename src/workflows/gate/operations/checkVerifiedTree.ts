@@ -3,7 +3,7 @@ import { toArray } from "@auaust/toolkit/array";
 
 import { runGit, type ChangeMode } from "#tools/git/index";
 import type { Directory } from "#types/Directory";
-import type { GateFailure } from "#workflows/gate/types/GateFailure";
+import type { GateEntry } from "#workflows/gate/types/GateEntry";
 import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity";
 
 /**
@@ -15,7 +15,7 @@ export async function checkVerifiedTree(
   mode: ChangeMode,
   verified: TreeIdentity,
   current: TreeIdentity,
-): Promise<GateFailure | undefined> {
+): Promise<GateEntry | undefined> {
   const changed: (readonly [string, string])[] = [];
 
   if (verified.committable !== current.committable) {

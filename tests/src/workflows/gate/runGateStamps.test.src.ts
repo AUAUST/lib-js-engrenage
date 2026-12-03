@@ -63,11 +63,7 @@ describe("runGate", { timeout: binaryTimeout }, () => {
     expect(reused).toMatchObject({
       failures: [],
       warnings: [],
-      checked: {
-        steps: [],
-        scope: 1,
-        reused: true,
-      },
+      checked: { scope: 1, reused: true },
     });
 
     expect(map(reused.timings.groups, ({ name }) => name)).toEqual([

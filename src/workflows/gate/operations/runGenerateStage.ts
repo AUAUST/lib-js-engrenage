@@ -1,8 +1,8 @@
 import { listUnstagedFiles, runGit, type ChangeMode } from "#tools/git/index";
 import { runSteps } from "#workflows/gate/operations/runSteps";
+import type { GateChanges } from "#project/gate/index";
 import type { Directory } from "#types/Directory";
 import type { GateStep } from "#workflows/gate/apis/GateStep";
-import type { GateChanges } from "#workflows/gate/types/GateChanges";
 import type { StepsOutcome } from "#workflows/gate/types/StepsOutcome";
 
 const group = "generate";

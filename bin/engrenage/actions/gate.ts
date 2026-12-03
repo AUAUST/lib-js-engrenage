@@ -88,7 +88,7 @@ export default async function ({
   });
 
   if (printReport(report)) {
-    reporter.complete(formatGateCoverage(report.checked));
+    reporter.complete(formatGateCoverage(report.checked, report.timings));
   }
 
   reporter.log(

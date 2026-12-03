@@ -1,11 +1,10 @@
 import { reportClones } from "#tools/jscpd/operations/reportClones";
 import type { LoadedConfig } from "#project/config/index";
-import type { GateResult } from "#project/gate/index";
-import type { Files } from "#types/Files";
+import type { GateChanges, GateResult } from "#project/gate/index";
 
 export async function warnClones(
   config: LoadedConfig,
-  files: Files,
+  { files }: GateChanges,
 ): Promise<GateResult> {
   const report = await reportClones(config, { files });
 

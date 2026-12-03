@@ -1,5 +1,9 @@
+import { flatMap } from "@auaust/toolkit/array";
+
 import { styled, type ReportText } from "#nexus/reports/index";
+import { listStageGroups } from "#workflows/gate/utils/listStageGroups";
 import type { GateCoverage } from "#workflows/gate/types/GateCoverage";
+import type { GateTimings } from "#workflows/gate/types/GateTimings";
 
 function formatScope(scope: GateCoverage["scope"]): string {
   if (scope === "project") {
@@ -9,11 +13,14 @@ function formatScope(scope: GateCoverage["scope"]): string {
   return scope === 1 ? "1 changed file" : `${scope} changed files`;
 }
 
-export function formatGateCoverage({
-  steps,
-  scope,
-  reused,
-}: GateCoverage): ReportText {
+/**
+ * States what a passing run checked: the steps its `timings` name, in the order
+ * their groups started, over its scope.
+ */
+export function formatGateCoverage(
+  { scope, reused }: GateCoverage,
+  { groups }: GateTimings,
+): ReportText {
   if (scope === 0) {
     return "Gate checked nothing: no change to check";
   }
@@ -24,6 +31,10 @@ export function formatGateCoverage({
       ` an earlier run passed the same ${formatScope(scope)}`,
     ];
   }
+
+  const steps = flatMap(listStageGroups(groups), (group) => {
+    return group.steps.map(({ name }) => name);
+  });
 
   if (steps.length === 0) {
     return `Gate checked nothing: no step applies to ${formatScope(scope)}`;

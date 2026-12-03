@@ -7,9 +7,8 @@ import { parseJson } from "#foundation/json/index";
 import { validate } from "#foundation/options/index";
 import { readCommittedFile, readRenamedFiles } from "#tools/git/index";
 import type { LoadedConfig } from "#project/config/index";
-import type { GateResult } from "#project/gate/index";
+import type { GateChanges, GateResult } from "#project/gate/index";
 import type { File } from "#types/File";
-import type { Files } from "#types/Files";
 
 const suppressionsSchema = record(
   string(),
@@ -28,7 +27,7 @@ function readSuppressions(content: string | undefined, file: File) {
  */
 export async function checkSuppressions(
   config: LoadedConfig,
-  files: Files,
+  { files }: GateChanges,
 ): Promise<GateResult> {
   const { root } = config.context;
 

@@ -62,6 +62,7 @@ export type {
   LoadedConfig,
 } from "#project/config/index";
 export type {
+  GateChanges,
   GateCheck,
   GateResult,
   GateRun,

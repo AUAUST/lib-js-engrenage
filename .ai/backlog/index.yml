@@ -156,6 +156,7 @@ configuration:
     - BL-9303dc
     - BL-eaff24
     - BL-781fa6
+    - BL-4116cd
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:
@@ -233,7 +234,6 @@ gate:
   entries:
     - BL-a5cebb
     - BL-0dfc57
-    - BL-b5eba9
     - BL-9b78aa
     - BL-79f585
     - BL-4d0247

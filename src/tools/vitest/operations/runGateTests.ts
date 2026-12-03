@@ -8,7 +8,11 @@ import {
   type NamespaceStructure,
 } from "#batiment/structure/index";
 import { packages } from "#constants";
-import { runGateBinary, type GateResult } from "#project/gate/index";
+import {
+  runGateBinary,
+  type GateChanges,
+  type GateResult,
+} from "#project/gate/index";
 import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader";
 import type { LoadedConfig } from "#project/config/index";
 import type { Directory } from "#types/Directory";
@@ -113,7 +117,7 @@ function mergeResults(results: readonly GateResult[]): GateResult {
 
 export async function runGateTests(
   config: LoadedConfig,
-  files: Files,
+  { files }: GateChanges,
 ): Promise<GateResult> {
   const { root } = config.context;
 

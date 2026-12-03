@@ -33,10 +33,10 @@ export async function listStageSteps(
     steps[entry.stage].push({
       audience: entry.audience,
       name: entry.name,
-      async run(files, removed) {
+      async run(changes) {
         const run = await loadLazy(entry);
 
-        return run(config, files, removed);
+        return run(config, changes);
       },
     });
   }

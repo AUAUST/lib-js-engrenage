@@ -3,14 +3,35 @@ import { expect, test } from "vitest";
 import { readReportText } from "#nexus/reports/index";
 import { formatGateCoverage } from "#workflows/gate/index";
 
-test("names the steps that passed and the files they checked", () => {
+test("names the steps that ran, leaving out the gate's bookkeeping", () => {
   expect(
     readReportText(
-      formatGateCoverage({
-        steps: ["prettier", "typecheck"],
-        scope: 2,
-        reused: false,
-      }),
+      formatGateCoverage(
+        {
+          scope: 2,
+          reused: false,
+        },
+        {
+          groups: [
+            {
+              name: "fixes",
+              duration: 2,
+              steps: [{ name: "prettier", duration: 2 }],
+            },
+            {
+              name: "checks",
+              duration: 3,
+              steps: [{ name: "typecheck", duration: 3 }],
+            },
+            {
+              name: "tree",
+              duration: 1,
+              steps: [{ name: "identity", duration: 1 }],
+            },
+          ],
+          duration: 6,
+        },
+      ),
     ),
   ).toBe("Gate passed: prettier, typecheck on 2 changed files");
 });
@@ -18,11 +39,10 @@ test("names the steps that passed and the files they checked", () => {
 test("states that a run without changes checked nothing", () => {
   expect(
     readReportText(
-      formatGateCoverage({
-        steps: [],
-        scope: 0,
-        reused: false,
-      }),
+      formatGateCoverage(
+        { scope: 0, reused: false },
+        { groups: [], duration: 0 },
+      ),
     ),
   ).toBe("Gate checked nothing: no change to check");
 });

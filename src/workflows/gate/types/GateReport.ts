@@ -1,7 +1,6 @@
-import type { GateFailure } from "#workflows/gate/types/GateFailure";
-import type { GateWarning } from "#workflows/gate/types/GateWarning";
+import type { GateEntry } from "#workflows/gate/types/GateEntry";
 
 export interface GateReport {
-  readonly failures: readonly GateFailure[];
-  readonly warnings: readonly GateWarning[];
+  readonly failures: readonly GateEntry[];
+  readonly warnings: readonly GateEntry[];
 }

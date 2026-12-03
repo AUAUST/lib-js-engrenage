@@ -1,11 +1,8 @@
 /**
- * What a gate run checked, so a passing run can state it.
+ * What a gate run checked, so a passing run can state it beside the steps
+ * its timings name.
  */
 export interface GateCoverage {
-  /**
-   * The names of the steps that ran, in the order their stages ran.
-   */
-  readonly steps: readonly string[];
   /**
    * How many changed files the steps checked, or `"project"` when they checked
    * the whole project.

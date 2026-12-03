@@ -35,14 +35,18 @@ describe("checkSuppressions", { timeout: binaryTimeout }, () => {
 
     project.write(file, suppress(3));
 
-    expect(await checkSuppressions(config, [file])).toEqual({
+    expect(
+      await checkSuppressions(config, { files: [file], removed: [] }),
+    ).toEqual({
       ok: false,
       output: expect.stringContaining("src/a.ts no-console: 2 → 3"),
     });
 
     project.write(file, suppress(1));
 
-    expect((await checkSuppressions(config, [file])).ok).toBe(true);
+    expect(
+      (await checkSuppressions(config, { files: [file], removed: [] })).ok,
+    ).toBe(true);
   });
 
   test("refuses a file the last commit lacks, and ignores it unchanged", async () => {
@@ -54,9 +58,14 @@ describe("checkSuppressions", { timeout: binaryTimeout }, () => {
 
     project.write(file, suppress(1));
 
-    expect((await checkSuppressions(config, [file])).ok).toBe(false);
+    expect(
+      (await checkSuppressions(config, { files: [file], removed: [] })).ok,
+    ).toBe(false);
 
-    expect((await checkSuppressions(config, ["src/a.ts"])).ok).toBe(true);
+    expect(
+      (await checkSuppressions(config, { files: ["src/a.ts"], removed: [] }))
+        .ok,
+    ).toBe(true);
   });
 
   test("accepts a moved file's suppressions, and refuses them raised", async () => {
@@ -75,11 +84,15 @@ describe("checkSuppressions", { timeout: binaryTimeout }, () => {
 
     project.write(file, suppress(2, "src/b.ts"));
 
-    expect((await checkSuppressions(config, [file])).ok).toBe(true);
+    expect(
+      (await checkSuppressions(config, { files: [file], removed: [] })).ok,
+    ).toBe(true);
 
     project.write(file, suppress(3, "src/b.ts"));
 
-    expect(await checkSuppressions(config, [file])).toEqual({
+    expect(
+      await checkSuppressions(config, { files: [file], removed: [] }),
+    ).toEqual({
       ok: false,
       output: expect.stringContaining("src/b.ts no-console: 2 → 3"),
     });
@@ -101,6 +114,8 @@ describe("checkSuppressions", { timeout: binaryTimeout }, () => {
 
     project.write(file, suppress(2, "src/b.ts"));
 
-    expect((await checkSuppressions(config, [file])).ok).toBe(true);
+    expect(
+      (await checkSuppressions(config, { files: [file], removed: [] })).ok,
+    ).toBe(true);
   });
 });

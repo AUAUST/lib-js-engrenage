@@ -1,5 +1,8 @@
-import type { GateResult, GateStepEntry } from "#project/gate/index";
-import type { Files } from "#types/Files";
+import type {
+  GateChanges,
+  GateResult,
+  GateStepEntry,
+} from "#project/gate/index";
 
 /**
  * A step as one gate stage runs it, its config already bound: a contributed step,
@@ -15,9 +18,8 @@ export interface GateStep {
    */
   readonly name: string;
   /**
-   * Checks or fixes the changed `files`, given the `removed` ones, as `GateRun`
-   * states. A result with `ok` false fails the step with its `output`, an
-   * exception with its message.
+   * Checks or fixes the `changes`, as `GateRun` states. A result with `ok` false
+   * fails the step with its `output`, an exception with its message.
    */
-  run(files: Files, removed: Files): Promise<GateResult>;
+  run(changes: GateChanges): Promise<GateResult>;
 }

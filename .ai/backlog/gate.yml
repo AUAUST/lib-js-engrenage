@@ -25,12 +25,6 @@ entries:
     why: a waiter moving away a holder can leave two holders; a reused pid blocks waiters until timeout; a signal before the release listeners leaves the lock; a signal leaves the lock released while spawned tools write; the failing-tree marker hashes after the lock release.
     want: lock acquisition and release covering signals and pid reuse (planning).
     created: 2026-11-22T00:00:00Z
-  - id: BL-b5eba9
-    title: "`GateWarning` repeats `GateFailure`'s shape"
-    sites:
-      - src/workflows/gate/types/GateWarning.ts:1
-    want: one gate entry type carrying its severity.
-    created: 2026-11-22T00:00:00Z
   - id: BL-9b78aa
     title: "`gate --worktree` in a shared checkout touches other sessions' work"
     why: "it fixes files other sessions changed, and its lint output interleaves runs from other worktrees (friction ×8; #615 › F25). #666 limits the stop gate to a session's files."

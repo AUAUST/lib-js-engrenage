@@ -1,17 +1,13 @@
 import type { LoadedConfig } from "#project/config/index";
+import type { GateChanges } from "#project/gate/ports/GateChanges";
 import type { GateResult } from "#project/gate/ports/GateResult";
-import type { Files } from "#types/Files";
-
-// @debt the changes reach a step as positional `files` and `removed` while `workflows/gate` carries them as one `GateChanges` value: one shape in this contract would serve both
 
 /**
- * Runs a step on the changed `files`, those the changes add, modify or rename
- * to, given the `removed` files the changes delete or rename away.
+ * Runs a step on the `changes` the gate verifies.
  *
  * @experimental
  */
 export type GateRun = (
   config: LoadedConfig,
-  files: Files,
-  removed: Files,
+  changes: GateChanges,
 ) => Promise<GateResult>;

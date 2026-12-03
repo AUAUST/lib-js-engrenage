@@ -1,10 +1,9 @@
 import { loadLazy } from "#foundation/modules/index";
 import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps";
 import { runSteps } from "#workflows/gate/operations/runSteps";
-import { coverSteps } from "#workflows/gate/utils/coverSteps";
 import type { LoadedConfig } from "#project/config/index";
+import type { GateChanges } from "#project/gate/index";
 import type { GateStep } from "#workflows/gate/apis/GateStep";
-import type { GateChanges } from "#workflows/gate/types/GateChanges";
 import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming";
 import type { GateRunReport } from "#workflows/gate/types/GateRunReport";
 
@@ -87,7 +86,7 @@ export async function checkProject(
     return {
       failures: generateOutcome.failures,
       warnings: [],
-      checked: coverSteps([generating], "project"),
+      checked: { scope: "project", reused: false },
     };
   }
 
@@ -101,6 +100,6 @@ export async function checkProject(
   return {
     failures: [...stepOutcome.failures, ...commandOutcome.failures],
     warnings: [],
-    checked: coverSteps([generating, checking, commands], "project"),
+    checked: { scope: "project", reused: false },
   };
 }

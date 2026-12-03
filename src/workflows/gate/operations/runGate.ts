@@ -1,10 +1,10 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import { map } from "@auaust/toolkit/array";
+import { findLast, map } from "@auaust/toolkit/array";
 import { sum } from "@auaust/toolkit/math";
 
-import { readTextFile, resolveWithin } from "#foundation/filesystem/index";
+import { resolveWithin } from "#foundation/filesystem/index";
 import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError";
 import { withProcessLock } from "#foundation/processes/index";
 import {
@@ -21,23 +21,24 @@ import { checkProject } from "#workflows/gate/operations/checkProject";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree";
 import { listStageSteps } from "#workflows/gate/operations/listStageSteps";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask";
+import { readGateStamps } from "#workflows/gate/operations/readGateStamps";
 import { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity";
 import { runGenerateStage } from "#workflows/gate/operations/runGenerateStage";
 import { runSteps } from "#workflows/gate/operations/runSteps";
-import { coverSteps } from "#workflows/gate/utils/coverSteps";
+import { isReusableStamp } from "#workflows/gate/utils/isReusableStamp";
 import type { LoadedConfig } from "#project/config/index";
+import type { GateChanges } from "#project/gate/index";
 import type { Directory } from "#types/Directory";
 import type { GateStep } from "#workflows/gate/apis/GateStep";
-import type { GateChanges } from "#workflows/gate/types/GateChanges";
+import type { GateEntry } from "#workflows/gate/types/GateEntry";
 import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming";
 import type { GateMode } from "#workflows/gate/types/GateMode";
 import type { GateRunOptions } from "#workflows/gate/types/GateRunOptions";
 import type { GateRunReport } from "#workflows/gate/types/GateRunReport";
+import type { GateStamp } from "#workflows/gate/types/GateStamp";
 import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming";
-import type { GateWarning } from "#workflows/gate/types/GateWarning";
-import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity";
 
-const stampFile = "passed";
+const stampFile = "passed.json";
 
 const stampLimit = 20;
 
@@ -50,37 +51,6 @@ const lockLabels = {
   worktree: "worktree gate",
   all: "whole-project gate",
 } as const satisfies Record<GateMode, string>;
-
-async function readStamps(file: string): Promise<readonly string[]> {
-  const content = await readTextFile(file);
-
-  return content?.split("\n").filter((line) => line !== "") ?? [];
-}
-
-function formatStamp(mode: ChangeMode, identity: TreeIdentity): string {
-  return `${mode} ${identity.head} ${identity.committable} ${identity.checked}`;
-}
-
-function isReusable(
-  stamp: string,
-  mode: ChangeMode,
-  identity: TreeIdentity,
-): boolean {
-  const [stampMode, head, committable, checked] = stamp.split(" ");
-
-  if (head !== identity.head) {
-    return false;
-  }
-
-  if (mode === "worktree") {
-    return stampMode === "worktree" && checked === identity.checked;
-  }
-
-  return (
-    committable === identity.committable &&
-    (stampMode === "worktree" || checked === identity.checked)
-  );
-}
 
 async function listLocalSteps(
   config: LoadedConfig,
@@ -99,7 +69,7 @@ async function listLocalSteps(
   const local: GateStep = {
     audience: "everyone",
     name: "local files",
-    async run(changed) {
+    async run({ files: changed }) {
       const protectedFiles = await listLocalFiles(git, root, globs, changed);
 
       return {
@@ -115,7 +85,7 @@ async function listLocalSteps(
 async function warnUnstagedChanges(
   root: Directory,
   mode: ChangeMode,
-): Promise<readonly GateWarning[]> {
+): Promise<readonly GateEntry[]> {
   if (mode !== "staged") {
     return [];
   }
@@ -161,7 +131,10 @@ async function verify(
   groups.push(local.timing);
 
   if (local.failures.length > 0) {
-    return { ...local, checked: coverSteps([localSteps], scope) };
+    return {
+      ...local,
+      checked: { scope, reused: false },
+    };
   }
 
   if (mode === "staged") {
@@ -176,7 +149,10 @@ async function verify(
           },
         ],
         warnings: [],
-        checked: coverSteps([localSteps], scope),
+        checked: {
+          scope,
+          reused: false,
+        },
       };
     }
   }
@@ -185,7 +161,7 @@ async function verify(
     return {
       failures: [],
       warnings: await warnUnstagedChanges(root, mode),
-      checked: coverSteps([localSteps], scope),
+      checked: { scope, reused: false },
     };
   }
 
@@ -195,7 +171,7 @@ async function verify(
 
   const stamp = resolveWithin(resources.path("cache.gate"), stampFile);
 
-  const stamps = agents ? await readStamps(stamp) : [];
+  const stamps = agents ? await readGateStamps(stamp) : [];
 
   if (stamps.length > 0) {
     const {
@@ -211,16 +187,15 @@ async function verify(
       steps: [{ name: "lookup", duration }],
     });
 
-    // @debt a stamped tree reports no duplicate or step warnings, so the commit after a passing stop never shows them again.
-    if (stamps.some((line) => isReusable(line, mode, initial))) {
+    const reusable = findLast(stamps, (candidate) => {
+      return isReusableStamp(candidate, mode, initial);
+    });
+
+    if (reusable !== undefined) {
       return {
         failures: [],
-        warnings: [],
-        checked: {
-          steps: [],
-          scope,
-          reused: true,
-        },
+        warnings: reusable.warnings,
+        checked: { scope, reused: true },
       };
     }
   }
@@ -244,7 +219,7 @@ async function verify(
     return {
       failures: [...local.failures, ...generateOutcome.failures],
       warnings: [...local.warnings, ...generateOutcome.warnings],
-      checked: coverSteps([localSteps, generate], scope),
+      checked: { scope, reused: false },
     };
   }
 
@@ -255,7 +230,7 @@ async function verify(
   if (files.length === 0) {
     return {
       ...generateOutcome,
-      checked: coverSteps([localSteps, generate], scope),
+      checked: { scope, reused: false },
     };
   }
 
@@ -333,13 +308,24 @@ async function verify(
     failures.push(changed);
   }
 
+  const reported = [...duplicates, ...stepWarnings];
+
   if (agents && failures.length === 0) {
     await timeTree("stamp", async () => {
       await mkdir(dirname(stamp), { recursive: true });
 
+      const stamped: GateStamp[] = [
+        ...stamps,
+        {
+          mode,
+          identity: verified,
+          warnings: reported,
+        },
+      ];
+
       await writeFile(
         stamp,
-        `${[...stamps, formatStamp(mode, verified)].slice(-stampLimit).join("\n")}\n`,
+        `${JSON.stringify(stamped.slice(-stampLimit), undefined, 2)}\n`,
       );
     });
   }
@@ -352,11 +338,8 @@ async function verify(
 
   return {
     failures,
-    warnings: [...duplicates, ...stepWarnings],
-    checked: coverSteps(
-      [localSteps, generate, fixes, checks, commands, warnings],
-      scope,
-    ),
+    warnings: reported,
+    checked: { scope, reused: false },
   };
 }
 
@@ -416,7 +399,6 @@ export async function runGate(
       ],
       warnings: [],
       checked: {
-        steps: [],
         scope: 0,
         reused: false,
       },

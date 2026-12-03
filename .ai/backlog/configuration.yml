@@ -224,3 +224,14 @@ entries:
       - declareStructureNodes holds a private 'refer' lazy Declaration, a generic options primitive outside batiment/scopes' purpose (code at HEAD 3df41821d)
       - Set aside as DS-7ac13a for having one consumer; design criteria Ownership and New structure › Scope now place it with foundation/options (#1087)
     created: 2026-11-30T14:32:04Z
+  - id: BL-4116cd
+    title: "The per-run config rides on loadConfig keyed by the run reporter, not on a per-run slot #1136 decided"
+    sites:
+      - src/project/config/operations/loadConfig.ts:79
+      - src/tools/nexus/operations/loadRunConfig.ts
+      - src/nexus/cli/apis/Run.ts
+    want: the decision applied, or revised with its premise
+    facts:
+      - "#1136 Decision 2: one validated config per run in tools/nexus, filling a per-run slot RunContext gains; memoizing in loadConfig would deepen its nexus/cli import debt"
+      - "c8fdad1a2: loadConfig defaults its reporter to findRunContext()?.run.reporter and loadRunConfig relies on that cache; Run holds no slot"
+    created: 2026-12-03T17:54:19Z

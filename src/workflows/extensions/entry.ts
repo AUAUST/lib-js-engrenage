@@ -24,6 +24,7 @@ export type {
   FileLocation,
   FileResource,
   Filesystem,
+  GateChanges,
   GateCheck,
   GateResult,
   GateRun,

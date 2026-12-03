@@ -30,9 +30,10 @@ describe("runGateTests", () => {
       output: "",
     });
 
-    const result = await runGateTests(await loadConfig(project.root), [
-      "src/tools/lefthook/setup/syncLefthookConfig.ts",
-    ]);
+    const result = await runGateTests(await loadConfig(project.root), {
+      files: ["src/tools/lefthook/setup/syncLefthookConfig.ts"],
+      removed: [],
+    });
 
     expect(result).toEqual({ ok: true, output: "" });
 
@@ -59,9 +60,10 @@ describe("runGateTests", () => {
       output: "",
     });
 
-    await runGateTests(await loadConfig(project.root), [
-      "src/tools/lefthook/setup/syncLefthookConfig.ts",
-    ]);
+    await runGateTests(await loadConfig(project.root), {
+      files: ["src/tools/lefthook/setup/syncLefthookConfig.ts"],
+      removed: [],
+    });
 
     expect(vi.mocked(runGateBinary).mock.calls).toEqual([
       [

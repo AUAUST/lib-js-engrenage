@@ -4,7 +4,7 @@ import { createGlobMatcher } from "#foundation/filesystem/index";
 import { listGenerators } from "#project/generators/operations/listGenerators";
 import { runGenerators } from "#project/generators/operations/runGenerators";
 import type { LoadedConfig } from "#project/config/index";
-import type { GateResult } from "#project/gate/index";
+import type { GateChanges, GateResult } from "#project/gate/index";
 import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator";
 import type { Files } from "#types/Files";
 
@@ -38,8 +38,7 @@ async function isStale(
  */
 export async function regenerateChanged(
   config: LoadedConfig,
-  files: Files,
-  removed: Files,
+  { files, removed }: GateChanges,
 ): Promise<GateResult> {
   const generators = await listGenerators(config);
 

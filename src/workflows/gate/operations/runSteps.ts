@@ -2,28 +2,24 @@ import { iterable } from "@auaust/toolkit";
 import { filter, map } from "@auaust/toolkit/array";
 
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask";
-import type { GateResult } from "#project/gate/index";
-import type { Files } from "#types/Files";
+import type { GateChanges, GateResult } from "#project/gate/index";
 import type { GateStep } from "#workflows/gate/apis/GateStep";
-import type { GateChanges } from "#workflows/gate/types/GateChanges";
-import type { GateFailure } from "#workflows/gate/types/GateFailure";
+import type { GateEntry } from "#workflows/gate/types/GateEntry";
 import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming";
-import type { GateWarning } from "#workflows/gate/types/GateWarning";
 import type { StepsOutcome } from "#workflows/gate/types/StepsOutcome";
 
 interface StepOutcome {
-  readonly failure: GateFailure | undefined;
-  readonly warning: GateWarning | undefined;
+  readonly failure: GateEntry | undefined;
+  readonly warning: GateEntry | undefined;
   readonly timing: GateStepTiming;
 }
 
 async function settleStep(
   step: GateStep,
-  files: Files,
-  removed: Files,
+  changes: GateChanges,
 ): Promise<GateResult> {
   try {
-    return await step.run(files, removed);
+    return await step.run(changes);
   } catch (error) {
     return {
       ok: false,
@@ -35,11 +31,10 @@ async function settleStep(
 async function runStep(
   group: string,
   step: GateStep,
-  files: Files,
-  removed: Files,
+  changes: GateChanges,
 ): Promise<StepOutcome> {
   const { result, duration } = await measureGateTask([group, step.name], () => {
-    return settleStep(step, files, removed);
+    return settleStep(step, changes);
   });
 
   const name = result.name ?? step.name;
@@ -78,8 +73,7 @@ function collectOutcomes(
 async function runSequentially(
   group: string,
   steps: readonly GateStep[],
-  files: Files,
-  removed: Files,
+  changes: GateChanges,
 ): Promise<StepsOutcome> {
   const {
     result: outcomes,
@@ -88,7 +82,7 @@ async function runSequentially(
     const ran: StepOutcome[] = [];
 
     for (const step of steps) {
-      ran.push(await runStep(group, step, files, removed));
+      ran.push(await runStep(group, step, changes));
     }
 
     return ran;
@@ -100,13 +94,12 @@ async function runSequentially(
 async function runConcurrently(
   group: string,
   steps: readonly GateStep[],
-  files: Files,
-  removed: Files,
+  changes: GateChanges,
 ): Promise<StepsOutcome> {
   const { result: outcomes, duration } = await measureGateTask([group], () => {
     return Promise.all(
       iterable.map(steps, (step) => {
-        return runStep(group, step, files, removed);
+        return runStep(group, step, changes);
       }),
     );
   });
@@ -121,10 +114,10 @@ async function runConcurrently(
  */
 export function runSteps(
   steps: readonly GateStep[],
-  { files, removed }: GateChanges,
+  changes: GateChanges,
   { group, concurrent }: { group: string; concurrent: boolean },
 ): Promise<StepsOutcome> {
   return concurrent
-    ? runConcurrently(group, steps, files, removed)
-    : runSequentially(group, steps, files, removed);
+    ? runConcurrently(group, steps, changes)
+    : runSequentially(group, steps, changes);
 }

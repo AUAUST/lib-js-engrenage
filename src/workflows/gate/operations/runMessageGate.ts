@@ -12,8 +12,7 @@ import type { ResolvedAgents } from "#metalbrain/runtimes/index";
 import type { LoadedConfig } from "#project/config/index";
 import type { GateStepEntry } from "#project/gate/index";
 import type { File } from "#types/File";
-import type { GateFailure } from "#workflows/gate/types/GateFailure";
-import type { GateWarning } from "#workflows/gate/types/GateWarning";
+import type { GateEntry } from "#workflows/gate/types/GateEntry";
 import type { MessageGateReport } from "#workflows/gate/types/MessageGateReport";
 
 const step = "commit message";
@@ -116,7 +115,7 @@ interface MessageGateOptions {
 async function listWarnings(
   message: CommitMessage,
   config: LoadedConfig | undefined,
-): Promise<GateWarning[]> {
+): Promise<GateEntry[]> {
   if (config === undefined) {
     return [];
   }
@@ -160,7 +159,7 @@ export async function runMessageGate(
   const commit = readCommitMessage(canonical ?? message);
 
   return {
-    failures: listFailures(commit, options).map((output): GateFailure => {
+    failures: listFailures(commit, options).map((output): GateEntry => {
       return { step, output };
     }),
     warnings: await listWarnings(commit, options.config),
