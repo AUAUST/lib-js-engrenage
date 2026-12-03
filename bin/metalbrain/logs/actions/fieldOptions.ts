@@ -13,7 +13,7 @@ export default function (path: CommandPath): readonly OptionDeclaration[] {
 
   const fields: RecordFields = kind.fields;
 
-  return Object.entries(fields).map(
+  const options = Object.entries(fields).map(
     ([key, { type, description, requiredOnAdd }]) => {
       const collects = (
         type === "sites" || type === "detail" || type === "facts"
@@ -31,4 +31,31 @@ export default function (path: CommandPath): readonly OptionDeclaration[] {
       });
     },
   );
+
+  // @debt which fields `update` may remove is decided here and again in `updateRecord`, both by the `text` type; one predicate owned by records should state it
+  const optional = Object.keys(fields).filter((key) => {
+    return fields[key]?.type !== "text";
+  });
+
+  if (adding || optional.length === 0) {
+    return options;
+  }
+
+  return [
+    ...options,
+    option({
+      name: "unset",
+      type: "string",
+      placeholder: "field",
+      description: `fields to remove: ${optional
+        .map((key) => {
+          return `\`${key}\``;
+        })
+        .join(" or ")}`,
+      choices: optional,
+      default: [],
+      multiple: true,
+      separator: ",",
+    }),
+  ];
 }

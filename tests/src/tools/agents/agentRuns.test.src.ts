@@ -480,6 +480,43 @@ test("records the thoroughness warnings a run received", async () => {
   );
 });
 
+test("records a run without the thoroughness state it cannot read, naming its file", async () => {
+  const { project, directory, run } = await createRecordedProject();
+
+  const state = project.resolve(".ai/stats/session/agent.thoroughness.json");
+
+  await mkdir(project.resolve(".ai/stats/session"), { recursive: true });
+
+  await writeFile(
+    state,
+    JSON.stringify({
+      level: "standard",
+      budget: 1000,
+      warnings: [],
+      start: 0,
+      opened: 0,
+      scanned: 0,
+    }),
+  );
+
+  const warnings: string[] = [];
+
+  await recordClaudeRun(directory, run, project.resolve("agent.jsonl"), {
+    findIssue: findBriefedIssue,
+    warn(message) {
+      warnings.push(message);
+    },
+  });
+
+  await expect(readAgentRuns(directory)).resolves.toEqual([
+    { ...run, stops: 1 },
+  ]);
+
+  expect(warnings).toEqual([
+    `${state}: recorded the run without its thoroughness: Thoroughness state: limit must be a number`,
+  ]);
+});
+
 test("reads a run recorded before the thoroughness rename as thoroughness", async () => {
   const { project, directory, run } = await createRecordedProject();
 

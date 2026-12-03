@@ -83,7 +83,9 @@ test("records finished runs left without a stop event and keeps unfinished ones 
     });
   }
 
-  await reconcileClaudeRuns(directory, ["session"], findBriefedIssue);
+  await reconcileClaudeRuns(directory, ["session"], {
+    findIssue: findBriefedIssue,
+  });
 
   const running = await readRunningAgents(project.resolve(".ai/stats/session"));
 

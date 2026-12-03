@@ -19,6 +19,7 @@ import type { File } from "#types/File";
 async function readRunThoroughness(
   directory: Directory,
   { session, agent }: Pick<AgentRun, "session" | "agent">,
+  warn: ((message: string) => void) | undefined,
 ): Promise<{ thoroughness?: AgentRunThoroughness }> {
   const path = resolveWithin(
     directory,
@@ -32,27 +33,46 @@ async function readRunThoroughness(
     return {};
   }
 
-  // @debt a malformed thoroughness state file throws here and drops the whole run record; reporting it and recording the run without `thoroughness` would lose only the thoroughness columns
-  const {
-    level,
-    limit,
-    warnings,
-  } = parseThoroughnessState(parseJson(content, path));
-
-  return {
-    thoroughness: {
+  try {
+    const {
       level,
       limit,
       warnings,
-    },
-  };
+    } = parseThoroughnessState(parseJson(content, path));
+
+    return {
+      thoroughness: {
+        level,
+        limit,
+        warnings,
+      },
+    };
+  } catch (error) {
+    warn?.(
+      `${path}: recorded the run without its thoroughness: ${error instanceof Error ? error.message : String(error)}`,
+    );
+
+    return {};
+  }
 }
 
+/**
+ * Records the run of `run`'s agent from its transcript, with its thoroughness
+ * state when its file is valid; `warn` receives why an invalid one was left out.
+ */
 export async function recordClaudeRun(
   directory: Directory,
   run: Pick<AgentRun, "runtime" | "session" | "agent" | "role">,
   transcript: File,
-  { findIssue, ...options }: { findIssue: IssueFinder; stopped?: boolean },
+  {
+    findIssue,
+    warn,
+    ...options
+  }: {
+    findIssue: IssueFinder;
+    warn?: ((message: string) => void) | undefined;
+    stopped?: boolean;
+  },
 ): Promise<AgentRun | undefined> {
   // @debt Claude Code fires SubagentStop for agents it never writes a transcript for, which agents is unknown, so a missing transcript is skipped instead of identified
   const read = await readClaudeTranscript(transcript).catch(
@@ -73,7 +93,7 @@ export async function recordClaudeRun(
           ...run,
           ...summarizeAgentCalls(read),
           ...summarizeAgentTask(run, read, findIssue),
-          ...(await readRunThoroughness(directory, run)),
+          ...(await readRunThoroughness(directory, run, warn)),
         },
         options,
       );

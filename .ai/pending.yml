@@ -1,0 +1,13 @@
+entries:
+  - id: PD-1eafdc
+    subject: "cleanup A1: sites and arg forms"
+    what: "sites: path[:line[-end]], dirs incl; issues: #n own repo, alias.n via planning sheet, other repos qualified owner/repo#n; URLs normalized; owner/repo = whole repo; shared gate parser; list/add both arg forms; dashed option keys"
+    why: K=1, after A2 worker
+    owner: CLI cleanup pass, user decisions 2026-12-03
+    created: 2026-12-03T14:43:01Z
+  - id: PD-4b004b
+    subject: "cleanup B: planning issue"
+    what: "slug and new-slug interchangeable; publish exit 1 after success; check #{new-slug}; read agent output gist; check/publish Provides disagreement"
+    why: after A1
+    owner: CLI cleanup pass
+    created: 2026-12-03T14:43:02Z

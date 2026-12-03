@@ -5,9 +5,9 @@ import {
   formatRecordDetailTree,
 } from "#metalbrain/kinds/index";
 import {
-  findRecords,
   formatRecordRename,
   listRecordTaps,
+  locateRecords,
   orderRecordEntry,
 } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
@@ -23,11 +23,11 @@ export default async function (
 
   const { filesystem } = config.context;
 
-  const located = await findRecords(
+  // @debt a missed ID could be looked up in the record files' git history, telling a closed entry from one never recorded and printing its last state
+  const { located, failures } = await locateRecords(
     filesystem,
     ids,
     createRecordKindResolver(filesystem, kindName),
-    "No entry was printed:",
   );
 
   for (const { given, found } of located) {
@@ -50,5 +50,13 @@ export default async function (
     };
   });
 
-  reporter.log(formatRecordDetailTree(records));
+  if (records.length > 0) {
+    reporter.log(formatRecordDetailTree(records));
+  }
+
+  if (failures.length > 0) {
+    reporter.warn(
+      ["Not printed:", ...failures.map((failure) => `- ${failure}`)].join("\n"),
+    );
+  }
 }

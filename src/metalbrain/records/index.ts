@@ -12,6 +12,7 @@ export { findRecordViolations } from "#metalbrain/records/operations/findRecordV
 export { findSimilarRecords } from "#metalbrain/records/operations/findSimilarRecords";
 export { listRecordIds } from "#metalbrain/records/operations/listRecordIds";
 export { listRecords } from "#metalbrain/records/operations/listRecords";
+export { locateRecords } from "#metalbrain/records/operations/locateRecords";
 export { mergeRecord } from "#metalbrain/records/operations/mergeRecord";
 export { moveRecord } from "#metalbrain/records/operations/moveRecord";
 export { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch";

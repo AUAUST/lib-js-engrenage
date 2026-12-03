@@ -140,7 +140,7 @@ const show = command({
 
 const update = command({
   name: "update",
-  description: "Replace fields of an entry.",
+  description: "Replace or remove fields of an entry.",
   arguments: [argument({ name: "id", description: "the entry's ID" })],
   options: [
     () => {

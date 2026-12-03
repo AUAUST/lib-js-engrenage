@@ -217,7 +217,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: false }),
+      defineLogGroup({ name: "pending", taps: true }),
       "list",
     );
 
@@ -228,7 +228,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: false }),
+      defineLogGroup({ name: "pending", taps: true }),
       "close",
       "PD-0a0a0a",
     );
@@ -245,7 +245,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: false }),
+      defineLogGroup({ name: "pending", taps: true }),
       "add",
       "--subject",
       "changeset",
@@ -270,7 +270,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const listed = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: false }),
+      defineLogGroup({ name: "pending", taps: true }),
       "list",
       "--owner",
       "AUAUST/lib-js-engrenage#913",
@@ -283,7 +283,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const searched = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: false }),
+      defineLogGroup({ name: "pending", taps: true }),
       "search",
       "owner:BL-0c0c0c",
     );
@@ -305,7 +305,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand(
         "pending",
-        defineLogGroup({ name: "pending", taps: false }),
+        defineLogGroup({ name: "pending", taps: true }),
         "add",
         "--subject",
         "a",
@@ -321,8 +321,42 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
     expect(project.read(".ai/pending.yml")).toBe(entries);
   });
 
-  test("offers no tap or merge, its entries without an owner still valid", async () => {
-    createProject({ ".ai/pending.yml": entries });
+  test("update replaces a field and removes the owner, the entry still valid", async () => {
+    const project = createProject({ ".ai/pending.yml": entries });
+
+    await runCommand(
+      "pending",
+      defineLogGroup({ name: "pending", taps: true }),
+      "update",
+      "PD-0a0a0a",
+      "--what",
+      "write the guide",
+      "--unset",
+      "owner",
+    );
+
+    expect(parse(project.read(".ai/pending.yml")).entries[0]).toEqual({
+      id: "PD-0a0a0a",
+      created: "2026-11-20T00:00:00Z",
+      subject: "docs",
+      what: "write the guide",
+      why: "out of scope",
+    });
+
+    await expect(
+      runCommand(
+        "pending",
+        defineLogGroup({ name: "pending", taps: true }),
+        "update",
+        "PD-0a0a0a",
+        "--unset",
+        "what",
+      ),
+    ).rejects.toThrow(CommandUsageError);
+  });
+
+  test("every log offers tap and merge, and a tap on a pending entry without an owner keeps it valid", async () => {
+    const project = createProject({ ".ai/pending.yml": entries });
 
     for (const kind of logKinds) {
       const group = builtins.find(({ name }) => name === kind.name);
@@ -331,30 +365,34 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
         ? group.subcommands.map(({ name }) => name)
         : [];
 
-      expect(names).toContain("close");
-
-      expect(names.includes("tap")).toBe(kind.name !== "pending");
-
-      expect(names.includes("merge")).toBe(kind.name !== "pending");
+      expect(names).toEqual(expect.arrayContaining(["close", "tap", "merge"]));
     }
 
     await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: false }),
-      "update",
+      defineLogGroup({ name: "pending", taps: true }),
+      "tap",
       "PD-0b0b0b",
-      "--what",
-      "add a case",
+      "--note",
+      "still open",
     );
+
+    expect(parse(project.read(".ai/pending.yml")).taps).toEqual([
+      {
+        id: "PD-0b0b0b",
+        at: expect.stringMatching(recordTime),
+        note: "still open",
+      },
+    ]);
 
     const { messages } = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: false }),
+      defineLogGroup({ name: "pending", taps: true }),
       "list",
     );
 
     expect(messages.map(({ text }) => text)).toContain(
-      "└ PD-0b0b0b tests: add a case — out of scope",
+      "└ PD-0b0b0b tests: add them — out of scope (1 tap)",
     );
   });
 });

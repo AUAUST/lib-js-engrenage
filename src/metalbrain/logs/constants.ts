@@ -89,6 +89,7 @@ export const pending = freeze({
       why: 1,
     }),
   }),
+  taps: true,
 } as const) satisfies RecordKind;
 
 export const missing = freeze({

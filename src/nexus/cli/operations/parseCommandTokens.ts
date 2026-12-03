@@ -263,6 +263,7 @@ export function parseCommandTokens(
         ),
       );
 
+      // @debt `CommandTokens.blocked` states an unknown option before any command name, yet a group's unknown option after its first positional sets it too
       blocked = isGroup;
 
       continue;

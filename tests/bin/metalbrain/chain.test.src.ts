@@ -105,6 +105,17 @@ describe("metalbrain chains", { timeout: binaryTimeout }, () => {
     expect(project.read(".ai/backlog/tools.yml")).toContain("entries: []");
   });
 
+  test("names the unknown command of an invocation, not the options after it", async () => {
+    const project = createProject();
+
+    const printed = await run(...friction, "--next", "add", "--subject", "x");
+
+    expect(printed).toContain("invocation 2: unknown command 'add'");
+    expect(printed).not.toContain("unknown option");
+    expect(existsSync(project.resolve(".ai/friction.yml"))).toBe(false);
+    expect(process.exitCode).toBe(1);
+  });
+
   test("keeps the effects of invocations before one failing, running none after it", async () => {
     const project = createProject();
 

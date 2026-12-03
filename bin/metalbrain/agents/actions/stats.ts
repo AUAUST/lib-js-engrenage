@@ -66,20 +66,23 @@ export default async function (
     outcome,
   }: { all: boolean; since?: string | undefined; outcome: boolean },
 ): Promise<void> {
+  const { reporter } = getRunContext();
+
   const config = await loadValidatedConfig(
     await resolveMainWorktree(process.cwd()),
-    { reporter: getRunContext().reporter },
+    { reporter },
   );
 
   const resources = await config.resolve("resources");
 
   const directory = resources.path("agents.stats");
 
-  await reconcileClaudeRuns(
-    directory,
-    await listAgentSessions(directory),
-    findBriefedIssue,
-  );
+  await reconcileClaudeRuns(directory, await listAgentSessions(directory), {
+    findIssue: findBriefedIssue,
+    warn(message) {
+      reporter.warn(message);
+    },
+  });
 
   const runs = await readAgentRuns(directory);
 
@@ -94,7 +97,7 @@ export default async function (
 
     const format = outcome ? formatAgentOutcomes : formatAgentAggregate;
 
-    getRunContext().reporter.log(
+    reporter.log(
       `${since === undefined ? "Every session" : `Since ${since}`}\n\n${format(selected, facts)}`,
     );
 
@@ -103,7 +106,5 @@ export default async function (
 
   const { session, selected } = selectSession(runs, requested);
 
-  getRunContext().reporter.log(
-    `Session ${session}\n\n${formatAgentRuns(selected, facts)}`,
-  );
+  reporter.log(`Session ${session}\n\n${formatAgentRuns(selected, facts)}`);
 }

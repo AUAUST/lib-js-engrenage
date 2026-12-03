@@ -72,4 +72,22 @@ describe("metalbrain show", { timeout: binaryTimeout }, () => {
       "  BL-3fa9c1 A claim",
     ]);
   });
+
+  test("prints the entries found and lists the IDs naming no open entry, without failing", async () => {
+    createProject();
+
+    const {
+      messages,
+    } = await runDefinition(metalbrain, "show", "FR-ffffff", "FR-08d2e7");
+
+    expect(messages.map(({ text }) => text)).toEqual([
+      "friction:",
+      "└ FR-08d2e7 git add",
+      "  tried: ran it",
+      "  stopped: reran",
+      "Not printed:\n- No open friction entry FR-ffffff: closed, or never recorded here; find open entries with `pnpm metalbrain friction search <keyword>`",
+    ]);
+
+    expect(process.exitCode).toBeUndefined();
+  });
 });

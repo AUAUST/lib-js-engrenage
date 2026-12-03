@@ -52,7 +52,7 @@ export async function findRecord(
     );
   }
 
-  const missing = `No ${kind.name} entry ${id}: find entries with \`pnpm metalbrain ${kind.name} search <keyword>\``;
+  const missing = `No open ${kind.name} entry ${id}: closed, or never recorded here; find open entries with \`pnpm metalbrain ${kind.name} search <keyword>\``;
 
   const group = await findGroup(filesystem, kind, id);
 

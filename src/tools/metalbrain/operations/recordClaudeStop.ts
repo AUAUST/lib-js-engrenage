@@ -38,6 +38,7 @@ export async function recordClaudeStop(
 
   const directory = join(root, statsDirectory);
 
+  // @debt a thoroughness state file the run record leaves out goes unreported here, the Stop hook passing `recordClaudeRun` no `warn`
   await recordClaudeRun(
     directory,
     {
@@ -53,6 +54,8 @@ export async function recordClaudeStop(
   );
 
   if (agent === mainAgent) {
-    await reconcileClaudeRuns(directory, [session], findBriefedIssue);
+    await reconcileClaudeRuns(directory, [session], {
+      findIssue: findBriefedIssue,
+    });
   }
 }

@@ -48,12 +48,16 @@ async function findLegacyTranscript(
 
 /**
  * Records the runs of the given sessions whose marker remains though Claude Code
- * marks them finished, as runs ended without a stop event.
+ * marks them finished, as runs ended without a stop event; `warn` receives each
+ * problem `recordClaudeRun` records a run despite.
  */
 export async function reconcileClaudeRuns(
   directory: Directory,
   sessions: readonly string[],
-  findIssue: IssueFinder,
+  {
+    findIssue,
+    warn,
+  }: { findIssue: IssueFinder; warn?: ((message: string) => void) | undefined },
 ): Promise<void> {
   for (const session of sessions) {
     const markers = await readRunningAgents(resolveWithin(directory, session));
@@ -82,6 +86,7 @@ export async function reconcileClaudeRuns(
         transcript,
         {
           findIssue,
+          warn,
           stopped: false,
         },
       );

@@ -247,7 +247,9 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
 
     await expect(
       runCommand("backlog", backlog, "close", "BL-0b1c2d", "BL-ffffff"),
-    ).rejects.toThrow("No entry was closed:\n- No backlog entry BL-ffffff");
+    ).rejects.toThrow(
+      "No entry was closed:\n- No open backlog entry BL-ffffff",
+    );
 
     expect(project.read(".ai/backlog/docs.yml")).toBe(docs);
   });

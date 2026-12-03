@@ -1,3 +1,5 @@
+import { isArray, isString } from "@auaust/toolkit";
+
 import { findLogKind } from "#metalbrain/logs/lookup/index";
 import {
   formatRecordRename,
@@ -28,8 +30,13 @@ export default async function (
     config.context.filesystem,
     kind,
     given,
-    { values: pickRecordValues(kind, options), unset: [] },
-    { wordCap: wordCaps[logKind.wordCap] },
+    {
+      values: pickRecordValues(kind, options),
+      unset: isArray(options.unset) ? options.unset.filter(isString) : [],
+    },
+    {
+      wordCap: wordCaps[logKind.wordCap],
+    },
   );
 
   const rename = formatRecordRename(given, id);

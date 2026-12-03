@@ -38,6 +38,6 @@ entries:
     created: 2026-11-22T00:00:00Z
   - id: BL-9300ba
     title: Thoroughness state written before per-contact windows fails the hook
-    why: "`parseThoroughnessState` now requires `opened` and `scanned`; a subagent running across the update gets a hook error per tool call and loses its run record (seen at the BL-a2857c worker's own SubagentStop)."
+    why: "`parseThoroughnessState` requires `opened` and `scanned`; a subagent running across the update gets a hook error per tool call (its run record now drops only the thoroughness columns, with a warning in `agents stats`)."
     want: no subagent in flight when the change lands in a consumer; otherwise delete its `.ai/stats/<session>/*.thoroughness.json`.
     created: 2026-11-22T00:00:00Z

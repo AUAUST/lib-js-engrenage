@@ -1,4 +1,3 @@
-import { isFunction } from "@auaust/toolkit";
 import { freeze, keys, record } from "@auaust/toolkit/object";
 
 import { helpCommandName, runPhases } from "#nexus/cli/constants";
@@ -8,7 +7,7 @@ import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
 import { findHelpTarget } from "#nexus/cli/operations/findHelpTarget";
-import { loadCommandLayer } from "#nexus/cli/operations/loadCommandLayer";
+import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers";
 import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens";
 import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments";
 import { readRunOptions } from "#nexus/cli/operations/readRunOptions";
@@ -23,35 +22,6 @@ import type { Resolution } from "#nexus/cli/types/Resolution";
 type GivenValues = ReadonlyMap<OptionDeclaration, unknown>;
 
 type PhaseTimer = ReturnType<typeof createPhaseTimer>;
-
-interface Layers {
-  readonly options: readonly OptionDeclaration[];
-  readonly choices: readonly (readonly string[] | undefined)[];
-}
-
-async function loadLayers(
-  declaration: ParsingCommandDeclaration,
-  path: CommandPath,
-): Promise<Layers> {
-  const [lists, choices] = await Promise.all([
-    Promise.all(
-      declaration.options.map((entry) => {
-        return isFunction(entry)
-          ? loadCommandLayer(entry, path, declaration.name, "options")
-          : [entry];
-      }),
-    ),
-    Promise.all(
-      declaration.arguments.map(({ choices }) => {
-        return isFunction(choices)
-          ? loadCommandLayer(choices, path, declaration.name, "choices")
-          : choices;
-      }),
-    ),
-  ]);
-
-  return { options: lists.flat(), choices };
-}
 
 function readOptionValue(option: OptionDeclaration, given: GivenValues) {
   return given.has(option) ? given.get(option) : option.default;
@@ -233,13 +203,14 @@ async function resolvePath(
     chainable &&= current.chainable;
 
     const layers = await timer.timeAsync(runPhases.layers, () => {
-      return loadLayers(current, path);
+      return loadCommandLayers(current, path);
     });
 
     function parse(
       routing: boolean,
       values: Map<OptionDeclaration, unknown>,
       found: CommandUsageError[],
+      tokens = rest,
     ): CommandTokens {
       return timer.time(runPhases.routing, () => {
         return parseCommandTokens(
@@ -251,7 +222,7 @@ async function resolvePath(
             routing,
             path: programPath,
           },
-          rest,
+          tokens,
           found,
         );
       });
@@ -287,7 +258,16 @@ async function resolvePath(
 
       errors.push(...routingErrors);
     } else {
-      level = parse(false, runValues, errors);
+      const unrouted = (
+        declaration.action === undefined && candidate.name !== helpCommandName
+      );
+
+      level = parse(
+        false,
+        runValues,
+        errors,
+        unrouted ? rest.slice(0, rest.length - candidate.args.length) : rest,
+      );
     }
 
     if (level.request === "help") {
