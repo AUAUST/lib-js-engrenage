@@ -24,6 +24,10 @@ const glyphs = {
   },
 } as const;
 
+function joinLead(lead: string, set: boolean): string {
+  return set ? lead.replace(/ $/u, "") : lead;
+}
+
 function renderLabel(
   { label, heading = false, tag }: TreeNode,
   painter: EntryPainter,
@@ -59,7 +63,7 @@ function renderNodes(
     last,
     through,
     after,
-  } = glyphs[compact ? "compact" : "ruled"];
+  } = glyphs[compact || painter.spaced ? "compact" : "ruled"];
 
   const gap = painter.mark(
     (branched ? `${prefix}${through}` : prefix).trimEnd(),
@@ -87,13 +91,13 @@ function renderNodes(
 
     return [
       ...(gapped ? [gap] : []),
-      `${painter.mark(set ? lead.replace(/ $/u, "─") : lead)}${renderLabel(node, painter)}`,
+      `${painter.mark(joinLead(lead, set))}${renderLabel(node, painter)}`,
       ...renderNodes(
         children,
         {
           compact,
           branched: childrenBranched,
-          prefix: set && childrenBranched ? `${nested} ` : nested,
+          prefix: set && !branched ? `${nested} ` : nested,
           under: heading ? "heading" : "item",
         },
         painter,

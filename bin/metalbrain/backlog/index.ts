@@ -1,4 +1,4 @@
-import { merge, search, tap } from "#bin/metalbrain/logs/index";
+import { full, merge, search, tap } from "#bin/metalbrain/logs/index";
 import { facts } from "#metalbrain/records/constants";
 import { argument, command, CommandUsageError, option } from "#nexus/cli/index";
 
@@ -103,12 +103,13 @@ export default command({
           placeholder: "name",
           description: "list only this category's entries; or give it as the argument",
         }),
+        full,
       ],
       action() {
         return import("#bin/metalbrain/backlog/actions/list");
       },
-      parse(positional, { category }, _invocation) {
-        return [pickForm("category", positional, category)];
+      parse(positional, { category, full: printsFull }, _invocation) {
+        return [pickForm("category", positional, category), printsFull];
       },
     }),
     search,

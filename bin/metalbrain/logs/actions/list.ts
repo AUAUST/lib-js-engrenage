@@ -1,4 +1,7 @@
-import { formatRecordTree } from "#metalbrain/kinds/index";
+import {
+  formatRecordDetailTree,
+  formatRecordTree,
+} from "#metalbrain/kinds/index";
 import { findLogKind } from "#metalbrain/logs/lookup/index";
 import { listRecords, pickRecordValues } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
@@ -7,6 +10,7 @@ import { loadRunConfig } from "#tools/nexus/index";
 export default async function (
   name: string,
   options: Readonly<Record<string, unknown>>,
+  full: boolean,
 ): Promise<void> {
   const { reporter } = getRunContext();
 
@@ -26,5 +30,7 @@ export default async function (
       return { ...entry, kind };
     });
 
-  reporter.log(formatRecordTree(records));
+  reporter.log(
+    full ? formatRecordDetailTree(records) : formatRecordTree(records),
+  );
 }

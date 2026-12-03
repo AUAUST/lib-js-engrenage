@@ -1,10 +1,16 @@
 import { backlog } from "#metalbrain/backlog/constants";
-import { formatRecordTree } from "#metalbrain/kinds/index";
+import {
+  formatRecordDetailTree,
+  formatRecordTree,
+} from "#metalbrain/kinds/index";
 import { listRecords } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
 import { loadRunConfig } from "#tools/nexus/index";
 
-export default async function (category: string | undefined): Promise<void> {
+export default async function (
+  category: string | undefined,
+  full: boolean,
+): Promise<void> {
   const { reporter } = getRunContext();
 
   const config = await loadRunConfig();
@@ -19,5 +25,7 @@ export default async function (category: string | undefined): Promise<void> {
     return { ...entry, kind: backlog };
   });
 
-  reporter.log(formatRecordTree(records));
+  reporter.log(
+    full ? formatRecordDetailTree(records) : formatRecordTree(records),
+  );
 }

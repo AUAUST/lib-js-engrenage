@@ -5,6 +5,13 @@ import {
   type CommandDeclaration,
 } from "#nexus/cli/index";
 
+export const full = option({
+  name: "full",
+  type: "boolean",
+  description: "print each entry in full, as `show` prints it",
+  default: false,
+});
+
 export const search = command({
   name: "search",
   description: "Rank entries against a query; at the top level, across every record kind.",
@@ -107,6 +114,7 @@ const list = command({
   name: "list",
   description: "List the entries.",
   options: [
+    full,
     () => {
       return import("#bin/metalbrain/logs/actions/filterOptions");
     },
@@ -114,8 +122,8 @@ const list = command({
   action() {
     return import("#bin/metalbrain/logs/actions/list");
   },
-  parse(_options, { path, options }) {
-    return [path.at(-2) ?? "", options];
+  parse({ full: printsFull }, { path, options }) {
+    return [path.at(-2) ?? "", options, printsFull];
   },
 });
 

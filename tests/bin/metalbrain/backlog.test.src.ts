@@ -353,6 +353,18 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     expect(flagged.messages).toEqual(messages);
   });
 
+  test("list --full prints the category's entries as show prints them", async () => {
+    createProject();
+
+    const {
+      messages,
+    } = await runCommand("backlog", backlog, "list", "docs", "--full");
+
+    const shown = await runCommand("backlog", backlog, "show", "BL-0b1c2d");
+
+    expect(messages).toEqual(shown.messages);
+  });
+
   test("close of a category's last entry deletes the category and its index entry", async () => {
     const project = createProject();
 

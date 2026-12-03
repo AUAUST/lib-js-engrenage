@@ -107,3 +107,12 @@ entries:
     facts:
       - pickForm and requireForm implement it in bin for the backlog commands only (MI-8a21ab)
     created: 2026-12-03T17:59:55Z
+  - id: BL-4b05bb
+    title: JSON output of a tree drops its node tags, so `backlog list --output json` prints titles without entry IDs
+    sites:
+      - src/nexus/reports/adapters/jsonPrinter.ts
+      - bin/metalbrain/backlog/actions/list.ts
+    want: JSON tree nodes carry their tag, so a consumer can address each listed entry
+    facts:
+      - "`backlog list coding-style --output json` prints nodes holding only label and children; the human tree shows each ID as a tag (run 2026-12-03)"
+    created: 2026-12-03T18:39:56Z

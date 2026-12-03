@@ -394,6 +394,22 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
     expect(messages.map(({ text }) => text)).toContain(
       "└ PD-0b0b0b tests: add them — out of scope (1 tap)",
     );
+
+    const full = await runCommand(
+      "pending",
+      defineLogGroup({ name: "pending", taps: true }),
+      "list",
+      "--full",
+    );
+
+    const shown = await runCommand(
+      "pending",
+      defineLogGroup({ name: "pending", taps: true }),
+      "show",
+      "PD-0a0a0a,PD-0b0b0b",
+    );
+
+    expect(full.messages).toEqual(shown.messages);
   });
 });
 

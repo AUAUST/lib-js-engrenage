@@ -52,6 +52,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-02T18:50:13Z, note: zsh equals-word expansion}
   - {id: FR-a95e52, at: 2026-12-03T14:28:27Z, note: recurred on metalbrain stats at session start}
   - {id: FR-fdcc37, at: 2026-12-03T17:54:12Z, note: zsh expands a word starting with =}
+  - {id: FR-37dbe0, at: 2026-12-03T18:45:57Z, note: cat -A on macOS}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

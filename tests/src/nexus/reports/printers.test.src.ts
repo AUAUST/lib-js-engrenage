@@ -135,7 +135,7 @@ describe("createRichPrinter", () => {
     printer.print(completionEntry([styled("failure", "Failed")]), "complete");
 
     expect(stdout()).toBe(
-      "\n  \u001B[32mok\u001B[39m \u001B[36ma.ts\u001B[39m\n  plain\n\n  \u001B[31m✖\u001B[39m \u001B[31mFailed\u001B[39m\n",
+      "\n \u001B[32mok\u001B[39m \u001B[36ma.ts\u001B[39m\n plain\n\n \u001B[31m✖\u001B[39m \u001B[31mFailed\u001B[39m\n",
     );
   });
 
@@ -147,10 +147,10 @@ describe("createRichPrinter", () => {
 
     createRichPrinter().print(lineEntry([styled("path", "a.ts")]), "warn");
 
-    expect(stderr()).toBe("\n  ⚠ a.ts\n");
+    expect(stderr()).toBe("\n ⚠ a.ts\n");
   });
 
-  test("branches every tree level, headings and tags joined to their branch", () => {
+  test("branches every tree level, headings and tags aligned with their children", () => {
     vi.stubEnv("NO_COLOR", "1");
     vi.stubEnv("FORCE_COLOR", undefined);
 
@@ -202,19 +202,49 @@ describe("createRichPrinter", () => {
     expect(stdout()).toBe(
       [
         "",
-        "   backlog ",
-        "   │",
-        "   ├─ git ",
-        "   │  │",
-        "   │  ├─ BL-1  Title",
-        "   │  │  └ why: x",
-        "   │  └ plain",
-        "   │",
-        "   └─ vite ",
-        "      │",
-        "      └─ BL-2 ",
+        "  backlog ",
+        "  │",
+        "  ├ git ",
+        "  │ │",
+        "  │ ├ BL-1  Title",
+        "  │ │ └ why: x",
+        "  │ └ plain",
+        "  │",
+        "  └ vite ",
+        "    │",
+        "    └ BL-2 ",
         "",
       ].join("\n"),
+    );
+  });
+
+  test("deepens human trees two columns per level, without rules", () => {
+    vi.stubEnv("NO_COLOR", "1");
+    vi.stubEnv("FORCE_COLOR", undefined);
+
+    const { stdout } = captureWrites();
+
+    createRichPrinter().print(
+      treeEntry([
+        {
+          label: "root",
+          children: [
+            {
+              label: "a",
+              children: [{ label: "b", children: [] }],
+            },
+            {
+              label: "c",
+              children: [],
+            },
+          ],
+        },
+      ]),
+      "log",
+    );
+
+    expect(stdout()).toBe(
+      ["", " root", " ├ a", " │ └ b", " └ c", ""].join("\n"),
     );
   });
 
@@ -241,7 +271,7 @@ describe("createRichPrinter", () => {
     printer.finish();
 
     expect(stdout()).toBe(
-      "\n  \u001B[1m\u001B[44m\u001B[97m backlog \u001B[39m\u001B[49m\u001B[22m\n\n  broken\n    do x\n\n",
+      "\n \u001B[1m\u001B[44m\u001B[97m backlog \u001B[39m\u001B[49m\u001B[22m\n\n broken\n   do x\n\n",
     );
   });
 });

@@ -36,7 +36,7 @@ const tagFormat = [
   "whiteBright",
 ] as const satisfies TextFormat;
 
-const margin = "  ";
+const margin = " ";
 
 const leads = {
   error: { glyph: "✖", format: "red" },
