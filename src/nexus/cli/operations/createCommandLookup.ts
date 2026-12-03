@@ -1,6 +1,7 @@
 import { isArray, isFunction, isObject } from "@auaust/toolkit";
 import { join } from "@auaust/toolkit/array";
 import { freeze, get } from "@auaust/toolkit/object";
+import { capitalize } from "@auaust/toolkit/string";
 
 import { loadLazy } from "#foundation/modules/index";
 import { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources";
@@ -23,9 +24,10 @@ type GroupSource =
       readonly kind: "loader";
       readonly load: CommandLoader;
       /**
-       * Its 1-based position among the group's subcommands.
+       * Names it in errors: its label, else its position among the group's
+       * subcommands.
        */
-      readonly position: number;
+      readonly described: string;
     };
 
 interface LoadedEntries {
@@ -63,7 +65,9 @@ function readSources({
       sources.push({
         kind: "loader",
         load: entry,
-        position: index + 1,
+        described: entry.label === undefined
+          ? `the loader at position ${index + 1}`
+          : `the ${entry.label} loader`,
       });
     } else if (declared === undefined) {
       declared = [entry];
@@ -92,11 +96,6 @@ function isSource(value: unknown): value is { readonly kind: "source" } {
   return get(value, "kind") === "source";
 }
 
-// @debt configuration errors name a loader loading commands rather than mounts by its position among the group's subcommands, since an inline loader carries no name
-function describeLoader(position: number): string {
-  return `the loader at position ${position}`;
-}
-
 function describeEntry({ name }: CommandEntry, path: CommandPath) {
   return `The '${name}' command of '${join(path, " ")}'`;
 }
@@ -110,7 +109,7 @@ function describeEntry({ name }: CommandEntry, path: CommandPath) {
  */
 async function loadEntries(
   load: CommandLoader,
-  position: number,
+  described: string,
   path: CommandPath,
 ): Promise<LoadedEntries> {
   let loaded: unknown;
@@ -119,7 +118,7 @@ async function loadEntries(
     loaded = await loadLazy<unknown>({ load });
   } catch (error) {
     throw new Error(
-      `The loader at position ${position} of '${join(path, " ")}' failed to load`,
+      `${capitalize(described)} of '${join(path, " ")}' failed to load`,
       {
         cause: error,
       },
@@ -132,7 +131,7 @@ async function loadEntries(
 
   if (!entries.every(isEntry)) {
     throw new TypeError(
-      `The loader at position ${position} of '${join(path, " ")}' loads neither a command, a list of commands nor a command source`,
+      `${capitalize(described)} of '${join(path, " ")}' loads neither a command, a list of commands nor a command source`,
     );
   }
 
@@ -246,7 +245,7 @@ export function createCommandLookup(
     const pending = (
       loaded.get(source.load) ??
       track(() => {
-        return loadEntries(source.load, source.position, path);
+        return loadEntries(source.load, source.described, path);
       })
     );
 
@@ -419,7 +418,7 @@ export function createCommandLookup(
             await provide(source, path),
             source.kind === "declared"
               ? "the declared commands"
-              : describeLoader(source.position),
+              : source.described,
           );
         }),
       ),

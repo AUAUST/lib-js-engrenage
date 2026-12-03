@@ -6,6 +6,7 @@ import { createRunOptions } from "#nexus/cli/operations/createRunOptions";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
 import { readRunOptions } from "#nexus/cli/operations/readRunOptions";
 import { resolveInvocation } from "#nexus/cli/operations/resolveInvocation";
+import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption";
 import { splitInvocations } from "#nexus/cli/utils/splitInvocations";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
 import type { CommandPath } from "#nexus/cli/types/CommandPath";
@@ -15,7 +16,6 @@ import type { Resolution } from "#nexus/cli/types/Resolution";
 import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues";
 import type { RunResolution } from "#nexus/cli/types/RunResolution";
 
-// @debt an `--output` given twice in one invocation keeps the last value, while two invocations giving different ones fail the run
 /**
  * Records in `given` the run options `values` sets, adding to `errors` each one
  * conflicting with an option or disagreeing with a value `given` already holds.
@@ -52,9 +52,7 @@ function agreeRunOptions(
       );
     } else if (earlier.has(option) && previous !== value) {
       errors.push(
-        new CommandUsageError(
-          `option '${describeOptionFlags(option)}' argument '${String(value)}' disagrees with '${String(previous)}' given earlier in the run`,
-        ),
+        disagreeingRunOption(describeOptionFlags(option), value, previous),
       );
     } else {
       given.set(option, value);

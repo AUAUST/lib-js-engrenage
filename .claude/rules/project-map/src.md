@@ -24,7 +24,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
 │  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose.
 │  ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
-│  ├─ modules  Load lazily imported modules, resolve the export they provide, and add the conditions the running thread resolves modules under.
+│  ├─ modules  Load lazily imported modules, resolve the export they provide, resolve specifiers through a manifest's `imports` map, and add the conditions the running thread resolves modules under.
 │  ├─ options  Declare and validate configuration options.
 │  ├─ processes  Run external processes.
 │  └─ shell  Parse shell commands into the simple commands they run, and quote words for them.

@@ -8,6 +8,7 @@ import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
 import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
 import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue";
+import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption";
 import { suggestName } from "#nexus/cli/utils/suggestName";
 import type { CommandPath } from "#nexus/cli/types/CommandPath";
 import type { CommandTokens } from "#nexus/cli/types/CommandTokens";
@@ -321,12 +322,17 @@ export function parseCommandTokens(
       listed = { option, index: token.index + 1 };
     }
 
-    target.set(
-      option,
-      option.list
-        ? [...(option.multiple && isArray(previous) ? previous : []), ...items]
-        : items[0],
-    );
+    const value = option.list
+      ? [...(option.multiple && isArray(previous) ? previous : []), ...items]
+      : items[0];
+
+    if (target === runValues && target.has(option) && previous !== value) {
+      errors.push(disagreeingRunOption(flags, value, previous));
+
+      continue;
+    }
+
+    target.set(option, value);
   }
 
   return {

@@ -1,3 +1,3 @@
 {
-  "purpose": "Load lazily imported modules, resolve the export they provide, and add the conditions the running thread resolves modules under."
+  "purpose": "Load lazily imported modules, resolve the export they provide, resolve specifiers through a manifest's `imports` map, and add the conditions the running thread resolves modules under."
 }

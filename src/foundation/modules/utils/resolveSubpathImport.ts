@@ -1,13 +1,16 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { resolveImportTarget } from "#tools/typescript/utils/resolveImportTarget";
-import type { SubpathImports } from "#project/package/index";
-import type { File } from "#types/File";
+import { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget";
 
+// @debt resolves `#` specifiers by hand, `default` conditions only, as Node resolves a specifier from another module only behind `--experimental-import-meta-resolve`
+/**
+ * The target `specifier` maps to through a manifest's `imports` map, relative to
+ * the manifest, or `undefined` when no import matches it.
+ */
 export function resolveSubpathImport(
-  imports: SubpathImports,
+  imports: Readonly<Record<string, unknown>>,
   specifier: string,
-): File | undefined {
+): string | undefined {
   for (const [pattern, conditions] of entries(imports)) {
     const target = resolveImportTarget(conditions);
 

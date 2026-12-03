@@ -1,15 +1,18 @@
 import { existsSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { basename, extname, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { createRequire, findPackageJSON } from "node:module";
+import { dirname, relative, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { isString } from "@auaust/toolkit";
+import { isPlainObject, isString } from "@auaust/toolkit";
+import { get } from "@auaust/toolkit/object";
 
+import { resolveSubpathImport } from "#foundation/modules/index";
 import {
   barrelDirective,
   barrelHeader,
   typescriptBlocks,
 } from "#tools/typescript/constants";
+import type { SubpathImports } from "#project/package/index";
 
 const missingModuleCode = "ERR_MODULE_NOT_FOUND";
 
@@ -44,15 +47,45 @@ function readBarrel(file: string): string | undefined {
   return isBarrel ? content : undefined;
 }
 
-function findListingLine(content: string, missing: string): string | undefined {
-  const name = basename(missing, extname(missing));
+function readImports(manifest: string): SubpathImports {
+  const imports: unknown = get(
+    JSON.parse(readFileSync(manifest, "utf-8")),
+    "imports",
+  );
 
+  return isPlainObject(imports) ? imports : {};
+}
+
+function resolveListed(importer: string, specifier: string) {
+  if (specifier.startsWith(".")) {
+    return resolve(dirname(importer), specifier);
+  }
+
+  if (!specifier.startsWith("#")) {
+    return;
+  }
+
+  const manifest = findPackageJSON(pathToFileURL(importer));
+
+  if (manifest === undefined) {
+    return;
+  }
+
+  const target = resolveSubpathImport(readImports(manifest), specifier);
+
+  return target === undefined ? undefined : resolve(dirname(manifest), target);
+}
+
+function findListingLine(
+  content: string,
+  importer: string,
+  missing: string,
+): string | undefined {
   return content.split("\n").find((line) => {
     const specifier = specifierPattern.exec(line)?.groups?.specifier;
 
     return (
-      specifier !== undefined &&
-      basename(specifier, extname(specifier)) === name
+      specifier !== undefined && resolveListed(importer, specifier) === missing
     );
   });
 }
@@ -75,7 +108,7 @@ function explainMissingModule(error: Error): string | undefined {
   }
 
   const missing = fileURLToPath(error.url);
-  const line = findListingLine(content, missing);
+  const line = findListingLine(content, importer, missing);
   const listing = line === undefined ? "its line" : `\`${line}\``;
 
   return `The barrel ${display(importer)} lists ${display(missing)}, which does not exist; ${regeneration}: delete ${listing} or point it to the module's new path, then run \`engrenage sync\`.`;

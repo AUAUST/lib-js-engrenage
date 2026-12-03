@@ -4,6 +4,8 @@ export { addImportConditions } from "#foundation/modules/operations/addImportCon
 
 // @barrel utils
 export { loadLazy } from "#foundation/modules/utils/loadLazy";
+export { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget";
+export { resolveSubpathImport } from "#foundation/modules/utils/resolveSubpathImport";
 // @end
 
 // @barrel types

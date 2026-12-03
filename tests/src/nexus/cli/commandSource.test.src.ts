@@ -1,11 +1,14 @@
 import { describe, expect, test, vi } from "vitest";
 
+import { assign } from "@auaust/toolkit/object";
+
 import {
   command,
   commandMount,
   commandSource,
   program as declareProgram,
   directorySource,
+  option,
   type CommandDeclaration,
   type CommandLoader,
 } from "#nexus/cli/index";
@@ -162,6 +165,60 @@ describe("command loaders", () => {
     );
 
     expect(process.exitCode).toBe(1);
+  });
+
+  describe("reports the failures sharing a cause once", () => {
+    const cause = new Error("invalid config");
+
+    function fail() {
+      return Promise.reject(cause);
+    }
+
+    const subcommands = [
+      command({
+        name: "leaf",
+        options: [option({ name: "kept", type: "boolean" }), fail],
+        action: () => {
+          return Promise.resolve(() => {});
+        },
+      }),
+      assign(
+        () => {
+          return fail();
+        },
+        { label: "extensions" },
+      ),
+    ];
+
+    test("naming each failing loader and layer", async () => {
+      await run(subcommands, "--help");
+
+      expect(printed()).toContain(
+        "The extensions loader of 'program' failed to load\nThe options of 'program leaf' failed to load\nCaused by: invalid config",
+      );
+
+      expect(printed().match(/Caused by: invalid config/gu)).toHaveLength(1);
+      expect(process.exitCode).toBeUndefined();
+    });
+
+    test("printing a command's help past its failing layer", async () => {
+      await run(subcommands, "leaf", "--help");
+
+      expect(printed()).toContain("--kept");
+
+      expect(printed()).toContain(
+        "The options of 'program leaf' failed to load\nCaused by: invalid config",
+      );
+
+      expect(process.exitCode).toBeUndefined();
+    });
+
+    test("failing a run of that command with the layer's error", async () => {
+      await run(subcommands, "leaf");
+
+      expect(printed()).toContain("invalid config");
+      expect(process.exitCode).toBe(1);
+    });
   });
 
   describe("isolates a failing loader from every other source", () => {

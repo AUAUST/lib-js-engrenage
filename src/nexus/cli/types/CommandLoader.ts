@@ -6,6 +6,11 @@ import type { CommandSource } from "#nexus/cli/types/CommandSource";
  * Loads subcommands of a group known only once loaded, called only when no
  * earlier subcommand or loader of the group provides the name routing seeks.
  */
-export type CommandLoader = () => Promise<
-  Loadable<CommandEntry | readonly CommandEntry[] | CommandSource>
->;
+export interface CommandLoader {
+  (): Promise<Loadable<CommandEntry | readonly CommandEntry[] | CommandSource>>;
+  /**
+   * Names the loader in errors, as in `the <label> loader`; without one, its
+   * position among the group's subcommands does.
+   */
+  readonly label?: string;
+}

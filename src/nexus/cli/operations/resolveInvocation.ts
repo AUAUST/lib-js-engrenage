@@ -2,6 +2,7 @@ import { freeze, keys, record } from "@auaust/toolkit/object";
 
 import { helpCommandName, runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
+import { checkOptionValues } from "#nexus/cli/operations/checkOptionValues";
 import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup";
 import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions";
@@ -26,57 +27,6 @@ type PhaseTimer = ReturnType<typeof createPhaseTimer>;
 
 function readOptionValue(option: OptionDeclaration, given: GivenValues) {
   return given.has(option) ? given.get(option) : option.default;
-}
-
-/** @confined */
-function checkRequired(
-  options: readonly OptionDeclaration[],
-  given: GivenValues,
-  errors: CommandUsageError[],
-): void {
-  for (const option of options) {
-    if (option.required && readOptionValue(option, given) === undefined) {
-      errors.push(
-        new CommandUsageError(
-          `required option '${describeOptionFlags(option)}' not specified`,
-        ),
-      );
-    }
-  }
-}
-
-/** @confined */
-function checkConflicts(
-  options: readonly OptionDeclaration[],
-  given: GivenValues,
-  errors: CommandUsageError[],
-): void {
-  const reported: (readonly [OptionDeclaration, OptionDeclaration])[] = [];
-
-  for (const option of options) {
-    for (const other of options) {
-      if (
-        !(
-          given.has(option) &&
-          given.has(other) &&
-          option.conflicts.includes(other.name)
-        ) ||
-        reported.some(([first, second]) => {
-          return first === other && second === option;
-        })
-      ) {
-        continue;
-      }
-
-      reported.push([option, other]);
-
-      errors.push(
-        new CommandUsageError(
-          `option '${describeOptionFlags(option)}' cannot be used with option '${describeOptionFlags(other)}'`,
-        ),
-      );
-    }
-  }
 }
 
 function describeSkipped(
@@ -169,7 +119,7 @@ async function resolvePath(
     help?: Extract<Resolution, { kind: "failure" }>["help"],
   ): Resolution {
     timer.time(runPhases.validation, () => {
-      checkConflicts(runOptions, runValues, errors);
+      checkOptionValues(runOptions, runValues, errors);
     });
 
     const values = readRunOptions(runOptions, runValues);
@@ -330,9 +280,12 @@ async function resolvePath(
       };
     }
 
+    if (layers.failure !== undefined) {
+      throw layers.failure.error;
+    }
+
     timer.time(runPhases.validation, () => {
-      checkRequired(layers.options, level.given, errors);
-      checkConflicts(layers.options, level.given, errors);
+      checkOptionValues(layers.options, level.given, errors);
     });
 
     if (route !== undefined && candidate !== undefined) {
@@ -412,6 +365,8 @@ async function resolvePath(
  * the later not shadowable.
  * @throws {Error} When a source provides a name after a loader fails, that
  * loader's error; when the mount a name matches fails to load.
+ * @throws {unknown} What a failing layer of a command on the path throws, unless
+ * the arguments request that command's help or version.
  */
 export async function resolveInvocation(
   program: ProgramDeclaration,

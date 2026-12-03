@@ -147,9 +147,10 @@ describe("loadEngrenageProgram", () => {
 
   test.each([
     {
-      stale: "a barrel listing a deleted module prints the line to delete",
-      barrel: 'export { a } from "#src/d/utils/a";\nexport { gone } from "#src/d/utils/gone";\n',
+      stale: "a barrel listing a deleted module prints the line to delete, past a line naming a module of the same name",
+      barrel: 'export { a } from "#src/d/utils/a";\nexport { kept } from "#src/e/gone";\nexport { gone } from "#src/d/utils/gone";\n',
       files: {
+        "src/e/gone.ts": "export const kept = 1;\n",
         "src/main.ts": 'import { a } from "#src/d/index";\n\nvoid a;\n',
       },
       message: 'The barrel src/d/index.ts lists src/d/utils/gone.ts, which does not exist; the barrel is loaded before `engrenage sync` can regenerate it, so fix it by hand: delete `export { gone } from "#src/d/utils/gone";`',

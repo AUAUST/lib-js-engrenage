@@ -2,7 +2,7 @@ import { join } from "@auaust/toolkit/array";
 
 import { helpCommandName } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import { describeError } from "#nexus/cli/utils/describeError";
+import { describeFailures } from "#nexus/cli/utils/describeFailures";
 import { suggestName } from "#nexus/cli/utils/suggestName";
 import type { createCommandLookup } from "#nexus/cli/operations/createCommandLookup";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
@@ -41,9 +41,7 @@ export async function rejectCommand(
     join(
       [
         `unknown command '${name}'${group === undefined ? "" : ` in '${group.join(" ")}'`}${suggestName(name, isRoot ? [...known, helpCommandName] : known)}`,
-        ...failures.map((failure) => {
-          return describeError(failure);
-        }),
+        ...describeFailures(failures),
       ],
       "\n",
     ),

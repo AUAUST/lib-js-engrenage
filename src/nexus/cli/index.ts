@@ -20,6 +20,8 @@ export { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
 
 // @barrel utils
 export { describeError } from "#nexus/cli/utils/describeError";
+export { describeFailures } from "#nexus/cli/utils/describeFailures";
+export { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption";
 export { findSubcommand } from "#nexus/cli/utils/findSubcommand";
 export { helpEntry } from "#nexus/cli/utils/helpEntry";
 export { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources";

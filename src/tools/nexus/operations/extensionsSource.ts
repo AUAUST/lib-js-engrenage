@@ -1,3 +1,5 @@
+import { assign } from "@auaust/toolkit/object";
+
 import {
   commandMount,
   type CommandLoader,
@@ -45,5 +47,10 @@ async function mountContributions(): Promise<readonly CommandMount[]> {
  * @pure
  */
 export function extensionsSource(): CommandLoader {
-  return mountContributions;
+  return assign(
+    () => {
+      return mountContributions();
+    },
+    { label: "extensions" },
+  );
 }

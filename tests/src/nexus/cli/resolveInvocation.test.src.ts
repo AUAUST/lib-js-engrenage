@@ -85,6 +85,30 @@ describe("resolveInvocation", () => {
     expect(load).not.toHaveBeenCalled();
   });
 
+  test("fails on a run option given twice with different values, at any level", async () => {
+    const group = command({ name: "program", subcommands: [createLeaf()] });
+
+    const resolution = await resolve(
+      group,
+      "--output",
+      "json",
+      "leaf",
+      "3",
+      "--note",
+      "hi",
+      "--output",
+      "json",
+      "--output",
+      "agent",
+    );
+
+    expect(resolution.kind === "failure" && resolution.errors).toEqual([
+      new CommandUsageError(
+        "option '--output <scenario>' argument 'agent' disagrees with 'json' given earlier in the run",
+      ),
+    ]);
+  });
+
   test("reports every usage error the arguments hold", async () => {
     const group = command({ name: "program", subcommands: [createLeaf()] });
 

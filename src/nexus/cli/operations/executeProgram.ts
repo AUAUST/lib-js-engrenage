@@ -4,7 +4,7 @@ import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer";
 import { describeHelp } from "#nexus/cli/operations/describeHelp";
 import { getRunContext } from "#nexus/cli/operations/getRunContext";
 import { loadCommandFunction } from "#nexus/cli/operations/loadCommandFunction";
-import { describeError } from "#nexus/cli/utils/describeError";
+import { describeFailures } from "#nexus/cli/utils/describeFailures";
 import { helpEntry } from "#nexus/cli/utils/helpEntry";
 import { unavailableEntry } from "#nexus/cli/utils/unavailableEntry";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
@@ -79,8 +79,8 @@ async function execute(
           reporter.info(unavailableEntry(unavailable));
         }
 
-        for (const failure of failures) {
-          reporter.warn(describeError(failure));
+        for (const description of describeFailures(failures)) {
+          reporter.warn(description);
         }
       });
     }

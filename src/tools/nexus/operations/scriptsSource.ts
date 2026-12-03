@@ -1,5 +1,7 @@
 import { join } from "node:path";
 
+import { assign } from "@auaust/toolkit/object";
+
 import { noRoles } from "#batiment/roles/constants";
 import { nodeCondition } from "#constants";
 import { directorySource, type CommandLoader } from "#nexus/cli/index";
@@ -51,5 +53,10 @@ async function loadScripts(): ReturnType<CommandLoader> {
  * @pure
  */
 export function scriptsSource(): CommandLoader {
-  return loadScripts;
+  return assign(
+    () => {
+      return loadScripts();
+    },
+    { label: "scripts" },
+  );
 }
