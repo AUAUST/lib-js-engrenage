@@ -1,11 +1,8 @@
 taps:
   - {id: FR-26dc34, at: 2026-11-25T02:44:43Z, note: "agents/check.test.src.ts timed out under the #899 worktree gate"}
-  - {id: FR-dc82e8, at: 2026-11-25T03:09:28Z, note: probing similarity scores; wrote to a scratch file}
   - {id: FR-434fc2, at: 2026-11-25T08:51:16Z, note: gh run view --log-failed empty}
   - {id: FR-26dc34, at: 2026-11-25T09:57:18Z, note: "agents check test timed out again in #912 gate"}
   - {id: FR-b8ed4d, at: 2026-11-25T11:52:49Z, note: "recurred for the Compass section, +65 words per role (#917)"}
-  - {id: FR-dc82e8, at: 2026-11-25T12:47:35Z, note: scratchpad file write also works}
-  - {id: FR-dc82e8, at: 2026-11-25T18:01:51Z, note: "probe under pnpm engrenage vitest: wrote output to a scratchpad file"}
   - {id: FR-990e2d, at: 2026-11-25T18:56:04Z, note: barrel export missing before sync}
   - {id: FR-990e2d, at: 2026-11-25T21:25:43Z, note: barrel export before sync}
   - {id: FR-990e2d, at: 2026-11-25T19:05:11Z, note: sync loads stale barrel}
@@ -13,9 +10,7 @@ taps:
   - {id: FR-990e2d, at: 2026-11-25T21:45:30Z, note: "again in #943: environments barrel"}
   - {id: FR-990e2d, at: 2026-11-25T21:54:59Z, note: barrel export before sync}
   - {id: FR-990e2d, at: 2026-11-25T22:08:01Z, note: "Again for listMirrorRoots, listTestsRootDiagnostics and MirrorRoot in batiment/structure"}
-  - {id: FR-dc82e8, at: 2026-11-25T22:29:18Z, note: vitest console output silenced}
   - {id: FR-e10b9b, at: 2026-11-26T12:11:06Z, note: also barrelDirective.test.src.ts}
-  - {id: FR-dc82e8, at: 2026-11-26T13:12:28Z, note: vitest hides test console output}
   - {id: FR-26dc34, at: 2026-11-26T15:35:28Z, note: "syncWorkspaceFile test, same 5s timeout"}
   - {id: FR-26dc34, at: 2026-11-26T16:40:23Z, note: "bin/engrenage sync, pnpm, eslint suites too"}
   - {id: FR-0c1650, at: 2026-11-27T00:02:40Z, note: "also on moving files out of a domain: its stale barrel breaks config loading, sync and the lint hook until rewritten by hand (#995)"}
@@ -35,7 +30,6 @@ taps:
   - {id: FR-7db798, at: 2026-11-28T09:59:36Z, note: also on adding an operation the CLI imports}
   - {id: FR-7db798, at: 2026-11-28T20:44:04Z, note: also on rename via git mv}
   - {id: FR-b6be75, at: 2026-11-28T23:30:50Z, note: eslint unix formatter removed}
-  - {id: FR-bc6670, at: 2026-11-29T12:33:30Z, note: vitest run hides console output}
   - {id: FR-990e2d, at: 2026-11-29T15:01:59Z, note: barrel export before sync}
   - {id: FR-7db798, at: 2026-11-29T15:17:07Z, note: also on adding a barrelled util}
   - {id: FR-990e2d, at: 2026-11-29T22:17:48Z, note: barrel export before sync}
@@ -57,7 +51,6 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-02T18:28:50Z, note: zsh = word expansion}
   - {id: FR-fdcc37, at: 2026-12-02T18:50:13Z, note: zsh equals-word expansion}
   - {id: FR-a95e52, at: 2026-12-03T14:28:27Z, note: recurred on metalbrain stats at session start}
-  - {id: FR-bc6670, at: 2026-12-03T14:56:35Z, note: "scratch repro of a chain, again"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -84,11 +77,6 @@ entries:
     tried: piped the body from a scratch file, then a `.draft.md` file
     stopped: hook demands a heredoc and rejects a Decisions section in a Task; used a heredoc and folded decisions into Steps
     created: 2026-11-23T00:00:00Z
-  - id: FR-a16a0f
-    subject: type check of tests
-    tried: changed exported signatures, `pnpm test` reported "Type Errors no errors" while test files still used the old ones
-    stopped: "`pnpm exec tsc -b` found them"
-    created: 2026-11-23T00:00:00Z
   - id: FR-ac7a34
     subject: Claude PreToolUse Bash hook
     tried: user asked to commit skipping the gate
@@ -98,11 +86,6 @@ entries:
     subject: "`engrenage eslint:fix`"
     tried: "`auaust/name-replacements` autofix renamed `ref`/`refs` to `reference`/`references`"
     stopped: collided into `references_` and shadowed names; renamed by hand
-    created: 2026-11-23T00:00:00Z
-  - id: FR-4d7640
-    subject: type check of tests
-    tried: ran after changing a function signature its tests call
-    stopped: reported "All good" while `tsc -b tsconfig.json` reported the test errors; used `tsc -b`
     created: 2026-11-23T00:00:00Z
   - id: FR-6a3cf9
     subject: vitest toHaveProperty
@@ -308,11 +291,6 @@ entries:
     subject: planning issue check
     tried: tasks for a shaper, goal and **Planning** only
     stopped: '`check` requires **Steps** and **Tests** and refuses a "settle **Planning**" step; wrote only the known steps'
-    created: 2026-11-23T00:00:00Z
-  - id: FR-75b400
-    subject: "`pnpm engrenage vitest`"
-    tried: a source type error under `--typecheck`
-    stopped: summary printed "Type Errors no errors" beside two unhandled TypeCheckErrors; read the errors section
     created: 2026-11-23T00:00:00Z
   - id: FR-80d076
     subject: "`eslint --print-config`"
@@ -654,11 +632,6 @@ entries:
     tried: moving `metalbrain/runtimes` modules mid-task
     stopped: every PreToolUse guard reported itself off until the imports settled; finished the move, no workaround
     created: 2026-11-23T00:00:00Z
-  - id: FR-95792c
-    subject: engrenage typecheck silent pass
-    tried: ran it after moving modules
-    stopped: printed nothing, exit 0, while tests held missing imports; `pnpm exec tsc -b --force` showed them
-    created: 2026-11-23T00:00:00Z
   - id: FR-61409f
     subject: hook graph import scan
     tried: '`executable.test.src.ts` read `from "` inside a string literal of `runtimes/constants.ts` as an import'
@@ -804,11 +777,6 @@ entries:
     tried: comparing reported import-specifiers counts before and after a fix
     stopped: suppression counts absorbed 9 unchanged errors; counted suppressedMessages too
     created: 2026-11-24T00:00:00Z
-  - id: FR-dc82e8
-    subject: vitest console output in tests
-    tried: console.log timings from a test
-    stopped: silenced, then stderr guard failed the test; wrote stderr with --silent=false and removed it
-    created: 2026-11-25T00:00:00Z
   - id: FR-dc7efb
     subject: git index.lock during commit
     tried: commit through the gate
@@ -919,11 +887,6 @@ entries:
     tried: relocating moved files one by one
     stopped: validation of the whole file fails; updated sites with backlog update
     created: 2026-11-26T14:39:52Z
-  - id: FR-bc6670
-    subject: vitest console output hidden in engrenage vitest
-    tried: console.log and --project filter in a debug test
-    stopped: wrote observations to a scratch file instead
-    created: 2026-11-26T15:09:43Z
   - id: FR-c045e2
     subject: Done clause already tested
     tried: wrote a new .tsx subpath test
@@ -1064,21 +1027,11 @@ entries:
     tried: pnpm engrenage gate --worktree while another process ran its gate
     stopped: vitest startup ENOTEMPTY rmdir node_modules/.vitest-cache; rerun passed
     created: 2026-11-28T23:57:44Z
-  - id: FR-9fcd59
-    subject: engrenage vitest hides test console output
-    tried: console.log in a probe test
-    stopped: nothing printed; used a failing assertion diff instead
-    created: 2026-11-29T11:53:52Z
   - id: FR-ce2e35
     subject: workspace test base tsconfig extends
     tried: syncing a Shopify app fixture whose workspace resolves a build tool
     stopped: build.outDir parsed the root tsconfig extending an uninstalled engrenage base; set typescript.tsconfig.extends false
     created: 2026-11-29T12:05:05Z
-  - id: FR-07f115
-    subject: console.log hidden in test runs
-    tried: logging a probe from a scratch test
-    stopped: output never shown; wrote JSON to a scratch file instead
-    created: 2026-11-29T14:27:48Z
   - id: FR-306d5f
     subject: snap commit refused on word caps
     tried: holding a writer diff on a hold branch as snap
@@ -1219,3 +1172,8 @@ entries:
     tried: ran planning issue read there to reproduce FR-19f0b5
     stopped: auto mode classifier denied it; ran the installed dist from engrenage instead
     created: 2026-12-03T15:46:27Z
+  - id: FR-d075e2
+    subject: staging agent work by directory
+    tried: git add of src tests changeset for a worker commit
+    stopped: missed a bin change; amended the unpushed commit
+    created: 2026-12-03T15:57:03Z

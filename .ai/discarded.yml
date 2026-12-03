@@ -1142,3 +1142,10 @@ entries:
     need: codegen --check before its subcommand
     reason: new option scoping past a fix; a usage error suffices
     created: 2026-12-03T15:32:10Z
+  - id: DS-868993
+    subject: "silent: false in createVitestConfig"
+    need: show test console output under agent-detected Vitest
+    reason: binds every run, the gate included, which then needs a CLI override to keep failing-only logs
+    facts:
+      - Vitest's minimal reporter for agents defaults silent to passed-only unless silent is provided (vitest 5.0.5 MinimalReporter.onInit)
+    created: 2026-12-03T16:05:16Z

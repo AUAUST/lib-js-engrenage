@@ -7,6 +7,6 @@ export function checkWithVitest(config: LoadedConfig): Promise<GateResult> {
   return runGateBinary(
     config.context.root,
     packages.vitest,
-    resolveVitestArguments(["--passWithNoTests"]),
+    resolveVitestArguments(["--passWithNoTests", "--silent=passed-only"]),
   );
 }

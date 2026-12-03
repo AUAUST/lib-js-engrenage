@@ -11,13 +11,20 @@ entries:
     why: tests live under one tests root only; some projects keep tests beside their sources. The tests environment, its roles and the test variants (#155) assume one root; colocated tests would put test files inside `src` environments, where roles and boundaries (#150) apply.
     done: colocated tests are supported, or explicitly rejected with a reason.
     created: 2026-11-22T00:00:00Z
-  - id: BL-e9c8c8
-    title: "`engrenage vitest` hides test console output"
-    why: "friction ×3: exploration `console.log` in a scratch test prints nothing under the default reporter; agents write to files or rerun with `--silent=false --reporter=verbose`."
-    want: a flag of `engrenage vitest` showing console output, or that invocation named in the Environment table.
-    created: 2026-11-22T00:00:00Z
   - id: BL-657743
     title: '`vitest --typecheck` summary prints "Type Errors no errors" beside unhandled TypeCheckErrors'
     why: friction ×1, maybe ×3 with the "type check of tests" lines; the run fails while the summary says it passed.
     want: the summary counting errors in source files; investigate the engrenage Vitest config or reporter.
+    facts:
+      - "Vitest's summary counts tests whose meta.typecheck is set, which only file tasks carry: never counts (vitest 5.0.5 to 5.1.2 summary, astCollectFileInformation)"
+      - engrenage vitest adds --typecheck by default; the gate's typecheck step checks the same test files with tsc
     created: 2026-11-22T00:00:00Z
+  - id: BL-e7a4a2
+    title: Vitest typecheck drops a test file's file-level type errors once a test in it fails
+    sites:
+      - node_modules/vitest/dist/chunks/index.1TqnEahn.js:2999-3020
+    want: an upstream Vitest issue, filed by the user since agents write only to AUAUST repositories
+    facts:
+      - Typechecker.prepareResults' markState replaces the file's result without its errors when a test error marks it failed (vitest 5.0.5, 5.1.2)
+      - "Reproduced: a top-level and an in-test type error in one file print only the in-test one"
+    created: 2026-12-03T16:05:06Z

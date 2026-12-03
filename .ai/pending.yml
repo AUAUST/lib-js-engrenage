@@ -1,0 +1,7 @@
+entries:
+  - id: PD-472021
+    subject: "#1134 worker also reviews pass"
+    what: "brief #1134 worker to review the pass commits 83fec090a..HEAD"
+    why: user asked; runs last, sequential
+    owner: "#1128"
+    created: 2026-12-03T16:07:41Z
