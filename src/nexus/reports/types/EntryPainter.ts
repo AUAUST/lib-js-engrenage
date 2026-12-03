@@ -17,6 +17,11 @@ export interface EntryPainter {
    */
   group(text: ReportText): string;
   /**
+   * Whether trees set headings apart: gap lines around them, joined to their
+   * branch, their children past a badge's padding.
+   */
+  readonly spaced: boolean;
+  /**
    * Paints the marks around reported text: glyphs, bullets and durations.
    */
   mark(mark: string): string;

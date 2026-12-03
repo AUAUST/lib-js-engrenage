@@ -93,6 +93,7 @@ function createPainter(
     heading,
     group: heading,
     mark,
+    spaced: true,
   };
 }
 

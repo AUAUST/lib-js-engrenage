@@ -30,10 +30,12 @@ function renderNodes(
     compact,
     branched,
     prefix,
+    under,
   }: {
     compact: boolean;
     branched: boolean;
     prefix: string;
+    under: "top" | "heading" | "item";
   },
   painter: EntryPainter,
 ): string[] {
@@ -44,21 +46,40 @@ function renderNodes(
     after,
   } = glyphs[compact ? "compact" : "ruled"];
 
+  const gap = painter.mark(
+    (branched ? `${prefix}${through}` : prefix).trimEnd(),
+  );
+
   return nodes.flatMap(({ label, children, heading = false }, index) => {
     const isLast = index === nodes.length - 1;
+
+    const set = heading && painter.spaced;
 
     const lead = branched ? `${prefix}${isLast ? last : branch}` : prefix;
 
     const nested = branched ? `${prefix}${isLast ? after : through}` : prefix;
 
+    const childrenBranched = !compact || !branched;
+
+    const gapped = (
+      painter.spaced &&
+      (index > 0
+        ? heading
+        : under === "heading" || (under === "item" && heading))
+    );
+
     return [
-      `${painter.mark(lead)}${heading ? painter.group(label) : painter.text(label)}`,
+      ...(gapped ? [gap] : []),
+      set
+        ? `${painter.mark(lead.replace(/ $/u, "─"))}${painter.group(label)}`
+        : `${painter.mark(lead)}${heading ? painter.group(label) : painter.text(label)}`,
       ...renderNodes(
         children,
         {
           compact,
-          branched: !compact || !branched,
-          prefix: nested,
+          branched: childrenBranched,
+          prefix: set && childrenBranched ? `${nested} ` : nested,
+          under: heading ? "heading" : "item",
         },
         painter,
       ),
@@ -163,6 +184,7 @@ export function renderEntry(
           compact: entry.compact,
           branched: false,
           prefix: "",
+          under: "top",
         },
         painter,
       );

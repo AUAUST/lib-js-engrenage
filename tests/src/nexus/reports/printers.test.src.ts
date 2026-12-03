@@ -150,6 +150,56 @@ describe("createRichPrinter", () => {
     expect(stderr()).toBe("\n  ⚠ a.ts\n");
   });
 
+  test("sets tree headings apart by gap lines, joined to their branch", () => {
+    vi.stubEnv("NO_COLOR", "1");
+    vi.stubEnv("FORCE_COLOR", undefined);
+
+    const { stdout } = captureWrites();
+
+    createRichPrinter().print(
+      treeEntry(
+        [
+          {
+            label: "backlog",
+            heading: true,
+            children: [
+              {
+                label: "git",
+                heading: true,
+                children: [{ label: "BL-1", children: [] }],
+              },
+              {
+                label: "vite",
+                heading: true,
+                children: [{ label: "BL-2", children: [] }],
+              },
+            ],
+          },
+        ],
+        {
+          compact: true,
+        },
+      ),
+      "log",
+    );
+
+    expect(stdout()).toBe(
+      [
+        "",
+        "   backlog ",
+        "   │",
+        "   ├─ git ",
+        "   │",
+        "   │ BL-1",
+        "   │",
+        "   └─ vite ",
+        "",
+        "     BL-2",
+        "",
+      ].join("\n"),
+    );
+  });
+
   test("paints titles and tree headings as badges and closes the output with a blank line", () => {
     vi.stubEnv("FORCE_COLOR", "1");
     vi.stubEnv("NO_COLOR", undefined);
