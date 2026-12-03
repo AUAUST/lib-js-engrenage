@@ -137,10 +137,11 @@ function describeUnknownOption(
 }
 
 /**
- * Parses one command's tokens in `args`, `--help` and its `--version` included;
- * an unknown option, or a missing or invalid value, adds a usage error to
- * `errors`, that of an unknown option named after one of the command's positional
- * arguments printing the command's usage line.
+ * Parses one command's tokens in `args`, `--help` and its `--version` included,
+ * after which it reads only run options, wherever the request stands; an unknown
+ * option, or a missing or invalid value, adds a usage error to `errors`, that
+ * of an unknown option named after one of the command's positional arguments
+ * printing the command's usage line.
  *
  * @throws {TypeError} When two options, run and reserved ones included, share a
  * name, or one is named after the `--next` separator.
@@ -189,6 +190,7 @@ export function parseCommandTokens(
   const spilled: { value: string; option: OptionDeclaration }[] = [];
 
   let blocked = false;
+  let request: CommandTokens["request"];
   let listed: { option: OptionDeclaration; index: number } | undefined;
 
   const { tokens } = parseArgs({
@@ -207,6 +209,12 @@ export function parseCommandTokens(
 
   for (const token of tokens) {
     if (token.kind === "option-terminator") {
+      continue;
+    }
+
+    const option = token.kind === "option" ? known.get(token.name) : undefined;
+
+    if (request !== undefined && (option === undefined || !runs.has(option))) {
       continue;
     }
 
@@ -247,26 +255,16 @@ export function parseCommandTokens(
     }
 
     if (token.name === "help") {
-      return {
-        request: "help",
-        given,
-        positionals,
-        spilled,
-        blocked,
-      };
+      request = "help";
+
+      continue;
     }
 
     if (token.name === "version" && declaration.version !== undefined) {
-      return {
-        request: "version",
-        given,
-        positionals,
-        spilled,
-        blocked,
-      };
-    }
+      request = "version";
 
-    const option = known.get(token.name);
+      continue;
+    }
 
     if (option === undefined || !isDeclaredFlag(option, token)) {
       const raw = args[token.index] ?? token.rawName;
@@ -336,6 +334,7 @@ export function parseCommandTokens(
   }
 
   return {
+    ...(request !== undefined && { request }),
     given,
     positionals,
     spilled,

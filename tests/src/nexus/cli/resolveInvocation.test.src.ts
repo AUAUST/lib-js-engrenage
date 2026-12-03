@@ -109,6 +109,18 @@ describe("resolveInvocation", () => {
     ]);
   });
 
+  test("applies a run option given after --help, ignoring every other token there", async () => {
+    const group = command({ name: "program", subcommands: [createLeaf()] });
+
+    await expect(
+      resolve(group, "leaf", "--help", "--bogus", "3", "--output", "json"),
+    ).resolves.toMatchObject({
+      kind: "help",
+      path: ["leaf"],
+      runOptions: { output: "json" },
+    });
+  });
+
   test("reports every usage error the arguments hold", async () => {
     const group = command({ name: "program", subcommands: [createLeaf()] });
 

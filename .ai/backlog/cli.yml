@@ -116,11 +116,3 @@ entries:
     facts:
       - "`backlog list coding-style --output json` prints nodes holding only label and children; the human tree shows each ID as a tag (run 2026-12-03)"
     created: 2026-12-03T18:39:56Z
-  - id: BL-365836
-    title: "`--output` given after `--help` is ignored, so help prints for the detected scenario"
-    sites:
-      - src/nexus/cli
-    want: a run option applies wherever it is given, `--help` included, as the usage line states
-    facts:
-      - "`metalbrain backlog list --help --output json` prints agent help; `metalbrain --output json backlog list --help` honours it (run 2026-12-03 at 579af8115)"
-    created: 2026-12-03T20:30:06Z

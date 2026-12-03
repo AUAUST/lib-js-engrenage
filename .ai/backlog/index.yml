@@ -118,7 +118,6 @@ cli:
     - BL-207e60
     - BL-88613a
     - BL-4b05bb
-    - BL-365836
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
