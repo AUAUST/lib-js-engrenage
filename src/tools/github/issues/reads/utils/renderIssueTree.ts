@@ -1,5 +1,6 @@
 import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections";
+import { renderIssueComments } from "#tools/github/issues/reads/utils/renderIssueComments";
 import { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead";
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead";
 import type { IssueTreeEntry } from "#tools/github/issues/reads/types/IssueTreeEntry";
@@ -21,7 +22,8 @@ function listSectionNames(read: IssueRead): ReadonlySet<string> {
 
 /**
  * One block per issue in tree order, under its path from the root: each read
- * issue with the named sections it holds, each closed sub-issue as one line.
+ * issue as `renderIssueRead` prints the named sections it holds, each closed
+ * sub-issue as one line.
  *
  * @throws {Error} When no issue of the tree holds a named section.
  */
@@ -48,6 +50,17 @@ export function renderIssueTree(
     );
   }
 
+  function renderBody(
+    read: IssueRead,
+    selected: readonly string[],
+  ): readonly string[] {
+    if (sections.length > 0 && selected.length === 0) {
+      return comments ? [renderIssueComments(read)] : [];
+    }
+
+    return [renderIssueRead(read, { sections: selected, comments })];
+  }
+
   function renderEntry(
     entry: IssueTreeEntry,
     ancestors: readonly string[],
@@ -64,11 +77,12 @@ export function renderIssueTree(
 
     const selected = sections.filter((name) => names.has(name));
 
-    const block = sections.length > 0 && selected.length === 0 && !comments
-      ? heading
-      : `${heading}\n${renderIssueRead(entry.read, { sections: selected, comments })}`;
-
-    return [block, ...entry.subIssues.flatMap((sub) => renderEntry(sub, path))];
+    return [
+      [heading, ...renderBody(entry.read, selected)].join("\n"),
+      ...entry.subIssues.flatMap((sub) => {
+        return renderEntry(sub, path);
+      }),
+    ];
   }
 
   return renderEntry(tree, []).join("\n\n");

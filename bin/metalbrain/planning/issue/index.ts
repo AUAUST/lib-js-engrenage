@@ -6,7 +6,7 @@ export default command({
   subcommands: [
     command({
       name: "read",
-      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, planning logs with their comment files, sections with their lines in the copy, and any local draft; with section or planning log names, print those sections only, a planning log's name printing its comment with its file after any body section of that name; with --comments, print each comment with its id and the path of its cached file; with --tree, do so for the issue and each open sub-issue at any depth, in tree order, each under its path from the root, printing each closed sub-issue as one line from its parent's copy, unread with everything below it, and each issue's named sections it holds. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
+      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, planning logs with their comment files, sections with their lines in the copy, and any local draft; with section or planning log names, print those sections only, a planning log's name printing its comment with its file after any body section of that name; with --comments, print after the gist or sections each comment with its id and the path of its cached file; with --tree, do so for the issue and each open sub-issue at any depth, in tree order, each under its path from the root, printing each closed sub-issue as one line from its parent's copy, unread with everything below it, and each issue's named sections it holds. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
       arguments: [
         argument({
           name: "ref",
@@ -81,7 +81,7 @@ export default command({
           name: "slug",
           type: "string",
           placeholder: "slug",
-          description: "a slug, with or without the `new-` prefix; defaults to `<type>-<k>` with the first free `k`",
+          description: "a slug holding a letter, with or without the `new-` prefix; defaults to `<type>-<k>` with the first free `k`",
         }),
         option({
           name: "repo",
@@ -127,7 +127,7 @@ export default command({
       arguments: [
         argument({
           name: "refs",
-          description: "draft file stems or issue numbers",
+          description: "drafts or issues, each as a reference (`#123`, `#{new-plan}`, `#{toolkit.new-plan}`), a draft stem (`123`, `new-plan`) or a new draft's slug (`plan`)",
           variadic: true,
           separator: ",",
         }),
@@ -160,7 +160,7 @@ export default command({
       arguments: [
         argument({
           name: "refs",
-          description: "draft file stems",
+          description: "drafts, each as a reference (`#123`, `#{new-plan}`, `#{toolkit.new-plan}`), a draft stem (`123`, `new-plan`) or a new draft's slug (`plan`)",
           variadic: true,
           separator: ",",
         }),

@@ -14,12 +14,16 @@ import {
   type ContractNames,
   type IssueAudience,
   type IssueFinding,
+  type ParsedIssueBody,
 } from "#tools/github/issues/contract/index";
 import { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody";
 import { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader";
 import { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
+import { findCycles } from "#tools/github/issues/drafts/utils/findCycles";
+import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
+import { noteUncheckedProvides } from "#tools/github/issues/drafts/utils/noteUncheckedProvides";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
 import {
   parseStem,
@@ -200,51 +204,23 @@ function readBlockers(
   return isArray(value) ? value.filter(isString) : [];
 }
 
-function findCycles(
-  edges: ReadonlyMap<string, readonly string[]>,
-): readonly (readonly string[])[] {
-  const cycles: string[][] = [];
-  const done = new Set<string>();
-
-  function visit(stem: string, path: readonly string[]) {
-    const start = path.indexOf(stem);
-
-    if (start !== -1) {
-      return void cycles.push([...path.slice(start), stem]);
-    }
-
-    if (done.has(stem)) {
-      return;
-    }
-
-    for (const target of edges.get(stem) ?? []) {
-      visit(target, [...path, stem]);
-    }
-
-    done.add(stem);
-  }
-
-  for (const stem of edges.keys()) {
-    visit(stem, []);
-  }
-
-  return cycles;
-}
-
 export function checkDrafts(
   drafts: ReadonlyMap<string, Draft>,
   context: DraftsContext,
   {
     known = drafts,
+    publishing,
     complete,
     audience,
   }: {
     known?: ReadonlyMap<string, Draft | undefined>;
+    publishing?: ReadonlySet<string>;
     complete: boolean;
     audience?: IssueAudience;
   },
 ): ReadonlyMap<string, readonly IssueFinding[]> {
   const stems = new Set([...known.keys(), ...drafts.keys()]);
+  const named = publishing ?? stems;
   const findings = new Map<string, IssueFinding[]>();
   const edges = new Map<string, string[]>();
 
@@ -293,8 +269,13 @@ export function checkDrafts(
     );
   }
 
-  function findPlan(stem: string) {
+  function findPlan(stem: string): {
+    readonly plan: ParsedIssueBody | "unresolved" | undefined;
+    readonly above?: string;
+  } {
     const seen = new Set([stem]);
+
+    let top = stem;
 
     for (
       let parent = parents.get(stem);
@@ -304,16 +285,22 @@ export function checkDrafts(
       const ancestor = described.get(parent);
 
       if (ancestor === undefined || seen.has(parent)) {
-        // @debt The nearest plan above a published ancestor is never fetched, so a draft under one skips the **Provides** check.
-        return "unresolved";
+        return { plan: "unresolved" };
       }
 
       if (ancestor.meaning === "plan") {
-        return parseIssueBody(ancestor.draft.body);
+        return { plan: parseIssueBody(ancestor.draft.body) };
       }
 
       seen.add(parent);
+
+      top = parent;
     }
+
+    // @debt The nearest plan above a published issue without a local parent is never fetched, so a draft under one skips the **Provides** check.
+    return isClaimedStem(top)
+      ? { plan: "unresolved", above: top }
+      : { plan: undefined };
   }
 
   for (const [
@@ -337,6 +324,10 @@ export function checkDrafts(
 
     const messages = new Set<string>();
 
+    const parsed = parseIssueBody(draft.body);
+
+    const { plan, above } = findPlan(stem);
+
     findings.set(stem, [
       ...manifestFindings,
       ...checkDraftBody(
@@ -350,14 +341,15 @@ export function checkDrafts(
           audience,
         },
       ),
-      ...checkIssueSpec(parseIssueBody(draft.body), {
-        plan: findPlan(stem),
+      ...checkIssueSpec(parsed, {
+        plan,
         trivial: (
           manifest?.[context.contractNames.fields.complexity] ===
           context.contractNames.options.trivial
         ),
         subIssues: listDraftReferences(manifest?.subIssues).length,
       }),
+      ...noteUncheckedProvides(parsed, above),
       ...checkNesting(meaning, described.get(parents.get(stem) ?? "")?.meaning),
       ...checkExternalDraft(draft.body, meaning, {
         repository,
@@ -372,7 +364,7 @@ export function checkDrafts(
       ),
       ...references
         .map((reference) => {
-          return checkReference(reference, stems, repository, context);
+          return checkReference(reference, named, repository, context);
         })
         .filter((finding): finding is IssueFinding => {
           if (finding === undefined || messages.has(finding.message)) {

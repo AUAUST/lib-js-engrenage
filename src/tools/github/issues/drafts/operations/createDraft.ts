@@ -77,6 +77,12 @@ async function chooseSlug(
       );
     }
 
+    if (/^\d+$/.test(slug)) {
+      throw new Error(
+        `Invalid slug \`${slug}\`: a bare \`${slug}\` names issue #${slug}, so a slug holds a letter`,
+      );
+    }
+
     if (await filesystem.exists(locateDraft(`${prefix}${slug}`))) {
       throw new Error(`${locateDraft(`${prefix}${slug}`)} exists`);
     }

@@ -21,6 +21,7 @@ import { fetchPublishedDraft } from "#tools/github/issues/drafts/operations/fetc
 import { finishPublishedIssue } from "#tools/github/issues/drafts/operations/finishPublishedIssue";
 import { linkPublishedIssue } from "#tools/github/issues/drafts/operations/linkPublishedIssue";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
+import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts";
 import { renderPublishedBody } from "#tools/github/issues/drafts/operations/renderPublishedBody";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
 import { resolvePublishedAncestors } from "#tools/github/issues/drafts/operations/resolvePublishedAncestors";
@@ -37,6 +38,7 @@ import { listExternalWriteLogs } from "#tools/github/issues/drafts/utils/listExt
 import { listResplitLogs } from "#tools/github/issues/drafts/utils/listResplitLogs";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
+import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments";
 import {
   locateDraft,
   parseStem,
@@ -190,36 +192,56 @@ async function checkNestedSegments({ drafts, context, lookup }: Publication) {
 
 export async function publishIssues(
   config: LoadedConfig,
-  stems: readonly string[],
+  references: readonly string[],
 ): Promise<IssuesCheck> {
   const { filesystem } = config.context;
 
-  const read = await readDrafts(filesystem, stems);
-
-  if (read.lines.length > 0) {
-    return failed(read.lines);
-  }
-
   const context = await resolveDraftsContext(config);
 
+  const resolved = resolveStemArguments(references, context);
+
+  const read = await readDrafts(filesystem, resolved.stems);
+
+  if (resolved.lines.length > 0 || read.lines.length > 0) {
+    return failed([...resolved.lines, ...read.lines]);
+  }
+
   // @debt `complete: false` alone states that publish leaves required sections, a Segment's sub-issue count and the audience to readiness; the contract check could expose its readiness part apart instead of a flag.
-  const findings = [
+  const checked = [
     ...checkDrafts(read.drafts, context, {
+      known: await readLocalDrafts(filesystem),
+      publishing: new Set(read.drafts.keys()),
       complete: false,
     }),
-  ].flatMap(([stem, found]) => {
+  ];
+
+  const notes = checked.flatMap(([stem, found]) => {
+    return found
+      .filter(({ severity }) => severity === "info")
+      .map(({ message }) => `${stem}: info: ${message}`);
+  });
+
+  const findings = checked.flatMap(([stem, found]) => {
     return found
       .filter(isBlockingFinding)
       .map(({ message }) => `${stem}: ${message}`);
   });
 
-  if (findings.length > 0) {
-    return failed(findings);
-  }
+  const { lines, passed } = findings.length > 0
+    ? failed(findings)
+    : await publishChecked(config, context, read.drafts);
 
+  return { lines: [...notes, ...lines], passed };
+}
+
+async function publishChecked(
+  config: LoadedConfig,
+  context: DraftsContext,
+  checked: ReadonlyMap<string, Draft>,
+): Promise<IssuesCheck> {
   const client = await createGithubClient();
 
-  const drafts = [...read.drafts].map(([stem, draft]) => {
+  const drafts = [...checked].map(([stem, draft]) => {
     return toPublished(stem, draft, context, client);
   });
 

@@ -18,6 +18,7 @@ import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
 import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
 import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts";
+import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments";
 import {
   locateDraft,
   parseStem,
@@ -86,7 +87,7 @@ function locatePublished(
 
 export async function checkIssues(
   config: LoadedConfig,
-  stems: readonly string[],
+  references: readonly string[],
   audience: IssueAudience,
   {
     checkout = [],
@@ -113,11 +114,16 @@ export async function checkIssues(
     ),
   ]);
 
+  const resolved = resolveStemArguments(references, {
+    repository,
+    registry,
+  });
+
   const drafts = new Map<string, Draft>();
   const published: IssueLocation[] = [];
-  const lines: string[] = [];
+  const lines = [...resolved.lines];
 
-  for (const stem of stems) {
+  for (const stem of resolved.stems) {
     const draft = await readDraft(config.context.filesystem, locateDraft(stem));
 
     const location = draft === undefined
@@ -156,7 +162,9 @@ export async function checkIssues(
           : blocking.map(({ message }) => `${stem}: ${message}`)),
         ...found
           .filter((finding) => !isBlockingFinding(finding))
-          .map(({ message }) => `${stem}: warning: ${message}`),
+          .map(({ message, severity = "warning" }) => {
+            return `${stem}: ${severity}: ${message}`;
+          }),
       );
 
       passed &&= blocking.length === 0;

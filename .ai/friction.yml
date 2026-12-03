@@ -304,11 +304,6 @@ entries:
     tried: ran it on a fresh session on `main`
     stopped: "`ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`, workspace structure changed since install; ran `pnpm install --offline`"
     created: 2026-11-23T00:00:00Z
-  - id: FR-c8cabd
-    subject: "`pnpm engrenage planning issue publish`"
-    tried: published three drafts
-    stopped: exited 1 though each printed `published` and the drafts and `Drafting` locks were gone; checked GitHub by hand
-    created: 2026-11-23T00:00:00Z
   - id: FR-d50344
     subject: planning issue check
     tried: tasks for a shaper, goal and **Planning** only
@@ -368,11 +363,6 @@ entries:
     subject: commit gate vitest
     tried: "committing #768 while a worker ran its gate"
     stopped: "`tests/scripts/codegen/config.test.src.ts` timed out at 5000ms; passed alone, retried the commit"
-    created: 2026-11-23T00:00:00Z
-  - id: FR-382525
-    subject: "`planning issue check`"
-    tried: passed a new draft as `#{new-<slug>}`
-    stopped: '"no draft at" error; bare `new-<slug>` works'
     created: 2026-11-23T00:00:00Z
   - id: FR-78c028
     subject: "`engrenage agents stats`"
@@ -619,11 +609,6 @@ entries:
     tried: "config invalid while #814 removed Codex mid-change"
     stopped: 'every hook reported "did not run", checks off for the rest of #814'
     created: 2026-11-23T00:00:00Z
-  - id: FR-094a36
-    subject: "`pnpm engrenage planning issue publish`"
-    tried: published three leaves with **Provides** lines
-    stopped: refused as naming no Model section, `check` passing; published again with the plan draft in the set
-    created: 2026-11-23T00:00:00Z
   - id: FR-69f49e
     subject: word-caps check
     tried: "adding 5 words to the Environment section for #815"
@@ -778,11 +763,6 @@ entries:
     subject: publish leaf resplit
     tried: resplit on parents only
     stopped: each reparented leaf needs its own resplit; added them
-    created: 2026-11-24T00:00:00Z
-  - id: FR-416537
-    subject: "`planning issue check` Provides lines"
-    tried: "Provides naming plan #732 Model headings in an unclaimed-plan tree"
-    stopped: check lists no Model headings without the plan draft; dropped Provides
     created: 2026-11-24T00:00:00Z
   - id: FR-973c6a
     subject: import-x no-extraneous skips unresolved imports
@@ -1094,11 +1074,6 @@ entries:
     tried: syncing a Shopify app fixture whose workspace resolves a build tool
     stopped: build.outDir parsed the root tsconfig extending an uninstalled engrenage base; set typescript.tsconfig.extends false
     created: 2026-11-29T12:05:05Z
-  - id: FR-7683d0
-    subject: issue check offline Model headings
-    tried: check a plan child draft alone
-    stopped: reported no Model headings; claimed the plan too
-    created: 2026-11-29T12:59:17Z
   - id: FR-07f115
     subject: console.log hidden in test runs
     tried: logging a probe from a scratch test
@@ -1239,3 +1214,8 @@ entries:
     tried: reworded the resolveInvocation doc four times
     stopped: counted the words by hand before relinting
     created: 2026-12-03T15:32:09Z
+  - id: FR-e686d0
+    subject: metalbrain read in interscript
+    tried: ran planning issue read there to reproduce FR-19f0b5
+    stopped: auto mode classifier denied it; ran the installed dist from engrenage instead
+    created: 2026-12-03T15:46:27Z

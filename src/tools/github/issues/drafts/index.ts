@@ -30,6 +30,7 @@ export { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts";
 export { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft";
 export { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
 export { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
+export { findCycles } from "#tools/github/issues/drafts/utils/findCycles";
 export { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
 export { findTypeNodeId } from "#tools/github/issues/drafts/utils/findTypeNodeId";
 export { insertSection } from "#tools/github/issues/drafts/utils/insertSection";
@@ -45,6 +46,7 @@ export { localizeReferences } from "#tools/github/issues/drafts/utils/localizeRe
 export { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
 export { mergeDraftBody } from "#tools/github/issues/drafts/utils/mergeDraftBody";
 export { mergeDraftManifest } from "#tools/github/issues/drafts/utils/mergeDraftManifest";
+export { noteUncheckedProvides } from "#tools/github/issues/drafts/utils/noteUncheckedProvides";
 export { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
 export { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader";
 export { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest";
@@ -54,6 +56,7 @@ export { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveI
 export { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem";
 export { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
 export { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument";
+export { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments";
 export { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections";
 export { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody";
 export { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";

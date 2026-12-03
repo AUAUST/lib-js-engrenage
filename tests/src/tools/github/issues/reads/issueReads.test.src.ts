@@ -20,6 +20,7 @@ import { respondJson } from "#tests/utils/respondJson";
 import { readIssue } from "#tools/github/issues/reads/operations/readIssue";
 import { readIssueTree } from "#tools/github/issues/reads/operations/readIssueTree";
 import { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist";
+import { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead";
 import { renderIssueTree } from "#tools/github/issues/reads/utils/renderIssueTree";
 import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections";
 
@@ -315,6 +316,24 @@ describe("readIssue", () => {
     expect(renderIssueGist(read)).toContain(
       `\nlogs:\n- Re-split log: ${copyDirectory}/10/comments/2.md\n`,
     );
+  });
+
+  test("prints the comments after the gist, or after the named sections", async () => {
+    const { config } = await createProject();
+
+    comments = [{ id: 1, body: "first" }];
+
+    const read = await readIssue(config, "10");
+
+    const comment = `### 1, ana, 2026-12-02T10:00:00Z\n\n${copyDirectory}/10/comments/1.md\n\nfirst`;
+
+    expect(renderIssueRead(read, { sections: [], comments: true })).toBe(
+      `${renderIssueGist(read)}\n\n${comment}`,
+    );
+
+    expect(
+      renderIssueRead(read, { sections: ["Done when"], comments: true }),
+    ).toBe(`## Done when\n\n- d\n\n${comment}`);
   });
 
   test("removes the file of a comment deleted on GitHub, keeping the others", async () => {

@@ -5,6 +5,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot";
 import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues";
 import { createDraft } from "#tools/github/issues/drafts/operations/createDraft";
+import { publishIssues } from "#tools/github/issues/drafts/operations/publishIssues";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
 import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections";
 
@@ -314,7 +315,7 @@ blockedBy: []
     });
   });
 
-  test("rejects a parent that is neither a reference nor a draft stem", async () => {
+  test("rejects a parent that is neither a reference nor a draft stem, and an all-digit slug", async () => {
     const config = await createProject({
       ".ai/issues/new-plan.draft.md": plan,
     });
@@ -322,6 +323,10 @@ blockedBy: []
     await expect(
       createDraft(config, "task", { parent: "#{bad}" }),
     ).rejects.toThrow("`#{bad}` is neither a reference");
+
+    await expect(createDraft(config, "task", { slug: "123" })).rejects.toThrow(
+      "a bare `123` names issue #123",
+    );
   });
 
   test("resolves a type by its meaning or its GitHub name, in any case", async () => {
@@ -674,7 +679,7 @@ o
     );
   });
 
-  test("checks a draft's Provides against its local plan's Model headings", async () => {
+  test("checks a draft's Provides against its local plan's Model headings, publish alike, and skips it with a note above an issue without a local parent", async () => {
     const withProvides = (heading: string) => {
       return first.replace("## Done when", () => {
         return `## Provides\n\n- ${heading}: the step\n\n## Done when`;
@@ -692,7 +697,7 @@ o
     });
 
     await expect(
-      checkIssues(passing, ["new-first"], "worker"),
+      checkIssues(passing, ["#{new-first}", "new-first", "first"], "worker"),
     ).resolves.toEqual({ lines: ["new-first: ready"], passed: true });
 
     const failing = await createProject({
@@ -700,14 +705,32 @@ o
       ".ai/issues/new-first.draft.md": withProvides("Cache"),
     });
 
-    await expect(
-      checkIssues(failing, ["new-first"], "worker"),
-    ).resolves.toEqual({
+    const refused = {
       lines: [
         "new-first: **Provides** names `Cache`, no Model section of the nearest plan: use one of its Model headings: `Storage`.",
       ],
       passed: false,
+    };
+
+    await expect(
+      checkIssues(failing, ["new-first"], "worker"),
+    ).resolves.toEqual(refused);
+
+    await expect(publishIssues(failing, ["first"])).resolves.toEqual(refused);
+
+    const unclaimedPlan = await createProject({
+      ".ai/issues/12.draft.md": withProvides("Cache"),
     });
+
+    await expect(checkIssues(unclaimedPlan, ["12"], "worker")).resolves.toEqual(
+      {
+        lines: [
+          "12: ready",
+          "12: info: **Provides** not checked: the nearest plan, above `#12`, is not local; claim it to check them.",
+        ],
+        passed: true,
+      },
+    );
   });
 
   test("prints a trivial draft leaf's merge warning without failing", async () => {
@@ -821,8 +844,11 @@ describe("without a current repository", () => {
       checkIssues(config, ["toolkit.new-x"], "worker"),
     ).resolves.toEqual({ lines: ["toolkit.new-x: ready"], passed: true });
 
-    await expect(checkIssues(config, ["new-y"], "worker")).rejects.toThrow(
-      "new-y needs the current repository",
-    );
+    await expect(checkIssues(config, ["new-y"], "worker")).resolves.toEqual({
+      lines: [
+        "new-y: new-y needs the current repository: set `repository` in package.json or add an `origin` remote",
+      ],
+      passed: false,
+    });
   });
 });

@@ -8,9 +8,12 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { isString } from "@auaust/toolkit";
 import { max } from "@auaust/toolkit/math";
 
+import { program, runProgram } from "#nexus/cli/index";
 import { loadConfig } from "#project/config/operations/loadConfig";
 import { workflowTimeout } from "#tests/constants";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createTestReporter } from "#tests/utils/createTestReporter";
+import { mockCwd } from "#tests/utils/mockCwd";
 import {
   externalWriteNotice,
   externalWritePrefix,
@@ -21,6 +24,8 @@ import { claimIssues } from "#tools/github/issues/drafts/operations/claimIssues"
 import { publishIssues } from "#tools/github/issues/drafts/operations/publishIssues";
 import { releaseIssues } from "#tools/github/issues/drafts/operations/releaseIssues";
 import { readIssue } from "#tools/github/issues/reads/operations/readIssue";
+
+import metalbrain from "#bin/metalbrain/index";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -1997,5 +2002,54 @@ describe("cached copies after writes", () => {
     ]);
 
     expect(requests).toEqual([]);
+  });
+});
+
+describe("metalbrain planning issue publish", () => {
+  test("exits 0 once every draft published, its drafts named in any reference form", async () => {
+    const root = createProject();
+
+    await claimPlanWithExtra(root);
+
+    mockCwd(root);
+
+    const reporter = createTestReporter();
+
+    await runProgram(
+      program({ root: metalbrain, scenarios: reporter.scenarios }),
+      ["node", "metalbrain", "planning", "issue", "publish", "#10,extra"],
+    );
+
+    const code = process.exitCode;
+
+    process.exitCode = undefined;
+
+    expect(reporter.messages.map(({ text }) => text).slice(-2)).toEqual([
+      "10: published as #10",
+      "new-extra: published as #14",
+    ]);
+
+    expect(code ?? 0).toBe(0);
+  });
+
+  test("publishes a claimed leaf's Provides under a plan it does not hold, noting them unchecked", async () => {
+    const { config } = await claimEdited(
+      ["13"],
+      "13",
+      "## Done when",
+      "## Provides\n\n- Storage: the step\n\n## Done when",
+    );
+
+    const { lines, passed } = await publishIssues(config, ["13"]);
+
+    expect({
+      passed,
+      first: lines[0],
+      last: lines.at(-1),
+    }).toEqual({
+      passed: true,
+      first: "13: info: **Provides** not checked: the nearest plan, above `#13`, is not local; claim it to check them.",
+      last: "13: published as #13",
+    });
   });
 });

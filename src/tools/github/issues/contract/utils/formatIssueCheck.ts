@@ -64,7 +64,9 @@ export function formatIssueCheck(
 
   const warnings = findings
     .filter((finding) => !isBlockingFinding(finding))
-    .map(({ message }) => `${subject} warning: ${message}`);
+    .map(({ message, severity = "warning" }) => {
+      return `${subject} ${severity}: ${message}`;
+    });
 
   const blocking = findings.filter(isBlockingFinding);
 

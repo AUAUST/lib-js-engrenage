@@ -4,7 +4,7 @@ import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssu
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead";
 
 /**
- * The named sections, then the comments when asked for; the gist when neither is.
+ * The named sections, else the gist, then the comments when asked for.
  *
  * @throws {Error} When the issue lacks a named section, listing its sections.
  */
@@ -15,12 +15,10 @@ export function renderIssueRead(
     comments,
   }: { readonly sections: readonly string[]; readonly comments: boolean },
 ): string {
-  if (sections.length === 0 && !comments) {
-    return renderIssueGist(read);
-  }
-
   return [
-    ...(sections.length === 0 ? [] : [selectIssueSections(read, sections)]),
+    sections.length === 0
+      ? renderIssueGist(read)
+      : selectIssueSections(read, sections),
     ...(comments ? [renderIssueComments(read)] : []),
   ].join("\n\n");
 }
