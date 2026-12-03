@@ -1,3 +1,4 @@
+import type { ReportField } from "#nexus/reports/types/ReportField";
 import type { ReportText } from "#nexus/reports/types/ReportText";
 
 /**
@@ -17,9 +18,18 @@ export interface EntryPainter {
    */
   group(text: ReportText): string;
   /**
+   * Paints the label of a tree node standing for a tagged item.
+   */
+  item(text: ReportText): string;
+  /**
    * Paints the identifier a tree node stands for.
    */
   tag(tag: string): string;
+  /**
+   * Lays out a node's fields as body lines `indent` columns in; absent, fields
+   * print as child nodes.
+   */
+  body?(fields: readonly ReportField[], indent: number): string[];
   /**
    * Whether trees branch every level, headings and tags joined to their branch,
    * their children past a badge's padding.

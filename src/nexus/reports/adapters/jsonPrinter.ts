@@ -1,3 +1,4 @@
+import { listChildNodes } from "#nexus/reports/utils/listChildNodes";
 import { readReportText } from "#nexus/reports/utils/readReportText";
 import type { Printer } from "#nexus/reports/ports/Printer";
 import type { ReportEntry } from "#nexus/reports/types/ReportEntry";
@@ -9,10 +10,10 @@ interface JsonNode {
 }
 
 function readNodes(nodes: readonly TreeNode[]): JsonNode[] {
-  return nodes.map(({ label, children }) => {
+  return nodes.map((node) => {
     return {
-      label: readReportText(label),
-      children: readNodes(children),
+      label: readReportText(node.label),
+      children: readNodes(listChildNodes(node)),
     };
   });
 }

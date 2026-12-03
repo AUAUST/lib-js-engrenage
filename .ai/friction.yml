@@ -1189,3 +1189,8 @@ entries:
     tried: two git commit calls chained after reset in one shell call
     stopped: first commit refused by a lock; second swept all staged work; soft reset and redo
     created: 2026-12-03T17:58:53Z
+  - id: FR-c72c82
+    subject: styleText under a stubbed isTTY
+    tried: NO_COLOR in a rich printer test stubbing process.stdout.isTTY
+    stopped: colors still printed; stripped them with stripVTControlCharacters
+    created: 2026-12-03T20:13:21Z

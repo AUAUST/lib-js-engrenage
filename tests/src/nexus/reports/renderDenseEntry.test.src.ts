@@ -49,6 +49,51 @@ test("alternates branched and indented levels in a compact tree", () => {
   ]);
 });
 
+test("prints fields as child nodes before the children, leaving out those for people", () => {
+  expect(
+    renderDenseEntry(
+      treeEntry([
+        {
+          tag: "T-1",
+          label: "a",
+          fields: [
+            {
+              name: "sites",
+              value: { items: ["a.ts:1", "a.ts:2"] },
+              role: "reference",
+            },
+            {
+              name: "sites",
+              value: { items: ["a.ts:1, 2"] },
+              role: "reference",
+              audience: "person",
+            },
+            {
+              name: [styled("command", "--why")],
+              value: "context",
+              role: "content",
+              trailer: "repeatable",
+            },
+          ],
+          children: [
+            {
+              label: "child",
+              children: [],
+            },
+          ],
+        },
+      ]),
+    ),
+  ).toEqual([
+    "T-1 a",
+    "├─ sites:",
+    "│  ├─ a.ts:1",
+    "│  └─ a.ts:2",
+    "├─ --why: context (repeatable)",
+    "└─ child",
+  ]);
+});
+
 test("closes a completion line with the run's total time", () => {
   expect(renderDenseEntry(completionEntry("Done", 2345))).toEqual([
     "Done (2.35s)",

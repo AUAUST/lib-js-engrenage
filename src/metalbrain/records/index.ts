@@ -71,6 +71,7 @@ export { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues
 export { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding";
 export { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId";
 export { isRecordId } from "#metalbrain/records/utils/isRecordId";
+export { joinRecordSites } from "#metalbrain/records/utils/joinRecordSites";
 export { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps";
 export { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry";
 export { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup";

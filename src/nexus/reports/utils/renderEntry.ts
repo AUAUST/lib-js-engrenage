@@ -1,6 +1,7 @@
 import { max } from "@auaust/toolkit/math";
 
 import { formatDuration } from "#nexus/reports/utils/formatDuration";
+import { listChildNodes } from "#nexus/reports/utils/listChildNodes";
 import { readReportText } from "#nexus/reports/utils/readReportText";
 import type { EntryPainter } from "#nexus/reports/types/EntryPainter";
 import type { ReportEntry } from "#nexus/reports/types/ReportEntry";
@@ -32,15 +33,13 @@ function renderLabel(
   { label, heading = false, tag }: TreeNode,
   painter: EntryPainter,
 ): string {
-  const text = heading ? painter.group(label) : painter.text(label);
-
   if (tag === undefined) {
-    return text;
+    return heading ? painter.group(label) : painter.text(label);
   }
 
   return readReportText(label) === ""
     ? painter.tag(tag)
-    : `${painter.tag(tag)} ${text}`;
+    : `${painter.tag(tag)} ${painter.item(label)}`;
 }
 
 function renderNodes(
@@ -69,8 +68,13 @@ function renderNodes(
     (branched ? `${prefix}${through}` : prefix).trimEnd(),
   );
 
+  // @debt a node whose fields are all for machines still counts as bodied, spacing it apart in rich trees though its body prints no line
+  function hasBody(node: TreeNode | undefined): boolean {
+    return painter.body !== undefined && (node?.fields ?? []).length > 0;
+  }
+
   return nodes.flatMap((node, index) => {
-    const { children, heading = false, tag } = node;
+    const { fields = [], heading = false, tag } = node;
 
     const isLast = index === nodes.length - 1;
 
@@ -80,24 +84,33 @@ function renderNodes(
 
     const nested = branched ? `${prefix}${isLast ? after : through}` : prefix;
 
+    const childPrefix = set && !branched ? `${nested} ` : nested;
+
     const childrenBranched = painter.spaced || !compact || !branched;
 
     const gapped = (
       painter.spaced &&
       (index > 0
-        ? heading
+        ? heading || hasBody(node) || hasBody(nodes[index - 1])
         : under === "heading" || (under === "item" && heading))
+    );
+
+    const body = (
+      painter.body?.(fields, childPrefix.length + indent.length) ?? []
     );
 
     return [
       ...(gapped ? [gap] : []),
       `${painter.mark(joinLead(lead, set))}${renderLabel(node, painter)}`,
+      ...body.map((line) => {
+        return `${painter.mark(childPrefix)}${indent}${line}`;
+      }),
       ...renderNodes(
-        children,
+        painter.body === undefined ? listChildNodes(node) : node.children,
         {
           compact,
           branched: childrenBranched,
-          prefix: set && !branched ? `${nested} ` : nested,
+          prefix: childPrefix,
           under: heading ? "heading" : "item",
         },
         painter,

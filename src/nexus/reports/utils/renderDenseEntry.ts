@@ -7,6 +7,7 @@ const plain: EntryPainter = {
   text: readReportText,
   heading: readReportText,
   group: (text) => `${readReportText(text)}:`,
+  item: readReportText,
   tag: (tag) => tag,
   mark: (mark) => mark,
   spaced: false,

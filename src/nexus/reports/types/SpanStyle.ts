@@ -1,5 +1,6 @@
 /**
- * What a span of reported text means, each printer choosing how it looks.
+ * What a span of reported text means, each printer choosing how it looks; a
+ * `time` span holds an ISO 8601 time.
  */
 export type SpanStyle =
   | "success"
@@ -9,4 +10,5 @@ export type SpanStyle =
   | "identifier"
   | "command"
   | "emphasis"
-  | "muted";
+  | "muted"
+  | "time";

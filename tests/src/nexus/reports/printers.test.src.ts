@@ -1,4 +1,6 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { stripVTControlCharacters } from "node:util";
+
+import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter";
 import { jsonPrinter } from "#nexus/reports/adapters/jsonPrinter";
@@ -26,9 +28,59 @@ function captureWrites() {
   };
 }
 
+function stubTerminal(columns: number) {
+  const { isTTY, columns: before } = process.stdout;
+
+  Object.assign(process.stdout, { isTTY: true, columns });
+
+  onTestFinished(() => {
+    Object.assign(process.stdout, { isTTY, columns: before });
+  });
+}
+
+const fieldNodes = [
+  {
+    tag: "BL-1",
+    label: "Title",
+    fields: [
+      {
+        name: "sites",
+        value: { items: ["a.ts:1", "b.ts"] },
+        role: "reference",
+      },
+      {
+        name: [styled("command", "--why"), " ", styled("muted", "text")],
+        value: "reads `code` across a line too long for the terminal",
+        role: "content",
+        trailer: "repeatable",
+      },
+      {
+        name: "hidden",
+        value: "x",
+        role: "content",
+        audience: "machine",
+      },
+    ],
+    children: [],
+  },
+  {
+    tag: "BL-2",
+    label: "Other",
+    fields: [
+      {
+        name: "want",
+        value: "y",
+        role: "content",
+      },
+    ],
+    children: [],
+  },
+] as const;
+
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
+  vi.useRealTimers();
 });
 
 describe("jsonPrinter", () => {
@@ -117,7 +169,119 @@ describe("jsonPrinter", () => {
   });
 });
 
+describe("jsonPrinter fields", () => {
+  test("prints each field but those for people as a child node", () => {
+    const { stdout } = captureWrites();
+
+    jsonPrinter.print(treeEntry([fieldNodes[1]]), "log");
+
+    expect(JSON.parse(stdout())).toStrictEqual({
+      report: "log",
+      kind: "tree",
+      compact: false,
+      nodes: [
+        {
+          label: "Other",
+          children: [{ label: "want: y", children: [] }],
+        },
+      ],
+    });
+  });
+});
+
 describe("createRichPrinter", () => {
+  test("lays out fields as an aligned body, content wrapped before reference, entries spaced apart", () => {
+    stubTerminal(40);
+
+    const { stdout } = captureWrites();
+
+    createRichPrinter().print(
+      treeEntry(
+        [
+          {
+            label: "backlog",
+            heading: true,
+            children: fieldNodes,
+          },
+        ],
+        {
+          compact: true,
+        },
+      ),
+      "log",
+    );
+
+    expect(stripVTControlCharacters(stdout())).toBe(
+      [
+        "",
+        "  backlog ",
+        "  │",
+        "  ├ BL-1  Title",
+        "  │   --why text  reads code across a",
+        "  │               line too long for the",
+        "  │               terminal  repeatable",
+        "  │   sites       a.ts:1",
+        "  │               b.ts",
+        "  │",
+        "  └ BL-2  Other",
+        "      want  y",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  test("paints code spans in content with the accent, titles bold and names dim", () => {
+    vi.stubEnv("FORCE_COLOR", "1");
+    vi.stubEnv("NO_COLOR", undefined);
+
+    const { stdout } = captureWrites();
+
+    createRichPrinter().print(
+      treeEntry([
+        {
+          tag: "T-1",
+          label: "Title",
+          fields: [
+            {
+              name: "why",
+              value: "a `b`",
+              role: "content",
+            },
+          ],
+          children: [],
+        },
+      ]),
+      "log",
+    );
+
+    expect(stdout()).toBe(
+      "\n \u001B[1m\u001B[100m\u001B[97m T-1 \u001B[39m\u001B[49m\u001B[22m \u001B[1mTitle\u001B[22m\n \u001B[2m \u001B[22m  \u001B[2mwhy\u001B[22m  a \u001B[36mb\u001B[39m\n",
+    );
+  });
+
+  test("prints a time relative then dated in the system timezone, its time of day only within a day", () => {
+    vi.stubEnv("NO_COLOR", "1");
+    vi.stubEnv("FORCE_COLOR", undefined);
+    vi.stubEnv("TZ", "UTC");
+
+    vi.useFakeTimers({
+      toFake: ["Date"],
+      now: Date.parse("2026-12-03T10:30:00Z"),
+    });
+
+    const { stdout } = captureWrites();
+
+    const printer = createRichPrinter();
+
+    printer.print(lineEntry([styled("time", "2026-11-22T00:00:00Z")]), "log");
+
+    printer.print(lineEntry([styled("time", "2026-12-03T08:00:00Z")]), "log");
+
+    expect(stdout()).toBe(
+      "\n 11 days ago · 22 Nov 2026\n 2 hours ago · 3 Dec 2026, 08:00\n",
+    );
+  });
+
   test("colors semantic styles, insets lines and spaces blocks apart from lines", () => {
     vi.stubEnv("FORCE_COLOR", "1");
     vi.stubEnv("NO_COLOR", undefined);
@@ -199,7 +363,7 @@ describe("createRichPrinter", () => {
       "log",
     );
 
-    expect(stdout()).toBe(
+    expect(stripVTControlCharacters(stdout())).toBe(
       [
         "",
         "  backlog ",

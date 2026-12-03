@@ -1,13 +1,20 @@
 import { styleText } from "node:util";
 
 import { isString } from "@auaust/toolkit";
+import { max } from "@auaust/toolkit/math";
 
+import { formatReportTime } from "#nexus/reports/utils/formatReportTime";
 import { readReportText } from "#nexus/reports/utils/readReportText";
 import { renderEntry } from "#nexus/reports/utils/renderEntry";
+import { splitCodeSpans } from "#nexus/reports/utils/splitCodeSpans";
+import { styled } from "#nexus/reports/utils/styled";
+import { wrapReportText } from "#nexus/reports/utils/wrapReportText";
 import type { Printer } from "#nexus/reports/ports/Printer";
 import type { EntryPainter } from "#nexus/reports/types/EntryPainter";
 import type { ReportEntry } from "#nexus/reports/types/ReportEntry";
+import type { ReportField } from "#nexus/reports/types/ReportField";
 import type { ReportKind } from "#nexus/reports/types/ReportKind";
+import type { ReportSpan } from "#nexus/reports/types/ReportSpan";
 import type { ReportText } from "#nexus/reports/types/ReportText";
 import type { SpanStyle } from "#nexus/reports/types/SpanStyle";
 
@@ -19,9 +26,10 @@ const spanFormats = {
   warning: "yellow",
   path: "cyan",
   identifier: "magenta",
-  command: "blueBright",
+  command: "cyan",
   emphasis: "bold",
   muted: "dim",
+  time: "dim",
 } as const satisfies Record<SpanStyle, TextFormat>;
 
 const badgeFormat = [
@@ -37,6 +45,13 @@ const tagFormat = [
 ] as const satisfies TextFormat;
 
 const margin = " ";
+
+const fieldGap = "  ";
+
+interface PaintedLine {
+  readonly painted: string;
+  readonly width: number;
+}
 
 const leads = {
   error: { glyph: "✖", format: "red" },
@@ -60,28 +75,52 @@ function isFailure(text: ReportText): boolean {
   );
 }
 
+function readItems({ value }: ReportField): readonly ReportText[] {
+  return !isString(value) && "items" in value ? value.items : [value];
+}
+
 function createPainter(
   stream: NodeJS.WriteStream,
   dimmed: boolean,
 ): EntryPainter {
+  const now = Date.now();
+
+  const columns = stream.isTTY ? stream.columns - margin.length : undefined;
+
   function style(format: TextFormat, text: string): string {
     return text === "" ? text : styleText(format, text, { stream });
   }
 
-  function text(reported: ReportText): string {
-    if (dimmed) {
-      return style("dim", readReportText(reported));
+  function show(span: ReportSpan): string {
+    if (isString(span)) {
+      return span;
     }
 
-    return isString(reported)
-      ? reported
-      : reported
-          .map((span) => {
-            return isString(span)
-              ? span
-              : style(spanFormats[span.style], span.text);
-          })
-          .join("");
+    return span.style === "time" ? formatReportTime(span.text, now) : span.text;
+  }
+
+  function spansOf(reported: ReportText): readonly ReportSpan[] {
+    return isString(reported) ? [reported] : reported;
+  }
+
+  function text(reported: ReportText): string {
+    const spans = spansOf(reported);
+
+    if (dimmed) {
+      return style("dim", spans.map(show).join(""));
+    }
+
+    return spans
+      .map((span) => {
+        return isString(span)
+          ? span
+          : style(spanFormats[span.style], show(span));
+      })
+      .join("");
+  }
+
+  function measure(reported: ReportText): number {
+    return spansOf(reported).map(show).join("").length;
   }
 
   function badge(format: TextFormat, plain: string): string {
@@ -92,6 +131,10 @@ function createPainter(
     return badge(badgeFormat, readReportText(reported));
   }
 
+  function item(reported: ReportText): string {
+    return dimmed ? text(reported) : style("bold", text(reported));
+  }
+
   function tag(id: string): string {
     return badge(tagFormat, id);
   }
@@ -100,11 +143,125 @@ function createPainter(
     return style("dim", line);
   }
 
+  function mute(reported: ReportText): ReportSpan[] {
+    return spansOf(reported).map((span) => {
+      return isString(span) ? styled("muted", span) : span;
+    });
+  }
+
+  function paintLines(
+    spans: readonly ReportSpan[],
+    width: number | undefined,
+    lead: string,
+  ): PaintedLine[] {
+    return wrapReportText(spans, width).map((line, index) => {
+      return {
+        painted: `${index === 0 ? mark(lead) : " ".repeat(lead.length)}${text(line)}`,
+        width: lead.length + measure(line),
+      };
+    });
+  }
+
+  function valueLines(
+    field: ReportField,
+    width: number | undefined,
+  ): PaintedLine[] {
+    const items = readItems(field);
+
+    if (field.role === "reference") {
+      return items.map((value) => {
+        const muted = mute(value);
+
+        return { painted: text(muted), width: measure(muted) };
+      });
+    }
+
+    const lead = items.length > 1 ? "- " : "";
+
+    return items.flatMap((value) => {
+      return paintLines(
+        splitCodeSpans(value),
+        width === undefined ? undefined : width - lead.length,
+        lead,
+      );
+    });
+  }
+
+  function closeLines(
+    lines: readonly PaintedLine[],
+    trailer: ReportText | undefined,
+    width: number | undefined,
+  ): readonly PaintedLine[] {
+    if (trailer === undefined) {
+      return lines;
+    }
+
+    const muted = mute(trailer);
+
+    const closing = { painted: text(muted), width: measure(muted) };
+
+    const last = lines.at(-1);
+
+    if (
+      last === undefined ||
+      (width !== undefined &&
+        last.width + fieldGap.length + closing.width > width)
+    ) {
+      return [...lines, closing];
+    }
+
+    return [
+      ...lines.slice(0, -1),
+      {
+        painted: `${last.painted}${fieldGap}${closing.painted}`,
+        width: last.width + fieldGap.length + closing.width,
+      },
+    ];
+  }
+
+  function body(fields: readonly ReportField[], indent: number): string[] {
+    const shown = fields.filter(({ audience }) => audience !== "machine");
+
+    const ordered = [
+      ...shown.filter(({ role }) => role === "content"),
+      ...shown.filter(({ role }) => role === "reference"),
+    ];
+
+    const nameWidth = max(
+      0,
+      ...ordered.map(({ name }) => {
+        return measure(name);
+      }),
+    );
+
+    const valueColumn = nameWidth + fieldGap.length;
+
+    const width = columns === undefined
+      ? undefined
+      : columns - indent - valueColumn;
+
+    return ordered.flatMap((field) => {
+      const lines = closeLines(valueLines(field, width), field.trailer, width);
+
+      const name = text(mute(field.name));
+
+      const padding = " ".repeat(valueColumn - measure(field.name));
+
+      return lines.map(({ painted }, index) => {
+        return index === 0
+          ? `${name}${padding}${painted}`
+          : `${" ".repeat(valueColumn)}${painted}`;
+      });
+    });
+  }
+
   return {
     text,
     heading,
     group: heading,
+    item,
     tag,
+    body,
     mark,
     spaced: true,
   };

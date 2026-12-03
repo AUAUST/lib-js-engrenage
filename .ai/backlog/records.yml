@@ -43,3 +43,12 @@ entries:
     facts:
       - the user made the section marker optional (#1129 Decision 2)
     created: 2026-12-03T15:17:22Z
+  - id: BL-60b8f0
+    title: Rich output keeps backticks in record titles while field prose paints them as code
+    sites:
+      - src/metalbrain/kinds/utils/formatRecordTree.ts
+      - src/metalbrain/kinds/utils/formatRecordDetailTree.ts
+    want: item titles show code spans like content fields, agent text unchanged
+    facts:
+      - tree labels carry no prose role, so the rich printer cannot tell a title is record text (src/nexus/reports/types/TreeNode.ts)
+    created: 2026-12-03T20:13:34Z
