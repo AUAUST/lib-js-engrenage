@@ -17,8 +17,12 @@ export interface EntryPainter {
    */
   group(text: ReportText): string;
   /**
-   * Whether trees set headings apart: gap lines around them, joined to their
-   * branch, their children past a badge's padding.
+   * Paints the identifier a tree node stands for.
+   */
+  tag(tag: string): string;
+  /**
+   * Whether trees branch every level, headings and tags joined to their branch,
+   * their children past a badge's padding.
    */
   readonly spaced: boolean;
   /**

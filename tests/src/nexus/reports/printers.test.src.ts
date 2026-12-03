@@ -150,7 +150,7 @@ describe("createRichPrinter", () => {
     expect(stderr()).toBe("\n  ⚠ a.ts\n");
   });
 
-  test("sets tree headings apart by gap lines, joined to their branch", () => {
+  test("branches every tree level, headings and tags joined to their branch", () => {
     vi.stubEnv("NO_COLOR", "1");
     vi.stubEnv("FORCE_COLOR", undefined);
 
@@ -166,12 +166,28 @@ describe("createRichPrinter", () => {
               {
                 label: "git",
                 heading: true,
-                children: [{ label: "BL-1", children: [] }],
+                children: [
+                  {
+                    tag: "BL-1",
+                    label: "Title",
+                    children: [{ label: "why: x", children: [] }],
+                  },
+                  {
+                    label: "plain",
+                    children: [],
+                  },
+                ],
               },
               {
                 label: "vite",
                 heading: true,
-                children: [{ label: "BL-2", children: [] }],
+                children: [
+                  {
+                    tag: "BL-2",
+                    label: "",
+                    children: [],
+                  },
+                ],
               },
             ],
           },
@@ -189,12 +205,14 @@ describe("createRichPrinter", () => {
         "   backlog ",
         "   │",
         "   ├─ git ",
-        "   │",
-        "   │ BL-1",
+        "   │  │",
+        "   │  ├─ BL-1  Title",
+        "   │  │  └ why: x",
+        "   │  └ plain",
         "   │",
         "   └─ vite ",
-        "",
-        "     BL-2",
+        "      │",
+        "      └─ BL-2 ",
         "",
       ].join("\n"),
     );

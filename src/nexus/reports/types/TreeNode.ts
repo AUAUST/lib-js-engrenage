@@ -10,4 +10,8 @@ export interface TreeNode {
    * Whether the label names the group its children form, rather than an item.
    */
   readonly heading?: boolean;
+  /**
+   * The identifier the node stands for, printed before its label.
+   */
+  readonly tag?: string;
 }

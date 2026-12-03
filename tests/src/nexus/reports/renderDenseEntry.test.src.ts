@@ -13,8 +13,20 @@ const nodes = [
     label: "root",
     heading: true,
     children: [
-      { label: "a", children: [{ label: "a1", children: [] }] },
-      { label: [styled("path", "b")], children: [] },
+      {
+        label: "a",
+        children: [
+          {
+            tag: "T-1",
+            label: "a1",
+            children: [],
+          },
+        ],
+      },
+      {
+        label: [styled("path", "b")],
+        children: [],
+      },
     ],
   },
 ];
@@ -23,7 +35,7 @@ test("draws every level of a tree with ruled branches", () => {
   expect(renderDenseEntry(treeEntry(nodes))).toEqual([
     "root:",
     "├─ a",
-    "│  └─ a1",
+    "│  └─ T-1 a1",
     "└─ b",
   ]);
 });
@@ -32,7 +44,7 @@ test("alternates branched and indented levels in a compact tree", () => {
   expect(renderDenseEntry(treeEntry(nodes, { compact: true }))).toEqual([
     "root:",
     "├ a",
-    "│ a1",
+    "│ T-1 a1",
     "└ b",
   ]);
 });

@@ -30,6 +30,12 @@ const badgeFormat = [
   "whiteBright",
 ] as const satisfies TextFormat;
 
+const tagFormat = [
+  "bold",
+  "bgGray",
+  "whiteBright",
+] as const satisfies TextFormat;
+
 const margin = "  ";
 
 const leads = {
@@ -78,10 +84,16 @@ function createPainter(
           .join("");
   }
 
-  function heading(reported: ReportText): string {
-    const plain = readReportText(reported);
+  function badge(format: TextFormat, plain: string): string {
+    return dimmed ? style("dim", plain) : style(format, ` ${plain} `);
+  }
 
-    return dimmed ? style("dim", plain) : style(badgeFormat, ` ${plain} `);
+  function heading(reported: ReportText): string {
+    return badge(badgeFormat, readReportText(reported));
+  }
+
+  function tag(id: string): string {
+    return badge(tagFormat, id);
   }
 
   function mark(line: string): string {
@@ -92,6 +104,7 @@ function createPainter(
     text,
     heading,
     group: heading,
+    tag,
     mark,
     spaced: true,
   };

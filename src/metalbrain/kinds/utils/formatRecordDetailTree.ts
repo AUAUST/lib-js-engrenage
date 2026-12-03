@@ -1,13 +1,9 @@
 import { isArray, isString } from "@auaust/toolkit";
 
 import { createRecordTree } from "#metalbrain/kinds/utils/createRecordTree";
-import {
-  styled,
-  type ReportSpan,
-  type TreeEntry,
-  type TreeNode,
-} from "#nexus/reports/index";
+import { readRecordId } from "#metalbrain/kinds/utils/readRecordId";
 import type { RecordKind, SearchedRecord } from "#metalbrain/records/index";
+import type { TreeEntry, TreeNode } from "#nexus/reports/index";
 
 function formatValue(value: unknown): string {
   return isString(value) ? value : JSON.stringify(value);
@@ -24,22 +20,16 @@ function createFieldNode(key: string, value: unknown): TreeNode {
     : { label: `${key}: ${formatValue(value)}`, children: [] };
 }
 
-function createEntryNode(
-  kind: RecordKind,
-  { entry, created, taps }: SearchedRecord,
-): TreeNode {
-  const { id, ...fields } = entry;
+function createEntryNode(kind: RecordKind, record: SearchedRecord): TreeNode {
+  const { entry, created, taps } = record;
+
+  const { id: _id, ...fields } = entry;
 
   const title = kind.title === undefined ? undefined : fields[kind.title];
 
-  const headline: ReportSpan[] = [styled("identifier", formatValue(id))];
-
-  if (title !== undefined) {
-    headline.push(" ", formatValue(title));
-  }
-
   return {
-    label: headline,
+    tag: readRecordId(record),
+    label: title === undefined ? "" : formatValue(title),
     children: [
       ...Object.entries(fields)
         .filter(([key]) => key !== kind.title)
@@ -60,9 +50,8 @@ function createEntryNode(
 }
 
 /**
- * The tree `createRecordTree` makes of `records`, each entry headed by its
- * ID and title, its other fields, `created` and taps on lines under it, list
- * items under their field.
+ * The tree `createRecordTree` makes of `records`, each entry tagged by its ID
+ * and labelled by its title, its other fields, `created` and taps under it.
  */
 export function formatRecordDetailTree(
   records: readonly SearchedRecord[],

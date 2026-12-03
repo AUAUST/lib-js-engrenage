@@ -1,15 +1,10 @@
-import { backlog } from "#metalbrain/backlog/constants";
-import {
-  formatBacklogEntryLine,
-  formatBacklogEntryTitle,
-} from "#metalbrain/backlog/index";
-import { formatLogEntryLine } from "#metalbrain/logs/index";
+import { formatRecordText } from "#metalbrain/kinds/utils/formatRecordText";
+import { readRecordId } from "#metalbrain/kinds/utils/readRecordId";
 import type { ListedRecord, RecordKind } from "#metalbrain/records/index";
 
-// @debt the `category` flag branches backlog's line format only; a kind declaring its own line parts would let trees and lists compose them
 /**
- * A listed entry of `kind` on one line, as its kind's `list` prints it, its tap
- * count closing the line once it has taps.
+ * A listed entry of `kind` on one line, as its kind's `list` prints it: its ID,
+ * then its text as `formatRecordText` makes it.
  */
 export function formatRecordLine(
   kind: RecordKind,
@@ -18,23 +13,10 @@ export function formatRecordLine(
     category = true,
   }: {
     /**
-     * `false` leaves out the backlog entry's category, for output showing
-     * it above the line.
+     * `false` leaves out the backlog entry's category.
      */
     category?: boolean;
   } = {},
 ): string {
-  const formatBacklog = category
-    ? formatBacklogEntryLine
-    : formatBacklogEntryTitle;
-
-  const line = kind.name === backlog.name
-    ? formatBacklog(record)
-    : formatLogEntryLine(kind, record);
-
-  const { length } = record.taps;
-
-  return length === 0
-    ? line
-    : `${line} (${length} tap${length === 1 ? "" : "s"})`;
+  return `${readRecordId(record)} ${formatRecordText(kind, record, { category })}`;
 }

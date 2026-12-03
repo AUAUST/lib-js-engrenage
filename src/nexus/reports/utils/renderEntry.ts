@@ -24,6 +24,21 @@ const glyphs = {
   },
 } as const;
 
+function renderLabel(
+  { label, heading = false, tag }: TreeNode,
+  painter: EntryPainter,
+): string {
+  const text = heading ? painter.group(label) : painter.text(label);
+
+  if (tag === undefined) {
+    return text;
+  }
+
+  return readReportText(label) === ""
+    ? painter.tag(tag)
+    : `${painter.tag(tag)} ${text}`;
+}
+
 function renderNodes(
   nodes: readonly TreeNode[],
   {
@@ -50,16 +65,18 @@ function renderNodes(
     (branched ? `${prefix}${through}` : prefix).trimEnd(),
   );
 
-  return nodes.flatMap(({ label, children, heading = false }, index) => {
+  return nodes.flatMap((node, index) => {
+    const { children, heading = false, tag } = node;
+
     const isLast = index === nodes.length - 1;
 
-    const set = heading && painter.spaced;
+    const set = painter.spaced && (heading || tag !== undefined);
 
     const lead = branched ? `${prefix}${isLast ? last : branch}` : prefix;
 
     const nested = branched ? `${prefix}${isLast ? after : through}` : prefix;
 
-    const childrenBranched = !compact || !branched;
+    const childrenBranched = painter.spaced || !compact || !branched;
 
     const gapped = (
       painter.spaced &&
@@ -70,9 +87,7 @@ function renderNodes(
 
     return [
       ...(gapped ? [gap] : []),
-      set
-        ? `${painter.mark(lead.replace(/ $/u, "─"))}${painter.group(label)}`
-        : `${painter.mark(lead)}${heading ? painter.group(label) : painter.text(label)}`,
+      `${painter.mark(set ? lead.replace(/ $/u, "─") : lead)}${renderLabel(node, painter)}`,
       ...renderNodes(
         children,
         {
