@@ -359,3 +359,8 @@ entries:
     happened: 'shaper (session "Generalizing issue planning tool") sized plan #1113: domain ~150-250 lines, guard ~20 lines; read alone landed +1120 source, guard ~+1230'
     expected: size estimate derived from a measured basis, or none
     created: 2026-12-02T19:56:18Z
+  - id: IL-6a95ee
+    subject: deviation from a settled decision accepted
+    happened: "shape session committed #1136 work whose config-per-run placement departed from Decision 2 without revising or applying it"
+    expected: review checks landed work against the issue Decisions and resumes or raises the gap before commit
+    created: 2026-12-03T17:59:01Z

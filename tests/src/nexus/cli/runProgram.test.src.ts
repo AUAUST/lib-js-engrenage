@@ -8,6 +8,7 @@ import {
   getRunContext,
   option,
   type ProgramDeclaration,
+  type RunSlot,
 } from "#nexus/cli/index";
 import { runProgram } from "#nexus/cli/operations/runProgram";
 import { useFailingProgram } from "#tests/utils/useFailingProgram";
@@ -402,6 +403,31 @@ describe("runProgram", () => {
         event,
       };
     }
+
+    test("holds a slot's value once per run, for every invocation of its chain", async () => {
+      const slot: RunSlot<object> = {
+        create: vi.fn(() => {
+          return {};
+        }),
+      };
+
+      const values: object[] = [];
+
+      const { declared } = createChainProgram(() => {
+        values.push(getRunContext().run.read(slot));
+      });
+
+      await run(declared, "add", "--text", "a", "--next", "add", "--text", "b");
+
+      await run(declared, "add", "--text", "c");
+
+      const [first, second, third] = values;
+
+      expect(values).toHaveLength(3);
+      expect(second).toBe(first);
+      expect(third).not.toBe(first);
+      expect(slot.create).toHaveBeenCalledTimes(2);
+    });
 
     test("runs each invocation in its own run context, stopping at the first throwing", async () => {
       const reporters = new Set<unknown>();

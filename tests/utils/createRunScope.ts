@@ -1,4 +1,5 @@
-import type { Reporter, RunContext } from "@auaust/engrenage/future/nexus/cli";
+import { createRun } from "#nexus/cli/operations/createRun";
+import type { Reporter, RunContext } from "#nexus/cli/index";
 
 export function createRunScope(
   reporter: Reporter,
@@ -7,9 +8,6 @@ export function createRunScope(
   return {
     signal,
     reporter,
-    run: {
-      reporter,
-      enableDebug() {},
-    },
+    run: createRun({ reporter, enableDebug() {} }),
   };
 }

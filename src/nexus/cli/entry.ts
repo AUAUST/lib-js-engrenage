@@ -52,6 +52,7 @@ export type {
   RunContext,
   RunFailure,
   RunSettings,
+  RunSlot,
   ScenarioDetector,
   ScenarioPrinters,
 } from "#nexus/cli/index";

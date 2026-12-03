@@ -1183,3 +1183,8 @@ entries:
     tried: regex adding an import to bin actions
     stopped: missed files with only an import type line; fixed by hand after typecheck
     created: 2026-12-03T17:34:56Z
+  - id: FR-b92d98
+    subject: git index.lock on chained commits
+    tried: two git commit calls chained after reset in one shell call
+    stopped: first commit refused by a lock; second swept all staged work; soft reset and redo
+    created: 2026-12-03T17:58:53Z

@@ -2,6 +2,7 @@ import { keys } from "@auaust/toolkit/object";
 
 import { runPhases, verbosityFlags } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
+import { createRun } from "#nexus/cli/operations/createRun";
 import { dropClosedOutput } from "#nexus/cli/operations/dropClosedOutput";
 import { executeProgram } from "#nexus/cli/operations/executeProgram";
 import { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment";
@@ -320,10 +321,7 @@ export async function runProgram(
   const runScope: RunContext = {
     signal: runSignal,
     reporter: runReporter,
-    run: {
-      reporter: runReporter,
-      enableDebug,
-    },
+    run: createRun({ reporter: runReporter, enableDebug }),
   };
 
   async function runChain(invocations: readonly Resolution[]): Promise<void> {

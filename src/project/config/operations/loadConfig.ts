@@ -76,7 +76,7 @@ function load(
   cwd: Directory | URL = process.cwd(),
   {
     searchParents = true,
-    reporter = findRunContext()?.run.reporter ?? defaultReporter,
+    reporter = findRunContext()?.reporter ?? defaultReporter,
   }: {
     /**
      * Whether to look upwards from `cwd` for the project root; `false` takes
@@ -84,9 +84,8 @@ function load(
      */
     searchParents?: boolean;
     /**
-     * Where the config reports; by default the running program's run-wide
-     * reporter, so a run's consumers share one config, else a shared
-     * console reporter.
+     * Where the config reports; by default the running program's reporter, else
+     * a shared console reporter.
      */
     reporter?: Reporter;
   } = {},

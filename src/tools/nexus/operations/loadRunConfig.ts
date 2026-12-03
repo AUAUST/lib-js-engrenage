@@ -1,5 +1,31 @@
-import { getRunContext, type RunContext } from "#nexus/cli/index";
+import { getRunContext, type RunContext, type RunSlot } from "#nexus/cli/index";
 import type { LoadedConfig } from "#project/config/index";
+
+const loadedConfig: RunSlot<Promise<LoadedConfig>> = {
+  async create(run) {
+    const { loadConfig } = await import("#project/config/index");
+
+    const config = await loadConfig(undefined, { reporter: run.reporter });
+
+    if (await config.resolve("debug")) {
+      run.enableDebug();
+    }
+
+    return config;
+  },
+};
+
+const validatedConfig: RunSlot<Promise<LoadedConfig>> = {
+  async create(run) {
+    const config = await run.read(loadedConfig);
+
+    const { validateConfig } = await import("#project/config/index");
+
+    await validateConfig(config);
+
+    return config;
+  },
+};
 
 /**
  * Loads the config of the project holding the working directory once per run,
@@ -10,13 +36,13 @@ import type { LoadedConfig } from "#project/config/index";
  * @throws When the config fails to load, or, unless `validated` is `false`,
  * when a section is invalid.
  */
-export async function loadRunConfig({
+export function loadRunConfig({
   validated = true,
   context = getRunContext(),
 }: {
   /**
-   * Whether to validate every key the configured extensions own first, as
-   * `loadValidatedConfig` does.
+   * Whether to validate every key the configured extensions own first,
+   * once per run.
    */
   validated?: boolean;
   /**
@@ -24,20 +50,5 @@ export async function loadRunConfig({
    */
   context?: RunContext;
 } = {}): Promise<LoadedConfig> {
-  const { run } = context;
-
-  const {
-    loadConfig,
-    loadValidatedConfig,
-  } = await import("#project/config/index");
-
-  const load = validated ? loadValidatedConfig : loadConfig;
-
-  const config = await load(undefined, { reporter: run.reporter });
-
-  if (await config.resolve("debug")) {
-    run.enableDebug();
-  }
-
-  return config;
+  return context.run.read(validated ? validatedConfig : loadedConfig);
 }

@@ -1,8 +1,9 @@
+import type { RunSlot } from "#nexus/cli/types/RunSlot";
 import type { Reporter } from "#nexus/reports/index";
 
 /**
- * The program run every invocation of a chain shares: its run-wide reporter and
- * the settings consumers may change.
+ * The program run every invocation of a chain shares: its run-wide reporter, the
+ * settings consumers may change and the values its slots hold.
  */
 export interface Run {
   /**
@@ -14,4 +15,9 @@ export interface Run {
    * verbosity flag sets it.
    */
   enableDebug(): void;
+  /**
+   * The value `slot` holds for this run, created by its `create` on the run's
+   * first read of it.
+   */
+  read<Value>(slot: RunSlot<Value>): Value;
 }

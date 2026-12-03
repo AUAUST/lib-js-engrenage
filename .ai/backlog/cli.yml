@@ -99,3 +99,11 @@ entries:
     facts:
       - "jscpd in the worktree gate flags the clone after #1136 (gate run 2026-12-03)"
     created: 2026-12-03T17:34:56Z
+  - id: BL-88613a
+    title: nexus/cli lacks a declaration for an argument given positionally or as a flag
+    sites:
+      - bin/metalbrain/backlog/index.ts
+    want: nexus/cli owns the form once a second command group needs it
+    facts:
+      - pickForm and requireForm implement it in bin for the backlog commands only (MI-8a21ab)
+    created: 2026-12-03T17:59:55Z

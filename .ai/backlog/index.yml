@@ -116,6 +116,7 @@ cli:
     - BL-333433
     - BL-4517f1
     - BL-207e60
+    - BL-88613a
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
@@ -156,7 +157,6 @@ configuration:
     - BL-9303dc
     - BL-eaff24
     - BL-781fa6
-    - BL-4116cd
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:

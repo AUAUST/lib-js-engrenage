@@ -117,8 +117,3 @@ entries:
     need: reporting a caught value as text
     instead: "inline `error instanceof Error ? error.message : String(error)`, 20 sites, e.g. src/metalbrain/records/operations/locateRecords.ts"
     created: 2026-12-03T17:54:07Z
-  - id: MI-8a21ab
-    subject: argument given positionally or as a flag
-    need: backlog list and add accepting both forms
-    instead: pickForm and requireForm in bin/metalbrain/backlog/index.ts
-    created: 2026-12-03T17:54:08Z
