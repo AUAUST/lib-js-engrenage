@@ -7,12 +7,10 @@ import {
 import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
 import { loadAgentInputs } from "#tools/metalbrain/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (name?: string): Promise<void> {
-  const config = await loadValidatedConfig(undefined, {
-    reporter: getRunContext().reporter,
-  });
+  const config = await loadRunConfig();
 
   const inputs = await loadAgentInputs(config);
 

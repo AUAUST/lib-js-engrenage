@@ -1,4 +1,5 @@
 export { defineToolCommand } from "#workflows/cli/operations/defineToolCommand";
+export { extensionsSource } from "#workflows/cli/operations/extensionsSource";
 export { loadEngrenageProgram } from "#workflows/cli/operations/loadEngrenageProgram";
 
 // @barrel ports

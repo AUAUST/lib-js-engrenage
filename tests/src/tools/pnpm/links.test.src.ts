@@ -15,6 +15,7 @@ import { runContext } from "#nexus/cli/operations/runContext";
 import { loadConfig } from "#project/config/operations/loadConfig";
 import { runSync } from "#project/sync/index";
 import { createCheckout } from "#tests/utils/createCheckout";
+import { createRunScope } from "#tests/utils/createRunScope";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { createTestReporter } from "#tests/utils/createTestReporter";
 import { mockCwd } from "#tests/utils/mockCwd";
@@ -288,13 +289,9 @@ describe("links", () => {
 
     mockCwd(consumer.resolve("theme"));
 
-    await runContext.run(
-      {
-        signal: new AbortController().signal,
-        reporter: createTestReporter(),
-      },
-      () => link(undefined, undefined, { restore: true }),
-    );
+    await runContext.run(createRunScope(createTestReporter()), () => {
+      return link(undefined, undefined, { restore: true });
+    });
 
     expect(readTarget(consumer.root)).toBe(checkout.root);
   });

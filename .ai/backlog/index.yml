@@ -103,23 +103,19 @@ claude-code:
 cli:
   purpose: Command definitions, registration and program runs.
   entries:
-    - BL-62e56b
-    - BL-39182b
     - BL-97905e
     - BL-dc8e50
-    - BL-e63aac
     - BL-ab1893
     - BL-efac74
     - BL-b46a5f
     - BL-58e88e
     - BL-d71eff
-    - BL-bf599d
-    - BL-8b4933
     - BL-a84f98
     - BL-c99498
     - BL-5790a5
     - BL-333433
     - BL-4517f1
+    - BL-207e60
 coding-style:
   purpose: Local coding conventions and linting.
   entries:

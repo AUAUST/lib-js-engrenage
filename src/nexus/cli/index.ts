@@ -14,6 +14,10 @@ export { reportCommandError } from "#nexus/cli/operations/reportCommandError";
 export { resolveInvocation } from "#nexus/cli/operations/resolveInvocation";
 export { runProgram } from "#nexus/cli/operations/runProgram";
 
+// @barrel apis
+export type * from "#nexus/cli/apis/Run";
+// @end
+
 // @barrel errors
 export { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
 // @end

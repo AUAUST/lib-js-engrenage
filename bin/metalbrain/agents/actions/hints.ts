@@ -1,7 +1,7 @@
 import { getRunContext } from "#nexus/cli/index";
 import { dataEntry, lineEntry } from "#nexus/reports/index";
 import { hintInstructions, renderInstructions } from "#tools/metalbrain/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function ({
   base,
@@ -12,7 +12,7 @@ export default async function ({
 }): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(undefined, { reporter });
+  const config = await loadRunConfig();
 
   await renderInstructions(config);
 

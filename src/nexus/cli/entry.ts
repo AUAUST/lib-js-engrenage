@@ -48,6 +48,7 @@ export type {
   PrinterLoader,
   ProgramDeclaration,
   ProgramLaunch,
+  Run,
   RunContext,
   RunFailure,
   RunSettings,

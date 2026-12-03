@@ -3,7 +3,7 @@ import { text } from "node:stream/consumers";
 
 import { getRunContext } from "#nexus/cli/index";
 import { commentIssue } from "#tools/github/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 async function readBody(
   body: string | undefined,
@@ -54,7 +54,7 @@ export default async function (
 
   const content = await readBody(body, bodyFile);
 
-  const config = await loadValidatedConfig(process.cwd(), { reporter });
+  const config = await loadRunConfig();
 
   const written = await commentIssue(config, reference, {
     body: content,

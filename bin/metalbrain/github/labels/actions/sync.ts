@@ -1,12 +1,12 @@
 import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
 import { createGithubClient, syncLabels } from "#tools/github/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(undefined, { reporter });
+  const config = await loadRunConfig();
 
   const {
     diff: { create, update, extra },

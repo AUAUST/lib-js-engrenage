@@ -6,6 +6,7 @@ import { describe, expect, test, vi } from "vitest";
 import { runContext } from "#nexus/cli/operations/runContext";
 import { binaryTimeout } from "#tests/utils/binaryTimeout";
 import { captureBinaryOutput } from "#tests/utils/captureBinaryOutput";
+import { createRunScope } from "#tests/utils/createRunScope";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { createTestReporter } from "#tests/utils/createTestReporter";
 import { mockCwd } from "#tests/utils/mockCwd";
@@ -170,13 +171,9 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
     const project = createSolution("export {};\n");
 
     expect(
-      await runContext.run(
-        {
-          signal: new AbortController().signal,
-          reporter: createTestReporter(),
-        },
-        () => tsc(["--pretty"]),
-      ),
+      await runContext.run(createRunScope(createTestReporter()), () => {
+        return tsc(["--pretty"]);
+      }),
     ).toEqual({
       runs: [
         [

@@ -7,13 +7,14 @@ import {
 import { getRunContext } from "#nexus/cli/index";
 import { dataEntry, lineEntry } from "#nexus/reports/index";
 import { reportStructure } from "#project/structure/index";
+import { loadRunConfig } from "#tools/nexus/index";
+
 // @debt loads engrenage's config until a split CLI finds its host (BL-efac74)
-import { loadValidatedConfig } from "#workflows/config/index";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(undefined, { reporter });
+  const config = await loadRunConfig();
 
   const report = await reportStructure(config);
 

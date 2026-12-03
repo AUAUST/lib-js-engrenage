@@ -2,19 +2,20 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import {
   command,
+  getRunContext,
   program,
   runProgram,
   type ProgramDeclaration,
 } from "#nexus/cli/index";
 import { nexusScenarios } from "#nexus/scenarios/index";
-import { loadConfig } from "#project/config/index";
+import { loadConfig, type LoadedConfig } from "#project/config/index";
 import { workflowTimeout } from "#tests/constants";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
 import { createTestReporter } from "#tests/utils/createTestReporter";
 import { mockCwd } from "#tests/utils/mockCwd";
 import { useFailingProgram } from "#tests/utils/useFailingProgram";
 import { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks";
-import { resolveConfiguredDebug } from "#tools/nexus/index";
+import { loadRunConfig, resolveRunDebug } from "#tools/nexus/index";
 
 import engrenage from "#bin/engrenage/index";
 
@@ -54,7 +55,31 @@ const succeeding = command({
   action: () => Promise.resolve(() => {}),
 });
 
+const loaded: LoadedConfig[] = [];
+
+const loading = command({
+  name: "loading",
+  action: () => {
+    return Promise.resolve(async () => {
+      const { reporter } = getRunContext();
+
+      reporter.info("before the config");
+
+      loaded.push(await loadRunConfig());
+
+      reporter.info("after the config");
+    });
+  },
+});
+
 const { getReporter, createProgram, printed } = useFailingProgram();
+
+function createLoadingProgram() {
+  return program({
+    root: command({ name: "program", subcommands: [loading] }),
+    scenarios: getReporter().scenarios,
+  });
+}
 
 function createSyncProgram(scenarios = nexusScenarios) {
   return program({
@@ -65,7 +90,7 @@ function createSyncProgram(scenarios = nexusScenarios) {
 
 function run(declared: ProgramDeclaration, ...args: string[]) {
   return runProgram(declared, ["node", "program", ...args], {
-    resolveDebug: resolveConfiguredDebug,
+    resolveDebug: resolveRunDebug,
   });
 }
 
@@ -78,7 +103,7 @@ async function loadFreshRun() {
 
   const [
     { runProgram: runFresh },
-    { resolveConfiguredDebug: resolveFresh },
+    { resolveRunDebug: resolveFresh },
   ] = await Promise.all([
     import("#nexus/cli/index"),
     import("#tools/nexus/index"),
@@ -93,6 +118,8 @@ async function loadFreshRun() {
 
 afterEach(() => {
   vi.doUnmock("#project/config/index");
+
+  loaded.length = 0;
 });
 
 describe("sync --check", { timeout: workflowTimeout }, () => {
@@ -141,7 +168,7 @@ describe("sync --check", { timeout: workflowTimeout }, () => {
   });
 });
 
-describe("resolveConfiguredDebug", () => {
+describe("resolveRunDebug", () => {
   test("prints the stack with debug in the config", async () => {
     mockCwd(
       createTemporaryProject({
@@ -193,5 +220,43 @@ describe("resolveConfiguredDebug", () => {
     await runFresh(createProgram(), "failing");
 
     expect(printed()).toContain("    at ");
+  });
+});
+
+describe("loadRunConfig", () => {
+  test.each([
+    ["{ debug: true }", true],
+    ["{}", false],
+  ])(
+    "with the config %s, prints info reports from the first load only when debug is on",
+    async (config, shown) => {
+      mockCwd(
+        createTemporaryProject({
+          "package.json": "{}",
+          "engrenage.config.ts": `export default ${config};`,
+        }).root,
+      );
+
+      await run(createLoadingProgram(), "loading");
+
+      expect(printed()).not.toContain("before the config");
+      expect(printed().includes("after the config")).toBe(shown);
+    },
+  );
+
+  test("resolves one config for every invocation of a chain", async () => {
+    mockCwd(
+      createTemporaryProject({
+        "package.json": "{}",
+        "engrenage.config.ts": "export default {};",
+      }).root,
+    );
+
+    await run(createLoadingProgram(), "loading", "--next", "loading");
+
+    const [first, second] = loaded;
+
+    expect(loaded).toHaveLength(2);
+    expect(second).toBe(first);
   });
 });

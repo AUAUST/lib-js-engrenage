@@ -5,19 +5,17 @@ import {
   readSharedPnpmRange,
 } from "#project/package/index";
 import { settleChanges } from "#project/sync/index";
+import { loadRunConfig } from "#tools/nexus/index";
 import {
   installDependencies,
   resolveLatestPnpm,
   resolvePnpmRangeStatus,
   upgradePnpmManifest,
 } from "#tools/pnpm/index";
-import { loadValidatedConfig } from "#workflows/config/index";
 import { createPrompter } from "#workflows/init/index";
 
 export default async function ({ yes }: { yes: boolean }): Promise<void> {
-  const config = await loadValidatedConfig(undefined, {
-    reporter: getRunContext().reporter,
-  });
+  const config = await loadRunConfig();
 
   const { range } = readSharedPnpmRange();
 

@@ -1,16 +1,13 @@
 import { glob } from "node:fs/promises";
 import { join } from "node:path";
 
-import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
 import { generateConfigTypes } from "#scripts/codegen/operations/generateConfigTypes";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 import type { File } from "#types/File";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
-  const resolved = await loadValidatedConfig(undefined, {
-    reporter: getRunContext().reporter,
-  });
+  const resolved = await loadRunConfig();
 
   const modules = new Map<File, Record<string, unknown>>();
 

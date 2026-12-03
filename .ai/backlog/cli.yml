@@ -1,25 +1,5 @@
 purpose: Command definitions, registration and program runs.
-taps:
-  - {id: BL-39182b, at: 2026-11-26T17:04:02Z, note: "jscpd:new over the #945 range lists the metalbrain close/show, issue claim/publish/release and codegen editions/schemas actions for it"}
-  - {id: BL-62e56b, at: 2026-11-28T02:30:32Z, note: measured ~0.5 s per mistyped command or bad argument}
-  - {id: BL-62e56b, at: 2026-12-03T16:07:03Z, note: "taken up by #1136"}
-  - {id: BL-39182b, at: 2026-12-03T16:07:03Z, note: "taken up by #1136"}
 entries:
-  - id: BL-62e56b
-    title: A failing run resolves the config again
-    sites:
-      - src/tools/nexus/operations/resolveConfiguredDebug.ts:3
-    why: resolveConfiguredDebug resolves the config again to read debug once a command fails
-    want: The failing command config reused
-    done: "Tracked by #1015 (own engine)"
-    created: 2026-11-22T00:00:00Z
-  - id: BL-39182b
-    title: Every action repeats the validated config load
-    sites:
-      - src/nexus/cli/operations/getRunContext.ts:4
-    why: "each bin and scripts action calls `loadValidatedConfig(…, { reporter: getRunContext().reporter })`, cloned across actions (jscpd: `structure`, codegen `editions`, `rules`, `schemas`)."
-    want: a run-scoped config loader in the run context.
-    created: 2026-11-22T00:00:00Z
   - id: BL-97905e
     title: The abort signal stops a run only where its action checks it
     sites:
@@ -34,13 +14,6 @@ entries:
       - src/workflows/cli/operations/prepareLinkedRun.ts:95
     why: a glob given from a subdirectory still matches from the root; reading the link record through the pnpm surface loads built pnpm, GitHub and Git modules before the run defers to the checkout's build.
     want: globs resolved from the cwd; the record read without loading built modules.
-    created: 2026-11-22T00:00:00Z
-  - id: BL-e63aac
-    title: The stale-barrel error names the barrel's first line instead of the line listing the missing module
-    sites:
-      - src/tools/nexus/operations/explainStaleBarrel.ts:47
-    why: After moving src/tools/agents/claude/extension.ts, the message for src/workflows/builtins/entry.ts said to delete the projectBuild line
-    want: The message quotes the line whose specifier resolves to the missing module
     created: 2026-11-22T00:00:00Z
   - id: BL-ab1893
     title: Bare engrenage is not on PATH in consumers
@@ -75,20 +48,6 @@ entries:
     why: batiment mpa suggested map on Commander, prints none now; map --check=x suggested --check, now only unknown option '--check=x'
     want: Suggestions catching transpositions and a boolean flag given an inline value
     created: 2026-11-27T17:01:18Z
-  - id: BL-bf599d
-    title: An invalid project config warns once per failing command loader and layer, repeating the same config error
-    sites:
-      - src/nexus/cli/operations/executeProgram.ts:73
-    why: "engrenage --help warns four times: the extensions and scripts loaders and the sync options and choices layers each load config"
-    want: one warning per distinct root cause, naming every source and layer it hides
-    created: 2026-11-27T20:40:03Z
-  - id: BL-8b4933
-    title: A command's own help fails whole when one of its layers fails to load, though the root help lists it apart
-    sites:
-      - src/nexus/cli/operations/resolveInvocation.ts:40
-    why: with an invalid config, engrenage sync --help prints only the config error, while engrenage --help lists sync and warns
-    want: a command's help describing every fact that loads, warning for each failing layer
-    created: 2026-11-27T20:59:19Z
   - id: BL-a84f98
     title: Help listing project scripts still pays ~110 ms outside discovery
     sites:
@@ -131,3 +90,12 @@ entries:
     facts:
       - "#1131 skips missing operands through each tool flag (DS-41782e)"
     created: 2026-12-03T15:35:50Z
+  - id: BL-207e60
+    title: metalbrain close and show actions repeat their record prologue
+    sites:
+      - bin/metalbrain/actions/close.ts:4-17
+      - bin/metalbrain/actions/show.ts:13-27
+    want: one shared prologue for record actions taking IDs and a kind
+    facts:
+      - "jscpd in the worktree gate flags the clone after #1136 (gate run 2026-12-03)"
+    created: 2026-12-03T17:34:56Z

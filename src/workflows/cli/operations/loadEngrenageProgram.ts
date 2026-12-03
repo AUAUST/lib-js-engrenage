@@ -11,7 +11,7 @@ import {
 } from "#nexus/cli/index";
 import { createReporter, filterReports } from "#nexus/reports/index";
 import { detectPrinter } from "#nexus/scenarios/index";
-import { explainStaleBarrel, resolveConfiguredDebug } from "#tools/nexus/index";
+import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus/index";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun";
 
 /**
@@ -78,7 +78,7 @@ export async function loadEngrenageProgram(
     return {
       ...settings,
       program: program({ root }),
-      resolveDebug: resolveConfiguredDebug,
+      resolveDebug: resolveRunDebug,
       explain: explainStaleBarrel,
     };
   } catch (error) {

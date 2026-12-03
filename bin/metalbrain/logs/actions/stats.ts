@@ -1,14 +1,14 @@
 import { findLogKind } from "#metalbrain/logs/lookup/index";
 import { countRecords } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (name: string): Promise<void> {
   const { reporter } = getRunContext();
 
   const kind = findLogKind(name);
 
-  const config = await loadValidatedConfig(process.cwd(), { reporter });
+  const config = await loadRunConfig();
 
   const counts = await countRecords(config.context.filesystem, kind);
 

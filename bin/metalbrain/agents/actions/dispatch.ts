@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { readTextFile } from "#foundation/filesystem/index";
 import { getRunContext } from "#nexus/cli/index";
 import { dispatchAgent } from "#tools/metalbrain/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 import type { Effort } from "#metalbrain/runtimes/index";
 
 export default async function (
@@ -51,7 +51,7 @@ export default async function (
     throw new Error(`${briefFile} is missing or empty`);
   }
 
-  const config = await loadValidatedConfig(undefined, { reporter });
+  const config = await loadRunConfig();
 
   const {
     session,

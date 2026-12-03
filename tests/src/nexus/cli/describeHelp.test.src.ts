@@ -14,6 +14,7 @@ import {
 } from "#nexus/cli/index";
 import { runContext } from "#nexus/cli/operations/runContext";
 import { createReporter, renderDenseEntry } from "#nexus/reports/index";
+import { createRunScope } from "#tests/utils/createRunScope";
 
 import metalbrain from "#bin/metalbrain/index";
 
@@ -71,10 +72,7 @@ async function printHelp(
   }
 
   const { contract } = await runContext.run(
-    {
-      signal: new AbortController().signal,
-      reporter: createReporter({ print() {} }),
-    },
+    createRunScope(createReporter({ print() {} })),
     () => {
       return describeHelp(declared, resolution);
     },

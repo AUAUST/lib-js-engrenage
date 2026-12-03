@@ -4,7 +4,7 @@ import {
   searchIssues,
   type IssueSearchState,
 } from "#tools/github/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (
   query: string | undefined,
@@ -12,7 +12,7 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(process.cwd(), { reporter });
+  const config = await loadRunConfig();
 
   reporter.log(
     renderIssueSearch(

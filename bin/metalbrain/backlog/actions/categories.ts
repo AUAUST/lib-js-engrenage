@@ -1,12 +1,12 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import { readRecordIndex } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(process.cwd(), { reporter });
+  const config = await loadRunConfig();
 
   const index = await readRecordIndex(config.context.filesystem, backlog);
 

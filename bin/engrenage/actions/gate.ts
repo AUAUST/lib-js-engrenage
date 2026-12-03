@@ -1,5 +1,5 @@
 import { getRunContext } from "#nexus/cli/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 import {
   formatGateCoverage,
   formatGateEntry,
@@ -11,10 +11,6 @@ import {
   type MessageGateReport,
 } from "#workflows/gate/index";
 
-function loadConfig() {
-  return loadValidatedConfig(undefined, { reporter: getRunContext().reporter });
-}
-
 async function checkMessage(
   message: string,
   audience: "everyone" | "agents",
@@ -23,7 +19,7 @@ async function checkMessage(
     return runMessageGate(message, { audience });
   }
 
-  const config = await loadConfig();
+  const config = await loadRunConfig();
 
   const { attribution } = await config.resolve("agents");
 
@@ -85,7 +81,7 @@ export default async function ({
     return;
   }
 
-  const report = await runGate(await loadConfig(), {
+  const report = await runGate(await loadRunConfig(), {
     mode: all === true ? "all" : worktree === true ? "worktree" : "staged",
     audience,
     skip,

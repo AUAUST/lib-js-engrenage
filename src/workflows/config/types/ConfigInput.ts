@@ -303,7 +303,7 @@ export interface BuiltinConfigInput {
   prettier?: (PrettierInput | undefined)
   vscode?: (VscodeInput | undefined)
   /**
-   * Whether commands print the stack of an error and its causes.
+   * Whether commands report at debug verbosity from their first config load: info reports, the run's timings and the stack of an error and its causes.
    * Also enabled by the `--debug` flag and by the running program's debug variable, such as `ENGRENAGE_DEBUG=1`; any one of them enables it.
    * @default false
    */

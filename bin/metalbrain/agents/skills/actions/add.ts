@@ -6,7 +6,7 @@ import { addAgentSkills, getSkillTemplates } from "#metalbrain/runtimes/index";
 import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
 import { loadAgentInputs } from "#tools/metalbrain/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 type AgentInputs = Awaited<ReturnType<typeof loadAgentInputs>>;
 
@@ -68,9 +68,7 @@ async function getNames(inputs: AgentInputs, name: string | undefined) {
 }
 
 export default async function (name?: string): Promise<void> {
-  const config = await loadValidatedConfig(undefined, {
-    reporter: getRunContext().reporter,
-  });
+  const config = await loadRunConfig();
 
   const inputs = await loadAgentInputs(config);
 

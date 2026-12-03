@@ -4,12 +4,12 @@ import {
   loadAgentInputs,
   loadInstructionFormatter,
 } from "#tools/metalbrain/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(undefined, { reporter });
+  const config = await loadRunConfig();
 
   const findings = await checkAgents({
     ...(await loadAgentInputs(config)),

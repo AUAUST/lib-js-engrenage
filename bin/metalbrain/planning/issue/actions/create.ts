@@ -1,7 +1,6 @@
-import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
 import { createDraft } from "#tools/github/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (
   type: string,
@@ -12,9 +11,7 @@ export default async function (
     after?: string | undefined;
   },
 ): Promise<void> {
-  const config = await loadValidatedConfig(process.cwd(), {
-    reporter: getRunContext().reporter,
-  });
+  const config = await loadRunConfig();
 
   await createDraft(config, type, options);
 

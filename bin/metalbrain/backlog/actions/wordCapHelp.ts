@@ -1,12 +1,9 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import { factWordCap } from "#metalbrain/records/constants";
-import { getRunContext } from "#nexus/cli/index";
-import { loadConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (): Promise<string> {
-  const config = await loadConfig(process.cwd(), {
-    reporter: getRunContext().reporter,
-  });
+  const config = await loadRunConfig({ validated: false });
 
   const { wordCaps } = await config.resolve("agents");
 

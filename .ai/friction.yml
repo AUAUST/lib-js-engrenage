@@ -1177,3 +1177,8 @@ entries:
     tried: git add of src tests changeset for a worker commit
     stopped: missed a bin change; amended the unpushed commit
     created: 2026-12-03T15:57:03Z
+  - id: FR-e6efc6
+    subject: scripted import rewrite
+    tried: regex adding an import to bin actions
+    stopped: missed files with only an import type line; fixed by hand after typecheck
+    created: 2026-12-03T17:34:56Z

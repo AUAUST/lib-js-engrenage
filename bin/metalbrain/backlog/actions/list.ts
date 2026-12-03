@@ -2,12 +2,12 @@ import { backlog } from "#metalbrain/backlog/constants";
 import { formatRecordTree } from "#metalbrain/kinds/index";
 import { listRecords } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (category: string | undefined): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(process.cwd(), { reporter });
+  const config = await loadRunConfig();
 
   const entries = await listRecords(
     config.context.filesystem,

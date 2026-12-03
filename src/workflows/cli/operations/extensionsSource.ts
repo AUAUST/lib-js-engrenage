@@ -5,15 +5,15 @@ import {
   type CommandLoader,
   type CommandMount,
 } from "#nexus/cli/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 async function mountContributions(): Promise<readonly CommandMount[]> {
-  const { explainInactive, loadConfig } = await import("#project/config/index");
+  const { explainInactive } = await import("#project/config/index");
 
-  const config = await loadConfig();
+  const config = await loadRunConfig({ validated: false });
 
   const { registry } = config.context;
 
-  // @debt reads the `cli.commands` slot `workflows/cli` owns a layer above, its entry type reaching this domain only through the global `Engrenage.Slots`
   return registry.registered("cli.commands").map(({ entry, extension }) => {
     return commandMount({
       name: entry.name,

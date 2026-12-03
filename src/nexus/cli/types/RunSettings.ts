@@ -1,5 +1,5 @@
+import type { RunContext } from "#nexus/cli/types/RunContext";
 import type { RunFailure } from "#nexus/cli/types/RunFailure";
-import type { Reporter } from "#nexus/reports/index";
 
 /**
  * How a program run reacts to its environment and failures.
@@ -14,10 +14,10 @@ export interface RunSettings {
    */
   onError?(error: unknown, failure: RunFailure): Promise<void> | void;
   /**
-   * Whether a failure other than a usage error reports at `debug`, with its
-   * stack, when no verbosity flag is given.
+   * Settles the debug level through `context.run` before an unflagged failure
+   * other than a usage error reports.
    */
-  resolveDebug?(reporter: Reporter): Promise<boolean>;
+  resolveDebug?(context: RunContext): Promise<void>;
   /**
    * Leads the report of a failure other than a usage error.
    */

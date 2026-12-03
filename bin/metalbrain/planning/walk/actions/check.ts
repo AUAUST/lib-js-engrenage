@@ -6,8 +6,8 @@ import {
   resolveIssueCheckouts,
   resolveRepository,
 } from "#tools/github/index";
+import { loadRunConfig } from "#tools/nexus/index";
 import { readLinkedCheckouts } from "#tools/pnpm/index";
-import { loadValidatedConfig } from "#workflows/config/index";
 
 export default async function (
   number: number,
@@ -17,9 +17,7 @@ export default async function (
     checkout,
   }: { repo?: string | undefined; depth: number; checkout: readonly string[] },
 ): Promise<void> {
-  const config = await loadValidatedConfig(process.cwd(), {
-    reporter: getRunContext().reporter,
-  });
+  const config = await loadRunConfig();
 
   const { root } = config.context;
 

@@ -6,8 +6,8 @@ import { globCharacters } from "#foundation/filesystem/constants";
 import { pathExists, resolve, toPosixPath } from "#foundation/filesystem/index";
 import { resolveBinary, runNodeFile } from "#foundation/processes/index";
 import { getRunContext } from "#nexus/cli/index";
+import { loadRunConfig } from "#tools/nexus/index";
 import { resolveInvocationDirectory } from "#tools/pnpm/index";
-import { loadValidatedConfig } from "#workflows/config/index";
 import type { Directory } from "#types/Directory";
 import type { KnownPackageName } from "#types/KnownPackageName";
 import type { ToolAction } from "#workflows/cli/types/ToolAction";
@@ -87,7 +87,7 @@ export async function runTool(
 ): Promise<void> {
   const { signal, reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(undefined, { reporter });
+  const config = await loadRunConfig();
 
   const projectRoot = config.context.root;
 

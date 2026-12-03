@@ -10,7 +10,7 @@ import {
   lineEntry,
   type ReportContent,
 } from "#nexus/cli/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 import type { Filesystem } from "#foundation/filesystem/index";
 
 function readQuery(words: readonly string[], text: unknown): RecordQuery {
@@ -111,7 +111,7 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(process.cwd(), { reporter });
+  const config = await loadRunConfig();
 
   const reports = await search(
     config.context.filesystem,

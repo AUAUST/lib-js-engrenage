@@ -4,7 +4,7 @@ import { addRecord, resolveRecordSites } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
 import { createRecordSiteContext } from "#tools/metalbrain/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (
   category: string,
@@ -24,7 +24,7 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(process.cwd(), { reporter });
+  const config = await loadRunConfig();
 
   const { filesystem } = config.context;
 

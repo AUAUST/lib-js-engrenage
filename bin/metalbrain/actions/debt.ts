@@ -1,14 +1,12 @@
 import { getRunContext } from "#nexus/cli/index";
 import { dataEntry, lineEntry } from "#nexus/reports/index";
 import { listDebtMarkers } from "#tools/eslint/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();
 
-  const markers = await listDebtMarkers(
-    await loadValidatedConfig(undefined, { reporter }),
-  );
+  const markers = await listDebtMarkers(await loadRunConfig());
 
   const lines = markers.length === 0
     ? [lineEntry("No debt markers.")]

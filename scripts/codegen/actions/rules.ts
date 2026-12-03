@@ -1,11 +1,9 @@
 import { getRunContext } from "#nexus/cli/index";
 import { generateRuleTypes } from "#scripts/codegen/operations/generateRuleTypes";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
-  const config = await loadValidatedConfig(undefined, {
-    reporter: getRunContext().reporter,
-  });
+  const config = await loadRunConfig();
 
   const outdated = await generateRuleTypes({
     config,

@@ -27,6 +27,7 @@ import {
 import type { CommandPath } from "#nexus/cli/types/CommandPath";
 import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration";
 import type { Resolution } from "#nexus/cli/types/Resolution";
+import type { RunContext } from "#nexus/cli/types/RunContext";
 import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues";
 import type { RunResolution } from "#nexus/cli/types/RunResolution";
 import type { RunSettings } from "#nexus/cli/types/RunSettings";
@@ -124,14 +125,14 @@ function describeStop(position: number, total: number): string {
     : `invocation ${position} failed; ${skipped} did not run`;
 }
 
-async function isDebugResolved(
-  resolveDebug: ((reporter: Reporter) => Promise<boolean>) | undefined,
-  reporter: Reporter,
-): Promise<boolean> {
+async function settleFailureDebug(
+  resolveDebug: RunSettings["resolveDebug"],
+  context: RunContext,
+): Promise<void> {
   try {
-    return (await resolveDebug?.(reporter)) ?? false;
+    await resolveDebug?.(context);
   } catch {
-    return false;
+    return;
   }
 }
 
@@ -166,7 +167,6 @@ function listenForAborts(signal: AbortSignal | undefined): {
   };
 }
 
-// @debt `resolveDebug` raises the level only once the run fails, so a configured debug never shows the debug reports printed before
 /** @effectful */
 function reportFailure(
   error: unknown,
@@ -199,7 +199,8 @@ function reportFailure(
 /**
  * Runs `program` on `argv`, the process's by default, within its run context,
  * printing for the run's output scenario at the verbosity its run options set,
- * else `debug` when `<ROOT>_DEBUG` is `1` or `true`. A failure sets exit code 1.
+ * else `debug` when `<ROOT>_DEBUG` is `1` or `true` or once a consumer calls the
+ * run's `enableDebug`. A failure sets exit code 1.
  */
 export async function runProgram(
   program: ProgramDeclaration,
@@ -300,6 +301,10 @@ export async function runProgram(
 
   const runReporter = createReporter(output);
 
+  function enableDebug() {
+    unflagged = "debug";
+  }
+
   function reportTimings() {
     const entry = timingsEntry(readRunTimings(startup, started));
 
@@ -311,6 +316,15 @@ export async function runProgram(
   }
 
   const { signal: runSignal, stopListening } = listenForAborts(signal);
+
+  const runScope: RunContext = {
+    signal: runSignal,
+    reporter: runReporter,
+    run: {
+      reporter: runReporter,
+      enableDebug,
+    },
+  };
 
   async function runChain(invocations: readonly Resolution[]): Promise<void> {
     const segments = await Promise.all(
@@ -328,7 +342,7 @@ export async function runProgram(
       start();
 
       try {
-        await runContext.run({ signal: runSignal, reporter }, () => {
+        await runContext.run({ ...runScope, reporter }, () => {
           return executeProgram(program, invocation, {
             scope: `invocation ${position}`,
           });
@@ -352,23 +366,20 @@ export async function runProgram(
   }
 
   try {
-    await runContext.run(
-      { signal: runSignal, reporter: runReporter },
-      async () => {
-        const resolution = await resolveRun(program, args);
+    await runContext.run(runScope, async () => {
+      const resolution = await resolveRun(program, args);
 
-        path = resolution.path;
+      path = resolution.path;
 
-        await settle(resolution.runOptions, {
-          declared: readScenario(resolution),
-          bindings: readPrinters(resolution),
-        });
+      await settle(resolution.runOptions, {
+        declared: readScenario(resolution),
+        bindings: readPrinters(resolution),
+      });
 
-        await (resolution.kind === "chain"
-          ? runChain(resolution.invocations)
-          : executeProgram(program, resolution));
-      },
-    );
+      await (resolution.kind === "chain"
+        ? runChain(resolution.invocations)
+        : executeProgram(program, resolution));
+    });
   } catch (error) {
     if (runSignal.aborted) {
       return void printer?.finish?.();
@@ -382,10 +393,9 @@ export async function runProgram(
       if (
         flag === undefined &&
         unflagged !== "debug" &&
-        !(error instanceof CommandUsageError) &&
-        (await isDebugResolved(resolveDebug, runReporter))
+        !(error instanceof CommandUsageError)
       ) {
-        unflagged = "debug";
+        await settleFailureDebug(resolveDebug, runScope);
       }
 
       reportFailure(error, {

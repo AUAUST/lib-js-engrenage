@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { runContext } from "#nexus/cli/operations/runContext";
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange";
+import { createRunScope } from "#tests/utils/createRunScope";
 import { createTestReporter } from "#tests/utils/createTestReporter";
 import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm";
 
@@ -43,10 +44,9 @@ describe("pnpm", () => {
 
       const reporter = createTestReporter();
 
-      await runContext.run(
-        { signal: new AbortController().signal, reporter },
-        () => checkPnpm({ check: true }),
-      );
+      await runContext.run(createRunScope(reporter), () => {
+        return checkPnpm({ check: true });
+      });
 
       const { messages } = reporter;
 

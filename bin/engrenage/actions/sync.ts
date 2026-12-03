@@ -11,7 +11,7 @@ import {
   runSync,
   settleChanges,
 } from "#project/sync/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (
   targets: readonly string[],
@@ -22,7 +22,7 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(undefined, { reporter });
+  const config = await loadRunConfig();
 
   const blocking = listBlockingDiagnostics(await config.resolve("structure"));
 

@@ -2,12 +2,12 @@ import { backlog } from "#metalbrain/backlog/constants";
 import { formatRecordRename, moveRecord } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { loadRunConfig } from "#tools/nexus/index";
 
 export default async function (given: string, category: string): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(process.cwd(), { reporter });
+  const config = await loadRunConfig();
 
   const agents = await config.resolve("agents");
 
