@@ -11,6 +11,8 @@ export async function resolveEslintFixArguments(
 
   ensureIncludes(resolved, "--fix");
 
+  ensureIncludes(resolved, "--no-error-on-unmatched-pattern");
+
   if (hasOption(resolved, ["--suppressions-location"])) {
     ensureIncludes(resolved, "--prune-suppressions");
 

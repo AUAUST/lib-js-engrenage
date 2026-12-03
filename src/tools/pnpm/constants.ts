@@ -44,6 +44,18 @@ export const upgradeCommand = "engrenage pnpm upgrade";
  */
 export const onlyAllowScript = "npx only-allow pnpm";
 
+/**
+ * Variable pnpm sets, for each binary and script it runs, to the directory
+ * pnpm was invoked from.
+ */
+export const invocationDirectoryVariable = "INIT_CWD";
+
+/**
+ * Variable pnpm sets, for each script it runs, to the directory of the package
+ * declaring the script, where the script runs.
+ */
+export const scriptDirectoryVariable = "PNPM_SCRIPT_SRC_DIR";
+
 // @debt observed from pnpm 12 runs, not from a documented list of what pnpm sets for the binaries it runs
 /**
  * What pnpm adds to the environment of a binary it runs: variable prefixes,
@@ -51,7 +63,11 @@ export const onlyAllowScript = "npx only-allow pnpm";
  */
 export const pnpmRunVariables = freeze({
   prefixes: ["npm_", "pnpm_"],
-  names: ["INIT_CWD", "PNPM_PACKAGE_NAME", "PNPM_SCRIPT_SRC_DIR"],
+  names: [
+    invocationDirectoryVariable,
+    "PNPM_PACKAGE_NAME",
+    scriptDirectoryVariable,
+  ],
   binaries: ["node_modules", ".bin"],
 } as const);
 

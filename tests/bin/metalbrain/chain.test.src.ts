@@ -98,7 +98,7 @@ describe("metalbrain chains", { timeout: binaryTimeout }, () => {
     );
 
     expect(printed).toContain(
-      "invocation 3: required option '--title <title>' not specified",
+      "invocation 3: missing the title: give it as an argument or as --title",
     );
 
     expect(existsSync(project.resolve(".ai/friction.yml"))).toBe(false);

@@ -1234,3 +1234,8 @@ entries:
     tried: publishing a new plan tree the user asked for
     stopped: classifier denial; asked the user to name the action
     created: 2026-12-03T15:03:48Z
+  - id: FR-28f7bf
+    subject: doc-length word cap
+    tried: reworded the resolveInvocation doc four times
+    stopped: counted the words by hand before relinting
+    created: 2026-12-03T15:32:09Z

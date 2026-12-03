@@ -7,7 +7,11 @@ export function resolvePrettierCheckArguments(
 
   ensureUnset(resolved, ["--write", "-w"]);
 
-  ensureIncludesAll(resolved, [["--check", "-c"], "--ignore-unknown"]);
+  ensureIncludesAll(resolved, [
+    ["--check", "-c"],
+    "--ignore-unknown",
+    "--no-error-on-unmatched-pattern",
+  ]);
 
   return resolved;
 }

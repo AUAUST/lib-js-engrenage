@@ -6,6 +6,7 @@ import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup";
 import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
+import { describeSpilledValues } from "#nexus/cli/operations/describeSpilledValues";
 import { findHelpTarget } from "#nexus/cli/operations/findHelpTarget";
 import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers";
 import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens";
@@ -78,17 +79,14 @@ function checkConflicts(
   }
 }
 
-function describeSpilled(spilled: CommandTokens["spilled"]) {
-  return spilled.map(({ value, option }) => {
-    const ways = [
-      ...(option.multiple ? [`repeat --${option.name} before each value`] : []),
-      ...(option.separator === undefined
-        ? []
-        : [`join the values with '${option.separator}'`]),
-    ];
-
+function describeSkipped(
+  given: GivenValues,
+  path: readonly string[],
+  subcommand: string,
+): CommandUsageError[] {
+  return [...given.keys()].map((option) => {
     return new CommandUsageError(
-      `'${value}' follows the value of option '${describeOptionFlags(option)}', which takes one value per flag: ${ways.join(" or ")}`,
+      `option '${describeOptionFlags(option)}' applies to '${path.join(" ")}', which does not run when '${subcommand}' is given: give it after '${subcommand}'`,
     );
   });
 }
@@ -272,6 +270,10 @@ async function resolvePath(
       }
 
       errors.push(...routingErrors);
+
+      if (route !== undefined) {
+        errors.push(...describeSkipped(routed.given, programPath, route.name));
+      }
     } else {
       const unrouted = (
         declaration.action === undefined && candidate.name !== helpCommandName
@@ -384,7 +386,7 @@ async function resolvePath(
     });
 
     if (errors.length > 0) {
-      errors.push(...describeSpilled(level.spilled));
+      errors.push(...describeSpilledValues(level.spilled));
     }
 
     if (parameters === undefined) {
@@ -401,11 +403,10 @@ async function resolvePath(
 }
 
 /**
- * Resolves `args`, the arguments after a program's name, to one invocation
- * without loading any action: routes them, loads each command's layers, then
- * validates every option and argument, each option binding to the command
- * it follows, measuring each phase behind `scope`. Usage errors suggest the
- * closest known name.
+ * Resolves `args`, the arguments after a program's name, to an invocation without
+ * loading any action: routes them, loads each command's layers and validates every
+ * option and argument, each binding to the command it follows, which must run.
+ * Times each phase behind `scope`; usage errors suggest the closest known name.
  *
  * @throws {TypeError} When two sources of a group that load provide one name,
  * the later not shadowable.

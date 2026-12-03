@@ -1,4 +1,4 @@
-import { ensureAnyOf, ensureIncludes } from "#foundation/processes/index";
+import { ensureAnyOf, ensureIncludesAll } from "#foundation/processes/index";
 
 export function resolvePrettierArguments(args: readonly string[]): string[] {
   const resolved = [...args];
@@ -9,7 +9,10 @@ export function resolvePrettierArguments(args: readonly string[]): string[] {
     "--write",
   );
 
-  ensureIncludes(resolved, "--ignore-unknown");
+  ensureIncludesAll(resolved, [
+    "--ignore-unknown",
+    "--no-error-on-unmatched-pattern",
+  ]);
 
   return resolved;
 }

@@ -1,7 +1,6 @@
 purpose: Command definitions, registration and program runs.
 taps:
   - {id: BL-39182b, at: 2026-11-26T17:04:02Z, note: "jscpd:new over the #945 range lists the metalbrain close/show, issue claim/publish/release and codegen editions/schemas actions for it"}
-  - {id: BL-26fcd2, at: 2026-11-27T15:20:40Z, note: "after 0ce9d1a2f, codegen rules --check exits 0 with no diff on a clean tree; not checked against a stale output"}
   - {id: BL-62e56b, at: 2026-11-28T02:30:32Z, note: measured ~0.5 s per mistyped command or bad argument}
 entries:
   - id: BL-62e56b
@@ -61,13 +60,6 @@ entries:
     why: Registration symbols are shared by key, but each module instance holds its own AsyncLocalStorage, so getRunContext from the second instance throws and its abort check is skipped
     want: The run context reachable from every module instance of the entry
     created: 2026-11-26T14:40:01Z
-  - id: BL-26fcd2
-    title: "`pnpm support codegen <generator> --check` writes files instead of checking"
-    sites:
-      - scripts/codegen/program.ts:70
-    why: 'Through scripts/executable.ts the flag is dropped: exit 0, files rewritten; runDefinition(rules, "--check") honors it'
-    want: A subcommand option after its name reaches that subcommand from the real CLI
-    created: 2026-11-26T17:23:13Z
   - id: BL-58e88e
     title: Commands still format their own output lines
     why: "moved from #1003 Planning; waits on #1005"
@@ -119,3 +111,21 @@ entries:
     why: "Follows #1034: a tool loading a consumer's TypeScript config natively, importing a bundled src alias, fails as programs did"
     want: Spawned tools resolve the aliases, or a stated reason they never need to
     created: 2026-11-28T10:00:18Z
+  - id: BL-333433
+    title: Package scripts nesting `pnpm run engrenage` lose the directory a tool command was invoked from
+    sites:
+      - package.json:30
+    want: "`pnpm lint:fix <path>` from a subdirectory resolves <path> from that subdirectory"
+    facts:
+      - a nested pnpm run resets INIT_CWD to the package directory (run under pnpm 12.21.0, 2026-12-03)
+      - lint:fix and format run `pnpm run engrenage ...` here, so their paths resolve from the root
+    created: 2026-12-03T15:32:04Z
+  - id: BL-4517f1
+    title: Tool commands skip a mistyped path without a word, as they skip deleted ones
+    sites:
+      - src/tools/eslint/operations/resolveEslintFixArguments.ts
+      - src/tools/prettier/operations/resolvePrettierArguments.ts
+    want: a warning listing skipped paths, from each tool argument builder, if a typo goes unnoticed in practice
+    facts:
+      - "#1131 skips missing operands through each tool flag (DS-41782e)"
+    created: 2026-12-03T15:35:50Z

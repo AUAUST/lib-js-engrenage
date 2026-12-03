@@ -153,7 +153,7 @@ describe("resolveInvocation", () => {
     });
   });
 
-  test("binds an option to the command it follows", async () => {
+  test("binds an option to the command it follows, failing on a group's own before its subcommand", async () => {
     const resolveCodegen = (...args: string[]) => {
       return resolveInvocation(codegen, args);
     };
@@ -165,9 +165,13 @@ describe("resolveInvocation", () => {
     });
 
     await expect(resolveCodegen("--check", "rules")).resolves.toMatchObject({
-      kind: "invocation",
+      kind: "failure",
       path: ["rules"],
-      parameters: [{ check: false }],
+      errors: [
+        new CommandUsageError(
+          "option '--check' applies to 'codegen', which does not run when 'rules' is given: give it after 'rules'",
+        ),
+      ],
     });
   });
 

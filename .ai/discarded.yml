@@ -1130,3 +1130,15 @@ entries:
     facts:
       - "gh api repos/AUAUST/lib-js-engrenage/issues?state=open lacked #1118 and #1119 at 17:17Z, created 16:56Z; gh issue list (GraphQL) held them, 2026-12-02"
     created: 2026-12-02T17:20:57Z
+  - id: DS-41782e
+    subject: tool runner dropping missing operands
+    need: eslint:fix skipping deleted paths
+    reason: the runner cannot tell operands from option values
+    facts:
+      - no tool command declares which options take a value (src/workflows/cli/operations/runTool.ts)
+    created: 2026-12-03T15:32:10Z
+  - id: DS-d768d1
+    subject: group options inherited by subcommands
+    need: codegen --check before its subcommand
+    reason: new option scoping past a fix; a usage error suffices
+    created: 2026-12-03T15:32:10Z

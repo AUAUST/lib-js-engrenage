@@ -111,7 +111,6 @@ cli:
     - BL-ab1893
     - BL-efac74
     - BL-b46a5f
-    - BL-26fcd2
     - BL-58e88e
     - BL-d71eff
     - BL-bf599d
@@ -119,6 +118,8 @@ cli:
     - BL-a84f98
     - BL-c99498
     - BL-5790a5
+    - BL-333433
+    - BL-4517f1
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
@@ -339,6 +340,7 @@ records:
     - BL-3aa775
     - BL-459f7b
     - BL-cfc8c2
+    - BL-bb0f35
 spec-migration:
   purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is expected to break and what must be handled before walks resume."
   entries:

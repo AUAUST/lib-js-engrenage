@@ -5,6 +5,7 @@ export { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks";
 export { listPnpmWarnings } from "#tools/pnpm/utils/listPnpmWarnings";
 export { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument";
 export { removePnpmRunEnvironment } from "#tools/pnpm/utils/removePnpmRunEnvironment";
+export { resolveInvocationDirectory } from "#tools/pnpm/utils/resolveInvocationDirectory";
 export { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus";
 // @end
 

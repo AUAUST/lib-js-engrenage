@@ -17,6 +17,8 @@ const suppressed = {
 afterEach(() => {
   vi.restoreAllMocks();
 
+  vi.unstubAllEnvs();
+
   process.exitCode = undefined;
 });
 
@@ -45,5 +47,41 @@ test(
     expect(JSON.parse(project.read("eslint-suppressions.json"))).toEqual({
       "sub/b.ts": suppressed,
     });
+  },
+);
+
+test(
+  "fixes the files a glob and a directory given from a script's invocation directory cover, skipping a deleted path",
+  { timeout: workflowTimeout },
+  async () => {
+    const fixable = "let value = 1;\nexport { value };\n";
+
+    const project = createTemporaryProject({
+      "package.json": '{"name":"project","type":"module","devDependencies":{"eslint":"*"}}',
+      "engrenage.config.ts": "export default {};\n",
+      "eslint.config.mjs": 'export default [{ files: ["**/*.ts"], rules: { "prefer-const": "error" } }];\n',
+      "a.ts": fixable,
+      "sub/a.ts": fixable,
+      "sub/dir/b.ts": fixable,
+    });
+
+    linkPackage("eslint", project.resolve("node_modules/eslint"));
+
+    mockCwd(project.root);
+
+    vi.stubEnv("PNPM_SCRIPT_SRC_DIR", project.root);
+    vi.stubEnv("INIT_CWD", project.resolve("sub"));
+
+    await runDefinition(engrenage, "eslint:fix", "*.ts", "dir", "gone.ts");
+
+    const fixed = "const value = 1;\nexport { value };\n";
+
+    expect([
+      project.read("sub/a.ts"),
+      project.read("sub/dir/b.ts"),
+      project.read("a.ts"),
+    ]).toEqual([fixed, fixed, fixable]);
+
+    expect(process.exitCode).toBe(0);
   },
 );
