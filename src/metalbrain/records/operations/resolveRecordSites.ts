@@ -2,6 +2,7 @@ import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordS
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { RecordSiteContext } from "#metalbrain/records/types/RecordSiteContext";
 
+// @debt settles each value and collects the refusals as `locateRecords` and `resolveStemArguments` do; one helper settling a list into results and reasons could serve all three
 /**
  * The canonical form `resolveRecordSite` gives each of `sites`, in order;
  * `undefined` when `sites` is.

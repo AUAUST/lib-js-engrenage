@@ -1,8 +1,8 @@
 import type { Reporter } from "#nexus/reports/index";
 
 /**
- * The program run every invocation of a chain shares: a stable key for values
- * kept for the whole run, and the run-wide settings consumers may change.
+ * The program run every invocation of a chain shares: its run-wide reporter and
+ * the settings consumers may change.
  */
 export interface Run {
   /**

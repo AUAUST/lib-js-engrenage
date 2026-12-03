@@ -1,5 +1,9 @@
 import { pathExists, relativeWithin } from "#foundation/filesystem/index";
-import { ensureIncludes, hasOption } from "#foundation/processes/index";
+import {
+  ensureIncludes,
+  ensureIncludesAll,
+  hasOption,
+} from "#foundation/processes/index";
 import { resolveEslintArguments } from "#tools/eslint/operations/resolveEslintArguments";
 import type { LoadedConfig } from "#project/config/index";
 
@@ -9,9 +13,7 @@ export async function resolveEslintFixArguments(
 ): Promise<string[]> {
   const resolved = resolveEslintArguments(args);
 
-  ensureIncludes(resolved, "--fix");
-
-  ensureIncludes(resolved, "--no-error-on-unmatched-pattern");
+  ensureIncludesAll(resolved, ["--fix", "--no-error-on-unmatched-pattern"]);
 
   if (hasOption(resolved, ["--suppressions-location"])) {
     ensureIncludes(resolved, "--prune-suppressions");
