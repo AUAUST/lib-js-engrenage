@@ -130,6 +130,135 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     expect(project.read(".ai/backlog/tools.yml")).toBe(tools);
   });
 
+  test("add takes category and title as arguments, and stores each site form canonically", async () => {
+    const project = createProject();
+
+    project.write(
+      "package.json",
+      JSON.stringify({
+        type: "module",
+        name: "project",
+        repository: "https://github.com/acme/project",
+      }),
+    );
+
+    const { messages } = await runCommand(
+      "backlog",
+      backlog,
+      "add",
+      "tools",
+      "Sited claim",
+      "--sites",
+      "src,src/a.ts:2-4,#12,project.13,acme/other#14,https://github.com/acme/other/issues/15,https://github.com/acme/other",
+    );
+
+    const id = messages.at(-1)?.text ?? "";
+
+    expect(
+      parse(project.read(".ai/backlog/tools.yml")).entries[1],
+    ).toMatchObject({
+      id,
+      sites: [
+        "src",
+        "src/a.ts:2-4",
+        "acme/project#12",
+        "acme/project#13",
+        "acme/other#14",
+        "acme/other#15",
+        "acme/other",
+      ],
+    });
+  });
+
+  test("add refuses sites that resolve to nothing, and category and title given twice", async () => {
+    const project = createProject();
+
+    await expect(
+      runCommand(
+        "backlog",
+        backlog,
+        "add",
+        "tools",
+        "A claim",
+        "--sites",
+        "src:3",
+      ),
+    ).rejects.toThrow("site `src:3` gives lines to the directory `src`");
+
+    await expect(
+      runCommand(
+        "backlog",
+        backlog,
+        "add",
+        "tools",
+        "A claim",
+        "--sites",
+        "src/a.ts:4-2",
+      ),
+    ).rejects.toThrow("site `src/a.ts:4-2` names no line range");
+
+    await expect(
+      runCommand(
+        "backlog",
+        backlog,
+        "add",
+        "tools",
+        "A claim",
+        "--sites",
+        "unknown.3",
+      ),
+    ).rejects.toThrow(
+      "site `unknown.3` names the unregistered repository `unknown`",
+    );
+
+    await expect(
+      runCommand(
+        "backlog",
+        backlog,
+        "add",
+        "tools",
+        "A claim",
+        "--sites",
+        "src/gone/a.ts",
+      ),
+    ).rejects.toThrow("site `src/gone/a.ts` names no file or directory");
+
+    await expect(
+      runCommand(
+        "backlog",
+        backlog,
+        "add",
+        "tools",
+        "A claim",
+        "--category",
+        "docs",
+      ),
+    ).rejects.toThrow("The category is given both as an argument");
+
+    await expect(
+      runCommand("backlog", backlog, "add", "--title", "A claim"),
+    ).rejects.toThrow("missing the category");
+
+    await expect(
+      runCommand(
+        "backlog",
+        backlog,
+        "add",
+        "--category",
+        "tools",
+        "--title",
+        "A claim",
+        "--sites",
+        "src/a.ts",
+        "src/index.ts",
+      ),
+    ).rejects.toThrow(
+      "'src/index.ts' follows the value of option '--sites <sites>'",
+    );
+
+    expect(project.read(".ai/backlog/tools.yml")).toBe(tools);
+  });
+
   test("add states the configured word cap in its help", () => {
     const project = createProject();
 
@@ -204,9 +333,7 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
 
     expect(existsSync(project.resolve(".ai/backlog/tools.yml"))).toBe(false);
 
-    const {
-      messages,
-    } = await runCommand("backlog", backlog, "list", "--category", "docs");
+    const { messages } = await runCommand("backlog", backlog, "list", "docs");
 
     expect(messages.map(({ text }) => text)).toEqual([
       "backlog:",
@@ -214,6 +341,16 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       "  BL-0b1c2d Document the gate",
       "  BL-3fa9c1 A claim",
     ]);
+
+    const flagged = await runCommand(
+      "backlog",
+      backlog,
+      "list",
+      "--category",
+      "docs",
+    );
+
+    expect(flagged.messages).toEqual(messages);
   });
 
   test("close of a category's last entry deletes the category and its index entry", async () => {

@@ -1,13 +1,47 @@
 import { merge, search, tap } from "#bin/metalbrain/logs/index";
 import { facts } from "#metalbrain/records/constants";
-import { argument, command, option } from "#nexus/cli/index";
+import { argument, command, CommandUsageError, option } from "#nexus/cli/index";
+
+function pickForm(
+  name: string,
+  positional: string | undefined,
+  flagged: string | undefined,
+) {
+  if (
+    positional !== undefined &&
+    flagged !== undefined &&
+    positional !== flagged
+  ) {
+    throw new CommandUsageError(
+      `The ${name} is given both as an argument, \`${positional}\`, and as --${name}, \`${flagged}\`: give it once`,
+    );
+  }
+
+  return positional ?? flagged;
+}
+
+function requireForm(
+  name: string,
+  positional: string | undefined,
+  flagged: string | undefined,
+) {
+  const value = pickForm(name, positional, flagged);
+
+  if (value === undefined) {
+    throw new CommandUsageError(
+      `missing the ${name}: give it as an argument or as --${name}`,
+    );
+  }
+
+  return value;
+}
 
 const fieldOptions = [
   option({
     name: "sites",
     type: "string",
     placeholder: "sites",
-    description: "code sites as `<path>` or `<path>:<line>`, each naming an existing file",
+    description: "sites, comma-separated or one per --sites: `<path>`, `<path>:<line>` or `<path>:<start>-<end>` from the project root, naming an existing file or directory; issues as `#<n>`, `<repo>.<n>`, `<owner>/<repo>#<n>` or their URL; whole repositories as `<owner>/<repo>` or their URL",
     multiple: true,
     separator: ",",
   }),
@@ -55,19 +89,26 @@ export default command({
     command({
       name: "list",
       description: "List the backlog entries.",
+      arguments: [
+        argument({
+          name: "category",
+          description: "list only this category's entries; or give --category",
+          optional: true,
+        }),
+      ],
       options: [
         option({
           name: "category",
           type: "string",
           placeholder: "name",
-          description: "list only this category's entries",
+          description: "list only this category's entries; or give it as the argument",
         }),
       ],
       action() {
         return import("#bin/metalbrain/backlog/actions/list");
       },
-      parse({ category }, _invocation) {
-        return [category];
+      parse(positional, { category }, _invocation) {
+        return [pickForm("category", positional, category)];
       },
     }),
     search,
@@ -120,20 +161,30 @@ export default command({
     command({
       name: "add",
       description: "Add a backlog entry and print its ID.",
+      arguments: [
+        argument({
+          name: "category",
+          description: "an existing category's name; or give --category",
+          optional: true,
+        }),
+        argument({
+          name: "title",
+          description: "the problem or need; or give --title",
+          optional: true,
+        }),
+      ],
       options: [
         option({
           name: "category",
           type: "string",
           placeholder: "name",
-          description: "an existing category's name",
-          required: true,
+          description: "an existing category's name; or give it as the first argument",
         }),
         option({
           name: "title",
           type: "string",
           placeholder: "title",
-          description: "the problem or need",
-          required: true,
+          description: "the problem or need; or give it as the second argument",
         }),
         ...fieldOptions,
         option({
@@ -153,8 +204,17 @@ export default command({
       action() {
         return import("#bin/metalbrain/backlog/actions/add");
       },
-      parse({ category, title, ...fields }, _invocation) {
-        return [category, title, fields];
+      parse(
+        positionalCategory,
+        positionalTitle,
+        { category, title, ...fields },
+        _invocation,
+      ) {
+        return [
+          requireForm("category", positionalCategory, category),
+          requireForm("title", positionalTitle, title),
+          fields,
+        ];
       },
     }),
     command({

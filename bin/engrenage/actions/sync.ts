@@ -1,8 +1,10 @@
+import { record } from "@auaust/toolkit/object";
+
 import {
   listBlockingDiagnostics,
   renderStructureDiagnostic,
 } from "#batiment/structure/index";
-import { getRunContext } from "#nexus/cli/index";
+import { getRunContext, toOptionKey } from "#nexus/cli/index";
 import {
   listSyncOptions,
   readSyncFlags,
@@ -42,7 +44,14 @@ export default async function (
 
   const failures = await runSync(config, {
     ...(targets.length > 0 && { names: targets }),
-    flags: readSyncFlags(options, values),
+    flags: readSyncFlags(
+      options,
+      record(
+        options.map(({ name }) => {
+          return [name, values[toOptionKey(name)]];
+        }),
+      ),
+    ),
   });
 
   await settleChanges(config, {

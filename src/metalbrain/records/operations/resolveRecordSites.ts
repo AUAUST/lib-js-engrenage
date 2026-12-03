@@ -1,0 +1,47 @@
+import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite";
+import type { Filesystem } from "#foundation/filesystem/index";
+import type { RecordSiteContext } from "#metalbrain/records/types/RecordSiteContext";
+
+/**
+ * The canonical form `resolveRecordSite` gives each of `sites`, in order;
+ * `undefined` when `sites` is.
+ *
+ * @throws {Error} As `resolveRecordSite` throws, one line per refused site.
+ */
+export async function resolveRecordSites(
+  filesystem: Filesystem,
+  sites: readonly string[] | undefined,
+  context: RecordSiteContext,
+): Promise<string[] | undefined> {
+  if (sites === undefined) {
+    return;
+  }
+
+  const results = await Promise.allSettled(
+    sites.map((site) => {
+      return resolveRecordSite(filesystem, site, context);
+    }),
+  );
+
+  const resolved: string[] = [];
+
+  const refused: string[] = [];
+
+  for (const result of results) {
+    if (result.status === "fulfilled") {
+      resolved.push(result.value);
+    } else {
+      refused.push(
+        result.reason instanceof Error
+          ? result.reason.message
+          : String(result.reason),
+      );
+    }
+  }
+
+  if (refused.length > 0) {
+    throw new Error(refused.join("\n"));
+  }
+
+  return resolved;
+}

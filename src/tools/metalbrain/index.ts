@@ -22,6 +22,7 @@ export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection";
 
 // @barrel operations
 export { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch";
+export { createRecordSiteContext } from "#tools/metalbrain/operations/createRecordSiteContext";
 export { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent";
 export { fillCompass } from "#tools/metalbrain/operations/fillCompass";
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock";

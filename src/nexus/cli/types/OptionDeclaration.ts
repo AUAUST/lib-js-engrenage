@@ -1,3 +1,5 @@
+import type { OptionKey } from "#nexus/cli/types/OptionKey";
+
 /**
  * An option of a command, given as `--<name>` or its `short` flag, its parsed
  * value typed `Value`.
@@ -7,9 +9,14 @@ export interface OptionDeclaration<
   Value = unknown,
 > {
   /**
-   * The option's long flag without its dashes, keying its value.
+   * The option's long flag without its leading dashes.
    */
   readonly name: Name;
+  /**
+   * The key of its value among the command's option values: `OptionKey`
+   * of its name.
+   */
+  readonly key: OptionKey<Name>;
   readonly type: "boolean" | "string";
   readonly description?: string;
   readonly short?: string;

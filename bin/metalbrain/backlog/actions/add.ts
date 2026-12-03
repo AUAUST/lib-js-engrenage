@@ -1,8 +1,9 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import { listMergeHints } from "#metalbrain/kinds/index";
-import { addRecord } from "#metalbrain/records/index";
+import { addRecord, resolveRecordSites } from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
+import { createRecordSiteContext } from "#tools/metalbrain/index";
 import { loadValidatedConfig } from "#workflows/config/index";
 
 export default async function (
@@ -10,6 +11,7 @@ export default async function (
   title: string,
   {
     keywords = [],
+    sites,
     ...values
   }: {
     sites?: string[] | undefined;
@@ -34,6 +36,11 @@ export default async function (
     category,
     {
       title,
+      sites: await resolveRecordSites(
+        config.context.filesystem,
+        sites,
+        createRecordSiteContext(config),
+      ),
       ...values,
     },
     {

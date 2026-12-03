@@ -32,7 +32,7 @@ function agreeRunOptions(
   const entries: Readonly<Record<string, unknown>> = values;
 
   for (const option of runOptions) {
-    const value = entries[option.name];
+    const value = entries[option.key];
 
     if (value === undefined) {
       continue;

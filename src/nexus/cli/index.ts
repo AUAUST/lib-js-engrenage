@@ -28,6 +28,7 @@ export { splitInvocations } from "#nexus/cli/utils/splitInvocations";
 export { suggestName } from "#nexus/cli/utils/suggestName";
 export { timingsEntry } from "#nexus/cli/utils/timingsEntry";
 export { toDebugVariable } from "#nexus/cli/utils/toDebugVariable";
+export { toOptionKey } from "#nexus/cli/utils/toOptionKey";
 export { unavailableEntry } from "#nexus/cli/utils/unavailableEntry";
 // @end
 
@@ -53,6 +54,7 @@ export type * from "#nexus/cli/types/HelpOption";
 export type * from "#nexus/cli/types/HelpUnavailable";
 export type * from "#nexus/cli/types/LayerLoader";
 export type * from "#nexus/cli/types/OptionDeclaration";
+export type * from "#nexus/cli/types/OptionKey";
 export type * from "#nexus/cli/types/ParsingCommandDeclaration";
 export type * from "#nexus/cli/types/ProgramDeclaration";
 export type * from "#nexus/cli/types/ProvidedEntry";

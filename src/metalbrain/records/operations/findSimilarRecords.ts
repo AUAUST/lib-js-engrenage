@@ -8,6 +8,7 @@ import {
   similarLimit,
 } from "#metalbrain/records/constants";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch";
+import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite";
 import type { Filesystem } from "#foundation/filesystem/index";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind";
 import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord";
@@ -25,7 +26,7 @@ function namesFile(
       type === "sites" &&
       isArray(sites) &&
       sites.some((site) => {
-        return isString(site) && files.has(site.replace(/:\d+$/u, ""));
+        return isString(site) && files.has(splitRecordSite(site).path);
       })
     );
   });

@@ -39,14 +39,10 @@ taps:
   - {id: FR-990e2d, at: 2026-11-29T15:01:59Z, note: barrel export before sync}
   - {id: FR-7db798, at: 2026-11-29T15:17:07Z, note: also on adding a barrelled util}
   - {id: FR-990e2d, at: 2026-11-29T22:17:48Z, note: barrel export before sync}
-  - {id: FR-0d5e52, at: 2026-11-30T01:02:23Z, note: "the chained call printed no error, exit looked clean"}
-  - {id: FR-0d5e52, at: 2026-11-30T12:56:11Z, note: backlog add argument shape}
   - {id: FR-a5d46d, at: 2026-11-30T14:25:21Z, note: indented skill-file marker}
   - {id: FR-84532a, at: 2026-11-30T14:27:15Z, note: met again in a for loop over commits}
   - {id: FR-98ed18, at: 2026-11-30T15:31:01Z, note: "recurred in #1110 review"}
   - {id: FR-457bf2, at: 2026-11-30T18:23:39Z, note: no sync option raises caps on a user decision; edited word-caps.json to the reported counts}
-  - {id: FR-0d5e52, at: 2026-11-30T18:49:15Z, note: backlog add syntax}
-  - {id: FR-8b5116, at: 2026-11-30T19:52:58Z, note: metalbrain backlog add positional args}
   - {id: FR-fdcc37, at: 2026-12-02T16:58:11Z, note: zsh = expansion in echo separator}
   - {id: FR-990e2d, at: 2026-12-02T17:13:02Z, note: sync fails on a new domain index}
   - {id: FR-990e2d, at: 2026-12-02T17:16:54Z, note: "again for renderIssueSearch in #1119"}
@@ -568,11 +564,6 @@ entries:
     tried: needed when `checkBudget` started to judge "0 budget stops"
     stopped: no record or doc dates the hook; took it from `git log` on `checkBudget.ts` (6331641f3, 2026-11-20 23:01)
     created: 2026-11-23T00:00:00Z
-  - id: FR-330193
-    subject: engrenage gate backlog-sites
-    tried: a `file:36-46` line range in a sites bullet
-    stopped: refused, only `file:line` spans; listed each line
-    created: 2026-11-23T00:00:00Z
   - id: FR-1e6b24
     subject: engrenage gate --worktree in the main checkout
     tried: gated BL-ad6729 work
@@ -858,11 +849,6 @@ entries:
     tried: reset sync-rewritten record files with git checkout
     stopped: denied as destructive; rewrote them with a scratchpad script
     created: 2026-11-25T02:44:55Z
-  - id: FR-6767e2
-    subject: backlog add --sites
-    tried: several paths after one --sites
-    stopped: commander took them as arguments; repeat --sites per path
-    created: 2026-11-25T06:11:56Z
   - id: FR-d28299
     subject: codegen rules unrelated drift
     tried: pnpm support codegen rules after a rule description change
@@ -938,11 +924,6 @@ entries:
     tried: publishing a new problem draft as a subagent
     stopped: classifier denial; left the draft for the caller
     created: 2026-11-26T11:22:13Z
-  - id: FR-8b5116
-    subject: metalbrain backlog add
-    tried: --category option
-    stopped: category is positional; read --help
-    created: 2026-11-26T12:40:35Z
   - id: FR-33b33d
     subject: gate fix stage reformats test fixtures
     tried: stamp reuse test with unformatted graphql
@@ -1078,11 +1059,6 @@ entries:
     tried: reading cli.commands from tools/nexus
     stopped: global Engrenage.Slots only holds ports some barrel reaches; exported the port
     created: 2026-11-27T20:20:00Z
-  - id: FR-0d5e52
-    subject: backlog add positional args
-    tried: --category and --title flags
-    stopped: unknown option; read backlog add --help
-    created: 2026-11-27T20:59:21Z
   - id: FR-5c9747
     subject: auto mode debugger dispatch
     tried: debugger brief asking to comment on an externally filed issue
@@ -1193,11 +1169,6 @@ entries:
     tried: cut -c1-400 on grep output of instructions
     stopped: Read flagged output non-UTF-8; content still readable
     created: 2026-11-30T16:16:44Z
-  - id: FR-fe011a
-    subject: backlog sites reject directories
-    tried: backlog add --sites with a directory
-    stopped: EISDIR; named a file and moved the directory into a fact
-    created: 2026-11-30T18:57:58Z
   - id: FR-7693af
     subject: toolkit hasOwn value typing
     tried: hasOwn guard then indexing a frozen record
@@ -1218,21 +1189,11 @@ entries:
     tried: Write tool to briefed Report path
     stopped: harness refuses subagent report files; report sent as final message
     created: 2026-11-30T20:18:13Z
-  - id: FR-e405aa
-    subject: backlog list category argument
-    tried: pnpm metalbrain backlog list issues
-    stopped: takes --category <name>; reran with it
-    created: 2026-12-02T16:17:56Z
   - id: FR-3b577e
     subject: planning issue tool broken by in-flight worker edits
     tried: planning issue check in the main checkout while a worker edits reads
     stopped: reads barrel lacked a new export; ran the tool from a detached worktree at HEAD
     created: 2026-12-02T17:58:38Z
-  - id: FR-024719
-    subject: nexus option keys keep dashes
-    tried: destructured --duplicate-of as duplicateOf in an action
-    stopped: value stayed undefined; options key by flag name, found in OptionDeclaration
-    created: 2026-12-02T18:04:40Z
   - id: FR-5d1e89
     subject: git rm staged deletions
     tried: git rm to delete superseded modules while leaving work uncommitted
@@ -1268,3 +1229,8 @@ entries:
     tried: long --what on pending update
     stopped: exit 1; shortened the field
     created: 2026-12-03T14:55:05Z
+  - id: FR-0ca5a2
+    subject: auto mode denies planning issue publish
+    tried: publishing a new plan tree the user asked for
+    stopped: classifier denial; asked the user to name the action
+    created: 2026-12-03T15:03:48Z

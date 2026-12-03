@@ -31,7 +31,7 @@ describe("checkRecords", () => {
   test("passes an entry matching the backlog file schema", async () => {
     await expect(
       check(
-        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/a.ts:3, src/index.ts]\n    why: reason\n    want: [one, two]\n",
+        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/a.ts:3-5, src, acme/project#12, acme/project]\n    why: reason\n    want: [one, two]\n",
       ),
     ).resolves.toBeUndefined();
   });
@@ -62,6 +62,20 @@ describe("checkRecords", () => {
         "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/b.ts]\n",
       ),
     ).rejects.toThrow("site `src/b.ts` names no file");
+  });
+
+  test("fails on a site outside its canonical form", async () => {
+    await expect(
+      check(
+        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: ['https://github.com/acme/project/issues/12']\n",
+      ),
+    ).rejects.toThrow("write it as `acme/project#12`");
+
+    await expect(
+      check(
+        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: ['#12']\n",
+      ),
+    ).rejects.toThrow("write it as `<owner>/<repo>#12`");
   });
 
   test("fails on an entry over its word cap", async () => {

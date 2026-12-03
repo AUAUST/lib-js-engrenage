@@ -185,8 +185,10 @@ export function parseCommandTokens(
   const isGroup = declaration.subcommands.length > 0;
   const given = new Map<OptionDeclaration, unknown>();
   const positionals: string[] = [];
+  const spilled: { value: string; option: OptionDeclaration }[] = [];
 
   let blocked = false;
+  let listed: { option: OptionDeclaration; index: number } | undefined;
 
   const { tokens } = parseArgs({
     args: [...args],
@@ -216,14 +218,23 @@ export function parseCommandTokens(
           },
           given,
           positionals,
+          spilled,
           blocked,
         };
       }
 
       positionals.push(token.value);
 
+      if (listed?.index === token.index - 1) {
+        spilled.push({ value: token.value, option: listed.option });
+
+        listed = { option: listed.option, index: token.index };
+      }
+
       continue;
     }
+
+    listed = undefined;
 
     if (numbers.has(token.index)) {
       if (lastNumber !== token.index) {
@@ -239,6 +250,7 @@ export function parseCommandTokens(
         request: "help",
         given,
         positionals,
+        spilled,
         blocked,
       };
     }
@@ -248,6 +260,7 @@ export function parseCommandTokens(
         request: "version",
         given,
         positionals,
+        spilled,
         blocked,
       };
     }
@@ -304,6 +317,10 @@ export function parseCommandTokens(
 
     const previous = target.get(option);
 
+    if (option.list && !token.inlineValue) {
+      listed = { option, index: token.index + 1 };
+    }
+
     target.set(
       option,
       option.list
@@ -315,6 +332,7 @@ export function parseCommandTokens(
   return {
     given,
     positionals,
+    spilled,
     blocked,
   };
 }

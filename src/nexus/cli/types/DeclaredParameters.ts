@@ -1,5 +1,6 @@
 import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration";
 import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
+import type { OptionKey } from "#nexus/cli/types/OptionKey";
 
 type ArgumentValue<Item, List, Optional> = List extends true
   ? Item[]
@@ -21,13 +22,16 @@ type ArgumentValues<Arguments extends readonly ArgumentDeclaration[]> = {
 
 type OptionValues<Options extends readonly unknown[]> = {
   readonly [
-    Option in Extract<Options[number], OptionDeclaration> as Option["name"]
+    Option in Extract<Options[number], OptionDeclaration> as OptionKey<
+      Option["name"]
+    >
   ]: Option extends OptionDeclaration<string, infer Value> ? Value : never;
 };
 
 /**
  * The parameters a command's action receives from its declarations: each
- * argument's value, then its options' values keyed by name when it declares any.
+ * argument's value, then its options' values keyed by `OptionKey` of their
+ * names when it declares any.
  */
 export type DeclaredParameters<
   Arguments extends readonly ArgumentDeclaration[],

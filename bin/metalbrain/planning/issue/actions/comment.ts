@@ -40,12 +40,12 @@ export default async function (
   reference: string,
   {
     body,
-    "body-file": bodyFile,
+    bodyFile,
     edit,
   }: {
-    "body"?: string | undefined;
-    "body-file"?: string | undefined;
-    "edit"?: string | undefined;
+    body?: string | undefined;
+    bodyFile?: string | undefined;
+    edit?: string | undefined;
   },
 ): Promise<void> {
   const { reporter } = getRunContext();

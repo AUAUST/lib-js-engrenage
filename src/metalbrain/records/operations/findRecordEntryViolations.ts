@@ -2,6 +2,7 @@ import { isArray, isString } from "@auaust/toolkit";
 
 import { countWords } from "#foundation/markdown/index";
 import { factWordCap } from "#metalbrain/records/constants";
+import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues";
 import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding";
 import type { Filesystem } from "#foundation/filesystem/index";
@@ -43,10 +44,31 @@ function countDetails(kind: RecordKind, { loose }: RecordEntry): number {
   return count;
 }
 
+async function checkSite(
+  filesystem: Filesystem,
+  kind: RecordKind,
+  subject: string,
+  site: string,
+): Promise<string[]> {
+  let resolved: string;
+
+  try {
+    resolved = await resolveRecordSite(filesystem, site);
+  } catch (error) {
+    return [
+      `${subject}: ${error instanceof Error ? error.message : String(error)}; rewrite the sites naming a moved file or directory with \`pnpm metalbrain ${kind.name} relocate <old> <new>\``,
+    ];
+  }
+
+  return resolved === site
+    ? []
+    : [`${subject}: site \`${site}\`: write it as \`${resolved}\``];
+}
+
 /**
  * Each departure of one `kind` entry, named `subject`, from the kind's schema,
- * apart from an ID another entry holds: more detail items than the kind's limit,
- * a key the schema lacks, a value of the wrong form, a site naming no file, a
+ * apart from an ID another entry holds: more detail items than the kind's limit, a
+ * key the schema lacks, a value of the wrong form, a site not in canonical form, a
  * fact over `factWordCap` words or more than `wordCap` words in the other fields.
  */
 export async function findRecordEntryViolations(
@@ -80,13 +102,7 @@ export async function findRecordEntryViolations(
 
   for (const key of listKeys(kind, "sites")) {
     for (const site of toItems(output[key])) {
-      const [path = ""] = site.split(":");
-
-      if (!(await filesystem.exists(path))) {
-        violations.push(
-          `${subject}: site \`${path}\` names no file: write its path from the project root, or rewrite the sites naming a moved file or directory with \`pnpm metalbrain ${kind.name} relocate <old> <new>\``,
-        );
-      }
+      violations.push(...(await checkSite(filesystem, kind, subject, site)));
     }
   }
 

@@ -78,6 +78,21 @@ function checkConflicts(
   }
 }
 
+function describeSpilled(spilled: CommandTokens["spilled"]) {
+  return spilled.map(({ value, option }) => {
+    const ways = [
+      ...(option.multiple ? [`repeat --${option.name} before each value`] : []),
+      ...(option.separator === undefined
+        ? []
+        : [`join the values with '${option.separator}'`]),
+    ];
+
+    return new CommandUsageError(
+      `'${value}' follows the value of option '${describeOptionFlags(option)}', which takes one value per flag: ${ways.join(" or ")}`,
+    );
+  });
+}
+
 function recordValues(
   options: readonly OptionDeclaration[],
   given: GivenValues,
@@ -85,7 +100,7 @@ function recordValues(
   return freeze(
     record(
       options.map((option) => {
-        return [option.name, readOptionValue(option, given)];
+        return [option.key, readOptionValue(option, given)];
       }),
     ),
   );
@@ -367,6 +382,10 @@ async function resolvePath(
             errors,
           );
     });
+
+    if (errors.length > 0) {
+      errors.push(...describeSpilled(level.spilled));
+    }
 
     if (parameters === undefined) {
       return finish(undefined);

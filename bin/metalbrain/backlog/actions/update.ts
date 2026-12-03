@@ -1,13 +1,19 @@
 import { backlog } from "#metalbrain/backlog/constants";
-import { formatRecordRename, updateRecord } from "#metalbrain/records/index";
+import {
+  formatRecordRename,
+  resolveRecordSites,
+  updateRecord,
+} from "#metalbrain/records/index";
 import { getRunContext } from "#nexus/cli/index";
 import { settleChanges } from "#project/sync/index";
+import { createRecordSiteContext } from "#tools/metalbrain/index";
 import { loadValidatedConfig } from "#workflows/config/index";
 
 export default async function (
   given: string,
   {
     unset,
+    sites,
     ...values
   }: {
     title?: string | undefined;
@@ -29,8 +35,20 @@ export default async function (
     config.context.filesystem,
     backlog,
     given,
-    { values, unset },
-    { wordCap: agents.wordCaps[backlog.wordCap] },
+    {
+      values: {
+        ...values,
+        sites: await resolveRecordSites(
+          config.context.filesystem,
+          sites,
+          createRecordSiteContext(config),
+        ),
+      },
+      unset,
+    },
+    {
+      wordCap: agents.wordCaps[backlog.wordCap],
+    },
   );
 
   const rename = formatRecordRename(given, id);

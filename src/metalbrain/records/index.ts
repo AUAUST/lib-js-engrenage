@@ -24,6 +24,8 @@ export { readRenamedRecordIds } from "#metalbrain/records/operations/readRenamed
 export { relocateRecordSites } from "#metalbrain/records/operations/relocateRecordSites";
 export { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry";
 export { resolveRecordId } from "#metalbrain/records/operations/resolveRecordId";
+export { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite";
+export { resolveRecordSites } from "#metalbrain/records/operations/resolveRecordSites";
 export { searchRecords } from "#metalbrain/records/operations/searchRecords";
 export { tapRecord } from "#metalbrain/records/operations/tapRecord";
 export { tapRecords } from "#metalbrain/records/operations/tapRecords";
@@ -47,6 +49,7 @@ export type * from "#metalbrain/records/types/RecordKind";
 export type * from "#metalbrain/records/types/RecordLocation";
 export type * from "#metalbrain/records/types/RecordQuery";
 export type * from "#metalbrain/records/types/RecordSearch";
+export type * from "#metalbrain/records/types/RecordSiteContext";
 export type * from "#metalbrain/records/types/RecordSiteRelocation";
 export type * from "#metalbrain/records/types/RecordTap";
 export type * from "#metalbrain/records/types/RecordValues";
@@ -76,6 +79,7 @@ export { pickRecordValues } from "#metalbrain/records/utils/pickRecordValues";
 export { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps";
 export { resolveRecordFile } from "#metalbrain/records/utils/resolveRecordFile";
 export { sortRecordEntryNode } from "#metalbrain/records/utils/sortRecordEntryNode";
+export { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite";
 export { throwViolations } from "#metalbrain/records/utils/throwViolations";
 export { toRecordValue } from "#metalbrain/records/utils/toRecordValue";
 // @end

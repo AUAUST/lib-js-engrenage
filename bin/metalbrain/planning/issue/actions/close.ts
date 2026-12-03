@@ -6,12 +6,12 @@ export default async function (
   reference: string,
   {
     reason,
-    "duplicate-of": duplicateOf,
+    duplicateOf,
     comment,
   }: {
-    "reason": CloseReason;
-    "duplicate-of"?: string | undefined;
-    "comment"?: string | undefined;
+    reason: CloseReason;
+    duplicateOf?: string | undefined;
+    comment?: string | undefined;
   },
 ): Promise<void> {
   const { reporter } = getRunContext();

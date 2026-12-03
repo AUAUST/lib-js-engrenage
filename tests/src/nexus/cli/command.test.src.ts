@@ -148,7 +148,7 @@ describe("command", () => {
     expect(action).not.toHaveBeenCalled();
   });
 
-  test("passes values keyed by option name, loaded options and choices to parse", async () => {
+  test("passes values keyed by option name in camelCase, loaded options and choices to parse", async () => {
     const action = vi.fn();
 
     const paths: CommandPath[] = [];
@@ -201,11 +201,11 @@ describe("command", () => {
       3,
       ["a"],
       {
-        "dry-run": true,
+        dryRun: true,
       },
       {
         path: ["leaf"],
-        options: { "dry-run": true, "extra-flag": true },
+        options: { dryRun: true, extraFlag: true },
       },
     );
 

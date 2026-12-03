@@ -18,6 +18,14 @@ export interface CommandTokens {
   readonly given: ReadonlyMap<OptionDeclaration, unknown>;
   readonly positionals: readonly string[];
   /**
+   * Each positional following a list option's separate value, likely meant
+   * for that option.
+   */
+  readonly spilled: readonly {
+    readonly value: string;
+    readonly option: OptionDeclaration;
+  }[];
+  /**
    * Whether an unknown option came before any command name, so the tokens route
    * nowhere, as that option's usage error explains.
    */

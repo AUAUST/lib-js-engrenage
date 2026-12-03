@@ -1,5 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
+import { toOptionKey } from "#nexus/cli/utils/toOptionKey";
 import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
 
 interface BooleanOptionInput {
@@ -71,7 +72,8 @@ type OptionValue<Input> =
 /**
  * Declares an option: a boolean flag, `true` when given, or a string option,
  * listing items when `multiple` or given a `separator`; `undefined` when not
- * given, unless it has a `default` or is `required`.
+ * given, unless it has a `default` or is `required`. Its value is keyed by its
+ * name in camelCase, as `OptionKey` states.
  *
  * @pure
  */
@@ -87,6 +89,7 @@ export function option(input: OptionInput): OptionDeclaration {
 
   return freeze({
     name: input.name,
+    key: toOptionKey(input.name),
     type: input.type,
     ...(input.description !== undefined && {
       description: input.description,
