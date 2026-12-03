@@ -2,6 +2,8 @@ import { expect, test } from "vitest";
 
 import {
   completionEntry,
+  dataEntry,
+  lineEntry,
   renderDenseEntry,
   styled,
   tableEntry,
@@ -92,6 +94,40 @@ test("prints fields as child nodes before the children, leaving out those for pe
     "├─ --why: context (repeatable)",
     "└─ child",
   ]);
+});
+
+test("prints a node's text as a child node after its fields, and a data entry's entries for agents rather than those for people", () => {
+  expect(
+    renderDenseEntry(
+      dataEntry(
+        null,
+        [
+          treeEntry([
+            {
+              label: "a",
+              fields: [
+                {
+                  name: "why",
+                  value: "x",
+                  role: "content",
+                },
+              ],
+              text: "note",
+              children: [
+                {
+                  label: "child",
+                  children: [],
+                },
+              ],
+            },
+          ]),
+        ],
+        {
+          person: [lineEntry("for people")],
+        },
+      ),
+    ),
+  ).toEqual(["a", "├─ why: x", "├─ note", "└─ child"]);
 });
 
 test("closes a completion line with the run's total time", () => {

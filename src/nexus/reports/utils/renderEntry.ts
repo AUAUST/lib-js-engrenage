@@ -37,9 +37,11 @@ function renderLabel(
     return heading ? painter.group(label) : painter.text(label);
   }
 
+  const badge = heading ? painter.group(tag) : painter.tag(tag);
+
   return readReportText(label) === ""
-    ? painter.tag(tag)
-    : `${painter.tag(tag)} ${painter.item(label)}`;
+    ? badge
+    : `${badge} ${painter.item(label)}`;
 }
 
 function renderNodes(
@@ -70,11 +72,14 @@ function renderNodes(
 
   // @debt a node whose fields are all for machines still counts as bodied, spacing it apart in rich trees though its body prints no line
   function hasBody(node: TreeNode | undefined): boolean {
-    return painter.body !== undefined && (node?.fields ?? []).length > 0;
+    return (
+      painter.body !== undefined &&
+      ((node?.fields ?? []).length > 0 || node?.text !== undefined)
+    );
   }
 
   return nodes.flatMap((node, index) => {
-    const { fields = [], heading = false, tag } = node;
+    const { heading = false, tag, children } = node;
 
     const isLast = index === nodes.length - 1;
 
@@ -95,18 +100,25 @@ function renderNodes(
         : under === "heading" || (under === "item" && heading))
     );
 
-    const body = (
-      painter.body?.(fields, childPrefix.length + indent.length) ?? []
+    const body = painter.body?.(node, childPrefix.length + indent.length) ?? [];
+
+    const trunk = children.length > 0 && childrenBranched ? through : "";
+
+    const bodyPrefix = `${painter.mark(`${childPrefix}${trunk}`)}${indent.slice(trunk.length)}`;
+
+    const bodyGapped = (
+      painter.spaced && heading && !branched && body.length > 0
     );
 
     return [
       ...(gapped ? [gap] : []),
       `${painter.mark(joinLead(lead, set))}${renderLabel(node, painter)}`,
+      ...(bodyGapped ? [painter.mark(`${childPrefix}${trunk}`.trimEnd())] : []),
       ...body.map((line) => {
-        return `${painter.mark(childPrefix)}${indent}${line}`;
+        return `${bodyPrefix}${line}`;
       }),
       ...renderNodes(
-        painter.body === undefined ? listChildNodes(node) : node.children,
+        painter.body === undefined ? listChildNodes(node) : children,
         {
           compact,
           branched: childrenBranched,
@@ -227,7 +239,11 @@ export function renderEntry(
     }
 
     case "data": {
-      return entry.entries.flatMap((content) => {
+      const entries = painter.audience === "person"
+        ? (entry.person ?? entry.entries)
+        : entry.entries;
+
+      return entries.flatMap((content) => {
         return renderEntry(content, painter);
       });
     }

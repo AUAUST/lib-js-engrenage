@@ -1,4 +1,6 @@
-import { describe, expect, test, vi } from "vitest";
+import { stripVTControlCharacters } from "node:util";
+
+import { describe, expect, onTestFinished, test, vi } from "vitest";
 
 import {
   command,
@@ -13,6 +15,7 @@ import {
   type ProgramDeclaration,
 } from "#nexus/cli/index";
 import { runContext } from "#nexus/cli/operations/runContext";
+import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter";
 import { createReporter, renderDenseEntry } from "#nexus/reports/index";
 import { createRunScope } from "#tests/utils/createRunScope";
 
@@ -61,10 +64,7 @@ function createLogs(load: () => Promise<() => void>) {
   });
 }
 
-async function printHelp(
-  declared: ProgramDeclaration,
-  ...args: string[]
-): Promise<string> {
+async function readContract(declared: ProgramDeclaration, ...args: string[]) {
   const resolution = await resolveInvocation(declared, args);
 
   if (resolution.kind !== "help") {
@@ -78,7 +78,42 @@ async function printHelp(
     },
   );
 
+  return contract;
+}
+
+async function printHelp(
+  declared: ProgramDeclaration,
+  ...args: string[]
+): Promise<string> {
+  const contract = await readContract(declared, ...args);
+
   return renderDenseEntry(helpEntry(contract)).join("\n");
+}
+
+async function printHumanHelp(
+  declared: ProgramDeclaration,
+  ...args: string[]
+): Promise<string> {
+  const contract = await readContract(declared, ...args);
+
+  const { isTTY, columns } = process.stdout;
+
+  Object.assign(process.stdout, { isTTY: true, columns: 60 });
+
+  const write = vi.spyOn(process.stdout, "write").mockImplementation(() => {
+    return true;
+  });
+
+  onTestFinished(() => {
+    Object.assign(process.stdout, { isTTY, columns });
+    write.mockRestore();
+  });
+
+  createRichPrinter().print(helpEntry(contract), "log");
+
+  return stripVTControlCharacters(
+    write.mock.calls.map(([chunk]) => String(chunk)).join(""),
+  );
 }
 
 function resolve(root: CommandDeclaration, ...args: string[]) {
@@ -142,6 +177,48 @@ describe("describeHelp", () => {
 
     expect(help).toMatch(
       /^ {2}missing add:\n(?: {4}.*\n)*? {4}--instead <text>/mu,
+    );
+  });
+
+  test("prints a person a tree per command, its arguments and options as fields and its run options folded", async () => {
+    const help = await printHumanHelp(
+      program({ root: createLogs(vi.fn()), scenarios }),
+      "friction",
+      "add",
+      "--help",
+    );
+
+    expect(help).toBe(
+      [
+        "",
+        "  friction add ",
+        "  │",
+        "  │ records friction add [options]",
+        "  │",
+        "  ├ options ",
+        "  │   --keywords terms",
+        "  │   --tried text      required",
+        "  │",
+        "  └ run options ",
+        "      --silent --quiet --verbose --debug --output --timings",
+        "      --help --next full contract: records --help",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  test("lists the run options in full with the usage legend at the program's root", async () => {
+    const help = await printHumanHelp(
+      program({ root: createLogs(vi.fn()), scenarios }),
+      "--help",
+    );
+
+    expect(help).toMatch(
+      /^ {2}records \n {2}│\n {2}│ records <command>\n {2}│\n {2}├ commands \n {2}│ {3}friction, missing, pending, help\n {2}│\n {2}└ run options \n {6}--silent +print nothing/mu,
+    );
+
+    expect(help).toMatch(
+      /^ {6}Usage: records \[run options\] <command path>(?:\n {6}| )\[arguments\]/mu,
     );
   });
 

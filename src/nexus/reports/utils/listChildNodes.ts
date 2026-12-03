@@ -29,16 +29,18 @@ function toFieldNode({ name, value, trailer }: ReportField): TreeNode {
 
 /**
  * The nodes agents and JSON read under `node`: each field but those for people
- * as a node, then its children.
+ * as a node, its text, then its children.
  *
  * @pure
  */
 export function listChildNodes({
   fields = [],
+  text,
   children,
 }: TreeNode): TreeNode[] {
   return [
     ...fields.filter(({ audience }) => audience !== "person").map(toFieldNode),
+    ...(text === undefined ? [] : [{ label: text, children: [] }]),
     ...children,
   ];
 }

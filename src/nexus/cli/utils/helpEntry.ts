@@ -1,6 +1,9 @@
-import { isString } from "@auaust/toolkit";
 import { join } from "@auaust/toolkit/array";
 
+import { describeHelpPaths } from "#nexus/cli/utils/describeHelpPaths";
+import { describeHelpUsage } from "#nexus/cli/utils/describeHelpUsage";
+import { helpTree } from "#nexus/cli/utils/helpTree";
+import { listHelpRules } from "#nexus/cli/utils/listHelpRules";
 import {
   dataEntry,
   lineEntry,
@@ -12,7 +15,6 @@ import {
   type ReportSpan,
   type TableRow,
 } from "#nexus/reports/index";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
 import type { HelpArgument } from "#nexus/cli/types/HelpArgument";
 import type { HelpContract } from "#nexus/cli/types/HelpContract";
 import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
@@ -21,117 +23,15 @@ import type { HelpOption } from "#nexus/cli/types/HelpOption";
 
 const columns = [{ align: "start" }, { align: "start" }] as const;
 
-function findVariedIndex(
-  first: CommandPath,
-  other: CommandPath,
-): number | undefined {
-  if (first.length !== other.length) {
-    return;
-  }
-
-  const varied = [...first.keys()].filter((index) => {
-    return first[index] !== other[index];
-  });
-
-  return varied.length === 1 ? varied[0] : undefined;
-}
-
-/**
- * Writes `first` with the names the `others` of its length differing from
- * it at one same index hold there, in brace notation, adding each one it
- * writes to `written`.
- *
- * @confined
- */
-function describeVariants(
-  first: CommandPath,
-  others: readonly CommandPath[],
-  written: Set<CommandPath>,
-): string {
-  const names: string[] = [];
-
-  let varied: number | undefined;
-
-  for (const other of others) {
-    const index = findVariedIndex(first, other);
-
-    if (
-      written.has(other) ||
-      index === undefined ||
-      (varied !== undefined && index !== varied)
-    ) {
-      continue;
-    }
-
-    varied = index;
-
-    names.push(other[index] ?? "");
-    written.add(other);
-  }
-
-  const shown = [...first];
-
-  if (varied !== undefined) {
-    shown[varied] = `{${join([first[varied] ?? "", ...names], ",")}}`;
-  }
-
-  return join(shown, " ");
-}
-
-/**
- * Writes `paths` in brace notation, paths differing by one name sharing one part,
- * such as `{friction,missing} add`.
- *
- * @pure
- */
-function describePaths(paths: readonly CommandPath[]): string {
-  const written = new Set<CommandPath>();
-
-  const parts: string[] = [];
-
-  for (const path of paths) {
-    if (written.has(path)) {
-      continue;
-    }
-
-    written.add(path);
-    parts.push(describeVariants(path, paths, written));
-  }
-
-  return join(parts, ", ");
-}
-
-function describeRules(rules: readonly (string | false | undefined)[]): string {
-  const shown = rules.filter(isString);
-
-  return shown.length === 0 ? "" : ` (${join(shown, "; ")})`;
-}
-
-function describeChoices(
-  choices: readonly string[] | undefined,
-): string | undefined {
-  return choices === undefined ? undefined : `choices: ${join(choices, ", ")}`;
-}
-
-function describeSeparator(separator: string | undefined): string | undefined {
-  return separator === undefined
-    ? undefined
-    : `separated by ${JSON.stringify(separator)}`;
+function describeRules(rules: readonly string[]): string {
+  return rules.length === 0 ? "" : ` (${join(rules, "; ")})`;
 }
 
 function optionRow(option: HelpOption, depth: number): TableRow {
   return {
     cells: [
       option.flags,
-      `${option.description ?? ""}${describeRules([
-        option.required && "required",
-        option.multiple && "repeatable",
-        describeSeparator(option.separator),
-        option.default !== undefined && `default: ${option.default}`,
-        describeChoices(option.choices),
-        option.conflicts.length > 0 &&
-          `conflicts: ${join(option.conflicts, ", ")}`,
-      ])}`.trim(),
+      `${option.description ?? ""}${describeRules(listHelpRules(option))}`.trim(),
     ],
     depth,
   };
@@ -141,10 +41,7 @@ function argumentRow(argument: HelpArgument, depth: number): TableRow {
   return {
     cells: [
       argument.usage,
-      `${argument.description ?? ""}${describeRules([
-        describeSeparator(argument.separator),
-        describeChoices(argument.choices),
-      ])}`.trim(),
+      `${argument.description ?? ""}${describeRules(listHelpRules(argument))}`.trim(),
     ],
     depth,
   };
@@ -176,7 +73,7 @@ function describeTitle(
   });
 
   return [
-    styled("command", describePaths(named)),
+    styled("command", describeHelpPaths(named)),
     ...(usage === "" ? [] : [` ${usage}`]),
     ...(description === undefined ? [] : ["  ", styled("muted", description)]),
     ...(kind === "forwarding"
@@ -202,7 +99,7 @@ function listingEntry(listing: HelpListing, program: string): ReportContent {
     ...afterRows(listing, 0),
     ...listing.mounts.flatMap(({ paths, description = "", ...facts }) => {
       return [
-        { cells: [`${describePaths(paths)}:`, description] },
+        { cells: [`${describeHelpPaths(paths)}:`, description] },
         ...factRows(facts, 1),
         ...afterRows(facts, 1),
       ];
@@ -225,23 +122,25 @@ function listingEntry(listing: HelpListing, program: string): ReportContent {
 }
 
 /**
- * The entry reporting a program's help: `contract` as data, and as text the usage
- * line, the run options, then each listing with its paths in brace notation.
+ * The entry reporting a program's help: `contract` as data; for agents the usage
+ * line, the run options, then each listing; for people its tree.
  *
  * @pure
  */
 export function helpEntry(contract: HelpContract): DataEntry {
   const { program, runOptions, listings } = contract;
 
-  return dataEntry(contract, [
-    lineEntry(
-      `Usage: ${program} [run options] <command path> [arguments] [options]. <name> is required, [name] optional, name... repeatable; an option applies to the command it follows, a run option to any.`,
-    ),
-    tableEntry({
-      title: "Run options",
-      columns,
-      rows: runOptions.map((option) => optionRow(option, 0)),
-    }),
-    ...listings.map((listing) => listingEntry(listing, program)),
-  ]);
+  return dataEntry(
+    contract,
+    [
+      lineEntry(describeHelpUsage(program)),
+      tableEntry({
+        title: "Run options",
+        columns,
+        rows: runOptions.map((option) => optionRow(option, 0)),
+      }),
+      ...listings.map((listing) => listingEntry(listing, program)),
+    ],
+    { person: [helpTree(contract)] },
+  );
 }

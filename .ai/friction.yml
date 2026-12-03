@@ -53,6 +53,7 @@ taps:
   - {id: FR-a95e52, at: 2026-12-03T14:28:27Z, note: recurred on metalbrain stats at session start}
   - {id: FR-fdcc37, at: 2026-12-03T17:54:12Z, note: zsh expands a word starting with =}
   - {id: FR-37dbe0, at: 2026-12-03T18:45:57Z, note: cat -A on macOS}
+  - {id: FR-c72c82, at: 2026-12-03T20:28:39Z, note: "help layout capture: stubbed isTTY again ignored NO_COLOR; stripped ANSI with perl"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1194,3 +1195,8 @@ entries:
     tried: NO_COLOR in a rich printer test stubbing process.stdout.isTTY
     stopped: colors still printed; stripped them with stripVTControlCharacters
     created: 2026-12-03T20:13:21Z
+  - id: FR-90b1c0
+    subject: script(1) fake TTY in sandbox
+    tried: ran the CLI under script -q /dev/null for an 80-column TTY
+    stopped: tcgetattr unsupported on socket; stubbed process.stdout isTTY/columns from a node wrapper
+    created: 2026-12-03T20:28:39Z

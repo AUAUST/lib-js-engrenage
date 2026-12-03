@@ -17,6 +17,7 @@ import type { ReportKind } from "#nexus/reports/types/ReportKind";
 import type { ReportSpan } from "#nexus/reports/types/ReportSpan";
 import type { ReportText } from "#nexus/reports/types/ReportText";
 import type { SpanStyle } from "#nexus/reports/types/SpanStyle";
+import type { TreeNode } from "#nexus/reports/types/TreeNode";
 
 type TextFormat = Parameters<typeof styleText>[0];
 
@@ -212,14 +213,29 @@ function createPainter(
 
     return [
       ...lines.slice(0, -1),
-      {
-        painted: `${last.painted}${fieldGap}${closing.painted}`,
-        width: last.width + fieldGap.length + closing.width,
-      },
+      last.width === 0
+        ? closing
+        : {
+            painted: `${last.painted}${fieldGap}${closing.painted}`,
+            width: last.width + fieldGap.length + closing.width,
+          },
     ];
   }
 
-  function body(fields: readonly ReportField[], indent: number): string[] {
+  function paragraph(reported: ReportText, indent: number): string[] {
+    return paintLines(
+      splitCodeSpans(reported),
+      columns === undefined ? undefined : columns - indent,
+      "",
+    ).map(({ painted }) => {
+      return painted;
+    });
+  }
+
+  function fieldLines(
+    fields: readonly ReportField[],
+    indent: number,
+  ): string[] {
     const shown = fields.filter(({ audience }) => audience !== "machine");
 
     const ordered = [
@@ -247,12 +263,26 @@ function createPainter(
 
       const padding = " ".repeat(valueColumn - measure(field.name));
 
-      return lines.map(({ painted }, index) => {
+      return lines.map(({ painted, width: used }, index) => {
+        if (used === 0) {
+          return index === 0 ? name : "";
+        }
+
         return index === 0
           ? `${name}${padding}${painted}`
           : `${" ".repeat(valueColumn)}${painted}`;
       });
     });
+  }
+
+  function body(
+    { fields = [], text: closing }: TreeNode,
+    indent: number,
+  ): string[] {
+    return [
+      ...fieldLines(fields, indent),
+      ...(closing === undefined ? [] : paragraph(closing, indent)),
+    ];
   }
 
   return {
@@ -264,6 +294,7 @@ function createPainter(
     body,
     mark,
     spaced: true,
+    audience: "person",
   };
 }
 

@@ -11,6 +11,7 @@ const plain: EntryPainter = {
   tag: (tag) => tag,
   mark: (mark) => mark,
   spaced: false,
+  audience: "machine",
 };
 
 /**

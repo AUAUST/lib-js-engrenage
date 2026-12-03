@@ -230,6 +230,68 @@ describe("createRichPrinter", () => {
     );
   });
 
+  test("prints a data entry's entries for people, a heading's tag as its badge and a body's text after its fields, trunked toward children", () => {
+    stubTerminal(40);
+
+    const { stdout } = captureWrites();
+
+    createRichPrinter().print(
+      dataEntry(null, [lineEntry("for agents")], {
+        person: [
+          treeEntry([
+            {
+              tag: "cmd",
+              label: "Does things.",
+              heading: true,
+              text: [
+                styled("command", "prog cmd"),
+                " ",
+                styled("muted", "[x]"),
+              ],
+              children: [
+                {
+                  label: "options",
+                  heading: true,
+                  fields: [
+                    {
+                      name: [styled("command", "--flag")],
+                      value: "",
+                      role: "content",
+                      trailer: "repeatable",
+                    },
+                  ],
+                  text: [
+                    styled(
+                      "muted",
+                      "A note long enough to wrap under the fields.",
+                    ),
+                  ],
+                  children: [],
+                },
+              ],
+            },
+          ]),
+        ],
+      }),
+      "log",
+    );
+
+    expect(stripVTControlCharacters(stdout())).toBe(
+      [
+        "",
+        "  cmd  Does things.",
+        "  │",
+        "  │ prog cmd [x]",
+        "  │",
+        "  └ options ",
+        "      --flag  repeatable",
+        "      A note long enough to wrap under",
+        "      the fields.",
+        "",
+      ].join("\n"),
+    );
+  });
+
   test("paints code spans in content with the accent, titles bold and names dim", () => {
     vi.stubEnv("FORCE_COLOR", "1");
     vi.stubEnv("NO_COLOR", undefined);
