@@ -1,5 +1,5 @@
-import type { EnvironmentExecution } from "#batiment/environments/ports/EnvironmentExecution";
-import type { LanguageChoice } from "#batiment/environments/types/LanguageChoice";
+import type { EnvironmentExecution } from "#batiment/environments/ports/EnvironmentExecution.ts";
+import type { LanguageChoice } from "#batiment/environments/types/LanguageChoice.ts";
 
 /**
  * Defaults a family of environments shares, each registration naming it and

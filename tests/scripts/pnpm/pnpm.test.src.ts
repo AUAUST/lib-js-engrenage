@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { runContext } from "#nexus/cli/operations/runContext";
-import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange";
-import { createRunScope } from "#tests/utils/createRunScope";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm";
+import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
+import { createRunScope } from "#tests/utils/createRunScope.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
 
-import checkPnpm from "#scripts/pnpm/actions/pnpm";
+import checkPnpm from "#scripts/pnpm/actions/pnpm.ts";
 
-vi.mock("#tools/pnpm/operations/resolveLatestPnpm");
+vi.mock("#tools/pnpm/operations/resolveLatestPnpm.ts");
 
 afterEach(() => {
   vi.restoreAllMocks();

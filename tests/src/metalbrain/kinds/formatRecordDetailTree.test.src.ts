@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { backlog } from "#metalbrain/backlog/constants";
-import { formatRecordDetailTree } from "#metalbrain/kinds/index";
-import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter";
-import { renderDenseEntry } from "#nexus/reports/index";
+import { backlog } from "#metalbrain/backlog/constants.ts";
+import { formatRecordDetailTree } from "#metalbrain/kinds/index.ts";
+import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";
+import { renderDenseEntry } from "#nexus/reports/index.ts";
 
 const tree = formatRecordDetailTree([
   {

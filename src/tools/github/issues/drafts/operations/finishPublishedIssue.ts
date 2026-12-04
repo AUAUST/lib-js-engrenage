@@ -6,17 +6,17 @@ import { Document } from "yaml";
 
 import { isArray } from "@auaust/toolkit";
 
-import { spawnProcess } from "#foundation/processes/index";
-import { renderReference } from "#tools/github/issues/contract/index";
-import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
-import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
-import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues";
-import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
-import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft";
-import { locateDraft } from "#tools/github/issues/reads/index";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
-import type { Directory } from "#types/Directory";
+import { spawnProcess } from "#foundation/processes/index.ts";
+import { renderReference } from "#tools/github/issues/contract/index.ts";
+import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
+import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues.ts";
+import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue.ts";
+import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
+import { locateDraft } from "#tools/github/issues/reads/index.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type { Directory } from "#types/Directory.ts";
 
 interface PublishedIssueReport {
   readonly diff: readonly string[];

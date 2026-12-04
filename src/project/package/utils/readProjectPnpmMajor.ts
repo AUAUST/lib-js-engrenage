@@ -1,6 +1,6 @@
-import { parseVersion } from "#project/package/utils/parseVersion";
-import { readProjectPnpmVersion } from "#project/package/utils/readProjectPnpmVersion";
-import type { PackageJson } from "#project/package/types/PackageJson";
+import { parseVersion } from "#project/package/utils/parseVersion.ts";
+import { readProjectPnpmVersion } from "#project/package/utils/readProjectPnpmVersion.ts";
+import type { PackageJson } from "#project/package/types/PackageJson.ts";
 
 /**
  * The major of the pnpm version `readProjectPnpmVersion` reads; `undefined` when

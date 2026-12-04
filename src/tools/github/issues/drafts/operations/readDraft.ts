@@ -1,13 +1,13 @@
 import { parseDocument, type YAMLError } from "yaml";
 
-import { splitFrontmatter } from "#foundation/markdown/index";
+import { splitFrontmatter } from "#foundation/markdown/index.ts";
 import {
   quoteReferenceHint,
   quoteValueHint,
-} from "#tools/github/issues/drafts/constants";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft";
-import type { File } from "#types/File";
+} from "#tools/github/issues/drafts/constants.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
+import type { File } from "#types/File.ts";
 
 export async function readDraft(
   filesystem: Filesystem,

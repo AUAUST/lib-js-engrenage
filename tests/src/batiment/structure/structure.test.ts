@@ -12,8 +12,8 @@ import {
 } from "@auaust/engrenage/roles";
 import { record } from "@auaust/toolkit/object";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 const sourceRoles = renderCodeRoles(entry(), components());
 

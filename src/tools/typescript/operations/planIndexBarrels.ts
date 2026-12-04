@@ -11,18 +11,18 @@ import {
   listNamespaceDirectories,
   type NamespaceStructure,
   type StructureNode,
-} from "#batiment/structure/index";
-import { listRoleModules } from "#tools/typescript/operations/listRoleModules";
-import { collectRoleNodes } from "#tools/typescript/utils/collectRoleNodes";
-import { isBelow } from "#tools/typescript/utils/isBelow";
-import { locateDomain } from "#tools/typescript/utils/locateDomain";
-import type { ResolvedRoleContract } from "#batiment/roles/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Files } from "#types/Files";
+} from "#batiment/structure/index.ts";
+import { listRoleModules } from "#tools/typescript/operations/listRoleModules.ts";
+import { collectRoleNodes } from "#tools/typescript/utils/collectRoleNodes.ts";
+import { isBelow } from "#tools/typescript/utils/isBelow.ts";
+import { locateDomain } from "#tools/typescript/utils/locateDomain.ts";
+import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
+import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Files } from "#types/Files.ts";
 
 function planRoleBarrels(
   node: StructureNode,

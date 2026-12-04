@@ -1,8 +1,8 @@
-import { createLanguageExtensions } from "#project/environments/operations/createLanguageExtensions";
-import { findFileExtension } from "#project/environments/utils/findFileExtension";
-import type { ConfigResolver } from "#project/config/index";
-import type { LanguageFileMatcher } from "#project/environments/types/LanguageFileMatcher";
-import type { File } from "#types/File";
+import { createLanguageExtensions } from "#project/environments/operations/createLanguageExtensions.ts";
+import { findFileExtension } from "#project/environments/utils/findFileExtension.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { LanguageFileMatcher } from "#project/environments/types/LanguageFileMatcher.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Matches the files of the language named `language` in the scope `config`

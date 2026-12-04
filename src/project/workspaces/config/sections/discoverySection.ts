@@ -1,10 +1,10 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { DiscoveredWorkspace } from "#batiment/scopes/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { Globs } from "#types/Globs";
+import { declareSection } from "#foundation/options/index.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { DiscoveredWorkspace } from "#batiment/scopes/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export const discoverySection = declareSection({
   async resolve(

@@ -1,5 +1,5 @@
-import type { NamespaceDirectory } from "#batiment/structure/types/NamespaceDirectory";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
+import type { NamespaceDirectory } from "#batiment/structure/types/NamespaceDirectory.ts";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
 
 export function listNamespaceDirectories({
   dirs,

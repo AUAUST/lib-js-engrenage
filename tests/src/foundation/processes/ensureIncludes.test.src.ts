@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { ensureIncludes } from "#foundation/processes/utils/ensureIncludes";
+import { ensureIncludes } from "#foundation/processes/utils/ensureIncludes.ts";
 
 describe("ensureIncludes", () => {
   test("adds a missing option with its value once", () => {

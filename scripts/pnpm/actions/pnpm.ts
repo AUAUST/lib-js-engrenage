@@ -1,7 +1,7 @@
 import { project } from "#constants";
-import { getRunContext } from "#nexus/cli/index";
-import { parseVersion, readSharedPnpmRange } from "#project/package/index";
-import { resolveLatestPnpm } from "#tools/pnpm/index";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { parseVersion, readSharedPnpmRange } from "#project/package/index.ts";
+import { resolveLatestPnpm } from "#tools/pnpm/index.ts";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const { reporter } = getRunContext();

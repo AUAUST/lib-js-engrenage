@@ -1,10 +1,10 @@
 import { flatMap, includes } from "@auaust/toolkit/array";
 
-import { anchorGlobs } from "#foundation/blocks/index";
-import type { LocatedResource } from "#project/config/types/LocatedResource";
-import type { Glob } from "#types/Glob";
-import type { GlobGroup } from "#types/GlobGroup";
-import type { Globs } from "#types/Globs";
+import { anchorGlobs } from "#foundation/blocks/index.ts";
+import type { LocatedResource } from "#project/config/types/LocatedResource.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { GlobGroup } from "#types/GlobGroup.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export function createResourceIgnores(
   resources: readonly LocatedResource[],

@@ -9,22 +9,22 @@ import {
   listNamespaceDirectories,
   type NamespaceStructure,
   type StructureNode,
-} from "#batiment/structure/index";
-import { domainsBlock } from "#tools/typescript/constants";
-import { createModuleMatcher } from "#tools/typescript/operations/createModuleMatcher";
-import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules";
-import { listDomainModules } from "#tools/typescript/operations/listDomainModules";
-import { planIndexBarrels } from "#tools/typescript/operations/planIndexBarrels";
-import { isBelow } from "#tools/typescript/utils/isBelow";
-import { listRootReexports } from "#tools/typescript/utils/listRootReexports";
-import type { ResolvedRoleContract } from "#batiment/roles/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { BarrelModule } from "#tools/typescript/types/BarrelModule";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import { domainsBlock } from "#tools/typescript/constants.ts";
+import { createModuleMatcher } from "#tools/typescript/operations/createModuleMatcher.ts";
+import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules.ts";
+import { listDomainModules } from "#tools/typescript/operations/listDomainModules.ts";
+import { planIndexBarrels } from "#tools/typescript/operations/planIndexBarrels.ts";
+import { isBelow } from "#tools/typescript/utils/isBelow.ts";
+import { listRootReexports } from "#tools/typescript/utils/listRootReexports.ts";
+import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
+import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
+import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 async function planDomainsBlock(
   filesystem: Filesystem,

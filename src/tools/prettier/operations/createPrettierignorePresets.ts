@@ -1,18 +1,18 @@
 import { flatMap, includes } from "@auaust/toolkit/array";
 
-import { anchorGlobs, settlePreset } from "#foundation/blocks/index";
+import { anchorGlobs, settlePreset } from "#foundation/blocks/index.ts";
 import {
   createResourceIgnores,
   listLocationGlobs,
   type LoadedConfig,
-} from "#project/config/index";
+} from "#project/config/index.ts";
 import {
   codegenTitle,
   defaultIgnores,
   prettierDefaultIgnores,
-} from "#tools/prettier/constants";
-import type { GlobGroup } from "#types/GlobGroup";
-import type { IgnorePresets } from "#types/IgnorePresets";
+} from "#tools/prettier/constants.ts";
+import type { GlobGroup } from "#types/GlobGroup.ts";
+import type { IgnorePresets } from "#types/IgnorePresets.ts";
 
 async function createProjectPrettierIgnores(
   config: LoadedConfig,

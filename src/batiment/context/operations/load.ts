@@ -1,10 +1,10 @@
 import { once } from "@auaust/toolkit/function";
 
-import type { LoadedContext } from "#batiment/context/apis/LoadedContext";
-import type { ContextPort } from "#batiment/context/ports/ContextPort";
-import type { ResolvedStructure } from "#batiment/structure/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directory } from "#types/Directory";
+import type { LoadedContext } from "#batiment/context/apis/LoadedContext.ts";
+import type { ContextPort } from "#batiment/context/ports/ContextPort.ts";
+import type { ResolvedStructure } from "#batiment/structure/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export function load(
   context: ContextPort,
@@ -13,7 +13,7 @@ export function load(
   const discover = once(async () => {
     const {
       discoverContext,
-    } = await import("#batiment/context/operations/discoverContext");
+    } = await import("#batiment/context/operations/discoverContext.ts");
 
     return discoverContext(context, filesystem);
   });
@@ -25,7 +25,7 @@ export function load(
 
     const [declarations, { walkScope }] = await Promise.all([
       context.scope(dir),
-      import("#batiment/context/operations/walkScope"),
+      import("#batiment/context/operations/walkScope.ts"),
     ]);
 
     return walkScope({

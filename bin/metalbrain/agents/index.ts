@@ -1,8 +1,8 @@
-import { efforts } from "#metalbrain/runtimes/constants";
-import { argument, command, option } from "#nexus/cli/index";
+import { efforts } from "#metalbrain/runtimes/constants.ts";
+import { argument, command, option } from "#nexus/cli/index.ts";
 
-import rules from "#bin/metalbrain/agents/rules/index";
-import skills from "#bin/metalbrain/agents/skills/index";
+import rules from "#bin/metalbrain/agents/rules/index.ts";
+import skills from "#bin/metalbrain/agents/skills/index.ts";
 
 export default command({
   name: "agents",
@@ -12,7 +12,7 @@ export default command({
       name: "check",
       description: "Check local agent integration without changing settings.",
       action() {
-        return import("#bin/metalbrain/agents/actions/check");
+        return import("#bin/metalbrain/agents/actions/check.ts");
       },
     }),
     command({
@@ -62,7 +62,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/agents/actions/dispatch");
+        return import("#bin/metalbrain/agents/actions/dispatch.ts");
       },
     }),
     command({
@@ -86,7 +86,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/agents/actions/hints");
+        return import("#bin/metalbrain/agents/actions/hints.ts");
       },
     }),
     rules,
@@ -122,7 +122,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/agents/actions/stats");
+        return import("#bin/metalbrain/agents/actions/stats.ts");
       },
     }),
   ],

@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory";
+import type { Directory } from "#types/Directory.ts";
 
 export interface EnvironmentPlacement {
   /**

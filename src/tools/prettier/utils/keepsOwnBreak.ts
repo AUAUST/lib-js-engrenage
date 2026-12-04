@@ -2,9 +2,9 @@ import type { Doc } from "prettier";
 
 import { isArray, isObject } from "@auaust/toolkit";
 
-import { isAstNode } from "#tools/prettier/utils/isAstNode";
-import { isParenthesized } from "#tools/prettier/utils/isParenthesized";
-import type { AstNode } from "#tools/prettier/types/AstNode";
+import { isAstNode } from "#tools/prettier/utils/isAstNode.ts";
+import { isParenthesized } from "#tools/prettier/utils/isParenthesized.ts";
+import type { AstNode } from "#tools/prettier/types/AstNode.ts";
 
 const ownBreakTypes = new Set([
   "ArrayExpression",

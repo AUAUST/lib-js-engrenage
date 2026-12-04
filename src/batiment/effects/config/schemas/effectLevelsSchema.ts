@@ -2,9 +2,9 @@ import { array, check, pipe } from "valibot";
 
 import { isString } from "@auaust/toolkit";
 
-import { effectLevelSchema } from "#batiment/effects/config/schemas/effectLevelSchema";
-import { defaultEffectLevels } from "#batiment/effects/constants";
-import type { EffectLevel } from "#batiment/effects/types/EffectLevel";
+import { effectLevelSchema } from "#batiment/effects/config/schemas/effectLevelSchema.ts";
+import { defaultEffectLevels } from "#batiment/effects/constants.ts";
+import type { EffectLevel } from "#batiment/effects/types/EffectLevel.ts";
 
 function nameOf(level: EffectLevel): string {
   return isString(level) ? level : level.name;

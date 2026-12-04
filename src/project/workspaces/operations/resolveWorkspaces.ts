@@ -2,16 +2,16 @@ import { iterable } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
-import { filesIn, type Filesystem } from "#foundation/filesystem/index";
-import { createPackageJson } from "#project/package/index";
-import type { ExpectedWorkspaces } from "#batiment/context/index";
-import type { OutputOf } from "#foundation/options/index";
-import type { workspacesSchema } from "#project/workspaces/config/schemas/workspacesSchema";
-import type { ResolvedWorkspace } from "#project/workspaces/types/ResolvedWorkspace";
-import type { ResolvedWorkspaceGroup } from "#project/workspaces/types/ResolvedWorkspaceGroup";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
-import type { PackageName } from "#types/PackageName";
+import { filesIn, type Filesystem } from "#foundation/filesystem/index.ts";
+import { createPackageJson } from "#project/package/index.ts";
+import type { ExpectedWorkspaces } from "#batiment/context/index.ts";
+import type { OutputOf } from "#foundation/options/index.ts";
+import type { workspacesSchema } from "#project/workspaces/config/schemas/workspacesSchema.ts";
+import type { ResolvedWorkspace } from "#project/workspaces/types/ResolvedWorkspace.ts";
+import type { ResolvedWorkspaceGroup } from "#project/workspaces/types/ResolvedWorkspaceGroup.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 export async function resolveWorkspaces({
   root,

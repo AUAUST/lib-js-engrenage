@@ -6,12 +6,12 @@ import {
   isMissingError,
   readTextFile,
   resolveWithin,
-} from "#foundation/filesystem/index";
-import { parseJson } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
-import { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#foundation/filesystem/index.ts";
+import { parseJson } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const markerSchema = object({
   role: string(),

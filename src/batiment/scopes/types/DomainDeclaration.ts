@@ -1,6 +1,6 @@
-import type { ReexportMode } from "#batiment/roles/index";
-import type { NamespaceDeclaration } from "#batiment/scopes/types/NamespaceDeclaration";
-import type { File } from "#types/File";
+import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { NamespaceDeclaration } from "#batiment/scopes/types/NamespaceDeclaration.ts";
+import type { File } from "#types/File.ts";
 
 // @debt the declared fields repeat the domain fields of `DeclaredStructure` and `StructureOptions`, so each new field lands in three lists
 export interface DomainDeclaration {

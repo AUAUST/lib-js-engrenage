@@ -1,14 +1,14 @@
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { entrypoint } from "#project/roles/index";
-import { runSync } from "#project/sync/index";
-import { buildLibraryCode } from "#tests/utils/buildLibraryCode";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { syncAliases } from "#tools/typescript/setup/syncAliases";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { entrypoint } from "#project/roles/index.ts";
+import { runSync } from "#project/sync/index.ts";
+import { buildLibraryCode } from "#tests/utils/buildLibraryCode.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { syncAliases } from "#tools/typescript/setup/syncAliases.ts";
 
 async function sync(config: string, files: Record<string, string> = {}) {
   const project = createTemporaryProject({
@@ -62,10 +62,10 @@ describe("aliases", () => {
     expect((await read("package.json")).imports).toEqual({
       "#constants": "./src/constants.ts",
       "#package.json": "./package.json",
-      "#tests/*": "./tests/*.ts",
-      "#types/*": "./src/types/*.ts",
+      "#tests/*": "./tests/*",
+      "#types/*": "./src/types/*",
       "#utils": "./src/utils/index.ts",
-      "#utils/*": "./src/utils/*.ts",
+      "#utils/*": "./src/utils/*",
     });
   });
 
@@ -75,7 +75,7 @@ describe("aliases", () => {
     );
 
     expect((await read("package.json")).imports).toMatchObject({
-      "#src/*": "./src/*.ts",
+      "#src/*": "./src/*",
     });
 
     expect((await read("package.json")).imports).not.toHaveProperty(
@@ -94,7 +94,7 @@ describe("aliases", () => {
 
     const imports = (await read("package.json")).imports;
 
-    expect(imports["#tools/*"]).toBe("./src/tools/*.ts");
+    expect(imports["#tools/*"]).toBe("./src/tools/*");
     expect(imports).not.toHaveProperty("#git");
     expect(imports).not.toHaveProperty("#git/*");
   });
@@ -107,7 +107,7 @@ describe("aliases", () => {
     ).rejects.toThrow(/#tests\/\*.*src entry src\/tests/);
   });
 
-  test("gives a bundled app's src aliases both TypeScript extensions, and only bundler aliases to the tsconfig paths", async () => {
+  test("maps a bundled app's src aliases to its module files, and passes only bundler aliases to the tsconfig paths", async () => {
     const { read } = await sync(
       `{ environments: { src: { languages: [{ name: "typescript", options: { tsx: "solid" } }], execution: { globals: "node", syntax: 24 }, bundled: true } }, src: { aliases: { define: { "$shopify/*": "./shopify/*.ts" } } } }`,
       { "data/a.json": "{}" },
@@ -119,15 +119,8 @@ describe("aliases", () => {
 
     expect((await read("package.json")).imports).toMatchObject({
       "#data/*": "./data/*",
-      "#utils/*": {
-        types: ["./src/utils/*.ts", "./src/utils/*.tsx"],
-        engrenage: "./src/utils/*.ts",
-        default: "./src/utils/*",
-      },
-      "#constants": {
-        types: ["./src/constants.ts", "./src/constants.tsx"],
-        default: "./src/constants",
-      },
+      "#utils/*": "./src/utils/*",
+      "#constants": "./src/constants.ts",
     });
 
     expect((await read("package.json")).imports).not.toHaveProperty(
@@ -135,7 +128,7 @@ describe("aliases", () => {
     );
   });
 
-  test("gives each bundled alias of a namespace spanning several environments the extensions of its own environment", async () => {
+  test("maps each exact alias of a namespace spanning several environments to the module file of its own environment", async () => {
     const { read } = await sync(
       `{ environments: { src: { dirs: ["src"], execution: { globals: "node", syntax: 24 }, bundled: true }, admin: { preset: "src", dirs: ["admin"], languages: [{ name: "typescript", options: { tsx: "preact" } }], execution: { globals: "browser", syntax: "2026-10" } } }, src: { dirs: ["src", "admin"] } }`,
       {
@@ -148,39 +141,11 @@ describe("aliases", () => {
     );
 
     expect((await read("package.json")).imports).toMatchObject({
-      "#utils/*": {
-        types: ["./src/utils/*.ts"],
-        default: "./src/utils/*",
-      },
-      "#ui/*": {
-        types: ["./admin/ui/*.ts", "./admin/ui/*.tsx"],
-        default: "./admin/ui/*",
-      },
-      "#ui": {
-        types: ["./admin/ui/index.ts", "./admin/ui/index.tsx"],
-        default: "./admin/ui/index",
-      },
-      "#panel": {
-        types: ["./admin/panel.ts", "./admin/panel.tsx"],
-        default: "./admin/panel",
-      },
-      "#App": {
-        types: ["./admin/App.ts", "./admin/App.tsx"],
-        default: "./admin/App",
-      },
-    });
-  });
-
-  test("gives the bundled aliases of a namespace's directories the src environment's extensions while it covers them all", async () => {
-    const { read } = await sync(
-      `{ environments: { src: { languages: [{ name: "typescript", options: { tsx: "solid" } }], execution: { globals: "node", syntax: 24 }, bundled: true } }, src: { dirs: ["src", "admin"] } }`,
-      { "admin/ui/index.ts": "" },
-    );
-
-    expect((await read("package.json")).imports["#ui/*"]).toEqual({
-      types: ["./admin/ui/*.ts", "./admin/ui/*.tsx"],
-      engrenage: "./admin/ui/*.ts",
-      default: "./admin/ui/*",
+      "#utils/*": "./src/utils/*",
+      "#ui/*": "./admin/ui/*",
+      "#ui": "./admin/ui/index.ts",
+      "#panel": "./admin/panel.ts",
+      "#App": "./admin/App.tsx",
     });
   });
 
@@ -297,74 +262,35 @@ describe("aliases", () => {
     ).rejects.toThrow(/#config\/\*/);
   });
 
-  function createUnrecordedBundledProject(config: string) {
-    return createTemporaryProject({
+  test("rewrites a recorded import of the former bundled shape to its pattern target", async () => {
+    const project = createTemporaryProject({
       "package.json": JSON.stringify({
         name: "project",
         type: "module",
-        imports: { "#config/*": config },
+        imports: {
+          "#config/*": {
+            types: ["./src/config/*.ts"],
+            engrenage: "./src/config/*.ts",
+            default: "./src/config/*",
+          },
+        },
+      }),
+      ".engrenage/sync.json": JSON.stringify({
+        "package.json#imports": ["#config/*"],
       }),
       "tsconfig.json": "{}",
       "engrenage.config.ts": `export default ${bundled({})};\n`,
       "src/config/a.ts": "",
     });
-  }
-
-  test("adopts an unrecorded import in the pre-bundled shape the aliases generate", async () => {
-    const project = createUnrecordedBundledProject("./src/config/*.ts");
 
     await syncOnDisk(project.root);
 
-    expect(
-      JSON.parse(project.read("package.json")).imports["#config/*"],
-    ).toEqual({
-      types: ["./src/config/*.ts"],
-      engrenage: "./src/config/*.ts",
-      default: "./src/config/*",
-    });
-
-    expect(
-      JSON.parse(project.read(".engrenage/sync.json"))["package.json#imports"],
-    ).toContain("#config/*");
-  });
-
-  test("gives a flavourless src's bundled aliases no .tsx target while another environment selects a flavour", async () => {
-    const project = createUnrecordedBundledProject("./src/config/*.ts");
-
-    project.write(
-      "engrenage.config.ts",
-      `export default { environments: { src: { execution: { globals: "node", syntax: 24 }, bundled: true }, tests: { languages: [{ name: "typescript", options: { tsx: "preact" } }] } } };\n`,
+    expect(JSON.parse(project.read("package.json")).imports["#config/*"]).toBe(
+      "./src/config/*",
     );
-
-    await syncOnDisk(project.root);
-
-    expect(
-      JSON.parse(project.read("package.json")).imports["#config/*"].types,
-    ).toEqual(["./src/config/*.ts"]);
   });
 
-  test("gives src's bundled aliases a .mts target, never a .cts one, once its moduleExtensions list .mts", async () => {
-    const project = createUnrecordedBundledProject("./src/config/*.ts");
-
-    project.write(
-      "engrenage.config.ts",
-      `export default { environments: { src: { languages: [{ name: "typescript", options: { moduleExtensions: [".mts"] } }], execution: { globals: "node", syntax: 24 }, bundled: true } } };\n`,
-    );
-
-    await syncOnDisk(project.root);
-
-    expect(
-      JSON.parse(project.read("package.json")).imports["#config/*"].types,
-    ).toEqual(["./src/config/*.ts", "./src/config/*.mts"]);
-  });
-
-  test("fails on an unrecorded string import outside the generated types", async () => {
-    const project = createUnrecordedBundledProject("./config/*.ts");
-
-    await expect(syncOnDisk(project.root)).rejects.toThrow(/#config\/\*/);
-  });
-
-  test("resolves a bundled app's .tsx module, type-checked and built through Vite", async () => {
+  test("resolves a bundled app's .tsx module, type-checked, built through Vite and resolved by Node without a condition", async () => {
     const project = createTemporaryProject({
       "engrenage.config.ts": `export default {
         environments: { src: { languages: [{ name: "typescript", options: { tsx: "solid" } }], execution: { syntax: "2026-10" }, bundled: true } },
@@ -374,7 +300,7 @@ describe("aliases", () => {
       "tsconfig.json": "{}",
       "src/ui/components/FileRouter.tsx": 'export const route: string = "routed";\n',
       "src/ui/utils/two.ts": "export const two: number = 2;\n",
-      "src/main.ts": "import { route } from '#ui/components/FileRouter';\nimport { two } from '#ui/utils/two';\n\nexport const message: string = `${route} ${two}`;\n",
+      "src/main.ts": "import { route } from '#ui/components/FileRouter.tsx';\nimport { two } from '#ui/utils/two.ts';\n\nexport const message: string = `${route} ${two}`;\n",
     });
 
     const resolved = await loadConfig(project.root);
@@ -396,6 +322,20 @@ describe("aliases", () => {
     const code = await buildLibraryCode(project.root, "src/main.ts");
 
     expect(code).toContain("routed");
+
+    expect(
+      execFileSync(
+        process.execPath,
+        [
+          "--input-type=module",
+          "--eval",
+          'process.stdout.write(import.meta.resolve("#ui/components/FileRouter.tsx"));',
+        ],
+        { cwd: project.root, encoding: "utf-8" },
+      ),
+    ).toBe(
+      pathToFileURL(project.resolve("src/ui/components/FileRouter.tsx")).href,
+    );
   });
 });
 
@@ -428,7 +368,7 @@ describe("scope aliases", () => {
 
     expect(scopes.theme?.global).toContainEqual({
       key: "#tasks/*",
-      target: "./tasks/*.ts",
+      target: "./tasks/*",
       source: "scripts environment",
       path: "theme/tasks",
     });

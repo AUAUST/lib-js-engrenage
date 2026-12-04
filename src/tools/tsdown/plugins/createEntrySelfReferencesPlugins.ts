@@ -2,10 +2,10 @@ import { normalize } from "node:path";
 
 import type { TsdownPlugin } from "tsdown";
 
-import { resolve } from "#foundation/filesystem/index";
-import type { PathAliases } from "#project/tsconfig/index";
-import type { Directory } from "#types/Directory";
-import type { PackageName } from "#types/PackageName";
+import { resolve } from "#foundation/filesystem/index.ts";
+import type { PathAliases } from "#project/tsconfig/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 const declarationFile = /\.d\.[cm]?ts$/;
 

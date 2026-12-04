@@ -1,9 +1,9 @@
 import {
   listStaticFileGlobs,
   type ResolvedRoleContract,
-} from "#batiment/roles/index";
-import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
+} from "#batiment/roles/index.ts";
+import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
 
 export function listNamedFileRoles(
   names: readonly string[],

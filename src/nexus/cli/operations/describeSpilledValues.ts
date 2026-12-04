@@ -1,6 +1,6 @@
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
-import type { CommandTokens } from "#nexus/cli/types/CommandTokens";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
+import type { CommandTokens } from "#nexus/cli/types/CommandTokens.ts";
 
 /**
  * The usage error of each positional that follows a list option's separate value,

@@ -1,4 +1,4 @@
-import type { Alias } from "#batiment/structure/types/Alias";
+import type { Alias } from "#batiment/structure/types/Alias.ts";
 
 export interface ResolvedAliases {
   readonly enabled: boolean;

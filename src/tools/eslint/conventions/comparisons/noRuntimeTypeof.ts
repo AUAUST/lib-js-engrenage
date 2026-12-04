@@ -1,4 +1,4 @@
-import { defineReplacement } from "#tools/eslint/utils/defineReplacement";
+import { defineReplacement } from "#tools/eslint/utils/defineReplacement.ts";
 
 export default defineReplacement({
   selector: "BinaryExpression[operator=/^[!=]==?$/]:not([left.type='Literal'][left.value='undefined'], [right.type='Literal'][right.value='undefined']) > UnaryExpression[operator='typeof']",

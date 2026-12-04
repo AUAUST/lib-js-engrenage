@@ -2,13 +2,13 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { entrypoint, operations, ports } from "#project/roles/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
-import { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { entrypoint, operations, ports } from "#project/roles/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
 
 function sourcePath(path: string): string {
   return fileURLToPath(new URL(`../../../../${path}`, import.meta.url));
@@ -20,7 +20,7 @@ async function createProject(settings = 'preset: "library"') {
       name: "library",
       type: "module",
       devDependencies: { eslint: "*" },
-      imports: { "#project/*": "./src/project/*.ts" },
+      imports: { "#project/*": "./src/project/*" },
     }),
     "tsconfig.json": JSON.stringify({
       extends: sourcePath("data/tsconfig/base.json"),
@@ -28,8 +28,8 @@ async function createProject(settings = 'preset: "library"') {
     }),
     "engrenage.config.ts": `export default { ${settings}, src: { roles: ${renderCodeRoles(entrypoint(), operations(), ports({ name: "contracts" }), ports({ name: "shapes", docs: "standard" }))}, structure: { layers: ["project"] } } };\n`,
     "eslint.config.ts": `import { defineEslintConfig } from ${JSON.stringify(sourcePath("src/tools/eslint/index.ts"))};\n\nexport default defineEslintConfig();\n`,
-    "src/project/feature/index.ts": 'export { exposed } from "#project/feature/utils/exposed";\nexport { local, renamed } from "#project/feature/utils/local";\nexport { bounds, upper } from "#project/feature/utils/bounds";\nexport { default as fallback } from "#project/feature/utils/fallback";\nexport { overloaded } from "#project/feature/utils/overloaded";\nexport { bare } from "#project/feature/utils/bare";\nexport { grouped } from "#project/feature/utils/grouped";\nexport { asserted } from "#project/feature/utils/asserted";\nexport { flagged } from "#project/feature/utils/flagged";\nexport type * from "#project/feature/ports/Store";\nexport { internal } from "#project/feature/operations/internal";\nexport { configure } from "#project/feature/utils/configure";\nexport type * from "#project/feature/types/Strings";\nexport type * from "#project/feature/types/Moment";\n',
-    "src/project/feature/entry.ts": 'export { exposed, local, renamed, bounds, upper, fallback, overloaded, bare, grouped, asserted, flagged, configure } from "#project/feature/index";\nexport type { Store, Strings, Moment } from "#project/feature/index";\n',
+    "src/project/feature/index.ts": 'export { exposed } from "#project/feature/utils/exposed.ts";\nexport { local, renamed } from "#project/feature/utils/local.ts";\nexport { bounds, upper } from "#project/feature/utils/bounds.ts";\nexport { default as fallback } from "#project/feature/utils/fallback.ts";\nexport { overloaded } from "#project/feature/utils/overloaded.ts";\nexport { bare } from "#project/feature/utils/bare.ts";\nexport { grouped } from "#project/feature/utils/grouped.ts";\nexport { asserted } from "#project/feature/utils/asserted.ts";\nexport { flagged } from "#project/feature/utils/flagged.ts";\nexport type * from "#project/feature/ports/Store.ts";\nexport { internal } from "#project/feature/operations/internal.ts";\nexport { configure } from "#project/feature/utils/configure.ts";\nexport type * from "#project/feature/types/Strings.ts";\nexport type * from "#project/feature/types/Moment.ts";\n',
+    "src/project/feature/entry.ts": 'export { exposed, local, renamed, bounds, upper, fallback, overloaded, bare, grouped, asserted, flagged, configure } from "#project/feature/index.ts";\nexport type { Store, Strings, Moment } from "#project/feature/index.ts";\n',
     "src/project/feature/utils/local.ts": "function local(): number {\n  return 1;\n}\n\n/**\n * Returns two.\n */\nfunction documented(): number {\n  return 2;\n}\n\nexport { local, documented as renamed };\n",
     "src/project/feature/utils/bounds.ts": "export const { bounds, limits: [upper] } = { bounds: 0, limits: [1] };\n",
     "src/project/feature/utils/fallback.ts": "const fallback = 1;\n\nexport default fallback;\n",
@@ -43,7 +43,7 @@ async function createProject(settings = 'preset: "library"') {
     "src/project/feature/utils/asserted.ts": "/**\n * @throws {TypeError} when the value is no string.\n */\nexport function asserted(value: unknown): asserts value is string {}\n",
     "src/project/feature/utils/flagged.ts": "/**\n * @experimental\n * @privateRemarks Kept for the next release.\n */\nexport function flagged(): void {}\n",
     "src/project/feature/operations/internal.ts": "export function internal(): number {\n  return 1;\n}\n",
-    "src/project/feature/ports/Shop.ts": 'import type { Store } from "#project/feature/ports/Store";\n\n/**\n * A named store.\n */\nexport interface Shop extends Store {\n  get(key: string): string | undefined;\n  name: string;\n}\n',
+    "src/project/feature/ports/Shop.ts": 'import type { Store } from "#project/feature/ports/Store.ts";\n\n/**\n * A named store.\n */\nexport interface Shop extends Store {\n  get(key: string): string | undefined;\n  name: string;\n}\n',
     "src/project/feature/types/Moment.ts": "export type Moment = Date;\n",
     "src/project/feature/types/Strings.ts": "export type Strings = readonly string[];\n",
     "src/project/feature/utils/configure.ts": "/**\n * Applies the settings.\n */\nexport function configure(options: {\n  /**\n   * Whether output is quiet.\n   */\n  quiet?: boolean;\n  depth: number;\n  nested: { flag: boolean };\n}): void {}\n",

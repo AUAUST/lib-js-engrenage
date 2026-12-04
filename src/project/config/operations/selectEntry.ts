@@ -1,6 +1,6 @@
-import type { EntryOf, SlotOf } from "#foundation/extensions/index";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver";
-import type { Extension } from "#project/config/types/Extension";
+import type { EntryOf, SlotOf } from "#foundation/extensions/index.ts";
+import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
+import type { Extension } from "#project/config/types/Extension.ts";
 
 export async function selectEntry<Slot extends SlotOf<Extension>>(
   config: ConfigResolver,

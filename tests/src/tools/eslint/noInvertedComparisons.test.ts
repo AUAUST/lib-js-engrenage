@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter";
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
 
 const file = "src/feature/utils/check.ts";
 

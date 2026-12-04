@@ -3,15 +3,15 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { defineLogGroup, search } from "#bin/metalbrain/logs/index";
-import { logKinds } from "#metalbrain/logs/constants";
-import { CommandUsageError } from "#nexus/cli/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runCommand } from "#tests/utils/runCommand";
+import { defineLogGroup, search } from "#bin/metalbrain/logs/index.ts";
+import { logKinds } from "#metalbrain/logs/constants.ts";
+import { CommandUsageError } from "#nexus/cli/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runCommand } from "#tests/utils/runCommand.ts";
 
-import builtins from "#bin/metalbrain/builtins";
+import builtins from "#bin/metalbrain/builtins.ts";
 
 function createProject(files: Readonly<Record<string, string>> = {}) {
   const project = createTemporaryProject({

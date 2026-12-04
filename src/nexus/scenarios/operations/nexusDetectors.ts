@@ -1,6 +1,6 @@
 import { detectAgent, hasTTY, isCI } from "std-env";
 
-import type { ScenarioDetector } from "#nexus/scenarios/types/ScenarioDetector";
+import type { ScenarioDetector } from "#nexus/scenarios/types/ScenarioDetector.ts";
 
 /**
  * Nexus's detectors: `agent` for an agent std-env detects, CI or a stdout

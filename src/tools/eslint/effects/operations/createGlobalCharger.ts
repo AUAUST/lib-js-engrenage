@@ -4,15 +4,15 @@ import {
   rankGlobal,
   type EffectGlobals,
   type ResolvedEffects,
-} from "#batiment/effects/index";
+} from "#batiment/effects/index.ts";
 import {
   ecmascriptGlobals,
   globalObject,
   typeNodeTypes,
-} from "#tools/eslint/effects/constants";
-import { accessOf } from "#tools/eslint/effects/utils/accessOf";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+} from "#tools/eslint/effects/constants.ts";
+import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
+import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 /**
  * Collects the `import.meta` uses `meta` is passed and, once `charge` runs,

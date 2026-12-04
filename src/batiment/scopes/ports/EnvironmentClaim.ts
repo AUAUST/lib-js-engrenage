@@ -1,4 +1,4 @@
-import type { Directories } from "#types/Directories";
+import type { Directories } from "#types/Directories.ts";
 
 /**
  * The directories an environment's config claims, which every environment not

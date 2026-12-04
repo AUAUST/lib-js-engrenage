@@ -1,4 +1,4 @@
-import type { ValueOrigin } from "#foundation/options/types/ValueOrigin";
+import type { ValueOrigin } from "#foundation/options/types/ValueOrigin.ts";
 
 /**
  * Resolves config sections by key over one input object, each section reading

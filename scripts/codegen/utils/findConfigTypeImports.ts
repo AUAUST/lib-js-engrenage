@@ -1,7 +1,7 @@
 import { map, sort } from "@auaust/toolkit/array";
 
-import type { TypeSource } from "#scripts/codegen/types/TypeSource";
-import type { Directory } from "#types/Directory";
+import type { TypeSource } from "#scripts/codegen/types/TypeSource.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export function findConfigTypeImports(
   declarations: string,
@@ -21,8 +21,8 @@ export function findConfigTypeImports(
     const specifier = (
       source.specifier ??
       (source.domain === domain
-        ? `#${source.domain}/types/${used}`
-        : `#${source.domain}/index`)
+        ? `#${source.domain}/types/${used}.ts`
+        : `#${source.domain}/index.ts`)
     );
 
     specifiers.set(specifier, [...(specifiers.get(specifier) ?? []), used]);

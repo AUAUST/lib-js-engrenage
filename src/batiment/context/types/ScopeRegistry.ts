@@ -1,9 +1,12 @@
-import type { NamespacePlacement } from "#batiment/context/types/NamespacePlacement";
+import type { NamespacePlacement } from "#batiment/context/types/NamespacePlacement.ts";
 import type {
   EnvironmentPreset,
   EnvironmentRegistration,
-} from "#batiment/environments/index";
-import type { EnvironmentClaim, NamespaceKind } from "#batiment/scopes/index";
+} from "#batiment/environments/index.ts";
+import type {
+  EnvironmentClaim,
+  NamespaceKind,
+} from "#batiment/scopes/index.ts";
 
 /**
  * A scope's namespace kinds, environment presets, top-level namespace placements

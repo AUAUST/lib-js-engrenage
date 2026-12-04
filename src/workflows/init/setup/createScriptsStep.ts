@@ -12,9 +12,9 @@ import {
   vitest,
   vitestCoverageIstanbul,
 } from "#constants";
-import { testScript } from "#tools/github/constants";
-import type { Step, StepContext } from "#project/steps/index";
-import type { PackageName } from "#types/PackageName";
+import { testScript } from "#tools/github/constants.ts";
+import type { Step, StepContext } from "#project/steps/index.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 type Command = string | false;
 

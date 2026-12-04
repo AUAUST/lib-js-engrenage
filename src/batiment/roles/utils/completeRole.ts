@@ -1,13 +1,13 @@
 import { isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
-import { resolveEffectCeilings } from "#batiment/effects/index";
-import { roleContractDefaults } from "#batiment/roles/constants";
-import { listReexportModes } from "#batiment/roles/utils/listReexportModes";
-import { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs";
-import type { ResolvedRoleContract } from "#batiment/roles/types/ResolvedRoleContract";
-import type { ResolvedRoleExports } from "#batiment/roles/types/ResolvedRoleExports";
-import type { RoleDefinition } from "#batiment/roles/types/RoleDefinition";
+import { resolveEffectCeilings } from "#batiment/effects/index.ts";
+import { roleContractDefaults } from "#batiment/roles/constants.ts";
+import { listReexportModes } from "#batiment/roles/utils/listReexportModes.ts";
+import { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs.ts";
+import type { ResolvedRoleContract } from "#batiment/roles/types/ResolvedRoleContract.ts";
+import type { ResolvedRoleExports } from "#batiment/roles/types/ResolvedRoleExports.ts";
+import type { RoleDefinition } from "#batiment/roles/types/RoleDefinition.ts";
 
 function resolveExports(
   declared: RoleDefinition["exports"],

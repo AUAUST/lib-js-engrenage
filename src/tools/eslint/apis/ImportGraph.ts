@@ -2,8 +2,8 @@ import type {
   EntityIndex,
   ResolvedSpecifier,
   ResolvedStructure,
-} from "#batiment/structure/index";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * What the boundary and role rules resolve each import against.

@@ -1,4 +1,4 @@
-import type { LineageMember } from "#batiment/structure/types/LineageMember";
+import type { LineageMember } from "#batiment/structure/types/LineageMember.ts";
 
 export function getLineageDirectory(
   lineage: readonly LineageMember[],

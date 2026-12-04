@@ -5,13 +5,16 @@ import { freeze } from "@auaust/toolkit/object";
 import {
   listForeignPlacements,
   type EnvironmentPlacements,
-} from "#batiment/environments/index";
-import { namespaceMetadataFile } from "#batiment/scopes/constants";
-import { fallbackLayer } from "#batiment/structure/constants";
-import type { OptionSource, StructureDiagnostic } from "#batiment/report/index";
-import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
+} from "#batiment/environments/index.ts";
+import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
+import { fallbackLayer } from "#batiment/structure/constants.ts";
+import type {
+  OptionSource,
+  StructureDiagnostic,
+} from "#batiment/report/index.ts";
+import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
 
 function isWithin(path: Directory, directory: Directory): boolean {
   return path === directory || path.startsWith(`${directory}/`);

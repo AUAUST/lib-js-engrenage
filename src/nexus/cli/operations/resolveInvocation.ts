@@ -1,25 +1,25 @@
 import { freeze, keys, record } from "@auaust/toolkit/object";
 
-import { helpCommandName, runPhases } from "#nexus/cli/constants";
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import { checkOptionValues } from "#nexus/cli/operations/checkOptionValues";
-import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup";
-import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer";
-import { createRunOptions } from "#nexus/cli/operations/createRunOptions";
-import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
-import { describeSpilledValues } from "#nexus/cli/operations/describeSpilledValues";
-import { findHelpTarget } from "#nexus/cli/operations/findHelpTarget";
-import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers";
-import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens";
-import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments";
-import { readRunOptions } from "#nexus/cli/operations/readRunOptions";
-import { rejectCommand } from "#nexus/cli/operations/rejectCommand";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { CommandTokens } from "#nexus/cli/types/CommandTokens";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration";
-import type { Resolution } from "#nexus/cli/types/Resolution";
+import { helpCommandName, runPhases } from "#nexus/cli/constants.ts";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { checkOptionValues } from "#nexus/cli/operations/checkOptionValues.ts";
+import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
+import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer.ts";
+import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
+import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
+import { describeSpilledValues } from "#nexus/cli/operations/describeSpilledValues.ts";
+import { findHelpTarget } from "#nexus/cli/operations/findHelpTarget.ts";
+import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers.ts";
+import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens.ts";
+import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments.ts";
+import { readRunOptions } from "#nexus/cli/operations/readRunOptions.ts";
+import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { CommandTokens } from "#nexus/cli/types/CommandTokens.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
+import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
+import type { Resolution } from "#nexus/cli/types/Resolution.ts";
 
 type GivenValues = ReadonlyMap<OptionDeclaration, unknown>;
 

@@ -1,11 +1,11 @@
-import { loadLazy } from "#foundation/modules/index";
-import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps";
-import { runSteps } from "#workflows/gate/operations/runSteps";
-import type { LoadedConfig } from "#project/config/index";
-import type { GateChanges } from "#project/gate/index";
-import type { GateStep } from "#workflows/gate/apis/GateStep";
-import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming";
-import type { GateRunReport } from "#workflows/gate/types/GateRunReport";
+import { loadLazy } from "#foundation/modules/index.ts";
+import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
+import { runSteps } from "#workflows/gate/operations/runSteps.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GateChanges } from "#project/gate/index.ts";
+import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
+import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming.ts";
+import type { GateRunReport } from "#workflows/gate/types/GateRunReport.ts";
 
 const noChanges: GateChanges = { files: [], removed: [] };
 

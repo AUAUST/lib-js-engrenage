@@ -3,7 +3,7 @@ import {
   type FragmentRenderer,
   type GeneratedFrontmatter,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index";
+} from "#metalbrain/instructions/index.ts";
 import {
   claudeAgentFrontmatterKeys,
   claudeSkillFrontmatterKeys,
@@ -12,16 +12,16 @@ import {
   metalbrainHook,
   skillFileName,
   skillFrontmatterKeys,
-} from "#metalbrain/runtimes/constants";
-import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions";
-import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand";
-import type { FragmentSources } from "#metalbrain/facts/index";
-import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots";
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents";
-import type { SkillDefinition } from "#metalbrain/runtimes/types/SkillDefinition";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#metalbrain/runtimes/constants.ts";
+import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
+import type { FragmentSources } from "#metalbrain/facts/index.ts";
+import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
+import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
+import type { SkillDefinition } from "#metalbrain/runtimes/types/SkillDefinition.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export async function getSkillTemplates({
   agents,

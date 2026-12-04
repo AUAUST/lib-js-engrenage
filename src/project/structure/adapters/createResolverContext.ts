@@ -4,16 +4,16 @@ import {
   flattenStructure,
   listDeclaredOptionPaths,
   listKindConflictPaths,
-} from "#batiment/structure/index";
+} from "#batiment/structure/index.ts";
 import {
   listEnvironmentEntries,
   readEnvironmentOptions,
   readScopeNamespaces,
   type ContributedEnvironmentEntry,
-} from "#project/environments/index";
-import { readDirectoryRoles } from "#project/structure/operations/readDirectoryRoles";
-import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles";
-import { readStructureOption } from "#project/structure/operations/readStructureOption";
+} from "#project/environments/index.ts";
+import { readDirectoryRoles } from "#project/structure/operations/readDirectoryRoles.ts";
+import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles.ts";
+import { readStructureOption } from "#project/structure/operations/readStructureOption.ts";
 import type {
   ContextPort,
   MatchedWorkspace,
@@ -23,12 +23,12 @@ import type {
   ScopeDeclarations,
   ScopeRegistry,
   WorkspaceExpectation,
-} from "#batiment/context/index";
-import type { EnvironmentRegistration } from "#batiment/environments/index";
-import type { OptionSource } from "#batiment/report/index";
-import type { ValueOrigin } from "#foundation/options/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { Directory } from "#types/Directory";
+} from "#batiment/context/index.ts";
+import type { EnvironmentRegistration } from "#batiment/environments/index.ts";
+import type { OptionSource } from "#batiment/report/index.ts";
+import type { ValueOrigin } from "#foundation/options/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 async function readPlacement(
   config: ConfigResolver,

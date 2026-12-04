@@ -1,9 +1,9 @@
 import { isString } from "@auaust/toolkit";
 
-import { recurringEntryCount } from "#metalbrain/records/constants";
-import { listRecords } from "#metalbrain/records/operations/listRecords";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import { recurringEntryCount } from "#metalbrain/records/constants.ts";
+import { listRecords } from "#metalbrain/records/operations/listRecords.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * The entries of `kind` and their taps counted by field value, ignoring case and

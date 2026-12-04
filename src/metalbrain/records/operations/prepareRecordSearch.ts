@@ -4,11 +4,11 @@ import {
   prepareDocuments,
   type DocumentField,
   type PreparedDocuments,
-} from "#foundation/matching/index";
-import { listRecords } from "#metalbrain/records/operations/listRecords";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord";
+} from "#foundation/matching/index.ts";
+import { listRecords } from "#metalbrain/records/operations/listRecords.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord.ts";
 
 function readText(value: unknown): string {
   if (isArray(value)) {

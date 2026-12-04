@@ -108,7 +108,9 @@
       "@auaust/engrenage/builtins": ["./src/workflows/builtins/entry.ts"],
       "@auaust/engrenage/config": ["./src/workflows/config/entry.ts"],
       "@auaust/engrenage/extensions": ["./src/workflows/extensions/entry.ts"]
-    }
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   },
   "files": [],
   "references": [

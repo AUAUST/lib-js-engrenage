@@ -1,18 +1,18 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange";
-import { workflowTimeout } from "#tests/constants";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions";
-import { runDefinition } from "#tests/utils/runDefinition";
-import { installDependencies } from "#tools/pnpm/operations/installDependencies";
-import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm";
+import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
+import { workflowTimeout } from "#tests/constants.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { installDependencies } from "#tools/pnpm/operations/installDependencies.ts";
+import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
 
-import pnpm from "#bin/engrenage/pnpm/index";
+import pnpm from "#bin/engrenage/pnpm/index.ts";
 
-vi.mock("#tools/pnpm/operations/resolveLatestPnpm");
-vi.mock("#tools/pnpm/operations/installDependencies");
+vi.mock("#tools/pnpm/operations/resolveLatestPnpm.ts");
+vi.mock("#tools/pnpm/operations/installDependencies.ts");
 
 const versions = readTestPnpmVersions();
 

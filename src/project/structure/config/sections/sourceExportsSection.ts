@@ -1,8 +1,8 @@
 import { entries, freeze, getOwn, keys } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { File } from "#types/File";
+import { declareSection } from "#foundation/options/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 export const sourceExportsSection = declareSection({
   async resolve(

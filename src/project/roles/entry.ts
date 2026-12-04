@@ -24,5 +24,5 @@ export {
   testutils,
   types,
   utils,
-} from "#project/roles/index";
-export type { Role, RolePreset } from "#project/roles/index";
+} from "#project/roles/index.ts";
+export type { Role, RolePreset } from "#project/roles/index.ts";

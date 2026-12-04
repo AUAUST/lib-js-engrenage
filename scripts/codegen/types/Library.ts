@@ -1,4 +1,4 @@
-import type { LibraryDeclaration } from "#scripts/codegen/types/LibraryDeclaration";
+import type { LibraryDeclaration } from "#scripts/codegen/types/LibraryDeclaration.ts";
 
 export interface Library {
   name: string;

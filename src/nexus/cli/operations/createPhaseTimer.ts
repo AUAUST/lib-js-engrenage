@@ -1,4 +1,4 @@
-import { phaseSeparator } from "#nexus/cli/constants";
+import { phaseSeparator } from "#nexus/cli/constants.ts";
 
 interface PhaseSpan {
   readonly start: number;

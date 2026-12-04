@@ -1101,11 +1101,6 @@ entries:
     need: log field options without path lookup
     reason: root help stops merging shared log commands
     created: 2026-11-28T02:11:32Z
-  - id: DS-825cd3
-    subject: built-in node or module-sync condition for bundled alias targets (#1034)
-    need: a Node-only .ts target beside the extensionless default
-    reason: Vite resolves module-sync, and node for SSR and Vitest, so .tsx aliases would break there
-    created: 2026-11-28T09:14:46Z
   - id: DS-59c0b7
     subject: NODE_OPTIONS --conditions for spawned processes
     need: spawned programs resolving the engrenage condition

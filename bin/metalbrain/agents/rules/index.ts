@@ -1,4 +1,4 @@
-import { argument, command } from "#nexus/cli/index";
+import { argument, command } from "#nexus/cli/index.ts";
 
 export default command({
   name: "rules",
@@ -14,11 +14,11 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/agents/rules/actions/add");
+        return import("#bin/metalbrain/agents/rules/actions/add.ts");
       },
     }),
   ],
   action() {
-    return import("#bin/metalbrain/agents/rules/actions/add");
+    return import("#bin/metalbrain/agents/rules/actions/add.ts");
   },
 });

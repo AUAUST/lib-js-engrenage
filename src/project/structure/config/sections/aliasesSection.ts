@@ -1,18 +1,18 @@
 import { getOwn, record } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { declareSection } from "#foundation/options/index";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { declareSection } from "#foundation/options/index.ts";
 import {
   aliasesSchema,
   createLanguageExtensions,
   readEnvironments,
-} from "#project/environments/index";
-import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage";
-import { readOutDir } from "#project/structure/operations/readOutDir";
-import { resolveAliases } from "#project/structure/operations/resolveAliases";
-import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind";
-import type { ResolvedAliases } from "#batiment/structure/index";
-import type { ConfigResolver } from "#project/config/index";
+} from "#project/environments/index.ts";
+import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage.ts";
+import { readOutDir } from "#project/structure/operations/readOutDir.ts";
+import { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
+import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";
+import type { ResolvedAliases } from "#batiment/structure/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const aliasesSection = declareSection({
   declaration: aliasesSchema,

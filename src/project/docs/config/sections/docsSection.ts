@@ -7,13 +7,13 @@ import {
 } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index";
-import { declareSection } from "#foundation/options/index";
-import { docsSchema } from "#project/docs/config/schemas/docsSchema";
-import { docBudgets } from "#project/docs/constants";
-import type { ConfigResolver } from "#project/config/index";
-import type { DocBudget } from "#project/docs/types/DocBudget";
-import type { TagDeclaration } from "#project/docs/types/TagDeclaration";
+import { loadLazy } from "#foundation/modules/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import { docsSchema } from "#project/docs/config/schemas/docsSchema.ts";
+import { docBudgets } from "#project/docs/constants.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { DocBudget } from "#project/docs/types/DocBudget.ts";
+import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
 
 type DocBudgetInput = {
   readonly [Key in keyof DocBudget]: DocBudget[Key] | undefined;

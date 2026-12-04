@@ -1,7 +1,7 @@
-import type { RolePreset } from "#batiment/roles/index";
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Loadable } from "#foundation/modules/index";
-import type { Trait } from "#project/presets/index";
+import type { RolePreset } from "#batiment/roles/index.ts";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Loadable } from "#foundation/modules/index.ts";
+import type { Trait } from "#project/presets/index.ts";
 
 /**
  * A role preset, contributed to the `roles` slot, with the conditions making its

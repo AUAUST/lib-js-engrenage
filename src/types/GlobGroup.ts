@@ -1,4 +1,4 @@
-import type { Globs } from "#types/Globs";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * Globs written together in an ignore file, under `title` as a comment.

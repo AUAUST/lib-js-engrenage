@@ -1,4 +1,4 @@
-import type { reexportModes } from "#batiment/roles/constants";
+import type { reexportModes } from "#batiment/roles/constants.ts";
 
 /**
  * How a generated root entry re-exports a role's barrel: `namespace` under its

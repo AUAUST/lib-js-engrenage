@@ -1,8 +1,8 @@
 // @barrel operations
-export { listGenerators } from "#project/generators/operations/listGenerators";
-export { listIgnoredOutputs } from "#project/generators/operations/listIgnoredOutputs";
-export { regenerateAll } from "#project/generators/operations/regenerateAll";
-export { regenerateChanged } from "#project/generators/operations/regenerateChanged";
-export { runGenerator } from "#project/generators/operations/runGenerator";
-export { runGenerators } from "#project/generators/operations/runGenerators";
+export { listGenerators } from "#project/generators/operations/listGenerators.ts";
+export { listIgnoredOutputs } from "#project/generators/operations/listIgnoredOutputs.ts";
+export { regenerateAll } from "#project/generators/operations/regenerateAll.ts";
+export { regenerateChanged } from "#project/generators/operations/regenerateChanged.ts";
+export { runGenerator } from "#project/generators/operations/runGenerator.ts";
+export { runGenerators } from "#project/generators/operations/runGenerators.ts";
 // @end

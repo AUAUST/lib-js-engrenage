@@ -1,17 +1,17 @@
-import { validate } from "#foundation/options/index";
+import { validate } from "#foundation/options/index.ts";
 import {
   createFragmentSources,
   type FragmentSources,
-} from "#metalbrain/facts/index";
+} from "#metalbrain/facts/index.ts";
 import {
   getRegisteredTemplates,
   getSharedFiles,
   type FragmentRenderer,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index";
-import { skillSchema } from "#metalbrain/runtimes/config/schemas/skillSchema";
-import { skillFileName } from "#metalbrain/runtimes/constants";
-import type { Directory } from "#types/Directory";
+} from "#metalbrain/instructions/index.ts";
+import { skillSchema } from "#metalbrain/runtimes/config/schemas/skillSchema.ts";
+import { skillFileName } from "#metalbrain/runtimes/constants.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function getSkillDefinitions(config: {
   instructions: InstructionRegistry;

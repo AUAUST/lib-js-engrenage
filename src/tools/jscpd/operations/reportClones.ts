@@ -7,13 +7,13 @@ import { includes } from "@auaust/toolkit/array";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { packages } from "#constants";
-import { readJsonFile, resolveWithin } from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
-import { resolveBinary, spawnProcess } from "#foundation/processes/index";
-import { baselineFile } from "#tools/jscpd/constants";
-import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles";
-import type { LoadedConfig } from "#project/config/index";
-import type { Files } from "#types/Files";
+import { readJsonFile, resolveWithin } from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { resolveBinary, spawnProcess } from "#foundation/processes/index.ts";
+import { baselineFile } from "#tools/jscpd/constants.ts";
+import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Files } from "#types/Files.ts";
 
 const newClonesStatus = 1;
 

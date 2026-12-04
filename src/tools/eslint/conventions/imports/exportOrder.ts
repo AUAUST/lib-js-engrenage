@@ -1,7 +1,7 @@
-import { exportGroups } from "#project/format/index";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { delegateRule } from "#tools/eslint/utils/delegateRule";
-import type { RuleOptions } from "#tools/eslint/types/RuleOptions";
+import { exportGroups } from "#project/format/index.ts";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
+import type { RuleOptions } from "#tools/eslint/types/RuleOptions.ts";
 
 type CustomGroup = NonNullable<
   NonNullable<RuleOptions<"perfectionist/sort-exports">[0]>["customGroups"]

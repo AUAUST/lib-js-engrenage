@@ -1,13 +1,13 @@
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
-import { ensureIncludes, hasOption } from "#foundation/processes/index";
-import { createTsconfig } from "#project/tsconfig/index";
+import { ensureIncludes, hasOption } from "#foundation/processes/index.ts";
+import { createTsconfig } from "#project/tsconfig/index.ts";
 import {
   tscBuildOptions,
   tscProjectOptions,
-} from "#tools/typescript/constants";
-import type { LoadedConfig } from "#project/config/index";
-import type { File } from "#types/File";
+} from "#tools/typescript/constants.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 function withNoEmit(args: string[]): string[] {
   ensureIncludes(args, "--noEmit");

@@ -6,31 +6,31 @@ import { hasOwn, keys, record } from "@auaust/toolkit/object";
 import {
   issueContracts,
   typeMeanings,
-} from "#tools/github/issues/contract/constants";
+} from "#tools/github/issues/contract/constants.ts";
 import {
   findContractMeaning,
   type ContractNames,
   type IssueContract,
   type RoadmapEntry,
-} from "#tools/github/issues/contract/index";
-import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
-import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
-import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
-import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions";
-import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft";
-import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
-import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
-import { newDraftPrefix } from "#tools/github/issues/reads/constants";
+} from "#tools/github/issues/contract/index.ts";
+import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
+import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
+import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
+import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions.ts";
+import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
+import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
+import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument.ts";
+import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
+import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
 import {
   isSlug,
   locateDraft,
   resolveStemRepository,
-} from "#tools/github/issues/reads/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
-import type { File } from "#types/File";
+} from "#tools/github/issues/reads/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { File } from "#types/File.ts";
 
 interface Placement {
   readonly parent?: string | undefined;

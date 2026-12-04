@@ -1,11 +1,11 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection, type Section } from "#foundation/options/index";
+import { declareSection, type Section } from "#foundation/options/index.ts";
 import {
   discoverDeclaredEnvironment,
   type ResolvedEnvironment,
-} from "#project/environments/index";
-import type { ConfigResolver } from "#project/config/index";
+} from "#project/environments/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 /**
  * Creates the section of the theme namespace `name`: its directories and activity

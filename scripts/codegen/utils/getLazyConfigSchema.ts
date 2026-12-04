@@ -1,7 +1,7 @@
 import { isFunction } from "@auaust/toolkit";
 
-import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema";
+import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
+import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
 
 export function getLazyConfigSchema(
   schema: ConfigSchema,

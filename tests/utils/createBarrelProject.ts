@@ -1,10 +1,10 @@
-import { createProjectConfig } from "#project/config/index";
-import { entrypoint, index } from "#project/roles/index";
-import { runSync, settleChanges } from "#project/sync/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage";
-import type { Role } from "#batiment/roles/index";
+import { createProjectConfig } from "#project/config/index.ts";
+import { entrypoint, index } from "#project/roles/index.ts";
+import { runSync, settleChanges } from "#project/sync/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import type { Role } from "#batiment/roles/index.ts";
 
 export function createBarrelProject({
   files,

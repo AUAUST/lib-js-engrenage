@@ -1,14 +1,14 @@
 import { freeze, record } from "@auaust/toolkit/object";
 
-import { noRoles } from "#batiment/roles/constants";
-import { resolveRoles, type ResolvedRoles } from "#batiment/roles/index";
-import { declareSection } from "#foundation/options/index";
+import { noRoles } from "#batiment/roles/constants.ts";
+import { resolveRoles, type ResolvedRoles } from "#batiment/roles/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
 import {
   discoverDeclaredEnvironment,
   listEnvironmentEntries,
-} from "#project/environments/index";
-import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles";
-import type { ConfigResolver } from "#project/config/index";
+} from "#project/environments/index.ts";
+import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 async function resolveEnvironmentRoles(
   config: ConfigResolver,

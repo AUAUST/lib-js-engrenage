@@ -2,7 +2,7 @@ import { optional, string } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { validate, type Declaration } from "#foundation/options/index";
+import { validate, type Declaration } from "#foundation/options/index.ts";
 
 const schemaReference = optional(string());
 

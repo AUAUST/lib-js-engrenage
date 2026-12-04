@@ -1,6 +1,6 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Lazy } from "#foundation/modules/index";
-import type { Convention } from "#tools/eslint/ports/Convention";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Lazy } from "#foundation/modules/index.ts";
+import type { Convention } from "#tools/eslint/ports/Convention.ts";
 
 /**
  * A convention, loaded when the ESLint config is built.

@@ -1,6 +1,6 @@
-import type { IssueCommit } from "#tools/git/index";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding";
-import type { RelatedIssue } from "#tools/github/issues/contract/types/RelatedIssue";
+import type { IssueCommit } from "#tools/git/index.ts";
+import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type { RelatedIssue } from "#tools/github/issues/contract/types/RelatedIssue.ts";
 
 export interface IssueCheck {
   readonly repository: string;

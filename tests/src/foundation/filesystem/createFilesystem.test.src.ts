@@ -2,8 +2,8 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 describe("createFilesystem", () => {
   test("serves reads and globs from memory and writes everything on flush", async () => {

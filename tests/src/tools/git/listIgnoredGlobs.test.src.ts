@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process";
 
 import { describe, expect, test } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs.ts";
 
 function createRepository() {
   const project = createTemporaryProject({

@@ -1,12 +1,12 @@
-import { omitRolesSchema, rolesSchema } from "#batiment/roles/index";
-import { declare, declareObject, unset } from "#foundation/options/index";
-import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment";
-import { aliasesSchema } from "#project/environments/config/schemas/aliasesSchema";
+import { omitRolesSchema, rolesSchema } from "#batiment/roles/index.ts";
+import { declare, declareObject, unset } from "#foundation/options/index.ts";
+import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment.ts";
+import { aliasesSchema } from "#project/environments/config/schemas/aliasesSchema.ts";
 import {
   defaultSourceDirectories,
   disabledCodeEnvironment,
-} from "#project/environments/constants";
-import { exposedFilesSchema } from "#project/package/index";
+} from "#project/environments/constants.ts";
+import { exposedFilesSchema } from "#project/package/index.ts";
 
 export const sourceSchema = declareObject(
   {

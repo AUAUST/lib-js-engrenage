@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { syncClaudeSettings } from "@auaust/engrenage/metalbrain/claude";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const settings = `{
   // Kept by the project.

@@ -1,10 +1,10 @@
 import {
   readTsconfigValue,
   type TsconfigTarget,
-} from "#project/tsconfig/index";
-import { resolveTsconfigLibrary } from "#tools/typescript/operations/resolveTsconfigLibrary";
-import type { JsonEdit } from "#foundation/json/index";
-import type { LoadedConfig } from "#project/config/index";
+} from "#project/tsconfig/index.ts";
+import { resolveTsconfigLibrary } from "#tools/typescript/operations/resolveTsconfigLibrary.ts";
+import type { JsonEdit } from "#foundation/json/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function produceTsconfigLibrary(
   config: LoadedConfig,

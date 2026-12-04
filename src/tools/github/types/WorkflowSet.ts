@@ -1,6 +1,6 @@
-import type { Trait } from "#project/presets/index";
-import type { Files } from "#types/Files";
-import type { PackageNames } from "#types/PackageNames";
+import type { Trait } from "#project/presets/index.ts";
+import type { Files } from "#types/Files.ts";
+import type { PackageNames } from "#types/PackageNames.ts";
 
 /**
  * A set of GitHub workflow files, the default when `trait` is active and

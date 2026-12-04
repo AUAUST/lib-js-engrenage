@@ -18,19 +18,19 @@ import {
   fastTier,
   standardTier,
   unknownModel,
-} from "#metalbrain/runtimes/constants";
+} from "#metalbrain/runtimes/constants.ts";
 import {
   findModelFact,
   findPriceTier,
   readModelFacts,
-} from "#metalbrain/runtimes/hooks/index";
-import { findCommandFamily } from "#metalbrain/runtimes/utils/findCommandFamily";
-import type { AgentCall } from "#metalbrain/runtimes/types/AgentCall";
-import type { AgentCompaction } from "#metalbrain/runtimes/types/AgentCompaction";
-import type { AgentToolResult } from "#metalbrain/runtimes/types/AgentToolResult";
-import type { AgentTranscript } from "#metalbrain/runtimes/types/AgentTranscript";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts";
-import type { File } from "#types/File";
+} from "#metalbrain/runtimes/hooks/index.ts";
+import { findCommandFamily } from "#metalbrain/runtimes/utils/findCommandFamily.ts";
+import type { AgentCall } from "#metalbrain/runtimes/types/AgentCall.ts";
+import type { AgentCompaction } from "#metalbrain/runtimes/types/AgentCompaction.ts";
+import type { AgentToolResult } from "#metalbrain/runtimes/types/AgentToolResult.ts";
+import type { AgentTranscript } from "#metalbrain/runtimes/types/AgentTranscript.ts";
+import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
+import type { File } from "#types/File.ts";
 
 const textBlockSchema = looseObject({
   type: string(),

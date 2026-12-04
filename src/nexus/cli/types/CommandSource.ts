@@ -1,4 +1,4 @@
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry";
+import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
 
 /**
  * Commands a command loader provides together.

@@ -1,6 +1,6 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
-import { visitNodes } from "#tools/prettier/utils/visitNodes";
+import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
 
 interface StatementPair {
   previous: TSESTree.Node;

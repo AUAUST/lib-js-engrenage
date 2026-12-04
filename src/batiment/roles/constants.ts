@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 import type { DeepReadonly } from "@auaust/toolkit/types";
 
-import { noEffects } from "#batiment/effects/constants";
-import type { ResolvedRoles } from "#batiment/roles/types/ResolvedRoles";
+import { noEffects } from "#batiment/effects/constants.ts";
+import type { ResolvedRoles } from "#batiment/roles/types/ResolvedRoles.ts";
 
 // @debt structure finds the index and entry roles by these names, while a preset's `name` option lets a project rename them
 export const indexRoleName = "index";

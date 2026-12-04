@@ -1,6 +1,6 @@
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { Resolution } from "#nexus/cli/types/Resolution";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { Resolution } from "#nexus/cli/types/Resolution.ts";
+import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
 
 interface ResolvedChain {
   readonly kind: "chain";

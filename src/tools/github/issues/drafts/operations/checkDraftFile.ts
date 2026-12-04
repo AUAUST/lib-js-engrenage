@@ -1,20 +1,20 @@
 import { basename, dirname, isAbsolute, join, relative } from "node:path";
 
-import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
-import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts";
-import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
-import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts";
+import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
+import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts.ts";
+import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
+import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts.ts";
 import {
   draftExtension,
   issueDraftsDirectory,
-} from "#tools/github/issues/reads/constants";
-import { locateDraft } from "#tools/github/issues/reads/index";
-import type { LoadedConfig } from "#project/config/index";
+} from "#tools/github/issues/reads/constants.ts";
+import { locateDraft } from "#tools/github/issues/reads/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 import type {
   IssueAudience,
   IssueFinding,
-} from "#tools/github/issues/contract/index";
-import type { File } from "#types/File";
+} from "#tools/github/issues/contract/index.ts";
+import type { File } from "#types/File.ts";
 
 function findDraftStem(root: string, file: File) {
   const path = relative(root, file);

@@ -1,6 +1,6 @@
 import type { Scope, SourceCode } from "eslint";
 
-import { accessOf } from "#tools/eslint/effects/utils/accessOf";
+import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
 
 /**
  * How each reference to `variables` that writes nothing is used, as

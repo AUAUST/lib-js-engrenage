@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs";
+import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 
 async function loadConsumer() {
   const project = createTemporaryProject({

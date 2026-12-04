@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter";
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
 
 async function lintThrownErrors(source: string) {
   const { lint } = await createProjectLinter("export default {};\n");

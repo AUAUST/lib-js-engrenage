@@ -2,10 +2,10 @@ import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { difference, toDeduplicated } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
-import { resolveListOption } from "#foundation/options/utils/resolveListOption";
-import type { WarningReporter } from "#foundation/options/ports/WarningReporter";
-import type { InputLayer } from "#foundation/options/types/InputLayer";
-import type { ListAdjustment } from "#foundation/options/types/ListAdjustment";
+import { resolveListOption } from "#foundation/options/utils/resolveListOption.ts";
+import type { WarningReporter } from "#foundation/options/ports/WarningReporter.ts";
+import type { InputLayer } from "#foundation/options/types/InputLayer.ts";
+import type { ListAdjustment } from "#foundation/options/types/ListAdjustment.ts";
 
 const adjustmentKeys = new Set(["prepend", "append", "exclude"]);
 

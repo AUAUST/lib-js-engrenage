@@ -2,20 +2,20 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 import { expect, test } from "vitest";
 
-import { findModelFact, readModelFacts } from "#metalbrain/runtimes/index";
-import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns";
-import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript";
-import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun";
-import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun";
-import { findCommandFamily } from "#metalbrain/runtimes/utils/findCommandFamily";
-import { formatAgentAggregate } from "#metalbrain/runtimes/utils/formatAgentAggregate";
-import { formatAgentOutcomes } from "#metalbrain/runtimes/utils/formatAgentOutcomes";
-import { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns";
-import { formatCount } from "#metalbrain/runtimes/utils/formatCount";
-import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls";
-import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { findBriefedIssue } from "#tools/github/index";
+import { findModelFact, readModelFacts } from "#metalbrain/runtimes/index.ts";
+import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
+import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript.ts";
+import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";
+import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
+import { findCommandFamily } from "#metalbrain/runtimes/utils/findCommandFamily.ts";
+import { formatAgentAggregate } from "#metalbrain/runtimes/utils/formatAgentAggregate.ts";
+import { formatAgentOutcomes } from "#metalbrain/runtimes/utils/formatAgentOutcomes.ts";
+import { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns.ts";
+import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
+import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
+import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { findBriefedIssue } from "#tools/github/index.ts";
 
 const usage = {
   input_tokens: 2,

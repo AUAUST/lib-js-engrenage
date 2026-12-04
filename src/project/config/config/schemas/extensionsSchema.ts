@@ -1,7 +1,7 @@
 import { array } from "valibot";
 
-import { declare } from "#foundation/options/index";
-import { extensionOptionSchema } from "#project/config/config/schemas/extensionOptionSchema";
+import { declare } from "#foundation/options/index.ts";
+import { extensionOptionSchema } from "#project/config/config/schemas/extensionOptionSchema.ts";
 
 export const extensionsSchema = declare(array(extensionOptionSchema), {
   description: [

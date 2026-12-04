@@ -1,6 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { param, see, splitDocTag, stable, throws } from "#project/docs/index";
+import {
+  param,
+  see,
+  splitDocTag,
+  stable,
+  throws,
+} from "#project/docs/index.ts";
 
 describe("splitDocTag", () => {
   test.each(["value - text", "value text"])(

@@ -1,4 +1,4 @@
-import type { GithubBodySource } from "#tools/github/issues/contract/types/GithubBodySource";
+import type { GithubBodySource } from "#tools/github/issues/contract/types/GithubBodySource.ts";
 
 /**
  * A `gh issue create`, `edit` or `comment` call, or a `gh api` REST request

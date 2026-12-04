@@ -1,7 +1,7 @@
 import { posix } from "node:path";
 
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directory } from "#types/Directory";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function listStructureFiles(
   filesystem: Filesystem,

@@ -1,5 +1,5 @@
-import type { Resolver } from "#foundation/options/apis/Resolver";
-import type { Declaration } from "#foundation/options/ports/Declaration";
+import type { Resolver } from "#foundation/options/apis/Resolver.ts";
+import type { Declaration } from "#foundation/options/ports/Declaration.ts";
 
 // @debt the resolver context is typed `unknown`, so sections narrow it by annotating their `config` parameter, which method bivariance accepts unchecked
 /**

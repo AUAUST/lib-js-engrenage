@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
 
 export function inheritPublicRoles(
   inherited: readonly string[],

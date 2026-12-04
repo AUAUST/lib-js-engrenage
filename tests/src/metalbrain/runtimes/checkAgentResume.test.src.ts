@@ -1,11 +1,11 @@
 import { expect, test } from "vitest";
 
-import { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResume";
-import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun";
-import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry";
+import { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResume.ts";
+import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
+import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 
 function usage(startContext: number, peakContext: number) {
   return {

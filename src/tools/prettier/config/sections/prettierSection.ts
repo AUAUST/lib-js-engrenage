@@ -1,10 +1,10 @@
 import { compose } from "@auaust/toolkit/composer";
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import { locateFile, type ConfigResolver } from "#project/config/index";
-import { prettierSchema } from "#tools/prettier/config/schemas/prettierSchema";
-import type { ResolvedPrettier } from "#tools/prettier/types/ResolvedPrettier";
+import { declareSection } from "#foundation/options/index.ts";
+import { locateFile, type ConfigResolver } from "#project/config/index.ts";
+import { prettierSchema } from "#tools/prettier/config/schemas/prettierSchema.ts";
+import type { ResolvedPrettier } from "#tools/prettier/types/ResolvedPrettier.ts";
 
 export const prettierSection = declareSection({
   declaration: prettierSchema,

@@ -3,16 +3,16 @@ import { compose } from "@auaust/toolkit/composer";
 import { concat, unique } from "@auaust/toolkit/iterable";
 import { freeze } from "@auaust/toolkit/object";
 
-import { createFilesystem } from "#foundation/filesystem/index";
-import { declareSection } from "#foundation/options/index";
-import { locateFile, type ConfigResolver } from "#project/config/index";
-import { gitSchema } from "#tools/git/config/schemas/gitSchema";
-import { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot";
-import { listExcludeFiles } from "#tools/git/operations/listExcludeFiles";
-import { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs";
-import { listNestedIgnoreFiles } from "#tools/git/operations/listNestedIgnoreFiles";
-import type { ResolvedGit } from "#tools/git/types/ResolvedGit";
-import type { File } from "#types/File";
+import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import { locateFile, type ConfigResolver } from "#project/config/index.ts";
+import { gitSchema } from "#tools/git/config/schemas/gitSchema.ts";
+import { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot.ts";
+import { listExcludeFiles } from "#tools/git/operations/listExcludeFiles.ts";
+import { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs.ts";
+import { listNestedIgnoreFiles } from "#tools/git/operations/listNestedIgnoreFiles.ts";
+import type { ResolvedGit } from "#tools/git/types/ResolvedGit.ts";
+import type { File } from "#types/File.ts";
 
 export const gitSection = declareSection({
   declaration: gitSchema,

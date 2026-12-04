@@ -1,10 +1,13 @@
 import { memoize } from "@auaust/toolkit/function";
 
-import { declareSection } from "#foundation/options/index";
-import { memoizeByContext, type ConfigResolver } from "#project/config/index";
-import { createPackageJson } from "#project/package/operations/createPackageJson";
-import type { PackageJson } from "#project/package/types/PackageJson";
-import type { File } from "#types/File";
+import { declareSection } from "#foundation/options/index.ts";
+import {
+  memoizeByContext,
+  type ConfigResolver,
+} from "#project/config/index.ts";
+import { createPackageJson } from "#project/package/operations/createPackageJson.ts";
+import type { PackageJson } from "#project/package/types/PackageJson.ts";
+import type { File } from "#types/File.ts";
 
 const parserFor = memoizeByContext(({ root }) => {
   return memoize(

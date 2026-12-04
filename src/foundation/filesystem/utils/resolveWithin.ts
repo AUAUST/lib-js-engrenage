@@ -1,8 +1,8 @@
 import { sep } from "node:path";
 
-import { isWithin } from "#foundation/filesystem/utils/isWithin";
-import { resolve } from "#foundation/filesystem/utils/resolve";
-import type { Directory } from "#types/Directory";
+import { isWithin } from "#foundation/filesystem/utils/isWithin.ts";
+import { resolve } from "#foundation/filesystem/utils/resolve.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Resolves as `resolve` does, refusing paths outside `base`.

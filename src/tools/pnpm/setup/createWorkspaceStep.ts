@@ -1,11 +1,11 @@
 import { iterable, object } from "@auaust/toolkit";
 
 import { pnpmWorkspaceFile } from "#constants";
-import { workspaceSettings } from "#tools/pnpm/constants";
-import { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings";
-import { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument";
-import type { Step } from "#project/steps/index";
-import type { WorkspaceSettings } from "#tools/pnpm/types/WorkspaceSettings";
+import { workspaceSettings } from "#tools/pnpm/constants.ts";
+import { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings.ts";
+import { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument.ts";
+import type { Step } from "#project/steps/index.ts";
+import type { WorkspaceSettings } from "#tools/pnpm/types/WorkspaceSettings.ts";
 
 function renderWorkspace({
   allowBuilds,

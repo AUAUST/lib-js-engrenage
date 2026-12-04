@@ -1,7 +1,7 @@
-import type { EnvironmentExecution } from "#batiment/environments/index";
-import type { ApiGroup } from "#project/baseline/index";
-import type { ExecutionGlobals } from "#project/environments/types/ExecutionGlobals";
-import type { ModuleFormat } from "#project/environments/types/ModuleFormat";
+import type { EnvironmentExecution } from "#batiment/environments/index.ts";
+import type { ApiGroup } from "#project/baseline/index.ts";
+import type { ExecutionGlobals } from "#project/environments/types/ExecutionGlobals.ts";
+import type { ModuleFormat } from "#project/environments/types/ModuleFormat.ts";
 
 /**
  * Batiment's execution narrowed to engrenage's hosts, API groups and

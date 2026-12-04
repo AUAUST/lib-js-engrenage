@@ -1,7 +1,7 @@
 import { stringify } from "yaml";
 
-import { endMarker } from "#metalbrain/instructions/constants";
-import { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker";
+import { endMarker } from "#metalbrain/instructions/constants.ts";
+import { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
 
 /**
  * The content of an installed instruction file: one reference block holding

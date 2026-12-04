@@ -4,11 +4,11 @@ import { join, resolve } from "node:path";
 import { filter } from "@auaust/toolkit/array";
 import { map } from "@auaust/toolkit/iterable";
 
-import { pathExists } from "#foundation/filesystem/index";
-import { gitDirectory } from "#tools/git/constants";
-import { runGit } from "#tools/git/operations/runGit";
-import type { Directory } from "#types/Directory";
-import type { Files } from "#types/Files";
+import { pathExists } from "#foundation/filesystem/index.ts";
+import { gitDirectory } from "#tools/git/constants.ts";
+import { runGit } from "#tools/git/operations/runGit.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Files } from "#types/Files.ts";
 
 function defaultExcludesFile(): string {
   const configHome = process.env.XDG_CONFIG_HOME;

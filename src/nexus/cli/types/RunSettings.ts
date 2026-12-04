@@ -1,5 +1,5 @@
-import type { RunContext } from "#nexus/cli/types/RunContext";
-import type { RunFailure } from "#nexus/cli/types/RunFailure";
+import type { RunContext } from "#nexus/cli/types/RunContext.ts";
+import type { RunFailure } from "#nexus/cli/types/RunFailure.ts";
 
 /**
  * How a program run reacts to its environment and failures.

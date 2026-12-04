@@ -1,10 +1,10 @@
-import type { EnvironmentDiscovery } from "#batiment/context/types/EnvironmentDiscovery";
-import type { ExpectedWorkspaces } from "#batiment/context/types/ExpectedWorkspaces";
-import type { NamespaceDiscovery } from "#batiment/context/types/NamespaceDiscovery";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { DiscoveredWorkspace, ScopeTree } from "#batiment/scopes/index";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+import type { EnvironmentDiscovery } from "#batiment/context/types/EnvironmentDiscovery.ts";
+import type { ExpectedWorkspaces } from "#batiment/context/types/ExpectedWorkspaces.ts";
+import type { NamespaceDiscovery } from "#batiment/context/types/NamespaceDiscovery.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { DiscoveredWorkspace, ScopeTree } from "#batiment/scopes/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export interface ContextDiscovery {
   readonly workspaces: readonly DiscoveredWorkspace[];

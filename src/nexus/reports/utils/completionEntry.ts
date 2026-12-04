@@ -1,5 +1,5 @@
-import type { CompletionEntry } from "#nexus/reports/types/CompletionEntry";
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import type { CompletionEntry } from "#nexus/reports/types/CompletionEntry.ts";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 /**
  * The completion line stating `text` as the command's outcome, with the run's

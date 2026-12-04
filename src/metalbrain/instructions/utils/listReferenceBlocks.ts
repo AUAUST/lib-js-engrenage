@@ -1,4 +1,4 @@
-import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers";
+import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
 
 /**
  * The `@reference` blocks naming a reference in an instruction file, each with the

@@ -1,7 +1,7 @@
-import { readCommit } from "#tools/git/operations/readCommit";
-import { runGit } from "#tools/git/operations/runGit";
-import type { IssueCommit } from "#tools/git/types/IssueCommit";
-import type { Directory } from "#types/Directory";
+import { readCommit } from "#tools/git/operations/readCommit.ts";
+import { runGit } from "#tools/git/operations/runGit.ts";
+import type { IssueCommit } from "#tools/git/types/IssueCommit.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const referencePattern = /^(Closes|Towards) #(\d+)$/gmu;
 

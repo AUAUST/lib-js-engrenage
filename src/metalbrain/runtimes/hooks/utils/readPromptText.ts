@@ -1,5 +1,5 @@
-import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord";
-import { isText } from "#metalbrain/runtimes/hooks/utils/isText";
+import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
+import { isText } from "#metalbrain/runtimes/hooks/utils/isText.ts";
 
 /**
  * The text of a user transcript entry's message, joining its text blocks;

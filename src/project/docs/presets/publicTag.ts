@@ -1,4 +1,4 @@
-import { createTagPreset } from "#project/docs/utils/createTagPreset";
+import { createTagPreset } from "#project/docs/utils/createTagPreset.ts";
 
 /**
  * Declares `@public`: no body, never alongside `@private` or `@protected`.

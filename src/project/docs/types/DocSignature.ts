@@ -1,4 +1,4 @@
-import type { DocTag } from "#project/docs/types/DocTag";
+import type { DocTag } from "#project/docs/types/DocTag.ts";
 
 /**
  * The JSDoc block of one signature: an overload signature or a declaration

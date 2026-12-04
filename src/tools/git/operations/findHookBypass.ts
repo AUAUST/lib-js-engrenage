@@ -3,7 +3,7 @@ import {
   readShellProgram,
   readShellText,
   type ShellCommand,
-} from "#foundation/shell/index";
+} from "#foundation/shell/index.ts";
 
 const assignmentPattern = /^[A-Za-z_]\w*=/;
 

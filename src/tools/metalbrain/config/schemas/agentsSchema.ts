@@ -8,21 +8,21 @@ import {
   directorySchema,
   globsSchema,
   unset,
-} from "#foundation/options/index";
+} from "#foundation/options/index.ts";
 import {
   defaultOutputLimit,
   defaultWordCapMode,
   defaultWordCaps,
   wordCapModes,
-} from "#metalbrain/facts/constants";
-import { defaultInstructionFiles } from "#metalbrain/instructions/constants";
+} from "#metalbrain/facts/constants.ts";
+import { defaultInstructionFiles } from "#metalbrain/instructions/constants.ts";
 import {
   defaultSubagentCacheTtl,
   subagentCacheTtls,
-} from "#metalbrain/runtimes/constants";
-import { limitSchema } from "#tools/metalbrain/config/schemas/limitSchema";
-import { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema";
-import { codexRemoval } from "#tools/metalbrain/constants";
+} from "#metalbrain/runtimes/constants.ts";
+import { limitSchema } from "#tools/metalbrain/config/schemas/limitSchema.ts";
+import { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema.ts";
+import { codexRemoval } from "#tools/metalbrain/constants.ts";
 
 export const agentsSchema = declareObject(
   {

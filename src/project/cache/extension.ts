@@ -1,4 +1,4 @@
-import type { Extension, FileLocation } from "#project/config/index";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the `cache` config key and the uncommitted cache directory it resolves.
@@ -13,7 +13,7 @@ export default {
         async load() {
           const {
             cacheSection,
-          } = await import("#project/cache/config/sections/cacheSection");
+          } = await import("#project/cache/config/sections/cacheSection.ts");
 
           return cacheSection;
         },

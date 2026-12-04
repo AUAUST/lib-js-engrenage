@@ -1,4 +1,4 @@
-import { createRolePreset } from "#batiment/roles/index";
+import { createRolePreset } from "#batiment/roles/index.ts";
 
 /**
  * Preset of the `operations` role: modules each exporting its file's name, at

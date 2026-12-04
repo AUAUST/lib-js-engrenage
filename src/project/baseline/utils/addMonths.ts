@@ -1,6 +1,6 @@
 import { floor } from "@auaust/toolkit/math";
 
-import { monthsPerYear } from "#project/baseline/constants";
+import { monthsPerYear } from "#project/baseline/constants.ts";
 
 // @debt the day is kept as is, so the result can be an impossible date such as 2026-02-31; it only compares correctly as a string.
 /**

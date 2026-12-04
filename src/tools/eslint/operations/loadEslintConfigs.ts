@@ -3,12 +3,12 @@ import { array, custom } from "valibot";
 import { isPlainObject } from "@auaust/toolkit";
 
 import { eslint } from "#constants";
-import { importConfigFile } from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
-import { loadConfig } from "#project/config/index";
-import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig";
-import type { Config } from "#tools/eslint/types/Config";
-import type { Directory } from "#types/Directory";
+import { importConfigFile } from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { loadConfig } from "#project/config/index.ts";
+import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
+import type { Config } from "#tools/eslint/types/Config.ts";
+import type { Directory } from "#types/Directory.ts";
 
 // @debt checks only that each config object is a plain object; ESLint validates the rest when it receives the array
 const loadedConfigsSchema = array(

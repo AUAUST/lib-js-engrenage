@@ -1,11 +1,11 @@
 import { toArray } from "@auaust/toolkit/array";
 
-import { jsonIndentation } from "#project/format/constants";
+import { jsonIndentation } from "#project/format/constants.ts";
 import {
   writePackageJsonValue,
   type PackageJson,
-} from "#project/package/index";
-import type { File } from "#types/File";
+} from "#project/package/index.ts";
+import type { File } from "#types/File.ts";
 
 export function writePnpmDeclaration(
   content: string,

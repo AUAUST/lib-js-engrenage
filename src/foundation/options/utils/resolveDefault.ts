@@ -1,4 +1,4 @@
-import type { Default } from "#foundation/options/ports/Default";
+import type { Default } from "#foundation/options/ports/Default.ts";
 
 /**
  * The default's fixed value, otherwise the one it computes for `context`.

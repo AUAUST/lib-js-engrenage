@@ -1,4 +1,4 @@
-import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders";
+import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders.ts";
 
 // @debt keyed by the presets' default names, so a preset renamed through its `name` option loses its rules
 /**
@@ -7,7 +7,9 @@ import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders";
 export const roleRuleLoaders = {
   apis: {
     "api-interface": async () => {
-      const { apiInterface } = await import("#tools/eslint/rules/apiInterface");
+      const {
+        apiInterface,
+      } = await import("#tools/eslint/rules/apiInterface.ts");
 
       return apiInterface;
     },
@@ -16,7 +18,7 @@ export const roleRuleLoaders = {
     "extension-imports": async () => {
       const {
         extensionImports,
-      } = await import("#tools/eslint/rules/extensionImports");
+      } = await import("#tools/eslint/rules/extensionImports.ts");
 
       return extensionImports;
     },

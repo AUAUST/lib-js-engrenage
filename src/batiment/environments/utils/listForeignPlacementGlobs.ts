@@ -2,11 +2,11 @@ import { escape } from "minimatch";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { getDirectoryEnvironment } from "#batiment/environments/utils/getDirectoryEnvironment";
-import { listForeignPlacements } from "#batiment/environments/utils/listForeignPlacements";
-import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+import { getDirectoryEnvironment } from "#batiment/environments/utils/getDirectoryEnvironment.ts";
+import { listForeignPlacements } from "#batiment/environments/utils/listForeignPlacements.ts";
+import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * Lists the globs of what other environments' placements take below `dir`:

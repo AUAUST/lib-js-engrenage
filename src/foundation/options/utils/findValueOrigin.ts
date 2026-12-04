@@ -1,8 +1,8 @@
 import { isPlainObject } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 
-import type { InputLayer } from "#foundation/options/types/InputLayer";
-import type { ValueOrigin } from "#foundation/options/types/ValueOrigin";
+import type { InputLayer } from "#foundation/options/types/InputLayer.ts";
+import type { ValueOrigin } from "#foundation/options/types/ValueOrigin.ts";
 
 function covers(
   value: unknown,

@@ -4,20 +4,20 @@ import {
   listNamespaces,
   type NamespaceInstance,
   type ScopeTree,
-} from "#batiment/scopes/index";
+} from "#batiment/scopes/index.ts";
 import {
   importCategories,
   importRelations,
-} from "#batiment/structure/constants";
-import { renderProjectMapRoles } from "#batiment/structure/utils/renderProjectMapRoles";
-import { renderPurpose } from "#batiment/structure/utils/renderPurpose";
-import type { ResolvedEffects } from "#batiment/effects/index";
-import type { ResolvedRoles } from "#batiment/roles/index";
-import type { ImportCategory } from "#batiment/structure/types/ImportCategory";
-import type { ImportGrants } from "#batiment/structure/types/ImportGrants";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+} from "#batiment/structure/constants.ts";
+import { renderProjectMapRoles } from "#batiment/structure/utils/renderProjectMapRoles.ts";
+import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
+import type { ResolvedEffects } from "#batiment/effects/index.ts";
+import type { ResolvedRoles } from "#batiment/roles/index.ts";
+import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
+import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
+import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 function code(value: string): string {
   return `\`${value}\``;

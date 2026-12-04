@@ -1,4 +1,4 @@
-import type { GlobGroup } from "#types/GlobGroup";
+import type { GlobGroup } from "#types/GlobGroup.ts";
 
 /**
  * Awaits the preset's groups now, deferring a rejection to the first read, so

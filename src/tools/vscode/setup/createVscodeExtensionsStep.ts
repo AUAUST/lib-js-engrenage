@@ -1,7 +1,7 @@
-import { extensionsFile } from "#tools/vscode/constants";
-import { syncVscodeFiles } from "#tools/vscode/setup/syncVscodeFiles";
-import { findIntegrations } from "#tools/vscode/utils/findIntegrations";
-import type { Step } from "#project/steps/index";
+import { extensionsFile } from "#tools/vscode/constants.ts";
+import { syncVscodeFiles } from "#tools/vscode/setup/syncVscodeFiles.ts";
+import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
+import type { Step } from "#project/steps/index.ts";
 
 export function createVscodeExtensionsStep(): Step {
   return {

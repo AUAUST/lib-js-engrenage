@@ -5,10 +5,10 @@ import {
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index";
-import { loadValidatedConfig } from "#project/config/index";
-import { checkGithubCommand } from "#tools/github/index";
-import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand";
+} from "#metalbrain/runtimes/index.ts";
+import { loadValidatedConfig } from "#project/config/index.ts";
+import { checkGithubCommand } from "#tools/github/index.ts";
+import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
 
 const payloadSchema = object({
   cwd: string(),

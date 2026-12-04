@@ -5,21 +5,21 @@ import {
   namespaceMetadataFile,
   rootScope,
   workspaceMetadataFile,
-} from "#batiment/scopes/constants";
-import { getNamespaceId } from "#batiment/scopes/utils/getNamespaceId";
+} from "#batiment/scopes/constants.ts";
+import { getNamespaceId } from "#batiment/scopes/utils/getNamespaceId.ts";
 import type {
   OptionSource,
   StructureDiagnostic,
   StructureDiagnosticCode,
-} from "#batiment/report/index";
-import type { NamespaceKind } from "#batiment/scopes/ports/NamespaceKind";
-import type { NamespaceInstance } from "#batiment/scopes/types/NamespaceInstance";
-import type { Scope } from "#batiment/scopes/types/Scope";
-import type { ScopeTree } from "#batiment/scopes/types/ScopeTree";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Glob } from "#types/Glob";
+} from "#batiment/report/index.ts";
+import type { NamespaceKind } from "#batiment/scopes/ports/NamespaceKind.ts";
+import type { NamespaceInstance } from "#batiment/scopes/types/NamespaceInstance.ts";
+import type { Scope } from "#batiment/scopes/types/Scope.ts";
+import type { ScopeTree } from "#batiment/scopes/types/ScopeTree.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Glob } from "#types/Glob.ts";
 
 const noFiles = freeze([]);
 

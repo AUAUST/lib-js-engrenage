@@ -1,11 +1,11 @@
 import { object, string } from "valibot";
 
-import { ShellSyntaxError } from "#foundation/shell/index";
+import { ShellSyntaxError } from "#foundation/shell/index.ts";
 import {
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index";
-import { findHookBypass } from "#tools/git/index";
+} from "#metalbrain/runtimes/index.ts";
+import { findHookBypass } from "#tools/git/index.ts";
 
 const payloadSchema = object({
   tool_input: object({

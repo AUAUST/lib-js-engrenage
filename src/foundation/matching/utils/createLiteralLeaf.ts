@@ -1,5 +1,5 @@
-import { normalizeText } from "#foundation/matching/utils/normalizeText";
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf";
+import { normalizeText } from "#foundation/matching/utils/normalizeText.ts";
+import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
 
 /**
  * A term or phrase leaf holding `value` normalized, restricted to `field` when

@@ -1,7 +1,7 @@
 import { isFunction } from "@auaust/toolkit";
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import { loadLazy, type Loadable } from "#foundation/modules/index";
+import { loadLazy, type Loadable } from "#foundation/modules/index.ts";
 
 /**
  * Loads a function one of the `name` command's layers needs, such as its action.

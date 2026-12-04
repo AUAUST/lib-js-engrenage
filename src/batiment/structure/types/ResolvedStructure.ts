@@ -1,4 +1,4 @@
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
 
 /**
  * The structure of each top-level namespace by name; `undefined` for one whose

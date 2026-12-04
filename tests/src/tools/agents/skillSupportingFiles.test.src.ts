@@ -2,19 +2,19 @@ import { existsSync, rmSync, writeFileSync } from "node:fs";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills";
-import { checkAgents } from "#metalbrain/runtimes/operations/checkAgents";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs";
-import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter";
-import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles";
+import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
+import { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
+import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
+import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 
-vi.mock("#foundation/processes/operations/spawnProcess", async () => {
+vi.mock("#foundation/processes/operations/spawnProcess.ts", async () => {
   const {
     resolveClaudeVersion,
-  } = await import("#tests/utils/resolveClaudeVersion");
+  } = await import("#tests/utils/resolveClaudeVersion.ts");
 
   return { spawnProcess: vi.fn(resolveClaudeVersion) };
 });

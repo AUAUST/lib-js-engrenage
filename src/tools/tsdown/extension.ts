@@ -1,5 +1,5 @@
-import { buildSourcesFile, tsdown } from "#tools/tsdown/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import { buildSourcesFile, tsdown } from "#tools/tsdown/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**

@@ -1,10 +1,10 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun";
-import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun";
-import type { Directory } from "#types/Directory";
+import { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun.ts";
+import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function writeAgentRun(
   directory: Directory,

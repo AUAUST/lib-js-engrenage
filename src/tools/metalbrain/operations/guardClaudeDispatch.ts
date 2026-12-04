@@ -4,9 +4,9 @@ import {
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index";
-import { loadValidatedConfig } from "#project/config/index";
-import { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch";
+} from "#metalbrain/runtimes/index.ts";
+import { loadValidatedConfig } from "#project/config/index.ts";
+import { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch.ts";
 
 const payloadSchema = object({
   cwd: string(),

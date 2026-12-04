@@ -1,4 +1,4 @@
-import type { EffectGlobals } from "#batiment/effects/index";
+import type { EffectGlobals } from "#batiment/effects/index.ts";
 
 /**
  * The globals an environment's host provides: the names its global object goes

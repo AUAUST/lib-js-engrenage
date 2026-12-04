@@ -1,5 +1,5 @@
-import { argument, command, option } from "#nexus/cli/index";
-import type { HookEvent, HostChecks } from "#metalbrain/runtimes/index";
+import { argument, command, option } from "#nexus/cli/index.ts";
+import type { HookEvent, HostChecks } from "#metalbrain/runtimes/index.ts";
 
 export default command({
   name: "claude",
@@ -17,7 +17,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/hook/claude/actions/preToolUse");
+        return import("#bin/metalbrain/hook/claude/actions/preToolUse.ts");
       },
     }),
     command({
@@ -32,14 +32,14 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/hook/claude/actions/postToolUse");
+        return import("#bin/metalbrain/hook/claude/actions/postToolUse.ts");
       },
     }),
     command({
       name: "SubagentStart",
       description: "Mark the started subagent as running under the main worktree's agent stats until its next stop, reading Claude's SubagentStart payload from stdin.",
       action() {
-        return import("#bin/metalbrain/hook/claude/actions/hostCheck");
+        return import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
       },
       parse(): [keyof HostChecks, HookEvent] {
         return ["startRun", "SubagentStart"];
@@ -57,14 +57,14 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/hook/claude/actions/stop");
+        return import("#bin/metalbrain/hook/claude/actions/stop.ts");
       },
     }),
     command({
       name: "SubagentStop",
       description: "Record the stopped subagent's run under the main worktree's agent stats, reading Claude's SubagentStop payload from stdin.",
       action() {
-        return import("#bin/metalbrain/hook/claude/actions/hostCheck");
+        return import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
       },
       parse(): [keyof HostChecks, HookEvent] {
         return ["recordRun", "SubagentStop"];
@@ -83,7 +83,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/hook/claude/actions/thoroughness");
+        return import("#bin/metalbrain/hook/claude/actions/thoroughness.ts");
       },
     }),
   ],

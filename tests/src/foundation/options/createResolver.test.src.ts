@@ -3,14 +3,14 @@ import { describe, expect, test } from "vitest";
 
 import { getOwn } from "@auaust/toolkit/object";
 
-import { declare } from "#foundation/options/config/declarers/declare";
-import { declareSection } from "#foundation/options/config/declarers/declareSection";
-import { createResolver } from "#foundation/options/utils/createResolver";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import type { Resolver } from "#foundation/options/apis/Resolver";
-import type { Section } from "#foundation/options/ports/Section";
-import type { InputLayer } from "#foundation/options/types/InputLayer";
-import type { SectionSource } from "#foundation/options/types/SectionSource";
+import { declare } from "#foundation/options/config/declarers/declare.ts";
+import { declareSection } from "#foundation/options/config/declarers/declareSection.ts";
+import { createResolver } from "#foundation/options/utils/createResolver.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import type { Resolver } from "#foundation/options/apis/Resolver.ts";
+import type { Section } from "#foundation/options/ports/Section.ts";
+import type { InputLayer } from "#foundation/options/types/InputLayer.ts";
+import type { SectionSource } from "#foundation/options/types/SectionSource.ts";
 
 function createSource(
   sections: Readonly<Record<string, Section>>,

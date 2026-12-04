@@ -1,9 +1,9 @@
 import { values } from "@auaust/toolkit/object";
 
-import { baselineWidelyAvailableMonths } from "#project/baseline/constants";
-import { editions as generatedEditions } from "#project/baseline/editions/index";
-import { addMonths } from "#project/baseline/utils/addMonths";
-import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries";
+import { baselineWidelyAvailableMonths } from "#project/baseline/constants.ts";
+import { editions as generatedEditions } from "#project/baseline/editions/index.ts";
+import { addMonths } from "#project/baseline/utils/addMonths.ts";
+import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 
 /**
  * Each distinct library list `selectEsLibraries` returns, with the first month

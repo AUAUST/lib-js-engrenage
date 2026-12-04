@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { parseShell } from "#foundation/shell/operations/parseShell";
+import { parseShell } from "#foundation/shell/operations/parseShell.ts";
 
 function readHeredoc(source: string) {
   return parseShell(source)[0]?.redirects[0]?.heredoc;

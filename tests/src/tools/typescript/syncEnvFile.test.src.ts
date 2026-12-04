@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile";
-import { define } from "#workflows/config/index";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
+import { define } from "#workflows/config/index.ts";
 
 async function createProject(
   input: Record<string, unknown>,

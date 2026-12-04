@@ -1,11 +1,11 @@
 import {
   bindAgentFillers,
   type FragmentRenderer,
-} from "#metalbrain/instructions/index";
-import { createFragmentRenderer } from "#metalbrain/runtimes/index";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry";
-import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts";
-import type { LoadedConfig } from "#project/config/index";
+} from "#metalbrain/instructions/index.ts";
+import { createFragmentRenderer } from "#metalbrain/runtimes/index.ts";
+import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 const renderers = new WeakMap<LoadedConfig, Promise<FragmentRenderer>>();
 

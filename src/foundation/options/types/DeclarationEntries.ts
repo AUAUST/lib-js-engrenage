@@ -1,4 +1,4 @@
-import type { Declaration } from "#foundation/options/ports/Declaration";
+import type { Declaration } from "#foundation/options/ports/Declaration.ts";
 
 /**
  * The declarations of an object option's entries, by key.

@@ -1,7 +1,7 @@
 import { isMap, isScalar, isSeq, YAMLSeq } from "yaml";
 
-import type { RecordDocument } from "#metalbrain/records/types/RecordDocument";
-import type { RecordTap } from "#metalbrain/records/types/RecordTap";
+import type { RecordDocument } from "#metalbrain/records/types/RecordDocument.ts";
+import type { RecordTap } from "#metalbrain/records/types/RecordTap.ts";
 
 /**
  * Appends `taps` to the document's `taps` list, one per line, creating

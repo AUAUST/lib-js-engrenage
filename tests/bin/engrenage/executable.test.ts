@@ -4,8 +4,8 @@ import { promisify } from "node:util";
 import { object, parse, string } from "valibot";
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { getExecutable } from "#tests/utils/getExecutable";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { getExecutable } from "#tests/utils/getExecutable.ts";
 
 import manifest from "#package.json" with { type: "json" };
 

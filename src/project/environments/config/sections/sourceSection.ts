@@ -1,7 +1,7 @@
-import { declareSection } from "#foundation/options/index";
-import { resolveEnvironment } from "#project/environments/operations/resolveEnvironment";
-import type { ConfigResolver } from "#project/config/index";
-import type { ResolvedSource } from "#project/environments/types/ResolvedSource";
+import { declareSection } from "#foundation/options/index.ts";
+import { resolveEnvironment } from "#project/environments/operations/resolveEnvironment.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedSource } from "#project/environments/types/ResolvedSource.ts";
 
 export const sourceSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedSource> {

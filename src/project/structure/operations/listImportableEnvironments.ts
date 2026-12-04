@@ -6,24 +6,24 @@ import { freeze, getOwn, keys, values } from "@auaust/toolkit/object";
 import {
   getFileEnvironment,
   type EnvironmentPlacements,
-} from "#batiment/environments/index";
-import { getNamespaceId } from "#batiment/scopes/index";
+} from "#batiment/environments/index.ts";
+import { getNamespaceId } from "#batiment/scopes/index.ts";
 import {
   getNamespaceCategory,
   listImportableDirectories,
   listNamespaceDirectories,
   type NamespaceStructure,
-} from "#batiment/structure/index";
+} from "#batiment/structure/index.ts";
 import {
   listNamespaceEnvironments,
   readScopeNamespaces,
-} from "#project/environments/index";
-import { resolveScopeExports } from "#project/structure/operations/resolveScopeExports";
-import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments";
-import type { ConfigResolver } from "#project/config/index";
-import type { ImportableEnvironment } from "#project/structure/types/ImportableEnvironment";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
+} from "#project/environments/index.ts";
+import { resolveScopeExports } from "#project/structure/operations/resolveScopeExports.ts";
+import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ImportableEnvironment } from "#project/structure/types/ImportableEnvironment.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
 
 function listNamespaceDirectoryPaths(
   structure: NamespaceStructure,

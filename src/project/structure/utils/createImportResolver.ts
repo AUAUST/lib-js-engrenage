@@ -3,12 +3,12 @@ import { extname, posix, relative } from "node:path";
 import { memoize } from "@auaust/toolkit/function";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
 
-import { createScopeFinder } from "#batiment/scopes/index";
-import { resolve, toPosixPath } from "#foundation/filesystem/index";
-import type { Alias, ResolvedSpecifier } from "#batiment/structure/index";
-import type { ScopeImports } from "#project/structure/types/ScopeImports";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { createScopeFinder } from "#batiment/scopes/index.ts";
+import { resolve, toPosixPath } from "#foundation/filesystem/index.ts";
+import type { Alias, ResolvedSpecifier } from "#batiment/structure/index.ts";
+import type { ScopeImports } from "#project/structure/types/ScopeImports.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const aliasPrefix = "#";
 const scopePrefix = "@";
@@ -132,10 +132,13 @@ export function createImportResolver({
         const expanded = expandAlias(alias, specifier);
 
         if (expanded !== undefined) {
+          const path = posix.join(scope, expanded);
+
           return {
             kind: "alias",
-            path: posix.join(scope, expanded),
+            path,
             alias,
+            expanded: path,
           } satisfies ResolvedSpecifier;
         }
       }

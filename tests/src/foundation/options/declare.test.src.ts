@@ -2,10 +2,10 @@ import { toJsonSchema } from "@valibot/to-json-schema";
 import { boolean, maxValue, number, pipe, safeParse, string } from "valibot";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { declare } from "#foundation/options/config/declarers/declare";
-import { declareObject } from "#foundation/options/config/declarers/declareObject";
-import { declareRecord } from "#foundation/options/config/declarers/declareRecord";
-import { gitSchema } from "#tools/git/config/schemas/gitSchema";
+import { declare } from "#foundation/options/config/declarers/declare.ts";
+import { declareObject } from "#foundation/options/config/declarers/declareObject.ts";
+import { declareRecord } from "#foundation/options/config/declarers/declareRecord.ts";
+import { gitSchema } from "#tools/git/config/schemas/gitSchema.ts";
 
 describe("declare", () => {
   test("fills defaults, rejects invalid input and describes the default", () => {

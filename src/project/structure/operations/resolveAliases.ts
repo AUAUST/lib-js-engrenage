@@ -8,35 +8,18 @@ import {
   type Alias,
   type NamespaceStructure,
   type ResolvedAliases,
-} from "#batiment/structure/index";
+} from "#batiment/structure/index.ts";
 import {
   findFileExtension,
   type LanguageEntry,
   type LanguageExtensions,
-} from "#project/environments/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { AliasesOption } from "#project/structure/types/AliasesOption";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
+} from "#project/environments/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { AliasesOption } from "#project/structure/types/AliasesOption.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const bundlerPrefix = "#";
-
-interface AliasedFiles {
-  readonly extension: string;
-  readonly declarations: string | undefined;
-}
-
-function readAliasedFiles({
-  name,
-  extensions: [extension],
-  declarations,
-}: LanguageEntry): AliasedFiles {
-  if (extension === undefined) {
-    throw new Error(`The ${name} language lists no file extension to alias`);
-  }
-
-  return { extension, declarations };
-}
 
 const packageJsonAlias: Alias = {
   key: "#package.json",
@@ -54,14 +37,13 @@ async function createDirectoryAliases(
   name: string,
   path: Directory,
   indexFile: string,
-  extension: string,
 ): Promise<Alias[]> {
   const source = `src entry ${path}`;
 
   return [
     {
       key: `#${name}/*`,
-      target: `${targetOf(scope, path)}/*${extension}`,
+      target: `${targetOf(scope, path)}/*`,
       source,
       path,
     },
@@ -82,7 +64,7 @@ async function createSourceAliases(
   filesystem: Filesystem,
   scope: Directory,
   structure: NamespaceStructure,
-  { extension, declarations }: AliasedFiles,
+  declarations: string | undefined,
   extensionsOf: LanguageExtensions,
 ): Promise<Alias[]> {
   const { dirs, indexFile, entryFile } = structure;
@@ -100,7 +82,6 @@ async function createSourceAliases(
           child.name,
           child.path,
           indexFile,
-          extension,
         );
       }),
     ),
@@ -215,8 +196,6 @@ export async function resolveAliases({
     });
   }
 
-  const files = readAliasedFiles(language);
-
   const generatedSource = options.src.enabled && options.src.generated
     ? source
     : undefined;
@@ -236,7 +215,7 @@ export async function resolveAliases({
             : [
                 {
                   key: `#${posix.relative(scope, dir)}/*`,
-                  target: `${targetOf(scope, dir)}/*${files.extension}`,
+                  target: `${targetOf(scope, dir)}/*`,
                   source: `${name} environment`,
                   path: dir,
                 },
@@ -278,7 +257,7 @@ export async function resolveAliases({
               filesystem,
               scope,
               generatedSource.structure,
-              files,
+              language.declarations,
               extensionsOf,
             )),
         ...createDefinedAliases(options.src, "src.aliases.define", bundled),

@@ -16,16 +16,16 @@ import { once } from "@auaust/toolkit/function";
 import { keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { parseJson } from "#foundation/json/index";
-import { createAccessors, validate } from "#foundation/options/index";
+import { parseJson } from "#foundation/json/index.ts";
+import { createAccessors, validate } from "#foundation/options/index.ts";
 import {
   dependencyFields,
   packageTypes,
   publishAccess,
-} from "#project/package/constants";
-import type { PackageJson } from "#project/package/types/PackageJson";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#project/package/constants.ts";
+import type { PackageJson } from "#project/package/types/PackageJson.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const devEngineSchema = looseObject({
   name: string(),

@@ -1,10 +1,10 @@
 import { glob } from "node:fs/promises";
 import { join } from "node:path";
 
-import { settleChanges } from "#project/sync/index";
-import { generateConfigTypes } from "#scripts/codegen/operations/generateConfigTypes";
-import { loadRunConfig } from "#tools/nexus/index";
-import type { File } from "#types/File";
+import { settleChanges } from "#project/sync/index.ts";
+import { generateConfigTypes } from "#scripts/codegen/operations/generateConfigTypes.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
+import type { File } from "#types/File.ts";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const resolved = await loadRunConfig();
@@ -14,7 +14,7 @@ export default async function ({ check }: { check: boolean }): Promise<void> {
   for await (const file of glob("src/**/config/schemas/*.ts", {
     cwd: join(import.meta.dirname, "../../.."),
   })) {
-    modules.set(file, await import(`#${file.slice("src/".length, -3)}`));
+    modules.set(file, await import(`#${file.slice("src/".length)}`));
   }
 
   await generateConfigTypes(resolved, modules);

@@ -6,7 +6,7 @@ export {
   readProjectPnpmVersion,
   readSharedPnpmRange,
   resolveExportPaths,
-} from "#project/package/index";
+} from "#project/package/index.ts";
 export type {
   DevEngine,
   PackageJson,
@@ -16,4 +16,4 @@ export type {
   SubpathImports,
   Version,
   Visibility,
-} from "#project/package/index";
+} from "#project/package/index.ts";

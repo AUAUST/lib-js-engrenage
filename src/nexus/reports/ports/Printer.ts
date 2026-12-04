@@ -1,5 +1,5 @@
-import type { ReportEntry } from "#nexus/reports/types/ReportEntry";
-import type { ReportKind } from "#nexus/reports/types/ReportKind";
+import type { ReportEntry } from "#nexus/reports/types/ReportEntry.ts";
+import type { ReportKind } from "#nexus/reports/types/ReportKind.ts";
 
 /**
  * Renders the stream of entries a run reports, each as it arrives with the

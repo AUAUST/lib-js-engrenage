@@ -1,4 +1,4 @@
-import type { ResolvedRoleContract } from "#batiment/roles/index";
+import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
 
 export function isCollected(
   contract: ResolvedRoleContract | undefined,

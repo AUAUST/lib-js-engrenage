@@ -4,9 +4,9 @@ import { describe, expect, test } from "vitest";
 
 import { max, min } from "@auaust/toolkit/math";
 
-import { formatWithPrettierConfig } from "#tests/utils/formatWithPrettierConfig";
-import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs";
-import { wrapParagraph } from "#tools/prettier/utils/wrapParagraph";
+import { formatWithPrettierConfig } from "#tests/utils/formatWithPrettierConfig.ts";
+import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs.ts";
+import { wrapParagraph } from "#tools/prettier/utils/wrapParagraph.ts";
 
 function wrapGreedily(words: readonly string[], width: number): string[] {
   const lines: string[] = [];

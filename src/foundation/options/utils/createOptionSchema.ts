@@ -7,9 +7,9 @@ import {
   type GenericSchema,
 } from "valibot";
 
-import { describeDefault } from "#foundation/options/utils/describeDefault";
-import type { Default } from "#foundation/options/ports/Default";
-import type { Description } from "#foundation/options/types/Description";
+import { describeDefault } from "#foundation/options/utils/describeDefault.ts";
+import type { Default } from "#foundation/options/ports/Default.ts";
+import type { Description } from "#foundation/options/types/Description.ts";
 
 /**
  * Wraps `core` into an option's schema, its description ending with the

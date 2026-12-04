@@ -1,12 +1,12 @@
 import { freeze, getOwn, record } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema";
-import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema";
-import { createEnvironmentTsconfig } from "#project/environments/operations/createEnvironmentTsconfig";
-import { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations";
-import type { ConfigResolver } from "#project/config/index";
-import type { ResolvedEnvironmentTsconfig } from "#project/tsconfig/index";
+import { declareSection } from "#foundation/options/index.ts";
+import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
+import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
+import { createEnvironmentTsconfig } from "#project/environments/operations/createEnvironmentTsconfig.ts";
+import { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedEnvironmentTsconfig } from "#project/tsconfig/index.ts";
 
 export const environmentTsconfigsSection = declareSection({
   declaration: environmentsSchema,

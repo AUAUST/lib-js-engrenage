@@ -1,4 +1,4 @@
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 /**
  * A call to the local function or class `callee`, named `name`, at `node`.

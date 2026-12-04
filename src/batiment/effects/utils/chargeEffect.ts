@@ -1,9 +1,9 @@
-import { stateLevels } from "#batiment/effects/constants";
-import type { EffectCeilings } from "#batiment/effects/types/EffectCeilings";
-import type { EffectCost } from "#batiment/effects/types/EffectCost";
-import type { EffectOperation } from "#batiment/effects/types/EffectOperation";
-import type { EffectPosition } from "#batiment/effects/types/EffectPosition";
-import type { EffectTarget } from "#batiment/effects/types/EffectTarget";
+import { stateLevels } from "#batiment/effects/constants.ts";
+import type { EffectCeilings } from "#batiment/effects/types/EffectCeilings.ts";
+import type { EffectCost } from "#batiment/effects/types/EffectCost.ts";
+import type { EffectOperation } from "#batiment/effects/types/EffectOperation.ts";
+import type { EffectPosition } from "#batiment/effects/types/EffectPosition.ts";
+import type { EffectTarget } from "#batiment/effects/types/EffectTarget.ts";
 
 function levelOf(
   operation: EffectOperation,

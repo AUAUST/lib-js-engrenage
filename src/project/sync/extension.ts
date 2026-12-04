@@ -4,8 +4,8 @@ import {
   syncRecordFile,
   syncStages,
   syncTargetEntry,
-} from "#project/sync/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+} from "#project/sync/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the `sync.targets` slot, ordered by stage then by the files and parts its
@@ -49,7 +49,7 @@ export default {
         async load() {
           const {
             syncDirectiveBlocks,
-          } = await import("#project/sync/setup/syncDirectiveBlocks");
+          } = await import("#project/sync/setup/syncDirectiveBlocks.ts");
 
           return syncDirectiveBlocks;
         },

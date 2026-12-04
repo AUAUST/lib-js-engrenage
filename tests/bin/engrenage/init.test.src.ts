@@ -1,4 +1,4 @@
-import "#bin/engrenage/actions/init";
+import "#bin/engrenage/actions/init.ts";
 
 import { existsSync, readdirSync } from "node:fs";
 import { basename } from "node:path";
@@ -9,28 +9,28 @@ import { parse } from "yaml";
 import { sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import { spawnProcess } from "#foundation/processes/operations/spawnProcess";
-import { scratchpadPlaceholder } from "#metalbrain/backlog/constants";
-import { findCurrentMonth } from "#project/baseline/index";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { workflowTimeout } from "#tests/constants";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions";
-import { runDefinition } from "#tests/utils/runDefinition";
-import type { Prompter } from "#project/steps/index";
+import { spawnProcess } from "#foundation/processes/operations/spawnProcess.ts";
+import { scratchpadPlaceholder } from "#metalbrain/backlog/constants.ts";
+import { findCurrentMonth } from "#project/baseline/index.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { workflowTimeout } from "#tests/constants.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
+import type { Prompter } from "#project/steps/index.ts";
 
-import * as prompts from "#workflows/init/operations/createPrompter";
+import * as prompts from "#workflows/init/operations/createPrompter.ts";
 
-import engrenage from "#bin/engrenage/index";
+import engrenage from "#bin/engrenage/index.ts";
 import manifest from "#package.json" with { type: "json" };
 
 vi.setConfig({ testTimeout: workflowTimeout });
 
-vi.mock(import("#foundation/processes/operations/spawnProcess"));
+vi.mock(import("#foundation/processes/operations/spawnProcess.ts"));
 
-vi.mock(import("#tools/pnpm/operations/resolveLatestPnpm"), () => {
+vi.mock(import("#tools/pnpm/operations/resolveLatestPnpm.ts"), () => {
   return {
     resolveLatestPnpm: () => Promise.resolve(readTestPnpmVersions().latest),
   };
@@ -251,6 +251,7 @@ describe("engrenage init", () => {
       extends: "@auaust/engrenage/tsconfig/base.json",
       files: [],
       references: [{ path: "./tsconfig.tooling.json" }],
+      compilerOptions: { allowImportingTsExtensions: true, noEmit: true },
     });
 
     expect(packageJson).toHaveProperty(
@@ -610,6 +611,7 @@ describe("engrenage init", () => {
           { path: "./tsconfig.src.json" },
           { path: "./tsconfig.tooling.json" },
         ],
+        compilerOptions: { allowImportingTsExtensions: true, noEmit: true },
       });
 
       expect(project.read("src/index.ts")).toBe("export {};\n");

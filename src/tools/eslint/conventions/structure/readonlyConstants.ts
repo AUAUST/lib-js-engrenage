@@ -1,6 +1,6 @@
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
-import { isDeeplyReadonly } from "#tools/eslint/utils/isDeeplyReadonly";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
+import { isDeeplyReadonly } from "#tools/eslint/utils/isDeeplyReadonly.ts";
 
 export default defineConvention({
   typeAware: true,

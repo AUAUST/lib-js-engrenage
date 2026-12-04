@@ -9,7 +9,7 @@ import {
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { Prompter } from "#project/steps/index";
+import type { Prompter } from "#project/steps/index.ts";
 
 function abort(): never {
   cancel("Cancelled, nothing was written.");

@@ -5,7 +5,7 @@ import {
   type ParseError,
 } from "jsonc-parser";
 
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 export function parseJsonObject(content: string, path: File): Node {
   const errors: ParseError[] = [];

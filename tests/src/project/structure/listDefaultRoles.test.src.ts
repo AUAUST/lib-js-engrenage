@@ -2,12 +2,12 @@ import { describe, expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { createRolePreset } from "#batiment/roles/index";
-import { declareSection } from "#foundation/options/index";
-import { createProjectConfig, type Extension } from "#project/config/index";
-import { sourceOptionsSection } from "#project/environments/config/sections/sourceOptionsSection";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+import { createRolePreset } from "#batiment/roles/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import { createProjectConfig, type Extension } from "#project/config/index.ts";
+import { sourceOptionsSection } from "#project/environments/config/sections/sourceOptionsSection.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 const helpers = createRolePreset({
   name: "helpers",

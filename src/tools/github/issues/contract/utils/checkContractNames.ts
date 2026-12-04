@@ -4,9 +4,9 @@ import {
   fieldMeanings,
   optionMeanings,
   typeMeanings,
-} from "#tools/github/issues/contract/constants";
-import type { GithubSnapshot } from "#tools/github/issues/api/index";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames";
+} from "#tools/github/issues/contract/constants.ts";
+import type { GithubSnapshot } from "#tools/github/issues/api/index.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
 
 export function checkContractNames(
   contractNames: ContractNames,

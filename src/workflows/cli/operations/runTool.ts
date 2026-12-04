@@ -2,16 +2,20 @@ import { glob } from "node:fs/promises";
 import { posix, relative } from "node:path";
 
 import { successMessage } from "#constants";
-import { globCharacters } from "#foundation/filesystem/constants";
-import { pathExists, resolve, toPosixPath } from "#foundation/filesystem/index";
-import { resolveBinary, runNodeFile } from "#foundation/processes/index";
-import { getRunContext } from "#nexus/cli/index";
-import { loadRunConfig } from "#tools/nexus/index";
-import { resolveInvocationDirectory } from "#tools/pnpm/index";
-import type { Directory } from "#types/Directory";
-import type { KnownPackageName } from "#types/KnownPackageName";
-import type { ToolAction } from "#workflows/cli/types/ToolAction";
-import type { ToolRuns } from "#workflows/cli/types/ToolRuns";
+import { globCharacters } from "#foundation/filesystem/constants.ts";
+import {
+  pathExists,
+  resolve,
+  toPosixPath,
+} from "#foundation/filesystem/index.ts";
+import { resolveBinary, runNodeFile } from "#foundation/processes/index.ts";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
+import { resolveInvocationDirectory } from "#tools/pnpm/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { KnownPackageName } from "#types/KnownPackageName.ts";
+import type { ToolAction } from "#workflows/cli/types/ToolAction.ts";
+import type { ToolRuns } from "#workflows/cli/types/ToolRuns.ts";
 
 const globSyntax = new RegExp(`[${RegExp.escape(globCharacters)}]`, "u");
 

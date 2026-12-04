@@ -4,22 +4,25 @@ import {
   backlogRecordIndex,
   scratchpadFile,
   scratchpadPlaceholder,
-} from "#metalbrain/backlog/constants";
+} from "#metalbrain/backlog/constants.ts";
 import {
   agentsFile,
   endMarker,
   metalbrain,
-} from "#metalbrain/instructions/constants";
+} from "#metalbrain/instructions/constants.ts";
 import {
   addAgentRules,
   formatReferenceMarker,
   getMissingRuleTemplates,
-} from "#metalbrain/instructions/index";
-import { writeRecordIndex } from "#metalbrain/records/index";
-import { addAgentSkills, getSkillTemplates } from "#metalbrain/runtimes/index";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs";
-import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles";
-import type { Step } from "#project/steps/index";
+} from "#metalbrain/instructions/index.ts";
+import { writeRecordIndex } from "#metalbrain/records/index.ts";
+import {
+  addAgentSkills,
+  getSkillTemplates,
+} from "#metalbrain/runtimes/index.ts";
+import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
+import type { Step } from "#project/steps/index.ts";
 
 const sectionReference = `${engrenage}/${metalbrain}/sections/backlog.md`;
 const skills = ["analysis", "curation"];

@@ -1,12 +1,17 @@
 import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
-import { command, getRunContext, program, runProgram } from "#nexus/cli/index";
+import {
+  command,
+  getRunContext,
+  program,
+  runProgram,
+} from "#nexus/cli/index.ts";
 import {
   nexusDetectors,
   type ScenarioDetector,
   type ScenarioPrinters,
-} from "#nexus/scenarios/index";
-import type { Printer } from "#nexus/reports/index";
+} from "#nexus/scenarios/index.ts";
+import type { Printer } from "#nexus/reports/index.ts";
 
 afterEach(() => {
   vi.unstubAllEnvs();

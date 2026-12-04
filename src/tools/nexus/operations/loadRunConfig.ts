@@ -1,9 +1,13 @@
-import { getRunContext, type RunContext, type RunSlot } from "#nexus/cli/index";
-import type { LoadedConfig } from "#project/config/index";
+import {
+  getRunContext,
+  type RunContext,
+  type RunSlot,
+} from "#nexus/cli/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 const loadedConfig: RunSlot<Promise<LoadedConfig>> = {
   async create(run) {
-    const { loadConfig } = await import("#project/config/index");
+    const { loadConfig } = await import("#project/config/index.ts");
 
     const config = await loadConfig(undefined, { reporter: run.reporter });
 
@@ -19,7 +23,7 @@ const validatedConfig: RunSlot<Promise<LoadedConfig>> = {
   async create(run) {
     const config = await run.read(loadedConfig);
 
-    const { validateConfig } = await import("#project/config/index");
+    const { validateConfig } = await import("#project/config/index.ts");
 
     await validateConfig(config);
 

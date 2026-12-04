@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { getDirectoryEnvironment } from "#batiment/environments/index";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { runSync } from "#project/sync/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runDefinition } from "#tests/utils/runDefinition";
+import { getDirectoryEnvironment } from "#batiment/environments/index.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { runSync } from "#project/sync/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import engrenage from "#bin/engrenage/index";
+import engrenage from "#bin/engrenage/index.ts";
 
 const hostIgnores = [
   "/shopify.app*.toml",

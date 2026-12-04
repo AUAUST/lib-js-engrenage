@@ -6,8 +6,8 @@ import {
   environmentPresetEntry,
   languageEntry,
   namespaceKindEntry,
-} from "#project/environments/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+} from "#project/environments/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the `namespaceKinds`, `environmentPresets`, `environments` and
@@ -35,7 +35,7 @@ export default {
         async load() {
           const {
             namespaceKindsSection,
-          } = await import("#project/environments/config/sections/namespaceKindsSection");
+          } = await import("#project/environments/config/sections/namespaceKindsSection.ts");
 
           return namespaceKindsSection;
         },
@@ -46,7 +46,7 @@ export default {
         async load() {
           const {
             namespaceKindOverridesSection,
-          } = await import("#project/environments/config/sections/namespaceKindOverridesSection");
+          } = await import("#project/environments/config/sections/namespaceKindOverridesSection.ts");
 
           return namespaceKindOverridesSection;
         },
@@ -55,7 +55,7 @@ export default {
         async load() {
           const {
             environmentPresetsSection,
-          } = await import("#project/environments/config/sections/environmentPresetsSection");
+          } = await import("#project/environments/config/sections/environmentPresetsSection.ts");
 
           return environmentPresetsSection;
         },
@@ -65,7 +65,7 @@ export default {
         async load() {
           const {
             environmentsSection,
-          } = await import("#project/environments/config/sections/environmentsSection");
+          } = await import("#project/environments/config/sections/environmentsSection.ts");
 
           return environmentsSection;
         },
@@ -75,7 +75,7 @@ export default {
         async load() {
           const {
             environmentTsconfigsSection,
-          } = await import("#project/environments/config/sections/environmentTsconfigsSection");
+          } = await import("#project/environments/config/sections/environmentTsconfigsSection.ts");
 
           return environmentTsconfigsSection;
         },
@@ -84,7 +84,7 @@ export default {
         async load() {
           const {
             executionSection,
-          } = await import("#project/environments/config/sections/executionSection");
+          } = await import("#project/environments/config/sections/executionSection.ts");
 
           return executionSection;
         },
@@ -93,7 +93,7 @@ export default {
         async load() {
           const {
             environmentGlobalsSection,
-          } = await import("#project/environments/config/sections/environmentGlobalsSection");
+          } = await import("#project/environments/config/sections/environmentGlobalsSection.ts");
 
           return environmentGlobalsSection;
         },
@@ -102,7 +102,7 @@ export default {
         async load() {
           const {
             environmentClaimsSection,
-          } = await import("#project/environments/config/sections/environmentClaimsSection");
+          } = await import("#project/environments/config/sections/environmentClaimsSection.ts");
 
           return environmentClaimsSection;
         },
@@ -111,7 +111,7 @@ export default {
         async load() {
           const {
             binSection,
-          } = await import("#project/environments/config/sections/binSection");
+          } = await import("#project/environments/config/sections/binSection.ts");
 
           return binSection;
         },
@@ -121,7 +121,7 @@ export default {
         async load() {
           const {
             binOptionsSection,
-          } = await import("#project/environments/config/sections/binOptionsSection");
+          } = await import("#project/environments/config/sections/binOptionsSection.ts");
 
           return binOptionsSection;
         },
@@ -130,7 +130,7 @@ export default {
         async load() {
           const {
             scriptsSection,
-          } = await import("#project/environments/config/sections/scriptsSection");
+          } = await import("#project/environments/config/sections/scriptsSection.ts");
 
           return scriptsSection;
         },
@@ -140,7 +140,7 @@ export default {
         async load() {
           const {
             scriptsOptionsSection,
-          } = await import("#project/environments/config/sections/scriptsOptionsSection");
+          } = await import("#project/environments/config/sections/scriptsOptionsSection.ts");
 
           return scriptsOptionsSection;
         },
@@ -149,7 +149,7 @@ export default {
         async load() {
           const {
             sourceSection,
-          } = await import("#project/environments/config/sections/sourceSection");
+          } = await import("#project/environments/config/sections/sourceSection.ts");
 
           return sourceSection;
         },
@@ -159,7 +159,7 @@ export default {
         async load() {
           const {
             sourceOptionsSection,
-          } = await import("#project/environments/config/sections/sourceOptionsSection");
+          } = await import("#project/environments/config/sections/sourceOptionsSection.ts");
 
           return sourceOptionsSection;
         },
@@ -168,7 +168,7 @@ export default {
         async load() {
           const {
             testsSection,
-          } = await import("#project/environments/config/sections/testsSection");
+          } = await import("#project/environments/config/sections/testsSection.ts");
 
           return testsSection;
         },
@@ -178,7 +178,7 @@ export default {
         async load() {
           const {
             testsOptionsSection,
-          } = await import("#project/environments/config/sections/testsOptionsSection");
+          } = await import("#project/environments/config/sections/testsOptionsSection.ts");
 
           return testsOptionsSection;
         },
@@ -187,7 +187,7 @@ export default {
         async load() {
           const {
             toolingSection,
-          } = await import("#project/environments/config/sections/toolingSection");
+          } = await import("#project/environments/config/sections/toolingSection.ts");
 
           return toolingSection;
         },
@@ -197,7 +197,7 @@ export default {
         async load() {
           const {
             toolingOptionsSection,
-          } = await import("#project/environments/config/sections/toolingOptionsSection");
+          } = await import("#project/environments/config/sections/toolingOptionsSection.ts");
 
           return toolingOptionsSection;
         },
@@ -206,7 +206,7 @@ export default {
         async load() {
           const {
             dataSection,
-          } = await import("#project/environments/config/sections/dataSection");
+          } = await import("#project/environments/config/sections/dataSection.ts");
 
           return dataSection;
         },
@@ -216,7 +216,7 @@ export default {
         async load() {
           const {
             dataOptionsSection,
-          } = await import("#project/environments/config/sections/dataOptionsSection");
+          } = await import("#project/environments/config/sections/dataOptionsSection.ts");
 
           return dataOptionsSection;
         },
@@ -225,7 +225,7 @@ export default {
         async load() {
           const {
             staticSection,
-          } = await import("#project/environments/config/sections/staticSection");
+          } = await import("#project/environments/config/sections/staticSection.ts");
 
           return staticSection;
         },
@@ -235,7 +235,7 @@ export default {
         async load() {
           const {
             staticOptionsSection,
-          } = await import("#project/environments/config/sections/staticOptionsSection");
+          } = await import("#project/environments/config/sections/staticOptionsSection.ts");
 
           return staticOptionsSection;
         },
@@ -244,7 +244,7 @@ export default {
         async load() {
           const {
             referenceSection,
-          } = await import("#project/environments/config/sections/referenceSection");
+          } = await import("#project/environments/config/sections/referenceSection.ts");
 
           return referenceSection;
         },
@@ -254,7 +254,7 @@ export default {
         async load() {
           const {
             referenceOptionsSection,
-          } = await import("#project/environments/config/sections/referenceOptionsSection");
+          } = await import("#project/environments/config/sections/referenceOptionsSection.ts");
 
           return referenceOptionsSection;
         },
@@ -264,7 +264,7 @@ export default {
         async load() {
           const {
             defineSection,
-          } = await import("#project/environments/config/sections/defineSection");
+          } = await import("#project/environments/config/sections/defineSection.ts");
 
           return defineSection;
         },
@@ -275,7 +275,7 @@ export default {
         async load() {
           const {
             runtimeSection,
-          } = await import("#project/environments/config/sections/runtimeSection");
+          } = await import("#project/environments/config/sections/runtimeSection.ts");
 
           return runtimeSection;
         },

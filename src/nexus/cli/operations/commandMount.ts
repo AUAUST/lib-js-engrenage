@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { Loadable } from "#foundation/modules/index";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { CommandMount } from "#nexus/cli/types/CommandMount";
+import type { Loadable } from "#foundation/modules/index.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { CommandMount } from "#nexus/cli/types/CommandMount.ts";
 
 /**
  * Declares a subcommand loading its declaration only once routing matches its

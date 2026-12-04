@@ -3,19 +3,19 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { runContext } from "#nexus/cli/operations/runContext";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { captureBinaryOutput } from "#tests/utils/captureBinaryOutput";
-import { createRunScope } from "#tests/utils/createRunScope";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runDefinition } from "#tests/utils/runDefinition";
-import { checkTypes } from "#tools/typescript/tsc/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { captureBinaryOutput } from "#tests/utils/captureBinaryOutput.ts";
+import { createRunScope } from "#tests/utils/createRunScope.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { checkTypes } from "#tools/typescript/tsc/index.ts";
+import { loadValidatedConfig } from "#workflows/config/index.ts";
 
-import tsc from "#bin/engrenage/actions/tsc";
-import engrenage from "#bin/engrenage/index";
+import tsc from "#bin/engrenage/actions/tsc.ts";
+import engrenage from "#bin/engrenage/index.ts";
 
 vi.mock(import("node:child_process"), { spy: true });
 

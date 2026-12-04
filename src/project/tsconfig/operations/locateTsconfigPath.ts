@@ -1,5 +1,5 @@
-import { locateFile, type ConfigResolver } from "#project/config/index";
-import type { File } from "#types/File";
+import { locateFile, type ConfigResolver } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 export async function locateTsconfigPath(
   config: ConfigResolver,

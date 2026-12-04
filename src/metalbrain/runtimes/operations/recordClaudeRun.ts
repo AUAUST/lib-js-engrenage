@@ -2,19 +2,19 @@ import {
   isMissingError,
   readTextFile,
   resolveWithin,
-} from "#foundation/filesystem/index";
-import { parseJson } from "#foundation/json/index";
-import { thoroughnessExtension } from "#metalbrain/runtimes/constants";
-import { parseThoroughnessState } from "#metalbrain/runtimes/hooks/index";
-import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript";
-import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun";
-import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls";
-import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask";
-import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun";
-import type { AgentRunThoroughness } from "#metalbrain/runtimes/types/AgentRunThoroughness";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#foundation/filesystem/index.ts";
+import { parseJson } from "#foundation/json/index.ts";
+import { thoroughnessExtension } from "#metalbrain/runtimes/constants.ts";
+import { parseThoroughnessState } from "#metalbrain/runtimes/hooks/index.ts";
+import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript.ts";
+import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
+import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
+import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
+import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
+import type { AgentRunThoroughness } from "#metalbrain/runtimes/types/AgentRunThoroughness.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 async function readRunThoroughness(
   directory: Directory,

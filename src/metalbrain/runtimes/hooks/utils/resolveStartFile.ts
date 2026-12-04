@@ -3,9 +3,9 @@ import { join } from "node:path";
 import {
   startsDirectory,
   statsDirectory,
-} from "#metalbrain/runtimes/hooks/constants";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#metalbrain/runtimes/hooks/constants.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * The file holding a tool call's start time, between its PreToolUse and

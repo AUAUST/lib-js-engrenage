@@ -1,7 +1,7 @@
-import { accessByVisibility } from "#project/package/constants";
-import type { PackageField } from "#project/package/types/PackageField";
-import type { Visibility } from "#project/package/types/Visibility";
-import type { PackageName } from "#types/PackageName";
+import { accessByVisibility } from "#project/package/constants.ts";
+import type { PackageField } from "#project/package/types/PackageField.ts";
+import type { Visibility } from "#project/package/types/Visibility.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 /**
  * The `package.json` fields every scope takes from its own config: its name

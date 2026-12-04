@@ -1,9 +1,9 @@
 import { posix } from "node:path";
 
 import { tsconfigFile } from "#constants";
-import type { LoadedConfig } from "#project/config/index";
-import type { TsconfigTarget } from "#project/tsconfig/index";
-import type { TsconfigStub } from "#tools/typescript/types/TsconfigStub";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { TsconfigTarget } from "#project/tsconfig/index.ts";
+import type { TsconfigStub } from "#tools/typescript/types/TsconfigStub.ts";
 
 async function listTargetStubs(
   config: LoadedConfig,

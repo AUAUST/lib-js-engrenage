@@ -1,8 +1,8 @@
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directories } from "#types/Directories";
-import type { Globs } from "#types/Globs";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export async function hasUnignoredFile({
   filesystem,

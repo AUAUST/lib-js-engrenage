@@ -7,7 +7,7 @@ import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { record } from "@auaust/toolkit/object";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const namespaces = ["foundation", "project"] as const;
 
@@ -17,12 +17,12 @@ function createProject(domains: number) {
   const files = namespaces.flatMap((namespace) => {
     return Array.from({ length: perNamespace }, (_, index) => {
       const domain = `src/${namespace}/d${index}`;
-      const peer = `#${namespace}/d${(index + 1) % perNamespace}/index`;
+      const peer = `#${namespace}/d${(index + 1) % perNamespace}/index.ts`;
 
       return [
         [
           `${domain}/index.ts`,
-          `export { value } from "#${namespace}/d${index}/utils/a";\nexport { value as peer } from "${peer}";\n`,
+          `export { value } from "#${namespace}/d${index}/utils/a.ts";\nexport { value as peer } from "${peer}";\n`,
         ],
         [`${domain}/utils/a.ts`, "export const value = 1;\n"],
       ] as const;
@@ -35,7 +35,7 @@ function createProject(domains: number) {
       type: "module",
       imports: record(
         namespaces.map((namespace) => {
-          return [`#${namespace}/*`, `./src/${namespace}/*.ts`] as const;
+          return [`#${namespace}/*`, `./src/${namespace}/*`] as const;
         }),
       ),
     }),

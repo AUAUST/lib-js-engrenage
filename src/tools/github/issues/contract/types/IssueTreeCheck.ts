@@ -1,7 +1,7 @@
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation";
-import type { ReadyIssue } from "#tools/github/issues/contract/types/ReadyIssue";
-import type { WalkedIssue } from "#tools/github/issues/contract/types/WalkedIssue";
+import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
+import type { ReadyIssue } from "#tools/github/issues/contract/types/ReadyIssue.ts";
+import type { WalkedIssue } from "#tools/github/issues/contract/types/WalkedIssue.ts";
 
 export interface IssueTreeCheck {
   readonly repository: string;

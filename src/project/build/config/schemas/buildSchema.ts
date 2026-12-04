@@ -1,19 +1,22 @@
 import { boolean, literal, picklist, union } from "valibot";
 
-import { isWithin, resolveWithin } from "#foundation/filesystem/index";
+import { isWithin, resolveWithin } from "#foundation/filesystem/index.ts";
 import {
   declare,
   declareObject,
   directorySchema,
   unset,
-} from "#foundation/options/index";
-import { buildToolNameSchema } from "#project/build/config/schemas/buildToolNameSchema";
-import { defaultBuildClean, defaultSourcemap } from "#project/build/constants";
-import type { BuildTool } from "#project/build/ports/BuildTool";
-import type { ResolvedDefine } from "#project/environments/index";
-import type { ResolvedTraits } from "#project/presets/index";
-import type { Tsconfig } from "#project/tsconfig/index";
-import type { Directory } from "#types/Directory";
+} from "#foundation/options/index.ts";
+import { buildToolNameSchema } from "#project/build/config/schemas/buildToolNameSchema.ts";
+import {
+  defaultBuildClean,
+  defaultSourcemap,
+} from "#project/build/constants.ts";
+import type { BuildTool } from "#project/build/ports/BuildTool.ts";
+import type { ResolvedDefine } from "#project/environments/index.ts";
+import type { ResolvedTraits } from "#project/presets/index.ts";
+import type { Tsconfig } from "#project/tsconfig/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 interface OutDirContext {
   readonly root: Directory;

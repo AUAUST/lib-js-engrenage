@@ -1,4 +1,4 @@
-import type { TagDeclaration } from "#project/docs/types/TagDeclaration";
+import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
 
 type SplitDocTag =
   | {

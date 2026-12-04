@@ -4,7 +4,7 @@ export {
   resolvePathAliases,
   syncEnvFile,
   typescript,
-} from "#tools/typescript/index";
+} from "#tools/typescript/index.ts";
 export type {
   ApiGroup,
   PathAlias,
@@ -15,4 +15,4 @@ export type {
   TsconfigProducer,
   TsconfigTarget,
   TypescriptOptions,
-} from "#tools/typescript/index";
+} from "#tools/typescript/index.ts";

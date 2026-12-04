@@ -1,8 +1,8 @@
 import { dirname } from "node:path";
 
-import { pathExists, resolve } from "#foundation/filesystem/index";
-import { linksFile } from "#tools/pnpm/constants";
-import type { Directory } from "#types/Directory";
+import { pathExists, resolve } from "#foundation/filesystem/index.ts";
+import { linksFile } from "#tools/pnpm/constants.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The nearest directory from `start` up holding a links record, found without

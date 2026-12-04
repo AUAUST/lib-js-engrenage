@@ -2,17 +2,17 @@ import { posix } from "node:path";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { readMetafile } from "#batiment/context/operations/readMetafile";
-import { namespaceMetadataFile } from "#batiment/scopes/constants";
+import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
+import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
 import {
   namespaceMetadataSchema,
   type DiscoveredNamespace,
-} from "#batiment/scopes/index";
-import { filesIn, type Filesystem } from "#foundation/filesystem/index";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { Directories } from "#types/Directories";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+} from "#batiment/scopes/index.ts";
+import { filesIn, type Filesystem } from "#foundation/filesystem/index.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 async function readNamespace(
   filesystem: Filesystem,

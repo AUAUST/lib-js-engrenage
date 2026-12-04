@@ -1,5 +1,5 @@
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
 
 export default defineConvention({
   sections: { entities: "entities" },

@@ -1,9 +1,9 @@
 import { packages } from "#constants";
-import { runGateBinary, type GateResult } from "#project/gate/index";
-import { resolveTscArguments } from "#tools/typescript/operations/resolveTscArguments";
-import { describeUncheckedInstances } from "#tools/typescript/utils/describeUncheckedInstances";
-import { describeUncheckedTests } from "#tools/typescript/utils/describeUncheckedTests";
-import type { LoadedConfig } from "#project/config/index";
+import { runGateBinary, type GateResult } from "#project/gate/index.ts";
+import { resolveTscArguments } from "#tools/typescript/operations/resolveTscArguments.ts";
+import { describeUncheckedInstances } from "#tools/typescript/utils/describeUncheckedInstances.ts";
+import { describeUncheckedTests } from "#tools/typescript/utils/describeUncheckedTests.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function checkTypes(config: LoadedConfig): Promise<GateResult> {
   const { runs, skipped, skippedTests } = await resolveTscArguments(config, []);

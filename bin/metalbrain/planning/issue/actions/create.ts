@@ -1,6 +1,6 @@
-import { settleChanges } from "#project/sync/index";
-import { createDraft } from "#tools/github/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { settleChanges } from "#project/sync/index.ts";
+import { createDraft } from "#tools/github/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function (
   type: string,

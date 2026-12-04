@@ -3,10 +3,10 @@ import {
   backlogDirectory,
   legacyBacklogExtension,
   legacyBacklogIndex,
-} from "#metalbrain/backlog/constants";
-import { createRecordGroup } from "#metalbrain/records/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { File } from "#types/File";
+} from "#metalbrain/backlog/constants.ts";
+import { createRecordGroup } from "#metalbrain/records/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Stages the backlog category `name` with `purpose` and no entries, as

@@ -2,16 +2,16 @@ import { basename, extname } from "node:path";
 
 import { entries, freeze, getOwn, record } from "@auaust/toolkit/object";
 
-import { entryRoleName } from "#batiment/roles/constants";
-import { getRootEntryFile } from "#batiment/structure/utils/getRootEntryFile";
-import { isPlaced } from "#batiment/structure/utils/isPlaced";
-import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { NamespaceFileNames } from "#batiment/structure/types/NamespaceFileNames";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
-import type { StructureRole } from "#batiment/structure/types/StructureRole";
-import type { File } from "#types/File";
+import { entryRoleName } from "#batiment/roles/constants.ts";
+import { getRootEntryFile } from "#batiment/structure/utils/getRootEntryFile.ts";
+import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
+import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { NamespaceFileNames } from "#batiment/structure/types/NamespaceFileNames.ts";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type { StructureRole } from "#batiment/structure/types/StructureRole.ts";
+import type { File } from "#types/File.ts";
 
 const subpathPrefix = "./";
 const internalsSubpath = "internals";

@@ -1,4 +1,4 @@
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 /**
  * A file option's value, with whether the user configured the file or its

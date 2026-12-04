@@ -1,4 +1,4 @@
-import type { LayerLoader } from "#nexus/cli/types/LayerLoader";
+import type { LayerLoader } from "#nexus/cli/types/LayerLoader.ts";
 
 /**
  * A positional argument of a command, its value an `Item`, a list of them when

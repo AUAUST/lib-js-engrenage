@@ -4,21 +4,24 @@ import { array, optional, string } from "valibot";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { emptyObjectFile } from "#foundation/json/constants";
-import { readJsonValue, writeJsonValue } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
+import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { readJsonValue, writeJsonValue } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
 import {
   claudeHiddenAttribution,
   claudeHookMarkers,
   claudeHooks,
   claudePermissions,
   claudeSettingsFile,
-} from "#metalbrain/runtimes/constants";
-import { syncHooks, type SubagentCacheTtl } from "#metalbrain/runtimes/index";
-import { jsonIndentation } from "#project/format/constants";
-import { hookRoots } from "#tools/metalbrain/constants";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { LoadedConfig } from "#project/config/index";
+} from "#metalbrain/runtimes/constants.ts";
+import {
+  syncHooks,
+  type SubagentCacheTtl,
+} from "#metalbrain/runtimes/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
+import { hookRoots } from "#tools/metalbrain/constants.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 async function syncAttribution(
   config: {

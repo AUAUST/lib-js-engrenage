@@ -1,5 +1,5 @@
-import { lefthookFile } from "#tools/lefthook/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import { lefthookFile } from "#tools/lefthook/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns `lefthook.yml` and syncs it.
@@ -24,7 +24,7 @@ export default {
         async load() {
           const {
             syncLefthookConfig,
-          } = await import("#tools/lefthook/setup/syncLefthookConfig");
+          } = await import("#tools/lefthook/setup/syncLefthookConfig.ts");
 
           return syncLefthookConfig;
         },

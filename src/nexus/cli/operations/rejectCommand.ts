@@ -1,12 +1,12 @@
 import { join } from "@auaust/toolkit/array";
 
-import { helpCommandName } from "#nexus/cli/constants";
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import { describeFailures } from "#nexus/cli/utils/describeFailures";
-import { suggestName } from "#nexus/cli/utils/suggestName";
-import type { createCommandLookup } from "#nexus/cli/operations/createCommandLookup";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
+import { helpCommandName } from "#nexus/cli/constants.ts";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
+import { suggestName } from "#nexus/cli/utils/suggestName.ts";
+import type { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
 
 /**
  * The usage error for `name`, which no subcommand of `declaration` at `path`

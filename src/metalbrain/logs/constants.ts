@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { facts } from "#metalbrain/records/constants";
-import type { RecordKind } from "#metalbrain/records/index";
-import type { Globs } from "#types/Globs";
+import { facts } from "#metalbrain/records/constants.ts";
+import type { RecordKind } from "#metalbrain/records/index.ts";
+import type { Globs } from "#types/Globs.ts";
 
 const subject = freeze({
   type: "text",

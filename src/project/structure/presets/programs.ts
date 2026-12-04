@@ -1,6 +1,6 @@
-import { program } from "#project/roles/index";
-import { commands } from "#project/structure/presets/commands";
-import type { RecursiveLayout } from "#batiment/structure/index";
+import { program } from "#project/roles/index.ts";
+import { commands } from "#project/structure/presets/commands.ts";
+import type { RecursiveLayout } from "#batiment/structure/index.ts";
 
 /**
  * Programs a directory source mounts: every directory of the environment root

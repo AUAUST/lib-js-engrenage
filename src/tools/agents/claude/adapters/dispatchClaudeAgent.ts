@@ -7,9 +7,9 @@ import {
   string,
 } from "valibot";
 
-import { spawnProcess } from "#foundation/processes/index";
-import { claudeBinary } from "#metalbrain/runtimes/constants";
-import type { AgentDispatch, AgentReport } from "#metalbrain/runtimes/index";
+import { spawnProcess } from "#foundation/processes/index.ts";
+import { claudeBinary } from "#metalbrain/runtimes/constants.ts";
+import type { AgentDispatch, AgentReport } from "#metalbrain/runtimes/index.ts";
 
 const resultSchema = looseObject({
   session_id: string(),

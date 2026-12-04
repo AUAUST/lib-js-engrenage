@@ -1,9 +1,9 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { createEmittedManifest } from "#project/build/index";
-import type { Plugin } from "#tools/vite/types/Plugin";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { createEmittedManifest } from "#project/build/index.ts";
+import type { Plugin } from "#tools/vite/types/Plugin.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export function createEmittedManifestPlugin(
   name: string,

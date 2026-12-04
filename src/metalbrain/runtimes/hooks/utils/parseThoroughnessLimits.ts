@@ -1,7 +1,7 @@
-import { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber";
-import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord";
-import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel";
-import type { ThoroughnessLimits } from "#metalbrain/runtimes/types/ThoroughnessLimits";
+import { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber.ts";
+import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
+import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel.ts";
+import type { ThoroughnessLimits } from "#metalbrain/runtimes/types/ThoroughnessLimits.ts";
 
 function fail(path: string, expected: string): never {
   throw new Error(`Thoroughness limits: ${path} must be ${expected}`);

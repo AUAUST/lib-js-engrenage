@@ -1,4 +1,4 @@
-import type { GlobGroup } from "#types/GlobGroup";
+import type { GlobGroup } from "#types/GlobGroup.ts";
 
 // @debt a domain contract held as a global type; belongs to the lowest domain owning it
 /**

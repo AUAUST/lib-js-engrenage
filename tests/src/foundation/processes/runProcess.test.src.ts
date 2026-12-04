@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { runProcess } from "#foundation/processes/operations/runProcess";
+import { runProcess } from "#foundation/processes/operations/runProcess.ts";
 
 describe("runProcess", () => {
   test("returns the output of a succeeding command", async () => {

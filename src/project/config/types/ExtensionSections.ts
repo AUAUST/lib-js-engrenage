@@ -1,5 +1,5 @@
-import type { Extension } from "#project/config/types/Extension";
-import type { KeyDeclaration } from "#project/config/types/KeyDeclaration";
+import type { Extension } from "#project/config/types/Extension.ts";
+import type { KeyDeclaration } from "#project/config/types/KeyDeclaration.ts";
 
 /**
  * The resolved section of each config key `E` owns, by key; empty for an

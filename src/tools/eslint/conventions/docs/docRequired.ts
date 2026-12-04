@@ -1,5 +1,5 @@
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { defineDocRequirementRule } from "#tools/eslint/utils/defineDocRequirementRule";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { defineDocRequirementRule } from "#tools/eslint/utils/defineDocRequirementRule.ts";
 
 export default defineConvention({
   files: ["files.src"],

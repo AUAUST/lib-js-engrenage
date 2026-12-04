@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig";
-import { loadInfoRules } from "#tools/eslint/operations/loadInfoRules";
-import type { Options } from "#tools/eslint/types/Options";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
+import { loadInfoRules } from "#tools/eslint/operations/loadInfoRules.ts";
+import type { Options } from "#tools/eslint/types/Options.ts";
 
 declare global {
   namespace Engrenage {

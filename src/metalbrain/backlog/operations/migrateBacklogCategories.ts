@@ -4,18 +4,18 @@ import { stringify } from "yaml";
 
 import { isString } from "@auaust/toolkit";
 
-import { splitSections } from "#foundation/markdown/index";
+import { splitSections } from "#foundation/markdown/index.ts";
 import {
   backlog,
   backlogDirectory,
   backlogReferenceFiles,
   legacyBacklogExtension,
   legacyBacklogIndex,
-} from "#metalbrain/backlog/constants";
-import { recordFileExtension } from "#metalbrain/records/constants";
-import { createRecordId, listRecordIds } from "#metalbrain/records/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Globs } from "#types/Globs";
+} from "#metalbrain/backlog/constants.ts";
+import { recordFileExtension } from "#metalbrain/records/constants.ts";
+import { createRecordId, listRecordIds } from "#metalbrain/records/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Globs } from "#types/Globs.ts";
 
 type LegacyValue = string | readonly string[];
 

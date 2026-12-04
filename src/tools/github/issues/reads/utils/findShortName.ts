@@ -1,4 +1,4 @@
-import type { StemContext } from "#tools/github/issues/reads/types/StemContext";
+import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
 
 export function findShortName(
   repository: string,

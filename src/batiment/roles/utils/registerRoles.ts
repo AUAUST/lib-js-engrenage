@@ -2,18 +2,18 @@ import { isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 import { uncapitalize } from "@auaust/toolkit/string";
 
-import { roleSchema } from "#batiment/roles/config/schemas/roleSchema";
+import { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
 import {
   roleCompanionPlaceholders,
   roleFilePlaceholders,
-} from "#batiment/roles/constants";
-import { completeRole } from "#batiment/roles/utils/completeRole";
-import { isLocatedRoleFile } from "#batiment/roles/utils/isLocatedRoleFile";
-import { listRolePlaceholders } from "#batiment/roles/utils/listRolePlaceholders";
-import type { Role } from "#batiment/roles/types/Role";
-import type { RoleRegistry } from "#batiment/roles/types/RoleRegistry";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+} from "#batiment/roles/constants.ts";
+import { completeRole } from "#batiment/roles/utils/completeRole.ts";
+import { isLocatedRoleFile } from "#batiment/roles/utils/isLocatedRoleFile.ts";
+import { listRolePlaceholders } from "#batiment/roles/utils/listRolePlaceholders.ts";
+import type { Role } from "#batiment/roles/types/Role.ts";
+import type { RoleRegistry } from "#batiment/roles/types/RoleRegistry.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 function assertPlaceholders(
   globs: Glob | Globs | undefined,

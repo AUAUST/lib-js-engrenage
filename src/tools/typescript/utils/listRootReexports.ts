@@ -7,11 +7,11 @@ import {
   collectStructureNodes,
   getRootDirectory,
   type NamespaceStructure,
-} from "#batiment/structure/index";
-import type { ReexportMode } from "#batiment/roles/index";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
+import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
+import type { File } from "#types/File.ts";
 
 const subpathPrefix = "./";
 

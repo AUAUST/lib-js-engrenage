@@ -4,10 +4,13 @@ import {
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index";
-import { loadValidatedConfig, type LoadedConfig } from "#project/config/index";
-import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError";
-import type { File } from "#types/File";
+} from "#metalbrain/runtimes/index.ts";
+import {
+  loadValidatedConfig,
+  type LoadedConfig,
+} from "#project/config/index.ts";
+import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError.ts";
+import type { File } from "#types/File.ts";
 
 const payloadSchema = looseObject({
   cwd: string(),
@@ -23,7 +26,7 @@ async function describeEdit(
   const {
     formatAdvisoryMessages,
     listAdvisoryMessages,
-  } = await import("#tools/eslint/index");
+  } = await import("#tools/eslint/index.ts");
 
   try {
     return formatAdvisoryMessages(

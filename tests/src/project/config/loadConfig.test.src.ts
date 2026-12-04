@@ -2,15 +2,15 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { readRawConfig } from "#project/config/operations/readRawConfig";
-import { validateConfig } from "#project/config/operations/validateConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { getFixture } from "#tests/utils/getFixture";
-import type { Resolver } from "#foundation/options/index";
-import type { ConfigContext } from "#project/config/types/ConfigContext";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { readRawConfig } from "#project/config/operations/readRawConfig.ts";
+import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import type { Resolver } from "#foundation/options/index.ts";
+import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
 
 describe("loadConfig", () => {
   test("caches a config per reporter and reports through the load's reporter", async () => {

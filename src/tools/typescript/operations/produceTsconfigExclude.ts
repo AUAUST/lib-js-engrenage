@@ -3,23 +3,26 @@ import { posix } from "node:path";
 import { iterable } from "@auaust/toolkit";
 import { isNonEmptyArray, toArray } from "@auaust/toolkit/array";
 
-import { filesIn, withExtensions } from "#foundation/filesystem/index";
-import { resolveListOption } from "#foundation/options/index";
+import { filesIn, withExtensions } from "#foundation/filesystem/index.ts";
+import { resolveListOption } from "#foundation/options/index.ts";
 import {
   readEnvironmentLanguages,
   type LanguageEntry,
-} from "#project/environments/index";
-import { toTsconfigGlobs, type TsconfigTarget } from "#project/tsconfig/index";
-import { isBelow } from "#tools/typescript/utils/isBelow";
-import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath";
-import type { EnvironmentInstance } from "#batiment/environments/index";
-import type { JsonEdit } from "#foundation/json/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { Files } from "#types/Files";
-import type { Glob } from "#types/Glob";
+} from "#project/environments/index.ts";
+import {
+  toTsconfigGlobs,
+  type TsconfigTarget,
+} from "#project/tsconfig/index.ts";
+import { isBelow } from "#tools/typescript/utils/isBelow.ts";
+import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
+import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
+import type { EnvironmentInstance } from "#batiment/environments/index.ts";
+import type { JsonEdit } from "#foundation/json/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Files } from "#types/Files.ts";
+import type { Glob } from "#types/Glob.ts";
 
 function listChildDirectories(files: Files, dir: Directory): Directories {
   return toArray(

@@ -1,4 +1,4 @@
-import { createTagPreset } from "#project/docs/utils/createTagPreset";
+import { createTagPreset } from "#project/docs/utils/createTagPreset.ts";
 
 /**
  * Declares `@typedef`: a required `{type}` and the name of the type it

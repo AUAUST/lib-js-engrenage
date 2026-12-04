@@ -5,13 +5,13 @@ import { iterable } from "@auaust/toolkit";
 import { sort } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { resolve, toPosixPath } from "#foundation/filesystem/index";
-import { isPackageAlias } from "#project/tsconfig/utils/isPackageAlias";
-import type { PathAlias } from "#project/tsconfig/types/PathAlias";
-import type { PathAliases } from "#project/tsconfig/types/PathAliases";
-import type { Paths } from "#project/tsconfig/types/Paths";
-import type { Directory } from "#types/Directory";
-import type { PackageName } from "#types/PackageName";
+import { resolve, toPosixPath } from "#foundation/filesystem/index.ts";
+import { isPackageAlias } from "#project/tsconfig/utils/isPackageAlias.ts";
+import type { PathAlias } from "#project/tsconfig/types/PathAlias.ts";
+import type { PathAliases } from "#project/tsconfig/types/PathAliases.ts";
+import type { Paths } from "#project/tsconfig/types/Paths.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 function toEntryName(
   packageName: PackageName,

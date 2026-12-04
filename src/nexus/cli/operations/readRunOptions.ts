@@ -1,9 +1,9 @@
 import { isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
-import type { createRunOptions } from "#nexus/cli/operations/createRunOptions";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues";
+import type { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
 
 /**
  * Reads the value of each of `runOptions` that `values` holds.

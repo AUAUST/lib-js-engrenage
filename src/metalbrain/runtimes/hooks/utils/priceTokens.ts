@@ -1,5 +1,5 @@
-import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens";
-import type { Prices } from "#metalbrain/runtimes/types/Prices";
+import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens.ts";
+import type { Prices } from "#metalbrain/runtimes/types/Prices.ts";
 
 const tokensPerPrice = 1_000_000;
 

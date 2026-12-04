@@ -2,10 +2,10 @@ import { describe, expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { createFilesystem } from "#foundation/filesystem/index";
-import { createProjectConfig } from "#project/config/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { createProjectConfig } from "#project/config/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 describe("context driver", () => {
   test("discovers once for every consumer of one config context", async () => {

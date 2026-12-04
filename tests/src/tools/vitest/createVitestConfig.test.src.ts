@@ -11,17 +11,17 @@ import { startVitest, type Vitest } from "vitest/node";
 
 import { flatMap, map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { testsetup } from "#project/roles/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { getFixture } from "#tests/utils/getFixture";
-import { defineViteConfig } from "#tools/vite/config/defineViteConfig";
-import { createViteConfig } from "#tools/vite/operations/createViteConfig";
-import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig";
-import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig";
-import { createVitestLayer } from "#tools/vitest/operations/createVitestLayer";
-import type { Options } from "#tools/vitest/types/Options";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { testsetup } from "#project/roles/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { defineViteConfig } from "#tools/vite/config/defineViteConfig.ts";
+import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
+import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig.ts";
+import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig.ts";
+import { createVitestLayer } from "#tools/vitest/operations/createVitestLayer.ts";
+import type { Options } from "#tools/vitest/types/Options.ts";
 
 const root = getFixture("vitest");
 

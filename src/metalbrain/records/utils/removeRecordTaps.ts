@@ -1,8 +1,8 @@
 import { isMap, isSeq } from "yaml";
 
-import { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps";
-import type { RecordDocument } from "#metalbrain/records/types/RecordDocument";
-import type { RecordTap } from "#metalbrain/records/types/RecordTap";
+import { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";
+import type { RecordDocument } from "#metalbrain/records/types/RecordDocument.ts";
+import type { RecordTap } from "#metalbrain/records/types/RecordTap.ts";
 
 /**
  * Removes the taps of the entry `id` from the `taps` list of `record`, the list

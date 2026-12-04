@@ -2,11 +2,11 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
 
 function sourcePath(path: string): string {
   return fileURLToPath(new URL(`../../../../${path}`, import.meta.url));

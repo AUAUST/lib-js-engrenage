@@ -1,4 +1,4 @@
-import type { RoleLocationMember } from "#batiment/roles/types/RoleLocationMember";
+import type { RoleLocationMember } from "#batiment/roles/types/RoleLocationMember.ts";
 
 /**
  * Where a role applies: its top-level namespace, the namespaces and domains

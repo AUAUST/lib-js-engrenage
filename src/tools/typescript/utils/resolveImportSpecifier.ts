@@ -1,9 +1,9 @@
 import { max } from "@auaust/toolkit/math";
 import { entries } from "@auaust/toolkit/object";
 
-import { resolveImportTarget } from "#foundation/modules/index";
-import type { SubpathImports } from "#project/package/index";
-import type { File } from "#types/File";
+import { resolveImportTarget } from "#foundation/modules/index.ts";
+import type { SubpathImports } from "#project/package/index.ts";
+import type { File } from "#types/File.ts";
 
 interface Match {
   readonly specifier: string;

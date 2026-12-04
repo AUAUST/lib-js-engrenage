@@ -1,4 +1,4 @@
-import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration";
+import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
 
 /**
  * Describes a positional argument as usage text, such as `<name>`, `[name]`

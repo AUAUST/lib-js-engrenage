@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 // @debt `lefthook.yml` is read and written at the project root, though in a monorepo sub-package it belongs at the git root
 export const lefthookFile = "lefthook.yml" satisfies File;

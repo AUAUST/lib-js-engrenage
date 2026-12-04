@@ -1,9 +1,9 @@
 import { join } from "@auaust/toolkit/array";
 
-import { describeHelpPaths } from "#nexus/cli/utils/describeHelpPaths";
-import { describeHelpUsage } from "#nexus/cli/utils/describeHelpUsage";
-import { helpTree } from "#nexus/cli/utils/helpTree";
-import { listHelpRules } from "#nexus/cli/utils/listHelpRules";
+import { describeHelpPaths } from "#nexus/cli/utils/describeHelpPaths.ts";
+import { describeHelpUsage } from "#nexus/cli/utils/describeHelpUsage.ts";
+import { helpTree } from "#nexus/cli/utils/helpTree.ts";
+import { listHelpRules } from "#nexus/cli/utils/listHelpRules.ts";
 import {
   dataEntry,
   lineEntry,
@@ -14,12 +14,12 @@ import {
   type ReportContent,
   type ReportSpan,
   type TableRow,
-} from "#nexus/reports/index";
-import type { HelpArgument } from "#nexus/cli/types/HelpArgument";
-import type { HelpContract } from "#nexus/cli/types/HelpContract";
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
-import type { HelpListing } from "#nexus/cli/types/HelpListing";
-import type { HelpOption } from "#nexus/cli/types/HelpOption";
+} from "#nexus/reports/index.ts";
+import type { HelpArgument } from "#nexus/cli/types/HelpArgument.ts";
+import type { HelpContract } from "#nexus/cli/types/HelpContract.ts";
+import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
+import type { HelpListing } from "#nexus/cli/types/HelpListing.ts";
+import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
 
 const columns = [{ align: "start" }, { align: "start" }] as const;
 

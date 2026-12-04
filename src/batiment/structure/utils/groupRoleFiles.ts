@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 // @debt `getStructureCardinality` groups the same assignments by role again; it could take these groups instead
 export function groupRoleFiles(

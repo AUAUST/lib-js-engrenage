@@ -18,13 +18,13 @@ import {
   readTextFile,
   toPosixPath,
   type Filesystem,
-} from "#foundation/filesystem/index";
-import { createAccessors } from "#foundation/options/index";
-import { noInputsDiagnostic } from "#project/tsconfig/constants";
-import type { Paths } from "#project/tsconfig/types/Paths";
-import type { Tsconfig } from "#project/tsconfig/types/Tsconfig";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#foundation/filesystem/index.ts";
+import { createAccessors } from "#foundation/options/index.ts";
+import { noInputsDiagnostic } from "#project/tsconfig/constants.ts";
+import type { Paths } from "#project/tsconfig/types/Paths.ts";
+import type { Tsconfig } from "#project/tsconfig/types/Tsconfig.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 interface Compiler {
   readonly formatDiagnostics: typeof formatDiagnostics;

@@ -1,8 +1,11 @@
-import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles/index";
-import { filesIn, type Filesystem } from "#foundation/filesystem/index";
-import { testsetup } from "#project/roles/index";
-import type { Directories } from "#types/Directories";
-import type { Files } from "#types/Files";
+import {
+  listStaticFileGlobs,
+  type ResolvedRoles,
+} from "#batiment/roles/index.ts";
+import { filesIn, type Filesystem } from "#foundation/filesystem/index.ts";
+import { testsetup } from "#project/roles/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Files } from "#types/Files.ts";
 
 export async function findSetupFiles({
   dirs,

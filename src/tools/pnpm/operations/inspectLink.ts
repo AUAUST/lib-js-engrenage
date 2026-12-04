@@ -1,11 +1,11 @@
-import { pathExists } from "#foundation/filesystem/index";
-import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest";
-import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink";
-import { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget";
-import { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks";
-import type { Link } from "#tools/pnpm/types/Link";
-import type { LinkInspection } from "#tools/pnpm/types/LinkInspection";
-import type { Directory } from "#types/Directory";
+import { pathExists } from "#foundation/filesystem/index.ts";
+import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
+import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
+import { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget.ts";
+import { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
+import type { Link } from "#tools/pnpm/types/Link.ts";
+import type { LinkInspection } from "#tools/pnpm/types/LinkInspection.ts";
+import type { Directory } from "#types/Directory.ts";
 
 async function readExecutablesHold(root: Directory, directory: Directory) {
   const links = listExecutableLinks(root, await readPackageManifest(directory));

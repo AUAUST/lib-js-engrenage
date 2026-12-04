@@ -5,14 +5,14 @@ import { describe, expect, test } from "vitest";
 import {
   createProjectConfig,
   type ConfigResolver,
-} from "#project/config/index";
+} from "#project/config/index.ts";
 import {
   discoverDeclaredEnvironment,
   discoverEnvironment,
   listEnvironmentEntries,
-} from "#project/environments/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+} from "#project/environments/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 function loadProject() {
   const project = createTemporaryProject({

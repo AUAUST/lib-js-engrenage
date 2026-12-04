@@ -1,4 +1,4 @@
-import type { StackEntry } from "#nexus/reports/types/StackEntry";
+import type { StackEntry } from "#nexus/reports/types/StackEntry.ts";
 
 /**
  * An entry reporting an error's stack `trace`.

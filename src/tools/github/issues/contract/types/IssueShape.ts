@@ -1,4 +1,4 @@
-import type { IssueShapeAudience } from "#tools/github/issues/contract/types/IssueShapeAudience";
+import type { IssueShapeAudience } from "#tools/github/issues/contract/types/IssueShapeAudience.ts";
 
 export interface IssueShape {
   readonly summary: string;

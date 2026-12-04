@@ -1,7 +1,7 @@
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import type { InputScope } from "#project/config/types/InputScope";
+import type { InputScope } from "#project/config/types/InputScope.ts";
 
 /**
  * Checks that every key of `values` but `fields` is a config input a workspace

@@ -1,11 +1,11 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { NamespaceKind } from "#batiment/scopes/index";
+import type { NamespaceKind } from "#batiment/scopes/index.ts";
 import type {
   EnvironmentPresetEntry,
   LanguageEntry,
-} from "#project/environments/index";
-import type { Glob } from "#types/Glob";
+} from "#project/environments/index.ts";
+import type { Glob } from "#types/Glob.ts";
 
 export const themeLayoutGlob = "layout/theme.liquid" satisfies Glob;
 

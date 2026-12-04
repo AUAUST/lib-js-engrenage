@@ -2,9 +2,9 @@ import { stringify } from "yaml";
 
 import { isString } from "@auaust/toolkit";
 
-import { backlogReferenceFiles } from "#metalbrain/backlog/constants";
-import { recordKinds } from "#metalbrain/kinds/constants";
-import { renamedRecordIdsFile } from "#metalbrain/records/constants";
+import { backlogReferenceFiles } from "#metalbrain/backlog/constants.ts";
+import { recordKinds } from "#metalbrain/kinds/constants.ts";
+import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
 import {
   createRecordId,
   isLegacyRecordId,
@@ -13,10 +13,10 @@ import {
   readRenamedRecordIds,
   writeRecordIndex,
   type RecordKind,
-} from "#metalbrain/records/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+} from "#metalbrain/records/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 const quotePattern = /(?<![\w-])\d{6}-[\da-f]{4}(?![\w-])/gu;
 

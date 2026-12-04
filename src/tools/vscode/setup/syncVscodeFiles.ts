@@ -14,30 +14,30 @@ import {
   toReversed,
 } from "@auaust/toolkit/array";
 
-import { resolveDataFile } from "#foundation/data/index";
-import { toPosixPath, type Filesystem } from "#foundation/filesystem/index";
-import { emptyObjectFile } from "#foundation/json/constants";
+import { resolveDataFile } from "#foundation/data/index.ts";
+import { toPosixPath, type Filesystem } from "#foundation/filesystem/index.ts";
+import { emptyObjectFile } from "#foundation/json/constants.ts";
 import {
   applyJsonEdits,
   flattenJsonObject,
   readJsonValue,
   writeJsonValue,
   type JsonEdit,
-} from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
-import { jsonIndentation } from "#project/format/constants";
+} from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
 import {
   eslintIntegration,
   extensionsFile,
   metadataSchemas,
   settingsFile,
-} from "#tools/vscode/constants";
-import { findIntegrations } from "#tools/vscode/utils/findIntegrations";
-import type { LoadedConfig } from "#project/config/index";
-import type { Integration } from "#tools/vscode/types/Integration";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Glob } from "#types/Glob";
+} from "#tools/vscode/constants.ts";
+import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Integration } from "#tools/vscode/types/Integration.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Glob } from "#types/Glob.ts";
 
 interface SettingEdit extends JsonEdit {
   identifier?: string;
@@ -290,7 +290,7 @@ async function isEnabled(
 }
 
 async function loadEslintInfoRules(root: Directory): Promise<string[]> {
-  const { loadInfoRules } = await import("#tools/eslint/index");
+  const { loadInfoRules } = await import("#tools/eslint/index.ts");
 
   return loadInfoRules(root);
 }

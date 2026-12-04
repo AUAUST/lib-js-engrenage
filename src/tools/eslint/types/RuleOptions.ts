@@ -1,4 +1,4 @@
-import type { Rules } from "#tools/eslint/types/Rules";
+import type { Rules } from "#tools/eslint/types/Rules.ts";
 
 /**
  * The options of rule `Id`, without its severity; `never` for a rule

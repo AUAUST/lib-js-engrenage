@@ -1,7 +1,7 @@
 import {
   chainSeparator,
   partSeparator,
-} from "#tools/github/issues/contract/constants";
+} from "#tools/github/issues/contract/constants.ts";
 
 export function renderHeader(
   chain: readonly string[],

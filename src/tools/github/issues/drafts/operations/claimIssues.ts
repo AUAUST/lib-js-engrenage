@@ -1,31 +1,31 @@
 import { Document } from "yaml";
 
-import { formatChanges } from "#project/sync/index";
-import { createGithubClient } from "#tools/github/issues/api/index";
-import { issueContracts } from "#tools/github/issues/contract/constants";
+import { formatChanges } from "#project/sync/index.ts";
+import { createGithubClient } from "#tools/github/issues/api/index.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import {
   fetchIssue,
   findContractMeaning,
   type IssueAccess,
   type IssueContract,
-} from "#tools/github/issues/contract/index";
-import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
-import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
-import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
-import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions";
-import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
-import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest";
-import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft";
-import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
-import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody";
+} from "#tools/github/issues/contract/index.ts";
+import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
+import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
+import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";
+import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions.ts";
+import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue.ts";
+import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest.ts";
+import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
+import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
+import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody.ts";
 import {
   locateDraft,
   parseStem,
   refreshAfterWrites,
   resolveStem,
-} from "#tools/github/issues/reads/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
+} from "#tools/github/issues/reads/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 
 function toClaimedIssue(stem: string, context: DraftsContext) {
   const parsed = parseStem(stem);

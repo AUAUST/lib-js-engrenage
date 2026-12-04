@@ -1,6 +1,6 @@
-import { loadFormatter } from "#project/format/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { LoadedConfig } from "#project/config/index";
+import { loadFormatter } from "#project/format/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function formatChanges(
   config: LoadedConfig,

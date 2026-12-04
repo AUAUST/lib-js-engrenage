@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep";
-import { createPrompter } from "#workflows/init/operations/createPrompter";
-import { createStepContext } from "#workflows/init/operations/createStepContext";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
+import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
+import { createStepContext } from "#workflows/init/operations/createStepContext.ts";
 
 test("offers the default rules of an active extension, preselected", async () => {
   const project = createTemporaryProject({

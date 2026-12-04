@@ -1,4 +1,4 @@
-import type { ProvidedEntry } from "#nexus/cli/types/ProvidedEntry";
+import type { ProvidedEntry } from "#nexus/cli/types/ProvidedEntry.ts";
 
 /**
  * The subcommands one source of a group provides, and whether they yield to the

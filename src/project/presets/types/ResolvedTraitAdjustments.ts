@@ -1,4 +1,4 @@
-import type { Trait } from "#project/presets/types/Trait";
+import type { Trait } from "#project/presets/types/Trait.ts";
 
 export interface ResolvedTraitAdjustments {
   readonly enable: readonly Trait[];

@@ -1,9 +1,9 @@
-import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration";
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry";
-import type { CommandLoader } from "#nexus/cli/types/CommandLoader";
-import type { LayerLoader } from "#nexus/cli/types/LayerLoader";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
-import type { ScenarioPrinters } from "#nexus/scenarios/index";
+import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
+import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
+import type { CommandLoader } from "#nexus/cli/types/CommandLoader.ts";
+import type { LayerLoader } from "#nexus/cli/types/LayerLoader.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { ScenarioPrinters } from "#nexus/scenarios/index.ts";
 
 /**
  * A command whose arguments and options nexus parses, or a group of subcommands.

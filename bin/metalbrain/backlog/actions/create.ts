@@ -1,6 +1,6 @@
-import { createBacklogCategory } from "#metalbrain/backlog/index";
-import { settleChanges } from "#project/sync/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { createBacklogCategory } from "#metalbrain/backlog/index.ts";
+import { settleChanges } from "#project/sync/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function (
   category: string,

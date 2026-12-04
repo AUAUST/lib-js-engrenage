@@ -1,6 +1,6 @@
-import { runGateProcess } from "#project/gate/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { GateStep } from "#workflows/gate/apis/GateStep";
+import { runGateProcess } from "#project/gate/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
 
 export async function listCommandSteps(
   config: LoadedConfig,

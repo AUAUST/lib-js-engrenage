@@ -1,4 +1,4 @@
-import { defineRestriction } from "#tools/eslint/utils/defineRestriction";
+import { defineRestriction } from "#tools/eslint/utils/defineRestriction.ts";
 
 export default defineRestriction({
   selector: "Program",

@@ -1,5 +1,5 @@
-import type { ResolvedRoleContract } from "#batiment/roles/types/ResolvedRoleContract";
-import type { RoleInput } from "#batiment/roles/types/RoleInput";
+import type { ResolvedRoleContract } from "#batiment/roles/types/ResolvedRoleContract.ts";
+import type { RoleInput } from "#batiment/roles/types/RoleInput.ts";
 
 export interface RoleDefinition extends Omit<
   ResolvedRoleContract,

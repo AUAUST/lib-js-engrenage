@@ -1,4 +1,4 @@
-import { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges";
+import { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges.ts";
 
 export function replaceOutsideCode(
   text: string,

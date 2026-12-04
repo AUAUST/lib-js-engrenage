@@ -1,6 +1,6 @@
-import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations";
-import type { LoadedConfig } from "#project/config/index";
-import type { File } from "#types/File";
+import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * The `src` declarations file of each scope the `@define` directive fills, while

@@ -2,9 +2,9 @@ import {
   renderHeader,
   type IssueContract,
   type IssueFinding,
-} from "#tools/github/issues/contract/index";
-import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
-import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader";
+} from "#tools/github/issues/contract/index.ts";
+import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
+import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
 
 export function checkDraftHeader(
   body: string,

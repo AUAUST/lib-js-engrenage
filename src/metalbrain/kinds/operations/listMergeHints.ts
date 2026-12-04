@@ -1,12 +1,12 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import { formatRecordLine } from "#metalbrain/kinds/utils/formatRecordLine";
+import { formatRecordLine } from "#metalbrain/kinds/utils/formatRecordLine.ts";
 import {
   findRecord,
   findSimilarRecords,
   type RecordKind,
-} from "#metalbrain/records/index";
-import type { Filesystem } from "#foundation/filesystem/index";
+} from "#metalbrain/records/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
 
 /**
  * The lines listing the entries of `kind` similar to its entry `id`, as

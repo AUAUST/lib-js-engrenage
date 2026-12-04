@@ -1,8 +1,8 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { roleContractDefaults } from "#batiment/roles/constants";
-import type { Entity } from "#batiment/structure/index";
-import type { DocBudget } from "#project/docs/index";
+import { roleContractDefaults } from "#batiment/roles/constants.ts";
+import type { Entity } from "#batiment/structure/index.ts";
+import type { DocBudget } from "#project/docs/index.ts";
 
 /**
  * The doc tier the role contract of `entity` names and its budget among `budgets`.

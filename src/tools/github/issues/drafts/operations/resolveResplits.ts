@@ -1,13 +1,13 @@
-import { resplitLog } from "#tools/github/issues/contract/constants";
-import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
-import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation";
-import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
-import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem";
-import type { IssueLocation } from "#tools/github/issues/contract/index";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
-import type { Resplit } from "#tools/github/issues/drafts/types/Resplit";
+import { resplitLog } from "#tools/github/issues/contract/constants.ts";
+import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
+import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
+import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
+import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
+import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type { Resplit } from "#tools/github/issues/drafts/types/Resplit.ts";
 
 function createChangeFinder({ drafts, context }: Publication) {
   function normalize(reference: string) {

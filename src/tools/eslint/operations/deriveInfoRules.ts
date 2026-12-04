@@ -3,9 +3,9 @@ import { array, optional, string } from "valibot";
 import { includes, sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options/index";
-import { infoRulesSetting } from "#tools/eslint/constants";
-import type { Config } from "#tools/eslint/types/Config";
+import { validate } from "#foundation/options/index.ts";
+import { infoRulesSetting } from "#tools/eslint/constants.ts";
+import type { Config } from "#tools/eslint/types/Config.ts";
 
 /**
  * Lists, sorted, the rules an ESLint config array sets to `info` in its last

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { ensureAnyOf } from "#foundation/processes/utils/ensureAnyOf";
+import { ensureAnyOf } from "#foundation/processes/utils/ensureAnyOf.ts";
 
 describe("ensureAnyOf", () => {
   test("inserts the fallback before the positional arguments", () => {

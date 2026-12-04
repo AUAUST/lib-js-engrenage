@@ -1,4 +1,4 @@
-import type { Globs } from "#types/Globs";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * A tsconfig `compilerOptions.paths` map: each specifier, possibly holding one

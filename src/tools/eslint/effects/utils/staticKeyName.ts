@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 /**
  * The name the key `key` of a member or property statically names, `computed`

@@ -1,8 +1,8 @@
-import { renamedRecordIdsFile } from "#metalbrain/records/constants";
-import { readRenamedRecordIds } from "#metalbrain/records/operations/readRenamedRecordIds";
-import { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId";
-import { parseRecordId } from "#metalbrain/records/utils/parseRecordId";
-import type { Filesystem } from "#foundation/filesystem/index";
+import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
+import { readRenamedRecordIds } from "#metalbrain/records/operations/readRenamedRecordIds.ts";
+import { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId.ts";
+import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
 
 /**
  * The current ID of the entry `id` names: `id` itself, or for a former

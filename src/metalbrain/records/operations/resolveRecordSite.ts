@@ -1,6 +1,6 @@
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordSiteContext } from "#metalbrain/records/types/RecordSiteContext";
+import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordSiteContext } from "#metalbrain/records/types/RecordSiteContext.ts";
 
 const owner = String.raw`[A-Za-z\d](?:[A-Za-z\d-]*[A-Za-z\d])?`;
 

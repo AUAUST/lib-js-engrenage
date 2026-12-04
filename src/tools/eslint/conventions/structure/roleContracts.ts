@@ -1,14 +1,14 @@
 import { basename, dirname, join, matchesGlob } from "node:path";
 
-import { indexRoleName } from "#batiment/roles/constants";
+import { indexRoleName } from "#batiment/roles/constants.ts";
 import {
   listNamedFileRoles,
   type StructureNode,
-} from "#batiment/structure/index";
-import { relativeWithin } from "#foundation/filesystem/index";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
-import type { Directory } from "#types/Directory";
+} from "#batiment/structure/index.ts";
+import { relativeWithin } from "#foundation/filesystem/index.ts";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
+import type { Directory } from "#types/Directory.ts";
 
 function findNode(
   node: StructureNode,

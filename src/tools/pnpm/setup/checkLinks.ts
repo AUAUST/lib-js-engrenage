@@ -1,9 +1,9 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { restoreLinksCommand, unlinkCommand } from "#tools/pnpm/constants";
-import { inspectLink } from "#tools/pnpm/operations/inspectLink";
-import { readLinks } from "#tools/pnpm/operations/readLinks";
-import type { LoadedConfig } from "#project/config/index";
+import { restoreLinksCommand, unlinkCommand } from "#tools/pnpm/constants.ts";
+import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
+import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 /**
  * Fails when a recorded checkout is gone or an install repointed its link or

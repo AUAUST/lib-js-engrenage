@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export async function startAgentRun(
   directory: Directory,

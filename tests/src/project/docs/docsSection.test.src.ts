@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig, type Extension } from "#project/config/index";
-import { stable, type TagDeclaration } from "#project/docs/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+import { createProjectConfig, type Extension } from "#project/config/index.ts";
+import { stable, type TagDeclaration } from "#project/docs/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 const relates: TagDeclaration = { name: "relates", body: "inline" };
 

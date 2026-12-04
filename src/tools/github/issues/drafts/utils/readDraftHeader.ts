@@ -1,4 +1,4 @@
-import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections";
+import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
 
 export function readDraftHeader(body: string): string | undefined {
   const [preamble] = splitBodySections(body);

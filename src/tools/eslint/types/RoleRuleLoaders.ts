@@ -1,4 +1,4 @@
-import type { RoleRuleLoader } from "#tools/eslint/types/RoleRuleLoader";
+import type { RoleRuleLoader } from "#tools/eslint/types/RoleRuleLoader.ts";
 
 /**
  * Rule loaders by role name, then by rule key, each rule registered as

@@ -5,18 +5,18 @@ import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { entry } from "@auaust/engrenage/roles";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 const importer = "src/feature/utils/importer.ts";
-const helper = "#feature/utils/helper";
+const helper = "#feature/utils/helper.ts";
 
 async function createLinter() {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
       name: "library",
       type: "module",
-      imports: { "#feature/*": "./src/feature/*.ts" },
+      imports: { "#feature/*": "./src/feature/*" },
     }),
     "engrenage.config.ts": `export default { preset: "library", src: { roles: ${renderCodeRoles(entry())} } };\n`,
     "tsconfig.json": JSON.stringify({

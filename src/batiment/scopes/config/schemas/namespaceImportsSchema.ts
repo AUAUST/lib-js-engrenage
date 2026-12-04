@@ -8,7 +8,7 @@ import {
   union,
 } from "valibot";
 
-import { namespaceKindFields } from "#batiment/scopes/constants";
+import { namespaceKindFields } from "#batiment/scopes/constants.ts";
 
 const relationSchema = namespaceKindFields.imports.wrapped.value;
 

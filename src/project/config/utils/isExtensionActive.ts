@@ -1,6 +1,6 @@
-import { readConfigPath } from "#project/config/utils/readConfigPath";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver";
-import type { Extension } from "#project/config/types/Extension";
+import { readConfigPath } from "#project/config/utils/readConfigPath.ts";
+import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
+import type { Extension } from "#project/config/types/Extension.ts";
 
 export async function isExtensionActive(
   { when }: Extension,

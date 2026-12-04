@@ -1,4 +1,4 @@
-import { createTagPreset } from "#project/docs/utils/createTagPreset";
+import { createTagPreset } from "#project/docs/utils/createTagPreset.ts";
 
 /**
  * Declares `@beta`, marking a beta-stage export: no body, never

@@ -1,8 +1,8 @@
 import type { ParamExp, WordPart } from "sh-syntax";
 
-import { readPlainParameter } from "#foundation/shell/utils/readPlainParameter";
-import { unescapeAnsiC } from "#foundation/shell/utils/unescapeAnsiC";
-import { unescapeShell } from "#foundation/shell/utils/unescapeShell";
+import { readPlainParameter } from "#foundation/shell/utils/readPlainParameter.ts";
+import { unescapeAnsiC } from "#foundation/shell/utils/unescapeAnsiC.ts";
+import { unescapeShell } from "#foundation/shell/utils/unescapeShell.ts";
 
 const unquotedExpansions = /[\s*?[]/;
 

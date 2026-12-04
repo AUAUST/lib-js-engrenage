@@ -1,5 +1,5 @@
-import type { ScopeRegistry } from "#batiment/context/types/ScopeRegistry";
-import type { Directory } from "#types/Directory";
+import type { ScopeRegistry } from "#batiment/context/types/ScopeRegistry.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * A scope's directory, `.` for the root, with its registry.

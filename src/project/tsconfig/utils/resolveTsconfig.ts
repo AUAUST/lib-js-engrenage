@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { ResolvedEnvironmentTsconfigOption } from "#project/tsconfig/types/ResolvedEnvironmentTsconfigOption";
-import type { TsconfigKey } from "#project/tsconfig/types/TsconfigKey";
+import type { ResolvedEnvironmentTsconfigOption } from "#project/tsconfig/types/ResolvedEnvironmentTsconfigOption.ts";
+import type { TsconfigKey } from "#project/tsconfig/types/TsconfigKey.ts";
 
 /**
  * Flattens the tsconfig option of `key`, its unset `path` defaulting to

@@ -1,5 +1,5 @@
-import type { TreeEntry } from "#nexus/reports/types/TreeEntry";
-import type { TreeNode } from "#nexus/reports/types/TreeNode";
+import type { TreeEntry } from "#nexus/reports/types/TreeEntry.ts";
+import type { TreeNode } from "#nexus/reports/types/TreeNode.ts";
 
 /**
  * A tree entry of `nodes`.

@@ -1,4 +1,4 @@
-import type { Agent } from "#metalbrain/runtimes/types/Agent";
+import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
 
 /**
  * A state the agent setup check found in a preferred agent's synced files.

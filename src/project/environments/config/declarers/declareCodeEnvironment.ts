@@ -1,11 +1,11 @@
-import { declareLanguages } from "#batiment/environments/index";
-import { declareStructureOptions } from "#batiment/scopes/index";
+import { declareLanguages } from "#batiment/environments/index.ts";
+import { declareStructureOptions } from "#batiment/scopes/index.ts";
 import {
   declareList,
   directorySchema,
   globSchema,
-} from "#foundation/options/index";
-import type { Directories } from "#types/Directories";
+} from "#foundation/options/index.ts";
+import type { Directories } from "#types/Directories.ts";
 
 export function declareCodeEnvironment(
   name: string,

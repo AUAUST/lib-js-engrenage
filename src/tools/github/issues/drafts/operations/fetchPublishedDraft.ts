@@ -1,25 +1,28 @@
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options/index";
-import { formatContent, loadFormatter } from "#project/format/index";
-import { fetchIssue, isSameIssue } from "#tools/github/issues/contract/index";
-import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
-import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
-import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
-import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
-import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
-import { mergeDraftBody } from "#tools/github/issues/drafts/utils/mergeDraftBody";
-import { mergeDraftManifest } from "#tools/github/issues/drafts/utils/mergeDraftManifest";
-import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest";
-import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody";
+import { validate } from "#foundation/options/index.ts";
+import { formatContent, loadFormatter } from "#project/format/index.ts";
+import {
+  fetchIssue,
+  isSameIssue,
+} from "#tools/github/issues/contract/index.ts";
+import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
+import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
+import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
+import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue.ts";
+import { mergeDraftBody } from "#tools/github/issues/drafts/utils/mergeDraftBody.ts";
+import { mergeDraftManifest } from "#tools/github/issues/drafts/utils/mergeDraftManifest.ts";
+import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest.ts";
+import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody.ts";
 import {
   locateDraft,
   parseStem,
   resolveStem,
-} from "#tools/github/issues/reads/index";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
+} from "#tools/github/issues/reads/index.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 
 type Manifest = Readonly<Record<string, unknown>>;
 

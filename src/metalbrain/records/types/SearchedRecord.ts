@@ -1,5 +1,5 @@
-import type { ListedRecord } from "#metalbrain/records/types/ListedRecord";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import type { ListedRecord } from "#metalbrain/records/types/ListedRecord.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * A listed entry searched among several kinds, with its kind.

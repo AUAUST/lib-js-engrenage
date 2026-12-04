@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { RoleLocation } from "#batiment/roles/index";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
+import type { RoleLocation } from "#batiment/roles/index.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
 
 export function extendRoleLocation(
   location: RoleLocation,

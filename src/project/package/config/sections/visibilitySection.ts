@@ -1,8 +1,8 @@
-import { declareSection } from "#foundation/options/index";
-import { visibilitySchema } from "#project/package/config/schemas/visibilitySchema";
-import { resolveVisibility } from "#project/package/operations/resolveVisibility";
-import type { ConfigResolver } from "#project/config/index";
-import type { Visibility } from "#project/package/types/Visibility";
+import { declareSection } from "#foundation/options/index.ts";
+import { visibilitySchema } from "#project/package/config/schemas/visibilitySchema.ts";
+import { resolveVisibility } from "#project/package/operations/resolveVisibility.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Visibility } from "#project/package/types/Visibility.ts";
 
 export const visibilitySection = declareSection({
   declaration: visibilitySchema,

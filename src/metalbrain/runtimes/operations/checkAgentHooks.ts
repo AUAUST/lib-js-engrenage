@@ -1,16 +1,16 @@
 import { array, boolean, looseObject, optional, record, string } from "valibot";
 
-import { readJsonValue } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
+import { readJsonValue } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
 import {
   claudeHooks,
   claudeSettingsFile,
-} from "#metalbrain/runtimes/constants";
-import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Agent } from "#metalbrain/runtimes/types/Agent";
-import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots";
+} from "#metalbrain/runtimes/constants.ts";
+import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
+import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding.ts";
+import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
 
 // @debt duplicates the hooks schema of syncHooks
 const hooksSchema = optional(

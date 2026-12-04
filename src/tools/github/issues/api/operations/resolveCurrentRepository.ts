@@ -1,6 +1,6 @@
-import { readManifestRepository } from "#tools/github/issues/api/operations/readManifestRepository";
-import { readOriginRepository } from "#tools/github/issues/api/operations/readOriginRepository";
-import type { Directory } from "#types/Directory";
+import { readManifestRepository } from "#tools/github/issues/api/operations/readManifestRepository.ts";
+import { readOriginRepository } from "#tools/github/issues/api/operations/readOriginRepository.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function resolveCurrentRepository(
   root: Directory,

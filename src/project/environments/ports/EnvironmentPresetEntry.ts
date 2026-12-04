@@ -1,6 +1,6 @@
-import type { EnvironmentPreset } from "#batiment/environments/index";
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Execution } from "#project/environments/types/Execution";
+import type { EnvironmentPreset } from "#batiment/environments/index.ts";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Execution } from "#project/environments/types/Execution.ts";
 
 /**
  * An environment preset, contributed to the `environmentPresets` slot: the

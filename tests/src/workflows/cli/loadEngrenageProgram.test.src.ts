@@ -5,17 +5,17 @@ import { promisify } from "node:util";
 import { object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createBuildSources } from "#project/build/operations/createBuildSources";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { loadEngrenageProgram } from "#workflows/cli/index";
+import { createBuildSources } from "#project/build/operations/createBuildSources.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { loadEngrenageProgram } from "#workflows/cli/index.ts";
 
 const execute = promisify(execFile);
 
 const surfaces = {
-  nexus: import.meta.resolve("#nexus/cli/index"),
-  workflows: import.meta.resolve("#workflows/cli/index"),
+  nexus: import.meta.resolve("#nexus/cli/index.ts"),
+  workflows: import.meta.resolve("#workflows/cli/index.ts"),
 };
 
 const store = "node_modules/.pnpm/fixture/node_modules/fixture";

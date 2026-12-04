@@ -1,9 +1,9 @@
-import { githubSnapshotFile } from "#tools/github/issues/api/constants";
-import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient";
-import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot";
-import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot";
-import type { ConfigResolver } from "#project/config/index";
-import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot";
+import { githubSnapshotFile } from "#tools/github/issues/api/constants.ts";
+import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient.ts";
+import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
+import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot.ts";
 
 export async function ensureGithubSnapshot(
   config: ConfigResolver,

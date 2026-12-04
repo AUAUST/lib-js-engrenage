@@ -3,7 +3,7 @@ import {
   command,
   option,
   type CommandDeclaration,
-} from "#nexus/cli/index";
+} from "#nexus/cli/index.ts";
 
 export const full = option({
   name: "full",
@@ -25,11 +25,11 @@ export const search = command({
   ],
   options: [
     () => {
-      return import("#bin/metalbrain/actions/searchOptions");
+      return import("#bin/metalbrain/actions/searchOptions.ts");
     },
   ],
   action() {
-    return import("#bin/metalbrain/actions/search");
+    return import("#bin/metalbrain/actions/search.ts");
   },
   parse(words, _options, { path, options }) {
     return [words, options, path.at(-2)];
@@ -52,7 +52,7 @@ export const merge = command({
     }),
   ],
   action() {
-    return import("#bin/metalbrain/actions/merge");
+    return import("#bin/metalbrain/actions/merge.ts");
   },
   parse(removed, kept, { note }, { path }) {
     return [removed, kept, note, path.at(-2) ?? ""];
@@ -79,7 +79,7 @@ export const tap = command({
     }),
   ],
   action() {
-    return import("#bin/metalbrain/actions/tap");
+    return import("#bin/metalbrain/actions/tap.ts");
   },
   parse(ids, { note }, { path }) {
     return [ids, note, path.at(-2) ?? ""];
@@ -99,11 +99,11 @@ const add = command({
       separator: ",",
     }),
     () => {
-      return import("#bin/metalbrain/logs/actions/fieldOptions");
+      return import("#bin/metalbrain/logs/actions/fieldOptions.ts");
     },
   ],
   action() {
-    return import("#bin/metalbrain/logs/actions/add");
+    return import("#bin/metalbrain/logs/actions/add.ts");
   },
   parse({ keywords = [] }, { path, options }) {
     return [path.at(-2) ?? "", options, keywords];
@@ -116,11 +116,11 @@ const list = command({
   options: [
     full,
     () => {
-      return import("#bin/metalbrain/logs/actions/filterOptions");
+      return import("#bin/metalbrain/logs/actions/filterOptions.ts");
     },
   ],
   action() {
-    return import("#bin/metalbrain/logs/actions/list");
+    return import("#bin/metalbrain/logs/actions/list.ts");
   },
   parse({ full: printsFull }, { path, options }) {
     return [path.at(-2) ?? "", options, printsFull];
@@ -139,7 +139,7 @@ const show = command({
     }),
   ],
   action() {
-    return import("#bin/metalbrain/actions/show");
+    return import("#bin/metalbrain/actions/show.ts");
   },
   parse(ids, { path }) {
     return [ids, path.at(-2) ?? ""];
@@ -152,11 +152,11 @@ const update = command({
   arguments: [argument({ name: "id", description: "the entry's ID" })],
   options: [
     () => {
-      return import("#bin/metalbrain/logs/actions/fieldOptions");
+      return import("#bin/metalbrain/logs/actions/fieldOptions.ts");
     },
   ],
   action() {
-    return import("#bin/metalbrain/logs/actions/update");
+    return import("#bin/metalbrain/logs/actions/update.ts");
   },
   parse(id, _options, { path, options }) {
     return [path.at(-2) ?? "", id, options];
@@ -175,7 +175,7 @@ const close = command({
     }),
   ],
   action() {
-    return import("#bin/metalbrain/actions/close");
+    return import("#bin/metalbrain/actions/close.ts");
   },
   parse(ids, { path }) {
     return [ids, path.at(-2) ?? ""];
@@ -186,7 +186,7 @@ const stats = command({
   name: "stats",
   description: "Count the entries per subject, flagging recurring subjects.",
   action() {
-    return import("#bin/metalbrain/logs/actions/stats");
+    return import("#bin/metalbrain/logs/actions/stats.ts");
   },
   parse({ path }) {
     return [path.at(-2) ?? ""];

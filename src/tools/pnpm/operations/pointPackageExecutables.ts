@@ -1,10 +1,10 @@
 import { mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import { pointSymlink } from "#tools/pnpm/operations/pointSymlink";
-import { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks";
-import type { PackageManifest } from "#tools/pnpm/types/PackageManifest";
-import type { Directory } from "#types/Directory";
+import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
+import { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
+import type { PackageManifest } from "#tools/pnpm/types/PackageManifest.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Replaces the executables `root` installs for the package `manifest` describes

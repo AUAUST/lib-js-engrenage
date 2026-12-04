@@ -1,10 +1,10 @@
-import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost";
-import { formatCount } from "#metalbrain/runtimes/utils/formatCount";
-import { formatMarkdownTable } from "#metalbrain/runtimes/utils/formatMarkdownTable";
-import { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage";
-import { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage";
-import type { AgentGroupEntry } from "#metalbrain/runtimes/types/AgentGroupEntry";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts";
+import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost.ts";
+import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
+import { formatMarkdownTable } from "#metalbrain/runtimes/utils/formatMarkdownTable.ts";
+import { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
+import { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage.ts";
+import type { AgentGroupEntry } from "#metalbrain/runtimes/types/AgentGroupEntry.ts";
+import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
 
 export function formatAgentGroups(
   label: string,

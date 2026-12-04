@@ -1,6 +1,6 @@
-import { resolveDistTsconfig } from "#tools/typescript/operations/resolveDistTsconfig";
-import { resolveTscProjectArguments } from "#tools/typescript/operations/resolveTscProjectArguments";
-import type { LoadedConfig } from "#project/config/index";
+import { resolveDistTsconfig } from "#tools/typescript/operations/resolveDistTsconfig.ts";
+import { resolveTscProjectArguments } from "#tools/typescript/operations/resolveTscProjectArguments.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function resolveTscDistArguments(
   config: LoadedConfig,

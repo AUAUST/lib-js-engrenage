@@ -1,4 +1,4 @@
-import type { JsonObject } from "#foundation/json/types/JsonObject";
+import type { JsonObject } from "#foundation/json/types/JsonObject.ts";
 
 export type JsonValue =
   | string

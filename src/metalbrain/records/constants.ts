@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 /**
  * Most words of one item of a `facts` field: room for a fact and its source,

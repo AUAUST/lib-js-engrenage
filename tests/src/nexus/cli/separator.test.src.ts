@@ -1,7 +1,12 @@
 import { expect, test, vi } from "vitest";
 
-import { argument, command, CommandUsageError, option } from "#nexus/cli/index";
-import { runCommand } from "#tests/utils/runCommand";
+import {
+  argument,
+  command,
+  CommandUsageError,
+  option,
+} from "#nexus/cli/index.ts";
+import { runCommand } from "#tests/utils/runCommand.ts";
 
 async function parse(...args: string[]): Promise<unknown> {
   const action = vi.fn();

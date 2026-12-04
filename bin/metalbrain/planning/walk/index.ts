@@ -1,4 +1,9 @@
-import { argument, command, CommandUsageError, option } from "#nexus/cli/index";
+import {
+  argument,
+  command,
+  CommandUsageError,
+  option,
+} from "#nexus/cli/index.ts";
 
 function parsePlanDepth(value: string) {
   if (value === "all") {
@@ -53,7 +58,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/walk/actions/check");
+        return import("#bin/metalbrain/planning/walk/actions/check.ts");
       },
     }),
   ],

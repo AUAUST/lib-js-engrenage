@@ -4,7 +4,7 @@ import { frontmatter } from "micromark-extension-frontmatter";
 
 import { memoize } from "@auaust/toolkit/function";
 
-import type { MarkdownFrontmatter } from "#foundation/markdown/types/MarkdownFrontmatter";
+import type { MarkdownFrontmatter } from "#foundation/markdown/types/MarkdownFrontmatter.ts";
 
 const fence = "---";
 

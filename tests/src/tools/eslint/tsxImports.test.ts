@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 const exported = "export const value = 1;\n";
 
@@ -27,8 +27,12 @@ async function createLinter() {
       source,
     );
 
-    return messages.map(({ ruleId, message }) => {
-      return { ruleId, message };
+    return messages.map(({ ruleId, message, fix }) => {
+      return {
+        ruleId,
+        message,
+        fix: fix?.text,
+      };
     });
   };
 }
@@ -40,7 +44,7 @@ describe("tsx module imports", () => {
     expect(
       await lint(
         "src/project/other/index.ts",
-        'export { value } from "#project/feature/CardView";\n',
+        'export { value } from "#project/feature/CardView.tsx";\n',
       ),
     ).toEqual([expect.objectContaining({ ruleId: "auaust/import-surfaces" })]);
 
@@ -52,7 +56,7 @@ describe("tsx module imports", () => {
     ).toEqual([
       expect.objectContaining({
         ruleId: "auaust/import-specifiers",
-        message: expect.stringContaining("#project/feature/CardView"),
+        message: expect.stringContaining("#project/feature/CardView.tsx"),
       }),
     ]);
   });
@@ -68,8 +72,30 @@ describe("tsx module imports", () => {
     ).toEqual([
       expect.objectContaining({
         ruleId: "auaust/import-specifiers",
-        message: expect.stringContaining("#project/feature/utils/format"),
+        message: expect.stringContaining("#project/feature/utils/format.ts"),
       }),
     ]);
   });
+
+  test.each([
+    ["#project/feature/CardView", "#project/feature/CardView.tsx"],
+    ["#project/feature", "#project/feature/index.ts"],
+    ["#project/feature/utils/format.js", "#project/feature/utils/format.ts"],
+  ])(
+    "name the module file an alias pattern maps %s to",
+    async (specifier, fixed) => {
+      const lint = await createLinter();
+
+      expect(
+        await lint(
+          "src/project/feature/index.ts",
+          `export { value } from "${specifier}";\n`,
+        ),
+      ).toContainEqual({
+        ruleId: "auaust/import-extensions",
+        message: `Import \`${fixed}\`: an \`imports\` pattern adds no extension to \`${specifier}\`.`,
+        fix: `"${fixed}"`,
+      });
+    },
+  );
 });

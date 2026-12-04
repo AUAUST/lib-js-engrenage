@@ -1,5 +1,5 @@
-import type { Directory } from "#types/Directory";
-import type { PackageName } from "#types/PackageName";
+import type { Directory } from "#types/Directory.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 export interface ResolvedCache {
   readonly dir: Directory;

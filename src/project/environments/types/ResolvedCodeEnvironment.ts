@@ -1,5 +1,5 @@
-import type { Directories } from "#types/Directories";
-import type { Globs } from "#types/Globs";
+import type { Directories } from "#types/Directories.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export interface ResolvedCodeEnvironment {
   readonly active: boolean;

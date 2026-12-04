@@ -1,14 +1,14 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Rule } from "eslint";
 
-import { countDocWords } from "#tools/eslint/utils/countDocWords";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
-import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock";
-import { readDocBudget } from "#tools/eslint/utils/readDocBudget";
-import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock";
-import type { EntityIndex } from "#batiment/structure/index";
-import type { DocBudget } from "#project/docs/index";
-import type { RuleModule } from "#tools/eslint/types/RuleModule";
+import { countDocWords } from "#tools/eslint/utils/countDocWords.ts";
+import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
+import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock.ts";
+import { readDocBudget } from "#tools/eslint/utils/readDocBudget.ts";
+import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
+import type { EntityIndex } from "#batiment/structure/index.ts";
+import type { DocBudget } from "#project/docs/index.ts";
+import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
 
 type DocPosition = "declaration" | "member";
 

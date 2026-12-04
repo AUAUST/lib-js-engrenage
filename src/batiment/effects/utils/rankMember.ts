@@ -1,6 +1,6 @@
-import { rankUnit } from "#batiment/effects/utils/rankUnit";
-import type { MemberRank } from "#batiment/effects/types/MemberRank";
-import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects";
+import { rankUnit } from "#batiment/effects/utils/rankUnit.ts";
+import type { MemberRank } from "#batiment/effects/types/MemberRank.ts";
+import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects.ts";
 
 /**
  * Ranks the member `path` of `unit` by the longest member path its ranks key

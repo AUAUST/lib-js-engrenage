@@ -16,17 +16,17 @@ import {
   type GenericSchema,
 } from "valibot";
 
-import { readTextFile } from "#foundation/filesystem/index";
-import { parseJson } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
+import { readTextFile } from "#foundation/filesystem/index.ts";
+import { parseJson } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
 import {
   agentOutcomes,
   standardTier,
   unknownModel,
-} from "#metalbrain/runtimes/constants";
-import { thoroughnessLevels } from "#metalbrain/runtimes/hooks/index";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun";
-import type { File } from "#types/File";
+} from "#metalbrain/runtimes/constants.ts";
+import { thoroughnessLevels } from "#metalbrain/runtimes/hooks/index.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
+import type { File } from "#types/File.ts";
 
 // @debt reads run records written before the budget-to-thoroughness rename; drop once no stats directory keeps one
 const legacyThoroughness = "budget";

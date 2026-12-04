@@ -1,6 +1,6 @@
 import { join } from "@auaust/toolkit/array";
 
-import { describeError } from "#nexus/cli/utils/describeError";
+import { describeError } from "#nexus/cli/utils/describeError.ts";
 
 /**
  * Describes `failures` once per distinct cause: the messages of those sharing

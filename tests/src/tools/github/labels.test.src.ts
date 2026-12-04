@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createProjectConfig } from "#project/config/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestGithubClient } from "#tests/utils/createTestGithubClient";
-import { respondJson } from "#tests/utils/respondJson";
-import { pruneLabels } from "#tools/github/operations/pruneLabels";
-import { syncLabels } from "#tools/github/operations/syncLabels";
-import { diffLabels } from "#tools/github/utils/diffLabels";
+import { createProjectConfig } from "#project/config/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestGithubClient } from "#tests/utils/createTestGithubClient.ts";
+import { respondJson } from "#tests/utils/respondJson.ts";
+import { pruneLabels } from "#tools/github/operations/pruneLabels.ts";
+import { syncLabels } from "#tools/github/operations/syncLabels.ts";
+import { diffLabels } from "#tools/github/utils/diffLabels.ts";
 
 const client = await createTestGithubClient();
 

@@ -1,4 +1,4 @@
-import type { LocatedResource } from "#project/config/types/LocatedResource";
+import type { LocatedResource } from "#project/config/types/LocatedResource.ts";
 
 export interface ResolvedResources {
   list(flags?: {

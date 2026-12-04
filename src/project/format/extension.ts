@@ -1,5 +1,5 @@
-import { formatterEntry } from "#project/format/constants";
-import type { Extension } from "#project/config/index";
+import { formatterEntry } from "#project/format/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Owns the `format` and `format.formatter` keys and the `format.formatters` slot,
@@ -21,7 +21,7 @@ export default {
         async load() {
           const {
             formatSection,
-          } = await import("#project/format/config/sections/formatSection");
+          } = await import("#project/format/config/sections/formatSection.ts");
 
           return formatSection;
         },
@@ -32,7 +32,7 @@ export default {
         async load() {
           const {
             formatterSection,
-          } = await import("#project/format/config/sections/formatterSection");
+          } = await import("#project/format/config/sections/formatterSection.ts");
 
           return formatterSection;
         },

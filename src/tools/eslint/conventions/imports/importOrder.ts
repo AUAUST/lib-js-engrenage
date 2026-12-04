@@ -3,8 +3,8 @@ import { dirname, relative, resolve } from "node:path";
 import { map } from "@auaust/toolkit/array";
 
 import { organization } from "#constants";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { delegateRule } from "#tools/eslint/utils/delegateRule";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
 
 const projectSelectors = [
   "subpath",

@@ -1,4 +1,4 @@
-import { command, option, program } from "#nexus/cli/index";
+import { command, option, program } from "#nexus/cli/index.ts";
 
 export default program({
   root: command({
@@ -13,7 +13,7 @@ export default program({
       }),
     ],
     action() {
-      return import("#scripts/pnpm/actions/pnpm");
+      return import("#scripts/pnpm/actions/pnpm.ts");
     },
   }),
 });

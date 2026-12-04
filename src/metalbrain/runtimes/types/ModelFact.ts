@@ -1,4 +1,4 @@
-import type { PriceTier } from "#metalbrain/runtimes/types/PriceTier";
+import type { PriceTier } from "#metalbrain/runtimes/types/PriceTier.ts";
 
 export interface ModelFact {
   readonly family: string;

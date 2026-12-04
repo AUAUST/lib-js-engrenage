@@ -7,44 +7,44 @@ import { flatMap } from "@auaust/toolkit/iterable";
 import { keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
-import { noRoles } from "#batiment/roles/constants";
+import { noRoles } from "#batiment/roles/constants.ts";
 import { arethetypeswrongCore, packageJsonFile, publint } from "#constants";
-import { readJsonFile, resolveWithin } from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
-import { resolveBuildTarget } from "#project/baseline/index";
-import { emittedManifestFile } from "#project/build/constants";
+import { readJsonFile, resolveWithin } from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { resolveBuildTarget } from "#project/baseline/index.ts";
+import { emittedManifestFile } from "#project/build/constants.ts";
 import {
   createDefine,
   resolveEntriesRuntime,
   resolveEnvironmentTsconfig,
-} from "#project/environments/index";
-import { sourceCondition } from "#project/package/constants";
-import { listImportedScopes } from "#project/structure/index";
-import { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema";
+} from "#project/environments/index.ts";
+import { sourceCondition } from "#project/package/constants.ts";
+import { listImportedScopes } from "#project/structure/index.ts";
+import { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema.ts";
 import {
   emptyNamespaces,
   entrySelfReferences,
   mainFields,
   pluginNames,
   pluginPrefix,
-} from "#tools/tsdown/constants";
-import { resolveCommandEntries } from "#tools/tsdown/operations/resolveCommandEntries";
-import { resolveSourceEntries } from "#tools/tsdown/operations/resolveSourceEntries";
-import { createBuildSourcesPlugins } from "#tools/tsdown/plugins/createBuildSourcesPlugins";
-import { createEmittedManifestPlugins } from "#tools/tsdown/plugins/createEmittedManifestPlugins";
-import { createEmptyNamespacesPlugins } from "#tools/tsdown/plugins/createEmptyNamespacesPlugins";
-import { createEntrySelfReferencesPlugins } from "#tools/tsdown/plugins/createEntrySelfReferencesPlugins";
-import { createInternalTagsPlugins } from "#tools/tsdown/plugins/createInternalTagsPlugins";
-import { createOmittedDeclarationsPlugins } from "#tools/tsdown/plugins/createOmittedDeclarationsPlugins";
-import { createTsdownEntries } from "#tools/tsdown/utils/createTsdownEntries";
-import { resolveDataExports } from "#tools/tsdown/utils/resolveDataExports";
-import type { LoadedConfig } from "#project/config/index";
-import type { PathAliases } from "#project/tsconfig/index";
-import type { Config } from "#tools/tsdown/types/Config";
-import type { Options } from "#tools/tsdown/types/Options";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { PackageName } from "#types/PackageName";
+} from "#tools/tsdown/constants.ts";
+import { resolveCommandEntries } from "#tools/tsdown/operations/resolveCommandEntries.ts";
+import { resolveSourceEntries } from "#tools/tsdown/operations/resolveSourceEntries.ts";
+import { createBuildSourcesPlugins } from "#tools/tsdown/plugins/createBuildSourcesPlugins.ts";
+import { createEmittedManifestPlugins } from "#tools/tsdown/plugins/createEmittedManifestPlugins.ts";
+import { createEmptyNamespacesPlugins } from "#tools/tsdown/plugins/createEmptyNamespacesPlugins.ts";
+import { createEntrySelfReferencesPlugins } from "#tools/tsdown/plugins/createEntrySelfReferencesPlugins.ts";
+import { createInternalTagsPlugins } from "#tools/tsdown/plugins/createInternalTagsPlugins.ts";
+import { createOmittedDeclarationsPlugins } from "#tools/tsdown/plugins/createOmittedDeclarationsPlugins.ts";
+import { createTsdownEntries } from "#tools/tsdown/utils/createTsdownEntries.ts";
+import { resolveDataExports } from "#tools/tsdown/utils/resolveDataExports.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { PathAliases } from "#project/tsconfig/index.ts";
+import type { Config } from "#tools/tsdown/types/Config.ts";
+import type { Options } from "#tools/tsdown/types/Options.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 interface PluginContext {
   packageName: PackageName;
@@ -220,6 +220,7 @@ export async function createTsdownConfig(
       },
       compilerOptions: {
         declaration: typed,
+        noEmit: false,
       },
       sourcemap,
     },

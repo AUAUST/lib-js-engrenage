@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry";
-import type { CommandSource } from "#nexus/cli/types/CommandSource";
+import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
+import type { CommandSource } from "#nexus/cli/types/CommandSource.ts";
 
 /**
  * Declares commands for a command loader to provide together.

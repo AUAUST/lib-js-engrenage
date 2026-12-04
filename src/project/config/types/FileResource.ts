@@ -1,7 +1,7 @@
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import type { ConfigResolver } from "#project/config/types/ConfigResolver";
-import type { FileLocation } from "#project/config/types/FileLocation";
+import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
+import type { FileLocation } from "#project/config/types/FileLocation.ts";
 
 /**
  * A file, directory or glob set an extension owns under `owns.files`,

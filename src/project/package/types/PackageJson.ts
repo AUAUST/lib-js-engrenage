@@ -1,13 +1,13 @@
-import type { Accessors } from "#foundation/options/index";
-import type { DevEngine } from "#project/package/types/DevEngine";
-import type { PackageType } from "#project/package/types/PackageType";
-import type { Person } from "#project/package/types/Person";
-import type { PublishAccess } from "#project/package/types/PublishAccess";
-import type { SubpathImports } from "#project/package/types/SubpathImports";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
-import type { PackageName } from "#types/PackageName";
-import type { PackageNames } from "#types/PackageNames";
+import type { Accessors } from "#foundation/options/index.ts";
+import type { DevEngine } from "#project/package/types/DevEngine.ts";
+import type { PackageType } from "#project/package/types/PackageType.ts";
+import type { Person } from "#project/package/types/Person.ts";
+import type { PublishAccess } from "#project/package/types/PublishAccess.ts";
+import type { SubpathImports } from "#project/package/types/SubpathImports.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
+import type { PackageName } from "#types/PackageName.ts";
+import type { PackageNames } from "#types/PackageNames.ts";
 
 /**
  * The project's package manifest, each field validated on first access and failing

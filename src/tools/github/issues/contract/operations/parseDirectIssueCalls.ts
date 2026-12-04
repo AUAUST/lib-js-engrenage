@@ -5,13 +5,13 @@ import {
   readShellText,
   type ShellCommand,
   type ShellWord,
-} from "#foundation/shell/index";
-import { issueBypassVariable } from "#tools/github/issues/contract/constants";
-import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand";
-import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest";
-import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint";
-import type { DirectIssueCall } from "#tools/github/issues/contract/types/DirectIssueCall";
-import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest";
+} from "#foundation/shell/index.ts";
+import { issueBypassVariable } from "#tools/github/issues/contract/constants.ts";
+import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
+import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest.ts";
+import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint.ts";
+import type { DirectIssueCall } from "#tools/github/issues/contract/types/DirectIssueCall.ts";
+import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest.ts";
 
 type DirectIssueShape = Omit<DirectIssueCall, "bypass" | "label">;
 

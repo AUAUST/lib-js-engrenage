@@ -1,4 +1,4 @@
-import type { Run } from "#nexus/cli/apis/Run";
+import type { Run } from "#nexus/cli/apis/Run.ts";
 
 /**
  * A value a program run holds once for its whole length, created on the run's

@@ -1,6 +1,6 @@
-import { runGit } from "#tools/git/index";
-import { parseRepository } from "#tools/github/utils/parseRepository";
-import type { Directory } from "#types/Directory";
+import { runGit } from "#tools/git/index.ts";
+import { parseRepository } from "#tools/github/utils/parseRepository.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function readOriginRepository(
   root: Directory,

@@ -4,19 +4,19 @@ import { flatMap } from "@auaust/toolkit/array";
 import { startsWith } from "@auaust/toolkit/string";
 
 import { packageJsonFile } from "#constants";
-import { parseJson } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
-import { accessByVisibility } from "#project/package/constants";
+import { parseJson } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { accessByVisibility } from "#project/package/constants.ts";
 import {
   createPackageJson,
   type PublishAccess,
   type Visibility,
-} from "#project/package/index";
-import { configFile } from "#tools/changesets/constants";
-import { npmrcFile } from "#tools/pnpm/constants";
-import type { LoadedConfig } from "#project/config/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#project/package/index.ts";
+import { configFile } from "#tools/changesets/constants.ts";
+import { npmrcFile } from "#tools/pnpm/constants.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 interface Publishing {
   published: boolean;

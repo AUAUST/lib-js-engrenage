@@ -1,6 +1,6 @@
-import type { ResolvedRoleContract } from "#batiment/roles/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export interface BarrelModule {
   readonly file: File;

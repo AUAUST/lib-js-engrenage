@@ -1,15 +1,15 @@
-import { runPhases } from "#nexus/cli/constants";
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer";
-import { describeHelp } from "#nexus/cli/operations/describeHelp";
-import { getRunContext } from "#nexus/cli/operations/getRunContext";
-import { loadCommandFunction } from "#nexus/cli/operations/loadCommandFunction";
-import { describeFailures } from "#nexus/cli/utils/describeFailures";
-import { helpEntry } from "#nexus/cli/utils/helpEntry";
-import { unavailableEntry } from "#nexus/cli/utils/unavailableEntry";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration";
-import type { Resolution } from "#nexus/cli/types/Resolution";
+import { runPhases } from "#nexus/cli/constants.ts";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer.ts";
+import { describeHelp } from "#nexus/cli/operations/describeHelp.ts";
+import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
+import { loadCommandFunction } from "#nexus/cli/operations/loadCommandFunction.ts";
+import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
+import { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
+import { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
+import type { Resolution } from "#nexus/cli/types/Resolution.ts";
 
 function joinErrors(errors: readonly CommandUsageError[]): CommandUsageError {
   const [first, ...others] = errors;

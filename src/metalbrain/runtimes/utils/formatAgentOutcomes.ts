@@ -1,6 +1,6 @@
-import { formatAgentGroups } from "#metalbrain/runtimes/utils/formatAgentGroups";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts";
+import { formatAgentGroups } from "#metalbrain/runtimes/utils/formatAgentGroups.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
+import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
 
 const unrecorded = "-";
 

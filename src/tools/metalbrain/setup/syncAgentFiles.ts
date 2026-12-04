@@ -1,21 +1,21 @@
 import { posix } from "node:path";
 
-import { syncFiles } from "#foundation/blocks/index";
+import { syncFiles } from "#foundation/blocks/index.ts";
 import {
   backlog,
   backlogRecordIndex,
   legacyBacklogIndex,
-} from "#metalbrain/backlog/constants";
+} from "#metalbrain/backlog/constants.ts";
 import {
   migrateBacklogCategories,
   removeLegacyBacklogIndex,
-} from "#metalbrain/backlog/index";
+} from "#metalbrain/backlog/index.ts";
 import {
   attributionRules,
   mainSharedDirectory,
   mainSharedFiles,
   retiredRules,
-} from "#metalbrain/instructions/constants";
+} from "#metalbrain/instructions/constants.ts";
 import {
   createInstructionFile,
   formatReferenceMarker,
@@ -30,28 +30,28 @@ import {
   type FragmentRenderer,
   type GeneratedFrontmatter,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index";
+} from "#metalbrain/instructions/index.ts";
 import {
   backfillRecordCreation,
   renameLegacyRecordIds,
-} from "#metalbrain/kinds/index";
-import { migrateAgentLogs } from "#metalbrain/logs/index";
-import { writeRecordIndex } from "#metalbrain/records/index";
-import { skillFileName } from "#metalbrain/runtimes/constants";
+} from "#metalbrain/kinds/index.ts";
+import { migrateAgentLogs } from "#metalbrain/logs/index.ts";
+import { writeRecordIndex } from "#metalbrain/records/index.ts";
+import { skillFileName } from "#metalbrain/runtimes/constants.ts";
 import {
   getSkillTemplates,
   hasPreferredAgents,
   migrateSkillFiles,
   removeCodexFiles,
   type ResolvedAgents,
-} from "#metalbrain/runtimes/index";
-import { jsonIndentation } from "#project/format/constants";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { FragmentSources } from "#metalbrain/facts/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { File } from "#types/File";
-import type { FileSync } from "#types/FileSync";
+} from "#metalbrain/runtimes/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
+import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { FragmentSources } from "#metalbrain/facts/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
+import type { FileSync } from "#types/FileSync.ts";
 
 async function syncAttributionRules(config: {
   filesystem: Filesystem;

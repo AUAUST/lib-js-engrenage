@@ -4,9 +4,9 @@ import { dirname } from "node:path";
 import { findLast, map } from "@auaust/toolkit/array";
 import { sum } from "@auaust/toolkit/math";
 
-import { resolveWithin } from "#foundation/filesystem/index";
-import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError";
-import { withProcessLock } from "#foundation/processes/index";
+import { resolveWithin } from "#foundation/filesystem/index.ts";
+import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
+import { withProcessLock } from "#foundation/processes/index.ts";
 import {
   listChangedFiles,
   listLocalFiles,
@@ -14,29 +14,29 @@ import {
   listRemovedFiles,
   runGit,
   type ChangeMode,
-} from "#tools/git/index";
-import { listLocalFilePatterns } from "#tools/metalbrain/index";
-import { gateBookkeepingGroups } from "#workflows/gate/constants";
-import { checkProject } from "#workflows/gate/operations/checkProject";
-import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree";
-import { listStageSteps } from "#workflows/gate/operations/listStageSteps";
-import { measureGateTask } from "#workflows/gate/operations/measureGateTask";
-import { readGateStamps } from "#workflows/gate/operations/readGateStamps";
-import { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity";
-import { runGenerateStage } from "#workflows/gate/operations/runGenerateStage";
-import { runSteps } from "#workflows/gate/operations/runSteps";
-import { isReusableStamp } from "#workflows/gate/utils/isReusableStamp";
-import type { LoadedConfig } from "#project/config/index";
-import type { GateChanges } from "#project/gate/index";
-import type { Directory } from "#types/Directory";
-import type { GateStep } from "#workflows/gate/apis/GateStep";
-import type { GateEntry } from "#workflows/gate/types/GateEntry";
-import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming";
-import type { GateMode } from "#workflows/gate/types/GateMode";
-import type { GateRunOptions } from "#workflows/gate/types/GateRunOptions";
-import type { GateRunReport } from "#workflows/gate/types/GateRunReport";
-import type { GateStamp } from "#workflows/gate/types/GateStamp";
-import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming";
+} from "#tools/git/index.ts";
+import { listLocalFilePatterns } from "#tools/metalbrain/index.ts";
+import { gateBookkeepingGroups } from "#workflows/gate/constants.ts";
+import { checkProject } from "#workflows/gate/operations/checkProject.ts";
+import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
+import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
+import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
+import { readGateStamps } from "#workflows/gate/operations/readGateStamps.ts";
+import { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity.ts";
+import { runGenerateStage } from "#workflows/gate/operations/runGenerateStage.ts";
+import { runSteps } from "#workflows/gate/operations/runSteps.ts";
+import { isReusableStamp } from "#workflows/gate/utils/isReusableStamp.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GateChanges } from "#project/gate/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
+import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
+import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming.ts";
+import type { GateMode } from "#workflows/gate/types/GateMode.ts";
+import type { GateRunOptions } from "#workflows/gate/types/GateRunOptions.ts";
+import type { GateRunReport } from "#workflows/gate/types/GateRunReport.ts";
+import type { GateStamp } from "#workflows/gate/types/GateStamp.ts";
+import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming.ts";
 
 const stampFile = "passed.json";
 

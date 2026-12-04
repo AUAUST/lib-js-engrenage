@@ -6,7 +6,7 @@ import {
   type GenericSchema,
 } from "valibot";
 
-import type { ListOption } from "#foundation/options/types/ListOption";
+import type { ListOption } from "#foundation/options/types/ListOption.ts";
 
 /**
  * Accepts one item or a list of items, or an object of `prepend`, `append` and

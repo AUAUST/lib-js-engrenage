@@ -16,14 +16,14 @@ import {
   declareObject,
   declareRecord,
   unset,
-} from "#foundation/options/index";
-import { tagDeclarationSchema } from "#project/docs/config/schemas/tagDeclarationSchema";
+} from "#foundation/options/index.ts";
+import { tagDeclarationSchema } from "#project/docs/config/schemas/tagDeclarationSchema.ts";
 import {
   docBudgets,
   docOverrun,
   docReaches,
   docRequirements,
-} from "#project/docs/constants";
+} from "#project/docs/constants.ts";
 
 const wordCapSchema = pipe(number(), integer(), minValue(0));
 

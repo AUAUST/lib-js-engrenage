@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { syncLefthookConfig } from "#tools/lefthook/setup/syncLefthookConfig";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { syncLefthookConfig } from "#tools/lefthook/setup/syncLefthookConfig.ts";
 
 function createProject(
   lefthook: string,

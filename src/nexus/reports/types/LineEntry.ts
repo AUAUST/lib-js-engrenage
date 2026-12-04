@@ -1,4 +1,4 @@
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 /**
  * Text reported as it reads, about the file or option `source` names, followed

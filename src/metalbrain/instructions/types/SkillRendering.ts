@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The skill a fragment renders for: where it is installed and the files

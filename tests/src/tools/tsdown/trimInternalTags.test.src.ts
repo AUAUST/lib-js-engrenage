@@ -2,7 +2,7 @@ import { SourceMap } from "node:module";
 
 import { describe, expect, test } from "vitest";
 
-import { trimInternalTags } from "#tools/tsdown/utils/trimInternalTags";
+import { trimInternalTags } from "#tools/tsdown/utils/trimInternalTags.ts";
 
 function trim(code: string) {
   const result = trimInternalTags(code, new Set(["secret"]));

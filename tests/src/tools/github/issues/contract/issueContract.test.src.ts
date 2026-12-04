@@ -3,28 +3,28 @@ import { execFileSync } from "node:child_process";
 import { RequestError } from "@octokit/request-error";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema";
-import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
+import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient.ts";
 import {
   externalWriteNotice,
   externalWritePrefix,
-} from "#tools/github/issues/contract/constants";
-import { checkGithubCommand } from "#tools/github/issues/contract/operations/checkGithubCommand";
-import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite";
-import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue";
-import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue";
-import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls";
-import { parseGithubCommand } from "#tools/github/issues/contract/operations/parseGithubCommand";
-import { checkEntrySections } from "#tools/github/issues/contract/utils/checkEntrySections";
-import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody";
-import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract";
-import { explainIssueBypass } from "#tools/github/issues/contract/utils/explainIssueBypass";
-import { formatIssueCheck } from "#tools/github/issues/contract/utils/formatIssueCheck";
-import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody";
-import { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/renderExternalWriteMarker";
-import { renderHeader } from "#tools/github/issues/contract/utils/renderHeader";
-import { stripHeaderChain } from "#tools/github/issues/contract/utils/stripHeaderChain";
+} from "#tools/github/issues/contract/constants.ts";
+import { checkGithubCommand } from "#tools/github/issues/contract/operations/checkGithubCommand.ts";
+import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite.ts";
+import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue.ts";
+import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue.ts";
+import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls.ts";
+import { parseGithubCommand } from "#tools/github/issues/contract/operations/parseGithubCommand.ts";
+import { checkEntrySections } from "#tools/github/issues/contract/utils/checkEntrySections.ts";
+import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody.ts";
+import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract.ts";
+import { explainIssueBypass } from "#tools/github/issues/contract/utils/explainIssueBypass.ts";
+import { formatIssueCheck } from "#tools/github/issues/contract/utils/formatIssueCheck.ts";
+import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
+import { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/renderExternalWriteMarker.ts";
+import { renderHeader } from "#tools/github/issues/contract/utils/renderHeader.ts";
+import { stripHeaderChain } from "#tools/github/issues/contract/utils/stripHeaderChain.ts";
 
 vi.stubEnv("GH_TOKEN", "t");
 

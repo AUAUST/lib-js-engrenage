@@ -1,7 +1,7 @@
 import type { createSourceIndex, ParseError } from "sh-syntax/sync";
 
-import { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError";
-import { readColumn } from "#foundation/shell/utils/readColumn";
+import { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError.ts";
+import { readColumn } from "#foundation/shell/utils/readColumn.ts";
 
 export function readParseError(
   source: string,

@@ -1,9 +1,9 @@
 import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
-import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages";
-import type { ConfigResolver } from "#project/config/index";
-import type { LanguageEntry } from "#project/environments/ports/LanguageEntry";
+import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
 
 /**
  * Reads each language an environment registered in any scope selects, its

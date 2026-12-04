@@ -2,14 +2,14 @@ import { custom, is } from "valibot";
 
 import { isArray, isBoolean, isObject } from "@auaust/toolkit";
 
-import { loadLazy } from "#foundation/modules/index";
-import { discoverDeclaredEnvironment } from "#project/environments/index";
+import { loadLazy } from "#foundation/modules/index.ts";
+import { discoverDeclaredEnvironment } from "#project/environments/index.ts";
 import type {
   Layout,
   NamespaceStructureOption,
-} from "#batiment/structure/index";
-import type { Resolver } from "#foundation/options/index";
-import type { ConfigContext, ConfigResolver } from "#project/config/index";
+} from "#batiment/structure/index.ts";
+import type { Resolver } from "#foundation/options/index.ts";
+import type { ConfigContext, ConfigResolver } from "#project/config/index.ts";
 
 const domainsLayout = "domains";
 

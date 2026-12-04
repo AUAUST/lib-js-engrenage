@@ -1,5 +1,5 @@
-import type { ReportText } from "#nexus/reports/types/ReportText";
-import type { TitleEntry } from "#nexus/reports/types/TitleEntry";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
+import type { TitleEntry } from "#nexus/reports/types/TitleEntry.ts";
 
 /**
  * A heading for the entries reported after it.

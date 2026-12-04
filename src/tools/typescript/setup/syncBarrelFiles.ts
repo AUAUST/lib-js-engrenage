@@ -1,12 +1,12 @@
-import { listScopeConfigs } from "#project/workspaces/index";
-import { barrelHeader } from "#tools/typescript/constants";
-import { createBarrelRenderer } from "#tools/typescript/operations/createBarrelRenderer";
-import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel";
-import { listBarrelCandidates } from "#tools/typescript/operations/listBarrelCandidates";
-import { planBarrels } from "#tools/typescript/operations/planBarrels";
-import type { LoadedConfig } from "#project/config/index";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport";
-import type { File } from "#types/File";
+import { listScopeConfigs } from "#project/workspaces/index.ts";
+import { barrelHeader } from "#tools/typescript/constants.ts";
+import { createBarrelRenderer } from "#tools/typescript/operations/createBarrelRenderer.ts";
+import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel.ts";
+import { listBarrelCandidates } from "#tools/typescript/operations/listBarrelCandidates.ts";
+import { planBarrels } from "#tools/typescript/operations/planBarrels.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
+import type { File } from "#types/File.ts";
 
 // @debt the target runs in contribution order within the `generate` stage, so a domain another generator creates after it gets its barrels only on the next sync
 // @debt a flat domain with a hand-written entry spreads names the target cannot read, so their collisions surface only in TypeScript

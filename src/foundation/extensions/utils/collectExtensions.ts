@@ -3,16 +3,16 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { isMethod, isObject, isPromise } from "@auaust/toolkit";
 import { entries, freeze } from "@auaust/toolkit/object";
 
-import { createRegistry } from "#foundation/extensions/utils/createRegistry";
-import { orderListSlot } from "#foundation/extensions/utils/orderListSlot";
-import type { Registry } from "#foundation/extensions/apis/Registry";
-import type { Contribution } from "#foundation/extensions/types/Contribution";
-import type { EdgeDeclaration } from "#foundation/extensions/types/EdgeDeclaration";
-import type { EntryShape } from "#foundation/extensions/types/EntryShape";
-import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape";
-import type { KindOf } from "#foundation/extensions/types/KindOf";
-import type { OwnedDeclaration } from "#foundation/extensions/types/OwnedDeclaration";
-import type { SlotDeclaration } from "#foundation/extensions/types/SlotDeclaration";
+import { createRegistry } from "#foundation/extensions/utils/createRegistry.ts";
+import { orderListSlot } from "#foundation/extensions/utils/orderListSlot.ts";
+import type { Registry } from "#foundation/extensions/apis/Registry.ts";
+import type { Contribution } from "#foundation/extensions/types/Contribution.ts";
+import type { EdgeDeclaration } from "#foundation/extensions/types/EdgeDeclaration.ts";
+import type { EntryShape } from "#foundation/extensions/types/EntryShape.ts";
+import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape.ts";
+import type { KindOf } from "#foundation/extensions/types/KindOf.ts";
+import type { OwnedDeclaration } from "#foundation/extensions/types/OwnedDeclaration.ts";
+import type { SlotDeclaration } from "#foundation/extensions/types/SlotDeclaration.ts";
 
 type Owned = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 

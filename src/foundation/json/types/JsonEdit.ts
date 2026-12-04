@@ -1,6 +1,6 @@
 import type { JSONPath } from "jsonc-parser";
 
-import type { JsonValue } from "#foundation/json/types/JsonValue";
+import type { JsonValue } from "#foundation/json/types/JsonValue.ts";
 
 export interface JsonEdit {
   path: JSONPath;

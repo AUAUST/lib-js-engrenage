@@ -1,4 +1,4 @@
-import type { resolveBaselineMinimums } from "#project/baseline/utils/resolveBaselineMinimums";
+import type { resolveBaselineMinimums } from "#project/baseline/utils/resolveBaselineMinimums.ts";
 
 /**
  * The runtime a source targets: a `baseline` with its `YYYY-MM` snapshot,

@@ -1,9 +1,9 @@
-import type { OptionSource } from "#batiment/report/index";
-import type { ReexportMode } from "#batiment/roles/index";
-import type { StructureRelation } from "#batiment/structure/types/StructureRelation";
-import type { StructureSource } from "#batiment/structure/types/StructureSource";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import type { OptionSource } from "#batiment/report/index.ts";
+import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
+import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export interface StructureOptions {
   readonly namespaces: Readonly<

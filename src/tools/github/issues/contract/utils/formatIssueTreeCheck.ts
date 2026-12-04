@@ -1,7 +1,7 @@
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation";
-import type { IssueTreeCheck } from "#tools/github/issues/contract/types/IssueTreeCheck";
-import type { WalkedIssue } from "#tools/github/issues/contract/types/WalkedIssue";
+import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
+import type { IssueTreeCheck } from "#tools/github/issues/contract/types/IssueTreeCheck.ts";
+import type { WalkedIssue } from "#tools/github/issues/contract/types/WalkedIssue.ts";
 
 function formatState({ state, closedBy }: WalkedIssue) {
   return closedBy === undefined

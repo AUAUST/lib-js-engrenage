@@ -1,10 +1,10 @@
-import { detectScenario } from "#nexus/scenarios/operations/detectScenario";
-import { loadScenarioPrinter } from "#nexus/scenarios/operations/loadScenarioPrinter";
-import { nexusDetectors } from "#nexus/scenarios/operations/nexusDetectors";
-import { nexusScenarios } from "#nexus/scenarios/operations/nexusScenarios";
-import type { Printer } from "#nexus/reports/index";
-import type { ScenarioDetector } from "#nexus/scenarios/types/ScenarioDetector";
-import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters";
+import { detectScenario } from "#nexus/scenarios/operations/detectScenario.ts";
+import { loadScenarioPrinter } from "#nexus/scenarios/operations/loadScenarioPrinter.ts";
+import { nexusDetectors } from "#nexus/scenarios/operations/nexusDetectors.ts";
+import { nexusScenarios } from "#nexus/scenarios/operations/nexusScenarios.ts";
+import type { Printer } from "#nexus/reports/index.ts";
+import type { ScenarioDetector } from "#nexus/scenarios/types/ScenarioDetector.ts";
+import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
 
 /**
  * Loads the printer of the scenario `detectors` resolve among `scenarios`, for

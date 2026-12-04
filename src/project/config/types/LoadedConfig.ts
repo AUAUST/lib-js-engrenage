@@ -1,6 +1,6 @@
-import type { InputResolver } from "#foundation/options/index";
-import type { ConfigContext } from "#project/config/types/ConfigContext";
-import type { ConfigSections } from "#project/config/types/ConfigSections";
+import type { InputResolver } from "#foundation/options/index.ts";
+import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
+import type { ConfigSections } from "#project/config/types/ConfigSections.ts";
 
 // @debt `forget` reaches every holder of a loaded config, sync targets included, though only `project/sync` drops its resolved keys
 /**

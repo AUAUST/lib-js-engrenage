@@ -1,4 +1,4 @@
-import { createTagPreset } from "#project/docs/utils/createTagPreset";
+import { createTagPreset } from "#project/docs/utils/createTagPreset.ts";
 
 /**
  * Declares `@param`: a parameter name, which lint checks against the signature,

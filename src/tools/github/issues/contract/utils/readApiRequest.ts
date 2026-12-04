@@ -2,10 +2,10 @@ import {
   readShellLiteral,
   readShellText,
   type ShellWord,
-} from "#foundation/shell/index";
-import { readAttachedValue } from "#tools/github/issues/contract/utils/readAttachedValue";
-import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField";
-import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest";
+} from "#foundation/shell/index.ts";
+import { readAttachedValue } from "#tools/github/issues/contract/utils/readAttachedValue.ts";
+import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField.ts";
+import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest.ts";
 
 const valueFlags = new Set([
   "-X",

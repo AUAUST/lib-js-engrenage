@@ -6,8 +6,8 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { syncAgentFiles } from "@auaust/engrenage/metalbrain";
 import { syncClaudeSettings } from "@auaust/engrenage/metalbrain/claude";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
 
 const hidden = {
   commit: "",

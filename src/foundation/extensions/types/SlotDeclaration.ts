@@ -1,6 +1,6 @@
-import type { BucketSlotDeclaration } from "#foundation/extensions/types/BucketSlotDeclaration";
-import type { HookSlotDeclaration } from "#foundation/extensions/types/HookSlotDeclaration";
-import type { ListSlotDeclaration } from "#foundation/extensions/types/ListSlotDeclaration";
+import type { BucketSlotDeclaration } from "#foundation/extensions/types/BucketSlotDeclaration.ts";
+import type { HookSlotDeclaration } from "#foundation/extensions/types/HookSlotDeclaration.ts";
+import type { ListSlotDeclaration } from "#foundation/extensions/types/ListSlotDeclaration.ts";
 
 export type SlotDeclaration =
   | ListSlotDeclaration

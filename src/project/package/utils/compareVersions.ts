@@ -1,4 +1,4 @@
-import { parseVersion } from "#project/package/utils/parseVersion";
+import { parseVersion } from "#project/package/utils/parseVersion.ts";
 
 /**
  * Compares the versions `parseVersion` reads from `a` and `b` by major, minor

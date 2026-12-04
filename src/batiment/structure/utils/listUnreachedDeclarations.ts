@@ -2,13 +2,13 @@ import { matchesGlob, posix } from "node:path";
 
 import { hasOwn, keys } from "@auaust/toolkit/object";
 
-import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes";
-import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
-import type { StructureMetadata } from "#batiment/structure/types/StructureMetadata";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
-import type { StructureOptions } from "#batiment/structure/types/StructureOptions";
-import type { Directory } from "#types/Directory";
+import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
+import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type { StructureMetadata } from "#batiment/structure/types/StructureMetadata.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type { StructureOptions } from "#batiment/structure/types/StructureOptions.ts";
+import type { Directory } from "#types/Directory.ts";
 
 type Unreached = NamespaceStructure["unreached"][number];
 

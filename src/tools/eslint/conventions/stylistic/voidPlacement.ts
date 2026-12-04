@@ -1,6 +1,6 @@
 import { join } from "@auaust/toolkit/array";
 
-import { defineRestriction } from "#tools/eslint/utils/defineRestriction";
+import { defineRestriction } from "#tools/eslint/utils/defineRestriction.ts";
 
 const returned = ":matches(ReturnStatement, ArrowFunctionExpression) > UnaryExpression";
 

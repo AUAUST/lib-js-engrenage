@@ -1,4 +1,4 @@
-import type { Extension } from "#project/config/index";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Contributes the agents' `sync --check` gate step and the sync targets writing
@@ -15,7 +15,7 @@ export default {
         async load() {
           const {
             runSyncCheck,
-          } = await import("#workflows/sync/operations/runSyncCheck");
+          } = await import("#workflows/sync/operations/runSyncCheck.ts");
 
           return runSyncCheck;
         },
@@ -23,7 +23,7 @@ export default {
           async load() {
             const {
               runSyncCheck,
-            } = await import("#workflows/sync/operations/runSyncCheck");
+            } = await import("#workflows/sync/operations/runSyncCheck.ts");
 
             return runSyncCheck;
           },
@@ -39,7 +39,7 @@ export default {
         async load() {
           const {
             syncPackageJson,
-          } = await import("#workflows/sync/setup/syncPackageJson");
+          } = await import("#workflows/sync/setup/syncPackageJson.ts");
 
           return syncPackageJson;
         },
@@ -51,7 +51,7 @@ export default {
         async load() {
           const {
             checkPublishing,
-          } = await import("#workflows/sync/setup/checkPublishing");
+          } = await import("#workflows/sync/setup/checkPublishing.ts");
 
           return checkPublishing;
         },

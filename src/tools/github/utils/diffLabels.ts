@@ -1,10 +1,10 @@
 import { entries, keys } from "@auaust/toolkit/object";
 
-import type { RepositoryLabel } from "#tools/github/issues/api/index";
-import type { Label } from "#tools/github/types/Label";
-import type { LabelDiff } from "#tools/github/types/LabelDiff";
-import type { LabelUpdate } from "#tools/github/types/LabelUpdate";
-import type { NamedLabel } from "#tools/github/types/NamedLabel";
+import type { RepositoryLabel } from "#tools/github/issues/api/index.ts";
+import type { Label } from "#tools/github/types/Label.ts";
+import type { LabelDiff } from "#tools/github/types/LabelDiff.ts";
+import type { LabelUpdate } from "#tools/github/types/LabelUpdate.ts";
+import type { NamedLabel } from "#tools/github/types/NamedLabel.ts";
 
 export function diffLabels(
   desired: Readonly<Record<string, Label>>,

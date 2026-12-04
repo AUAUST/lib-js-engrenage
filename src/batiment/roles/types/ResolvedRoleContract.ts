@@ -1,10 +1,10 @@
-import type { EffectCeilings } from "#batiment/effects/index";
-import type { roleSurfaces } from "#batiment/roles/constants";
-import type { ReexportMode } from "#batiment/roles/types/ReexportMode";
-import type { ResolvedRoleExports } from "#batiment/roles/types/ResolvedRoleExports";
-import type { RoleRules } from "#batiment/roles/types/RoleRules";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+import type { EffectCeilings } from "#batiment/effects/index.ts";
+import type { roleSurfaces } from "#batiment/roles/constants.ts";
+import type { ReexportMode } from "#batiment/roles/types/ReexportMode.ts";
+import type { ResolvedRoleExports } from "#batiment/roles/types/ResolvedRoleExports.ts";
+import type { RoleRules } from "#batiment/roles/types/RoleRules.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * A role's contract with every option of its preset and configuration resolved,

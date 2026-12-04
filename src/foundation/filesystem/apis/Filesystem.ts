@@ -1,10 +1,10 @@
-import type { FileFormatter } from "#foundation/filesystem/types/FileFormatter";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Files } from "#types/Files";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
-import type { SyncResults } from "#types/SyncResults";
+import type { FileFormatter } from "#foundation/filesystem/types/FileFormatter.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Files } from "#types/Files.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
+import type { SyncResults } from "#types/SyncResults.ts";
 
 /**
  * Paths resolve against its root directory: the project root, or a view's.

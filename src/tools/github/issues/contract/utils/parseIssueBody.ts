@@ -2,15 +2,15 @@ import {
   splitSections,
   stripCode,
   stripComments,
-} from "#foundation/markdown/index";
+} from "#foundation/markdown/index.ts";
 import {
   partSeparator,
   qualifiedReferenceSource,
   roadmapSection,
-} from "#tools/github/issues/contract/constants";
-import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList";
-import { stripExternalWriteMarker } from "#tools/github/issues/contract/utils/stripExternalWriteMarker";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody";
+} from "#tools/github/issues/contract/constants.ts";
+import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
+import { stripExternalWriteMarker } from "#tools/github/issues/contract/utils/stripExternalWriteMarker.ts";
+import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
 
 const headerPattern = new RegExp(`^${qualifiedReferenceSource}`);
 const chainPattern = new RegExp(qualifiedReferenceSource, "g");

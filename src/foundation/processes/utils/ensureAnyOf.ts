@@ -1,7 +1,7 @@
 import { toArray } from "@auaust/toolkit/array";
 
-import { getOptionsEnd } from "#foundation/processes/utils/getOptionsEnd";
-import { hasOption } from "#foundation/processes/utils/hasOption";
+import { getOptionsEnd } from "#foundation/processes/utils/getOptionsEnd.ts";
+import { hasOption } from "#foundation/processes/utils/hasOption.ts";
 
 export function ensureAnyOf(
   args: string[],

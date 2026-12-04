@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { includesEsLibrary } from "#project/baseline/utils/includesEsLibrary";
-import { listEsSelections } from "#project/baseline/utils/listEsSelections";
-import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries";
+import { includesEsLibrary } from "#project/baseline/utils/includesEsLibrary.ts";
+import { listEsSelections } from "#project/baseline/utils/listEsSelections.ts";
+import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 
 const afterEs2021 = [
   "es2023.array",

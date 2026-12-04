@@ -1,13 +1,13 @@
-import { backlog } from "#metalbrain/backlog/constants";
+import { backlog } from "#metalbrain/backlog/constants.ts";
 import {
   formatRecordRename,
   resolveRecordSites,
   updateRecord,
-} from "#metalbrain/records/index";
-import { getRunContext } from "#nexus/cli/index";
-import { settleChanges } from "#project/sync/index";
-import { createRecordSiteContext } from "#tools/metalbrain/index";
-import { loadRunConfig } from "#tools/nexus/index";
+} from "#metalbrain/records/index.ts";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { settleChanges } from "#project/sync/index.ts";
+import { createRecordSiteContext } from "#tools/metalbrain/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function (
   given: string,

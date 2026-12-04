@@ -6,9 +6,9 @@ import { createEslintConfig, defineRoleRule } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { entry } from "@auaust/engrenage/roles";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 const sectionsRule = defineRoleRule({
   description: "Reports the entity a role rule receives.",
@@ -176,12 +176,12 @@ describe("role rules", () => {
 
     const messages = await lint(
       "src/project/feature/config/three.ts",
-      'import type { A } from "#project/feature/utils/three";\nimport "./four.ts";\nimport "eslint";\n',
+      'import type { A } from "#project/feature/utils/three.ts";\nimport "./four.ts";\nimport "eslint";\n',
     );
 
     expect(messages.map(({ message }) => message)).toEqual([
       "three.ts: utils in project/feature, path",
-      "#project/feature/utils/three: utils in project/feature, type",
+      "#project/feature/utils/three.ts: utils in project/feature, type",
       "./four.ts: config in project/feature, runtime",
       "eslint: none in none, runtime",
     ]);

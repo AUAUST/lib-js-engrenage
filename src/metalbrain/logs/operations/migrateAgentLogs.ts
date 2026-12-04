@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import { legacyLogs } from "#metalbrain/logs/constants";
+import { legacyLogs } from "#metalbrain/logs/constants.ts";
 import {
   appendRecordEntry,
   createRecordId,
@@ -8,10 +8,10 @@ import {
   listRecordIds,
   readRecordDocument,
   throwViolations,
-} from "#metalbrain/records/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+} from "#metalbrain/records/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 const linePattern = /^- (?<subject>.+?): (?<first>.+?) — (?<second>.+)$/u;
 

@@ -1,6 +1,6 @@
 import { freeze, record, values } from "@auaust/toolkit/object";
 
-import { resolveNamespaceStructure } from "#batiment/context/operations/resolveNamespaceStructure";
+import { resolveNamespaceStructure } from "#batiment/context/operations/resolveNamespaceStructure.ts";
 import {
   listDirectoriesRootDiagnostics,
   listNamespaceDirectories,
@@ -16,11 +16,11 @@ import {
   type StructureNode,
   type StructureOptions,
   type TestsContext,
-} from "#batiment/structure/index";
-import type { EnvironmentPlacements } from "#batiment/environments/index";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directory } from "#types/Directory";
+} from "#batiment/structure/index.ts";
+import type { EnvironmentPlacements } from "#batiment/environments/index.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const namespaceRoot = ".";
 const projectRoot = ".";

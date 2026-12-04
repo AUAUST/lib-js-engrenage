@@ -1,7 +1,7 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import type { Printer } from "#nexus/reports/index";
-import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters";
+import type { Printer } from "#nexus/reports/index.ts";
+import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
 
 /**
  * Loads the printer `bindings` bind to `scenario`, else the one `scenarios`

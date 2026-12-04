@@ -3,17 +3,17 @@ import { join } from "@auaust/toolkit/array";
 import { freeze, get } from "@auaust/toolkit/object";
 import { capitalize } from "@auaust/toolkit/string";
 
-import { loadLazy } from "#foundation/modules/index";
-import { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry";
-import type { CommandLoader } from "#nexus/cli/types/CommandLoader";
-import type { CommandMount } from "#nexus/cli/types/CommandMount";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration";
-import type { ProvidedSource } from "#nexus/cli/types/ProvidedSource";
-import type { SubcommandMatch } from "#nexus/cli/types/SubcommandMatch";
-import type { UnavailableCommand } from "#nexus/cli/types/UnavailableCommand";
+import { loadLazy } from "#foundation/modules/index.ts";
+import { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
+import type { CommandLoader } from "#nexus/cli/types/CommandLoader.ts";
+import type { CommandMount } from "#nexus/cli/types/CommandMount.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
+import type { ProvidedSource } from "#nexus/cli/types/ProvidedSource.ts";
+import type { SubcommandMatch } from "#nexus/cli/types/SubcommandMatch.ts";
+import type { UnavailableCommand } from "#nexus/cli/types/UnavailableCommand.ts";
 
 type GroupSource =
   | {

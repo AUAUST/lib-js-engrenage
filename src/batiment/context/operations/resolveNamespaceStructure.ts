@@ -3,21 +3,21 @@ import { basename, posix } from "node:path";
 import { flat, sort } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn, keys } from "@auaust/toolkit/object";
 
-import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles";
-import { createStructureDomainResolver } from "#batiment/context/operations/createStructureDomainResolver";
-import { createStructureRoleResolver } from "#batiment/context/operations/createStructureRoleResolver";
-import { createStructureWalker } from "#batiment/context/operations/createStructureWalker";
+import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
+import { createStructureDomainResolver } from "#batiment/context/operations/createStructureDomainResolver.ts";
+import { createStructureRoleResolver } from "#batiment/context/operations/createStructureRoleResolver.ts";
+import { createStructureWalker } from "#batiment/context/operations/createStructureWalker.ts";
 import {
   listForeignPlacements,
   type EnvironmentPlacements,
-} from "#batiment/environments/index";
+} from "#batiment/environments/index.ts";
 import {
   getEntryFile,
   getIndexFile,
   type NamespaceRoles,
   type ResolvedRoles,
   type RoleRegistry,
-} from "#batiment/roles/index";
+} from "#batiment/roles/index.ts";
 import {
   collectStructureNodes,
   createMirrorClassifier,
@@ -31,11 +31,11 @@ import {
   type StructureNode,
   type StructureOptions,
   type TestsContext,
-} from "#batiment/structure/index";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
+} from "#batiment/structure/index.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const namespaceRoot = ".";
 

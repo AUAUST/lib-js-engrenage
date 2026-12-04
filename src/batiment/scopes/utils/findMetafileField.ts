@@ -3,9 +3,9 @@ import { posix } from "node:path";
 import { deepEquals } from "@auaust/toolkit/general";
 import { freeze } from "@auaust/toolkit/object";
 
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { DiscoveredNamespace } from "#batiment/scopes/types/DiscoveredNamespace";
-import type { File } from "#types/File";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { DiscoveredNamespace } from "#batiment/scopes/types/DiscoveredNamespace.ts";
+import type { File } from "#types/File.ts";
 
 type MetafileField = Exclude<keyof DiscoveredNamespace, "dir" | "file">;
 

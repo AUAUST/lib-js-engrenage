@@ -1,6 +1,6 @@
-import { gateCache, gateStepEntry } from "#workflows/gate/constants";
-import type { Extension, FileLocation } from "#project/config/index";
-import type { GateStage } from "#project/gate/index";
+import { gateCache, gateStepEntry } from "#workflows/gate/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { GateStage } from "#project/gate/index.ts";
 
 /**
  * Owns the gate's uncommitted cache directory and the `gate.steps` slot.

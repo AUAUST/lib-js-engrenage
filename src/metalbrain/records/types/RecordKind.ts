@@ -1,6 +1,6 @@
-import type { RecordFields } from "#metalbrain/records/types/RecordFields";
-import type { RecordLocation } from "#metalbrain/records/types/RecordLocation";
-import type { RecordSearch } from "#metalbrain/records/types/RecordSearch";
+import type { RecordFields } from "#metalbrain/records/types/RecordFields.ts";
+import type { RecordLocation } from "#metalbrain/records/types/RecordLocation.ts";
+import type { RecordSearch } from "#metalbrain/records/types/RecordSearch.ts";
 
 /**
  * A record kind's declaration, all the record core needs to store, check,

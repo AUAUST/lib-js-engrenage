@@ -1,18 +1,18 @@
 import { readFile } from "node:fs/promises";
 
-import { resolveDataFile } from "#foundation/data/index";
+import { resolveDataFile } from "#foundation/data/index.ts";
 import {
   agentsFile,
   agentsTemplate,
   endMarker,
-} from "#metalbrain/instructions/constants";
+} from "#metalbrain/instructions/constants.ts";
 import {
   formatReferenceMarker,
   getRegisteredTemplates,
-} from "#metalbrain/instructions/index";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry";
-import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles";
-import type { Step } from "#project/steps/index";
+} from "#metalbrain/instructions/index.ts";
+import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
+import type { Step } from "#project/steps/index.ts";
 
 export function createAgentsStep(): Step {
   return {

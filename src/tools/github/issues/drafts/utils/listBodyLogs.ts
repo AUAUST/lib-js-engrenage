@@ -2,11 +2,11 @@ import {
   listLogLines,
   parseIssueBody,
   type IssueLocation,
-} from "#tools/github/issues/contract/index";
-import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
-import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
+} from "#tools/github/issues/contract/index.ts";
+import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 
 /**
  * The planning logs each published issue among `drafts` still holds as body

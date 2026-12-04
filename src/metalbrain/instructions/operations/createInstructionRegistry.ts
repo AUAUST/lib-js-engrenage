@@ -2,21 +2,21 @@ import { basename } from "node:path";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { listDataFiles } from "#foundation/data/index";
+import { listDataFiles } from "#foundation/data/index.ts";
 import {
   resolveMetalbrainRoot,
   type MetalbrainFacts,
-} from "#metalbrain/facts/index";
-import { builtInInstructions } from "#metalbrain/instructions/builtins/index";
+} from "#metalbrain/facts/index.ts";
+import { builtInInstructions } from "#metalbrain/instructions/builtins/index.ts";
 import {
   instructionDirectories,
   metalbrain,
-} from "#metalbrain/instructions/constants";
-import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry";
-import type { ContributedInstruction } from "#metalbrain/instructions/types/ContributedInstruction";
-import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind";
-import type { InstructionRegistry } from "#metalbrain/instructions/types/InstructionRegistry";
-import type { File } from "#types/File";
+} from "#metalbrain/instructions/constants.ts";
+import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry.ts";
+import type { ContributedInstruction } from "#metalbrain/instructions/types/ContributedInstruction.ts";
+import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind.ts";
+import type { InstructionRegistry } from "#metalbrain/instructions/types/InstructionRegistry.ts";
+import type { File } from "#types/File.ts";
 
 interface ShippedFile {
   readonly file: File;

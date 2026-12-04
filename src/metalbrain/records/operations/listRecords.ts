@@ -1,8 +1,8 @@
-import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup";
-import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups";
-import { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
+import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
+import { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * Every entry of the group files of `kind`, or of `group` alone, in file order,

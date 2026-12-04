@@ -1,12 +1,12 @@
-import { findRecordEntryViolations } from "#metalbrain/records/operations/findRecordEntryViolations";
-import { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument";
-import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues";
-import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup";
-import { throwViolations } from "#metalbrain/records/utils/throwViolations";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordDocument } from "#metalbrain/records/types/RecordDocument";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
+import { findRecordEntryViolations } from "#metalbrain/records/operations/findRecordEntryViolations.ts";
+import { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
+import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
+import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
+import { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordDocument } from "#metalbrain/records/types/RecordDocument.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
 
 /**
  * Stages `record`'s group file once the group and its entry `id`, which an edit

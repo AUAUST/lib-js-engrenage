@@ -16,10 +16,10 @@ import {
   gateCommandName,
   gateHooks,
   lefthookFile,
-} from "#tools/lefthook/constants";
-import { listGateVariables } from "#tools/lefthook/utils/listGateVariables";
-import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand";
-import type { LoadedConfig } from "#project/config/index";
+} from "#tools/lefthook/constants.ts";
+import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
+import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 function listAnchored(node: unknown): Set<Node> {
   const anchored = new Set<Node>();

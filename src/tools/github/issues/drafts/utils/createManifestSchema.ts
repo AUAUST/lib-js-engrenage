@@ -17,23 +17,23 @@ import {
 
 import { record } from "@auaust/toolkit/object";
 
-import { issueContracts } from "#tools/github/issues/contract/constants";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import {
   findContractMeaning,
   findTypeMeaning,
   type ContractNames,
   type IssueType,
-} from "#tools/github/issues/contract/index";
+} from "#tools/github/issues/contract/index.ts";
 import {
   claimStates,
   draftStates,
   quoteReferenceHint,
-} from "#tools/github/issues/drafts/constants";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
-import type { GithubSnapshot } from "#tools/github/issues/api/index";
-import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest";
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget";
+} from "#tools/github/issues/drafts/constants.ts";
+import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
+import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
+import type { GithubSnapshot } from "#tools/github/issues/api/index.ts";
+import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
+import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
 
 type ManifestField = ManifestTarget["types"][number]["fields"][number];
 

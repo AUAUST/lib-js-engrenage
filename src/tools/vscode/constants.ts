@@ -1,15 +1,15 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { environmentMetadataFile } from "#batiment/environments/constants";
+import { environmentMetadataFile } from "#batiment/environments/constants.ts";
 import {
   domainMetadataFile,
   namespaceMetadataFile,
   workspaceMetadataFile,
-} from "#batiment/scopes/constants";
+} from "#batiment/scopes/constants.ts";
 import { engrenage, eslint, prettier, typescript } from "#constants";
-import { eslintFlags } from "#tools/eslint/constants";
-import type { Integration } from "#tools/vscode/types/Integration";
-import type { File } from "#types/File";
+import { eslintFlags } from "#tools/eslint/constants.ts";
+import type { Integration } from "#tools/vscode/types/Integration.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Workspace file recommending VS Code extensions, which sync fills.

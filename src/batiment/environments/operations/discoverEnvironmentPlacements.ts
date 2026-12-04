@@ -2,16 +2,19 @@ import { Minimatch } from "minimatch";
 
 import { freeze, record } from "@auaust/toolkit/object";
 
-import { createScopeFinder } from "#batiment/scopes/index";
-import { findDirectories, type Filesystem } from "#foundation/filesystem/index";
-import type { DiscoveredEnvironment } from "#batiment/environments/types/DiscoveredEnvironment";
-import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements";
-import type { RegisteredEnvironment } from "#batiment/environments/types/RegisteredEnvironment";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+import { createScopeFinder } from "#batiment/scopes/index.ts";
+import {
+  findDirectories,
+  type Filesystem,
+} from "#foundation/filesystem/index.ts";
+import type { DiscoveredEnvironment } from "#batiment/environments/types/DiscoveredEnvironment.ts";
+import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";
+import type { RegisteredEnvironment } from "#batiment/environments/types/RegisteredEnvironment.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 async function expandDirectories(
   dirs: Directories,

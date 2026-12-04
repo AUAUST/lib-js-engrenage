@@ -1,6 +1,6 @@
-import { stateDirectory } from "#project/config/constants";
-import type { Extension } from "#project/config/types/Extension";
-import type { FileLocation } from "#project/config/types/FileLocation";
+import { stateDirectory } from "#project/config/constants.ts";
+import type { Extension } from "#project/config/types/Extension.ts";
+import type { FileLocation } from "#project/config/types/FileLocation.ts";
 
 /**
  * Owns the `extensions` and `resources` keys and the `state` directory resource.
@@ -15,7 +15,7 @@ export default {
         async load() {
           const {
             extensionsSection,
-          } = await import("#project/config/config/sections/extensionsSection");
+          } = await import("#project/config/config/sections/extensionsSection.ts");
 
           return extensionsSection;
         },
@@ -25,7 +25,7 @@ export default {
         async load() {
           const {
             resourcesSection,
-          } = await import("#project/config/config/sections/resourcesSection");
+          } = await import("#project/config/config/sections/resourcesSection.ts");
 
           return resourcesSection;
         },

@@ -14,18 +14,24 @@ import { iterable } from "@auaust/toolkit";
 import { filter, filterMap, join, map, sort } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
-import { resolve } from "#foundation/filesystem/index";
+import { resolve } from "#foundation/filesystem/index.ts";
 import {
   apiGroupRoots,
   apiLibraryGroups,
   apiSourceLibrary,
-} from "#project/baseline/constants";
-import { includesEsLibrary, listEsSelections } from "#project/baseline/index";
-import { createApiDeclarationCollector } from "#scripts/codegen/utils/createApiDeclarationCollector";
-import { createLibraryCompiler, formatModule } from "#tools/typescript/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#project/baseline/constants.ts";
+import {
+  includesEsLibrary,
+  listEsSelections,
+} from "#project/baseline/index.ts";
+import { createApiDeclarationCollector } from "#scripts/codegen/utils/createApiDeclarationCollector.ts";
+import {
+  createLibraryCompiler,
+  formatModule,
+} from "#tools/typescript/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const apisDirectory = "data/apis";
 

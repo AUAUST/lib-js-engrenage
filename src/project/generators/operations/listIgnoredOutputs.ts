@@ -1,7 +1,7 @@
-import { createGlobMatcher } from "#foundation/filesystem/index";
-import { listGenerators } from "#project/generators/operations/listGenerators";
-import type { LoadedConfig } from "#project/config/index";
-import type { Files } from "#types/Files";
+import { createGlobMatcher } from "#foundation/filesystem/index.ts";
+import { listGenerators } from "#project/generators/operations/listGenerators.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Files } from "#types/Files.ts";
 
 /**
  * The existing files the project's generators write that Git ignores, which

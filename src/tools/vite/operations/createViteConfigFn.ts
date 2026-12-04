@@ -2,16 +2,16 @@ import { mergeConfig } from "vite";
 
 import { value } from "@auaust/toolkit";
 
-import { validate } from "#foundation/options/index";
-import { optionsSchema } from "#tools/vite/config/schemas/optionsSchema";
-import { testOptionSkipped } from "#tools/vite/constants";
-import { createViteConfig } from "#tools/vite/operations/createViteConfig";
-import type { LoadedConfig } from "#project/config/index";
-import type { Config } from "#tools/vite/types/Config";
-import type { ConfigEnv } from "#tools/vite/types/ConfigEnv";
-import type { ConfigFn } from "#tools/vite/types/ConfigFn";
-import type { Options } from "#tools/vite/types/Options";
-import type { Resolvable } from "#types/Resolvable";
+import { validate } from "#foundation/options/index.ts";
+import { optionsSchema } from "#tools/vite/config/schemas/optionsSchema.ts";
+import { testOptionSkipped } from "#tools/vite/constants.ts";
+import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Config } from "#tools/vite/types/Config.ts";
+import type { ConfigEnv } from "#tools/vite/types/ConfigEnv.ts";
+import type { ConfigFn } from "#tools/vite/types/ConfigFn.ts";
+import type { Options } from "#tools/vite/types/Options.ts";
+import type { Resolvable } from "#types/Resolvable.ts";
 
 /**
  * Returns a Vite config function building the config of the project `load`

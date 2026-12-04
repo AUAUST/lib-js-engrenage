@@ -1,8 +1,8 @@
 import { filterMap, pluck } from "@auaust/toolkit/iterable";
 
-import { resolveMetalbrainRoot } from "#metalbrain/facts/operations/resolveMetalbrainRoot";
-import type { FragmentExtension } from "#metalbrain/facts/types/FragmentExtension";
-import type { FragmentSources } from "#metalbrain/facts/types/FragmentSources";
+import { resolveMetalbrainRoot } from "#metalbrain/facts/operations/resolveMetalbrainRoot.ts";
+import type { FragmentExtension } from "#metalbrain/facts/types/FragmentExtension.ts";
+import type { FragmentSources } from "#metalbrain/facts/types/FragmentSources.ts";
 
 /**
  * The fragment sources of the given active extensions: metalbrain's data root,

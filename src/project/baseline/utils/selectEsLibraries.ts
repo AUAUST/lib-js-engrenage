@@ -1,7 +1,7 @@
 import { entries, values } from "@auaust/toolkit/object";
 
-import { editions as generatedEditions } from "#project/baseline/editions/index";
-import { qualifiesAtSnapshot } from "#project/baseline/utils/qualifiesAtSnapshot";
+import { editions as generatedEditions } from "#project/baseline/editions/index.ts";
+import { qualifiesAtSnapshot } from "#project/baseline/utils/qualifiesAtSnapshot.ts";
 
 /**
  * ES libraries widely available at `snapshot`: the latest edition whose libraries

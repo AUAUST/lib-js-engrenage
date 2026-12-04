@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { Loadable } from "#foundation/modules/index";
-import type { ForwardingCommandDeclaration } from "#nexus/cli/types/ForwardingCommandDeclaration";
+import type { Loadable } from "#foundation/modules/index.ts";
+import type { ForwardingCommandDeclaration } from "#nexus/cli/types/ForwardingCommandDeclaration.ts";
 
 /**
  * Declares a command passing every argument after its name, options and `--help`

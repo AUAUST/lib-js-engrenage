@@ -1,15 +1,15 @@
-import { rootScope } from "#batiment/scopes/constants";
-import { resolveEnvironmentTsconfig } from "#project/environments/index";
-import { listInstanceTsconfigs } from "#tools/typescript/operations/listInstanceTsconfigs";
-import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment";
-import type { EnvironmentInstance } from "#batiment/environments/index";
-import type { ConfigResolver } from "#project/config/index";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { resolveEnvironmentTsconfig } from "#project/environments/index.ts";
+import { listInstanceTsconfigs } from "#tools/typescript/operations/listInstanceTsconfigs.ts";
+import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
+import type { EnvironmentInstance } from "#batiment/environments/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 import type {
   ResolvedEnvironmentTsconfig,
   TsconfigKey,
   TsconfigTarget,
-} from "#project/tsconfig/index";
-import type { File } from "#types/File";
+} from "#project/tsconfig/index.ts";
+import type { File } from "#types/File.ts";
 
 function toTarget(
   key: TsconfigKey,

@@ -1,13 +1,13 @@
 import { flatMap, map } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index";
+import { loadLazy } from "#foundation/modules/index.ts";
 import {
   readEnvironmentLanguages,
   readScopeNamespaces,
-} from "#project/environments/index";
-import type { Role } from "#batiment/roles/index";
-import type { ConfigResolver } from "#project/config/index";
+} from "#project/environments/index.ts";
+import type { Role } from "#batiment/roles/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 async function readLanguages(
   config: ConfigResolver,

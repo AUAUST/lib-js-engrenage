@@ -1,7 +1,7 @@
 import { packageJsonFile } from "#constants";
-import { declareSection } from "#foundation/options/index";
-import { locateFile, type ConfigResolver } from "#project/config/index";
-import type { File } from "#types/File";
+import { declareSection } from "#foundation/options/index.ts";
+import { locateFile, type ConfigResolver } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 export const packageJsonPathSection = declareSection({
   live: true,

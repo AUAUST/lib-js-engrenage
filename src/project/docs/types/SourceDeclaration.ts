@@ -1,5 +1,5 @@
-import type { DocSignature } from "#project/docs/types/DocSignature";
-import type { DocTag } from "#project/docs/types/DocTag";
+import type { DocSignature } from "#project/docs/types/DocSignature.ts";
+import type { DocTag } from "#project/docs/types/DocTag.ts";
 
 /**
  * One name a source file exports, with its documentation.

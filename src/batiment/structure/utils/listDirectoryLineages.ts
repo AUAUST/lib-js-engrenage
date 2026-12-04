@@ -1,9 +1,9 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories";
-import type { LineageMember } from "#batiment/structure/types/LineageMember";
-import type { NamespaceDirectory } from "#batiment/structure/types/NamespaceDirectory";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
+import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
+import type { LineageMember } from "#batiment/structure/types/LineageMember.ts";
+import type { NamespaceDirectory } from "#batiment/structure/types/NamespaceDirectory.ts";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
 
 const namespacePath = ".";
 

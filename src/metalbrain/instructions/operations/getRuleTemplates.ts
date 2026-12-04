@@ -1,11 +1,11 @@
 import {
   ruleFrontmatterKeys,
   rulesDirectory,
-} from "#metalbrain/instructions/constants";
-import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates";
-import { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile";
-import type { FragmentRenderer } from "#metalbrain/instructions/types/FragmentRenderer";
-import type { InstructionRegistry } from "#metalbrain/instructions/types/InstructionRegistry";
+} from "#metalbrain/instructions/constants.ts";
+import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
+import { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";
+import type { FragmentRenderer } from "#metalbrain/instructions/types/FragmentRenderer.ts";
+import type { InstructionRegistry } from "#metalbrain/instructions/types/InstructionRegistry.ts";
 
 export async function getRuleTemplates(config: {
   renderer: FragmentRenderer;

@@ -3,13 +3,13 @@ import type { Program, SourceFile, Symbol } from "typescript";
 import { findLast } from "@auaust/toolkit/array";
 import { memoize, once } from "@auaust/toolkit/function";
 
-import { indexRoleName } from "#batiment/roles/constants";
-import { resolveExportedSymbol } from "#tools/eslint/utils/resolveExportedSymbol";
-import type { EntityIndex } from "#batiment/structure/index";
-import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex";
-import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { indexRoleName } from "#batiment/roles/constants.ts";
+import { resolveExportedSymbol } from "#tools/eslint/utils/resolveExportedSymbol.ts";
+import type { EntityIndex } from "#batiment/structure/index.ts";
+import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex.ts";
+import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 type ReachCheck = (target: Symbol, files: readonly SourceFile[]) => boolean;
 

@@ -1,7 +1,7 @@
 import type {
   roleTypeExportStyles,
   roleValueExportStyles,
-} from "#batiment/roles/constants";
+} from "#batiment/roles/constants.ts";
 
 /**
  * The export style a role's modules must follow for values and for types;

@@ -1,24 +1,24 @@
 import {
   readApiRepository,
   splitRepository,
-} from "#tools/github/issues/api/index";
+} from "#tools/github/issues/api/index.ts";
 import {
   fetchIssueParent,
   findAncestors,
   renderReference,
   type IssueLocation,
-} from "#tools/github/issues/contract/index";
-import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
-import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader";
-import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation";
-import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
-import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem";
-import { resolveStem } from "#tools/github/issues/reads/index";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
+} from "#tools/github/issues/contract/index.ts";
+import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
+import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
+import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
+import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
+import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
+import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
+import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
+import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
+import { resolveStem } from "#tools/github/issues/reads/index.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 
 // @debt Pages an issue's sub-issues into locations as `renderPublishedBody` and `fetchIssue` do; a contract operation fetching sub-issue locations would own the request.
 async function listDescendants(

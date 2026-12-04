@@ -1,4 +1,4 @@
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 const patternTypes: ReadonlySet<string> = new Set([
   "ArrayPattern",

@@ -1,6 +1,6 @@
-import { command } from "#nexus/cli/index";
-import { scriptsSource } from "#tools/nexus/index";
-import { extensionsSource } from "#workflows/cli/index";
+import { command } from "#nexus/cli/index.ts";
+import { scriptsSource } from "#tools/nexus/index.ts";
+import { extensionsSource } from "#workflows/cli/index.ts";
 
 import packageJson from "#package.json" with { type: "json" };
 
@@ -10,7 +10,7 @@ export default command({
   version: packageJson.version,
   subcommands: [
     () => {
-      return import("#bin/engrenage/builtins");
+      return import("#bin/engrenage/builtins.ts");
     },
     extensionsSource(),
     scriptsSource(),

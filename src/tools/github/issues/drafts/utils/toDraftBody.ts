@@ -4,10 +4,10 @@ import {
   stripExternalWriteMarker,
   stripHeaderChain,
   type IssueContract,
-} from "#tools/github/issues/contract/index";
-import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences";
-import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
+} from "#tools/github/issues/contract/index.ts";
+import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
+import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 
 export function toDraftBody(
   body: string,

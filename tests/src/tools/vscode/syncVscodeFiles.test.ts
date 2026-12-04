@@ -8,8 +8,8 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { validate } from "@auaust/engrenage/options/internals";
 import { syncVscodeFiles } from "@auaust/engrenage/vscode";
 
-import { eslintPackageJson, workflowTimeout } from "#tests/constants";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { eslintPackageJson, workflowTimeout } from "#tests/constants.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });

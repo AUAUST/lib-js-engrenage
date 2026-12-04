@@ -9,13 +9,13 @@ import {
 } from "typescript";
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { entrypoint } from "#project/roles/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
-import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { entrypoint } from "#project/roles/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex.ts";
 
 const files = {
   "src/project/feature/entry.ts": 'export { shipped } from "./index";\n',

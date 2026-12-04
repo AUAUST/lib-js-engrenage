@@ -1,5 +1,5 @@
-import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
+import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 
 /**
  * The stem each of a command's arguments names, as `resolveStemArgument` reads

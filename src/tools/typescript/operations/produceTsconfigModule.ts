@@ -1,7 +1,7 @@
-import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution";
-import type { JsonEdit } from "#foundation/json/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { TsconfigTarget } from "#project/tsconfig/index";
+import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution.ts";
+import type { JsonEdit } from "#foundation/json/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { TsconfigTarget } from "#project/tsconfig/index.ts";
 
 export async function produceTsconfigModule(
   config: LoadedConfig,

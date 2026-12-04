@@ -6,10 +6,10 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { getFixture } from "#tests/utils/getFixture";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { defineEslintConfig } from "#tools/eslint/config/defineEslintConfig";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { defineEslintConfig } from "#tools/eslint/config/defineEslintConfig.ts";
+import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
 
 const root = getFixture("eslint");
 

@@ -1,4 +1,4 @@
-import { createTagPreset } from "#project/docs/utils/createTagPreset";
+import { createTagPreset } from "#project/docs/utils/createTagPreset.ts";
 
 /**
  * Declares `@desc`: a text body describing the declaration.

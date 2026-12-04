@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig";
-import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile";
-import { createViteConfig } from "#tools/vite/operations/createViteConfig";
-import { declare, define } from "#workflows/config/index";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
+import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
+import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
+import { declare, define } from "#workflows/config/index.ts";
 
 function createConfig(input: Record<string, unknown>) {
   const project = createTemporaryProject({

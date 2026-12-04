@@ -1,4 +1,4 @@
-import { renderDebtNote } from "#batiment/structure/utils/renderDebtNote";
+import { renderDebtNote } from "#batiment/structure/utils/renderDebtNote.ts";
 
 export function renderPurpose({
   purpose,

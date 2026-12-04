@@ -1,6 +1,6 @@
-import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
-import type { OptionKey } from "#nexus/cli/types/OptionKey";
+import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { OptionKey } from "#nexus/cli/types/OptionKey.ts";
 
 type ArgumentValue<Item, List, Optional> = List extends true
   ? Item[]

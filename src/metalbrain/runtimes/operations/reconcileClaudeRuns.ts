@@ -2,14 +2,14 @@ import { readdir, rm } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-import { isMissingError, resolveWithin } from "#foundation/filesystem/index";
-import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeAgentMeta";
-import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents";
-import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun";
-import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile";
-import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { isMissingError, resolveWithin } from "#foundation/filesystem/index.ts";
+import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeAgentMeta.ts";
+import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
+import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";
+import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
+import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 async function listDirectory(directory: Directory): Promise<readonly string[]> {
   try {

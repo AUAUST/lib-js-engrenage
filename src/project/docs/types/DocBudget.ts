@@ -1,4 +1,4 @@
-import type { docReaches, docRequirements } from "#project/docs/constants";
+import type { docReaches, docRequirements } from "#project/docs/constants.ts";
 
 /**
  * The doc budget of a tier: word caps of a doc's description by position, the

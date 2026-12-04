@@ -4,22 +4,22 @@ import { join } from "node:path";
 import {
   statsDirectory,
   thoroughnessExtension,
-} from "#metalbrain/runtimes/hooks/constants";
-import { readAppendedLines } from "#metalbrain/runtimes/hooks/operations/readAppendedLines";
-import { readFirstPrompt } from "#metalbrain/runtimes/hooks/operations/readFirstPrompt";
-import { readLatestContext } from "#metalbrain/runtimes/hooks/operations/readLatestContext";
-import { readThoroughnessLimits } from "#metalbrain/runtimes/hooks/operations/readThoroughnessLimits";
-import { findBriefLevel } from "#metalbrain/runtimes/hooks/utils/findBriefLevel";
-import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile";
-import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord";
-import { parseThoroughnessState } from "#metalbrain/runtimes/hooks/utils/parseThoroughnessState";
-import { parseTranscriptLine } from "#metalbrain/runtimes/hooks/utils/parseTranscriptLine";
-import { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText";
-import { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript";
-import type { HookAction } from "#metalbrain/runtimes/types/HookAction";
-import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel";
-import type { ThoroughnessState } from "#metalbrain/runtimes/types/ThoroughnessState";
-import type { File } from "#types/File";
+} from "#metalbrain/runtimes/hooks/constants.ts";
+import { readAppendedLines } from "#metalbrain/runtimes/hooks/operations/readAppendedLines.ts";
+import { readFirstPrompt } from "#metalbrain/runtimes/hooks/operations/readFirstPrompt.ts";
+import { readLatestContext } from "#metalbrain/runtimes/hooks/operations/readLatestContext.ts";
+import { readThoroughnessLimits } from "#metalbrain/runtimes/hooks/operations/readThoroughnessLimits.ts";
+import { findBriefLevel } from "#metalbrain/runtimes/hooks/utils/findBriefLevel.ts";
+import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile.ts";
+import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
+import { parseThoroughnessState } from "#metalbrain/runtimes/hooks/utils/parseThoroughnessState.ts";
+import { parseTranscriptLine } from "#metalbrain/runtimes/hooks/utils/parseTranscriptLine.ts";
+import { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText.ts";
+import { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript.ts";
+import type { HookAction } from "#metalbrain/runtimes/types/HookAction.ts";
+import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel.ts";
+import type { ThoroughnessState } from "#metalbrain/runtimes/types/ThoroughnessState.ts";
+import type { File } from "#types/File.ts";
 
 async function readState(file: File): Promise<ThoroughnessState | undefined> {
   try {

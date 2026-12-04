@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 
 const planningConfig = 'export default { agents: { preferred: ["claude"] }, github: { planning: true } };';
 

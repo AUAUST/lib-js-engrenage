@@ -1,5 +1,5 @@
-import { tagSetEntry } from "#project/docs/constants";
-import type { Extension } from "#project/config/index";
+import { tagSetEntry } from "#project/docs/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Owns the `docs` key and the `docs.tags` slot, and contributes the
@@ -18,7 +18,7 @@ export default {
         async load() {
           const {
             docsSection,
-          } = await import("#project/docs/config/sections/docsSection");
+          } = await import("#project/docs/config/sections/docsSection.ts");
 
           return docsSection;
         },
@@ -32,7 +32,7 @@ export default {
         async load() {
           const {
             listConventionalTags,
-          } = await import("#project/docs/utils/listConventionalTags");
+          } = await import("#project/docs/utils/listConventionalTags.ts");
 
           return listConventionalTags();
         },

@@ -4,10 +4,10 @@ import {
   collectStructureNodes,
   flattenStructure,
   listDeclaredOptionPaths,
-} from "#batiment/structure/index";
-import { createPresetConfig } from "#tests/utils/createPresetConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+} from "#batiment/structure/index.ts";
+import { createPresetConfig } from "#tests/utils/createPresetConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 const files = {
   "package.json": '{ "name": "project", "type": "module" }',

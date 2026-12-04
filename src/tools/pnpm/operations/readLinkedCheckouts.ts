@@ -1,10 +1,10 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { pathExists } from "#foundation/filesystem/index";
-import { unlinkCommand } from "#tools/pnpm/constants";
-import { readLinks } from "#tools/pnpm/operations/readLinks";
-import type { LinkedCheckout } from "#tools/github/index";
-import type { Directory } from "#types/Directory";
+import { pathExists } from "#foundation/filesystem/index.ts";
+import { unlinkCommand } from "#tools/pnpm/constants.ts";
+import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
+import type { LinkedCheckout } from "#tools/github/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The checkouts `root` links, by registered short name, for the issue checks

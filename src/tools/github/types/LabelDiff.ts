@@ -1,5 +1,5 @@
-import type { LabelUpdate } from "#tools/github/types/LabelUpdate";
-import type { NamedLabel } from "#tools/github/types/NamedLabel";
+import type { LabelUpdate } from "#tools/github/types/LabelUpdate.ts";
+import type { NamedLabel } from "#tools/github/types/NamedLabel.ts";
 
 export interface LabelDiff {
   readonly create: readonly NamedLabel[];

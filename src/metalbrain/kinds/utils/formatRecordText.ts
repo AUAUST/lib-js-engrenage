@@ -1,10 +1,10 @@
-import { backlog } from "#metalbrain/backlog/constants";
+import { backlog } from "#metalbrain/backlog/constants.ts";
 import {
   formatBacklogEntryLine,
   formatBacklogEntryTitle,
-} from "#metalbrain/backlog/index";
-import { formatLogEntryLine } from "#metalbrain/logs/index";
-import type { ListedRecord, RecordKind } from "#metalbrain/records/index";
+} from "#metalbrain/backlog/index.ts";
+import { formatLogEntryLine } from "#metalbrain/logs/index.ts";
+import type { ListedRecord, RecordKind } from "#metalbrain/records/index.ts";
 
 // @debt the `category` flag branches backlog's line format only; a kind declaring its own line parts would let trees and lists compose them
 /**

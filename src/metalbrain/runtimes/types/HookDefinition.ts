@@ -1,5 +1,5 @@
-import type { HookEvent } from "#metalbrain/runtimes/types/HookEvent";
-import type { HookProgram } from "#metalbrain/runtimes/types/HookProgram";
+import type { HookEvent } from "#metalbrain/runtimes/types/HookEvent.ts";
+import type { HookProgram } from "#metalbrain/runtimes/types/HookProgram.ts";
 
 /**
  * A command hook sync writes into an agent runtime's hook settings, running the

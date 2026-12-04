@@ -1,8 +1,8 @@
-import type { EnvironmentExecution } from "#batiment/environments/ports/EnvironmentExecution";
-import type { LanguageChoice } from "#batiment/environments/types/LanguageChoice";
-import type { OptionSource } from "#batiment/report/index";
-import type { Directories } from "#types/Directories";
-import type { Globs } from "#types/Globs";
+import type { EnvironmentExecution } from "#batiment/environments/ports/EnvironmentExecution.ts";
+import type { LanguageChoice } from "#batiment/environments/types/LanguageChoice.ts";
+import type { OptionSource } from "#batiment/report/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export interface EnvironmentRegistration {
   readonly name: string;

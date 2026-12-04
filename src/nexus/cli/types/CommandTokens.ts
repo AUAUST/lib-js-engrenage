@@ -1,4 +1,4 @@
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
 
 /**
  * What one command's tokens yield.

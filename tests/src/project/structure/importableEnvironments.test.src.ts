@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { listImportableEnvironments } from "#project/structure/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { listImportableEnvironments } from "#project/structure/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 function createWorkspace(name: string, dependency: string) {
   return {

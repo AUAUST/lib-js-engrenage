@@ -1,10 +1,10 @@
 import { afterEach, expect, test, vi } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runDefinition } from "#tests/utils/runDefinition";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import engrenage from "#bin/engrenage/index";
+import engrenage from "#bin/engrenage/index.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();

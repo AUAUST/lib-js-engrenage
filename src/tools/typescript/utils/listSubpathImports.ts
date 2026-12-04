@@ -1,8 +1,8 @@
 import { sort } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
 
-import { importPrefix } from "#tools/typescript/constants";
-import type { Alias } from "#batiment/structure/index";
+import { importPrefix } from "#tools/typescript/constants.ts";
+import type { Alias } from "#batiment/structure/index.ts";
 
 export function listSubpathImports(
   aliases: readonly Alias[],

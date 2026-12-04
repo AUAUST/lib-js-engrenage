@@ -2,9 +2,9 @@ import { execFileSync } from "node:child_process";
 
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { syncWorkflowFiles } from "#tools/github/setup/syncWorkflowFiles";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { syncWorkflowFiles } from "#tools/github/setup/syncWorkflowFiles.ts";
 
 const libraryScripts = {
   "ci:check": "engrenage sync --check",

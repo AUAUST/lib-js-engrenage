@@ -5,7 +5,7 @@ import {
   declareObject,
   declareRecord,
   globsSchema,
-} from "#foundation/options/index";
+} from "#foundation/options/index.ts";
 
 export const generatorsSchema = declareRecord(
   string(),

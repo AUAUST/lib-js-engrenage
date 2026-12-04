@@ -1,6 +1,6 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
-import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule";
+import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
 
 function isInterface(node: {
   type: string;

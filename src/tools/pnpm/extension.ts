@@ -1,5 +1,9 @@
-import { linksFile, lockfile, pnpmWorkspaceFile } from "#tools/pnpm/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import {
+  linksFile,
+  lockfile,
+  pnpmWorkspaceFile,
+} from "#tools/pnpm/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the lockfile, `pnpm-workspace.yaml` and the uncommitted record of linked
@@ -42,7 +46,7 @@ export default {
         async load() {
           const {
             syncWorkspaceFile,
-          } = await import("#tools/pnpm/setup/syncWorkspaceFile");
+          } = await import("#tools/pnpm/setup/syncWorkspaceFile.ts");
 
           return syncWorkspaceFile;
         },
@@ -51,7 +55,9 @@ export default {
         name: "prepare",
         stage: "write",
         async load() {
-          const { syncPrepare } = await import("#tools/pnpm/setup/syncPrepare");
+          const {
+            syncPrepare,
+          } = await import("#tools/pnpm/setup/syncPrepare.ts");
 
           return syncPrepare;
         },
@@ -60,7 +66,9 @@ export default {
         name: "links",
         stage: "check",
         async load() {
-          const { checkLinks } = await import("#tools/pnpm/setup/checkLinks");
+          const {
+            checkLinks,
+          } = await import("#tools/pnpm/setup/checkLinks.ts");
 
           return checkLinks;
         },

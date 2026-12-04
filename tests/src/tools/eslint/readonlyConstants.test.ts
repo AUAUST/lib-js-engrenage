@@ -5,8 +5,8 @@ import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { constants, entry } from "@auaust/engrenage/roles";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 test("readonly-constants follows the file of the constants role", async () => {
   const project = createTemporaryProject({

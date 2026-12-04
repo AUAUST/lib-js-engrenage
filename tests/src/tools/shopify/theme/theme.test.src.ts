@@ -4,15 +4,15 @@ import { promisify } from "node:util";
 import { ESLint } from "eslint";
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { runSync } from "#project/sync/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getExecutable } from "#tests/utils/getExecutable";
-import { linkPrettier } from "#tests/utils/linkPrettier";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { runSync } from "#project/sync/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getExecutable } from "#tests/utils/getExecutable.ts";
+import { linkPrettier } from "#tests/utils/linkPrettier.ts";
+import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 
 const run = promisify(execFile);
 

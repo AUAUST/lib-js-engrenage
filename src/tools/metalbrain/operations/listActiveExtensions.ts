@@ -1,4 +1,4 @@
-import type { Extension, LoadedConfig } from "#project/config/index";
+import type { Extension, LoadedConfig } from "#project/config/index.ts";
 
 export async function listActiveExtensions(
   config: LoadedConfig,

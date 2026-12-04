@@ -1,9 +1,9 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { declareSection } from "#foundation/options/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { EnvironmentPresetEntry } from "#project/environments/ports/EnvironmentPresetEntry";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { EnvironmentPresetEntry } from "#project/environments/ports/EnvironmentPresetEntry.ts";
 
 export const environmentPresetsSection = declareSection({
   async resolve(

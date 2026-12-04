@@ -3,15 +3,15 @@ import { iterable } from "@auaust/toolkit";
 import {
   createFilesystem,
   createGlobMatcher,
-} from "#foundation/filesystem/index";
-import { listGenerators } from "#project/generators/operations/listGenerators";
-import { runGenerator } from "#project/generators/operations/runGenerator";
-import type { LoadedConfig } from "#project/config/index";
-import type { GateResult } from "#project/gate/index";
-import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Files } from "#types/Files";
+} from "#foundation/filesystem/index.ts";
+import { listGenerators } from "#project/generators/operations/listGenerators.ts";
+import { runGenerator } from "#project/generators/operations/runGenerator.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GateResult } from "#project/gate/index.ts";
+import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Files } from "#types/Files.ts";
 
 async function readOutputs(
   root: Directory,

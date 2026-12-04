@@ -1,4 +1,4 @@
-import type { WordCapFinding } from "#metalbrain/records/types/WordCapFinding";
+import type { WordCapFinding } from "#metalbrain/records/types/WordCapFinding.ts";
 
 // @debt word caps bound records and the agent-written texts of `tools/agents` alike, so the finding sits in the record core for want of a word-cap owner below it
 /**

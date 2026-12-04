@@ -5,10 +5,10 @@ import { isMap, isScalar, parseDocument, stringify, visit } from "yaml";
 import { isPlainObject } from "@auaust/toolkit";
 import { keys } from "@auaust/toolkit/object";
 
-import { preserveDirective } from "#metalbrain/instructions/constants";
-import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction";
-import type { GeneratedFrontmatter } from "#metalbrain/instructions/types/GeneratedFrontmatter";
-import type { File } from "#types/File";
+import { preserveDirective } from "#metalbrain/instructions/constants.ts";
+import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
+import type { GeneratedFrontmatter } from "#metalbrain/instructions/types/GeneratedFrontmatter.ts";
+import type { File } from "#types/File.ts";
 
 function readPreserved(comments: readonly string[]): Set<string> {
   const preserved = new Set<string>();

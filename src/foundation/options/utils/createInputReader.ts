@@ -1,12 +1,12 @@
-import { applyInputDefaults } from "#foundation/options/utils/applyInputDefaults";
-import { findValueOrigin } from "#foundation/options/utils/findValueOrigin";
-import { validate } from "#foundation/options/utils/validate";
-import type { InputReader } from "#foundation/options/apis/InputReader";
-import type { Resolver } from "#foundation/options/apis/Resolver";
-import type { Declaration } from "#foundation/options/ports/Declaration";
-import type { WarningReporter } from "#foundation/options/ports/WarningReporter";
-import type { InputLayer } from "#foundation/options/types/InputLayer";
-import type { ValueOrigin } from "#foundation/options/types/ValueOrigin";
+import { applyInputDefaults } from "#foundation/options/utils/applyInputDefaults.ts";
+import { findValueOrigin } from "#foundation/options/utils/findValueOrigin.ts";
+import { validate } from "#foundation/options/utils/validate.ts";
+import type { InputReader } from "#foundation/options/apis/InputReader.ts";
+import type { Resolver } from "#foundation/options/apis/Resolver.ts";
+import type { Declaration } from "#foundation/options/ports/Declaration.ts";
+import type { WarningReporter } from "#foundation/options/ports/WarningReporter.ts";
+import type { InputLayer } from "#foundation/options/types/InputLayer.ts";
+import type { ValueOrigin } from "#foundation/options/types/ValueOrigin.ts";
 
 interface ValidatedInput {
   readonly value: unknown;

@@ -1,18 +1,18 @@
-import { stripCode } from "#foundation/markdown/index";
+import { stripCode } from "#foundation/markdown/index.ts";
 import {
   checkpointPrefix,
   housekeepingSection,
   issueContracts,
   pendingPlanningSections,
   stepsSection,
-} from "#tools/github/issues/contract/constants";
-import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape";
-import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody";
-import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList";
-import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames";
-import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding";
+} from "#tools/github/issues/contract/constants.ts";
+import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
+import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
+import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
+import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
+import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract.ts";
+import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
 
 const pendingPlanningPatterns = [
   /^settle\b/i,

@@ -2,8 +2,8 @@ import type { Lit } from "sh-syntax";
 
 import { isArray } from "@auaust/toolkit";
 
-import { isNode } from "#foundation/shell/utils/isNode";
-import { readPlainParameter } from "#foundation/shell/utils/readPlainParameter";
+import { isNode } from "#foundation/shell/utils/isNode.ts";
+import { readPlainParameter } from "#foundation/shell/utils/readPlainParameter.ts";
 
 function bindsName(text: string, name: string) {
   return (

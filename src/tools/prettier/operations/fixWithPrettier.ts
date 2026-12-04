@@ -3,8 +3,8 @@ import {
   runGateBinary,
   type GateChanges,
   type GateResult,
-} from "#project/gate/index";
-import type { LoadedConfig } from "#project/config/index";
+} from "#project/gate/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 // @debt only changed files are formatted, so a Prettier config or plugin change leaves unchanged files for CI to reject
 // @debt every changed file is formatted, including files outside the declared environments and engrenage's own files

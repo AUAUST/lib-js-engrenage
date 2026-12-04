@@ -1,4 +1,4 @@
-import { claudeSessionVariable } from "#metalbrain/runtimes/constants";
+import { claudeSessionVariable } from "#metalbrain/runtimes/constants.ts";
 import {
   formatAgentAggregate,
   formatAgentOutcomes,
@@ -9,10 +9,10 @@ import {
   reconcileClaudeRuns,
   resolveMainWorktree,
   type AgentRun,
-} from "#metalbrain/runtimes/index";
-import { getRunContext } from "#nexus/cli/index";
-import { findBriefedIssue } from "#tools/github/index";
-import { loadValidatedConfig } from "#workflows/config/index";
+} from "#metalbrain/runtimes/index.ts";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { findBriefedIssue } from "#tools/github/index.ts";
+import { loadValidatedConfig } from "#workflows/config/index.ts";
 
 function selectSince(
   runs: readonly AgentRun[],

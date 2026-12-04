@@ -1,4 +1,4 @@
-import type { IssueEndpoint } from "#tools/github/issues/contract/types/IssueEndpoint";
+import type { IssueEndpoint } from "#tools/github/issues/contract/types/IssueEndpoint.ts";
 
 const issuePath = /^repos\/([^/]+)\/([^/]+)\/issues(?:\/(.+))?$/;
 

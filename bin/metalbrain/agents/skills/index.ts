@@ -1,4 +1,4 @@
-import { argument, command } from "#nexus/cli/index";
+import { argument, command } from "#nexus/cli/index.ts";
 
 export default command({
   name: "skills",
@@ -14,11 +14,11 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/agents/skills/actions/add");
+        return import("#bin/metalbrain/agents/skills/actions/add.ts");
       },
     }),
   ],
   action() {
-    return import("#bin/metalbrain/agents/skills/actions/add");
+    return import("#bin/metalbrain/agents/skills/actions/add.ts");
   },
 });

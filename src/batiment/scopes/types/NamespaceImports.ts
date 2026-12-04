@@ -1,4 +1,4 @@
-import type { NamespaceRelation } from "#batiment/scopes/types/NamespaceRelation";
+import type { NamespaceRelation } from "#batiment/scopes/types/NamespaceRelation.ts";
 
 /**
  * The top-level namespaces of its scope a namespace imports, by name or kind

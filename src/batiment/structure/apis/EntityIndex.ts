@@ -1,5 +1,5 @@
-import type { Entity } from "#batiment/structure/types/Entity";
-import type { File } from "#types/File";
+import type { Entity } from "#batiment/structure/types/Entity.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Answers where each project file sits in the structure and how other

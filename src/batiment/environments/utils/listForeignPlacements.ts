@@ -1,7 +1,7 @@
-import { getEnvironmentCoverage } from "#batiment/environments/utils/getEnvironmentCoverage";
-import type { EnvironmentPlacement } from "#batiment/environments/types/EnvironmentPlacement";
-import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements";
-import type { Directory } from "#types/Directory";
+import { getEnvironmentCoverage } from "#batiment/environments/utils/getEnvironmentCoverage.ts";
+import type { EnvironmentPlacement } from "#batiment/environments/types/EnvironmentPlacement.ts";
+import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Lists the directory placements below `dir` of another environment than the

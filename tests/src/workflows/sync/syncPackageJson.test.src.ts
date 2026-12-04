@@ -1,14 +1,14 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { lineEntry, renderDenseEntry } from "#nexus/reports/index";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions";
-import { syncPackageJson } from "#workflows/sync/setup/syncPackageJson";
+import { lineEntry, renderDenseEntry } from "#nexus/reports/index.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { syncPackageJson } from "#workflows/sync/setup/syncPackageJson.ts";
 
-vi.mock(import("#project/package/utils/readSharedPnpmRange"), {
+vi.mock(import("#project/package/utils/readSharedPnpmRange.ts"), {
   spy: true,
 });
 

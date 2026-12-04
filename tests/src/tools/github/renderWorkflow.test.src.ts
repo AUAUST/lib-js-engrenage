@@ -3,7 +3,7 @@ import { parse } from "yaml";
 
 import { values } from "@auaust/toolkit/object";
 
-import { renderWorkflow } from "#tools/github/operations/renderWorkflow";
+import { renderWorkflow } from "#tools/github/operations/renderWorkflow.ts";
 
 interface WorkflowStep {
   name?: string;

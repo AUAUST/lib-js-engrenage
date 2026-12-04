@@ -8,7 +8,7 @@ import {
   string,
 } from "valibot";
 
-import { pluginNames } from "#tools/vitest/constants";
+import { pluginNames } from "#tools/vitest/constants.ts";
 
 export const optionsSchema = strictObject({
   isolate: optional(boolean(), true),

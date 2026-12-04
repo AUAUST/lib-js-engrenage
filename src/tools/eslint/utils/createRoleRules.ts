@@ -3,15 +3,15 @@ import type { Linter, Rule } from "eslint";
 import { isFunction, isObject } from "@auaust/toolkit";
 import { entries, getOwn, keys, values } from "@auaust/toolkit/object";
 
-import { pluginName, rolesPluginName } from "#tools/eslint/constants";
-import { analyzeImports } from "#tools/eslint/utils/analyzeImports";
-import type { ImportEdge } from "#batiment/structure/index";
-import type { ImportGraph } from "#tools/eslint/apis/ImportGraph";
-import type { RoleRule } from "#tools/eslint/ports/RoleRule";
-import type { Config } from "#tools/eslint/types/Config";
-import type { Plugin } from "#tools/eslint/types/Plugin";
-import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders";
-import type { RuleModule } from "#tools/eslint/types/RuleModule";
+import { pluginName, rolesPluginName } from "#tools/eslint/constants.ts";
+import { analyzeImports } from "#tools/eslint/utils/analyzeImports.ts";
+import type { ImportEdge } from "#batiment/structure/index.ts";
+import type { ImportGraph } from "#tools/eslint/apis/ImportGraph.ts";
+import type { RoleRule } from "#tools/eslint/ports/RoleRule.ts";
+import type { Config } from "#tools/eslint/types/Config.ts";
+import type { Plugin } from "#tools/eslint/types/Plugin.ts";
+import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders.ts";
+import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
 
 function isRoleRule(value: unknown): value is RoleRule {
   return (

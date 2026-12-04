@@ -2,10 +2,10 @@ import { spawnSync } from "node:child_process";
 
 import { expect, test } from "vitest";
 
-import { readThoroughnessLimits } from "#metalbrain/runtimes/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getExecutable } from "#tests/utils/getExecutable";
+import { readThoroughnessLimits } from "#metalbrain/runtimes/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getExecutable } from "#tests/utils/getExecutable.ts";
 
 const session = "session-1";
 

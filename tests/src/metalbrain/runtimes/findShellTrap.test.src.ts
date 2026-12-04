@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { findShellTrap } from "#metalbrain/runtimes/operations/findShellTrap";
+import { findShellTrap } from "#metalbrain/runtimes/operations/findShellTrap.ts";
 
 describe("findShellTrap", () => {
   test.each([

@@ -1,5 +1,5 @@
-import type { DataEntry } from "#nexus/reports/types/DataEntry";
-import type { ReportContent } from "#nexus/reports/types/ReportContent";
+import type { DataEntry } from "#nexus/reports/types/DataEntry.ts";
+import type { ReportContent } from "#nexus/reports/types/ReportContent.ts";
 
 /**
  * A result stating `value` for machines, read through `entries` otherwise, or

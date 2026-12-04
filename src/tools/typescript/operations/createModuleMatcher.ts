@@ -1,8 +1,11 @@
-import { createLanguageFileMatcher } from "#project/environments/index";
-import { declarationExtension, typescript } from "#tools/typescript/constants";
-import type { ConfigResolver } from "#project/config/index";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher";
-import type { File } from "#types/File";
+import { createLanguageFileMatcher } from "#project/environments/index.ts";
+import {
+  declarationExtension,
+  typescript,
+} from "#tools/typescript/constants.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Matches the TypeScript modules of the scope `config` resolves: its TypeScript

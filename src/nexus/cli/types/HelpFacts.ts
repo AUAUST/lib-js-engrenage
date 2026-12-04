@@ -1,5 +1,5 @@
-import type { HelpArgument } from "#nexus/cli/types/HelpArgument";
-import type { HelpOption } from "#nexus/cli/types/HelpOption";
+import type { HelpArgument } from "#nexus/cli/types/HelpArgument.ts";
+import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
 
 /**
  * What help states of a command at some of its paths, its loaded layers included.

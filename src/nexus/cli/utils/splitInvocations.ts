@@ -1,4 +1,4 @@
-import { invocationSeparator } from "#nexus/cli/constants";
+import { invocationSeparator } from "#nexus/cli/constants.ts";
 
 /**
  * Splits `args` into invocations on each bare `--next` token; a `--` ends the

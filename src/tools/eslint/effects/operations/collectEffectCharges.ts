@@ -6,30 +6,30 @@ import { isString } from "@auaust/toolkit";
 import {
   classNodeTypes,
   functionNodeTypes,
-} from "#tools/eslint/effects/constants";
-import { chargeThrough } from "#tools/eslint/effects/operations/chargeThrough";
-import { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker";
-import { createGlobalCharger } from "#tools/eslint/effects/operations/createGlobalCharger";
-import { createImportCharger } from "#tools/eslint/effects/operations/createImportCharger";
-import { createStateCharger } from "#tools/eslint/effects/operations/createStateCharger";
-import { accessesOf } from "#tools/eslint/effects/utils/accessesOf";
-import { appendEntry } from "#tools/eslint/effects/utils/appendEntry";
-import { runnerOf } from "#tools/eslint/effects/utils/runnerOf";
-import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode";
+} from "#tools/eslint/effects/constants.ts";
+import { chargeThrough } from "#tools/eslint/effects/operations/chargeThrough.ts";
+import { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker.ts";
+import { createGlobalCharger } from "#tools/eslint/effects/operations/createGlobalCharger.ts";
+import { createImportCharger } from "#tools/eslint/effects/operations/createImportCharger.ts";
+import { createStateCharger } from "#tools/eslint/effects/operations/createStateCharger.ts";
+import { accessesOf } from "#tools/eslint/effects/utils/accessesOf.ts";
+import { appendEntry } from "#tools/eslint/effects/utils/appendEntry.ts";
+import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
+import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 import type {
   EffectGlobals,
   EffectRanks,
   ResolvedEffects,
-} from "#batiment/effects/index";
-import type { EntityIndex } from "#batiment/structure/index";
-import type { TagDeclaration } from "#project/docs/index";
-import type { EffectCharge } from "#tools/eslint/effects/types/EffectCharge";
-import type { EffectDeclaration } from "#tools/eslint/effects/types/EffectDeclaration";
-import type { LocalCall } from "#tools/eslint/effects/types/LocalCall";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge";
-import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
-import type { Directory } from "#types/Directory";
+} from "#batiment/effects/index.ts";
+import type { EntityIndex } from "#batiment/structure/index.ts";
+import type { TagDeclaration } from "#project/docs/index.ts";
+import type { EffectCharge } from "#tools/eslint/effects/types/EffectCharge.ts";
+import type { EffectDeclaration } from "#tools/eslint/effects/types/EffectDeclaration.ts";
+import type { LocalCall } from "#tools/eslint/effects/types/LocalCall.ts";
+import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
+import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type { Directory } from "#types/Directory.ts";
 
 function isGenerator(node: SyntaxNode): boolean {
   return "generator" in node && node.generator === true;

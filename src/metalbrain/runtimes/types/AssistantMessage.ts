@@ -1,4 +1,4 @@
-import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens";
+import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens.ts";
 
 /**
  * One assistant message of a transcript, with the context it was sent with.

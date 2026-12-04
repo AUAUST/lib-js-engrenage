@@ -10,12 +10,12 @@ import {
 import {
   defaultEffectLevels,
   effectLevelPurposes,
-} from "#batiment/effects/constants";
-import type { EffectGlobals } from "#batiment/effects/types/EffectGlobals";
-import type { EffectLevel } from "#batiment/effects/types/EffectLevel";
-import type { EffectRank } from "#batiment/effects/types/EffectRank";
-import type { EffectRanks } from "#batiment/effects/types/EffectRanks";
-import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects";
+} from "#batiment/effects/constants.ts";
+import type { EffectGlobals } from "#batiment/effects/types/EffectGlobals.ts";
+import type { EffectLevel } from "#batiment/effects/types/EffectLevel.ts";
+import type { EffectRank } from "#batiment/effects/types/EffectRank.ts";
+import type { EffectRanks } from "#batiment/effects/types/EffectRanks.ts";
+import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects.ts";
 
 function describeLevel(level: EffectLevel): readonly [string, string] {
   if (!isString(level)) {

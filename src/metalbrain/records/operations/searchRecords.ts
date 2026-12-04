@@ -3,11 +3,11 @@ import {
   parseQuery,
   rankDocuments,
   type QueryNode,
-} from "#foundation/matching/index";
-import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { RecordQuery } from "#metalbrain/records/types/RecordQuery";
+} from "#foundation/matching/index.ts";
+import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordQuery } from "#metalbrain/records/types/RecordQuery.ts";
 
 const explicitAnd = /(?:^|[\s(])AND(?=[\s)]|$)/u;
 

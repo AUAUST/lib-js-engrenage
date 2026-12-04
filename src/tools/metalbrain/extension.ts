@@ -8,18 +8,18 @@ import {
   recordFiles,
   rulesDirectory,
   statsDirectory,
-} from "#tools/metalbrain/constants";
+} from "#tools/metalbrain/constants.ts";
 import type {
   AgentFiller,
   AgentRuleGenerator,
   InstructionEntry,
-} from "#metalbrain/instructions/index";
+} from "#metalbrain/instructions/index.ts";
 import type {
   Extension,
   FileLocation,
   LoadedConfig,
-} from "#project/config/index";
-import type { File } from "#types/File";
+} from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Owns the `agents` config key, the `agents.runtimes`, `agents.instructions`,
@@ -45,7 +45,7 @@ export default {
         async load() {
           const {
             agentsSection,
-          } = await import("#tools/metalbrain/config/sections/agentsSection");
+          } = await import("#tools/metalbrain/config/sections/agentsSection.ts");
 
           return agentsSection;
         },
@@ -116,14 +116,14 @@ export default {
         async files(config): Promise<readonly File[]> {
           const {
             listAgentReferenceFiles,
-          } = await import("#tools/metalbrain/operations/listAgentReferenceFiles");
+          } = await import("#tools/metalbrain/operations/listAgentReferenceFiles.ts");
 
           return listAgentReferenceFiles(config);
         },
         async load() {
           const {
             fillReferenceBlock,
-          } = await import("#tools/metalbrain/operations/fillReferenceBlock");
+          } = await import("#tools/metalbrain/operations/fillReferenceBlock.ts");
 
           return fillReferenceBlock;
         },
@@ -137,7 +137,7 @@ export default {
         async load() {
           const {
             fillCompass,
-          } = await import("#tools/metalbrain/operations/fillCompass");
+          } = await import("#tools/metalbrain/operations/fillCompass.ts");
 
           return fillCompass;
         },
@@ -159,7 +159,7 @@ export default {
         async load() {
           const {
             syncAgents,
-          } = await import("#tools/metalbrain/setup/syncAgents");
+          } = await import("#tools/metalbrain/setup/syncAgents.ts");
 
           return syncAgents;
         },
@@ -170,7 +170,7 @@ export default {
         async load() {
           const {
             checkRecords,
-          } = await import("#tools/metalbrain/setup/checkRecords");
+          } = await import("#tools/metalbrain/setup/checkRecords.ts");
 
           return checkRecords;
         },
@@ -182,7 +182,7 @@ export default {
         async load() {
           const {
             checkTableCells,
-          } = await import("#tools/metalbrain/setup/checkTableCells");
+          } = await import("#tools/metalbrain/setup/checkTableCells.ts");
 
           return checkTableCells;
         },
@@ -194,7 +194,7 @@ export default {
         async load() {
           const {
             checkFragmentFiles,
-          } = await import("#tools/metalbrain/setup/checkFragmentFiles");
+          } = await import("#tools/metalbrain/setup/checkFragmentFiles.ts");
 
           return checkFragmentFiles;
         },
@@ -205,7 +205,7 @@ export default {
         async load() {
           const {
             reportSyncedAgentChecks,
-          } = await import("#tools/metalbrain/operations/reportSyncedAgentChecks");
+          } = await import("#tools/metalbrain/operations/reportSyncedAgentChecks.ts");
 
           return reportSyncedAgentChecks;
         },
@@ -214,7 +214,7 @@ export default {
         async load() {
           const {
             reportMissingExtensionRules,
-          } = await import("#tools/metalbrain/operations/reportMissingExtensionRules");
+          } = await import("#tools/metalbrain/operations/reportMissingExtensionRules.ts");
 
           return reportMissingExtensionRules;
         },
@@ -223,7 +223,7 @@ export default {
         async load() {
           const {
             reportMissingCompass,
-          } = await import("#tools/metalbrain/operations/reportMissingCompass");
+          } = await import("#tools/metalbrain/operations/reportMissingCompass.ts");
 
           return reportMissingCompass;
         },

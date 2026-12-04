@@ -1,7 +1,7 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Lazy } from "#foundation/modules/index";
-import type { AgentDispatcher } from "#metalbrain/runtimes/ports/AgentDispatcher";
-import type { Directory } from "#types/Directory";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Lazy } from "#foundation/modules/index.ts";
+import type { AgentDispatcher } from "#metalbrain/runtimes/ports/AgentDispatcher.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * An agent client a project contributes to the `agents.runtimes` slot: how to

@@ -1,4 +1,4 @@
-import type { EnvironmentPlacement } from "#batiment/environments/types/EnvironmentPlacement";
+import type { EnvironmentPlacement } from "#batiment/environments/types/EnvironmentPlacement.ts";
 
 /**
  * The environments covering one directory's subtree: the one placed at or

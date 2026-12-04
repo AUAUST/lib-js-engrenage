@@ -1,5 +1,5 @@
-import { getOptionsEnd } from "#foundation/processes/utils/getOptionsEnd";
-import { isOptionOf } from "#foundation/processes/utils/isOptionOf";
+import { getOptionsEnd } from "#foundation/processes/utils/getOptionsEnd.ts";
+import { isOptionOf } from "#foundation/processes/utils/isOptionOf.ts";
 
 export function hasOption(
   args: readonly string[],

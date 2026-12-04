@@ -1,5 +1,5 @@
-import { buildToolEntry } from "#project/build/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import { buildToolEntry } from "#project/build/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the `build.tools` slot, from which at most one tool is selected, the
@@ -18,7 +18,7 @@ export default {
         async load() {
           const {
             buildSection,
-          } = await import("#project/build/config/sections/buildSection");
+          } = await import("#project/build/config/sections/buildSection.ts");
 
           return buildSection;
         },
@@ -28,7 +28,7 @@ export default {
         async load() {
           const {
             buildOutDirSection,
-          } = await import("#project/build/config/sections/buildOutDirSection");
+          } = await import("#project/build/config/sections/buildOutDirSection.ts");
 
           return buildOutDirSection;
         },
@@ -38,7 +38,7 @@ export default {
         async load() {
           const {
             buildToolSection,
-          } = await import("#project/build/config/sections/buildToolSection");
+          } = await import("#project/build/config/sections/buildToolSection.ts");
 
           return buildToolSection;
         },

@@ -1,8 +1,8 @@
 import { array, nullish, number, object, string } from "valibot";
 
-import { validate } from "#foundation/options/index";
-import { splitRepository } from "#tools/github/issues/api/utils/splitRepository";
-import type { GithubClient } from "#tools/github/issues/api/types/GithubClient";
+import { validate } from "#foundation/options/index.ts";
+import { splitRepository } from "#tools/github/issues/api/utils/splitRepository.ts";
+import type { GithubClient } from "#tools/github/issues/api/types/GithubClient.ts";
 
 const labelsSchema = array(
   object({

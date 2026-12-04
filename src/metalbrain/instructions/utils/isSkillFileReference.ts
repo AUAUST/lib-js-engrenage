@@ -3,8 +3,8 @@ import { posix } from "node:path";
 import {
   metalbrain,
   sharedFilesKind,
-} from "#metalbrain/instructions/constants";
-import { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference";
+} from "#metalbrain/instructions/constants.ts";
+import { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
 
 /**
  * Whether `reference` names a file sync installs beside the skill of

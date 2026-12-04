@@ -3,12 +3,12 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { BoundaryCause } from "#batiment/structure/index";
-import type { CoreRules } from "#tools/eslint/types/rules/CoreRules";
-import type { TypescriptEslintRules } from "#tools/eslint/types/rules/TypescriptEslintRules";
-import type { UnicornRules } from "#tools/eslint/types/rules/UnicornRules";
-import type { File } from "#types/File";
-import type { Glob } from "#types/Glob";
+import type { BoundaryCause } from "#batiment/structure/index.ts";
+import type { CoreRules } from "#tools/eslint/types/rules/CoreRules.ts";
+import type { TypescriptEslintRules } from "#tools/eslint/types/rules/TypescriptEslintRules.ts";
+import type { UnicornRules } from "#tools/eslint/types/rules/UnicornRules.ts";
+import type { File } from "#types/File.ts";
+import type { Glob } from "#types/Glob.ts";
 
 /**
  * Matches every file at any depth below the directory it is joined to.

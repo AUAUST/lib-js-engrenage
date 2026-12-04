@@ -8,7 +8,7 @@ import {
   readDocTag,
   readEffectLevel,
   type TagDeclaration,
-} from "#project/docs/index";
+} from "#project/docs/index.ts";
 
 /**
  * The invocation level the first valid effect doc tag of `node` declares,

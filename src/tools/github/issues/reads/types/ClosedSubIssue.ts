@@ -1,4 +1,4 @@
-import type { CachedRelation } from "#tools/github/issues/reads/types/CachedRelation";
+import type { CachedRelation } from "#tools/github/issues/reads/types/CachedRelation.ts";
 
 export interface ClosedSubIssue {
   readonly kind: "closed";

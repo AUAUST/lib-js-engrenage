@@ -10,20 +10,23 @@ import { join, map } from "@auaust/toolkit/iterable";
 import { entries, record } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
-import { resolve } from "#foundation/filesystem/index";
-import { listEsSelections } from "#project/baseline/index";
+import { resolve } from "#foundation/filesystem/index.ts";
+import { listEsSelections } from "#project/baseline/index.ts";
 import {
   esInterfaceAliases,
   esMemberCompatKeys,
-} from "#scripts/codegen/constants";
-import { parseEditionLibrary } from "#scripts/codegen/operations/parseEditionLibrary";
-import { readEditionCompat } from "#scripts/codegen/operations/readEditionCompat";
-import { mergeCompatDates } from "#scripts/codegen/utils/mergeCompatDates";
-import { createLibraryCompiler, formatModule } from "#tools/typescript/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { LibraryDeclaration } from "#scripts/codegen/types/LibraryDeclaration";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#scripts/codegen/constants.ts";
+import { parseEditionLibrary } from "#scripts/codegen/operations/parseEditionLibrary.ts";
+import { readEditionCompat } from "#scripts/codegen/operations/readEditionCompat.ts";
+import { mergeCompatDates } from "#scripts/codegen/utils/mergeCompatDates.ts";
+import {
+  createLibraryCompiler,
+  formatModule,
+} from "#tools/typescript/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { LibraryDeclaration } from "#scripts/codegen/types/LibraryDeclaration.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const editionsFile: File = "src/project/baseline/editions/constants.ts";
 

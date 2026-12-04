@@ -1,5 +1,5 @@
-import type { ModelFact } from "#metalbrain/runtimes/types/ModelFact";
-import type { PriceTier } from "#metalbrain/runtimes/types/PriceTier";
+import type { ModelFact } from "#metalbrain/runtimes/types/ModelFact.ts";
+import type { PriceTier } from "#metalbrain/runtimes/types/PriceTier.ts";
 
 const standardSpeed = "standard";
 

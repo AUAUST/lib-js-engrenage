@@ -1,9 +1,9 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { isBlockingFinding } from "#tools/github/issues/contract/utils/isBlockingFinding";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference";
-import type { IssueCheck } from "#tools/github/issues/contract/types/IssueCheck";
-import type { RelatedIssue } from "#tools/github/issues/contract/types/RelatedIssue";
+import { isBlockingFinding } from "#tools/github/issues/contract/utils/isBlockingFinding.ts";
+import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
+import type { IssueCheck } from "#tools/github/issues/contract/types/IssueCheck.ts";
+import type { RelatedIssue } from "#tools/github/issues/contract/types/RelatedIssue.ts";
 
 interface RelatedLabels {
   readonly open: string;

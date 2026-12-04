@@ -1,9 +1,9 @@
-import { hookRoots } from "#tools/metalbrain/constants";
-import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry";
-import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts";
-import type { LoadedConfig } from "#project/config/index";
+import { hookRoots } from "#tools/metalbrain/constants.ts";
+import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
+import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
+import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 /**
  * The inputs metalbrain's rule, skill and agent operations take, read from

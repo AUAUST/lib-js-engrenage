@@ -1,4 +1,4 @@
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
 
 /**
  * What a command's `parse` receives last, beside the declared values.

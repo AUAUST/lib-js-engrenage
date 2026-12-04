@@ -2,11 +2,11 @@ import { createHash } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import { readTextFile, resolveWithin } from "#foundation/filesystem/index";
-import { hashTrees } from "#tools/git/index";
-import { runGate } from "#workflows/gate/operations/runGate";
-import { formatGateEntry } from "#workflows/gate/utils/formatGateEntry";
-import type { LoadedConfig } from "#project/config/index";
+import { readTextFile, resolveWithin } from "#foundation/filesystem/index.ts";
+import { hashTrees } from "#tools/git/index.ts";
+import { runGate } from "#workflows/gate/operations/runGate.ts";
+import { formatGateEntry } from "#workflows/gate/utils/formatGateEntry.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function checkAgentStop(
   config: LoadedConfig,

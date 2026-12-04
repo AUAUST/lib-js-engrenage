@@ -1,5 +1,5 @@
-import { loadPrettier } from "#tools/prettier/operations/loadPrettier";
-import type { Formatter } from "#project/format/ports/Formatter";
+import { loadPrettier } from "#tools/prettier/operations/loadPrettier.ts";
+import type { Formatter } from "#project/format/ports/Formatter.ts";
 
 /**
  * Formats `content` as the file at `path` with the project's Prettier config;

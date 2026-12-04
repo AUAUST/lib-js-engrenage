@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { resolveBinary } from "#foundation/processes/operations/resolveBinary";
+import { resolveBinary } from "#foundation/processes/operations/resolveBinary.ts";
 
 describe("resolveBinary", () => {
   test("resolves a binary declared by an installed dependency", async () => {

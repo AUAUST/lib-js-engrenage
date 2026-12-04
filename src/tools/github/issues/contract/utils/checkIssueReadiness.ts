@@ -5,22 +5,22 @@ import {
   debuggerBlockingOptions,
   issueContracts,
   planningSection,
-} from "#tools/github/issues/contract/constants";
-import { checkBlockersField } from "#tools/github/issues/contract/utils/checkBlockersField";
-import { checkIssueAudience } from "#tools/github/issues/contract/utils/checkIssueAudience";
-import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning";
-import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape";
-import { findTypeMeaning } from "#tools/github/issues/contract/utils/findTypeMeaning";
-import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue";
-import { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames";
-import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue";
-import type { IssueAudience } from "#tools/github/issues/contract/types/IssueAudience";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation";
-import type { LocalCommits } from "#tools/github/issues/contract/types/LocalCommits";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody";
+} from "#tools/github/issues/contract/constants.ts";
+import { checkBlockersField } from "#tools/github/issues/contract/utils/checkBlockersField.ts";
+import { checkIssueAudience } from "#tools/github/issues/contract/utils/checkIssueAudience.ts";
+import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
+import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
+import { findTypeMeaning } from "#tools/github/issues/contract/utils/findTypeMeaning.ts";
+import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
+import { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
+import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
+import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue.ts";
+import type { IssueAudience } from "#tools/github/issues/contract/types/IssueAudience.ts";
+import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
+import type { LocalCommits } from "#tools/github/issues/contract/types/LocalCommits.ts";
+import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
 
 interface ReadinessContext {
   readonly issue: GithubIssue;

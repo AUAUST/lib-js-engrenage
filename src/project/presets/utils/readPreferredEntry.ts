@@ -1,4 +1,4 @@
-import type { PresetEntry } from "#project/presets/ports/PresetEntry";
+import type { PresetEntry } from "#project/presets/ports/PresetEntry.ts";
 
 /**
  * Reads the entry name `preset` prefers in `slot`; `undefined` without a preset

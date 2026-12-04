@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { runMessageGate } from "#workflows/gate/operations/runMessageGate";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 
 function checkMessage(
   message: string,

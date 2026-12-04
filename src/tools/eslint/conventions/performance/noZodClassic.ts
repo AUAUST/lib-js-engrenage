@@ -1,5 +1,5 @@
 import { zod } from "#constants";
-import { defineImportReplacement } from "#tools/eslint/utils/defineImportReplacement";
+import { defineImportReplacement } from "#tools/eslint/utils/defineImportReplacement.ts";
 
 export default defineImportReplacement({
   source: zod,

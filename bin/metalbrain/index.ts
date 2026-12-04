@@ -1,6 +1,6 @@
-import { command } from "#nexus/cli/index";
+import { command } from "#nexus/cli/index.ts";
 
-import hook from "#bin/metalbrain/hook/index";
+import hook from "#bin/metalbrain/hook/index.ts";
 
 export default command({
   name: "metalbrain",
@@ -8,7 +8,7 @@ export default command({
   subcommands: [
     hook,
     () => {
-      return import("#bin/metalbrain/builtins");
+      return import("#bin/metalbrain/builtins.ts");
     },
   ],
 });

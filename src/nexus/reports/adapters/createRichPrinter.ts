@@ -3,21 +3,21 @@ import { styleText } from "node:util";
 import { isString } from "@auaust/toolkit";
 import { max } from "@auaust/toolkit/math";
 
-import { formatReportTime } from "#nexus/reports/utils/formatReportTime";
-import { readReportText } from "#nexus/reports/utils/readReportText";
-import { renderEntry } from "#nexus/reports/utils/renderEntry";
-import { splitCodeSpans } from "#nexus/reports/utils/splitCodeSpans";
-import { styled } from "#nexus/reports/utils/styled";
-import { wrapReportText } from "#nexus/reports/utils/wrapReportText";
-import type { Printer } from "#nexus/reports/ports/Printer";
-import type { EntryPainter } from "#nexus/reports/types/EntryPainter";
-import type { ReportEntry } from "#nexus/reports/types/ReportEntry";
-import type { ReportField } from "#nexus/reports/types/ReportField";
-import type { ReportKind } from "#nexus/reports/types/ReportKind";
-import type { ReportSpan } from "#nexus/reports/types/ReportSpan";
-import type { ReportText } from "#nexus/reports/types/ReportText";
-import type { SpanStyle } from "#nexus/reports/types/SpanStyle";
-import type { TreeNode } from "#nexus/reports/types/TreeNode";
+import { formatReportTime } from "#nexus/reports/utils/formatReportTime.ts";
+import { readReportText } from "#nexus/reports/utils/readReportText.ts";
+import { renderEntry } from "#nexus/reports/utils/renderEntry.ts";
+import { splitCodeSpans } from "#nexus/reports/utils/splitCodeSpans.ts";
+import { styled } from "#nexus/reports/utils/styled.ts";
+import { wrapReportText } from "#nexus/reports/utils/wrapReportText.ts";
+import type { Printer } from "#nexus/reports/ports/Printer.ts";
+import type { EntryPainter } from "#nexus/reports/types/EntryPainter.ts";
+import type { ReportEntry } from "#nexus/reports/types/ReportEntry.ts";
+import type { ReportField } from "#nexus/reports/types/ReportField.ts";
+import type { ReportKind } from "#nexus/reports/types/ReportKind.ts";
+import type { ReportSpan } from "#nexus/reports/types/ReportSpan.ts";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
+import type { SpanStyle } from "#nexus/reports/types/SpanStyle.ts";
+import type { TreeNode } from "#nexus/reports/types/TreeNode.ts";
 
 type TextFormat = Parameters<typeof styleText>[0];
 

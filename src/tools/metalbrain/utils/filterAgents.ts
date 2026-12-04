@@ -1,6 +1,6 @@
 import { includes } from "@auaust/toolkit/array";
 
-import type { Agent } from "#metalbrain/runtimes/index";
+import type { Agent } from "#metalbrain/runtimes/index.ts";
 
 // @debt narrowing a contributed name to `Agent` holds only while every contribution to `agents.runtimes` augments `Engrenage.AgentRuntimes`
 export function filterAgents(

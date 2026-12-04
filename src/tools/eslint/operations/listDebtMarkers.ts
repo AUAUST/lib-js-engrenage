@@ -1,10 +1,10 @@
 import { relative } from "node:path";
 
-import { pluginName } from "#tools/eslint/constants";
-import { loadEslint } from "#tools/eslint/operations/loadEslint";
-import { createRuleName } from "#tools/eslint/utils/createRuleName";
-import type { LoadedConfig } from "#project/config/index";
-import type { DebtMarker } from "#tools/eslint/types/DebtMarker";
+import { pluginName } from "#tools/eslint/constants.ts";
+import { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
+import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { DebtMarker } from "#tools/eslint/types/DebtMarker.ts";
 
 function compareMarkers(a: DebtMarker, b: DebtMarker): number {
   if (a.file === b.file) {

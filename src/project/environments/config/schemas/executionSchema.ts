@@ -8,17 +8,17 @@ import {
   declare,
   declareObject,
   listDefaults,
-} from "#foundation/options/index";
+} from "#foundation/options/index.ts";
 import {
   apiGroupRoots,
   apiGroups,
   apiLibraryGroups,
-} from "#project/baseline/constants";
-import { nodeMajorSchema } from "#project/baseline/index";
+} from "#project/baseline/constants.ts";
+import { nodeMajorSchema } from "#project/baseline/index.ts";
 import {
   executionGlobals,
   moduleFormats,
-} from "#project/environments/constants";
+} from "#project/environments/constants.ts";
 
 function describeApiGroups(): string {
   const roots = iterable.map(entries(apiGroupRoots), ([group, globals]) => {

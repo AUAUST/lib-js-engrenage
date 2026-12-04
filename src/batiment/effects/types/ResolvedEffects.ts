@@ -1,6 +1,6 @@
-import type { EffectFallback } from "#batiment/effects/types/EffectFallback";
-import type { EffectGlobals } from "#batiment/effects/types/EffectGlobals";
-import type { EffectRanks } from "#batiment/effects/types/EffectRanks";
+import type { EffectFallback } from "#batiment/effects/types/EffectFallback.ts";
+import type { EffectGlobals } from "#batiment/effects/types/EffectGlobals.ts";
+import type { EffectRanks } from "#batiment/effects/types/EffectRanks.ts";
 
 export interface ResolvedEffects {
   readonly levels: readonly string[];

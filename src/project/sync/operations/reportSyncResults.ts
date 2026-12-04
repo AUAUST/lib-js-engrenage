@@ -1,6 +1,6 @@
-import { formatSyncResult } from "#project/sync/utils/formatSyncResult";
-import type { Reporter } from "#nexus/reports/index";
-import type { SyncResults } from "#types/SyncResults";
+import { formatSyncResult } from "#project/sync/utils/formatSyncResult.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
+import type { SyncResults } from "#types/SyncResults.ts";
 
 export function reportSyncResults(results: SyncResults, reporter: Reporter) {
   for (const result of results) {

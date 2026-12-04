@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
-import type { HelpOption } from "#nexus/cli/types/HelpOption";
-import type { Verbosity } from "#nexus/reports/index";
+import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
+import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
+import type { Verbosity } from "#nexus/reports/index.ts";
 
 /**
  * The bare argument splitting a run into chained invocations.

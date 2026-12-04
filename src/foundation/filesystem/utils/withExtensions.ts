@@ -1,4 +1,4 @@
-import type { Glob } from "#types/Glob";
+import type { Glob } from "#types/Glob.ts";
 
 /**
  * A glob matching `stem` followed by any of `extensions`, each with its leading

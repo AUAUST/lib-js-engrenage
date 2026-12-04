@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createGateRepository } from "#tests/utils/createGateRepository";
-import { runGate } from "#workflows/gate/operations/runGate";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createGateRepository } from "#tests/utils/createGateRepository.ts";
+import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 const appendingGenerator = {
   command: "echo generated >> .runs-generated",

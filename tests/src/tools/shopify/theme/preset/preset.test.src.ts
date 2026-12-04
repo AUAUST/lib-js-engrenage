@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { readEnvironmentLanguages } from "#project/environments/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { fillBlocks } from "#tests/utils/fillBlocks";
-import { mockCwd } from "#tests/utils/mockCwd";
-import type { LoadedConfig } from "#project/config/index";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { readEnvironmentLanguages } from "#project/environments/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { fillBlocks } from "#tests/utils/fillBlocks.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 interface ThemeWorkspaceOptions {
   readonly root?: string;

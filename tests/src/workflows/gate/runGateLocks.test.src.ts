@@ -8,13 +8,13 @@ import { describe, expect, test, vi } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { gateIdentity } from "#tests/constants";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createGateRepository } from "#tests/utils/createGateRepository";
-import { getExecutable } from "#tests/utils/getExecutable";
-import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop";
-import { runGate } from "#workflows/gate/operations/runGate";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { gateIdentity } from "#tests/constants.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createGateRepository } from "#tests/utils/createGateRepository.ts";
+import { getExecutable } from "#tests/utils/getExecutable.ts";
+import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
+import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 const slowCommand = "echo start >> .runs && sleep 1 && echo end >> .runs";
 

@@ -3,11 +3,11 @@ import { stringify } from "yaml";
 import {
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants";
-import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { File } from "#types/File";
+} from "#metalbrain/records/constants.ts";
+import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Stages the generated `index.yml` of `kind`: each group's name, `purpose`

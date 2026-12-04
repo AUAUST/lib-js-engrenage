@@ -2,11 +2,11 @@
 import { string } from "valibot";
 import { describe, expect, test, vi } from "vitest";
 
-import { listOptionSchema } from "#foundation/options/config/schemas/listOptionSchema";
-import { managedListOptionSchema } from "#foundation/options/config/schemas/managedListOptionSchema";
-import { resolveListOption } from "#foundation/options/utils/resolveListOption";
-import { validate } from "#foundation/options/utils/validate";
-import { createTestReporter } from "#tests/utils/createTestReporter";
+import { listOptionSchema } from "#foundation/options/config/schemas/listOptionSchema.ts";
+import { managedListOptionSchema } from "#foundation/options/config/schemas/managedListOptionSchema.ts";
+import { resolveListOption } from "#foundation/options/utils/resolveListOption.ts";
+import { validate } from "#foundation/options/utils/validate.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 
 const defaults = ["a", "b", "c"] as const;
 

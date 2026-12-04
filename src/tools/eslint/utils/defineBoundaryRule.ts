@@ -10,13 +10,13 @@ import {
   type ImportCategory,
   type ImportEdge,
   type ImportGrants,
-} from "#batiment/structure/index";
-import { resolve, toPosixPath } from "#foundation/filesystem/index";
-import { analyzeImports } from "#tools/eslint/utils/analyzeImports";
-import { visitImportSources } from "#tools/eslint/utils/visitImportSources";
-import type { ImportGraph } from "#tools/eslint/apis/ImportGraph";
-import type { RuleModule } from "#tools/eslint/types/RuleModule";
-import type { Directory } from "#types/Directory";
+} from "#batiment/structure/index.ts";
+import { resolve, toPosixPath } from "#foundation/filesystem/index.ts";
+import { analyzeImports } from "#tools/eslint/utils/analyzeImports.ts";
+import { visitImportSources } from "#tools/eslint/utils/visitImportSources.ts";
+import type { ImportGraph } from "#tools/eslint/apis/ImportGraph.ts";
+import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const projectRoot = ".";
 

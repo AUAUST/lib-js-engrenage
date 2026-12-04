@@ -1,7 +1,7 @@
 import { entry, type Role } from "@auaust/engrenage/roles";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 const exported = "export const value = 1;\n";
 
@@ -20,9 +20,9 @@ export function createBoundaryProject({
       type: "module",
       imports: {
         "#entry": "./src/entry.ts",
-        "#foundation/*": "./src/foundation/*.ts",
+        "#foundation/*": "./src/foundation/*",
         "#package.json": "./package.json",
-        "#project/*": "./src/project/*.ts",
+        "#project/*": "./src/project/*",
       },
     }),
     "engrenage.config.ts": `export default { preset: "${preset}", src: { roles: ${renderCodeRoles(entry(), ...roles)}, structure: { layers: ["foundation", "project"] } } };\n`,

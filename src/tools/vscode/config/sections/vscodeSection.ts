@@ -1,6 +1,6 @@
-import { declareSection } from "#foundation/options/index";
-import { vscodeSchema } from "#tools/vscode/config/schemas/vscodeSchema";
-import type { ResolvedVscode } from "#tools/vscode/types/ResolvedVscode";
+import { declareSection } from "#foundation/options/index.ts";
+import { vscodeSchema } from "#tools/vscode/config/schemas/vscodeSchema.ts";
+import type { ResolvedVscode } from "#tools/vscode/types/ResolvedVscode.ts";
 
 export const vscodeSection = declareSection({
   declaration: vscodeSchema,

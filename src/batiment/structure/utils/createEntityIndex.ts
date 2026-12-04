@@ -7,43 +7,43 @@ import { entries, freeze, getOwn, values } from "@auaust/toolkit/object";
 import {
   getFileEnvironment,
   type EnvironmentPlacements,
-} from "#batiment/environments/index";
+} from "#batiment/environments/index.ts";
 import {
   entryRoleName,
   indexRoleName,
   noRoles,
-} from "#batiment/roles/constants";
-import { rootScope } from "#batiment/scopes/constants";
+} from "#batiment/roles/constants.ts";
+import { rootScope } from "#batiment/scopes/constants.ts";
 import {
   listNamespaces,
   type ScopeTree,
   type TestVariant,
-} from "#batiment/scopes/index";
-import { classifyEntityFile } from "#batiment/structure/utils/classifyEntityFile";
-import { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator";
-import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity";
-import { extendEntityLineage } from "#batiment/structure/utils/extendEntityLineage";
-import { extendRoleLocation } from "#batiment/structure/utils/extendRoleLocation";
-import { getAliasSpecifier } from "#batiment/structure/utils/getAliasSpecifier";
-import { inheritPublicRoles } from "#batiment/structure/utils/inheritPublicRoles";
-import { isPublicRole } from "#batiment/structure/utils/isPublicRole";
-import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages";
-import { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles";
-import { resolve, toPosixPath } from "#foundation/filesystem/index";
-import type { ResolvedRoles } from "#batiment/roles/index";
-import type { EntityIndex } from "#batiment/structure/apis/EntityIndex";
-import type { Entity } from "#batiment/structure/types/Entity";
-import type { LocatedEntity } from "#batiment/structure/types/LocatedEntity";
-import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
-import type { ResolvedAliases } from "#batiment/structure/types/ResolvedAliases";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure";
-import type { RootFilesPlacement } from "#batiment/structure/types/RootFilesPlacement";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+} from "#batiment/scopes/index.ts";
+import { classifyEntityFile } from "#batiment/structure/utils/classifyEntityFile.ts";
+import { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
+import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
+import { extendEntityLineage } from "#batiment/structure/utils/extendEntityLineage.ts";
+import { extendRoleLocation } from "#batiment/structure/utils/extendRoleLocation.ts";
+import { getAliasSpecifier } from "#batiment/structure/utils/getAliasSpecifier.ts";
+import { inheritPublicRoles } from "#batiment/structure/utils/inheritPublicRoles.ts";
+import { isPublicRole } from "#batiment/structure/utils/isPublicRole.ts";
+import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
+import { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles.ts";
+import { resolve, toPosixPath } from "#foundation/filesystem/index.ts";
+import type { ResolvedRoles } from "#batiment/roles/index.ts";
+import type { EntityIndex } from "#batiment/structure/apis/EntityIndex.ts";
+import type { Entity } from "#batiment/structure/types/Entity.ts";
+import type { LocatedEntity } from "#batiment/structure/types/LocatedEntity.ts";
+import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole.ts";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type { ResolvedAliases } from "#batiment/structure/types/ResolvedAliases.ts";
+import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
+import type { RootFilesPlacement } from "#batiment/structure/types/RootFilesPlacement.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 interface CodeNamespace extends RootFilesPlacement {
   readonly dirs: Directories;

@@ -1,4 +1,7 @@
-import { findBriefLevel, thoroughnessLevels } from "#metalbrain/runtimes/index";
+import {
+  findBriefLevel,
+  thoroughnessLevels,
+} from "#metalbrain/runtimes/index.ts";
 import {
   checkDraftFile,
   checkIssue,
@@ -8,10 +11,10 @@ import {
   isMissingResource,
   resolveIssueCheckouts,
   type IssueAudience,
-} from "#tools/github/index";
-import { readLinkedCheckouts } from "#tools/pnpm/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { Directory } from "#types/Directory";
+} from "#tools/github/index.ts";
+import { readLinkedCheckouts } from "#tools/pnpm/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const firstLinePattern = /^(Issue|Draft):[ \t]*(.*?)[ \t]*\r?(?:\n|$)/;
 

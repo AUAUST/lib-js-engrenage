@@ -3,10 +3,10 @@ import { matchesGlob } from "node:path";
 import { isString } from "@auaust/toolkit";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
 
-import type { EffectRank } from "#batiment/effects/types/EffectRank";
-import type { EffectRanks } from "#batiment/effects/types/EffectRanks";
-import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects";
-import type { UnitRank } from "#batiment/effects/types/UnitRank";
+import type { EffectRank } from "#batiment/effects/types/EffectRank.ts";
+import type { EffectRanks } from "#batiment/effects/types/EffectRanks.ts";
+import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects.ts";
+import type { UnitRank } from "#batiment/effects/types/UnitRank.ts";
 
 function findRank(ranks: EffectRanks, unit: string): EffectRank | undefined {
   const exact = getOwn(ranks, unit);

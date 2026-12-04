@@ -3,12 +3,12 @@ import { basename } from "node:path";
 
 import { sort } from "@auaust/toolkit/array";
 
-import { listDataFiles } from "#foundation/data/index";
+import { listDataFiles } from "#foundation/data/index.ts";
 import {
   metalbrain,
   sharedFilesKind,
-} from "#metalbrain/instructions/constants";
-import type { FragmentSources } from "#metalbrain/facts/index";
+} from "#metalbrain/instructions/constants.ts";
+import type { FragmentSources } from "#metalbrain/facts/index.ts";
 
 /**
  * The supporting files several skills share, shipped by engrenage and the given

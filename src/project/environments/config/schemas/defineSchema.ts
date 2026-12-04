@@ -2,14 +2,14 @@ import { boolean, custom, union } from "valibot";
 
 import { isFunction } from "@auaust/toolkit";
 
-import { declare, declareObject, validate } from "#foundation/options/index";
-import { defaultDefineTypes } from "#project/config/constants";
-import { globalsSchema } from "#project/environments/config/schemas/globalsSchema";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { GlobalsFactory } from "#project/environments/types/GlobalsFactory";
-import type { PackageJson } from "#project/package/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { declare, declareObject, validate } from "#foundation/options/index.ts";
+import { defaultDefineTypes } from "#project/config/constants.ts";
+import { globalsSchema } from "#project/environments/config/schemas/globalsSchema.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { GlobalsFactory } from "#project/environments/types/GlobalsFactory.ts";
+import type { PackageJson } from "#project/package/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export const defineSchema = declareObject(
   {

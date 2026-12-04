@@ -1,6 +1,6 @@
-import type { ContractNames } from "#tools/github/issues/contract/index";
-import type { Label } from "#tools/github/types/Label";
-import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName";
+import type { ContractNames } from "#tools/github/issues/contract/index.ts";
+import type { Label } from "#tools/github/types/Label.ts";
+import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
 
 /**
  * The resolved `github` config section. `workflowsConfigured` tells whether

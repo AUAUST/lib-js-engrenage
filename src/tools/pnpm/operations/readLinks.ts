@@ -1,12 +1,12 @@
 import { readFile } from "node:fs/promises";
 
-import { isMissingError, resolve } from "#foundation/filesystem/index";
-import { parseJson } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
-import { linksSchema } from "#tools/pnpm/config/schemas/linksSchema";
-import { linksFile } from "#tools/pnpm/constants";
-import type { Links } from "#tools/pnpm/types/Links";
-import type { Directory } from "#types/Directory";
+import { isMissingError, resolve } from "#foundation/filesystem/index.ts";
+import { parseJson } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { linksSchema } from "#tools/pnpm/config/schemas/linksSchema.ts";
+import { linksFile } from "#tools/pnpm/constants.ts";
+import type { Links } from "#tools/pnpm/types/Links.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The checkouts `root` links its dependencies to, by registered short name;

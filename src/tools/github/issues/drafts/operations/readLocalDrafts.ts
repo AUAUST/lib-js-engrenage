@@ -1,12 +1,12 @@
 import { basename } from "node:path";
 
-import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
+import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import {
   draftExtension,
   issueDraftsDirectory,
-} from "#tools/github/issues/reads/constants";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft";
+} from "#tools/github/issues/reads/constants.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
 
 async function readKnownDraft(filesystem: Filesystem, file: string) {
   try {

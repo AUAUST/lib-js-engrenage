@@ -1,9 +1,9 @@
 import { dirname, join } from "node:path";
 
-import { resolve } from "#foundation/filesystem/index";
-import { modulesDirectory } from "#tools/pnpm/constants";
-import { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget";
-import type { Directory } from "#types/Directory";
+import { resolve } from "#foundation/filesystem/index.ts";
+import { modulesDirectory } from "#tools/pnpm/constants.ts";
+import { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The symlink `root` installs the package `name` at, with its raw and resolved

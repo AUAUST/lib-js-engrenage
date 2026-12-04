@@ -1,9 +1,9 @@
 import { posix } from "node:path";
 
-import { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference";
-import { listReferences } from "#metalbrain/instructions/utils/listReferences";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { File } from "#types/File";
+import { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
+import { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * The files beside an installed skill that reference one of its supporting files

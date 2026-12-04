@@ -1,4 +1,4 @@
-import type { EffectCeilings } from "#batiment/effects/index";
+import type { EffectCeilings } from "#batiment/effects/index.ts";
 
 /**
  * The ceilings as one level where they match, else each stated one by its

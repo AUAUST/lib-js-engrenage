@@ -4,7 +4,7 @@ import {
   logToolCall,
   parseToolPayload,
   resolveMainWorktree,
-} from "#metalbrain/runtimes/hooks/index";
+} from "#metalbrain/runtimes/hooks/index.ts";
 
 export default async function (
   check?: "limitOutput" | "lintEdit",
@@ -12,7 +12,7 @@ export default async function (
   if (check !== undefined) {
     const {
       default: hostCheck,
-    } = await import("#bin/metalbrain/hook/claude/actions/hostCheck");
+    } = await import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
 
     return hostCheck(check, "PostToolUse");
   }

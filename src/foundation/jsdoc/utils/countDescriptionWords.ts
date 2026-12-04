@@ -1,4 +1,4 @@
-import { listCodeRanges } from "#foundation/markdown/index";
+import { listCodeRanges } from "#foundation/markdown/index.ts";
 
 const markdownLinkPattern = /\[([^\]]*)\]\([^)]*\)/g;
 const inlineLinkPattern = /\{@link(?:code|plain)?\s+[^\s|}]+(?:\s*\|\s*|\s+)?([^}]*)\}/g;

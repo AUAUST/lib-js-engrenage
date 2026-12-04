@@ -2,10 +2,10 @@ import {
   listForeignPlacementGlobs,
   type EnvironmentInstance,
   type EnvironmentPlacements,
-} from "#batiment/environments/index";
-import { filesIn } from "#foundation/filesystem/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { Globs } from "#types/Globs";
+} from "#batiment/environments/index.ts";
+import { filesIn } from "#foundation/filesystem/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * Whether a file Git does not ignore matches `files` in the directories of

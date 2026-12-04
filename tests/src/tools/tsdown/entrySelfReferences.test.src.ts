@@ -3,11 +3,11 @@ import { pathToFileURL } from "node:url";
 import { build } from "tsdown";
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig";
-import type { Options } from "#tools/tsdown/types/Options";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
+import type { Options } from "#tools/tsdown/types/Options.ts";
 
 async function buildProject(options?: Options) {
   const project = createTemporaryProject({

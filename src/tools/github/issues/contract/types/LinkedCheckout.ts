@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * A checkout a project links a registered repository's package to, read at `HEAD`.

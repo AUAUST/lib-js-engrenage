@@ -1,4 +1,4 @@
-import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens";
+import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens.ts";
 
 /**
  * One line of a `.calls.jsonl` log: a tool call, its output size and the assistant

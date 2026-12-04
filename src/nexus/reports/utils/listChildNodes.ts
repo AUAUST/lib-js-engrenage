@@ -1,9 +1,9 @@
 import { isString } from "@auaust/toolkit";
 
-import type { ReportField } from "#nexus/reports/types/ReportField";
-import type { ReportSpan } from "#nexus/reports/types/ReportSpan";
-import type { ReportText } from "#nexus/reports/types/ReportText";
-import type { TreeNode } from "#nexus/reports/types/TreeNode";
+import type { ReportField } from "#nexus/reports/types/ReportField.ts";
+import type { ReportSpan } from "#nexus/reports/types/ReportSpan.ts";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
+import type { TreeNode } from "#nexus/reports/types/TreeNode.ts";
 
 function toSpans(text: ReportText): readonly ReportSpan[] {
   return isString(text) ? [text] : text;

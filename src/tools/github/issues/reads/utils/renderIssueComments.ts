@@ -1,4 +1,4 @@
-import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead";
+import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
 
 /**
  * Each comment under a heading naming its id, author, creation time and file.

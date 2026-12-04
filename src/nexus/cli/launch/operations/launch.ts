@@ -1,6 +1,6 @@
 import { constants, enableCompileCache } from "node:module";
 
-import type { ProgramLaunch } from "#nexus/cli/launch/types/ProgramLaunch";
+import type { ProgramLaunch } from "#nexus/cli/launch/types/ProgramLaunch.ts";
 
 function shareCompileCache(): void {
   const { directory, status } = enableCompileCache();
@@ -36,10 +36,10 @@ export async function launch(
     shareCompileCache();
   }
 
-  const [
-    launched,
-    { runProgram },
-  ] = await Promise.all([load(), import("#nexus/cli/operations/runProgram")]);
+  const [launched, { runProgram }] = await Promise.all([
+    load(),
+    import("#nexus/cli/operations/runProgram.ts"),
+  ]);
 
   if (launched === undefined) {
     return;

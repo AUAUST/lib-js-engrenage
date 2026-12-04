@@ -2,19 +2,19 @@ import { describe, expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { discoverWorkspaces } from "#batiment/context/operations/discoverWorkspaces";
+import { discoverWorkspaces } from "#batiment/context/operations/discoverWorkspaces.ts";
 import {
   createScopeTree,
   getNamespaceId,
   listNamespaces,
-} from "#batiment/scopes/index";
-import { reconcileEnvironmentDirs } from "#batiment/scopes/utils/reconcileEnvironmentDirs";
-import { resolveNamespaceGrants } from "#batiment/structure/index";
-import { createFilesystem } from "#foundation/filesystem/index";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createPresetConfig } from "#tests/utils/createPresetConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+} from "#batiment/scopes/index.ts";
+import { reconcileEnvironmentDirs } from "#batiment/scopes/utils/reconcileEnvironmentDirs.ts";
+import { resolveNamespaceGrants } from "#batiment/structure/index.ts";
+import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createPresetConfig } from "#tests/utils/createPresetConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 const placeholder = "{dir}";
 

@@ -14,16 +14,16 @@ import { iterable } from "@auaust/toolkit";
 import { flat, flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import { listModuleExtensions } from "#project/structure/utils/listModuleExtensions";
+import { listModuleExtensions } from "#project/structure/utils/listModuleExtensions.ts";
 import type {
   ImportCycle,
   ResolvedSpecifier,
   ResolvedStructure,
-} from "#batiment/structure/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { LanguageEntry } from "#project/environments/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { LanguageEntry } from "#project/environments/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 // @debt keeps its own skip list, apart from the structure walk's, so the cycle check skips neither git-ignored files nor the shared skip constants
 const ignoredDirectories = ["**/.*", "**/node_modules", "**/dist"];

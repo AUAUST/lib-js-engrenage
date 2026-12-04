@@ -1,5 +1,5 @@
-import type { Directories } from "#types/Directories";
-import type { File } from "#types/File";
+import type { Directories } from "#types/Directories.ts";
+import type { File } from "#types/File.ts";
 
 export interface ResolvedData {
   readonly active: boolean;

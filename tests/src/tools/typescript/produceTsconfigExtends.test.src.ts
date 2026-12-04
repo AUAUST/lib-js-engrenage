@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
 async function syncProject(
   input: Record<string, unknown>,

@@ -2,7 +2,7 @@ import { spawn, type SpawnOptions } from "node:child_process";
 
 import { get } from "@auaust/toolkit/object";
 
-import type { ProcessResult } from "#foundation/processes/types/ProcessResult";
+import type { ProcessResult } from "#foundation/processes/types/ProcessResult.ts";
 
 export function spawnProcess(
   command: string,

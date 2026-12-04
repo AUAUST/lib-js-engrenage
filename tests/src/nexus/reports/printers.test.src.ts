@@ -2,8 +2,8 @@ import { stripVTControlCharacters } from "node:util";
 
 import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
-import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter";
-import { jsonPrinter } from "#nexus/reports/adapters/jsonPrinter";
+import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";
+import { jsonPrinter } from "#nexus/reports/adapters/jsonPrinter.ts";
 import {
   completionEntry,
   dataEntry,
@@ -11,7 +11,7 @@ import {
   styled,
   tableEntry,
   treeEntry,
-} from "#nexus/reports/index";
+} from "#nexus/reports/index.ts";
 
 function captureWrites() {
   const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => {

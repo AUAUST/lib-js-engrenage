@@ -1,5 +1,5 @@
-import type { ImportCategory } from "#batiment/structure/types/ImportCategory";
-import type { Directories } from "#types/Directories";
+import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
+import type { Directories } from "#types/Directories.ts";
 
 /**
  * The import boundaries between the top-level namespaces of a project.

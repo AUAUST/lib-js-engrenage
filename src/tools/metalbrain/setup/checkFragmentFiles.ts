@@ -1,13 +1,13 @@
 import {
   listMentionedFiles,
   listReferenceBlocks,
-} from "#metalbrain/instructions/index";
-import { throwViolations } from "#metalbrain/records/index";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index";
-import { addRuleCommand } from "#tools/metalbrain/constants";
-import { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules";
-import type { LoadedConfig } from "#project/config/index";
-import type { File } from "#types/File";
+} from "#metalbrain/instructions/index.ts";
+import { throwViolations } from "#metalbrain/records/index.ts";
+import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
+import { addRuleCommand } from "#tools/metalbrain/constants.ts";
+import { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * @throws {Error} A filled `@reference` block names a project file that

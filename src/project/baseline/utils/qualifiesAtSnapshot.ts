@@ -1,5 +1,5 @@
-import { baselineWidelyAvailableMonths } from "#project/baseline/constants";
-import { addMonths } from "#project/baseline/utils/addMonths";
+import { baselineWidelyAvailableMonths } from "#project/baseline/constants.ts";
+import { addMonths } from "#project/baseline/utils/addMonths.ts";
 
 /**
  * Whether a feature newly available on `date` is widely available, 30 months

@@ -2,10 +2,10 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem";
-import { createTsconfig } from "#project/tsconfig/operations/createTsconfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getFixture } from "#tests/utils/getFixture";
+import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
+import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
 
 describe("createTsconfig", () => {
   test("reads root-relative values once the tsconfig is used", async () => {

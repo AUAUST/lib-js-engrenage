@@ -1,4 +1,4 @@
-import { readApiRepository } from "#tools/github/issues/api/utils/readApiRepository";
+import { readApiRepository } from "#tools/github/issues/api/utils/readApiRepository.ts";
 
 export function readApiIssue(url: string): {
   readonly repository: string;

@@ -2,12 +2,15 @@ import { isPlainObject } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
 
-import { applyInputDefaults, type InputLayer } from "#foundation/options/index";
-import { flattenInput } from "#project/config/utils/flattenInput";
-import type { Reporter } from "#nexus/reports/index";
-import type { InputScope } from "#project/config/types/InputScope";
-import type { RawConfig } from "#project/config/types/RawConfig";
-import type { Glob } from "#types/Glob";
+import {
+  applyInputDefaults,
+  type InputLayer,
+} from "#foundation/options/index.ts";
+import { flattenInput } from "#project/config/utils/flattenInput.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
+import type { InputScope } from "#project/config/types/InputScope.ts";
+import type { RawConfig } from "#project/config/types/RawConfig.ts";
+import type { Glob } from "#types/Glob.ts";
 
 function pickInputs(
   scopes: ReadonlyMap<string, InputScope>,

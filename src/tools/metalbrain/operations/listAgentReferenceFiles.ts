@@ -1,7 +1,7 @@
-import { listReferenceFiles } from "#metalbrain/instructions/index";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { File } from "#types/File";
+import { listReferenceFiles } from "#metalbrain/instructions/index.ts";
+import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * The files the `reference` directive fills: none unless `agents.preferred`

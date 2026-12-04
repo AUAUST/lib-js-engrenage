@@ -1,7 +1,7 @@
-import type { Loadable } from "#foundation/modules/index";
-import type { DirectiveFill } from "#project/config/types/DirectiveFill";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig";
-import type { File } from "#types/File";
+import type { Loadable } from "#foundation/modules/index.ts";
+import type { DirectiveFill } from "#project/config/types/DirectiveFill.ts";
+import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * A block directive an extension owns under `owns.directives`: `@<name>` markers

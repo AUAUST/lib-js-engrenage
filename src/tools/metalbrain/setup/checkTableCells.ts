@@ -1,8 +1,8 @@
-import { countWords, listTableCells } from "#foundation/markdown/index";
-import { tableCellWords } from "#metalbrain/instructions/constants";
-import { throwViolations } from "#metalbrain/records/index";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index";
-import type { LoadedConfig } from "#project/config/index";
+import { countWords, listTableCells } from "#foundation/markdown/index.ts";
+import { tableCellWords } from "#metalbrain/instructions/constants.ts";
+import { throwViolations } from "#metalbrain/records/index.ts";
+import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function checkTableCells(config: LoadedConfig): Promise<void> {
   const { filesystem } = config.context;

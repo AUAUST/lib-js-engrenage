@@ -3,9 +3,9 @@ import { existsSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getExecutable } from "#tests/utils/getExecutable";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getExecutable } from "#tests/utils/getExecutable.ts";
 
 const transcript = JSON.stringify({
   type: "assistant",

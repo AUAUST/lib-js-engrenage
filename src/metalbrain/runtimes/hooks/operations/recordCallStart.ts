@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import { resolveStartFile } from "#metalbrain/runtimes/hooks/utils/resolveStartFile";
-import type { HookContext } from "#metalbrain/runtimes/types/HookContext";
-import type { ToolPayload } from "#metalbrain/runtimes/types/ToolPayload";
+import { resolveStartFile } from "#metalbrain/runtimes/hooks/utils/resolveStartFile.ts";
+import type { HookContext } from "#metalbrain/runtimes/types/HookContext.ts";
+import type { ToolPayload } from "#metalbrain/runtimes/types/ToolPayload.ts";
 
 /**
  * PreToolUse: stores the call's start time for its PostToolUse to read.

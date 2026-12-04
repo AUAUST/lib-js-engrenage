@@ -2,7 +2,7 @@ import type { Rule } from "eslint";
 
 import { join } from "@auaust/toolkit/array";
 
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 
 const complexMessage = "Use a block body with an explicit return; concise bodies are only for a short identifier, literal, member access, negation, comparison, call, template literal, array of identifiers, literals or member accesses, or one of those asserted `as const`.";
 

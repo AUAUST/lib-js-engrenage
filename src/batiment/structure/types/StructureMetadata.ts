@@ -1,8 +1,8 @@
-import type { ReexportMode } from "#batiment/roles/index";
-import type { MetadataField } from "#batiment/structure/types/MetadataField";
-import type { StructureRelation } from "#batiment/structure/types/StructureRelation";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { MetadataField } from "#batiment/structure/types/MetadataField.ts";
+import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export interface StructureMetadata {
   readonly directory: Directory;

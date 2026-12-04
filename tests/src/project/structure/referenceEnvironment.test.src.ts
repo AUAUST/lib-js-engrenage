@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { fillEnvironmentMap } from "#project/structure/operations/fillEnvironmentMap";
-import { fillProjectMap } from "#project/structure/operations/fillProjectMap";
-import { generateProjectMapRules } from "#project/structure/operations/generateProjectMapRules";
-import { reportStructure } from "#project/structure/operations/reportStructure";
-import { runStructureCheck } from "#project/structure/operations/runStructureCheck";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { fillEnvironmentMap } from "#project/structure/operations/fillEnvironmentMap.ts";
+import { fillProjectMap } from "#project/structure/operations/fillProjectMap.ts";
+import { generateProjectMapRules } from "#project/structure/operations/generateProjectMapRules.ts";
+import { reportStructure } from "#project/structure/operations/reportStructure.ts";
+import { runStructureCheck } from "#project/structure/operations/runStructureCheck.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const enabled = 'reference: { structure: { purpose: "Outside platforms." } }';
 

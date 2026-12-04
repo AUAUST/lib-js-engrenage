@@ -6,11 +6,11 @@ import {
   isWithin,
   relativeWithin,
   resolveWithin,
-} from "#foundation/filesystem/index";
-import { buildSourcesFile } from "#project/build/constants";
-import { digestSources } from "#project/build/operations/digestSources";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#foundation/filesystem/index.ts";
+import { buildSourcesFile } from "#project/build/constants.ts";
+import { digestSources } from "#project/build/operations/digestSources.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 async function isFile(path: string) {
   try {

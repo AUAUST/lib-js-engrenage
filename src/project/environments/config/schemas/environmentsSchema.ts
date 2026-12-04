@@ -1,15 +1,15 @@
 import { array, boolean, string } from "valibot";
 
-import { declareLanguages } from "#batiment/environments/index";
+import { declareLanguages } from "#batiment/environments/index.ts";
 import {
   declare,
   declareObject,
   declareRecord,
   directorySchema,
   globSchema,
-} from "#foundation/options/index";
-import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema";
-import { executionSchema } from "#project/environments/config/schemas/executionSchema";
+} from "#foundation/options/index.ts";
+import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
+import { executionSchema } from "#project/environments/config/schemas/executionSchema.ts";
 
 export const environmentsSchema = declareRecord(
   string(),

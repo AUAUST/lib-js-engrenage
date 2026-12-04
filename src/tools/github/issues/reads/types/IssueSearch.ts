@@ -1,5 +1,5 @@
-import type { IssueSearchState } from "#tools/github/issues/reads/types/IssueSearchState";
-import type { IssueSummary } from "#tools/github/issues/reads/types/IssueSummary";
+import type { IssueSearchState } from "#tools/github/issues/reads/types/IssueSearchState.ts";
+import type { IssueSummary } from "#tools/github/issues/reads/types/IssueSummary.ts";
 
 export interface IssueSearch {
   readonly repository: string;

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { resolveInvocationDirectory } from "#tools/pnpm/index";
+import { resolveInvocationDirectory } from "#tools/pnpm/index.ts";
 
 describe("resolveInvocationDirectory", () => {
   test("takes pnpm's invocation directory only while running in the script's package directory", () => {

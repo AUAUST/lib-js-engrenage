@@ -1,10 +1,10 @@
 import { includes, map } from "@auaust/toolkit/array";
 
-import { loadLazy } from "#foundation/modules/index";
-import { formatChanges } from "#project/sync/operations/formatChanges";
-import type { LoadedConfig } from "#project/config/index";
-import type { SyncFailure } from "#project/sync/types/SyncFailure";
-import type { SyncTargetFlags } from "#project/sync/types/SyncTargetFlags";
+import { loadLazy } from "#foundation/modules/index.ts";
+import { formatChanges } from "#project/sync/operations/formatChanges.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { SyncFailure } from "#project/sync/types/SyncFailure.ts";
+import type { SyncTargetFlags } from "#project/sync/types/SyncTargetFlags.ts";
 
 export async function runSync(
   config: LoadedConfig,

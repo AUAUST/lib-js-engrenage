@@ -5,8 +5,8 @@ import {
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index";
-import { loadValidatedConfig } from "#project/config/index";
+} from "#metalbrain/runtimes/index.ts";
+import { loadValidatedConfig } from "#project/config/index.ts";
 
 const payloadSchema = looseObject({
   cwd: string(),

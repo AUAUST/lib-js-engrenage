@@ -1,14 +1,14 @@
 import { RequestError } from "@octokit/request-error";
 import { beforeEach, expect, test, vi } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createCheckout } from "#tests/utils/createCheckout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue";
-import { findBriefedIssue } from "#tools/github/issues/contract/utils/findBriefedIssue";
-import { guardClaudeDispatch } from "#tools/metalbrain/operations/guardClaudeDispatch";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createCheckout } from "#tests/utils/createCheckout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue.ts";
+import { findBriefedIssue } from "#tools/github/issues/contract/utils/findBriefedIssue.ts";
+import { guardClaudeDispatch } from "#tools/metalbrain/operations/guardClaudeDispatch.ts";
 
-vi.mock("#tools/github/issues/contract/operations/checkIssue", () => {
+vi.mock("#tools/github/issues/contract/operations/checkIssue.ts", () => {
   return {
     checkIssue: vi.fn(() => {
       return Promise.resolve({
@@ -21,7 +21,7 @@ vi.mock("#tools/github/issues/contract/operations/checkIssue", () => {
   };
 });
 
-vi.mock("#tools/github/issues/api/operations/resolveGithubToken", () => {
+vi.mock("#tools/github/issues/api/operations/resolveGithubToken.ts", () => {
   return {
     resolveGithubToken: vi.fn(() => Promise.resolve("token")),
   };

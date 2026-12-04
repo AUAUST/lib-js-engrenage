@@ -1,10 +1,10 @@
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { ListOption } from "#foundation/options/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Files } from "#types/Files";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { ListOption } from "#foundation/options/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Files } from "#types/Files.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * The resolved `git` config section. `root` is the repository root, which may

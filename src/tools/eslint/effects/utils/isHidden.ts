@@ -1,8 +1,11 @@
 import type { Scope } from "eslint";
 
-import { freshTypes, reassignableKinds } from "#tools/eslint/effects/constants";
-import { unwrapExpression } from "#tools/eslint/effects/utils/unwrapExpression";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import {
+  freshTypes,
+  reassignableKinds,
+} from "#tools/eslint/effects/constants.ts";
+import { unwrapExpression } from "#tools/eslint/effects/utils/unwrapExpression.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 function isFresh(expression: SyntaxNode | null | undefined): boolean {
   const node = unwrapExpression(expression);

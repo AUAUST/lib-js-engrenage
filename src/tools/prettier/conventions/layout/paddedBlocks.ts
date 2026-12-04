@@ -1,9 +1,9 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
-import { collectPaddingEdits } from "#tools/prettier/utils/collectPaddingEdits";
-import { unwrapExports } from "#tools/prettier/utils/unwrapExports";
-import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention";
+import { collectPaddingEdits } from "#tools/prettier/utils/collectPaddingEdits.ts";
+import { unwrapExports } from "#tools/prettier/utils/unwrapExports.ts";
+import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels.ts";
+import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
 
 const blockLevelTypes: ReadonlySet<string> = new Set([
   AST_NODE_TYPES.BlockStatement,

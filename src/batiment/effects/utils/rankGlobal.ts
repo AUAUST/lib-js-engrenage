@@ -1,12 +1,12 @@
 import { isString } from "@auaust/toolkit";
 import { getOwn } from "@auaust/toolkit/object";
 
-import { noFallback } from "#batiment/effects/constants";
-import { rankMember } from "#batiment/effects/utils/rankMember";
-import type { EffectGlobal } from "#batiment/effects/types/EffectGlobal";
-import type { EffectGlobals } from "#batiment/effects/types/EffectGlobals";
-import type { MemberRank } from "#batiment/effects/types/MemberRank";
-import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects";
+import { noFallback } from "#batiment/effects/constants.ts";
+import { rankMember } from "#batiment/effects/utils/rankMember.ts";
+import type { EffectGlobal } from "#batiment/effects/types/EffectGlobal.ts";
+import type { EffectGlobals } from "#batiment/effects/types/EffectGlobals.ts";
+import type { MemberRank } from "#batiment/effects/types/MemberRank.ts";
+import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects.ts";
 
 function rankEntry(
   effects: ResolvedEffects,

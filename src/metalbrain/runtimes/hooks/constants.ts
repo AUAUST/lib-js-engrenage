@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory";
+import type { Directory } from "#types/Directory.ts";
 
 // @debt restates the package name `#constants` owns, as importing it would load `@auaust/toolkit` into the hook
 export const modelFactsSpecifier = "@auaust/engrenage/metalbrain/models.json";

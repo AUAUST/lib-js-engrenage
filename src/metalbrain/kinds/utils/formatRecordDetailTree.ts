@@ -1,14 +1,14 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import { createRecordTree } from "#metalbrain/kinds/utils/createRecordTree";
-import { readRecordId } from "#metalbrain/kinds/utils/readRecordId";
+import { createRecordTree } from "#metalbrain/kinds/utils/createRecordTree.ts";
+import { readRecordId } from "#metalbrain/kinds/utils/readRecordId.ts";
 import {
   joinRecordSites,
   type RecordFieldType,
   type RecordKind,
   type RecordTap,
   type SearchedRecord,
-} from "#metalbrain/records/index";
+} from "#metalbrain/records/index.ts";
 import {
   styled,
   type FieldItems,
@@ -17,7 +17,7 @@ import {
   type ReportText,
   type TreeEntry,
   type TreeNode,
-} from "#nexus/reports/index";
+} from "#nexus/reports/index.ts";
 
 const fieldRoles = {
   text: "content",

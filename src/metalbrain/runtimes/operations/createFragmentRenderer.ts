@@ -7,13 +7,13 @@ import {
   type FragmentRenderer,
   type InstructionRegistry,
   type SkillRendering,
-} from "#metalbrain/instructions/index";
-import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions";
-import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { MetalbrainFacts } from "#metalbrain/facts/index";
-import type { BlockFillers } from "#types/BlockFillers";
-import type { File } from "#types/File";
+} from "#metalbrain/instructions/index.ts";
+import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { MetalbrainFacts } from "#metalbrain/facts/index.ts";
+import type { BlockFillers } from "#types/BlockFillers.ts";
+import type { File } from "#types/File.ts";
 
 function createAgentLimitsFiller(
   instructions: InstructionRegistry,

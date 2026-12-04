@@ -1,8 +1,8 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { runDefinition } from "#tests/utils/runDefinition";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import codegen from "#scripts/codegen/program";
+import codegen from "#scripts/codegen/program.ts";
 
 const { runs } = vi.hoisted(() => {
   return {
@@ -19,15 +19,19 @@ function createGenerator(name: string) {
   };
 }
 
-vi.mock("#scripts/codegen/actions/editions", () => createGenerator("editions"));
+vi.mock("#scripts/codegen/actions/editions.ts", () => {
+  return createGenerator("editions");
+});
 
-vi.mock("#scripts/codegen/actions/apis", () => createGenerator("apis"));
+vi.mock("#scripts/codegen/actions/apis.ts", () => createGenerator("apis"));
 
-vi.mock("#scripts/codegen/actions/config", () => createGenerator("config"));
+vi.mock("#scripts/codegen/actions/config.ts", () => createGenerator("config"));
 
-vi.mock("#scripts/codegen/actions/rules", () => createGenerator("rules"));
+vi.mock("#scripts/codegen/actions/rules.ts", () => createGenerator("rules"));
 
-vi.mock("#scripts/codegen/actions/schemas", () => createGenerator("schemas"));
+vi.mock("#scripts/codegen/actions/schemas.ts", () => {
+  return createGenerator("schemas");
+});
 
 describe("codegen", () => {
   test("runs every generator in order, forwarding the check", async () => {

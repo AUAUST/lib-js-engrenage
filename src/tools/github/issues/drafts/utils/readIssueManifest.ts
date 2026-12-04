@@ -3,7 +3,7 @@ import { entries, record } from "@auaust/toolkit/object";
 import {
   closeReasonParameters,
   issueContracts,
-} from "#tools/github/issues/contract/constants";
+} from "#tools/github/issues/contract/constants.ts";
 import {
   findContractMeaning,
   isSameIssue,
@@ -11,12 +11,12 @@ import {
   type FetchedIssue,
   type IssueContract,
   type RoadmapEntry,
-} from "#tools/github/issues/contract/index";
-import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
-import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget";
+} from "#tools/github/issues/contract/index.ts";
+import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
+import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
+import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
 
 function readState({ state, stateReason }: FetchedIssue) {
   if (state === "open") {

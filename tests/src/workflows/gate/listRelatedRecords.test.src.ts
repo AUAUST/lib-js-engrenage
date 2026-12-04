@@ -3,10 +3,10 @@ import { execFileSync } from "node:child_process";
 import { describe, expect, test } from "vitest";
 import { stringify } from "yaml";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { runMessageGate } from "#workflows/gate/operations/runMessageGate";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 
 const backlog = stringify({
   purpose: "Tools.",

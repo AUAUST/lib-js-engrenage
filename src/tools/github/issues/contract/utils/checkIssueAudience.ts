@@ -1,9 +1,9 @@
-import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape";
-import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames";
-import type { IssueAudience } from "#tools/github/issues/contract/types/IssueAudience";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody";
+import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
+import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
+import type { IssueAudience } from "#tools/github/issues/contract/types/IssueAudience.ts";
+import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
 
 // @debt A debugger briefed on a Task leaf gets this finding beside readiness's `type` finding, two messages for one misroute.
 export function checkIssueAudience(

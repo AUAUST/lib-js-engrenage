@@ -6,8 +6,8 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { testsetup } from "@auaust/engrenage/roles";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 
 function createProject(config: string, files: Record<string, string> = {}) {
   return createTemporaryProject({

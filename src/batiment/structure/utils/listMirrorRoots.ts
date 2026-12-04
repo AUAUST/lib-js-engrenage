@@ -1,8 +1,8 @@
 import { entries, freeze } from "@auaust/toolkit/object";
 
-import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories";
-import type { MirrorRoot } from "#batiment/structure/types/MirrorRoot";
-import type { TestsContext } from "#batiment/structure/types/TestsContext";
+import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
+import type { MirrorRoot } from "#batiment/structure/types/MirrorRoot.ts";
+import type { TestsContext } from "#batiment/structure/types/TestsContext.ts";
 
 export function listMirrorRoots({
   namespaces,

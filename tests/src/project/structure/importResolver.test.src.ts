@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createImportResolver } from "#project/structure/utils/createImportResolver";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import type { Alias } from "#batiment/structure/index";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import type { Alias } from "#batiment/structure/index.ts";
 
 function aliasesOf(...aliases: Alias[]): readonly Alias[] {
   return aliases;

@@ -1,16 +1,16 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { runPhases, verbosityFlags } from "#nexus/cli/constants";
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import { createRun } from "#nexus/cli/operations/createRun";
-import { dropClosedOutput } from "#nexus/cli/operations/dropClosedOutput";
-import { executeProgram } from "#nexus/cli/operations/executeProgram";
-import { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment";
-import { reportCommandError } from "#nexus/cli/operations/reportCommandError";
-import { resolveRun } from "#nexus/cli/operations/resolveRun";
-import { runContext } from "#nexus/cli/operations/runContext";
-import { timingsEntry } from "#nexus/cli/utils/timingsEntry";
-import { toDebugVariable } from "#nexus/cli/utils/toDebugVariable";
+import { runPhases, verbosityFlags } from "#nexus/cli/constants.ts";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { createRun } from "#nexus/cli/operations/createRun.ts";
+import { dropClosedOutput } from "#nexus/cli/operations/dropClosedOutput.ts";
+import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
+import { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment.ts";
+import { reportCommandError } from "#nexus/cli/operations/reportCommandError.ts";
+import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
+import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { timingsEntry } from "#nexus/cli/utils/timingsEntry.ts";
+import { toDebugVariable } from "#nexus/cli/utils/toDebugVariable.ts";
 import {
   createReporter,
   filterReports,
@@ -19,20 +19,20 @@ import {
   type Reporter,
   type ReportKind,
   type Verbosity,
-} from "#nexus/reports/index";
+} from "#nexus/reports/index.ts";
 import {
   detectScenario,
   loadScenarioPrinter,
   type ScenarioPrinters,
-} from "#nexus/scenarios/index";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration";
-import type { Resolution } from "#nexus/cli/types/Resolution";
-import type { RunContext } from "#nexus/cli/types/RunContext";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues";
-import type { RunResolution } from "#nexus/cli/types/RunResolution";
-import type { RunSettings } from "#nexus/cli/types/RunSettings";
-import type { VerbosityFlag } from "#nexus/cli/types/VerbosityFlag";
+} from "#nexus/scenarios/index.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
+import type { Resolution } from "#nexus/cli/types/Resolution.ts";
+import type { RunContext } from "#nexus/cli/types/RunContext.ts";
+import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
+import type { RunResolution } from "#nexus/cli/types/RunResolution.ts";
+import type { RunSettings } from "#nexus/cli/types/RunSettings.ts";
+import type { VerbosityFlag } from "#nexus/cli/types/VerbosityFlag.ts";
 
 const abortingSignals = ["SIGHUP", "SIGINT", "SIGTERM"] as const;
 

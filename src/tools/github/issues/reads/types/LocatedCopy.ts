@@ -1,5 +1,5 @@
-import type { CommentRead } from "#tools/github/issues/reads/types/CommentRead";
-import type { File } from "#types/File";
+import type { CommentRead } from "#tools/github/issues/reads/types/CommentRead.ts";
+import type { File } from "#types/File.ts";
 
 export interface LocatedCopy {
   readonly file: File;

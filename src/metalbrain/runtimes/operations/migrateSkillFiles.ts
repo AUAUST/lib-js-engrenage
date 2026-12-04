@@ -1,7 +1,7 @@
 import { posix } from "node:path";
 
 import { engrenage } from "#constants";
-import { metalbrain } from "#metalbrain/instructions/constants";
+import { metalbrain } from "#metalbrain/instructions/constants.ts";
 import {
   formatReferenceMarker,
   isSkillFileReference,
@@ -10,18 +10,18 @@ import {
   listReferences,
   relocateInstructionReference,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index";
+} from "#metalbrain/instructions/index.ts";
 import {
   formerCodexFiles,
   skillFileName,
-} from "#metalbrain/runtimes/constants";
-import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { FragmentSources } from "#metalbrain/facts/index";
-import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime";
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents";
-import type { SkillDefinition } from "#metalbrain/runtimes/types/SkillDefinition";
-import type { Directory } from "#types/Directory";
+} from "#metalbrain/runtimes/constants.ts";
+import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { FragmentSources } from "#metalbrain/facts/index.ts";
+import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
+import type { SkillDefinition } from "#metalbrain/runtimes/types/SkillDefinition.ts";
+import type { Directory } from "#types/Directory.ts";
 
 function isEngrenageSkillReference(reference: string): boolean {
   return relocateInstructionReference(reference).startsWith(

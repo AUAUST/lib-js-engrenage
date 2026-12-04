@@ -1,4 +1,4 @@
-import type { ReportContent } from "#nexus/reports/types/ReportContent";
+import type { ReportContent } from "#nexus/reports/types/ReportContent.ts";
 
 /**
  * A command's result as the `value` a machine reads, with the `entries` an agent,

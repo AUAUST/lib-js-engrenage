@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createGitRepository } from "#tests/utils/createGitRepository";
-import { listLocalFiles } from "#tools/git/operations/listLocalFiles";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { listLocalFiles } from "#tools/git/operations/listLocalFiles.ts";
 
 describe("listLocalFiles", () => {
   test("uses ordered Git patterns for drafts and ignored files", async () => {

@@ -1,4 +1,4 @@
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 /**
  * The resolved `prettier` config section: `prettierignore` resolves to the ignore

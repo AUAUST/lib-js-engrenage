@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { formatGateTimings } from "#workflows/gate/index";
+import { formatGateTimings } from "#workflows/gate/index.ts";
 
 const timings = {
   groups: [

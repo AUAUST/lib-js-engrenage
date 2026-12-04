@@ -1,4 +1,4 @@
-import type { Extension, FileLocation } from "#project/config/index";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the `github` config key and the workflow files, and syncs the workflows.
@@ -13,7 +13,7 @@ export default {
         async load() {
           const {
             githubSection,
-          } = await import("#tools/github/config/sections/githubSection");
+          } = await import("#tools/github/config/sections/githubSection.ts");
 
           return githubSection;
         },
@@ -25,7 +25,7 @@ export default {
         async locate(config): Promise<FileLocation | undefined> {
           const {
             locateWorkflowFiles,
-          } = await import("#tools/github/operations/locateWorkflowFiles");
+          } = await import("#tools/github/operations/locateWorkflowFiles.ts");
 
           return locateWorkflowFiles(config);
         },
@@ -40,7 +40,7 @@ export default {
         async load() {
           const {
             syncWorkflowFiles,
-          } = await import("#tools/github/setup/syncWorkflowFiles");
+          } = await import("#tools/github/setup/syncWorkflowFiles.ts");
 
           return syncWorkflowFiles;
         },

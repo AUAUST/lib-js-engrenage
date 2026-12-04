@@ -1,6 +1,6 @@
 import { posix } from "node:path";
 
-import type { Directory } from "#types/Directory";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Rebases a project-root-relative path onto the scope at `scopeDir`.

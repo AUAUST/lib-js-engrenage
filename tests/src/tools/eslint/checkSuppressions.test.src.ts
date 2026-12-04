@@ -2,10 +2,10 @@ import { renameSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createGitRepository } from "#tests/utils/createGitRepository";
-import { checkSuppressions } from "#tools/eslint/operations/checkSuppressions";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { checkSuppressions } from "#tools/eslint/operations/checkSuppressions.ts";
 
 const file = "eslint-suppressions.json";
 

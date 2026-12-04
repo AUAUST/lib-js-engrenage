@@ -1,18 +1,21 @@
 import { SymbolFlags, type Symbol, type TypeChecker } from "typescript";
 import type { Rule, Scope, SourceCode } from "eslint";
 
-import { typeNodeTypes, wrapperTypes } from "#tools/eslint/effects/constants";
-import { chargeAccesses } from "#tools/eslint/effects/operations/chargeAccesses";
-import { accessesOf } from "#tools/eslint/effects/utils/accessesOf";
-import { accessOf } from "#tools/eslint/effects/utils/accessOf";
-import { runnerOf } from "#tools/eslint/effects/utils/runnerOf";
-import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName";
-import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode";
-import type { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker";
-import type { HintedUnit } from "#tools/eslint/effects/types/HintedUnit";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge";
-import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import {
+  typeNodeTypes,
+  wrapperTypes,
+} from "#tools/eslint/effects/constants.ts";
+import { chargeAccesses } from "#tools/eslint/effects/operations/chargeAccesses.ts";
+import { accessesOf } from "#tools/eslint/effects/utils/accessesOf.ts";
+import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
+import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
+import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName.ts";
+import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
+import type { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker.ts";
+import type { HintedUnit } from "#tools/eslint/effects/types/HintedUnit.ts";
+import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
+import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 type ImportNode = Parameters<
   NonNullable<Rule.RuleListener["ImportDeclaration"]>

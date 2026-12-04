@@ -1,4 +1,4 @@
-import { createRolePreset } from "#batiment/roles/index";
+import { createRolePreset } from "#batiment/roles/index.ts";
 
 /**
  * Preset of the `testutils` role, also read from `utils` directories: each module

@@ -1,8 +1,8 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Lazy } from "#foundation/modules/index";
-import type { Options } from "#tools/prettier/types/Options";
-import type { Plugin } from "#tools/prettier/types/Plugin";
-import type { Globs } from "#types/Globs";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Lazy } from "#foundation/modules/index.ts";
+import type { Options } from "#tools/prettier/types/Options.ts";
+import type { Plugin } from "#tools/prettier/types/Plugin.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * A Prettier plugin, loaded when the Prettier config is built.

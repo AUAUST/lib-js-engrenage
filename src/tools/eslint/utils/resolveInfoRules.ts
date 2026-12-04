@@ -5,11 +5,11 @@ import { isArray } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { infoRulesSetting } from "#tools/eslint/constants";
-import type { ConfigObject } from "#tools/eslint/types/ConfigObject";
-import type { ConfigWithExtends } from "#tools/eslint/types/ConfigWithExtends";
-import type { Rule } from "#tools/eslint/types/Rule";
-import type { Rules } from "#tools/eslint/types/Rules";
+import { infoRulesSetting } from "#tools/eslint/constants.ts";
+import type { ConfigObject } from "#tools/eslint/types/ConfigObject.ts";
+import type { ConfigWithExtends } from "#tools/eslint/types/ConfigWithExtends.ts";
+import type { Rule } from "#tools/eslint/types/Rule.ts";
+import type { Rules } from "#tools/eslint/types/Rules.ts";
 
 function isInfo(rule: Rule): boolean {
   return rule === "info" || (isArray(rule) && rule[0] === "info");

@@ -1,13 +1,13 @@
 import { assign } from "@auaust/toolkit/object";
 
-import { resolve } from "#foundation/filesystem/index";
+import { resolve } from "#foundation/filesystem/index.ts";
 // @debt reads the run context through the whole `nexus/cli` surface, loading the command engine into every config load outside a run
-import { findRunContext } from "#nexus/cli/index";
-import { createConsoleReporter, type Reporter } from "#nexus/reports/index";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { readRawConfig } from "#project/config/operations/readRawConfig";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig";
-import type { Directory } from "#types/Directory";
+import { findRunContext } from "#nexus/cli/index.ts";
+import { createConsoleReporter, type Reporter } from "#nexus/reports/index.ts";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { readRawConfig } from "#project/config/operations/readRawConfig.ts";
+import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const defaultReporter = createConsoleReporter();
 

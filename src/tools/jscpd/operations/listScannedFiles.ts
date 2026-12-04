@@ -1,7 +1,7 @@
 import { matchesGlob } from "node:path";
 
-import { listLocationGlobs, type LoadedConfig } from "#project/config/index";
-import type { Files } from "#types/Files";
+import { listLocationGlobs, type LoadedConfig } from "#project/config/index.ts";
+import type { Files } from "#types/Files.ts";
 
 export async function listScannedFiles(config: LoadedConfig): Promise<Files> {
   const [

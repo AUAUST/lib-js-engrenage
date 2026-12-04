@@ -1,5 +1,5 @@
-import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction";
-import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers";
+import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
+import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
 
 /**
  * `content` without the blocks of `reference`, each up to its end marker or the

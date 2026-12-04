@@ -1,9 +1,9 @@
 import { array, looseObject, optional, string } from "valibot";
 import { parse } from "yaml";
 
-import { splitFrontmatter } from "#foundation/markdown/index";
-import { validate } from "#foundation/options/index";
-import type { File } from "#types/File";
+import { splitFrontmatter } from "#foundation/markdown/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import type { File } from "#types/File.ts";
 
 const metadataSchema = looseObject({
   paths: optional(array(string())),

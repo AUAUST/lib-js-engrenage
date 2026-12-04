@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import {
   readSelectedLanguages,
   type LanguageEntry,
-} from "#project/environments/index";
-import { findImportCycles } from "#project/structure/operations/findImportCycles";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+} from "#project/environments/index.ts";
+import { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 async function cyclesOf(
   files: Record<string, string>,

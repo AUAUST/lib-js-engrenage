@@ -8,7 +8,7 @@ import {
   fileSchema,
   unset,
   type Description,
-} from "#foundation/options/index";
+} from "#foundation/options/index.ts";
 
 export function declareEnvironmentTsconfig<Context = unknown>(options: {
   description: Description;

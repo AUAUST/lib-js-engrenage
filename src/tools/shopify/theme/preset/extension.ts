@@ -4,12 +4,12 @@ import {
   liquidThemeKind,
   themeLayoutGlob,
   themeNamespaces,
-} from "#tools/shopify/theme/preset/constants";
+} from "#tools/shopify/theme/preset/constants.ts";
 import type {
   Extension,
   FileLocation,
   KeyDeclaration,
-} from "#project/config/index";
+} from "#project/config/index.ts";
 
 type ThemeNamespace = (typeof themeNamespaces)[number]["name"];
 
@@ -18,7 +18,7 @@ function declareNamespaceKey(name: ThemeNamespace): KeyDeclaration {
     async load() {
       const {
         createNamespaceSection,
-      } = await import("#tools/shopify/theme/preset/operations/createNamespaceSection");
+      } = await import("#tools/shopify/theme/preset/operations/createNamespaceSection.ts");
 
       return createNamespaceSection(name);
     },
@@ -30,7 +30,7 @@ function declareNamespaceOptionsKey(name: ThemeNamespace): KeyDeclaration {
     async load() {
       const {
         createNamespaceOptionsSection,
-      } = await import("#tools/shopify/theme/preset/operations/createNamespaceOptionsSection");
+      } = await import("#tools/shopify/theme/preset/operations/createNamespaceOptionsSection.ts");
 
       return createNamespaceOptionsSection(name);
     },

@@ -1,12 +1,12 @@
 import { flatMap, map } from "@auaust/toolkit/array";
 import { freeze, record } from "@auaust/toolkit/object";
 
-import { discoverEnvironments } from "#batiment/context/operations/discoverEnvironments";
-import { discoverNamespace } from "#batiment/context/operations/discoverNamespace";
-import { discoverNamespaceMetafiles } from "#batiment/context/operations/discoverNamespaceMetafiles";
-import { discoverWorkspaces } from "#batiment/context/operations/discoverWorkspaces";
-import { resolveNamespaceImports } from "#batiment/context/operations/resolveNamespaceImports";
-import { rootScope } from "#batiment/scopes/constants";
+import { discoverEnvironments } from "#batiment/context/operations/discoverEnvironments.ts";
+import { discoverNamespace } from "#batiment/context/operations/discoverNamespace.ts";
+import { discoverNamespaceMetafiles } from "#batiment/context/operations/discoverNamespaceMetafiles.ts";
+import { discoverWorkspaces } from "#batiment/context/operations/discoverWorkspaces.ts";
+import { resolveNamespaceImports } from "#batiment/context/operations/resolveNamespaceImports.ts";
+import { rootScope } from "#batiment/scopes/constants.ts";
 import {
   createScopeTree,
   findMetafileField,
@@ -14,18 +14,21 @@ import {
   resolveNamespaceKind,
   type DiscoveredWorkspace,
   type NamespaceKind,
-} from "#batiment/scopes/index";
-import { findDirectories, type Filesystem } from "#foundation/filesystem/index";
-import type { ContextPort } from "#batiment/context/ports/ContextPort";
-import type { ContextDiscovery } from "#batiment/context/types/ContextDiscovery";
-import type { DiscoveredScope } from "#batiment/context/types/DiscoveredScope";
-import type { ExpectedWorkspaces } from "#batiment/context/types/ExpectedWorkspaces";
-import type { NamespacePlacement } from "#batiment/context/types/NamespacePlacement";
-import type { RootFacts } from "#batiment/context/types/RootFacts";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { Directory } from "#types/Directory";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+} from "#batiment/scopes/index.ts";
+import {
+  findDirectories,
+  type Filesystem,
+} from "#foundation/filesystem/index.ts";
+import type { ContextPort } from "#batiment/context/ports/ContextPort.ts";
+import type { ContextDiscovery } from "#batiment/context/types/ContextDiscovery.ts";
+import type { DiscoveredScope } from "#batiment/context/types/DiscoveredScope.ts";
+import type { ExpectedWorkspaces } from "#batiment/context/types/ExpectedWorkspaces.ts";
+import type { NamespacePlacement } from "#batiment/context/types/NamespacePlacement.ts";
+import type { RootFacts } from "#batiment/context/types/RootFacts.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 async function matchWorkspaces(
   filesystem: Filesystem,

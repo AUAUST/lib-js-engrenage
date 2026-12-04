@@ -1,4 +1,4 @@
-import { command, option } from "#nexus/cli/index";
+import { command, option } from "#nexus/cli/index.ts";
 
 export default command({
   name: "pnpm",
@@ -17,7 +17,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/engrenage/pnpm/actions/upgrade");
+        return import("#bin/engrenage/pnpm/actions/upgrade.ts");
       },
     }),
   ],

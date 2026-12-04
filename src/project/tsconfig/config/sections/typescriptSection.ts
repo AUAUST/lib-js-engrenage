@@ -2,9 +2,9 @@ import { object } from "@auaust/toolkit";
 import { compose } from "@auaust/toolkit/composer";
 import { once } from "@auaust/toolkit/function";
 
-import { declareSection } from "#foundation/options/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { ResolvedTypescript } from "#project/tsconfig/types/ResolvedTypescript";
+import { declareSection } from "#foundation/options/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedTypescript } from "#project/tsconfig/types/ResolvedTypescript.ts";
 
 export const typescriptSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedTypescript> {

@@ -1,6 +1,6 @@
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { resolveStem } from "#tools/github/issues/reads/index";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
+import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
+import { resolveStem } from "#tools/github/issues/reads/index.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 
 export function resolveIssueStem(
   reference: string,

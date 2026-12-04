@@ -1,6 +1,6 @@
 import type { InferInput } from "valibot";
 
-import type { declareEnvironmentTsconfig } from "#project/tsconfig/config/declarers/declareEnvironmentTsconfig";
+import type { declareEnvironmentTsconfig } from "#project/tsconfig/config/declarers/declareEnvironmentTsconfig.ts";
 
 export type EnvironmentTsconfig = Exclude<
   NonNullable<

@@ -1,4 +1,4 @@
-import type { GlobalScope } from "#project/config/types/GlobalScope";
+import type { GlobalScope } from "#project/config/types/GlobalScope.ts";
 
 /**
  * How a `define.values` global is declared and where it applies.

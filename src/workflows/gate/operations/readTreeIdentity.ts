@@ -1,14 +1,14 @@
-import { listIgnoredOutputs } from "#project/generators/index";
+import { listIgnoredOutputs } from "#project/generators/index.ts";
 import {
   hashTrees,
   listChangedFiles,
   listLocalFiles,
   readHead,
   type ChangeMode,
-} from "#tools/git/index";
-import { listLocalFilePatterns } from "#tools/metalbrain/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity";
+} from "#tools/git/index.ts";
+import { listLocalFilePatterns } from "#tools/metalbrain/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity.ts";
 
 /**
  * The identity of the tree a gate run in `mode` verifies, holding the generated

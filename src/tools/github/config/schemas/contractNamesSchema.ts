@@ -3,14 +3,14 @@ import { picklist, string } from "valibot";
 import { map } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import { declare, declareObject } from "#foundation/options/index";
+import { declare, declareObject } from "#foundation/options/index.ts";
 import {
   closeReasonMeanings,
   fieldMeanings,
   optionMeanings,
   typeMeanings,
-} from "#tools/github/issues/contract/constants";
-import type { NamedMeaning } from "#tools/github/issues/contract/index";
+} from "#tools/github/issues/contract/constants.ts";
+import type { NamedMeaning } from "#tools/github/issues/contract/index.ts";
 
 const closeReasonSchema = picklist(
   map(values(closeReasonMeanings), ({ name }) => name),

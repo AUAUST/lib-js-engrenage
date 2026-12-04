@@ -1,8 +1,8 @@
-import type { EntryShape, HookEntry } from "#foundation/extensions/index";
-import type { Lazy } from "#foundation/modules/index";
-import type { SyncDone } from "#project/sync/ports/SyncDone";
-import type { SyncRun } from "#project/sync/ports/SyncRun";
-import type { SyncStage } from "#project/sync/ports/SyncStage";
+import type { EntryShape, HookEntry } from "#foundation/extensions/index.ts";
+import type { Lazy } from "#foundation/modules/index.ts";
+import type { SyncDone } from "#project/sync/ports/SyncDone.ts";
+import type { SyncRun } from "#project/sync/ports/SyncRun.ts";
+import type { SyncStage } from "#project/sync/ports/SyncStage.ts";
 
 /**
  * A sync target, whose run is loaded only when the target is selected.

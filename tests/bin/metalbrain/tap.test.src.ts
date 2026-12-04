@@ -3,15 +3,15 @@ import { spawnSync } from "node:child_process";
 import { describe, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
-import { defineLogGroup } from "#bin/metalbrain/logs/index";
-import { createFilesystem } from "#foundation/filesystem/index";
-import { recordFiles } from "#metalbrain/kinds/constants";
-import { friction } from "#metalbrain/logs/constants";
-import { findRecordViolations } from "#metalbrain/records/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runCommand } from "#tests/utils/runCommand";
+import { defineLogGroup } from "#bin/metalbrain/logs/index.ts";
+import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { recordFiles } from "#metalbrain/kinds/constants.ts";
+import { friction } from "#metalbrain/logs/constants.ts";
+import { findRecordViolations } from "#metalbrain/records/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runCommand } from "#tests/utils/runCommand.ts";
 
 const friction1 = "entries:\n  - id: FR-0a0a0a\n    subject: git add\n    tried: ran it\n    stopped: it failed\n    created: 2026-11-20T00:00:00Z\n";
 

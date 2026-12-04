@@ -1,5 +1,5 @@
-import type { RecordFields } from "#metalbrain/records/types/RecordFields";
-import type { RecordValues } from "#metalbrain/records/types/RecordValues";
+import type { RecordFields } from "#metalbrain/records/types/RecordFields.ts";
+import type { RecordValues } from "#metalbrain/records/types/RecordValues.ts";
 
 /**
  * The field values replacing those of an entry of a kind declaring `Fields`: any

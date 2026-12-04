@@ -1,5 +1,5 @@
-import { declareSection, type OutputOf } from "#foundation/options/index";
-import { formatSchema } from "#project/format/config/schemas/formatSchema";
+import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { formatSchema } from "#project/format/config/schemas/formatSchema.ts";
 
 export const formatSection = declareSection({
   declaration: formatSchema,

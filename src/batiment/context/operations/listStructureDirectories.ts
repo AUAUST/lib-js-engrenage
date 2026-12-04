@@ -7,9 +7,9 @@ import {
   escapeGlob,
   toPosixPath,
   type Filesystem,
-} from "#foundation/filesystem/index";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
+} from "#foundation/filesystem/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const ignoredDirectories = ["**/node_modules"];
 

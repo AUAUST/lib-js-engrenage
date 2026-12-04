@@ -9,20 +9,20 @@ import {
   type TypeChecker,
 } from "typescript";
 
-import { noFallback } from "#batiment/effects/constants";
+import { noFallback } from "#batiment/effects/constants.ts";
 import {
   rankMember,
   rankUnit,
   type EffectRanks,
   type RankedTarget,
   type ResolvedEffects,
-} from "#batiment/effects/index";
-import { relativeWithin } from "#foundation/filesystem/index";
-import { readDeclaredLevel } from "#tools/eslint/effects/utils/readDeclaredLevel";
-import type { EntityIndex } from "#batiment/structure/index";
-import type { TagDeclaration } from "#project/docs/index";
-import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit";
-import type { Directory } from "#types/Directory";
+} from "#batiment/effects/index.ts";
+import { relativeWithin } from "#foundation/filesystem/index.ts";
+import { readDeclaredLevel } from "#tools/eslint/effects/utils/readDeclaredLevel.ts";
+import type { EntityIndex } from "#batiment/structure/index.ts";
+import type { TagDeclaration } from "#project/docs/index.ts";
+import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Ranks the modules and bindings a file imports, and the globals no source ranks,

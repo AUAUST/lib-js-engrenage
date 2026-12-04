@@ -3,22 +3,24 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { captureBinaryOutput } from "#tests/utils/captureBinaryOutput";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runDefinition } from "#tests/utils/runDefinition";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { captureBinaryOutput } from "#tests/utils/captureBinaryOutput.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
-import engrenage from "#bin/engrenage/index";
+import engrenage from "#bin/engrenage/index.ts";
 
 vi.mock(import("node:child_process"), { spy: true });
 
 const repositoryModules = fileURLToPath(
   new URL("../../../../node_modules", import.meta.url),
 );
+
+const importExtensions = { allowImportingTsExtensions: true, noEmit: true };
 
 async function syncProject(input: Record<string, unknown>, testSource = "") {
   const project = createTemporaryProject({
@@ -109,7 +111,7 @@ describe("tsconfig build info", () => {
       read("tsconfig.tests.dist.json").compilerOptions.tsBuildInfoFile,
     ).toBe("./node_modules/.cache/typescript/tsconfig.tests.dist.tsbuildinfo");
 
-    expect(read("tsconfig.json").compilerOptions).toBeUndefined();
+    expect(read("tsconfig.json").compilerOptions).toEqual(importExtensions);
   });
 
   test("enables incremental checks beside the build info", async () => {
@@ -117,7 +119,7 @@ describe("tsconfig build info", () => {
 
     expect(read("tsconfig.src.json").compilerOptions.incremental).toBe(true);
 
-    expect(read("tsconfig.json").compilerOptions).toBeUndefined();
+    expect(read("tsconfig.json").compilerOptions).toEqual(importExtensions);
   });
 
   test("follows a custom cache.dir", async () => {

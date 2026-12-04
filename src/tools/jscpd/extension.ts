@@ -1,5 +1,5 @@
-import { jscpd } from "#tools/jscpd/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import { jscpd } from "#tools/jscpd/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Active when `jscpd` is installed; owns its cache and runs duplicate detection
@@ -33,7 +33,7 @@ export default {
         async load() {
           const {
             warnClones,
-          } = await import("#tools/jscpd/operations/warnClones");
+          } = await import("#tools/jscpd/operations/warnClones.ts");
 
           return warnClones;
         },

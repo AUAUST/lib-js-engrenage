@@ -1,7 +1,7 @@
 import { basename } from "node:path";
 
-import { agentRunExtensions } from "#metalbrain/runtimes/constants";
-import type { AgentRunState } from "#metalbrain/runtimes/types/AgentRunState";
+import { agentRunExtensions } from "#metalbrain/runtimes/constants.ts";
+import type { AgentRunState } from "#metalbrain/runtimes/types/AgentRunState.ts";
 
 /**
  * The agent ID a stats file of `state` names, `undefined` for any other file.

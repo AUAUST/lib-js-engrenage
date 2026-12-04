@@ -5,9 +5,9 @@ import {
   writeJsonValue,
   type JsonIndentation,
   type JsonValue,
-} from "#foundation/json/index";
-import { packageJsonPropertyOrder } from "#project/package/constants";
-import type { File } from "#types/File";
+} from "#foundation/json/index.ts";
+import { packageJsonPropertyOrder } from "#project/package/constants.ts";
+import type { File } from "#types/File.ts";
 
 function rankOf(property: string): number {
   return findIndex(packageJsonPropertyOrder, (known) => known === property);

@@ -1,12 +1,12 @@
-import { readCachedIssue } from "#tools/github/issues/reads/operations/readCachedIssue";
-import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext";
-import { findIssueStem } from "#tools/github/issues/reads/utils/findIssueStem";
-import { resolveIssueReference } from "#tools/github/issues/reads/utils/resolveIssueReference";
-import type { LoadedConfig } from "#project/config/index";
-import type { IssueLocation } from "#tools/github/issues/contract/index";
-import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext";
-import type { IssueTreeEntry } from "#tools/github/issues/reads/types/IssueTreeEntry";
-import type { IssueTreeRead } from "#tools/github/issues/reads/types/IssueTreeRead";
+import { readCachedIssue } from "#tools/github/issues/reads/operations/readCachedIssue.ts";
+import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
+import { findIssueStem } from "#tools/github/issues/reads/utils/findIssueStem.ts";
+import { resolveIssueReference } from "#tools/github/issues/reads/utils/resolveIssueReference.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext.ts";
+import type { IssueTreeEntry } from "#tools/github/issues/reads/types/IssueTreeEntry.ts";
+import type { IssueTreeRead } from "#tools/github/issues/reads/types/IssueTreeRead.ts";
 
 function renderTreeReference(
   location: IssueLocation,

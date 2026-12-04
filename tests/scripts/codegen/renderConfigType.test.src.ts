@@ -4,9 +4,9 @@ import { describe, expect, test } from "vitest";
 import {
   listOptionSchema,
   managedListOptionSchema,
-} from "#foundation/options/index";
-import { renderConfigType } from "#scripts/codegen/operations/renderConfigType";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema";
+} from "#foundation/options/index.ts";
+import { renderConfigType } from "#scripts/codegen/operations/renderConfigType.ts";
+import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
 
 function render(
   core: ConfigSchema,

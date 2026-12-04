@@ -1,7 +1,7 @@
 import { parse } from "jsonc-parser";
 import { describe, expect, test } from "vitest";
 
-import { writeJsonValue } from "#foundation/json/utils/writeJsonValue";
+import { writeJsonValue } from "#foundation/json/utils/writeJsonValue.ts";
 
 describe("writeJsonValue", () => {
   test("indents with tabs when the indentation asks for them", () => {

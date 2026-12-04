@@ -1,5 +1,5 @@
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { Directory } from "#types/Directory";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * A record kind keeping a directory of group files with a generated index.

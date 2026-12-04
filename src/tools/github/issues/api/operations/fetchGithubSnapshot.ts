@@ -13,20 +13,20 @@ import {
 import { map, sort } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
 
-import { resolveWithin } from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
-import { jsonIndentation } from "#project/format/constants";
+import { resolveWithin } from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
 import {
   githubSnapshotFile,
   scopesHeader,
-} from "#tools/github/issues/api/constants";
-import { fetchRepositoryLabels } from "#tools/github/issues/api/operations/fetchRepositoryLabels";
-import { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScopes";
-import { splitRepository } from "#tools/github/issues/api/utils/splitRepository";
-import type { Reporter } from "#nexus/reports/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { GithubClient } from "#tools/github/issues/api/types/GithubClient";
-import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot";
+} from "#tools/github/issues/api/constants.ts";
+import { fetchRepositoryLabels } from "#tools/github/issues/api/operations/fetchRepositoryLabels.ts";
+import { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScopes.ts";
+import { splitRepository } from "#tools/github/issues/api/utils/splitRepository.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { GithubClient } from "#tools/github/issues/api/types/GithubClient.ts";
+import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot.ts";
 
 type RepositorySnapshot = GithubSnapshot["repositories"][string];
 

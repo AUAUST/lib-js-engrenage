@@ -1,10 +1,10 @@
-import { phaseSeparator } from "#nexus/cli/constants";
+import { phaseSeparator } from "#nexus/cli/constants.ts";
 import {
   formatDuration,
   tableEntry,
   type TableEntry,
   type TableRow,
-} from "#nexus/reports/index";
+} from "#nexus/reports/index.ts";
 
 function findParent(
   entry: PerformanceEntry,

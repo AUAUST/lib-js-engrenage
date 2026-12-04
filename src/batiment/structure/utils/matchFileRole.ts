@@ -2,14 +2,14 @@ import { matchesGlob } from "node:path";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { indexRoleName } from "#batiment/roles/constants";
+import { indexRoleName } from "#batiment/roles/constants.ts";
 import {
   getIndexFile,
   listStaticFileGlobs,
   type ResolvedRoles,
-} from "#batiment/roles/index";
-import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole";
-import type { Globs } from "#types/Globs";
+} from "#batiment/roles/index.ts";
+import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole.ts";
+import type { Globs } from "#types/Globs.ts";
 
 function matchesAny(name: string, globs: Globs) {
   return globs.some((glob) => matchesGlob(name, glob));

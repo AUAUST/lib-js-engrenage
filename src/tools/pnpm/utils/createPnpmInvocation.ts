@@ -1,4 +1,4 @@
-import type { Invocation } from "#project/steps/index";
+import type { Invocation } from "#project/steps/index.ts";
 
 export function createPnpmInvocation(
   args: readonly string[],

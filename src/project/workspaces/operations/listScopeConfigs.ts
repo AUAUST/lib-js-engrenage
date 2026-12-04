@@ -1,6 +1,6 @@
 import { values } from "@auaust/toolkit/object";
 
-import type { ConfigResolver, LoadedConfig } from "#project/config/index";
+import type { ConfigResolver, LoadedConfig } from "#project/config/index.ts";
 
 /**
  * The config of each scope of the project: the root config for `.`, else the

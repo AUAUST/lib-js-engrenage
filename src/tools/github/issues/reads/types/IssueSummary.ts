@@ -1,4 +1,4 @@
-import type { IssueLocation } from "#tools/github/issues/contract/index";
+import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
 
 export interface IssueSummary extends IssueLocation {
   readonly state: "open" | "closed";

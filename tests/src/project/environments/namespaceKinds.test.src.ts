@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+import { createProjectConfig } from "#project/config/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 const fixture = {
   name: "kinds-fixture",

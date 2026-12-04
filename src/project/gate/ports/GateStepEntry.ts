@@ -1,8 +1,8 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Lazy } from "#foundation/modules/index";
-import type { GateCheck } from "#project/gate/ports/GateCheck";
-import type { GateRun } from "#project/gate/ports/GateRun";
-import type { GateStage } from "#project/gate/ports/GateStage";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Lazy } from "#foundation/modules/index.ts";
+import type { GateCheck } from "#project/gate/ports/GateCheck.ts";
+import type { GateRun } from "#project/gate/ports/GateRun.ts";
+import type { GateStage } from "#project/gate/ports/GateStage.ts";
 
 /**
  * A gate step, whose run is loaded only when the gate runs it; a rejection fails

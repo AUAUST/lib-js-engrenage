@@ -1,9 +1,9 @@
 import { posix } from "node:path";
 
-import { filesIn } from "#foundation/filesystem/index";
-import { environmentDeclarationsFile } from "#project/tsconfig/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { File } from "#types/File";
+import { filesIn } from "#foundation/filesystem/index.ts";
+import { environmentDeclarationsFile } from "#project/tsconfig/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * The ambient declarations file of the scope's `src`, at the root of its first

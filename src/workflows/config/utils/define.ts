@@ -1,7 +1,10 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { defaultGlobalScope, definitionKey } from "#project/config/constants";
-import type { Definition, DefinitionOptions } from "#project/config/index";
+import {
+  defaultGlobalScope,
+  definitionKey,
+} from "#project/config/constants.ts";
+import type { Definition, DefinitionOptions } from "#project/config/index.ts";
 
 /**
  * Wraps a `define.values` global with how `src`'s `env.d.ts` declares it

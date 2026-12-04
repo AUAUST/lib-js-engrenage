@@ -1,5 +1,5 @@
-import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel";
-import type { ThoroughnessWarning } from "#metalbrain/runtimes/types/ThoroughnessWarning";
+import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel.ts";
+import type { ThoroughnessWarning } from "#metalbrain/runtimes/types/ThoroughnessWarning.ts";
 
 /**
  * A subagent's thoroughness state, tracking its current contact, opened by its

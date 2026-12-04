@@ -1,4 +1,4 @@
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 /**
  * A package specifier resolved to one file.

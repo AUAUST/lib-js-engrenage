@@ -5,7 +5,7 @@ import {
   readProjectPnpmVersion,
   readSharedPnpmRange,
   type PackageJson,
-} from "#project/package/index";
+} from "#project/package/index.ts";
 
 export function resolvePnpmRangeStatus(
   packageJson: PackageJson,

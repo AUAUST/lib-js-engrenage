@@ -1,6 +1,6 @@
 import { map } from "@auaust/toolkit/array";
 
-import type { Step } from "#project/steps/index";
+import type { Step } from "#project/steps/index.ts";
 
 export function createPreferredAgentsStep(): Step {
   return {

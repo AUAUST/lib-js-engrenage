@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { findNamespaceViolations } from "#metalbrain/records/index";
+import { findNamespaceViolations } from "#metalbrain/records/index.ts";
 
 describe("findNamespaceViolations", () => {
   test("rejects a namespace two kinds declare", () => {

@@ -1,7 +1,7 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import type { NamespaceDiscovery } from "#batiment/context/index";
-import type { ConfigResolver } from "#project/config/index";
+import type { NamespaceDiscovery } from "#batiment/context/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 /**
  * Reads the top-level namespaces discovery finds in the scope `config`

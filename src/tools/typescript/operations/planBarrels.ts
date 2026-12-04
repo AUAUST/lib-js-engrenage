@@ -9,19 +9,19 @@ import {
   getRootEntryFile,
   type NamespaceStructure,
   type ResolvedStructure,
-} from "#batiment/structure/index";
-import { createModuleMatcher } from "#tools/typescript/operations/createModuleMatcher";
-import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel";
-import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules";
-import { listDomainModules } from "#tools/typescript/operations/listDomainModules";
-import { planIndexBarrels } from "#tools/typescript/operations/planIndexBarrels";
-import { isCollected } from "#tools/typescript/utils/isCollected";
-import { listRootReexports } from "#tools/typescript/utils/listRootReexports";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import { createModuleMatcher } from "#tools/typescript/operations/createModuleMatcher.ts";
+import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel.ts";
+import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules.ts";
+import { listDomainModules } from "#tools/typescript/operations/listDomainModules.ts";
+import { planIndexBarrels } from "#tools/typescript/operations/planIndexBarrels.ts";
+import { isCollected } from "#tools/typescript/utils/isCollected.ts";
+import { listRootReexports } from "#tools/typescript/utils/listRootReexports.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
+import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
+import type { File } from "#types/File.ts";
 
 async function isHandWritten(
   filesystem: Filesystem,

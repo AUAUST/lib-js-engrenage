@@ -12,11 +12,11 @@ import {
 import { isString } from "@auaust/toolkit";
 
 import { vitest } from "#constants";
-import { resolveDataFile } from "#foundation/data/index";
-import { testScript, workflowTemplates } from "#tools/github/constants";
-import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { resolveDataFile } from "#foundation/data/index.ts";
+import { testScript, workflowTemplates } from "#tools/github/constants.ts";
+import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const checkJob = "check";
 

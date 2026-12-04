@@ -1,14 +1,14 @@
 import { max } from "@auaust/toolkit/math";
 
-import type { AgentCacheLoss } from "#metalbrain/runtimes/types/AgentCacheLoss";
-import type { AgentCall } from "#metalbrain/runtimes/types/AgentCall";
-import type { AgentCallGaps } from "#metalbrain/runtimes/types/AgentCallGaps";
-import type { AgentLargestResult } from "#metalbrain/runtimes/types/AgentLargestResult";
-import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage";
-import type { AgentResultTotals } from "#metalbrain/runtimes/types/AgentResultTotals";
-import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens";
-import type { AgentTranscript } from "#metalbrain/runtimes/types/AgentTranscript";
-import type { AgentUsage } from "#metalbrain/runtimes/types/AgentUsage";
+import type { AgentCacheLoss } from "#metalbrain/runtimes/types/AgentCacheLoss.ts";
+import type { AgentCall } from "#metalbrain/runtimes/types/AgentCall.ts";
+import type { AgentCallGaps } from "#metalbrain/runtimes/types/AgentCallGaps.ts";
+import type { AgentLargestResult } from "#metalbrain/runtimes/types/AgentLargestResult.ts";
+import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage.ts";
+import type { AgentResultTotals } from "#metalbrain/runtimes/types/AgentResultTotals.ts";
+import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens.ts";
+import type { AgentTranscript } from "#metalbrain/runtimes/types/AgentTranscript.ts";
+import type { AgentUsage } from "#metalbrain/runtimes/types/AgentUsage.ts";
 
 const largestCount = 5;
 

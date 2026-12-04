@@ -14,22 +14,22 @@ import { flat, sort } from "@auaust/toolkit/array";
 import { concat, map, unique } from "@auaust/toolkit/iterable";
 import { freeze } from "@auaust/toolkit/object";
 
-import { readTextFile } from "#foundation/filesystem/operations/readTextFile";
-import { createEntryLocator } from "#foundation/filesystem/utils/createEntryLocator";
-import { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher";
-import { isMissingError } from "#foundation/filesystem/utils/isMissingError";
-import { joinLocated } from "#foundation/filesystem/utils/joinLocated";
-import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin";
-import { resolveWithin } from "#foundation/filesystem/utils/resolveWithin";
-import type { Filesystem } from "#foundation/filesystem/apis/Filesystem";
-import type { FileFormatter } from "#foundation/filesystem/types/FileFormatter";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Files } from "#types/Files";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
-import type { SyncResult } from "#types/SyncResult";
-import type { SyncResults } from "#types/SyncResults";
+import { readTextFile } from "#foundation/filesystem/operations/readTextFile.ts";
+import { createEntryLocator } from "#foundation/filesystem/utils/createEntryLocator.ts";
+import { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher.ts";
+import { isMissingError } from "#foundation/filesystem/utils/isMissingError.ts";
+import { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";
+import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
+import { resolveWithin } from "#foundation/filesystem/utils/resolveWithin.ts";
+import type { Filesystem } from "#foundation/filesystem/apis/Filesystem.ts";
+import type { FileFormatter } from "#foundation/filesystem/types/FileFormatter.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Files } from "#types/Files.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
+import type { SyncResult } from "#types/SyncResult.ts";
+import type { SyncResults } from "#types/SyncResults.ts";
 
 interface Backup {
   path: File;

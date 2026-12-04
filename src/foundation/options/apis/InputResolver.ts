@@ -1,4 +1,4 @@
-import type { Resolver } from "#foundation/options/apis/Resolver";
+import type { Resolver } from "#foundation/options/apis/Resolver.ts";
 
 /**
  * The resolver owning its input: it also validates that input as a whole and

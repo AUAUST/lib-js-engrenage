@@ -2,9 +2,9 @@ import { Octokit } from "@octokit/core";
 import { paginateRest } from "@octokit/plugin-paginate-rest";
 import { RequestError } from "@octokit/request-error";
 
-import { githubApiVersion } from "#tools/github/issues/api/constants";
-import { resolveGithubToken } from "#tools/github/issues/api/operations/resolveGithubToken";
-import type { GithubClient } from "#tools/github/issues/api/types/GithubClient";
+import { githubApiVersion } from "#tools/github/issues/api/constants.ts";
+import { resolveGithubToken } from "#tools/github/issues/api/operations/resolveGithubToken.ts";
+import type { GithubClient } from "#tools/github/issues/api/types/GithubClient.ts";
 
 const PaginatingOctokit = Octokit.plugin(paginateRest);
 

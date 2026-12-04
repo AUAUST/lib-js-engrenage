@@ -6,18 +6,18 @@ import { filter } from "@auaust/toolkit/array";
 import {
   collectStructureNodes,
   type NamespaceStructure,
-} from "#batiment/structure/index";
+} from "#batiment/structure/index.ts";
 import { packages } from "#constants";
 import {
   runGateBinary,
   type GateChanges,
   type GateResult,
-} from "#project/gate/index";
-import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader";
-import type { LoadedConfig } from "#project/config/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Files } from "#types/Files";
+} from "#project/gate/index.ts";
+import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Files } from "#types/Files.ts";
 
 interface GateTests {
   readonly owned: readonly string[];

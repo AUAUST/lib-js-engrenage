@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { workflowTimeout } from "#tests/constants";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { respondJson } from "#tests/utils/respondJson";
-import { searchIssues } from "#tools/github/issues/reads/operations/searchIssues";
-import { renderIssueSearch } from "#tools/github/issues/reads/utils/renderIssueSearch";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { workflowTimeout } from "#tests/constants.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { respondJson } from "#tests/utils/respondJson.ts";
+import { searchIssues } from "#tools/github/issues/reads/operations/searchIssues.ts";
+import { renderIssueSearch } from "#tools/github/issues/reads/utils/renderIssueSearch.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });

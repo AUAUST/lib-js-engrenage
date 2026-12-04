@@ -1,4 +1,4 @@
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry";
+import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
 
 /**
  * A subcommand a source of a group provides, under its name and aliases, `label`

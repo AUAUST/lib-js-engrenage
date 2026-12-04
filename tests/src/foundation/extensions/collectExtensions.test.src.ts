@@ -1,11 +1,11 @@
 import { function_, looseObject } from "valibot";
 import { describe, expect, test, vi } from "vitest";
 
-import { collectExtensions } from "#foundation/extensions/utils/collectExtensions";
-import type { EntryShape } from "#foundation/extensions/types/EntryShape";
-import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape";
-import type { HookEntry } from "#foundation/extensions/types/HookEntry";
-import type { SlotDeclaration } from "#foundation/extensions/types/SlotDeclaration";
+import { collectExtensions } from "#foundation/extensions/utils/collectExtensions.ts";
+import type { EntryShape } from "#foundation/extensions/types/EntryShape.ts";
+import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape.ts";
+import type { HookEntry } from "#foundation/extensions/types/HookEntry.ts";
+import type { SlotDeclaration } from "#foundation/extensions/types/SlotDeclaration.ts";
 
 interface TestExtension extends ExtensionShape<
   {

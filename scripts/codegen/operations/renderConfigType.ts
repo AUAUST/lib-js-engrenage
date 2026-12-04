@@ -9,14 +9,14 @@ import { isArray, isBoolean, isObject, isString } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { mapValues } from "@auaust/toolkit/object";
 
-import { globsSchema } from "#foundation/options/index";
-import { extensionOptionSchema } from "#project/config/index";
-import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema";
-import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema";
-import { isListAdjustmentSchema } from "#scripts/codegen/utils/isListAdjustmentSchema";
-import { isUnionConfigSchema } from "#scripts/codegen/utils/isUnionConfigSchema";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema";
-import type { ObjectConfigSchema } from "#scripts/codegen/types/ObjectConfigSchema";
+import { globsSchema } from "#foundation/options/index.ts";
+import { extensionOptionSchema } from "#project/config/index.ts";
+import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.ts";
+import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema.ts";
+import { isListAdjustmentSchema } from "#scripts/codegen/utils/isListAdjustmentSchema.ts";
+import { isUnionConfigSchema } from "#scripts/codegen/utils/isUnionConfigSchema.ts";
+import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
+import type { ObjectConfigSchema } from "#scripts/codegen/types/ObjectConfigSchema.ts";
 
 const namedReference = "#named/";
 

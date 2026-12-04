@@ -1,5 +1,5 @@
-import { parseAssistantMessages } from "#metalbrain/runtimes/hooks/utils/parseAssistantMessages";
-import type { AssistantMessage } from "#metalbrain/runtimes/types/AssistantMessage";
+import { parseAssistantMessages } from "#metalbrain/runtimes/hooks/utils/parseAssistantMessages.ts";
+import type { AssistantMessage } from "#metalbrain/runtimes/types/AssistantMessage.ts";
 
 /**
  * Finds, in transcript lines, the assistant message issuing a tool use and the

@@ -3,9 +3,9 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { BlockSyntax } from "#types/BlockSyntax";
-import type { File } from "#types/File";
-import type { GlobGroup } from "#types/GlobGroup";
+import type { BlockSyntax } from "#types/BlockSyntax.ts";
+import type { File } from "#types/File.ts";
+import type { GlobGroup } from "#types/GlobGroup.ts";
 
 /**
  * Default ignore group for dependencies, package archives and build caches

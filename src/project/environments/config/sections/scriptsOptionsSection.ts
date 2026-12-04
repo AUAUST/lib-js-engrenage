@@ -1,7 +1,7 @@
-import { declareSection, type OutputOf } from "#foundation/options/index";
-import { scriptsSchema } from "#project/environments/config/schemas/scriptsSchema";
-import { readLayoutContext } from "#project/environments/operations/readLayoutContext";
-import type { ConfigResolver } from "#project/config/index";
+import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { scriptsSchema } from "#project/environments/config/schemas/scriptsSchema.ts";
+import { readLayoutContext } from "#project/environments/operations/readLayoutContext.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const scriptsOptionsSection = declareSection({
   declaration: scriptsSchema,

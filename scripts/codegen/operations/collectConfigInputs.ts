@@ -1,15 +1,15 @@
 import { isArray, isObject, pascal } from "@auaust/toolkit";
 import { entries, values } from "@auaust/toolkit/object";
 
-import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema";
-import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema";
-import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema";
-import { isListAdjustmentSchema } from "#scripts/codegen/utils/isListAdjustmentSchema";
-import { isUnionConfigSchema } from "#scripts/codegen/utils/isUnionConfigSchema";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema";
-import type { ObjectConfigSchema } from "#scripts/codegen/types/ObjectConfigSchema";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.ts";
+import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema.ts";
+import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
+import { isListAdjustmentSchema } from "#scripts/codegen/utils/isListAdjustmentSchema.ts";
+import { isUnionConfigSchema } from "#scripts/codegen/utils/isUnionConfigSchema.ts";
+import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
+import type { ObjectConfigSchema } from "#scripts/codegen/types/ObjectConfigSchema.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 interface Declaration {
   schema: ConfigSchema;

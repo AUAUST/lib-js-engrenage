@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter";
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
 
 const typeImport = "auaust/consistent-type-imports";
 
@@ -44,7 +44,7 @@ describe("scope rules", () => {
       await lint(
         "src/index.ts",
         sorted,
-        'import { string } from "valibot";\n\nimport { thing } from "#project/thing";\n\nexport const values = [string, thing];\n',
+        'import { string } from "valibot";\n\nimport { thing } from "#project/thing.ts";\n\nexport const values = [string, thing];\n',
       ),
     ).toEqual([]);
 

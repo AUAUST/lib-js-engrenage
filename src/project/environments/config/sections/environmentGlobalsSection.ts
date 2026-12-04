@@ -2,13 +2,13 @@ import { array, parse, record, strictObject, string } from "valibot";
 
 import { freeze, getOwn, mapValues, values } from "@auaust/toolkit/object";
 
-import { effectGlobalsSchema } from "#batiment/effects/index";
+import { effectGlobalsSchema } from "#batiment/effects/index.ts";
 import { engrenage } from "#constants";
-import { resolveDataFile } from "#foundation/data/index";
-import { readJsonFile } from "#foundation/filesystem/index";
-import { declareSection } from "#foundation/options/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { EnvironmentGlobals } from "#project/environments/types/EnvironmentGlobals";
+import { resolveDataFile } from "#foundation/data/index.ts";
+import { readJsonFile } from "#foundation/filesystem/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { EnvironmentGlobals } from "#project/environments/types/EnvironmentGlobals.ts";
 
 const hostSchema = strictObject({
   aliases: array(string()),

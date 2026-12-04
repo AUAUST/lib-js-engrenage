@@ -1,4 +1,4 @@
-import type { TreeNode } from "#nexus/reports/types/TreeNode";
+import type { TreeNode } from "#nexus/reports/types/TreeNode.ts";
 
 /**
  * Nodes reported as a tree, each root heading its children; `compact` trees trade

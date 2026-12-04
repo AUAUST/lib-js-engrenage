@@ -1,5 +1,5 @@
-import type { DocumentField } from "#foundation/matching/types/DocumentField";
-import type { PreparedText } from "#foundation/matching/types/PreparedText";
+import type { DocumentField } from "#foundation/matching/types/DocumentField.ts";
+import type { PreparedText } from "#foundation/matching/types/PreparedText.ts";
 
 export interface PreparedDocuments<Document> {
   readonly documents: readonly Document[];

@@ -1,5 +1,9 @@
-import { treeEntry, type TreeEntry, type TreeNode } from "#nexus/reports/index";
-import type { RecordKind, SearchedRecord } from "#metalbrain/records/index";
+import {
+  treeEntry,
+  type TreeEntry,
+  type TreeNode,
+} from "#nexus/reports/index.ts";
+import type { RecordKind, SearchedRecord } from "#metalbrain/records/index.ts";
 
 function groupNodes(
   kind: RecordKind,

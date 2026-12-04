@@ -5,13 +5,13 @@ import { createRequire } from "node:module";
 import { build } from "tsdown";
 import { describe, expect, test } from "vitest";
 
-import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig";
+import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
 
 const require = createRequire(import.meta.url);
 

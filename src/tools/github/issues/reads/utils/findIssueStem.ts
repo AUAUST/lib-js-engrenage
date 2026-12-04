@@ -1,6 +1,6 @@
-import { findShortName } from "#tools/github/issues/reads/utils/findShortName";
-import type { IssueLocation } from "#tools/github/issues/contract/index";
-import type { StemContext } from "#tools/github/issues/reads/types/StemContext";
+import { findShortName } from "#tools/github/issues/reads/utils/findShortName.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
 
 /**
  * The stem `read` and `claim` take for the issue at `location`; `undefined` when

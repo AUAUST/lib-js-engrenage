@@ -3,12 +3,12 @@ import { delimiter, join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment";
-import { createProjectConfig } from "#project/config/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { dispatchClaudeAgent } from "#tools/agents/claude/adapters/dispatchClaudeAgent";
-import { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent";
-import { removePnpmRunEnvironment } from "#tools/pnpm/index";
+import { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
+import { createProjectConfig } from "#project/config/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { dispatchClaudeAgent } from "#tools/agents/claude/adapters/dispatchClaudeAgent.ts";
+import { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
+import { removePnpmRunEnvironment } from "#tools/pnpm/index.ts";
 
 function createClient(name: string, output: string) {
   const project = createTemporaryProject();

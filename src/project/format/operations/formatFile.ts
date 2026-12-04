@@ -1,10 +1,10 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-import { resolve } from "#foundation/filesystem/index";
-import { formatContent } from "#project/format/operations/formatContent";
-import type { LoadedConfig } from "#project/config/index";
-import type { Formatter } from "#project/format/ports/Formatter";
-import type { File } from "#types/File";
+import { resolve } from "#foundation/filesystem/index.ts";
+import { formatContent } from "#project/format/operations/formatContent.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Formatter } from "#project/format/ports/Formatter.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Formats the file at `path`, resolved from the project root, in place with

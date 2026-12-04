@@ -2,9 +2,9 @@ import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { isMissingError, resolve } from "#foundation/filesystem/index";
-import { runGit } from "#tools/git/operations/runGit";
-import type { Directory } from "#types/Directory";
+import { isMissingError, resolve } from "#foundation/filesystem/index.ts";
+import { runGit } from "#tools/git/operations/runGit.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Runs `use` with the environment pointing git at a copy of the index of the

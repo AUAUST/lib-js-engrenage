@@ -1,5 +1,5 @@
-import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens";
-import type { AgentToolResult } from "#metalbrain/runtimes/types/AgentToolResult";
+import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens.ts";
+import type { AgentToolResult } from "#metalbrain/runtimes/types/AgentToolResult.ts";
 
 /**
  * One model call of an agent run, as its transcript records it, with the tool

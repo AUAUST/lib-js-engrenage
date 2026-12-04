@@ -3,8 +3,8 @@ import type { InferOutput } from "valibot";
 import { isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
-import type { effectCeilingsSchema } from "#batiment/effects/config/schemas/effectCeilingsSchema";
-import type { EffectCeilings } from "#batiment/effects/types/EffectCeilings";
+import type { effectCeilingsSchema } from "#batiment/effects/config/schemas/effectCeilingsSchema.ts";
+import type { EffectCeilings } from "#batiment/effects/types/EffectCeilings.ts";
 
 /**
  * The evaluation and invocation ceilings `stated` sets, a single level

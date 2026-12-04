@@ -1,7 +1,7 @@
-import { isWithin } from "#foundation/filesystem/index";
-import type { Plugin } from "#tools/vite/index";
-import type { Directory } from "#types/Directory";
-import type { PackageName } from "#types/PackageName";
+import { isWithin } from "#foundation/filesystem/index.ts";
+import type { Plugin } from "#tools/vite/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 /**
  * Creates a Vite plugin failing a test run that imports the package by its own

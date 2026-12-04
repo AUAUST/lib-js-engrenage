@@ -1,12 +1,12 @@
 import { iterable } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 
-import { relativeWithin, resolveWithin } from "#foundation/filesystem/index";
-import { runGit } from "#tools/git/operations/runGit";
-import type { ResolvedGit } from "#tools/git/types/ResolvedGit";
-import type { Directory } from "#types/Directory";
-import type { Files } from "#types/Files";
-import type { Globs } from "#types/Globs";
+import { relativeWithin, resolveWithin } from "#foundation/filesystem/index.ts";
+import { runGit } from "#tools/git/operations/runGit.ts";
+import type { ResolvedGit } from "#tools/git/types/ResolvedGit.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Files } from "#types/Files.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export async function listLocalFiles(
   git: ResolvedGit,

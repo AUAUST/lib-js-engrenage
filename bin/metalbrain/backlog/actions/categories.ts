@@ -1,7 +1,7 @@
-import { backlog } from "#metalbrain/backlog/constants";
-import { readRecordIndex } from "#metalbrain/records/index";
-import { getRunContext } from "#nexus/cli/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { backlog } from "#metalbrain/backlog/constants.ts";
+import { readRecordIndex } from "#metalbrain/records/index.ts";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();

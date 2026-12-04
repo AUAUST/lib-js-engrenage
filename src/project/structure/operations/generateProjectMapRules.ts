@@ -1,10 +1,10 @@
 import { entries, values } from "@auaust/toolkit/object";
 
-import { projectMapRule } from "#project/structure/constants";
-import { listMappedEnvironments } from "#project/structure/operations/listMappedEnvironments";
-import type { LoadedConfig } from "#project/config/index";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+import { projectMapRule } from "#project/structure/constants.ts";
+import { listMappedEnvironments } from "#project/structure/operations/listMappedEnvironments.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export async function generateProjectMapRules(
   config: LoadedConfig,

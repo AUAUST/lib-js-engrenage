@@ -1,5 +1,5 @@
-import { argument, command, option, program } from "#nexus/cli/index";
-import { apiSourceLibrary } from "#project/baseline/constants";
+import { argument, command, option, program } from "#nexus/cli/index.ts";
+import { apiSourceLibrary } from "#project/baseline/constants.ts";
 
 export default program({
   root: command({
@@ -26,7 +26,7 @@ export default program({
           }),
         ],
         action() {
-          return import("#scripts/codegen/actions/editions");
+          return import("#scripts/codegen/actions/editions.ts");
         },
       }),
       command({
@@ -49,7 +49,7 @@ export default program({
           }),
         ],
         action() {
-          return import("#scripts/codegen/actions/apis");
+          return import("#scripts/codegen/actions/apis.ts");
         },
       }),
       command({
@@ -64,7 +64,7 @@ export default program({
           }),
         ],
         action() {
-          return import("#scripts/codegen/actions/config");
+          return import("#scripts/codegen/actions/config.ts");
         },
       }),
       command({
@@ -79,7 +79,7 @@ export default program({
           }),
         ],
         action() {
-          return import("#scripts/codegen/actions/rules");
+          return import("#scripts/codegen/actions/rules.ts");
         },
       }),
       command({
@@ -94,12 +94,12 @@ export default program({
           }),
         ],
         action() {
-          return import("#scripts/codegen/actions/schemas");
+          return import("#scripts/codegen/actions/schemas.ts");
         },
       }),
     ],
     action() {
-      return import("#scripts/codegen/actions/all");
+      return import("#scripts/codegen/actions/all.ts");
     },
   }),
 });

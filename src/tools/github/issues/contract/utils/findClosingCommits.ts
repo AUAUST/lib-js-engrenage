@@ -1,4 +1,4 @@
-import type { IssueCommit } from "#tools/git/index";
+import type { IssueCommit } from "#tools/git/index.ts";
 
 export function findClosingCommits(
   commits: readonly IssueCommit[],

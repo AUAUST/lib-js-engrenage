@@ -1,6 +1,6 @@
-import { readPlanningLog } from "#tools/github/issues/contract/index";
-import type { CommentRead } from "#tools/github/issues/reads/types/CommentRead";
-import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead";
+import { readPlanningLog } from "#tools/github/issues/contract/index.ts";
+import type { CommentRead } from "#tools/github/issues/reads/types/CommentRead.ts";
+import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
 
 /**
  * The planning logs the issue's comments hold, each with the first comment

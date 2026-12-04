@@ -1,11 +1,11 @@
-import { getEnvironmentCoverage } from "#batiment/environments/index";
-import { filesIn } from "#foundation/filesystem/index";
-import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages";
-import { listLanguageFiles } from "#project/environments/utils/listLanguageFiles";
-import type { ConfigResolver } from "#project/config/index";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+import { getEnvironmentCoverage } from "#batiment/environments/index.ts";
+import { filesIn } from "#foundation/filesystem/index.ts";
+import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
+import { listLanguageFiles } from "#project/environments/utils/listLanguageFiles.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 async function listEnvironmentFiles(
   config: ConfigResolver,

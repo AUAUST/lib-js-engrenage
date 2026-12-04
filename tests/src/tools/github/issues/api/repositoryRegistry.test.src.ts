@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { resolveRepository } from "#tools/github/issues/api/operations/resolveRepository";
+import { createProjectConfig } from "#project/config/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { resolveRepository } from "#tools/github/issues/api/operations/resolveRepository.ts";
 
 function createRegistry(repositories?: Record<string, string | false>) {
   const { root } = createTemporaryProject({

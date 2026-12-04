@@ -2,8 +2,8 @@ import {
   relativeToScope,
   type ConfigResolver,
   type FileLocation,
-} from "#project/config/index";
-import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile";
+} from "#project/config/index.ts";
+import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile.ts";
 
 /**
  * The scope's `src` declarations file, relative to the scope, while its defined

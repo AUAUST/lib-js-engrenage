@@ -11,10 +11,10 @@ import {
   option,
   type CommandDeclaration,
   type CommandLoader,
-} from "#nexus/cli/index";
-import { runProgram } from "#nexus/cli/operations/runProgram";
-import { getFixture } from "#tests/utils/getFixture";
-import { useFailingProgram } from "#tests/utils/useFailingProgram";
+} from "#nexus/cli/index.ts";
+import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { useFailingProgram } from "#tests/utils/useFailingProgram.ts";
 
 const { getReporter, printed } = useFailingProgram();
 

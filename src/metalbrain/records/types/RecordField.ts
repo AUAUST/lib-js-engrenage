@@ -1,4 +1,4 @@
-import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType";
+import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType.ts";
 
 /**
  * One field of a record kind's entry schema: what it holds, and the help its

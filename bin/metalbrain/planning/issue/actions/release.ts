@@ -1,6 +1,6 @@
-import { getRunContext } from "#nexus/cli/index";
-import { releaseIssues } from "#tools/github/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { releaseIssues } from "#tools/github/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function (stems: readonly string[]): Promise<void> {
   const config = await loadRunConfig();

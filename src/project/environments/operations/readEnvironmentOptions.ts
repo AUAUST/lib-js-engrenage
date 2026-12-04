@@ -1,8 +1,8 @@
 import { array, is, looseObject, optional, string } from "valibot";
 
-import { environmentPresetFields } from "#batiment/environments/constants";
-import type { Resolver } from "#foundation/options/index";
-import type { ConfigContext } from "#project/config/index";
+import { environmentPresetFields } from "#batiment/environments/constants.ts";
+import type { Resolver } from "#foundation/options/index.ts";
+import type { ConfigContext } from "#project/config/index.ts";
 
 const environmentOptions = looseObject({
   kind: optional(string()),

@@ -1,5 +1,5 @@
-import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries";
-import type { OutputOf } from "#foundation/options/types/OutputOf";
+import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries.ts";
+import type { OutputOf } from "#foundation/options/types/OutputOf.ts";
 
 /**
  * An object option's value: each entry's value under its key.

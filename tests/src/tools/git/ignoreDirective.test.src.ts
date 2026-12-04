@@ -2,12 +2,12 @@ import { describe, expect, test } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { runSync } from "#project/sync/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { fillBlocks } from "#tests/utils/fillBlocks";
-import { getFixture } from "#tests/utils/getFixture";
-import { defaultIgnores } from "#tools/git/constants";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { runSync } from "#project/sync/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { fillBlocks } from "#tests/utils/fillBlocks.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { defaultIgnores } from "#tools/git/constants.ts";
 
 describe("ignore directive", () => {
   test("writes each preset as a titled group and keeps the lines around the blocks", async () => {

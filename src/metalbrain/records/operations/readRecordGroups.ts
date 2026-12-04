@@ -3,10 +3,10 @@ import { posix } from "node:path";
 import {
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants";
-import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+} from "#metalbrain/records/constants.ts";
+import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 async function listGroupNames(
   filesystem: Filesystem,

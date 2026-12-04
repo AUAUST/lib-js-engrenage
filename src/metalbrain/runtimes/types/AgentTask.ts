@@ -1,4 +1,4 @@
-import type { AgentOutcome } from "#metalbrain/runtimes/types/AgentOutcome";
+import type { AgentOutcome } from "#metalbrain/runtimes/types/AgentOutcome.ts";
 
 /**
  * What a run worked on and how it handed back, read from its brief and

@@ -1,10 +1,10 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment";
-import type { LoadedConfig } from "#project/config/index";
-import type { ResolvedExecution } from "#project/environments/index";
-import type { TsconfigKey } from "#project/tsconfig/index";
-import type { Directory } from "#types/Directory";
+import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { ResolvedExecution } from "#project/environments/index.ts";
+import type { TsconfigKey } from "#project/tsconfig/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The execution of the registered environment the tsconfig of `key` checks,

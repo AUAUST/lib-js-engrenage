@@ -1,17 +1,17 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index";
-import type { Registry } from "#foundation/extensions/apis/Registry";
-import type { Contribution } from "#foundation/extensions/types/Contribution";
-import type { DeclarationOf } from "#foundation/extensions/types/DeclarationOf";
-import type { EntryOf } from "#foundation/extensions/types/EntryOf";
-import type { EntryShape } from "#foundation/extensions/types/EntryShape";
-import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape";
-import type { HookEntry } from "#foundation/extensions/types/HookEntry";
-import type { KindOf } from "#foundation/extensions/types/KindOf";
-import type { OwnedDeclaration } from "#foundation/extensions/types/OwnedDeclaration";
-import type { PayloadOf } from "#foundation/extensions/types/PayloadOf";
-import type { SlotOf } from "#foundation/extensions/types/SlotOf";
+import { loadLazy } from "#foundation/modules/index.ts";
+import type { Registry } from "#foundation/extensions/apis/Registry.ts";
+import type { Contribution } from "#foundation/extensions/types/Contribution.ts";
+import type { DeclarationOf } from "#foundation/extensions/types/DeclarationOf.ts";
+import type { EntryOf } from "#foundation/extensions/types/EntryOf.ts";
+import type { EntryShape } from "#foundation/extensions/types/EntryShape.ts";
+import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape.ts";
+import type { HookEntry } from "#foundation/extensions/types/HookEntry.ts";
+import type { KindOf } from "#foundation/extensions/types/KindOf.ts";
+import type { OwnedDeclaration } from "#foundation/extensions/types/OwnedDeclaration.ts";
+import type { PayloadOf } from "#foundation/extensions/types/PayloadOf.ts";
+import type { SlotOf } from "#foundation/extensions/types/SlotOf.ts";
 
 export function createRegistry<Extension extends ExtensionShape, Scope>(
   {

@@ -6,13 +6,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { isPlainObject, isString } from "@auaust/toolkit";
 import { get } from "@auaust/toolkit/object";
 
-import { resolveSubpathImport } from "#foundation/modules/index";
+import { resolveSubpathImport } from "#foundation/modules/index.ts";
 import {
   barrelDirective,
   barrelHeader,
   typescriptBlocks,
-} from "#tools/typescript/constants";
-import type { SubpathImports } from "#project/package/index";
+} from "#tools/typescript/constants.ts";
+import type { SubpathImports } from "#project/package/index.ts";
 
 const missingModuleCode = "ERR_MODULE_NOT_FOUND";
 

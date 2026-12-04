@@ -1,4 +1,4 @@
-import { command, getRunContext, program } from "#nexus/cli/index";
+import { command, getRunContext, program } from "#nexus/cli/index.ts";
 
 export default program({
   root: command({

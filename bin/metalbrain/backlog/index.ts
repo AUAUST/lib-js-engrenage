@@ -1,6 +1,11 @@
-import { full, merge, search, tap } from "#bin/metalbrain/logs/index";
-import { facts } from "#metalbrain/records/constants";
-import { argument, command, CommandUsageError, option } from "#nexus/cli/index";
+import { full, merge, search, tap } from "#bin/metalbrain/logs/index.ts";
+import { facts } from "#metalbrain/records/constants.ts";
+import {
+  argument,
+  command,
+  CommandUsageError,
+  option,
+} from "#nexus/cli/index.ts";
 
 function pickForm(
   name: string,
@@ -83,7 +88,7 @@ export default command({
       name: "categories",
       description: "List the backlog categories with their purposes.",
       action() {
-        return import("#bin/metalbrain/backlog/actions/categories");
+        return import("#bin/metalbrain/backlog/actions/categories.ts");
       },
     }),
     command({
@@ -106,7 +111,7 @@ export default command({
         full,
       ],
       action() {
-        return import("#bin/metalbrain/backlog/actions/list");
+        return import("#bin/metalbrain/backlog/actions/list.ts");
       },
       parse(positional, { category, full: printsFull }, _invocation) {
         return [pickForm("category", positional, category), printsFull];
@@ -125,7 +130,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/actions/show");
+        return import("#bin/metalbrain/actions/show.ts");
       },
       parse(ids, _invocation) {
         return [ids, "backlog"];
@@ -153,7 +158,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/backlog/actions/create");
+        return import("#bin/metalbrain/backlog/actions/create.ts");
       },
       parse({ category, purpose }, _invocation) {
         return [category, purpose];
@@ -199,11 +204,11 @@ export default command({
       ],
       help: {
         after() {
-          return import("#bin/metalbrain/backlog/actions/wordCapHelp");
+          return import("#bin/metalbrain/backlog/actions/wordCapHelp.ts");
         },
       },
       action() {
-        return import("#bin/metalbrain/backlog/actions/add");
+        return import("#bin/metalbrain/backlog/actions/add.ts");
       },
       parse(
         positionalCategory,
@@ -241,7 +246,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/backlog/actions/update");
+        return import("#bin/metalbrain/backlog/actions/update.ts");
       },
       parse(id, options, _invocation) {
         return [id, options];
@@ -261,7 +266,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/backlog/actions/move");
+        return import("#bin/metalbrain/backlog/actions/move.ts");
       },
       parse(id, { category }, _invocation) {
         return [id, category];
@@ -281,7 +286,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/backlog/actions/relocate");
+        return import("#bin/metalbrain/backlog/actions/relocate.ts");
       },
     }),
     command({
@@ -296,7 +301,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/actions/close");
+        return import("#bin/metalbrain/actions/close.ts");
       },
       parse(ids, _invocation) {
         return [ids, "backlog"];

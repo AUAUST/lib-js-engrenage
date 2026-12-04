@@ -1,7 +1,7 @@
 import { entries } from "@auaust/toolkit/object";
 
-import type { PathAliases } from "#project/tsconfig/index";
-import type { Entries } from "#tools/tsdown/types/Entries";
+import type { PathAliases } from "#project/tsconfig/index.ts";
+import type { Entries } from "#tools/tsdown/types/Entries.ts";
 
 /**
  * Merges package entries and command entries into one record.

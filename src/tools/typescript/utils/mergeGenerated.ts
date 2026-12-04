@@ -3,8 +3,8 @@ import { isDeepStrictEqual } from "node:util";
 import { sort } from "@auaust/toolkit/array";
 import { entries, hasOwn, keys, record } from "@auaust/toolkit/object";
 
-import type { JsonValue } from "#foundation/json/index";
-import type { File } from "#types/File";
+import type { JsonValue } from "#foundation/json/index.ts";
+import type { File } from "#types/File.ts";
 
 function sortByKey<Item extends readonly [string, unknown]>(items: Item[]) {
   return sort(items, ([a], [b]) => {

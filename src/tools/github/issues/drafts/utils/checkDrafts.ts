@@ -2,9 +2,9 @@ import { getDotPath, safeParse } from "valibot";
 
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 
-import { stripCode } from "#foundation/markdown/index";
-import { splitRepository } from "#tools/github/issues/api/index";
-import { issueContracts } from "#tools/github/issues/contract/constants";
+import { stripCode } from "#foundation/markdown/index.ts";
+import { splitRepository } from "#tools/github/issues/api/index.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import {
   checkIssueSpec,
   checkNesting,
@@ -15,24 +15,24 @@ import {
   type IssueAudience,
   type IssueFinding,
   type ParsedIssueBody,
-} from "#tools/github/issues/contract/index";
-import { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody";
-import { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader";
-import { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft";
-import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
-import { findCycles } from "#tools/github/issues/drafts/utils/findCycles";
-import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem";
-import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
-import { noteUncheckedProvides } from "#tools/github/issues/drafts/utils/noteUncheckedProvides";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
+} from "#tools/github/issues/contract/index.ts";
+import { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody.ts";
+import { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader.ts";
+import { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft.ts";
+import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
+import { findCycles } from "#tools/github/issues/drafts/utils/findCycles.ts";
+import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem.ts";
+import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
+import { noteUncheckedProvides } from "#tools/github/issues/drafts/utils/noteUncheckedProvides.ts";
+import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import {
   parseStem,
   resolveStem,
   resolveStemRepository,
-} from "#tools/github/issues/reads/index";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft";
-import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
+} from "#tools/github/issues/reads/index.ts";
+import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
+import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 
 function listRelations({ subIssues = [], blockedBy = [] }: DraftManifest) {
   return [

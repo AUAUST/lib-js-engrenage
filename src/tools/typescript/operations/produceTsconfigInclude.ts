@@ -1,31 +1,31 @@
 import { map, toDeduplicated } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
-import { listStaticFileGlobs } from "#batiment/roles/index";
-import { rootScope } from "#batiment/scopes/constants";
-import { getNamespaceId } from "#batiment/scopes/index";
-import { filesIn } from "#foundation/filesystem/index";
-import { resolveListOption } from "#foundation/options/index";
+import { listStaticFileGlobs } from "#batiment/roles/index.ts";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { getNamespaceId } from "#batiment/scopes/index.ts";
+import { filesIn } from "#foundation/filesystem/index.ts";
+import { resolveListOption } from "#foundation/options/index.ts";
 import {
   listLanguageFiles,
   readEnvironmentLanguages,
   readScopeNamespaces,
-} from "#project/environments/index";
-import { declarations, testsetup } from "#project/roles/index";
-import { listImportableEnvironments } from "#project/structure/index";
+} from "#project/environments/index.ts";
+import { declarations, testsetup } from "#project/roles/index.ts";
+import { listImportableEnvironments } from "#project/structure/index.ts";
 import {
   environmentDeclarationsFile,
   globalDeclarationsFile,
   toTsconfigGlobs,
   type TsconfigTarget,
-} from "#project/tsconfig/index";
-import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath";
-import type { EnvironmentInstance } from "#batiment/environments/index";
-import type { JsonEdit } from "#foundation/json/index";
-import type { ConfigResolver, LoadedConfig } from "#project/config/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#project/tsconfig/index.ts";
+import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
+import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
+import type { EnvironmentInstance } from "#batiment/environments/index.ts";
+import type { JsonEdit } from "#foundation/json/index.ts";
+import type { ConfigResolver, LoadedConfig } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 async function listGlobalDeclarations(
   config: LoadedConfig,

@@ -3,10 +3,10 @@ import { filterMap, pluck } from "@auaust/toolkit/array";
 import {
   addAgentRules,
   getMissingRuleTemplates,
-} from "#metalbrain/instructions/index";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs";
-import type { Step } from "#project/steps/index";
+} from "#metalbrain/instructions/index.ts";
+import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
+import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import type { Step } from "#project/steps/index.ts";
 
 export function createAgentRulesStep(): Step {
   return {

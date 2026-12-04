@@ -1,70 +1,70 @@
 export {
   createClaudeSettingsStep,
   createClaudeStep,
-} from "#tools/metalbrain/claude/index";
+} from "#tools/metalbrain/claude/index.ts";
 
 // @barrel setup
-export { checkFragmentFiles } from "#tools/metalbrain/setup/checkFragmentFiles";
-export { checkRecords } from "#tools/metalbrain/setup/checkRecords";
-export { checkTableCells } from "#tools/metalbrain/setup/checkTableCells";
-export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep";
-export { createAgentsStep } from "#tools/metalbrain/setup/createAgentsStep";
-export { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep";
-export { createPreferredAgentsStep } from "#tools/metalbrain/setup/createPreferredAgentsStep";
-export { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles";
-export { syncAgents } from "#tools/metalbrain/setup/syncAgents";
-export { syncGeneratedRules } from "#tools/metalbrain/setup/syncGeneratedRules";
+export { checkFragmentFiles } from "#tools/metalbrain/setup/checkFragmentFiles.ts";
+export { checkRecords } from "#tools/metalbrain/setup/checkRecords.ts";
+export { checkTableCells } from "#tools/metalbrain/setup/checkTableCells.ts";
+export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
+export { createAgentsStep } from "#tools/metalbrain/setup/createAgentsStep.ts";
+export { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep.ts";
+export { createPreferredAgentsStep } from "#tools/metalbrain/setup/createPreferredAgentsStep.ts";
+export { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
+export { syncAgents } from "#tools/metalbrain/setup/syncAgents.ts";
+export { syncGeneratedRules } from "#tools/metalbrain/setup/syncGeneratedRules.ts";
 // @end
 
 // @barrel config/sections
-export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection";
+export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.ts";
 // @end
 
 // @barrel operations
-export { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch";
-export { createRecordSiteContext } from "#tools/metalbrain/operations/createRecordSiteContext";
-export { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent";
-export { fillCompass } from "#tools/metalbrain/operations/fillCompass";
-export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock";
-export { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes";
-export { guardClaudeDispatch } from "#tools/metalbrain/operations/guardClaudeDispatch";
-export { guardClaudeGit } from "#tools/metalbrain/operations/guardClaudeGit";
-export { guardClaudeGithub } from "#tools/metalbrain/operations/guardClaudeGithub";
-export { guardClaudeResume } from "#tools/metalbrain/operations/guardClaudeResume";
-export { guardClaudeShell } from "#tools/metalbrain/operations/guardClaudeShell";
-export { guardClaudeToolUse } from "#tools/metalbrain/operations/guardClaudeToolUse";
-export { hintInstructions } from "#tools/metalbrain/operations/hintInstructions";
-export { limitClaudeOutput } from "#tools/metalbrain/operations/limitClaudeOutput";
-export { lintClaudeEdit } from "#tools/metalbrain/operations/lintClaudeEdit";
-export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions";
-export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles";
-export { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns";
-export { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules";
-export { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs";
-export { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer";
-export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter";
-export { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry";
-export { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts";
-export { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand";
-export { recordClaudeStop } from "#tools/metalbrain/operations/recordClaudeStop";
-export { renderInstructions } from "#tools/metalbrain/operations/renderInstructions";
-export { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks";
-export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissingCompass";
-export { reportMissingExtensionRules } from "#tools/metalbrain/operations/reportMissingExtensionRules";
-export { reportSyncedAgentChecks } from "#tools/metalbrain/operations/reportSyncedAgentChecks";
-export { startClaudeRun } from "#tools/metalbrain/operations/startClaudeRun";
+export { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch.ts";
+export { createRecordSiteContext } from "#tools/metalbrain/operations/createRecordSiteContext.ts";
+export { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
+export { fillCompass } from "#tools/metalbrain/operations/fillCompass.ts";
+export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
+export { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
+export { guardClaudeDispatch } from "#tools/metalbrain/operations/guardClaudeDispatch.ts";
+export { guardClaudeGit } from "#tools/metalbrain/operations/guardClaudeGit.ts";
+export { guardClaudeGithub } from "#tools/metalbrain/operations/guardClaudeGithub.ts";
+export { guardClaudeResume } from "#tools/metalbrain/operations/guardClaudeResume.ts";
+export { guardClaudeShell } from "#tools/metalbrain/operations/guardClaudeShell.ts";
+export { guardClaudeToolUse } from "#tools/metalbrain/operations/guardClaudeToolUse.ts";
+export { hintInstructions } from "#tools/metalbrain/operations/hintInstructions.ts";
+export { limitClaudeOutput } from "#tools/metalbrain/operations/limitClaudeOutput.ts";
+export { lintClaudeEdit } from "#tools/metalbrain/operations/lintClaudeEdit.ts";
+export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
+export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles.ts";
+export { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
+export { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules.ts";
+export { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+export { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
+export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
+export { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+export { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+export { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
+export { recordClaudeStop } from "#tools/metalbrain/operations/recordClaudeStop.ts";
+export { renderInstructions } from "#tools/metalbrain/operations/renderInstructions.ts";
+export { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks.ts";
+export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissingCompass.ts";
+export { reportMissingExtensionRules } from "#tools/metalbrain/operations/reportMissingExtensionRules.ts";
+export { reportSyncedAgentChecks } from "#tools/metalbrain/operations/reportSyncedAgentChecks.ts";
+export { startClaudeRun } from "#tools/metalbrain/operations/startClaudeRun.ts";
 // @end
 
 // @barrel config/schemas
-export { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema";
-export { limitSchema } from "#tools/metalbrain/config/schemas/limitSchema";
-export { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema";
+export { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema.ts";
+export { limitSchema } from "#tools/metalbrain/config/schemas/limitSchema.ts";
+export { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema.ts";
 // @end
 
 // @barrel types
-export type * from "#tools/metalbrain/types/AgentsInput";
+export type * from "#tools/metalbrain/types/AgentsInput.ts";
 // @end
 
 // @barrel utils
-export { filterAgents } from "#tools/metalbrain/utils/filterAgents";
+export { filterAgents } from "#tools/metalbrain/utils/filterAgents.ts";
 // @end

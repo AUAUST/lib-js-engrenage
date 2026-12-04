@@ -3,9 +3,9 @@ import {
   hasConfigFile,
   type Step,
   type StepContext,
-} from "#project/steps/index";
-import { ignoreBlocks } from "#tools/git/constants";
-import type { File } from "#types/File";
+} from "#project/steps/index.ts";
+import { ignoreBlocks } from "#tools/git/constants.ts";
+import type { File } from "#types/File.ts";
 
 async function readPrettierignore(
   context: StepContext,

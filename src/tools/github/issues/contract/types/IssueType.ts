@@ -1,3 +1,3 @@
-import type { typeMeanings } from "#tools/github/issues/contract/constants";
+import type { typeMeanings } from "#tools/github/issues/contract/constants.ts";
 
 export type IssueType = keyof typeof typeMeanings;

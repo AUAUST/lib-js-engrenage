@@ -1,4 +1,4 @@
-import { assertSerializable } from "#project/config/utils/assertSerializable";
+import { assertSerializable } from "#project/config/utils/assertSerializable.ts";
 
 export function serialize(value: unknown): string {
   const expression = JSON.stringify(value, assertSerializable);

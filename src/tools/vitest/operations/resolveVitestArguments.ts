@@ -1,6 +1,6 @@
-import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader";
-import { showConsoleOutput } from "#tools/vitest/operations/showConsoleOutput";
-import { dropVitestMode } from "#tools/vitest/utils/dropVitestMode";
+import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader.ts";
+import { showConsoleOutput } from "#tools/vitest/operations/showConsoleOutput.ts";
+import { dropVitestMode } from "#tools/vitest/utils/dropVitestMode.ts";
 
 export function resolveVitestArguments(args: readonly string[]): string[] {
   return ensureNativeConfigLoader([

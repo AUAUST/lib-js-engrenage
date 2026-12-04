@@ -1,12 +1,12 @@
-import { declareNamespaceKind } from "#batiment/scopes/index";
+import { declareNamespaceKind } from "#batiment/scopes/index.ts";
 import {
   declare,
   declareList,
   declareObject,
   directorySchema,
-} from "#foundation/options/index";
-import { defaultDataDirectories } from "#project/environments/constants";
-import { exposedFilesSchema } from "#project/package/index";
+} from "#foundation/options/index.ts";
+import { defaultDataDirectories } from "#project/environments/constants.ts";
+import { exposedFilesSchema } from "#project/package/index.ts";
 
 export const dataSchema = declareObject(
   {

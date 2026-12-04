@@ -1,5 +1,5 @@
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
-import type { Directories } from "#types/Directories";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type { Directories } from "#types/Directories.ts";
 
 export interface TestsContext {
   readonly mirror: boolean;

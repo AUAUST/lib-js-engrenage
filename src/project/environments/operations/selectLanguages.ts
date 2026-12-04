@@ -2,10 +2,10 @@ import { isString } from "@auaust/toolkit";
 import { map, toDeduplicated } from "@auaust/toolkit/array";
 import { freeze, keys } from "@auaust/toolkit/object";
 
-import type { LanguageChoice } from "#batiment/environments/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { LanguageEntry } from "#project/environments/ports/LanguageEntry";
-import type { EnvironmentLanguage } from "#project/environments/types/EnvironmentLanguage";
+import type { LanguageChoice } from "#batiment/environments/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
+import type { EnvironmentLanguage } from "#project/environments/types/EnvironmentLanguage.ts";
 
 async function configureExtensions(
   language: LanguageEntry,

@@ -1,6 +1,6 @@
 import type { TSESTree } from "@typescript-eslint/types";
 
-import { readOverload } from "#tools/eslint/utils/readOverload";
+import { readOverload } from "#tools/eslint/utils/readOverload.ts";
 
 /**
  * The overload signatures of `program`'s top-level statements, by overload key,

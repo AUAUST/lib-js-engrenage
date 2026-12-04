@@ -2,9 +2,9 @@ import {
   readProjectPnpmVersion,
   readSharedPnpmRange,
   type PackageJson,
-} from "#project/package/index";
-import { onlyAllowScript, upgradeCommand } from "#tools/pnpm/constants";
-import { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus";
+} from "#project/package/index.ts";
+import { onlyAllowScript, upgradeCommand } from "#tools/pnpm/constants.ts";
+import { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus.ts";
 
 export function listPnpmWarnings(packageJson: PackageJson): string[] {
   const { packageManager, scripts } = packageJson.optional;

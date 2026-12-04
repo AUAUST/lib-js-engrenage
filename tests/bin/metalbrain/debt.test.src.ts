@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { getFixture } from "#tests/utils/getFixture";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runDefinition } from "#tests/utils/runDefinition";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import metalbrain from "#bin/metalbrain/index";
+import metalbrain from "#bin/metalbrain/index.ts";
 
 beforeEach(() => {
   mockCwd(getFixture("debt"));

@@ -1,7 +1,7 @@
-import type { EnvironmentPlacement } from "#batiment/environments/types/EnvironmentPlacement";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { Files } from "#types/Files";
+import type { EnvironmentPlacement } from "#batiment/environments/types/EnvironmentPlacement.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Files } from "#types/Files.ts";
 
 /**
  * A registered environment in one scope: the placements it keeps there, every

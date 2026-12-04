@@ -1,4 +1,4 @@
-import type { listRecords } from "#metalbrain/records/operations/listRecords";
+import type { listRecords } from "#metalbrain/records/operations/listRecords.ts";
 
 /**
  * A record entry as `listRecords` lists it: its group, its `created`, its taps,

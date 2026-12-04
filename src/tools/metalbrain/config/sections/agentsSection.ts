@@ -1,11 +1,11 @@
 import { difference, isNonEmptyArray, map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema";
-import { filterAgents } from "#tools/metalbrain/utils/filterAgents";
-import type { ResolvedAgents } from "#metalbrain/runtimes/index";
-import type { ConfigResolver } from "#project/config/index";
+import { declareSection } from "#foundation/options/index.ts";
+import { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema.ts";
+import { filterAgents } from "#tools/metalbrain/utils/filterAgents.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const agentsSection = declareSection({
   declaration: agentsSchema,

@@ -1,16 +1,16 @@
-import { ShellSyntaxError } from "#foundation/shell/index";
+import { ShellSyntaxError } from "#foundation/shell/index.ts";
 import {
   createGithubClient,
   resolveRepository,
-} from "#tools/github/issues/api/index";
-import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue";
-import { parseGithubCommand } from "#tools/github/issues/contract/operations/parseGithubCommand";
-import { readGithubBody } from "#tools/github/issues/contract/operations/readGithubBody";
-import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody";
-import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames";
-import type { GithubWrite } from "#tools/github/issues/contract/types/GithubWrite";
-import type { Directory } from "#types/Directory";
+} from "#tools/github/issues/api/index.ts";
+import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue.ts";
+import { parseGithubCommand } from "#tools/github/issues/contract/operations/parseGithubCommand.ts";
+import { readGithubBody } from "#tools/github/issues/contract/operations/readGithubBody.ts";
+import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody.ts";
+import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
+import type { GithubWrite } from "#tools/github/issues/contract/types/GithubWrite.ts";
+import type { Directory } from "#types/Directory.ts";
 
 async function checkWrite(
   write: GithubWrite,

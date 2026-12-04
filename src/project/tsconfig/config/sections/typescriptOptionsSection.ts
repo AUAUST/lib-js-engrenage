@@ -1,9 +1,9 @@
 import { basename } from "node:path";
 
 import { tsconfigFile } from "#constants";
-import { declareSection, type OutputOf } from "#foundation/options/index";
-import { typescriptSchema } from "#project/tsconfig/config/schemas/typescriptSchema";
-import type { ConfigResolver } from "#project/config/index";
+import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { typescriptSchema } from "#project/tsconfig/config/schemas/typescriptSchema.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const typescriptOptionsSection = declareSection({
   declaration: typescriptSchema,

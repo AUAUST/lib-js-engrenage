@@ -1,6 +1,6 @@
 import { entries, record } from "@auaust/toolkit/object";
 
-import { claudeVariables } from "#metalbrain/runtimes/constants";
+import { claudeVariables } from "#metalbrain/runtimes/constants.ts";
 
 // @debt lists the Claude variables by hand instead of reading each from its `agents.runtimes` contribution, so a contributed runtime's session variables leak into the run
 const clientVariables = [claudeVariables];

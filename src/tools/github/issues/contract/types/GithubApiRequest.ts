@@ -1,4 +1,4 @@
-import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField";
+import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField.ts";
 
 /**
  * A `gh api` request parsed from the words following `gh api`.

@@ -1,8 +1,8 @@
 import type { Rule } from "eslint";
 
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { delegateRule } from "#tools/eslint/utils/delegateRule";
-import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
+import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor.ts";
 
 const invertedEqualities: ReadonlyMap<string, string> = new Map([
   ["===", "!=="],

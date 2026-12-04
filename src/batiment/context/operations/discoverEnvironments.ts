@@ -3,7 +3,7 @@ import { Minimatch } from "minimatch";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { freeze, keys } from "@auaust/toolkit/object";
 
-import { hasUnignoredFile } from "#batiment/context/operations/hasUnignoredFile";
+import { hasUnignoredFile } from "#batiment/context/operations/hasUnignoredFile.ts";
 import {
   discoverEnvironmentPlacements,
   listEnvironmentInstances,
@@ -11,17 +11,17 @@ import {
   resolveRegisteredEnvironments,
   type DiscoveredEnvironment,
   type RegisteredEnvironment,
-} from "#batiment/environments/index";
-import { rootScope } from "#batiment/scopes/constants";
+} from "#batiment/environments/index.ts";
+import { rootScope } from "#batiment/scopes/constants.ts";
 import {
   createScopeFinder,
   type DiscoveredWorkspace,
-} from "#batiment/scopes/index";
-import type { DiscoveredScope } from "#batiment/context/types/DiscoveredScope";
-import type { EnvironmentDiscovery } from "#batiment/context/types/EnvironmentDiscovery";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Globs } from "#types/Globs";
+} from "#batiment/scopes/index.ts";
+import type { DiscoveredScope } from "#batiment/context/types/DiscoveredScope.ts";
+import type { EnvironmentDiscovery } from "#batiment/context/types/EnvironmentDiscovery.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Globs } from "#types/Globs.ts";
 
 function assertOwnPlacements(
   registered: readonly RegisteredEnvironment[],

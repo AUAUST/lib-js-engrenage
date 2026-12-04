@@ -2,14 +2,14 @@ import { describe, expect, test } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { runSync } from "#project/sync/index";
-import { settleChanges } from "#project/sync/operations/settleChanges";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createGateRepository } from "#tests/utils/createGateRepository";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions";
-import { runGate } from "#workflows/gate/operations/runGate";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { runSync } from "#project/sync/index.ts";
+import { settleChanges } from "#project/sync/operations/settleChanges.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createGateRepository } from "#tests/utils/createGateRepository.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 describe("runGate", { timeout: binaryTimeout }, () => {
   test("rewrites, re-stages and passes an unformatted staged file", async () => {

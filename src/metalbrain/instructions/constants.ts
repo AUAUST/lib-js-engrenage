@@ -1,12 +1,12 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage } from "#constants";
-import type { WordCapKind } from "#metalbrain/facts/index";
-import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind";
-import type { BlockSyntax } from "#types/BlockSyntax";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+import type { WordCapKind } from "#metalbrain/facts/index.ts";
+import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind.ts";
+import type { BlockSyntax } from "#types/BlockSyntax.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * Syntax of the HTML comments marking blocks in Markdown instruction files.

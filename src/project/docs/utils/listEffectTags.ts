@@ -2,8 +2,8 @@ import { picklist } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { defaultEffectLevels } from "#batiment/effects/constants";
-import type { TagDeclaration } from "#project/docs/types/TagDeclaration";
+import { defaultEffectLevels } from "#batiment/effects/constants.ts";
+import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
 
 /**
  * Declares the effect doc tags of a symbol's invocation level: `@effect`

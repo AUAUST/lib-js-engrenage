@@ -1,5 +1,5 @@
-import { contextEvents } from "#metalbrain/runtimes/hooks/constants";
-import type { FailOpenOutput } from "#metalbrain/runtimes/types/FailOpenOutput";
+import { contextEvents } from "#metalbrain/runtimes/hooks/constants.ts";
+import type { FailOpenOutput } from "#metalbrain/runtimes/types/FailOpenOutput.ts";
 
 /**
  * The Claude Code hook output failing open on `error` for the hook command line

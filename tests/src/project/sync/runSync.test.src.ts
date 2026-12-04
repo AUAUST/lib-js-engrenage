@@ -3,14 +3,17 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig, type LoadedConfig } from "#project/config/index";
-import { entrypoint, index } from "#project/roles/index";
-import { runSync, settleChanges, type SyncDone } from "#project/sync/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { expectSettledSync } from "#tests/utils/expectSettledSync";
-import { linkPrettier } from "#tests/utils/linkPrettier";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage";
+import {
+  createProjectConfig,
+  type LoadedConfig,
+} from "#project/config/index.ts";
+import { entrypoint, index } from "#project/roles/index.ts";
+import { runSync, settleChanges, type SyncDone } from "#project/sync/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { expectSettledSync } from "#tests/utils/expectSettledSync.ts";
+import { linkPrettier } from "#tests/utils/linkPrettier.ts";
+import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
 
 function createTarget(
   name: string,

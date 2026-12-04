@@ -3,14 +3,14 @@ import { map } from "@auaust/toolkit/array";
 import { startsWith } from "@auaust/toolkit/string";
 
 import { engrenage, engrenageConfigFile } from "#constants";
-import { findCurrentMonth } from "#project/baseline/index";
-import { visibilities } from "#project/package/constants";
+import { findCurrentMonth } from "#project/baseline/index.ts";
+import { visibilities } from "#project/package/constants.ts";
 import {
   createConfigModule,
   type Step,
   type StepContext,
-} from "#project/steps/index";
-import type { Visibility } from "#project/package/index";
+} from "#project/steps/index.ts";
+import type { Visibility } from "#project/package/index.ts";
 
 async function isScoped(context: StepContext): Promise<boolean> {
   const name = await context.readPackageJson(["name"]);

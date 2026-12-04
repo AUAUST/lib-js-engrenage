@@ -1,6 +1,6 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
-import { unwrapExport } from "#tools/eslint/utils/unwrapExport";
+import { unwrapExport } from "#tools/eslint/utils/unwrapExport.ts";
 
 type InlineFunction =
   | TSESTree.FunctionDeclaration

@@ -1,49 +1,49 @@
 // @barrel utils
-export { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings";
-export { createPnpmInvocation } from "#tools/pnpm/utils/createPnpmInvocation";
-export { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks";
-export { listPnpmWarnings } from "#tools/pnpm/utils/listPnpmWarnings";
-export { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument";
-export { removePnpmRunEnvironment } from "#tools/pnpm/utils/removePnpmRunEnvironment";
-export { resolveInvocationDirectory } from "#tools/pnpm/utils/resolveInvocationDirectory";
-export { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus";
+export { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings.ts";
+export { createPnpmInvocation } from "#tools/pnpm/utils/createPnpmInvocation.ts";
+export { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
+export { listPnpmWarnings } from "#tools/pnpm/utils/listPnpmWarnings.ts";
+export { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument.ts";
+export { removePnpmRunEnvironment } from "#tools/pnpm/utils/removePnpmRunEnvironment.ts";
+export { resolveInvocationDirectory } from "#tools/pnpm/utils/resolveInvocationDirectory.ts";
+export { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus.ts";
 // @end
 
 // @barrel operations
-export { findLinksRoot } from "#tools/pnpm/operations/findLinksRoot";
-export { inspectLink } from "#tools/pnpm/operations/inspectLink";
-export { installDependencies } from "#tools/pnpm/operations/installDependencies";
-export { linkCheckout } from "#tools/pnpm/operations/linkCheckout";
-export { listLinks } from "#tools/pnpm/operations/listLinks";
-export { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables";
-export { pointSymlink } from "#tools/pnpm/operations/pointSymlink";
-export { readLinkedCheckouts } from "#tools/pnpm/operations/readLinkedCheckouts";
-export { readLinks } from "#tools/pnpm/operations/readLinks";
-export { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest";
-export { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink";
-export { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget";
-export { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm";
-export { restoreLinks } from "#tools/pnpm/operations/restoreLinks";
-export { unlinkCheckout } from "#tools/pnpm/operations/unlinkCheckout";
-export { upgradePnpmManifest } from "#tools/pnpm/operations/upgradePnpmManifest";
-export { writeLinks } from "#tools/pnpm/operations/writeLinks";
-export { writePnpmDeclaration } from "#tools/pnpm/operations/writePnpmDeclaration";
+export { findLinksRoot } from "#tools/pnpm/operations/findLinksRoot.ts";
+export { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
+export { installDependencies } from "#tools/pnpm/operations/installDependencies.ts";
+export { linkCheckout } from "#tools/pnpm/operations/linkCheckout.ts";
+export { listLinks } from "#tools/pnpm/operations/listLinks.ts";
+export { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
+export { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
+export { readLinkedCheckouts } from "#tools/pnpm/operations/readLinkedCheckouts.ts";
+export { readLinks } from "#tools/pnpm/operations/readLinks.ts";
+export { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
+export { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
+export { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget.ts";
+export { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
+export { restoreLinks } from "#tools/pnpm/operations/restoreLinks.ts";
+export { unlinkCheckout } from "#tools/pnpm/operations/unlinkCheckout.ts";
+export { upgradePnpmManifest } from "#tools/pnpm/operations/upgradePnpmManifest.ts";
+export { writeLinks } from "#tools/pnpm/operations/writeLinks.ts";
+export { writePnpmDeclaration } from "#tools/pnpm/operations/writePnpmDeclaration.ts";
 // @end
 
 // @barrel setup
-export { checkLinks } from "#tools/pnpm/setup/checkLinks";
-export { createPnpmStep } from "#tools/pnpm/setup/createPnpmStep";
-export { createWorkspaceStep } from "#tools/pnpm/setup/createWorkspaceStep";
-export { syncPrepare } from "#tools/pnpm/setup/syncPrepare";
-export { syncWorkspaceFile } from "#tools/pnpm/setup/syncWorkspaceFile";
+export { checkLinks } from "#tools/pnpm/setup/checkLinks.ts";
+export { createPnpmStep } from "#tools/pnpm/setup/createPnpmStep.ts";
+export { createWorkspaceStep } from "#tools/pnpm/setup/createWorkspaceStep.ts";
+export { syncPrepare } from "#tools/pnpm/setup/syncPrepare.ts";
+export { syncWorkspaceFile } from "#tools/pnpm/setup/syncWorkspaceFile.ts";
 // @end
 
 // @barrel types
-export type * from "#tools/pnpm/types/Link";
-export type * from "#tools/pnpm/types/LinkInspection";
-export type * from "#tools/pnpm/types/Links";
-export type * from "#tools/pnpm/types/LinkState";
-export type * from "#tools/pnpm/types/PackageManifest";
-export type * from "#tools/pnpm/types/VerifyDependenciesBeforeRun";
-export type * from "#tools/pnpm/types/WorkspaceSettings";
+export type * from "#tools/pnpm/types/Link.ts";
+export type * from "#tools/pnpm/types/LinkInspection.ts";
+export type * from "#tools/pnpm/types/Links.ts";
+export type * from "#tools/pnpm/types/LinkState.ts";
+export type * from "#tools/pnpm/types/PackageManifest.ts";
+export type * from "#tools/pnpm/types/VerifyDependenciesBeforeRun.ts";
+export type * from "#tools/pnpm/types/WorkspaceSettings.ts";
 // @end

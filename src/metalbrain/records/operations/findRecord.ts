@@ -1,12 +1,12 @@
 import { parse, record, string, unknown } from "valibot";
 import { isMap } from "yaml";
 
-import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument";
-import { readRecordIndex } from "#metalbrain/records/operations/readRecordIndex";
-import { resolveRecordId } from "#metalbrain/records/operations/resolveRecordId";
-import { parseRecordId } from "#metalbrain/records/utils/parseRecordId";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument.ts";
+import { readRecordIndex } from "#metalbrain/records/operations/readRecordIndex.ts";
+import { resolveRecordId } from "#metalbrain/records/operations/resolveRecordId.ts";
+import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 const entrySchema = record(string(), unknown());
 

@@ -1,10 +1,10 @@
-import { checkAgents, formatAgentCheck } from "#metalbrain/runtimes/index";
-import { getRunContext } from "#nexus/cli/index";
+import { checkAgents, formatAgentCheck } from "#metalbrain/runtimes/index.ts";
+import { getRunContext } from "#nexus/cli/index.ts";
 import {
   loadAgentInputs,
   loadInstructionFormatter,
-} from "#tools/metalbrain/index";
-import { loadRunConfig } from "#tools/nexus/index";
+} from "#tools/metalbrain/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();

@@ -1,11 +1,11 @@
 import { toArray } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
-import { filesIn } from "#foundation/filesystem/index";
-import { declareSection } from "#foundation/options/index";
-import { generatorsSchema } from "#project/generators/config/schemas/generatorsSchema";
-import type { ConfigResolver } from "#project/config/index";
-import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator";
+import { filesIn } from "#foundation/filesystem/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import { generatorsSchema } from "#project/generators/config/schemas/generatorsSchema.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
 
 export const generatorsSection = declareSection({
   declaration: generatorsSchema,

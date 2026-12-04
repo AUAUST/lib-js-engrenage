@@ -1,6 +1,6 @@
 import type { defineConfig } from "eslint/config";
 
-import type { Rules } from "#tools/eslint/types/Rules";
+import type { Rules } from "#tools/eslint/types/Rules.ts";
 
 /**
  * A config object of `defineConfig`, whose `rules` also accept the

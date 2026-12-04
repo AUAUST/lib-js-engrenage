@@ -1,5 +1,5 @@
-import type { File } from "#types/File";
-import type { Glob } from "#types/Glob";
+import type { File } from "#types/File.ts";
+import type { Glob } from "#types/Glob.ts";
 
 export { shopifyCli } from "#constants";
 export { typescript } from "#constants";
@@ -14,4 +14,4 @@ export const extensionTypesFile = "shopify.d.ts" satisfies File;
 
 export const appConfigGlob = "shopify.app*.toml" satisfies Glob;
 
-export { directoryPlaceholder } from "#project/workspaces/constants";
+export { directoryPlaceholder } from "#project/workspaces/constants.ts";

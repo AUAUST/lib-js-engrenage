@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { entrypoint, index, utils } from "#project/roles/index";
-import { runSync, settleChanges } from "#project/sync/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createGitRepository } from "#tests/utils/createGitRepository";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { reportClones } from "#tools/jscpd/operations/reportClones";
-import { resolveJscpdArguments } from "#tools/jscpd/operations/resolveJscpdArguments";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { entrypoint, index, utils } from "#project/roles/index.ts";
+import { runSync, settleChanges } from "#project/sync/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { reportClones } from "#tools/jscpd/operations/reportClones.ts";
+import { resolveJscpdArguments } from "#tools/jscpd/operations/resolveJscpdArguments.ts";
 
 function createSource(name: string): string {
   return `export function ${name}(values: number[]): number {

@@ -2,13 +2,13 @@ import { defineConfig } from "eslint/config";
 
 import { iterable, value } from "@auaust/toolkit";
 
-import { createDefiner, type LoadedConfig } from "#project/config/index";
-import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig";
-import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules";
-import type { Config } from "#tools/eslint/types/Config";
-import type { ConfigWithExtends } from "#tools/eslint/types/ConfigWithExtends";
-import type { Options } from "#tools/eslint/types/Options";
-import type { Resolvable } from "#types/Resolvable";
+import { createDefiner, type LoadedConfig } from "#project/config/index.ts";
+import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
+import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
+import type { Config } from "#tools/eslint/types/Config.ts";
+import type { ConfigWithExtends } from "#tools/eslint/types/ConfigWithExtends.ts";
+import type { Options } from "#tools/eslint/types/Options.ts";
+import type { Resolvable } from "#types/Resolvable.ts";
 
 /**
  * Builds the ESLint config of the working directory's project from engrenage's

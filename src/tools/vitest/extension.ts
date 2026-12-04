@@ -1,5 +1,5 @@
-import { vitest } from "#tools/vitest/constants";
-import type { Extension } from "#project/config/index";
+import { vitest } from "#tools/vitest/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
@@ -20,7 +20,7 @@ export default {
         async load() {
           const {
             runGateTests,
-          } = await import("#tools/vitest/operations/runGateTests");
+          } = await import("#tools/vitest/operations/runGateTests.ts");
 
           return runGateTests;
         },
@@ -28,7 +28,7 @@ export default {
           async load() {
             const {
               checkWithVitest,
-            } = await import("#tools/vitest/operations/checkWithVitest");
+            } = await import("#tools/vitest/operations/checkWithVitest.ts");
 
             return checkWithVitest;
           },

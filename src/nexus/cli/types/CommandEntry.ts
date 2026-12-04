@@ -1,5 +1,5 @@
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { CommandMount } from "#nexus/cli/types/CommandMount";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { CommandMount } from "#nexus/cli/types/CommandMount.ts";
 
 /**
  * A subcommand as a group or a source provides it: its declaration, or a mount

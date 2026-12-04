@@ -1,4 +1,4 @@
-import type { Role } from "#batiment/roles/types/Role";
+import type { Role } from "#batiment/roles/types/Role.ts";
 
 export function listNamespaceRoles({
   namespace,

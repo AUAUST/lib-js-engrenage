@@ -1,19 +1,22 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
-import { noRoles } from "#batiment/roles/constants";
-import { listDiscoveredGlobs } from "#batiment/roles/index";
-import { filesIn } from "#foundation/filesystem/index";
-import { declareSection } from "#foundation/options/index";
-import { listLocationGlobs, type ConfigResolver } from "#project/config/index";
+import { noRoles } from "#batiment/roles/constants.ts";
+import { listDiscoveredGlobs } from "#batiment/roles/index.ts";
+import { filesIn } from "#foundation/filesystem/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import {
+  listLocationGlobs,
+  type ConfigResolver,
+} from "#project/config/index.ts";
 import {
   readEnvironments,
   type ContributedEnvironment,
-} from "#project/environments/index";
-import { listGenerators } from "#project/generators/index";
-import { listScopeConfigs } from "#project/workspaces/index";
-import type { ResolvedFiles } from "#project/structure/types/ResolvedFiles";
-import type { Globs } from "#types/Globs";
+} from "#project/environments/index.ts";
+import { listGenerators } from "#project/generators/index.ts";
+import { listScopeConfigs } from "#project/workspaces/index.ts";
+import type { ResolvedFiles } from "#project/structure/types/ResolvedFiles.ts";
+import type { Globs } from "#types/Globs.ts";
 
 function shippedGlobs(
   environments: readonly ContributedEnvironment[],

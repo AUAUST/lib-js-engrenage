@@ -1,6 +1,6 @@
-import type { Loadable } from "#foundation/modules/index";
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry";
-import type { CommandSource } from "#nexus/cli/types/CommandSource";
+import type { Loadable } from "#foundation/modules/index.ts";
+import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
+import type { CommandSource } from "#nexus/cli/types/CommandSource.ts";
 
 /**
  * Loads subcommands of a group known only once loaded, called only when no

@@ -5,19 +5,19 @@ import { fileURLToPath } from "node:url";
 import { object, parse, string } from "valibot";
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getExecutable } from "#tests/utils/getExecutable";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getExecutable } from "#tests/utils/getExecutable.ts";
 
 const hookCore = "#metalbrain/runtimes/hooks/";
 
 const followedAliases = [
   "#bin/metalbrain/",
   hookCore,
-  "#metalbrain/runtimes/constants",
+  "#metalbrain/runtimes/constants.ts",
 ];
 
-const followedLoads = ["#bin/metalbrain/index", "#bin/metalbrain/hook/"];
+const followedLoads = ["#bin/metalbrain/index.ts", "#bin/metalbrain/hook/"];
 
 const allowedPrefixes = [
   "node:",
@@ -124,7 +124,7 @@ test("the hook's module graph loads only its domain, the cli domains and Node bu
 test("the call-log and budget actions load only the hook core, the run's reporting and Node builtins", () => {
   const { outside } = listOutsideImports(
     ["postToolUse", "preToolUse", "thoroughness"].map((action) => {
-      return resolveSource(`#bin/metalbrain/hook/claude/actions/${action}`);
+      return resolveSource(`#bin/metalbrain/hook/claude/actions/${action}.ts`);
     }),
     ["#bin/metalbrain/hook/", hookCore],
     ["node:", "#nexus/cli/", "#nexus/reports/"],

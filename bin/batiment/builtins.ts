@@ -1,4 +1,4 @@
-import { command, option, type CommandDeclaration } from "#nexus/cli/index";
+import { command, option, type CommandDeclaration } from "#nexus/cli/index.ts";
 
 const builtins: readonly CommandDeclaration[] = [
   command({
@@ -13,7 +13,7 @@ const builtins: readonly CommandDeclaration[] = [
       }),
     ],
     action() {
-      return import("#bin/batiment/actions/map");
+      return import("#bin/batiment/actions/map.ts");
     },
   }),
 ];

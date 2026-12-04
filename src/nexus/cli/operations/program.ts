@@ -1,15 +1,15 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { helpCommandName } from "#nexus/cli/constants";
-import { findSubcommand } from "#nexus/cli/utils/findSubcommand";
+import { helpCommandName } from "#nexus/cli/constants.ts";
+import { findSubcommand } from "#nexus/cli/utils/findSubcommand.ts";
 import {
   nexusDetectors,
   nexusScenarios,
   type ScenarioDetector,
   type ScenarioPrinters,
-} from "#nexus/scenarios/index";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration";
+} from "#nexus/scenarios/index.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
 
 /**
  * Declares a program running `root`; a root group holds nexus's `help` command

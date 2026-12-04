@@ -1,12 +1,12 @@
 import { string } from "valibot";
 
-import { namespaceKindFields } from "#batiment/scopes/constants";
+import { namespaceKindFields } from "#batiment/scopes/constants.ts";
 import {
   declare,
   declareObject,
   declareRecord,
   unset,
-} from "#foundation/options/index";
+} from "#foundation/options/index.ts";
 
 const keepContributed = unset("the contributed kind's");
 

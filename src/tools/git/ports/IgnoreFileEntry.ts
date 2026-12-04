@@ -1,7 +1,7 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Loadable } from "#foundation/modules/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { IgnorePresets } from "#types/IgnorePresets";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Loadable } from "#foundation/modules/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { IgnorePresets } from "#types/IgnorePresets.ts";
 
 /**
  * An ignore file whose `@ignore <preset>` blocks the `ignore` directive fills

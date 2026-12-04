@@ -1,6 +1,6 @@
-import { listScopeConfigs } from "#project/workspaces/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator";
+import { listScopeConfigs } from "#project/workspaces/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
 
 /**
  * The generators of every scope of the project, scope by scope, each in

@@ -1,4 +1,4 @@
-import type { PlanningLog } from "#tools/github/issues/contract/types/PlanningLog";
+import type { PlanningLog } from "#tools/github/issues/contract/types/PlanningLog.ts";
 
 /**
  * The comment body holding `log`, opening with its name, which `readPlanningLog`

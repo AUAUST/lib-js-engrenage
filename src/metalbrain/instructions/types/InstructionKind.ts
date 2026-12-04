@@ -1,4 +1,4 @@
-import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry";
+import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry.ts";
 
 /**
  * Kind of instruction registry entry.

@@ -8,20 +8,20 @@ import {
   declare,
   declareSection,
   type Resolver,
-} from "#foundation/options/index";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { validateConfig } from "#project/config/operations/validateConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+} from "#foundation/options/index.ts";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import type {
   EntryShape,
   ExtensionShape,
   Registry,
-} from "#foundation/extensions/index";
-import type { ConfigContext } from "#project/config/types/ConfigContext";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver";
-import type { Extension } from "#project/config/types/Extension";
+} from "#foundation/extensions/index.ts";
+import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
+import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
+import type { Extension } from "#project/config/types/Extension.ts";
 
-import * as builtins from "#workflows/builtins/entry";
+import * as builtins from "#workflows/builtins/entry.ts";
 
 import manifest from "#package.json" with { type: "json" };
 

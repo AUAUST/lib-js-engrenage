@@ -12,9 +12,9 @@ import { isBoolean, isFunction, isPlainObject } from "@auaust/toolkit";
 import { every } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import type { RoleRuleLoader } from "#tools/eslint/types/RoleRuleLoader";
+import type { RoleRuleLoader } from "#tools/eslint/types/RoleRuleLoader.ts";
 
-import type * as conventionCategories from "#tools/eslint/conventions/index";
+import type * as conventionCategories from "#tools/eslint/conventions/index.ts";
 
 function isConventionSettings(input: unknown): boolean {
   return isPlainObject(input) && every(values(input), isBoolean);

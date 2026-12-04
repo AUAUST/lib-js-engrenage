@@ -1,8 +1,8 @@
 import { isString } from "@auaust/toolkit";
 
-import { readReportText } from "#nexus/reports/utils/readReportText";
-import type { ReportSpan } from "#nexus/reports/types/ReportSpan";
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import { readReportText } from "#nexus/reports/utils/readReportText.ts";
+import type { ReportSpan } from "#nexus/reports/types/ReportSpan.ts";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 interface Fragment {
   readonly span: ReportSpan;

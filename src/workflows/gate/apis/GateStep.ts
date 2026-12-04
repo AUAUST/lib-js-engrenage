@@ -2,7 +2,7 @@ import type {
   GateChanges,
   GateResult,
   GateStepEntry,
-} from "#project/gate/index";
+} from "#project/gate/index.ts";
 
 /**
  * A step as one gate stage runs it, its config already bound: a contributed step,

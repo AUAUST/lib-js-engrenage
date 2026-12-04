@@ -6,9 +6,9 @@ import { camel, isString, iterable, pascal } from "@auaust/toolkit";
 import { includes, join, last, toArray } from "@auaust/toolkit/array";
 import { split, toLowerCase } from "@auaust/toolkit/string";
 
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { delegateRule } from "#tools/eslint/utils/delegateRule";
-import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
+import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor.ts";
 
 const formatMessages = ["doesNotMatchFormat", "doesNotMatchFormatTrimmed"];
 

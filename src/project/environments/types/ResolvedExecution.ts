@@ -1,6 +1,6 @@
-import type { ApiGroup, Runtime } from "#project/baseline/index";
-import type { ExecutionGlobals } from "#project/environments/types/ExecutionGlobals";
-import type { ModuleFormat } from "#project/environments/types/ModuleFormat";
+import type { ApiGroup, Runtime } from "#project/baseline/index.ts";
+import type { ExecutionGlobals } from "#project/environments/types/ExecutionGlobals.ts";
+import type { ModuleFormat } from "#project/environments/types/ModuleFormat.ts";
 
 export interface ResolvedExecution {
   readonly globals: ExecutionGlobals | undefined;

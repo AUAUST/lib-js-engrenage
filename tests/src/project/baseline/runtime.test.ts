@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 function createProject(config: string) {
   return createTemporaryProject({

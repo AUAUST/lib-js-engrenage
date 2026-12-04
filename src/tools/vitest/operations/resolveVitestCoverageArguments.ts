@@ -1,7 +1,7 @@
-import { ensureIncludes } from "#foundation/processes/index";
-import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader";
-import { showConsoleOutput } from "#tools/vitest/operations/showConsoleOutput";
-import { dropVitestMode } from "#tools/vitest/utils/dropVitestMode";
+import { ensureIncludes } from "#foundation/processes/index.ts";
+import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader.ts";
+import { showConsoleOutput } from "#tools/vitest/operations/showConsoleOutput.ts";
+import { dropVitestMode } from "#tools/vitest/utils/dropVitestMode.ts";
 
 export function resolveVitestCoverageArguments(
   args: readonly string[],

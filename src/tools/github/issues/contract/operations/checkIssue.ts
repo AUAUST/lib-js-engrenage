@@ -1,20 +1,20 @@
-import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue";
-import { findAncestors } from "#tools/github/issues/contract/operations/findAncestors";
-import { findMissingReferences } from "#tools/github/issues/contract/operations/findMissingReferences";
-import { listLocalCommits } from "#tools/github/issues/contract/operations/listLocalCommits";
-import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract";
-import { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIssueReadiness";
-import { checkIssueSpec } from "#tools/github/issues/contract/utils/checkIssueSpec";
-import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning";
-import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference";
-import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue";
-import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess";
-import type { IssueAudience } from "#tools/github/issues/contract/types/IssueAudience";
-import type { IssueCheck } from "#tools/github/issues/contract/types/IssueCheck";
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout";
-import type { LocalCommits } from "#tools/github/issues/contract/types/LocalCommits";
-import type { RelatedIssue } from "#tools/github/issues/contract/types/RelatedIssue";
+import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue.ts";
+import { findAncestors } from "#tools/github/issues/contract/operations/findAncestors.ts";
+import { findMissingReferences } from "#tools/github/issues/contract/operations/findMissingReferences.ts";
+import { listLocalCommits } from "#tools/github/issues/contract/operations/listLocalCommits.ts";
+import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract.ts";
+import { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIssueReadiness.ts";
+import { checkIssueSpec } from "#tools/github/issues/contract/utils/checkIssueSpec.ts";
+import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
+import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
+import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
+import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue.ts";
+import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess.ts";
+import type { IssueAudience } from "#tools/github/issues/contract/types/IssueAudience.ts";
+import type { IssueCheck } from "#tools/github/issues/contract/types/IssueCheck.ts";
+import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
+import type { LocalCommits } from "#tools/github/issues/contract/types/LocalCommits.ts";
+import type { RelatedIssue } from "#tools/github/issues/contract/types/RelatedIssue.ts";
 
 function relate(
   related: GithubIssue["subIssues"],

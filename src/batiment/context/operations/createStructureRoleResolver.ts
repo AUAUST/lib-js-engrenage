@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { memoize } from "@auaust/toolkit/function";
 import { freeze, record } from "@auaust/toolkit/object";
 
-import { listStructureFiles } from "#batiment/context/operations/listStructureFiles";
-import { listStructureFilesAtAnyDepth } from "#batiment/context/operations/listStructureFilesAtAnyDepth";
-import { noRoles } from "#batiment/roles/constants";
+import { listStructureFiles } from "#batiment/context/operations/listStructureFiles.ts";
+import { listStructureFilesAtAnyDepth } from "#batiment/context/operations/listStructureFilesAtAnyDepth.ts";
+import { noRoles } from "#batiment/roles/constants.ts";
 import {
   fillRolePlaceholders,
   isLocatedRoleFile,
@@ -14,7 +14,7 @@ import {
   type ResolvedRoles,
   type RoleLocation,
   type RoleRegistry,
-} from "#batiment/roles/index";
+} from "#batiment/roles/index.ts";
 import {
   constrainsFileRole,
   getLocalRoleName,
@@ -23,10 +23,10 @@ import {
   matchFileRole,
   type StructureNode,
   type StructureParent,
-} from "#batiment/structure/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directory } from "#types/Directory";
-import type { Glob } from "#types/Glob";
+} from "#batiment/structure/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Glob } from "#types/Glob.ts";
 
 const anyFile: Glob = "**";
 

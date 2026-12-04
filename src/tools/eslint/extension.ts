@@ -2,8 +2,8 @@ import {
   conventionEntry,
   defaultSuppressionsFile,
   eslint,
-} from "#tools/eslint/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+} from "#tools/eslint/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
@@ -37,7 +37,7 @@ export default {
       {
         name: "apis",
         async load() {
-          const { apis } = await import("#tools/eslint/roles/index");
+          const { apis } = await import("#tools/eslint/roles/index.ts");
 
           return apis;
         },
@@ -52,7 +52,7 @@ export default {
         async load() {
           const {
             fixWithEslint,
-          } = await import("#tools/eslint/operations/fixWithEslint");
+          } = await import("#tools/eslint/operations/fixWithEslint.ts");
 
           return fixWithEslint;
         },
@@ -60,7 +60,7 @@ export default {
           async load() {
             const {
               checkWithEslint,
-            } = await import("#tools/eslint/operations/checkWithEslint");
+            } = await import("#tools/eslint/operations/checkWithEslint.ts");
 
             return checkWithEslint;
           },
@@ -73,7 +73,7 @@ export default {
         async load() {
           const {
             checkSuppressions,
-          } = await import("#tools/eslint/operations/checkSuppressions");
+          } = await import("#tools/eslint/operations/checkSuppressions.ts");
 
           return checkSuppressions;
         },

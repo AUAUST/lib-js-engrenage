@@ -1,5 +1,5 @@
-import type { Resolver } from "#foundation/options/index";
-import type { ConfigContext } from "#project/config/types/ConfigContext";
-import type { ConfigSections } from "#project/config/types/ConfigSections";
+import type { Resolver } from "#foundation/options/index.ts";
+import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
+import type { ConfigSections } from "#project/config/types/ConfigSections.ts";
 
 export type ConfigResolver = Resolver<ConfigContext, ConfigSections>;

@@ -1,6 +1,6 @@
-import { settleChanges } from "#project/sync/index";
-import { generateMetadataSchemas } from "#scripts/codegen/operations/generateMetadataSchemas";
-import { loadRunConfig } from "#tools/nexus/index";
+import { settleChanges } from "#project/sync/index.ts";
+import { generateMetadataSchemas } from "#scripts/codegen/operations/generateMetadataSchemas.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const config = await loadRunConfig();

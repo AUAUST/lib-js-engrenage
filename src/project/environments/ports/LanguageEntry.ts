@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { LanguageConfigurer } from "#project/environments/ports/LanguageConfigurer";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { LanguageConfigurer } from "#project/environments/ports/LanguageConfigurer.ts";
 
 /**
  * A language the project's source files may be written in, contributed to

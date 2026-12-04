@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createPackageJson } from "#project/package/operations/createPackageJson";
+import { createPackageJson } from "#project/package/operations/createPackageJson.ts";
 
 function createManifest(manifest: object) {
   return createPackageJson({

@@ -1,9 +1,9 @@
 import { entries, freeze } from "@auaust/toolkit/object";
 
-import { getEnvironmentCoverage } from "#batiment/environments/index";
-import { readScopeNamespaces } from "#project/environments/operations/readScopeNamespaces";
-import type { NamespaceKind } from "#batiment/scopes/index";
-import type { ConfigResolver } from "#project/config/index";
+import { getEnvironmentCoverage } from "#batiment/environments/index.ts";
+import { readScopeNamespaces } from "#project/environments/operations/readScopeNamespaces.ts";
+import type { NamespaceKind } from "#batiment/scopes/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 /**
  * Lists the environments placed on the active top-level namespaces of the scope

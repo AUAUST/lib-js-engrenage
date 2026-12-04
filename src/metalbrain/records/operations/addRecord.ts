@@ -1,15 +1,15 @@
-import { createRecordId } from "#metalbrain/records/operations/createRecordId";
-import { listRecordIds } from "#metalbrain/records/operations/listRecordIds";
-import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument";
-import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument";
-import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex";
-import { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry";
-import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime";
-import { toRecordValue } from "#metalbrain/records/utils/toRecordValue";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { RecordValues } from "#metalbrain/records/types/RecordValues";
-import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
+import { createRecordId } from "#metalbrain/records/operations/createRecordId.ts";
+import { listRecordIds } from "#metalbrain/records/operations/listRecordIds.ts";
+import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument.ts";
+import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
+import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
+import { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry.ts";
+import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
+import { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordValues } from "#metalbrain/records/types/RecordValues.ts";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
 
 /**
  * Stages a new entry at the end of the `kind` group file `<group>.yml`, then

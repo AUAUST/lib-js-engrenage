@@ -1,17 +1,17 @@
 import { round } from "@auaust/toolkit/math";
 
-import { tokenWeights } from "#metalbrain/runtimes/constants";
-import { mainAgent } from "#metalbrain/runtimes/hooks/index";
-import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost";
-import { formatCount } from "#metalbrain/runtimes/utils/formatCount";
-import { formatMarkdownTable } from "#metalbrain/runtimes/utils/formatMarkdownTable";
-import { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage";
-import { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage";
-import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage";
-import type { AgentResultTotals } from "#metalbrain/runtimes/types/AgentResultTotals";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun";
-import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts";
+import { tokenWeights } from "#metalbrain/runtimes/constants.ts";
+import { mainAgent } from "#metalbrain/runtimes/hooks/index.ts";
+import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost.ts";
+import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
+import { formatMarkdownTable } from "#metalbrain/runtimes/utils/formatMarkdownTable.ts";
+import { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
+import { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage.ts";
+import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage.ts";
+import type { AgentResultTotals } from "#metalbrain/runtimes/types/AgentResultTotals.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
+import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens.ts";
+import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
 
 const largestResultCount = 10;
 

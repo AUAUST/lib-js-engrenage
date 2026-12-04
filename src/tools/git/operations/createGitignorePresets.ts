@@ -1,10 +1,10 @@
 import { flatMap } from "@auaust/toolkit/array";
 
-import { settlePreset } from "#foundation/blocks/index";
+import { settlePreset } from "#foundation/blocks/index.ts";
 import {
   createResourceIgnores,
   type LoadedConfig,
-} from "#project/config/index";
+} from "#project/config/index.ts";
 import {
   defaultIgnores,
   editorIgnores,
@@ -13,9 +13,9 @@ import {
   lockfileIgnores,
   logIgnores,
   osIgnores,
-} from "#tools/git/constants";
-import type { GlobGroup } from "#types/GlobGroup";
-import type { IgnorePresets } from "#types/IgnorePresets";
+} from "#tools/git/constants.ts";
+import type { GlobGroup } from "#types/GlobGroup.ts";
+import type { IgnorePresets } from "#types/IgnorePresets.ts";
 
 async function createUncommittedIgnores(
   config: LoadedConfig,

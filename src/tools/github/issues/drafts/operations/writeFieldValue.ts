@@ -1,10 +1,10 @@
 import { isArray, isNumber, isString } from "@auaust/toolkit";
 import { sort } from "@auaust/toolkit/array";
 
-import { splitRepository } from "#tools/github/issues/api/index";
-import type { IssueAccess } from "#tools/github/issues/contract/index";
-import type { FieldValue } from "#tools/github/issues/drafts/types/FieldValue";
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget";
+import { splitRepository } from "#tools/github/issues/api/index.ts";
+import type { IssueAccess } from "#tools/github/issues/contract/index.ts";
+import type { FieldValue } from "#tools/github/issues/drafts/types/FieldValue.ts";
+import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
 
 type ManifestField = ManifestTarget["types"][number]["fields"][number];
 

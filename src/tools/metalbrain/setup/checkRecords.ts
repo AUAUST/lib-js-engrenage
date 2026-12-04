@@ -1,11 +1,11 @@
-import { recordKinds } from "#metalbrain/kinds/constants";
+import { recordKinds } from "#metalbrain/kinds/constants.ts";
 import {
   findNamespaceViolations,
   findRecordViolations,
   throwViolations,
-} from "#metalbrain/records/index";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index";
-import type { LoadedConfig } from "#project/config/index";
+} from "#metalbrain/records/index.ts";
+import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function checkRecords(config: LoadedConfig): Promise<void> {
   const agents = await config.resolve("agents");

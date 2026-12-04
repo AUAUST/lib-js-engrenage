@@ -3,7 +3,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { Conventions } from "#project/format/types/Conventions";
+import type { Conventions } from "#project/format/types/Conventions.ts";
 
 /**
  * Default formatting conventions, which the `format` section overrides.

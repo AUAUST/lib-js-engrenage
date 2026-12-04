@@ -1,6 +1,6 @@
-import type { DerivedLayout } from "#batiment/structure/ports/DerivedLayout";
-import type { RecursiveLayout } from "#batiment/structure/ports/RecursiveLayout";
-import type { StaticLayout } from "#batiment/structure/ports/StaticLayout";
+import type { DerivedLayout } from "#batiment/structure/ports/DerivedLayout.ts";
+import type { RecursiveLayout } from "#batiment/structure/ports/RecursiveLayout.ts";
+import type { StaticLayout } from "#batiment/structure/ports/StaticLayout.ts";
 
 /**
  * The shape of an environment's tree, in place of the namespace and domain walk.

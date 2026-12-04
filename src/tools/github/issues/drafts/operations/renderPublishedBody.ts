@@ -3,8 +3,8 @@ import { isString } from "@auaust/toolkit";
 import {
   readApiRepository,
   splitRepository,
-} from "#tools/github/issues/api/index";
-import { roadmapSection } from "#tools/github/issues/contract/constants";
+} from "#tools/github/issues/api/index.ts";
+import { roadmapSection } from "#tools/github/issues/contract/constants.ts";
 import {
   isSameIssue,
   parseIssueBody,
@@ -14,17 +14,17 @@ import {
   renderRoadmap,
   type IssueLocation,
   type RoadmapEntry,
-} from "#tools/github/issues/contract/index";
-import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
-import { insertSection } from "#tools/github/issues/drafts/utils/insertSection";
-import { isExternalWrite } from "#tools/github/issues/drafts/utils/isExternalWrite";
-import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
-import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader";
-import { renderDraftReferences } from "#tools/github/issues/drafts/utils/renderDraftReferences";
-import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation";
-import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
+} from "#tools/github/issues/contract/index.ts";
+import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+import { insertSection } from "#tools/github/issues/drafts/utils/insertSection.ts";
+import { isExternalWrite } from "#tools/github/issues/drafts/utils/isExternalWrite.ts";
+import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
+import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
+import { renderDraftReferences } from "#tools/github/issues/drafts/utils/renderDraftReferences.ts";
+import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
+import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 
 async function listMembers(
   { context, client, lookup, drafts, numbers }: Publication,

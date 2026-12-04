@@ -1,7 +1,7 @@
 import { open } from "node:fs/promises";
 
-import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile";
-import type { File } from "#types/File";
+import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Reads the whole lines a file holds past byte `offset`, with the offset past

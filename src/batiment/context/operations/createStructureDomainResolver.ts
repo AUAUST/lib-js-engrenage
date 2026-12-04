@@ -2,9 +2,12 @@ import { join, matchesGlob } from "node:path";
 
 import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
-import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles";
-import { listReexportModes, type ResolvedRoles } from "#batiment/roles/index";
-import { defaultReexport } from "#batiment/structure/constants";
+import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
+import {
+  listReexportModes,
+  type ResolvedRoles,
+} from "#batiment/roles/index.ts";
+import { defaultReexport } from "#batiment/structure/constants.ts";
 import {
   constrainsFileRole,
   getStructureCardinality,
@@ -13,14 +16,14 @@ import {
   listStrayFiles,
   type StructureNode,
   type StructureOptions,
-} from "#batiment/structure/index";
+} from "#batiment/structure/index.ts";
 import type {
   StructureDiagnostic,
   StructureDiagnosticCode,
-} from "#batiment/report/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#batiment/report/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 type DomainDeclaration = StructureOptions["domains"][string];
 

@@ -9,11 +9,11 @@ import {
   type NamespaceGrant,
   type NamespaceImportsInput,
   type NamespaceKind,
-} from "#batiment/scopes/index";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#batiment/scopes/index.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 function reportImport(
   diagnostics: StructureDiagnostic[],

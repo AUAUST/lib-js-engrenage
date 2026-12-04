@@ -1,5 +1,5 @@
 import { baselineBrowserMapping, nodeReleases } from "#constants";
-import type { Step } from "#project/steps/index";
+import type { Step } from "#project/steps/index.ts";
 
 const dataPackages = [baselineBrowserMapping, nodeReleases] as const;
 

@@ -1,4 +1,4 @@
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget";
+import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
 
 export function listManifestOptions(
   labels: readonly string[],

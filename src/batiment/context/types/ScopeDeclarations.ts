@@ -1,4 +1,4 @@
-import type { NamespaceDeclarations } from "#batiment/context/types/NamespaceDeclarations";
+import type { NamespaceDeclarations } from "#batiment/context/types/NamespaceDeclarations.ts";
 
 export interface ScopeDeclarations {
   readonly internals: boolean;

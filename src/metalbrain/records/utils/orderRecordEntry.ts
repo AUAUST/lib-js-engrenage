@@ -1,4 +1,4 @@
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * `entry`'s defined keys as `kind` orders them: `id`, its fields, `created`,

@@ -1,6 +1,6 @@
-import { declareSection, type OutputOf } from "#foundation/options/index";
-import { testsSchema } from "#project/environments/config/schemas/testsSchema";
-import type { ConfigResolver } from "#project/config/index";
+import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { testsSchema } from "#project/environments/config/schemas/testsSchema.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const testsOptionsSection = declareSection({
   declaration: testsSchema,

@@ -1,5 +1,5 @@
-import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun";
+import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
 
 /**
  * A run's usage counted under one group of an aggregate table.

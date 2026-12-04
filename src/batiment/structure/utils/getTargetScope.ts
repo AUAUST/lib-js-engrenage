@@ -1,5 +1,5 @@
-import type { ImportEdge } from "#batiment/structure/types/ImportEdge";
-import type { Directory } from "#types/Directory";
+import type { ImportEdge } from "#batiment/structure/types/ImportEdge.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export function getTargetScope({
   resolved,

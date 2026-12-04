@@ -1,6 +1,6 @@
-import type { IssueCommit } from "#tools/git/index";
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation";
+import type { IssueCommit } from "#tools/git/index.ts";
+import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
 
 export interface LocalCommits {
   readonly checkouts: readonly IssueCheckout[];

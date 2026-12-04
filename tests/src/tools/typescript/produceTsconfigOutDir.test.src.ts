@@ -2,11 +2,11 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { validateConfig } from "#project/config/operations/validateConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
 const libraryPreset = fileURLToPath(
   new URL("../../../../data/tsconfig/library.json", import.meta.url),

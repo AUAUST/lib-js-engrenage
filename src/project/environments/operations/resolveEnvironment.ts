@@ -1,9 +1,9 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment";
-import { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs";
-import type { ConfigResolver } from "#project/config/index";
-import type { Globs } from "#types/Globs";
+import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
+import { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export async function resolveEnvironment(
   config: ConfigResolver,

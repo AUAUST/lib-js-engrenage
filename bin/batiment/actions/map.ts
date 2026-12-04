@@ -2,12 +2,12 @@ import {
   renderImportCycles,
   renderStructure,
   renderStructureDiagnostic,
-} from "#batiment/structure/index";
+} from "#batiment/structure/index.ts";
 // @debt reports through engrenage's `project/structure` binding until a split CLI finds its host (BL-efac74)
-import { getRunContext } from "#nexus/cli/index";
-import { dataEntry, lineEntry } from "#nexus/reports/index";
-import { reportStructure } from "#project/structure/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { dataEntry, lineEntry } from "#nexus/reports/index.ts";
+import { reportStructure } from "#project/structure/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 // @debt loads engrenage's config until a split CLI finds its host (BL-efac74)
 

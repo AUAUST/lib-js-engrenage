@@ -1,24 +1,24 @@
 // @barrel types
-export type * from "#foundation/matching/types/DocumentField";
-export type * from "#foundation/matching/types/LeafWeight";
-export type * from "#foundation/matching/types/Matcher";
-export type * from "#foundation/matching/types/PreparedDocuments";
-export type * from "#foundation/matching/types/PreparedText";
-export type * from "#foundation/matching/types/QueryLeaf";
-export type * from "#foundation/matching/types/QueryNode";
-export type * from "#foundation/matching/types/RankedDocument";
-export type * from "#foundation/matching/types/TextWord";
+export type * from "#foundation/matching/types/DocumentField.ts";
+export type * from "#foundation/matching/types/LeafWeight.ts";
+export type * from "#foundation/matching/types/Matcher.ts";
+export type * from "#foundation/matching/types/PreparedDocuments.ts";
+export type * from "#foundation/matching/types/PreparedText.ts";
+export type * from "#foundation/matching/types/QueryLeaf.ts";
+export type * from "#foundation/matching/types/QueryNode.ts";
+export type * from "#foundation/matching/types/RankedDocument.ts";
+export type * from "#foundation/matching/types/TextWord.ts";
 // @end
 
 // @barrel utils
-export { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf";
-export { createRegexLeaf } from "#foundation/matching/utils/createRegexLeaf";
-export { createTextQuery } from "#foundation/matching/utils/createTextQuery";
-export { matchTiered } from "#foundation/matching/utils/matchTiered";
-export { normalizeText } from "#foundation/matching/utils/normalizeText";
-export { parseQuery } from "#foundation/matching/utils/parseQuery";
-export { prepareDocuments } from "#foundation/matching/utils/prepareDocuments";
-export { prepareText } from "#foundation/matching/utils/prepareText";
-export { rankDocuments } from "#foundation/matching/utils/rankDocuments";
-export { weighLeaf } from "#foundation/matching/utils/weighLeaf";
+export { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf.ts";
+export { createRegexLeaf } from "#foundation/matching/utils/createRegexLeaf.ts";
+export { createTextQuery } from "#foundation/matching/utils/createTextQuery.ts";
+export { matchTiered } from "#foundation/matching/utils/matchTiered.ts";
+export { normalizeText } from "#foundation/matching/utils/normalizeText.ts";
+export { parseQuery } from "#foundation/matching/utils/parseQuery.ts";
+export { prepareDocuments } from "#foundation/matching/utils/prepareDocuments.ts";
+export { prepareText } from "#foundation/matching/utils/prepareText.ts";
+export { rankDocuments } from "#foundation/matching/utils/rankDocuments.ts";
+export { weighLeaf } from "#foundation/matching/utils/weighLeaf.ts";
 // @end

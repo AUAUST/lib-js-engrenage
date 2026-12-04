@@ -2,15 +2,15 @@ import { isMap, isScalar, isSeq } from "yaml";
 
 import { isString } from "@auaust/toolkit";
 
-import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument";
-import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups";
-import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument";
-import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex";
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { RecordSiteRelocation } from "#metalbrain/records/types/RecordSiteRelocation";
-import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
+import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument.ts";
+import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
+import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
+import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
+import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordSiteRelocation } from "#metalbrain/records/types/RecordSiteRelocation.ts";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
 
 function normalizePath(path: string): string {
   return path.replace(/^(?:\.\/)+/u, "").replace(/\/+$/u, "");

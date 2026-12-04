@@ -1,15 +1,15 @@
 import { isString } from "@auaust/toolkit";
 
-import { findRecord } from "#metalbrain/records/operations/findRecord";
-import { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry";
-import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument";
-import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex";
-import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps";
-import { checkTapNote } from "#metalbrain/records/utils/checkTapNote";
-import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime";
-import { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
+import { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry.ts";
+import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
+import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
+import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
+import { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
+import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
+import { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * Stages the removal of the `kind` entry `removed` and a tap at the current

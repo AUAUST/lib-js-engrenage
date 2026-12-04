@@ -7,16 +7,16 @@ import {
   readShellLiteral,
   type ShellCommand,
   type ShellWord,
-} from "#foundation/shell/index";
-import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand";
-import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest";
-import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint";
-import { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber";
-import { readRepositoryFlag } from "#tools/github/issues/contract/utils/readRepositoryFlag";
-import { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag";
-import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField";
-import type { GithubBodySource } from "#tools/github/issues/contract/types/GithubBodySource";
-import type { GithubWrite } from "#tools/github/issues/contract/types/GithubWrite";
+} from "#foundation/shell/index.ts";
+import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
+import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest.ts";
+import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint.ts";
+import { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber.ts";
+import { readRepositoryFlag } from "#tools/github/issues/contract/utils/readRepositoryFlag.ts";
+import { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag.ts";
+import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField.ts";
+import type { GithubBodySource } from "#tools/github/issues/contract/types/GithubBodySource.ts";
+import type { GithubWrite } from "#tools/github/issues/contract/types/GithubWrite.ts";
 
 const actions = [
   "create",

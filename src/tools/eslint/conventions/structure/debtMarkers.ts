@@ -1,5 +1,5 @@
-import { debtMarker } from "#tools/eslint/constants";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
+import { debtMarker } from "#tools/eslint/constants.ts";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 
 const message = `Write debt markers as \`${debtMarker} <statement>\` at the start of their own comment.`;
 

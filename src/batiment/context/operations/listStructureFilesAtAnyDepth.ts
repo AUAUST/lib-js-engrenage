@@ -2,8 +2,8 @@ import { posix } from "node:path";
 
 import { sort } from "@auaust/toolkit/array";
 
-import { toPosixPath, type Filesystem } from "#foundation/filesystem/index";
-import type { Directory } from "#types/Directory";
+import { toPosixPath, type Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const ignoredDirectories = ["**/node_modules"];
 

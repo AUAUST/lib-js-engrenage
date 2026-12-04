@@ -1,7 +1,7 @@
 import { packages } from "#constants";
-import { runGateBinary, type GateResult } from "#project/gate/index";
-import { resolvePrettierAllArguments } from "#tools/prettier/operations/resolvePrettierAllArguments";
-import type { LoadedConfig } from "#project/config/index";
+import { runGateBinary, type GateResult } from "#project/gate/index.ts";
+import { resolvePrettierAllArguments } from "#tools/prettier/operations/resolvePrettierAllArguments.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function checkWithPrettier(
   config: LoadedConfig,

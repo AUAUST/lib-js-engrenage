@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError";
-import { findHookBypass } from "#tools/git/operations/findHookBypass";
+import { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError.ts";
+import { findHookBypass } from "#tools/git/operations/findHookBypass.ts";
 
 describe("findHookBypass", () => {
   test.each([

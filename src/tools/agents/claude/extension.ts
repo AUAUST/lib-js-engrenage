@@ -1,8 +1,8 @@
 import {
   claudeAgentsDir,
   claudeSkillsDir,
-} from "#tools/agents/claude/constants";
-import type { Extension } from "#project/config/index";
+} from "#tools/agents/claude/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 // @debt registers the Claude runtime apart from the rest of the Claude glue in `tools/metalbrain/claude`, since an extension loads only its own domain's modules: joining them drops the `toolsAgentsClaude` built-in
 /**
@@ -21,7 +21,7 @@ export default {
           async load() {
             const {
               dispatchClaudeAgent,
-            } = await import("#tools/agents/claude/adapters/dispatchClaudeAgent");
+            } = await import("#tools/agents/claude/adapters/dispatchClaudeAgent.ts");
 
             return dispatchClaudeAgent;
           },

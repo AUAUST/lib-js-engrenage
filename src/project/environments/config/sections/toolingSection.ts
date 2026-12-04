@@ -1,10 +1,10 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment";
-import { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs";
-import type { ConfigResolver } from "#project/config/index";
-import type { ResolvedTooling } from "#project/environments/types/ResolvedTooling";
+import { declareSection } from "#foundation/options/index.ts";
+import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
+import { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedTooling } from "#project/environments/types/ResolvedTooling.ts";
 
 export const toolingSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedTooling> {

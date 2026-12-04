@@ -1,5 +1,5 @@
-import { extensionsFile, settingsFile } from "#tools/vscode/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import { extensionsFile, settingsFile } from "#tools/vscode/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns `.vscode/settings.json`, `.vscode/extensions.json` and the `vscode` config
@@ -29,7 +29,7 @@ export default {
         async load() {
           const {
             vscodeSection,
-          } = await import("#tools/vscode/config/sections/vscodeSection");
+          } = await import("#tools/vscode/config/sections/vscodeSection.ts");
 
           return vscodeSection;
         },
@@ -48,7 +48,7 @@ export default {
         async load() {
           const {
             syncVscodeFiles,
-          } = await import("#tools/vscode/setup/syncVscodeFiles");
+          } = await import("#tools/vscode/setup/syncVscodeFiles.ts");
 
           return syncVscodeFiles;
         },

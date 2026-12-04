@@ -6,10 +6,10 @@ import type { Rule } from "eslint";
 
 import { isObject } from "@auaust/toolkit";
 
-import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule";
-import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode";
-import { visitImportSources } from "#tools/eslint/utils/visitImportSources";
-import type { File } from "#types/File";
+import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
+import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
+import { visitImportSources } from "#tools/eslint/utils/visitImportSources.ts";
+import type { File } from "#types/File.ts";
 
 function resolveSpecifier(from: File, specifier: string): File | undefined {
   try {

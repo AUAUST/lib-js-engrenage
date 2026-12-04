@@ -1,4 +1,4 @@
-import type { JsdocBlock } from "#foundation/jsdoc/types/JsdocBlock";
+import type { JsdocBlock } from "#foundation/jsdoc/types/JsdocBlock.ts";
 
 export function printJsdoc(block: JsdocBlock): string {
   const descriptionLines = block.description === ""

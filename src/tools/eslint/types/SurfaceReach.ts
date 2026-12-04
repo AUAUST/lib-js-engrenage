@@ -1,4 +1,4 @@
-import type { surfaceReaches } from "#project/docs/constants";
+import type { surfaceReaches } from "#project/docs/constants.ts";
 
 /**
  * Where a symbol is exported from: a package entry, the `index` of the domain

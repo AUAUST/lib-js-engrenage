@@ -1,5 +1,5 @@
-import { presetEntry } from "#project/presets/constants";
-import type { Extension } from "#project/config/index";
+import { presetEntry } from "#project/presets/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Owns the `preset`, `traits` and `traits.adjustments` keys and the `presets`
@@ -19,7 +19,7 @@ export default {
         async load() {
           const {
             presetSection,
-          } = await import("#project/presets/config/sections/presetSection");
+          } = await import("#project/presets/config/sections/presetSection.ts");
 
           return presetSection;
         },
@@ -28,7 +28,7 @@ export default {
         async load() {
           const {
             traitsSection,
-          } = await import("#project/presets/config/sections/traitsSection");
+          } = await import("#project/presets/config/sections/traitsSection.ts");
 
           return traitsSection;
         },
@@ -38,7 +38,7 @@ export default {
         async load() {
           const {
             traitAdjustmentsSection,
-          } = await import("#project/presets/config/sections/traitAdjustmentsSection");
+          } = await import("#project/presets/config/sections/traitAdjustmentsSection.ts");
 
           return traitAdjustmentsSection;
         },

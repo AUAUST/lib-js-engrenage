@@ -1,9 +1,9 @@
-import { ShellSyntaxError } from "#foundation/shell/index";
-import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite";
-import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames";
-import type { DirectIssueCall } from "#tools/github/issues/contract/types/DirectIssueCall";
-import type { Directory } from "#types/Directory";
+import { ShellSyntaxError } from "#foundation/shell/index.ts";
+import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite.ts";
+import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
+import type { DirectIssueCall } from "#tools/github/issues/contract/types/DirectIssueCall.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const tool = "pnpm metalbrain planning issue";
 

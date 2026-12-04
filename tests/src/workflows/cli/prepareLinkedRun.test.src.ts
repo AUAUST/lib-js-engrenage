@@ -3,10 +3,10 @@ import { pathToFileURL } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { createBuildSources } from "#project/build/operations/createBuildSources";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun";
+import { createBuildSources } from "#project/build/operations/createBuildSources.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
 
 const store = "node_modules/.pnpm/fixture/node_modules/fixture";
 const installed = "../.pnpm/fixture/node_modules/fixture";

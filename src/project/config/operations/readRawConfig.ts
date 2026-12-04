@@ -13,12 +13,12 @@ import {
   readTextFile,
   relativeWithin,
   resolve,
-} from "#foundation/filesystem/index";
-import type { Reporter } from "#nexus/reports/index";
-import type { RawConfig } from "#project/config/types/RawConfig";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Glob } from "#types/Glob";
+} from "#foundation/filesystem/index.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
+import type { RawConfig } from "#project/config/types/RawConfig.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Glob } from "#types/Glob.ts";
 
 interface FoundConfig {
   root: Directory;

@@ -1,17 +1,17 @@
 import { isString } from "@auaust/toolkit/string";
 
 import { packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks/index";
-import { readJsonValue } from "#foundation/json/index";
+import { syncFiles } from "#foundation/blocks/index.ts";
+import { readJsonValue } from "#foundation/json/index.ts";
 import {
   parseShell,
   readShellLiteral,
   type ShellCommand,
-} from "#foundation/shell/index";
-import { jsonIndentation } from "#project/format/constants";
-import { writePackageJsonValue } from "#project/package/index";
-import { restoreLinksCommand } from "#tools/pnpm/constants";
-import type { LoadedConfig } from "#project/config/index";
+} from "#foundation/shell/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
+import { writePackageJsonValue } from "#project/package/index.ts";
+import { restoreLinksCommand } from "#tools/pnpm/constants.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 const prepareLocation: [string, string] = ["scripts", "prepare"];
 

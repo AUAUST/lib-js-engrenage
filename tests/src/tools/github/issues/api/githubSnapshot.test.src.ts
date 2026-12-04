@@ -2,13 +2,13 @@ import { existsSync } from "node:fs";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createProjectConfig } from "#project/config/index";
-import { settleChanges } from "#project/sync/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestGithubClient } from "#tests/utils/createTestGithubClient";
-import { respondJson } from "#tests/utils/respondJson";
-import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot";
-import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot";
+import { createProjectConfig } from "#project/config/index.ts";
+import { settleChanges } from "#project/sync/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestGithubClient } from "#tests/utils/createTestGithubClient.ts";
+import { respondJson } from "#tests/utils/respondJson.ts";
+import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
+import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot.ts";
 
 const client = await createTestGithubClient();
 

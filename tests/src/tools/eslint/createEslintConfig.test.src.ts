@@ -11,19 +11,19 @@ import { keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { packageJsonFile } from "#constants";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getFixture } from "#tests/utils/getFixture";
-import { infoRulesSetting } from "#tools/eslint/constants";
-import { createEslintConfig as createConfig } from "#tools/eslint/operations/createEslintConfig";
-import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig";
-import type { ConfigKey } from "#project/config/types/ConfigKey";
-import type { ConfigSections } from "#project/config/types/ConfigSections";
-import type { Dependencies } from "#project/config/types/Dependencies";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig";
-import type { ResolvedTraits } from "#project/presets/types/ResolvedTraits";
-import type { Config } from "#tools/eslint/types/Config";
-import type { Options } from "#tools/eslint/types/Options";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { infoRulesSetting } from "#tools/eslint/constants.ts";
+import { createEslintConfig as createConfig } from "#tools/eslint/operations/createEslintConfig.ts";
+import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
+import type { ConfigKey } from "#project/config/types/ConfigKey.ts";
+import type { ConfigSections } from "#project/config/types/ConfigSections.ts";
+import type { Dependencies } from "#project/config/types/Dependencies.ts";
+import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
+import type { ResolvedTraits } from "#project/presets/types/ResolvedTraits.ts";
+import type { Config } from "#tools/eslint/types/Config.ts";
+import type { Options } from "#tools/eslint/types/Options.ts";
 
 const root = getFixture("eslint");
 

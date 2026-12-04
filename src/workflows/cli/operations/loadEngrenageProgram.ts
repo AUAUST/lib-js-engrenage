@@ -1,5 +1,5 @@
 import { nodeCondition } from "#constants";
-import { addImportConditions } from "#foundation/modules/index";
+import { addImportConditions } from "#foundation/modules/index.ts";
 import {
   isDebugEnvironment,
   program,
@@ -8,11 +8,11 @@ import {
   type CommandDeclaration,
   type ProgramLaunch,
   type RunFailure,
-} from "#nexus/cli/index";
-import { createReporter, filterReports } from "#nexus/reports/index";
-import { detectPrinter } from "#nexus/scenarios/index";
-import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus/index";
-import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun";
+} from "#nexus/cli/index.ts";
+import { createReporter, filterReports } from "#nexus/reports/index.ts";
+import { detectPrinter } from "#nexus/scenarios/index.ts";
+import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus/index.ts";
+import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
 
 /**
  * Reports `error` with its hand fix, its stack shown when the program's debug

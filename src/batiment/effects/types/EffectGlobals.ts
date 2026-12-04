@@ -1,4 +1,4 @@
-import type { EffectGlobal } from "#batiment/effects/types/EffectGlobal";
+import type { EffectGlobal } from "#batiment/effects/types/EffectGlobal.ts";
 
 /**
  * Ranks of the names a host provides, keyed by name or member path.

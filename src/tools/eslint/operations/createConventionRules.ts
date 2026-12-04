@@ -1,15 +1,15 @@
 import { map } from "@auaust/toolkit/array";
 
-import { pluginName } from "#tools/eslint/constants";
-import { resolveScope } from "#tools/eslint/operations/resolveScope";
-import { createRuleName } from "#tools/eslint/utils/createRuleName";
-import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions";
-import type { ConfigContext } from "#project/config/index";
-import type { ConfigObject } from "#tools/eslint/types/ConfigObject";
-import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections";
-import type { Rules } from "#tools/eslint/types/Rules";
-import type { ScopeSources } from "#tools/eslint/types/ScopeSources";
-import type { SelectedConvention } from "#tools/eslint/types/SelectedConvention";
+import { pluginName } from "#tools/eslint/constants.ts";
+import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
+import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
+import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
+import type { ConfigContext } from "#project/config/index.ts";
+import type { ConfigObject } from "#tools/eslint/types/ConfigObject.ts";
+import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections.ts";
+import type { Rules } from "#tools/eslint/types/Rules.ts";
+import type { ScopeSources } from "#tools/eslint/types/ScopeSources.ts";
+import type { SelectedConvention } from "#tools/eslint/types/SelectedConvention.ts";
 
 function createRules(
   { name, convention: { delegates, rule, severity } }: SelectedConvention,

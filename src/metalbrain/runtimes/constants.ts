@@ -1,15 +1,15 @@
-import type { Agent } from "#metalbrain/runtimes/types/Agent";
-import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens";
-import type { HookDefinition } from "#metalbrain/runtimes/types/HookDefinition";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
+import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens.ts";
+import type { HookDefinition } from "#metalbrain/runtimes/types/HookDefinition.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export {
   mainAgent,
   statsDirectory,
   thoroughnessExtension,
   thoroughnessLevels,
-} from "#metalbrain/runtimes/hooks/constants";
+} from "#metalbrain/runtimes/hooks/constants.ts";
 
 /**
  * Metalbrain's binary name in `node_modules/.bin`.

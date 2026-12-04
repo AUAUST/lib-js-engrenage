@@ -1,4 +1,4 @@
-import type { Default } from "#foundation/options/ports/Default";
+import type { Default } from "#foundation/options/ports/Default.ts";
 
 /**
  * A default resolving to `undefined`, which `explain` describes in the

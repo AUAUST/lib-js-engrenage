@@ -1,6 +1,6 @@
-import type { SectionsOf } from "#project/config/types/SectionsOf";
+import type { SectionsOf } from "#project/config/types/SectionsOf.ts";
 
-import type * as builtins from "#workflows/builtins/entry";
+import type * as builtins from "#workflows/builtins/entry.ts";
 
 declare global {
   namespace Engrenage {

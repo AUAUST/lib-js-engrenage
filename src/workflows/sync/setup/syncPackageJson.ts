@@ -3,30 +3,30 @@ import { concat, unique } from "@auaust/toolkit/iterable";
 import { max } from "@auaust/toolkit/math";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
-import { noRoles } from "#batiment/roles/constants";
-import { rootScope } from "#batiment/scopes/constants";
+import { noRoles } from "#batiment/roles/constants.ts";
+import { rootScope } from "#batiment/scopes/constants.ts";
 import { packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks/index";
-import { findDirectories } from "#foundation/filesystem/index";
-import { listNamespaceEnvironments } from "#project/environments/index";
-import { jsonIndentation } from "#project/format/constants";
+import { syncFiles } from "#foundation/blocks/index.ts";
+import { findDirectories } from "#foundation/filesystem/index.ts";
+import { listNamespaceEnvironments } from "#project/environments/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
 import {
   createPackageJson,
   createScopeFields,
   writePackageJsonValue,
   type PackageField,
-} from "#project/package/index";
-import { resolveScopeExports } from "#project/structure/index";
-import { changelogFile } from "#tools/changesets/constants";
-import { listPnpmWarnings } from "#tools/pnpm/index";
-import { resolveCommandFiles } from "#tools/tsdown/index";
+} from "#project/package/index.ts";
+import { resolveScopeExports } from "#project/structure/index.ts";
+import { changelogFile } from "#tools/changesets/constants.ts";
+import { listPnpmWarnings } from "#tools/pnpm/index.ts";
+import { resolveCommandFiles } from "#tools/tsdown/index.ts";
 import {
   listTsconfigStubs,
   listTsconfigTargets,
-} from "#tools/typescript/index";
-import type { Runtime } from "#project/baseline/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { ResolvedTraits } from "#project/presets/index";
+} from "#tools/typescript/index.ts";
+import type { Runtime } from "#project/baseline/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { ResolvedTraits } from "#project/presets/index.ts";
 
 const privateFields = ["publishConfig", "exports"] as const;
 

@@ -1,4 +1,4 @@
-import type { LoadedConfig } from "#project/config/index";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 /**
  * What the `sync.done` hook receives once every selected target ran.

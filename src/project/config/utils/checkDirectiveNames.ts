@@ -1,6 +1,6 @@
-import type { Registry } from "#foundation/extensions/index";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver";
-import type { Extension } from "#project/config/types/Extension";
+import type { Registry } from "#foundation/extensions/index.ts";
+import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
+import type { Extension } from "#project/config/types/Extension.ts";
 
 export function checkDirectiveNames(
   registry: Registry<Extension, ConfigResolver>,

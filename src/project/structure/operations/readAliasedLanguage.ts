@@ -1,5 +1,5 @@
-import type { ConfigResolver } from "#project/config/index";
-import type { LanguageEntry } from "#project/environments/index";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { LanguageEntry } from "#project/environments/index.ts";
 
 const aliasedLanguage = "typescript";
 

@@ -3,16 +3,16 @@ import { dirname } from "node:path";
 
 import { omit } from "@auaust/toolkit/object";
 
-import { pathExists, resolve } from "#foundation/filesystem/index";
-import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables";
-import { pointSymlink } from "#tools/pnpm/operations/pointSymlink";
-import { readLinks } from "#tools/pnpm/operations/readLinks";
-import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest";
-import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink";
-import { writeLinks } from "#tools/pnpm/operations/writeLinks";
-import { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks";
-import type { Link } from "#tools/pnpm/types/Link";
-import type { Directory } from "#types/Directory";
+import { pathExists, resolve } from "#foundation/filesystem/index.ts";
+import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
+import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
+import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
+import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
+import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
+import { writeLinks } from "#tools/pnpm/operations/writeLinks.ts";
+import { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
+import type { Link } from "#tools/pnpm/types/Link.ts";
+import type { Directory } from "#types/Directory.ts";
 
 async function removeCheckoutExecutables(
   root: Directory,

@@ -1,13 +1,13 @@
 import { engrenage } from "#constants";
-import { resolveListOption } from "#foundation/options/index";
-import { resolveEnvironmentTsconfig } from "#project/environments/index";
+import { resolveListOption } from "#foundation/options/index.ts";
+import { resolveEnvironmentTsconfig } from "#project/environments/index.ts";
 import {
   toTsconfigSpecifier,
   type TsconfigTarget,
-} from "#project/tsconfig/index";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath";
-import type { JsonEdit } from "#foundation/json/index";
-import type { LoadedConfig } from "#project/config/index";
+} from "#project/tsconfig/index.ts";
+import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
+import type { JsonEdit } from "#foundation/json/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 async function createDefaultExtends(
   config: LoadedConfig,

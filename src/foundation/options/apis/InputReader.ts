@@ -1,6 +1,6 @@
-import type { Resolver } from "#foundation/options/apis/Resolver";
-import type { Declaration } from "#foundation/options/ports/Declaration";
-import type { ValueOrigin } from "#foundation/options/types/ValueOrigin";
+import type { Resolver } from "#foundation/options/apis/Resolver.ts";
+import type { Declaration } from "#foundation/options/ports/Declaration.ts";
+import type { ValueOrigin } from "#foundation/options/types/ValueOrigin.ts";
 
 /**
  * Reads named inputs out of one input object, each with its default layers

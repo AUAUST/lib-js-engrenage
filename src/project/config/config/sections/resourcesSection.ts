@@ -3,17 +3,17 @@ import { posix, resolve } from "node:path";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, freeze, values } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { relativeWithin, resolveWithin } from "#foundation/filesystem/index";
-import { declareSection } from "#foundation/options/index";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver";
-import type { Extension } from "#project/config/types/Extension";
-import type { FileLocation } from "#project/config/types/FileLocation";
-import type { FileResource } from "#project/config/types/FileResource";
-import type { LocatedResource } from "#project/config/types/LocatedResource";
-import type { ResolvedResources } from "#project/config/types/ResolvedResources";
-import type { Directory } from "#types/Directory";
-import type { Glob } from "#types/Glob";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { relativeWithin, resolveWithin } from "#foundation/filesystem/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
+import type { Extension } from "#project/config/types/Extension.ts";
+import type { FileLocation } from "#project/config/types/FileLocation.ts";
+import type { FileResource } from "#project/config/types/FileResource.ts";
+import type { LocatedResource } from "#project/config/types/LocatedResource.ts";
+import type { ResolvedResources } from "#project/config/types/ResolvedResources.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Glob } from "#types/Glob.ts";
 
 type ResourceFlags = Pick<
   LocatedResource,

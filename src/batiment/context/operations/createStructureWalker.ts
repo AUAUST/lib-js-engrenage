@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
-import { listStructureDirectories } from "#batiment/context/operations/listStructureDirectories";
+import { listStructureDirectories } from "#batiment/context/operations/listStructureDirectories.ts";
 import {
   extendRoleLocation,
   getStructureLayer,
@@ -12,14 +12,14 @@ import {
   type StructureNode,
   type StructureOptions,
   type StructureParent,
-} from "#batiment/structure/index";
-import type { createStructureDomainResolver } from "#batiment/context/operations/createStructureDomainResolver";
-import type { createStructureRoleResolver } from "#batiment/context/operations/createStructureRoleResolver";
-import type { ResolvedRoles, RoleLocation } from "#batiment/roles/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import type { createStructureDomainResolver } from "#batiment/context/operations/createStructureDomainResolver.ts";
+import type { createStructureRoleResolver } from "#batiment/context/operations/createStructureRoleResolver.ts";
+import type { ResolvedRoles, RoleLocation } from "#batiment/roles/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const namespaceRoot = ".";
 

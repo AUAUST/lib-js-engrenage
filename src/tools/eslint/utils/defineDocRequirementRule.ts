@@ -1,23 +1,23 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Program, Node as TsNode, TypeChecker } from "typescript";
 
-import { specDocTier } from "#project/docs/constants";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
-import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex";
-import { hasDocBody } from "#tools/eslint/utils/hasDocBody";
-import { isNamedList } from "#tools/eslint/utils/isNamedList";
-import { listInlineOptions } from "#tools/eslint/utils/listInlineOptions";
-import { listModuleExports } from "#tools/eslint/utils/listModuleExports";
-import { listOverloadSignatures } from "#tools/eslint/utils/listOverloadSignatures";
-import { readDocBudget } from "#tools/eslint/utils/readDocBudget";
-import { readOverload } from "#tools/eslint/utils/readOverload";
-import { unwrapExport } from "#tools/eslint/utils/unwrapExport";
-import type { EntityIndex } from "#batiment/structure/index";
-import type { DocBudget, TagDeclaration } from "#project/docs/index";
-import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex";
-import type { ModuleExport } from "#tools/eslint/types/ModuleExport";
-import type { RuleModule } from "#tools/eslint/types/RuleModule";
-import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach";
+import { specDocTier } from "#project/docs/constants.ts";
+import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
+import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex.ts";
+import { hasDocBody } from "#tools/eslint/utils/hasDocBody.ts";
+import { isNamedList } from "#tools/eslint/utils/isNamedList.ts";
+import { listInlineOptions } from "#tools/eslint/utils/listInlineOptions.ts";
+import { listModuleExports } from "#tools/eslint/utils/listModuleExports.ts";
+import { listOverloadSignatures } from "#tools/eslint/utils/listOverloadSignatures.ts";
+import { readDocBudget } from "#tools/eslint/utils/readDocBudget.ts";
+import { readOverload } from "#tools/eslint/utils/readOverload.ts";
+import { unwrapExport } from "#tools/eslint/utils/unwrapExport.ts";
+import type { EntityIndex } from "#batiment/structure/index.ts";
+import type { DocBudget, TagDeclaration } from "#project/docs/index.ts";
+import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex.ts";
+import type { ModuleExport } from "#tools/eslint/types/ModuleExport.ts";
+import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
+import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach.ts";
 
 /**
  * Creates the rule reporting undocumented user-facing declarations, members of

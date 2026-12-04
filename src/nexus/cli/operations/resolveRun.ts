@@ -1,20 +1,20 @@
 import { join } from "@auaust/toolkit/array";
 import { freeze, keys } from "@auaust/toolkit/object";
 
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import { createRunOptions } from "#nexus/cli/operations/createRunOptions";
-import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
-import { readRunOptions } from "#nexus/cli/operations/readRunOptions";
-import { resolveInvocation } from "#nexus/cli/operations/resolveInvocation";
-import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption";
-import { splitInvocations } from "#nexus/cli/utils/splitInvocations";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration";
-import type { Resolution } from "#nexus/cli/types/Resolution";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues";
-import type { RunResolution } from "#nexus/cli/types/RunResolution";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
+import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
+import { readRunOptions } from "#nexus/cli/operations/readRunOptions.ts";
+import { resolveInvocation } from "#nexus/cli/operations/resolveInvocation.ts";
+import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
+import { splitInvocations } from "#nexus/cli/utils/splitInvocations.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
+import type { Resolution } from "#nexus/cli/types/Resolution.ts";
+import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
+import type { RunResolution } from "#nexus/cli/types/RunResolution.ts";
 
 /**
  * Records in `given` the run options `values` sets, adding to `errors` each one

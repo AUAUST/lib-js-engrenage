@@ -1,6 +1,6 @@
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * The files whose `@reference` markers engrenage fills and migrates: the

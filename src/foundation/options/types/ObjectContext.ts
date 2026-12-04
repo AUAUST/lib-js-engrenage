@@ -1,5 +1,5 @@
-import type { Declaration } from "#foundation/options/ports/Declaration";
-import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries";
+import type { Declaration } from "#foundation/options/ports/Declaration.ts";
+import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries.ts";
 
 // @debt a declaration contextually typed by the `DeclarationEntries` constraint infers a `never` context, read here as no requirement instead of inferring `unknown` at its declarer
 type ContextOf<Source> = Source extends Declaration<

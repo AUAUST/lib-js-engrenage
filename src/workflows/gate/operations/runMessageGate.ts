@@ -1,19 +1,19 @@
 import { writeFile } from "node:fs/promises";
 
-import { readTextFile } from "#foundation/filesystem/index";
-import { commitSubjectLimit, commitTypes } from "#tools/git/constants";
+import { readTextFile } from "#foundation/filesystem/index.ts";
+import { commitSubjectLimit, commitTypes } from "#tools/git/constants.ts";
 import {
   canonicalizeCommitReferences,
   readCommitMessage,
   type CommitMessage,
-} from "#tools/git/index";
-import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords";
-import type { ResolvedAgents } from "#metalbrain/runtimes/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { GateStepEntry } from "#project/gate/index";
-import type { File } from "#types/File";
-import type { GateEntry } from "#workflows/gate/types/GateEntry";
-import type { MessageGateReport } from "#workflows/gate/types/MessageGateReport";
+} from "#tools/git/index.ts";
+import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GateStepEntry } from "#project/gate/index.ts";
+import type { File } from "#types/File.ts";
+import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
+import type { MessageGateReport } from "#workflows/gate/types/MessageGateReport.ts";
 
 const step = "commit message";
 

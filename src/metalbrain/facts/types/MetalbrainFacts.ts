@@ -1,5 +1,5 @@
-import type { FragmentSources } from "#metalbrain/facts/types/FragmentSources";
-import type { WordCaps } from "#metalbrain/facts/types/WordCaps";
+import type { FragmentSources } from "#metalbrain/facts/types/FragmentSources.ts";
+import type { WordCaps } from "#metalbrain/facts/types/WordCaps.ts";
 
 /**
  * The manifest instructions render from: the config values agents need and the

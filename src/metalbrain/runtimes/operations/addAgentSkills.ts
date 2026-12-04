@@ -1,13 +1,13 @@
-import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { FragmentSources } from "#metalbrain/facts/index";
+import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { FragmentSources } from "#metalbrain/facts/index.ts";
 import type {
   FragmentRenderer,
   InstructionRegistry,
-} from "#metalbrain/instructions/index";
-import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots";
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents";
+} from "#metalbrain/instructions/index.ts";
+import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
+import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
 
 /**
  * Writes the files of the named skills the project lacks.

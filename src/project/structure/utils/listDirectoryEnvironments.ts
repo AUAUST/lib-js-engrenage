@@ -3,8 +3,8 @@ import { map, toDeduplicated } from "@auaust/toolkit/array";
 import {
   getEnvironmentCoverage,
   type EnvironmentPlacements,
-} from "#batiment/environments/index";
-import type { Directory } from "#types/Directory";
+} from "#batiment/environments/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 function isWithin(path: Directory, dir: Directory): boolean {
   return path === dir || path.startsWith(`${dir}/`);

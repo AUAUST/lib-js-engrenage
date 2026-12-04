@@ -5,8 +5,8 @@ import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { createRolePreset, entry, type Role } from "@auaust/engrenage/roles";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 const operations = createRolePreset({
   name: "operations",
@@ -61,8 +61,8 @@ async function createLinter({
       type: "module",
       devDependencies,
       imports: {
-        "#foundation/*": "./src/foundation/*.ts",
-        "#project/*": "./src/project/*.ts",
+        "#foundation/*": "./src/foundation/*",
+        "#project/*": "./src/project/*",
       },
     }),
     "engrenage.config.ts": `export default { preset: "library", environments: { ${environments} }, structure: { effects: { ${effects} } }, src: { roles: ${renderCodeRoles(entry(), operations(), bootstrap(), handlers(), ...roles)}, structure: { layers: ["foundation", "project"] } } };\n`,
@@ -103,9 +103,9 @@ async function createLinter({
     }),
     "node_modules/valibot/index.d.ts": "export declare function string(): void;\n",
     "src/env.d.ts": "declare const shopify: { i18n: { locale: string } };\n",
-    "src/foundation/base/index.ts": 'export { helper } from "#foundation/base/utils/helper";\nexport { act } from "#foundation/base/operations/act";\nexport { define } from "#foundation/base/operations/define";\n',
+    "src/foundation/base/index.ts": 'export { helper } from "#foundation/base/utils/helper.ts";\nexport { act } from "#foundation/base/operations/act.ts";\nexport { define } from "#foundation/base/operations/define.ts";\n',
     "src/foundation/base/operations/define.ts": "/**\n * @confined\n */\nexport function define() {}\n",
-    "src/foundation/base/entry.ts": 'export * from "#foundation/base/index";\n',
+    "src/foundation/base/entry.ts": 'export * from "#foundation/base/index.ts";\n',
     "src/foundation/base/utils/helper.ts": "export function helper() {}\n",
     "src/foundation/base/operations/act.ts": "export function act() {}\n",
     "src/foundation/base/bootstrap/boot.ts": "export function boot() {}\n",
@@ -177,21 +177,21 @@ function invoking(specifier: string, name: string) {
   return `import { ${name} } from "${specifier}";\n\nexport function value() {\n  return ${name}();\n}\n`;
 }
 
-const act = 'import { act } from "#foundation/base/index";\n\n';
+const act = 'import { act } from "#foundation/base/index.ts";\n\n';
 
 describe("import effects", () => {
   test("charge an invocation to the position running it, and a read nothing", async () => {
     const lint = await createLinter();
 
     expect(
-      await lint(handler, invoking("#foundation/base/index", "act")),
+      await lint(handler, invoking("#foundation/base/index.ts", "act")),
     ).toEqual([]);
 
     expect(await lint(handler, `${act}export const run = act;\n`)).toEqual([]);
 
     const [
       evaluated,
-    ] = await lint(handler, importing("#foundation/base/index", "act"));
+    ] = await lint(handler, importing("#foundation/base/index.ts", "act"));
 
     expect(evaluated).toContain("`act`");
     expect(evaluated).toContain("during evaluation");
@@ -199,13 +199,13 @@ describe("import effects", () => {
 
     const [
       invoked,
-    ] = await lint(utility, invoking("#foundation/base/index", "act"));
+    ] = await lint(utility, invoking("#foundation/base/index.ts", "act"));
 
     expect(invoked).toContain("during invocation");
     expect(invoked).toContain("(confined)");
 
     expect(
-      await lint(utility, importing("#foundation/base/index", "helper")),
+      await lint(utility, importing("#foundation/base/index.ts", "helper")),
     ).toEqual([]);
   });
 
@@ -259,7 +259,7 @@ describe("import effects", () => {
   test("charge a dynamic import by the position running it", async () => {
     const lint = await createLinter();
 
-    const boot = "#foundation/base/bootstrap/boot";
+    const boot = "#foundation/base/bootstrap/boot.ts";
 
     expect(
       await lint(
@@ -291,7 +291,7 @@ describe("import effects", () => {
   test("charge only the exports a dynamic import's module is seen invoking", async () => {
     const lint = await createLinter();
 
-    const base = "#foundation/base/index";
+    const base = "#foundation/base/index.ts";
 
     function within(body: string) {
       return `export async function own() {\n  ${body}\n}\n`;
@@ -300,7 +300,9 @@ describe("import effects", () => {
     expect(
       await lint(
         utility,
-        within('return (await import("#foundation/program/index")).default;'),
+        within(
+          'return (await import("#foundation/program/index.ts")).default;',
+        ),
       ),
     ).toEqual([]);
 
@@ -332,8 +334,8 @@ describe("import effects", () => {
     const lint = await createLinter();
 
     for (const specifier of [
-      "#foundation/base/index",
-      "#foundation/base/entry",
+      "#foundation/base/index.ts",
+      "#foundation/base/entry.ts",
     ]) {
       const namespace = `import * as base from "${specifier}";\n\n`;
 
@@ -375,7 +377,7 @@ describe("import effects", () => {
     expect(
       await lint(
         "src/project/feature/utils/index.ts",
-        importing("#foundation/base/operations/act", "act"),
+        importing("#foundation/base/operations/act.ts", "act"),
       ),
     ).toHaveLength(1);
   });
@@ -384,7 +386,7 @@ describe("import effects", () => {
     const lint = await createLinter();
 
     expect(
-      await lint(constants, importing("#project/feature/utils/own", "own")),
+      await lint(constants, importing("#project/feature/utils/own.ts", "own")),
     ).toHaveLength(2);
 
     const inserted = await createLinter({
@@ -399,7 +401,7 @@ describe("import effects", () => {
       ],
     });
 
-    const trace = importing("#project/feature/logging/trace", "trace");
+    const trace = importing("#project/feature/logging/trace.ts", "trace");
 
     expect(await inserted(utility, trace)).toEqual([]);
     expect(await inserted(constants, trace)).toHaveLength(2);
@@ -419,12 +421,12 @@ describe("import effects", () => {
     const read = "src/project/feature/observing/read.ts";
 
     expect(
-      await lint(read, invoking("#foundation/base/index", "helper")),
+      await lint(read, invoking("#foundation/base/index.ts", "helper")),
     ).toEqual([]);
 
     const [
       message,
-    ] = await lint(read, invoking("#foundation/base/index", "act"));
+    ] = await lint(read, invoking("#foundation/base/index.ts", "act"));
 
     expect(message).toContain("(observing)");
   });
@@ -537,7 +539,7 @@ describe("import effects", () => {
   test("charge side-effect imports and re-exports their target's evaluation, and skip unresolved specifiers", async () => {
     const lint = await createLinter();
 
-    const boot = "#foundation/base/bootstrap/boot";
+    const boot = "#foundation/base/bootstrap/boot.ts";
 
     expect(await lint(utility, `import "${boot}";\n`)).toEqual([
       expect.stringContaining(`(effectful evaluation)`),
@@ -556,19 +558,19 @@ describe("import effects", () => {
     expect(
       await lint(
         utility,
-        'export { act } from "#foundation/base/operations/act";\n',
+        'export { act } from "#foundation/base/operations/act.ts";\n',
       ),
     ).toEqual([]);
 
     expect(
       await lint(
         utility,
-        importing("#foundation/base/operations/missing", "act"),
+        importing("#foundation/base/operations/missing.ts", "act"),
       ),
     ).toEqual([]);
 
     expect(
-      await lint(utility, 'import "#foundation/base/operations/missing";\n'),
+      await lint(utility, 'import "#foundation/base/operations/missing.ts";\n'),
     ).toEqual([]);
   });
 
@@ -577,7 +579,7 @@ describe("import effects", () => {
       effects: 'fallback: { project: "effectful" }',
     });
 
-    const polyfill = 'import "#foundation/base/bootstrap/polyfill";\n';
+    const polyfill = 'import "#foundation/base/bootstrap/polyfill.ts";\n';
 
     expect(
       await lint("src/foundation/base/bootstrap/boot.ts", polyfill),
@@ -590,7 +592,7 @@ describe("import effects", () => {
     ]);
 
     expect(
-      await lint(utility, 'import "#foundation/base/operations/missing";\n'),
+      await lint(utility, 'import "#foundation/base/operations/missing.ts";\n'),
     ).toEqual([expect.stringContaining("a module lint cannot rank")]);
   });
 
@@ -626,7 +628,7 @@ describe("import effects", () => {
     expect(
       await lint(
         "src/project/feature/inert/none.ts",
-        'import "#project/feature/constants";\n',
+        'import "#project/feature/constants.ts";\n',
       ),
     ).toEqual([
       expect.stringContaining("(pure evaluation)"),
@@ -637,7 +639,7 @@ describe("import effects", () => {
   test("rank a file at a role's root by the nested role its name matches", async () => {
     const lint = await createLinter({ roles: [config()] });
 
-    const run = importing("#foundation/base/index", "act");
+    const run = importing("#foundation/base/index.ts", "act");
 
     expect(
       await lint("src/project/feature/config/featureSchema.ts", run),
@@ -653,7 +655,7 @@ describe("import effects", () => {
       roles: [observing()],
     });
 
-    const read = 'import { read } from "#project/feature/observing/read";\n\n';
+    const read = 'import { read } from "#project/feature/observing/read.ts";\n\n';
 
     expect(
       await lint(
@@ -672,7 +674,7 @@ describe("import effects", () => {
     ]);
 
     expect(
-      await lint(handler, importing("#foundation/base/index", "define")),
+      await lint(handler, importing("#foundation/base/index.ts", "define")),
     ).toEqual([]);
   });
 
@@ -949,7 +951,7 @@ describe("import effects", () => {
       expect.stringContaining("created inside one tagged pure invokes `act`"),
     ]);
 
-    const passing = 'import { act, helper } from "#foundation/base/index";\n\nfunction register(fn: () => void) {\n  return fn;\n}\n\nregister(act);\nregister(helper);\n';
+    const passing = 'import { act, helper } from "#foundation/base/index.ts";\n\nfunction register(fn: () => void) {\n  return fn;\n}\n\nregister(act);\nregister(helper);\n';
 
     expect(await lint(utility, passing)).toEqual([]);
 

@@ -1,6 +1,6 @@
-import { spawnProcess } from "#foundation/processes/index";
-import type { GateResult } from "#project/gate/ports/GateResult";
-import type { Directory } from "#types/Directory";
+import { spawnProcess } from "#foundation/processes/index.ts";
+import type { GateResult } from "#project/gate/ports/GateResult.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function runGateProcess(
   root: Directory,

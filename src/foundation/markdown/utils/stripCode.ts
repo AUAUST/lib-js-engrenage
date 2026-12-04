@@ -1,4 +1,4 @@
-import { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges";
+import { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges.ts";
 
 /**
  * Returns the prose of `text`, each code block and code span replaced by a space

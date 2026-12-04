@@ -3,7 +3,7 @@ import type { Rule, Scope } from "eslint";
 
 import { isObject } from "@auaust/toolkit";
 
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 
 const message = "Use a bare `return;` instead of `return undefined;` in a function with a return type annotation.";
 

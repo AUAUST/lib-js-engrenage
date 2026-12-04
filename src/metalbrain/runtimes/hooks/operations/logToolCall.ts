@@ -5,20 +5,20 @@ import {
   callsExtension,
   mainAgent,
   statsDirectory,
-} from "#metalbrain/runtimes/hooks/constants";
-import { readIssuingMessage } from "#metalbrain/runtimes/hooks/operations/readIssuingMessage";
-import { readModelFacts } from "#metalbrain/runtimes/hooks/operations/readModelFacts";
-import { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber";
-import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile";
-import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord";
-import { isText } from "#metalbrain/runtimes/hooks/utils/isText";
-import { priceMessage } from "#metalbrain/runtimes/hooks/utils/priceMessage";
-import { resolveStartFile } from "#metalbrain/runtimes/hooks/utils/resolveStartFile";
-import { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript";
-import type { HookContext } from "#metalbrain/runtimes/types/HookContext";
-import type { ToolCall } from "#metalbrain/runtimes/types/ToolCall";
-import type { ToolPayload } from "#metalbrain/runtimes/types/ToolPayload";
-import type { File } from "#types/File";
+} from "#metalbrain/runtimes/hooks/constants.ts";
+import { readIssuingMessage } from "#metalbrain/runtimes/hooks/operations/readIssuingMessage.ts";
+import { readModelFacts } from "#metalbrain/runtimes/hooks/operations/readModelFacts.ts";
+import { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber.ts";
+import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile.ts";
+import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
+import { isText } from "#metalbrain/runtimes/hooks/utils/isText.ts";
+import { priceMessage } from "#metalbrain/runtimes/hooks/utils/priceMessage.ts";
+import { resolveStartFile } from "#metalbrain/runtimes/hooks/utils/resolveStartFile.ts";
+import { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript.ts";
+import type { HookContext } from "#metalbrain/runtimes/types/HookContext.ts";
+import type { ToolCall } from "#metalbrain/runtimes/types/ToolCall.ts";
+import type { ToolPayload } from "#metalbrain/runtimes/types/ToolPayload.ts";
+import type { File } from "#types/File.ts";
 
 const shellTool = "Bash";
 

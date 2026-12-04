@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { createFilesystem } from "#foundation/filesystem/index";
-import { backlog } from "#metalbrain/backlog/constants";
-import { renameLegacyRecordIds } from "#metalbrain/kinds/index";
-import { discarded } from "#metalbrain/logs/constants";
-import { findRecord } from "#metalbrain/records/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { backlog } from "#metalbrain/backlog/constants.ts";
+import { renameLegacyRecordIds } from "#metalbrain/kinds/index.ts";
+import { discarded } from "#metalbrain/logs/constants.ts";
+import { findRecord } from "#metalbrain/records/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 describe("renameLegacyRecordIds", () => {
   test("renames every former ID, maps it and rewrites its quotes, keeping one each kind shares", async () => {

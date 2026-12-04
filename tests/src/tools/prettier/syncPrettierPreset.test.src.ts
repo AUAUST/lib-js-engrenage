@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { syncPrettierPreset } from "#tools/prettier/setup/syncPrettierPreset";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { syncPrettierPreset } from "#tools/prettier/setup/syncPrettierPreset.ts";
 
 async function syncPrettierKey(prettier: string): Promise<unknown> {
   const project = createTemporaryProject({

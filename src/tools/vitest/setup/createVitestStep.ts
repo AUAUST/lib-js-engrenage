@@ -1,5 +1,5 @@
 import { vitest } from "#constants";
-import { hasConfigFile, type Step } from "#project/steps/index";
+import { hasConfigFile, type Step } from "#project/steps/index.ts";
 
 export function createVitestStep(): Step {
   return {

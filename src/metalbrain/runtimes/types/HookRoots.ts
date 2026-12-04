@@ -1,4 +1,4 @@
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 /**
  * The markers ending a hook command's walk up to the project root: the

@@ -3,20 +3,20 @@ import { join } from "node:path";
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
 import { project as pluginPrefix } from "#constants";
-import { resolveWithin } from "#foundation/filesystem/index";
-import { resolveBuildTarget } from "#project/baseline/index";
-import { emittedManifestFile } from "#project/build/constants";
-import { relativeToScope, type LoadedConfig } from "#project/config/index";
+import { resolveWithin } from "#foundation/filesystem/index.ts";
+import { resolveBuildTarget } from "#project/baseline/index.ts";
+import { emittedManifestFile } from "#project/build/constants.ts";
+import { relativeToScope, type LoadedConfig } from "#project/config/index.ts";
 import {
   createDefine,
   resolveEntriesRuntime,
   type ResolvedSource,
-} from "#project/environments/index";
-import { listImportedScopes } from "#project/structure/index";
-import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin";
-import type { Config } from "#tools/vite/types/Config";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
+} from "#project/environments/index.ts";
+import { listImportedScopes } from "#project/structure/index.ts";
+import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin.ts";
+import type { Config } from "#tools/vite/types/Config.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
 
 function resolveScopeDirectory(
   config: LoadedConfig,

@@ -1,4 +1,4 @@
-import type { WordCapKind } from "#metalbrain/facts/index";
+import type { WordCapKind } from "#metalbrain/facts/index.ts";
 
 /**
  * A text whose word count exceeds the word cap of its `Kind`.

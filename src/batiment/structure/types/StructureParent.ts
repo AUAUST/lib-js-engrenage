@@ -1,7 +1,7 @@
-import type { RoleLocation } from "#batiment/roles/index";
-import type { MirrorRoot } from "#batiment/structure/types/MirrorRoot";
-import type { StructureKind } from "#batiment/structure/types/StructureKind";
-import type { StructureSource } from "#batiment/structure/types/StructureSource";
+import type { RoleLocation } from "#batiment/roles/index.ts";
+import type { MirrorRoot } from "#batiment/structure/types/MirrorRoot.ts";
+import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
+import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";
 
 export interface StructureParent {
   readonly kind: StructureKind | "root";

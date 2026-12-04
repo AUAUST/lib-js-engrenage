@@ -24,19 +24,19 @@ import {
   relativeWithin,
   resolveWithin,
   writeFileAtomically,
-} from "#foundation/filesystem/index";
-import { splitFrontmatter } from "#foundation/markdown/index";
+} from "#foundation/filesystem/index.ts";
+import { splitFrontmatter } from "#foundation/markdown/index.ts";
 import {
   isSameIssue,
   type IssueLocation,
-} from "#tools/github/issues/contract/index";
-import { refreshIssue } from "#tools/github/issues/reads/operations/refreshIssue";
-import type { IssueCache } from "#tools/github/issues/reads/apis/IssueCache";
-import type { CachedComment } from "#tools/github/issues/reads/types/CachedComment";
-import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy";
-import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#tools/github/issues/contract/index.ts";
+import { refreshIssue } from "#tools/github/issues/reads/operations/refreshIssue.ts";
+import type { IssueCache } from "#tools/github/issues/reads/apis/IssueCache.ts";
+import type { CachedComment } from "#tools/github/issues/reads/types/CachedComment.ts";
+import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy.ts";
+import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const stateSchema = picklist(["open", "closed"]);
 

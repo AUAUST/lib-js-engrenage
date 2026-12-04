@@ -1,5 +1,5 @@
-import { ensureIncludes } from "#foundation/processes/index";
-import { nativeConfigLoader } from "#tools/vite/constants";
+import { ensureIncludes } from "#foundation/processes/index.ts";
+import { nativeConfigLoader } from "#tools/vite/constants.ts";
 
 /**
  * Adds the native config loader to Vitest's `args` while Node strips TypeScript

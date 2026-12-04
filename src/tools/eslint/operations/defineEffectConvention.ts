@@ -6,15 +6,15 @@ import {
   chargeEffect,
   type EffectCeilings,
   type EffectCost,
-} from "#batiment/effects/index";
+} from "#batiment/effects/index.ts";
 import {
   collectEffectCharges,
   type EffectCharge,
   type EffectDeclaration,
-} from "#tools/eslint/effects/index";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
-import type { Convention } from "#tools/eslint/ports/Convention";
+} from "#tools/eslint/effects/index.ts";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
+import type { Convention } from "#tools/eslint/ports/Convention.ts";
 
 /**
  * Creates a convention judging the effect charges of each file of a ranked role:

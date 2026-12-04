@@ -9,8 +9,8 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { stateDirectory } from "#project/config/constants";
-import type { File } from "#types/File";
+import { stateDirectory } from "#project/config/constants.ts";
+import type { File } from "#types/File.ts";
 
 export const emittedManifestFile = "emitted.json";
 

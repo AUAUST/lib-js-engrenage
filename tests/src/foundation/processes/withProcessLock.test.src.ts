@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError";
-import { withProcessLock } from "#foundation/processes/operations/withProcessLock";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
+import { withProcessLock } from "#foundation/processes/operations/withProcessLock.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const signalListenersAtLink = vi.hoisted((): number[] => []);
 

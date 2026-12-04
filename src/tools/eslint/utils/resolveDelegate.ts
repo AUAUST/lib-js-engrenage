@@ -5,10 +5,10 @@ import { includes } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 import { create, entries } from "@auaust/toolkit/object";
 
-import { findUpstreamRule } from "#tools/eslint/utils/findUpstreamRule";
-import type { Delegate } from "#tools/eslint/ports/Delegate";
-import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor";
-import type { RuleModule } from "#tools/eslint/types/RuleModule";
+import { findUpstreamRule } from "#tools/eslint/utils/findUpstreamRule.ts";
+import type { Delegate } from "#tools/eslint/ports/Delegate.ts";
+import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor.ts";
+import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
 
 function mergeOption(defaults: unknown, override: unknown): unknown {
   if (override === undefined) {

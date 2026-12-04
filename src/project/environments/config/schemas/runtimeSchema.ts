@@ -1,6 +1,6 @@
 import { engrenage } from "#constants";
-import { declare, declareObject } from "#foundation/options/index";
-import { nodeMajorSchema } from "#project/baseline/index";
+import { declare, declareObject } from "#foundation/options/index.ts";
+import { nodeMajorSchema } from "#project/baseline/index.ts";
 
 import manifest from "#package.json" with { type: "json" };
 

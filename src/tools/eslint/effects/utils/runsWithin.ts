@@ -1,7 +1,7 @@
 import type { Scope, SourceCode } from "eslint";
 
-import { accessOf } from "#tools/eslint/effects/utils/accessOf";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 function bindingsOf(
   sourceCode: SourceCode,

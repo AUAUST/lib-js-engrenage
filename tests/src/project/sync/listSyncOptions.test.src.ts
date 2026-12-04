@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/index";
-import { listSyncOptions } from "#project/sync/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { loadConfig } from "#project/config/index.ts";
+import { listSyncOptions } from "#project/sync/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 async function listTargets(
   devDependencies: Readonly<Record<string, string>>,

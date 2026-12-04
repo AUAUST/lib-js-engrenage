@@ -2,9 +2,9 @@ import type {
   EffectOperation,
   EffectPosition,
   EffectTarget,
-} from "#batiment/effects/index";
-import type { EffectHint } from "#tools/eslint/effects/types/EffectHint";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+} from "#batiment/effects/index.ts";
+import type { EffectHint } from "#tools/eslint/effects/types/EffectHint.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 /**
  * An operation the linted code runs on a ranked target, judged by the

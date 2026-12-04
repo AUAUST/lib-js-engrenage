@@ -10,22 +10,22 @@ import {
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { reexportSchema, roleSchema } from "#batiment/roles/index";
-import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind";
-import { debtSchema } from "#batiment/scopes/config/schemas/debtSchema";
-import { domainExportsSchema } from "#batiment/scopes/config/schemas/domainExportsSchema";
-import { namespaceImportsSchema } from "#batiment/scopes/config/schemas/namespaceImportsSchema";
-import { schemaReferenceSchema } from "#batiment/scopes/config/schemas/schemaReferenceSchema";
-import { structureKeySchema } from "#batiment/scopes/config/schemas/structureKeySchema";
+import { reexportSchema, roleSchema } from "#batiment/roles/index.ts";
+import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind.ts";
+import { debtSchema } from "#batiment/scopes/config/schemas/debtSchema.ts";
+import { domainExportsSchema } from "#batiment/scopes/config/schemas/domainExportsSchema.ts";
+import { namespaceImportsSchema } from "#batiment/scopes/config/schemas/namespaceImportsSchema.ts";
+import { schemaReferenceSchema } from "#batiment/scopes/config/schemas/schemaReferenceSchema.ts";
+import { structureKeySchema } from "#batiment/scopes/config/schemas/structureKeySchema.ts";
 import {
   declare,
   declareObject,
   declareRecord,
   unset,
   type Declaration,
-} from "#foundation/options/index";
-import type { DomainDeclaration } from "#batiment/scopes/types/DomainDeclaration";
-import type { NamespaceDeclaration } from "#batiment/scopes/types/NamespaceDeclaration";
+} from "#foundation/options/index.ts";
+import type { DomainDeclaration } from "#batiment/scopes/types/DomainDeclaration.ts";
+import type { NamespaceDeclaration } from "#batiment/scopes/types/NamespaceDeclaration.ts";
 
 type NodeDeclaration<Output> = Declaration<unknown, Output, unknown>;
 

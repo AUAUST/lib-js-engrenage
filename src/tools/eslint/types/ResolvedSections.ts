@@ -1,6 +1,6 @@
-import type { ConfigKey } from "#project/config/index";
-import type { ConventionSections } from "#tools/eslint/types/ConventionSections";
-import type { ConventionValues } from "#tools/eslint/types/ConventionValues";
+import type { ConfigKey } from "#project/config/index.ts";
+import type { ConventionSections } from "#tools/eslint/types/ConventionSections.ts";
+import type { ConventionValues } from "#tools/eslint/types/ConventionValues.ts";
 
 export interface ResolvedSections {
   has(key: ConfigKey): boolean;

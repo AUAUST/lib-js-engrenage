@@ -1,5 +1,5 @@
-import type { BoundaryCause } from "#batiment/structure/types/BoundaryCause";
-import type { LineageMember } from "#batiment/structure/types/LineageMember";
+import type { BoundaryCause } from "#batiment/structure/types/BoundaryCause.ts";
+import type { LineageMember } from "#batiment/structure/types/LineageMember.ts";
 
 /**
  * Why `from` may not import its sibling `to` under their parent `container`:

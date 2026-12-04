@@ -1,12 +1,12 @@
 import { nullish, number, object, string } from "valibot";
 
-import { validate } from "#foundation/options/index";
+import { validate } from "#foundation/options/index.ts";
 import {
   splitRepository,
   type GithubClient,
-} from "#tools/github/issues/api/index";
-import type { IssueLocation } from "#tools/github/issues/contract/index";
-import type { IssueLookup } from "#tools/github/issues/drafts/apis/IssueLookup";
+} from "#tools/github/issues/api/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLookup } from "#tools/github/issues/drafts/apis/IssueLookup.ts";
 
 const issueSchema = object({
   id: number(),

@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter";
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
 
 const definer = fileURLToPath(
   new URL("../../../../src/tools/eslint/index.ts", import.meta.url),

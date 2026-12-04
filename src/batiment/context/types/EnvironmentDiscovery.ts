@@ -2,7 +2,7 @@ import type {
   EnvironmentInstance,
   EnvironmentPlacements,
   RegisteredEnvironment,
-} from "#batiment/environments/index";
+} from "#batiment/environments/index.ts";
 
 export interface EnvironmentDiscovery {
   readonly registered: readonly RegisteredEnvironment[];

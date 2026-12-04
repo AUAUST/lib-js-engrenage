@@ -1,9 +1,9 @@
 import { successMessage } from "#constants";
-import { collectChanges } from "#project/sync/operations/collectChanges";
-import { reportSyncResults } from "#project/sync/operations/reportSyncResults";
-import { formatSyncFailure } from "#project/sync/utils/formatSyncFailure";
-import type { LoadedConfig } from "#project/config/index";
-import type { SyncFailure } from "#project/sync/types/SyncFailure";
+import { collectChanges } from "#project/sync/operations/collectChanges.ts";
+import { reportSyncResults } from "#project/sync/operations/reportSyncResults.ts";
+import { formatSyncFailure } from "#project/sync/utils/formatSyncFailure.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { SyncFailure } from "#project/sync/types/SyncFailure.ts";
 
 export async function settleChanges(
   config: LoadedConfig,

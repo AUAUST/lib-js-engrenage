@@ -2,13 +2,13 @@ import { spawnSync } from "node:child_process";
 
 import { afterEach, expect, test, vi } from "vitest";
 
-import { program, runProgram } from "#nexus/cli/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getExecutable } from "#tests/utils/getExecutable";
-import { readHookOutput } from "#tests/utils/readHookOutput";
+import { program, runProgram } from "#nexus/cli/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getExecutable } from "#tests/utils/getExecutable.ts";
+import { readHookOutput } from "#tests/utils/readHookOutput.ts";
 
-import metalbrain from "#bin/metalbrain/index";
+import metalbrain from "#bin/metalbrain/index.ts";
 
 vi.mock("node:stream/consumers", () => {
   return {
@@ -26,7 +26,7 @@ vi.mock("node:stream/consumers", () => {
 
 afterEach(() => {
   process.exitCode = undefined;
-  vi.doUnmock("#tools/metalbrain/operations/guardClaudeDispatch");
+  vi.doUnmock("#tools/metalbrain/operations/guardClaudeDispatch.ts");
 });
 
 function runGuard(input: string, cwd?: string) {
@@ -98,7 +98,7 @@ test(
 );
 
 test("a dispatch guard failing to load reaches the fail-open handler", async () => {
-  vi.doMock("#tools/metalbrain/operations/guardClaudeDispatch", () => {
+  vi.doMock("#tools/metalbrain/operations/guardClaudeDispatch.ts", () => {
     throw new Error("guard failed to load");
   });
 

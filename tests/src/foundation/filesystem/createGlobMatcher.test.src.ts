@@ -2,8 +2,8 @@ import { matchesGlob } from "node:path";
 
 import { expect, test } from "vitest";
 
-import { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher";
-import { escapeGlob } from "#foundation/filesystem/utils/escapeGlob";
+import { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher.ts";
+import { escapeGlob } from "#foundation/filesystem/utils/escapeGlob.ts";
 
 const globs = [
   "theme/assets/d-a.js",

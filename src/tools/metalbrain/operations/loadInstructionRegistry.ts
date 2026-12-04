@@ -1,9 +1,9 @@
 import {
   createInstructionRegistry,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index";
-import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts";
-import type { LoadedConfig } from "#project/config/index";
+} from "#metalbrain/instructions/index.ts";
+import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 const registries = new WeakMap<LoadedConfig, Promise<InstructionRegistry>>();
 

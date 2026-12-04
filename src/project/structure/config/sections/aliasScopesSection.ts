@@ -1,21 +1,21 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { freeze, getOwn, record, values } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { declareSection } from "#foundation/options/index";
-import { dataNamespaceKind } from "#project/environments/constants";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import { dataNamespaceKind } from "#project/environments/constants.ts";
 import {
   aliasesSchema,
   createLanguageExtensions,
   type LanguageEntry,
-} from "#project/environments/index";
-import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage";
-import { resolveAliases } from "#project/structure/operations/resolveAliases";
-import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind";
-import type { LoadedContext } from "#batiment/context/index";
-import type { Scope } from "#batiment/scopes/index";
-import type { ResolvedAliases } from "#batiment/structure/index";
-import type { ConfigResolver } from "#project/config/index";
+} from "#project/environments/index.ts";
+import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage.ts";
+import { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
+import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";
+import type { LoadedContext } from "#batiment/context/index.ts";
+import type { Scope } from "#batiment/scopes/index.ts";
+import type { ResolvedAliases } from "#batiment/structure/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 async function resolveWorkspaceAliases({
   config,

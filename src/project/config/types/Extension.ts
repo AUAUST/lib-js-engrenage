@@ -1,11 +1,11 @@
 import type {
   ExtensionShape,
   SlotDeclaration,
-} from "#foundation/extensions/index";
-import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration";
-import type { ExtensionActivation } from "#project/config/types/ExtensionActivation";
-import type { FileResource } from "#project/config/types/FileResource";
-import type { KeyDeclaration } from "#project/config/types/KeyDeclaration";
+} from "#foundation/extensions/index.ts";
+import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration.ts";
+import type { ExtensionActivation } from "#project/config/types/ExtensionActivation.ts";
+import type { FileResource } from "#project/config/types/FileResource.ts";
+import type { KeyDeclaration } from "#project/config/types/KeyDeclaration.ts";
 
 /**
  * An engrenage extension: the config keys, slots, file resources and parts,

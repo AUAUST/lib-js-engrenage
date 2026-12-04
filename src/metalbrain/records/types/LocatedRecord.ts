@@ -1,5 +1,5 @@
-import type { FoundRecord } from "#metalbrain/records/types/FoundRecord";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import type { FoundRecord } from "#metalbrain/records/types/FoundRecord.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * An entry found from the ID a command was given, possibly a former one: that

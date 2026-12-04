@@ -1,5 +1,5 @@
-import type { HelpListing } from "#nexus/cli/types/HelpListing";
-import type { HelpOption } from "#nexus/cli/types/HelpOption";
+import type { HelpListing } from "#nexus/cli/types/HelpListing.ts";
+import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
 
 /**
  * Everything a program's help states of the commands under a path.

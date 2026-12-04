@@ -2,12 +2,12 @@ import { describe, expect, test } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { gateIdentity } from "#tests/constants";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createGateRepository } from "#tests/utils/createGateRepository";
-import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop";
-import { runGate } from "#workflows/gate/operations/runGate";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { gateIdentity } from "#tests/constants.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createGateRepository } from "#tests/utils/createGateRepository.ts";
+import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
+import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 describe("runGate", { timeout: binaryTimeout }, () => {
   test("keeps failing-stop escapes separate for runtime, session and agent", async () => {

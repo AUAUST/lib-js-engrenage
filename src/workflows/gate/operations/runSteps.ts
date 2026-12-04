@@ -1,12 +1,12 @@
 import { iterable } from "@auaust/toolkit";
 import { filter, map } from "@auaust/toolkit/array";
 
-import { measureGateTask } from "#workflows/gate/operations/measureGateTask";
-import type { GateChanges, GateResult } from "#project/gate/index";
-import type { GateStep } from "#workflows/gate/apis/GateStep";
-import type { GateEntry } from "#workflows/gate/types/GateEntry";
-import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming";
-import type { StepsOutcome } from "#workflows/gate/types/StepsOutcome";
+import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
+import type { GateChanges, GateResult } from "#project/gate/index.ts";
+import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
+import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
+import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming.ts";
+import type { StepsOutcome } from "#workflows/gate/types/StepsOutcome.ts";
 
 interface StepOutcome {
   readonly failure: GateEntry | undefined;

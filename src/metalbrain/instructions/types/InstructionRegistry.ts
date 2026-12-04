@@ -1,4 +1,4 @@
-import type { RegisteredInstruction } from "#metalbrain/instructions/types/RegisteredInstruction";
+import type { RegisteredInstruction } from "#metalbrain/instructions/types/RegisteredInstruction.ts";
 
 /**
  * The instruction registry's entries in their order: built-ins in their listed

@@ -2,10 +2,10 @@ import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
 import { map } from "@auaust/toolkit/array";
 
-import { isMultiline } from "#tools/prettier/utils/isMultiline";
-import { visitNodes } from "#tools/prettier/utils/visitNodes";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit";
+import { isMultiline } from "#tools/prettier/utils/isMultiline.ts";
+import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
+import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
+import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
 
 function collectObjects(
   nodes: readonly (TSESTree.Node | null)[],

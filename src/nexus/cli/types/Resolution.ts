@@ -1,7 +1,7 @@
-import type { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues";
+import type { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
 
 interface ResolvedInvocation {
   readonly kind: "invocation";

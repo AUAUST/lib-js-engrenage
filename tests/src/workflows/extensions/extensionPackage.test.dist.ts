@@ -9,11 +9,11 @@ import { describe, expect, test } from "vitest";
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
 import { entries } from "@auaust/toolkit/object";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getExecutable } from "#tests/utils/getExecutable";
-import { getFixture } from "#tests/utils/getFixture";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getExecutable } from "#tests/utils/getExecutable.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 const run = promisify(execFile);
 

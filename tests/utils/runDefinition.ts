@@ -1,11 +1,11 @@
 import { onTestFinished } from "vitest";
 
-import { program, type CommandDeclaration } from "#nexus/cli/index";
-import { executeProgram } from "#nexus/cli/operations/executeProgram";
-import { resolveRun } from "#nexus/cli/operations/resolveRun";
-import { runContext } from "#nexus/cli/operations/runContext";
-import { createRunScope } from "#tests/utils/createRunScope";
-import { createTestReporter } from "#tests/utils/createTestReporter";
+import { program, type CommandDeclaration } from "#nexus/cli/index.ts";
+import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
+import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
+import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { createRunScope } from "#tests/utils/createRunScope.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 
 export async function runDefinition(
   declaration: CommandDeclaration,

@@ -1,5 +1,5 @@
-import type { JsonValue } from "#foundation/json/index";
-import type { GlobalScope } from "#project/config/types/GlobalScope";
+import type { JsonValue } from "#foundation/json/index.ts";
+import type { GlobalScope } from "#project/config/types/GlobalScope.ts";
 
 export interface ResolvedDefinition {
   readonly kind: "definition";

@@ -4,18 +4,18 @@ import { describe, expect, test } from "vitest";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { getFixture } from "#tests/utils/getFixture";
-import { recordLoadedModules } from "#tests/utils/recordLoadedModules";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { recordLoadedModules } from "#tests/utils/recordLoadedModules.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 
 const allowed = /\/(?:extension|constants)\.ts$/u;
 
 const definers = {
-  eslint: "#tools/eslint/config/defineEslintConfig",
-  prettier: "#tools/prettier/config/definePrettierConfig",
-  tsdown: "#tools/tsdown/config/defineTsdownConfig",
-  vite: "#tools/vite/config/defineViteConfig",
+  eslint: "#tools/eslint/config/defineEslintConfig.ts",
+  prettier: "#tools/prettier/config/definePrettierConfig.ts",
+  tsdown: "#tools/tsdown/config/defineTsdownConfig.ts",
+  vite: "#tools/vite/config/defineViteConfig.ts",
 };
 
 async function recordLoadedFiles(script: string): Promise<string[]> {
@@ -39,7 +39,7 @@ function within(files: readonly string[], directory: string, except?: string) {
 describe("lazy loading", () => {
   test("loads only the extensions and constants of the domains a config reads through its registry", async () => {
     const files = await recordLoadedFiles(
-      `const { loadConfig } = await import("#project/config/index");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nconfig.context.registry.list("slots");`,
+      `const { loadConfig } = await import("#project/config/index.ts");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nconfig.context.registry.list("slots");`,
     );
 
     expect(files).toContain("src/tools/git/extension.ts");
@@ -55,7 +55,7 @@ describe("lazy loading", () => {
 
   test("loads no tool engine while locating the file resources", async () => {
     const files = await recordLoadedFiles(
-      `const { loadConfig } = await import("#project/config/index");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.resolve("resources");`,
+      `const { loadConfig } = await import("#project/config/index.ts");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.resolve("resources");`,
     );
 
     const engines = /^src\/tools\/[^/]+\/(?:setup|adapters|plugins|conventions|rules)\/|(?:^|\/)node_modules\/(?:eslint|prettier|tsdown|vite|jscpd)\//u;
@@ -65,7 +65,7 @@ describe("lazy loading", () => {
 
   test("loads no ESLint module while importing the ESLint role presets", async () => {
     const files = await recordLoadedFiles(
-      `await import("#tools/eslint/roles/entry");`,
+      `await import("#tools/eslint/roles/entry.ts");`,
     );
 
     expect(files).toContain("src/tools/eslint/roles/operations/extension.ts");
@@ -79,7 +79,7 @@ describe("lazy loading", () => {
 
   test("loads no gate run while listing the gate steps", async () => {
     const files = await recordLoadedFiles(
-      `const { loadConfig } = await import("#project/config/index");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.context.registry.contributions("gate.steps", config);`,
+      `const { loadConfig } = await import("#project/config/index.ts");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.context.registry.contributions("gate.steps", config);`,
     );
 
     const contributors = [
@@ -100,7 +100,7 @@ describe("lazy loading", () => {
         `await import(${JSON.stringify(definer)});`,
       );
 
-      expect(files).toContain(`src/${definer.slice(1)}.ts`);
+      expect(files).toContain(`src/${definer.slice(1)}`);
 
       const foreign = within(files, "src/tools/", `src/tools/${tool}/`);
 

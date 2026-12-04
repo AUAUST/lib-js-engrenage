@@ -1,5 +1,5 @@
-import { commandContribution } from "#workflows/cli/constants";
-import type { Extension } from "#project/config/index";
+import { commandContribution } from "#workflows/cli/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Owns the `cli.commands` slot and the `debug` config key, read from
@@ -18,7 +18,7 @@ export default {
         async load() {
           const {
             debugSection,
-          } = await import("#workflows/cli/config/sections/debugSection");
+          } = await import("#workflows/cli/config/sections/debugSection.ts");
 
           return debugSection;
         },

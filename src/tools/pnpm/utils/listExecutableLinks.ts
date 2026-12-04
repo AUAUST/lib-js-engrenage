@@ -3,9 +3,12 @@ import { join, relative } from "node:path";
 import { entries } from "@auaust/toolkit/object";
 import { isString } from "@auaust/toolkit/string";
 
-import { executablesDirectory, modulesDirectory } from "#tools/pnpm/constants";
-import type { PackageManifest } from "#tools/pnpm/types/PackageManifest";
-import type { Directory } from "#types/Directory";
+import {
+  executablesDirectory,
+  modulesDirectory,
+} from "#tools/pnpm/constants.ts";
+import type { PackageManifest } from "#tools/pnpm/types/PackageManifest.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Each executable of `bin` as `root` installs it: its path in `node_modules/.bin`

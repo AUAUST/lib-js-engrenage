@@ -1,6 +1,6 @@
-import type { CachedIssue } from "#tools/github/issues/reads/types/CachedIssue";
-import type { LocatedCopy } from "#tools/github/issues/reads/types/LocatedCopy";
-import type { File } from "#types/File";
+import type { CachedIssue } from "#tools/github/issues/reads/types/CachedIssue.ts";
+import type { LocatedCopy } from "#tools/github/issues/reads/types/LocatedCopy.ts";
+import type { File } from "#types/File.ts";
 
 export interface IssueRead extends LocatedCopy {
   readonly issue: CachedIssue;

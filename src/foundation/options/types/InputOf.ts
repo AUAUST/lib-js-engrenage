@@ -1,4 +1,4 @@
-import type { Declaration } from "#foundation/options/ports/Declaration";
+import type { Declaration } from "#foundation/options/ports/Declaration.ts";
 
 /**
  * The input `Source` declares; `never` when `Source` is no declaration.

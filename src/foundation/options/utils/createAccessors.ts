@@ -2,7 +2,7 @@ import { compose, type PropertyComposer } from "@auaust/toolkit/composer";
 import { once } from "@auaust/toolkit/function";
 import { entries } from "@auaust/toolkit/object";
 
-import type { Accessors } from "#foundation/options/types/Accessors";
+import type { Accessors } from "#foundation/options/types/Accessors.ts";
 
 // @debt misplaced: a generic accessor factory in the config entry, used by createTsconfig and the package.json model; it could live in foundation
 /**

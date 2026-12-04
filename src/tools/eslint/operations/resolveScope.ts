@@ -1,14 +1,14 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { getOwn, values } from "@auaust/toolkit/object";
 
-import { filesIn } from "#foundation/filesystem/index";
-import { anyFile } from "#tools/eslint/constants";
-import type { ContributedEnvironment } from "#project/environments/index";
-import type { ScopeReference } from "#tools/eslint/types/ScopeReference";
-import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences";
-import type { ScopeSources } from "#tools/eslint/types/ScopeSources";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+import { filesIn } from "#foundation/filesystem/index.ts";
+import { anyFile } from "#tools/eslint/constants.ts";
+import type { ContributedEnvironment } from "#project/environments/index.ts";
+import type { ScopeReference } from "#tools/eslint/types/ScopeReference.ts";
+import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences.ts";
+import type { ScopeSources } from "#tools/eslint/types/ScopeSources.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 const filesPrefix = "files.";
 const dirPrefix = "dir.";

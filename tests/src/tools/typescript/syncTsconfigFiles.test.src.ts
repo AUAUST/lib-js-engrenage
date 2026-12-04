@@ -1,10 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles";
+import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
+
+const importExtensions = { allowImportingTsExtensions: true, noEmit: true };
 
 async function createProject(
   input: Record<string, unknown>,
@@ -72,7 +74,7 @@ describe("syncTsconfigFiles", () => {
       extends: "@auaust/engrenage/tsconfig/base.json",
       files: [],
       references: [{ path: "./tsconfig.src.json" }],
-      compilerOptions: { strict: true },
+      compilerOptions: { ...importExtensions, strict: true },
     });
   });
 
@@ -584,6 +586,7 @@ describe("syncTsconfigFiles", () => {
       extends: "@auaust/engrenage/tsconfig/base.json",
       files: [],
       references: [{ path: "./tsconfig.src.json" }],
+      compilerOptions: importExtensions,
     });
   });
 

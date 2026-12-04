@@ -1,6 +1,6 @@
-import { loadCommandFunction } from "#nexus/cli/operations/loadCommandFunction";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { LayerLoader } from "#nexus/cli/types/LayerLoader";
+import { loadCommandFunction } from "#nexus/cli/operations/loadCommandFunction.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { LayerLoader } from "#nexus/cli/types/LayerLoader.ts";
 
 /**
  * Loads the `kind` layer of the `name` command at `path` through `loader`.

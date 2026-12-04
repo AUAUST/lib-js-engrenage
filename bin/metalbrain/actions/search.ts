@@ -1,17 +1,20 @@
 import { isNumber, isString } from "@auaust/toolkit";
 
-import { quoteShellWord } from "#foundation/shell/index";
-import { recordKinds } from "#metalbrain/kinds/constants";
-import { findNamedRecordKind, formatRecordTree } from "#metalbrain/kinds/index";
-import { searchRecords, type RecordQuery } from "#metalbrain/records/index";
+import { quoteShellWord } from "#foundation/shell/index.ts";
+import { recordKinds } from "#metalbrain/kinds/constants.ts";
+import {
+  findNamedRecordKind,
+  formatRecordTree,
+} from "#metalbrain/kinds/index.ts";
+import { searchRecords, type RecordQuery } from "#metalbrain/records/index.ts";
 import {
   CommandUsageError,
   getRunContext,
   lineEntry,
   type ReportContent,
-} from "#nexus/cli/index";
-import { loadRunConfig } from "#tools/nexus/index";
-import type { Filesystem } from "#foundation/filesystem/index";
+} from "#nexus/cli/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
 
 function readQuery(words: readonly string[], text: unknown): RecordQuery {
   if (isString(text) === words.length > 0) {

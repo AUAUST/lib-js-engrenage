@@ -1,4 +1,4 @@
-import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel";
+import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel.ts";
 
 /**
  * The token limit of each thoroughness level: the context an agent may gain over

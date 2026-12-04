@@ -1,7 +1,7 @@
-import type { IssueLocation } from "#tools/github/issues/contract/index";
-import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy";
-import type { LocatedCopy } from "#tools/github/issues/reads/types/LocatedCopy";
-import type { StoredCopy } from "#tools/github/issues/reads/types/StoredCopy";
+import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy.ts";
+import type { LocatedCopy } from "#tools/github/issues/reads/types/LocatedCopy.ts";
+import type { StoredCopy } from "#tools/github/issues/reads/types/StoredCopy.ts";
 
 /**
  * The cached copies of issues, each with its comment files, in the project's

@@ -1,15 +1,15 @@
 import { object, string } from "valibot";
 
-import { resolveWithin } from "#foundation/filesystem/index";
+import { resolveWithin } from "#foundation/filesystem/index.ts";
 import {
   checkAgentResume,
   resolveHookDirectory,
   resolveMainWorktree,
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index";
-import { loadValidatedConfig } from "#project/config/index";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry";
+} from "#metalbrain/runtimes/index.ts";
+import { loadValidatedConfig } from "#project/config/index.ts";
+import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 
 const payloadSchema = object({
   cwd: string(),

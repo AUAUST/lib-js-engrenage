@@ -1,7 +1,7 @@
-import { command } from "#nexus/cli/index";
+import { command } from "#nexus/cli/index.ts";
 
-import issue from "#bin/metalbrain/planning/issue/index";
-import walk from "#bin/metalbrain/planning/walk/index";
+import issue from "#bin/metalbrain/planning/issue/index.ts";
+import walk from "#bin/metalbrain/planning/walk/index.ts";
 
 export default command({
   name: "planning",

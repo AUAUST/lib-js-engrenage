@@ -1,5 +1,5 @@
-import type { Loadable } from "#foundation/modules/index";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
+import type { Loadable } from "#foundation/modules/index.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 
 /**
  * A subcommand named up front, its declaration loaded only once matched or its

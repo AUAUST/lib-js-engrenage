@@ -4,13 +4,13 @@ import {
   claudeStopHook,
   claudeThoroughnessHookArgs,
   metalbrainHook,
-} from "#metalbrain/runtimes/constants";
-import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates";
-import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { hookRoots } from "#tools/metalbrain/constants";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs";
+} from "#metalbrain/runtimes/constants.ts";
+import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
+import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { hookRoots } from "#tools/metalbrain/constants.ts";
+import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 
 const skill = vi.hoisted(() => {
   return {
@@ -19,7 +19,7 @@ const skill = vi.hoisted(() => {
   };
 });
 
-vi.mock("#metalbrain/instructions/operations/getRegisteredTemplates", () => {
+vi.mock("#metalbrain/instructions/operations/getRegisteredTemplates.ts", () => {
   return {
     getRegisteredTemplates: () => {
       return Promise.resolve([

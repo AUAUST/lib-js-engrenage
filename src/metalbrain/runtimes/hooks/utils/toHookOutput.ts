@@ -1,5 +1,5 @@
-import type { HookEvent } from "#metalbrain/runtimes/types/HookEvent";
-import type { HookVerdict } from "#metalbrain/runtimes/types/HookVerdict";
+import type { HookEvent } from "#metalbrain/runtimes/types/HookEvent.ts";
+import type { HookVerdict } from "#metalbrain/runtimes/types/HookVerdict.ts";
 
 /**
  * The Claude Code hook output answering `event` with `verdict`.

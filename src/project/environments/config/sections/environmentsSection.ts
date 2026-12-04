@@ -1,14 +1,14 @@
 import { freeze, getOwn, keys } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { reconcileEnvironmentDirs } from "#batiment/scopes/index";
-import { declareSection, type OutputOf } from "#foundation/options/index";
-import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema";
-import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries";
-import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions";
-import type { EnvironmentRegistration } from "#batiment/environments/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { Execution } from "#project/environments/types/Execution";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { reconcileEnvironmentDirs } from "#batiment/scopes/index.ts";
+import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
+import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
+import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
+import type { EnvironmentRegistration } from "#batiment/environments/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Execution } from "#project/environments/types/Execution.ts";
 
 async function listDefaultRegistrations(
   config: ConfigResolver,

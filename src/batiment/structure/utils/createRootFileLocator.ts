@@ -2,11 +2,11 @@ import { matchesGlob } from "node:path";
 
 import { entries, freeze } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity";
-import type { ResolvedRoles } from "#batiment/roles/index";
-import type { LocatedEntity } from "#batiment/structure/types/LocatedEntity";
-import type { RootFilesPlacement } from "#batiment/structure/types/RootFilesPlacement";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
+import type { ResolvedRoles } from "#batiment/roles/index.ts";
+import type { LocatedEntity } from "#batiment/structure/types/LocatedEntity.ts";
+import type { RootFilesPlacement } from "#batiment/structure/types/RootFilesPlacement.ts";
 
 const projectRoot = ".";
 

@@ -1,5 +1,5 @@
-import { rootScope } from "#batiment/scopes/constants";
-import type { EnvironmentInstance } from "#batiment/environments/index";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import type { EnvironmentInstance } from "#batiment/environments/index.ts";
 
 /**
  * Names an instance `engrenage typecheck` skips, with its scope outside the root

@@ -1,11 +1,11 @@
 import { stat } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { readTextFile } from "#foundation/filesystem/index";
-import { getRunContext } from "#nexus/cli/index";
-import { dispatchAgent } from "#tools/metalbrain/index";
-import { loadRunConfig } from "#tools/nexus/index";
-import type { Effort } from "#metalbrain/runtimes/index";
+import { readTextFile } from "#foundation/filesystem/index.ts";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { dispatchAgent } from "#tools/metalbrain/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
+import type { Effort } from "#metalbrain/runtimes/index.ts";
 
 export default async function (
   target: string,

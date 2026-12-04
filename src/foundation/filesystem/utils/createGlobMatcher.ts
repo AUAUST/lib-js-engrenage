@@ -3,10 +3,10 @@ import { matchesGlob } from "node:path";
 import {
   escapedBackslash,
   globCharacters,
-} from "#foundation/filesystem/constants";
-import type { File } from "#types/File";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+} from "#foundation/filesystem/constants.ts";
+import type { File } from "#types/File.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 const treeSuffix = "/**";
 

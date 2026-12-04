@@ -1,4 +1,4 @@
-import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata";
+import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata.ts";
 
 /**
  * An `AGENTS.md` section of the instruction registry.

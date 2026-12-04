@@ -1,4 +1,4 @@
-import type { efforts } from "#metalbrain/runtimes/constants";
+import type { efforts } from "#metalbrain/runtimes/constants.ts";
 
 /**
  * Reasoning effort an agent definition requests.

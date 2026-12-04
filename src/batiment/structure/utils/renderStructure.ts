@@ -1,11 +1,11 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import { createStructureTree } from "#batiment/structure/utils/createStructureTree";
-import { renderStructureDiagnostic } from "#batiment/structure/utils/renderStructureDiagnostic";
-import { renderDenseEntry } from "#nexus/reports/index";
-import type { Alias } from "#batiment/structure/types/Alias";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure";
+import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
+import { renderStructureDiagnostic } from "#batiment/structure/utils/renderStructureDiagnostic.ts";
+import { renderDenseEntry } from "#nexus/reports/index.ts";
+import type { Alias } from "#batiment/structure/types/Alias.ts";
+import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
 
 export function renderStructure(
   structure: ResolvedStructure,

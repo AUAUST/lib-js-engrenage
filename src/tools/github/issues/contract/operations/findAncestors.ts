@@ -1,10 +1,10 @@
-import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue";
-import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference";
-import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue";
-import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation";
+import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue.ts";
+import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
+import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
+import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue.ts";
+import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess.ts";
+import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
 
 export async function findAncestors(
   access: IssueAccess,

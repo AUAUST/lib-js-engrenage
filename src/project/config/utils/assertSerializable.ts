@@ -1,8 +1,8 @@
 import { isArray, isBoolean, isPlainObject, isString } from "@auaust/toolkit";
 import { isFinite } from "@auaust/toolkit/number";
 
-import { isDeclaration } from "#project/config/utils/isDeclaration";
-import { isDefinition } from "#project/config/utils/isDefinition";
+import { isDeclaration } from "#project/config/utils/isDeclaration.ts";
+import { isDefinition } from "#project/config/utils/isDefinition.ts";
 
 export function assertSerializable(key: string, value: unknown): unknown {
   if (isDefinition(value)) {

@@ -1,4 +1,4 @@
-import type { Extension } from "#project/config/index";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Returns `extension` unchanged, typing it as an extension while keeping

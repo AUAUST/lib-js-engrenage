@@ -1,4 +1,4 @@
-import type { JsonValue } from "#foundation/json/index";
+import type { JsonValue } from "#foundation/json/index.ts";
 
 /**
  * A value sync writes at its location in a `package.json`.

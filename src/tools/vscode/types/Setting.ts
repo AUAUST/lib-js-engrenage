@@ -1,4 +1,4 @@
-import type { Settings } from "#tools/vscode/types/Settings";
+import type { Settings } from "#tools/vscode/types/Settings.ts";
 
 /**
  * A JSON value of a VS Code setting.

@@ -1,6 +1,6 @@
-import { declareSection } from "#foundation/options/index";
-import type { ScopeTree } from "#batiment/scopes/index";
-import type { ConfigResolver } from "#project/config/index";
+import { declareSection } from "#foundation/options/index.ts";
+import type { ScopeTree } from "#batiment/scopes/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const scopesSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ScopeTree> {

@@ -1,5 +1,5 @@
-import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries";
-import type { ObjectOutput } from "#foundation/options/types/ObjectOutput";
+import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries.ts";
+import type { ObjectOutput } from "#foundation/options/types/ObjectOutput.ts";
 
 /**
  * An object option's value; when it can be disabled, flagged by `enabled`, its

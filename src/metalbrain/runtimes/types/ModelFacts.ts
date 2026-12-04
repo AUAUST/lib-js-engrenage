@@ -1,4 +1,4 @@
-import type { ModelFact } from "#metalbrain/runtimes/types/ModelFact";
+import type { ModelFact } from "#metalbrain/runtimes/types/ModelFact.ts";
 
 /**
  * The model facts file: each model's limits and price tiers, the URLs they come

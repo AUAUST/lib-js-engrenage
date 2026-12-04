@@ -1,6 +1,6 @@
-import type { LoadedConfig } from "#project/config/index";
-import type { Formatter } from "#project/format/ports/Formatter";
-import type { File } from "#types/File";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Formatter } from "#project/format/ports/Formatter.ts";
+import type { File } from "#types/File.ts";
 
 // @debt callers pass the formatter although `format.formatter` selects one from the config
 /**

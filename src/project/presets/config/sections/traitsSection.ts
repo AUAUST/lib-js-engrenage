@@ -1,7 +1,7 @@
-import { declareSection } from "#foundation/options/index";
-import { resolveTraits } from "#project/presets/utils/resolveTraits";
-import type { ConfigResolver } from "#project/config/index";
-import type { ResolvedTraits } from "#project/presets/types/ResolvedTraits";
+import { declareSection } from "#foundation/options/index.ts";
+import { resolveTraits } from "#project/presets/utils/resolveTraits.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedTraits } from "#project/presets/types/ResolvedTraits.ts";
 
 export const traitsSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedTraits> {

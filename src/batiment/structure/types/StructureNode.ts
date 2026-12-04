@@ -1,14 +1,14 @@
-import type { EffectCeilings } from "#batiment/effects/index";
-import type { ReexportMode } from "#batiment/roles/index";
-import type { CardinalityViolation } from "#batiment/structure/types/CardinalityViolation";
-import type { StructureKind } from "#batiment/structure/types/StructureKind";
-import type { StructureMirror } from "#batiment/structure/types/StructureMirror";
-import type { StructureRelation } from "#batiment/structure/types/StructureRelation";
-import type { StructureSource } from "#batiment/structure/types/StructureSource";
-import type { UnclassifiedReason } from "#batiment/structure/types/UnclassifiedReason";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+import type { EffectCeilings } from "#batiment/effects/index.ts";
+import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { CardinalityViolation } from "#batiment/structure/types/CardinalityViolation.ts";
+import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
+import type { StructureMirror } from "#batiment/structure/types/StructureMirror.ts";
+import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
+import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";
+import type { UnclassifiedReason } from "#batiment/structure/types/UnclassifiedReason.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * One directory of an environment's structure, with the options its declaration

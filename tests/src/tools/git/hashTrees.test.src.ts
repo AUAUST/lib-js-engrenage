@@ -2,9 +2,9 @@ import { execFileSync } from "node:child_process";
 
 import { describe, expect, test } from "vitest";
 
-import { createGitRepository } from "#tests/utils/createGitRepository";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { hashTrees } from "#tools/git/operations/hashTrees";
+import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { hashTrees } from "#tools/git/operations/hashTrees.ts";
 
 describe("hashTrees", () => {
   test("hashes the worktree without its excluded files", async () => {

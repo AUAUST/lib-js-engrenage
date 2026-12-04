@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { parse, stringify } from "yaml";
 
-import { defineLogGroup } from "#bin/metalbrain/logs/index";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runCommand } from "#tests/utils/runCommand";
+import { defineLogGroup } from "#bin/metalbrain/logs/index.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runCommand } from "#tests/utils/runCommand.ts";
 
 const created = "2026-11-20T00:00:00Z";
 

@@ -1,11 +1,11 @@
-import { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles";
-import { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker";
-import { listReferences } from "#metalbrain/instructions/utils/listReferences";
-import { relocateInstructionReference } from "#metalbrain/instructions/utils/relocateInstructionReference";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Reporter } from "#nexus/reports/index";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+import { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
+import { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
+import { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
+import { relocateInstructionReference } from "#metalbrain/instructions/utils/relocateInstructionReference.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 // @debt a snippet named after a fragment's `formerly` name, a renamed rule or skill, stays silent although no marker names it anymore
 async function warnFormerSnippets(config: {

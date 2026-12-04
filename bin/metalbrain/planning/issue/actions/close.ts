@@ -1,6 +1,6 @@
-import { getRunContext } from "#nexus/cli/index";
-import { closeIssue, type CloseReason } from "#tools/github/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { closeIssue, type CloseReason } from "#tools/github/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function (
   reference: string,

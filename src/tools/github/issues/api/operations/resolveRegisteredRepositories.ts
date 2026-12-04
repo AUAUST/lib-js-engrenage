@@ -2,11 +2,11 @@ import { join } from "node:path";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { readManifestRepository } from "#tools/github/issues/api/operations/readManifestRepository";
-import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository";
-import type { Directory } from "#types/Directory";
-import type { PackageName } from "#types/PackageName";
-import type { PackageNames } from "#types/PackageNames";
+import { readManifestRepository } from "#tools/github/issues/api/operations/readManifestRepository.ts";
+import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { PackageName } from "#types/PackageName.ts";
+import type { PackageNames } from "#types/PackageNames.ts";
 
 function splitPackageName(name: PackageName) {
   const [

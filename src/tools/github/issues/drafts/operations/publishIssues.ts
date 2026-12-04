@@ -6,54 +6,54 @@ import { isString } from "@auaust/toolkit";
 import {
   createGithubClient,
   type GithubClient,
-} from "#tools/github/issues/api/index";
-import { issueContracts } from "#tools/github/issues/contract/constants";
+} from "#tools/github/issues/api/index.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import {
   checkNesting,
   findContractMeaning,
   isBlockingFinding,
   type IssueContract,
-} from "#tools/github/issues/contract/index";
-import { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup";
-import { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue";
-import { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues";
-import { fetchPublishedDraft } from "#tools/github/issues/drafts/operations/fetchPublishedDraft";
-import { finishPublishedIssue } from "#tools/github/issues/drafts/operations/finishPublishedIssue";
-import { linkPublishedIssue } from "#tools/github/issues/drafts/operations/linkPublishedIssue";
-import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
-import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts";
-import { renderPublishedBody } from "#tools/github/issues/drafts/operations/renderPublishedBody";
-import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
-import { resolvePublishedAncestors } from "#tools/github/issues/drafts/operations/resolvePublishedAncestors";
-import { resolveResplits } from "#tools/github/issues/drafts/operations/resolveResplits";
-import { updatePublishedIssue } from "#tools/github/issues/drafts/operations/updatePublishedIssue";
-import { writePlanningLogs } from "#tools/github/issues/drafts/operations/writePlanningLogs";
-import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts";
-import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema";
-import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
-import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem";
-import { listBodyLogs } from "#tools/github/issues/drafts/utils/listBodyLogs";
-import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
-import { listExternalWriteLogs } from "#tools/github/issues/drafts/utils/listExternalWriteLogs";
-import { listResplitLogs } from "#tools/github/issues/drafts/utils/listResplitLogs";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
-import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments";
+} from "#tools/github/issues/contract/index.ts";
+import { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup.ts";
+import { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue.ts";
+import { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues.ts";
+import { fetchPublishedDraft } from "#tools/github/issues/drafts/operations/fetchPublishedDraft.ts";
+import { finishPublishedIssue } from "#tools/github/issues/drafts/operations/finishPublishedIssue.ts";
+import { linkPublishedIssue } from "#tools/github/issues/drafts/operations/linkPublishedIssue.ts";
+import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
+import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts.ts";
+import { renderPublishedBody } from "#tools/github/issues/drafts/operations/renderPublishedBody.ts";
+import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
+import { resolvePublishedAncestors } from "#tools/github/issues/drafts/operations/resolvePublishedAncestors.ts";
+import { resolveResplits } from "#tools/github/issues/drafts/operations/resolveResplits.ts";
+import { updatePublishedIssue } from "#tools/github/issues/drafts/operations/updatePublishedIssue.ts";
+import { writePlanningLogs } from "#tools/github/issues/drafts/operations/writePlanningLogs.ts";
+import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts.ts";
+import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
+import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem.ts";
+import { listBodyLogs } from "#tools/github/issues/drafts/utils/listBodyLogs.ts";
+import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
+import { listExternalWriteLogs } from "#tools/github/issues/drafts/utils/listExternalWriteLogs.ts";
+import { listResplitLogs } from "#tools/github/issues/drafts/utils/listResplitLogs.ts";
+import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
+import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
+import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
 import {
   locateDraft,
   parseStem,
   refreshAfterWrites,
   resolveStem,
   type IssueWriteRecorder,
-} from "#tools/github/issues/reads/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
-import type { IssuesCheck } from "#tools/github/issues/drafts/types/IssuesCheck";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
-import type { Resplit } from "#tools/github/issues/drafts/types/Resplit";
+} from "#tools/github/issues/reads/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { IssuesCheck } from "#tools/github/issues/drafts/types/IssuesCheck.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type { Resplit } from "#tools/github/issues/drafts/types/Resplit.ts";
 
 function failed(lines: readonly string[]): IssuesCheck {
   return { lines, passed: false };

@@ -2,13 +2,13 @@ import { existsSync } from "node:fs";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { workflowTimeout } from "#tests/constants";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runDefinition } from "#tests/utils/runDefinition";
+import { workflowTimeout } from "#tests/constants.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import engrenage from "#bin/engrenage/index";
+import engrenage from "#bin/engrenage/index.ts";
 
 const emptyBlock = [
   "<!-- @reference ./.claude/shared.md -->",

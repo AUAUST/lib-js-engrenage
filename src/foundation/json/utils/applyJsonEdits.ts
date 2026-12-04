@@ -1,11 +1,11 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { parseJsonObject } from "#foundation/json/utils/parseJsonObject";
-import { readJsonValue } from "#foundation/json/utils/readJsonValue";
-import { writeJsonValue } from "#foundation/json/utils/writeJsonValue";
-import type { JsonEdit } from "#foundation/json/types/JsonEdit";
-import type { JsonIndentation } from "#foundation/json/types/JsonIndentation";
-import type { File } from "#types/File";
+import { parseJsonObject } from "#foundation/json/utils/parseJsonObject.ts";
+import { readJsonValue } from "#foundation/json/utils/readJsonValue.ts";
+import { writeJsonValue } from "#foundation/json/utils/writeJsonValue.ts";
+import type { JsonEdit } from "#foundation/json/types/JsonEdit.ts";
+import type { JsonIndentation } from "#foundation/json/types/JsonIndentation.ts";
+import type { File } from "#types/File.ts";
 
 export function applyJsonEdits(
   content: string,

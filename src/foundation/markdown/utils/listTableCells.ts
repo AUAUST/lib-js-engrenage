@@ -4,7 +4,7 @@ import { gfmTableFromMarkdown } from "mdast-util-gfm-table";
 import { frontmatter } from "micromark-extension-frontmatter";
 import { gfmTable } from "micromark-extension-gfm-table";
 
-import type { TableCell } from "#foundation/markdown/types/TableCell";
+import type { TableCell } from "#foundation/markdown/types/TableCell.ts";
 
 type MarkdownNode = ReturnType<typeof fromMarkdown>["children"][number];
 

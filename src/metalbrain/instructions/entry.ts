@@ -20,7 +20,7 @@ export {
   renderFragment,
   resolveAgentReference,
   syncFrontmatter,
-} from "#metalbrain/instructions/index";
+} from "#metalbrain/instructions/index.ts";
 export type {
   ContributedInstruction,
   FragmentConditions,
@@ -36,4 +36,4 @@ export type {
   SectionEntry,
   SkillAgent,
   SkillEntry,
-} from "#metalbrain/instructions/index";
+} from "#metalbrain/instructions/index.ts";

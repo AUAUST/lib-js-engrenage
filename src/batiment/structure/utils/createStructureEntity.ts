@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { Entity } from "#batiment/structure/types/Entity";
-import type { LineageMember } from "#batiment/structure/types/LineageMember";
-import type { Directory } from "#types/Directory";
+import type { Entity } from "#batiment/structure/types/Entity.ts";
+import type { LineageMember } from "#batiment/structure/types/LineageMember.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const noLineage: readonly LineageMember[] = freeze([]);
 

@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry";
+import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
+import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 
 async function renderFixtureRule(options: string, directive: string) {
   const project = createTemporaryProject({

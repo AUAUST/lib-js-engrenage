@@ -2,9 +2,9 @@ import { findPackageJSON } from "node:module";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { pathExists, resolve } from "#foundation/filesystem/index";
-import { linksFile } from "#tools/pnpm/constants";
-import type { Directory } from "#types/Directory";
+import { pathExists, resolve } from "#foundation/filesystem/index.ts";
+import { linksFile } from "#tools/pnpm/constants.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The directory of the project in the working directory when it records linked

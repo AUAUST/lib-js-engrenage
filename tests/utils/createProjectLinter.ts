@@ -4,7 +4,7 @@ import { createEslintConfig, type Options } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { isString } from "@auaust/toolkit";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 export async function createProjectLinter(
   config: string,
@@ -15,7 +15,7 @@ export async function createProjectLinter(
     "package.json": JSON.stringify({
       name: "library",
       type: "module",
-      imports: { "#project/*": "./src/project/*.ts" },
+      imports: { "#project/*": "./src/project/*" },
     }),
     "tsconfig.json": JSON.stringify({
       compilerOptions: {

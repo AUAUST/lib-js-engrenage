@@ -3,7 +3,7 @@ import {
   createConfigModule,
   hasConfigFile,
   type Step,
-} from "#project/steps/index";
+} from "#project/steps/index.ts";
 
 /**
  * Init step writing an `eslint.config.ts` that calls `defineEslintConfig` and

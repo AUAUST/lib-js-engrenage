@@ -1,10 +1,10 @@
-import type { EnvironmentExecution } from "#batiment/environments/ports/EnvironmentExecution";
-import type { EnvironmentPreset } from "#batiment/environments/ports/EnvironmentPreset";
-import type { EnvironmentRegistration } from "#batiment/environments/types/EnvironmentRegistration";
-import type { LanguageSelection } from "#batiment/environments/types/LanguageSelection";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+import type { EnvironmentExecution } from "#batiment/environments/ports/EnvironmentExecution.ts";
+import type { EnvironmentPreset } from "#batiment/environments/ports/EnvironmentPreset.ts";
+import type { EnvironmentRegistration } from "#batiment/environments/types/EnvironmentRegistration.ts";
+import type { LanguageSelection } from "#batiment/environments/types/LanguageSelection.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export interface RegisteredEnvironment {
   /**

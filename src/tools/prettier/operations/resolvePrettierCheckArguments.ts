@@ -1,4 +1,4 @@
-import { ensureIncludesAll, ensureUnset } from "#foundation/processes/index";
+import { ensureIncludesAll, ensureUnset } from "#foundation/processes/index.ts";
 
 export function resolvePrettierCheckArguments(
   args: readonly string[],

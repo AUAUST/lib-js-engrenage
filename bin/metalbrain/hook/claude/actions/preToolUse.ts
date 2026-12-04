@@ -4,13 +4,13 @@ import {
   parseToolPayload,
   recordCallStart,
   resolveMainWorktree,
-} from "#metalbrain/runtimes/hooks/index";
+} from "#metalbrain/runtimes/hooks/index.ts";
 
 export default async function (check?: "guardToolUse"): Promise<void> {
   if (check !== undefined) {
     const {
       default: hostCheck,
-    } = await import("#bin/metalbrain/hook/claude/actions/hostCheck");
+    } = await import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
 
     return hostCheck(check, "PreToolUse");
   }

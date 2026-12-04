@@ -14,23 +14,23 @@ import { compose } from "@auaust/toolkit/composer";
 import { once } from "@auaust/toolkit/function";
 import { freeze, record } from "@auaust/toolkit/object";
 
-import { resolveRegisteredEnvironments } from "#batiment/environments/index";
-import { declareSection } from "#foundation/options/index";
-import { apiGroups } from "#project/baseline/constants";
+import { resolveRegisteredEnvironments } from "#batiment/environments/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import { apiGroups } from "#project/baseline/constants.ts";
 import {
   resolveBaselineRuntime,
   resolveNodeRuntime,
   type Runtime,
-} from "#project/baseline/index";
+} from "#project/baseline/index.ts";
 import {
   executionGlobals,
   moduleFormats,
-} from "#project/environments/constants";
-import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments";
-import type { Reporter } from "#nexus/reports/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { Execution } from "#project/environments/types/Execution";
-import type { ResolvedExecution } from "#project/environments/types/ResolvedExecution";
+} from "#project/environments/constants.ts";
+import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Execution } from "#project/environments/types/Execution.ts";
+import type { ResolvedExecution } from "#project/environments/types/ResolvedExecution.ts";
 
 const execution = object({
   globals: exactOptional(picklist(executionGlobals)),

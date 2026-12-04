@@ -1,4 +1,4 @@
-import { parseRecordId } from "#metalbrain/records/utils/parseRecordId";
+import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
 
 /**
  * Whether `value` has a record entry ID's form, as `parseRecordId` reads it.

@@ -3,7 +3,7 @@ import { delimiter, join, sep } from "node:path";
 import { flatMap } from "@auaust/toolkit/iterable";
 import { entries, record } from "@auaust/toolkit/object";
 
-import { pnpmRunVariables } from "#tools/pnpm/constants";
+import { pnpmRunVariables } from "#tools/pnpm/constants.ts";
 
 /**
  * Removes from an environment what pnpm sets for the package it runs a binary

@@ -3,7 +3,7 @@ import {
   createConfigModule,
   hasConfigFile,
   type Step,
-} from "#project/steps/index";
+} from "#project/steps/index.ts";
 
 export function createVitestConfigStep(): Step {
   const file = `${vitest}.config.ts`;

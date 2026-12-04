@@ -1,5 +1,5 @@
-import { densePrinter } from "#nexus/reports/index";
-import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters";
+import { densePrinter } from "#nexus/reports/index.ts";
+import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
 
 /**
  * Nexus's scenarios: `agent` printing dense text, `human` rich text and `json`
@@ -10,12 +10,14 @@ export const nexusScenarios: ScenarioPrinters = {
   async human() {
     const {
       createRichPrinter,
-    } = await import("#nexus/reports/adapters/createRichPrinter");
+    } = await import("#nexus/reports/adapters/createRichPrinter.ts");
 
     return createRichPrinter();
   },
   async json() {
-    const { jsonPrinter } = await import("#nexus/reports/adapters/jsonPrinter");
+    const {
+      jsonPrinter,
+    } = await import("#nexus/reports/adapters/jsonPrinter.ts");
 
     return jsonPrinter;
   },

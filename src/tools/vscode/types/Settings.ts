@@ -1,4 +1,4 @@
-import type { Setting } from "#tools/vscode/types/Setting";
+import type { Setting } from "#tools/vscode/types/Setting.ts";
 
 /**
  * VS Code settings by key, merged into the settings file key by key down

@@ -1,7 +1,7 @@
-import { getRunContext } from "#nexus/cli/index";
-import { settleChanges } from "#project/sync/index";
-import { createGithubClient, syncLabels } from "#tools/github/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { settleChanges } from "#project/sync/index.ts";
+import { createGithubClient, syncLabels } from "#tools/github/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const { reporter } = getRunContext();

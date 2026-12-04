@@ -1,5 +1,5 @@
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { Reporter } from "#nexus/reports/index";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
 
 /**
  * A failed run, as its failure handler receives it.

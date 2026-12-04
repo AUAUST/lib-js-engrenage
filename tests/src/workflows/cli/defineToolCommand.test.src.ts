@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { program } from "#nexus/cli/index";
-import { runProgram } from "#nexus/cli/operations/runProgram";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runDefinition } from "#tests/utils/runDefinition";
-import { defineToolCommand } from "#workflows/cli/index";
+import { program } from "#nexus/cli/index.ts";
+import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { defineToolCommand } from "#workflows/cli/index.ts";
 
 function defineFakeCommand(
   action: (args: string[]) => readonly string[],

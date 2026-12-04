@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { createRolePreset, entry, type Role } from "@auaust/engrenage/roles";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 
 async function createLinter(config = "", roles: readonly Role[] = []) {
   const { lint } = await createProjectLinter(
@@ -40,7 +40,7 @@ describe("type-only roles", () => {
     expect(
       await lint(
         "src/project/feature/types/Own.ts",
-        'import type { own } from "#project/feature/utils/own";\n\nexport type Own = typeof own;\n',
+        'import type { own } from "#project/feature/utils/own.ts";\n\nexport type Own = typeof own;\n',
       ),
     ).toEqual([]);
 
@@ -51,7 +51,7 @@ describe("type-only roles", () => {
     expect(
       await lint(
         "src/project/feature/types/Own.ts",
-        'import { type own } from "#project/feature/utils/own";\n\nexport type Own = typeof own;\n',
+        'import { type own } from "#project/feature/utils/own.ts";\n\nexport type Own = typeof own;\n',
       ),
     ).not.toEqual([]);
   });
@@ -60,7 +60,7 @@ describe("type-only roles", () => {
     const lint = await createLinter();
 
     const file = "src/project/feature/types/Own.ts";
-    const source = '"#project/feature/utils/own"';
+    const source = '"#project/feature/utils/own.ts"';
 
     expect(await lint(file, `export type { own } from ${source};\n`)).toEqual(
       [],

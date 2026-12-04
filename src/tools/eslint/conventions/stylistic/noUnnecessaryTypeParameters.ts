@@ -19,9 +19,9 @@ import type { Rule, SourceCode } from "eslint";
 
 import { last } from "@auaust/toolkit/array";
 
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { delegateRule } from "#tools/eslint/utils/delegateRule";
-import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
+import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor.ts";
 
 function findTypeParameter(
   sourceCode: SourceCode,

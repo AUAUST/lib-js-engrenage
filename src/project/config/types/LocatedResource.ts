@@ -1,4 +1,4 @@
-import type { FileLocation } from "#project/config/types/FileLocation";
+import type { FileLocation } from "#project/config/types/FileLocation.ts";
 
 export interface LocatedResource {
   readonly name: string;

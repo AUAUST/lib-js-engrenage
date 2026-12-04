@@ -1,7 +1,7 @@
-import { resolveRecordKind } from "#metalbrain/kinds/operations/resolveRecordKind";
-import { findNamedRecordKind } from "#metalbrain/kinds/utils/findNamedRecordKind";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/index";
+import { resolveRecordKind } from "#metalbrain/kinds/operations/resolveRecordKind.ts";
+import { findNamedRecordKind } from "#metalbrain/kinds/utils/findNamedRecordKind.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/index.ts";
 
 /**
  * The kind of the entry each given ID names: the kind `name` names for

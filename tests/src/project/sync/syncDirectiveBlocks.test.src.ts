@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { utils } from "#project/roles/index";
-import { workflowTimeout } from "#tests/constants";
-import { createBarrelProject } from "#tests/utils/createBarrelProject";
+import { utils } from "#project/roles/index.ts";
+import { workflowTimeout } from "#tests/constants.ts";
+import { createBarrelProject } from "#tests/utils/createBarrelProject.ts";
 
 const extension = {
   name: "test/directives",

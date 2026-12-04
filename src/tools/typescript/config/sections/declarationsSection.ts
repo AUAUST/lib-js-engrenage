@@ -29,8 +29,8 @@ import {
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
-import { isJsdocComment, parseJsdoc } from "#foundation/jsdoc/index";
-import { declareSection } from "#foundation/options/index";
+import { isJsdocComment, parseJsdoc } from "#foundation/jsdoc/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
 import {
   readDocTag,
   type Declarations,
@@ -38,9 +38,9 @@ import {
   type DocTag,
   type SourceDeclaration,
   type TagDeclaration,
-} from "#project/docs/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { File } from "#types/File";
+} from "#project/docs/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 type NamedStatement =
   | FunctionDeclaration

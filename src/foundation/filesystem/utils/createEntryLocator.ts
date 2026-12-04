@@ -2,10 +2,10 @@ import type { Dirent } from "node:fs";
 
 import { memoize } from "@auaust/toolkit/function";
 
-import { joinLocated } from "#foundation/filesystem/utils/joinLocated";
-import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";
+import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Locates directory entries relative to `root`, resolving each parent

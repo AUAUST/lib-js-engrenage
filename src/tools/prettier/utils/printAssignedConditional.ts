@@ -6,8 +6,8 @@ import {
   type Printer,
 } from "prettier";
 
-import { isParenthesized } from "#tools/prettier/utils/isParenthesized";
-import type { AstNode } from "#tools/prettier/types/AstNode";
+import { isParenthesized } from "#tools/prettier/utils/isParenthesized.ts";
+import type { AstNode } from "#tools/prettier/types/AstNode.ts";
 
 const { group, ifBreak, indent, softline } = doc.builders;
 

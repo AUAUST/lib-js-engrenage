@@ -1,12 +1,12 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { packages } from "#constants";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { runGateBinary } from "#project/gate/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { runGateTests } from "#tools/vitest/operations/runGateTests";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { runGateBinary } from "#project/gate/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { runGateTests } from "#tools/vitest/operations/runGateTests.ts";
 
-vi.mock(import("#project/gate/index"), { spy: true });
+vi.mock(import("#project/gate/index.ts"), { spy: true });
 
 function createProject(mirror: boolean) {
   return createTemporaryProject({

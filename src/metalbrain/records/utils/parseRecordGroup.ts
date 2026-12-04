@@ -20,10 +20,10 @@ import {
 } from "valibot";
 import { parse as parseYaml } from "yaml";
 
-import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime";
-import { parseRecordId } from "#metalbrain/records/utils/parseRecordId";
-import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
+import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
+import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 type FieldValue = string | readonly string[];
 

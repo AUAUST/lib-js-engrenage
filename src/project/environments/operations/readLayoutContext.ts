@@ -1,5 +1,5 @@
-import type { LayoutContext } from "#batiment/scopes/index";
-import type { ConfigResolver } from "#project/config/index";
+import type { LayoutContext } from "#batiment/scopes/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 /**
  * Reads what an environment's `layout` option resolves against: the names of

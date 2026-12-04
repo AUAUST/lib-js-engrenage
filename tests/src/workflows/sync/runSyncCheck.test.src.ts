@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { runSync } from "#project/sync/index";
-import { settleChanges } from "#project/sync/operations/settleChanges";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions";
-import { runSyncCheck } from "#workflows/sync/operations/runSyncCheck";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { runSync } from "#project/sync/index.ts";
+import { settleChanges } from "#project/sync/operations/settleChanges.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { runSyncCheck } from "#workflows/sync/operations/runSyncCheck.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();

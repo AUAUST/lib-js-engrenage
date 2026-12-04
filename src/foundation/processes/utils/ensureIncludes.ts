@@ -1,6 +1,6 @@
 import { toArray } from "@auaust/toolkit/array";
 
-import { ensureAnyOf } from "#foundation/processes/utils/ensureAnyOf";
+import { ensureAnyOf } from "#foundation/processes/utils/ensureAnyOf.ts";
 
 export function ensureIncludes(
   args: string[],

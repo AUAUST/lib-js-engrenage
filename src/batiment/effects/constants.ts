@@ -1,9 +1,9 @@
 import { freeze } from "@auaust/toolkit/object";
 import type { DeepReadonly } from "@auaust/toolkit/types";
 
-import type { EffectPosition } from "#batiment/effects/types/EffectPosition";
-import type { EffectState } from "#batiment/effects/types/EffectState";
-import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects";
+import type { EffectPosition } from "#batiment/effects/types/EffectPosition.ts";
+import type { EffectState } from "#batiment/effects/types/EffectState.ts";
+import type { ResolvedEffects } from "#batiment/effects/types/ResolvedEffects.ts";
 
 export const defaultEffectLevels = freeze([
   "pure",

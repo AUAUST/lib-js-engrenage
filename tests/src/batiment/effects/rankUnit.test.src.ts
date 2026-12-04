@@ -1,7 +1,7 @@
 import { parse } from "valibot";
 import { describe, expect, test } from "vitest";
 
-import { defaultEffectLevels } from "#batiment/effects/constants";
+import { defaultEffectLevels } from "#batiment/effects/constants.ts";
 import {
   effectLevelsSchema,
   effectRanksSchema,
@@ -9,9 +9,9 @@ import {
   rankMember,
   rankUnit,
   resolveEffects,
-} from "#batiment/effects/index";
-import { resolveDataFile } from "#foundation/data/index";
-import { readJsonFile } from "#foundation/filesystem/index";
+} from "#batiment/effects/index.ts";
+import { resolveDataFile } from "#foundation/data/index.ts";
+import { readJsonFile } from "#foundation/filesystem/index.ts";
 
 describe("effect levels", () => {
   test("requires the default levels in order", () => {

@@ -1,5 +1,5 @@
-import { classNodeTypes } from "#tools/eslint/effects/constants";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import { classNodeTypes } from "#tools/eslint/effects/constants.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 /**
  * Whether `parent` invokes `child`: as a callee, a template tag, a decorator or

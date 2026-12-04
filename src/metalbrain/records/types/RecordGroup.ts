@@ -1,4 +1,4 @@
-import type { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups";
+import type { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 
 /**
  * A record group file: the error parsing it, or its schema issues, its purpose

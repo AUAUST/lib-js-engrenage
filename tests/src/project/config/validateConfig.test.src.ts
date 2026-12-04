@@ -4,10 +4,10 @@ import { describe, expect, test } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { validateConfig } from "#project/config/operations/validateConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getFixture } from "#tests/utils/getFixture";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
 
 describe("validateConfig", () => {
   test("rejects an unknown key of a section, naming the file and the section", async () => {

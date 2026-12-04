@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { relocateInstructionReference } from "#metalbrain/instructions/utils/relocateInstructionReference";
+import { relocateInstructionReference } from "#metalbrain/instructions/utils/relocateInstructionReference.ts";
 
 describe("relocateInstructionReference", () => {
   test.each([

@@ -1,12 +1,12 @@
 import { join, map } from "@auaust/toolkit/iterable";
 import { getOwn, keys } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index";
-import { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles";
-import type { DirectiveFill, LoadedConfig } from "#project/config/index";
-import type { File } from "#types/File";
-import type { GlobGroup } from "#types/GlobGroup";
-import type { IgnorePresets } from "#types/IgnorePresets";
+import { loadLazy } from "#foundation/modules/index.ts";
+import { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
+import type { DirectiveFill, LoadedConfig } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
+import type { GlobGroup } from "#types/GlobGroup.ts";
+import type { IgnorePresets } from "#types/IgnorePresets.ts";
 
 const loaded = new WeakMap<LoadedConfig, Map<File, Promise<IgnorePresets>>>();
 

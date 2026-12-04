@@ -1,4 +1,4 @@
-import { formatCount } from "#metalbrain/runtimes/utils/formatCount";
+import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 
 export function findOutputOverrun(
   output: string,

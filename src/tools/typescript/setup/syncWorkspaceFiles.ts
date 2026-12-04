@@ -2,20 +2,20 @@ import { posix } from "node:path";
 
 import { getOwn } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
+import { rootScope } from "#batiment/scopes/constants.ts";
 import { packageJsonFile } from "#constants";
-import { emptyObjectFile } from "#foundation/json/constants";
-import { jsonIndentation } from "#project/format/constants";
+import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
 import {
   createScopeFields,
   writePackageJsonValue,
   type PackageField,
-} from "#project/package/index";
-import { resolveScopeExports } from "#project/structure/index";
-import { listScopeConfigs } from "#project/workspaces/index";
-import { syncImports } from "#tools/typescript/operations/syncImports";
-import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports";
-import type { LoadedConfig } from "#project/config/index";
+} from "#project/package/index.ts";
+import { resolveScopeExports } from "#project/structure/index.ts";
+import { listScopeConfigs } from "#project/workspaces/index.ts";
+import { syncImports } from "#tools/typescript/operations/syncImports.ts";
+import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 async function createPackageFields(
   scoped: LoadedConfig,

@@ -1,8 +1,8 @@
 import type { TsdownPlugin } from "tsdown";
 
-import { createBuildSources } from "#project/build/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { createBuildSources } from "#project/build/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export function createBuildSourcesPlugins(
   name: string,

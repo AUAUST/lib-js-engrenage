@@ -1,10 +1,10 @@
 import { flat, toArray } from "@auaust/toolkit/array";
 import { flatMap, map } from "@auaust/toolkit/iterable";
 
-import { formatChanges } from "#project/sync/operations/formatChanges";
-import type { LoadedConfig } from "#project/config/index";
-import type { SyncResult } from "#types/SyncResult";
-import type { SyncResults } from "#types/SyncResults";
+import { formatChanges } from "#project/sync/operations/formatChanges.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { SyncResult } from "#types/SyncResult.ts";
+import type { SyncResults } from "#types/SyncResults.ts";
 
 export async function collectChanges(
   config: LoadedConfig,

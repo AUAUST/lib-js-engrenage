@@ -1,5 +1,5 @@
 import { engrenage } from "#constants";
-import { metalbrain } from "#metalbrain/instructions/constants";
+import { metalbrain } from "#metalbrain/instructions/constants.ts";
 
 const kinds = new Set(["templates", "rules", "sections", "skills"]);
 

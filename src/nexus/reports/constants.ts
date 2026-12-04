@@ -1,5 +1,5 @@
-import type { Reporter } from "#nexus/reports/ports/Reporter";
-import type { ReportLevel } from "#nexus/reports/types/ReportLevel";
+import type { Reporter } from "#nexus/reports/ports/Reporter.ts";
+import type { ReportLevel } from "#nexus/reports/types/ReportLevel.ts";
 
 export const verbosityLevels = [
   "silent",

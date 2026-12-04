@@ -1,4 +1,4 @@
-import type { ShellCommand } from "#foundation/shell/types/ShellCommand";
+import type { ShellCommand } from "#foundation/shell/types/ShellCommand.ts";
 
 /**
  * A word's text when static, as `literal`, ANSI-C quoting decoded; otherwise its

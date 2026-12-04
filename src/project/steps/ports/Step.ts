@@ -1,4 +1,4 @@
-import type { StepContext } from "#project/steps/ports/StepContext";
+import type { StepContext } from "#project/steps/ports/StepContext.ts";
 
 /**
  * An init step: setup `engrenage init` offers when the project lacks it.

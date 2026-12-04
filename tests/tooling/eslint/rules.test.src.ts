@@ -3,13 +3,13 @@ import { describe, expect, test } from "vitest";
 
 import { assign } from "@auaust/toolkit/object";
 
-import { loadConfig } from "#project/config/index";
-import { entrypoint } from "#project/roles/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles";
-import { definerEntries, sectionDeclarations } from "#tooling/eslint/index";
-import { createEslintConfig } from "#tools/eslint/index";
-import { extension } from "#tools/eslint/roles/index";
+import { loadConfig } from "#project/config/index.ts";
+import { entrypoint } from "#project/roles/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { definerEntries, sectionDeclarations } from "#tooling/eslint/index.ts";
+import { createEslintConfig } from "#tools/eslint/index.ts";
+import { extension } from "#tools/eslint/roles/index.ts";
 
 const configRole = `{ name: "config", roles: [{ name: "definers", file: "define*Config.ts" }, { name: "schemas", accepts: "*Schema.ts" }, { name: "sections", accepts: "*Section.ts" }] }`;
 
@@ -20,7 +20,7 @@ async function createLinter() {
     "package.json": JSON.stringify({
       name: "library",
       type: "module",
-      imports: { "#project/*": "./src/project/*.ts" },
+      imports: { "#project/*": "./src/project/*" },
     }),
     "engrenage.config.ts": `export default { preset: "library", src: { roles: ${roles}, ${configRole}, ${JSON.stringify(extension())}], structure: { layers: ["project"] } } };\n`,
     "src/project/listed/index.ts": "export {};\n",
@@ -124,7 +124,7 @@ describe("tooling role rules", () => {
     const { messageIds } = await createLinter();
 
     const file = "src/project/listed/extension.ts";
-    const section = "#project/listed/config/sections/listedSection";
+    const section = "#project/listed/config/sections/listedSection.ts";
 
     expect(
       await messageIds(file, `import { listedSection } from "${section}";\n`),
@@ -133,7 +133,7 @@ describe("tooling role rules", () => {
     expect(
       await messageIds(
         file,
-        `import type { listedSection } from "${section}";\nimport { listed } from "#project/listed/constants";\n\nexport default { listed };\n`,
+        `import type { listedSection } from "${section}";\nimport { listed } from "#project/listed/constants.ts";\n\nexport default { listed };\n`,
       ),
     ).toEqual([]);
 
@@ -154,14 +154,14 @@ describe("tooling role rules", () => {
     expect(
       await messageIds(
         file,
-        'export default { load: () => import("#project/unlisted/index") };\n',
+        'export default { load: () => import("#project/unlisted/index.ts") };\n',
       ),
     ).toEqual(["foreignImport"]);
 
     expect(
       await messageIds(
         file,
-        'export default { load: () => import("#project/listed/missing") };\n',
+        'export default { load: () => import("#project/listed/missing.ts") };\n',
       ),
     ).toEqual(["foreignImport"]);
   });

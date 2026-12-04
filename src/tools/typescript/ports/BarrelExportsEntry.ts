@@ -1,6 +1,6 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Lazy } from "#foundation/modules/index";
-import type { BarrelExportsResolver } from "#tools/typescript/ports/BarrelExportsResolver";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Lazy } from "#foundation/modules/index.ts";
+import type { BarrelExportsResolver } from "#tools/typescript/ports/BarrelExportsResolver.ts";
 
 /**
  * A barrel exports resolver, loaded once per barrel sync; resolvers run in

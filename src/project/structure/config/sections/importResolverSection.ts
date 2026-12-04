@@ -4,21 +4,21 @@ import { posix } from "node:path";
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { entries, record } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
+import { rootScope } from "#batiment/scopes/constants.ts";
 import { packageJsonFile } from "#constants";
-import { resolve } from "#foundation/filesystem/index";
-import { declareSection } from "#foundation/options/index";
-import { readSelectedLanguages } from "#project/environments/index";
+import { resolve } from "#foundation/filesystem/index.ts";
+import { declareSection } from "#foundation/options/index.ts";
+import { readSelectedLanguages } from "#project/environments/index.ts";
 import {
   createPackageJson,
   type PackageJson,
   type SubpathImports,
-} from "#project/package/index";
-import { createImportResolver } from "#project/structure/utils/createImportResolver";
-import { listModuleExtensions } from "#project/structure/utils/listModuleExtensions";
-import type { Alias, ResolvedAliases } from "#batiment/structure/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { ScopeImports } from "#project/structure/types/ScopeImports";
+} from "#project/package/index.ts";
+import { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
+import { listModuleExtensions } from "#project/structure/utils/listModuleExtensions.ts";
+import type { Alias, ResolvedAliases } from "#batiment/structure/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ScopeImports } from "#project/structure/types/ScopeImports.ts";
 
 const sourceConditions: ReadonlySet<string> = new Set([
   "types",

@@ -1,5 +1,5 @@
-import type { LoadedConfig } from "#project/config/index";
-import type { SyncFlags } from "#project/sync/ports/SyncFlags";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { SyncFlags } from "#project/sync/ports/SyncFlags.ts";
 
 /**
  * Runs a sync target, staging its writes on the config's filesystem.

@@ -1,6 +1,6 @@
-import type { Report } from "#nexus/reports/types/Report";
-import type { ReportData } from "#nexus/reports/types/ReportData";
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import type { Report } from "#nexus/reports/types/Report.ts";
+import type { ReportData } from "#nexus/reports/types/ReportData.ts";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 /**
  * Reports a run's output: text as a line its `data` details, or an entry.

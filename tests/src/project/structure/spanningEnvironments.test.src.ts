@@ -8,12 +8,12 @@ import {
 } from "typescript";
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { linkPackage } from "#tests/utils/linkPackage";
-import { createEslintConfig } from "#tools/eslint/index";
-import { syncAliases } from "#tools/typescript/setup/syncAliases";
-import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { linkPackage } from "#tests/utils/linkPackage.ts";
+import { createEslintConfig } from "#tools/eslint/index.ts";
+import { syncAliases } from "#tools/typescript/setup/syncAliases.ts";
+import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
 const exported = "export const value = 1;\n";
 
@@ -26,7 +26,7 @@ function createInterscriptProject() {
     "admin/ui/index.ts": exported,
     "admin/ui/utils/priv.ts": exported,
     "admin/ui/components/Panel.tsx": "export function Panel() {\n  return <div />;\n}\n",
-    "tests/panel.test.ts": 'import { Panel } from "#ui/components/Panel";\n\nPanel();\n',
+    "tests/panel.test.ts": 'import { Panel } from "#ui/components/Panel.tsx";\n\nPanel();\n',
     "node_modules/preact/package.json": '{ "name": "preact", "exports": { "./jsx-runtime": { "types": "./jsx-runtime.d.ts" } } }',
     "node_modules/preact/jsx-runtime.d.ts": "export namespace JSX {\n  interface Element {}\n  interface IntrinsicElements {\n    [name: string]: object;\n  }\n}\n\nexport function jsx(type: string, props: object): JSX.Element;\n",
   });
@@ -74,11 +74,9 @@ describe("namespaces spanning several environments", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("package.json")).imports["#ui/*"]).toEqual({
-      types: ["./admin/ui/*.ts", "./admin/ui/*.tsx"],
-      engrenage: "./admin/ui/*.ts",
-      default: "./admin/ui/*",
-    });
+    expect(JSON.parse(project.read("package.json")).imports["#ui/*"]).toBe(
+      "./admin/ui/*",
+    );
 
     expect(listDiagnostics(project.resolve("tsconfig.tests.json"))).toEqual([]);
 
@@ -93,7 +91,7 @@ describe("namespaces spanning several environments", () => {
     });
 
     const [result] = await eslint.lintText(
-      'export { value } from "#ui/utils/priv";\n',
+      'export { value } from "#ui/utils/priv.ts";\n',
       { filePath: project.resolve("src/core/index.ts") },
     );
 

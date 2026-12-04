@@ -1,18 +1,18 @@
 import { record, string } from "valibot";
 
-import { omitRolesSchema, rolesSchema } from "#batiment/roles/index";
-import { declareLayout } from "#batiment/scopes/index";
+import { omitRolesSchema, rolesSchema } from "#batiment/roles/index.ts";
+import { declareLayout } from "#batiment/scopes/index.ts";
 import {
   declare,
   declareObject,
   fileSchema,
   unset,
-} from "#foundation/options/index";
-import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment";
+} from "#foundation/options/index.ts";
+import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment.ts";
 import {
   defaultBinDirectories,
   disabledCodeEnvironment,
-} from "#project/environments/constants";
+} from "#project/environments/constants.ts";
 
 export const binSchema = declareObject(
   {

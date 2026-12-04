@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
-import { parseJson } from "#foundation/json/index";
-import type { File } from "#types/File";
+import { parseJson } from "#foundation/json/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * @throws When the file is missing, or holds invalid JSON, naming `path`.

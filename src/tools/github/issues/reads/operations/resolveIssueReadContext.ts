@@ -2,10 +2,10 @@ import {
   createGithubClient,
   resolveCurrentRepository,
   type GithubClient,
-} from "#tools/github/issues/api/index";
-import { issueCache } from "#tools/github/issues/reads/constants";
-import type { LoadedConfig } from "#project/config/index";
-import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext";
+} from "#tools/github/issues/api/index.ts";
+import { issueCache } from "#tools/github/issues/reads/constants.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext.ts";
 
 /**
  * What reads need from `config`, with one GitHub client created on first use.

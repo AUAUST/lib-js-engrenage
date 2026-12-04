@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createGitRepository } from "#tests/utils/createGitRepository";
-import { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
 
 describe("listLocalFilePatterns", () => {
   test("appends the drafts, handoffs and reports directories to the .gitignore patterns", async () => {

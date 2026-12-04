@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { guardClaudeGithub } from "#tools/metalbrain/operations/guardClaudeGithub";
-import { guardClaudeToolUse } from "#tools/metalbrain/operations/guardClaudeToolUse";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { guardClaudeGithub } from "#tools/metalbrain/operations/guardClaudeGithub.ts";
+import { guardClaudeToolUse } from "#tools/metalbrain/operations/guardClaudeToolUse.ts";
 
 test("loads the config of the project holding a shell inside a dependency", async () => {
   const dependency = "node_modules/.pnpm/x/node_modules/@auaust/engrenage";

@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep";
-import { createPrompter } from "#workflows/init/operations/createPrompter";
-import { createStepContext } from "#workflows/init/operations/createStepContext";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep.ts";
+import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
+import { createStepContext } from "#workflows/init/operations/createStepContext.ts";
 
 test("installs curation and analysis, with the analyser agent, in a project with an active extension", async () => {
   const project = createTemporaryProject({

@@ -2,21 +2,21 @@ import { isArray, isString, iterable } from "@auaust/toolkit";
 import { filter, toArray } from "@auaust/toolkit/array";
 
 import { engrenage } from "#constants";
-import { resolveListOption } from "#foundation/options/index";
-import { apiLibraryGroups } from "#project/baseline/constants";
-import { includesEsLibrary, type Runtime } from "#project/baseline/index";
+import { resolveListOption } from "#foundation/options/index.ts";
+import { apiLibraryGroups } from "#project/baseline/constants.ts";
+import { includesEsLibrary, type Runtime } from "#project/baseline/index.ts";
 import {
   readTsconfigValue,
   type TsconfigTarget,
-} from "#project/tsconfig/index";
-import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution";
-import { resolveTsconfigLibrary } from "#tools/typescript/operations/resolveTsconfigLibrary";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath";
-import type { JsonEdit } from "#foundation/json/index";
-import type { Reporter } from "#nexus/reports/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { ResolvedExecution } from "#project/environments/index";
-import type { Directory } from "#types/Directory";
+} from "#project/tsconfig/index.ts";
+import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution.ts";
+import { resolveTsconfigLibrary } from "#tools/typescript/operations/resolveTsconfigLibrary.ts";
+import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
+import type { JsonEdit } from "#foundation/json/index.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { ResolvedExecution } from "#project/environments/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const apiTypesPrefix = `${engrenage}/apis/`;
 

@@ -1,18 +1,18 @@
 import { packageJsonFile } from "#constants";
-import { getRunContext } from "#nexus/cli/index";
+import { getRunContext } from "#nexus/cli/index.ts";
 import {
   readProjectPnpmVersion,
   readSharedPnpmRange,
-} from "#project/package/index";
-import { settleChanges } from "#project/sync/index";
-import { loadRunConfig } from "#tools/nexus/index";
+} from "#project/package/index.ts";
+import { settleChanges } from "#project/sync/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 import {
   installDependencies,
   resolveLatestPnpm,
   resolvePnpmRangeStatus,
   upgradePnpmManifest,
-} from "#tools/pnpm/index";
-import { createPrompter } from "#workflows/init/index";
+} from "#tools/pnpm/index.ts";
+import { createPrompter } from "#workflows/init/index.ts";
 
 export default async function ({ yes }: { yes: boolean }): Promise<void> {
   const config = await loadRunConfig();

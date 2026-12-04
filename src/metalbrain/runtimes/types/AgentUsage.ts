@@ -1,9 +1,9 @@
-import type { AgentCacheLoss } from "#metalbrain/runtimes/types/AgentCacheLoss";
-import type { AgentCallGaps } from "#metalbrain/runtimes/types/AgentCallGaps";
-import type { AgentCompaction } from "#metalbrain/runtimes/types/AgentCompaction";
-import type { AgentLargestResult } from "#metalbrain/runtimes/types/AgentLargestResult";
-import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage";
-import type { AgentResultTotals } from "#metalbrain/runtimes/types/AgentResultTotals";
+import type { AgentCacheLoss } from "#metalbrain/runtimes/types/AgentCacheLoss.ts";
+import type { AgentCallGaps } from "#metalbrain/runtimes/types/AgentCallGaps.ts";
+import type { AgentCompaction } from "#metalbrain/runtimes/types/AgentCompaction.ts";
+import type { AgentLargestResult } from "#metalbrain/runtimes/types/AgentLargestResult.ts";
+import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage.ts";
+import type { AgentResultTotals } from "#metalbrain/runtimes/types/AgentResultTotals.ts";
 
 /**
  * What an agent run consumed, and the call patterns behind its cost, summarized

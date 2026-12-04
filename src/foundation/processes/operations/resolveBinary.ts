@@ -8,11 +8,11 @@ import { isString } from "@auaust/toolkit";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { resolve } from "#foundation/filesystem/index";
-import { readJsonValue } from "#foundation/json/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { KnownPackageName } from "#types/KnownPackageName";
+import { resolve } from "#foundation/filesystem/index.ts";
+import { readJsonValue } from "#foundation/json/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { KnownPackageName } from "#types/KnownPackageName.ts";
 
 const binSchema = union([string(), record(string(), string())]);
 

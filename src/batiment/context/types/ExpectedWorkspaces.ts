@@ -1,5 +1,5 @@
-import type { Directories } from "#types/Directories";
-import type { Glob } from "#types/Glob";
+import type { Directories } from "#types/Directories.ts";
+import type { Glob } from "#types/Glob.ts";
 
 export interface ExpectedWorkspaces {
   readonly glob: Glob;

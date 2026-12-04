@@ -1,7 +1,7 @@
-import { partSeparator } from "#tools/github/issues/contract/constants";
-import { renderReference } from "#tools/github/issues/contract/index";
-import type { IssueSearch } from "#tools/github/issues/reads/types/IssueSearch";
-import type { IssueSummary } from "#tools/github/issues/reads/types/IssueSummary";
+import { partSeparator } from "#tools/github/issues/contract/constants.ts";
+import { renderReference } from "#tools/github/issues/contract/index.ts";
+import type { IssueSearch } from "#tools/github/issues/reads/types/IssueSearch.ts";
+import type { IssueSummary } from "#tools/github/issues/reads/types/IssueSummary.ts";
 
 function renderSummary(summary: IssueSummary, repository: string): string {
   const { state, type, title, labels, parent, gist } = summary;

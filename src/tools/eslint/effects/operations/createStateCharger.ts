@@ -6,16 +6,16 @@ import {
   stateUnits,
   typeNodeTypes,
   wrapperTypes,
-} from "#tools/eslint/effects/constants";
-import { isHidden } from "#tools/eslint/effects/utils/isHidden";
-import { isWritten } from "#tools/eslint/effects/utils/isWritten";
-import { runnerOf } from "#tools/eslint/effects/utils/runnerOf";
-import { runsWithin } from "#tools/eslint/effects/utils/runsWithin";
-import { stateOfReceiver } from "#tools/eslint/effects/utils/stateOfReceiver";
-import { unwrapExpression } from "#tools/eslint/effects/utils/unwrapExpression";
-import type { EffectState } from "#batiment/effects/index";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+} from "#tools/eslint/effects/constants.ts";
+import { isHidden } from "#tools/eslint/effects/utils/isHidden.ts";
+import { isWritten } from "#tools/eslint/effects/utils/isWritten.ts";
+import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
+import { runsWithin } from "#tools/eslint/effects/utils/runsWithin.ts";
+import { stateOfReceiver } from "#tools/eslint/effects/utils/stateOfReceiver.ts";
+import { unwrapExpression } from "#tools/eslint/effects/utils/unwrapExpression.ts";
+import type { EffectState } from "#batiment/effects/index.ts";
+import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 const namedRootTypes: ReadonlySet<string> = new Set([
   "Identifier",

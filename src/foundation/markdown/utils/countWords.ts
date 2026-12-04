@@ -1,4 +1,4 @@
-import { stripCode } from "#foundation/markdown/utils/stripCode";
+import { stripCode } from "#foundation/markdown/utils/stripCode.ts";
 
 const linkTargetPattern = /\]\([^)]*\)/g;
 

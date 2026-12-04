@@ -1,7 +1,7 @@
-import { findRecord } from "#metalbrain/records/operations/findRecord";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { LocatedRecord } from "#metalbrain/records/types/LocatedRecord";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { LocatedRecord } from "#metalbrain/records/types/LocatedRecord.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * The entries `givens` name, in argument order, each found by `findRecord` in the

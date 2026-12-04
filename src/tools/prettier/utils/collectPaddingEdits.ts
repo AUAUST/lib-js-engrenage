@@ -2,9 +2,9 @@ import type { TSESTree } from "@typescript-eslint/types";
 
 import { filterMap } from "@auaust/toolkit/array";
 
-import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs";
-import { createPaddingEdit } from "#tools/prettier/utils/createPaddingEdit";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit";
+import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs.ts";
+import { createPaddingEdit } from "#tools/prettier/utils/createPaddingEdit.ts";
+import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
 
 export function collectPaddingEdits(
   program: TSESTree.Program,

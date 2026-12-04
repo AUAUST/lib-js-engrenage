@@ -1,6 +1,6 @@
 import { looseObject, optional, parse, string } from "valibot";
 
-import type { HookVerdict } from "#metalbrain/runtimes/index";
+import type { HookVerdict } from "#metalbrain/runtimes/index.ts";
 
 const payloadSchema = looseObject({
   tool_name: string(),
@@ -16,7 +16,7 @@ async function guardBash(
   if (/\bgit\b/.test(command)) {
     const {
       guardClaudeGit,
-    } = await import("#tools/metalbrain/operations/guardClaudeGit");
+    } = await import("#tools/metalbrain/operations/guardClaudeGit.ts");
 
     const verdict = guardClaudeGit(payload);
 
@@ -28,7 +28,7 @@ async function guardBash(
   if (/(?:^|[\s;&|(])=|\bsed\b|\btimeout\b|eslint:fix/.test(command)) {
     const {
       guardClaudeShell,
-    } = await import("#tools/metalbrain/operations/guardClaudeShell");
+    } = await import("#tools/metalbrain/operations/guardClaudeShell.ts");
 
     const verdict = guardClaudeShell(payload);
 
@@ -43,7 +43,7 @@ async function guardBash(
 
   const {
     guardClaudeGithub,
-  } = await import("#tools/metalbrain/operations/guardClaudeGithub");
+  } = await import("#tools/metalbrain/operations/guardClaudeGithub.ts");
 
   return guardClaudeGithub(payload);
 }
@@ -68,7 +68,7 @@ export async function guardClaudeToolUse(
   if (tool === "Agent" || tool === "Task") {
     const {
       guardClaudeDispatch,
-    } = await import("#tools/metalbrain/operations/guardClaudeDispatch");
+    } = await import("#tools/metalbrain/operations/guardClaudeDispatch.ts");
 
     return guardClaudeDispatch(payload);
   }
@@ -79,7 +79,7 @@ export async function guardClaudeToolUse(
 
   const {
     guardClaudeResume,
-  } = await import("#tools/metalbrain/operations/guardClaudeResume");
+  } = await import("#tools/metalbrain/operations/guardClaudeResume.ts");
 
   return guardClaudeResume(payload);
 }

@@ -1,6 +1,6 @@
-import { prepareText } from "#foundation/matching/utils/prepareText";
-import type { DocumentField } from "#foundation/matching/types/DocumentField";
-import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments";
+import { prepareText } from "#foundation/matching/utils/prepareText.ts";
+import type { DocumentField } from "#foundation/matching/types/DocumentField.ts";
+import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments.ts";
 
 /**
  * `documents` with each of `fields` read and prepared once, ready for any number

@@ -42,20 +42,20 @@
     "watch": "pnpm run engrenage vitest:watch"
   },
   "imports": {
-    "#batiment/*": "./src/batiment/*.ts",
-    "#bin/*": "./bin/*.ts",
+    "#batiment/*": "./src/batiment/*",
+    "#bin/*": "./bin/*",
     "#constants": "./src/constants.ts",
-    "#foundation/*": "./src/foundation/*.ts",
-    "#metalbrain/*": "./src/metalbrain/*.ts",
-    "#nexus/*": "./src/nexus/*.ts",
+    "#foundation/*": "./src/foundation/*",
+    "#metalbrain/*": "./src/metalbrain/*",
+    "#nexus/*": "./src/nexus/*",
     "#package.json": "./package.json",
-    "#project/*": "./src/project/*.ts",
-    "#scripts/*": "./scripts/*.ts",
-    "#tests/*": "./tests/*.ts",
-    "#tooling/*": "./tooling/*.ts",
-    "#tools/*": "./src/tools/*.ts",
-    "#types/*": "./src/types/*.ts",
-    "#workflows/*": "./src/workflows/*.ts"
+    "#project/*": "./src/project/*",
+    "#scripts/*": "./scripts/*",
+    "#tests/*": "./tests/*",
+    "#tooling/*": "./tooling/*",
+    "#tools/*": "./src/tools/*",
+    "#types/*": "./src/types/*",
+    "#workflows/*": "./src/workflows/*"
   },
   "exports": {
     ".": {
@@ -447,7 +447,7 @@
     "universal-user-agent": "7.0.3"
   },
   "sideEffects": false,
-  "prettier": "#tools/prettier/preset.config",
+  "prettier": "#tools/prettier/preset.config.ts",
   "engines": {
     "node": ">=24"
   },

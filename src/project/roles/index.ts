@@ -1,33 +1,33 @@
-export { createRolePreset, role } from "#batiment/roles/index";
-export type { Role, RolePreset } from "#batiment/roles/index";
+export { createRolePreset, role } from "#batiment/roles/index.ts";
+export type { Role, RolePreset } from "#batiment/roles/index.ts";
 
 // @barrel ports
-export type * from "#project/roles/ports/RolePresetEntry";
+export type * from "#project/roles/ports/RolePresetEntry.ts";
 // @end
 
 // @barrel presets
-export { actions } from "#project/roles/presets/actions";
-export { adapters } from "#project/roles/presets/adapters";
-export { components } from "#project/roles/presets/components";
-export { constants } from "#project/roles/presets/constants";
-export { contexts } from "#project/roles/presets/contexts";
-export { declarations } from "#project/roles/presets/declarations";
-export { entrypoint } from "#project/roles/presets/entrypoint";
-export { enums } from "#project/roles/presets/enums";
-export { errors } from "#project/roles/presets/errors";
-export { evaluated } from "#project/roles/presets/evaluated";
-export { executable } from "#project/roles/presets/executable";
-export { fixtures } from "#project/roles/presets/fixtures";
-export { hooks } from "#project/roles/presets/hooks";
-export { index } from "#project/roles/presets/index";
-export { operations } from "#project/roles/presets/operations";
-export { pages } from "#project/roles/presets/pages";
-export { ports } from "#project/roles/presets/ports";
-export { program } from "#project/roles/presets/program";
-export { schemas } from "#project/roles/presets/schemas";
-export { styles } from "#project/roles/presets/styles";
-export { testsetup } from "#project/roles/presets/testsetup";
-export { testutils } from "#project/roles/presets/testutils";
-export { types } from "#project/roles/presets/types";
-export { utils } from "#project/roles/presets/utils";
+export { actions } from "#project/roles/presets/actions.ts";
+export { adapters } from "#project/roles/presets/adapters.ts";
+export { components } from "#project/roles/presets/components.ts";
+export { constants } from "#project/roles/presets/constants.ts";
+export { contexts } from "#project/roles/presets/contexts.ts";
+export { declarations } from "#project/roles/presets/declarations.ts";
+export { entrypoint } from "#project/roles/presets/entrypoint.ts";
+export { enums } from "#project/roles/presets/enums.ts";
+export { errors } from "#project/roles/presets/errors.ts";
+export { evaluated } from "#project/roles/presets/evaluated.ts";
+export { executable } from "#project/roles/presets/executable.ts";
+export { fixtures } from "#project/roles/presets/fixtures.ts";
+export { hooks } from "#project/roles/presets/hooks.ts";
+export { index } from "#project/roles/presets/index.ts";
+export { operations } from "#project/roles/presets/operations.ts";
+export { pages } from "#project/roles/presets/pages.ts";
+export { ports } from "#project/roles/presets/ports.ts";
+export { program } from "#project/roles/presets/program.ts";
+export { schemas } from "#project/roles/presets/schemas.ts";
+export { styles } from "#project/roles/presets/styles.ts";
+export { testsetup } from "#project/roles/presets/testsetup.ts";
+export { testutils } from "#project/roles/presets/testutils.ts";
+export { types } from "#project/roles/presets/types.ts";
+export { utils } from "#project/roles/presets/utils.ts";
 // @end

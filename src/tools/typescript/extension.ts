@@ -6,9 +6,9 @@ import {
   typescript,
   typescriptBlocks,
   typescriptExtensions,
-} from "#tools/typescript/constants";
-import type { Extension, FileLocation } from "#project/config/index";
-import type { File } from "#types/File";
+} from "#tools/typescript/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Owns the `barrels.exports` slot, the `declarations` config key, the TypeScript
@@ -29,7 +29,7 @@ export default {
         async load() {
           const {
             declarationsSection,
-          } = await import("#tools/typescript/config/sections/declarationsSection");
+          } = await import("#tools/typescript/config/sections/declarationsSection.ts");
 
           return declarationsSection;
         },
@@ -51,7 +51,7 @@ export default {
         async locate(config): Promise<FileLocation | undefined> {
           const {
             locateDefineDeclarations,
-          } = await import("#tools/typescript/operations/locateDefineDeclarations");
+          } = await import("#tools/typescript/operations/locateDefineDeclarations.ts");
 
           return locateDefineDeclarations(config);
         },
@@ -61,7 +61,7 @@ export default {
         async locate(config): Promise<FileLocation | undefined> {
           const {
             locateEnvironmentTsconfigs,
-          } = await import("#tools/typescript/operations/locateEnvironmentTsconfigs");
+          } = await import("#tools/typescript/operations/locateEnvironmentTsconfigs.ts");
 
           return locateEnvironmentTsconfigs(config);
         },
@@ -72,7 +72,7 @@ export default {
         async locate(config): Promise<FileLocation | undefined> {
           const {
             planScopeBarrels,
-          } = await import("#tools/typescript/operations/planScopeBarrels");
+          } = await import("#tools/typescript/operations/planScopeBarrels.ts");
 
           const plans = await planScopeBarrels(config);
 
@@ -97,7 +97,7 @@ export default {
         async files(config): Promise<readonly File[]> {
           const {
             listBarrelCandidates,
-          } = await import("#tools/typescript/operations/listBarrelCandidates");
+          } = await import("#tools/typescript/operations/listBarrelCandidates.ts");
 
           // @debt `@barrel` blocks fill against the root's structure only, so a workspace's blocks go unfilled
           return listBarrelCandidates(
@@ -108,7 +108,7 @@ export default {
         async load() {
           const {
             fillBarrelBlock,
-          } = await import("#tools/typescript/operations/fillBarrelBlock");
+          } = await import("#tools/typescript/operations/fillBarrelBlock.ts");
 
           return fillBarrelBlock;
         },
@@ -117,14 +117,14 @@ export default {
         async files(config): Promise<readonly File[]> {
           const {
             listDefineFiles,
-          } = await import("#tools/typescript/operations/listDefineFiles");
+          } = await import("#tools/typescript/operations/listDefineFiles.ts");
 
           return listDefineFiles(config);
         },
         async load() {
           const {
             fillDefineBlock,
-          } = await import("#tools/typescript/operations/fillDefineBlock");
+          } = await import("#tools/typescript/operations/fillDefineBlock.ts");
 
           return fillDefineBlock;
         },
@@ -141,7 +141,7 @@ export default {
         async configure() {
           const {
             listTypescriptExtensions,
-          } = await import("#tools/typescript/utils/listTypescriptExtensions");
+          } = await import("#tools/typescript/utils/listTypescriptExtensions.ts");
 
           return listTypescriptExtensions;
         },
@@ -165,7 +165,7 @@ export default {
         async load() {
           const {
             syncBarrelFiles,
-          } = await import("#tools/typescript/setup/syncBarrelFiles");
+          } = await import("#tools/typescript/setup/syncBarrelFiles.ts");
 
           return syncBarrelFiles;
         },
@@ -177,7 +177,7 @@ export default {
         async load() {
           const {
             syncTsconfigFiles,
-          } = await import("#tools/typescript/setup/syncTsconfigFiles");
+          } = await import("#tools/typescript/setup/syncTsconfigFiles.ts");
 
           return syncTsconfigFiles;
         },
@@ -190,7 +190,7 @@ export default {
         async load() {
           const {
             syncAliases,
-          } = await import("#tools/typescript/setup/syncAliases");
+          } = await import("#tools/typescript/setup/syncAliases.ts");
 
           return syncAliases;
         },
@@ -202,7 +202,7 @@ export default {
         async load() {
           const {
             syncEnvFile,
-          } = await import("#tools/typescript/setup/syncEnvFile");
+          } = await import("#tools/typescript/setup/syncEnvFile.ts");
 
           return syncEnvFile;
         },
@@ -214,7 +214,7 @@ export default {
         async load() {
           const {
             syncWorkspaceFiles,
-          } = await import("#tools/typescript/setup/syncWorkspaceFiles");
+          } = await import("#tools/typescript/setup/syncWorkspaceFiles.ts");
 
           return syncWorkspaceFiles;
         },

@@ -4,7 +4,7 @@ import type { RuleContext as ImportContext } from "eslint-plugin-import-x";
 
 import { isString } from "@auaust/toolkit";
 
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 
 const projectImportTypes = new Set([
   "absolute",

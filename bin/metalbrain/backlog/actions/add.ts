@@ -1,10 +1,10 @@
-import { backlog } from "#metalbrain/backlog/constants";
-import { listMergeHints } from "#metalbrain/kinds/index";
-import { addRecord, resolveRecordSites } from "#metalbrain/records/index";
-import { getRunContext } from "#nexus/cli/index";
-import { settleChanges } from "#project/sync/index";
-import { createRecordSiteContext } from "#tools/metalbrain/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { backlog } from "#metalbrain/backlog/constants.ts";
+import { listMergeHints } from "#metalbrain/kinds/index.ts";
+import { addRecord, resolveRecordSites } from "#metalbrain/records/index.ts";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { settleChanges } from "#project/sync/index.ts";
+import { createRecordSiteContext } from "#tools/metalbrain/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function (
   category: string,

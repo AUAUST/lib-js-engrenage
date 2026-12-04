@@ -1,5 +1,5 @@
-import { ensureAnyOf } from "#foundation/processes/index";
-import { resolveEslintArguments } from "#tools/eslint/operations/resolveEslintArguments";
+import { ensureAnyOf } from "#foundation/processes/index.ts";
+import { resolveEslintArguments } from "#tools/eslint/operations/resolveEslintArguments.ts";
 
 export function resolveEslintSuppressArguments(
   args: readonly string[],

@@ -374,3 +374,8 @@ entries:
     happened: "dispatched a worker for #1142, a Problem without Fix"
     expected: debugger for wrong behavior within the Compass
     created: 2026-12-04T10:48:36Z
+  - id: IL-b68581
+    subject: thoroughness stop leaves failing tree
+    happened: "#1141 stop left an uncommitted tree failing tests; the commit gate refuses it, so the successor continues it uncommitted"
+    expected: a stated path for a stopped agent whose work cannot pass the commit gate
+    created: 2026-12-04T11:37:55Z

@@ -1,6 +1,6 @@
 import { sep } from "node:path";
 
-import type { Directory } from "#types/Directory";
+import type { Directory } from "#types/Directory.ts";
 
 // @debt repeats the `node_modules` cut the generated hook command makes in shell (`createHookCommand`); the config lookup itself could skip dependencies instead
 /**

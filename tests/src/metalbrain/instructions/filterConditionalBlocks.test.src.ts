@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks";
+import { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
 
 const body = [
   "before",

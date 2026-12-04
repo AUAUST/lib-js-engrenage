@@ -1,8 +1,8 @@
 import { flattenDiagnosticMessageText } from "typescript";
 import { describe, expect, test } from "vitest";
 
-import { getFixture } from "#tests/utils/getFixture";
-import { createLibraryCompiler } from "#tools/typescript/operations/createLibraryCompiler";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { createLibraryCompiler } from "#tools/typescript/operations/createLibraryCompiler.ts";
 
 const {
   compile,

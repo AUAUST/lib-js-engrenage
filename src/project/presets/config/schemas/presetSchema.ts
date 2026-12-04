@@ -1,5 +1,5 @@
-import { declare, unset } from "#foundation/options/index";
-import { presetNameSchema } from "#project/presets/config/schemas/presetNameSchema";
+import { declare, unset } from "#foundation/options/index.ts";
+import { presetNameSchema } from "#project/presets/config/schemas/presetNameSchema.ts";
 
 export const presetSchema = declare(presetNameSchema, {
   description: [

@@ -1,5 +1,5 @@
-import { createDefiner } from "#project/config/index";
-import { createViteConfigFn } from "#tools/vite/operations/createViteConfigFn";
+import { createDefiner } from "#project/config/index.ts";
+import { createViteConfigFn } from "#tools/vite/operations/createViteConfigFn.ts";
 
 /**
  * Returns a Vite config function building the config of the working directory's

@@ -1,9 +1,9 @@
 import {
   escapedBackslash,
   globCharacters,
-} from "#foundation/filesystem/constants";
-import type { File } from "#types/File";
-import type { Glob } from "#types/Glob";
+} from "#foundation/filesystem/constants.ts";
+import type { File } from "#types/File.ts";
+import type { Glob } from "#types/Glob.ts";
 
 /**
  * A glob matching only `path`, each glob character as a one-character class:

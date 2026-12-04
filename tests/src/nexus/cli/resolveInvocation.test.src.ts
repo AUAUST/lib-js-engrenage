@@ -8,10 +8,10 @@ import {
   program,
   resolveInvocation,
   type CommandDeclaration,
-} from "#nexus/cli/index";
+} from "#nexus/cli/index.ts";
 
-import engrenage from "#bin/engrenage/index";
-import codegen from "#scripts/codegen/program";
+import engrenage from "#bin/engrenage/index.ts";
+import codegen from "#scripts/codegen/program.ts";
 
 function createLeaf(
   load = vi.fn<

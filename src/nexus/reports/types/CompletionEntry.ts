@@ -1,4 +1,4 @@
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 /**
  * The command's one-line outcome, with the run's total time in milliseconds

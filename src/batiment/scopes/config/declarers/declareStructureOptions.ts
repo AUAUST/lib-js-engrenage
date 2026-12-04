@@ -1,8 +1,8 @@
 import { array, picklist } from "valibot";
 
-import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind";
-import { namespaceSchema } from "#batiment/scopes/config/schemas/namespaceSchema";
-import { declare, directorySchema } from "#foundation/options/index";
+import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind.ts";
+import { namespaceSchema } from "#batiment/scopes/config/schemas/namespaceSchema.ts";
+import { declare, directorySchema } from "#foundation/options/index.ts";
 
 export function declareStructureOptions() {
   return {

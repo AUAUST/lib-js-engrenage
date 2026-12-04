@@ -1,12 +1,12 @@
 import { isPlainObject, object } from "@auaust/toolkit";
 
-import { formatBlockMarker } from "#foundation/blocks/index";
-import { readJsonValue, type JsonIndentation } from "#foundation/json/index";
-import { markdownBlocks } from "#metalbrain/instructions/constants";
-import { formerCodexFiles } from "#metalbrain/runtimes/constants";
-import { syncHooks } from "#metalbrain/runtimes/operations/syncHooks";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots";
+import { formatBlockMarker } from "#foundation/blocks/index.ts";
+import { readJsonValue, type JsonIndentation } from "#foundation/json/index.ts";
+import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
+import { formerCodexFiles } from "#metalbrain/runtimes/constants.ts";
+import { syncHooks } from "#metalbrain/runtimes/operations/syncHooks.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
 
 /**
  * Removes the Codex instructions and hooks engrenage generated before Codex

@@ -1,10 +1,10 @@
-import { findLogKind } from "#metalbrain/logs/lookup/index";
+import { findLogKind } from "#metalbrain/logs/lookup/index.ts";
 import {
   option,
   type CommandPath,
   type OptionDeclaration,
-} from "#nexus/cli/index";
-import type { RecordFields } from "#metalbrain/records/index";
+} from "#nexus/cli/index.ts";
+import type { RecordFields } from "#metalbrain/records/index.ts";
 
 export default function (path: CommandPath): readonly OptionDeclaration[] {
   const kind = findLogKind(path.at(-2) ?? "");

@@ -1,4 +1,4 @@
-import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming";
+import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming.ts";
 
 /**
  * How long a gate run took, group by group.

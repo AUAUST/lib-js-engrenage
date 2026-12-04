@@ -4,11 +4,11 @@ import {
   command,
   option,
   type CommandDeclaration,
-} from "#nexus/cli/index";
-import { scriptsSource } from "#tools/nexus/index";
-import { defineToolCommand } from "#workflows/cli/index";
+} from "#nexus/cli/index.ts";
+import { scriptsSource } from "#tools/nexus/index.ts";
+import { defineToolCommand } from "#workflows/cli/index.ts";
 
-import pnpm from "#bin/engrenage/pnpm/index";
+import pnpm from "#bin/engrenage/pnpm/index.ts";
 
 const builtins: readonly CommandDeclaration[] = [
   command({
@@ -24,7 +24,7 @@ const builtins: readonly CommandDeclaration[] = [
       }),
     ],
     action() {
-      return import("#bin/engrenage/actions/init");
+      return import("#bin/engrenage/actions/init.ts");
     },
   }),
   command({
@@ -37,7 +37,7 @@ const builtins: readonly CommandDeclaration[] = [
         optional: true,
         variadic: true,
         choices() {
-          return import("#bin/engrenage/actions/syncTargets");
+          return import("#bin/engrenage/actions/syncTargets.ts");
         },
       }),
     ],
@@ -49,11 +49,11 @@ const builtins: readonly CommandDeclaration[] = [
         default: false,
       }),
       () => {
-        return import("#bin/engrenage/actions/syncOptions");
+        return import("#bin/engrenage/actions/syncOptions.ts");
       },
     ],
     action() {
-      return import("#bin/engrenage/actions/sync");
+      return import("#bin/engrenage/actions/sync.ts");
     },
     parse(targets, { check }, { options }) {
       return [targets, { check, values: options }];
@@ -104,7 +104,7 @@ const builtins: readonly CommandDeclaration[] = [
       }),
     ],
     action() {
-      return import("#bin/engrenage/actions/gate");
+      return import("#bin/engrenage/actions/gate.ts");
     },
   }),
   pnpm,
@@ -143,7 +143,7 @@ const builtins: readonly CommandDeclaration[] = [
       }),
     ],
     action() {
-      return import("#bin/engrenage/actions/link");
+      return import("#bin/engrenage/actions/link.ts");
     },
   }),
   defineToolCommand({
@@ -154,7 +154,7 @@ const builtins: readonly CommandDeclaration[] = [
     binary: "tsc",
     message: "Typechecking...",
     action() {
-      return import("#bin/engrenage/actions/tsc");
+      return import("#bin/engrenage/actions/tsc.ts");
     },
   }),
   defineToolCommand({
@@ -165,7 +165,7 @@ const builtins: readonly CommandDeclaration[] = [
     binary: "tsc",
     message: "Checking the types of the build output...",
     action() {
-      return import("#bin/engrenage/actions/tscDist");
+      return import("#bin/engrenage/actions/tscDist.ts");
     },
   }),
   defineToolCommand({
@@ -174,7 +174,7 @@ const builtins: readonly CommandDeclaration[] = [
     packageName: packages.vitest,
     message: "Running the tests...",
     action() {
-      return import("#bin/engrenage/actions/vitest");
+      return import("#bin/engrenage/actions/vitest.ts");
     },
   }),
   defineToolCommand({
@@ -182,7 +182,7 @@ const builtins: readonly CommandDeclaration[] = [
     description: "Run the tests in watch mode; `typecheck` checks their types.",
     packageName: packages.vitest,
     action() {
-      return import("#bin/engrenage/actions/vitestWatch");
+      return import("#bin/engrenage/actions/vitestWatch.ts");
     },
   }),
   defineToolCommand({
@@ -191,7 +191,7 @@ const builtins: readonly CommandDeclaration[] = [
     packageName: packages.vitest,
     message: "Running the tests with coverage...",
     action() {
-      return import("#bin/engrenage/actions/vitestCoverage");
+      return import("#bin/engrenage/actions/vitestCoverage.ts");
     },
   }),
   defineToolCommand({
@@ -200,7 +200,7 @@ const builtins: readonly CommandDeclaration[] = [
     packageName: packages.vitest,
     message: "Running the tests against the build output...",
     action() {
-      return import("#bin/engrenage/actions/vitestDist");
+      return import("#bin/engrenage/actions/vitestDist.ts");
     },
   }),
   defineToolCommand({
@@ -208,7 +208,7 @@ const builtins: readonly CommandDeclaration[] = [
     description: "Build the package, loading the config with tsx.",
     packageName: packages.tsdown,
     action() {
-      return import("#bin/engrenage/actions/tsdown");
+      return import("#bin/engrenage/actions/tsdown.ts");
     },
   }),
   defineToolCommand({
@@ -223,7 +223,7 @@ const builtins: readonly CommandDeclaration[] = [
     packageName: packages.eslint,
     message: "Linting...",
     action() {
-      return import("#bin/engrenage/actions/eslint");
+      return import("#bin/engrenage/actions/eslint.ts");
     },
   }),
   defineToolCommand({
@@ -234,7 +234,7 @@ const builtins: readonly CommandDeclaration[] = [
     message: "Fixing lint errors...",
     root: true,
     action() {
-      return import("#bin/engrenage/actions/eslintFix");
+      return import("#bin/engrenage/actions/eslintFix.ts");
     },
   }),
   defineToolCommand({
@@ -245,7 +245,7 @@ const builtins: readonly CommandDeclaration[] = [
     message: "Suppressing lint errors...",
     root: true,
     action() {
-      return import("#bin/engrenage/actions/eslintSuppress");
+      return import("#bin/engrenage/actions/eslintSuppress.ts");
     },
   }),
   defineToolCommand({
@@ -254,7 +254,7 @@ const builtins: readonly CommandDeclaration[] = [
     packageName: packages.jscpd,
     message: "Detecting duplicated code...",
     action() {
-      return import("#bin/engrenage/actions/jscpd");
+      return import("#bin/engrenage/actions/jscpd.ts");
     },
   }),
   command({
@@ -267,7 +267,7 @@ const builtins: readonly CommandDeclaration[] = [
       }),
     ],
     action() {
-      return import("#bin/engrenage/actions/jscpdNew");
+      return import("#bin/engrenage/actions/jscpdNew.ts");
     },
   }),
   defineToolCommand({
@@ -276,7 +276,7 @@ const builtins: readonly CommandDeclaration[] = [
     description: "Format the given files.",
     packageName: packages.prettier,
     action() {
-      return import("#bin/engrenage/actions/prettier");
+      return import("#bin/engrenage/actions/prettier.ts");
     },
   }),
   defineToolCommand({
@@ -285,7 +285,7 @@ const builtins: readonly CommandDeclaration[] = [
     packageName: packages.prettier,
     message: "Checking formatting...",
     action() {
-      return import("#bin/engrenage/actions/prettierCheck");
+      return import("#bin/engrenage/actions/prettierCheck.ts");
     },
   }),
   defineToolCommand({
@@ -294,7 +294,7 @@ const builtins: readonly CommandDeclaration[] = [
     description: "Format the whole project.",
     packageName: packages.prettier,
     action() {
-      return import("#bin/engrenage/actions/prettierAll");
+      return import("#bin/engrenage/actions/prettierAll.ts");
     },
   }),
 ];

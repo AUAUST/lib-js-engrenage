@@ -23,18 +23,18 @@ import type {
 
 import { isArray } from "@auaust/toolkit";
 
-import { hasBraceExpansion } from "#foundation/shell/utils/hasBraceExpansion";
-import { hasTilde } from "#foundation/shell/utils/hasTilde";
-import { isNode } from "#foundation/shell/utils/isNode";
-import { isRebound } from "#foundation/shell/utils/isRebound";
-import { readDialectError } from "#foundation/shell/utils/readDialectError";
-import { readLiteral } from "#foundation/shell/utils/readLiteral";
-import { readParseError } from "#foundation/shell/utils/readParseError";
-import { unescapeShell } from "#foundation/shell/utils/unescapeShell";
-import type { ShellAssignment } from "#foundation/shell/types/ShellAssignment";
-import type { ShellCommand } from "#foundation/shell/types/ShellCommand";
-import type { ShellRedirect } from "#foundation/shell/types/ShellRedirect";
-import type { ShellWord } from "#foundation/shell/types/ShellWord";
+import { hasBraceExpansion } from "#foundation/shell/utils/hasBraceExpansion.ts";
+import { hasTilde } from "#foundation/shell/utils/hasTilde.ts";
+import { isNode } from "#foundation/shell/utils/isNode.ts";
+import { isRebound } from "#foundation/shell/utils/isRebound.ts";
+import { readDialectError } from "#foundation/shell/utils/readDialectError.ts";
+import { readLiteral } from "#foundation/shell/utils/readLiteral.ts";
+import { readParseError } from "#foundation/shell/utils/readParseError.ts";
+import { unescapeShell } from "#foundation/shell/utils/unescapeShell.ts";
+import type { ShellAssignment } from "#foundation/shell/types/ShellAssignment.ts";
+import type { ShellCommand } from "#foundation/shell/types/ShellCommand.ts";
+import type { ShellRedirect } from "#foundation/shell/types/ShellRedirect.ts";
+import type { ShellWord } from "#foundation/shell/types/ShellWord.ts";
 
 interface Parser {
   readonly parse: typeof parse;

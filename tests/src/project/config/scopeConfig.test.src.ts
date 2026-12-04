@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import type { RawConfig } from "#project/config/types/RawConfig";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import type { RawConfig } from "#project/config/types/RawConfig.ts";
 
 const installed = {
   name: "installed-fixture",

@@ -1,5 +1,5 @@
-import type { ConfigResolver } from "#project/config/index";
-import type { TagDeclaration } from "#project/docs/types/TagDeclaration";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
 
 /**
  * Tag declarations, or a function of the config resolving them when they depend

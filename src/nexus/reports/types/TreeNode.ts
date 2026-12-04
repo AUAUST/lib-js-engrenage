@@ -1,5 +1,5 @@
-import type { ReportField } from "#nexus/reports/types/ReportField";
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import type { ReportField } from "#nexus/reports/types/ReportField.ts";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 /**
  * A tree node: its label, the fields and text forming its body and the

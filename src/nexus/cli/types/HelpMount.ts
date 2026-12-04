@@ -1,5 +1,5 @@
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
 
 /**
  * What a listed command states only at `paths`, beyond what every path of

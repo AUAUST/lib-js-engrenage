@@ -1,11 +1,11 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { readScopeNamespaces } from "#project/environments/index";
-import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles";
-import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments";
-import type { NamespaceRoles } from "#batiment/roles/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { Directory } from "#types/Directory";
+import { readScopeNamespaces } from "#project/environments/index.ts";
+import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles.ts";
+import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments.ts";
+import type { NamespaceRoles } from "#batiment/roles/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const projectRoot = ".";
 

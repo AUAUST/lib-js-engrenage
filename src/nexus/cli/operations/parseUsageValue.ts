@@ -1,7 +1,7 @@
 import { join } from "@auaust/toolkit/array";
 import { split, trim } from "@auaust/toolkit/string";
 
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 
 function splitValue(value: string, separator: string | undefined): string[] {
   if (separator === undefined) {

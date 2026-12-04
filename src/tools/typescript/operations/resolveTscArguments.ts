@@ -1,17 +1,17 @@
-import { withExtensions } from "#foundation/filesystem/index";
-import { hasOption } from "#foundation/processes/index";
+import { withExtensions } from "#foundation/filesystem/index.ts";
+import { hasOption } from "#foundation/processes/index.ts";
 import {
   everyTypescriptExtension,
   tscBuildOptions,
   tscProjectOptions,
-} from "#tools/typescript/constants";
-import { holdsInstanceFile } from "#tools/typescript/operations/holdsInstanceFile";
-import { listActiveInstances } from "#tools/typescript/operations/listActiveInstances";
-import { partitionInstanceTsconfigs } from "#tools/typescript/operations/partitionInstanceTsconfigs";
-import { resolveTscProjectArguments } from "#tools/typescript/operations/resolveTscProjectArguments";
-import { describeSkippedInstance } from "#tools/typescript/utils/describeSkippedInstance";
-import type { LoadedConfig } from "#project/config/index";
-import type { SkippedInstance } from "#tools/typescript/types/SkippedInstance";
+} from "#tools/typescript/constants.ts";
+import { holdsInstanceFile } from "#tools/typescript/operations/holdsInstanceFile.ts";
+import { listActiveInstances } from "#tools/typescript/operations/listActiveInstances.ts";
+import { partitionInstanceTsconfigs } from "#tools/typescript/operations/partitionInstanceTsconfigs.ts";
+import { resolveTscProjectArguments } from "#tools/typescript/operations/resolveTscProjectArguments.ts";
+import { describeSkippedInstance } from "#tools/typescript/utils/describeSkippedInstance.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { SkippedInstance } from "#tools/typescript/types/SkippedInstance.ts";
 
 async function listUnconfiguredInstances(
   config: LoadedConfig,

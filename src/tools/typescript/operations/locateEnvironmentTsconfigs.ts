@@ -1,6 +1,6 @@
-import { relativeWithin } from "#foundation/filesystem/index";
-import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets";
-import type { ConfigResolver, FileLocation } from "#project/config/index";
+import { relativeWithin } from "#foundation/filesystem/index.ts";
+import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
+import type { ConfigResolver, FileLocation } from "#project/config/index.ts";
 
 export async function locateEnvironmentTsconfigs(
   config: ConfigResolver,

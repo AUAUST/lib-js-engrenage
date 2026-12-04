@@ -21,7 +21,7 @@ export {
   thoroughnessLevels,
   toHookOutput,
   weighAgentUsage,
-} from "#metalbrain/runtimes/index";
+} from "#metalbrain/runtimes/index.ts";
 export type {
   Agent,
   AgentCacheLoss,
@@ -52,4 +52,4 @@ export type {
   ModelFacts,
   ResolvedAgents,
   SubagentCacheTtl,
-} from "#metalbrain/runtimes/index";
+} from "#metalbrain/runtimes/index.ts";

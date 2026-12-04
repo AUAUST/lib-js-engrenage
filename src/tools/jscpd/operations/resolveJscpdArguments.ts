@@ -1,8 +1,8 @@
 import { iterable } from "@auaust/toolkit";
 
-import { ensureIncludes } from "#foundation/processes/index";
-import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles";
-import type { LoadedConfig } from "#project/config/index";
+import { ensureIncludes } from "#foundation/processes/index.ts";
+import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 /**
  * Passes jscpd each scanned file, with `--absolute`: jscpd names a file relative

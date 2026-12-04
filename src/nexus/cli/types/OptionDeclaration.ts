@@ -1,4 +1,4 @@
-import type { OptionKey } from "#nexus/cli/types/OptionKey";
+import type { OptionKey } from "#nexus/cli/types/OptionKey.ts";
 
 /**
  * An option of a command, given as `--<name>` or its `short` flag, its parsed

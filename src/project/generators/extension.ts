@@ -1,4 +1,4 @@
-import type { Extension } from "#project/config/index";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Owns the `generators` config key; runs the generators first in every gate
@@ -13,7 +13,7 @@ export default {
         async load() {
           const {
             generatorsSection,
-          } = await import("#project/generators/config/sections/generatorsSection");
+          } = await import("#project/generators/config/sections/generatorsSection.ts");
 
           return generatorsSection;
         },
@@ -29,7 +29,7 @@ export default {
         async load() {
           const {
             regenerateChanged,
-          } = await import("#project/generators/operations/regenerateChanged");
+          } = await import("#project/generators/operations/regenerateChanged.ts");
 
           return regenerateChanged;
         },
@@ -37,7 +37,7 @@ export default {
           async load() {
             const {
               regenerateAll,
-            } = await import("#project/generators/operations/regenerateAll");
+            } = await import("#project/generators/operations/regenerateAll.ts");
 
             return regenerateAll;
           },

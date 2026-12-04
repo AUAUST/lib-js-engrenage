@@ -1,17 +1,17 @@
 import { stringify } from "yaml";
 
-import { formatBlockMarker } from "#foundation/blocks/index";
-import { loadLazy } from "#foundation/modules/index";
+import { formatBlockMarker } from "#foundation/blocks/index.ts";
+import { loadLazy } from "#foundation/modules/index.ts";
 import {
   endMarker,
   markdownBlocks,
   rulesDirectory,
-} from "#metalbrain/instructions/constants";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index";
-import { listLocationGlobs, type LoadedConfig } from "#project/config/index";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer";
-import type { GeneratedRule } from "#metalbrain/instructions/ports/GeneratedRule";
-import type { File } from "#types/File";
+} from "#metalbrain/instructions/constants.ts";
+import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
+import { listLocationGlobs, type LoadedConfig } from "#project/config/index.ts";
+import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
+import type { GeneratedRule } from "#metalbrain/instructions/ports/GeneratedRule.ts";
+import type { File } from "#types/File.ts";
 
 function createFragment({ directives }: GeneratedRule): string {
   return directives

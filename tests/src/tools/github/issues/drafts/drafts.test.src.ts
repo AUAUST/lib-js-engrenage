@@ -1,13 +1,13 @@
 import { assert, describe, expect, test, vi } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot";
-import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues";
-import { createDraft } from "#tools/github/issues/drafts/operations/createDraft";
-import { publishIssues } from "#tools/github/issues/drafts/operations/publishIssues";
-import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
-import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
+import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues.ts";
+import { createDraft } from "#tools/github/issues/drafts/operations/createDraft.ts";
+import { publishIssues } from "#tools/github/issues/drafts/operations/publishIssues.ts";
+import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
+import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
 
 function entity(name: string) {
   return {
@@ -117,7 +117,7 @@ c
 `;
 
 vi.mock(
-  import("#tools/github/issues/api/operations/createGithubClient"),
+  import("#tools/github/issues/api/operations/createGithubClient.ts"),
   () => {
     return {
       createGithubClient: vi.fn(async () => {
@@ -128,7 +128,7 @@ vi.mock(
 );
 
 vi.mock(
-  import("#tools/github/issues/api/operations/fetchGithubSnapshot"),
+  import("#tools/github/issues/api/operations/fetchGithubSnapshot.ts"),
   () => {
     return {
       fetchGithubSnapshot: vi.fn(async (config) => {

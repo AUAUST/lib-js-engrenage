@@ -6,8 +6,8 @@ import {
   logToolCall,
   parseToolPayload,
   recordCallStart,
-} from "#metalbrain/runtimes/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+} from "#metalbrain/runtimes/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const session = "session-1";
 

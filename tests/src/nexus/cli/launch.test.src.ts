@@ -3,12 +3,12 @@ import { promisify } from "node:util";
 
 import { describe, expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const run = promisify(execFile);
 
-const surface = import.meta.resolve("#nexus/cli/index");
+const surface = import.meta.resolve("#nexus/cli/index.ts");
 
 function createExecutable(options: string) {
   return `import { getCompileCacheDir } from "node:module";

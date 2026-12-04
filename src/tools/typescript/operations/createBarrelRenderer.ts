@@ -1,14 +1,14 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index";
-import { renderBarrel } from "#tools/typescript/operations/renderBarrel";
-import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports";
-import type { LoadedConfig } from "#project/config/index";
-import type { SubpathImports } from "#project/package/index";
-import type { BarrelExportsEntry } from "#tools/typescript/ports/BarrelExportsEntry";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan";
-import type { File } from "#types/File";
+import { loadLazy } from "#foundation/modules/index.ts";
+import { renderBarrel } from "#tools/typescript/operations/renderBarrel.ts";
+import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { SubpathImports } from "#project/package/index.ts";
+import type { BarrelExportsEntry } from "#tools/typescript/ports/BarrelExportsEntry.ts";
+import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
+import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
+import type { File } from "#types/File.ts";
 
 async function resolveSubpathImports(
   config: LoadedConfig,

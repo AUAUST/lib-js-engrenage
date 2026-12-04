@@ -1,10 +1,13 @@
 import { flatMap, includes } from "@auaust/toolkit/array";
 import { join, map } from "@auaust/toolkit/iterable";
 
-import { anchorGlobs } from "#foundation/blocks/index";
-import { listLocationGlobs, type DirectiveFill } from "#project/config/index";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+import { anchorGlobs } from "#foundation/blocks/index.ts";
+import {
+  listLocationGlobs,
+  type DirectiveFill,
+} from "#project/config/index.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 function addAttribute(
   attributes: Map<Glob, string[]>,

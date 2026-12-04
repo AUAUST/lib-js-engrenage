@@ -1,10 +1,10 @@
-import { loadLazy, type Loadable } from "#foundation/modules/index";
+import { loadLazy, type Loadable } from "#foundation/modules/index.ts";
 import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
-} from "#nexus/cli/index";
-import type { KnownPackageName } from "#types/KnownPackageName";
-import type { ToolAction } from "#workflows/cli/types/ToolAction";
+} from "#nexus/cli/index.ts";
+import type { KnownPackageName } from "#types/KnownPackageName.ts";
+import type { ToolAction } from "#workflows/cli/types/ToolAction.ts";
 
 export function defineToolCommand({
   name,
@@ -32,7 +32,7 @@ export function defineToolCommand({
     async action() {
       const [loaded, { runTool }] = await Promise.all([
         action === undefined ? undefined : loadLazy({ load: action }),
-        import("#workflows/cli/operations/runTool"),
+        import("#workflows/cli/operations/runTool.ts"),
       ]);
 
       return async (args: string[]) => {

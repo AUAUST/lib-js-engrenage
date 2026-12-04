@@ -9,11 +9,11 @@ import {
   printJsdoc,
   type JsdocBlock,
   type JsdocTag,
-} from "#foundation/jsdoc/index";
-import { splitDocTag, type TagDeclaration } from "#project/docs/index";
-import { wrapParagraph } from "#tools/prettier/utils/wrapParagraph";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit";
+} from "#foundation/jsdoc/index.ts";
+import { splitDocTag, type TagDeclaration } from "#project/docs/index.ts";
+import { wrapParagraph } from "#tools/prettier/utils/wrapParagraph.ts";
+import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
+import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
 
 interface Paragraph {
   prefix: string;

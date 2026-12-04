@@ -1,11 +1,11 @@
-import { backlog } from "#metalbrain/backlog/constants";
-import { formatRecordTree } from "#metalbrain/kinds/index";
-import { findSimilarRecords } from "#metalbrain/records/index";
-import { renderDenseEntry } from "#nexus/reports/index";
-import { debtMarker } from "#tools/eslint/constants";
-import { readStagedChanges, type CommitMessage } from "#tools/git/index";
-import { commitSimilarityThreshold } from "#workflows/gate/constants";
-import type { LoadedConfig } from "#project/config/index";
+import { backlog } from "#metalbrain/backlog/constants.ts";
+import { formatRecordTree } from "#metalbrain/kinds/index.ts";
+import { findSimilarRecords } from "#metalbrain/records/index.ts";
+import { renderDenseEntry } from "#nexus/reports/index.ts";
+import { debtMarker } from "#tools/eslint/constants.ts";
+import { readStagedChanges, type CommitMessage } from "#tools/git/index.ts";
+import { commitSimilarityThreshold } from "#workflows/gate/constants.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 const typePrefix = /^[a-z]+:\s*/u;
 

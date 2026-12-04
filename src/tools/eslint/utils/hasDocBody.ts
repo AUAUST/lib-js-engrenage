@@ -1,9 +1,9 @@
 import type { TSESTree } from "@typescript-eslint/types";
 import type { SourceCode } from "eslint";
 
-import { splitDocTag, type TagDeclaration } from "#project/docs/index";
-import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock";
-import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock";
+import { splitDocTag, type TagDeclaration } from "#project/docs/index.ts";
+import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock.ts";
+import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
 
 /**
  * Whether the JSDoc block before `node` has a description or a public `text`

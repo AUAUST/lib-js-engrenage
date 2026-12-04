@@ -4,16 +4,16 @@ import { build } from "tsdown";
 import { createProgram, getPreEmitDiagnostics } from "typescript";
 import { describe, expect, test } from "vitest";
 
-import { createRolePreset } from "#batiment/roles/index";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { index } from "#project/roles/index";
-import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getFixture } from "#tests/utils/getFixture";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig";
-import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile";
-import { define } from "#workflows/config/index";
+import { createRolePreset } from "#batiment/roles/index.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { index } from "#project/roles/index.ts";
+import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
+import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
+import { define } from "#workflows/config/index.ts";
 
 const root = getFixture("tsdown");
 

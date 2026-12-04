@@ -8,7 +8,7 @@ import {
   globSchema,
   listOptionSchema,
   unset,
-} from "#foundation/options/index";
+} from "#foundation/options/index.ts";
 
 export const gitSchema = declareObject(
   {

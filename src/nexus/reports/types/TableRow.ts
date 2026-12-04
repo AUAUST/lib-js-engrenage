@@ -1,4 +1,4 @@
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 /**
  * A table row: its cells, one per column, and how deep its first cell nests under

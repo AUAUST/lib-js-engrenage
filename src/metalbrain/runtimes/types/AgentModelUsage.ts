@@ -1,4 +1,4 @@
-import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens";
+import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens.ts";
 
 /**
  * An agent run's calls and tokens on one model at one price tier.

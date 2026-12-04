@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { findOutputOverrun } from "#metalbrain/runtimes/utils/findOutputOverrun";
-import { findWordCapVerdict } from "#metalbrain/runtimes/utils/findWordCapVerdict";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand";
+import { findOutputOverrun } from "#metalbrain/runtimes/utils/findOutputOverrun.ts";
+import { findWordCapVerdict } from "#metalbrain/runtimes/utils/findWordCapVerdict.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
 
 const words = (count: number) => {
   return Array.from({ length: count }, () => "word").join(" ");

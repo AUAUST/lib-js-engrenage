@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { anchorGlobs } from "#foundation/blocks/utils/anchorGlobs";
+import { anchorGlobs } from "#foundation/blocks/utils/anchorGlobs.ts";
 
 describe("anchorGlobs", () => {
   test("expands brace alternatives into anchored patterns", () => {

@@ -2,9 +2,9 @@
 // @debt one file-length limit binds every role; per-role tuning (BL-30e730) would lift this exception
 import { freeze } from "@auaust/toolkit/object";
 
-import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract";
-import type { IssueType } from "#tools/github/issues/contract/types/IssueType";
-import type { NamedMeaning } from "#tools/github/issues/contract/types/NamedMeaning";
+import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract.ts";
+import type { IssueType } from "#tools/github/issues/contract/types/IssueType.ts";
+import type { NamedMeaning } from "#tools/github/issues/contract/types/NamedMeaning.ts";
 
 export const typeMeanings = freeze({
   plan: freeze({

@@ -2,10 +2,10 @@ import { posix } from "node:path";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes";
-import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
+import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
+import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
 
 export function listSharedPathDiagnostics(
   namespace: Pick<NamespaceStructure, "name" | "dirs" | "root">,

@@ -1,9 +1,9 @@
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
 
-import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile";
-import { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText";
-import type { File } from "#types/File";
+import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile.ts";
+import { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText.ts";
+import type { File } from "#types/File.ts";
 
 // @debt reads Claude's transcript entries, whose format Claude does not document as a contract
 /**

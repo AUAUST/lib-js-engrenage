@@ -1,14 +1,14 @@
-import { findRecord } from "#metalbrain/records/operations/findRecord";
-import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument";
-import { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry";
-import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument";
-import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex";
-import { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry";
-import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps";
-import { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind";
-import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
+import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
+import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument.ts";
+import { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry.ts";
+import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
+import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
+import { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry.ts";
+import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
+import { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind.ts";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
 
 /**
  * Stages the `kind` entry `id`, its ID, `created` and taps kept, at the end

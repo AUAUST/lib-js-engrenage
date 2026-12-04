@@ -1,4 +1,4 @@
-import type { ImportCategory } from "#batiment/structure/types/ImportCategory";
+import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
 
 export function getNamespaceCategory(
   namespace: string,

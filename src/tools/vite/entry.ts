@@ -1,4 +1,4 @@
-export { createViteConfig, defineViteConfig } from "#tools/vite/index";
+export { createViteConfig, defineViteConfig } from "#tools/vite/index.ts";
 export type {
   Config,
   ConfigEnv,
@@ -6,4 +6,4 @@ export type {
   ConfigLayer,
   Options,
   Plugin,
-} from "#tools/vite/index";
+} from "#tools/vite/index.ts";

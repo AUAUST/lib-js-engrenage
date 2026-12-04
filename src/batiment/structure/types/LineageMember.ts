@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * A structure node above a file: its top-level namespace, the namespace's

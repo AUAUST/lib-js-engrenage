@@ -1,5 +1,5 @@
-import type { ResolvedEffects } from "#batiment/effects/index";
-import type { Role } from "#batiment/roles/types/Role";
+import type { ResolvedEffects } from "#batiment/effects/index.ts";
+import type { Role } from "#batiment/roles/types/Role.ts";
 
 export interface NamespaceRoles {
   readonly roles: readonly Role[];

@@ -3,7 +3,7 @@ import { isString } from "@auaust/toolkit";
 import {
   createGithubClient,
   resolveCurrentRepository,
-} from "#tools/github/issues/api/index";
+} from "#tools/github/issues/api/index.ts";
 import {
   checkIssue,
   formatIssueCheck,
@@ -13,21 +13,21 @@ import {
   type IssueCheckout,
   type IssueLocation,
   type LinkedCheckout,
-} from "#tools/github/issues/contract/index";
-import { readDraft } from "#tools/github/issues/drafts/operations/readDraft";
-import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts";
-import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
-import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts";
-import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments";
+} from "#tools/github/issues/contract/index.ts";
+import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
+import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts.ts";
+import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
+import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts.ts";
+import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
 import {
   locateDraft,
   parseStem,
   resolveStem,
-} from "#tools/github/issues/reads/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
-import type { IssuesCheck } from "#tools/github/issues/drafts/types/IssuesCheck";
+} from "#tools/github/issues/reads/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { IssuesCheck } from "#tools/github/issues/drafts/types/IssuesCheck.ts";
 
 async function checkPublished(
   config: LoadedConfig,

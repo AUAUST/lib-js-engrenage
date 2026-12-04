@@ -1,5 +1,5 @@
-import { isThoroughnessLevel } from "#metalbrain/runtimes/hooks/utils/isThoroughnessLevel";
-import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel";
+import { isThoroughnessLevel } from "#metalbrain/runtimes/hooks/utils/isThoroughnessLevel.ts";
+import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel.ts";
 
 const thoroughnessLine = /^Thoroughness:\s*(?<level>\w+)\s*$/gmv;
 

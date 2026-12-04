@@ -4,7 +4,7 @@ import {
   declare,
   declareObject,
   declareRecord,
-} from "#foundation/options/index";
+} from "#foundation/options/index.ts";
 
 export const aliasesSchema = declareObject(
   {

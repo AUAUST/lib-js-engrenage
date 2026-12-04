@@ -1,5 +1,5 @@
-import type { RecordFields } from "#metalbrain/records/types/RecordFields";
-import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType";
+import type { RecordFields } from "#metalbrain/records/types/RecordFields.ts";
+import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType.ts";
 
 type KeysOf<Fields extends RecordFields, Type extends RecordFieldType> = {
   [Key in keyof Fields]: Fields[Key]["type"] extends Type ? Key : never;

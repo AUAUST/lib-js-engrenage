@@ -1,8 +1,8 @@
-import type { RoadmapEntry } from "#tools/github/issues/contract/index";
+import type { RoadmapEntry } from "#tools/github/issues/contract/index.ts";
 import type {
   claimStates,
   draftStates,
-} from "#tools/github/issues/drafts/constants";
+} from "#tools/github/issues/drafts/constants.ts";
 
 export interface DraftManifest {
   readonly title: string;

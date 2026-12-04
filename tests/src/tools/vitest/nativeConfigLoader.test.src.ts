@@ -1,8 +1,8 @@
 import { afterEach, expect, test, vi } from "vitest";
 
-import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader";
-import { resolveVitestArguments } from "#tools/vitest/operations/resolveVitestArguments";
-import { resolveVitestWatchArguments } from "#tools/vitest/operations/resolveVitestWatchArguments";
+import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader.ts";
+import { resolveVitestArguments } from "#tools/vitest/operations/resolveVitestArguments.ts";
+import { resolveVitestWatchArguments } from "#tools/vitest/operations/resolveVitestWatchArguments.ts";
 
 afterEach(() => {
   vi.unstubAllEnvs();

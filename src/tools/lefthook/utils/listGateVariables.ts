@@ -1,8 +1,8 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
-import { agentShellVariables } from "#metalbrain/runtimes/constants";
-import type { ResolvedAgents } from "#metalbrain/runtimes/index";
+import { agentShellVariables } from "#metalbrain/runtimes/constants.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes/index.ts";
 
 export function listGateVariables({
   preferred = [],

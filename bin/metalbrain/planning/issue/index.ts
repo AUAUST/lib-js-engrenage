@@ -1,4 +1,4 @@
-import { argument, command, option } from "#nexus/cli/index";
+import { argument, command, option } from "#nexus/cli/index.ts";
 
 export default command({
   name: "issue",
@@ -34,7 +34,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/read");
+        return import("#bin/metalbrain/planning/issue/actions/read.ts");
       },
     }),
     command({
@@ -64,7 +64,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/search");
+        return import("#bin/metalbrain/planning/issue/actions/search.ts");
       },
     }),
     command({
@@ -103,7 +103,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/create");
+        return import("#bin/metalbrain/planning/issue/actions/create.ts");
       },
     }),
     command({
@@ -118,7 +118,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/claim");
+        return import("#bin/metalbrain/planning/issue/actions/claim.ts");
       },
     }),
     command({
@@ -151,7 +151,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/check");
+        return import("#bin/metalbrain/planning/issue/actions/check.ts");
       },
     }),
     command({
@@ -166,7 +166,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/publish");
+        return import("#bin/metalbrain/planning/issue/actions/publish.ts");
       },
     }),
     command({
@@ -199,7 +199,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/comment");
+        return import("#bin/metalbrain/planning/issue/actions/comment.ts");
       },
     }),
     command({
@@ -234,7 +234,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/close");
+        return import("#bin/metalbrain/planning/issue/actions/close.ts");
       },
     }),
     command({
@@ -249,7 +249,7 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/planning/issue/actions/release");
+        return import("#bin/metalbrain/planning/issue/actions/release.ts");
       },
     }),
   ],

@@ -1,8 +1,8 @@
-import { findRecordEntryViolations } from "#metalbrain/records/operations/findRecordEntryViolations";
-import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups";
-import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import { findRecordEntryViolations } from "#metalbrain/records/operations/findRecordEntryViolations.ts";
+import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
+import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * Each departure of the group files of `kind` from its schema: an unparsable

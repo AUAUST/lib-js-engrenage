@@ -1,6 +1,6 @@
-import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode";
+import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta.ts";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 
 export default defineConvention({
   files: ["files.code.published", "files.scripts"],

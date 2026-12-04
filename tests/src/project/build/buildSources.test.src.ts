@@ -2,9 +2,9 @@ import { rmSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { checkBuildSources } from "#project/build/operations/checkBuildSources";
-import { createBuildSources } from "#project/build/operations/createBuildSources";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { checkBuildSources } from "#project/build/operations/checkBuildSources.ts";
+import { createBuildSources } from "#project/build/operations/createBuildSources.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 async function recordBuild() {
   const project = createTemporaryProject({

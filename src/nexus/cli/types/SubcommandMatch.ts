@@ -1,4 +1,4 @@
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 
 /**
  * What looking a name up among a group's subcommands yields.

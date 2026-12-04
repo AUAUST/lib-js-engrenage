@@ -1,7 +1,7 @@
 import { array, lazy, union, type GenericSchema } from "valibot";
 
-import { extensionSchema } from "#project/config/config/schemas/extensionSchema";
-import type { ExtensionOption } from "#project/config/types/ExtensionOption";
+import { extensionSchema } from "#project/config/config/schemas/extensionSchema.ts";
+import type { ExtensionOption } from "#project/config/types/ExtensionOption.ts";
 
 export const extensionOptionSchema: GenericSchema<
   unknown,

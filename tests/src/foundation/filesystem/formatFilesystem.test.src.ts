@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { linkPrettier } from "#tests/utils/linkPrettier";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { formatWithPrettier } from "#tools/prettier/adapters/formatWithPrettier";
-import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles";
+import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { linkPrettier } from "#tests/utils/linkPrettier.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { formatWithPrettier } from "#tools/prettier/adapters/formatWithPrettier.ts";
+import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
 function createProject(files: Record<string, string>) {
   const project = createTemporaryProject({

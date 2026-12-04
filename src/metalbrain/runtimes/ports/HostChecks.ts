@@ -1,4 +1,4 @@
-import type { HostCheck } from "#metalbrain/runtimes/ports/HostCheck";
+import type { HostCheck } from "#metalbrain/runtimes/ports/HostCheck.ts";
 
 /**
  * The host code metalbrain's hook events call, filled by the host. Hook commands

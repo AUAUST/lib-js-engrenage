@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { jsonIndentation } from "#project/format/constants";
-import { writePackageJsonValue } from "#project/package/operations/writePackageJsonValue";
+import { jsonIndentation } from "#project/format/constants.ts";
+import { writePackageJsonValue } from "#project/package/operations/writePackageJsonValue.ts";
 
 const manifest = `{
   "name": "project",

@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import type { ListedRecord } from "#metalbrain/records/index";
+import type { ListedRecord } from "#metalbrain/records/index.ts";
 
 /**
  * The ID of a listed entry, `(no ID)` when it has none.

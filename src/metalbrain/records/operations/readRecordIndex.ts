@@ -4,11 +4,11 @@ import { parse } from "yaml";
 import {
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants";
-import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind";
-import type { File } from "#types/File";
+} from "#metalbrain/records/constants.ts";
+import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind.ts";
+import type { File } from "#types/File.ts";
 
 const indexSchema = record(
   string(),

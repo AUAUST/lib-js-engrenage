@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest";
 
-import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { runSync } from "#project/sync/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { fillBlocks } from "#tests/utils/fillBlocks";
-import { getFixture } from "#tests/utils/getFixture";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs";
+import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { runSync } from "#project/sync/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { fillBlocks } from "#tests/utils/fillBlocks.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 
 function createProject(instructions: string, fragment = "") {
   return createTemporaryProject({

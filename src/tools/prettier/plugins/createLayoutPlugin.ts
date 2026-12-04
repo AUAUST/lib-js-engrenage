@@ -15,11 +15,11 @@ import {
 } from "@auaust/toolkit/array";
 import { mapValues, values } from "@auaust/toolkit/object";
 
-import { visitNodes } from "#tools/prettier/utils/visitNodes";
-import type { TagDeclaration } from "#project/docs/index";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit";
-import type { Plugin } from "#tools/prettier/types/Plugin";
+import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
+import type { TagDeclaration } from "#project/docs/index.ts";
+import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
+import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
+import type { Plugin } from "#tools/prettier/types/Plugin.ts";
 
 type Parser = NonNullable<Plugin["parsers"]>[string];
 

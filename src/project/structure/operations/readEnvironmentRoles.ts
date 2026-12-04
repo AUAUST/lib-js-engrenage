@@ -1,10 +1,16 @@
 import { toSorted } from "@auaust/toolkit/array";
 
-import { listNamespaceRoles, type NamespaceRoles } from "#batiment/roles/index";
-import { memoizeByContext, type ConfigResolver } from "#project/config/index";
-import { listNamespaceEnvironments } from "#project/environments/index";
-import { listDefaultRoles } from "#project/structure/operations/listDefaultRoles";
-import { readStructureOption } from "#project/structure/operations/readStructureOption";
+import {
+  listNamespaceRoles,
+  type NamespaceRoles,
+} from "#batiment/roles/index.ts";
+import {
+  memoizeByContext,
+  type ConfigResolver,
+} from "#project/config/index.ts";
+import { listNamespaceEnvironments } from "#project/environments/index.ts";
+import { listDefaultRoles } from "#project/structure/operations/listDefaultRoles.ts";
+import { readStructureOption } from "#project/structure/operations/readStructureOption.ts";
 
 const readsFor = memoizeByContext(() => {
   return new Map<string, Promise<NamespaceRoles | undefined>>();

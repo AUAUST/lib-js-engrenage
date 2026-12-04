@@ -2,12 +2,12 @@ import { isString } from "@auaust/toolkit";
 import { once } from "@auaust/toolkit/function";
 import { freeze, mapValues } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import { githubSchema } from "#tools/github/config/schemas/githubSchema";
-import { defaultLabelColor } from "#tools/github/constants";
-import type { ConfigResolver } from "#project/config/index";
-import type { Label } from "#tools/github/types/Label";
-import type { ResolvedGithub } from "#tools/github/types/ResolvedGithub";
+import { declareSection } from "#foundation/options/index.ts";
+import { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
+import { defaultLabelColor } from "#tools/github/constants.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Label } from "#tools/github/types/Label.ts";
+import type { ResolvedGithub } from "#tools/github/types/ResolvedGithub.ts";
 
 export const githubSection = declareSection({
   declaration: githubSchema,
@@ -49,7 +49,7 @@ export const githubSection = declareSection({
         { resolveRegisteredRepositories },
       ] = await Promise.all([
         config.resolve("packageJson"),
-        import("#tools/github/issues/api/index"),
+        import("#tools/github/issues/api/index.ts"),
       ]);
 
       return resolveRegisteredRepositories({

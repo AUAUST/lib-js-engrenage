@@ -1,14 +1,14 @@
 import { freeze, keys, record } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { getNamespaceCategory } from "#batiment/structure/utils/getNamespaceCategory";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { getNamespaceCategory } from "#batiment/structure/utils/getNamespaceCategory.ts";
 import type {
   NamespaceGrant,
   NamespaceInstance,
   NamespaceRelation,
-} from "#batiment/scopes/index";
-import type { ImportCategory } from "#batiment/structure/types/ImportCategory";
-import type { ImportGrants } from "#batiment/structure/types/ImportGrants";
+} from "#batiment/scopes/index.ts";
+import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
+import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
 
 function capRelation(
   relation: NamespaceRelation | undefined,

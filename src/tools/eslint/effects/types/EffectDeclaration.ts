@@ -1,4 +1,4 @@
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 /**
  * A declaration whose effect doc tag declares its invocation `level`.

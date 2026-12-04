@@ -1,10 +1,10 @@
-import { classNodeTypes } from "#tools/eslint/effects/constants";
-import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy";
-import { isWritten } from "#tools/eslint/effects/utils/isWritten";
-import { runnerOf } from "#tools/eslint/effects/utils/runnerOf";
-import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName";
-import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import { classNodeTypes } from "#tools/eslint/effects/constants.ts";
+import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy.ts";
+import { isWritten } from "#tools/eslint/effects/utils/isWritten.ts";
+import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
+import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName.ts";
+import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 const transparentTypes: ReadonlySet<string> = new Set([
   "ChainExpression",

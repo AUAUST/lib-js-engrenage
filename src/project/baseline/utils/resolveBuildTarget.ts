@@ -1,7 +1,7 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { targetBrowsers } from "#project/baseline/constants";
-import type { Runtime } from "#project/baseline/types/Runtime";
+import { targetBrowsers } from "#project/baseline/constants.ts";
+import type { Runtime } from "#project/baseline/types/Runtime.ts";
 
 export function resolveBuildTarget(runtime: Runtime): string[] {
   if (runtime.kind === "node") {

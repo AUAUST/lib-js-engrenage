@@ -1,9 +1,9 @@
 import { isFunction } from "@auaust/toolkit";
 
-import { loadCommandLayer } from "#nexus/cli/operations/loadCommandLayer";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration";
+import { loadCommandLayer } from "#nexus/cli/operations/loadCommandLayer.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
 
 interface CommandLayers {
   readonly options: readonly OptionDeclaration[];

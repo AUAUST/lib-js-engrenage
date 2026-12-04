@@ -1,11 +1,11 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { inspectLink } from "#tools/pnpm/operations/inspectLink";
-import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables";
-import { pointSymlink } from "#tools/pnpm/operations/pointSymlink";
-import { readLinks } from "#tools/pnpm/operations/readLinks";
-import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest";
-import type { Directory } from "#types/Directory";
+import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
+import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
+import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
+import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
+import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Repoints every recorded package whose checkout exists, and its executables, at

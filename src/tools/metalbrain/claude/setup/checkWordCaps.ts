@@ -2,24 +2,27 @@ import { posix } from "node:path";
 
 import { integer, minValue, number, pipe, record, string } from "valibot";
 
-import { parseJson } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
-import { agentsFile, rulesDirectory } from "#metalbrain/instructions/constants";
-import { parseInstruction } from "#metalbrain/instructions/index";
-import { throwViolations } from "#metalbrain/records/index";
+import { parseJson } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import {
+  agentsFile,
+  rulesDirectory,
+} from "#metalbrain/instructions/constants.ts";
+import { parseInstruction } from "#metalbrain/instructions/index.ts";
+import { throwViolations } from "#metalbrain/records/index.ts";
 import {
   claudeAgentsDir,
   claudeFile,
   claudeRulesGlob,
   claudeSkillsDir,
   mainRole,
-} from "#metalbrain/runtimes/constants";
-import { listLocationGlobs, type LoadedConfig } from "#project/config/index";
+} from "#metalbrain/runtimes/constants.ts";
+import { listLocationGlobs, type LoadedConfig } from "#project/config/index.ts";
 import {
   formerWordCapsFile,
   wordCapsFile,
-} from "#tools/metalbrain/claude/constants";
-import type { File } from "#types/File";
+} from "#tools/metalbrain/claude/constants.ts";
+import type { File } from "#types/File.ts";
 
 const wordCapsSchema = record(string(), pipe(number(), integer(), minValue(0)));
 

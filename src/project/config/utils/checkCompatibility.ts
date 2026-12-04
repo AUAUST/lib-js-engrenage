@@ -3,7 +3,7 @@ import validRange from "semver/ranges/valid.js";
 
 import { flatMap, isNonEmptyArray } from "@auaust/toolkit/array";
 
-import type { Extension } from "#project/config/types/Extension";
+import type { Extension } from "#project/config/types/Extension.ts";
 
 import manifest from "#package.json" with { type: "json" };
 

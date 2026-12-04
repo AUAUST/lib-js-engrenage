@@ -1,4 +1,4 @@
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
 
 /**
  * A command a help lists apart, at `path`, since its mount's check reports it

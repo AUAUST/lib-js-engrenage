@@ -31,4 +31,4 @@ export const builtExtension = ".mjs";
 
 export { project as pluginPrefix, tsdown } from "#constants";
 
-export { buildSourcesFile } from "#project/build/constants";
+export { buildSourcesFile } from "#project/build/constants.ts";

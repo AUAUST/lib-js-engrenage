@@ -7,9 +7,9 @@ import {
   declare,
   declareObject,
   declareRecord,
-} from "#foundation/options/index";
-import { workspaceSchema } from "#project/workspaces/config/schemas/workspaceSchema";
-import { directoryPlaceholder } from "#project/workspaces/constants";
+} from "#foundation/options/index.ts";
+import { workspaceSchema } from "#project/workspaces/config/schemas/workspaceSchema.ts";
+import { directoryPlaceholder } from "#project/workspaces/constants.ts";
 
 export const workspacesSchema = declareObject(
   {

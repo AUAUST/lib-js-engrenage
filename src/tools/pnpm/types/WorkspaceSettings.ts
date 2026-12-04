@@ -1,5 +1,5 @@
-import type { VerifyDependenciesBeforeRun } from "#tools/pnpm/types/VerifyDependenciesBeforeRun";
-import type { PackageName } from "#types/PackageName";
+import type { VerifyDependenciesBeforeRun } from "#tools/pnpm/types/VerifyDependenciesBeforeRun.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 /**
  * Settings sync adds to `pnpm-workspace.yaml` when missing, keeping the values

@@ -4,21 +4,25 @@ import { map } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import { engrenage, packageJsonFile } from "#constants";
-import { readJsonValue, type JsonValue } from "#foundation/json/index";
-import { jsonIndentation } from "#project/format/constants";
-import { writePackageJsonValue } from "#project/package/index";
-import { resolveTraits, type ResolvedTraits } from "#project/presets/index";
-import { filterAgents } from "#tools/metalbrain/index";
-import { createPnpmInvocation } from "#tools/pnpm/index";
-import type { Agent } from "#metalbrain/runtimes/index";
+import { readJsonValue, type JsonValue } from "#foundation/json/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
+import { writePackageJsonValue } from "#project/package/index.ts";
+import { resolveTraits, type ResolvedTraits } from "#project/presets/index.ts";
+import { filterAgents } from "#tools/metalbrain/index.ts";
+import { createPnpmInvocation } from "#tools/pnpm/index.ts";
+import type { Agent } from "#metalbrain/runtimes/index.ts";
 import type {
   ConfigKey,
   ConfigSections,
   LoadedConfig,
-} from "#project/config/index";
-import type { Invocation, Prompter, StepContext } from "#project/steps/index";
-import type { File } from "#types/File";
-import type { PackageName } from "#types/PackageName";
+} from "#project/config/index.ts";
+import type {
+  Invocation,
+  Prompter,
+  StepContext,
+} from "#project/steps/index.ts";
+import type { File } from "#types/File.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 import manifest from "#package.json" with { type: "json" };
 

@@ -9,13 +9,13 @@ import {
   typescriptRules,
   typescriptTypeAwareRules,
   unicornRules,
-} from "#tools/eslint/constants";
-import { resolveScope } from "#tools/eslint/operations/resolveScope";
-import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions";
-import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules";
-import type { Config } from "#tools/eslint/types/Config";
-import type { ScopeSources } from "#tools/eslint/types/ScopeSources";
-import type { Directory } from "#types/Directory";
+} from "#tools/eslint/constants.ts";
+import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
+import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
+import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
+import type { Config } from "#tools/eslint/types/Config.ts";
+import type { ScopeSources } from "#tools/eslint/types/ScopeSources.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export function createRecommendedRules({
   root,

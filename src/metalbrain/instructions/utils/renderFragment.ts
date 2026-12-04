@@ -1,9 +1,9 @@
-import { syncBlocks } from "#foundation/blocks/index";
-import { markdownBlocks } from "#metalbrain/instructions/constants";
-import { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks";
-import type { FragmentConditions } from "#metalbrain/instructions/types/FragmentConditions";
-import type { BlockFillers } from "#types/BlockFillers";
-import type { File } from "#types/File";
+import { syncBlocks } from "#foundation/blocks/index.ts";
+import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
+import { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
+import type { FragmentConditions } from "#metalbrain/instructions/types/FragmentConditions.ts";
+import type { BlockFillers } from "#types/BlockFillers.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Renders an instruction fragment: keeps the conditional blocks whose

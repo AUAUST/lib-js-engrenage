@@ -3,10 +3,10 @@ import { dirname } from "node:path";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { resolve } from "#foundation/filesystem/index";
-import { linksFile } from "#tools/pnpm/constants";
-import type { Links } from "#tools/pnpm/types/Links";
-import type { Directory } from "#types/Directory";
+import { resolve } from "#foundation/filesystem/index.ts";
+import { linksFile } from "#tools/pnpm/constants.ts";
+import type { Links } from "#tools/pnpm/types/Links.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Records `links` for `root`, removing the record once it holds none.

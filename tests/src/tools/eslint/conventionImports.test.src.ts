@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 
 const run = promisify(execFile);
 
@@ -36,7 +36,7 @@ test(
         `data:text/javascript,${encodeURIComponent(recordResolutions)}`,
         "--input-type=module",
         "--eval",
-        'await import("#tools/eslint/conventions/index");',
+        'await import("#tools/eslint/conventions/index.ts");',
       ],
       { cwd: repositoryRoot },
     );

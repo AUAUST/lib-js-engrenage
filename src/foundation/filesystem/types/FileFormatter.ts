@@ -1,4 +1,4 @@
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 /**
  * Formats a file's content, given the file's absolute path; `undefined` leaves

@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { EnvironmentRegistration } from "#batiment/environments/index";
-import type { ConfigResolver } from "#project/config/index";
+import type { EnvironmentRegistration } from "#batiment/environments/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 /**
  * Lists the registered environments whose preset has a tsconfig, which

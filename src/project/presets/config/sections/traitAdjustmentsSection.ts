@@ -1,6 +1,6 @@
-import { declareSection } from "#foundation/options/index";
-import { traitsSchema } from "#project/presets/config/schemas/traitsSchema";
-import type { ResolvedTraitAdjustments } from "#project/presets/types/ResolvedTraitAdjustments";
+import { declareSection } from "#foundation/options/index.ts";
+import { traitsSchema } from "#project/presets/config/schemas/traitsSchema.ts";
+import type { ResolvedTraitAdjustments } from "#project/presets/types/ResolvedTraitAdjustments.ts";
 
 export const traitAdjustmentsSection = declareSection({
   declaration: traitsSchema,

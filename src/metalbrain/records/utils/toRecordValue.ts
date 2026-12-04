@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType";
+import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType.ts";
 
 /**
  * The value an entry stores for a field of `type`: a text as is, none for an

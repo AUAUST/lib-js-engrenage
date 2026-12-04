@@ -1,6 +1,6 @@
 import { isMap } from "yaml";
 
-import { recordKinds } from "#metalbrain/kinds/constants";
+import { recordKinds } from "#metalbrain/kinds/constants.ts";
 import {
   formatRecordDocument,
   formatRecordTime,
@@ -9,8 +9,8 @@ import {
   readRecordGroups,
   readRenamedRecordIds,
   sortRecordEntryNode,
-} from "#metalbrain/records/index";
-import type { Filesystem } from "#foundation/filesystem/index";
+} from "#metalbrain/records/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
 
 function readFormerDay(former: string): Date {
   const year = Number(former.slice(0, 2));

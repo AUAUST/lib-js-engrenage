@@ -2,14 +2,14 @@ import { join, posix } from "node:path";
 
 import { memoize } from "@auaust/toolkit/function";
 
-import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes";
-import { listMirrorRoots } from "#batiment/structure/utils/listMirrorRoots";
-import type { StructureKind } from "#batiment/structure/types/StructureKind";
-import type { StructureMirror } from "#batiment/structure/types/StructureMirror";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
-import type { StructureParent } from "#batiment/structure/types/StructureParent";
-import type { TestsContext } from "#batiment/structure/types/TestsContext";
-import type { UnclassifiedReason } from "#batiment/structure/types/UnclassifiedReason";
+import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
+import { listMirrorRoots } from "#batiment/structure/utils/listMirrorRoots.ts";
+import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
+import type { StructureMirror } from "#batiment/structure/types/StructureMirror.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type { StructureParent } from "#batiment/structure/types/StructureParent.ts";
+import type { TestsContext } from "#batiment/structure/types/TestsContext.ts";
+import type { UnclassifiedReason } from "#batiment/structure/types/UnclassifiedReason.ts";
 
 interface Mirror {
   readonly kind: StructureKind;

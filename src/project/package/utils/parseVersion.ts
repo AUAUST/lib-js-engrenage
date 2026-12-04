@@ -1,4 +1,4 @@
-import type { Version } from "#project/package/types/Version";
+import type { Version } from "#project/package/types/Version.ts";
 
 /**
  * Reads the first `major[.minor[.patch]]` found anywhere in `specifier`, a

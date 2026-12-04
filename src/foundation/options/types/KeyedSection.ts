@@ -1,4 +1,4 @@
-import type { Section } from "#foundation/options/ports/Section";
+import type { Section } from "#foundation/options/ports/Section.ts";
 
 /**
  * A config key's section, with the name of the input it reads; `undefined`

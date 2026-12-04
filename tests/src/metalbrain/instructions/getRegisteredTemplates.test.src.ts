@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { createFragmentSources } from "#metalbrain/facts/index";
-import { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry";
-import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates";
-import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind";
+import { createFragmentSources } from "#metalbrain/facts/index.ts";
+import { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
+import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
+import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind.ts";
 
 async function listTemplates(kind: InstructionKind) {
   const instructions = await createInstructionRegistry({

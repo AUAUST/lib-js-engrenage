@@ -1,11 +1,11 @@
 import { join } from "node:path";
 
 import { packageJsonFile } from "#constants";
-import { readJsonFile } from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
-import { packageManifestSchema } from "#tools/pnpm/config/schemas/packageManifestSchema";
-import type { PackageManifest } from "#tools/pnpm/types/PackageManifest";
-import type { Directory } from "#types/Directory";
+import { readJsonFile } from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { packageManifestSchema } from "#tools/pnpm/config/schemas/packageManifestSchema.ts";
+import type { PackageManifest } from "#tools/pnpm/types/PackageManifest.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The package name, executables and peer dependencies of the package

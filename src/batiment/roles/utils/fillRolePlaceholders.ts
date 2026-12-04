@@ -2,10 +2,10 @@ import { toArray } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 import { pascal, uncapitalize } from "@auaust/toolkit/string";
 
-import { rolePlaceholderPattern } from "#batiment/roles/constants";
-import type { RoleLocation } from "#batiment/roles/types/RoleLocation";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+import { rolePlaceholderPattern } from "#batiment/roles/constants.ts";
+import type { RoleLocation } from "#batiment/roles/types/RoleLocation.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export function fillRolePlaceholders(
   globs: Glob | Globs,

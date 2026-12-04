@@ -1,5 +1,5 @@
-import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata";
-import type { SkillAgent } from "#metalbrain/instructions/ports/SkillAgent";
+import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata.ts";
+import type { SkillAgent } from "#metalbrain/instructions/ports/SkillAgent.ts";
 
 /**
  * A skill of the instruction registry.

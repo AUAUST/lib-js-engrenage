@@ -1,4 +1,4 @@
-import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord";
+import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord.ts";
 
 /**
  * An entry `findSimilarRecords` lists: the entry and its highest similarity to

@@ -1,8 +1,8 @@
-import { renderProjectMap } from "#batiment/structure/index";
-import { listMappedEnvironments } from "#project/structure/operations/listMappedEnvironments";
-import { resolveTestPatterns } from "#project/structure/operations/resolveTestPatterns";
-import type { LoadedConfig } from "#project/config/index";
-import type { Directory } from "#types/Directory";
+import { renderProjectMap } from "#batiment/structure/index.ts";
+import { listMappedEnvironments } from "#project/structure/operations/listMappedEnvironments.ts";
+import { resolveTestPatterns } from "#project/structure/operations/resolveTestPatterns.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function fillProjectMap(
   config: LoadedConfig,

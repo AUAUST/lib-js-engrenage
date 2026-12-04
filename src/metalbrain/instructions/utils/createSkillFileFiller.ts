@@ -1,5 +1,5 @@
-import type { SkillRendering } from "#metalbrain/instructions/types/SkillRendering";
-import type { BlockFillers } from "#types/BlockFillers";
+import type { SkillRendering } from "#metalbrain/instructions/types/SkillRendering.ts";
+import type { BlockFillers } from "#types/BlockFillers.ts";
 
 /**
  * Fills a block naming one of `files` with the repository-relative path of its

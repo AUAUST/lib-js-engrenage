@@ -8,24 +8,24 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { isString } from "@auaust/toolkit";
 import { max } from "@auaust/toolkit/math";
 
-import { program, runProgram } from "#nexus/cli/index";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { workflowTimeout } from "#tests/constants";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { mockCwd } from "#tests/utils/mockCwd";
+import { program, runProgram } from "#nexus/cli/index.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { workflowTimeout } from "#tests/constants.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
 import {
   externalWriteNotice,
   externalWritePrefix,
-} from "#tools/github/issues/contract/constants";
-import { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/renderExternalWriteMarker";
-import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues";
-import { claimIssues } from "#tools/github/issues/drafts/operations/claimIssues";
-import { publishIssues } from "#tools/github/issues/drafts/operations/publishIssues";
-import { releaseIssues } from "#tools/github/issues/drafts/operations/releaseIssues";
-import { readIssue } from "#tools/github/issues/reads/operations/readIssue";
+} from "#tools/github/issues/contract/constants.ts";
+import { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/renderExternalWriteMarker.ts";
+import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues.ts";
+import { claimIssues } from "#tools/github/issues/drafts/operations/claimIssues.ts";
+import { publishIssues } from "#tools/github/issues/drafts/operations/publishIssues.ts";
+import { releaseIssues } from "#tools/github/issues/drafts/operations/releaseIssues.ts";
+import { readIssue } from "#tools/github/issues/reads/operations/readIssue.ts";
 
-import metalbrain from "#bin/metalbrain/index";
+import metalbrain from "#bin/metalbrain/index.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });

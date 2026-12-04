@@ -1,5 +1,5 @@
-import { parseVersion } from "#project/package/utils/parseVersion";
-import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange";
+import { parseVersion } from "#project/package/utils/parseVersion.ts";
+import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
 
 export function readTestPnpmVersions() {
   const { floor } = readSharedPnpmRange();

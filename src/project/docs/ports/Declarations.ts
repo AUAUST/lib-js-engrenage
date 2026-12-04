@@ -1,5 +1,5 @@
-import type { SourceDeclaration } from "#project/docs/types/SourceDeclaration";
-import type { File } from "#types/File";
+import type { SourceDeclaration } from "#project/docs/types/SourceDeclaration.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * The documented exports of the project's source files.

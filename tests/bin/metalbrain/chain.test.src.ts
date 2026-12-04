@@ -3,14 +3,14 @@ import { existsSync } from "node:fs";
 import { afterEach, describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { program } from "#nexus/cli/index";
-import { runProgram } from "#nexus/cli/operations/runProgram";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { mockCwd } from "#tests/utils/mockCwd";
+import { program } from "#nexus/cli/index.ts";
+import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
 
-import metalbrain from "#bin/metalbrain/index";
+import metalbrain from "#bin/metalbrain/index.ts";
 
 function createProject() {
   const project = createTemporaryProject({

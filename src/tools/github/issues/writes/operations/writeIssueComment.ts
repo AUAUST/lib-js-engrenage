@@ -1,12 +1,12 @@
 import { number, object } from "valibot";
 
-import { validate } from "#foundation/options/index";
+import { validate } from "#foundation/options/index.ts";
 import {
   splitRepository,
   type GithubClient,
-} from "#tools/github/issues/api/index";
-import type { IssueLocation } from "#tools/github/issues/contract/index";
-import type { CommentWrite } from "#tools/github/issues/writes/types/CommentWrite";
+} from "#tools/github/issues/api/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { CommentWrite } from "#tools/github/issues/writes/types/CommentWrite.ts";
 
 const commentSchema = object({ id: number() });
 

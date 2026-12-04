@@ -1,4 +1,4 @@
-import type { IssueShape } from "#tools/github/issues/contract/types/IssueShape";
+import type { IssueShape } from "#tools/github/issues/contract/types/IssueShape.ts";
 
 export interface IssueContract {
   readonly sections: readonly string[];

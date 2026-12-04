@@ -1,5 +1,5 @@
-import { commitScissors } from "#tools/git/constants";
-import { readCommitMessage } from "#tools/git/utils/readCommitMessage";
+import { commitScissors } from "#tools/git/constants.ts";
+import { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
 
 // @debt the canonical `Closes #<n>` and `Towards #<n>` form is restated by the patterns of `runMessageGate` and `listIssueCommits` instead of owned once by this domain
 const referencePattern = /^\s*(close[sd]?|towards?)\b[\s,]*(#?\d+(?:[\s,]+#?\d+)*)[\s,]*$/iu;

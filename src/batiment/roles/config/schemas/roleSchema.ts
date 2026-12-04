@@ -1,9 +1,9 @@
 import { lazy, type GenericSchema } from "valibot";
 
-import { declareRoleContractEntries } from "#batiment/roles/config/declarers/declareRoleContractEntries";
-import { roleNameSchema } from "#batiment/roles/config/schemas/roleNameSchema";
-import { declare, declareObject } from "#foundation/options/index";
-import type { Role } from "#batiment/roles/types/Role";
+import { declareRoleContractEntries } from "#batiment/roles/config/declarers/declareRoleContractEntries.ts";
+import { roleNameSchema } from "#batiment/roles/config/schemas/roleNameSchema.ts";
+import { declare, declareObject } from "#foundation/options/index.ts";
+import type { Role } from "#batiment/roles/types/Role.ts";
 
 export const roleSchema = declareObject(
   {

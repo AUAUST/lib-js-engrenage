@@ -1,4 +1,4 @@
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf";
+import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
 
 export type QueryNode =
   | QueryLeaf

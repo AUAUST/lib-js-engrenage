@@ -1,8 +1,8 @@
 import type { AsyncFn } from "@auaust/toolkit/types";
 
-import type { LoadedConfig } from "#project/config/index";
-import type { Config } from "#tools/vite/types/Config";
-import type { ConfigEnv } from "#tools/vite/types/ConfigEnv";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Config } from "#tools/vite/types/Config.ts";
+import type { ConfigEnv } from "#tools/vite/types/ConfigEnv.ts";
 
 /**
  * Produces a Vite config to merge over engrenage's from the loaded config

@@ -1,6 +1,6 @@
-import { reportClones } from "#tools/jscpd/operations/reportClones";
-import type { LoadedConfig } from "#project/config/index";
-import type { GateChanges, GateResult } from "#project/gate/index";
+import { reportClones } from "#tools/jscpd/operations/reportClones.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GateChanges, GateResult } from "#project/gate/index.ts";
 
 export async function warnClones(
   config: LoadedConfig,

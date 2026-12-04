@@ -1,4 +1,4 @@
-import type { syncStages } from "#project/sync/constants";
+import type { syncStages } from "#project/sync/constants.ts";
 
 /**
  * When a sync target runs: `generate` targets first, after the last of which the

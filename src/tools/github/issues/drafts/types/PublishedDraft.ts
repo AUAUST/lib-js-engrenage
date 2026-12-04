@@ -3,10 +3,10 @@ import type {
   FetchedIssue,
   IssueAccess,
   IssueContract,
-} from "#tools/github/issues/contract/index";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft";
-import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest";
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget";
+} from "#tools/github/issues/contract/index.ts";
+import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
+import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
+import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
 
 export interface PublishedDraft {
   stem: string;

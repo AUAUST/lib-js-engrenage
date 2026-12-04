@@ -8,10 +8,10 @@ import { number, object, safeParse, string } from "valibot";
 
 import { get } from "@auaust/toolkit/object";
 
-import { isMissingError, readTextFile } from "#foundation/filesystem/index";
-import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError";
-import type { LockHolder } from "#foundation/processes/types/LockHolder";
-import type { File } from "#types/File";
+import { isMissingError, readTextFile } from "#foundation/filesystem/index.ts";
+import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
+import type { LockHolder } from "#foundation/processes/types/LockHolder.ts";
+import type { File } from "#types/File.ts";
 
 const pollInterval = 500;
 

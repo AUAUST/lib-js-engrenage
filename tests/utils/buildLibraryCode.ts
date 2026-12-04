@@ -1,7 +1,7 @@
 import { build } from "vite";
 
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 export async function buildLibraryCode(
   root: Directory,

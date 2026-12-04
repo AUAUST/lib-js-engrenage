@@ -1,8 +1,8 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { readScopeNamespaces } from "#project/environments/operations/readScopeNamespaces";
-import type { NamespaceDiscovery } from "#batiment/context/index";
-import type { ConfigResolver } from "#project/config/index";
+import { readScopeNamespaces } from "#project/environments/operations/readScopeNamespaces.ts";
+import type { NamespaceDiscovery } from "#batiment/context/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 /**
  * Reads the directories, root files and activity discovery gives the environment

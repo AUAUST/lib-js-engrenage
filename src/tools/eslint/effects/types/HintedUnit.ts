@@ -1,5 +1,5 @@
-import type { EffectHint } from "#tools/eslint/effects/types/EffectHint";
-import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit";
+import type { EffectHint } from "#tools/eslint/effects/types/EffectHint.ts";
+import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit.ts";
 
 /**
  * A ranked unit as an access to `binding` charges it, `hint` naming why lint

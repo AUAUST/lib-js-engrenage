@@ -1,5 +1,5 @@
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { FileSync } from "#types/FileSync";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { FileSync } from "#types/FileSync.ts";
 
 /**
  * Stages each update's new content, all at once; a missing file stays missing.

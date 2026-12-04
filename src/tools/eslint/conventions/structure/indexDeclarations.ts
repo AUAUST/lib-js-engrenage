@@ -1,6 +1,6 @@
-import { indexRoleName } from "#batiment/roles/constants";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
+import { indexRoleName } from "#batiment/roles/constants.ts";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
 
 const metadata = /^[A-Z][A-Z0-9_]*$/;
 

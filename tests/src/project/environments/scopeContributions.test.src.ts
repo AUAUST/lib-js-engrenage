@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest";
 
-import { declareSection } from "#foundation/options/index";
+import { declareSection } from "#foundation/options/index.ts";
 import {
   createProjectConfig,
   type Extension,
   type RawConfig,
-} from "#project/config/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+} from "#project/config/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 const themeDataOptionsSection = declareSection({
   resolve() {

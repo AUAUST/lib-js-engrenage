@@ -1,6 +1,6 @@
 import { isScalar, type YAMLMap } from "yaml";
 
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * Sorts the pairs of an entry `node` in the order `kind` writes them, as

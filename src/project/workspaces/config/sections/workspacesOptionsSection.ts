@@ -1,13 +1,13 @@
 import { entries, keys } from "@auaust/toolkit/object";
 
-import { declareSection, type OutputOf } from "#foundation/options/index";
+import { declareSection, type OutputOf } from "#foundation/options/index.ts";
 import {
   checkScopeInputs,
   listInputScopes,
   type ConfigResolver,
-} from "#project/config/index";
-import { workspaceSchema } from "#project/workspaces/config/schemas/workspaceSchema";
-import { workspacesSchema } from "#project/workspaces/config/schemas/workspacesSchema";
+} from "#project/config/index.ts";
+import { workspaceSchema } from "#project/workspaces/config/schemas/workspaceSchema.ts";
+import { workspacesSchema } from "#project/workspaces/config/schemas/workspacesSchema.ts";
 
 export const workspacesOptionsSection = declareSection({
   declaration: workspacesSchema,

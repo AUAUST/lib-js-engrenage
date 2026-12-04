@@ -8,9 +8,9 @@ import {
   defineVitestConfig,
 } from "@auaust/engrenage/vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getFixture } from "#tests/utils/getFixture";
-import { mockCwd } from "#tests/utils/mockCwd";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
 
 const root = getFixture("vitest");
 

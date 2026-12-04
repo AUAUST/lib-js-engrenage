@@ -2,4 +2,4 @@
 export {
   claudeAgentsDir,
   claudeSkillsDir,
-} from "#metalbrain/runtimes/constants";
+} from "#metalbrain/runtimes/constants.ts";

@@ -4,8 +4,8 @@ import {
   effectGlobalsSchema,
   effectLevelsSchema,
   effectRanksSchema,
-} from "#batiment/effects/index";
-import { declare, declareObject, unset } from "#foundation/options/index";
+} from "#batiment/effects/index.ts";
+import { declare, declareObject, unset } from "#foundation/options/index.ts";
 
 export const structureSchema = declareObject(
   {

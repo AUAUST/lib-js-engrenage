@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { EnvironmentPreset } from "#batiment/environments/ports/EnvironmentPreset";
+import type { EnvironmentPreset } from "#batiment/environments/ports/EnvironmentPreset.ts";
 
 /**
  * Creates an environment preset, for a project or an extension to contribute the

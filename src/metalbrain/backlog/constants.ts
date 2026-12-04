@@ -4,11 +4,11 @@ import {
   facts,
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants";
-import type { GroupedRecordKind } from "#metalbrain/records/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+} from "#metalbrain/records/constants.ts";
+import type { GroupedRecordKind } from "#metalbrain/records/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * Directory holding a group file per backlog category and their index.

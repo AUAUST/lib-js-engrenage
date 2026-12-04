@@ -11,18 +11,21 @@ import {
   type GenericSchema,
 } from "valibot";
 
-import { effectCeilingsSchema } from "#batiment/effects/index";
-import { reexportSchema } from "#batiment/roles/config/schemas/reexportSchema";
-import { roleExportsSchema } from "#batiment/roles/config/schemas/roleExportsSchema";
-import { roleGlobsSchema } from "#batiment/roles/config/schemas/roleGlobsSchema";
-import { roleRulesSchema } from "#batiment/roles/config/schemas/roleRulesSchema";
-import { roleContractDefaults, roleSurfaces } from "#batiment/roles/constants";
+import { effectCeilingsSchema } from "#batiment/effects/index.ts";
+import { reexportSchema } from "#batiment/roles/config/schemas/reexportSchema.ts";
+import { roleExportsSchema } from "#batiment/roles/config/schemas/roleExportsSchema.ts";
+import { roleGlobsSchema } from "#batiment/roles/config/schemas/roleGlobsSchema.ts";
+import { roleRulesSchema } from "#batiment/roles/config/schemas/roleRulesSchema.ts";
+import {
+  roleContractDefaults,
+  roleSurfaces,
+} from "#batiment/roles/constants.ts";
 import {
   declare,
   describeDefault,
   globsSchema,
   unset,
-} from "#foundation/options/index";
+} from "#foundation/options/index.ts";
 
 function describedDefault(value: unknown) {
   return unset(describeDefault({ value }));

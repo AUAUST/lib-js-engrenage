@@ -1,4 +1,4 @@
-import { recordKinds } from "#metalbrain/kinds/constants";
+import { recordKinds } from "#metalbrain/kinds/constants.ts";
 
 /**
  * The record kind named `name`, as in `pnpm metalbrain <name> …`.

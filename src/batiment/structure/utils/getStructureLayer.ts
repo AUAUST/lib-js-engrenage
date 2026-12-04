@@ -1,4 +1,4 @@
-import { fallbackLayer } from "#batiment/structure/constants";
+import { fallbackLayer } from "#batiment/structure/constants.ts";
 
 export function getStructureLayer(
   name: string,

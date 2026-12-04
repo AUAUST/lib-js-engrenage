@@ -1,11 +1,15 @@
-import { defineLogGroup, search } from "#bin/metalbrain/logs/index";
-import { logKinds } from "#metalbrain/logs/constants";
-import { argument, command, type CommandDeclaration } from "#nexus/cli/index";
+import { defineLogGroup, search } from "#bin/metalbrain/logs/index.ts";
+import { logKinds } from "#metalbrain/logs/constants.ts";
+import {
+  argument,
+  command,
+  type CommandDeclaration,
+} from "#nexus/cli/index.ts";
 
-import agents from "#bin/metalbrain/agents/index";
-import backlog from "#bin/metalbrain/backlog/index";
-import github from "#bin/metalbrain/github/index";
-import planning from "#bin/metalbrain/planning/index";
+import agents from "#bin/metalbrain/agents/index.ts";
+import backlog from "#bin/metalbrain/backlog/index.ts";
+import github from "#bin/metalbrain/github/index.ts";
+import planning from "#bin/metalbrain/planning/index.ts";
 
 const builtins: readonly CommandDeclaration[] = [
   agents,
@@ -28,7 +32,7 @@ const builtins: readonly CommandDeclaration[] = [
       }),
     ],
     action() {
-      return import("#bin/metalbrain/actions/show");
+      return import("#bin/metalbrain/actions/show.ts");
     },
   }),
   command({
@@ -43,14 +47,14 @@ const builtins: readonly CommandDeclaration[] = [
       }),
     ],
     action() {
-      return import("#bin/metalbrain/actions/close");
+      return import("#bin/metalbrain/actions/close.ts");
     },
   }),
   command({
     name: "debt",
     description: "List the @debt markers of the project.",
     action() {
-      return import("#bin/metalbrain/actions/debt");
+      return import("#bin/metalbrain/actions/debt.ts");
     },
   }),
 ];

@@ -11,21 +11,21 @@ import { dirname } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { runContext } from "#nexus/cli/operations/runContext";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { runSync } from "#project/sync/index";
-import { createCheckout } from "#tests/utils/createCheckout";
-import { createRunScope } from "#tests/utils/createRunScope";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { linkCheckout } from "#tools/pnpm/operations/linkCheckout";
-import { listLinks } from "#tools/pnpm/operations/listLinks";
-import { readLinks } from "#tools/pnpm/operations/readLinks";
-import { restoreLinks } from "#tools/pnpm/operations/restoreLinks";
-import { unlinkCheckout } from "#tools/pnpm/operations/unlinkCheckout";
+import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { runSync } from "#project/sync/index.ts";
+import { createCheckout } from "#tests/utils/createCheckout.ts";
+import { createRunScope } from "#tests/utils/createRunScope.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { linkCheckout } from "#tools/pnpm/operations/linkCheckout.ts";
+import { listLinks } from "#tools/pnpm/operations/listLinks.ts";
+import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
+import { restoreLinks } from "#tools/pnpm/operations/restoreLinks.ts";
+import { unlinkCheckout } from "#tools/pnpm/operations/unlinkCheckout.ts";
 
-import link from "#bin/engrenage/actions/link";
+import link from "#bin/engrenage/actions/link.ts";
 
 const name = "@auaust/engrenage";
 const installed = "../.pnpm/engrenage/node_modules/@auaust/engrenage";

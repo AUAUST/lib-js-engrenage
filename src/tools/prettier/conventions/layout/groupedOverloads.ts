@@ -2,11 +2,11 @@ import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
 import { filterMap, flatMap, map } from "@auaust/toolkit/array";
 
-import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs";
-import { unwrapExports } from "#tools/prettier/utils/unwrapExports";
-import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit";
+import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs.ts";
+import { unwrapExports } from "#tools/prettier/utils/unwrapExports.ts";
+import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels.ts";
+import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
+import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
 
 const groupedTypes: ReadonlySet<string> = new Set([
   AST_NODE_TYPES.FunctionDeclaration,

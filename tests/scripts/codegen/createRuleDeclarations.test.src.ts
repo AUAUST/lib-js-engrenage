@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createRuleDeclarations } from "#scripts/codegen/operations/createRuleDeclarations";
+import { createRuleDeclarations } from "#scripts/codegen/operations/createRuleDeclarations.ts";
 
 function createSource(properties: Record<string, unknown>) {
   return {

@@ -2,8 +2,8 @@ import {
   changelogGlob,
   changesetDirectory,
   changesetsCli,
-} from "#tools/changesets/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+} from "#tools/changesets/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Active when `@changesets/cli` is installed; owns the changelogs and the
@@ -39,7 +39,7 @@ export default {
         async load() {
           const {
             syncChangesetConfig,
-          } = await import("#tools/changesets/setup/syncChangesetConfig");
+          } = await import("#tools/changesets/setup/syncChangesetConfig.ts");
 
           return syncChangesetConfig;
         },

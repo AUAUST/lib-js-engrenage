@@ -40,7 +40,7 @@ export {
   typedef,
   typeParam,
   virtual,
-} from "#project/docs/index";
+} from "#project/docs/index.ts";
 export type {
   Declarations,
   DocSignature,
@@ -48,4 +48,4 @@ export type {
   SourceDeclaration,
   TagDeclaration,
   TagPreset,
-} from "#project/docs/index";
+} from "#project/docs/index.ts";

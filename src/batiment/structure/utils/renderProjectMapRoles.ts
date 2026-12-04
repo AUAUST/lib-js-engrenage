@@ -3,14 +3,14 @@ import { isDeepStrictEqual } from "node:util";
 import { toArray } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
-import { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeilings";
-import { renderPurpose } from "#batiment/structure/utils/renderPurpose";
-import type { ResolvedEffects } from "#batiment/effects/index";
+import { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeilings.ts";
+import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
+import type { ResolvedEffects } from "#batiment/effects/index.ts";
 import type {
   ResolvedRoleContract,
   ResolvedRoles,
-} from "#batiment/roles/index";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure";
+} from "#batiment/roles/index.ts";
+import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
 
 interface RoleRow {
   name: string;

@@ -1,5 +1,5 @@
-import type { ModelFact } from "#metalbrain/runtimes/types/ModelFact";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts";
+import type { ModelFact } from "#metalbrain/runtimes/types/ModelFact.ts";
+import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
 
 const dateSuffix = /-\d{8}$/u;
 

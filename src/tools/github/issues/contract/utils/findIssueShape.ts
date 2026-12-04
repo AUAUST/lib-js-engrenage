@@ -1,9 +1,9 @@
-import { issueContracts } from "#tools/github/issues/contract/constants";
-import { hasSection } from "#tools/github/issues/contract/utils/hasSection";
-import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning";
-import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract";
-import type { IssueShape } from "#tools/github/issues/contract/types/IssueShape";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { hasSection } from "#tools/github/issues/contract/utils/hasSection.ts";
+import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning.ts";
+import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract.ts";
+import type { IssueShape } from "#tools/github/issues/contract/types/IssueShape.ts";
+import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
 
 /**
  * Returns the first shape of an issue kind whose conditions the issue meets: the

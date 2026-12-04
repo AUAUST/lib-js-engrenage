@@ -1,12 +1,12 @@
 import { format } from "prettier";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig";
-import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig";
-import type { Config } from "#tools/prettier/types/Config";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig.ts";
+import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
+import type { Config } from "#tools/prettier/types/Config.ts";
 
 async function createContextOf(config: string) {
   const project = createTemporaryProject({

@@ -1,6 +1,6 @@
-import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository";
-import { findRegisteredRepository } from "#tools/github/issues/api/utils/findRegisteredRepository";
-import type { Directory } from "#types/Directory";
+import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository.ts";
+import { findRegisteredRepository } from "#tools/github/issues/api/utils/findRegisteredRepository.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function resolveRepository(
   {

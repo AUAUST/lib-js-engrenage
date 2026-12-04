@@ -4,15 +4,15 @@ import {
   stopwords,
   textQueryFrequencyLimit,
   textQueryLeafLimit,
-} from "#foundation/matching/constants";
-import { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf";
-import { matchTiered } from "#foundation/matching/utils/matchTiered";
-import { prepareText } from "#foundation/matching/utils/prepareText";
-import { weighLeaf } from "#foundation/matching/utils/weighLeaf";
-import type { Matcher } from "#foundation/matching/types/Matcher";
-import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments";
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf";
-import type { QueryNode } from "#foundation/matching/types/QueryNode";
+} from "#foundation/matching/constants.ts";
+import { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf.ts";
+import { matchTiered } from "#foundation/matching/utils/matchTiered.ts";
+import { prepareText } from "#foundation/matching/utils/prepareText.ts";
+import { weighLeaf } from "#foundation/matching/utils/weighLeaf.ts";
+import type { Matcher } from "#foundation/matching/types/Matcher.ts";
+import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments.ts";
+import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
+import type { QueryNode } from "#foundation/matching/types/QueryNode.ts";
 
 const backtickSpan = /`([^`]*)`/gu;
 const whitespace = /\s+/u;

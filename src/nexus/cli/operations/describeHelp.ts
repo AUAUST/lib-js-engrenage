@@ -6,24 +6,24 @@ import {
   helpCommandName,
   reservedHelpOptions,
   versionHelpOption,
-} from "#nexus/cli/constants";
-import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup";
-import { createRunOptions } from "#nexus/cli/operations/createRunOptions";
-import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage";
-import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage";
-import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
-import { loadHelpLayer } from "#nexus/cli/operations/loadHelpLayer";
-import { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { HelpArgument } from "#nexus/cli/types/HelpArgument";
-import type { HelpDescription } from "#nexus/cli/types/HelpDescription";
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
-import type { HelpListing } from "#nexus/cli/types/HelpListing";
-import type { HelpOption } from "#nexus/cli/types/HelpOption";
-import type { HelpUnavailable } from "#nexus/cli/types/HelpUnavailable";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration";
+} from "#nexus/cli/constants.ts";
+import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
+import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
+import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";
+import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
+import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
+import { loadHelpLayer } from "#nexus/cli/operations/loadHelpLayer.ts";
+import { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts.ts";
+import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { HelpArgument } from "#nexus/cli/types/HelpArgument.ts";
+import type { HelpDescription } from "#nexus/cli/types/HelpDescription.ts";
+import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
+import type { HelpListing } from "#nexus/cli/types/HelpListing.ts";
+import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
+import type { HelpUnavailable } from "#nexus/cli/types/HelpUnavailable.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
 
 interface Mounted {
   readonly declaration: CommandDeclaration;

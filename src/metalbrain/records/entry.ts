@@ -15,11 +15,11 @@ export {
   throwViolations,
   updateRecord,
   writeRecordIndex,
-} from "#metalbrain/records/index";
+} from "#metalbrain/records/index.ts";
 export type {
   FoundRecord,
   GroupedRecordKind,
   RecordField,
   RecordKind,
   WordCapFinding,
-} from "#metalbrain/records/index";
+} from "#metalbrain/records/index.ts";

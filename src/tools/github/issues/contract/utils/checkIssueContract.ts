@@ -1,14 +1,14 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { issueContracts } from "#tools/github/issues/contract/constants";
-import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody";
-import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape";
-import { hasSection } from "#tools/github/issues/contract/utils/hasSection";
-import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody";
-import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames";
-import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody.ts";
+import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
+import { hasSection } from "#tools/github/issues/contract/utils/hasSection.ts";
+import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
+import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
+import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract.ts";
+import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
 
 export function checkIssueContract(
   body: string,

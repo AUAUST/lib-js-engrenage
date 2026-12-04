@@ -2,27 +2,27 @@ import { iterable } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
-import { emptyObjectFile } from "#foundation/json/constants";
-import { applyJsonEdits, type JsonEdit } from "#foundation/json/index";
+import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { applyJsonEdits, type JsonEdit } from "#foundation/json/index.ts";
 import {
   listTsconfigRegistrations,
   resolveEnvironmentTsconfig,
-} from "#project/environments/index";
-import { jsonIndentation } from "#project/format/constants";
-import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync/index";
+} from "#project/environments/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
+import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync/index.ts";
 import {
   isLeftAlone,
   toJsonValue,
   toTsconfigSpecifier,
   type TsconfigTarget,
-} from "#project/tsconfig/index";
-import { listTsconfigStubs } from "#tools/typescript/operations/listTsconfigStubs";
-import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets";
-import { tsconfigProducers } from "#tools/typescript/operations/tsconfigProducers";
-import type { ManagedListOption } from "#foundation/options/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { TsconfigStub } from "#tools/typescript/types/TsconfigStub";
-import type { File } from "#types/File";
+} from "#project/tsconfig/index.ts";
+import { listTsconfigStubs } from "#tools/typescript/operations/listTsconfigStubs.ts";
+import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
+import { tsconfigProducers } from "#tools/typescript/operations/tsconfigProducers.ts";
+import type { ManagedListOption } from "#foundation/options/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { TsconfigStub } from "#tools/typescript/types/TsconfigStub.ts";
+import type { File } from "#types/File.ts";
 
 const stubsPart = "tsconfig#stubs";
 

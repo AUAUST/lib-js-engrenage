@@ -1,5 +1,5 @@
-import { typescript } from "#tools/typescript/tsc/constants";
-import type { Extension } from "#project/config/index";
+import { typescript } from "#tools/typescript/tsc/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Active when `typescript` is installed; runs type checking in the agents' gate.
@@ -18,7 +18,7 @@ export default {
         async load() {
           const {
             checkTypes,
-          } = await import("#tools/typescript/tsc/operations/checkTypes");
+          } = await import("#tools/typescript/tsc/operations/checkTypes.ts");
 
           return checkTypes;
         },
@@ -26,7 +26,7 @@ export default {
           async load() {
             const {
               checkTypes,
-            } = await import("#tools/typescript/tsc/operations/checkTypes");
+            } = await import("#tools/typescript/tsc/operations/checkTypes.ts");
 
             return checkTypes;
           },

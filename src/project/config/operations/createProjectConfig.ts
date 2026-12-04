@@ -6,48 +6,48 @@ import {
 } from "@auaust/toolkit/array";
 import { freeze, keys, values } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { collectExtensions } from "#foundation/extensions/index";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { collectExtensions } from "#foundation/extensions/index.ts";
 import {
   createFilesystem,
   createFilesystemView,
   resolveWithin,
   type Filesystem,
-} from "#foundation/filesystem/index";
-import { loadLazy } from "#foundation/modules/index";
+} from "#foundation/filesystem/index.ts";
+import { loadLazy } from "#foundation/modules/index.ts";
 import {
   createResolver,
   validate,
   type InputLayer,
   type KeyedSection,
-} from "#foundation/options/index";
-import { createConsoleReporter, type Reporter } from "#nexus/reports/index";
-import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema";
-import { unpresettable } from "#project/config/constants";
-import { checkCompatibility } from "#project/config/utils/checkCompatibility";
-import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames";
-import { checkFileParts } from "#project/config/utils/checkFileParts";
-import { checkPresetActivations } from "#project/config/utils/checkPresetActivations";
-import { checkScopeInputs } from "#project/config/utils/checkScopeInputs";
-import { describeRemovedKey } from "#project/config/utils/describeRemovedKey";
-import { explainInactive } from "#project/config/utils/explainInactive";
-import { flattenExtensions } from "#project/config/utils/flattenExtensions";
-import { flattenInput } from "#project/config/utils/flattenInput";
-import { isExtensionActive } from "#project/config/utils/isExtensionActive";
-import { listInputScopes } from "#project/config/utils/listInputScopes";
-import { readGlobLayers } from "#project/config/utils/readGlobLayers";
-import type { MatchedWorkspace } from "#batiment/context/index";
-import type { ConfigContext } from "#project/config/types/ConfigContext";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver";
-import type { ConfigSections } from "#project/config/types/ConfigSections";
-import type { ConfigSlots } from "#project/config/types/ConfigSlots";
-import type { Extension } from "#project/config/types/Extension";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig";
-import type { RawConfig } from "#project/config/types/RawConfig";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#foundation/options/index.ts";
+import { createConsoleReporter, type Reporter } from "#nexus/reports/index.ts";
+import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
+import { unpresettable } from "#project/config/constants.ts";
+import { checkCompatibility } from "#project/config/utils/checkCompatibility.ts";
+import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
+import { checkFileParts } from "#project/config/utils/checkFileParts.ts";
+import { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
+import { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
+import { describeRemovedKey } from "#project/config/utils/describeRemovedKey.ts";
+import { explainInactive } from "#project/config/utils/explainInactive.ts";
+import { flattenExtensions } from "#project/config/utils/flattenExtensions.ts";
+import { flattenInput } from "#project/config/utils/flattenInput.ts";
+import { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";
+import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
+import { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
+import type { MatchedWorkspace } from "#batiment/context/index.ts";
+import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
+import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
+import type { ConfigSections } from "#project/config/types/ConfigSections.ts";
+import type { ConfigSlots } from "#project/config/types/ConfigSlots.ts";
+import type { Extension } from "#project/config/types/Extension.ts";
+import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
+import type { RawConfig } from "#project/config/types/RawConfig.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
-import * as builtins from "#workflows/builtins/entry";
+import * as builtins from "#workflows/builtins/entry.ts";
 
 export function createProjectConfig({
   root,

@@ -1,6 +1,6 @@
-import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets";
-import type { LoadedConfig } from "#project/config/index";
-import type { File } from "#types/File";
+import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Resolves the path of the dist tsconfig sync writes for the active root tests

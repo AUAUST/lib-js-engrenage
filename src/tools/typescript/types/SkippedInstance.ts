@@ -1,4 +1,4 @@
-import type { EnvironmentInstance } from "#batiment/environments/index";
+import type { EnvironmentInstance } from "#batiment/environments/index.ts";
 
 /**
  * An environment instance `engrenage typecheck` skips, with why.

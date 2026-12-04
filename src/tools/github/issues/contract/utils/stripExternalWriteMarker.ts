@@ -1,7 +1,7 @@
 import {
   externalWritePrefix,
   partSeparator,
-} from "#tools/github/issues/contract/constants";
+} from "#tools/github/issues/contract/constants.ts";
 
 const marker = String.raw`${RegExp.escape(externalWritePrefix)} [\w.-]+\/[\w.-]+:`;
 

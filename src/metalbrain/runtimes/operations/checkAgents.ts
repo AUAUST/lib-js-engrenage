@@ -1,5 +1,5 @@
-import { spawnProcess } from "#foundation/processes/index";
-import { agentsFile } from "#metalbrain/instructions/constants";
+import { spawnProcess } from "#foundation/processes/index.ts";
+import { agentsFile } from "#metalbrain/instructions/constants.ts";
 import {
   formatReferenceMarker,
   listStaleSkillFiles,
@@ -7,22 +7,22 @@ import {
   type FragmentRenderer,
   type InstructionFormatter,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index";
+} from "#metalbrain/instructions/index.ts";
 import {
   claudeAgentsDir,
   claudeFile,
   claudeSkillsDir,
-} from "#metalbrain/runtimes/constants";
-import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks";
-import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { FragmentSources } from "#metalbrain/facts/index";
-import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime";
-import type { Agent } from "#metalbrain/runtimes/types/Agent";
-import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots";
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents";
-import type { Directory } from "#types/Directory";
+} from "#metalbrain/runtimes/constants.ts";
+import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks.ts";
+import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { FragmentSources } from "#metalbrain/facts/index.ts";
+import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
+import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
+import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding.ts";
+import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
+import type { Directory } from "#types/Directory.ts";
 
 // @debt matches each runtime's skills and agents directories by hand instead of reading them from its `agents.runtimes` contribution
 export async function checkAgents({

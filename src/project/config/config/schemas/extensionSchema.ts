@@ -18,12 +18,12 @@ import {
 
 import { isFunction, isPlainObject } from "@auaust/toolkit";
 
-import { keyScopes } from "#project/config/constants";
-import type { SlotDeclaration } from "#foundation/extensions/index";
-import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration";
-import type { Extension } from "#project/config/types/Extension";
-import type { FileResource } from "#project/config/types/FileResource";
-import type { KeyDeclaration } from "#project/config/types/KeyDeclaration";
+import { keyScopes } from "#project/config/constants.ts";
+import type { SlotDeclaration } from "#foundation/extensions/index.ts";
+import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration.ts";
+import type { Extension } from "#project/config/types/Extension.ts";
+import type { FileResource } from "#project/config/types/FileResource.ts";
+import type { KeyDeclaration } from "#project/config/types/KeyDeclaration.ts";
 
 type Owned = NonNullable<Extension["owns"]>;
 

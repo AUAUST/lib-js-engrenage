@@ -1,11 +1,11 @@
 import { values } from "@auaust/toolkit/object";
 
-import { attributionRules } from "#metalbrain/instructions/constants";
-import { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates";
-import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { FragmentRenderer } from "#metalbrain/instructions/types/FragmentRenderer";
-import type { InstructionRegistry } from "#metalbrain/instructions/types/InstructionRegistry";
+import { attributionRules } from "#metalbrain/instructions/constants.ts";
+import { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates.ts";
+import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { FragmentRenderer } from "#metalbrain/instructions/types/FragmentRenderer.ts";
+import type { InstructionRegistry } from "#metalbrain/instructions/types/InstructionRegistry.ts";
 
 /**
  * Writes the named rule templates the project lacks.

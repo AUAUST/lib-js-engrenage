@@ -1,10 +1,10 @@
 import { isBoolean, iterable, object } from "@auaust/toolkit";
 import { every, filter, find } from "@auaust/toolkit/array";
 
-import type { Dependencies } from "#project/config/index";
-import type { ResolvedTraits } from "#project/presets/index";
-import type { Convention } from "#tools/eslint/ports/Convention";
-import type { SelectedConvention } from "#tools/eslint/types/SelectedConvention";
+import type { Dependencies } from "#project/config/index.ts";
+import type { ResolvedTraits } from "#project/presets/index.ts";
+import type { Convention } from "#tools/eslint/ports/Convention.ts";
+import type { SelectedConvention } from "#tools/eslint/types/SelectedConvention.ts";
 
 function isEnabledByDefault(
   { enabled, traits, requires }: Convention,

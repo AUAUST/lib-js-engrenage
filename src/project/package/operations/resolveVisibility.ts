@@ -1,8 +1,8 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { accessByVisibility } from "#project/package/constants";
-import type { PackageJson } from "#project/package/types/PackageJson";
-import type { Visibility } from "#project/package/types/Visibility";
+import { accessByVisibility } from "#project/package/constants.ts";
+import type { PackageJson } from "#project/package/types/PackageJson.ts";
+import type { Visibility } from "#project/package/types/Visibility.ts";
 
 export function resolveVisibility(
   declared: Visibility | undefined,

@@ -1,14 +1,14 @@
 import { packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks/index";
-import { readJsonValue } from "#foundation/json/index";
-import { jsonIndentation } from "#project/format/constants";
-import { writePackageJsonValue } from "#project/package/index";
+import { syncFiles } from "#foundation/blocks/index.ts";
+import { readJsonValue } from "#foundation/json/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
+import { writePackageJsonValue } from "#project/package/index.ts";
 import {
   presetSpecifier,
   prettier,
   replacedPresetSpecifier,
-} from "#tools/prettier/constants";
-import type { LoadedConfig } from "#project/config/index";
+} from "#tools/prettier/constants.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 /**
  * Points a `package.json` `prettier` key still naming the API subpath to the

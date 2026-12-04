@@ -13,16 +13,16 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { isNumber } from "@auaust/toolkit";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { workflowTimeout } from "#tests/constants";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { respondJson } from "#tests/utils/respondJson";
-import { readIssue } from "#tools/github/issues/reads/operations/readIssue";
-import { readIssueTree } from "#tools/github/issues/reads/operations/readIssueTree";
-import { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist";
-import { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead";
-import { renderIssueTree } from "#tools/github/issues/reads/utils/renderIssueTree";
-import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { workflowTimeout } from "#tests/constants.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { respondJson } from "#tests/utils/respondJson.ts";
+import { readIssue } from "#tools/github/issues/reads/operations/readIssue.ts";
+import { readIssueTree } from "#tools/github/issues/reads/operations/readIssueTree.ts";
+import { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist.ts";
+import { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead.ts";
+import { renderIssueTree } from "#tools/github/issues/reads/utils/renderIssueTree.ts";
+import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });

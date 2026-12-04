@@ -1,5 +1,5 @@
-import { defineRestriction } from "#tools/eslint/utils/defineRestriction";
-import type { Convention } from "#tools/eslint/ports/Convention";
+import { defineRestriction } from "#tools/eslint/utils/defineRestriction.ts";
+import type { Convention } from "#tools/eslint/ports/Convention.ts";
 
 /**
  * Creates a convention reporting every node `selector` matches, with a message

@@ -1,6 +1,6 @@
 import type { TsdownPlugin } from "tsdown";
 
-import { trimInternalTags } from "#tools/tsdown/utils/trimInternalTags";
+import { trimInternalTags } from "#tools/tsdown/utils/trimInternalTags.ts";
 
 const declarationChunk = /\.d\.[cm]?ts$/;
 

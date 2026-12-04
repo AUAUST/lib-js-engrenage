@@ -1,5 +1,5 @@
-import type { FieldItems } from "#nexus/reports/types/FieldItems";
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import type { FieldItems } from "#nexus/reports/types/FieldItems.ts";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 /**
  * A named value in a tree node's body: an aligned block for people, content

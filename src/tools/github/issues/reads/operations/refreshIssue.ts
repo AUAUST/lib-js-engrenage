@@ -12,19 +12,19 @@ import {
 import { isString } from "@auaust/toolkit";
 import { record } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options/index";
+import { validate } from "#foundation/options/index.ts";
 import {
   readApiIssue,
   readApiRepository,
   splitRepository,
   type GithubAccess,
-} from "#tools/github/issues/api/index";
-import { readFieldValues } from "#tools/github/issues/contract/index";
-import { listPageSize } from "#tools/github/issues/reads/constants";
-import type { CachedComment } from "#tools/github/issues/reads/types/CachedComment";
-import type { CachedList } from "#tools/github/issues/reads/types/CachedList";
-import type { CachedRelation } from "#tools/github/issues/reads/types/CachedRelation";
-import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy";
+} from "#tools/github/issues/api/index.ts";
+import { readFieldValues } from "#tools/github/issues/contract/index.ts";
+import { listPageSize } from "#tools/github/issues/reads/constants.ts";
+import type { CachedComment } from "#tools/github/issues/reads/types/CachedComment.ts";
+import type { CachedList } from "#tools/github/issues/reads/types/CachedList.ts";
+import type { CachedRelation } from "#tools/github/issues/reads/types/CachedRelation.ts";
+import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy.ts";
 
 const stateSchema = picklist(["open", "closed"]);
 

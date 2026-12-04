@@ -1,4 +1,4 @@
-import { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError";
+import { ShellSyntaxError } from "#foundation/shell/errors/ShellSyntaxError.ts";
 
 // @debt reads the position and feature from sh-syntax's message text (`1:6: … are a zsh feature; tried parsing as bash`), since its language errors carry no `pos`
 export function readDialectError(source: string, message: string) {

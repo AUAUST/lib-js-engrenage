@@ -1,8 +1,8 @@
 import { includeIgnoreFile } from "eslint/config";
 import { describe, expect, test } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
 
 describe("createIgnoreRules", () => {
   test("applies excludes files after the gitignore files, relative to the repository root", () => {

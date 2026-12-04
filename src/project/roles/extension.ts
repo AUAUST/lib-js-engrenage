@@ -1,5 +1,5 @@
-import { rolePresetEntry } from "#project/roles/constants";
-import type { Extension } from "#project/config/index";
+import { rolePresetEntry } from "#project/roles/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 const codeEnvironments = ["src", "tests", "scripts", "tooling"];
 const typescript = ["typescript"];
@@ -20,7 +20,7 @@ export default {
       {
         name: "index",
         async load() {
-          const { index } = await import("#project/roles/presets/index");
+          const { index } = await import("#project/roles/presets/index.ts");
 
           return index;
         },
@@ -32,7 +32,7 @@ export default {
         async load() {
           const {
             constants,
-          } = await import("#project/roles/presets/constants");
+          } = await import("#project/roles/presets/constants.ts");
 
           return constants;
         },
@@ -44,7 +44,7 @@ export default {
         async load() {
           const {
             declarations,
-          } = await import("#project/roles/presets/declarations");
+          } = await import("#project/roles/presets/declarations.ts");
 
           return declarations;
         },
@@ -54,7 +54,7 @@ export default {
       {
         name: "types",
         async load() {
-          const { types } = await import("#project/roles/presets/types");
+          const { types } = await import("#project/roles/presets/types.ts");
 
           return types;
         },
@@ -64,7 +64,7 @@ export default {
       {
         name: "utils",
         async load() {
-          const { utils } = await import("#project/roles/presets/utils");
+          const { utils } = await import("#project/roles/presets/utils.ts");
 
           return utils;
         },
@@ -74,7 +74,7 @@ export default {
       {
         name: "errors",
         async load() {
-          const { errors } = await import("#project/roles/presets/errors");
+          const { errors } = await import("#project/roles/presets/errors.ts");
 
           return errors;
         },
@@ -84,7 +84,7 @@ export default {
       {
         name: "enums",
         async load() {
-          const { enums } = await import("#project/roles/presets/enums");
+          const { enums } = await import("#project/roles/presets/enums.ts");
 
           return enums;
         },
@@ -94,7 +94,7 @@ export default {
       {
         name: "ports",
         async load() {
-          const { ports } = await import("#project/roles/presets/ports");
+          const { ports } = await import("#project/roles/presets/ports.ts");
 
           return ports;
         },
@@ -104,7 +104,9 @@ export default {
       {
         name: "adapters",
         async load() {
-          const { adapters } = await import("#project/roles/presets/adapters");
+          const {
+            adapters,
+          } = await import("#project/roles/presets/adapters.ts");
 
           return adapters;
         },
@@ -116,7 +118,7 @@ export default {
         async load() {
           const {
             operations,
-          } = await import("#project/roles/presets/operations");
+          } = await import("#project/roles/presets/operations.ts");
 
           return operations;
         },
@@ -128,7 +130,7 @@ export default {
         async load() {
           const {
             testutils,
-          } = await import("#project/roles/presets/testutils");
+          } = await import("#project/roles/presets/testutils.ts");
 
           return testutils;
         },
@@ -138,7 +140,9 @@ export default {
       {
         name: "fixtures",
         async load() {
-          const { fixtures } = await import("#project/roles/presets/fixtures");
+          const {
+            fixtures,
+          } = await import("#project/roles/presets/fixtures.ts");
 
           return fixtures;
         },
@@ -150,7 +154,7 @@ export default {
         async load() {
           const {
             testsetup,
-          } = await import("#project/roles/presets/testsetup");
+          } = await import("#project/roles/presets/testsetup.ts");
 
           return testsetup;
         },
@@ -162,7 +166,7 @@ export default {
         async load() {
           const {
             entrypoint,
-          } = await import("#project/roles/presets/entrypoint");
+          } = await import("#project/roles/presets/entrypoint.ts");
 
           return entrypoint;
         },
@@ -175,7 +179,7 @@ export default {
         async load() {
           const {
             evaluated,
-          } = await import("#project/roles/presets/evaluated");
+          } = await import("#project/roles/presets/evaluated.ts");
 
           return evaluated;
         },

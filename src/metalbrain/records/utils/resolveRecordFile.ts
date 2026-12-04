@@ -1,6 +1,6 @@
-import { recordFileExtension } from "#metalbrain/records/constants";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { File } from "#types/File";
+import { recordFileExtension } from "#metalbrain/records/constants.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * The file holding the `kind` group `group`: `<group>.yml` in the kind's

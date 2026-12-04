@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection, type Section } from "#foundation/options/index";
-import { themeNamespaces } from "#tools/shopify/theme/preset/constants";
-import type { Directories } from "#types/Directories";
+import { declareSection, type Section } from "#foundation/options/index.ts";
+import { themeNamespaces } from "#tools/shopify/theme/preset/constants.ts";
+import type { Directories } from "#types/Directories.ts";
 
 /**
  * Creates the options section of the theme namespace `name`, placed on the

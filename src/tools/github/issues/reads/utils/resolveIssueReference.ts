@@ -1,7 +1,7 @@
-import { parseStem } from "#tools/github/issues/reads/utils/parseStem";
-import { resolveStem } from "#tools/github/issues/reads/utils/resolveStem";
-import type { IssueLocation } from "#tools/github/issues/contract/index";
-import type { StemContext } from "#tools/github/issues/reads/types/StemContext";
+import { parseStem } from "#tools/github/issues/reads/utils/parseStem.ts";
+import { resolveStem } from "#tools/github/issues/reads/utils/resolveStem.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
 
 /**
  * The issue `reference` names, as `claim` takes it, for `command`.

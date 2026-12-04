@@ -1,8 +1,8 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
-import { collectPaddingEdits } from "#tools/prettier/utils/collectPaddingEdits";
-import { isExpressionStatementOf } from "#tools/prettier/utils/isExpressionStatementOf";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention";
+import { collectPaddingEdits } from "#tools/prettier/utils/collectPaddingEdits.ts";
+import { isExpressionStatementOf } from "#tools/prettier/utils/isExpressionStatementOf.ts";
+import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
 
 function isYield(node: TSESTree.Node): boolean {
   return isExpressionStatementOf(node, AST_NODE_TYPES.YieldExpression);

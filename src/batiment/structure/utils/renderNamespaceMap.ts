@@ -2,15 +2,18 @@ import { unique } from "@auaust/toolkit/iterable";
 import { entries } from "@auaust/toolkit/object";
 import { capitalize } from "@auaust/toolkit/string";
 
-import { entryRoleName, indexRoleName } from "#batiment/roles/constants";
-import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles/index";
-import { createStructureTree } from "#batiment/structure/utils/createStructureTree";
-import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories";
-import { renderDenseEntry } from "#nexus/reports/index";
-import type { Alias } from "#batiment/structure/types/Alias";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
-import type { Directory } from "#types/Directory";
+import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
+import {
+  listStaticFileGlobs,
+  type ResolvedRoles,
+} from "#batiment/roles/index.ts";
+import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
+import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
+import { renderDenseEntry } from "#nexus/reports/index.ts";
+import type { Alias } from "#batiment/structure/types/Alias.ts";
+import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type { Directory } from "#types/Directory.ts";
 
 // @debt map renderers repeat code and list text formatting helpers
 function code(value: string): string {

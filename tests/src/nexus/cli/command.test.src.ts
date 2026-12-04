@@ -8,11 +8,11 @@ import {
   program,
   type CommandDeclaration,
   type CommandPath,
-} from "#nexus/cli/index";
-import { runProgram } from "#nexus/cli/operations/runProgram";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { runCommand } from "#tests/utils/runCommand";
-import { runDefinition } from "#tests/utils/runDefinition";
+} from "#nexus/cli/index.ts";
+import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { runCommand } from "#tests/utils/runCommand.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
 
 function run(declaration: CommandDeclaration, ...args: string[]) {
   return runDefinition(

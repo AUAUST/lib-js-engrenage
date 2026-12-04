@@ -1,4 +1,4 @@
-import type { TextWord } from "#foundation/matching/types/TextWord";
+import type { TextWord } from "#foundation/matching/types/TextWord.ts";
 
 export interface PreparedText {
   readonly source: string;

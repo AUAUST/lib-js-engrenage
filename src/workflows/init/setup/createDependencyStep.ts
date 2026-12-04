@@ -1,5 +1,5 @@
 import { engrenage } from "#constants";
-import type { Step } from "#project/steps/index";
+import type { Step } from "#project/steps/index.ts";
 
 export function createDependencyStep(): Step {
   return {

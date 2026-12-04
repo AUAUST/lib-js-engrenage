@@ -1,15 +1,15 @@
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import { formatBlockMarker } from "#foundation/blocks/index";
+import { formatBlockMarker } from "#foundation/blocks/index.ts";
 import {
   identifierPattern,
   typescriptBlocks,
-} from "#tools/typescript/constants";
-import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { DefineDeclarations } from "#tools/typescript/types/DefineDeclarations";
+} from "#tools/typescript/constants.ts";
+import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { DefineDeclarations } from "#tools/typescript/types/DefineDeclarations.ts";
 
 const marker = formatBlockMarker(typescriptBlocks, "define");
 

@@ -1,7 +1,7 @@
 import { isArray } from "@auaust/toolkit";
 
-import { ensureAnyOf } from "#foundation/processes/utils/ensureAnyOf";
-import { ensureIncludes } from "#foundation/processes/utils/ensureIncludes";
+import { ensureAnyOf } from "#foundation/processes/utils/ensureAnyOf.ts";
+import { ensureIncludes } from "#foundation/processes/utils/ensureIncludes.ts";
 
 export function ensureIncludesAll(
   args: string[],

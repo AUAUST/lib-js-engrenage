@@ -1,5 +1,5 @@
-import type { AgentDispatch } from "#metalbrain/runtimes/types/AgentDispatch";
-import type { AgentReport } from "#metalbrain/runtimes/types/AgentReport";
+import type { AgentDispatch } from "#metalbrain/runtimes/types/AgentDispatch.ts";
+import type { AgentReport } from "#metalbrain/runtimes/types/AgentReport.ts";
 
 /**
  * Runs an agent headless through a runtime's own client, blocking until

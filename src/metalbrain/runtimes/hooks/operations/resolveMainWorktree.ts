@@ -1,8 +1,8 @@
 import { readFile, stat } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 
-import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile";
-import type { Directory } from "#types/Directory";
+import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const gitEntry = ".git";
 

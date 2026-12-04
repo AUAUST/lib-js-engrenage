@@ -1,8 +1,8 @@
 import { freeze, keys } from "@auaust/toolkit/object";
 
 import { changesetsCli, engrenage } from "#constants";
-import type { WorkflowSet } from "#tools/github/types/WorkflowSet";
-import type { Directory } from "#types/Directory";
+import type { WorkflowSet } from "#tools/github/types/WorkflowSet.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * Hex color, without `#`, of each declared label that sets none.

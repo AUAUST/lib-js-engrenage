@@ -1,6 +1,6 @@
-import type { AgentRunThoroughness } from "#metalbrain/runtimes/types/AgentRunThoroughness";
-import type { AgentTask } from "#metalbrain/runtimes/types/AgentTask";
-import type { AgentUsage } from "#metalbrain/runtimes/types/AgentUsage";
+import type { AgentRunThoroughness } from "#metalbrain/runtimes/types/AgentRunThoroughness.ts";
+import type { AgentTask } from "#metalbrain/runtimes/types/AgentTask.ts";
+import type { AgentUsage } from "#metalbrain/runtimes/types/AgentUsage.ts";
 
 /**
  * An agent run's recorded stats, `stops` counting its stop events.

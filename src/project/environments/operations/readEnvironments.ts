@@ -1,10 +1,10 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment";
-import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries";
-import { readEnvironment } from "#project/environments/operations/readEnvironment";
-import type { ConfigResolver } from "#project/config/index";
-import type { ContributedEnvironment } from "#project/environments/types/ContributedEnvironment";
+import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
+import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
+import { readEnvironment } from "#project/environments/operations/readEnvironment.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ContributedEnvironment } from "#project/environments/types/ContributedEnvironment.ts";
 
 export async function readEnvironments(
   config: ConfigResolver,

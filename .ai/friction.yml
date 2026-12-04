@@ -58,6 +58,7 @@ taps:
   - {id: FR-f8b6a2, at: 2026-12-04T10:40:40Z, note: "cross-repo parent interscript#146 Planning blocks engrenage #1142"}
   - {id: FR-98ed18, at: 2026-12-04T10:40:54Z, note: unquoted grep include glob}
   - {id: FR-f8b6a2, at: 2026-12-04T10:48:36Z, note: "the earlier merge note about interscript#146 and #1142 was a mistaken merge; disregard it"}
+  - {id: FR-22ab8e, at: 2026-12-04T12:00:29Z, note: macOS lacks timeout command}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1234,3 +1235,13 @@ entries:
     tried: registering a test environment without execution
     stopped: stderr warning failed the test; set execution.syntax
     created: 2026-12-04T10:56:03Z
+  - id: FR-9d1da1
+    subject: whole-repo eslint:fix migration run
+    tried: pnpm engrenage eslint:fix without files, then with every source directory
+    stopped: hook demands named files; the run took over 15 minutes and writes fixes only at its end
+    created: 2026-12-04T11:36:34Z
+  - id: FR-35c8c1
+    subject: codegen group takes no generator argument
+    tried: pnpm engrenage run codegen all --check
+    stopped: too many arguments; ran codegen without one
+    created: 2026-12-04T12:00:22Z

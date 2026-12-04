@@ -1,10 +1,10 @@
 import { value } from "@auaust/toolkit";
 
-import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig";
-import type { LoadedConfig } from "#project/config/index";
-import type { ConfigEnv, ConfigLayer } from "#tools/vite/index";
-import type { Options } from "#tools/vitest/types/Options";
-import type { Resolvable } from "#types/Resolvable";
+import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { ConfigEnv, ConfigLayer } from "#tools/vite/index.ts";
+import type { Options } from "#tools/vitest/types/Options.ts";
+import type { Resolvable } from "#types/Resolvable.ts";
 
 /**
  * Returns a config layer producing engrenage's Vitest config, with `options`

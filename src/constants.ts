@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 // @debt global constants carry tool knowledge (each tool's package name and config file names) that their domains should own
 /**

@@ -1,4 +1,4 @@
-import type { Extension, FileLocation } from "#project/config/index";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the `typescript`, `typescript.options`, `tsconfig` and `tsconfigPath`
@@ -13,7 +13,7 @@ export default {
         async load() {
           const {
             typescriptSection,
-          } = await import("#project/tsconfig/config/sections/typescriptSection");
+          } = await import("#project/tsconfig/config/sections/typescriptSection.ts");
 
           return typescriptSection;
         },
@@ -24,7 +24,7 @@ export default {
         async load() {
           const {
             typescriptOptionsSection,
-          } = await import("#project/tsconfig/config/sections/typescriptOptionsSection");
+          } = await import("#project/tsconfig/config/sections/typescriptOptionsSection.ts");
 
           return typescriptOptionsSection;
         },
@@ -33,7 +33,7 @@ export default {
         async load() {
           const {
             tsconfigSection,
-          } = await import("#project/tsconfig/config/sections/tsconfigSection");
+          } = await import("#project/tsconfig/config/sections/tsconfigSection.ts");
 
           return tsconfigSection;
         },
@@ -42,7 +42,7 @@ export default {
         async load() {
           const {
             tsconfigPathSection,
-          } = await import("#project/tsconfig/config/sections/tsconfigPathSection");
+          } = await import("#project/tsconfig/config/sections/tsconfigPathSection.ts");
 
           return tsconfigPathSection;
         },

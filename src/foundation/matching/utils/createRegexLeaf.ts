@@ -1,4 +1,4 @@
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf";
+import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
 
 /**
  * A leaf matching the case-insensitive JavaScript regex `source`, restricted to

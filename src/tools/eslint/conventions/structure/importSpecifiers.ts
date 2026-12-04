@@ -2,16 +2,20 @@ import { relative } from "node:path";
 
 import { freeze, values } from "@auaust/toolkit/object";
 
-import { isWithin, resolve, toPosixPath } from "#foundation/filesystem/index";
-import { boundaryMessages } from "#tools/eslint/constants";
-import { defineBoundaryRule } from "#tools/eslint/utils/defineBoundaryRule";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
+import {
+  isWithin,
+  resolve,
+  toPosixPath,
+} from "#foundation/filesystem/index.ts";
+import { boundaryMessages } from "#tools/eslint/constants.ts";
+import { defineBoundaryRule } from "#tools/eslint/utils/defineBoundaryRule.ts";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import type {
   BoundaryCause,
   BoundaryViolation,
   ImportEdge,
-} from "#batiment/structure/index";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import type { File } from "#types/File.ts";
 
 function violation(cause: BoundaryCause, fix?: string): BoundaryViolation {
   return freeze({

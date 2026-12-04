@@ -8,11 +8,11 @@ import {
   gateHooks,
   installCommand,
   lefthookFile,
-} from "#tools/lefthook/constants";
-import { listGateVariables } from "#tools/lefthook/utils/listGateVariables";
-import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand";
-import { createPnpmInvocation } from "#tools/pnpm/index";
-import type { Step, StepContext } from "#project/steps/index";
+} from "#tools/lefthook/constants.ts";
+import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
+import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
+import { createPnpmInvocation } from "#tools/pnpm/index.ts";
+import type { Step, StepContext } from "#project/steps/index.ts";
 
 const prepareLocation: [string, string] = ["scripts", "prepare"];
 

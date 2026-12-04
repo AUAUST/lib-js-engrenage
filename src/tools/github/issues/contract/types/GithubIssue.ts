@@ -1,4 +1,4 @@
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation";
+import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
 
 export interface GithubIssue {
   readonly number: number;

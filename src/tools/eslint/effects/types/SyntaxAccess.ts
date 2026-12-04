@@ -1,4 +1,4 @@
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode";
+import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 /**
  * A use of a binding through the static members it names.

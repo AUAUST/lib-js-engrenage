@@ -1,11 +1,11 @@
-import { splitRepository } from "#tools/github/issues/api/index";
-import { isSameIssue } from "#tools/github/issues/contract/index";
-import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
-import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences";
-import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
-import type { IssueWriteRecorder } from "#tools/github/issues/reads/index";
+import { splitRepository } from "#tools/github/issues/api/index.ts";
+import { isSameIssue } from "#tools/github/issues/contract/index.ts";
+import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
+import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type { IssueWriteRecorder } from "#tools/github/issues/reads/index.ts";
 
 export async function detachSubIssues(
   { context, numbers }: Publication,

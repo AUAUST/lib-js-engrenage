@@ -18,13 +18,13 @@ import {
 
 import { keys } from "@auaust/toolkit/object";
 
-import { declare, declareObject } from "#foundation/options/index";
-import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema";
-import { workflowSetNames } from "#tools/github/constants";
-import { parseManifestRepository } from "#tools/github/utils/parseManifestRepository";
-import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet";
-import type { ResolvedTraits } from "#project/presets/index";
-import type { PackageName } from "#types/PackageName";
+import { declare, declareObject } from "#foundation/options/index.ts";
+import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
+import { workflowSetNames } from "#tools/github/constants.ts";
+import { parseManifestRepository } from "#tools/github/utils/parseManifestRepository.ts";
+import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
+import type { ResolvedTraits } from "#project/presets/index.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 // @debt `declare` infers a `{}` default as its own type, which empties the record's member type in consumers; this constant only widens it
 const noLabels: Readonly<Record<string, string>> = {};

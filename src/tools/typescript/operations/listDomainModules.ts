@@ -7,16 +7,16 @@ import {
   listNamespaceDirectories,
   type NamespaceStructure,
   type StructureNode,
-} from "#batiment/structure/index";
-import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel";
-import { listRoleModules } from "#tools/typescript/operations/listRoleModules";
-import { collectRoleNodes } from "#tools/typescript/utils/collectRoleNodes";
-import { locateDomain } from "#tools/typescript/utils/locateDomain";
-import type { ResolvedRoleContract } from "#batiment/roles/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { BarrelModule } from "#tools/typescript/types/BarrelModule";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel.ts";
+import { listRoleModules } from "#tools/typescript/operations/listRoleModules.ts";
+import { collectRoleNodes } from "#tools/typescript/utils/collectRoleNodes.ts";
+import { locateDomain } from "#tools/typescript/utils/locateDomain.ts";
+import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
+import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
+import type { File } from "#types/File.ts";
 
 // @debt re-derives the role of each file inside a role directory from `fileNames`, which the structure walker already classifies; the resolved structure could carry each role node's files with their roles
 function nameRoleFiles(node: StructureNode) {

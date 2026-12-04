@@ -1,5 +1,5 @@
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Where a record kind stores its entries.

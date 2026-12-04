@@ -4,12 +4,12 @@ import {
   isMissingError,
   readJsonFile,
   resolveWithin,
-} from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
-import { buildSourcesFile } from "#project/build/constants";
-import { digestSources } from "#project/build/operations/digestSources";
-import type { BuildSourcesState } from "#project/build/types/BuildSourcesState";
-import type { Directory } from "#types/Directory";
+} from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { buildSourcesFile } from "#project/build/constants.ts";
+import { digestSources } from "#project/build/operations/digestSources.ts";
+import type { BuildSourcesState } from "#project/build/types/BuildSourcesState.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const recordSchema = looseObject({
   sources: array(string()),

@@ -1,4 +1,4 @@
-import { command, option } from "#nexus/cli/index";
+import { command, option } from "#nexus/cli/index.ts";
 
 export default command({
   name: "labels",
@@ -16,14 +16,14 @@ export default command({
         }),
       ],
       action() {
-        return import("#bin/metalbrain/github/labels/actions/sync");
+        return import("#bin/metalbrain/github/labels/actions/sync.ts");
       },
     }),
     command({
       name: "prune",
       description: "Delete the current repository's labels absent from `github.labels`.",
       action() {
-        return import("#bin/metalbrain/github/labels/actions/prune");
+        return import("#bin/metalbrain/github/labels/actions/prune.ts");
       },
     }),
   ],

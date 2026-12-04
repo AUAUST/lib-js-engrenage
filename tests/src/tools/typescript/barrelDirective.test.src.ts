@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { schemas, types, utils } from "#project/roles/index";
-import { collectChanges, runSync } from "#project/sync/index";
-import { workflowTimeout } from "#tests/constants";
-import { createBarrelProject } from "#tests/utils/createBarrelProject";
-import type { Role } from "#batiment/roles/index";
+import { schemas, types, utils } from "#project/roles/index.ts";
+import { collectChanges, runSync } from "#project/sync/index.ts";
+import { workflowTimeout } from "#tests/constants.ts";
+import { createBarrelProject } from "#tests/utils/createBarrelProject.ts";
+import type { Role } from "#batiment/roles/index.ts";
 
 function createKit({
   files,
@@ -48,8 +48,8 @@ describe("barrel directive", { timeout: workflowTimeout }, () => {
       `export const name = "object";
 
 // @barrel utils
-export { hasOwn } from "#modules/object/utils/hasOwn";
-export { keys } from "#modules/object/utils/keys";
+export { hasOwn } from "#modules/object/utils/hasOwn.ts";
+export { keys } from "#modules/object/utils/keys.ts";
 // @end
 `,
     );
@@ -82,18 +82,18 @@ export { keys } from "#modules/object/utils/keys";
 
     expect(project.read("src/modules/object/index.ts")).toBe(
       `// @barrel utils
-export { keys2 } from "#modules/object/utils/keys2";
-export { keys10 } from "#modules/object/utils/keys10";
-export type * from "#modules/object/utils/keys2";
-export type * from "#modules/object/utils/keys10";
+export { keys2 } from "#modules/object/utils/keys2.ts";
+export { keys10 } from "#modules/object/utils/keys10.ts";
+export type * from "#modules/object/utils/keys2.ts";
+export type * from "#modules/object/utils/keys10.ts";
 // @end
 
 // @barrel schemas
-export * from "#modules/object/schemas/shape";
+export * from "#modules/object/schemas/shape.ts";
 // @end
 
 // @barrel types
-export type * from "#modules/object/types/Entry";
+export type * from "#modules/object/types/Entry.ts";
 // @end
 `,
     );
@@ -120,7 +120,7 @@ export type * from "#modules/object/types/Entry";
     await library.sync();
 
     expect(library.project.read("src/modules/object/index.ts")).toContain(
-      'export { keys } from "#modules/object/utils/keys";',
+      'export { keys } from "#modules/object/utils/keys.ts";',
     );
   });
 
@@ -152,8 +152,8 @@ export type * from "#modules/object/types/Entry";
       `export const BUILD = "dev";
 
 // @barrel domains
-export * as guard from "#modules/guard/entry";
-export * as object from "#modules/object/entry";
+export * as guard from "#modules/guard/entry.ts";
+export * as object from "#modules/object/entry.ts";
 // @end
 `,
     );

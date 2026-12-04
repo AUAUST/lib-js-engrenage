@@ -1,5 +1,5 @@
-import type { AdvisoryMessage } from "#tools/eslint/types/AdvisoryMessage";
-import type { File } from "#types/File";
+import type { AdvisoryMessage } from "#tools/eslint/types/AdvisoryMessage.ts";
+import type { File } from "#types/File.ts";
 
 export function formatAdvisoryMessages(
   file: File,

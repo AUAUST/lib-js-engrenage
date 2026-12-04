@@ -3,8 +3,8 @@ import {
   claudeSettingsFile,
   claudeTarget,
   wordCapsFile,
-} from "#tools/metalbrain/claude/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+} from "#tools/metalbrain/claude/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns `CLAUDE.md`, `.claude/settings.json` and `.engrenage/word-caps.json`,
@@ -45,7 +45,7 @@ export default {
         async load() {
           const {
             syncClaudeSettings,
-          } = await import("#tools/metalbrain/claude/setup/syncClaudeSettings");
+          } = await import("#tools/metalbrain/claude/setup/syncClaudeSettings.ts");
 
           return syncClaudeSettings;
         },
@@ -57,7 +57,7 @@ export default {
         async load() {
           const {
             checkWordCaps,
-          } = await import("#tools/metalbrain/claude/setup/checkWordCaps");
+          } = await import("#tools/metalbrain/claude/setup/checkWordCaps.ts");
 
           return checkWordCaps;
         },

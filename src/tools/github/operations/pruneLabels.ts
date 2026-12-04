@@ -1,7 +1,7 @@
-import { fetchLabelDiff } from "#tools/github/operations/fetchLabelDiff";
-import { refreshGithubSnapshot } from "#tools/github/operations/refreshGithubSnapshot";
-import type { LoadedConfig } from "#project/config/index";
-import type { GithubClient } from "#tools/github/issues/api/index";
+import { fetchLabelDiff } from "#tools/github/operations/fetchLabelDiff.ts";
+import { refreshGithubSnapshot } from "#tools/github/operations/refreshGithubSnapshot.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GithubClient } from "#tools/github/issues/api/index.ts";
 
 export async function pruneLabels(
   config: LoadedConfig,

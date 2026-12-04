@@ -1,14 +1,14 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { listBlocks, type MarkdownBlock } from "#foundation/markdown/index";
+import { listBlocks, type MarkdownBlock } from "#foundation/markdown/index.ts";
 import {
   chainSeparator,
   entrySectionLeadLimit,
   entrySections,
   entrySubsectionLeadLimit,
-} from "#tools/github/issues/contract/constants";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody";
+} from "#tools/github/issues/contract/constants.ts";
+import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
 
 const subsectionDepth = 3;
 

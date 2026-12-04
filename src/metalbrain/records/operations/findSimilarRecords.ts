@@ -2,18 +2,18 @@ import { isArray, isString } from "@auaust/toolkit";
 import { filterMap } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 
-import { createTextQuery, rankDocuments } from "#foundation/matching/index";
+import { createTextQuery, rankDocuments } from "#foundation/matching/index.ts";
 import {
   similarityThreshold,
   similarLimit,
-} from "#metalbrain/records/constants";
-import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch";
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord";
-import type { SimilarRecord } from "#metalbrain/records/types/SimilarRecord";
-import type { Files } from "#types/Files";
+} from "#metalbrain/records/constants.ts";
+import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
+import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord.ts";
+import type { SimilarRecord } from "#metalbrain/records/types/SimilarRecord.ts";
+import type { Files } from "#types/Files.ts";
 
 function namesFile(
   { kind, entry }: SearchedRecord,

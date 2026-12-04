@@ -1,4 +1,4 @@
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget";
+import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
 
 export function findTypeNodeId(target: ManifestTarget, name: string): string {
   const type = target.types.find((candidate) => candidate.name === name);

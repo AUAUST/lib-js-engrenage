@@ -1,7 +1,7 @@
-import { locateRecords } from "#metalbrain/records/operations/locateRecords";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { LocatedRecord } from "#metalbrain/records/types/LocatedRecord";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
+import { locateRecords } from "#metalbrain/records/operations/locateRecords.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { LocatedRecord } from "#metalbrain/records/types/LocatedRecord.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**
  * The entries `givens` name, as `locateRecords` locates them, when every

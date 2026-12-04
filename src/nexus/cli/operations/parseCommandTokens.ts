@@ -3,17 +3,17 @@ import { parseArgs, type ParseArgsOptionsConfig } from "node:util";
 import { isArray } from "@auaust/toolkit";
 import { keys, record } from "@auaust/toolkit/object";
 
-import { invocationSeparator } from "#nexus/cli/constants";
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
-import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage";
-import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags";
-import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue";
-import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption";
-import { suggestName } from "#nexus/cli/utils/suggestName";
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { CommandTokens } from "#nexus/cli/types/CommandTokens";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration";
+import { invocationSeparator } from "#nexus/cli/constants.ts";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
+import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
+import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue.ts";
+import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
+import { suggestName } from "#nexus/cli/utils/suggestName.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { CommandTokens } from "#nexus/cli/types/CommandTokens.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
 
 const reservedOptions = {
   help: { type: "boolean", short: "h" },

@@ -1,13 +1,17 @@
 import { flat, pluck } from "@auaust/toolkit/array";
 
 import { gitignoreFile } from "#constants";
-import { listBlockMarkers } from "#foundation/blocks/index";
-import { relativeWithin } from "#foundation/filesystem/index";
-import { defaultIgnores, hashBlocks, ignoreBlocks } from "#tools/git/constants";
-import type { Step } from "#project/steps/index";
-import type { ResolvedGit } from "#tools/git/types/ResolvedGit";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { listBlockMarkers } from "#foundation/blocks/index.ts";
+import { relativeWithin } from "#foundation/filesystem/index.ts";
+import {
+  defaultIgnores,
+  hashBlocks,
+  ignoreBlocks,
+} from "#tools/git/constants.ts";
+import type { Step } from "#project/steps/index.ts";
+import type { ResolvedGit } from "#tools/git/types/ResolvedGit.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 async function resolveFile(
   root: Directory,

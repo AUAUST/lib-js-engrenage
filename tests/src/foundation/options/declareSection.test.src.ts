@@ -1,8 +1,8 @@
 import { describe, expectTypeOf, test } from "vitest";
 
-import { declareSection } from "#foundation/options/config/declarers/declareSection";
-import type { Section } from "#foundation/options/ports/Section";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver";
+import { declareSection } from "#foundation/options/config/declarers/declareSection.ts";
+import type { Section } from "#foundation/options/ports/Section.ts";
+import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
 
 describe("declareSection", () => {
   test("types the resolver from the section's annotation", () => {

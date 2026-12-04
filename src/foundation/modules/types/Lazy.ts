@@ -1,6 +1,6 @@
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import type { Loadable } from "#foundation/modules/types/Loadable";
+import type { Loadable } from "#foundation/modules/types/Loadable.ts";
 
 export interface Lazy<T> {
   /**

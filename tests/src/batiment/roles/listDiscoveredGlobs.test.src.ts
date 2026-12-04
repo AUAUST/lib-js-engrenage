@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
 
-import { noRoles } from "#batiment/roles/constants";
+import { noRoles } from "#batiment/roles/constants.ts";
 import {
   listDiscoveredGlobs,
   type ResolvedRoleContract,
-} from "#batiment/roles/index";
+} from "#batiment/roles/index.ts";
 
 function contract(
   overrides: Partial<ResolvedRoleContract>,

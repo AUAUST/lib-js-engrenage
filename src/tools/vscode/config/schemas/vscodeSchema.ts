@@ -1,6 +1,6 @@
 import { boolean } from "valibot";
 
-import { declare, declareObject, unset } from "#foundation/options/index";
+import { declare, declareObject, unset } from "#foundation/options/index.ts";
 
 export const vscodeSchema = declareObject(
   {

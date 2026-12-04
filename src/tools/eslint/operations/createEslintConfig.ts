@@ -10,19 +10,19 @@ import { flatMap } from "@auaust/toolkit/iterable";
 import { entries, getOwn, record, values } from "@auaust/toolkit/object";
 import type { Maybe, MaybeArray } from "@auaust/toolkit/types";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { validate } from "#foundation/options/index";
-import { listLocationGlobs, type LoadedConfig } from "#project/config/index";
-import { listScopeConfigs } from "#project/workspaces/index";
-import { optionsSchema } from "#tools/eslint/config/schemas/optionsSchema";
-import { pluginName } from "#tools/eslint/constants";
-import { createPackageJsonRules } from "#tools/eslint/operations/createPackageJsonRules";
-import { createScopeRules } from "#tools/eslint/operations/createScopeRules";
-import { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories";
-import { roleRuleLoaders } from "#tools/eslint/roles/index";
-import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules";
-import type { Config } from "#tools/eslint/types/Config";
-import type { Options } from "#tools/eslint/types/Options";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { validate } from "#foundation/options/index.ts";
+import { listLocationGlobs, type LoadedConfig } from "#project/config/index.ts";
+import { listScopeConfigs } from "#project/workspaces/index.ts";
+import { optionsSchema } from "#tools/eslint/config/schemas/optionsSchema.ts";
+import { pluginName } from "#tools/eslint/constants.ts";
+import { createPackageJsonRules } from "#tools/eslint/operations/createPackageJsonRules.ts";
+import { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
+import { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";
+import { roleRuleLoaders } from "#tools/eslint/roles/index.ts";
+import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
+import type { Config } from "#tools/eslint/types/Config.ts";
+import type { Options } from "#tools/eslint/types/Options.ts";
 
 /**
  * Builds engrenage's ESLint config objects for a loaded config: ignores and

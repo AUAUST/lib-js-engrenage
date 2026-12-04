@@ -1,10 +1,10 @@
-import { listNamespaces } from "#batiment/scopes/index";
+import { listNamespaces } from "#batiment/scopes/index.ts";
 import {
   composeVariantPatterns,
   readTestsExtension,
-} from "#project/environments/index";
-import type { ConfigResolver } from "#project/config/index";
-import type { Globs } from "#types/Globs";
+} from "#project/environments/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * Resolves the file patterns of each test variant the project's namespace kinds

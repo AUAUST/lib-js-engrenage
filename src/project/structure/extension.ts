@@ -1,5 +1,5 @@
-import { layoutEntry, projectMapRule } from "#project/structure/constants";
-import type { Extension } from "#project/config/index";
+import { layoutEntry, projectMapRule } from "#project/structure/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Owns the `layouts` slot and the `structure`, `structure.options`,
@@ -21,7 +21,7 @@ export default {
         async load() {
           const {
             structureSection,
-          } = await import("#project/structure/config/sections/structureSection");
+          } = await import("#project/structure/config/sections/structureSection.ts");
 
           return structureSection;
         },
@@ -32,7 +32,7 @@ export default {
         async load() {
           const {
             structureOptionsSection,
-          } = await import("#project/structure/config/sections/structureOptionsSection");
+          } = await import("#project/structure/config/sections/structureOptionsSection.ts");
 
           return structureOptionsSection;
         },
@@ -42,7 +42,7 @@ export default {
         async load() {
           const {
             contextSection,
-          } = await import("#project/structure/config/sections/contextSection");
+          } = await import("#project/structure/config/sections/contextSection.ts");
 
           return contextSection;
         },
@@ -53,7 +53,7 @@ export default {
         async load() {
           const {
             aliasesSection,
-          } = await import("#project/structure/config/sections/aliasesSection");
+          } = await import("#project/structure/config/sections/aliasesSection.ts");
 
           return aliasesSection;
         },
@@ -64,7 +64,7 @@ export default {
         async load() {
           const {
             aliasScopesSection,
-          } = await import("#project/structure/config/sections/aliasScopesSection");
+          } = await import("#project/structure/config/sections/aliasScopesSection.ts");
 
           return aliasScopesSection;
         },
@@ -73,7 +73,7 @@ export default {
         async load() {
           const {
             effectsSection,
-          } = await import("#project/structure/config/sections/effectsSection");
+          } = await import("#project/structure/config/sections/effectsSection.ts");
 
           return effectsSection;
         },
@@ -83,7 +83,7 @@ export default {
         async load() {
           const {
             entitiesSection,
-          } = await import("#project/structure/config/sections/entitiesSection");
+          } = await import("#project/structure/config/sections/entitiesSection.ts");
 
           return entitiesSection;
         },
@@ -92,7 +92,7 @@ export default {
         async load() {
           const {
             environmentRolesSection,
-          } = await import("#project/structure/config/sections/environmentRolesSection");
+          } = await import("#project/structure/config/sections/environmentRolesSection.ts");
 
           return environmentRolesSection;
         },
@@ -102,7 +102,7 @@ export default {
         async load() {
           const {
             filesSection,
-          } = await import("#project/structure/config/sections/filesSection");
+          } = await import("#project/structure/config/sections/filesSection.ts");
 
           return filesSection;
         },
@@ -112,7 +112,7 @@ export default {
         async load() {
           const {
             importGrantsSection,
-          } = await import("#project/structure/config/sections/importGrantsSection");
+          } = await import("#project/structure/config/sections/importGrantsSection.ts");
 
           return importGrantsSection;
         },
@@ -122,7 +122,7 @@ export default {
         async load() {
           const {
             importResolverSection,
-          } = await import("#project/structure/config/sections/importResolverSection");
+          } = await import("#project/structure/config/sections/importResolverSection.ts");
 
           return importResolverSection;
         },
@@ -131,7 +131,7 @@ export default {
         async load() {
           const {
             sourceExportsSection,
-          } = await import("#project/structure/config/sections/sourceExportsSection");
+          } = await import("#project/structure/config/sections/sourceExportsSection.ts");
 
           return sourceExportsSection;
         },
@@ -145,7 +145,7 @@ export default {
         async load() {
           const {
             listConfiguredEffectTags,
-          } = await import("#project/structure/operations/listConfiguredEffectTags");
+          } = await import("#project/structure/operations/listConfiguredEffectTags.ts");
 
           return listConfiguredEffectTags;
         },
@@ -157,7 +157,7 @@ export default {
         async load() {
           const {
             commands,
-          } = await import("#project/structure/presets/commands");
+          } = await import("#project/structure/presets/commands.ts");
 
           return commands;
         },
@@ -167,7 +167,7 @@ export default {
         async load() {
           const {
             programs,
-          } = await import("#project/structure/presets/programs");
+          } = await import("#project/structure/presets/programs.ts");
 
           return programs;
         },
@@ -175,7 +175,9 @@ export default {
       {
         name: "mirror",
         async load() {
-          const { mirror } = await import("#project/structure/presets/mirror");
+          const {
+            mirror,
+          } = await import("#project/structure/presets/mirror.ts");
 
           return mirror;
         },
@@ -187,7 +189,7 @@ export default {
         async load() {
           const {
             fillProjectMap,
-          } = await import("#project/structure/operations/fillProjectMap");
+          } = await import("#project/structure/operations/fillProjectMap.ts");
 
           return fillProjectMap;
         },
@@ -197,7 +199,7 @@ export default {
         async load() {
           const {
             fillEnvironmentMap,
-          } = await import("#project/structure/operations/fillEnvironmentMap");
+          } = await import("#project/structure/operations/fillEnvironmentMap.ts");
 
           return fillEnvironmentMap;
         },
@@ -209,7 +211,7 @@ export default {
         async load() {
           const {
             generateProjectMapRules,
-          } = await import("#project/structure/operations/generateProjectMapRules");
+          } = await import("#project/structure/operations/generateProjectMapRules.ts");
 
           return generateProjectMapRules;
         },
@@ -223,7 +225,7 @@ export default {
         async load() {
           const {
             runStructureCheck,
-          } = await import("#project/structure/operations/runStructureCheck");
+          } = await import("#project/structure/operations/runStructureCheck.ts");
 
           return runStructureCheck;
         },
@@ -231,7 +233,7 @@ export default {
           async load() {
             const {
               runStructureCheck,
-            } = await import("#project/structure/operations/runStructureCheck");
+            } = await import("#project/structure/operations/runStructureCheck.ts");
 
             return runStructureCheck;
           },

@@ -1,6 +1,6 @@
 import { format, resolveConfig } from "prettier";
 
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 export async function formatModule(
   path: File,

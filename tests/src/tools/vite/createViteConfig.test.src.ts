@@ -3,12 +3,12 @@ import { join } from "node:path";
 import { mergeConfig } from "vite";
 import { describe, expect, test } from "vitest";
 
-import { resolveBuildTarget } from "#project/baseline/index";
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { createViteConfig } from "#tools/vite/operations/createViteConfig";
-import type { Reporter } from "#nexus/reports/index";
+import { resolveBuildTarget } from "#project/baseline/index.ts";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
 
 const viteManifest = JSON.stringify({
   type: "module",

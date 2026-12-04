@@ -1,6 +1,6 @@
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule";
-import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
+import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
+import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 
 const allowed = new Set([
   "ImportDeclaration",

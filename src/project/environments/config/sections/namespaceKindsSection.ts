@@ -1,8 +1,8 @@
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import type { NamespaceKind } from "#batiment/scopes/index";
-import type { ConfigResolver } from "#project/config/index";
+import { declareSection } from "#foundation/options/index.ts";
+import type { NamespaceKind } from "#batiment/scopes/index.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const namespaceKindsSection = declareSection({
   async resolve(

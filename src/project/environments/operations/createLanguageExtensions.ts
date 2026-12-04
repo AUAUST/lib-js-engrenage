@@ -1,10 +1,10 @@
 import { map } from "@auaust/toolkit/array";
 
-import { getFileEnvironment } from "#batiment/environments/index";
-import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages";
-import type { ConfigResolver } from "#project/config/index";
-import type { LanguageExtensions } from "#project/environments/types/LanguageExtensions";
-import type { File } from "#types/File";
+import { getFileEnvironment } from "#batiment/environments/index.ts";
+import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { LanguageExtensions } from "#project/environments/types/LanguageExtensions.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Reads the extensions the language named `language` has in each environment of

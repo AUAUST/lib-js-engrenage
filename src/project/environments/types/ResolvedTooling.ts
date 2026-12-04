@@ -1,5 +1,5 @@
-import type { ResolvedCodeEnvironment } from "#project/environments/types/ResolvedCodeEnvironment";
-import type { Globs } from "#types/Globs";
+import type { ResolvedCodeEnvironment } from "#project/environments/types/ResolvedCodeEnvironment.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export interface ResolvedTooling extends Omit<
   ResolvedCodeEnvironment,

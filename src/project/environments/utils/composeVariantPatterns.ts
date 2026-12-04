@@ -1,10 +1,10 @@
 import { freeze, record } from "@auaust/toolkit/object";
 
-import type { TestVariant } from "#batiment/scopes/index";
-import type { OutputOf } from "#foundation/options/index";
-import type { testsSchema } from "#project/environments/config/schemas/testsSchema";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+import type { TestVariant } from "#batiment/scopes/index.ts";
+import type { OutputOf } from "#foundation/options/index.ts";
+import type { testsSchema } from "#project/environments/config/schemas/testsSchema.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 /**
  * Composes the file patterns of each test variant by name, from the tests options'

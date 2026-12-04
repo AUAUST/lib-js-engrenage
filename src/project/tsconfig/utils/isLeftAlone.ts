@@ -1,4 +1,4 @@
-import type { JsonEdit } from "#foundation/json/index";
+import type { JsonEdit } from "#foundation/json/index.ts";
 
 export function isLeftAlone(edit: JsonEdit, leftAlone: readonly string[]) {
   const path = edit.path.join(".");

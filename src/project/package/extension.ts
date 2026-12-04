@@ -1,5 +1,5 @@
-import { packageJsonFile } from "#project/package/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import { packageJsonFile } from "#project/package/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the `dependencies`, `packageJsonPath`, `packageJson`, `version`,
@@ -14,7 +14,7 @@ export default {
         async load() {
           const {
             dependenciesSection,
-          } = await import("#project/package/config/sections/dependenciesSection");
+          } = await import("#project/package/config/sections/dependenciesSection.ts");
 
           return dependenciesSection;
         },
@@ -23,7 +23,7 @@ export default {
         async load() {
           const {
             packageJsonPathSection,
-          } = await import("#project/package/config/sections/packageJsonPathSection");
+          } = await import("#project/package/config/sections/packageJsonPathSection.ts");
 
           return packageJsonPathSection;
         },
@@ -32,7 +32,7 @@ export default {
         async load() {
           const {
             packageJsonSection,
-          } = await import("#project/package/config/sections/packageJsonSection");
+          } = await import("#project/package/config/sections/packageJsonSection.ts");
 
           return packageJsonSection;
         },
@@ -42,7 +42,7 @@ export default {
         async load() {
           const {
             versionSection,
-          } = await import("#project/package/config/sections/versionSection");
+          } = await import("#project/package/config/sections/versionSection.ts");
 
           return versionSection;
         },
@@ -52,7 +52,7 @@ export default {
         async load() {
           const {
             licenseSection,
-          } = await import("#project/package/config/sections/licenseSection");
+          } = await import("#project/package/config/sections/licenseSection.ts");
 
           return licenseSection;
         },
@@ -63,7 +63,7 @@ export default {
         async load() {
           const {
             visibilitySection,
-          } = await import("#project/package/config/sections/visibilitySection");
+          } = await import("#project/package/config/sections/visibilitySection.ts");
 
           return visibilitySection;
         },

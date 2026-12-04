@@ -1,9 +1,9 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index";
-import { namespaceKindsSchema } from "#project/environments/config/schemas/namespaceKindsSchema";
-import type { ConfigResolver } from "#project/config/index";
+import { declareSection } from "#foundation/options/index.ts";
+import { namespaceKindsSchema } from "#project/environments/config/schemas/namespaceKindsSchema.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const namespaceKindOverridesSection = declareSection({
   declaration: namespaceKindsSchema,

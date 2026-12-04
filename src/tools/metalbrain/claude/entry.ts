@@ -1,4 +1,4 @@
 export {
   createClaudeSettingsStep,
   syncClaudeSettings,
-} from "#tools/metalbrain/claude/index";
+} from "#tools/metalbrain/claude/index.ts";

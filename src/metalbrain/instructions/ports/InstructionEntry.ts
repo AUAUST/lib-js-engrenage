@@ -1,6 +1,6 @@
-import type { RuleEntry } from "#metalbrain/instructions/ports/RuleEntry";
-import type { SectionEntry } from "#metalbrain/instructions/ports/SectionEntry";
-import type { SkillEntry } from "#metalbrain/instructions/ports/SkillEntry";
+import type { RuleEntry } from "#metalbrain/instructions/ports/RuleEntry.ts";
+import type { SectionEntry } from "#metalbrain/instructions/ports/SectionEntry.ts";
+import type { SkillEntry } from "#metalbrain/instructions/ports/SkillEntry.ts";
 
 /**
  * An entry of the instruction registry, which built-ins pre-register and

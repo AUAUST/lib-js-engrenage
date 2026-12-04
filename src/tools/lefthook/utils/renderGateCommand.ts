@@ -1,8 +1,8 @@
 import {
   everyoneCommandName,
   gateCommandName,
-} from "#tools/lefthook/constants";
-import { renderGateCondition } from "#tools/lefthook/utils/renderGateCondition";
+} from "#tools/lefthook/constants.ts";
+import { renderGateCondition } from "#tools/lefthook/utils/renderGateCondition.ts";
 
 export function renderGateCommand(
   variables: readonly string[],

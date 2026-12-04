@@ -1,5 +1,5 @@
-import type { ContractNames } from "#tools/github/issues/contract/index";
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget";
+import type { ContractNames } from "#tools/github/issues/contract/index.ts";
+import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
 
 export function findBlockersField(
   target: ManifestTarget,

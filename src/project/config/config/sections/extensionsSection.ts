@@ -1,5 +1,5 @@
-import { declareSection, type OutputOf } from "#foundation/options/index";
-import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema";
+import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
 
 export const extensionsSection = declareSection({
   declaration: extensionsSchema,

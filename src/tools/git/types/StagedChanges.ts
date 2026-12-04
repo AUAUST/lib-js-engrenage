@@ -1,4 +1,4 @@
-import type { Files } from "#types/Files";
+import type { Files } from "#types/Files.ts";
 
 /**
  * The staged changes against `HEAD`: every file they touch, deleted ones included,

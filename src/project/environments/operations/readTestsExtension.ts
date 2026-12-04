@@ -1,9 +1,9 @@
 import { flatMap } from "@auaust/toolkit/array";
 
-import { withExtensions } from "#foundation/filesystem/index";
-import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages";
-import type { ConfigResolver } from "#project/config/index";
-import type { Glob } from "#types/Glob";
+import { withExtensions } from "#foundation/filesystem/index.ts";
+import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Glob } from "#types/Glob.ts";
 
 /**
  * The extension glob ending the test file patterns: `tests.extension`, else the

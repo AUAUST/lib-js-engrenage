@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/index";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { readIgnorePatterns } from "#tools/git/operations/readIgnorePatterns";
+import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { readIgnorePatterns } from "#tools/git/operations/readIgnorePatterns.ts";
 
 describe("readIgnorePatterns", () => {
   test("drops comments and blank lines while preserving pattern order", async () => {

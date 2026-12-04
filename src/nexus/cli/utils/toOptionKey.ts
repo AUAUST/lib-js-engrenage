@@ -1,6 +1,6 @@
 import { toUpperCase } from "@auaust/toolkit/string";
 
-import type { OptionKey } from "#nexus/cli/types/OptionKey";
+import type { OptionKey } from "#nexus/cli/types/OptionKey.ts";
 
 /**
  * The key an option named `name` gives its value, as `OptionKey` states it.

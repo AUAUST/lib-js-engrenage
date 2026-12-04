@@ -1,6 +1,6 @@
-import type { LineEntry } from "#nexus/reports/types/LineEntry";
-import type { ReportData } from "#nexus/reports/types/ReportData";
-import type { ReportText } from "#nexus/reports/types/ReportText";
+import type { LineEntry } from "#nexus/reports/types/LineEntry.ts";
+import type { ReportData } from "#nexus/reports/types/ReportData.ts";
+import type { ReportText } from "#nexus/reports/types/ReportText.ts";
 
 /**
  * A line reporting `text` about the `source` its data names, followed

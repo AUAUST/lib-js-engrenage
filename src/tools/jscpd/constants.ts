@@ -1,4 +1,4 @@
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 export const baselineFile = "baseline.json" satisfies File;
 

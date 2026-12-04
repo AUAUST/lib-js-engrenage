@@ -4,7 +4,7 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { createRolePreset, utils } from "@auaust/engrenage/roles";
 import { keys } from "@auaust/toolkit/object";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 function createProject(config: object) {
   return createTemporaryProject({

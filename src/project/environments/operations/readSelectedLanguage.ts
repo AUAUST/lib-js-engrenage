@@ -1,6 +1,6 @@
-import { readSelectedLanguages } from "#project/environments/operations/readSelectedLanguages";
-import type { ConfigResolver } from "#project/config/index";
-import type { LanguageEntry } from "#project/environments/ports/LanguageEntry";
+import { readSelectedLanguages } from "#project/environments/operations/readSelectedLanguages.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
 
 /**
  * Reads the language named `name` as `readSelectedLanguages` gives it; `undefined`

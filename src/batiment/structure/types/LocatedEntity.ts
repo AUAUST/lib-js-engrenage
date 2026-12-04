@@ -1,6 +1,6 @@
-import type { ResolvedRoles } from "#batiment/roles/index";
-import type { Entity } from "#batiment/structure/types/Entity";
-import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole";
+import type { ResolvedRoles } from "#batiment/roles/index.ts";
+import type { Entity } from "#batiment/structure/types/Entity.ts";
+import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole.ts";
 
 export interface LocatedEntity {
   readonly entity: Entity;

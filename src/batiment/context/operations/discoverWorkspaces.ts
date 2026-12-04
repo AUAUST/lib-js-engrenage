@@ -5,22 +5,25 @@ import { looseObject } from "valibot";
 import { sort } from "@auaust/toolkit/array";
 import { freeze, keys, mapValues, omit } from "@auaust/toolkit/object";
 
-import { readMetafile } from "#batiment/context/operations/readMetafile";
-import { environmentMetadataFile } from "#batiment/environments/constants";
+import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
+import { environmentMetadataFile } from "#batiment/environments/constants.ts";
 import {
   environmentMetadataSchema,
   type DiscoveredEnvironment,
-} from "#batiment/environments/index";
-import { rootScope, workspaceMetadataFile } from "#batiment/scopes/constants";
+} from "#batiment/environments/index.ts";
+import {
+  rootScope,
+  workspaceMetadataFile,
+} from "#batiment/scopes/constants.ts";
 import {
   workspaceMetadataSchema,
   type DiscoveredWorkspace,
-} from "#batiment/scopes/index";
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
-import type { Globs } from "#types/Globs";
+} from "#batiment/scopes/index.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
+import type { Globs } from "#types/Globs.ts";
 
 const fields = workspaceMetadataSchema.entries;
 

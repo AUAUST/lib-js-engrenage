@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { resolvePathAliases } from "#project/tsconfig/operations/resolvePathAliases";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { resolveSourceEntries } from "#tools/tsdown/operations/resolveSourceEntries";
-import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { resolvePathAliases } from "#project/tsconfig/operations/resolvePathAliases.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { resolveSourceEntries } from "#tools/tsdown/operations/resolveSourceEntries.ts";
+import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
 const exports = { ".": "src/index.ts", "./*": "src/*/index.ts" };
 

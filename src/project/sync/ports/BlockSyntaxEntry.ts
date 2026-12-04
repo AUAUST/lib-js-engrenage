@@ -1,6 +1,6 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { BlockSyntax } from "#types/BlockSyntax";
-import type { Glob } from "#types/Glob";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { BlockSyntax } from "#types/BlockSyntax.ts";
+import type { Glob } from "#types/Glob.ts";
 
 /**
  * How the files it matches write block markers; the `blocks` target reads a file

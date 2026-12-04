@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { syncBlocks } from "#foundation/blocks/utils/syncBlocks";
+import { syncBlocks } from "#foundation/blocks/utils/syncBlocks.ts";
 
 // @debt this test is source-only because the generated tsconfig paths resolve `@auaust/engrenage/agents/constants` to `agents/*/index.ts` instead of `agents/constants.ts`; it could test the built package through the public entry
-import { markdownBlocks } from "#metalbrain/instructions/constants";
+import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
 
 const fillers = {
   reference(reference: string) {

@@ -12,11 +12,11 @@ import { parse } from "yaml";
 
 import { isString } from "@auaust/toolkit";
 
-import { renamedRecordIdsFile } from "#metalbrain/records/constants";
-import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues";
-import { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId";
-import { isRecordId } from "#metalbrain/records/utils/isRecordId";
-import type { Filesystem } from "#foundation/filesystem/index";
+import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
+import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
+import { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId.ts";
+import { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
 
 const idSchema = pipe(
   string(),

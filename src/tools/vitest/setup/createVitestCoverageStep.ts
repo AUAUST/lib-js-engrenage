@@ -1,5 +1,5 @@
 import { vitest, vitestCoverageIstanbul } from "#constants";
-import type { Step } from "#project/steps/index";
+import type { Step } from "#project/steps/index.ts";
 
 export function createVitestCoverageStep(): Step {
   return {

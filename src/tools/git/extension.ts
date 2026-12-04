@@ -2,9 +2,9 @@ import {
   gitattributesFile,
   hashBlocks,
   ignoreFileEntry,
-} from "#tools/git/constants";
-import type { Extension, FileLocation } from "#project/config/index";
-import type { File } from "#types/File";
+} from "#tools/git/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Owns the `ignore.files` slot, the `git` config key, `.gitignore`,
@@ -26,7 +26,7 @@ export default {
         async load() {
           const {
             gitSection,
-          } = await import("#tools/git/config/sections/gitSection");
+          } = await import("#tools/git/config/sections/gitSection.ts");
 
           return gitSection;
         },
@@ -53,14 +53,14 @@ export default {
         async files(config): Promise<readonly File[]> {
           const {
             listIgnoreFiles,
-          } = await import("#tools/git/operations/listIgnoreFiles");
+          } = await import("#tools/git/operations/listIgnoreFiles.ts");
 
           return listIgnoreFiles(config);
         },
         async load() {
           const {
             fillIgnoreBlock,
-          } = await import("#tools/git/operations/fillIgnoreBlock");
+          } = await import("#tools/git/operations/fillIgnoreBlock.ts");
 
           return fillIgnoreBlock;
         },
@@ -72,7 +72,7 @@ export default {
         async load() {
           const {
             fillAttributesBlock,
-          } = await import("#tools/git/operations/fillAttributesBlock");
+          } = await import("#tools/git/operations/fillAttributesBlock.ts");
 
           return fillAttributesBlock;
         },
@@ -86,7 +86,7 @@ export default {
         async load() {
           const {
             createGitignorePresets,
-          } = await import("#tools/git/operations/createGitignorePresets");
+          } = await import("#tools/git/operations/createGitignorePresets.ts");
 
           return createGitignorePresets;
         },

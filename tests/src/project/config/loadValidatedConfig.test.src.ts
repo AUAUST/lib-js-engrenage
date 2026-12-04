@@ -1,12 +1,12 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { loadValidatedConfig } from "#project/config/operations/loadValidatedConfig";
-import { validateConfig } from "#project/config/operations/validateConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadValidatedConfig } from "#project/config/operations/loadValidatedConfig.ts";
+import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 vi.mock(
-  import("#project/config/operations/validateConfig"),
+  import("#project/config/operations/validateConfig.ts"),
   async (importOriginal) => {
     const original = await importOriginal();
 

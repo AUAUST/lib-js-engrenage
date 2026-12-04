@@ -11,19 +11,18 @@ import {
   type GenericSchema,
 } from "valibot";
 
-import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { keys } from "@auaust/toolkit/object";
 
-import { syncFiles } from "#foundation/blocks/index";
-import { readJsonValue } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
-import { jsonIndentation } from "#project/format/constants";
-import { writePackageJsonValue } from "#project/package/index";
-import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync/index";
-import { mergeGenerated } from "#tools/typescript/utils/mergeGenerated";
-import type { LoadedConfig } from "#project/config/index";
-import type { ImportTarget } from "#tools/typescript/types/ImportTarget";
-import type { File } from "#types/File";
+import { syncFiles } from "#foundation/blocks/index.ts";
+import { readJsonValue } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { jsonIndentation } from "#project/format/constants.ts";
+import { writePackageJsonValue } from "#project/package/index.ts";
+import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync/index.ts";
+import { mergeGenerated } from "#tools/typescript/utils/mergeGenerated.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { ImportTarget } from "#tools/typescript/types/ImportTarget.ts";
+import type { File } from "#types/File.ts";
 
 const importTargetSchema: GenericSchema<ImportTarget> = lazy(() => {
   return union([
@@ -35,19 +34,6 @@ const importTargetSchema: GenericSchema<ImportTarget> = lazy(() => {
 });
 
 const importsSchema = optional(recordOf(string(), importTargetSchema));
-
-function matchesImport(current: ImportTarget, generated: ImportTarget) {
-  if (isDeepStrictEqual(current, generated)) {
-    return true;
-  }
-
-  return (
-    isString(current) &&
-    isPlainObject(generated) &&
-    isArray(generated.types) &&
-    generated.types.includes(current)
-  );
-}
 
 export async function syncImports(
   config: LoadedConfig,
@@ -86,7 +72,7 @@ export async function syncImports(
               current ?? {},
               imports,
               recorded,
-              matchesImport,
+              isDeepStrictEqual,
             ),
             jsonIndentation,
           );

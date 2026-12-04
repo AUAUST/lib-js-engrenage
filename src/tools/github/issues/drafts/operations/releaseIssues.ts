@@ -1,24 +1,24 @@
 import {
   createGithubClient,
   requireCurrentRepository,
-} from "#tools/github/issues/api/index";
+} from "#tools/github/issues/api/index.ts";
 import {
   fetchIssue,
   type IssueAccess,
-} from "#tools/github/issues/contract/index";
-import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext";
-import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
-import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
-import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget";
+} from "#tools/github/issues/contract/index.ts";
+import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
+import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
+import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";
+import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import {
   locateDraft,
   parseStem,
   refreshAfterWrites,
   resolveStem,
-} from "#tools/github/issues/reads/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
-import type { ReleasedIssue } from "#tools/github/issues/drafts/types/ReleasedIssue";
+} from "#tools/github/issues/reads/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { ReleasedIssue } from "#tools/github/issues/drafts/types/ReleasedIssue.ts";
 
 // @debt duplicates `claimIssues`' stem resolution and existing-draft check, which already differ from `toClaimedIssue`'s; a shared resolver would own both.
 function toReleasedNumber(

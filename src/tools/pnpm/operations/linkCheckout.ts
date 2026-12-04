@@ -8,20 +8,20 @@ import {
   pathExists,
   readJsonFile,
   resolve,
-} from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
+} from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
 import {
   findRegisteredRepository,
   readOriginRepository,
-} from "#tools/github/index";
-import { linkedExecutables, rebuildCommand } from "#tools/pnpm/constants";
-import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables";
-import { pointSymlink } from "#tools/pnpm/operations/pointSymlink";
-import { readLinks } from "#tools/pnpm/operations/readLinks";
-import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest";
-import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink";
-import { writeLinks } from "#tools/pnpm/operations/writeLinks";
-import type { Directory } from "#types/Directory";
+} from "#tools/github/index.ts";
+import { linkedExecutables, rebuildCommand } from "#tools/pnpm/constants.ts";
+import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
+import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
+import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
+import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
+import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
+import { writeLinks } from "#tools/pnpm/operations/writeLinks.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const consumerSchema = looseObject({
   dependencies: optional(record(string(), string())),

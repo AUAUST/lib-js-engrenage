@@ -1,11 +1,11 @@
 import { afterEach, expect, test, vi } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { createGitRepository } from "#tests/utils/createGitRepository";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { runDefinition } from "#tests/utils/runDefinition";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import agents from "#bin/metalbrain/agents/index";
+import agents from "#bin/metalbrain/agents/index.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();

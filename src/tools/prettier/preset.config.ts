@@ -1,4 +1,4 @@
-import { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig";
+import { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig.ts";
 
 /**
  * The project's Prettier config with engrenage's defaults, for Prettier to load

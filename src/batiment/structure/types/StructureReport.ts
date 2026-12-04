@@ -1,6 +1,6 @@
-import type { StructureDiagnostic } from "#batiment/report/index";
-import type { ImportCycle } from "#batiment/structure/types/ImportCycle";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { ImportCycle } from "#batiment/structure/types/ImportCycle.ts";
+import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
 
 /**
  * The structure check's result: the facts it read, the resolved structure and

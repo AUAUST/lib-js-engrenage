@@ -1,4 +1,4 @@
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError";
+import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 
 /**
  * The usage error of the run option `flags` given `value` after `previous`

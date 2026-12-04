@@ -1,6 +1,6 @@
 import { max } from "@auaust/toolkit/math";
 
-import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections";
+import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
 
 export function insertSection(
   body: string,

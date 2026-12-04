@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { toOptionKey } from "#nexus/cli/utils/toOptionKey";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration";
+import { toOptionKey } from "#nexus/cli/utils/toOptionKey.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
 
 interface BooleanOptionInput {
   readonly name: string;

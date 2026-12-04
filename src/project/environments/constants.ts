@@ -12,15 +12,15 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { environmentPresetFields } from "#batiment/environments/constants";
-import { namespaceKindFields } from "#batiment/scopes/constants";
-import type { NamespaceKind, TestVariant } from "#batiment/scopes/index";
-import type { EnvironmentPresetEntry } from "#project/environments/ports/EnvironmentPresetEntry";
-import type { LanguageEntry } from "#project/environments/ports/LanguageEntry";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { Glob } from "#types/Glob";
-import type { Globs } from "#types/Globs";
+import { environmentPresetFields } from "#batiment/environments/constants.ts";
+import { namespaceKindFields } from "#batiment/scopes/constants.ts";
+import type { NamespaceKind, TestVariant } from "#batiment/scopes/index.ts";
+import type { EnvironmentPresetEntry } from "#project/environments/ports/EnvironmentPresetEntry.ts";
+import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Glob } from "#types/Glob.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export const defaultSourceDirectories = freeze([
   "src",

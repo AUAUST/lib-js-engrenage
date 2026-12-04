@@ -1,13 +1,13 @@
 import { expect, test } from "vitest";
 
-import { resolveClaudeAgentTranscript } from "#metalbrain/runtimes/index";
-import { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun";
-import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeAgentMeta";
-import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents";
-import { reconcileClaudeRuns } from "#metalbrain/runtimes/operations/reconcileClaudeRuns";
-import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { findBriefedIssue } from "#tools/github/index";
+import { resolveClaudeAgentTranscript } from "#metalbrain/runtimes/index.ts";
+import { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun.ts";
+import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeAgentMeta.ts";
+import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
+import { reconcileClaudeRuns } from "#metalbrain/runtimes/operations/reconcileClaudeRuns.ts";
+import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { findBriefedIssue } from "#tools/github/index.ts";
 
 test("reads running agents from JSON and legacy plain-text markers", async () => {
   const project = createTemporaryProject({

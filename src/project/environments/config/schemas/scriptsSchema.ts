@@ -1,11 +1,11 @@
-import { omitRolesSchema, rolesSchema } from "#batiment/roles/index";
-import { declareLayout } from "#batiment/scopes/index";
-import { declareObject } from "#foundation/options/index";
-import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment";
+import { omitRolesSchema, rolesSchema } from "#batiment/roles/index.ts";
+import { declareLayout } from "#batiment/scopes/index.ts";
+import { declareObject } from "#foundation/options/index.ts";
+import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment.ts";
 import {
   defaultScriptsDirectories,
   disabledCodeEnvironment,
-} from "#project/environments/constants";
+} from "#project/environments/constants.ts";
 
 export const scriptsSchema = declareObject(
   {

@@ -4,7 +4,7 @@ import { gfmTableFromMarkdown } from "mdast-util-gfm-table";
 import { frontmatter } from "micromark-extension-frontmatter";
 import { gfmTable } from "micromark-extension-gfm-table";
 
-import type { MarkdownBlock } from "#foundation/markdown/types/MarkdownBlock";
+import type { MarkdownBlock } from "#foundation/markdown/types/MarkdownBlock.ts";
 
 /**
  * Lists the top-level blocks of `content` by source offset, in source order:

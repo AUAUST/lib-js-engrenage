@@ -1,5 +1,5 @@
-import { formatBlockMarker } from "#foundation/blocks/index";
-import { markdownBlocks } from "#metalbrain/instructions/constants";
+import { formatBlockMarker } from "#foundation/blocks/index.ts";
+import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
 
 /**
  * The `<!-- @reference <reference> -->` marker line of a reference block.

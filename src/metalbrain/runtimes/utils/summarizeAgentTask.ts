@@ -1,11 +1,11 @@
-import { backlog } from "#metalbrain/backlog/constants";
-import { parseRecordId } from "#metalbrain/records/index";
-import { mainAgent, reportMarkers } from "#metalbrain/runtimes/constants";
-import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder";
-import type { AgentOutcome } from "#metalbrain/runtimes/types/AgentOutcome";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun";
-import type { AgentTask } from "#metalbrain/runtimes/types/AgentTask";
-import type { AgentTranscript } from "#metalbrain/runtimes/types/AgentTranscript";
+import { backlog } from "#metalbrain/backlog/constants.ts";
+import { parseRecordId } from "#metalbrain/records/index.ts";
+import { mainAgent, reportMarkers } from "#metalbrain/runtimes/constants.ts";
+import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder.ts";
+import type { AgentOutcome } from "#metalbrain/runtimes/types/AgentOutcome.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
+import type { AgentTask } from "#metalbrain/runtimes/types/AgentTask.ts";
+import type { AgentTranscript } from "#metalbrain/runtimes/types/AgentTranscript.ts";
 
 const headerPattern = /^[A-Z][\w-]*:/u;
 

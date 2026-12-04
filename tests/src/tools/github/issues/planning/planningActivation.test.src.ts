@@ -1,13 +1,13 @@
 import { describe, expect, test } from "vitest";
 
-import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { syncGeneratedRules } from "#tools/metalbrain/index";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry";
-import type { Resolver } from "#foundation/options/index";
-import type { ConfigContext } from "#project/config/types/ConfigContext";
+import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { syncGeneratedRules } from "#tools/metalbrain/index.ts";
+import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import type { Resolver } from "#foundation/options/index.ts";
+import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
 
 function createConfig({
   repository,

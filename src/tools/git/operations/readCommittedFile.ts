@@ -1,7 +1,7 @@
-import { readHead } from "#tools/git/operations/readHead";
-import { runGit } from "#tools/git/operations/runGit";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { readHead } from "#tools/git/operations/readHead.ts";
+import { runGit } from "#tools/git/operations/runGit.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * Reads `file`, relative to `root`, as the `HEAD` commit holds it; `undefined`

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter";
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
 
 async function lintDocTags(source: string, config = "export default {};\n") {
   const { lint } = await createProjectLinter(config);

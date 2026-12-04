@@ -1,6 +1,6 @@
-import type { OptionSource } from "#batiment/report/index";
-import type { Directories } from "#types/Directories";
-import type { Globs } from "#types/Globs";
+import type { OptionSource } from "#batiment/report/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export interface NamespacePlacement {
   readonly name: string;

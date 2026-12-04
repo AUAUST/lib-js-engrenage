@@ -1,4 +1,4 @@
-import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue";
+import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue.ts";
 
 export interface IssueTree {
   readonly repository: string;

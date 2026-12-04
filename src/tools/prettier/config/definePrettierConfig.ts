@@ -1,9 +1,9 @@
 import { value } from "@auaust/toolkit";
 
-import { createDefiner, type LoadedConfig } from "#project/config/index";
-import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig";
-import type { Config } from "#tools/prettier/types/Config";
-import type { Resolvable } from "#types/Resolvable";
+import { createDefiner, type LoadedConfig } from "#project/config/index.ts";
+import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
+import type { Config } from "#tools/prettier/types/Config.ts";
+import type { Resolvable } from "#types/Resolvable.ts";
 
 /**
  * Builds the Prettier config of the project in the current working directory,

@@ -9,19 +9,19 @@ import {
   type InferOutput,
 } from "valibot";
 
-import { validate } from "#foundation/options/index";
+import { validate } from "#foundation/options/index.ts";
 import {
   splitRepository,
   type GithubClient,
-} from "#tools/github/issues/api/index";
-import { parseIssueBody } from "#tools/github/issues/contract/index";
-import { listPageSize } from "#tools/github/issues/reads/constants";
-import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext";
-import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository";
-import type { LoadedConfig } from "#project/config/index";
-import type { IssueSearch } from "#tools/github/issues/reads/types/IssueSearch";
-import type { IssueSearchState } from "#tools/github/issues/reads/types/IssueSearchState";
-import type { IssueSummary } from "#tools/github/issues/reads/types/IssueSummary";
+} from "#tools/github/issues/api/index.ts";
+import { parseIssueBody } from "#tools/github/issues/contract/index.ts";
+import { listPageSize } from "#tools/github/issues/reads/constants.ts";
+import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
+import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { IssueSearch } from "#tools/github/issues/reads/types/IssueSearch.ts";
+import type { IssueSearchState } from "#tools/github/issues/reads/types/IssueSearchState.ts";
+import type { IssueSummary } from "#tools/github/issues/reads/types/IssueSummary.ts";
 
 const locationSchema = object({
   number: number(),

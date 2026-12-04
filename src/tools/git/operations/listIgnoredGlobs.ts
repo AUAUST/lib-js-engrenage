@@ -6,11 +6,11 @@ import {
   escapeGlob,
   pathExists,
   toPosixPath,
-} from "#foundation/filesystem/index";
-import { gitDirectory } from "#tools/git/constants";
-import { runGit } from "#tools/git/operations/runGit";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+} from "#foundation/filesystem/index.ts";
+import { gitDirectory } from "#tools/git/constants.ts";
+import { runGit } from "#tools/git/operations/runGit.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 const ignoredStatus = "!! ";
 

@@ -1,8 +1,8 @@
 import { array, boolean, exactOptional, is, object, string } from "valibot";
 
-import type { Resolver } from "#foundation/options/index";
-import type { ConfigContext } from "#project/config/index";
-import type { ResolvedEnvironment } from "#project/environments/ports/ResolvedEnvironment";
+import type { Resolver } from "#foundation/options/index.ts";
+import type { ConfigContext } from "#project/config/index.ts";
+import type { ResolvedEnvironment } from "#project/environments/ports/ResolvedEnvironment.ts";
 
 const globs = exactOptional(array(string()));
 

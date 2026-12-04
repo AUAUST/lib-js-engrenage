@@ -1,5 +1,5 @@
-import { stateDirectory } from "#project/config/constants";
-import type { File } from "#types/File";
+import { stateDirectory } from "#project/config/constants.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * State file holding each Claude role's cap on the words it loads, which sync
@@ -18,4 +18,7 @@ export const formerWordCapsFile = `${stateDirectory}/word-budgets.json` satisfie
 export const claudeTarget = "claude";
 
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
-export { claudeFile, claudeSettingsFile } from "#metalbrain/runtimes/constants";
+export {
+  claudeFile,
+  claudeSettingsFile,
+} from "#metalbrain/runtimes/constants.ts";

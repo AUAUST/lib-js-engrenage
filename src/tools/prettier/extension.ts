@@ -1,5 +1,5 @@
-import { prettier, prettierPluginEntry } from "#tools/prettier/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import { prettier, prettierPluginEntry } from "#tools/prettier/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Active when `prettier` is installed; owns the `prettier.plugins` slot, points
@@ -24,7 +24,7 @@ export default {
         async load() {
           const {
             prettierSection,
-          } = await import("#tools/prettier/config/sections/prettierSection");
+          } = await import("#tools/prettier/config/sections/prettierSection.ts");
 
           return prettierSection;
         },
@@ -50,7 +50,7 @@ export default {
         async load() {
           const {
             syncPrettierPreset,
-          } = await import("#tools/prettier/setup/syncPrettierPreset");
+          } = await import("#tools/prettier/setup/syncPrettierPreset.ts");
 
           return syncPrettierPreset;
         },
@@ -63,7 +63,7 @@ export default {
         async load() {
           const {
             formatWithPrettier,
-          } = await import("#tools/prettier/adapters/formatWithPrettier");
+          } = await import("#tools/prettier/adapters/formatWithPrettier.ts");
 
           return formatWithPrettier;
         },
@@ -78,7 +78,7 @@ export default {
         async load() {
           const {
             fixWithPrettier,
-          } = await import("#tools/prettier/operations/fixWithPrettier");
+          } = await import("#tools/prettier/operations/fixWithPrettier.ts");
 
           return fixWithPrettier;
         },
@@ -86,7 +86,7 @@ export default {
           async load() {
             const {
               checkWithPrettier,
-            } = await import("#tools/prettier/operations/checkWithPrettier");
+            } = await import("#tools/prettier/operations/checkWithPrettier.ts");
 
             return checkWithPrettier;
           },
@@ -100,7 +100,7 @@ export default {
         async load() {
           const {
             createPrettierignorePresets,
-          } = await import("#tools/prettier/operations/createPrettierignorePresets");
+          } = await import("#tools/prettier/operations/createPrettierignorePresets.ts");
 
           return createPrettierignorePresets;
         },

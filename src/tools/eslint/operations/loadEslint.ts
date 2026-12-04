@@ -1,9 +1,9 @@
 import type { ESLint } from "eslint";
 
 import { eslint } from "#constants";
-import { eslintFlags } from "#tools/eslint/constants";
-import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError";
-import type { LoadedConfig } from "#project/config/index";
+import { eslintFlags } from "#tools/eslint/constants.ts";
+import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function loadEslint({
   resolve,

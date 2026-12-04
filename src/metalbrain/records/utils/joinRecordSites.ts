@@ -1,4 +1,4 @@
-import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite";
+import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 
 interface SiteLine {
   readonly path: string;

@@ -2,11 +2,14 @@ import { join } from "node:path";
 
 import { entries, freeze, record } from "@auaust/toolkit/object";
 
-import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles/index";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
-import type { StructureRole } from "#batiment/structure/types/StructureRole";
-import type { Directory } from "#types/Directory";
-import type { Glob } from "#types/Glob";
+import {
+  listStaticFileGlobs,
+  type ResolvedRoles,
+} from "#batiment/roles/index.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type { StructureRole } from "#batiment/structure/types/StructureRole.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Glob } from "#types/Glob.ts";
 
 const anyFile: Glob = "**";
 

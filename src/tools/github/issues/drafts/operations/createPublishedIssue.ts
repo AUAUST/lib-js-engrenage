@@ -3,22 +3,22 @@ import { Document, visit } from "yaml";
 
 import { isString } from "@auaust/toolkit";
 
-import { replaceOutsideCode } from "#foundation/markdown/index";
-import { validate } from "#foundation/options/index";
-import { splitRepository } from "#tools/github/issues/api/index";
-import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
-import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField";
-import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference";
-import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest";
-import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference";
-import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem";
-import { locateDraft, resolveStem } from "#tools/github/issues/reads/index";
-import type { FetchedIssue } from "#tools/github/issues/contract/index";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
+import { replaceOutsideCode } from "#foundation/markdown/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { splitRepository } from "#tools/github/issues/api/index.ts";
+import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
+import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";
+import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue.ts";
+import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
+import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest.ts";
+import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
+import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
+import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
+import { locateDraft, resolveStem } from "#tools/github/issues/reads/index.ts";
+import type { FetchedIssue } from "#tools/github/issues/contract/index.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 
 const createdSchema = object({
   id: number(),

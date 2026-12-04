@@ -1,4 +1,4 @@
-import type { GithubSnapshot } from "#tools/github/issues/api/index";
+import type { GithubSnapshot } from "#tools/github/issues/api/index.ts";
 
 export interface ManifestTarget {
   readonly repository: string;

@@ -1,5 +1,5 @@
-import type { Run } from "#nexus/cli/apis/Run";
-import type { Reporter } from "#nexus/reports/index";
+import type { Run } from "#nexus/cli/apis/Run.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
 
 /**
  * What a command's action reads of the run it executes in: the signal aborting

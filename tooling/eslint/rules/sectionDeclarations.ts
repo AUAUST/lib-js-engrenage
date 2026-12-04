@@ -1,6 +1,6 @@
 import type { Rule, Scope } from "eslint";
 
-import { defineRoleRule } from "#tools/eslint/index";
+import { defineRoleRule } from "#tools/eslint/index.ts";
 
 type Initializer = Extract<
   Scope.DefinitionType,

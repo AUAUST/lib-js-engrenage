@@ -1,15 +1,15 @@
 import { min } from "@auaust/toolkit/math";
 import { freeze } from "@auaust/toolkit/object";
 
-import { entryRoleName, indexRoleName } from "#batiment/roles/constants";
-import { checkPeerOrder } from "#batiment/structure/utils/checkPeerOrder";
-import { getLineageDirectory } from "#batiment/structure/utils/getLineageDirectory";
-import type { BoundaryCause } from "#batiment/structure/types/BoundaryCause";
-import type { BoundaryViolation } from "#batiment/structure/types/BoundaryViolation";
-import type { Entity } from "#batiment/structure/types/Entity";
-import type { ImportGrants } from "#batiment/structure/types/ImportGrants";
-import type { ImportKind } from "#batiment/structure/types/ImportKind";
-import type { LineageMember } from "#batiment/structure/types/LineageMember";
+import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
+import { checkPeerOrder } from "#batiment/structure/utils/checkPeerOrder.ts";
+import { getLineageDirectory } from "#batiment/structure/utils/getLineageDirectory.ts";
+import type { BoundaryCause } from "#batiment/structure/types/BoundaryCause.ts";
+import type { BoundaryViolation } from "#batiment/structure/types/BoundaryViolation.ts";
+import type { Entity } from "#batiment/structure/types/Entity.ts";
+import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
+import type { ImportKind } from "#batiment/structure/types/ImportKind.ts";
+import type { LineageMember } from "#batiment/structure/types/LineageMember.ts";
 
 function isIndexOrEntry({ kind, role }: Entity): boolean {
   return kind !== "role" && (role === indexRoleName || role === entryRoleName);

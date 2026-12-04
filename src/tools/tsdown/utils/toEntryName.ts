@@ -1,6 +1,6 @@
 import { posix } from "node:path";
 
-import type { File } from "#types/File";
+import type { File } from "#types/File.ts";
 
 export function toEntryName(
   file: File,

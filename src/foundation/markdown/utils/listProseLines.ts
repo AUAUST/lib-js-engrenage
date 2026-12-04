@@ -4,7 +4,7 @@ import { gfmTableFromMarkdown } from "mdast-util-gfm-table";
 import { frontmatter } from "micromark-extension-frontmatter";
 import { gfmTable } from "micromark-extension-gfm-table";
 
-import type { ProseLine } from "#foundation/markdown/types/ProseLine";
+import type { ProseLine } from "#foundation/markdown/types/ProseLine.ts";
 
 type MarkdownNode = ReturnType<typeof fromMarkdown>["children"][number];
 

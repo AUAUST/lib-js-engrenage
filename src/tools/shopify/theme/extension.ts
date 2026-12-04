@@ -1,5 +1,5 @@
-import { shopifyPrettierPluginLiquid } from "#tools/shopify/theme/constants";
-import type { Extension } from "#project/config/index";
+import { shopifyPrettierPluginLiquid } from "#tools/shopify/theme/constants.ts";
+import type { Extension } from "#project/config/index.ts";
 
 /**
  * Active when `@shopify/prettier-plugin-liquid` is installed; formats
@@ -19,7 +19,7 @@ export default {
         async load() {
           const {
             liquidPlugin,
-          } = await import("#tools/shopify/theme/adapters/liquidPlugin");
+          } = await import("#tools/shopify/theme/adapters/liquidPlugin.ts");
 
           return liquidPlugin;
         },

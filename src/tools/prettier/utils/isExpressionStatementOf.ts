@@ -1,6 +1,6 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
-import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels";
+import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels.ts";
 
 function initializes(
   node: TSESTree.Node | null,

@@ -1,11 +1,11 @@
-import { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber";
-import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord";
-import { isText } from "#metalbrain/runtimes/hooks/utils/isText";
-import type { ModelFact } from "#metalbrain/runtimes/types/ModelFact";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts";
-import type { Prices } from "#metalbrain/runtimes/types/Prices";
-import type { PriceTier } from "#metalbrain/runtimes/types/PriceTier";
-import type { TierCondition } from "#metalbrain/runtimes/types/TierCondition";
+import { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber.ts";
+import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
+import { isText } from "#metalbrain/runtimes/hooks/utils/isText.ts";
+import type { ModelFact } from "#metalbrain/runtimes/types/ModelFact.ts";
+import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
+import type { Prices } from "#metalbrain/runtimes/types/Prices.ts";
+import type { PriceTier } from "#metalbrain/runtimes/types/PriceTier.ts";
+import type { TierCondition } from "#metalbrain/runtimes/types/TierCondition.ts";
 
 function fail(path: string, expected: string): never {
   throw new Error(`Model facts: ${path} must be ${expected}`);

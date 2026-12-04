@@ -3,14 +3,14 @@ import {
   readPlanningLog,
   renderPlanningLog,
   type IssueLocation,
-} from "#tools/github/issues/contract/index";
+} from "#tools/github/issues/contract/index.ts";
 import {
   refreshIssue,
   type IssueWriteRecorder,
-} from "#tools/github/issues/reads/index";
-import { writeIssueComment } from "#tools/github/issues/writes/index";
-import type { GithubClient } from "#tools/github/issues/api/index";
-import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog";
+} from "#tools/github/issues/reads/index.ts";
+import { writeIssueComment } from "#tools/github/issues/writes/index.ts";
+import type { GithubClient } from "#tools/github/issues/api/index.ts";
+import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog.ts";
 
 /**
  * `logs` gathered by plan, then by log name in first-seen order, their lines

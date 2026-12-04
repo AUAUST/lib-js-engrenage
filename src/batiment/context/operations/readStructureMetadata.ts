@@ -8,26 +8,26 @@ import { freeze } from "@auaust/toolkit/object";
 import {
   domainMetadataFile,
   namespaceMetadataFile,
-} from "#batiment/scopes/constants";
+} from "#batiment/scopes/constants.ts";
 import {
   domainMetadataSchema,
   namespaceMetadataSchema,
-} from "#batiment/scopes/index";
+} from "#batiment/scopes/index.ts";
 import {
   filesIn,
   toPosixPath,
   type Filesystem,
-} from "#foundation/filesystem/index";
-import { parseJson } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
-import type { StructureDiagnostic } from "#batiment/report/index";
+} from "#foundation/filesystem/index.ts";
+import { parseJson } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import type { StructureDiagnostic } from "#batiment/report/index.ts";
 import type {
   MetadataField,
   StructureMetadata,
-} from "#batiment/structure/index";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+} from "#batiment/structure/index.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const namespaceRoot = ".";
 const projectRoot = ".";

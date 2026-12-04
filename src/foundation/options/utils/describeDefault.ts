@@ -1,8 +1,8 @@
 import { isArray, isBoolean, isNumber, isPlainObject } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 
-import { listDefaults } from "#foundation/options/utils/listDefaults";
-import type { Default } from "#foundation/options/ports/Default";
+import { listDefaults } from "#foundation/options/utils/listDefaults.ts";
+import type { Default } from "#foundation/options/ports/Default.ts";
 
 function describeValue(value: unknown): string {
   if (value == null) {

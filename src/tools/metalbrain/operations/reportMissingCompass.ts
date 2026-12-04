@@ -1,8 +1,8 @@
 import { includes } from "@auaust/toolkit/array";
 
-import { hasPreferredAgents } from "#metalbrain/runtimes/index";
-import { agentsTarget } from "#tools/metalbrain/constants";
-import type { SyncDone } from "#project/sync/index";
+import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
+import { agentsTarget } from "#tools/metalbrain/constants.ts";
+import type { SyncDone } from "#project/sync/index.ts";
 
 export async function reportMissingCompass({
   config,

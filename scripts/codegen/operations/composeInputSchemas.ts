@@ -1,11 +1,11 @@
 import { map } from "@auaust/toolkit/iterable";
 import { record, values } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema";
+import { loadLazy } from "#foundation/modules/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
 
-import * as builtins from "#workflows/builtins/entry";
+import * as builtins from "#workflows/builtins/entry.ts";
 
 // @debt `Section` erases its declaration's type, so `ConfigInput` cannot be checked against these sections by type and every reader must assert each declaration is present
 export async function composeInputSchemas(

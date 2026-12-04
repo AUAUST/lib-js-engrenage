@@ -4,14 +4,14 @@ import { expect, test } from "vitest";
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 test("tooling imports src internals like scripts do, but never bin", async () => {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
       name: "library",
       type: "module",
-      imports: { "#project/*": "./src/project/*.ts" },
+      imports: { "#project/*": "./src/project/*" },
     }),
     "engrenage.config.ts": 'export default { preset: "library", src: { structure: { layers: ["project"] } }, tooling: { dirs: ["tooling"] } };\n',
     "tsconfig.json": JSON.stringify({
@@ -46,7 +46,7 @@ test("tooling imports src internals like scripts do, but never bin", async () =>
   }
 
   expect(
-    await lint('export { value } from "#project/feature/index";\n'),
+    await lint('export { value } from "#project/feature/index.ts";\n'),
   ).toEqual([]);
 
   expect(

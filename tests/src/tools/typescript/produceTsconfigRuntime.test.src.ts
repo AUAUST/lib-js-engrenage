@@ -7,15 +7,15 @@ import {
 } from "typescript";
 import { describe, expect, onTestFinished, test, vi } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { validateConfig } from "#project/config/operations/validateConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { createTestReporter } from "#tests/utils/createTestReporter";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
-import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets";
-import { produceTsconfigLibrary } from "#tools/typescript/operations/produceTsconfigLibrary";
-import { produceTsconfigTypes } from "#tools/typescript/operations/produceTsconfigTypes";
-import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
+import { produceTsconfigLibrary } from "#tools/typescript/operations/produceTsconfigLibrary.ts";
+import { produceTsconfigTypes } from "#tools/typescript/operations/produceTsconfigTypes.ts";
+import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
 async function syncCompilerOptions(
   input: Record<string, unknown>,

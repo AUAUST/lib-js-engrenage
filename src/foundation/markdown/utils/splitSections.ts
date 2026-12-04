@@ -2,7 +2,7 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { frontmatterFromMarkdown } from "mdast-util-frontmatter";
 import { frontmatter } from "micromark-extension-frontmatter";
 
-import type { MarkdownSection } from "#foundation/markdown/types/MarkdownSection";
+import type { MarkdownSection } from "#foundation/markdown/types/MarkdownSection.ts";
 
 function trimLineEnding(source: string) {
   if (source.endsWith("\r\n")) {

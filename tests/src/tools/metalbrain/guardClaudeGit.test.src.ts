@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { guardClaudeGit } from "#tools/metalbrain/operations/guardClaudeGit";
+import { guardClaudeGit } from "#tools/metalbrain/operations/guardClaudeGit.ts";
 
 function guard(command: string) {
   return guardClaudeGit({

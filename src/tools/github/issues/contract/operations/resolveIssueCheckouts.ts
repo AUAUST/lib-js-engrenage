@@ -1,14 +1,14 @@
 import { resolve } from "node:path";
 
-import { readCommit } from "#tools/git/index";
+import { readCommit } from "#tools/git/index.ts";
 import {
   findRegisteredRepository,
   readOriginRepository,
-} from "#tools/github/issues/api/index";
-import { resolveLocalCheckout } from "#tools/github/issues/contract/operations/resolveLocalCheckout";
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout";
-import type { LinkedCheckout } from "#tools/github/issues/contract/types/LinkedCheckout";
-import type { Directory } from "#types/Directory";
+} from "#tools/github/issues/api/index.ts";
+import { resolveLocalCheckout } from "#tools/github/issues/contract/operations/resolveLocalCheckout.ts";
+import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
+import type { LinkedCheckout } from "#tools/github/issues/contract/types/LinkedCheckout.ts";
+import type { Directory } from "#types/Directory.ts";
 
 interface CheckoutRequest {
   readonly short: string;

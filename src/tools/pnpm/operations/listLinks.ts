@@ -5,15 +5,15 @@ import { looseObject, string } from "valibot";
 import { entries, keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { isMissingError, readJsonFile } from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
-import { checkBuildSources } from "#project/build/index";
-import { modulesDirectory } from "#tools/pnpm/constants";
-import { inspectLink } from "#tools/pnpm/operations/inspectLink";
-import { readLinks } from "#tools/pnpm/operations/readLinks";
-import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest";
-import type { LinkState } from "#tools/pnpm/types/LinkState";
-import type { Directory } from "#types/Directory";
+import { isMissingError, readJsonFile } from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { checkBuildSources } from "#project/build/index.ts";
+import { modulesDirectory } from "#tools/pnpm/constants.ts";
+import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
+import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
+import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
+import type { LinkState } from "#tools/pnpm/types/LinkState.ts";
+import type { Directory } from "#types/Directory.ts";
 
 const versionSchema = looseObject({ version: string() });
 

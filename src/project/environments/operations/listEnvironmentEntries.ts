@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { ConfigResolver } from "#project/config/index";
-import type { ContributedEnvironmentEntry } from "#project/environments/types/ContributedEnvironmentEntry";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { ContributedEnvironmentEntry } from "#project/environments/types/ContributedEnvironmentEntry.ts";
 
 export async function listEnvironmentEntries(
   config: ConfigResolver,

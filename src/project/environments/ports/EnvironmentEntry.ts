@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions/index";
-import type { Directories } from "#types/Directories";
+import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { Directories } from "#types/Directories.ts";
 
 /**
  * An environment, contributed to the `environments` slot: a kind of code with

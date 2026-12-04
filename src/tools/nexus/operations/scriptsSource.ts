@@ -2,18 +2,18 @@ import { join } from "node:path";
 
 import { assign } from "@auaust/toolkit/object";
 
-import { noRoles } from "#batiment/roles/constants";
+import { noRoles } from "#batiment/roles/constants.ts";
 import { nodeCondition } from "#constants";
-import { directorySource, type CommandLoader } from "#nexus/cli/index";
-import { loadRunConfig } from "#tools/nexus/operations/loadRunConfig";
+import { directorySource, type CommandLoader } from "#nexus/cli/index.ts";
+import { loadRunConfig } from "#tools/nexus/operations/loadRunConfig.ts";
 
 async function loadScripts(): ReturnType<CommandLoader> {
   const [
     { discoverEnvironment },
     { getExecutableFile, getProgramFile },
   ] = await Promise.all([
-    import("#project/environments/index"),
-    import("#batiment/roles/index"),
+    import("#project/environments/index.ts"),
+    import("#batiment/roles/index.ts"),
   ]);
 
   const config = await loadRunConfig({ validated: false });

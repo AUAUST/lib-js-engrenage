@@ -14,9 +14,9 @@ import {
 
 import { entries, values } from "@auaust/toolkit/object";
 
-import { mergeCompatDates } from "#scripts/codegen/utils/mergeCompatDates";
-import type { Compat } from "#scripts/codegen/types/Compat";
-import type { File } from "#types/File";
+import { mergeCompatDates } from "#scripts/codegen/utils/mergeCompatDates.ts";
+import type { Compat } from "#scripts/codegen/types/Compat.ts";
+import type { File } from "#types/File.ts";
 
 const compatSchema = object({
   features: vrecord(

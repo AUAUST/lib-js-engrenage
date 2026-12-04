@@ -1,13 +1,13 @@
-import { splitRepository } from "#tools/github/issues/api/index";
-import { closeReasonParameters } from "#tools/github/issues/contract/constants";
-import { issueTypeMutation } from "#tools/github/issues/drafts/constants";
-import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue";
-import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation";
-import { findTypeNodeId } from "#tools/github/issues/drafts/utils/findTypeNodeId";
-import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues";
-import { renderDraftReferences } from "#tools/github/issues/drafts/utils/renderDraftReferences";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft";
+import { splitRepository } from "#tools/github/issues/api/index.ts";
+import { closeReasonParameters } from "#tools/github/issues/contract/constants.ts";
+import { issueTypeMutation } from "#tools/github/issues/drafts/constants.ts";
+import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
+import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+import { findTypeNodeId } from "#tools/github/issues/drafts/utils/findTypeNodeId.ts";
+import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues.ts";
+import { renderDraftReferences } from "#tools/github/issues/drafts/utils/renderDraftReferences.ts";
+import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
+import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 
 export async function updatePublishedIssue(
   publication: Publication,

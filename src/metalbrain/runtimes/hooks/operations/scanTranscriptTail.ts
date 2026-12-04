@@ -1,7 +1,7 @@
 import { open } from "node:fs/promises";
 
-import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile";
-import type { File } from "#types/File";
+import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile.ts";
+import type { File } from "#types/File.ts";
 
 const tailSizes = [64 * 1024, 1024 * 1024, 4 * 1024 * 1024] as const;
 

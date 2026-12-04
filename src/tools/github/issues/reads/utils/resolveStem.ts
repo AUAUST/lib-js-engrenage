@@ -1,6 +1,6 @@
-import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository";
-import type { DraftReference } from "#tools/github/issues/reads/types/DraftReference";
-import type { StemContext } from "#tools/github/issues/reads/types/StemContext";
+import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository.ts";
+import type { DraftReference } from "#tools/github/issues/reads/types/DraftReference.ts";
+import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
 
 export function resolveStem(
   reference: DraftReference,

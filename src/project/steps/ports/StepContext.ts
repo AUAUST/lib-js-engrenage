@@ -1,17 +1,17 @@
 import type { JSONPath } from "jsonc-parser";
 
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { JsonValue } from "#foundation/json/index";
-import type { Reporter } from "#nexus/reports/index";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { JsonValue } from "#foundation/json/index.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
 import type {
   ConfigKey,
   ConfigSections,
   LoadedConfig,
-} from "#project/config/index";
-import type { ResolvedTraits } from "#project/presets/index";
-import type { Prompter } from "#project/steps/ports/Prompter";
-import type { Invocation } from "#project/steps/types/Invocation";
-import type { PackageName } from "#types/PackageName";
+} from "#project/config/index.ts";
+import type { ResolvedTraits } from "#project/presets/index.ts";
+import type { Prompter } from "#project/steps/ports/Prompter.ts";
+import type { Invocation } from "#project/steps/types/Invocation.ts";
+import type { PackageName } from "#types/PackageName.ts";
 
 /**
  * What an init step reads and stages: the config, the user's answers, the package

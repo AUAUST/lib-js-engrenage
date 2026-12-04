@@ -1,6 +1,6 @@
 import { iterable, object } from "@auaust/toolkit";
 
-import { closeReasonMeanings } from "#tools/github/issues/contract/constants";
+import { closeReasonMeanings } from "#tools/github/issues/contract/constants.ts";
 
 export const fetchedExtension = ".md";
 

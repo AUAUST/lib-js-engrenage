@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig";
-import { generateApiDeclarations } from "#scripts/codegen/operations/generateApiDeclarations";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getFixture } from "#tests/utils/getFixture";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime";
+import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { generateApiDeclarations } from "#scripts/codegen/operations/generateApiDeclarations.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 
 function createTestConfig() {
   const project = createTemporaryProject({ "package.json": "{}" });

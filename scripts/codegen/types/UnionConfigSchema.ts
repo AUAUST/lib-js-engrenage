@@ -1,4 +1,4 @@
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema";
+import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
 
 export interface UnionConfigSchema {
   type: "union";

@@ -1,6 +1,6 @@
-import { declareSection, type OutputOf } from "#foundation/options/index";
-import { staticSchema } from "#project/environments/config/schemas/staticSchema";
-import type { ConfigResolver } from "#project/config/index";
+import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { staticSchema } from "#project/environments/config/schemas/staticSchema.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
 
 export const staticOptionsSection = declareSection({
   declaration: staticSchema,

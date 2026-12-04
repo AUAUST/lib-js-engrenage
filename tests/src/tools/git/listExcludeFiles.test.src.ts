@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process";
 
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { listExcludeFiles } from "#tools/git/operations/listExcludeFiles";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { listExcludeFiles } from "#tools/git/operations/listExcludeFiles.ts";
 
 function createRepository() {
   const project = createTemporaryProject({ "src/index.ts": "export {};\n" });

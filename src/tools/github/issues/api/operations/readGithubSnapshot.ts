@@ -1,10 +1,10 @@
-import { resolveWithin } from "#foundation/filesystem/index";
-import { parseJson } from "#foundation/json/index";
-import { validate } from "#foundation/options/index";
-import { githubSnapshotSchema } from "#tools/github/issues/api/config/schemas/githubSnapshotSchema";
-import { githubSnapshotFile } from "#tools/github/issues/api/constants";
-import type { ConfigResolver } from "#project/config/index";
-import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot";
+import { resolveWithin } from "#foundation/filesystem/index.ts";
+import { parseJson } from "#foundation/json/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { githubSnapshotSchema } from "#tools/github/issues/api/config/schemas/githubSnapshotSchema.ts";
+import { githubSnapshotFile } from "#tools/github/issues/api/constants.ts";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot.ts";
 
 export async function readGithubSnapshot(
   config: ConfigResolver,

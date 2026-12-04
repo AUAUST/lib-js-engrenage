@@ -1,7 +1,7 @@
-import { runGit } from "#tools/git/operations/runGit";
-import type { StagedChanges } from "#tools/git/types/StagedChanges";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { runGit } from "#tools/git/operations/runGit.ts";
+import type { StagedChanges } from "#tools/git/types/StagedChanges.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const diffArguments = [
   "-c",

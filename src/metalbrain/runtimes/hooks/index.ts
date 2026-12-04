@@ -3,44 +3,44 @@ export {
   statsDirectory,
   thoroughnessExtension,
   thoroughnessLevels,
-} from "#metalbrain/runtimes/hooks/constants";
+} from "#metalbrain/runtimes/hooks/constants.ts";
 
 // @barrel operations
-export { checkThoroughness } from "#metalbrain/runtimes/hooks/operations/checkThoroughness";
-export { logToolCall } from "#metalbrain/runtimes/hooks/operations/logToolCall";
-export { readAppendedLines } from "#metalbrain/runtimes/hooks/operations/readAppendedLines";
-export { readFirstPrompt } from "#metalbrain/runtimes/hooks/operations/readFirstPrompt";
-export { readIssuingMessage } from "#metalbrain/runtimes/hooks/operations/readIssuingMessage";
-export { readLatestContext } from "#metalbrain/runtimes/hooks/operations/readLatestContext";
-export { readModelFacts } from "#metalbrain/runtimes/hooks/operations/readModelFacts";
-export { readThoroughnessLimits } from "#metalbrain/runtimes/hooks/operations/readThoroughnessLimits";
-export { recordCallStart } from "#metalbrain/runtimes/hooks/operations/recordCallStart";
-export { resolveMainWorktree } from "#metalbrain/runtimes/hooks/operations/resolveMainWorktree";
-export { scanTranscriptTail } from "#metalbrain/runtimes/hooks/operations/scanTranscriptTail";
+export { checkThoroughness } from "#metalbrain/runtimes/hooks/operations/checkThoroughness.ts";
+export { logToolCall } from "#metalbrain/runtimes/hooks/operations/logToolCall.ts";
+export { readAppendedLines } from "#metalbrain/runtimes/hooks/operations/readAppendedLines.ts";
+export { readFirstPrompt } from "#metalbrain/runtimes/hooks/operations/readFirstPrompt.ts";
+export { readIssuingMessage } from "#metalbrain/runtimes/hooks/operations/readIssuingMessage.ts";
+export { readLatestContext } from "#metalbrain/runtimes/hooks/operations/readLatestContext.ts";
+export { readModelFacts } from "#metalbrain/runtimes/hooks/operations/readModelFacts.ts";
+export { readThoroughnessLimits } from "#metalbrain/runtimes/hooks/operations/readThoroughnessLimits.ts";
+export { recordCallStart } from "#metalbrain/runtimes/hooks/operations/recordCallStart.ts";
+export { resolveMainWorktree } from "#metalbrain/runtimes/hooks/operations/resolveMainWorktree.ts";
+export { scanTranscriptTail } from "#metalbrain/runtimes/hooks/operations/scanTranscriptTail.ts";
 // @end
 
 // @barrel utils
-export { findBriefLevel } from "#metalbrain/runtimes/hooks/utils/findBriefLevel";
-export { findIssuingMessage } from "#metalbrain/runtimes/hooks/utils/findIssuingMessage";
-export { findModelFact } from "#metalbrain/runtimes/hooks/utils/findModelFact";
-export { findPriceTier } from "#metalbrain/runtimes/hooks/utils/findPriceTier";
-export { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber";
-export { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile";
-export { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord";
-export { isText } from "#metalbrain/runtimes/hooks/utils/isText";
-export { isThoroughnessLevel } from "#metalbrain/runtimes/hooks/utils/isThoroughnessLevel";
-export { measureContext } from "#metalbrain/runtimes/hooks/utils/measureContext";
-export { parseAssistantMessages } from "#metalbrain/runtimes/hooks/utils/parseAssistantMessages";
-export { parseModelFacts } from "#metalbrain/runtimes/hooks/utils/parseModelFacts";
-export { parseThoroughnessLimits } from "#metalbrain/runtimes/hooks/utils/parseThoroughnessLimits";
-export { parseThoroughnessState } from "#metalbrain/runtimes/hooks/utils/parseThoroughnessState";
-export { parseToolPayload } from "#metalbrain/runtimes/hooks/utils/parseToolPayload";
-export { parseTranscriptLine } from "#metalbrain/runtimes/hooks/utils/parseTranscriptLine";
-export { priceMessage } from "#metalbrain/runtimes/hooks/utils/priceMessage";
-export { priceTokens } from "#metalbrain/runtimes/hooks/utils/priceTokens";
-export { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText";
-export { resolveStartFile } from "#metalbrain/runtimes/hooks/utils/resolveStartFile";
-export { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript";
-export { toFailOpenOutput } from "#metalbrain/runtimes/hooks/utils/toFailOpenOutput";
-export { toHookOutput } from "#metalbrain/runtimes/hooks/utils/toHookOutput";
+export { findBriefLevel } from "#metalbrain/runtimes/hooks/utils/findBriefLevel.ts";
+export { findIssuingMessage } from "#metalbrain/runtimes/hooks/utils/findIssuingMessage.ts";
+export { findModelFact } from "#metalbrain/runtimes/hooks/utils/findModelFact.ts";
+export { findPriceTier } from "#metalbrain/runtimes/hooks/utils/findPriceTier.ts";
+export { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber.ts";
+export { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile.ts";
+export { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
+export { isText } from "#metalbrain/runtimes/hooks/utils/isText.ts";
+export { isThoroughnessLevel } from "#metalbrain/runtimes/hooks/utils/isThoroughnessLevel.ts";
+export { measureContext } from "#metalbrain/runtimes/hooks/utils/measureContext.ts";
+export { parseAssistantMessages } from "#metalbrain/runtimes/hooks/utils/parseAssistantMessages.ts";
+export { parseModelFacts } from "#metalbrain/runtimes/hooks/utils/parseModelFacts.ts";
+export { parseThoroughnessLimits } from "#metalbrain/runtimes/hooks/utils/parseThoroughnessLimits.ts";
+export { parseThoroughnessState } from "#metalbrain/runtimes/hooks/utils/parseThoroughnessState.ts";
+export { parseToolPayload } from "#metalbrain/runtimes/hooks/utils/parseToolPayload.ts";
+export { parseTranscriptLine } from "#metalbrain/runtimes/hooks/utils/parseTranscriptLine.ts";
+export { priceMessage } from "#metalbrain/runtimes/hooks/utils/priceMessage.ts";
+export { priceTokens } from "#metalbrain/runtimes/hooks/utils/priceTokens.ts";
+export { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText.ts";
+export { resolveStartFile } from "#metalbrain/runtimes/hooks/utils/resolveStartFile.ts";
+export { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript.ts";
+export { toFailOpenOutput } from "#metalbrain/runtimes/hooks/utils/toFailOpenOutput.ts";
+export { toHookOutput } from "#metalbrain/runtimes/hooks/utils/toHookOutput.ts";
 // @end

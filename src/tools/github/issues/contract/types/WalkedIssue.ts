@@ -1,6 +1,6 @@
-import type { IssueCommit } from "#tools/git/index";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation";
+import type { IssueCommit } from "#tools/git/index.ts";
+import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
 
 export interface WalkedIssue extends IssueLocation {
   readonly depth: number;

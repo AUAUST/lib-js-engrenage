@@ -2,10 +2,10 @@ import { describe, expect, test, vi } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections";
-import { defineConvention } from "#tools/eslint/utils/defineConvention";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections.ts";
+import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 
 describe("resolveConventionSections", () => {
   test("resolves only the sections a convention reads", async () => {

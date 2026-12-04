@@ -3,13 +3,13 @@ import { execFileSync } from "node:child_process";
 import { number, object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createCheckout } from "#tests/utils/createCheckout";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema";
-import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient";
-import { checkIssueTree } from "#tools/github/issues/contract/operations/checkIssueTree";
-import { resolveIssueCheckouts } from "#tools/github/issues/contract/operations/resolveIssueCheckouts";
-import { formatIssueTreeCheck } from "#tools/github/issues/contract/utils/formatIssueTreeCheck";
+import { createCheckout } from "#tests/utils/createCheckout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
+import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient.ts";
+import { checkIssueTree } from "#tools/github/issues/contract/operations/checkIssueTree.ts";
+import { resolveIssueCheckouts } from "#tools/github/issues/contract/operations/resolveIssueCheckouts.ts";
+import { formatIssueTreeCheck } from "#tools/github/issues/contract/utils/formatIssueTreeCheck.ts";
 
 vi.stubEnv("GH_TOKEN", "t");
 

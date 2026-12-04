@@ -1,9 +1,9 @@
-import { findRecord } from "#metalbrain/records/operations/findRecord";
-import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument";
-import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions";
+import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
+import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
+import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
 
 /**
  * Stages a tap at `at`, with `note` when given, on the `kind` entry `id`, appended

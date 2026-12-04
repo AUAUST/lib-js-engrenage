@@ -1,5 +1,5 @@
-import { partSeparator } from "#tools/github/issues/contract/constants";
-import type { RoadmapEntry } from "#tools/github/issues/contract/types/RoadmapEntry";
+import { partSeparator } from "#tools/github/issues/contract/constants.ts";
+import type { RoadmapEntry } from "#tools/github/issues/contract/types/RoadmapEntry.ts";
 
 // @debt GitHub suffixes the anchor of a repeated heading with `-<k>`, which links to a repeated plan heading miss
 function toAnchor(heading: string) {

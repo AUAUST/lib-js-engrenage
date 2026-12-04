@@ -2,22 +2,22 @@ import { getDescription, strictObject } from "valibot";
 
 import { iterable } from "@auaust/toolkit";
 
-import { roleGlobsSchema, roleRulesSchema } from "#batiment/roles/index";
-import { buildToolNameSchema } from "#project/build/index";
-import { tagDeclarationSchema } from "#project/docs/index";
-import { formatterNameSchema } from "#project/format/index";
-import { presetNameSchema } from "#project/presets/index";
-import { collectConfigInputs } from "#scripts/codegen/operations/collectConfigInputs";
-import { composeInputSchemas } from "#scripts/codegen/operations/composeInputSchemas";
-import { renderConfigType } from "#scripts/codegen/operations/renderConfigType";
-import { findConfigTypeImports } from "#scripts/codegen/utils/findConfigTypeImports";
-import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema";
-import { preferredSchema } from "#tools/metalbrain/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema";
-import type { TypeSource } from "#scripts/codegen/types/TypeSource";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import { roleGlobsSchema, roleRulesSchema } from "#batiment/roles/index.ts";
+import { buildToolNameSchema } from "#project/build/index.ts";
+import { tagDeclarationSchema } from "#project/docs/index.ts";
+import { formatterNameSchema } from "#project/format/index.ts";
+import { presetNameSchema } from "#project/presets/index.ts";
+import { collectConfigInputs } from "#scripts/codegen/operations/collectConfigInputs.ts";
+import { composeInputSchemas } from "#scripts/codegen/operations/composeInputSchemas.ts";
+import { renderConfigType } from "#scripts/codegen/operations/renderConfigType.ts";
+import { findConfigTypeImports } from "#scripts/codegen/utils/findConfigTypeImports.ts";
+import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
+import { preferredSchema } from "#tools/metalbrain/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
+import type { TypeSource } from "#scripts/codegen/types/TypeSource.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 const composedDomain: Directory = "workflows/config";
 
@@ -34,8 +34,8 @@ const externalTypes = new Map<string, TypeSource>([
   ["ExtensionOption", { domain: "project/config", specifier: undefined }],
   ["RoleRules", { domain: "batiment/roles", specifier: undefined }],
   ["TagDeclaration", { domain: "project/docs", specifier: undefined }],
-  ["Glob", { domain: undefined, specifier: "#types/Glob" }],
-  ["Globs", { domain: undefined, specifier: "#types/Globs" }],
+  ["Glob", { domain: undefined, specifier: "#types/Glob.ts" }],
+  ["Globs", { domain: undefined, specifier: "#types/Globs.ts" }],
 ]);
 
 const namedTypes = new Map<unknown, string>([

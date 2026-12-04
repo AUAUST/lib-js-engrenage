@@ -4,32 +4,32 @@ import { configs as typescriptConfigs } from "typescript-eslint";
 import { isArray } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { filesIn, withExtensions } from "#foundation/filesystem/index";
-import { readSelectedLanguage } from "#project/environments/index";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { filesIn, withExtensions } from "#foundation/filesystem/index.ts";
+import { readSelectedLanguage } from "#project/environments/index.ts";
 import {
   anyFile,
   pluginName,
   rolesPluginName,
   typescriptLanguage,
-} from "#tools/eslint/constants";
-import { createConventionRules } from "#tools/eslint/operations/createConventionRules";
-import { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules";
-import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections";
-import { resolveScope } from "#tools/eslint/operations/resolveScope";
-import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources";
-import { selectConventions } from "#tools/eslint/operations/selectConventions";
-import { createImportPresets } from "#tools/eslint/utils/createImportPresets";
-import { createPlugin } from "#tools/eslint/utils/createPlugin";
-import { createRoleRules } from "#tools/eslint/utils/createRoleRules";
-import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules";
-import type { ConfigContext, LoadedConfig } from "#project/config/index";
-import type { Convention } from "#tools/eslint/ports/Convention";
-import type { Config } from "#tools/eslint/types/Config";
-import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders";
-import type { Directories } from "#types/Directories";
-import type { Directory } from "#types/Directory";
-import type { Glob } from "#types/Glob";
+} from "#tools/eslint/constants.ts";
+import { createConventionRules } from "#tools/eslint/operations/createConventionRules.ts";
+import { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules.ts";
+import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections.ts";
+import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
+import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
+import { selectConventions } from "#tools/eslint/operations/selectConventions.ts";
+import { createImportPresets } from "#tools/eslint/utils/createImportPresets.ts";
+import { createPlugin } from "#tools/eslint/utils/createPlugin.ts";
+import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
+import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
+import type { ConfigContext, LoadedConfig } from "#project/config/index.ts";
+import type { Convention } from "#tools/eslint/ports/Convention.ts";
+import type { Config } from "#tools/eslint/types/Config.ts";
+import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders.ts";
+import type { Directories } from "#types/Directories.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Glob } from "#types/Glob.ts";
 
 async function readTypescriptFiles(
   config: LoadedConfig,

@@ -1,14 +1,14 @@
 import { boolean } from "valibot";
 
-import { omitRolesSchema, rolesSchema } from "#batiment/roles/index";
+import { omitRolesSchema, rolesSchema } from "#batiment/roles/index.ts";
 import {
   declare,
   declareList,
   declareObject,
   directorySchema,
   globSchema,
-} from "#foundation/options/index";
-import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment";
+} from "#foundation/options/index.ts";
+import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment.ts";
 import {
   defaultTestsCoverageDirectory,
   defaultTestsDirectories,
@@ -16,11 +16,11 @@ import {
   defaultTestsLocation,
   defaultTestsSuffix,
   disabledCodeEnvironment,
-} from "#project/environments/constants";
+} from "#project/environments/constants.ts";
 import {
   declareEnvironmentTsconfig,
   unmanagedTsconfig,
-} from "#project/tsconfig/index";
+} from "#project/tsconfig/index.ts";
 
 export const testsSchema = declareObject(
   {

@@ -1,17 +1,17 @@
 import { isString, iterable } from "@auaust/toolkit";
 import { filter, flatMap, map } from "@auaust/toolkit/array";
 
-import { loadLazy } from "#foundation/modules/index";
-import { fixedOptions } from "#tools/prettier/constants";
-import { createLayoutPlugin } from "#tools/prettier/plugins/createLayoutPlugin";
-import { createPrinterPlugin } from "#tools/prettier/plugins/createPrinterPlugin";
-import { mapConventions } from "#tools/prettier/utils/mapConventions";
-import type { LoadedConfig } from "#project/config/index";
-import type { PrettierPlugin } from "#tools/prettier/ports/PrettierPlugin";
-import type { Config } from "#tools/prettier/types/Config";
-import type { Plugin } from "#tools/prettier/types/Plugin";
+import { loadLazy } from "#foundation/modules/index.ts";
+import { fixedOptions } from "#tools/prettier/constants.ts";
+import { createLayoutPlugin } from "#tools/prettier/plugins/createLayoutPlugin.ts";
+import { createPrinterPlugin } from "#tools/prettier/plugins/createPrinterPlugin.ts";
+import { mapConventions } from "#tools/prettier/utils/mapConventions.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { PrettierPlugin } from "#tools/prettier/ports/PrettierPlugin.ts";
+import type { Config } from "#tools/prettier/types/Config.ts";
+import type { Plugin } from "#tools/prettier/types/Plugin.ts";
 
-import * as layoutConventions from "#tools/prettier/conventions/layout/index";
+import * as layoutConventions from "#tools/prettier/conventions/layout/index.ts";
 
 function createOverrides(
   plugins: readonly PrettierPlugin[],

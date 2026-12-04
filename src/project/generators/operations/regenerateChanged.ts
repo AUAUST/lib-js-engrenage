@@ -1,12 +1,12 @@
 import { iterable } from "@auaust/toolkit";
 
-import { createGlobMatcher } from "#foundation/filesystem/index";
-import { listGenerators } from "#project/generators/operations/listGenerators";
-import { runGenerators } from "#project/generators/operations/runGenerators";
-import type { LoadedConfig } from "#project/config/index";
-import type { GateChanges, GateResult } from "#project/gate/index";
-import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator";
-import type { Files } from "#types/Files";
+import { createGlobMatcher } from "#foundation/filesystem/index.ts";
+import { listGenerators } from "#project/generators/operations/listGenerators.ts";
+import { runGenerators } from "#project/generators/operations/runGenerators.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GateChanges, GateResult } from "#project/gate/index.ts";
+import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
+import type { Files } from "#types/Files.ts";
 
 async function isStale(
   config: LoadedConfig,

@@ -1,10 +1,10 @@
 import { toArray } from "@auaust/toolkit/array";
 import { concat, unique } from "@auaust/toolkit/iterable";
 
-import { runGit } from "#tools/git/operations/runGit";
-import type { ChangeMode } from "#tools/git/types/ChangeMode";
-import type { Directory } from "#types/Directory";
-import type { Files } from "#types/Files";
+import { runGit } from "#tools/git/operations/runGit.ts";
+import type { ChangeMode } from "#tools/git/types/ChangeMode.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Files } from "#types/Files.ts";
 
 const diffArguments = [
   "--name-only",

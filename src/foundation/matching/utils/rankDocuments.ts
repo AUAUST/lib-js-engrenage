@@ -1,14 +1,14 @@
 import { filterMap, toSortedBy } from "@auaust/toolkit/array";
 import { min } from "@auaust/toolkit/math";
 
-import { matchTiered } from "#foundation/matching/utils/matchTiered";
-import { weighLeaf } from "#foundation/matching/utils/weighLeaf";
-import type { LeafWeight } from "#foundation/matching/types/LeafWeight";
-import type { Matcher } from "#foundation/matching/types/Matcher";
-import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments";
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf";
-import type { QueryNode } from "#foundation/matching/types/QueryNode";
-import type { RankedDocument } from "#foundation/matching/types/RankedDocument";
+import { matchTiered } from "#foundation/matching/utils/matchTiered.ts";
+import { weighLeaf } from "#foundation/matching/utils/weighLeaf.ts";
+import type { LeafWeight } from "#foundation/matching/types/LeafWeight.ts";
+import type { Matcher } from "#foundation/matching/types/Matcher.ts";
+import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments.ts";
+import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
+import type { QueryNode } from "#foundation/matching/types/QueryNode.ts";
+import type { RankedDocument } from "#foundation/matching/types/RankedDocument.ts";
 
 function collectLeaves(node: QueryNode, leaves: Set<QueryLeaf>) {
   if (node.kind === "all" || node.kind === "any") {

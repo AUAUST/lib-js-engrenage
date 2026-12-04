@@ -1,7 +1,7 @@
-import type { StructureNode } from "#batiment/structure/index";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport";
-import type { BarrelModule } from "#tools/typescript/types/BarrelModule";
-import type { File } from "#types/File";
+import type { StructureNode } from "#batiment/structure/index.ts";
+import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
+import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
+import type { File } from "#types/File.ts";
 
 export interface BarrelPlan {
   readonly file: File;

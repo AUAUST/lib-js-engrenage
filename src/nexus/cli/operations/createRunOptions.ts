@@ -1,8 +1,8 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { verbosityFlags } from "#nexus/cli/constants";
-import { option } from "#nexus/cli/operations/option";
-import type { VerbosityFlag } from "#nexus/cli/types/VerbosityFlag";
+import { verbosityFlags } from "#nexus/cli/constants.ts";
+import { option } from "#nexus/cli/operations/option.ts";
+import type { VerbosityFlag } from "#nexus/cli/types/VerbosityFlag.ts";
 
 function listOthers(flag: VerbosityFlag): VerbosityFlag[] {
   return keys(verbosityFlags).filter((other) => other !== flag);

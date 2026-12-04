@@ -8,12 +8,12 @@ import { describe, expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem";
-import { apiGroupRoots } from "#project/baseline/constants";
-import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries";
-import { createTsconfig } from "#project/tsconfig/operations/createTsconfig";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
-import { getFixture } from "#tests/utils/getFixture";
+import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
+import { apiGroupRoots } from "#project/baseline/constants.ts";
+import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
+import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
 
 const tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc.js");
 

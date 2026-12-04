@@ -1,5 +1,5 @@
-import type { HelpContract } from "#nexus/cli/types/HelpContract";
-import type { HelpUnavailable } from "#nexus/cli/types/HelpUnavailable";
+import type { HelpContract } from "#nexus/cli/types/HelpContract.ts";
+import type { HelpUnavailable } from "#nexus/cli/types/HelpUnavailable.ts";
 
 /**
  * A help's contract, with what it leaves out.

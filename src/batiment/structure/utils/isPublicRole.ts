@@ -1,4 +1,4 @@
-import type { ResolvedRoleContract } from "#batiment/roles/index";
+import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
 
 export function isPublicRole(
   role: string | undefined,

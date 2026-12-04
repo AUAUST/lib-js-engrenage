@@ -1,5 +1,5 @@
-import { planningSheetRule } from "#tools/github/issues/planning/constants";
-import type { Extension, FileLocation } from "#project/config/index";
+import { planningSheetRule } from "#tools/github/issues/planning/constants.ts";
+import type { Extension, FileLocation } from "#project/config/index.ts";
 
 /**
  * Owns the GitHub snapshot and generates the planning sheet rule while
@@ -18,7 +18,7 @@ export default {
         async locate(): Promise<FileLocation> {
           const {
             locateGithubSnapshot,
-          } = await import("#tools/github/issues/planning/operations/locateGithubSnapshot");
+          } = await import("#tools/github/issues/planning/operations/locateGithubSnapshot.ts");
 
           return locateGithubSnapshot();
         },
@@ -32,7 +32,7 @@ export default {
         async load() {
           const {
             fillPlanningSheet,
-          } = await import("#tools/github/issues/planning/operations/fillPlanningSheet");
+          } = await import("#tools/github/issues/planning/operations/fillPlanningSheet.ts");
 
           return fillPlanningSheet;
         },
@@ -44,7 +44,7 @@ export default {
         async load() {
           const {
             generatePlanningSheetRules,
-          } = await import("#tools/github/issues/planning/operations/generatePlanningSheetRules");
+          } = await import("#tools/github/issues/planning/operations/generatePlanningSheetRules.ts");
 
           return generatePlanningSheetRules;
         },

@@ -1,14 +1,14 @@
 import { deduplicate } from "@auaust/toolkit/array";
 
-import { resolveListOption } from "#foundation/options/index";
+import { resolveListOption } from "#foundation/options/index.ts";
 import {
   handoffsDirectory,
   reportsDirectory,
-} from "#metalbrain/instructions/constants";
-import { readIgnorePatterns } from "#tools/git/index";
-import { issueDraftsDirectory } from "#tools/github/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { Globs } from "#types/Globs";
+} from "#metalbrain/instructions/constants.ts";
+import { readIgnorePatterns } from "#tools/git/index.ts";
+import { issueDraftsDirectory } from "#tools/github/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { Globs } from "#types/Globs.ts";
 
 export async function listLocalFilePatterns(
   config: LoadedConfig,

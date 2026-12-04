@@ -5,14 +5,14 @@ import { capitalize } from "@auaust/toolkit/string";
 import {
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants";
-import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex";
-import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues";
-import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup";
-import { throwViolations } from "#metalbrain/records/utils/throwViolations";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind";
-import type { File } from "#types/File";
+} from "#metalbrain/records/constants.ts";
+import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
+import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
+import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
+import { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind.ts";
+import type { File } from "#types/File.ts";
 
 const groupNamePattern = /^[a-z\d]+(?:-[a-z\d]+)*$/u;
 

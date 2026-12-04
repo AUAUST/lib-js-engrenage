@@ -5,10 +5,10 @@ import { values } from "@auaust/toolkit/object";
 import {
   renderImportCycle,
   type StructureReport,
-} from "#batiment/structure/index";
-import { readSelectedLanguages } from "#project/environments/index";
-import { findImportCycles } from "#project/structure/operations/findImportCycles";
-import type { LoadedConfig } from "#project/config/index";
+} from "#batiment/structure/index.ts";
+import { readSelectedLanguages } from "#project/environments/index.ts";
+import { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 export async function reportStructure(
   config: LoadedConfig,

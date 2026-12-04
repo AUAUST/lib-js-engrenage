@@ -4,11 +4,11 @@ import {
   commandMount,
   type CommandLoader,
   type CommandMount,
-} from "#nexus/cli/index";
-import { loadRunConfig } from "#tools/nexus/index";
+} from "#nexus/cli/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 async function mountContributions(): Promise<readonly CommandMount[]> {
-  const { explainInactive } = await import("#project/config/index");
+  const { explainInactive } = await import("#project/config/index.ts");
 
   const config = await loadRunConfig({ validated: false });
 

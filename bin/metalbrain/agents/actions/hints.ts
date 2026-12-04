@@ -1,7 +1,10 @@
-import { getRunContext } from "#nexus/cli/index";
-import { dataEntry, lineEntry } from "#nexus/reports/index";
-import { hintInstructions, renderInstructions } from "#tools/metalbrain/index";
-import { loadRunConfig } from "#tools/nexus/index";
+import { getRunContext } from "#nexus/cli/index.ts";
+import { dataEntry, lineEntry } from "#nexus/reports/index.ts";
+import {
+  hintInstructions,
+  renderInstructions,
+} from "#tools/metalbrain/index.ts";
+import { loadRunConfig } from "#tools/nexus/index.ts";
 
 export default async function ({
   base,

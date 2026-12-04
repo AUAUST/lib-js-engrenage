@@ -1,13 +1,13 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import { countWords } from "#foundation/markdown/index";
-import { factWordCap } from "#metalbrain/records/constants";
-import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite";
-import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues";
-import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding";
-import type { Filesystem } from "#foundation/filesystem/index";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind";
-import type { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup";
+import { countWords } from "#foundation/markdown/index.ts";
+import { factWordCap } from "#metalbrain/records/constants.ts";
+import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
+import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
+import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
+import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 
 type RecordEntry = Extract<
   ReturnType<typeof parseRecordGroup>,

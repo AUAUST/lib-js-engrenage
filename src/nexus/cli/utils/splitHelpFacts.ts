@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
-import type { HelpMount } from "#nexus/cli/types/HelpMount";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
+import type { HelpMount } from "#nexus/cli/types/HelpMount.ts";
 
 // @debt compares help facts by their JSON text, so key order and values JSON drops decide sameness
 function isSame(first: unknown, second: unknown): boolean {

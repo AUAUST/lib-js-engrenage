@@ -1,6 +1,6 @@
 import { nonEmpty, pipe, string } from "valibot";
 
-import { createTagPreset } from "#project/docs/utils/createTagPreset";
+import { createTagPreset } from "#project/docs/utils/createTagPreset.ts";
 
 /**
  * Declares `@provisional`, marking a choice in trial on any declaration: a

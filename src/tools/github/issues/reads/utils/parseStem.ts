@@ -1,6 +1,6 @@
-import { newDraftPrefix } from "#tools/github/issues/reads/constants";
-import { isSlug } from "#tools/github/issues/reads/utils/isSlug";
-import type { DraftReference } from "#tools/github/issues/reads/types/DraftReference";
+import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
+import { isSlug } from "#tools/github/issues/reads/utils/isSlug.ts";
+import type { DraftReference } from "#tools/github/issues/reads/types/DraftReference.ts";
 
 export function parseStem(stem: string): DraftReference | undefined {
   const parts = stem.split(".");

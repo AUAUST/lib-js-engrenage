@@ -1,6 +1,6 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget";
+import { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget.ts";
 
 // @debt resolves `#` specifiers by hand, `default` conditions only, as Node resolves a specifier from another module only behind `--experimental-import-meta-resolve`
 /**

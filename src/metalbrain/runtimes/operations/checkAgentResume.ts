@@ -1,9 +1,9 @@
-import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions";
-import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns";
-import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents";
-import { formatCount } from "#metalbrain/runtimes/utils/formatCount";
-import type { InstructionRegistry } from "#metalbrain/instructions/index";
-import type { Directory } from "#types/Directory";
+import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
+import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
+import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
+import type { InstructionRegistry } from "#metalbrain/instructions/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 async function resolveCeiling(
   instructions: InstructionRegistry,

@@ -1,6 +1,6 @@
-import type { CommandPath } from "#nexus/cli/types/CommandPath";
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts";
-import type { HelpMount } from "#nexus/cli/types/HelpMount";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
+import type { HelpMount } from "#nexus/cli/types/HelpMount.ts";
 
 /**
  * A command listed once for every path mounting it, or sibling groups mounting

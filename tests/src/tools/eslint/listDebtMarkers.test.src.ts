@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { binaryTimeout } from "#tests/utils/binaryTimeout";
-import { getFixture } from "#tests/utils/getFixture";
-import { mockCwd } from "#tests/utils/mockCwd";
-import { listDebtMarkers } from "#tools/eslint/operations/listDebtMarkers";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { getFixture } from "#tests/utils/getFixture.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { listDebtMarkers } from "#tools/eslint/operations/listDebtMarkers.ts";
 
 describe("listDebtMarkers", { timeout: binaryTimeout }, () => {
   test("lists well-formed markers of linted files only", async () => {

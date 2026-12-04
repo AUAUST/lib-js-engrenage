@@ -1,16 +1,16 @@
 import { map } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
-import { resolveExportPaths } from "#project/package/index";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { resolveExportPaths } from "#project/package/index.ts";
 import {
   isPackageAlias,
   readTsconfigPaths,
   toTsconfigSpecifier,
   type TsconfigTarget,
-} from "#project/tsconfig/index";
-import type { JsonEdit } from "#foundation/json/index";
-import type { LoadedConfig } from "#project/config/index";
+} from "#project/tsconfig/index.ts";
+import type { JsonEdit } from "#foundation/json/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 const pathsLocation = ["compilerOptions", "paths"];
 

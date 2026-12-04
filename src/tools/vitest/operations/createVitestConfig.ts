@@ -12,23 +12,23 @@ import { flatMap } from "@auaust/toolkit/array";
 import { unique } from "@auaust/toolkit/iterable";
 import type { Maybe } from "@auaust/toolkit/types";
 
-import { noRoles } from "#batiment/roles/constants";
-import { filesIn, resolve } from "#foundation/filesystem/index";
-import { validate } from "#foundation/options/index";
-import { relativeToScope, type LoadedConfig } from "#project/config/index";
+import { noRoles } from "#batiment/roles/constants.ts";
+import { filesIn, resolve } from "#foundation/filesystem/index.ts";
+import { validate } from "#foundation/options/index.ts";
+import { relativeToScope, type LoadedConfig } from "#project/config/index.ts";
 import {
   composeTestsPatterns,
   resolveEnvironmentTsconfig,
-} from "#project/environments/index";
-import { resolveDistTsconfig } from "#tools/typescript/index";
+} from "#project/environments/index.ts";
+import { resolveDistTsconfig } from "#tools/typescript/index.ts";
 import {
   createViteConfig,
   loadViteConfigWithoutTest,
   type ConfigEnv,
   type Plugin,
   type Config as ViteConfig,
-} from "#tools/vite/index";
-import { optionsSchema } from "#tools/vitest/config/schemas/optionsSchema";
+} from "#tools/vite/index.ts";
+import { optionsSchema } from "#tools/vitest/config/schemas/optionsSchema.ts";
 import {
   buildMode,
   defaultCoverageProvider,
@@ -36,14 +36,14 @@ import {
   pluginPrefix,
   sourceGuard,
   vitestTestExtension,
-} from "#tools/vitest/constants";
-import { findSetupFiles } from "#tools/vitest/operations/findSetupFiles";
-import { createOutDirGuard } from "#tools/vitest/plugins/createOutDirGuard";
-import { createSourceGuard } from "#tools/vitest/plugins/createSourceGuard";
-import type { Config } from "#tools/vitest/types/Config";
-import type { Options } from "#tools/vitest/types/Options";
-import type { Directory } from "#types/Directory";
-import type { Globs } from "#types/Globs";
+} from "#tools/vitest/constants.ts";
+import { findSetupFiles } from "#tools/vitest/operations/findSetupFiles.ts";
+import { createOutDirGuard } from "#tools/vitest/plugins/createOutDirGuard.ts";
+import { createSourceGuard } from "#tools/vitest/plugins/createSourceGuard.ts";
+import type { Config } from "#tools/vitest/types/Config.ts";
+import type { Options } from "#tools/vitest/types/Options.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { Globs } from "#types/Globs.ts";
 
 type ValidatedOptions = InferOutput<typeof optionsSchema>;
 

@@ -1,10 +1,13 @@
 import { memoize } from "@auaust/toolkit/function";
 
-import { declareSection } from "#foundation/options/index";
-import { memoizeByContext, type ConfigResolver } from "#project/config/index";
-import { createTsconfig } from "#project/tsconfig/operations/createTsconfig";
-import type { Tsconfig } from "#project/tsconfig/types/Tsconfig";
-import type { File } from "#types/File";
+import { declareSection } from "#foundation/options/index.ts";
+import {
+  memoizeByContext,
+  type ConfigResolver,
+} from "#project/config/index.ts";
+import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
+import type { Tsconfig } from "#project/tsconfig/types/Tsconfig.ts";
+import type { File } from "#types/File.ts";
 
 const parserFor = memoizeByContext(({ root, filesystem }) => {
   return memoize(

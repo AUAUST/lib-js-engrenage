@@ -1,11 +1,11 @@
 import { hasOwn } from "@auaust/toolkit/object";
 
-import { syncFiles } from "#foundation/blocks/index";
-import { resolveWithin } from "#foundation/filesystem/index";
-import { testScript, workflowSets } from "#tools/github/constants";
-import { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet";
-import type { LoadedConfig } from "#project/config/index";
-import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName";
+import { syncFiles } from "#foundation/blocks/index.ts";
+import { resolveWithin } from "#foundation/filesystem/index.ts";
+import { testScript, workflowSets } from "#tools/github/constants.ts";
+import { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
 
 async function assertScripts(
   config: LoadedConfig,

@@ -1,8 +1,8 @@
-import type { EnvironmentInstance } from "#batiment/environments/index";
-import type { ManagedTsconfigFields } from "#project/tsconfig/types/ManagedTsconfigFields";
-import type { TsconfigKey } from "#project/tsconfig/types/TsconfigKey";
-import type { Directory } from "#types/Directory";
-import type { File } from "#types/File";
+import type { EnvironmentInstance } from "#batiment/environments/index.ts";
+import type { ManagedTsconfigFields } from "#project/tsconfig/types/ManagedTsconfigFields.ts";
+import type { TsconfigKey } from "#project/tsconfig/types/TsconfigKey.ts";
+import type { Directory } from "#types/Directory.ts";
+import type { File } from "#types/File.ts";
 
 /**
  * A tsconfig file sync writes: the base one or an environment's, in `scope`,

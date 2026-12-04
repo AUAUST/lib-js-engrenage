@@ -3,20 +3,20 @@ import { map } from "@auaust/toolkit/iterable";
 import {
   listBlockingDiagnostics,
   renderStructureDiagnostic,
-} from "#batiment/structure/index";
+} from "#batiment/structure/index.ts";
 import {
   createReporter,
   renderDenseEntry,
   type Reporter,
-} from "#nexus/reports/index";
+} from "#nexus/reports/index.ts";
 import {
   collectChanges,
   formatSyncFailure,
   formatSyncResult,
   runSync,
-} from "#project/sync/index";
-import type { LoadedConfig } from "#project/config/index";
-import type { GateResult } from "#project/gate/index";
+} from "#project/sync/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
+import type { GateResult } from "#project/gate/index.ts";
 
 function createRecordingReporter(problems: string[]): Reporter {
   return createReporter({

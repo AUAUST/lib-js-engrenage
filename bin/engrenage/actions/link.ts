@@ -1,18 +1,18 @@
-import { getRunContext } from "#nexus/cli/index";
+import { getRunContext } from "#nexus/cli/index.ts";
 import {
   rebuildCommand,
   restoreLinksCommand,
   unlinkCommand,
-} from "#tools/pnpm/constants";
+} from "#tools/pnpm/constants.ts";
 import {
   findLinksRoot,
   linkCheckout,
   listLinks,
   restoreLinks,
   unlinkCheckout,
-} from "#tools/pnpm/index";
-import { loadValidatedConfig } from "#workflows/config/index";
-import type { LoadedConfig } from "#project/config/index";
+} from "#tools/pnpm/index.ts";
+import { loadValidatedConfig } from "#workflows/config/index.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 async function link(
   config: LoadedConfig,

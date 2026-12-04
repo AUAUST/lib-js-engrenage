@@ -1,61 +1,61 @@
 // @barrel utils
-export { canonicalizeCommitReferences } from "#tools/git/utils/canonicalizeCommitReferences";
-export { readCommitMessage } from "#tools/git/utils/readCommitMessage";
+export { canonicalizeCommitReferences } from "#tools/git/utils/canonicalizeCommitReferences.ts";
+export { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
 // @end
 
 // @barrel setup
-export { createGitattributesStep } from "#tools/git/setup/createGitattributesStep";
-export { createGitignoreStep } from "#tools/git/setup/createGitignoreStep";
+export { createGitattributesStep } from "#tools/git/setup/createGitattributesStep.ts";
+export { createGitignoreStep } from "#tools/git/setup/createGitignoreStep.ts";
 // @end
 
 // @barrel config/sections
-export { gitSection } from "#tools/git/config/sections/gitSection";
+export { gitSection } from "#tools/git/config/sections/gitSection.ts";
 // @end
 
 // @barrel operations
-export { createGitignorePresets } from "#tools/git/operations/createGitignorePresets";
-export { fillAttributesBlock } from "#tools/git/operations/fillAttributesBlock";
-export { fillIgnoreBlock } from "#tools/git/operations/fillIgnoreBlock";
-export { findHookBypass } from "#tools/git/operations/findHookBypass";
-export { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot";
-export { hashTrees } from "#tools/git/operations/hashTrees";
-export { listChangedFiles } from "#tools/git/operations/listChangedFiles";
-export { listChangedLines } from "#tools/git/operations/listChangedLines";
-export { listExcludeFiles } from "#tools/git/operations/listExcludeFiles";
-export { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs";
-export { listIgnoreFiles } from "#tools/git/operations/listIgnoreFiles";
-export { listIssueCommits } from "#tools/git/operations/listIssueCommits";
-export { listLocalFiles } from "#tools/git/operations/listLocalFiles";
-export { listNestedIgnoreFiles } from "#tools/git/operations/listNestedIgnoreFiles";
-export { listPartiallyStagedFiles } from "#tools/git/operations/listPartiallyStagedFiles";
-export { listRemovedFiles } from "#tools/git/operations/listRemovedFiles";
-export { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles";
-export { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles";
-export { readCommit } from "#tools/git/operations/readCommit";
-export { readCommittedFile } from "#tools/git/operations/readCommittedFile";
-export { readHead } from "#tools/git/operations/readHead";
-export { readIgnorePatterns } from "#tools/git/operations/readIgnorePatterns";
-export { readRenamedFiles } from "#tools/git/operations/readRenamedFiles";
-export { readStagedChanges } from "#tools/git/operations/readStagedChanges";
-export { runGit } from "#tools/git/operations/runGit";
-export { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex";
+export { createGitignorePresets } from "#tools/git/operations/createGitignorePresets.ts";
+export { fillAttributesBlock } from "#tools/git/operations/fillAttributesBlock.ts";
+export { fillIgnoreBlock } from "#tools/git/operations/fillIgnoreBlock.ts";
+export { findHookBypass } from "#tools/git/operations/findHookBypass.ts";
+export { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot.ts";
+export { hashTrees } from "#tools/git/operations/hashTrees.ts";
+export { listChangedFiles } from "#tools/git/operations/listChangedFiles.ts";
+export { listChangedLines } from "#tools/git/operations/listChangedLines.ts";
+export { listExcludeFiles } from "#tools/git/operations/listExcludeFiles.ts";
+export { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs.ts";
+export { listIgnoreFiles } from "#tools/git/operations/listIgnoreFiles.ts";
+export { listIssueCommits } from "#tools/git/operations/listIssueCommits.ts";
+export { listLocalFiles } from "#tools/git/operations/listLocalFiles.ts";
+export { listNestedIgnoreFiles } from "#tools/git/operations/listNestedIgnoreFiles.ts";
+export { listPartiallyStagedFiles } from "#tools/git/operations/listPartiallyStagedFiles.ts";
+export { listRemovedFiles } from "#tools/git/operations/listRemovedFiles.ts";
+export { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles.ts";
+export { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
+export { readCommit } from "#tools/git/operations/readCommit.ts";
+export { readCommittedFile } from "#tools/git/operations/readCommittedFile.ts";
+export { readHead } from "#tools/git/operations/readHead.ts";
+export { readIgnorePatterns } from "#tools/git/operations/readIgnorePatterns.ts";
+export { readRenamedFiles } from "#tools/git/operations/readRenamedFiles.ts";
+export { readStagedChanges } from "#tools/git/operations/readStagedChanges.ts";
+export { runGit } from "#tools/git/operations/runGit.ts";
+export { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
 // @end
 
 // @barrel config/schemas
-export { gitSchema } from "#tools/git/config/schemas/gitSchema";
+export { gitSchema } from "#tools/git/config/schemas/gitSchema.ts";
 // @end
 
 // @barrel ports
-export type * from "#tools/git/ports/IgnoreFileEntry";
+export type * from "#tools/git/ports/IgnoreFileEntry.ts";
 // @end
 
 // @barrel types
-export type * from "#tools/git/types/ChangedLines";
-export type * from "#tools/git/types/ChangeMode";
-export type * from "#tools/git/types/CommitMessage";
-export type * from "#tools/git/types/GitInput";
-export type * from "#tools/git/types/IssueCommit";
-export type * from "#tools/git/types/ResolvedGit";
-export type * from "#tools/git/types/StagedChanges";
-export type * from "#tools/git/types/TreeHashes";
+export type * from "#tools/git/types/ChangedLines.ts";
+export type * from "#tools/git/types/ChangeMode.ts";
+export type * from "#tools/git/types/CommitMessage.ts";
+export type * from "#tools/git/types/GitInput.ts";
+export type * from "#tools/git/types/IssueCommit.ts";
+export type * from "#tools/git/types/ResolvedGit.ts";
+export type * from "#tools/git/types/StagedChanges.ts";
+export type * from "#tools/git/types/TreeHashes.ts";
 // @end

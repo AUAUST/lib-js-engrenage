@@ -1,6 +1,6 @@
-import { command } from "#nexus/cli/index";
+import { command } from "#nexus/cli/index.ts";
 
-import claude from "#bin/metalbrain/hook/claude/index";
+import claude from "#bin/metalbrain/hook/claude/index.ts";
 
 export default command({
   name: "hook",

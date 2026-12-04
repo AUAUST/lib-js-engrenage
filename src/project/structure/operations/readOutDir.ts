@@ -1,5 +1,5 @@
-import type { ConfigResolver } from "#project/config/index";
-import type { Directory } from "#types/Directory";
+import type { ConfigResolver } from "#project/config/index.ts";
+import type { Directory } from "#types/Directory.ts";
 
 export async function readOutDir(
   config: ConfigResolver,

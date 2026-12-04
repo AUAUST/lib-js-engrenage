@@ -1,4 +1,4 @@
 export {
   createBacklogCategory,
   migrateBacklogCategories,
-} from "#metalbrain/backlog/index";
+} from "#metalbrain/backlog/index.ts";

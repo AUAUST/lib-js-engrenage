@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { StructureKind } from "#batiment/structure/types/StructureKind";
-import type { StructureNode } from "#batiment/structure/types/StructureNode";
+import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
+import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
 
 export function loosenStructureNode(
   node: StructureNode,

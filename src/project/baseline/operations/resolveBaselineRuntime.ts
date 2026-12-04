@@ -1,12 +1,12 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { assertBaselineSnapshot } from "#project/baseline/utils/assertBaselineSnapshot";
-import { findCurrentMonth } from "#project/baseline/utils/findCurrentMonth";
-import { listEsSelections } from "#project/baseline/utils/listEsSelections";
-import { resolveBaselineMinimums } from "#project/baseline/utils/resolveBaselineMinimums";
-import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries";
-import type { Reporter } from "#nexus/reports/index";
-import type { Runtime } from "#project/baseline/types/Runtime";
+import { assertBaselineSnapshot } from "#project/baseline/utils/assertBaselineSnapshot.ts";
+import { findCurrentMonth } from "#project/baseline/utils/findCurrentMonth.ts";
+import { listEsSelections } from "#project/baseline/utils/listEsSelections.ts";
+import { resolveBaselineMinimums } from "#project/baseline/utils/resolveBaselineMinimums.ts";
+import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
+import type { Reporter } from "#nexus/reports/index.ts";
+import type { Runtime } from "#project/baseline/types/Runtime.ts";
 
 /**
  * The baseline runtime of `snapshot`, the setting `subject` names; without one,

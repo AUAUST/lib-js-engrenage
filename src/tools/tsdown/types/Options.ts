@@ -1,6 +1,6 @@
 import type { InferInput } from "valibot";
 
-import type { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema";
+import type { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema.ts";
 
 /**
  * Options of `defineTsdownConfig`: `bundle` lists the dependencies to bundle,

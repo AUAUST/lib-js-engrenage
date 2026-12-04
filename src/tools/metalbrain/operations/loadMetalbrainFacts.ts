@@ -1,9 +1,9 @@
 import {
   createMetalbrainFacts,
   type MetalbrainFacts,
-} from "#metalbrain/facts/index";
-import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions";
-import type { LoadedConfig } from "#project/config/index";
+} from "#metalbrain/facts/index.ts";
+import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
+import type { LoadedConfig } from "#project/config/index.ts";
 
 const facts = new WeakMap<LoadedConfig, Promise<MetalbrainFacts>>();
 

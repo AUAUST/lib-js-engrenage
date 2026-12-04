@@ -2,7 +2,7 @@ import { array, check, pipe, string } from "valibot";
 
 import { object } from "@auaust/toolkit";
 
-import { removedRuntimes } from "#tools/metalbrain/constants";
+import { removedRuntimes } from "#tools/metalbrain/constants.ts";
 
 export const preferredSchema = array(
   pipe(

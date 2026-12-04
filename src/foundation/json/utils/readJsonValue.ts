@@ -1,7 +1,7 @@
 import { findNodeAtLocation, getNodeValue, type JSONPath } from "jsonc-parser";
 
-import { parseJsonObject } from "#foundation/json/utils/parseJsonObject";
-import type { File } from "#types/File";
+import { parseJsonObject } from "#foundation/json/utils/parseJsonObject.ts";
+import type { File } from "#types/File.ts";
 
 export function readJsonValue(
   content: string,

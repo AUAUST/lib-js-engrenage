@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig";
-import { reportStructure } from "#project/structure/operations/reportStructure";
-import { runStructureCheck } from "#project/structure/operations/runStructureCheck";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject";
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { reportStructure } from "#project/structure/operations/reportStructure.ts";
+import { runStructureCheck } from "#project/structure/operations/runStructureCheck.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 async function loadProject() {
   const project = createTemporaryProject({

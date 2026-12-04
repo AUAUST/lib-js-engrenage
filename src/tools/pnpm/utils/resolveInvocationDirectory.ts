@@ -3,8 +3,8 @@ import { resolve } from "node:path";
 import {
   invocationDirectoryVariable,
   scriptDirectoryVariable,
-} from "#tools/pnpm/constants";
-import type { Directory } from "#types/Directory";
+} from "#tools/pnpm/constants.ts";
+import type { Directory } from "#types/Directory.ts";
 
 /**
  * The directory the user invoked the program from: pnpm's own when the program
