@@ -1041,8 +1041,10 @@ describe("structure boundaries", () => {
 
     const work = "export default createThing();\n";
 
-    expect(await lint("src/project/feature/index.ts", work)).toEqual([
-      "auaust/index-declarations",
+    expect(await lint.messages("src/project/feature/index.ts", work)).toEqual([
+      expect.stringContaining(
+        "effectful-evaluation role that `src.exports` exposes",
+      ),
     ]);
 
     expect(await lint("src/project/feature/entry.ts", work)).toEqual([]);

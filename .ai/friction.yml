@@ -73,6 +73,7 @@ taps:
   - {id: FR-2388d0, at: 2026-12-04T21:10:59Z, note: metalbrain chain output filtered}
   - {id: FR-7db798, at: 2026-12-04T21:32:27Z, note: barrel export for new util before sync}
   - {id: FR-a95e52, at: 2026-12-04T21:32:33Z, note: pnpm deps verify before run}
+  - {id: FR-98ed18, at: 2026-12-04T21:38:25Z, note: "grep --include=*.ts unquoted under zsh, again"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1324,3 +1325,8 @@ entries:
     tried: adding a field lookup and an import
     stopped: file at 350 counted lines; extracted getDirectoryRoles and dropped a pass-through wrapper
     created: 2026-12-04T20:54:29Z
+  - id: FR-65e703
+    subject: scripted replace missed renamed definer
+    tried: one python replace of export default defineConvention across two convention files
+    stopped: importEffects uses defineEffectConvention; diff stat showed it, reapplied
+    created: 2026-12-04T21:38:26Z

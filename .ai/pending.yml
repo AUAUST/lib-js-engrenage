@@ -1,7 +1,0 @@
-entries:
-  - id: PD-006b2c
-    subject: "dispatch #1158"
-    what: "Worker on #1158 once the BL-ec921d debugger is committed"
-    why: "K = 1: one file-changing agent at a time"
-    owner: AUAUST/lib-js-engrenage#1158
-    created: 2026-12-04T21:24:57Z

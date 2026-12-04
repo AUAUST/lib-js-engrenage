@@ -2,12 +2,19 @@ import { defaultEffectLevels } from "#batiment/effects/constants";
 import { defineEffectConvention } from "#tools/eslint/operations/defineEffectConvention.ts";
 import type { EffectCharge, EffectDeclaration } from "#tools/eslint/effects";
 
+/**
+ * @provisional Points code consumers run by importing it to an
+ * effectful-evaluation role exposed through `src.exports`, probing whether
+ * a package subpath serves such a module as well as a package entry would;
+ * decided once a consumer's boot module evaluates effectfully through one
+ * (AUAUST/lib-js-engrenage#1158 › Decision 1).
+ */
 export default defineEffectConvention({
   severity: "error",
   hasSuggestions: true,
   description: "Code of a ranked role runs only what its ceilings allow where it runs: what loading a module does against its evaluation ceiling while the module evaluates, side-effect imports included, and what invoking a binding does against the ceiling of the position invoking it, inside a function the level its effect doc tag declares, else the invocation ceiling. An effect doc tag stays within the invocation ceiling, and invoking a tagged binding costs its tag. A global the environment ranks costs its rank once invoked, and its member's rank once read, as does a ranked member path of an external binding. A write costs a fixed level by who owns the state it changes, and reading a `let` or `var` another function declares costs `observing`, unless the reader runs only inside that function's invocations, as a local function it only calls directly, which owns that state as its declarer does. An external module nothing ranks costs the configured `packages` fallback, a module nothing resolves and a global the project declares or nothing declares the `project` fallback, and a module the environment's bundler erases costs nothing. What lint cannot prove passes, left to `auaust/import-effect-hints`.",
   messages: {
-    load: "A module of {{role}} imports {{unit}} for its effect ({{level}} evaluation) during evaluation, above {{bound}}; raise the role's evaluation ceiling, move the import to a module evaluating at {{level}}, or evaluate the target explicitly: call a function it exports, or `import()` it where it runs.",
+    load: "A module of {{role}} imports {{unit}} for its effect ({{level}} evaluation) during evaluation, above {{bound}}; raise the role's evaluation ceiling, move the import to a module evaluating at {{level}}, which `src.exports` can expose as a package subpath for consumers importing it for its effect, or evaluate the target explicitly: call a function it exports, or `import()` it where it runs.",
     drop: "Drop the import: its target evaluates at {{level}}, doing nothing.",
     evaluate: "A module of {{role}} loads {{unit}} ({{level}} evaluation){{through}} during {{position}}, above {{bound}}; load only modules evaluating at {{ceiling}} or purer there, or move the import.",
     invoke: "A module of {{role}} invokes `{{binding}}` from {{unit}} ({{level}}){{through}} during {{position}}, above {{bound}}; invoke only {{ceiling}} or purer code there, or move the call.",

@@ -49,11 +49,13 @@ async function createLinter({
   environments = "",
   roles = [],
   devDependencies = {},
+  exports = {},
 }: {
   effects?: string;
   environments?: string;
   roles?: readonly Role[];
   devDependencies?: Readonly<Record<string, string>>;
+  exports?: Readonly<Record<string, string>>;
 } = {}) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
@@ -65,7 +67,7 @@ async function createLinter({
         "#project/*": "./src/project/*",
       },
     }),
-    "engrenage.config.ts": `export default { preset: "library", environments: { ${environments} }, structure: { effects: { ${effects} } }, src: { roles: ${renderCodeRoles(entry(), operations(), bootstrap(), handlers(), ...roles)}, structure: { layers: ["foundation", "project"] } } };\n`,
+    "engrenage.config.ts": `export default { preset: "library", environments: { ${environments} }, structure: { effects: { ${effects} } }, src: { roles: ${renderCodeRoles(entry(), operations(), bootstrap(), handlers(), ...roles)}, structure: { layers: ["foundation", "project"] }, exports: ${JSON.stringify(exports)} } };\n`,
     "tsconfig.json": JSON.stringify({
       compilerOptions: {
         module: "nodenext",
@@ -74,6 +76,11 @@ async function createLinter({
         strict: true,
         types: ["node"],
         noEmit: true,
+        paths: Object.fromEntries(
+          Object.entries(exports).map(([subpath, file]) => {
+            return [`library${subpath.slice(1)}`, [`./${file}`]];
+          }),
+        ),
       },
       include: ["src"],
     }),
@@ -134,14 +141,16 @@ async function createLinter({
   return async (
     filePath: string,
     source: string,
-    rule = "auaust/import-effects",
+    rule: string | undefined = "auaust/import-effects",
   ) => {
     const [result] = await eslint.lintText(source, {
       filePath: project.resolve(filePath),
     });
 
     return (result?.messages ?? [])
-      .filter(({ ruleId }) => ruleId === rule)
+      .filter(({ ruleId }) => {
+        return rule === undefined || ruleId === rule;
+      })
       .flatMap(({ message, suggestions = [] }) => {
         return [message, ...suggestions.map(({ desc }) => `suggest: ${desc}`)];
       });
@@ -594,6 +603,24 @@ describe("import effects", () => {
     expect(
       await lint(utility, 'import "#foundation/base/operations/missing.ts";\n'),
     ).toEqual([expect.stringContaining("a module lint cannot rank")]);
+  });
+
+  test("load a module of an effectful-evaluation role from the package subpath src.exports exposes it at", async () => {
+    const lint = await createLinter({
+      exports: { "./polyfill": "src/foundation/base/bootstrap/polyfill.ts" },
+    });
+
+    const polyfill = 'import "library/polyfill";\n';
+
+    expect(
+      await lint("src/project/feature/bootstrap/start.ts", polyfill, undefined),
+    ).toEqual([]);
+
+    expect(await lint(utility, polyfill)).toEqual([
+      expect.stringMatching(
+        /imports bootstrap \(polyfill\.ts\) for its effect \(effectful evaluation\).*`src\.exports` can expose/,
+      ),
+    ]);
   });
 
   test("charge nothing for the imports a Vite project's bundler erases", async () => {
