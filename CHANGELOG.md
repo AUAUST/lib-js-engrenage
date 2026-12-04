@@ -1,5 +1,18 @@
 # @auaust/engrenage
 
+## 0.22.1
+
+### Patch Changes
+
+- [`9017753`](https://github.com/AUAUST/lib-js-engrenage/commit/9017753866c26cb65a766b959a47b5ffddc731aa) Thanks [@apademide](https://github.com/apademide)! - - Add `qualified` to a namespace directory's `.namespace.json`, addressing everything it holds under its directory name in aliases, domain identities, config keys and export subpaths
+  - Fail with `qualified-address-collision` when a member of another directory is addressed like a qualified directory
+  - Compare entry references by namespace as well as domain
+
+- [`529848c`](https://github.com/AUAUST/lib-js-engrenage/commit/529848c28599a0f9ac63c8a15a9e2a2e437adaa7) Thanks [@apademide](https://github.com/apademide)! - - Fail with `shared-structure-path` when unqualified directories of one namespace hold a root role directory or any other top-level directory of the same name
+  - Fail alias resolution with the structure's `shared-structure-path` and `qualified-address-collision` diagnostics instead of a raw alias collision
+  - Skip the import cycle search and the alias listing of `batiment map` while the structure holds such a collision
+  - Fail alias resolution naming both files, and pointing to `qualified`, when unqualified directories of one namespace hold root files of the same alias stem
+
 ## 0.22.0
 
 ### Minor Changes
