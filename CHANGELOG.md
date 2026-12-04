@@ -1,5 +1,21 @@
 # @auaust/engrenage
 
+## 0.22.0
+
+### Minor Changes
+
+- [`3c87565`](https://github.com/AUAUST/lib-js-engrenage/commit/3c875657c2845070379a1146e51eb03f6cf40e5b) Thanks [@apademide](https://github.com/apademide)! - - Generate an exact `#` subpath import for each domain index and each role barrel the `index` role option generates, `"#tools/typescript": "./src/tools/typescript/index.ts"`, beside the pattern imports
+  - Rewrite a `#…/index.ts` specifier that has an exact subpath import to that import, `#tools/typescript`, through the `auaust/import-extensions` lint rule and its autofix: run `engrenage sync`, then `engrenage eslint:fix`
+  - Resolve `#` specifiers through exact subpath imports before patterns, as Node does
+
+- [`4941b95`](https://github.com/AUAUST/lib-js-engrenage/commit/4941b9539534319d2641b66926e65ac76f071065) Thanks [@apademide](https://github.com/apademide)! - - Generate an exact `#` subpath import without extension for each file whose name a file role fixes below a namespace's top-level directories, such as `constants.ts`, `extension.ts`, `executable.ts`, `program.ts` or a `define<Domain>Config.ts` definer: `"#tools/typescript/constants": "./src/tools/typescript/constants.ts"`
+  - Rewrite a specifier naming such a file with its extension, `#tools/typescript/constants.ts`, to its exact subpath import through the `auaust/import-extensions` lint rule and its autofix: run `engrenage sync`, then `engrenage eslint:fix`
+
+- [`b188c90`](https://github.com/AUAUST/lib-js-engrenage/commit/b188c908dcd42997d04b1f0edc280ad36607afc8) Thanks [@apademide](https://github.com/apademide)! - - Generate a type-only barrel in each `types`, `ports` and `apis` role directory, `src/types/index.ts` included, importable through its exact `#` subpath import, `#tools/typescript/types` or `#types`
+  - Re-export a role's subdirectory barrels from its barrel as a namespace only when the role declares `categories`, otherwise flat, `export type` in a type-only role
+  - Fill a `@barrel <role>` block with one re-export of the role's own barrel when its directory holds one
+  - Rewrite an import of a module in a type-only role's directory or its subdirectories to that role's barrel, outside the directory, through the `auaust/import-type-barrels` lint rule and its autofix, so `import-x/no-duplicates` merges them: run `engrenage sync`, then `engrenage eslint:fix`
+
 ## 0.21.0
 
 ### Minor Changes
