@@ -364,3 +364,13 @@ entries:
     happened: "shape session committed #1136 work whose config-per-run placement departed from Decision 2 without revising or applying it"
     expected: review checks landed work against the issue Decisions and resumes or raises the gap before commit
     created: 2026-12-03T17:59:01Z
+  - id: IL-a1916b
+    subject: merged a suggested duplicate unchecked
+    happened: ran the merge friction add printed; FR-f8b6a2 recorded another subject
+    expected: merge only when the listed entry records the same thing
+    created: 2026-12-04T10:48:35Z
+  - id: IL-d6ef83
+    subject: worker briefed for a Problem issue
+    happened: "dispatched a worker for #1142, a Problem without Fix"
+    expected: debugger for wrong behavior within the Compass
+    created: 2026-12-04T10:48:36Z

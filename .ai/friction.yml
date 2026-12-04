@@ -55,6 +55,9 @@ taps:
   - {id: FR-37dbe0, at: 2026-12-03T18:45:57Z, note: cat -A on macOS}
   - {id: FR-c72c82, at: 2026-12-03T20:28:39Z, note: "help layout capture: stubbed isTTY again ignored NO_COLOR; stripped ANSI with perl"}
   - {id: FR-fdcc37, at: 2026-12-04T09:56:45Z, note: zsh = word expansion}
+  - {id: FR-f8b6a2, at: 2026-12-04T10:40:40Z, note: "cross-repo parent interscript#146 Planning blocks engrenage #1142"}
+  - {id: FR-98ed18, at: 2026-12-04T10:40:54Z, note: unquoted grep include glob}
+  - {id: FR-f8b6a2, at: 2026-12-04T10:48:36Z, note: "the earlier merge note about interscript#146 and #1142 was a mistaken merge; disregard it"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1216,3 +1219,18 @@ entries:
     tried: metalbrain chain after a release merge landed
     stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; offline frozen install
     created: 2026-12-04T10:14:45Z
+  - id: FR-a8c97b
+    subject: zsh equals-word expansion
+    tried: echo ======1139 as a separator
+    stopped: hook refused it; quoted the separator
+    created: 2026-12-04T10:40:39Z
+  - id: FR-534657
+    subject: esbuild binary not in node_modules/.bin
+    tried: running node_modules/.bin/esbuild for a JSX check
+    stopped: absent; ran it from node_modules/.pnpm/esbuild@0.28.2
+    created: 2026-12-04T10:56:02Z
+  - id: FR-609130
+    subject: test environment needs execution.syntax
+    tried: registering a test environment without execution
+    stopped: stderr warning failed the test; set execution.syntax
+    created: 2026-12-04T10:56:03Z

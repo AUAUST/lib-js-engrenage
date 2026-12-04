@@ -57,7 +57,7 @@ const library = `{
 }`;
 
 describe("syncPackageJson", () => {
-  test("writes the runtime, engines, bin and files fields from the config", async () => {
+  test("writes the runtime, engines, bin and files fields from the config, leaving out the tsconfig stubs of shipped directories", async () => {
     const { manifest } = await sync(
       library,
       {
@@ -83,7 +83,7 @@ describe("syncPackageJson", () => {
       bin: {
         cli: "./dist/bin/cli.mjs",
       },
-      files: ["dist", "data", "src"],
+      files: ["dist", "data", "src", "!src/tsconfig.json"],
     });
   });
 
@@ -99,19 +99,29 @@ describe("syncPackageJson", () => {
       "assets",
       "static",
       "src",
+      "!src/tsconfig.json",
     ]);
   });
 
   test("lists only the data directories that exist in files", async () => {
     const { manifest } = await sync(library, {});
 
-    expect((await manifest()).files).toEqual(["dist", "src"]);
+    expect((await manifest()).files).toEqual([
+      "dist",
+      "src",
+      "!src/tsconfig.json",
+    ]);
   });
 
   test("lists the changelog in files once it exists", async () => {
     const { manifest } = await sync(library, {}, { "CHANGELOG.md": "" });
 
-    expect((await manifest()).files).toEqual(["dist", "src", "CHANGELOG.md"]);
+    expect((await manifest()).files).toEqual([
+      "dist",
+      "src",
+      "CHANGELOG.md",
+      "!src/tsconfig.json",
+    ]);
   });
 
   test("keeps the other engines and devEngines keys and leaves bin alone without commands", async () => {

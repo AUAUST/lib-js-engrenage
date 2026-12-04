@@ -290,6 +290,9 @@ issues:
     - BL-e6103c
     - BL-e91cc1
     - BL-945811
+    - BL-071ccb
+    - BL-cb1518
+    - BL-39e0fb
 lefthook:
   purpose: Lefthook integration.
   entries:
@@ -340,6 +343,7 @@ records:
     - BL-cfc8c2
     - BL-bb0f35
     - BL-60b8f0
+    - BL-cc5744
 spec-migration:
   purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is expected to break and what must be handled before walks resume."
   entries:
@@ -481,6 +485,8 @@ typescript:
     - BL-caadcb
     - BL-60438b
     - BL-c94453
+    - BL-f2ab97
+    - BL-1de1b3
 utils:
   purpose: Shared helpers and their placement.
   entries:

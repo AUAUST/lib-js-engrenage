@@ -1,4 +1,6 @@
 purpose: "Generated tsconfigs: checks, variant resolution and shipped type declarations."
+taps:
+  - {id: BL-e32b84, at: 2026-12-04T10:55:55Z, note: tsconfig stubs (#1142) now record the files sync wrote under the tsconfig#stubs part of .engrenage/sync.json; instance tsconfigs could reuse that record}
 entries:
   - id: BL-540ba1
     title: Generate the `src.apis` declarations at build time instead of committing them.
@@ -135,3 +137,20 @@ entries:
       - src/project/structure/operations/listImportableEnvironments.ts:59
     want: Each program declares the API groups of the environments listImportableEnvironments reaches, as JSX settings already follow them
     created: 2026-11-26T20:48:00Z
+  - id: BL-f2ab97
+    title: Files placed at a scope root by file globs get no tsconfig.json carrying their environment's settings for tools reading only the nearest one
+    sites:
+      - src/tools/typescript/setup/syncTsconfigFiles.ts
+    want: Tools reading only the nearest tsconfig.json apply the right environment's settings to scope-root files such as *.config.ts
+    facts:
+      - Stubs go only in environment directories below a scope root; the root tsconfig.json is solution-style and carries no environment's settings (#1142)
+    created: 2026-12-04T10:55:55Z
+  - id: BL-1de1b3
+    title: A published workspace whose hand-written files lists an environment directory ships that directory's tsconfig.json stub
+    sites:
+      - src/tools/typescript/setup/syncWorkspaceFiles.ts
+      - src/workflows/sync/setup/syncPackageJson.ts
+    want: No published workspace ships a tsconfig.json extending a file it does not publish
+    facts:
+      - Sync derives files, with stub negations, for the root package only; workspace package.json files is never synced (#1142)
+    created: 2026-12-04T11:03:34Z

@@ -52,3 +52,9 @@ entries:
     facts:
       - tree labels carry no prose role, so the rich printer cannot tell a title is record text (src/nexus/reports/types/TreeNode.ts)
     created: 2026-12-03T20:13:34Z
+  - id: BL-cc5744
+    title: add suggests merging into an entry with an unrelated subject
+    want: Suggested duplicates share the subject
+    facts:
+      - friction add for a dispatch-hook refusal suggested merge into FR-f8b6a2, about issue publish
+    created: 2026-12-04T10:48:19Z

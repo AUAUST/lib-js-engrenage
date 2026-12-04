@@ -308,7 +308,8 @@
     "dist",
     "data",
     "src",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "!src/tsconfig.json"
   ],
   "dependencies": {
     "@eslint/js": "^10.0.1",

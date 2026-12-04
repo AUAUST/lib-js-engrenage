@@ -187,3 +187,28 @@ entries:
     facts:
       - drafts imports writes (writePlanningLogs), so writes cannot reach the lookup in drafts (layer order in project-map src)
     created: 2026-12-02T18:55:51Z
+  - id: BL-071ccb
+    title: An issue filed from another repository as a blocker becomes a sub-issue of the consumer issue, so its Planning gates local dispatch
+    sites:
+      - src/tools/github/issues/contract/utils/checkIssueReadiness.ts
+    want: A blocker filed from another repository blocks the consumer issue instead of nesting under it; a foreign ancestor never gates local readiness
+    facts:
+      - "interscript#146 held #1141 and #1142 as sub-issues, bodies saying blocker 1 and 2 (issues read 2026-12-04)"
+      - "debugger dispatch for #1142 refused: ancestor interscript#146 Planning open"
+    created: 2026-12-04T10:48:18Z
+  - id: BL-cb1518
+    title: No planning command changes issue relations alone, and detaching or blocking needs the parent's whole draft to pass its contract
+    sites:
+      - src/tools/github/issues/drafts/utils/checkExternalDraft.ts
+      - src/tools/github/issues/contract/operations/checkGithubCommand.ts
+    want: Sub-issue and blocked-by links edited by one command, across registered repositories, without republishing bodies
+    facts:
+      - "publish of interscript.146 draft refused: an external draft keeps only Context, Leads, Done when"
+      - the gh issue-read guard and cached copies lacking issue ids left the user to run the gh API calls
+    created: 2026-12-04T10:48:19Z
+  - id: BL-39e0fb
+    title: Cached issues keep parent, sub-issue and blocked-by links changed outside metalbrain
+    want: issue read reflects current links, or offers a refresh
+    facts:
+      - "after the gh relation change, issue read still showed #1142 under interscript#146 while the dispatch hook saw it detached"
+    created: 2026-12-04T10:48:19Z

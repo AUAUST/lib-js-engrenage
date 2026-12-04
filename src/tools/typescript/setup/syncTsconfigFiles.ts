@@ -13,13 +13,18 @@ import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync/index";
 import {
   isLeftAlone,
   toJsonValue,
+  toTsconfigSpecifier,
   type TsconfigTarget,
 } from "#project/tsconfig/index";
+import { listTsconfigStubs } from "#tools/typescript/operations/listTsconfigStubs";
 import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets";
 import { tsconfigProducers } from "#tools/typescript/operations/tsconfigProducers";
 import type { ManagedListOption } from "#foundation/options/index";
 import type { LoadedConfig } from "#project/config/index";
+import type { TsconfigStub } from "#tools/typescript/types/TsconfigStub";
 import type { File } from "#types/File";
+
+const stubsPart = "tsconfig#stubs";
 
 function listPaths({
   extends: extended,
@@ -189,10 +194,60 @@ async function listDeclaredTsconfigFiles(
   return files;
 }
 
+// @debt overwrites a hand-written `tsconfig.json` in an environment directory, which no record tells apart from a stub
+async function writeStub(config: LoadedConfig, { file, target }: TsconfigStub) {
+  const extended = toTsconfigSpecifier(file, target.file);
+
+  await config.context.filesystem.write(
+    file,
+    applyJsonEdits(
+      emptyObjectFile,
+      file,
+      [{ path: ["extends"], value: extended }],
+      jsonIndentation,
+    ),
+  );
+}
+
+async function syncTsconfigStubs(
+  config: LoadedConfig,
+  targets: readonly TsconfigTarget[],
+  stubs: readonly TsconfigStub[],
+) {
+  const filesystem = config.context.filesystem;
+
+  const recorded = await readGeneratedKeys(config, stubsPart);
+
+  const kept = new Set([
+    ...stubs.map(({ file }) => file),
+    ...targets.map(({ file }) => file),
+  ]);
+
+  for (const file of recorded ?? []) {
+    if (!kept.has(file) && (await filesystem.exists(file))) {
+      await filesystem.remove(file);
+    }
+  }
+
+  for (const stub of stubs) {
+    await writeStub(config, stub);
+  }
+
+  if (recorded !== undefined || stubs.length > 0) {
+    await writeGeneratedKeys(
+      config,
+      stubsPart,
+      stubs.map(({ file }) => file),
+    );
+  }
+}
+
 export async function syncTsconfigFiles(config: LoadedConfig) {
   const filesystem = config.context.filesystem;
 
   const targets = await listTsconfigTargets(config);
+
+  const stubs = await listTsconfigStubs(config, targets);
 
   const synced = new Set(targets.map(({ file }) => file));
 
@@ -205,4 +260,6 @@ export async function syncTsconfigFiles(config: LoadedConfig) {
   for (const target of targets) {
     await writeTsconfig(config, target);
   }
+
+  await syncTsconfigStubs(config, targets, stubs);
 }

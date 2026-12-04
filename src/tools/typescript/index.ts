@@ -12,6 +12,8 @@ export { syncWorkspaceFiles } from "#tools/typescript/setup/syncWorkspaceFiles";
 export { resolvePathAliases } from "#project/tsconfig/index";
 export { createLibraryCompiler } from "#tools/typescript/operations/createLibraryCompiler";
 export { formatModule } from "#tools/typescript/operations/formatModule";
+export { listTsconfigStubs } from "#tools/typescript/operations/listTsconfigStubs";
+export { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets";
 export { resolveDistTsconfig } from "#tools/typescript/operations/resolveDistTsconfig";
 export { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile";
 export { resolveTscArguments } from "#tools/typescript/operations/resolveTscArguments";
@@ -35,6 +37,7 @@ export type * from "#tools/typescript/types/DefineDeclarations";
 export type * from "#tools/typescript/types/ImportTarget";
 export type * from "#tools/typescript/types/ModuleMatcher";
 export type * from "#tools/typescript/types/SkippedInstance";
+export type * from "#tools/typescript/types/TsconfigStub";
 export type * from "#tools/typescript/types/TypescriptOptions";
 // @end
 export type { ApiGroup } from "#project/baseline/index";
