@@ -12,7 +12,7 @@ import {
 import { validate } from "#foundation/options";
 import { splitRepository, type GithubClient } from "#tools/github/issues/api";
 import { parseIssueBody } from "#tools/github/issues/contract";
-import { listPageSize } from "#tools/github/issues/reads/constants.ts";
+import { listPageSize } from "#tools/github/issues/reads/constants";
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
 import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository.ts";
 import type { LoadedConfig } from "#project/config";

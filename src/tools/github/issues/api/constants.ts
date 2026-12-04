@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { stateDirectory } from "#project/config/constants.ts";
+import { stateDirectory } from "#project/config/constants";
 import type { File } from "#types";
 
 export const githubApiVersion = "2026-03-10";

@@ -1,5 +1,5 @@
 // @barrel config/definers
-export { defineConfig } from "#workflows/config/config/defineConfig.ts";
+export { defineConfig } from "#workflows/config/config/defineConfig";
 // @end
 export {
   loadConfig,

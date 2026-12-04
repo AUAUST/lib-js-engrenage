@@ -1,7 +1,7 @@
 import { freeze, getOwn, keys } from "@auaust/toolkit/object";
 
 import { reconcileEnvironmentDirs } from "#batiment/scopes";
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { declareSection, type OutputOf } from "#foundation/options";
 import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";

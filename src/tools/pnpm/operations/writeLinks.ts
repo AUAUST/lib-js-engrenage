@@ -4,7 +4,7 @@ import { dirname } from "node:path";
 import { keys } from "@auaust/toolkit/object";
 
 import { resolve } from "#foundation/filesystem";
-import { linksFile } from "#tools/pnpm/constants.ts";
+import { linksFile } from "#tools/pnpm/constants";
 import type { Links } from "#tools/pnpm/types";
 import type { Directory } from "#types";
 

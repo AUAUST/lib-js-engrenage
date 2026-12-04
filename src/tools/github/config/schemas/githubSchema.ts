@@ -20,7 +20,7 @@ import { keys } from "@auaust/toolkit/object";
 
 import { declare, declareObject } from "#foundation/options";
 import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
-import { workflowSetNames } from "#tools/github/constants.ts";
+import { workflowSetNames } from "#tools/github/constants";
 import { parseManifestRepository } from "#tools/github/utils/parseManifestRepository.ts";
 import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 import type { ResolvedTraits } from "#project/presets";

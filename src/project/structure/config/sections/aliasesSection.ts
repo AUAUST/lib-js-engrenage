@@ -1,6 +1,6 @@
 import { getOwn, record } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { declareSection } from "#foundation/options";
 import {
   aliasesSchema,

@@ -1,5 +1,5 @@
 import { changesetsCli } from "#constants";
-import { configFile } from "#tools/changesets/constants.ts";
+import { configFile } from "#tools/changesets/constants";
 import { createPnpmInvocation } from "#tools/pnpm";
 import type { Step } from "#project/steps";
 

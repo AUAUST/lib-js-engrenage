@@ -6,8 +6,8 @@ import {
   listForeignPlacements,
   type EnvironmentPlacements,
 } from "#batiment/environments";
-import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
-import { fallbackLayer } from "#batiment/structure/constants.ts";
+import { namespaceMetadataFile } from "#batiment/scopes/constants";
+import { fallbackLayer } from "#batiment/structure/constants";
 import type { OptionSource, StructureDiagnostic } from "#batiment/report";
 import type { DeclaredStructure } from "#batiment/structure/types";
 import type { Directories, Directory } from "#types";

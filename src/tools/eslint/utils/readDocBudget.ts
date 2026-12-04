@@ -1,6 +1,6 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { roleContractDefaults } from "#batiment/roles/constants.ts";
+import { roleContractDefaults } from "#batiment/roles/constants";
 import type { Entity } from "#batiment/structure";
 import type { DocBudget } from "#project/docs";
 

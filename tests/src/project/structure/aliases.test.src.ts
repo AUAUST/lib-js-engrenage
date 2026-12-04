@@ -36,6 +36,11 @@ async function sync(config: string, files: Record<string, string> = {}) {
   };
 }
 
+const definers = {
+  name: "config",
+  roles: [{ name: "definers", file: "define<Domain>Config.ts" }],
+};
+
 const source = 'environments: { src: { execution: { globals: "node", syntax: 24 } } }';
 
 const bundled = (define: Record<string, string>) => {
@@ -100,11 +105,13 @@ describe("aliases", () => {
     expect(imports).not.toHaveProperty("#git/*");
   });
 
-  test("keys each domain index and each role barrel exactly, but no module named like an index", async () => {
+  test("keys each domain index, each role barrel and each file a role names exactly, but no module named like an index", async () => {
     const { read } = await sync(
-      `{ preset: "library", ${source}, src: { roles: ${JSON.stringify([types({ index: true })])}, structure: { namespaces: { tools: {} } } } }`,
+      `{ preset: "library", ${source}, src: { roles: ${JSON.stringify([types({ index: true }), definers])}, structure: { namespaces: { tools: {} } } } }`,
       {
         "src/tools/git/index.ts": "",
+        "src/tools/git/config/defineGitConfig.ts": "",
+        "src/tools/git/config/gitSection.ts": "",
         "src/tools/git/hooks/index.ts": "",
         "src/tools/git/hooks/constants.ts": "",
         "src/tools/git/types/Hook.ts": "",
@@ -118,12 +125,28 @@ describe("aliases", () => {
     expect(imports).toMatchObject({
       "#tools/*": "./src/tools/*",
       "#tools/git": "./src/tools/git/index.ts",
+      "#tools/git/config/defineGitConfig": "./src/tools/git/config/defineGitConfig.ts",
       "#tools/git/hooks": "./src/tools/git/hooks/index.ts",
+      "#tools/git/hooks/constants": "./src/tools/git/hooks/constants.ts",
       "#tools/git/types": "./src/tools/git/types/index.ts",
       "#tools/git/types/nested": "./src/tools/git/types/nested/index.ts",
     });
 
     expect(imports).not.toHaveProperty("#tools/git/utils");
+    expect(imports).not.toHaveProperty("#tools/git/config/gitSection");
+  });
+
+  test("fails on a file a role names colliding with a sub-domain's key", async () => {
+    await expect(
+      sync(
+        `{ preset: "library", ${source}, src: { structure: { namespaces: { tools: {} } } } }`,
+        {
+          "src/tools/git/index.ts": "",
+          "src/tools/git/constants.ts": "",
+          "src/tools/git/constants/index.ts": "",
+        },
+      ),
+    ).rejects.toThrow(/Alias #tools\/git\/constants is declared by/);
   });
 
   test("fails on a src entry colliding with a root alias", async () => {

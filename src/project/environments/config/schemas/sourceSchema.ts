@@ -5,7 +5,7 @@ import { aliasesSchema } from "#project/environments/config/schemas/aliasesSchem
 import {
   defaultSourceDirectories,
   disabledCodeEnvironment,
-} from "#project/environments/constants.ts";
+} from "#project/environments/constants";
 import { exposedFilesSchema } from "#project/package";
 
 export const sourceSchema = declareObject(

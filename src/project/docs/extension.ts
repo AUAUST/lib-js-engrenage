@@ -1,4 +1,4 @@
-import { tagSetEntry } from "#project/docs/constants.ts";
+import { tagSetEntry } from "#project/docs/constants";
 import type { Extension } from "#project/config";
 
 /**

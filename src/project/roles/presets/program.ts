@@ -1,5 +1,5 @@
 import { createRolePreset } from "#batiment/roles";
-import { programRoleName } from "#batiment/roles/constants.ts";
+import { programRoleName } from "#batiment/roles/constants";
 
 /**
  * Preset of the role of `program.ts` files, each default-exporting a program the

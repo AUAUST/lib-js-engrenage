@@ -3,7 +3,7 @@ import {
   partSeparator,
   qualifiedReferenceSource,
   roadmapSection,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
 import { stripExternalWriteMarker } from "#tools/github/issues/contract/utils/stripExternalWriteMarker.ts";
 import type { ParsedIssueBody } from "#tools/github/issues/contract/types";

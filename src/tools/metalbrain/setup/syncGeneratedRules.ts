@@ -6,7 +6,7 @@ import {
   endMarker,
   markdownBlocks,
   rulesDirectory,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";

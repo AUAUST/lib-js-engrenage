@@ -23,7 +23,7 @@ import {
   agentOutcomes,
   standardTier,
   unknownModel,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
 import type { AgentRun } from "#metalbrain/runtimes/types";
 import type { File } from "#types";

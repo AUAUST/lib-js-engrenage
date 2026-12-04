@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
 import { defineLogGroup, search } from "#bin/metalbrain/logs";
-import { logKinds } from "#metalbrain/logs/constants.ts";
+import { logKinds } from "#metalbrain/logs/constants";
 import { CommandUsageError } from "#nexus/cli";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";

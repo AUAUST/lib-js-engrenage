@@ -3,7 +3,7 @@ import { posix, relative } from "node:path";
 
 import { successMessage } from "#constants";
 import { pathExists, resolve, toPosixPath } from "#foundation/filesystem";
-import { globCharacters } from "#foundation/filesystem/constants.ts";
+import { globCharacters } from "#foundation/filesystem/constants";
 import { resolveBinary, runNodeFile } from "#foundation/processes";
 import { getRunContext } from "#nexus/cli";
 import { loadRunConfig } from "#tools/nexus";

@@ -1,9 +1,6 @@
 import type { Scope } from "eslint";
 
-import {
-  freshTypes,
-  reassignableKinds,
-} from "#tools/eslint/effects/constants.ts";
+import { freshTypes, reassignableKinds } from "#tools/eslint/effects/constants";
 import { unwrapExpression } from "#tools/eslint/effects/utils/unwrapExpression.ts";
 import type { SyntaxNode } from "#tools/eslint/effects/types";
 

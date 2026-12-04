@@ -10,11 +10,11 @@ import {
   relocateInstructionReference,
   type InstructionRegistry,
 } from "#metalbrain/instructions";
-import { metalbrain } from "#metalbrain/instructions/constants.ts";
+import { metalbrain } from "#metalbrain/instructions/constants";
 import {
   formerCodexFiles,
   skillFileName,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";

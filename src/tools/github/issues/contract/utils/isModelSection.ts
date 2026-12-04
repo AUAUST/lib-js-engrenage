@@ -1,4 +1,4 @@
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants";
 
 const planSections = new Set<string>([
   ...issueContracts.plan.sections,

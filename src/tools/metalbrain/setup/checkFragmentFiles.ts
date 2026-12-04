@@ -4,7 +4,7 @@ import {
 } from "#metalbrain/instructions";
 import { throwViolations } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
-import { addRuleCommand } from "#tools/metalbrain/constants.ts";
+import { addRuleCommand } from "#tools/metalbrain/constants";
 import { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules.ts";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";

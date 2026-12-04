@@ -8,7 +8,7 @@ import {
   reconcileEnvironmentDirs,
   type EnvironmentClaim,
 } from "#batiment/scopes";
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import type { Filesystem } from "#foundation/filesystem";
 import type { Directories, Directory, Globs } from "#types";
 

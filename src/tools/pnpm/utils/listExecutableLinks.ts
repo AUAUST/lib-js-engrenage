@@ -3,10 +3,7 @@ import { join, relative } from "node:path";
 import { entries } from "@auaust/toolkit/object";
 import { isString } from "@auaust/toolkit/string";
 
-import {
-  executablesDirectory,
-  modulesDirectory,
-} from "#tools/pnpm/constants.ts";
+import { executablesDirectory, modulesDirectory } from "#tools/pnpm/constants";
 import type { PackageManifest } from "#tools/pnpm/types";
 import type { Directory } from "#types";
 

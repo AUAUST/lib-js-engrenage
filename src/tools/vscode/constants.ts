@@ -1,13 +1,13 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { environmentMetadataFile } from "#batiment/environments/constants.ts";
+import { environmentMetadataFile } from "#batiment/environments/constants";
 import {
   domainMetadataFile,
   namespaceMetadataFile,
   workspaceMetadataFile,
-} from "#batiment/scopes/constants.ts";
+} from "#batiment/scopes/constants";
 import { engrenage, eslint, prettier, typescript } from "#constants";
-import { eslintFlags } from "#tools/eslint/constants.ts";
+import { eslintFlags } from "#tools/eslint/constants";
 import type { Integration } from "#tools/vscode/types";
 import type { File } from "#types";
 

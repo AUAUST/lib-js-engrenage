@@ -1,4 +1,4 @@
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import type { EnvironmentInstance } from "#batiment/environments";
 
 /**

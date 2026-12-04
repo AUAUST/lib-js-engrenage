@@ -23,15 +23,15 @@ import {
   writeJsonValue,
   type JsonEdit,
 } from "#foundation/json";
-import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { emptyObjectFile } from "#foundation/json/constants";
 import { validate } from "#foundation/options";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import {
   eslintIntegration,
   extensionsFile,
   metadataSchemas,
   settingsFile,
-} from "#tools/vscode/constants.ts";
+} from "#tools/vscode/constants";
 import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Integration } from "#tools/vscode/types";

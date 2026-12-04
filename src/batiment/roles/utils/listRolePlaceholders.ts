@@ -1,7 +1,7 @@
 import { isString } from "@auaust/toolkit";
 import { toArray } from "@auaust/toolkit/array";
 
-import { rolePlaceholderPattern } from "#batiment/roles/constants.ts";
+import { rolePlaceholderPattern } from "#batiment/roles/constants";
 import type { Glob, Globs } from "#types";
 
 export function listRolePlaceholders(globs: Glob | Globs): string[] {

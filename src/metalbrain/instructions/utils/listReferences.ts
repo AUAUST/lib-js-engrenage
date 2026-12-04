@@ -1,5 +1,5 @@
 import { listBlockMarkers } from "#foundation/blocks";
-import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
+import { markdownBlocks } from "#metalbrain/instructions/constants";
 
 // @debt counts reference markers inside code, unlike listInstructionMarkers; syncBlocks fills those too, so one definition of an instruction's markers is missing
 /**

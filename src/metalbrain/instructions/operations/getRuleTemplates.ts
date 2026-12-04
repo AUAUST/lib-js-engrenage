@@ -1,7 +1,7 @@
 import {
   ruleFrontmatterKeys,
   rulesDirectory,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
 import { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";
 import type {

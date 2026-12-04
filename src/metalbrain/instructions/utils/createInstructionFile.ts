@@ -1,6 +1,6 @@
 import { stringify } from "yaml";
 
-import { endMarker } from "#metalbrain/instructions/constants.ts";
+import { endMarker } from "#metalbrain/instructions/constants";
 import { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
 
 /**

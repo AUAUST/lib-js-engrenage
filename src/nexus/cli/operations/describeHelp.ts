@@ -6,7 +6,7 @@ import {
   helpCommandName,
   reservedHelpOptions,
   versionHelpOption,
-} from "#nexus/cli/constants.ts";
+} from "#nexus/cli/constants";
 import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
 import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";

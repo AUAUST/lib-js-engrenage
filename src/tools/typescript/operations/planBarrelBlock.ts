@@ -10,7 +10,7 @@ import {
   type NamespaceStructure,
   type StructureNode,
 } from "#batiment/structure";
-import { domainsBlock } from "#tools/typescript/constants.ts";
+import { domainsBlock } from "#tools/typescript/constants";
 import { createModuleMatcher } from "#tools/typescript/operations/createModuleMatcher.ts";
 import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules.ts";
 import { listDomainModules } from "#tools/typescript/operations/listDomainModules.ts";

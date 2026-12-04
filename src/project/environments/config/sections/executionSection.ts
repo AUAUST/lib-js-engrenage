@@ -21,11 +21,11 @@ import {
   resolveNodeRuntime,
   type Runtime,
 } from "#project/baseline";
-import { apiGroups } from "#project/baseline/constants.ts";
+import { apiGroups } from "#project/baseline/constants";
 import {
   executionGlobals,
   moduleFormats,
-} from "#project/environments/constants.ts";
+} from "#project/environments/constants";
 import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
 import type { Reporter } from "#nexus/reports";
 import type { ConfigResolver } from "#project/config";

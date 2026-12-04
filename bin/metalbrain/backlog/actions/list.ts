@@ -1,4 +1,4 @@
-import { backlog } from "#metalbrain/backlog/constants.ts";
+import { backlog } from "#metalbrain/backlog/constants";
 import { formatRecordDetailTree, formatRecordTree } from "#metalbrain/kinds";
 import { listRecords } from "#metalbrain/records";
 import { getRunContext } from "#nexus/cli";

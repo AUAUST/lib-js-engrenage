@@ -15,11 +15,11 @@ import { record } from "@auaust/toolkit/object";
 
 import { resolveWithin } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import {
   githubSnapshotFile,
   scopesHeader,
-} from "#tools/github/issues/api/constants.ts";
+} from "#tools/github/issues/api/constants";
 import { fetchRepositoryLabels } from "#tools/github/issues/api/operations/fetchRepositoryLabels.ts";
 import { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScopes.ts";
 import { splitRepository } from "#tools/github/issues/api/utils/splitRepository.ts";

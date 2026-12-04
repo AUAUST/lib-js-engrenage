@@ -1,6 +1,6 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { runPhases, verbosityFlags } from "#nexus/cli/constants.ts";
+import { runPhases, verbosityFlags } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { createRun } from "#nexus/cli/operations/createRun.ts";
 import { dropClosedOutput } from "#nexus/cli/operations/dropClosedOutput.ts";

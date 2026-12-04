@@ -1,4 +1,4 @@
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants";
 import { findTypeMeaning } from "#tools/github/issues/contract/utils/findTypeMeaning.ts";
 import type {
   ContractMeaning,

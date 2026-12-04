@@ -4,7 +4,7 @@ import { resolveListOption } from "#foundation/options";
 import {
   handoffsDirectory,
   reportsDirectory,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import { readIgnorePatterns } from "#tools/git";
 import { issueDraftsDirectory } from "#tools/github";
 import type { LoadedConfig } from "#project/config";

@@ -8,7 +8,7 @@ import { packageJsonFile } from "#constants";
 import { isMissingError, readJsonFile } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { checkBuildSources } from "#project/build";
-import { modulesDirectory } from "#tools/pnpm/constants.ts";
+import { modulesDirectory } from "#tools/pnpm/constants";
 import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";

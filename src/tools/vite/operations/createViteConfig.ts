@@ -5,7 +5,7 @@ import { isNonEmptyArray } from "@auaust/toolkit/array";
 import { project as pluginPrefix } from "#constants";
 import { resolveWithin } from "#foundation/filesystem";
 import { resolveBuildTarget } from "#project/baseline";
-import { emittedManifestFile } from "#project/build/constants.ts";
+import { emittedManifestFile } from "#project/build/constants";
 import { relativeToScope, type LoadedConfig } from "#project/config";
 import {
   createDefine,

@@ -1,4 +1,4 @@
-import { contextEvents } from "#metalbrain/runtimes/hooks/constants.ts";
+import { contextEvents } from "#metalbrain/runtimes/hooks/constants";
 import type { FailOpenOutput } from "#metalbrain/runtimes/types";
 
 /**

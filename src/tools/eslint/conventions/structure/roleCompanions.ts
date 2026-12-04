@@ -2,7 +2,7 @@ import { globSync } from "node:fs";
 import { basename, extname } from "node:path";
 
 import { fillRolePlaceholders } from "#batiment/roles";
-import { indexRoleName } from "#batiment/roles/constants.ts";
+import { indexRoleName } from "#batiment/roles/constants";
 import { relativeWithin } from "#foundation/filesystem";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";

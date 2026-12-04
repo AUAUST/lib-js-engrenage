@@ -11,7 +11,7 @@ import {
 import {
   closeReasonParameters,
   issueContracts,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";

@@ -1,6 +1,6 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { typeMeanings } from "#tools/github/issues/contract/constants.ts";
+import { typeMeanings } from "#tools/github/issues/contract/constants";
 import type {
   ContractNames,
   IssueType,

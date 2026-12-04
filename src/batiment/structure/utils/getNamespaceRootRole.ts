@@ -1,4 +1,4 @@
-import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
+import { entryRoleName, indexRoleName } from "#batiment/roles/constants";
 import type { ResolvedRoles } from "#batiment/roles";
 import type { NamespaceStructure } from "#batiment/structure/types";
 

@@ -3,7 +3,7 @@ import { stringify } from "yaml";
 import {
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants.ts";
+} from "#metalbrain/records/constants";
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types";

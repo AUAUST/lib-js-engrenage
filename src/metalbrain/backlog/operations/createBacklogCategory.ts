@@ -3,7 +3,7 @@ import {
   backlogDirectory,
   legacyBacklogExtension,
   legacyBacklogIndex,
-} from "#metalbrain/backlog/constants.ts";
+} from "#metalbrain/backlog/constants";
 import { createRecordGroup } from "#metalbrain/records";
 import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types";

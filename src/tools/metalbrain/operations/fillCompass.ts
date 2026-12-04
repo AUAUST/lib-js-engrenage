@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 import { resolveDataFile } from "#foundation/data";
-import { missingCompassTemplate } from "#tools/metalbrain/constants.ts";
+import { missingCompassTemplate } from "#tools/metalbrain/constants";
 import type { LoadedConfig } from "#project/config";
 
 export async function fillCompass(config: LoadedConfig): Promise<string> {

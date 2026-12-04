@@ -9,7 +9,7 @@ import {
   fieldMeanings,
   optionMeanings,
   typeMeanings,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import type { NamedMeaning } from "#tools/github/issues/contract";
 
 const closeReasonSchema = picklist(

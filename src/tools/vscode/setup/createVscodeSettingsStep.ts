@@ -1,4 +1,4 @@
-import { settingsFile } from "#tools/vscode/constants.ts";
+import { settingsFile } from "#tools/vscode/constants";
 import { syncVscodeFiles } from "#tools/vscode/setup/syncVscodeFiles.ts";
 import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
 import type { Step } from "#project/steps";

@@ -4,7 +4,7 @@ import {
   declareObject,
   directorySchema,
 } from "#foundation/options";
-import { defaultStaticDirectories } from "#project/environments/constants.ts";
+import { defaultStaticDirectories } from "#project/environments/constants";
 import type { ResolvedTraits } from "#project/presets";
 
 export const staticSchema = declareObject(

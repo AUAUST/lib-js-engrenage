@@ -9,7 +9,7 @@ import {
   backlog,
   backlogRecordIndex,
   legacyBacklogIndex,
-} from "#metalbrain/backlog/constants.ts";
+} from "#metalbrain/backlog/constants";
 import {
   createInstructionFile,
   formatReferenceMarker,
@@ -30,7 +30,7 @@ import {
   mainSharedDirectory,
   mainSharedFiles,
   retiredRules,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import {
   backfillRecordCreation,
   renameLegacyRecordIds,
@@ -44,8 +44,8 @@ import {
   removeCodexFiles,
   type ResolvedAgents,
 } from "#metalbrain/runtimes";
-import { skillFileName } from "#metalbrain/runtimes/constants.ts";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { skillFileName } from "#metalbrain/runtimes/constants";
+import { jsonIndentation } from "#project/format/constants";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";

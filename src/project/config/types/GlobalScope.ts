@@ -1,3 +1,3 @@
-import type { globalScopes } from "#project/config/constants.ts";
+import type { globalScopes } from "#project/config/constants";
 
 export type GlobalScope = (typeof globalScopes)[number];

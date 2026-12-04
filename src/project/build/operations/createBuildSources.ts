@@ -7,7 +7,7 @@ import {
   relativeWithin,
   resolveWithin,
 } from "#foundation/filesystem";
-import { buildSourcesFile } from "#project/build/constants.ts";
+import { buildSourcesFile } from "#project/build/constants";
 import { digestSources } from "#project/build/operations/digestSources.ts";
 import type { Directory, File } from "#types";
 

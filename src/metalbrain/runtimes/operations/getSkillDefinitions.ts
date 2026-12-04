@@ -7,7 +7,7 @@ import {
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import { skillSchema } from "#metalbrain/runtimes/config/schemas/skillSchema.ts";
-import { skillFileName } from "#metalbrain/runtimes/constants.ts";
+import { skillFileName } from "#metalbrain/runtimes/constants";
 import type { Directory } from "#types";
 
 export async function getSkillDefinitions(config: {

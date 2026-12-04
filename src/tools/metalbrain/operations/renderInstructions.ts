@@ -1,5 +1,5 @@
 import { runSync, settleChanges } from "#project/sync";
-import { agentsTarget } from "#tools/metalbrain/constants.ts";
+import { agentsTarget } from "#tools/metalbrain/constants";
 import type { LoadedConfig } from "#project/config";
 
 /**

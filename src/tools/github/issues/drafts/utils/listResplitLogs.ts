@@ -3,7 +3,7 @@ import {
   renderReference,
   type IssueLocation,
 } from "#tools/github/issues/contract";
-import { resplitLog } from "#tools/github/issues/contract/constants.ts";
+import { resplitLog } from "#tools/github/issues/contract/constants";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import type {

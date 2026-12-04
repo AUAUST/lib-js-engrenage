@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { legacyBacklogIndex } from "#metalbrain/backlog/constants.ts";
+import { legacyBacklogIndex } from "#metalbrain/backlog/constants";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { collectChanges, runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";

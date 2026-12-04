@@ -1,7 +1,7 @@
 import {
   planningSection,
   questionsSection,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import { hasSection } from "#tools/github/issues/contract/utils/hasSection.ts";
 import type { ParsedIssueBody } from "#tools/github/issues/contract/types";
 

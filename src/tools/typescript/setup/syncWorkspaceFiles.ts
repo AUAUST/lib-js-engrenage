@@ -2,10 +2,10 @@ import { posix } from "node:path";
 
 import { getOwn } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { packageJsonFile } from "#constants";
-import { emptyObjectFile } from "#foundation/json/constants.ts";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { emptyObjectFile } from "#foundation/json/constants";
+import { jsonIndentation } from "#project/format/constants";
 import {
   createScopeFields,
   writePackageJsonValue,

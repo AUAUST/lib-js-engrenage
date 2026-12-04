@@ -2,7 +2,7 @@ import { posix } from "node:path";
 
 import { isString } from "@auaust/toolkit";
 
-import { indexRoleName } from "#batiment/roles/constants.ts";
+import { indexRoleName } from "#batiment/roles/constants";
 import { isWithin, resolve } from "#foundation/filesystem";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import type { EntityIndex, ResolvedSpecifier } from "#batiment/structure";

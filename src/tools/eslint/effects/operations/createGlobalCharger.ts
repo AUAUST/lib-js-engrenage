@@ -9,7 +9,7 @@ import {
   ecmascriptGlobals,
   globalObject,
   typeNodeTypes,
-} from "#tools/eslint/effects/constants.ts";
+} from "#tools/eslint/effects/constants";
 import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
 import type { PendingCharge, SyntaxNode } from "#tools/eslint/effects/types";
 

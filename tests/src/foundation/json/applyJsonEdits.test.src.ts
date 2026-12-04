@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { applyJsonEdits } from "#foundation/json/utils/applyJsonEdits.ts";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 
 const content = `{
   "compilerOptions": {

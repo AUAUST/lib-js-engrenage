@@ -1,4 +1,4 @@
-import { indexRoleName } from "#batiment/roles/constants.ts";
+import { indexRoleName } from "#batiment/roles/constants";
 import { checkBoundary } from "#batiment/structure/utils/checkBoundary.ts";
 import type {
   BoundaryViolation,

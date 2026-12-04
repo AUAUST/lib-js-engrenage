@@ -1,5 +1,5 @@
-import { agentsFile } from "#metalbrain/instructions/constants.ts";
-import { claudeFile } from "#metalbrain/runtimes/constants.ts";
+import { agentsFile } from "#metalbrain/instructions/constants";
+import { claudeFile } from "#metalbrain/runtimes/constants";
 import type { Step } from "#project/steps";
 
 export function createClaudeStep(): Step {

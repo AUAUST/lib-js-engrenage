@@ -1,4 +1,4 @@
-import { jscpd } from "#tools/jscpd/constants.ts";
+import { jscpd } from "#tools/jscpd/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

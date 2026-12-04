@@ -4,7 +4,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage } from "#constants";
-import { lockfileIgnores } from "#tools/git/constants.ts";
+import { lockfileIgnores } from "#tools/git/constants";
 import type { Options } from "#tools/prettier/types";
 import type { GlobGroup, Globs } from "#types";
 

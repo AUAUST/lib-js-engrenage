@@ -2,8 +2,8 @@ import { stringify } from "yaml";
 
 import { isString } from "@auaust/toolkit";
 
-import { backlogReferenceFiles } from "#metalbrain/backlog/constants.ts";
-import { recordKinds } from "#metalbrain/kinds/constants.ts";
+import { backlogReferenceFiles } from "#metalbrain/backlog/constants";
+import { recordKinds } from "#metalbrain/kinds/constants";
 import {
   createRecordId,
   isLegacyRecordId,
@@ -13,7 +13,7 @@ import {
   writeRecordIndex,
   type RecordKind,
 } from "#metalbrain/records";
-import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
+import { renamedRecordIdsFile } from "#metalbrain/records/constants";
 import type { Filesystem } from "#foundation/filesystem";
 import type { File, Globs } from "#types";
 

@@ -3,7 +3,7 @@ import {
   resolveCurrentRepository,
   type GithubClient,
 } from "#tools/github/issues/api";
-import { issueCache } from "#tools/github/issues/reads/constants.ts";
+import { issueCache } from "#tools/github/issues/reads/constants";
 import type { LoadedConfig } from "#project/config";
 import type { IssueReadContext } from "#tools/github/issues/reads/types";
 

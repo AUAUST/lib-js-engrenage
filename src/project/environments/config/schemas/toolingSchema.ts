@@ -10,7 +10,7 @@ import {
 import {
   defaultToolingDirectories,
   defaultToolingFiles,
-} from "#project/environments/constants.ts";
+} from "#project/environments/constants";
 
 export const toolingSchema = declareObject(
   {

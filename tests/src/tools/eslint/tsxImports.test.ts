@@ -15,6 +15,7 @@ async function createLinter() {
     {
       "src/project/feature/index.ts": exported,
       "src/project/feature/CardView.tsx": exported,
+      "src/project/feature/constants.ts": exported,
       "src/project/feature/utils/format.ts": exported,
       "src/project/other/index.ts": exported,
     },
@@ -98,18 +99,21 @@ describe("tsx module imports", () => {
     },
   );
 
-  test("name a domain index by its exact key", async () => {
+  test.each([
+    ["#project/feature/index.ts", "#project/feature"],
+    ["#project/feature/constants.ts", "#project/feature/constants"],
+  ])("name %s by its exact key", async (specifier, fixed) => {
     const lint = await createLinter();
 
     expect(
       await lint(
         "src/project/other/index.ts",
-        'export { value } from "#project/feature/index.ts";\n',
+        `export { value } from "${specifier}";\n`,
       ),
     ).toContainEqual({
       ruleId: "auaust/import-extensions",
-      message: "Import `#project/feature`: the `imports` key naming `#project/feature/index.ts` exactly.",
-      fix: '"#project/feature"',
+      message: `Import \`${fixed}\`: the \`imports\` key naming \`${specifier}\` exactly.`,
+      fix: `"${fixed}"`,
     });
   });
 });

@@ -10,7 +10,7 @@ import {
   lockfileIgnores,
   logIgnores,
   osIgnores,
-} from "#tools/git/constants.ts";
+} from "#tools/git/constants";
 import type { GlobGroup, IgnorePresets } from "#types";
 
 async function createUncommittedIgnores(

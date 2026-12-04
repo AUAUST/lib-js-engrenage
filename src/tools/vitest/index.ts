@@ -5,7 +5,7 @@ export { createVitestStep } from "#tools/vitest/setup/createVitestStep.ts";
 // @end
 
 // @barrel config/definers
-export { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig.ts";
+export { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig";
 // @end
 
 export { createVitestConfig } from "#tools/vitest/operations/createVitestConfig.ts";

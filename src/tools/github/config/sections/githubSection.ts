@@ -4,7 +4,7 @@ import { freeze, mapValues } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
 import { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
-import { defaultLabelColor } from "#tools/github/constants.ts";
+import { defaultLabelColor } from "#tools/github/constants";
 import type { ConfigResolver } from "#project/config";
 import type { Label, ResolvedGithub } from "#tools/github/types";
 

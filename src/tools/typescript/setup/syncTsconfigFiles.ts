@@ -3,12 +3,12 @@ import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
 import { applyJsonEdits, type JsonEdit } from "#foundation/json";
-import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { emptyObjectFile } from "#foundation/json/constants";
 import {
   listTsconfigRegistrations,
   resolveEnvironmentTsconfig,
 } from "#project/environments";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync";
 import {
   isLeftAlone,

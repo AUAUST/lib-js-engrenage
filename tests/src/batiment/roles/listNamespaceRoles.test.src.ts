@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { noEffects } from "#batiment/effects/constants.ts";
+import { noEffects } from "#batiment/effects/constants";
 import { listNamespaceRoles, resolveRoles } from "#batiment/roles";
 import { actions, executable, index, utils } from "#project/roles";
 

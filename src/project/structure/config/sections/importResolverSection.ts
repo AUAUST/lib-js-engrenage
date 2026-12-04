@@ -4,7 +4,7 @@ import { posix } from "node:path";
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { entries, record } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { packageJsonFile } from "#constants";
 import { resolve } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";

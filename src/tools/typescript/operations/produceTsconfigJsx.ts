@@ -7,7 +7,7 @@ import {
   type ImportableEnvironment,
 } from "#project/structure";
 import { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema.ts";
-import { jsxFlavours, typescript } from "#tools/typescript/constants.ts";
+import { jsxFlavours, typescript } from "#tools/typescript/constants";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
 import type { JsonEdit } from "#foundation/json";
 import type { ConfigResolver, LoadedConfig } from "#project/config";

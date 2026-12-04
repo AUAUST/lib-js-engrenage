@@ -7,7 +7,7 @@ import {
   writeJsonValue,
   type JsonIndentation,
 } from "#foundation/json";
-import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { emptyObjectFile } from "#foundation/json/constants";
 import { validate } from "#foundation/options";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";

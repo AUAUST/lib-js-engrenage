@@ -10,7 +10,7 @@ import {
   codegenTitle,
   defaultIgnores,
   prettierDefaultIgnores,
-} from "#tools/prettier/constants.ts";
+} from "#tools/prettier/constants";
 import type { GlobGroup, IgnorePresets } from "#types";
 
 async function createProjectPrettierIgnores(

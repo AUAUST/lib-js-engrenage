@@ -5,7 +5,7 @@ import {
   debuggerBlockingOptions,
   issueContracts,
   planningSection,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import { checkBlockersField } from "#tools/github/issues/contract/utils/checkBlockersField.ts";
 import { checkIssueAudience } from "#tools/github/issues/contract/utils/checkIssueAudience.ts";
 import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";

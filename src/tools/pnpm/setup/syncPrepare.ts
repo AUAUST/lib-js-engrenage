@@ -8,9 +8,9 @@ import {
   readShellLiteral,
   type ShellCommand,
 } from "#foundation/shell";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package";
-import { restoreLinksCommand } from "#tools/pnpm/constants.ts";
+import { restoreLinksCommand } from "#tools/pnpm/constants";
 import type { LoadedConfig } from "#project/config";
 
 const prepareLocation: [string, string] = ["scripts", "prepare"];

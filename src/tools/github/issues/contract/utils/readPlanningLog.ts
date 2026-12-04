@@ -1,4 +1,4 @@
-import { planningLogs } from "#tools/github/issues/contract/constants.ts";
+import { planningLogs } from "#tools/github/issues/contract/constants";
 import { listLogLines } from "#tools/github/issues/contract/utils/listLogLines.ts";
 import type { PlanningLog } from "#tools/github/issues/contract/types";
 

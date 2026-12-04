@@ -12,13 +12,13 @@ import {
   entryRoleName,
   indexRoleName,
   noRoles,
-} from "#batiment/roles/constants.ts";
+} from "#batiment/roles/constants";
 import {
   listNamespaces,
   type ScopeTree,
   type TestVariant,
 } from "#batiment/scopes";
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { classifyEntityFile } from "#batiment/structure/utils/classifyEntityFile.ts";
 import { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
 import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";

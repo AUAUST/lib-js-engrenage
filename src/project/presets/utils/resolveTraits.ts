@@ -1,7 +1,7 @@
 import { includes } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
-import { traits } from "#project/presets/constants.ts";
+import { traits } from "#project/presets/constants";
 import type {
   ResolvedTraitAdjustments,
   ResolvedTraits,

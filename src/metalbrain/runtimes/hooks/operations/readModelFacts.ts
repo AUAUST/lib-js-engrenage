@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 
-import { modelFactsSpecifier } from "#metalbrain/runtimes/hooks/constants.ts";
+import { modelFactsSpecifier } from "#metalbrain/runtimes/hooks/constants";
 import { parseModelFacts } from "#metalbrain/runtimes/hooks/utils/parseModelFacts.ts";
 import type { ModelFacts } from "#metalbrain/runtimes/types";
 

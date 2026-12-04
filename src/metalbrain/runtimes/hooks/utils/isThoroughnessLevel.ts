@@ -1,4 +1,4 @@
-import { thoroughnessLevels } from "#metalbrain/runtimes/hooks/constants.ts";
+import { thoroughnessLevels } from "#metalbrain/runtimes/hooks/constants";
 import type { ThoroughnessLevel } from "#metalbrain/runtimes/types";
 
 /**

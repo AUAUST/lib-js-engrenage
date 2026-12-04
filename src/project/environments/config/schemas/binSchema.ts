@@ -7,7 +7,7 @@ import { declareCodeEnvironment } from "#project/environments/config/declarers/d
 import {
   defaultBinDirectories,
   disabledCodeEnvironment,
-} from "#project/environments/constants.ts";
+} from "#project/environments/constants";
 
 export const binSchema = declareObject(
   {

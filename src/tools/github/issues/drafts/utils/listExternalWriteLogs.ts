@@ -1,4 +1,4 @@
-import { externalWriteLog } from "#tools/github/issues/contract/constants.ts";
+import { externalWriteLog } from "#tools/github/issues/contract/constants";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { isExternalWrite } from "#tools/github/issues/drafts/utils/isExternalWrite.ts";
 import type { IssueLocation } from "#tools/github/issues/contract";

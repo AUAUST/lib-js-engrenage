@@ -2,7 +2,7 @@ import type { RoadmapEntry } from "#tools/github/issues/contract";
 import type {
   claimStates,
   draftStates,
-} from "#tools/github/issues/drafts/constants.ts";
+} from "#tools/github/issues/drafts/constants";
 
 export interface DraftManifest {
   readonly title: string;

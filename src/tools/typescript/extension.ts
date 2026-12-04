@@ -6,7 +6,7 @@ import {
   typescript,
   typescriptBlocks,
   typescriptExtensions,
-} from "#tools/typescript/constants.ts";
+} from "#tools/typescript/constants";
 import type { Extension, FileLocation } from "#project/config";
 import type { File } from "#types";
 

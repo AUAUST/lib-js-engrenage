@@ -9,7 +9,7 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { stateDirectory } from "#project/config/constants.ts";
+import { stateDirectory } from "#project/config/constants";
 import type { File } from "#types";
 
 export const syncRecordFile = `${stateDirectory}/sync.json` satisfies File;

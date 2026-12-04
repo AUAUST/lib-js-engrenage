@@ -9,7 +9,7 @@ import {
   resolveMainWorktree,
   type AgentRun,
 } from "#metalbrain/runtimes";
-import { claudeSessionVariable } from "#metalbrain/runtimes/constants.ts";
+import { claudeSessionVariable } from "#metalbrain/runtimes/constants";
 import { getRunContext } from "#nexus/cli";
 import { findBriefedIssue } from "#tools/github";
 import { loadValidatedConfig } from "#workflows/config";

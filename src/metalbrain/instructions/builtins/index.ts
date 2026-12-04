@@ -1,1 +1,1 @@
-export { builtInInstructions } from "#metalbrain/instructions/builtins/constants.ts";
+export { builtInInstructions } from "#metalbrain/instructions/builtins/constants";

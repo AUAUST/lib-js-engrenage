@@ -4,7 +4,7 @@ import { isString } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import type { EnvironmentPreset } from "#batiment/environments/ports";
 import type {
   EnvironmentRegistration,

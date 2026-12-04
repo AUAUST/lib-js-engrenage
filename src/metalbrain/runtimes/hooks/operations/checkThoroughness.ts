@@ -4,7 +4,7 @@ import { join } from "node:path";
 import {
   statsDirectory,
   thoroughnessExtension,
-} from "#metalbrain/runtimes/hooks/constants.ts";
+} from "#metalbrain/runtimes/hooks/constants";
 import { readAppendedLines } from "#metalbrain/runtimes/hooks/operations/readAppendedLines.ts";
 import { readFirstPrompt } from "#metalbrain/runtimes/hooks/operations/readFirstPrompt.ts";
 import { readLatestContext } from "#metalbrain/runtimes/hooks/operations/readLatestContext.ts";

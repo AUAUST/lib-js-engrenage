@@ -1,4 +1,4 @@
-import { workflowsDirectory } from "#tools/github/constants.ts";
+import { workflowsDirectory } from "#tools/github/constants";
 import { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet.ts";
 import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 import type { Step, StepContext } from "#project/steps";

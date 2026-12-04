@@ -5,7 +5,7 @@ import { createTsconfig } from "#project/tsconfig";
 import {
   tscBuildOptions,
   tscProjectOptions,
-} from "#tools/typescript/constants.ts";
+} from "#tools/typescript/constants";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 

@@ -1,4 +1,4 @@
-import { verbosityLevels } from "#nexus/reports/constants.ts";
+import { verbosityLevels } from "#nexus/reports/constants";
 import type { ReportLevel, Verbosity } from "#nexus/reports/types";
 
 /** @pure */

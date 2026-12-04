@@ -1,4 +1,4 @@
-import type { hookEvents } from "#metalbrain/runtimes/constants.ts";
+import type { hookEvents } from "#metalbrain/runtimes/constants";
 
 /**
  * Agent runtime event a hook runs on.

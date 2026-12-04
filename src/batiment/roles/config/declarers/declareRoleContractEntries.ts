@@ -16,10 +16,7 @@ import { reexportSchema } from "#batiment/roles/config/schemas/reexportSchema.ts
 import { roleExportsSchema } from "#batiment/roles/config/schemas/roleExportsSchema.ts";
 import { roleGlobsSchema } from "#batiment/roles/config/schemas/roleGlobsSchema.ts";
 import { roleRulesSchema } from "#batiment/roles/config/schemas/roleRulesSchema.ts";
-import {
-  roleContractDefaults,
-  roleSurfaces,
-} from "#batiment/roles/constants.ts";
+import { roleContractDefaults, roleSurfaces } from "#batiment/roles/constants";
 import {
   declare,
   describeDefault,

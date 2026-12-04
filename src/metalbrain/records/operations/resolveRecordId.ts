@@ -1,4 +1,4 @@
-import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
+import { renamedRecordIdsFile } from "#metalbrain/records/constants";
 import { readRenamedRecordIds } from "#metalbrain/records/operations/readRenamedRecordIds.ts";
 import { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId.ts";
 import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";

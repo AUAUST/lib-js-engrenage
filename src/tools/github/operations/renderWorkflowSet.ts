@@ -1,7 +1,7 @@
 import { relative } from "node:path";
 
 import { toPosixPath } from "#foundation/filesystem";
-import { workflowsDirectory, workflowSets } from "#tools/github/constants.ts";
+import { workflowsDirectory, workflowSets } from "#tools/github/constants";
 import { renderWorkflow } from "#tools/github/operations/renderWorkflow.ts";
 import type { LoadedConfig } from "#project/config";
 import type { WorkflowSetName } from "#tools/github/types";

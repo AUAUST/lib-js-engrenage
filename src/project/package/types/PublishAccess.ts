@@ -1,4 +1,4 @@
-import type { publishAccess } from "#project/package/constants.ts";
+import type { publishAccess } from "#project/package/constants";
 
 /**
  * The manifest's `publishConfig.access`: `public` for a public visibility,

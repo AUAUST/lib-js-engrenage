@@ -2,7 +2,7 @@ import {
   ensureGithubSnapshot,
   resolveCurrentRepository,
 } from "#tools/github/issues/api";
-import { backlogFallbackHint } from "#tools/github/issues/drafts/constants.ts";
+import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
 import type { LoadedConfig } from "#project/config";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
 

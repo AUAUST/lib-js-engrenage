@@ -8,10 +8,7 @@ import {
   unset,
 } from "#foundation/options";
 import { buildToolNameSchema } from "#project/build/config/schemas/buildToolNameSchema.ts";
-import {
-  defaultBuildClean,
-  defaultSourcemap,
-} from "#project/build/constants.ts";
+import { defaultBuildClean, defaultSourcemap } from "#project/build/constants";
 import type { BuildTool } from "#project/build/ports";
 import type { ResolvedDefine } from "#project/environments";
 import type { ResolvedTraits } from "#project/presets";

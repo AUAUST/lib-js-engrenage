@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { helpCommandName } from "#nexus/cli/constants.ts";
+import { helpCommandName } from "#nexus/cli/constants";
 import { findSubcommand } from "#nexus/cli/utils/findSubcommand.ts";
 import {
   nexusDetectors,

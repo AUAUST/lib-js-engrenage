@@ -1,7 +1,7 @@
 import { posix } from "node:path";
 
 import { getExecutableFile, type ResolvedRoles } from "#batiment/roles";
-import { builtExtension } from "#tools/tsdown/constants.ts";
+import { builtExtension } from "#tools/tsdown/constants";
 import { findCommands } from "#tools/tsdown/utils/findCommands.ts";
 import { toEntryName } from "#tools/tsdown/utils/toEntryName.ts";
 import type { Filesystem } from "#foundation/filesystem";

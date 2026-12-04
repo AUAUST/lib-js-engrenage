@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import { legacyLogs } from "#metalbrain/logs/constants.ts";
+import { legacyLogs } from "#metalbrain/logs/constants";
 import {
   appendRecordEntry,
   createRecordId,

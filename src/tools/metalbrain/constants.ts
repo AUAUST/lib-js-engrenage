@@ -12,8 +12,8 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage, pnpmWorkspaceFile } from "#constants";
-import { metalbrain } from "#metalbrain/instructions/constants.ts";
-import { gitDirectory } from "#tools/git/constants.ts";
+import { metalbrain } from "#metalbrain/instructions/constants";
+import { gitDirectory } from "#tools/git/constants";
 import type { HookRoots } from "#metalbrain/runtimes";
 
 /**
@@ -101,10 +101,10 @@ export const addRuleCommand = "pnpm metalbrain agents rules add";
 export {
   markdownBlocks,
   rulesDirectory,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
-export { recordFiles } from "#metalbrain/kinds/constants.ts";
+export { recordFiles } from "#metalbrain/kinds/constants";
 
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
-export { statsDirectory } from "#metalbrain/runtimes/constants.ts";
+export { statsDirectory } from "#metalbrain/runtimes/constants";

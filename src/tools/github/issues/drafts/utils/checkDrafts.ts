@@ -15,7 +15,7 @@ import {
   type IssueFinding,
   type ParsedIssueBody,
 } from "#tools/github/issues/contract";
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants";
 import { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody.ts";
 import { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader.ts";
 import { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft.ts";

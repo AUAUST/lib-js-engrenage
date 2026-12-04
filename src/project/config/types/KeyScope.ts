@@ -1,4 +1,4 @@
-import type { keyScopes } from "#project/config/constants.ts";
+import type { keyScopes } from "#project/config/constants";
 
 /**
  * Where a config key resolves: `project` keys once, through the root, in every

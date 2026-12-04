@@ -3,7 +3,7 @@ import {
   type IssueContract,
   type IssueFinding,
 } from "#tools/github/issues/contract";
-import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
+import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
 import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
 
 export function checkDraftHeader(

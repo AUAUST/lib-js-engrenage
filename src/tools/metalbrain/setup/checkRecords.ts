@@ -1,4 +1,4 @@
-import { recordKinds } from "#metalbrain/kinds/constants.ts";
+import { recordKinds } from "#metalbrain/kinds/constants";
 import {
   findNamespaceViolations,
   findRecordViolations,

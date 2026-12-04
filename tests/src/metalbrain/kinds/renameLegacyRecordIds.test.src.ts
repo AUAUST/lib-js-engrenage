@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
 import { createFilesystem } from "#foundation/filesystem";
-import { backlog } from "#metalbrain/backlog/constants.ts";
+import { backlog } from "#metalbrain/backlog/constants";
 import { renameLegacyRecordIds } from "#metalbrain/kinds";
-import { discarded } from "#metalbrain/logs/constants.ts";
+import { discarded } from "#metalbrain/logs/constants";
 import { findRecord } from "#metalbrain/records";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 

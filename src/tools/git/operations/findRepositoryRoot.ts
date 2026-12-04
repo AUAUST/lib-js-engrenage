@@ -1,7 +1,7 @@
 import { dirname, join } from "node:path";
 
 import { pathExists } from "#foundation/filesystem";
-import { gitDirectory } from "#tools/git/constants.ts";
+import { gitDirectory } from "#tools/git/constants";
 import type { Directory } from "#types";
 
 export async function findRepositoryRoot(root: Directory): Promise<Directory> {

@@ -3,7 +3,7 @@ import { posix } from "node:path";
 import {
   metalbrain,
   sharedFilesKind,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
 
 /**

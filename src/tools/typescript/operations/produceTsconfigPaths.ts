@@ -1,7 +1,7 @@
 import { map } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { resolveExportPaths } from "#project/package";
 import {
   isPackageAlias,

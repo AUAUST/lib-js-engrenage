@@ -7,7 +7,7 @@ import {
   declareObject,
   globSchema,
 } from "#foundation/options";
-import { directoryPlaceholder } from "#project/workspaces/constants.ts";
+import { directoryPlaceholder } from "#project/workspaces/constants";
 
 // @debt a glob entry's config keys are typed `unknown` and validated only when a workspace of its glob resolves them, not against their own declarations at the root
 export const workspaceSchema = declareObject(

@@ -1,13 +1,13 @@
 import { packageJsonFile } from "#constants";
 import { syncFiles } from "#foundation/blocks";
 import { readJsonValue } from "#foundation/json";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package";
 import {
   presetSpecifier,
   prettier,
   replacedPresetSpecifier,
-} from "#tools/prettier/constants.ts";
+} from "#tools/prettier/constants";
 import type { LoadedConfig } from "#project/config";
 
 /**

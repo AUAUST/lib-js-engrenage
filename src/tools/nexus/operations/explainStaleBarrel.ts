@@ -11,7 +11,7 @@ import {
   barrelDirective,
   barrelHeader,
   typescriptBlocks,
-} from "#tools/typescript/constants.ts";
+} from "#tools/typescript/constants";
 import type { SubpathImports } from "#project/package";
 
 const missingModuleCode = "ERR_MODULE_NOT_FOUND";

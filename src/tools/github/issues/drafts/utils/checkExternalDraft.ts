@@ -5,7 +5,7 @@ import {
   type IssueContract,
   type IssueFinding,
 } from "#tools/github/issues/contract";
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants";
 import { isExternalWrite } from "#tools/github/issues/drafts/utils/isExternalWrite.ts";
 
 export function checkExternalDraft(

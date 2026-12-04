@@ -3,7 +3,7 @@ import { join } from "node:path";
 import {
   startsDirectory,
   statsDirectory,
-} from "#metalbrain/runtimes/hooks/constants.ts";
+} from "#metalbrain/runtimes/hooks/constants";
 import type { Directory, File } from "#types";
 
 /**

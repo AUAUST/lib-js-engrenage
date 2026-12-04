@@ -4,7 +4,7 @@ import {
   stopwords,
   textQueryFrequencyLimit,
   textQueryLeafLimit,
-} from "#foundation/matching/constants.ts";
+} from "#foundation/matching/constants";
 import { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf.ts";
 import { matchTiered } from "#foundation/matching/utils/matchTiered.ts";
 import { prepareText } from "#foundation/matching/utils/prepareText.ts";

@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { pathExists } from "#foundation/filesystem";
 import { findRepositoryRoot } from "#tools/git";
-import { gitDirectory } from "#tools/git/constants.ts";
+import { gitDirectory } from "#tools/git/constants";
 import { resolveCurrentRepository } from "#tools/github/issues/api";
 import type { IssueCheckout } from "#tools/github/issues/contract/types";
 import type { Directory } from "#types";

@@ -1,4 +1,4 @@
-import { commandContribution } from "#workflows/cli/constants.ts";
+import { commandContribution } from "#workflows/cli/constants";
 import type { Extension } from "#project/config";
 
 /**

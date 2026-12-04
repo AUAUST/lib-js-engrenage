@@ -1,5 +1,5 @@
 import { defineLogGroup, search } from "#bin/metalbrain/logs";
-import { logKinds } from "#metalbrain/logs/constants.ts";
+import { logKinds } from "#metalbrain/logs/constants";
 import { argument, command, type CommandDeclaration } from "#nexus/cli";
 
 import agents from "#bin/metalbrain/agents";

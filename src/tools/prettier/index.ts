@@ -5,7 +5,7 @@ export { syncPrettierPreset } from "#tools/prettier/setup/syncPrettierPreset.ts"
 // @end
 
 // @barrel config/definers
-export { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig.ts";
+export { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig";
 // @end
 
 // @barrel config/sections

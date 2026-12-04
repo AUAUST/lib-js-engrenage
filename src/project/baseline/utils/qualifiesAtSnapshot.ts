@@ -1,4 +1,4 @@
-import { baselineWidelyAvailableMonths } from "#project/baseline/constants.ts";
+import { baselineWidelyAvailableMonths } from "#project/baseline/constants";
 import { addMonths } from "#project/baseline/utils/addMonths.ts";
 
 /**

@@ -1,7 +1,7 @@
 import { min } from "@auaust/toolkit/math";
 import { freeze } from "@auaust/toolkit/object";
 
-import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
+import { entryRoleName, indexRoleName } from "#batiment/roles/constants";
 import { checkPeerOrder } from "#batiment/structure/utils/checkPeerOrder.ts";
 import { getLineageDirectory } from "#batiment/structure/utils/getLineageDirectory.ts";
 import type {

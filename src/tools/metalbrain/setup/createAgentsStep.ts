@@ -9,7 +9,7 @@ import {
   agentsFile,
   agentsTemplate,
   endMarker,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 import type { Step } from "#project/steps";

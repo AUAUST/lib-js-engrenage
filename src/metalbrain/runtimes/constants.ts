@@ -10,7 +10,7 @@ export {
   statsDirectory,
   thoroughnessExtension,
   thoroughnessLevels,
-} from "#metalbrain/runtimes/hooks/constants.ts";
+} from "#metalbrain/runtimes/hooks/constants";
 
 /**
  * Metalbrain's binary name in `node_modules/.bin`.

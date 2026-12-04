@@ -1,4 +1,4 @@
-import { gateCache, gateStepEntry } from "#workflows/gate/constants.ts";
+import { gateCache, gateStepEntry } from "#workflows/gate/constants";
 import type { Extension, FileLocation } from "#project/config";
 import type { GateStage } from "#project/gate";
 

@@ -1,6 +1,6 @@
 import { values } from "@auaust/toolkit/object";
 
-import { baselineWidelyAvailableMonths } from "#project/baseline/constants.ts";
+import { baselineWidelyAvailableMonths } from "#project/baseline/constants";
 import { editions as generatedEditions } from "#project/baseline/editions";
 import { addMonths } from "#project/baseline/utils/addMonths.ts";
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";

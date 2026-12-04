@@ -165,7 +165,7 @@ describe("createEntityIndex", () => {
       surface: [
         "#project/feature",
         "#project/feature/errors/*.ts",
-        "#project/feature/constants.ts",
+        "#project/feature/constants",
         "library/feature/constants",
         "library/feature",
       ],

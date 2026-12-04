@@ -1,4 +1,4 @@
-import { defaultGlobalScope } from "#project/config/constants.ts";
+import { defaultGlobalScope } from "#project/config/constants";
 import { isDeclaration } from "#project/config/utils/isDeclaration.ts";
 import { isDefinition } from "#project/config/utils/isDefinition.ts";
 import { serialize } from "#project/config/utils/serialize.ts";

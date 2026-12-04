@@ -2,8 +2,8 @@ import { isPlainObject, object } from "@auaust/toolkit";
 
 import { formatBlockMarker } from "#foundation/blocks";
 import { readJsonValue, type JsonIndentation } from "#foundation/json";
-import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
-import { formerCodexFiles } from "#metalbrain/runtimes/constants.ts";
+import { markdownBlocks } from "#metalbrain/instructions/constants";
+import { formerCodexFiles } from "#metalbrain/runtimes/constants";
 import { syncHooks } from "#metalbrain/runtimes/operations/syncHooks.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { HookRoots } from "#metalbrain/runtimes/types";

@@ -1,4 +1,4 @@
-import { planningSheetRule } from "#tools/github/issues/planning/constants.ts";
+import { planningSheetRule } from "#tools/github/issues/planning/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

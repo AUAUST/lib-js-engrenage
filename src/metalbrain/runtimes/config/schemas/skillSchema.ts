@@ -12,7 +12,7 @@ import {
   string,
 } from "valibot";
 
-import { efforts } from "#metalbrain/runtimes/constants.ts";
+import { efforts } from "#metalbrain/runtimes/constants";
 import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
 
 const effortSchema = picklist(efforts);

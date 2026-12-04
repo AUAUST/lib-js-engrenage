@@ -4,7 +4,7 @@ import { configs as typescriptConfigs } from "typescript-eslint";
 import { isArray } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { filesIn, withExtensions } from "#foundation/filesystem";
 import { readSelectedLanguage } from "#project/environments";
 import {
@@ -12,7 +12,7 @@ import {
   pluginName,
   rolesPluginName,
   typescriptLanguage,
-} from "#tools/eslint/constants.ts";
+} from "#tools/eslint/constants";
 import { createConventionRules } from "#tools/eslint/operations/createConventionRules.ts";
 import { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules.ts";
 import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections.ts";

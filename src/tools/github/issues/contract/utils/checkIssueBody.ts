@@ -5,7 +5,7 @@ import {
   issueContracts,
   pendingPlanningSections,
   stepsSection,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";

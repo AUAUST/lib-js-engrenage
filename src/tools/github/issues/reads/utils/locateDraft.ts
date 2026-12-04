@@ -1,7 +1,7 @@
 import {
   draftExtension,
   issueDraftsDirectory,
-} from "#tools/github/issues/reads/constants.ts";
+} from "#tools/github/issues/reads/constants";
 import type { File } from "#types";
 
 export function locateDraft(stem: string): File {

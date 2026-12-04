@@ -2,7 +2,7 @@ import { isArray, isBoolean, isPlainObject, isString } from "@auaust/toolkit";
 import { deduplicate, isNonEmptyArray, map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { identifierPattern } from "#tools/typescript/constants.ts";
+import { identifierPattern } from "#tools/typescript/constants";
 import type { JsonObject, JsonValue } from "#foundation/json";
 
 function renderKey(key: string): string {

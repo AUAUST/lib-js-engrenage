@@ -8,7 +8,7 @@ import { locateDraft } from "#tools/github/issues/reads";
 import {
   draftExtension,
   issueDraftsDirectory,
-} from "#tools/github/issues/reads/constants.ts";
+} from "#tools/github/issues/reads/constants";
 import type { LoadedConfig } from "#project/config";
 import type {
   IssueAudience,

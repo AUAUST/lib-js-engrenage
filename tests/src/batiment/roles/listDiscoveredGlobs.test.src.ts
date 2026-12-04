@@ -4,7 +4,7 @@ import {
   listDiscoveredGlobs,
   type ResolvedRoleContract,
 } from "#batiment/roles";
-import { noRoles } from "#batiment/roles/constants.ts";
+import { noRoles } from "#batiment/roles/constants";
 
 function contract(
   overrides: Partial<ResolvedRoleContract>,

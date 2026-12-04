@@ -4,7 +4,7 @@ import {
   liquidThemeKind,
   themeLayoutGlob,
   themeNamespaces,
-} from "#tools/shopify/theme/preset/constants.ts";
+} from "#tools/shopify/theme/preset/constants";
 import type { Extension, FileLocation, KeyDeclaration } from "#project/config";
 
 type ThemeNamespace = (typeof themeNamespaces)[number]["name"];

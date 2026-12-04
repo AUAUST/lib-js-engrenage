@@ -2,7 +2,7 @@ import { basename, extname } from "node:path";
 
 import { entries, freeze, getOwn, record } from "@auaust/toolkit/object";
 
-import { entryRoleName } from "#batiment/roles/constants.ts";
+import { entryRoleName } from "#batiment/roles/constants";
 import { getRootEntryFile } from "#batiment/structure/utils/getRootEntryFile.ts";
 import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";

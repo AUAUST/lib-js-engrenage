@@ -6,7 +6,7 @@ import { isString } from "@auaust/toolkit";
 import {
   classNodeTypes,
   functionNodeTypes,
-} from "#tools/eslint/effects/constants.ts";
+} from "#tools/eslint/effects/constants";
 import { chargeThrough } from "#tools/eslint/effects/operations/chargeThrough.ts";
 import { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker.ts";
 import { createGlobalCharger } from "#tools/eslint/effects/operations/createGlobalCharger.ts";

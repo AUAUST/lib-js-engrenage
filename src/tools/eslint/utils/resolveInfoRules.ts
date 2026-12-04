@@ -5,7 +5,7 @@ import { isArray } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { infoRulesSetting } from "#tools/eslint/constants.ts";
+import { infoRulesSetting } from "#tools/eslint/constants";
 import type {
   ConfigObject,
   ConfigWithExtends,

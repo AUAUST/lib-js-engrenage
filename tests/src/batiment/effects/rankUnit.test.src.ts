@@ -9,7 +9,7 @@ import {
   rankUnit,
   resolveEffects,
 } from "#batiment/effects";
-import { defaultEffectLevels } from "#batiment/effects/constants.ts";
+import { defaultEffectLevels } from "#batiment/effects/constants";
 import { resolveDataFile } from "#foundation/data";
 import { readJsonFile } from "#foundation/filesystem";
 

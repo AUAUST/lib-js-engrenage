@@ -2,7 +2,7 @@ import { flatMap } from "@auaust/toolkit/array";
 import { getOwn, values } from "@auaust/toolkit/object";
 
 import { filesIn } from "#foundation/filesystem";
-import { anyFile } from "#tools/eslint/constants.ts";
+import { anyFile } from "#tools/eslint/constants";
 import type { ContributedEnvironment } from "#project/environments";
 import type {
   ScopeReference,

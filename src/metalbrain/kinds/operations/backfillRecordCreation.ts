@@ -1,6 +1,6 @@
 import { isMap } from "yaml";
 
-import { recordKinds } from "#metalbrain/kinds/constants.ts";
+import { recordKinds } from "#metalbrain/kinds/constants";
 import {
   formatRecordDocument,
   formatRecordTime,

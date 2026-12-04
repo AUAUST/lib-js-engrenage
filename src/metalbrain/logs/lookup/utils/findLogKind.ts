@@ -1,4 +1,4 @@
-import { logKinds } from "#metalbrain/logs/constants.ts";
+import { logKinds } from "#metalbrain/logs/constants";
 
 /**
  * The log kind named `name`.

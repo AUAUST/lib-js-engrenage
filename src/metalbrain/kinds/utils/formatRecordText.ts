@@ -2,7 +2,7 @@ import {
   formatBacklogEntryLine,
   formatBacklogEntryTitle,
 } from "#metalbrain/backlog";
-import { backlog } from "#metalbrain/backlog/constants.ts";
+import { backlog } from "#metalbrain/backlog/constants";
 import { formatLogEntryLine } from "#metalbrain/logs";
 import type { ListedRecord, RecordKind } from "#metalbrain/records";
 

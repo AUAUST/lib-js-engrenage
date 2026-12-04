@@ -1,6 +1,6 @@
 import { loadConfigFromFile } from "vite";
 
-import { testOptionSkipped } from "#tools/vite/constants.ts";
+import { testOptionSkipped } from "#tools/vite/constants";
 import type { Config, ConfigEnv } from "#tools/vite/types";
 import type { Directory } from "#types";
 

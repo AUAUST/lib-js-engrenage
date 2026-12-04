@@ -20,7 +20,7 @@ import {
   apiGroupRoots,
   apiLibraryGroups,
   apiSourceLibrary,
-} from "#project/baseline/constants.ts";
+} from "#project/baseline/constants";
 import { createApiDeclarationCollector } from "#scripts/codegen/utils/createApiDeclarationCollector.ts";
 import { createLibraryCompiler, formatModule } from "#tools/typescript";
 import type { LoadedConfig } from "#project/config";

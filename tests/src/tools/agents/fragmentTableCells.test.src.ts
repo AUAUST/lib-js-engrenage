@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 
 import { countWords, listTableCells } from "#foundation/markdown";
-import { tableCellWords } from "#metalbrain/instructions/constants.ts";
+import { tableCellWords } from "#metalbrain/instructions/constants";
 
 const shippedData = fileURLToPath(
   new URL("../../../../data/", import.meta.url),

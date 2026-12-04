@@ -5,11 +5,11 @@ import { getOwn, keys, record } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
 import { applyJsonEdits } from "#foundation/json";
-import { emptyObjectFile } from "#foundation/json/constants.ts";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { emptyObjectFile } from "#foundation/json/constants";
+import { jsonIndentation } from "#project/format/constants";
 import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync";
 import { readTsconfigPaths, toTsconfigSpecifier } from "#project/tsconfig";
-import { importPrefix } from "#tools/typescript/constants.ts";
+import { importPrefix } from "#tools/typescript/constants";
 import { syncImports } from "#tools/typescript/operations/syncImports.ts";
 import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports.ts";
 import { mergeGenerated } from "#tools/typescript/utils/mergeGenerated.ts";

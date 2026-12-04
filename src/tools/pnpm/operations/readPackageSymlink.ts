@@ -1,7 +1,7 @@
 import { dirname, join } from "node:path";
 
 import { resolve } from "#foundation/filesystem";
-import { modulesDirectory } from "#tools/pnpm/constants.ts";
+import { modulesDirectory } from "#tools/pnpm/constants";
 import { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget.ts";
 import type { Directory } from "#types";
 

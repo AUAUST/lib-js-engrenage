@@ -1,4 +1,4 @@
-import type { workflowSets } from "#tools/github/constants.ts";
+import type { workflowSets } from "#tools/github/constants";
 
 /**
  * Name of a workflow set `github.workflows` accepts.

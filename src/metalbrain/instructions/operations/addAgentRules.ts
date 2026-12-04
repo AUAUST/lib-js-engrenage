@@ -1,6 +1,6 @@
 import { values } from "@auaust/toolkit/object";
 
-import { attributionRules } from "#metalbrain/instructions/constants.ts";
+import { attributionRules } from "#metalbrain/instructions/constants";
 import { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates.ts";
 import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
 import type { Filesystem } from "#foundation/filesystem";

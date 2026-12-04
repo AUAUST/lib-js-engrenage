@@ -2,7 +2,7 @@ import { isNumber, isString } from "@auaust/toolkit";
 
 import { quoteShellWord } from "#foundation/shell";
 import { findNamedRecordKind, formatRecordTree } from "#metalbrain/kinds";
-import { recordKinds } from "#metalbrain/kinds/constants.ts";
+import { recordKinds } from "#metalbrain/kinds/constants";
 import { searchRecords, type RecordQuery } from "#metalbrain/records";
 import {
   CommandUsageError,

@@ -1,7 +1,7 @@
 import { freeze, record } from "@auaust/toolkit/object";
 
 import { resolveRoles, type ResolvedRoles } from "#batiment/roles";
-import { noRoles } from "#batiment/roles/constants.ts";
+import { noRoles } from "#batiment/roles/constants";
 import { declareSection } from "#foundation/options";
 import {
   discoverDeclaredEnvironment,

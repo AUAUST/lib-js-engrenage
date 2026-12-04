@@ -1,6 +1,6 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { verbosityFlags } from "#nexus/cli/constants.ts";
+import { verbosityFlags } from "#nexus/cli/constants";
 import { option } from "#nexus/cli/operations/option.ts";
 import type { VerbosityFlag } from "#nexus/cli/types";
 

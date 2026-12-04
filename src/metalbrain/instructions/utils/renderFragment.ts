@@ -1,5 +1,5 @@
 import { syncBlocks } from "#foundation/blocks";
-import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
+import { markdownBlocks } from "#metalbrain/instructions/constants";
 import { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
 import type { FragmentConditions } from "#metalbrain/instructions/types";
 import type { BlockFillers, File } from "#types";

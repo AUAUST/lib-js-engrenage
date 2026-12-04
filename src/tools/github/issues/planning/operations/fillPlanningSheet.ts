@@ -1,5 +1,5 @@
 import { readGithubSnapshot } from "#tools/github/issues/api";
-import { githubSnapshotFile } from "#tools/github/issues/api/constants.ts";
+import { githubSnapshotFile } from "#tools/github/issues/api/constants";
 import {
   checkContractNames,
   renderPlanningSheet,

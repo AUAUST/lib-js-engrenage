@@ -1,4 +1,4 @@
-import { formatterEntry } from "#project/format/constants.ts";
+import { formatterEntry } from "#project/format/constants";
 import type { Extension } from "#project/config";
 
 /**

@@ -1,4 +1,4 @@
-import { vite } from "#tools/vite/constants.ts";
+import { vite } from "#tools/vite/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 // @debt the extension owns no config key, so its options come only from definer arguments

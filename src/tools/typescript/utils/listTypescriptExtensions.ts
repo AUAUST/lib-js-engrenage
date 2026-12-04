@@ -1,6 +1,6 @@
 import { validate } from "#foundation/options";
 import { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema.ts";
-import { tsxExtensions } from "#tools/typescript/constants.ts";
+import { tsxExtensions } from "#tools/typescript/constants";
 
 /**
  * The extensions TypeScript's options add to its own: `.tsx` once `tsx` names a

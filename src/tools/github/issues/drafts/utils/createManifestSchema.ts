@@ -23,12 +23,12 @@ import {
   type ContractNames,
   type IssueType,
 } from "#tools/github/issues/contract";
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants";
 import {
   claimStates,
   draftStates,
   quoteReferenceHint,
-} from "#tools/github/issues/drafts/constants.ts";
+} from "#tools/github/issues/drafts/constants";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import type { GithubSnapshot } from "#tools/github/issues/api";

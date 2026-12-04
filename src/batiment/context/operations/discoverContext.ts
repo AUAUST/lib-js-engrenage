@@ -14,7 +14,7 @@ import {
   type DiscoveredWorkspace,
   type NamespaceKind,
 } from "#batiment/scopes";
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { findDirectories, type Filesystem } from "#foundation/filesystem";
 import type { ContextPort } from "#batiment/context/ports";
 import type {

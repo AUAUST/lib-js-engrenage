@@ -4,7 +4,7 @@ import {
   facts,
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants.ts";
+} from "#metalbrain/records/constants";
 import type { GroupedRecordKind } from "#metalbrain/records";
 import type { Directory, File, Globs } from "#types";
 

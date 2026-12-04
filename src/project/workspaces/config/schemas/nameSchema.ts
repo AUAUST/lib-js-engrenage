@@ -1,7 +1,7 @@
 import { string } from "valibot";
 
 import { declare, unset } from "#foundation/options";
-import { directoryPlaceholder } from "#project/workspaces/constants.ts";
+import { directoryPlaceholder } from "#project/workspaces/constants";
 
 export const nameSchema = declare(string(), {
   description: [

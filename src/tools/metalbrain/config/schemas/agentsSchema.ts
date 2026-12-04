@@ -14,15 +14,15 @@ import {
   defaultWordCapMode,
   defaultWordCaps,
   wordCapModes,
-} from "#metalbrain/facts/constants.ts";
-import { defaultInstructionFiles } from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/facts/constants";
+import { defaultInstructionFiles } from "#metalbrain/instructions/constants";
 import {
   defaultSubagentCacheTtl,
   subagentCacheTtls,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { limitSchema } from "#tools/metalbrain/config/schemas/limitSchema.ts";
 import { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema.ts";
-import { codexRemoval } from "#tools/metalbrain/constants.ts";
+import { codexRemoval } from "#tools/metalbrain/constants";
 
 export const agentsSchema = declareObject(
   {

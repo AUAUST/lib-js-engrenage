@@ -1,6 +1,6 @@
 import { toArray } from "@auaust/toolkit/array";
 
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue, type PackageJson } from "#project/package";
 import type { File } from "#types";
 

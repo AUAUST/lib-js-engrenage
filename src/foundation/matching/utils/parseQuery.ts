@@ -1,6 +1,6 @@
 import { min } from "@auaust/toolkit/math";
 
-import { stopwords } from "#foundation/matching/constants.ts";
+import { stopwords } from "#foundation/matching/constants";
 import { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf.ts";
 import { createRegexLeaf } from "#foundation/matching/utils/createRegexLeaf.ts";
 import type { QueryLeaf, QueryNode } from "#foundation/matching/types";

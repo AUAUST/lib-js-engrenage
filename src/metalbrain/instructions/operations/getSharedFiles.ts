@@ -7,7 +7,7 @@ import { listDataFiles } from "#foundation/data";
 import {
   metalbrain,
   sharedFilesKind,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import type { FragmentSources } from "#metalbrain/facts";
 
 /**

@@ -4,7 +4,7 @@ import { filter, toArray } from "@auaust/toolkit/array";
 import { engrenage } from "#constants";
 import { resolveListOption } from "#foundation/options";
 import { includesEsLibrary, type Runtime } from "#project/baseline";
-import { apiLibraryGroups } from "#project/baseline/constants.ts";
+import { apiLibraryGroups } from "#project/baseline/constants";
 import { readTsconfigValue, type TsconfigTarget } from "#project/tsconfig";
 import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution.ts";
 import { resolveTsconfigLibrary } from "#tools/typescript/operations/resolveTsconfigLibrary.ts";

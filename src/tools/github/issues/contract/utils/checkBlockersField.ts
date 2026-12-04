@@ -1,7 +1,7 @@
 import {
   planningSection,
   questionsSection,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import type {
   ContractNames,
   IssueFinding,

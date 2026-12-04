@@ -1,4 +1,4 @@
-import type { declarationKey } from "#project/config/constants.ts";
+import type { declarationKey } from "#project/config/constants";
 
 export interface Declaration {
   readonly [declarationKey]: true;

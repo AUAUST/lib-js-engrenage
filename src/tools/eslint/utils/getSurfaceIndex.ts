@@ -3,7 +3,7 @@ import type { Program, SourceFile, Symbol } from "typescript";
 import { findLast } from "@auaust/toolkit/array";
 import { memoize, once } from "@auaust/toolkit/function";
 
-import { indexRoleName } from "#batiment/roles/constants.ts";
+import { indexRoleName } from "#batiment/roles/constants";
 import { resolveExportedSymbol } from "#tools/eslint/utils/resolveExportedSymbol.ts";
 import type { EntityIndex } from "#batiment/structure";
 import type { SurfaceIndex } from "#tools/eslint/apis";

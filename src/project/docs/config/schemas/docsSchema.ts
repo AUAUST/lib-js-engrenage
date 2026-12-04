@@ -23,7 +23,7 @@ import {
   docOverrun,
   docReaches,
   docRequirements,
-} from "#project/docs/constants.ts";
+} from "#project/docs/constants";
 
 const wordCapSchema = pipe(number(), integer(), minValue(0));
 

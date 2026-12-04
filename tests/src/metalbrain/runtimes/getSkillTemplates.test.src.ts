@@ -4,12 +4,12 @@ import {
   claudeStopHook,
   claudeThoroughnessHookArgs,
   metalbrainHook,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { hookRoots } from "#tools/metalbrain/constants.ts";
+import { hookRoots } from "#tools/metalbrain/constants";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 
 const skill = vi.hoisted(() => {

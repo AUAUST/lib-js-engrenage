@@ -13,7 +13,7 @@ import { isString } from "@auaust/toolkit";
 
 import { vitest } from "#constants";
 import { resolveDataFile } from "#foundation/data";
-import { testScript, workflowTemplates } from "#tools/github/constants.ts";
+import { testScript, workflowTemplates } from "#tools/github/constants";
 import type { WorkflowSetName } from "#tools/github/types";
 import type { Directory, File } from "#types";
 

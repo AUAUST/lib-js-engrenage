@@ -1,5 +1,5 @@
-import { wordCapKinds } from "#metalbrain/facts/constants.ts";
-import { wordCapLabels } from "#metalbrain/instructions/constants.ts";
+import { wordCapKinds } from "#metalbrain/facts/constants";
+import { wordCapLabels } from "#metalbrain/instructions/constants";
 import type { WordCapKind, WordCaps } from "#metalbrain/facts";
 import type { BlockFillers } from "#types";
 

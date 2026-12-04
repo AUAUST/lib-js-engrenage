@@ -22,7 +22,7 @@ import {
   dependencyFields,
   packageTypes,
   publishAccess,
-} from "#project/package/constants.ts";
+} from "#project/package/constants";
 import type { PackageJson } from "#project/package/types";
 import type { Directory, File } from "#types";
 

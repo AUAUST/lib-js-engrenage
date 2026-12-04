@@ -12,8 +12,8 @@ import {
 import {
   issueContracts,
   typeMeanings,
-} from "#tools/github/issues/contract/constants.ts";
-import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
+} from "#tools/github/issues/contract/constants";
+import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
 import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions.ts";
@@ -26,7 +26,7 @@ import {
   locateDraft,
   resolveStemRepository,
 } from "#tools/github/issues/reads";
-import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
+import { newDraftPrefix } from "#tools/github/issues/reads/constants";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";

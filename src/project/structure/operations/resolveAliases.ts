@@ -17,10 +17,11 @@ import {
   type LanguageExtensions,
   type ModuleMatcher,
 } from "#project/environments";
+import { listFixedRoleFiles } from "#project/structure/operations/listFixedRoleFiles.ts";
 import { listIndexDirectories } from "#project/structure/operations/listIndexDirectories.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { AliasesOption } from "#project/structure/types";
-import type { Directories, Directory } from "#types";
+import type { Directories, Directory, File } from "#types";
 
 const bundlerPrefix = "#";
 
@@ -49,12 +50,40 @@ function createPatternAlias(
   };
 }
 
-async function createIndexAliases(
+function createFileAlias(
+  scope: Directory,
+  path: File,
+  {
+    key,
+    label,
+    extensionsOf,
+  }: {
+    key: string;
+    label: string;
+    extensionsOf: LanguageExtensions;
+  },
+): Alias[] {
+  const found = findFileExtension(path, extensionsOf(path));
+
+  return found === undefined
+    ? []
+    : [
+        {
+          key: `#${key.slice(0, -found.length)}`,
+          target: targetOf(scope, path),
+          source: `${label} ${path}`,
+          path,
+        },
+      ];
+}
+
+async function createExactAliases(
   filesystem: Filesystem,
   {
     scope,
     structure,
     isModule,
+    extensionsOf,
     directory,
     base,
     label,
@@ -62,26 +91,34 @@ async function createIndexAliases(
     scope: Directory;
     structure: NamespaceStructure;
     isModule: ModuleMatcher;
+    extensionsOf: LanguageExtensions;
     directory: NamespaceDirectory;
     base: Directory;
     label: string;
   },
 ): Promise<Alias[]> {
-  const indexes = await listIndexDirectories(
-    filesystem,
-    structure,
-    isModule,
-    directory,
-  );
+  const [indexes, files] = await Promise.all([
+    listIndexDirectories(filesystem, structure, isModule, directory),
+    listFixedRoleFiles(filesystem, structure, directory),
+  ]);
 
-  return indexes.map((path): Alias => {
-    return {
-      key: `#${posix.relative(base, path)}`,
-      target: targetOf(scope, join(path, structure.indexFile)),
-      source: `${label} ${path}`,
-      path,
-    };
-  });
+  return [
+    ...indexes.map((path): Alias => {
+      return {
+        key: `#${posix.relative(base, path)}`,
+        target: targetOf(scope, join(path, structure.indexFile)),
+        source: `${label} ${path}`,
+        path,
+      };
+    }),
+    ...files.flatMap((path) => {
+      return createFileAlias(scope, path, {
+        key: posix.relative(base, path),
+        label,
+        extensionsOf,
+      });
+    }),
+  ];
 }
 
 async function createSourceAliases(
@@ -101,10 +138,11 @@ async function createSourceAliases(
           ...directory.node.children.map((child) => {
             return createPatternAlias(scope, child.name, child.path);
           }),
-          ...(await createIndexAliases(filesystem, {
+          ...(await createExactAliases(filesystem, {
             scope,
             structure,
             isModule,
+            extensionsOf,
             directory,
             base: directory.directory,
             label: sourceLabel,
@@ -134,18 +172,11 @@ async function createSourceAliases(
             return [];
           }
 
-          const found = findFileExtension(name, extensionsOf(path));
-
-          return found === undefined
-            ? []
-            : [
-                {
-                  key: `#${name.slice(0, -found.length)}`,
-                  target: targetOf(scope, path),
-                  source: `${sourceLabel} ${path}`,
-                  path,
-                },
-              ];
+          return createFileAlias(scope, path, {
+            key: name,
+            label: sourceLabel,
+            extensionsOf,
+          });
         });
       }),
     ),
@@ -260,10 +291,11 @@ export async function resolveAliases({
           listNamespaceDirectories(structure)
             .filter(({ directory }) => directory === dir)
             .map((directory) => {
-              return createIndexAliases(filesystem, {
+              return createExactAliases(filesystem, {
                 scope,
                 structure,
                 isModule,
+                extensionsOf,
                 directory,
                 base: scope,
                 label,

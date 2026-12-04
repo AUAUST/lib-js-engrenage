@@ -4,7 +4,7 @@ import {
   everyTypescriptExtension,
   tscBuildOptions,
   tscProjectOptions,
-} from "#tools/typescript/constants.ts";
+} from "#tools/typescript/constants";
 import { holdsInstanceFile } from "#tools/typescript/operations/holdsInstanceFile.ts";
 import { listActiveInstances } from "#tools/typescript/operations/listActiveInstances.ts";
 import { partitionInstanceTsconfigs } from "#tools/typescript/operations/partitionInstanceTsconfigs.ts";

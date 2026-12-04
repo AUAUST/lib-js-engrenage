@@ -1,5 +1,5 @@
 import { createRolePreset } from "#batiment/roles";
-import { executableRoleName } from "#batiment/roles/constants.ts";
+import { executableRoleName } from "#batiment/roles/constants";
 
 /**
  * Preset of the role of `executable.ts` files; structure reads a program's

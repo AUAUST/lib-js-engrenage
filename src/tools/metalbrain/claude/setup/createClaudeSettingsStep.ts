@@ -2,7 +2,7 @@ import {
   claudeFile,
   claudeHooks,
   claudeSettingsFile,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { syncClaudeSettings } from "#tools/metalbrain/claude/setup/syncClaudeSettings.ts";
 import type { HookDefinition } from "#metalbrain/runtimes";
 import type { Step } from "#project/steps";

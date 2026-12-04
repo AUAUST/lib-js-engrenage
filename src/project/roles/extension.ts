@@ -1,4 +1,4 @@
-import { rolePresetEntry } from "#project/roles/constants.ts";
+import { rolePresetEntry } from "#project/roles/constants";
 import type { Extension } from "#project/config";
 
 const codeEnvironments = ["src", "tests", "scripts", "tooling"];

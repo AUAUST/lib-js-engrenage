@@ -12,7 +12,7 @@ import {
 import {
   domainMetadataFile,
   namespaceMetadataFile,
-} from "#batiment/scopes/constants.ts";
+} from "#batiment/scopes/constants";
 import { filesIn, toPosixPath, type Filesystem } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";

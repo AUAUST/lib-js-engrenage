@@ -1,14 +1,14 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { freeze, getOwn, record, values } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { declareSection } from "#foundation/options";
 import {
   aliasesSchema,
   createLanguageExtensions,
   type LanguageEntry,
 } from "#project/environments";
-import { dataNamespaceKind } from "#project/environments/constants.ts";
+import { dataNamespaceKind } from "#project/environments/constants";
 import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage.ts";
 import { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
 import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";

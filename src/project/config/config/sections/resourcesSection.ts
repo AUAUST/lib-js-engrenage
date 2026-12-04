@@ -3,7 +3,7 @@ import { posix, resolve } from "node:path";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, freeze, values } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { relativeWithin, resolveWithin } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
 import type {

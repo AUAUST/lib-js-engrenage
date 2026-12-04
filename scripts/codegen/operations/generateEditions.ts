@@ -15,7 +15,7 @@ import { listEsSelections } from "#project/baseline";
 import {
   esInterfaceAliases,
   esMemberCompatKeys,
-} from "#scripts/codegen/constants.ts";
+} from "#scripts/codegen/constants";
 import { parseEditionLibrary } from "#scripts/codegen/operations/parseEditionLibrary.ts";
 import { readEditionCompat } from "#scripts/codegen/operations/readEditionCompat.ts";
 import { mergeCompatDates } from "#scripts/codegen/utils/mergeCompatDates.ts";

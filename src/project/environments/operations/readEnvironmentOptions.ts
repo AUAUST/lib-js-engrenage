@@ -1,6 +1,6 @@
 import { array, is, looseObject, optional, string } from "valibot";
 
-import { environmentPresetFields } from "#batiment/environments/constants.ts";
+import { environmentPresetFields } from "#batiment/environments/constants";
 import type { Resolver } from "#foundation/options";
 import type { ConfigContext } from "#project/config";
 

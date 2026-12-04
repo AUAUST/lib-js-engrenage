@@ -10,7 +10,7 @@ import {
   rebuildCommand,
   restoreLinksCommand,
   unlinkCommand,
-} from "#tools/pnpm/constants.ts";
+} from "#tools/pnpm/constants";
 import { loadValidatedConfig } from "#workflows/config";
 import type { LoadedConfig } from "#project/config";
 

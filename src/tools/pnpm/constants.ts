@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { lefthook, organization } from "#constants";
-import { stateDirectory } from "#project/config/constants.ts";
+import { stateDirectory } from "#project/config/constants";
 import type { WorkspaceSettings } from "#tools/pnpm/types";
 import type { Directory, File } from "#types";
 

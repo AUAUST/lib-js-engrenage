@@ -1,4 +1,4 @@
-import { reportLevels } from "#nexus/reports/constants.ts";
+import { reportLevels } from "#nexus/reports/constants";
 import { isReportShown } from "#nexus/reports/utils/isReportShown.ts";
 import type { Printer } from "#nexus/reports/ports";
 import type { Verbosity } from "#nexus/reports/types";

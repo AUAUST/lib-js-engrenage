@@ -4,7 +4,7 @@ import { isMissingError, resolve } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { linksSchema } from "#tools/pnpm/config/schemas/linksSchema.ts";
-import { linksFile } from "#tools/pnpm/constants.ts";
+import { linksFile } from "#tools/pnpm/constants";
 import type { Links } from "#tools/pnpm/types";
 import type { Directory } from "#types";
 

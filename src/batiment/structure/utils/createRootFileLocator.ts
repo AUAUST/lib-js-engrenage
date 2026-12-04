@@ -2,7 +2,7 @@ import { matchesGlob } from "node:path";
 
 import { entries, freeze } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
 import type { ResolvedRoles } from "#batiment/roles";
 import type {

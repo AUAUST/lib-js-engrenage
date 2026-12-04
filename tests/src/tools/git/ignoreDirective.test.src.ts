@@ -7,7 +7,7 @@ import { runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/utils/fillBlocks.ts";
 import { getFixture } from "#tests/utils/getFixture.ts";
-import { defaultIgnores } from "#tools/git/constants.ts";
+import { defaultIgnores } from "#tools/git/constants";
 
 describe("ignore directive", () => {
   test("writes each preset as a titled group and keeps the lines around the blocks", async () => {

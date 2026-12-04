@@ -20,7 +20,7 @@ import {
   type GithubAccess,
 } from "#tools/github/issues/api";
 import { readFieldValues } from "#tools/github/issues/contract";
-import { listPageSize } from "#tools/github/issues/reads/constants.ts";
+import { listPageSize } from "#tools/github/issues/reads/constants";
 import type {
   CachedComment,
   CachedList,

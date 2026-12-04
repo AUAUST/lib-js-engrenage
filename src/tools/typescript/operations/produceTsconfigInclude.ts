@@ -3,7 +3,7 @@ import { entries, getOwn } from "@auaust/toolkit/object";
 
 import { listStaticFileGlobs } from "#batiment/roles";
 import { getNamespaceId } from "#batiment/scopes";
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { filesIn } from "#foundation/filesystem";
 import { resolveListOption } from "#foundation/options";
 import {

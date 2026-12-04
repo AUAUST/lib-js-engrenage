@@ -1,4 +1,4 @@
-import { stateDirectory } from "#project/config/constants.ts";
+import { stateDirectory } from "#project/config/constants";
 import type { Extension, FileLocation } from "#project/config/types";
 
 /**

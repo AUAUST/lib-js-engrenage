@@ -4,7 +4,7 @@ import {
   roleExportStyles,
   roleTypeExportStyles,
   roleValueExportStyles,
-} from "#batiment/roles/constants.ts";
+} from "#batiment/roles/constants";
 
 export const roleExportsSchema = union([
   picklist(roleExportStyles),

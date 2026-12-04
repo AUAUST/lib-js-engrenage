@@ -1,4 +1,4 @@
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { resolveEnvironmentTsconfig } from "#project/environments";
 import { listInstanceTsconfigs } from "#tools/typescript/operations/listInstanceTsconfigs.ts";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";

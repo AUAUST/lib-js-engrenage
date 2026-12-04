@@ -12,7 +12,7 @@ import {
   vitest,
   vitestCoverageIstanbul,
 } from "#constants";
-import { testScript } from "#tools/github/constants.ts";
+import { testScript } from "#tools/github/constants";
 import type { Step, StepContext } from "#project/steps";
 import type { PackageName } from "#types";
 

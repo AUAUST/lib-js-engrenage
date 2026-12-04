@@ -4,7 +4,7 @@ import { value } from "@auaust/toolkit";
 
 import { validate } from "#foundation/options";
 import { optionsSchema } from "#tools/vite/config/schemas/optionsSchema.ts";
-import { testOptionSkipped } from "#tools/vite/constants.ts";
+import { testOptionSkipped } from "#tools/vite/constants";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Config, ConfigEnv, ConfigFn, Options } from "#tools/vite/types";

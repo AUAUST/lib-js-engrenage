@@ -4,7 +4,7 @@ import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import {
   draftExtension,
   issueDraftsDirectory,
-} from "#tools/github/issues/reads/constants.ts";
+} from "#tools/github/issues/reads/constants";
 import type { Filesystem } from "#foundation/filesystem";
 import type { Draft } from "#tools/github/issues/drafts/types";
 

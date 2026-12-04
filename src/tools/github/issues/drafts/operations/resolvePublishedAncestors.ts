@@ -5,7 +5,7 @@ import {
   renderReference,
   type IssueLocation,
 } from "#tools/github/issues/contract";
-import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
+import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";

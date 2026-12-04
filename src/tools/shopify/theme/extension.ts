@@ -1,4 +1,4 @@
-import { shopifyPrettierPluginLiquid } from "#tools/shopify/theme/constants.ts";
+import { shopifyPrettierPluginLiquid } from "#tools/shopify/theme/constants";
 import type { Extension } from "#project/config";
 
 /**

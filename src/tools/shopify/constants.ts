@@ -13,4 +13,4 @@ export const extensionTypesFile = "shopify.d.ts" satisfies File;
 
 export const appConfigGlob = "shopify.app*.toml" satisfies Glob;
 
-export { directoryPlaceholder } from "#project/workspaces/constants.ts";
+export { directoryPlaceholder } from "#project/workspaces/constants";

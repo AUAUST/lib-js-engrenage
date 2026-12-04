@@ -1,7 +1,7 @@
 import { filter } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import { gateBookkeepingGroups } from "#workflows/gate/constants.ts";
+import { gateBookkeepingGroups } from "#workflows/gate/constants";
 import type { GateGroupTiming } from "#workflows/gate/types";
 
 /**

@@ -1,4 +1,4 @@
-import { efforts } from "#metalbrain/runtimes/constants.ts";
+import { efforts } from "#metalbrain/runtimes/constants";
 import { argument, command, option } from "#nexus/cli";
 
 import rules from "#bin/metalbrain/agents/rules";

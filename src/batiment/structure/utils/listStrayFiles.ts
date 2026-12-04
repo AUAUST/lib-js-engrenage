@@ -3,7 +3,7 @@ import { basename } from "node:path";
 import {
   domainMetadataFile,
   namespaceMetadataFile,
-} from "#batiment/scopes/constants.ts";
+} from "#batiment/scopes/constants";
 import type { File } from "#types";
 
 export function listStrayFiles(

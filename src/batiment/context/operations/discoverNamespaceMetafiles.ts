@@ -7,7 +7,7 @@ import {
   namespaceMetadataSchema,
   type DiscoveredNamespace,
 } from "#batiment/scopes";
-import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
+import { namespaceMetadataFile } from "#batiment/scopes/constants";
 import { filesIn, type Filesystem } from "#foundation/filesystem";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { Directories, File, Globs } from "#types";

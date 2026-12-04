@@ -1,1 +1,1 @@
-export { editions } from "#project/baseline/editions/constants.ts";
+export { editions } from "#project/baseline/editions/constants";

@@ -2,7 +2,7 @@ import { flatMap } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import { listDiscoveredGlobs } from "#batiment/roles";
-import { noRoles } from "#batiment/roles/constants.ts";
+import { noRoles } from "#batiment/roles/constants";
 import { filesIn } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
 import { listLocationGlobs, type ConfigResolver } from "#project/config";

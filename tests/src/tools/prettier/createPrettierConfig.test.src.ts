@@ -4,7 +4,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig.ts";
+import { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig";
 import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
 import type { Config } from "#tools/prettier/types";
 

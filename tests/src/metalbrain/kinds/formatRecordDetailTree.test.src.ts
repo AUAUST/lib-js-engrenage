@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { backlog } from "#metalbrain/backlog/constants.ts";
+import { backlog } from "#metalbrain/backlog/constants";
 import { formatRecordDetailTree } from "#metalbrain/kinds";
 import { renderDenseEntry } from "#nexus/reports";
 import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";

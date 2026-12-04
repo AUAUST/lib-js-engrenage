@@ -1,4 +1,4 @@
-import { resplitLog } from "#tools/github/issues/contract/constants.ts";
+import { resplitLog } from "#tools/github/issues/contract/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";

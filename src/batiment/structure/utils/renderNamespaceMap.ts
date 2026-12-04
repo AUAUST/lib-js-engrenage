@@ -3,7 +3,7 @@ import { entries } from "@auaust/toolkit/object";
 import { capitalize } from "@auaust/toolkit/string";
 
 import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
-import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
+import { entryRoleName, indexRoleName } from "#batiment/roles/constants";
 import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
 import { renderDenseEntry } from "#nexus/reports";

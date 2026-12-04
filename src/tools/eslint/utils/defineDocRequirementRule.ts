@@ -1,7 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Program, Node as TsNode, TypeChecker } from "typescript";
 
-import { specDocTier } from "#project/docs/constants.ts";
+import { specDocTier } from "#project/docs/constants";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
 import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex.ts";
 import { hasDocBody } from "#tools/eslint/utils/hasDocBody.ts";

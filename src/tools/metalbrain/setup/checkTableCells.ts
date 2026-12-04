@@ -1,5 +1,5 @@
 import { countWords, listTableCells } from "#foundation/markdown";
-import { tableCellWords } from "#metalbrain/instructions/constants.ts";
+import { tableCellWords } from "#metalbrain/instructions/constants";
 import { throwViolations } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";

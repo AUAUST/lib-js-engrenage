@@ -2,7 +2,7 @@ import { toArray } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 import { pascal, uncapitalize } from "@auaust/toolkit/string";
 
-import { rolePlaceholderPattern } from "#batiment/roles/constants.ts";
+import { rolePlaceholderPattern } from "#batiment/roles/constants";
 import type { RoleLocation } from "#batiment/roles/types";
 import type { Glob, Globs } from "#types";
 

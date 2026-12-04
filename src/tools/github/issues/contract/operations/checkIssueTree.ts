@@ -1,4 +1,4 @@
-import { planningSection } from "#tools/github/issues/contract/constants.ts";
+import { planningSection } from "#tools/github/issues/contract/constants";
 import { fetchIssueTree } from "#tools/github/issues/contract/operations/fetchIssueTree.ts";
 import { findMissingReferences } from "#tools/github/issues/contract/operations/findMissingReferences.ts";
 import { listLocalCommits } from "#tools/github/issues/contract/operations/listLocalCommits.ts";

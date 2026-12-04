@@ -12,7 +12,7 @@ import {
   metalbrainHook,
   skillFileName,
   skillFrontmatterKeys,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import type { FragmentSources } from "#metalbrain/facts";

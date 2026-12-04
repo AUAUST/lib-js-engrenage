@@ -3,7 +3,7 @@ import { parseArgs, type ParseArgsOptionsConfig } from "node:util";
 import { isArray } from "@auaust/toolkit";
 import { keys, record } from "@auaust/toolkit/object";
 
-import { invocationSeparator } from "#nexus/cli/constants.ts";
+import { invocationSeparator } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";

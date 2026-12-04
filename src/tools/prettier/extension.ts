@@ -1,4 +1,4 @@
-import { prettier, prettierPluginEntry } from "#tools/prettier/constants.ts";
+import { prettier, prettierPluginEntry } from "#tools/prettier/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

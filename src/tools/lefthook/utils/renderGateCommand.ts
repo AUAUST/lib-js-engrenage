@@ -1,7 +1,7 @@
 import {
   everyoneCommandName,
   gateCommandName,
-} from "#tools/lefthook/constants.ts";
+} from "#tools/lefthook/constants";
 import { renderGateCondition } from "#tools/lefthook/utils/renderGateCondition.ts";
 
 export function renderGateCommand(

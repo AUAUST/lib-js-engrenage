@@ -1,8 +1,4 @@
-import {
-  linksFile,
-  lockfile,
-  pnpmWorkspaceFile,
-} from "#tools/pnpm/constants.ts";
+import { linksFile, lockfile, pnpmWorkspaceFile } from "#tools/pnpm/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

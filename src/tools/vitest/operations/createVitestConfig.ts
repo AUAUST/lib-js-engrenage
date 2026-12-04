@@ -12,7 +12,7 @@ import { flatMap } from "@auaust/toolkit/array";
 import { unique } from "@auaust/toolkit/iterable";
 import type { Maybe } from "@auaust/toolkit/types";
 
-import { noRoles } from "#batiment/roles/constants.ts";
+import { noRoles } from "#batiment/roles/constants";
 import { filesIn, resolve } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { relativeToScope, type LoadedConfig } from "#project/config";
@@ -36,7 +36,7 @@ import {
   pluginPrefix,
   sourceGuard,
   vitestTestExtension,
-} from "#tools/vitest/constants.ts";
+} from "#tools/vitest/constants";
 import { findSetupFiles } from "#tools/vitest/operations/findSetupFiles.ts";
 import { createOutDirGuard } from "#tools/vitest/plugins/createOutDirGuard.ts";
 import { createSourceGuard } from "#tools/vitest/plugins/createSourceGuard.ts";

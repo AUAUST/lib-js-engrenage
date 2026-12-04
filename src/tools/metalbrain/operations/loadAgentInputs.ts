@@ -1,4 +1,4 @@
-import { hookRoots } from "#tools/metalbrain/constants.ts";
+import { hookRoots } from "#tools/metalbrain/constants";
 import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";

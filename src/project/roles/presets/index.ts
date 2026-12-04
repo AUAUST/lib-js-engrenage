@@ -1,5 +1,5 @@
 import { createRolePreset } from "#batiment/roles";
-import { indexRoleName } from "#batiment/roles/constants.ts";
+import { indexRoleName } from "#batiment/roles/constants";
 
 /**
  * Preset of the role of `index.ts` files; structure reads a domain's surface

@@ -1,6 +1,6 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { requiredScopes } from "#tools/github/issues/api/constants.ts";
+import { requiredScopes } from "#tools/github/issues/api/constants";
 
 export function checkTokenScopes(header: string): void {
   const granted = new Set(header.split(",").map((scope) => scope.trim()));

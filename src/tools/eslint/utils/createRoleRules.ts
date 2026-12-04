@@ -3,8 +3,8 @@ import type { Linter, Rule } from "eslint";
 import { isFunction, isObject } from "@auaust/toolkit";
 import { entries, getOwn, keys, values } from "@auaust/toolkit/object";
 
-import { indexRoleName } from "#batiment/roles/constants.ts";
-import { pluginName, rolesPluginName } from "#tools/eslint/constants.ts";
+import { indexRoleName } from "#batiment/roles/constants";
+import { pluginName, rolesPluginName } from "#tools/eslint/constants";
 import { analyzeImports } from "#tools/eslint/utils/analyzeImports.ts";
 import type { ImportEdge } from "#batiment/structure";
 import type { ImportGraph } from "#tools/eslint/apis";

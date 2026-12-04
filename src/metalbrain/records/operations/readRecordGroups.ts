@@ -3,7 +3,7 @@ import { posix } from "node:path";
 import {
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants.ts";
+} from "#metalbrain/records/constants";
 import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types";

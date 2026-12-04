@@ -5,7 +5,7 @@ import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import { engrenage, packageJsonFile } from "#constants";
 import { readJsonValue, type JsonValue } from "#foundation/json";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package";
 import { resolveTraits, type ResolvedTraits } from "#project/presets";
 import { filterAgents } from "#tools/metalbrain";

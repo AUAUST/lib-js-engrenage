@@ -18,7 +18,7 @@ import {
   type ResolvedGlobal,
   type ResolvedGlobals,
 } from "#project/config";
-import { globalNamePattern } from "#project/config/constants.ts";
+import { globalNamePattern } from "#project/config/constants";
 
 const globalValueSchema: GenericSchema<unknown, ResolvedGlobal> = pipe(
   unknown(),

@@ -1,4 +1,4 @@
-import { classNodeTypes } from "#tools/eslint/effects/constants.ts";
+import { classNodeTypes } from "#tools/eslint/effects/constants";
 import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy.ts";
 import { isWritten } from "#tools/eslint/effects/utils/isWritten.ts";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";

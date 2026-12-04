@@ -1,4 +1,4 @@
-import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
+import { newDraftPrefix } from "#tools/github/issues/reads/constants";
 import { isSlug } from "#tools/github/issues/reads/utils/isSlug.ts";
 import type { DraftReference } from "#tools/github/issues/reads/types";
 

@@ -1,4 +1,4 @@
-import type { definitionKey } from "#project/config/constants.ts";
+import type { definitionKey } from "#project/config/constants";
 import type { GlobalScope } from "#project/config/types/GlobalScope.ts";
 
 export interface Definition {

@@ -7,7 +7,7 @@ import { packageJsonFile } from "#constants";
 import { pathExists, readJsonFile, resolve } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { findRegisteredRepository, readOriginRepository } from "#tools/github";
-import { linkedExecutables, rebuildCommand } from "#tools/pnpm/constants.ts";
+import { linkedExecutables, rebuildCommand } from "#tools/pnpm/constants";
 import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
 import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";

@@ -12,7 +12,7 @@ import { entries, record } from "@auaust/toolkit/object";
 import { pathExists, resolve, toPosixPath } from "#foundation/filesystem";
 import { createRuleDeclarations } from "#scripts/codegen/operations/createRuleDeclarations.ts";
 import { createEslintConfig } from "#tools/eslint";
-import { rolesPluginName } from "#tools/eslint/constants.ts";
+import { rolesPluginName } from "#tools/eslint/constants";
 import type { LoadedConfig } from "#project/config";
 import type { RuleSource } from "#scripts/codegen/types";
 import type { Directory, File, Files } from "#types";

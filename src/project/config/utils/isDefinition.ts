@@ -1,6 +1,6 @@
 import { isPlainObject } from "@auaust/toolkit";
 
-import { definitionKey } from "#project/config/constants.ts";
+import { definitionKey } from "#project/config/constants";
 import type { Definition } from "#project/config/types";
 
 export function isDefinition(input: unknown): input is Definition {

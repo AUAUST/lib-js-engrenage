@@ -1,5 +1,5 @@
-import { backlog } from "#metalbrain/backlog/constants.ts";
-import { factWordCap } from "#metalbrain/records/constants.ts";
+import { backlog } from "#metalbrain/backlog/constants";
+import { factWordCap } from "#metalbrain/records/constants";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<string> {

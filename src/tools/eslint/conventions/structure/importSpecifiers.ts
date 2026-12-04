@@ -3,7 +3,7 @@ import { relative } from "node:path";
 import { freeze, values } from "@auaust/toolkit/object";
 
 import { isWithin, resolve, toPosixPath } from "#foundation/filesystem";
-import { boundaryMessages } from "#tools/eslint/constants.ts";
+import { boundaryMessages } from "#tools/eslint/constants";
 import { defineBoundaryRule } from "#tools/eslint/utils/defineBoundaryRule.ts";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import type {

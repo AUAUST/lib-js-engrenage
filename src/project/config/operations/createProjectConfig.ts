@@ -6,7 +6,7 @@ import {
 } from "@auaust/toolkit/array";
 import { freeze, keys, values } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { collectExtensions } from "#foundation/extensions";
 import {
   createFilesystem,
@@ -23,7 +23,7 @@ import {
 } from "#foundation/options";
 import { createConsoleReporter, type Reporter } from "#nexus/reports";
 import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
-import { unpresettable } from "#project/config/constants.ts";
+import { unpresettable } from "#project/config/constants";
 import { checkCompatibility } from "#project/config/utils/checkCompatibility.ts";
 import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
 import { checkFileParts } from "#project/config/utils/checkFileParts.ts";

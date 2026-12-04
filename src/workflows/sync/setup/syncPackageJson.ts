@@ -3,13 +3,13 @@ import { concat, unique } from "@auaust/toolkit/iterable";
 import { max } from "@auaust/toolkit/math";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
-import { noRoles } from "#batiment/roles/constants.ts";
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { noRoles } from "#batiment/roles/constants";
+import { rootScope } from "#batiment/scopes/constants";
 import { packageJsonFile } from "#constants";
 import { syncFiles } from "#foundation/blocks";
 import { findDirectories } from "#foundation/filesystem";
 import { listNamespaceEnvironments } from "#project/environments";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import {
   createPackageJson,
   createScopeFields,
@@ -17,7 +17,7 @@ import {
   type PackageField,
 } from "#project/package";
 import { resolveScopeExports } from "#project/structure";
-import { changelogFile } from "#tools/changesets/constants.ts";
+import { changelogFile } from "#tools/changesets/constants";
 import { listPnpmWarnings } from "#tools/pnpm";
 import { resolveCommandFiles } from "#tools/tsdown";
 import { listTsconfigStubs, listTsconfigTargets } from "#tools/typescript";

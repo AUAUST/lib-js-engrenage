@@ -10,7 +10,7 @@ import {
 import {
   defaultEffectLevels,
   effectLevelPurposes,
-} from "#batiment/effects/constants.ts";
+} from "#batiment/effects/constants";
 import type {
   EffectGlobals,
   EffectLevel,

@@ -4,7 +4,7 @@ import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { visitImportSources } from "#tools/eslint/utils/visitImportSources.ts";
 import type { ResolvedSpecifier } from "#batiment/structure";
 
-const description = "A `#` specifier names the module file it imports, extension included, since an `imports` pattern maps it to its target without trying extensions, and names a barrel by its exact `imports` key wherever one exists.";
+const description = "A `#` specifier names the module file it imports, extension included, since an `imports` pattern maps it to its target without trying extensions, and names a barrel or a file a role names by its exact `imports` key wherever one exists.";
 
 function isPatternAlias({ key, target }: { key: string; target: string }) {
   return key.endsWith("*") && target.endsWith("*");
@@ -48,15 +48,21 @@ function spellExactKey(
     return;
   }
 
-  const key = specifier.slice(0, specifier.lastIndexOf("/"));
+  const candidates = [
+    specifier.slice(0, specifier.lastIndexOf("/")),
+    specifier.slice(0, specifier.length - extname(specifier).length),
+  ];
 
-  const exact = resolveImport(key);
+  return candidates.find((key) => {
+    const exact = resolveImport(key);
 
-  return exact?.kind === "alias" &&
-    exact.alias.key === key &&
-    exact.path === resolved.path
-    ? key
-    : undefined;
+    return (
+      key !== specifier &&
+      exact?.kind === "alias" &&
+      exact.alias.key === key &&
+      exact.path === resolved.path
+    );
+  });
 }
 
 export default defineConvention({

@@ -2,7 +2,7 @@ import {
   changelogGlob,
   changesetDirectory,
   changesetsCli,
-} from "#tools/changesets/constants.ts";
+} from "#tools/changesets/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

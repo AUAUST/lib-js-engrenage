@@ -6,7 +6,7 @@ import {
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell";
-import { issueBypassVariable } from "#tools/github/issues/contract/constants.ts";
+import { issueBypassVariable } from "#tools/github/issues/contract/constants";
 import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
 import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest.ts";
 import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint.ts";

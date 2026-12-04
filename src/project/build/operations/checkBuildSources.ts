@@ -6,7 +6,7 @@ import {
   resolveWithin,
 } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
-import { buildSourcesFile } from "#project/build/constants.ts";
+import { buildSourcesFile } from "#project/build/constants";
 import { digestSources } from "#project/build/operations/digestSources.ts";
 import type { BuildSourcesState } from "#project/build/types";
 import type { Directory } from "#types";

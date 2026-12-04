@@ -1,10 +1,7 @@
 import { SymbolFlags, type Symbol, type TypeChecker } from "typescript";
 import type { Rule, Scope, SourceCode } from "eslint";
 
-import {
-  typeNodeTypes,
-  wrapperTypes,
-} from "#tools/eslint/effects/constants.ts";
+import { typeNodeTypes, wrapperTypes } from "#tools/eslint/effects/constants";
 import { chargeAccesses } from "#tools/eslint/effects/operations/chargeAccesses.ts";
 import { accessesOf } from "#tools/eslint/effects/utils/accessesOf.ts";
 import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";

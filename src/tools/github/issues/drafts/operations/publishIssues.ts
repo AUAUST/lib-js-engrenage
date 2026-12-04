@@ -13,7 +13,7 @@ import {
   isBlockingFinding,
   type IssueContract,
 } from "#tools/github/issues/contract";
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants";
 import { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup.ts";
 import { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue.ts";
 import { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues.ts";

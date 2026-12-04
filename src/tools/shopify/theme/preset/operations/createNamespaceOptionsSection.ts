@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection, type Section } from "#foundation/options";
-import { themeNamespaces } from "#tools/shopify/theme/preset/constants.ts";
+import { themeNamespaces } from "#tools/shopify/theme/preset/constants";
 import type { Directories } from "#types";
 
 /**

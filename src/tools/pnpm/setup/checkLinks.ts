@@ -1,6 +1,6 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { restoreLinksCommand, unlinkCommand } from "#tools/pnpm/constants.ts";
+import { restoreLinksCommand, unlinkCommand } from "#tools/pnpm/constants";
 import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import type { LoadedConfig } from "#project/config";

@@ -1,4 +1,4 @@
-import { lefthookFile } from "#tools/lefthook/constants.ts";
+import { lefthookFile } from "#tools/lefthook/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

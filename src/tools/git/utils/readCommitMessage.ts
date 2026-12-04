@@ -1,4 +1,4 @@
-import { commitScissors } from "#tools/git/constants.ts";
+import { commitScissors } from "#tools/git/constants";
 import type { CommitMessage } from "#tools/git/types";
 
 // @debt comment lines are recognized by `#` only, while `core.commentChar` lets a repository pick another character

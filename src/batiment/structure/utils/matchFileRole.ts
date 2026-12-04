@@ -7,7 +7,7 @@ import {
   listStaticFileGlobs,
   type ResolvedRoles,
 } from "#batiment/roles";
-import { indexRoleName } from "#batiment/roles/constants.ts";
+import { indexRoleName } from "#batiment/roles/constants";
 import type { NamedFileRole } from "#batiment/structure/types";
 import type { Globs } from "#types";
 

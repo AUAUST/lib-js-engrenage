@@ -1,7 +1,7 @@
 import type { ESLint } from "eslint";
 
 import { eslint } from "#constants";
-import { eslintFlags } from "#tools/eslint/constants.ts";
+import { eslintFlags } from "#tools/eslint/constants";
 import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError.ts";
 import type { LoadedConfig } from "#project/config";
 

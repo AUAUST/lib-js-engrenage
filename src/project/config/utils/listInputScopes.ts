@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { defaultKeyScope } from "#project/config/constants.ts";
+import { defaultKeyScope } from "#project/config/constants";
 import type { Registry } from "#foundation/extensions";
 import type {
   ConfigResolver,

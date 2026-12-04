@@ -3,7 +3,7 @@ export { createViteConfigStep } from "#tools/vite/setup/createViteConfigStep.ts"
 // @end
 
 // @barrel config/definers
-export { defineViteConfig } from "#tools/vite/config/defineViteConfig.ts";
+export { defineViteConfig } from "#tools/vite/config/defineViteConfig";
 // @end
 
 // @barrel operations

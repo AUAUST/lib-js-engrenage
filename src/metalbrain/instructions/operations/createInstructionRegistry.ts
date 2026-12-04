@@ -8,7 +8,7 @@ import { builtInInstructions } from "#metalbrain/instructions/builtins";
 import {
   instructionDirectories,
   metalbrain,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
   ContributedInstruction,

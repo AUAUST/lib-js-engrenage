@@ -3,7 +3,7 @@ export { createEslintConfigStep } from "#tools/eslint/setup/createEslintConfigSt
 // @end
 
 // @barrel config/definers
-export { defineEslintConfig } from "#tools/eslint/config/defineEslintConfig.ts";
+export { defineEslintConfig } from "#tools/eslint/config/defineEslintConfig";
 // @end
 
 // @barrel operations

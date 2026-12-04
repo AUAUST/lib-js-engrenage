@@ -4,7 +4,7 @@ import {
   fieldMeanings,
   optionMeanings,
   typeMeanings,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import type { GithubSnapshot } from "#tools/github/issues/api";
 import type { ContractNames } from "#tools/github/issues/contract/types";
 

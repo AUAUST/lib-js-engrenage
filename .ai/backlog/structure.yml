@@ -405,3 +405,12 @@ entries:
     facts:
       - "tools/typescript purpose: Configure and run TypeScript checks (.domain.json)"
     created: 2026-12-04T13:42:45Z
+  - id: BL-afe1e7
+    title: "Root files of namespaces other than src get no exact extensionless # key"
+    sites:
+      - src/project/structure/operations/resolveAliases.ts
+    want: "One rule for fixed-name files at any aliased root: #tests/constants"
+    facts:
+      - "tests/constants.ts is imported as #tests/constants.ts by about 20 test files (grep at 58adb7379 plus #1149 work)"
+      - "#1144 Decision 5 premise: root files and domains follow one rule; only src root files get #<stem> keys"
+    created: 2026-12-04T14:39:10Z

@@ -5,7 +5,7 @@ import {
   namespaceMetadataFile,
   rootScope,
   workspaceMetadataFile,
-} from "#batiment/scopes/constants.ts";
+} from "#batiment/scopes/constants";
 import { getNamespaceId } from "#batiment/scopes/utils/getNamespaceId.ts";
 import type {
   OptionSource,

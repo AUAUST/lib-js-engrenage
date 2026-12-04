@@ -2,7 +2,7 @@ import { hasOwn } from "@auaust/toolkit/object";
 
 import { syncFiles } from "#foundation/blocks";
 import { resolveWithin } from "#foundation/filesystem";
-import { testScript, workflowSets } from "#tools/github/constants.ts";
+import { testScript, workflowSets } from "#tools/github/constants";
 import { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet.ts";
 import type { LoadedConfig } from "#project/config";
 import type { WorkflowSetName } from "#tools/github/types";

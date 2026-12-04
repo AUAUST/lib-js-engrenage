@@ -5,7 +5,7 @@ import {
   initialVersion,
   privateLicense,
   publicLicense,
-} from "#project/package/constants.ts";
+} from "#project/package/constants";
 import type { Step, StepContext } from "#project/steps";
 
 import manifest from "#package.json" with { type: "json" };

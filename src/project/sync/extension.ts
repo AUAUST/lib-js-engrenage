@@ -4,7 +4,7 @@ import {
   syncRecordFile,
   syncStages,
   syncTargetEntry,
-} from "#project/sync/constants.ts";
+} from "#project/sync/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

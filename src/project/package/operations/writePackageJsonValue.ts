@@ -6,7 +6,7 @@ import {
   type JsonIndentation,
   type JsonValue,
 } from "#foundation/json";
-import { packageJsonPropertyOrder } from "#project/package/constants.ts";
+import { packageJsonPropertyOrder } from "#project/package/constants";
 import type { File } from "#types";
 
 function rankOf(property: string): number {

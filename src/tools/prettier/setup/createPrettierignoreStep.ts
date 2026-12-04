@@ -1,6 +1,6 @@
 import { prettier, prettierignoreFile } from "#constants";
 import { hasConfigFile, type Step, type StepContext } from "#project/steps";
-import { ignoreBlocks } from "#tools/git/constants.ts";
+import { ignoreBlocks } from "#tools/git/constants";
 import type { File } from "#types";
 
 async function readPrettierignore(

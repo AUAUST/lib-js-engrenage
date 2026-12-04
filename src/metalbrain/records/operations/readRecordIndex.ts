@@ -4,7 +4,7 @@ import { parse } from "yaml";
 import {
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants.ts";
+} from "#metalbrain/records/constants";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { GroupedRecordKind } from "#metalbrain/records/types";

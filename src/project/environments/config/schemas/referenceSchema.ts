@@ -4,7 +4,7 @@ import {
   declareObject,
   directorySchema,
 } from "#foundation/options";
-import { defaultReferenceDirectories } from "#project/environments/constants.ts";
+import { defaultReferenceDirectories } from "#project/environments/constants";
 
 export const referenceSchema = declareObject(
   {

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { getFixture } from "#tests/utils/getFixture.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig.ts";
+import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig";
 import type { LoadedConfig } from "#project/config/types";
 import type { ConfigEnv } from "#tools/vite/types";
 

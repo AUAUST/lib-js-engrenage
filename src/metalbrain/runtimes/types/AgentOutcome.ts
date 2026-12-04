@@ -1,4 +1,4 @@
-import type { agentOutcomes } from "#metalbrain/runtimes/constants.ts";
+import type { agentOutcomes } from "#metalbrain/runtimes/constants";
 
 /**
  * How a subagent handed back, read from the opening of its final report:

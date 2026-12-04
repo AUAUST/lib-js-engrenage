@@ -13,7 +13,7 @@ import {
   type RegisteredEnvironment,
 } from "#batiment/environments";
 import { createScopeFinder, type DiscoveredWorkspace } from "#batiment/scopes";
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import type {
   DiscoveredScope,
   EnvironmentDiscovery,

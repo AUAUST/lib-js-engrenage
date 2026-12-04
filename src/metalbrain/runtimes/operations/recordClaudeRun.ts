@@ -4,7 +4,7 @@ import {
   resolveWithin,
 } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
-import { thoroughnessExtension } from "#metalbrain/runtimes/constants.ts";
+import { thoroughnessExtension } from "#metalbrain/runtimes/constants";
 import { parseThoroughnessState } from "#metalbrain/runtimes/hooks";
 import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript.ts";
 import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";

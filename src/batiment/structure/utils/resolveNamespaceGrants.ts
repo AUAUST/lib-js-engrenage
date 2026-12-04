@@ -1,6 +1,6 @@
 import { freeze, keys, record } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { getNamespaceCategory } from "#batiment/structure/utils/getNamespaceCategory.ts";
 import type {
   NamespaceGrant,

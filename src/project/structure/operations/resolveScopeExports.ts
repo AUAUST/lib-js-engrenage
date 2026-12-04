@@ -2,7 +2,7 @@ import { posix } from "node:path";
 
 import { entries, freeze, record, values } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import type { Scope } from "#batiment/scopes";
 import type { ConfigResolver } from "#project/config";
 import type { Directory } from "#types";

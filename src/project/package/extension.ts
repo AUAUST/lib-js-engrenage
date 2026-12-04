@@ -1,4 +1,4 @@
-import { packageJsonFile } from "#project/package/constants.ts";
+import { packageJsonFile } from "#project/package/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

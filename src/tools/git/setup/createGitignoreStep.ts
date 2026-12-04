@@ -3,11 +3,7 @@ import { flat, pluck } from "@auaust/toolkit/array";
 import { gitignoreFile } from "#constants";
 import { listBlockMarkers } from "#foundation/blocks";
 import { relativeWithin } from "#foundation/filesystem";
-import {
-  defaultIgnores,
-  hashBlocks,
-  ignoreBlocks,
-} from "#tools/git/constants.ts";
+import { defaultIgnores, hashBlocks, ignoreBlocks } from "#tools/git/constants";
 import type { Step } from "#project/steps";
 import type { ResolvedGit } from "#tools/git/types";
 import type { Directory, File } from "#types";

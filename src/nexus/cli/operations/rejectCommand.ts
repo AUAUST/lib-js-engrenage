@@ -1,6 +1,6 @@
 import { join } from "@auaust/toolkit/array";
 
-import { helpCommandName } from "#nexus/cli/constants.ts";
+import { helpCommandName } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
 import { suggestName } from "#nexus/cli/utils/suggestName.ts";

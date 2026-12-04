@@ -16,7 +16,7 @@ import { keys } from "@auaust/toolkit/object";
 import { syncFiles } from "#foundation/blocks";
 import { readJsonValue } from "#foundation/json";
 import { validate } from "#foundation/options";
-import { jsonIndentation } from "#project/format/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package";
 import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync";
 import { mergeGenerated } from "#tools/typescript/utils/mergeGenerated.ts";

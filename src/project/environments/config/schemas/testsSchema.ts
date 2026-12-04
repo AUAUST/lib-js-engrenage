@@ -16,7 +16,7 @@ import {
   defaultTestsLocation,
   defaultTestsSuffix,
   disabledCodeEnvironment,
-} from "#project/environments/constants.ts";
+} from "#project/environments/constants";
 import {
   declareEnvironmentTsconfig,
   unmanagedTsconfig,

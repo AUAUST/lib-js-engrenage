@@ -2,7 +2,7 @@ import {
   gitattributesFile,
   hashBlocks,
   ignoreFileEntry,
-} from "#tools/git/constants.ts";
+} from "#tools/git/constants";
 import type { Extension, FileLocation } from "#project/config";
 import type { File } from "#types";
 

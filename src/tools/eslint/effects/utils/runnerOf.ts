@@ -1,4 +1,4 @@
-import { functionNodeTypes } from "#tools/eslint/effects/constants.ts";
+import { functionNodeTypes } from "#tools/eslint/effects/constants";
 import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy.ts";
 import type { SyntaxNode } from "#tools/eslint/effects/types";
 

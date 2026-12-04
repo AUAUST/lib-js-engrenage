@@ -1,6 +1,6 @@
 import { freeze, keys, record } from "@auaust/toolkit/object";
 
-import { helpCommandName, runPhases } from "#nexus/cli/constants.ts";
+import { helpCommandName, runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { checkOptionValues } from "#nexus/cli/operations/checkOptionValues.ts";
 import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";

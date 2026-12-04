@@ -1,7 +1,7 @@
 import { includes } from "@auaust/toolkit/array";
 
 import { hasPreferredAgents } from "#metalbrain/runtimes";
-import { addRuleCommand, agentsTarget } from "#tools/metalbrain/constants.ts";
+import { addRuleCommand, agentsTarget } from "#tools/metalbrain/constants";
 import { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules.ts";
 import type { SyncDone } from "#project/sync";
 

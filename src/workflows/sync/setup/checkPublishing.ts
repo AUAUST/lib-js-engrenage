@@ -11,9 +11,9 @@ import {
   type PublishAccess,
   type Visibility,
 } from "#project/package";
-import { accessByVisibility } from "#project/package/constants.ts";
-import { configFile } from "#tools/changesets/constants.ts";
-import { npmrcFile } from "#tools/pnpm/constants.ts";
+import { accessByVisibility } from "#project/package/constants";
+import { configFile } from "#tools/changesets/constants";
+import { npmrcFile } from "#tools/pnpm/constants";
 import type { LoadedConfig } from "#project/config";
 import type { Directory, File } from "#types";
 

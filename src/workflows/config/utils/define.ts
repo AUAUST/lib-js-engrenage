@@ -1,9 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import {
-  defaultGlobalScope,
-  definitionKey,
-} from "#project/config/constants.ts";
+import { defaultGlobalScope, definitionKey } from "#project/config/constants";
 import type { Definition, DefinitionOptions } from "#project/config";
 
 /**

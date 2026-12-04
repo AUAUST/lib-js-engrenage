@@ -1,6 +1,6 @@
 import { map } from "@auaust/toolkit/array";
 
-import { pluginName } from "#tools/eslint/constants.ts";
+import { pluginName } from "#tools/eslint/constants";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";

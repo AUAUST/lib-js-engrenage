@@ -1,4 +1,4 @@
-import { legacyBacklogIndex } from "#metalbrain/backlog/constants.ts";
+import { legacyBacklogIndex } from "#metalbrain/backlog/constants";
 import type { Filesystem } from "#foundation/filesystem";
 
 /**

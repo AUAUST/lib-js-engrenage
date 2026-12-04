@@ -5,7 +5,7 @@ import { formatBlockMarker } from "#foundation/blocks";
 import {
   identifierPattern,
   typescriptBlocks,
-} from "#tools/typescript/constants.ts";
+} from "#tools/typescript/constants";
 import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";

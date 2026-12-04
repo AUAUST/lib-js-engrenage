@@ -8,7 +8,7 @@ import {
   type IssueAccess,
   type IssueContract,
 } from "#tools/github/issues/contract";
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";

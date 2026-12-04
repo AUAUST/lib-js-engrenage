@@ -7,7 +7,7 @@ import {
   extensionTypesFile,
   shopifyCli,
   typescript,
-} from "#tools/shopify/constants.ts";
+} from "#tools/shopify/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

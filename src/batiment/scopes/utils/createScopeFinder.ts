@@ -1,6 +1,6 @@
 import { sort } from "@auaust/toolkit/array";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import type { Directory } from "#types";
 
 /**

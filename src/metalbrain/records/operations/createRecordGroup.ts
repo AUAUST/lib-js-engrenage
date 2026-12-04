@@ -5,7 +5,7 @@ import { capitalize } from "@auaust/toolkit/string";
 import {
   recordFileExtension,
   recordIndexName,
-} from "#metalbrain/records/constants.ts";
+} from "#metalbrain/records/constants";
 import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";

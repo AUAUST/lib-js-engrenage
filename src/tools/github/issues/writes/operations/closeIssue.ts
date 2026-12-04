@@ -2,7 +2,7 @@ import { number, object } from "valibot";
 
 import { validate } from "#foundation/options";
 import { splitRepository, type GithubClient } from "#tools/github/issues/api";
-import { closeReasonParameters } from "#tools/github/issues/contract/constants.ts";
+import { closeReasonParameters } from "#tools/github/issues/contract/constants";
 import {
   findIssueStem,
   locateDraft,

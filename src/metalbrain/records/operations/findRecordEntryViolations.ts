@@ -1,7 +1,7 @@
 import { isArray, isString } from "@auaust/toolkit";
 
 import { countWords } from "#foundation/markdown";
-import { factWordCap } from "#metalbrain/records/constants.ts";
+import { factWordCap } from "#metalbrain/records/constants";
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";

@@ -3,7 +3,7 @@ export {
   statsDirectory,
   thoroughnessExtension,
   thoroughnessLevels,
-} from "#metalbrain/runtimes/hooks/constants.ts";
+} from "#metalbrain/runtimes/hooks/constants";
 
 // @barrel operations
 export { checkThoroughness } from "#metalbrain/runtimes/hooks/operations/checkThoroughness.ts";

@@ -16,7 +16,7 @@ import {
   gateCommandName,
   gateHooks,
   lefthookFile,
-} from "#tools/lefthook/constants.ts";
+} from "#tools/lefthook/constants";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
 import type { LoadedConfig } from "#project/config";

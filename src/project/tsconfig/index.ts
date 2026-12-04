@@ -22,7 +22,7 @@ export {
   environmentDeclarationsFile,
   globalDeclarationsFile,
   unmanagedTsconfig,
-} from "#project/tsconfig/constants.ts";
+} from "#project/tsconfig/constants";
 
 // @barrel config/schemas
 export { typescriptSchema } from "#project/tsconfig/config/schemas/typescriptSchema.ts";

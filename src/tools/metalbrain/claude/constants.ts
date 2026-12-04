@@ -1,4 +1,4 @@
-import { stateDirectory } from "#project/config/constants.ts";
+import { stateDirectory } from "#project/config/constants";
 import type { File } from "#types";
 
 /**
@@ -18,7 +18,4 @@ export const formerWordCapsFile = `${stateDirectory}/word-budgets.json` satisfie
 export const claudeTarget = "claude";
 
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
-export {
-  claudeFile,
-  claudeSettingsFile,
-} from "#metalbrain/runtimes/constants.ts";
+export { claudeFile, claudeSettingsFile } from "#metalbrain/runtimes/constants";

@@ -6,7 +6,7 @@ import {
   readCommitMessage,
   type CommitMessage,
 } from "#tools/git";
-import { commitSubjectLimit, commitTypes } from "#tools/git/constants.ts";
+import { commitSubjectLimit, commitTypes } from "#tools/git/constants";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import type { ResolvedAgents } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";

@@ -7,12 +7,12 @@ import {
   type InstructionFormatter,
   type InstructionRegistry,
 } from "#metalbrain/instructions";
-import { agentsFile } from "#metalbrain/instructions/constants.ts";
+import { agentsFile } from "#metalbrain/instructions/constants";
 import {
   claudeAgentsDir,
   claudeFile,
   claudeSkillsDir,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks.ts";
 import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
 import type { Filesystem } from "#foundation/filesystem";

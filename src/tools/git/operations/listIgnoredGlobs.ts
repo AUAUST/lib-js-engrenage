@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 import { filterMap, map } from "@auaust/toolkit/array";
 
 import { escapeGlob, pathExists, toPosixPath } from "#foundation/filesystem";
-import { gitDirectory } from "#tools/git/constants.ts";
+import { gitDirectory } from "#tools/git/constants";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory, Globs } from "#types";
 

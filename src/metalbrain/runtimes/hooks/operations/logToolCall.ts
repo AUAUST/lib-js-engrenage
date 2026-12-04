@@ -5,7 +5,7 @@ import {
   callsExtension,
   mainAgent,
   statsDirectory,
-} from "#metalbrain/runtimes/hooks/constants.ts";
+} from "#metalbrain/runtimes/hooks/constants";
 import { readIssuingMessage } from "#metalbrain/runtimes/hooks/operations/readIssuingMessage.ts";
 import { readModelFacts } from "#metalbrain/runtimes/hooks/operations/readModelFacts.ts";
 import { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber.ts";

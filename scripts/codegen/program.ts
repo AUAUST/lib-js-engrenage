@@ -1,5 +1,5 @@
 import { argument, command, option, program } from "#nexus/cli";
-import { apiSourceLibrary } from "#project/baseline/constants.ts";
+import { apiSourceLibrary } from "#project/baseline/constants";
 
 export default program({
   root: command({

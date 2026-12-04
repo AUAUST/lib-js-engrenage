@@ -1,4 +1,4 @@
-import { tokenWeights } from "#metalbrain/runtimes/constants.ts";
+import { tokenWeights } from "#metalbrain/runtimes/constants";
 import type { AgentModelUsage } from "#metalbrain/runtimes/types";
 
 /**

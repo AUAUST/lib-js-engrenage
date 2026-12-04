@@ -1,4 +1,4 @@
-import { rulesDirectory } from "#metalbrain/instructions/constants.ts";
+import { rulesDirectory } from "#metalbrain/instructions/constants";
 import { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types";

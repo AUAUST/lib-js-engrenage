@@ -10,7 +10,7 @@ import { sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { spawnProcess } from "#foundation/processes/operations/spawnProcess.ts";
-import { scratchpadPlaceholder } from "#metalbrain/backlog/constants.ts";
+import { scratchpadPlaceholder } from "#metalbrain/backlog/constants";
 import { findCurrentMonth } from "#project/baseline";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";

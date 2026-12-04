@@ -3,7 +3,7 @@ import {
   readSharedPnpmRange,
   type PackageJson,
 } from "#project/package";
-import { onlyAllowScript, upgradeCommand } from "#tools/pnpm/constants.ts";
+import { onlyAllowScript, upgradeCommand } from "#tools/pnpm/constants";
 import { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus.ts";
 
 export function listPnpmWarnings(packageJson: PackageJson): string[] {

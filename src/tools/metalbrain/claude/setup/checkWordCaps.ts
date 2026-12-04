@@ -5,10 +5,7 @@ import { integer, minValue, number, pipe, record, string } from "valibot";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { parseInstruction } from "#metalbrain/instructions";
-import {
-  agentsFile,
-  rulesDirectory,
-} from "#metalbrain/instructions/constants.ts";
+import { agentsFile, rulesDirectory } from "#metalbrain/instructions/constants";
 import { throwViolations } from "#metalbrain/records";
 import {
   claudeAgentsDir,
@@ -16,12 +13,12 @@ import {
   claudeRulesGlob,
   claudeSkillsDir,
   mainRole,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import {
   formerWordCapsFile,
   wordCapsFile,
-} from "#tools/metalbrain/claude/constants.ts";
+} from "#tools/metalbrain/claude/constants";
 import type { File } from "#types";
 
 const wordCapsSchema = record(string(), pipe(number(), integer(), minValue(0)));

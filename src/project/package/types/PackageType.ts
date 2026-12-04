@@ -1,4 +1,4 @@
-import type { packageTypes } from "#project/package/constants.ts";
+import type { packageTypes } from "#project/package/constants";
 
 /**
  * The manifest's `type`: whether Node reads the package's `.js` files as ES

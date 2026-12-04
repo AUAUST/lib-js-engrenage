@@ -6,7 +6,7 @@ import {
   stateUnits,
   typeNodeTypes,
   wrapperTypes,
-} from "#tools/eslint/effects/constants.ts";
+} from "#tools/eslint/effects/constants";
 import { isHidden } from "#tools/eslint/effects/utils/isHidden.ts";
 import { isWritten } from "#tools/eslint/effects/utils/isWritten.ts";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";

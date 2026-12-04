@@ -6,7 +6,7 @@ import {
   entrySectionLeadLimit,
   entrySections,
   entrySubsectionLeadLimit,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import type {
   IssueFinding,
   ParsedIssueBody,

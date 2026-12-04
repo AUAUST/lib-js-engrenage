@@ -14,7 +14,7 @@ const hookCore = "#metalbrain/runtimes/hooks";
 const followedAliases = [
   "#bin/metalbrain",
   hookCore,
-  "#metalbrain/runtimes/constants.ts",
+  "#metalbrain/runtimes/constants",
 ];
 
 const followedLoads = ["#bin/metalbrain/hook"];

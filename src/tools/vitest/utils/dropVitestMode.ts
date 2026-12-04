@@ -1,7 +1,7 @@
 import { includes } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { vitestModes } from "#tools/vitest/constants.ts";
+import { vitestModes } from "#tools/vitest/constants";
 
 /**
  * Drops a leading Vitest command selecting `mode` from `args`, which Vitest would

@@ -595,15 +595,15 @@ export type * from "#modules/guard/utils/isNull.ts";
     expect(new Set(lines).size).toBe(lines.length);
 
     expect(lines).toContain(
-      'export { default as projectGenerators } from "#project/generators/extension.ts";',
+      'export { default as projectGenerators } from "#project/generators/extension";',
     );
 
     expect(lines).toContain(
-      'export { default as projectBuild } from "#project/build/extension.ts";',
+      'export { default as projectBuild } from "#project/build/extension";',
     );
 
     expect(lines).toContain(
-      'export { default as toolsShopifyTheme } from "#tools/shopify/theme/extension.ts";',
+      'export { default as toolsShopifyTheme } from "#tools/shopify/theme/extension";',
     );
 
     expect(lines.join("\n")).not.toContain("roles/operations/extension");

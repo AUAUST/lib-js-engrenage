@@ -16,7 +16,7 @@ import {
   type ChangeMode,
 } from "#tools/git";
 import { listLocalFilePatterns } from "#tools/metalbrain";
-import { gateBookkeepingGroups } from "#workflows/gate/constants.ts";
+import { gateBookkeepingGroups } from "#workflows/gate/constants";
 import { checkProject } from "#workflows/gate/operations/checkProject.ts";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";

@@ -8,7 +8,7 @@ import {
 import {
   importCategories,
   importRelations,
-} from "#batiment/structure/constants.ts";
+} from "#batiment/structure/constants";
 import { renderProjectMapRoles } from "#batiment/structure/utils/renderProjectMapRoles.ts";
 import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
 import type { ResolvedEffects } from "#batiment/effects";

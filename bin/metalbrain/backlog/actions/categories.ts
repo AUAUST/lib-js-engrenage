@@ -1,4 +1,4 @@
-import { backlog } from "#metalbrain/backlog/constants.ts";
+import { backlog } from "#metalbrain/backlog/constants";
 import { readRecordIndex } from "#metalbrain/records";
 import { getRunContext } from "#nexus/cli";
 import { loadRunConfig } from "#tools/nexus";

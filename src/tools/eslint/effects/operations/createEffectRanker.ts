@@ -16,7 +16,7 @@ import {
   type RankedTarget,
   type ResolvedEffects,
 } from "#batiment/effects";
-import { noFallback } from "#batiment/effects/constants.ts";
+import { noFallback } from "#batiment/effects/constants";
 import { relativeWithin } from "#foundation/filesystem";
 import { readDeclaredLevel } from "#tools/eslint/effects/utils/readDeclaredLevel.ts";
 import type { EntityIndex } from "#batiment/structure";

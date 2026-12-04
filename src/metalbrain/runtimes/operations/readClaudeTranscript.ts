@@ -18,7 +18,7 @@ import {
   fastTier,
   standardTier,
   unknownModel,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import {
   findModelFact,
   findPriceTier,

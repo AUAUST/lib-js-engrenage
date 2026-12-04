@@ -16,7 +16,7 @@ import { toSorted } from "@auaust/toolkit/array";
 import { validate } from "#foundation/options";
 import { relativeToScope, type LoadedConfig } from "#project/config";
 import { exportGroups } from "#project/format";
-import { identifierPattern } from "#tools/typescript/constants.ts";
+import { identifierPattern } from "#tools/typescript/constants";
 import { compareNaturally } from "#tools/typescript/utils/compareNaturally.ts";
 import { resolveImportSpecifier } from "#tools/typescript/utils/resolveImportSpecifier.ts";
 import type { SubpathImports } from "#project/package";

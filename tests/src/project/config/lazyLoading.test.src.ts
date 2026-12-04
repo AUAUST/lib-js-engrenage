@@ -12,10 +12,10 @@ const repositoryRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 const allowed = /\/(?:extension|constants)\.ts$/u;
 
 const definers = {
-  eslint: "#tools/eslint/config/defineEslintConfig.ts",
-  prettier: "#tools/prettier/config/definePrettierConfig.ts",
-  tsdown: "#tools/tsdown/config/defineTsdownConfig.ts",
-  vite: "#tools/vite/config/defineViteConfig.ts",
+  eslint: "#tools/eslint/config/defineEslintConfig",
+  prettier: "#tools/prettier/config/definePrettierConfig",
+  tsdown: "#tools/tsdown/config/defineTsdownConfig",
+  vite: "#tools/vite/config/defineViteConfig",
 };
 
 async function recordLoadedFiles(script: string): Promise<string[]> {
@@ -100,7 +100,7 @@ describe("lazy loading", () => {
         `await import(${JSON.stringify(definer)});`,
       );
 
-      expect(files).toContain(`src/${definer.slice(1)}`);
+      expect(files).toContain(`src/${definer.slice(1)}.ts`);
 
       const foreign = within(files, "src/tools/", `src/tools/${tool}/`);
 

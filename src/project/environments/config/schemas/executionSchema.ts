@@ -10,11 +10,11 @@ import {
   apiGroupRoots,
   apiGroups,
   apiLibraryGroups,
-} from "#project/baseline/constants.ts";
+} from "#project/baseline/constants";
 import {
   executionGlobals,
   moduleFormats,
-} from "#project/environments/constants.ts";
+} from "#project/environments/constants";
 
 function describeApiGroups(): string {
   const roots = iterable.map(entries(apiGroupRoots), ([group, globals]) => {

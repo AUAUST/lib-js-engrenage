@@ -1,6 +1,6 @@
 import { relative } from "node:path";
 
-import { pluginName } from "#tools/eslint/constants.ts";
+import { pluginName } from "#tools/eslint/constants";
 import { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
 import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
 import type { LoadedConfig } from "#project/config";

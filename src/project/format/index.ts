@@ -4,7 +4,7 @@ export { formatFile } from "#project/format/operations/formatFile.ts";
 export { loadFormatter } from "#project/format/operations/loadFormatter.ts";
 // @end
 
-export { exportGroups } from "#project/format/constants.ts";
+export { exportGroups } from "#project/format/constants";
 
 // @barrel config/schemas
 export { formatSchema } from "#project/format/config/schemas/formatSchema.ts";

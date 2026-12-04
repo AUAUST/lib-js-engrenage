@@ -10,7 +10,7 @@ import { entries, freeze, getOwn } from "@auaust/toolkit/object";
 import { loadLazy } from "#foundation/modules";
 import { declareSection } from "#foundation/options";
 import { docsSchema } from "#project/docs/config/schemas/docsSchema.ts";
-import { docBudgets } from "#project/docs/constants.ts";
+import { docBudgets } from "#project/docs/constants";
 import type { ConfigResolver } from "#project/config";
 import type { DocBudget, TagDeclaration } from "#project/docs/types";
 

@@ -11,7 +11,7 @@ import { pathExists, readJsonFile } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { createReporter } from "#nexus/reports";
 import { detectPrinter } from "#nexus/scenarios";
-import { rebuildCommand, unlinkCommand } from "#tools/pnpm/constants.ts";
+import { rebuildCommand, unlinkCommand } from "#tools/pnpm/constants";
 import { findLinkedConsumer } from "#workflows/cli/operations/findLinkedConsumer.ts";
 import type { Link, Links } from "#tools/pnpm";
 import type { Directory } from "#types";

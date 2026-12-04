@@ -14,7 +14,7 @@ import {
   type RoleLocation,
   type RoleRegistry,
 } from "#batiment/roles";
-import { noRoles } from "#batiment/roles/constants.ts";
+import { noRoles } from "#batiment/roles/constants";
 import {
   constrainsFileRole,
   getLocalRoleName,

@@ -1,7 +1,7 @@
 import { isString } from "@auaust/toolkit";
 import { getOwn } from "@auaust/toolkit/object";
 
-import { noFallback } from "#batiment/effects/constants.ts";
+import { noFallback } from "#batiment/effects/constants";
 import { rankMember } from "#batiment/effects/utils/rankMember.ts";
 import type {
   EffectGlobal,

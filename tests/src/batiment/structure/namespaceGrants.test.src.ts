@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { resolveNamespaceGrants } from "#batiment/structure";
 import type { NamespaceInstance, NamespaceKind } from "#batiment/scopes";
 
-import environments from "#project/environments/extension.ts";
+import environments from "#project/environments/extension";
 
 const kinds = environments.contributes.namespaceKinds;
 

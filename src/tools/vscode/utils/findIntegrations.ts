@@ -1,6 +1,6 @@
 import { every } from "@auaust/toolkit/array";
 
-import { integrations } from "#tools/vscode/constants.ts";
+import { integrations } from "#tools/vscode/constants";
 import type { Integration } from "#tools/vscode/types";
 import type { PackageName } from "#types";
 

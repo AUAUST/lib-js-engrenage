@@ -17,7 +17,7 @@ import { mockCwd } from "#tests/utils/mockCwd.ts";
 import {
   externalWriteNotice,
   externalWritePrefix,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/renderExternalWriteMarker.ts";
 import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues.ts";
 import { claimIssues } from "#tools/github/issues/drafts/operations/claimIssues.ts";

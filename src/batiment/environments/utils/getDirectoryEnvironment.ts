@@ -2,7 +2,7 @@ import { posix } from "node:path";
 
 import { getOwn } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import type { EnvironmentPlacements } from "#batiment/environments/types";
 import type { Directory } from "#types";
 

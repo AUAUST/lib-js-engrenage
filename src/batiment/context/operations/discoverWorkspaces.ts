@@ -10,15 +10,12 @@ import {
   environmentMetadataSchema,
   type DiscoveredEnvironment,
 } from "#batiment/environments";
-import { environmentMetadataFile } from "#batiment/environments/constants.ts";
+import { environmentMetadataFile } from "#batiment/environments/constants";
 import {
   workspaceMetadataSchema,
   type DiscoveredWorkspace,
 } from "#batiment/scopes";
-import {
-  rootScope,
-  workspaceMetadataFile,
-} from "#batiment/scopes/constants.ts";
+import { rootScope, workspaceMetadataFile } from "#batiment/scopes/constants";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { Filesystem } from "#foundation/filesystem";
 import type { Directory, File, Globs } from "#types";

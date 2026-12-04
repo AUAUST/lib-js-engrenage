@@ -7,9 +7,9 @@ import { syncFiles } from "#foundation/blocks";
 import { readJsonFile } from "#foundation/filesystem";
 import { applyJsonEdits, flattenJsonObject } from "#foundation/json";
 import { validate } from "#foundation/options";
-import { jsonIndentation } from "#project/format/constants.ts";
-import { accessByVisibility } from "#project/package/constants.ts";
-import { configFile } from "#tools/changesets/constants.ts";
+import { jsonIndentation } from "#project/format/constants";
+import { accessByVisibility } from "#project/package/constants";
+import { configFile } from "#tools/changesets/constants";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 

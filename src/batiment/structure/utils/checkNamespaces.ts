@@ -4,7 +4,7 @@ import {
   entryRoleName,
   executableRoleName,
   indexRoleName,
-} from "#batiment/roles/constants.ts";
+} from "#batiment/roles/constants";
 import { getImportCategory } from "#batiment/structure/utils/getImportCategory.ts";
 import { getLineageDirectory } from "#batiment/structure/utils/getLineageDirectory.ts";
 import type {

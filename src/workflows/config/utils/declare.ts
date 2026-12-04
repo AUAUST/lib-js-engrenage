@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declarationKey } from "#project/config/constants.ts";
+import { declarationKey } from "#project/config/constants";
 import type { Declaration, DeclarationOptions } from "#project/config";
 
 /**

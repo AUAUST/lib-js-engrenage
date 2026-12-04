@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import {
   invocationDirectoryVariable,
   scriptDirectoryVariable,
-} from "#tools/pnpm/constants.ts";
+} from "#tools/pnpm/constants";
 import type { Directory } from "#types";
 
 /**

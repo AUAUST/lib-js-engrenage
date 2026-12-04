@@ -9,7 +9,7 @@ import {
   typescriptRules,
   typescriptTypeAwareRules,
   unicornRules,
-} from "#tools/eslint/constants.ts";
+} from "#tools/eslint/constants";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";

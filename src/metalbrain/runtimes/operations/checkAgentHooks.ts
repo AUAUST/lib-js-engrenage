@@ -5,7 +5,7 @@ import { validate } from "#foundation/options";
 import {
   claudeHooks,
   claudeSettingsFile,
-} from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/runtimes/constants";
 import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type {

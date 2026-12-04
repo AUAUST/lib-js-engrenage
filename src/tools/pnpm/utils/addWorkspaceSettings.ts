@@ -4,7 +4,7 @@ import { filter } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { pnpmWorkspaceFile } from "#constants";
-import { workspaceSettings } from "#tools/pnpm/constants.ts";
+import { workspaceSettings } from "#tools/pnpm/constants";
 
 export function addWorkspaceSettings(document: Document): boolean {
   const builds = document.get("allowBuilds", true);

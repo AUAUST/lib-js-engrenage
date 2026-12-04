@@ -1,7 +1,7 @@
 import {
   escapedBackslash,
   globCharacters,
-} from "#foundation/filesystem/constants.ts";
+} from "#foundation/filesystem/constants";
 import type { File, Glob } from "#types";
 
 /**

@@ -9,7 +9,7 @@ import { describe, expect, test } from "vitest";
 import { keys } from "@auaust/toolkit/object";
 
 import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
-import { apiGroupRoots } from "#project/baseline/constants.ts";
+import { apiGroupRoots } from "#project/baseline/constants";
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";

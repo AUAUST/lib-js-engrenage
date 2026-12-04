@@ -11,9 +11,9 @@ import {
   backlogReferenceFiles,
   legacyBacklogExtension,
   legacyBacklogIndex,
-} from "#metalbrain/backlog/constants.ts";
+} from "#metalbrain/backlog/constants";
 import { createRecordId, listRecordIds } from "#metalbrain/records";
-import { recordFileExtension } from "#metalbrain/records/constants.ts";
+import { recordFileExtension } from "#metalbrain/records/constants";
 import type { Filesystem } from "#foundation/filesystem";
 import type { Globs } from "#types";
 

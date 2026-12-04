@@ -4,7 +4,7 @@ import { includes, sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/options";
-import { infoRulesSetting } from "#tools/eslint/constants.ts";
+import { infoRulesSetting } from "#tools/eslint/constants";
 import type { Config } from "#tools/eslint/types";
 
 /**

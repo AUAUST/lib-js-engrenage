@@ -1,4 +1,4 @@
-import { accessByVisibility } from "#project/package/constants.ts";
+import { accessByVisibility } from "#project/package/constants";
 import type { PackageField, Visibility } from "#project/package/types";
 import type { PackageName } from "#types";
 

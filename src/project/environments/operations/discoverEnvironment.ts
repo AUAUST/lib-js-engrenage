@@ -1,5 +1,5 @@
 import { discoverNamespace } from "#batiment/context";
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
 import type { ConfigResolver } from "#project/config";

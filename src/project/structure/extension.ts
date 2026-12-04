@@ -1,4 +1,4 @@
-import { layoutEntry, projectMapRule } from "#project/structure/constants.ts";
+import { layoutEntry, projectMapRule } from "#project/structure/constants";
 import type { Extension } from "#project/config";
 
 /**

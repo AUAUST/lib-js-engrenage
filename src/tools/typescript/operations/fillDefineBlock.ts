@@ -2,7 +2,7 @@ import { iterable } from "@auaust/toolkit";
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { identifierPattern } from "#tools/typescript/constants.ts";
+import { identifierPattern } from "#tools/typescript/constants";
 import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
 import { inferType } from "#tools/typescript/utils/inferType.ts";
 import type { DirectiveFill, ResolvedGlobal } from "#project/config";

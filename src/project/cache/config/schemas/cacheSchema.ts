@@ -1,6 +1,6 @@
 import { resolveWithin } from "#foundation/filesystem";
 import { declare, declareObject, directorySchema } from "#foundation/options";
-import { defaultCacheDirectory } from "#project/cache/constants.ts";
+import { defaultCacheDirectory } from "#project/cache/constants";
 import type { Directory } from "#types";
 
 export const cacheSchema = declareObject(

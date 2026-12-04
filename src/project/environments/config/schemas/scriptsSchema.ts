@@ -5,7 +5,7 @@ import { declareCodeEnvironment } from "#project/environments/config/declarers/d
 import {
   defaultScriptsDirectories,
   disabledCodeEnvironment,
-} from "#project/environments/constants.ts";
+} from "#project/environments/constants";
 
 export const scriptsSchema = declareObject(
   {

@@ -1,4 +1,4 @@
-import { buildToolEntry } from "#project/build/constants.ts";
+import { buildToolEntry } from "#project/build/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

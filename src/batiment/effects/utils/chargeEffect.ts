@@ -1,4 +1,4 @@
-import { stateLevels } from "#batiment/effects/constants.ts";
+import { stateLevels } from "#batiment/effects/constants";
 import type {
   EffectCeilings,
   EffectCost,

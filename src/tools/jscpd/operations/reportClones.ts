@@ -10,7 +10,7 @@ import { packages } from "#constants";
 import { readJsonFile, resolveWithin } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { resolveBinary, spawnProcess } from "#foundation/processes";
-import { baselineFile } from "#tools/jscpd/constants.ts";
+import { baselineFile } from "#tools/jscpd/constants";
 import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Files } from "#types";

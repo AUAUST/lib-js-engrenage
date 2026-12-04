@@ -12,8 +12,8 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { environmentPresetFields } from "#batiment/environments/constants.ts";
-import { namespaceKindFields } from "#batiment/scopes/constants.ts";
+import { environmentPresetFields } from "#batiment/environments/constants";
+import { namespaceKindFields } from "#batiment/scopes/constants";
 import type { NamespaceKind, TestVariant } from "#batiment/scopes";
 import type {
   EnvironmentPresetEntry,

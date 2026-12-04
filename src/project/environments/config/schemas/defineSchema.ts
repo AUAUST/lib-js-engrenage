@@ -3,7 +3,7 @@ import { boolean, custom, union } from "valibot";
 import { isFunction } from "@auaust/toolkit";
 
 import { declare, declareObject, validate } from "#foundation/options";
-import { defaultDefineTypes } from "#project/config/constants.ts";
+import { defaultDefineTypes } from "#project/config/constants";
 import { globalsSchema } from "#project/environments/config/schemas/globalsSchema.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { GlobalsFactory } from "#project/environments/types";

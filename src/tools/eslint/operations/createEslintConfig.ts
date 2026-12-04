@@ -10,12 +10,12 @@ import { flatMap } from "@auaust/toolkit/iterable";
 import { entries, getOwn, record, values } from "@auaust/toolkit/object";
 import type { Maybe, MaybeArray } from "@auaust/toolkit/types";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { validate } from "#foundation/options";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { listScopeConfigs } from "#project/workspaces";
 import { optionsSchema } from "#tools/eslint/config/schemas/optionsSchema.ts";
-import { pluginName } from "#tools/eslint/constants.ts";
+import { pluginName } from "#tools/eslint/constants";
 import { createPackageJsonRules } from "#tools/eslint/operations/createPackageJsonRules.ts";
 import { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
 import { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";

@@ -2,7 +2,7 @@ import { resolveWithin } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { githubSnapshotSchema } from "#tools/github/issues/api/config/schemas/githubSnapshotSchema.ts";
-import { githubSnapshotFile } from "#tools/github/issues/api/constants.ts";
+import { githubSnapshotFile } from "#tools/github/issues/api/constants";
 import type { ConfigResolver } from "#project/config";
 import type { GithubSnapshot } from "#tools/github/issues/api/types";
 

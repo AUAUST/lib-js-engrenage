@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants.ts";
+import { rootScope } from "#batiment/scopes/constants";
 import { getTargetScope } from "#batiment/structure/utils/getTargetScope.ts";
 import type {
   BoundaryCause,

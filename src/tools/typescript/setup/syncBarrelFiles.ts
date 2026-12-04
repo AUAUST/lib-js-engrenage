@@ -1,5 +1,5 @@
 import { listScopeConfigs } from "#project/workspaces";
-import { barrelHeader } from "#tools/typescript/constants.ts";
+import { barrelHeader } from "#tools/typescript/constants";
 import { createBarrelRenderer } from "#tools/typescript/operations/createBarrelRenderer.ts";
 import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel.ts";
 import { listBarrelCandidates } from "#tools/typescript/operations/listBarrelCandidates.ts";

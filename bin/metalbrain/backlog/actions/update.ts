@@ -1,4 +1,4 @@
-import { backlog } from "#metalbrain/backlog/constants.ts";
+import { backlog } from "#metalbrain/backlog/constants";
 import {
   formatRecordRename,
   resolveRecordSites,

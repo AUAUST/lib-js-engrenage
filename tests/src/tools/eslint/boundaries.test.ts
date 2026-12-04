@@ -369,7 +369,7 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "src/project/feature/index.ts",
-        'export { default } from "#project/other/inner/collected.ts";\n',
+        'export { default } from "#project/other/inner/collected";\n',
       ),
     ).toEqual([]);
 
@@ -573,7 +573,7 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "src/project/feature/index.ts",
-        'export { value } from "#project/other/constants.ts";\n',
+        'export { value } from "#project/other/constants";\n',
       ),
     ).toEqual([]);
   });
@@ -765,7 +765,7 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "scripts/app/executable.ts",
-        'const { default: program } = await import("#scripts/app/program.ts");\n\nprocess.stdout.write(String(program));\n',
+        'const { default: program } = await import("#scripts/app/program");\n\nprocess.stdout.write(String(program));\n',
       ),
     ).toEqual([]);
 
@@ -1079,7 +1079,7 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "src/types/Shape.ts",
-        'import type { value as a } from "#project/other";\nimport type { value as b } from "#project/other/constants.ts";\nexport type Shape = [typeof a, typeof b];\n',
+        'import type { value as a } from "#project/other";\nimport type { value as b } from "#project/other/constants";\nexport type Shape = [typeof a, typeof b];\n',
       ),
     ).toEqual([]);
 

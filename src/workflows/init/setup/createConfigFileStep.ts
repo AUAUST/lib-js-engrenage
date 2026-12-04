@@ -4,7 +4,7 @@ import { startsWith } from "@auaust/toolkit/string";
 
 import { engrenage, engrenageConfigFile } from "#constants";
 import { findCurrentMonth } from "#project/baseline";
-import { visibilities } from "#project/package/constants.ts";
+import { visibilities } from "#project/package/constants";
 import {
   createConfigModule,
   type Step,

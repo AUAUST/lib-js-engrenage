@@ -1,6 +1,6 @@
 import { basename, dirname, join, matchesGlob } from "node:path";
 
-import { indexRoleName } from "#batiment/roles/constants.ts";
+import { indexRoleName } from "#batiment/roles/constants";
 import { listNamedFileRoles, type StructureNode } from "#batiment/structure";
 import { relativeWithin } from "#foundation/filesystem";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";

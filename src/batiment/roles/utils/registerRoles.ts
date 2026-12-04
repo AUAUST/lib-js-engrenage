@@ -6,7 +6,7 @@ import { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
 import {
   roleCompanionPlaceholders,
   roleFilePlaceholders,
-} from "#batiment/roles/constants.ts";
+} from "#batiment/roles/constants";
 import { completeRole } from "#batiment/roles/utils/completeRole.ts";
 import { isLocatedRoleFile } from "#batiment/roles/utils/isLocatedRoleFile.ts";
 import { listRolePlaceholders } from "#batiment/roles/utils/listRolePlaceholders.ts";

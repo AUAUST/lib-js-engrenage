@@ -6,7 +6,7 @@ import { createTextQuery, rankDocuments } from "#foundation/matching";
 import {
   similarityThreshold,
   similarLimit,
-} from "#metalbrain/records/constants.ts";
+} from "#metalbrain/records/constants";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 import type { Filesystem } from "#foundation/filesystem";

@@ -4,8 +4,8 @@ import { packageJsonFile } from "#constants";
 import {
   dependencyFields,
   packageJsonPropertyOrder,
-} from "#project/package/constants.ts";
-import { pluginName } from "#tools/eslint/constants.ts";
+} from "#project/package/constants";
+import { pluginName } from "#tools/eslint/constants";
 import type { Config } from "#tools/eslint/types";
 
 export function createPackageJsonRules(): Config {

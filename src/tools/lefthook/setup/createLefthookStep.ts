@@ -8,7 +8,7 @@ import {
   gateHooks,
   installCommand,
   lefthookFile,
-} from "#tools/lefthook/constants.ts";
+} from "#tools/lefthook/constants";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
 import { createPnpmInvocation } from "#tools/pnpm";

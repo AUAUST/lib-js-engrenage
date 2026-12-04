@@ -1,7 +1,7 @@
 import {
   claudeAgentsDir,
   claudeSkillsDir,
-} from "#tools/agents/claude/constants.ts";
+} from "#tools/agents/claude/constants";
 import type { Extension } from "#project/config";
 
 // @debt registers the Claude runtime apart from the rest of the Claude glue in `tools/metalbrain/claude`, since an extension loads only its own domain's modules: joining them drops the `toolsAgentsClaude` built-in

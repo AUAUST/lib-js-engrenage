@@ -4,7 +4,7 @@ import {
   backlogRecordIndex,
   scratchpadFile,
   scratchpadPlaceholder,
-} from "#metalbrain/backlog/constants.ts";
+} from "#metalbrain/backlog/constants";
 import {
   addAgentRules,
   formatReferenceMarker,
@@ -14,7 +14,7 @@ import {
   agentsFile,
   endMarker,
   metalbrain,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import { writeRecordIndex } from "#metalbrain/records";
 import { addAgentSkills, getSkillTemplates } from "#metalbrain/runtimes";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";

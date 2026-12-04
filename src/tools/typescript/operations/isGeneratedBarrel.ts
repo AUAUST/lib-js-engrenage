@@ -1,4 +1,4 @@
-import { barrelHeader } from "#tools/typescript/constants.ts";
+import { barrelHeader } from "#tools/typescript/constants";
 import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types";
 

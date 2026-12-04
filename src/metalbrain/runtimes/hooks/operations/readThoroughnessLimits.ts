@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 
-import { thoroughnessLimitsSpecifier } from "#metalbrain/runtimes/hooks/constants.ts";
+import { thoroughnessLimitsSpecifier } from "#metalbrain/runtimes/hooks/constants";
 import { parseThoroughnessLimits } from "#metalbrain/runtimes/hooks/utils/parseThoroughnessLimits.ts";
 import type { ThoroughnessLimits } from "#metalbrain/runtimes/types";
 

@@ -5,7 +5,7 @@ import { array, optional, string } from "valibot";
 import { entries } from "@auaust/toolkit/object";
 
 import { readJsonValue, writeJsonValue } from "#foundation/json";
-import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { emptyObjectFile } from "#foundation/json/constants";
 import { validate } from "#foundation/options";
 import { syncHooks, type SubagentCacheTtl } from "#metalbrain/runtimes";
 import {
@@ -14,9 +14,9 @@ import {
   claudeHooks,
   claudePermissions,
   claudeSettingsFile,
-} from "#metalbrain/runtimes/constants.ts";
-import { jsonIndentation } from "#project/format/constants.ts";
-import { hookRoots } from "#tools/metalbrain/constants.ts";
+} from "#metalbrain/runtimes/constants";
+import { jsonIndentation } from "#project/format/constants";
+import { hookRoots } from "#tools/metalbrain/constants";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
 

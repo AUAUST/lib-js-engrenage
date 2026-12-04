@@ -2,7 +2,7 @@ import { picklist } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { defaultEffectLevels } from "#batiment/effects/constants.ts";
+import { defaultEffectLevels } from "#batiment/effects/constants";
 import type { TagDeclaration } from "#project/docs/types";
 
 /**

@@ -1,4 +1,4 @@
-import { metalbrainHook } from "#metalbrain/runtimes/constants.ts";
+import { metalbrainHook } from "#metalbrain/runtimes/constants";
 import type { HookProgram, HookRoots } from "#metalbrain/runtimes/types";
 
 // @debt the walk restates the host's repository and workspace root lookups as shell tests, bounding the root by markers rather than the config lookup

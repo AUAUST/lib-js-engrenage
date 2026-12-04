@@ -8,7 +8,7 @@ import {
   recordFiles,
   rulesDirectory,
   statsDirectory,
-} from "#tools/metalbrain/constants.ts";
+} from "#tools/metalbrain/constants";
 import type {
   AgentFiller,
   AgentRuleGenerator,

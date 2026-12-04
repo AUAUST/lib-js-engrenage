@@ -1,4 +1,4 @@
-import { presetEntry } from "#project/presets/constants.ts";
+import { presetEntry } from "#project/presets/constants";
 import type { Extension } from "#project/config";
 
 /**

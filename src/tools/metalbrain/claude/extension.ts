@@ -3,7 +3,7 @@ import {
   claudeSettingsFile,
   claudeTarget,
   wordCapsFile,
-} from "#tools/metalbrain/claude/constants.ts";
+} from "#tools/metalbrain/claude/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

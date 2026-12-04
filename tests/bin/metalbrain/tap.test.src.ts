@@ -5,8 +5,8 @@ import { parse } from "yaml";
 
 import { defineLogGroup } from "#bin/metalbrain/logs";
 import { createFilesystem } from "#foundation/filesystem";
-import { recordFiles } from "#metalbrain/kinds/constants.ts";
-import { friction } from "#metalbrain/logs/constants.ts";
+import { recordFiles } from "#metalbrain/kinds/constants";
+import { friction } from "#metalbrain/logs/constants";
 import { findRecordViolations } from "#metalbrain/records";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";

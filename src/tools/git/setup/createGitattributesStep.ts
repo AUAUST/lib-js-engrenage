@@ -3,7 +3,7 @@ import {
   attributesBlock,
   gitattributesFile,
   hashBlocks,
-} from "#tools/git/constants.ts";
+} from "#tools/git/constants";
 import type { Step } from "#project/steps";
 
 export function createGitattributesStep(): Step {

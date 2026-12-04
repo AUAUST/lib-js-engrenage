@@ -1,6 +1,6 @@
 import { listBlockMarkers } from "#foundation/blocks";
 import { listCodeRanges } from "#foundation/markdown";
-import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
+import { markdownBlocks } from "#metalbrain/instructions/constants";
 
 /**
  * The block markers of an instruction file, in order, leaving out those inside

@@ -9,7 +9,7 @@ import { createGithubClient } from "#tools/github/issues/api/operations/createGi
 import {
   externalWriteNotice,
   externalWritePrefix,
-} from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/contract/constants";
 import { checkGithubCommand } from "#tools/github/issues/contract/operations/checkGithubCommand.ts";
 import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite.ts";
 import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue.ts";

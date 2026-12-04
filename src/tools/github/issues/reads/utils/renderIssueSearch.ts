@@ -1,5 +1,5 @@
 import { renderReference } from "#tools/github/issues/contract";
-import { partSeparator } from "#tools/github/issues/contract/constants.ts";
+import { partSeparator } from "#tools/github/issues/contract/constants";
 import type {
   IssueSearch,
   IssueSummary,

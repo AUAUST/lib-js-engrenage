@@ -1,6 +1,6 @@
 import { string } from "valibot";
 
-import { namespaceKindFields } from "#batiment/scopes/constants.ts";
+import { namespaceKindFields } from "#batiment/scopes/constants";
 import {
   declare,
   declareObject,

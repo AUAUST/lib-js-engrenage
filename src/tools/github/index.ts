@@ -46,7 +46,7 @@ export {
   searchIssues,
   type IssueSearchState,
 } from "#tools/github/issues/reads";
-export { issueDraftsDirectory } from "#tools/github/issues/reads/constants.ts";
+export { issueDraftsDirectory } from "#tools/github/issues/reads/constants";
 export {
   closeIssue,
   commentIssue,

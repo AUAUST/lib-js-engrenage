@@ -1,4 +1,4 @@
-import type { executionGlobals } from "#project/environments/constants.ts";
+import type { executionGlobals } from "#project/environments/constants";
 
 /**
  * The host whose globals an environment's code reaches: `isomorphic` for code

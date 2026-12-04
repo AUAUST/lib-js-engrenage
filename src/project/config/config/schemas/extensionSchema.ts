@@ -18,7 +18,7 @@ import {
 
 import { isFunction, isPlainObject } from "@auaust/toolkit";
 
-import { keyScopes } from "#project/config/constants.ts";
+import { keyScopes } from "#project/config/constants";
 import type { SlotDeclaration } from "#foundation/extensions";
 import type {
   DirectiveDeclaration,

@@ -5,7 +5,7 @@ import { isMap, isScalar, parseDocument, stringify, visit } from "yaml";
 import { isPlainObject } from "@auaust/toolkit";
 import { keys } from "@auaust/toolkit/object";
 
-import { preserveDirective } from "#metalbrain/instructions/constants.ts";
+import { preserveDirective } from "#metalbrain/instructions/constants";
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 import type { GeneratedFrontmatter } from "#metalbrain/instructions/types";
 import type { File } from "#types";

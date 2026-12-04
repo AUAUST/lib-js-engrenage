@@ -1,7 +1,7 @@
 import { iterable, object } from "@auaust/toolkit";
 
 import { pnpmWorkspaceFile } from "#constants";
-import { workspaceSettings } from "#tools/pnpm/constants.ts";
+import { workspaceSettings } from "#tools/pnpm/constants";
 import { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings.ts";
 import { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument.ts";
 import type { Step } from "#project/steps";

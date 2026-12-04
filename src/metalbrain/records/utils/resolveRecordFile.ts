@@ -1,4 +1,4 @@
-import { recordFileExtension } from "#metalbrain/records/constants.ts";
+import { recordFileExtension } from "#metalbrain/records/constants";
 import type { RecordKind } from "#metalbrain/records/types";
 import type { File } from "#types";
 

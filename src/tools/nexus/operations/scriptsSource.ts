@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { assign } from "@auaust/toolkit/object";
 
-import { noRoles } from "#batiment/roles/constants.ts";
+import { noRoles } from "#batiment/roles/constants";
 import { directorySource, type CommandLoader } from "#nexus/cli";
 import { loadRunConfig } from "#tools/nexus/operations/loadRunConfig.ts";
 

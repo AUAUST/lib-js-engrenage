@@ -1,7 +1,7 @@
 import { values } from "@auaust/toolkit/object";
 
 import { splitRepository, type GithubSnapshot } from "#tools/github/issues/api";
-import { reservedKeys } from "#tools/github/issues/drafts/constants.ts";
+import { reservedKeys } from "#tools/github/issues/drafts/constants";
 import type { ManifestTarget } from "#tools/github/issues/drafts/types";
 
 function findReservedKey(name: string) {

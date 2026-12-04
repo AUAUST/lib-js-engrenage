@@ -1,6 +1,6 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { issueContracts } from "#tools/github/issues/contract/constants";
 import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody.ts";
 import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
 import { hasSection } from "#tools/github/issues/contract/utils/hasSection.ts";

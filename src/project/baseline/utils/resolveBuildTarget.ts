@@ -1,6 +1,6 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { targetBrowsers } from "#project/baseline/constants.ts";
+import { targetBrowsers } from "#project/baseline/constants";
 import type { Runtime } from "#project/baseline/types";
 
 export function resolveBuildTarget(runtime: Runtime): string[] {

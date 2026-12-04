@@ -6,7 +6,7 @@ import {
   environmentPresetEntry,
   languageEntry,
   namespaceKindEntry,
-} from "#project/environments/constants.ts";
+} from "#project/environments/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

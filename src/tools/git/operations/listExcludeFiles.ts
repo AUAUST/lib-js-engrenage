@@ -5,7 +5,7 @@ import { filter } from "@auaust/toolkit/array";
 import { map } from "@auaust/toolkit/iterable";
 
 import { pathExists } from "#foundation/filesystem";
-import { gitDirectory } from "#tools/git/constants.ts";
+import { gitDirectory } from "#tools/git/constants";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory, Files } from "#types";
 

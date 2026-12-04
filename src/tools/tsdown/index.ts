@@ -3,7 +3,7 @@ export { createTsdownConfigStep } from "#tools/tsdown/setup/createTsdownConfigSt
 // @end
 
 // @barrel config/definers
-export { defineTsdownConfig } from "#tools/tsdown/config/defineTsdownConfig.ts";
+export { defineTsdownConfig } from "#tools/tsdown/config/defineTsdownConfig";
 // @end
 
 // @barrel operations

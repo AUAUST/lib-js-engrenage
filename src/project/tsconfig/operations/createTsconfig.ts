@@ -20,7 +20,7 @@ import {
   type Filesystem,
 } from "#foundation/filesystem";
 import { createAccessors } from "#foundation/options";
-import { noInputsDiagnostic } from "#project/tsconfig/constants.ts";
+import { noInputsDiagnostic } from "#project/tsconfig/constants";
 import type { Paths, Tsconfig } from "#project/tsconfig/types";
 import type { Directory, File } from "#types";
 

@@ -8,7 +8,7 @@ import { validate } from "#foundation/options";
 import {
   instructionDirectories,
   metalbrain,
-} from "#metalbrain/instructions/constants.ts";
+} from "#metalbrain/instructions/constants";
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {

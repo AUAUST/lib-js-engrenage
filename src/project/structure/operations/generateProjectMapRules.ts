@@ -1,6 +1,6 @@
 import { entries, values } from "@auaust/toolkit/object";
 
-import { projectMapRule } from "#project/structure/constants.ts";
+import { projectMapRule } from "#project/structure/constants";
 import { listMappedEnvironments } from "#project/structure/operations/listMappedEnvironments.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Directory, Globs } from "#types";

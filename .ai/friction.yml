@@ -1281,3 +1281,8 @@ entries:
     tried: repository-wide eslint:fix merging imports
     stopped: parseShell.ts reached 352 lines; simplified readSubstitution
     created: 2026-12-04T14:12:23Z
+  - id: FR-762842
+    subject: eslint:fix whole-project hook
+    tried: pnpm engrenage eslint:fix --help
+    stopped: hook blocks fix without files; passed the file list through xargs
+    created: 2026-12-04T14:39:03Z

@@ -1,6 +1,6 @@
 import { RequestError } from "@octokit/request-error";
 
-import { issueBypassVariable } from "#tools/github/issues/contract/constants.ts";
+import { issueBypassVariable } from "#tools/github/issues/contract/constants";
 
 function hasRequestError(error: unknown): boolean {
   const seen = new Set<unknown>();

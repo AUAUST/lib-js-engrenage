@@ -1,4 +1,4 @@
-import type { verbosityLevels } from "#nexus/reports/constants.ts";
+import type { verbosityLevels } from "#nexus/reports/constants";
 
 /**
  * How much a run prints, each level showing every report the levels before it

@@ -5,7 +5,7 @@ import {
   declareObject,
   directorySchema,
 } from "#foundation/options";
-import { defaultDataDirectories } from "#project/environments/constants.ts";
+import { defaultDataDirectories } from "#project/environments/constants";
 import { exposedFilesSchema } from "#project/package";
 
 export const dataSchema = declareObject(

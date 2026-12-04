@@ -1,4 +1,4 @@
-import { extensionsFile, settingsFile } from "#tools/vscode/constants.ts";
+import { extensionsFile, settingsFile } from "#tools/vscode/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

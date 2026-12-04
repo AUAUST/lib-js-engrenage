@@ -13,7 +13,7 @@ import {
   type StructureNode,
   type StructureOptions,
 } from "#batiment/structure";
-import { defaultReexport } from "#batiment/structure/constants.ts";
+import { defaultReexport } from "#batiment/structure/constants";
 import type {
   StructureDiagnostic,
   StructureDiagnosticCode,

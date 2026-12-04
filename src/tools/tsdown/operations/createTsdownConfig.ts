@@ -7,18 +7,18 @@ import { flatMap } from "@auaust/toolkit/iterable";
 import { keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
-import { noRoles } from "#batiment/roles/constants.ts";
+import { noRoles } from "#batiment/roles/constants";
 import { arethetypeswrongCore, packageJsonFile, publint } from "#constants";
 import { readJsonFile, resolveWithin } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { resolveBuildTarget } from "#project/baseline";
-import { emittedManifestFile } from "#project/build/constants.ts";
+import { emittedManifestFile } from "#project/build/constants";
 import {
   createDefine,
   resolveEntriesRuntime,
   resolveEnvironmentTsconfig,
 } from "#project/environments";
-import { sourceCondition } from "#project/package/constants.ts";
+import { sourceCondition } from "#project/package/constants";
 import { listImportedScopes } from "#project/structure";
 import { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema.ts";
 import {
@@ -27,7 +27,7 @@ import {
   mainFields,
   pluginNames,
   pluginPrefix,
-} from "#tools/tsdown/constants.ts";
+} from "#tools/tsdown/constants";
 import { resolveCommandEntries } from "#tools/tsdown/operations/resolveCommandEntries.ts";
 import { resolveSourceEntries } from "#tools/tsdown/operations/resolveSourceEntries.ts";
 import { createBuildSourcesPlugins } from "#tools/tsdown/plugins/createBuildSourcesPlugins.ts";

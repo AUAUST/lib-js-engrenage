@@ -1,4 +1,4 @@
-import { classNodeTypes } from "#tools/eslint/effects/constants.ts";
+import { classNodeTypes } from "#tools/eslint/effects/constants";
 import type { SyntaxNode } from "#tools/eslint/effects/types";
 
 /**
