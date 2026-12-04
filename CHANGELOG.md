@@ -1,5 +1,22 @@
 # @auaust/engrenage
 
+## 0.21.0
+
+### Minor Changes
+
+- [`3ea1c8e`](https://github.com/AUAUST/lib-js-engrenage/commit/3ea1c8e2d2287ee1bedf597c3a212e7baecb9477) Thanks [@apademide](https://github.com/apademide)! - - Map each generated `#` directory alias to its directory, `"#ui/*": "./admin/ui/*"`, and each file alias to its file, without `types`, `engrenage` or extensionless `default` targets, so Node and bundlers setting no custom condition resolve them
+  - Require `#` specifiers to name their module's file with its extension, `#ui/components/FileRouter.tsx`, through the `auaust/import-extensions` lint rule and its autofix: run `engrenage sync`, then `engrenage eslint:fix`, adding the extension by hand in modules `eslint:fix` loads itself, such as the engrenage config, and outside code, such as the `package.json` `prettier` field
+  - Set `allowImportingTsExtensions` and `noEmit` in the base tsconfig
+
+- [`ab72a47`](https://github.com/AUAUST/lib-js-engrenage/commit/ab72a4709332effb4221672ff8cb4e0d3ff3d892) Thanks [@apademide](https://github.com/apademide)! - - Stop resolving engrenage's programs, scripts and executables under the `engrenage` condition, which generated `#` aliases no longer set, so `node -C engrenage` no longer changes resolution
+  - Remove `nodeCondition` from `@auaust/engrenage/constants`
+  - Remove the `conditions` option of `directorySource`
+
+### Patch Changes
+
+- [`1c932ac`](https://github.com/AUAUST/lib-js-engrenage/commit/1c932ac24b22acbc91570f71671ef3a27d8724ed) Thanks [@apademide](https://github.com/apademide)! - - Write in each directory an environment is placed on below a scope root a `tsconfig.json` extending that environment's tsconfig, so tools reading only the nearest `tsconfig.json`, such as esbuild, apply its settings; run `pnpm engrenage sync` to create them
+  - Leave those `tsconfig.json` files out of a published package's `files`
+
 ## 0.20.1
 
 ### Patch Changes
