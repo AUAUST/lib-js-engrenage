@@ -6,11 +6,7 @@ export { resolveAliases } from "#project/structure/operations/resolveAliases.ts"
 export { resolveScopeExports } from "#project/structure/operations/resolveScopeExports.ts";
 
 // @barrel types
-export type * from "#project/structure/types/AliasesOption.ts";
-export type * from "#project/structure/types/ImportableEnvironment.ts";
-export type * from "#project/structure/types/ResolvedFiles.ts";
-export type * from "#project/structure/types/ScopeImports.ts";
-export type * from "#project/structure/types/StructureInput.ts";
+export type * from "#project/structure/types";
 // @end
 
 // @barrel config/schemas
@@ -40,5 +36,5 @@ export { structureSection } from "#project/structure/config/sections/structureSe
 // @end
 
 // @barrel ports
-export type * from "#project/structure/ports/LayoutEntry.ts";
+export type * from "#project/structure/ports";
 // @end

@@ -33,36 +33,13 @@ export { validate } from "#foundation/options/utils/validate.ts";
 // @end
 
 // @barrel apis
-export type * from "#foundation/options/apis/InputReader.ts";
-export type * from "#foundation/options/apis/InputResolver.ts";
-export type * from "#foundation/options/apis/Resolver.ts";
+export type * from "#foundation/options/apis";
 // @end
 
 // @barrel ports
-export type * from "#foundation/options/ports/Declaration.ts";
-export type * from "#foundation/options/ports/Default.ts";
-export type * from "#foundation/options/ports/Section.ts";
-export type * from "#foundation/options/ports/WarningReporter.ts";
+export type * from "#foundation/options/ports";
 // @end
 
 // @barrel types
-export type * from "#foundation/options/types/Accessors.ts";
-export type * from "#foundation/options/types/DeclarationEntries.ts";
-export type * from "#foundation/options/types/Description.ts";
-export type * from "#foundation/options/types/InputLayer.ts";
-export type * from "#foundation/options/types/InputOf.ts";
-export type * from "#foundation/options/types/KeyedSection.ts";
-export type * from "#foundation/options/types/ListAdjustment.ts";
-export type * from "#foundation/options/types/ListOption.ts";
-export type * from "#foundation/options/types/ManagedListOption.ts";
-export type * from "#foundation/options/types/ObjectContext.ts";
-export type * from "#foundation/options/types/ObjectDeclaration.ts";
-export type * from "#foundation/options/types/ObjectInput.ts";
-export type * from "#foundation/options/types/ObjectOutput.ts";
-export type * from "#foundation/options/types/ObjectResolution.ts";
-export type * from "#foundation/options/types/OutputOf.ts";
-export type * from "#foundation/options/types/ResolvedLocation.ts";
-export type * from "#foundation/options/types/SectionSource.ts";
-export type * from "#foundation/options/types/ValueOrigin.ts";
-export type * from "#foundation/options/types/WarningContext.ts";
+export type * from "#foundation/options/types";
 // @end

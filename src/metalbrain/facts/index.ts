@@ -5,10 +5,5 @@ export { resolveMetalbrainRoot } from "#metalbrain/facts/operations/resolveMetal
 // @end
 
 // @barrel types
-export type * from "#metalbrain/facts/types/FragmentExtension.ts";
-export type * from "#metalbrain/facts/types/FragmentSources.ts";
-export type * from "#metalbrain/facts/types/MetalbrainFacts.ts";
-export type * from "#metalbrain/facts/types/WordCapKind.ts";
-export type * from "#metalbrain/facts/types/WordCapMode.ts";
-export type * from "#metalbrain/facts/types/WordCaps.ts";
+export type * from "#metalbrain/facts/types";
 // @end

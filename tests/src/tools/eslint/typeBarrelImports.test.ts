@@ -26,7 +26,7 @@ async function createFixer() {
     `export default { preset: "library", src: { roles: ${renderCodeRoles(entry())}, structure: { layers: ["project"] } } };\n`,
     {
       ...typeModules,
-      "src/project/feature/types/index.ts": `${typesBarrel}export type * as rules from "#project/feature/types/rules";\n`,
+      "src/project/feature/types/index.ts": `${typesBarrel}export type * from "#project/feature/types/rules";\n`,
       "src/project/feature/types/rules/AuaustRules.ts": "export type AuaustRules = 1;\n",
       "src/project/feature/types/rules/index.ts": 'export type * from "#project/feature/types/rules/AuaustRules.ts";\n',
       "src/project/feature/index.ts": 'export const value = 1;\nexport type * from "#project/feature/types";\n',
@@ -89,16 +89,29 @@ describe("type barrel imports", () => {
     );
   });
 
+  test("rewrite an import of a module in a role subdirectory to the role barrel", async () => {
+    const fixImports = await createFixer();
+
+    expect(
+      await fixImports(
+        "src/project/feature/utils/describe.ts",
+        'import type { Alpha } from "#project/feature/types/Alpha.ts";\nimport type { AuaustRules } from "#project/feature/types/rules/AuaustRules.ts";\n\nexport type Rules = Alpha | AuaustRules;\n',
+      ),
+    ).toBe(
+      'import type { Alpha, AuaustRules } from "#project/feature/types";\n\nexport type Rules = Alpha | AuaustRules;\n',
+    );
+  });
+
   test.each([
-    [
-      "a module of a role subdirectory",
-      "src/project/feature/utils/describe.ts",
-      'import type { AuaustRules } from "#project/feature/types/rules/AuaustRules.ts";\n\nexport type Rules = AuaustRules;\n',
-    ],
     [
       "a sibling inside the role directory",
       "src/project/feature/types/Pair.ts",
       'import type { Alpha } from "#project/feature/types/Alpha.ts";\n\nexport type Pair = [Alpha, Alpha];\n',
+    ],
+    [
+      "a role module from inside a role subdirectory",
+      "src/project/feature/types/rules/Paired.ts",
+      'import type { Alpha } from "#project/feature/types/Alpha.ts";\n\nexport type Paired = [Alpha, Alpha];\n',
     ],
   ])("keep an import of %s", async (_case, file, source) => {
     const fixImports = await createFixer();

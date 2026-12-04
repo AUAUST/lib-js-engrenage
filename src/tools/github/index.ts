@@ -85,12 +85,5 @@ export { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
 // @end
 
 // @barrel types
-export type * from "#tools/github/types/GithubInput.ts";
-export type * from "#tools/github/types/Label.ts";
-export type * from "#tools/github/types/LabelDiff.ts";
-export type * from "#tools/github/types/LabelUpdate.ts";
-export type * from "#tools/github/types/NamedLabel.ts";
-export type * from "#tools/github/types/ResolvedGithub.ts";
-export type * from "#tools/github/types/WorkflowSet.ts";
-export type * from "#tools/github/types/WorkflowSetName.ts";
+export type * from "#tools/github/types";
 // @end

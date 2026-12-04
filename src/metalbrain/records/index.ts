@@ -35,28 +35,7 @@ export { writeRecordIndex } from "#metalbrain/records/operations/writeRecordInde
 // @end
 
 // @barrel types
-export type * from "#metalbrain/records/types/FoundRecord.ts";
-export type * from "#metalbrain/records/types/GroupedRecordKind.ts";
-export type * from "#metalbrain/records/types/ListedRecord.ts";
-export type * from "#metalbrain/records/types/LocatedRecord.ts";
-export type * from "#metalbrain/records/types/RecordChanges.ts";
-export type * from "#metalbrain/records/types/RecordDocument.ts";
-export type * from "#metalbrain/records/types/RecordField.ts";
-export type * from "#metalbrain/records/types/RecordFields.ts";
-export type * from "#metalbrain/records/types/RecordFieldType.ts";
-export type * from "#metalbrain/records/types/RecordGroup.ts";
-export type * from "#metalbrain/records/types/RecordKind.ts";
-export type * from "#metalbrain/records/types/RecordLocation.ts";
-export type * from "#metalbrain/records/types/RecordQuery.ts";
-export type * from "#metalbrain/records/types/RecordSearch.ts";
-export type * from "#metalbrain/records/types/RecordSiteContext.ts";
-export type * from "#metalbrain/records/types/RecordSiteRelocation.ts";
-export type * from "#metalbrain/records/types/RecordTap.ts";
-export type * from "#metalbrain/records/types/RecordValues.ts";
-export type * from "#metalbrain/records/types/RecordWriteOptions.ts";
-export type * from "#metalbrain/records/types/SearchedRecord.ts";
-export type * from "#metalbrain/records/types/SimilarRecord.ts";
-export type * from "#metalbrain/records/types/WordCapFinding.ts";
+export type * from "#metalbrain/records/types";
 // @end
 
 // @barrel utils

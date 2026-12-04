@@ -7,7 +7,5 @@ export { nexusScenarios } from "#nexus/scenarios/operations/nexusScenarios.ts";
 // @end
 
 // @barrel types
-export type * from "#nexus/scenarios/types/PrinterLoader.ts";
-export type * from "#nexus/scenarios/types/ScenarioDetector.ts";
-export type * from "#nexus/scenarios/types/ScenarioPrinters.ts";
+export type * from "#nexus/scenarios/types";
 // @end

@@ -7,6 +7,5 @@ export { printJsdoc } from "#foundation/jsdoc/utils/printJsdoc.ts";
 // @end
 
 // @barrel types
-export type * from "#foundation/jsdoc/types/JsdocBlock.ts";
-export type * from "#foundation/jsdoc/types/JsdocTag.ts";
+export type * from "#foundation/jsdoc/types";
 // @end

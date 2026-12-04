@@ -62,7 +62,7 @@ export { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchem
 // @end
 
 // @barrel types
-export type * from "#tools/metalbrain/types/AgentsInput.ts";
+export type * from "#tools/metalbrain/types";
 // @end
 
 // @barrel utils

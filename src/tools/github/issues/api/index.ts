@@ -23,8 +23,5 @@ export { splitRepository } from "#tools/github/issues/api/utils/splitRepository.
 // @end
 
 // @barrel types
-export type * from "#tools/github/issues/api/types/GithubAccess.ts";
-export type * from "#tools/github/issues/api/types/GithubClient.ts";
-export type * from "#tools/github/issues/api/types/GithubSnapshot.ts";
-export type * from "#tools/github/issues/api/types/RepositoryLabel.ts";
+export type * from "#tools/github/issues/api/types";
 // @end

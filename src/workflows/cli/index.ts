@@ -3,12 +3,11 @@ export { extensionsSource } from "#workflows/cli/operations/extensionsSource.ts"
 export { loadEngrenageProgram } from "#workflows/cli/operations/loadEngrenageProgram.ts";
 
 // @barrel ports
-export type * from "#workflows/cli/ports/CommandContribution.ts";
+export type * from "#workflows/cli/ports";
 // @end
 
 // @barrel types
-export type * from "#workflows/cli/types/ToolAction.ts";
-export type * from "#workflows/cli/types/ToolRuns.ts";
+export type * from "#workflows/cli/types";
 // @end
 
 // @barrel config/sections

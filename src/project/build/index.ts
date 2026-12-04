@@ -1,7 +1,5 @@
 // @barrel types
-export type * from "#project/build/types/BuildInput.ts";
-export type * from "#project/build/types/BuildSourcesState.ts";
-export type * from "#project/build/types/ResolvedBuild.ts";
+export type * from "#project/build/types";
 // @end
 
 // @barrel config/schemas

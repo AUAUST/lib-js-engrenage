@@ -14,19 +14,7 @@ export { declareRoleContractEntries } from "#batiment/roles/config/declarers/dec
 // @end
 
 // @barrel types
-export type * from "#batiment/roles/types/NamespaceRoles.ts";
-export type * from "#batiment/roles/types/ReexportMode.ts";
-export type * from "#batiment/roles/types/ResolvedRoleContract.ts";
-export type * from "#batiment/roles/types/ResolvedRoleExports.ts";
-export type * from "#batiment/roles/types/ResolvedRoles.ts";
-export type * from "#batiment/roles/types/Role.ts";
-export type * from "#batiment/roles/types/RoleDefinition.ts";
-export type * from "#batiment/roles/types/RoleInput.ts";
-export type * from "#batiment/roles/types/RoleLocation.ts";
-export type * from "#batiment/roles/types/RoleLocationMember.ts";
-export type * from "#batiment/roles/types/RolePreset.ts";
-export type * from "#batiment/roles/types/RoleRegistry.ts";
-export type * from "#batiment/roles/types/RoleRules.ts";
+export type * from "#batiment/roles/types";
 // @end
 
 // @barrel utils

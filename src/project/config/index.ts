@@ -1,40 +1,9 @@
 // @barrel apis
-export type * from "#project/config/apis/Definer.ts";
+export type * from "#project/config/apis";
 // @end
 
 // @barrel types
-export type * from "#project/config/types/ConfigContext.ts";
-export type * from "#project/config/types/ConfigKey.ts";
-export type * from "#project/config/types/ConfigResolver.ts";
-export type * from "#project/config/types/ConfigSections.ts";
-export type * from "#project/config/types/ConfigSlots.ts";
-export type * from "#project/config/types/Declaration.ts";
-export type * from "#project/config/types/DeclarationOptions.ts";
-export type * from "#project/config/types/Definition.ts";
-export type * from "#project/config/types/DefinitionOptions.ts";
-export type * from "#project/config/types/Dependencies.ts";
-export type * from "#project/config/types/DirectiveDeclaration.ts";
-export type * from "#project/config/types/DirectiveFill.ts";
-export type * from "#project/config/types/Extension.ts";
-export type * from "#project/config/types/ExtensionActivation.ts";
-export type * from "#project/config/types/ExtensionOption.ts";
-export type * from "#project/config/types/ExtensionSections.ts";
-export type * from "#project/config/types/FileLocation.ts";
-export type * from "#project/config/types/FileResource.ts";
-export type * from "#project/config/types/GlobalScope.ts";
-export type * from "#project/config/types/InputScope.ts";
-export type * from "#project/config/types/KeyDeclaration.ts";
-export type * from "#project/config/types/KeyScope.ts";
-export type * from "#project/config/types/LoadedConfig.ts";
-export type * from "#project/config/types/LocatedResource.ts";
-export type * from "#project/config/types/RawConfig.ts";
-export type * from "#project/config/types/ResolvedDeclaration.ts";
-export type * from "#project/config/types/ResolvedDefinition.ts";
-export type * from "#project/config/types/ResolvedGlobal.ts";
-export type * from "#project/config/types/ResolvedGlobals.ts";
-export type * from "#project/config/types/ResolvedResources.ts";
-export type * from "#project/config/types/ResolvedRuntimeSettings.ts";
-export type * from "#project/config/types/SectionsOf.ts";
+export type * from "#project/config/types";
 // @end
 
 // @barrel operations

@@ -33,52 +33,15 @@ export { selectConventions } from "#tools/eslint/operations/selectConventions.ts
 // @end
 
 // @barrel ports
-export type * from "#tools/eslint/ports/Convention.ts";
-export type * from "#tools/eslint/ports/ConventionEntry.ts";
-export type * from "#tools/eslint/ports/Delegate.ts";
-export type * from "#tools/eslint/ports/RoleRule.ts";
+export type * from "#tools/eslint/ports";
 // @end
 
 // @barrel apis
-export type * from "#tools/eslint/apis/ImportGraph.ts";
-export type * from "#tools/eslint/apis/ModuleResolver.ts";
-export type * from "#tools/eslint/apis/SurfaceIndex.ts";
+export type * from "#tools/eslint/apis";
 // @end
 
 // @barrel types
-export type * from "#tools/eslint/types/AdvisoryMessage.ts";
-export type * from "#tools/eslint/types/Config.ts";
-export type * from "#tools/eslint/types/ConfigObject.ts";
-export type * from "#tools/eslint/types/ConfigWithExtends.ts";
-export type * from "#tools/eslint/types/ConventionSections.ts";
-export type * from "#tools/eslint/types/ConventionValues.ts";
-export type * from "#tools/eslint/types/DebtMarker.ts";
-export type * from "#tools/eslint/types/ModuleExport.ts";
-export type * from "#tools/eslint/types/Options.ts";
-export type * from "#tools/eslint/types/Plugin.ts";
-export type * from "#tools/eslint/types/ReportDescriptor.ts";
-export type * from "#tools/eslint/types/ResolvedSections.ts";
-export type * from "#tools/eslint/types/RoleRuleLoader.ts";
-export type * from "#tools/eslint/types/RoleRuleLoaders.ts";
-export type * from "#tools/eslint/types/Rule.ts";
-export type * from "#tools/eslint/types/RuleModule.ts";
-export type * from "#tools/eslint/types/RuleOptions.ts";
-export type * from "#tools/eslint/types/Rules.ts";
-export type * from "#tools/eslint/types/rules/AuaustRules.ts";
-export type * from "#tools/eslint/types/rules/CoreRules.ts";
-export type * from "#tools/eslint/types/rules/ImportXRules.ts";
-export type * from "#tools/eslint/types/rules/PackageJsonRules.ts";
-export type * from "#tools/eslint/types/rules/PerfectionistRules.ts";
-export type * from "#tools/eslint/types/rules/SonarjsRules.ts";
-export type * from "#tools/eslint/types/rules/TypescriptEslintRules.ts";
-export type * from "#tools/eslint/types/rules/UnicornRules.ts";
-export type * from "#tools/eslint/types/rules/UnusedImportsRules.ts";
-export type * from "#tools/eslint/types/ScopeReference.ts";
-export type * from "#tools/eslint/types/ScopeReferences.ts";
-export type * from "#tools/eslint/types/ScopeSources.ts";
-export type * from "#tools/eslint/types/SelectedConvention.ts";
-export type * from "#tools/eslint/types/SourceComment.ts";
-export type * from "#tools/eslint/types/SurfaceReach.ts";
+export type * from "#tools/eslint/types";
 // @end
 
 export { optionsSchema } from "#tools/eslint/config/schemas/optionsSchema.ts";

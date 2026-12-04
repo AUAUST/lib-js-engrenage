@@ -9,23 +9,7 @@ export { effectRanksSchema } from "#batiment/effects/config/schemas/effectRanksS
 // @end
 
 // @barrel types
-export type * from "#batiment/effects/types/EffectCeilings.ts";
-export type * from "#batiment/effects/types/EffectCost.ts";
-export type * from "#batiment/effects/types/EffectFallback.ts";
-export type * from "#batiment/effects/types/EffectGlobal.ts";
-export type * from "#batiment/effects/types/EffectGlobals.ts";
-export type * from "#batiment/effects/types/EffectLevel.ts";
-export type * from "#batiment/effects/types/EffectOperation.ts";
-export type * from "#batiment/effects/types/EffectPosition.ts";
-export type * from "#batiment/effects/types/EffectRank.ts";
-export type * from "#batiment/effects/types/EffectRanks.ts";
-export type * from "#batiment/effects/types/EffectState.ts";
-export type * from "#batiment/effects/types/EffectTarget.ts";
-export type * from "#batiment/effects/types/MemberRank.ts";
-export type * from "#batiment/effects/types/RankedTarget.ts";
-export type * from "#batiment/effects/types/ResolvedEffects.ts";
-export type * from "#batiment/effects/types/StateTarget.ts";
-export type * from "#batiment/effects/types/UnitRank.ts";
+export type * from "#batiment/effects/types";
 // @end
 
 // @barrel utils

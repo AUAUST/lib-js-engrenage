@@ -64,20 +64,9 @@ export { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 // @end
 
 // @barrel apis
-export type * from "#tools/github/issues/drafts/apis/IssueLookup.ts";
+export type * from "#tools/github/issues/drafts/apis";
 // @end
 
 // @barrel types
-export type * from "#tools/github/issues/drafts/types/BodySection.ts";
-export type * from "#tools/github/issues/drafts/types/Draft.ts";
-export type * from "#tools/github/issues/drafts/types/DraftManifest.ts";
-export type * from "#tools/github/issues/drafts/types/DraftsContext.ts";
-export type * from "#tools/github/issues/drafts/types/FieldValue.ts";
-export type * from "#tools/github/issues/drafts/types/IssuesCheck.ts";
-export type * from "#tools/github/issues/drafts/types/ManifestTarget.ts";
-export type * from "#tools/github/issues/drafts/types/PlanLog.ts";
-export type * from "#tools/github/issues/drafts/types/Publication.ts";
-export type * from "#tools/github/issues/drafts/types/PublishedDraft.ts";
-export type * from "#tools/github/issues/drafts/types/ReleasedIssue.ts";
-export type * from "#tools/github/issues/drafts/types/Resplit.ts";
+export type * from "#tools/github/issues/drafts/types";
 // @end

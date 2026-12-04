@@ -4,11 +4,9 @@ export { hasConfigFile } from "#project/steps/utils/hasConfigFile.ts";
 // @end
 
 // @barrel ports
-export type * from "#project/steps/ports/Prompter.ts";
-export type * from "#project/steps/ports/Step.ts";
-export type * from "#project/steps/ports/StepContext.ts";
+export type * from "#project/steps/ports";
 // @end
 
 // @barrel types
-export type * from "#project/steps/types/Invocation.ts";
+export type * from "#project/steps/types";
 // @end

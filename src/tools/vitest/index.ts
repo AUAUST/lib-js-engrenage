@@ -18,7 +18,5 @@ export { createOutDirGuard } from "#tools/vitest/plugins/createOutDirGuard.ts";
 export { createSourceGuard } from "#tools/vitest/plugins/createSourceGuard.ts";
 
 // @barrel types
-export type * from "#tools/vitest/types/Config.ts";
-export type * from "#tools/vitest/types/ConfigFn.ts";
-export type * from "#tools/vitest/types/Options.ts";
+export type * from "#tools/vitest/types";
 // @end

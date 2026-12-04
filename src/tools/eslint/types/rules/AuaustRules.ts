@@ -147,9 +147,9 @@ export interface AuaustRules {
    */
   "auaust/import-tests"?: Rule<[]>;
   /**
-   * An import of a module sitting directly in a type-only role's directory names
-   * the role's barrel by its exact `imports` key, so imports from one role merge
-   * into one, unless the importer lies in that directory.
+   * An import of a module in a type-only role's directory or its subdirectories
+   * names the role's barrel by its exact `imports` key, so imports from one role
+   * merge into one, unless the importer lies in that directory.
    */
   "auaust/import-type-barrels"?: Rule<[]>;
   /**

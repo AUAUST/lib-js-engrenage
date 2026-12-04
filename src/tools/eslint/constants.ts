@@ -4,9 +4,11 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { freeze } from "@auaust/toolkit/object";
 
 import type { BoundaryCause } from "#batiment/structure";
-import type { CoreRules } from "#tools/eslint/types/rules/CoreRules.ts";
-import type { TypescriptEslintRules } from "#tools/eslint/types/rules/TypescriptEslintRules.ts";
-import type { UnicornRules } from "#tools/eslint/types/rules/UnicornRules.ts";
+import type {
+  CoreRules,
+  TypescriptEslintRules,
+  UnicornRules,
+} from "#tools/eslint/types";
 import type { File, Glob } from "#types";
 
 /**

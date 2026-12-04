@@ -5,6 +5,5 @@ export { resolveSubpathImport } from "#foundation/modules/utils/resolveSubpathIm
 // @end
 
 // @barrel types
-export type * from "#foundation/modules/types/Lazy.ts";
-export type * from "#foundation/modules/types/Loadable.ts";
+export type * from "#foundation/modules/types";
 // @end

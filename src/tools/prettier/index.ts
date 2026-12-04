@@ -32,16 +32,9 @@ export { formatWithPrettier } from "#tools/prettier/adapters/formatWithPrettier.
 // @end
 
 // @barrel ports
-export type * from "#tools/prettier/ports/PrettierPlugin.ts";
+export type * from "#tools/prettier/ports";
 // @end
 
 // @barrel types
-export type * from "#tools/prettier/types/AstNode.ts";
-export type * from "#tools/prettier/types/Config.ts";
-export type * from "#tools/prettier/types/LayoutConvention.ts";
-export type * from "#tools/prettier/types/LayoutEdit.ts";
-export type * from "#tools/prettier/types/Options.ts";
-export type * from "#tools/prettier/types/Plugin.ts";
-export type * from "#tools/prettier/types/PrettierInput.ts";
-export type * from "#tools/prettier/types/ResolvedPrettier.ts";
+export type * from "#tools/prettier/types";
 // @end

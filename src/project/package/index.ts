@@ -25,15 +25,7 @@ export { resolveExportPaths } from "#project/package/utils/resolveExportPaths.ts
 // @end
 
 // @barrel types
-export type * from "#project/package/types/DevEngine.ts";
-export type * from "#project/package/types/PackageField.ts";
-export type * from "#project/package/types/PackageJson.ts";
-export type * from "#project/package/types/PackageType.ts";
-export type * from "#project/package/types/Person.ts";
-export type * from "#project/package/types/PublishAccess.ts";
-export type * from "#project/package/types/SubpathImports.ts";
-export type * from "#project/package/types/Version.ts";
-export type * from "#project/package/types/Visibility.ts";
+export type * from "#project/package/types";
 // @end
 
 // @barrel config/sections

@@ -14,11 +14,11 @@ export { withExtensions } from "#foundation/filesystem/utils/withExtensions.ts";
 // @end
 
 // @barrel apis
-export type * from "#foundation/filesystem/apis/Filesystem.ts";
+export type * from "#foundation/filesystem/apis";
 // @end
 
 // @barrel types
-export type * from "#foundation/filesystem/types/FileFormatter.ts";
+export type * from "#foundation/filesystem/types";
 // @end
 
 // @barrel operations

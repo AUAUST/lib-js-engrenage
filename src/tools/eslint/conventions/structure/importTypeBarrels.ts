@@ -7,7 +7,7 @@ import { isWithin, resolve } from "#foundation/filesystem";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import type { EntityIndex, ResolvedSpecifier } from "#batiment/structure";
 
-const description = "An import of a module sitting directly in a type-only role's directory names the role's barrel by its exact `imports` key, so imports from one role merge into one, unless the importer lies in that directory.";
+const description = "An import of a module in a type-only role's directory or its subdirectories names the role's barrel by its exact `imports` key, so imports from one role merge into one, unless the importer lies in that directory.";
 
 function spellBarrelKey(
   specifier: string,
@@ -28,18 +28,19 @@ function spellBarrelKey(
 
   const module = entities.entityOf(resolved.path);
 
-  const isDirectTypeModule = (
+  const isTypeModule = (
     module?.kind === "role" &&
     module.contract?.typeOnly === true &&
-    module.fileRole !== indexRoleName &&
-    module.path === posix.dirname(resolved.path)
+    module.fileRole !== indexRoleName
   );
 
-  if (!isDirectTypeModule || isWithin(resolve(root, module.path), importer)) {
+  if (!isTypeModule || isWithin(resolve(root, module.path), importer)) {
     return;
   }
 
-  const key = posix.dirname(specifier);
+  const depth = posix.relative(module.path, resolved.path).split("/").length;
+
+  const key = specifier.split("/").slice(0, -depth).join("/");
 
   const barrel = resolveImport(key);
 

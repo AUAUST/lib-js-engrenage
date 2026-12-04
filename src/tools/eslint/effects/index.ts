@@ -9,13 +9,5 @@ export { createStateCharger } from "#tools/eslint/effects/operations/createState
 // @end
 
 // @barrel types
-export type * from "#tools/eslint/effects/types/EffectCharge.ts";
-export type * from "#tools/eslint/effects/types/EffectDeclaration.ts";
-export type * from "#tools/eslint/effects/types/EffectHint.ts";
-export type * from "#tools/eslint/effects/types/HintedUnit.ts";
-export type * from "#tools/eslint/effects/types/LocalCall.ts";
-export type * from "#tools/eslint/effects/types/PendingCharge.ts";
-export type * from "#tools/eslint/effects/types/RankedUnit.ts";
-export type * from "#tools/eslint/effects/types/SyntaxAccess.ts";
-export type * from "#tools/eslint/effects/types/SyntaxNode.ts";
+export type * from "#tools/eslint/effects/types";
 // @end

@@ -46,16 +46,9 @@ export { gitSchema } from "#tools/git/config/schemas/gitSchema.ts";
 // @end
 
 // @barrel ports
-export type * from "#tools/git/ports/IgnoreFileEntry.ts";
+export type * from "#tools/git/ports";
 // @end
 
 // @barrel types
-export type * from "#tools/git/types/ChangedLines.ts";
-export type * from "#tools/git/types/ChangeMode.ts";
-export type * from "#tools/git/types/CommitMessage.ts";
-export type * from "#tools/git/types/GitInput.ts";
-export type * from "#tools/git/types/IssueCommit.ts";
-export type * from "#tools/git/types/ResolvedGit.ts";
-export type * from "#tools/git/types/StagedChanges.ts";
-export type * from "#tools/git/types/TreeHashes.ts";
+export type * from "#tools/git/types";
 // @end

@@ -12,13 +12,11 @@ export { formatterNameSchema } from "#project/format/config/schemas/formatterNam
 // @end
 
 // @barrel ports
-export type * from "#project/format/ports/Formatter.ts";
-export type * from "#project/format/ports/FormatterEntry.ts";
+export type * from "#project/format/ports";
 // @end
 
 // @barrel types
-export type * from "#project/format/types/Conventions.ts";
-export type * from "#project/format/types/FormatInput.ts";
+export type * from "#project/format/types";
 // @end
 
 // @barrel config/sections

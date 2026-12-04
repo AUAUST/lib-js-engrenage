@@ -13,10 +13,5 @@ export { loadViteConfigWithoutTest } from "#tools/vite/operations/loadViteConfig
 // @end
 
 // @barrel types
-export type * from "#tools/vite/types/Config.ts";
-export type * from "#tools/vite/types/ConfigEnv.ts";
-export type * from "#tools/vite/types/ConfigFn.ts";
-export type * from "#tools/vite/types/ConfigLayer.ts";
-export type * from "#tools/vite/types/Options.ts";
-export type * from "#tools/vite/types/Plugin.ts";
+export type * from "#tools/vite/types";
 // @end

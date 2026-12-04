@@ -1,53 +1,13 @@
 // @barrel apis
-export type * from "#batiment/structure/apis/EntityIndex.ts";
+export type * from "#batiment/structure/apis";
 // @end
 
 // @barrel types
-export type * from "#batiment/structure/types/Alias.ts";
-export type * from "#batiment/structure/types/BoundaryCause.ts";
-export type * from "#batiment/structure/types/BoundaryViolation.ts";
-export type * from "#batiment/structure/types/CardinalityViolation.ts";
-export type * from "#batiment/structure/types/DeclaredNamespace.ts";
-export type * from "#batiment/structure/types/DeclaredStructure.ts";
-export type * from "#batiment/structure/types/Entity.ts";
-export type * from "#batiment/structure/types/ImportCategory.ts";
-export type * from "#batiment/structure/types/ImportCycle.ts";
-export type * from "#batiment/structure/types/ImportEdge.ts";
-export type * from "#batiment/structure/types/ImportGrants.ts";
-export type * from "#batiment/structure/types/ImportKind.ts";
-export type * from "#batiment/structure/types/ImportRelation.ts";
-export type * from "#batiment/structure/types/LineageMember.ts";
-export type * from "#batiment/structure/types/LocatedEntity.ts";
-export type * from "#batiment/structure/types/MetadataField.ts";
-export type * from "#batiment/structure/types/MirrorRoot.ts";
-export type * from "#batiment/structure/types/NamedFileRole.ts";
-export type * from "#batiment/structure/types/NamespaceDirectory.ts";
-export type * from "#batiment/structure/types/NamespaceFileNames.ts";
-export type * from "#batiment/structure/types/NamespaceStructure.ts";
-export type * from "#batiment/structure/types/ResolvedAliases.ts";
-export type * from "#batiment/structure/types/ResolvedSpecifier.ts";
-export type * from "#batiment/structure/types/ResolvedStructure.ts";
-export type * from "#batiment/structure/types/RootFilesPlacement.ts";
-export type * from "#batiment/structure/types/StructureKind.ts";
-export type * from "#batiment/structure/types/StructureMetadata.ts";
-export type * from "#batiment/structure/types/StructureMirror.ts";
-export type * from "#batiment/structure/types/StructureNode.ts";
-export type * from "#batiment/structure/types/StructureOptions.ts";
-export type * from "#batiment/structure/types/StructureParent.ts";
-export type * from "#batiment/structure/types/StructureRelation.ts";
-export type * from "#batiment/structure/types/StructureReport.ts";
-export type * from "#batiment/structure/types/StructureRole.ts";
-export type * from "#batiment/structure/types/StructureSource.ts";
-export type * from "#batiment/structure/types/TestsContext.ts";
-export type * from "#batiment/structure/types/UnclassifiedReason.ts";
+export type * from "#batiment/structure/types";
 // @end
 
 // @barrel ports
-export type * from "#batiment/structure/ports/DerivedLayout.ts";
-export type * from "#batiment/structure/ports/Layout.ts";
-export type * from "#batiment/structure/ports/NamespaceStructureOption.ts";
-export type * from "#batiment/structure/ports/RecursiveLayout.ts";
-export type * from "#batiment/structure/ports/StaticLayout.ts";
+export type * from "#batiment/structure/ports";
 // @end
 
 // @barrel utils

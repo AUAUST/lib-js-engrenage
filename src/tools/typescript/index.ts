@@ -25,19 +25,11 @@ export { resolveImportSpecifier } from "#tools/typescript/utils/resolveImportSpe
 export { typescript } from "#tools/typescript/utils/typescript.ts";
 
 // @barrel ports
-export type * from "#tools/typescript/ports/BarrelExportsEntry.ts";
-export type * from "#tools/typescript/ports/BarrelExportsResolver.ts";
+export type * from "#tools/typescript/ports";
 // @end
 
 // @barrel types
-export type * from "#tools/typescript/types/BarrelExport.ts";
-export type * from "#tools/typescript/types/BarrelModule.ts";
-export type * from "#tools/typescript/types/BarrelPlan.ts";
-export type * from "#tools/typescript/types/DefineDeclarations.ts";
-export type * from "#tools/typescript/types/ImportTarget.ts";
-export type * from "#tools/typescript/types/SkippedInstance.ts";
-export type * from "#tools/typescript/types/TsconfigStub.ts";
-export type * from "#tools/typescript/types/TypescriptOptions.ts";
+export type * from "#tools/typescript/types";
 // @end
 export type { ApiGroup } from "#project/baseline";
 export type { SubpathImports } from "#project/package";

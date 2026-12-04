@@ -20,6 +20,5 @@ export { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts"
 // @end
 
 // @barrel types
-export type * from "#project/baseline/types/ApiGroup.ts";
-export type * from "#project/baseline/types/Runtime.ts";
+export type * from "#project/baseline/types";
 // @end

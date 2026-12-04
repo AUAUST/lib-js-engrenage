@@ -10,7 +10,7 @@ export type { LoadedConfig } from "#project/config";
 export type { Resolvable } from "#types/Resolvable.ts";
 
 // @barrel types
-export type * from "#workflows/config/types/ConfigInput.ts";
+export type * from "#workflows/config/types";
 // @end
 
 // @barrel utils

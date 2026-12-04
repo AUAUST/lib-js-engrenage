@@ -51,19 +51,11 @@ export { virtual } from "#project/docs/presets/virtual.ts";
 // @end
 
 // @barrel types
-export type * from "#project/docs/types/DocBudget.ts";
-export type * from "#project/docs/types/DocSignature.ts";
-export type * from "#project/docs/types/DocsInput.ts";
-export type * from "#project/docs/types/DocTag.ts";
-export type * from "#project/docs/types/SourceDeclaration.ts";
-export type * from "#project/docs/types/TagDeclaration.ts";
-export type * from "#project/docs/types/TagPreset.ts";
-export type * from "#project/docs/types/TagSet.ts";
+export type * from "#project/docs/types";
 // @end
 
 // @barrel ports
-export type * from "#project/docs/ports/Declarations.ts";
-export type * from "#project/docs/ports/TagSetEntry.ts";
+export type * from "#project/docs/ports";
 // @end
 
 // @barrel config/schemas

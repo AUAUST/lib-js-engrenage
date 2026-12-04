@@ -17,7 +17,7 @@ export type * from "#tools/eslint/types/RoleRuleLoaders.ts";
 export type * from "#tools/eslint/types/Rule.ts";
 export type * from "#tools/eslint/types/RuleModule.ts";
 export type * from "#tools/eslint/types/RuleOptions.ts";
-export type * as rules from "#tools/eslint/types/rules";
+export type * from "#tools/eslint/types/rules";
 export type * from "#tools/eslint/types/Rules.ts";
 export type * from "#tools/eslint/types/ScopeReference.ts";
 export type * from "#tools/eslint/types/ScopeReferences.ts";

@@ -3,20 +3,11 @@ export { declareLanguages } from "#batiment/environments/config/declarers/declar
 // @end
 
 // @barrel ports
-export type * from "#batiment/environments/ports/EnvironmentExecution.ts";
-export type * from "#batiment/environments/ports/EnvironmentPreset.ts";
+export type * from "#batiment/environments/ports";
 // @end
 
 // @barrel types
-export type * from "#batiment/environments/types/DiscoveredEnvironment.ts";
-export type * from "#batiment/environments/types/EnvironmentCoverage.ts";
-export type * from "#batiment/environments/types/EnvironmentInstance.ts";
-export type * from "#batiment/environments/types/EnvironmentPlacement.ts";
-export type * from "#batiment/environments/types/EnvironmentPlacements.ts";
-export type * from "#batiment/environments/types/EnvironmentRegistration.ts";
-export type * from "#batiment/environments/types/LanguageChoice.ts";
-export type * from "#batiment/environments/types/LanguageSelection.ts";
-export type * from "#batiment/environments/types/RegisteredEnvironment.ts";
+export type * from "#batiment/environments/types";
 // @end
 
 // @barrel utils

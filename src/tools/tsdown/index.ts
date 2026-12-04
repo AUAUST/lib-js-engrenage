@@ -17,10 +17,5 @@ export { resolveTsdownArguments } from "#tools/tsdown/operations/resolveTsdownAr
 export { createTsdownEntries } from "#tools/tsdown/utils/createTsdownEntries.ts";
 
 // @barrel types
-export type * from "#tools/tsdown/types/Config.ts";
-export type * from "#tools/tsdown/types/ConfigContext.ts";
-export type * from "#tools/tsdown/types/ConfigFn.ts";
-export type * from "#tools/tsdown/types/Entries.ts";
-export type * from "#tools/tsdown/types/InlineConfig.ts";
-export type * from "#tools/tsdown/types/Options.ts";
+export type * from "#tools/tsdown/types";
 // @end

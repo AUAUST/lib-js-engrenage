@@ -12,10 +12,5 @@ export { stripComments } from "#foundation/markdown/utils/stripComments.ts";
 // @end
 
 // @barrel types
-export type * from "#foundation/markdown/types/CodeRange.ts";
-export type * from "#foundation/markdown/types/MarkdownBlock.ts";
-export type * from "#foundation/markdown/types/MarkdownFrontmatter.ts";
-export type * from "#foundation/markdown/types/MarkdownSection.ts";
-export type * from "#foundation/markdown/types/ProseLine.ts";
-export type * from "#foundation/markdown/types/TableCell.ts";
+export type * from "#foundation/markdown/types";
 // @end

@@ -15,22 +15,7 @@ export { toTsconfigSpecifier } from "#project/tsconfig/utils/toTsconfigSpecifier
 // @end
 
 // @barrel types
-export type * from "#project/tsconfig/types/EnvironmentTsconfig.ts";
-export type * from "#project/tsconfig/types/ManagedEnvironmentTsconfig.ts";
-export type * from "#project/tsconfig/types/ManagedTsconfigFields.ts";
-export type * from "#project/tsconfig/types/PathAlias.ts";
-export type * from "#project/tsconfig/types/PathAliases.ts";
-export type * from "#project/tsconfig/types/Paths.ts";
-export type * from "#project/tsconfig/types/ResolvedBaseTsconfig.ts";
-export type * from "#project/tsconfig/types/ResolvedEnvironmentTsconfig.ts";
-export type * from "#project/tsconfig/types/ResolvedEnvironmentTsconfigOption.ts";
-export type * from "#project/tsconfig/types/ResolvedTypescript.ts";
-export type * from "#project/tsconfig/types/Tsconfig.ts";
-export type * from "#project/tsconfig/types/TsconfigKey.ts";
-export type * from "#project/tsconfig/types/TsconfigProducer.ts";
-export type * from "#project/tsconfig/types/TsconfigTarget.ts";
-export type * from "#project/tsconfig/types/TypescriptInput.ts";
-export type * from "#project/tsconfig/types/UnmanagedEnvironmentTsconfig.ts";
+export type * from "#project/tsconfig/types";
 // @end
 
 export {

@@ -67,35 +67,5 @@ export { stripHeaderChain } from "#tools/github/issues/contract/utils/stripHeade
 // @end
 
 // @barrel types
-export type * from "#tools/github/issues/contract/types/ContractMeaning.ts";
-export type * from "#tools/github/issues/contract/types/ContractNames.ts";
-export type * from "#tools/github/issues/contract/types/DirectIssueCall.ts";
-export type * from "#tools/github/issues/contract/types/FetchedIssue.ts";
-export type * from "#tools/github/issues/contract/types/GithubApiField.ts";
-export type * from "#tools/github/issues/contract/types/GithubApiRequest.ts";
-export type * from "#tools/github/issues/contract/types/GithubBodySource.ts";
-export type * from "#tools/github/issues/contract/types/GithubIssue.ts";
-export type * from "#tools/github/issues/contract/types/GithubWrite.ts";
-export type * from "#tools/github/issues/contract/types/IssueAccess.ts";
-export type * from "#tools/github/issues/contract/types/IssueAudience.ts";
-export type * from "#tools/github/issues/contract/types/IssueCheck.ts";
-export type * from "#tools/github/issues/contract/types/IssueCheckout.ts";
-export type * from "#tools/github/issues/contract/types/IssueContract.ts";
-export type * from "#tools/github/issues/contract/types/IssueEndpoint.ts";
-export type * from "#tools/github/issues/contract/types/IssueFinding.ts";
-export type * from "#tools/github/issues/contract/types/IssueLocation.ts";
-export type * from "#tools/github/issues/contract/types/IssueShape.ts";
-export type * from "#tools/github/issues/contract/types/IssueShapeAudience.ts";
-export type * from "#tools/github/issues/contract/types/IssueTree.ts";
-export type * from "#tools/github/issues/contract/types/IssueTreeCheck.ts";
-export type * from "#tools/github/issues/contract/types/IssueType.ts";
-export type * from "#tools/github/issues/contract/types/LinkedCheckout.ts";
-export type * from "#tools/github/issues/contract/types/LocalCommits.ts";
-export type * from "#tools/github/issues/contract/types/NamedMeaning.ts";
-export type * from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
-export type * from "#tools/github/issues/contract/types/PlanningLog.ts";
-export type * from "#tools/github/issues/contract/types/ReadyIssue.ts";
-export type * from "#tools/github/issues/contract/types/RelatedIssue.ts";
-export type * from "#tools/github/issues/contract/types/RoadmapEntry.ts";
-export type * from "#tools/github/issues/contract/types/WalkedIssue.ts";
+export type * from "#tools/github/issues/contract/types";
 // @end

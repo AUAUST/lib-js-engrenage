@@ -5,6 +5,5 @@ export { writeIssueComment } from "#tools/github/issues/writes/operations/writeI
 // @end
 
 // @barrel types
-export type * from "#tools/github/issues/writes/types/CloseReason.ts";
-export type * from "#tools/github/issues/writes/types/CommentWrite.ts";
+export type * from "#tools/github/issues/writes/types";
 // @end

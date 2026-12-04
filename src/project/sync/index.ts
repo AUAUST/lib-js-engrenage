@@ -1,10 +1,5 @@
 // @barrel ports
-export type * from "#project/sync/ports/BlockSyntaxEntry.ts";
-export type * from "#project/sync/ports/SyncDone.ts";
-export type * from "#project/sync/ports/SyncFlags.ts";
-export type * from "#project/sync/ports/SyncRun.ts";
-export type * from "#project/sync/ports/SyncStage.ts";
-export type * from "#project/sync/ports/SyncTarget.ts";
+export type * from "#project/sync/ports";
 // @end
 
 // @barrel operations
@@ -25,7 +20,5 @@ export { readSyncFlags } from "#project/sync/utils/readSyncFlags.ts";
 // @end
 
 // @barrel types
-export type * from "#project/sync/types/SyncFailure.ts";
-export type * from "#project/sync/types/SyncOption.ts";
-export type * from "#project/sync/types/SyncTargetFlags.ts";
+export type * from "#project/sync/types";
 // @end

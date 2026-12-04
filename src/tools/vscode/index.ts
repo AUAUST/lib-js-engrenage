@@ -13,9 +13,5 @@ export { vscodeSchema } from "#tools/vscode/config/schemas/vscodeSchema.ts";
 // @end
 
 // @barrel types
-export type * from "#tools/vscode/types/Integration.ts";
-export type * from "#tools/vscode/types/ResolvedVscode.ts";
-export type * from "#tools/vscode/types/Setting.ts";
-export type * from "#tools/vscode/types/Settings.ts";
-export type * from "#tools/vscode/types/VscodeInput.ts";
+export type * from "#tools/vscode/types";
 // @end

@@ -2,14 +2,11 @@ export { readPreferredEntry } from "#project/presets/utils/readPreferredEntry.ts
 export { resolveTraits } from "#project/presets/utils/resolveTraits.ts";
 
 // @barrel types
-export type * from "#project/presets/types/ResolvedTraitAdjustments.ts";
-export type * from "#project/presets/types/ResolvedTraits.ts";
-export type * from "#project/presets/types/Trait.ts";
-export type * from "#project/presets/types/TraitsInput.ts";
+export type * from "#project/presets/types";
 // @end
 
 // @barrel ports
-export type * from "#project/presets/ports/PresetEntry.ts";
+export type * from "#project/presets/ports";
 // @end
 
 // @barrel config/schemas

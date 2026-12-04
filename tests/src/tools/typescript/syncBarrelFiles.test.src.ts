@@ -438,6 +438,33 @@ export type * from "#modules/a/utils/isA.ts";
     );
   });
 
+  test.each([
+    [false, 'export * from "#modules/d/guards/strings";'],
+    [true, 'export * as strings from "#modules/d/guards/strings";'],
+  ])(
+    "re-exports a role subdirectory's barrel as a namespace only when the role declares categories (%s)",
+    async (categories, reexport) => {
+      const { project, sync } = createKit({
+        files: {
+          "src/modules/d/guards/strings/isString.ts": "export function isString() {}\n",
+        },
+        roles: [
+          createRolePreset({
+            name: "guards",
+            index: true,
+            categories,
+          })(),
+        ],
+      });
+
+      await sync();
+
+      expect(project.read("src/modules/d/guards/index.ts")).toBe(
+        `${header}${reexport}\n`,
+      );
+    },
+  );
+
   test("lists in an entry declaring `collects` a collected role enabled only by another namespace", async () => {
     const { project, sync } = createKit({
       files: {

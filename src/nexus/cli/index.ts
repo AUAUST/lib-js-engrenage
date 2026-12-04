@@ -15,7 +15,7 @@ export { resolveInvocation } from "#nexus/cli/operations/resolveInvocation.ts";
 export { runProgram } from "#nexus/cli/operations/runProgram.ts";
 
 // @barrel apis
-export type * from "#nexus/cli/apis/Run.ts";
+export type * from "#nexus/cli/apis";
 // @end
 
 // @barrel errors
@@ -43,42 +43,7 @@ export { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
 // @end
 
 // @barrel types
-export type * from "#nexus/cli/types/ArgumentDeclaration.ts";
-export type * from "#nexus/cli/types/CommandDeclaration.ts";
-export type * from "#nexus/cli/types/CommandEntry.ts";
-export type * from "#nexus/cli/types/CommandInvocation.ts";
-export type * from "#nexus/cli/types/CommandLoader.ts";
-export type * from "#nexus/cli/types/CommandMount.ts";
-export type * from "#nexus/cli/types/CommandPath.ts";
-export type * from "#nexus/cli/types/CommandSource.ts";
-export type * from "#nexus/cli/types/CommandTokens.ts";
-export type * from "#nexus/cli/types/DeclaredParameters.ts";
-export type * from "#nexus/cli/types/ForwardingCommandDeclaration.ts";
-export type * from "#nexus/cli/types/HelpArgument.ts";
-export type * from "#nexus/cli/types/HelpContract.ts";
-export type * from "#nexus/cli/types/HelpDescription.ts";
-export type * from "#nexus/cli/types/HelpFacts.ts";
-export type * from "#nexus/cli/types/HelpListing.ts";
-export type * from "#nexus/cli/types/HelpMount.ts";
-export type * from "#nexus/cli/types/HelpOption.ts";
-export type * from "#nexus/cli/types/HelpUnavailable.ts";
-export type * from "#nexus/cli/types/LayerLoader.ts";
-export type * from "#nexus/cli/types/OptionDeclaration.ts";
-export type * from "#nexus/cli/types/OptionKey.ts";
-export type * from "#nexus/cli/types/ParsingCommandDeclaration.ts";
-export type * from "#nexus/cli/types/ProgramDeclaration.ts";
-export type * from "#nexus/cli/types/ProvidedEntry.ts";
-export type * from "#nexus/cli/types/ProvidedSource.ts";
-export type * from "#nexus/cli/types/Resolution.ts";
-export type * from "#nexus/cli/types/RunContext.ts";
-export type * from "#nexus/cli/types/RunFailure.ts";
-export type * from "#nexus/cli/types/RunOptionValues.ts";
-export type * from "#nexus/cli/types/RunResolution.ts";
-export type * from "#nexus/cli/types/RunSettings.ts";
-export type * from "#nexus/cli/types/RunSlot.ts";
-export type * from "#nexus/cli/types/SubcommandMatch.ts";
-export type * from "#nexus/cli/types/UnavailableCommand.ts";
-export type * from "#nexus/cli/types/VerbosityFlag.ts";
+export type * from "#nexus/cli/types";
 // @end
 
 export { launch, type ProgramLaunch } from "#nexus/cli/launch";

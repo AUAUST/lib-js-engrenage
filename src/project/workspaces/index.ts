@@ -1,7 +1,5 @@
 // @barrel types
-export type * from "#project/workspaces/types/ResolvedWorkspace.ts";
-export type * from "#project/workspaces/types/ResolvedWorkspaceGroup.ts";
-export type * from "#project/workspaces/types/WorkspacesInput.ts";
+export type * from "#project/workspaces/types";
 // @end
 
 // @barrel config/schemas

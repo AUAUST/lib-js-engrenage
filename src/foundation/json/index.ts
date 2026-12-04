@@ -8,8 +8,5 @@ export { writeJsonValue } from "#foundation/json/utils/writeJsonValue.ts";
 // @end
 
 // @barrel types
-export type * from "#foundation/json/types/JsonEdit.ts";
-export type * from "#foundation/json/types/JsonIndentation.ts";
-export type * from "#foundation/json/types/JsonObject.ts";
-export type * from "#foundation/json/types/JsonValue.ts";
+export type * from "#foundation/json/types";
 // @end

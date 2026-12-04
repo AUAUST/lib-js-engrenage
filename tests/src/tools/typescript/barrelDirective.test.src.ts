@@ -93,9 +93,39 @@ export * from "#modules/object/schemas/shape.ts";
 // @end
 
 // @barrel types
-export type * from "#modules/object/types/Entry.ts";
+export type * from "#modules/object/types";
 // @end
 `,
+    );
+  });
+
+  test("re-exports a role's own barrel, which spreads its subdirectories, and lists a role without one module by module", async () => {
+    const { project, sync } = createKit({
+      files: {
+        "src/modules/object/index.ts": "// @barrel types\n// @end\n\n// @barrel utils\n// @end\n",
+        "src/modules/object/types/Entry.ts": "export interface Entry {}\n",
+        "src/modules/object/types/rules/Rule.ts": "export interface Rule {}\n",
+        "src/modules/object/utils/keys.ts": "export function keys() {}\n",
+      },
+      roles: [utils(), types()],
+    });
+
+    await sync();
+
+    expect(project.read("src/modules/object/index.ts")).toBe(
+      `// @barrel types
+export type * from "#modules/object/types";
+// @end
+
+// @barrel utils
+export { keys } from "#modules/object/utils/keys.ts";
+export type * from "#modules/object/utils/keys.ts";
+// @end
+`,
+    );
+
+    expect(project.read("src/modules/object/types/index.ts")).toContain(
+      'export type * from "#modules/object/types/rules";',
     );
   });
 

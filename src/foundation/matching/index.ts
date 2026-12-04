@@ -1,13 +1,5 @@
 // @barrel types
-export type * from "#foundation/matching/types/DocumentField.ts";
-export type * from "#foundation/matching/types/LeafWeight.ts";
-export type * from "#foundation/matching/types/Matcher.ts";
-export type * from "#foundation/matching/types/PreparedDocuments.ts";
-export type * from "#foundation/matching/types/PreparedText.ts";
-export type * from "#foundation/matching/types/QueryLeaf.ts";
-export type * from "#foundation/matching/types/QueryNode.ts";
-export type * from "#foundation/matching/types/RankedDocument.ts";
-export type * from "#foundation/matching/types/TextWord.ts";
+export type * from "#foundation/matching/types";
 // @end
 
 // @barrel utils

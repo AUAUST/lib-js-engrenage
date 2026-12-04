@@ -39,11 +39,5 @@ export { syncWorkspaceFile } from "#tools/pnpm/setup/syncWorkspaceFile.ts";
 // @end
 
 // @barrel types
-export type * from "#tools/pnpm/types/Link.ts";
-export type * from "#tools/pnpm/types/LinkInspection.ts";
-export type * from "#tools/pnpm/types/Links.ts";
-export type * from "#tools/pnpm/types/LinkState.ts";
-export type * from "#tools/pnpm/types/PackageManifest.ts";
-export type * from "#tools/pnpm/types/VerifyDependenciesBeforeRun.ts";
-export type * from "#tools/pnpm/types/WorkspaceSettings.ts";
+export type * from "#tools/pnpm/types";
 // @end

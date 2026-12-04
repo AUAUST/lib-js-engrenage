@@ -16,29 +16,11 @@ export { syncFrontmatter } from "#metalbrain/instructions/operations/syncFrontma
 // @end
 
 // @barrel ports
-export type * from "#metalbrain/instructions/ports/AgentFiller.ts";
-export type * from "#metalbrain/instructions/ports/AgentRuleGenerator.ts";
-export type * from "#metalbrain/instructions/ports/GeneratedRule.ts";
-export type * from "#metalbrain/instructions/ports/InstructionEntry.ts";
-export type * from "#metalbrain/instructions/ports/InstructionFormatter.ts";
-export type * from "#metalbrain/instructions/ports/InstructionMetadata.ts";
-export type * from "#metalbrain/instructions/ports/RuleEntry.ts";
-export type * from "#metalbrain/instructions/ports/SectionEntry.ts";
-export type * from "#metalbrain/instructions/ports/SkillAgent.ts";
-export type * from "#metalbrain/instructions/ports/SkillEntry.ts";
+export type * from "#metalbrain/instructions/ports";
 // @end
 
 // @barrel types
-export type * from "#metalbrain/instructions/types/ContributedInstruction.ts";
-export type * from "#metalbrain/instructions/types/FragmentConditions.ts";
-export type * from "#metalbrain/instructions/types/FragmentRenderer.ts";
-export type * from "#metalbrain/instructions/types/GeneratedFrontmatter.ts";
-export type * from "#metalbrain/instructions/types/HintPattern.ts";
-export type * from "#metalbrain/instructions/types/InstructionHint.ts";
-export type * from "#metalbrain/instructions/types/InstructionKind.ts";
-export type * from "#metalbrain/instructions/types/InstructionRegistry.ts";
-export type * from "#metalbrain/instructions/types/RegisteredInstruction.ts";
-export type * from "#metalbrain/instructions/types/SkillRendering.ts";
+export type * from "#metalbrain/instructions/types";
 // @end
 
 // @barrel utils

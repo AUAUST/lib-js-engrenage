@@ -6,28 +6,11 @@ export { declareStructureOptions } from "#batiment/scopes/config/declarers/decla
 // @end
 
 // @barrel ports
-export type * from "#batiment/scopes/ports/EnvironmentClaim.ts";
-export type * from "#batiment/scopes/ports/NamespaceKind.ts";
+export type * from "#batiment/scopes/ports";
 // @end
 
 // @barrel types
-export type * from "#batiment/scopes/types/DiscoveredNamespace.ts";
-export type * from "#batiment/scopes/types/DiscoveredWorkspace.ts";
-export type * from "#batiment/scopes/types/DomainDeclaration.ts";
-export type * from "#batiment/scopes/types/DomainInput.ts";
-export type * from "#batiment/scopes/types/InwardPolicy.ts";
-export type * from "#batiment/scopes/types/LayoutContext.ts";
-export type * from "#batiment/scopes/types/NamespaceDeclaration.ts";
-export type * from "#batiment/scopes/types/NamespaceGrant.ts";
-export type * from "#batiment/scopes/types/NamespaceImports.ts";
-export type * from "#batiment/scopes/types/NamespaceImportsInput.ts";
-export type * from "#batiment/scopes/types/NamespaceInput.ts";
-export type * from "#batiment/scopes/types/NamespaceInstance.ts";
-export type * from "#batiment/scopes/types/NamespaceKindPreset.ts";
-export type * from "#batiment/scopes/types/NamespaceRelation.ts";
-export type * from "#batiment/scopes/types/Scope.ts";
-export type * from "#batiment/scopes/types/ScopeTree.ts";
-export type * from "#batiment/scopes/types/TestVariant.ts";
+export type * from "#batiment/scopes/types";
 // @end
 
 // @barrel config/schemas

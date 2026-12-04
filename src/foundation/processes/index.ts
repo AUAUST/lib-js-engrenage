@@ -1,6 +1,5 @@
 // @barrel types
-export type * from "#foundation/processes/types/LockHolder.ts";
-export type * from "#foundation/processes/types/ProcessResult.ts";
+export type * from "#foundation/processes/types";
 // @end
 
 // @barrel operations
