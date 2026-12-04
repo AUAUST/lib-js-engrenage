@@ -16,6 +16,7 @@ const projectRoot = ".";
  * Locates a file at the project root in the active top-level namespace whose root
  * files match it, classified by that namespace's roles as a file of its root.
  */
+// @debt classifies a project-root file by its environment's roles, without the opt-in roles its namespace's root enables, which classify the files of each of the namespace's directories
 export function createRootFileLocator(
   placements: Readonly<Record<string, RootFilesPlacement>>,
   rolesOf: (namespace: string) => ResolvedRoles,

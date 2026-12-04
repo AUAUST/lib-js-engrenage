@@ -31,6 +31,7 @@ export { extendRoleLocation } from "#batiment/structure/utils/extendRoleLocation
 export { findStructureAliases } from "#batiment/structure/utils/findStructureAliases.ts";
 export { flattenStructure } from "#batiment/structure/utils/flattenStructure.ts";
 export { getAliasSpecifier } from "#batiment/structure/utils/getAliasSpecifier.ts";
+export { getDirectoryRoles } from "#batiment/structure/utils/getDirectoryRoles.ts";
 export { getImportCategory } from "#batiment/structure/utils/getImportCategory.ts";
 export { getLineageDirectory } from "#batiment/structure/utils/getLineageDirectory.ts";
 export { getLocalRoleName } from "#batiment/structure/utils/getLocalRoleName.ts";

@@ -304,6 +304,7 @@ package-json:
     - BL-18817c
     - BL-8bc97b
     - BL-4aefd0
+    - BL-008270
 pnpm:
   purpose: pnpm integration and package-manager scripts.
   entries:
@@ -412,6 +413,7 @@ structure:
     - BL-34cd0b
     - BL-afe1e7
     - BL-71b640
+    - BL-ec921d
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

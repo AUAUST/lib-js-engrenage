@@ -25,6 +25,7 @@ import { createStructureEntity } from "#batiment/structure/utils/createStructure
 import { extendEntityLineage } from "#batiment/structure/utils/extendEntityLineage.ts";
 import { extendRoleLocation } from "#batiment/structure/utils/extendRoleLocation.ts";
 import { getAliasSpecifier } from "#batiment/structure/utils/getAliasSpecifier.ts";
+import { getDirectoryRoles } from "#batiment/structure/utils/getDirectoryRoles.ts";
 import { inheritPublicRoles } from "#batiment/structure/utils/inheritPublicRoles.ts";
 import { isPublicRole } from "#batiment/structure/utils/isPublicRole.ts";
 import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
@@ -137,11 +138,10 @@ export function createEntityIndex({
     publicRoles: readonly string[],
   ) {
     const extension = extname(namespace.indexFile);
-    const contracts = rolesOf(namespace.name).roles;
+    const contracts = getDirectoryRoles(namespace, node.path).roles;
 
     const entry = publicEntries.get(`${node.path}/${namespace.entryFile}`);
 
-    // @debt reads a child role's visibility from the environment's roles, which miss the opt-in roles a namespace enables; `environment.roles` holds every role the walk met
     const roles = node.children
       .filter((child) => {
         return (
@@ -190,7 +190,7 @@ export function createEntityIndex({
     directory: Pick<StructureNode, "path" | "name" | "qualified">,
   ) {
     const role = node.kind === "role" ? node.role : undefined;
-    const roles = rolesOf(namespace.name);
+    const roles = getDirectoryRoles(namespace, node.path);
 
     const contract = role === undefined
       ? undefined
@@ -269,7 +269,7 @@ export function createEntityIndex({
 
       register(directory, {
         entity,
-        roles: rolesOf(name),
+        roles: getDirectoryRoles(namespace, directory),
         named: noNamedFileRoles,
         covers: false,
       });
@@ -384,12 +384,8 @@ export function createEntityIndex({
     });
   });
 
-  function entityOf(file: File): Entity | undefined {
-    return describe(file);
-  }
-
   return {
-    entityOf,
+    entityOf: describe,
     specifierOf(file) {
       return aliasSpecifierOf(toProjectPath(file));
     },

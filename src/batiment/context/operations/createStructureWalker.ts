@@ -38,7 +38,7 @@ export function createStructureWalker({
   group: boolean;
   layoutEntries: StaticLayout["entries"] | undefined;
   indexFile: File;
-  rolesIn: Map<StructureNode, ResolvedRoles>;
+  rolesIn: Map<Directory, ResolvedRoles>;
   roleResolver: ReturnType<typeof createStructureRoleResolver>;
   domainResolver: ReturnType<typeof createStructureDomainResolver>;
   classifyMirror: ReturnType<typeof createMirrorClassifier> | undefined;
@@ -129,7 +129,7 @@ export function createStructureWalker({
         ),
       });
 
-      rolesIn.set(built, rolesFor(scopes));
+      rolesIn.set(path, rolesFor(scopes));
 
       return built;
     }

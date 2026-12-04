@@ -1,7 +1,7 @@
 import { basename, posix } from "node:path";
 
 import { flat, sort } from "@auaust/toolkit/array";
-import { entries, freeze, getOwn, keys } from "@auaust/toolkit/object";
+import { entries, freeze, getOwn, keys, record } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
 import { createStructureDomainResolver } from "#batiment/context/operations/createStructureDomainResolver.ts";
@@ -128,7 +128,7 @@ export async function resolveNamespaceStructure({
   });
 
   const { rolesFor } = roleResolver;
-  const rolesIn = new Map<StructureNode, ResolvedRoles>();
+  const rolesIn = new Map<Directory, ResolvedRoles>();
   const indexFile = getIndexFile(rolesFor([]));
   const entryFile = getEntryFile(rolesFor([]));
 
@@ -230,6 +230,8 @@ export async function resolveNamespaceStructure({
 
         const rootRoles = directoryRolesFor(scopes);
 
+        rolesIn.set(directory, rootRoles);
+
         const roleFiles = groupRoleFiles(
           await assignRoleFiles(filesystem, directory, rootRoles),
         );
@@ -237,7 +239,6 @@ export async function resolveNamespaceStructure({
         return {
           directory,
           qualified,
-          rootRoles,
           declaration,
           domainResolver,
           children,
@@ -321,9 +322,7 @@ export async function resolveNamespaceStructure({
 
   const structureRoles = listStructureRoles(
     resolvedRoot,
-    walked.map(({ directory, rootRoles }) => {
-      return { directory, roles: rootRoles };
-    }),
+    walked.map(({ directory }) => directory),
     rolesIn,
   );
 
@@ -387,6 +386,7 @@ export async function resolveNamespaceStructure({
         ({ kind }) => kind === "unclassified",
       ),
       roles: structureRoles,
+      rolesIn: freeze(record([...rolesIn])),
     }),
     diagnostics: freeze(sorted),
   });

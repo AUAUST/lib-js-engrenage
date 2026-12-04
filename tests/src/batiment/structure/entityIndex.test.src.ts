@@ -25,6 +25,13 @@ const config = createRolePreset({
   ],
 });
 
+const element = createRolePreset({
+  name: "element",
+  file: "*-*.ts",
+  effects: "confined",
+  optIn: true,
+});
+
 const repositoryRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 
 const staticDefiners = JSON.stringify("define*Config.ts");
@@ -44,6 +51,7 @@ function renderRoles(indexFile: string, definers: string) {
     utils(),
     config(),
     conventions(),
+    element(),
   ]);
 
   return roles.replace(staticDefiners, () => definers);
@@ -70,6 +78,9 @@ async function createIndex(indexFile = "index.ts", definers = staticDefiners) {
     "src/project/feature/conventions/index.ts": "",
     "src/project/feature/conventions/main.ts": "",
     "src/project/feature/utils/main.ts": "",
+    "src/project/.namespace.json": '{ "roles": { "enable": ["element"] } }',
+    "src/project/feature/probe-el.ts": "",
+    "src/foundation/base/probe-el.ts": "",
     "tests/x.test.src.ts": "",
   });
 
@@ -246,6 +257,21 @@ describe("createEntityIndex", () => {
     expect(
       index.entityOf("src/tools/vite/config/defineViteConfiguration.ts"),
     ).toMatchObject({ role: "config" });
+  });
+
+  test("gives a file the opt-in role its enclosing namespace enables, and no role outside that namespace", async () => {
+    const index = await createIndex();
+
+    expect(index.entityOf("src/project/feature/probe-el.ts")).toMatchObject({
+      role: "element",
+      fileRole: "element",
+      effects: { evaluation: "confined", invocation: "confined" },
+    });
+
+    expect(index.entityOf("src/foundation/base/probe-el.ts")).toMatchObject({
+      role: undefined,
+      fileRole: undefined,
+    });
   });
 
   test("has no entity for a file in a directory the walk never saw, outside a role", async () => {

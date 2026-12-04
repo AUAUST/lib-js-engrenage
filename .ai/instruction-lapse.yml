@@ -390,3 +390,8 @@ entries:
     happened: main session forwarded a new requirement to a running worker
     expected: worker finishes its brief; new requirement committed and dispatched after
     created: 2026-12-04T13:53:01Z
+  - id: IL-b2ba39
+    subject: unverified gatherer premise relayed
+    happened: relayed that no effect level means import side effects, missing the evaluation dimension
+    expected: check the effect model definitions before concluding and filing
+    created: 2026-12-04T20:53:33Z

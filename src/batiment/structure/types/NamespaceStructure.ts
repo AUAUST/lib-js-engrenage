@@ -1,9 +1,10 @@
 import type { StructureDiagnostic } from "#batiment/report";
+import type { ResolvedRoles } from "#batiment/roles";
 import type { Layout } from "#batiment/structure/ports";
 import type { NamespaceFileNames } from "#batiment/structure/types/NamespaceFileNames.ts";
 import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
 import type { StructureRole } from "#batiment/structure/types/StructureRole.ts";
-import type { Directories, File } from "#types";
+import type { Directories, Directory, File } from "#types";
 
 /**
  * The classified directory tree of one top-level namespace.
@@ -31,6 +32,11 @@ export interface NamespaceStructure extends NamespaceFileNames {
    * Every role the walk met, by name.
    */
   readonly roles: Readonly<Record<string, StructureRole>>;
+  /**
+   * The roles classifying each walked directory's files, opt-in ones its enclosing
+   * namespaces and structured roles enable included.
+   */
+  readonly rolesIn: Readonly<Record<Directory, ResolvedRoles>>;
   /**
    * Each namespace or domain the config or metafiles declare where the walk
    * builds no node, a violation under either strictness.

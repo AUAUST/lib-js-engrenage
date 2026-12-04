@@ -66,6 +66,8 @@ taps:
   - {id: FR-cbbaf3, at: 2026-12-04T19:35:20Z, note: main checkout after a merge moved HEAD; pnpm engrenage vitest}
   - {id: FR-e54971, at: 2026-12-04T19:35:42Z, note: "Write tool refused report write in main checkout with Edit(/**/.ai/reports/**) synced mid-session; came back as tool_use_error, not a classifier denial; wrote via Bash instead"}
   - {id: FR-e54971, at: 2026-12-04T19:36:41Z, note: "Probe 2026-12-04: subagent Write of 4 short files under .ai/ (names with and without report) all succeeded; refusals are tool_use_error, not permission denials, and one hit after an Edit allow rule was synced"}
+  - {id: FR-fe8a70, at: 2026-12-04T20:42:31Z, note: ugrep regex complexity limit}
+  - {id: FR-a8c97b, at: 2026-12-04T20:42:39Z, note: zsh hook on bare = word}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -867,11 +869,6 @@ entries:
     tried: gh issue edit body, then dispatch
     stopped: dispatch refused Open questions; gh lacks project scope; claim, edit, publish
     created: 2026-11-25T22:00:21Z
-  - id: FR-a735cd
-    subject: .namespace.json lacks roles field
-    tried: enable components in admin/.namespace.json
-    stopped: metafile schema rejects roles; thoroughness stop
-    created: 2026-11-25T22:20:13Z
   - id: FR-54f9f4
     subject: sync fails on a new builtin extension
     tried: pnpm engrenage sync after adding a domain extension
@@ -1317,3 +1314,8 @@ entries:
     tried: full gate on uncommitted test edit
     stopped: gate failed prettier; ran prettier --write on the file
     created: 2026-12-04T19:31:44Z
+  - id: FR-5d3df5
+    subject: max-lines at limit in createEntityIndex
+    tried: adding a field lookup and an import
+    stopped: file at 350 counted lines; extracted getDirectoryRoles and dropped a pass-through wrapper
+    created: 2026-12-04T20:54:29Z

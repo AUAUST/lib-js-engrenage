@@ -4,17 +4,14 @@ import { entries, freeze, record } from "@auaust/toolkit/object";
 
 import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
 import type { StructureNode, StructureRole } from "#batiment/structure/types";
-import type { Directory, Glob } from "#types";
+import type { Directories, Directory, Glob } from "#types";
 
 const anyFile: Glob = "**";
 
 export function listStructureRoles(
   root: StructureNode,
-  rootFiles: readonly {
-    directory: Directory;
-    roles: ResolvedRoles;
-  }[],
-  rolesIn: ReadonlyMap<StructureNode, ResolvedRoles>,
+  directories: Directories,
+  rolesIn: ReadonlyMap<Directory, ResolvedRoles>,
 ): Readonly<Record<string, StructureRole>> {
   const files = new Map<string, Set<Glob>>();
   const ignores = new Map<string, Set<Glob>>();
@@ -51,7 +48,7 @@ export function listStructureRoles(
   }
 
   function visit(node: StructureNode) {
-    const roles = rolesIn.get(node);
+    const roles = rolesIn.get(node.path);
 
     const contract = node.role === undefined
       ? undefined
@@ -91,8 +88,12 @@ export function listStructureRoles(
     }
   }
 
-  for (const { directory, roles } of rootFiles) {
-    addFileRoles(directory, roles);
+  for (const directory of directories) {
+    const roles = rolesIn.get(directory);
+
+    if (roles !== undefined) {
+      addFileRoles(directory, roles);
+    }
   }
 
   for (const child of root.children) {

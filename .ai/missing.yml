@@ -1,6 +1,7 @@
 taps:
   - {id: MI-6d327a, at: 2026-11-27T20:59:09Z, note: twin in src/metalbrain/records/operations/findRecords.ts}
   - {id: MI-09eea1, at: 2026-11-29T13:08:49Z, note: also typescript.env locator in src/tools/typescript/operations/locateDefineDeclarations.ts}
+  - {id: MI-82b84a, at: 2026-12-04T20:42:21Z, note: needed per-file role of structure walk vs lint entity index for opt-in file roles; wrote scratch loadConfig probe}
 entries:
   - id: MI-3ab438
     subject: commander invocation chaining

@@ -1,4 +1,7 @@
 purpose: Published package contents and the `package.json` fields derived by the sync `package` target.
+taps:
+  - {id: BL-008270, at: 2026-12-04T20:52:02Z, note: "Rests on AUAUST/lib-js-engrenage#1158: its role for modules whose evaluation is their behavior is the declaration sideEffects derives from; cheap once it lands"}
+  - {id: BL-008270, at: 2026-12-04T20:53:33Z, note: "Correction: not dependent on #1158; derivation works from any role evaluation level, but interscript roles under-declare evaluation today"}
 entries:
   - id: BL-048819
     title: A stray file in `data` would ship in the published package.
@@ -30,3 +33,15 @@ entries:
     why: "Every workspace got `private: true` before #762, so a workspace enabling `published` cannot publish until edited by hand"
     want: Sync removes the field the other branch of the published trait writes, needing a removal primitive beside writePackageJsonValue
     created: 2026-11-24T00:00:00Z
+  - id: BL-008270
+    title: No derivation of package.json sideEffects from structure roles
+    sites:
+      - src/project/package/operations/createPackageJson.ts
+      - src/batiment/effects/constants.ts
+    why: "Suggestion only: four hand-written lines today, not worth an effect-model change alone"
+    want: Sync writes sideEffects from the files of roles whose evaluation is effectful, plus side-effectful asset roles such as stylesheets
+    facts:
+      - Sync package target only reads sideEffects, never writes it (createPackageJson.ts:181-183)
+      - Roles declare an evaluation level apart from invocation; evaluation effectful means loading changes state later code reads, the bundler meaning of a side effect (src/batiment/effects/constants.ts:18-24)
+      - interscript declares its entry, collector and composer roles evaluation confined, yet lists them in its hand-written sideEffects (interscript project-map/src.md:132-147)
+    created: 2026-12-04T20:48:57Z

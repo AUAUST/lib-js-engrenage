@@ -69,6 +69,7 @@ export const filesSection = declareSection({
         ...flatMap(environments, ({ entry, environment }) => {
           const { dirs, discovered } = environment;
 
+          // @debt lists the discovered files of the environment's roles alone, missing an opt-in discovered role a namespace enables, which `NamespaceStructure.rolesIn` holds
           const environmentRoles = getOwn(roles, entry.name) ?? noRoles;
 
           return filesIn(dirs, [
