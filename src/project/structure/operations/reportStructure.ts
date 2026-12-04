@@ -2,7 +2,11 @@ import { flatMap, map } from "@auaust/toolkit/array";
 import { unique } from "@auaust/toolkit/iterable";
 import { values } from "@auaust/toolkit/object";
 
-import { renderImportCycle, type StructureReport } from "#batiment/structure";
+import {
+  listAddressCollisions,
+  renderImportCycle,
+  type StructureReport,
+} from "#batiment/structure";
 import { readSelectedLanguages } from "#project/environments";
 import { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
 import type { LoadedConfig } from "#project/config";
@@ -16,13 +20,15 @@ export async function reportStructure(
 
   const scopes = await config.resolve("scopes");
 
-  const cycles = await findImportCycles({
-    filesystem: config.context.filesystem,
-    structure,
-    resolveImport: await config.resolve("importResolver"),
-    verbatimModuleSyntax,
-    languages: await readSelectedLanguages(config),
-  });
+  const cycles = listAddressCollisions(structure).length > 0
+    ? []
+    : await findImportCycles({
+        filesystem: config.context.filesystem,
+        structure,
+        resolveImport: await config.resolve("importResolver"),
+        verbatimModuleSyntax,
+        languages: await readSelectedLanguages(config),
+      });
 
   return {
     facts: { structure, cycles },

@@ -1,4 +1,5 @@
 import {
+  listAddressCollisions,
   renderImportCycles,
   renderStructure,
   renderStructureDiagnostic,
@@ -18,16 +19,18 @@ export default async function ({ check }: { check: boolean }): Promise<void> {
 
   const report = await reportStructure(config);
 
-  const aliases = await config.resolve("aliases");
+  const aliases = listAddressCollisions(report.facts.structure).length > 0
+    ? undefined
+    : await config.resolve("aliases");
 
   // @debt the report's facts lack the scope tree, so the action resolves it again to tell its diagnostics apart from the others
   const scopes = await config.resolve("scopes");
 
   const lines = [
-    ...renderStructure(report.facts.structure, [
-      ...aliases.global,
-      ...aliases.src,
-    ]),
+    ...renderStructure(
+      report.facts.structure,
+      aliases === undefined ? [] : [...aliases.global, ...aliases.src],
+    ),
     ...renderImportCycles(report.facts.cycles),
   ];
 

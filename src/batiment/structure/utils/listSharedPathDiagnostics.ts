@@ -2,6 +2,7 @@ import { posix } from "node:path";
 
 import { freeze } from "@auaust/toolkit/object";
 
+import { namespaceMetadataFile } from "#batiment/scopes/constants";
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
 import type { StructureDiagnostic } from "#batiment/report";
@@ -45,8 +46,12 @@ export function listSharedPathDiagnostics(
     }
 
     return collectStructureNodes(node)
-      .filter(({ kind }) => {
-        return kind === "domain" || kind === "namespace";
+      .filter((each) => {
+        return (
+          node.children.includes(each) ||
+          each.kind === "domain" ||
+          each.kind === "namespace"
+        );
       })
       .map((each) => {
         return { path: posix.relative(node.path, each.path), node: each };
@@ -75,7 +80,7 @@ export function listSharedPathDiagnostics(
         return freeze({
           severity: "error" as const,
           code: "shared-structure-path" as const,
-          message: `${files.join(" and ")} hold the same path ${path} in several directories of the ${namespace.name} namespace, which each own what they hold: rename or move all but one`,
+          message: `${files.join(" and ")} hold the same path ${path} in several directories of the ${namespace.name} namespace, which address their members by name alone: rename or move all but one, or set \`qualified\` in the ${namespaceMetadataFile} of their directories to address each member under its directory name`,
           blocking: true as const,
           namespace: namespace.name,
           path: files[0],

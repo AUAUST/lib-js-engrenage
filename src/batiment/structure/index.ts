@@ -47,6 +47,7 @@ export { isEntryReference } from "#batiment/structure/utils/isEntryReference.ts"
 export { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 export { isPublicRole } from "#batiment/structure/utils/isPublicRole.ts";
 export { isViolatingNode } from "#batiment/structure/utils/isViolatingNode.ts";
+export { listAddressCollisions } from "#batiment/structure/utils/listAddressCollisions.ts";
 export { listBlockingDiagnostics } from "#batiment/structure/utils/listBlockingDiagnostics.ts";
 export { listDeclaredOptionPaths } from "#batiment/structure/utils/listDeclaredOptionPaths.ts";
 export { listDirectoriesRootDiagnostics } from "#batiment/structure/utils/listDirectoriesRootDiagnostics.ts";

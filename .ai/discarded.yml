@@ -1144,3 +1144,10 @@ entries:
     facts:
       - Vitest's minimal reporter for agents defaults silent to passed-only unless silent is provided (vitest 5.0.5 MinimalReporter.onInit)
     created: 2026-12-03T16:05:16Z
+  - id: DS-9b5794
+    subject: alias resolution refusing any blocking structure diagnostic
+    need: aliases never derived from colliding structure members
+    reason: breaks eslint and alias tables on unrelated blocking diagnostics, such as a mirrored metafile
+    facts:
+      - aliases.test.src.ts workspace-table test failed under it
+    created: 2026-12-04T17:52:16Z

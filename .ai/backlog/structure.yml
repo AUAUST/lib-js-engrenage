@@ -411,3 +411,11 @@ entries:
       - "tests/constants.ts is imported as #tests/constants.ts by about 20 test files (grep at 58adb7379 plus #1149 work)"
       - "#1144 Decision 5 premise: root files and domains follow one rule; only src root files get #<stem> keys"
     created: 2026-12-04T14:39:10Z
+  - id: BL-71b640
+    title: A root file and a directory of the same alias key in two unqualified directories collide with the raw alias error
+    sites:
+      - src/project/structure/operations/createSourceAliases.ts
+    want: an error naming both and pointing to qualified
+    facts:
+      - src/ui.ts beside admin/ui/index.ts throws Alias … is declared by (#1153 worker report)
+    created: 2026-12-04T17:56:49Z

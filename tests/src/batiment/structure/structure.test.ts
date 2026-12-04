@@ -1208,13 +1208,16 @@ describe("namespaces spanning several directories", () => {
     ]);
   });
 
-  test("fail on a domain path held in two directories, naming both at the topmost one", async () => {
+  test("fail on a domain path or a root role directory held in two unqualified directories, naming both at the topmost one", async () => {
     const project = createInterscriptProject("{}", {
+      "src/cart/index.ts": "",
       "admin/cart/index.ts": "",
       "admin/cart/line/index.ts": "",
       "storefront/cart/line/index.ts": "",
-      "admin/types/a.ts": "",
-      "src/types/a.ts": "",
+      "admin/components/Panel.tsx": "",
+      "src/components/Button.tsx": "",
+      "storefront/.namespace.json": '{ "qualified": true }',
+      "storefront/components/Cart.tsx": "",
       "src/index.html": "",
       "admin/index.html": "",
     });
@@ -1226,8 +1229,14 @@ describe("namespaces spanning several directories", () => {
     ).toMatchObject([
       {
         blocking: true,
-        path: "admin/cart",
-        files: ["admin/cart", "storefront/cart"],
+        path: "src/cart",
+        files: ["src/cart", "admin/cart"],
+      },
+      {
+        blocking: true,
+        path: "src/components",
+        files: ["src/components", "admin/components"],
+        message: expect.stringContaining("qualified"),
       },
     ]);
   });

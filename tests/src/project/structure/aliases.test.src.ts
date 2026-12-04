@@ -231,21 +231,40 @@ describe("aliases", () => {
     expect(imports).not.toHaveProperty("#styles/*");
   });
 
-  test("leaves out the aliases of a member addressed like a qualified directory, which the structure check fails", async () => {
-    const { read } = await sync(`{ src: { dirs: ["src", "storefront"] } }`, {
+  test("fails on a member shared by two unqualified directories with its structure diagnostic, never the raw alias collision", async () => {
+    const synced = sync(
+      `{ src: { dirs: ["src", "admin"], structure: { layers: ["src", "*"] } } }`,
+      { "admin/ui/index.ts": "", "src/ui/index.ts": "" },
+    );
+
+    await expect(synced).rejects.toThrow(
+      "src/ui and admin/ui hold the same path ui",
+    );
+
+    await expect(synced).rejects.not.toThrow("Alias #ui/* is declared by");
+  });
+
+  test("fails on a root file stem shared by two unqualified directories, naming both and pointing to `qualified`", async () => {
+    const synced = sync(
+      `{ src: { dirs: ["src", "admin"], structure: { layers: ["src", "*"] } } }`,
+      { "admin/panel.ts": "", "src/panel.ts": "" },
+    );
+
+    await expect(synced).rejects.toThrow(
+      /src\/panel\.ts and admin\/panel\.ts share the alias #panel.*`qualified`/,
+    );
+  });
+
+  test("fails on a member addressed like a qualified directory with its structure diagnostic", async () => {
+    const synced = sync(`{ src: { dirs: ["src", "storefront"] } }`, {
       "src/storefront/index.ts": "",
       "src/storefront/ui/index.ts": "",
       "storefront/.namespace.json": '{ "qualified": true }',
       "storefront/ui/index.ts": "",
     });
 
-    expect((await read("package.json")).imports).toMatchObject({
-      "#storefront/ui/*": "./storefront/ui/*",
-      "#storefront/ui": "./storefront/ui/index.ts",
-    });
-
-    expect((await read("package.json")).imports).not.toHaveProperty(
-      "#storefront/*",
+    await expect(synced).rejects.toThrow(
+      "src/storefront is addressed as storefront",
     );
   });
 
