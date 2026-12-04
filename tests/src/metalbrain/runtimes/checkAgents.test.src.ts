@@ -1,14 +1,14 @@
 import { afterEach, expect, test, vi } from "vitest";
 
-import { spawnProcess } from "#foundation/processes/index.ts";
+import { spawnProcess } from "#foundation/processes";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { formatChanges } from "#project/sync/index.ts";
+import { formatChanges } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { linkPrettier } from "#tests/utils/linkPrettier.ts";
-import { syncClaudeSettings } from "#tools/metalbrain/claude/index.ts";
+import { syncClaudeSettings } from "#tools/metalbrain/claude";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
 

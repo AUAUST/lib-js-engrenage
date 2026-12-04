@@ -5,7 +5,7 @@ import { map } from "@auaust/toolkit/array";
 import { pnpmWorkspaceFile } from "#constants";
 import { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings.ts";
 import { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 export async function syncWorkspaceFile({ resolve, context }: LoadedConfig) {
   const [

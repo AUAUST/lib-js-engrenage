@@ -2,7 +2,7 @@ import {
   readShellLiteral,
   readShellText,
   type ShellWord,
-} from "#foundation/shell/index.ts";
+} from "#foundation/shell";
 import { readAttachedValue } from "#tools/github/issues/contract/utils/readAttachedValue.ts";
 import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField.ts";
 import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest.ts";

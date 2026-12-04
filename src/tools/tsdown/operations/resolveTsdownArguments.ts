@@ -1,4 +1,4 @@
-import { ensureIncludes } from "#foundation/processes/index.ts";
+import { ensureIncludes } from "#foundation/processes";
 
 export function resolveTsdownArguments(args: readonly string[]): string[] {
   const resolved = [...args];

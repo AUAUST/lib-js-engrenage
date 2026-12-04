@@ -1,13 +1,10 @@
 import { flatMap } from "@auaust/toolkit/iterable";
 import { freeze } from "@auaust/toolkit/object";
 
-import { listNamespaces } from "#batiment/scopes/index.ts";
-import {
-  resolveNamespaceGrants,
-  type ImportGrants,
-} from "#batiment/structure/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import { listNamespaces } from "#batiment/scopes";
+import { resolveNamespaceGrants, type ImportGrants } from "#batiment/structure";
+import { declareSection } from "#foundation/options";
+import type { ConfigResolver } from "#project/config";
 
 export const importGrantsSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ImportGrants> {

@@ -2,7 +2,7 @@ import { array, nullish, number, object, string, union } from "valibot";
 
 import { record } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options/index.ts";
+import { validate } from "#foundation/options";
 
 const namedSchema = object({ name: string() });
 

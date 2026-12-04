@@ -5,8 +5,8 @@ import { isArray } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
-import { filesIn, withExtensions } from "#foundation/filesystem/index.ts";
-import { readSelectedLanguage } from "#project/environments/index.ts";
+import { filesIn, withExtensions } from "#foundation/filesystem";
+import { readSelectedLanguage } from "#project/environments";
 import {
   anyFile,
   pluginName,
@@ -23,7 +23,7 @@ import { createImportPresets } from "#tools/eslint/utils/createImportPresets.ts"
 import { createPlugin } from "#tools/eslint/utils/createPlugin.ts";
 import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
-import type { ConfigContext, LoadedConfig } from "#project/config/index.ts";
+import type { ConfigContext, LoadedConfig } from "#project/config";
 import type { Convention } from "#tools/eslint/ports/Convention.ts";
 import type { Config } from "#tools/eslint/types/Config.ts";
 import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders.ts";

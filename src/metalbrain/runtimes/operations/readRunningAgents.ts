@@ -6,9 +6,9 @@ import {
   isMissingError,
   readTextFile,
   resolveWithin,
-} from "#foundation/filesystem/index.ts";
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+} from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
 import { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";

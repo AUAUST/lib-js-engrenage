@@ -2,7 +2,7 @@ import type {
   EffectOperation,
   EffectPosition,
   EffectTarget,
-} from "#batiment/effects/index.ts";
+} from "#batiment/effects";
 import type { EffectHint } from "#tools/eslint/effects/types/EffectHint.ts";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 

@@ -1,5 +1,5 @@
-import type { EntryShape, HookEntry } from "#foundation/extensions/index.ts";
-import type { Lazy } from "#foundation/modules/index.ts";
+import type { EntryShape, HookEntry } from "#foundation/extensions";
+import type { Lazy } from "#foundation/modules";
 import type { SyncDone } from "#project/sync/ports/SyncDone.ts";
 import type { SyncRun } from "#project/sync/ports/SyncRun.ts";
 import type { SyncStage } from "#project/sync/ports/SyncStage.ts";

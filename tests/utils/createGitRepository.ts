@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync/index.ts";
+import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";

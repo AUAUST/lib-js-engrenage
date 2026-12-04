@@ -1,6 +1,6 @@
 import { entries, values } from "@auaust/toolkit/object";
 
-import { editions as generatedEditions } from "#project/baseline/editions/index.ts";
+import { editions as generatedEditions } from "#project/baseline/editions";
 import { qualifiesAtSnapshot } from "#project/baseline/utils/qualifiesAtSnapshot.ts";
 
 /**

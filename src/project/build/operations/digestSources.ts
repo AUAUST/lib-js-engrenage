@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
-import { resolveWithin } from "#foundation/filesystem/index.ts";
+import { resolveWithin } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

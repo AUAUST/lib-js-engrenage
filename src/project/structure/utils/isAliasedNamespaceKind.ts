@@ -1,4 +1,4 @@
-import type { NamespaceKind } from "#batiment/scopes/index.ts";
+import type { NamespaceKind } from "#batiment/scopes";
 
 export function isAliasedNamespaceKind({
   level,

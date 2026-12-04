@@ -2,14 +2,11 @@ import { cancel, isCancel, multiselect } from "@clack/prompts";
 
 import { empty } from "@auaust/toolkit";
 
-import {
-  addAgentSkills,
-  getSkillTemplates,
-} from "#metalbrain/runtimes/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
-import { loadAgentInputs } from "#tools/metalbrain/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { addAgentSkills, getSkillTemplates } from "#metalbrain/runtimes";
+import { getRunContext } from "#nexus/cli";
+import { settleChanges } from "#project/sync";
+import { loadAgentInputs } from "#tools/metalbrain";
+import { loadRunConfig } from "#tools/nexus";
 
 type AgentInputs = Awaited<ReturnType<typeof loadAgentInputs>>;
 

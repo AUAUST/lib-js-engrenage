@@ -1,5 +1,5 @@
-import { listEffectTags, type TagDeclaration } from "#project/docs/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import { listEffectTags, type TagDeclaration } from "#project/docs";
+import type { ConfigResolver } from "#project/config";
 
 /**
  * Declares the effect doc tags over the configured effect levels.

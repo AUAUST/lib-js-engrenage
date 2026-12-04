@@ -1,18 +1,12 @@
 import { record } from "@auaust/toolkit/object";
 
-import {
-  createEntityIndex,
-  type EntityIndex,
-} from "#batiment/structure/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
-import {
-  readEnvironments,
-  readSelectedLanguages,
-} from "#project/environments/index.ts";
+import { createEntityIndex, type EntityIndex } from "#batiment/structure";
+import { declareSection } from "#foundation/options";
+import { readEnvironments, readSelectedLanguages } from "#project/environments";
 import { readOutDir } from "#project/structure/operations/readOutDir.ts";
 import { resolveTestPatterns } from "#project/structure/operations/resolveTestPatterns.ts";
 import { listModuleExtensions } from "#project/structure/utils/listModuleExtensions.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 
 export const entitiesSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<EntityIndex> {

@@ -9,7 +9,7 @@ export { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts"
 export { syncWorkspaceFiles } from "#tools/typescript/setup/syncWorkspaceFiles.ts";
 // @end
 
-export { resolvePathAliases } from "#project/tsconfig/index.ts";
+export { resolvePathAliases } from "#project/tsconfig";
 export { createLibraryCompiler } from "#tools/typescript/operations/createLibraryCompiler.ts";
 export { formatModule } from "#tools/typescript/operations/formatModule.ts";
 export { listTsconfigStubs } from "#tools/typescript/operations/listTsconfigStubs.ts";
@@ -35,13 +35,12 @@ export type * from "#tools/typescript/types/BarrelModule.ts";
 export type * from "#tools/typescript/types/BarrelPlan.ts";
 export type * from "#tools/typescript/types/DefineDeclarations.ts";
 export type * from "#tools/typescript/types/ImportTarget.ts";
-export type * from "#tools/typescript/types/ModuleMatcher.ts";
 export type * from "#tools/typescript/types/SkippedInstance.ts";
 export type * from "#tools/typescript/types/TsconfigStub.ts";
 export type * from "#tools/typescript/types/TypescriptOptions.ts";
 // @end
-export type { ApiGroup } from "#project/baseline/index.ts";
-export type { SubpathImports } from "#project/package/index.ts";
+export type { ApiGroup } from "#project/baseline";
+export type { SubpathImports } from "#project/package";
 export type {
   PathAlias,
   PathAliases,
@@ -49,4 +48,4 @@ export type {
   Tsconfig,
   TsconfigProducer,
   TsconfigTarget,
-} from "#project/tsconfig/index.ts";
+} from "#project/tsconfig";

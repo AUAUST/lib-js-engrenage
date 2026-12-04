@@ -1,8 +1,4 @@
-import {
-  CommandUsageError,
-  option,
-  type OptionDeclaration,
-} from "#nexus/cli/index.ts";
+import { CommandUsageError, option, type OptionDeclaration } from "#nexus/cli";
 
 function parseCount(minimum: number) {
   return (value: string) => {

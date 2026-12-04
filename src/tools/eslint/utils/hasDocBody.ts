@@ -1,7 +1,7 @@
 import type { TSESTree } from "@typescript-eslint/types";
 import type { SourceCode } from "eslint";
 
-import { splitDocTag, type TagDeclaration } from "#project/docs/index.ts";
+import { splitDocTag, type TagDeclaration } from "#project/docs";
 import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock.ts";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
 

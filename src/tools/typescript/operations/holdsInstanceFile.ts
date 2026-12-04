@@ -2,9 +2,9 @@ import {
   listForeignPlacementGlobs,
   type EnvironmentInstance,
   type EnvironmentPlacements,
-} from "#batiment/environments/index.ts";
-import { filesIn } from "#foundation/filesystem/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+} from "#batiment/environments";
+import { filesIn } from "#foundation/filesystem";
+import type { ConfigResolver } from "#project/config";
 import type { Globs } from "#types/Globs.ts";
 
 /**

@@ -1,4 +1,4 @@
-import { createRolePreset } from "#batiment/roles/index.ts";
+import { createRolePreset } from "#batiment/roles";
 
 /**
  * Preset of the `constants` role: a public `constants.ts` file at the `pure`

@@ -14,17 +14,17 @@ import {
   toReversed,
 } from "@auaust/toolkit/array";
 
-import { resolveDataFile } from "#foundation/data/index.ts";
-import { toPosixPath, type Filesystem } from "#foundation/filesystem/index.ts";
-import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { resolveDataFile } from "#foundation/data";
+import { toPosixPath, type Filesystem } from "#foundation/filesystem";
 import {
   applyJsonEdits,
   flattenJsonObject,
   readJsonValue,
   writeJsonValue,
   type JsonEdit,
-} from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+} from "#foundation/json";
+import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { validate } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants.ts";
 import {
   eslintIntegration,
@@ -33,7 +33,7 @@ import {
   settingsFile,
 } from "#tools/vscode/constants.ts";
 import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { Integration } from "#tools/vscode/types/Integration.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
@@ -290,7 +290,7 @@ async function isEnabled(
 }
 
 async function loadEslintInfoRules(root: Directory): Promise<string[]> {
-  const { loadInfoRules } = await import("#tools/eslint/index.ts");
+  const { loadInfoRules } = await import("#tools/eslint");
 
   return loadInfoRules(root);
 }

@@ -8,9 +8,9 @@ import {
   program,
   resolveInvocation,
   type CommandDeclaration,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";
 
-import engrenage from "#bin/engrenage/index.ts";
+import engrenage from "#bin/engrenage";
 import codegen from "#scripts/codegen/program.ts";
 
 function createLeaf(

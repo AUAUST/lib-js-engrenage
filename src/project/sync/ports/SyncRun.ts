@@ -1,4 +1,4 @@
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { SyncFlags } from "#project/sync/ports/SyncFlags.ts";
 
 /**

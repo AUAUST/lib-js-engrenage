@@ -1,10 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import {
-  readApiRepository,
-  splitRepository,
-} from "#tools/github/issues/api/index.ts";
-import { roadmapSection } from "#tools/github/issues/contract/constants.ts";
+import { readApiRepository, splitRepository } from "#tools/github/issues/api";
 import {
   isSameIssue,
   parseIssueBody,
@@ -14,7 +10,8 @@ import {
   renderRoadmap,
   type IssueLocation,
   type RoadmapEntry,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
+import { roadmapSection } from "#tools/github/issues/contract/constants.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { insertSection } from "#tools/github/issues/drafts/utils/insertSection.ts";
 import { isExternalWrite } from "#tools/github/issues/drafts/utils/isExternalWrite.ts";

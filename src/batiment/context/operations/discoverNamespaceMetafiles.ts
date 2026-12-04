@@ -3,13 +3,13 @@ import { posix } from "node:path";
 import { freeze } from "@auaust/toolkit/object";
 
 import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
-import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
 import {
   namespaceMetadataSchema,
   type DiscoveredNamespace,
-} from "#batiment/scopes/index.ts";
-import { filesIn, type Filesystem } from "#foundation/filesystem/index.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
+} from "#batiment/scopes";
+import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
+import { filesIn, type Filesystem } from "#foundation/filesystem";
+import type { StructureDiagnostic } from "#batiment/report";
 import type { Directories } from "#types/Directories.ts";
 import type { File } from "#types/File.ts";
 import type { Globs } from "#types/Globs.ts";

@@ -1,7 +1,7 @@
 import type { Rule } from "eslint";
 
 import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta.ts";
-import type { Entity, EntityIndex } from "#batiment/structure/index.ts";
+import type { Entity, EntityIndex } from "#batiment/structure";
 import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
 
 export function defineStructureRule({

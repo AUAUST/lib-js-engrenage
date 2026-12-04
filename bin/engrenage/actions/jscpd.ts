@@ -1,5 +1,5 @@
-import { resolveJscpdArguments } from "#tools/jscpd/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { resolveJscpdArguments } from "#tools/jscpd";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (args: string[]): Promise<readonly string[]> {
   return resolveJscpdArguments(await loadRunConfig(), args);

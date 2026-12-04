@@ -1,8 +1,8 @@
 import { expect, test, vi } from "vitest";
 
-import { CommandUsageError, program, runProgram } from "#nexus/cli/index.ts";
+import { CommandUsageError, program, runProgram } from "#nexus/cli";
 
-import metalbrain from "#bin/metalbrain/index.ts";
+import metalbrain from "#bin/metalbrain";
 
 test("help of an unknown command in a group names it and the group", async () => {
   vi.spyOn(process.stderr, "write").mockImplementation(() => true);

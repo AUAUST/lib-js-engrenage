@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { runSteps, type GateStep } from "#workflows/gate/index.ts";
+import { runSteps, type GateStep } from "#workflows/gate";
 
 const changes = { files: [], removed: [] };
 

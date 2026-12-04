@@ -1,4 +1,4 @@
-import { stripCode } from "#foundation/markdown/index.ts";
+import { stripCode } from "#foundation/markdown";
 import {
   checkpointPrefix,
   housekeepingSection,

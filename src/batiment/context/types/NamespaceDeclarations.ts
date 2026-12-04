@@ -1,4 +1,4 @@
-import type { DeclaredNamespace } from "#batiment/structure/index.ts";
+import type { DeclaredNamespace } from "#batiment/structure";
 
 export interface NamespaceDeclarations extends Omit<
   DeclaredNamespace,

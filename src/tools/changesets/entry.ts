@@ -1,1 +1,1 @@
-export { syncChangesetConfig } from "#tools/changesets/index.ts";
+export { syncChangesetConfig } from "#tools/changesets";

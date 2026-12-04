@@ -6,9 +6,9 @@ import {
   resolveCurrentRepository,
   splitRepository,
   type GithubClient,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 import { diffLabels } from "#tools/github/utils/diffLabels.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { LabelDiff } from "#tools/github/types/LabelDiff.ts";
 
 export async function fetchLabelDiff(

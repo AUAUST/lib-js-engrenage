@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 
-import { argument, command, option } from "#nexus/cli/index.ts";
+import { argument, command, option } from "#nexus/cli";
 import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers.ts";
 
 test("keeps every layer that loads beside the first failing one", async () => {

@@ -1,13 +1,13 @@
 import { array, boolean, string } from "valibot";
 
-import { declareLanguages } from "#batiment/environments/index.ts";
+import { declareLanguages } from "#batiment/environments";
 import {
   declare,
   declareObject,
   declareRecord,
   directorySchema,
   globSchema,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
 import { executionSchema } from "#project/environments/config/schemas/executionSchema.ts";
 

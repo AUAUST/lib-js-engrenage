@@ -1,5 +1,5 @@
-import { declareSection } from "#foundation/options/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import { declareSection } from "#foundation/options";
+import type { ConfigResolver } from "#project/config";
 
 export const licenseSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<string | undefined> {

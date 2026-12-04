@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
-import { launch } from "#nexus/cli/launch/index.ts";
+import { launch } from "#nexus/cli/launch";
 
 // @debt a hook whose program fails to load exits 1 instead of failing open with a message, since the failure handler runs only once the program loads
 await launch(async () => {
-  const { loadEngrenageProgram } = await import("#workflows/cli/index.ts");
+  const { loadEngrenageProgram } = await import("#workflows/cli");
 
   return loadEngrenageProgram("metalbrain", import.meta.url, async () => {
     const [
@@ -12,9 +12,9 @@ await launch(async () => {
       { default: hook },
       { dataEntry, lineEntry },
     ] = await Promise.all([
-      import("#bin/metalbrain/index.ts"),
-      import("#bin/metalbrain/hook/index.ts"),
-      import("#nexus/reports/index.ts"),
+      import("#bin/metalbrain"),
+      import("#bin/metalbrain/hook"),
+      import("#nexus/reports"),
     ]);
 
     return {
@@ -33,7 +33,7 @@ await launch(async () => {
             return;
           }
 
-          const { explainIssueBypass } = await import("#tools/github/index.ts");
+          const { explainIssueBypass } = await import("#tools/github");
 
           const bypass = explainIssueBypass(name, error);
 
@@ -44,9 +44,7 @@ await launch(async () => {
           return;
         }
 
-        const {
-          toFailOpenOutput,
-        } = await import("#metalbrain/runtimes/hooks/index.ts");
+        const { toFailOpenOutput } = await import("#metalbrain/runtimes/hooks");
 
         const output = toFailOpenOutput([metalbrain.name, ...args], error);
 

@@ -10,14 +10,14 @@ import { createStructureWalker } from "#batiment/context/operations/createStruct
 import {
   listForeignPlacements,
   type EnvironmentPlacements,
-} from "#batiment/environments/index.ts";
+} from "#batiment/environments";
 import {
   getEntryFile,
   getIndexFile,
   type NamespaceRoles,
   type ResolvedRoles,
   type RoleRegistry,
-} from "#batiment/roles/index.ts";
+} from "#batiment/roles";
 import {
   collectStructureNodes,
   createMirrorClassifier,
@@ -31,9 +31,9 @@ import {
   type StructureNode,
   type StructureOptions,
   type TestsContext,
-} from "#batiment/structure/index.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#batiment/structure";
+import type { StructureDiagnostic } from "#batiment/report";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directories } from "#types/Directories.ts";
 import type { Directory } from "#types/Directory.ts";
 

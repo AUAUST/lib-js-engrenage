@@ -1,9 +1,6 @@
 import { defaultEffectLevels } from "#batiment/effects/constants.ts";
 import { defineEffectConvention } from "#tools/eslint/operations/defineEffectConvention.ts";
-import type {
-  EffectCharge,
-  EffectDeclaration,
-} from "#tools/eslint/effects/index.ts";
+import type { EffectCharge, EffectDeclaration } from "#tools/eslint/effects";
 
 export default defineEffectConvention({
   severity: "error",

@@ -1,5 +1,5 @@
-import type { OptionSource } from "#batiment/report/index.ts";
-import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { OptionSource } from "#batiment/report";
+import type { ReexportMode } from "#batiment/roles";
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
 import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";
 import type { Directory } from "#types/Directory.ts";

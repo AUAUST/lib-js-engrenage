@@ -1,1 +1,1 @@
-export { apis, extension } from "#tools/eslint/roles/index.ts";
+export { apis, extension } from "#tools/eslint/roles";

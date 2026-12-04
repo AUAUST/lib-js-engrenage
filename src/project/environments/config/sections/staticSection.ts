@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { ResolvedStatic } from "#project/environments/types/ResolvedStatic.ts";
 
 export const staticSection = declareSection({

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { createFilesystem } from "#foundation/filesystem/index.ts";
-import { migrateAgentLogs } from "#metalbrain/logs/index.ts";
+import { createFilesystem } from "#foundation/filesystem";
+import { migrateAgentLogs } from "#metalbrain/logs";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const instructionFiles = [".claude/rules/*.md"];

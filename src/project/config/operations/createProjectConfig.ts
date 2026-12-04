@@ -7,21 +7,21 @@ import {
 import { freeze, keys, values } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
-import { collectExtensions } from "#foundation/extensions/index.ts";
+import { collectExtensions } from "#foundation/extensions";
 import {
   createFilesystem,
   createFilesystemView,
   resolveWithin,
   type Filesystem,
-} from "#foundation/filesystem/index.ts";
-import { loadLazy } from "#foundation/modules/index.ts";
+} from "#foundation/filesystem";
+import { loadLazy } from "#foundation/modules";
 import {
   createResolver,
   validate,
   type InputLayer,
   type KeyedSection,
-} from "#foundation/options/index.ts";
-import { createConsoleReporter, type Reporter } from "#nexus/reports/index.ts";
+} from "#foundation/options";
+import { createConsoleReporter, type Reporter } from "#nexus/reports";
 import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
 import { unpresettable } from "#project/config/constants.ts";
 import { checkCompatibility } from "#project/config/utils/checkCompatibility.ts";
@@ -36,7 +36,7 @@ import { flattenInput } from "#project/config/utils/flattenInput.ts";
 import { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";
 import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 import { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
-import type { MatchedWorkspace } from "#batiment/context/index.ts";
+import type { MatchedWorkspace } from "#batiment/context";
 import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
 import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
 import type { ConfigSections } from "#project/config/types/ConfigSections.ts";

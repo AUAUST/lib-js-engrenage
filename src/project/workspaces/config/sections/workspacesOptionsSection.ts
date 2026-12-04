@@ -1,11 +1,11 @@
 import { entries, keys } from "@auaust/toolkit/object";
 
-import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { declareSection, type OutputOf } from "#foundation/options";
 import {
   checkScopeInputs,
   listInputScopes,
   type ConfigResolver,
-} from "#project/config/index.ts";
+} from "#project/config";
 import { workspaceSchema } from "#project/workspaces/config/schemas/workspaceSchema.ts";
 import { workspacesSchema } from "#project/workspaces/config/schemas/workspacesSchema.ts";
 

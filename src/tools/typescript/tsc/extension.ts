@@ -1,5 +1,5 @@
 import { typescript } from "#tools/typescript/tsc/constants.ts";
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Active when `typescript` is installed; runs type checking in the agents' gate.

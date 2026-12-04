@@ -1,14 +1,14 @@
 import { flat, pluck } from "@auaust/toolkit/array";
 
 import { gitignoreFile } from "#constants";
-import { listBlockMarkers } from "#foundation/blocks/index.ts";
-import { relativeWithin } from "#foundation/filesystem/index.ts";
+import { listBlockMarkers } from "#foundation/blocks";
+import { relativeWithin } from "#foundation/filesystem";
 import {
   defaultIgnores,
   hashBlocks,
   ignoreBlocks,
 } from "#tools/git/constants.ts";
-import type { Step } from "#project/steps/index.ts";
+import type { Step } from "#project/steps";
 import type { ResolvedGit } from "#tools/git/types/ResolvedGit.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";

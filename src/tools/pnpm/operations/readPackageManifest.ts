@@ -1,8 +1,8 @@
 import { join } from "node:path";
 
 import { packageJsonFile } from "#constants";
-import { readJsonFile } from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { readJsonFile } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
 import { packageManifestSchema } from "#tools/pnpm/config/schemas/packageManifestSchema.ts";
 import type { PackageManifest } from "#tools/pnpm/types/PackageManifest.ts";
 import type { Directory } from "#types/Directory.ts";

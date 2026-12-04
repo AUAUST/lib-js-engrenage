@@ -1,4 +1,4 @@
-import type { StructureNode } from "#batiment/structure/index.ts";
+import type { StructureNode } from "#batiment/structure";
 
 export function collectRoleNodes(node: StructureNode): StructureNode[] {
   return node.children

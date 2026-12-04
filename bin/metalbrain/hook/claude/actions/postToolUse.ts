@@ -4,7 +4,7 @@ import {
   logToolCall,
   parseToolPayload,
   resolveMainWorktree,
-} from "#metalbrain/runtimes/hooks/index.ts";
+} from "#metalbrain/runtimes/hooks";
 
 export default async function (
   check?: "limitOutput" | "lintEdit",

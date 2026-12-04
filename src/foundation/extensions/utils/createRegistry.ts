@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index.ts";
+import { loadLazy } from "#foundation/modules";
 import type { Registry } from "#foundation/extensions/apis/Registry.ts";
 import type { Contribution } from "#foundation/extensions/types/Contribution.ts";
 import type { DeclarationOf } from "#foundation/extensions/types/DeclarationOf.ts";

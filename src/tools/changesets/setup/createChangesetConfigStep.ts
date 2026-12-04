@@ -1,7 +1,7 @@
 import { changesetsCli } from "#constants";
 import { configFile } from "#tools/changesets/constants.ts";
-import { createPnpmInvocation } from "#tools/pnpm/index.ts";
-import type { Step } from "#project/steps/index.ts";
+import { createPnpmInvocation } from "#tools/pnpm";
+import type { Step } from "#project/steps";
 
 export function createChangesetConfigStep(): Step {
   return {

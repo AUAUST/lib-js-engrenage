@@ -1,6 +1,6 @@
-import { loadLazy } from "#foundation/modules/index.ts";
+import { loadLazy } from "#foundation/modules";
 import { builtInFillers } from "#metalbrain/instructions/constants.ts";
-import type { Contribution } from "#foundation/extensions/index.ts";
+import type { Contribution } from "#foundation/extensions";
 import type { AgentFiller } from "#metalbrain/instructions/ports/AgentFiller.ts";
 import type { BlockFillers } from "#types/BlockFillers.ts";
 

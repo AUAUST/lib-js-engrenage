@@ -1,4 +1,4 @@
-import type { TsconfigTarget } from "#project/tsconfig/index.ts";
+import type { TsconfigTarget } from "#project/tsconfig";
 import type { File } from "#types/File.ts";
 
 export interface TsconfigStub {

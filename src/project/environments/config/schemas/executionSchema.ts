@@ -4,17 +4,13 @@ import { iterable } from "@auaust/toolkit";
 import { join } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import {
-  declare,
-  declareObject,
-  listDefaults,
-} from "#foundation/options/index.ts";
+import { declare, declareObject, listDefaults } from "#foundation/options";
+import { nodeMajorSchema } from "#project/baseline";
 import {
   apiGroupRoots,
   apiGroups,
   apiLibraryGroups,
 } from "#project/baseline/constants.ts";
-import { nodeMajorSchema } from "#project/baseline/index.ts";
 import {
   executionGlobals,
   moduleFormats,

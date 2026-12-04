@@ -1,6 +1,6 @@
-import { getRunContext } from "#nexus/cli/index.ts";
+import { getRunContext } from "#nexus/cli";
 import { generateRuleTypes } from "#scripts/codegen/operations/generateRuleTypes.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const config = await loadRunConfig();

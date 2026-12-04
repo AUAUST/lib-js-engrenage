@@ -6,9 +6,9 @@ import {
   parseToolPayload,
   resolveMainWorktree,
   toHookOutput,
-} from "#metalbrain/runtimes/hooks/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { dataEntry, lineEntry } from "#nexus/reports/index.ts";
+} from "#metalbrain/runtimes/hooks";
+import { getRunContext } from "#nexus/cli";
+import { dataEntry, lineEntry } from "#nexus/reports";
 
 export default async function ({ level }: { level: string }): Promise<void> {
   if (!isThoroughnessLevel(level)) {

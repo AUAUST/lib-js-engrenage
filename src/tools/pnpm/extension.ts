@@ -3,7 +3,7 @@ import {
   lockfile,
   pnpmWorkspaceFile,
 } from "#tools/pnpm/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the lockfile, `pnpm-workspace.yaml` and the uncommitted record of linked

@@ -5,12 +5,12 @@ import { text } from "node:stream/consumers";
 import { literal, object, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { program, runProgram } from "#nexus/cli/index.ts";
+import { program, runProgram } from "#nexus/cli";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createGitRepository } from "#tests/utils/createGitRepository.ts";
 
-import metalbrain from "#bin/metalbrain/index.ts";
+import metalbrain from "#bin/metalbrain";
 
 const blockSchema = object({ decision: literal("block"), reason: string() });
 

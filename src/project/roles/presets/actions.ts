@@ -1,4 +1,4 @@
-import { createRolePreset } from "#batiment/roles/index.ts";
+import { createRolePreset } from "#batiment/roles";
 
 /**
  * Preset of the `actions` role: one default export per module, at the

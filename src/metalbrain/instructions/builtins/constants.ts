@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { MetalbrainFacts } from "#metalbrain/facts/index.ts";
+import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry.ts";
 
 // @debt metalbrain names engrenage's planning extension; a planning fact in the manifest would free the condition from it

@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection, type Section } from "#foundation/options/index.ts";
+import { declareSection, type Section } from "#foundation/options";
 import { themeNamespaces } from "#tools/shopify/theme/preset/constants.ts";
 import type { Directories } from "#types/Directories.ts";
 

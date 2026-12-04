@@ -1,7 +1,7 @@
 import { createJiti } from "jiti";
 import { describe, expect, test } from "vitest";
 
-import { loadLazy } from "#foundation/modules/index.ts";
+import { loadLazy } from "#foundation/modules";
 
 describe("loadLazy", () => {
   test("resolves a module to its only export", async () => {

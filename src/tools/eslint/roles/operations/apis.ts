@@ -1,4 +1,4 @@
-import { createRolePreset } from "#batiment/roles/index.ts";
+import { createRolePreset } from "#batiment/roles";
 
 /**
  * Preset of the `apis` role: one type-only interface per module, checked by

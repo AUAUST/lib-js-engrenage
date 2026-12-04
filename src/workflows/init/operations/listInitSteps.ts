@@ -1,14 +1,11 @@
-import { createBuildToolStep } from "#project/build/index.ts";
-import { createPackageStep } from "#project/package/index.ts";
-import { createChangesetConfigStep } from "#tools/changesets/index.ts";
-import { createEslintConfigStep } from "#tools/eslint/index.ts";
-import {
-  createGitattributesStep,
-  createGitignoreStep,
-} from "#tools/git/index.ts";
-import { createWorkflowsStep } from "#tools/github/index.ts";
-import { createJscpdStep } from "#tools/jscpd/index.ts";
-import { createLefthookStep } from "#tools/lefthook/index.ts";
+import { createBuildToolStep } from "#project/build";
+import { createPackageStep } from "#project/package";
+import { createChangesetConfigStep } from "#tools/changesets";
+import { createEslintConfigStep } from "#tools/eslint";
+import { createGitattributesStep, createGitignoreStep } from "#tools/git";
+import { createWorkflowsStep } from "#tools/github";
+import { createJscpdStep } from "#tools/jscpd";
+import { createLefthookStep } from "#tools/lefthook";
 import {
   createAgentRulesStep,
   createAgentsStep,
@@ -16,32 +13,29 @@ import {
   createClaudeSettingsStep,
   createClaudeStep,
   createPreferredAgentsStep,
-} from "#tools/metalbrain/index.ts";
-import { createPnpmStep, createWorkspaceStep } from "#tools/pnpm/index.ts";
-import {
-  createPrettierignoreStep,
-  createPrettierStep,
-} from "#tools/prettier/index.ts";
-import { createTsdownConfigStep } from "#tools/tsdown/index.ts";
+} from "#tools/metalbrain";
+import { createPnpmStep, createWorkspaceStep } from "#tools/pnpm";
+import { createPrettierignoreStep, createPrettierStep } from "#tools/prettier";
+import { createTsdownConfigStep } from "#tools/tsdown";
 import {
   createRuntimeDataStep,
   createSourceEntryStep,
   createTypescriptStep,
-} from "#tools/typescript/index.ts";
-import { createViteConfigStep } from "#tools/vite/index.ts";
+} from "#tools/typescript";
+import { createViteConfigStep } from "#tools/vite";
 import {
   createVitestConfigStep,
   createVitestCoverageStep,
   createVitestStep,
-} from "#tools/vitest/index.ts";
+} from "#tools/vitest";
 import {
   createVscodeExtensionsStep,
   createVscodeSettingsStep,
-} from "#tools/vscode/index.ts";
+} from "#tools/vscode";
 import { createConfigFileStep } from "#workflows/init/setup/createConfigFileStep.ts";
 import { createDependencyStep } from "#workflows/init/setup/createDependencyStep.ts";
 import { createScriptsStep } from "#workflows/init/setup/createScriptsStep.ts";
-import type { Step } from "#project/steps/index.ts";
+import type { Step } from "#project/steps";
 
 export function listInitSteps(): Step[] {
   return [

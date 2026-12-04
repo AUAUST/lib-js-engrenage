@@ -5,7 +5,7 @@ import { getFixture } from "#tests/utils/getFixture.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import metalbrain from "#bin/metalbrain/index.ts";
+import metalbrain from "#bin/metalbrain";
 
 beforeEach(() => {
   mockCwd(getFixture("debt"));

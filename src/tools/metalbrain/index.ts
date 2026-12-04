@@ -1,7 +1,7 @@
 export {
   createClaudeSettingsStep,
   createClaudeStep,
-} from "#tools/metalbrain/claude/index.ts";
+} from "#tools/metalbrain/claude";
 
 // @barrel setup
 export { checkFragmentFiles } from "#tools/metalbrain/setup/checkFragmentFiles.ts";

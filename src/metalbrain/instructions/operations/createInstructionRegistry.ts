@@ -2,12 +2,9 @@ import { basename } from "node:path";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { listDataFiles } from "#foundation/data/index.ts";
-import {
-  resolveMetalbrainRoot,
-  type MetalbrainFacts,
-} from "#metalbrain/facts/index.ts";
-import { builtInInstructions } from "#metalbrain/instructions/builtins/index.ts";
+import { listDataFiles } from "#foundation/data";
+import { resolveMetalbrainRoot, type MetalbrainFacts } from "#metalbrain/facts";
+import { builtInInstructions } from "#metalbrain/instructions/builtins";
 import {
   instructionDirectories,
   metalbrain,

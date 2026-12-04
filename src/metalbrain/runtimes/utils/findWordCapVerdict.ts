@@ -1,8 +1,5 @@
-import {
-  formatWordCapFinding,
-  type WordCapFinding,
-} from "#metalbrain/records/index.ts";
-import type { WordCapMode } from "#metalbrain/facts/index.ts";
+import { formatWordCapFinding, type WordCapFinding } from "#metalbrain/records";
+import type { WordCapMode } from "#metalbrain/facts";
 import type { HookVerdict } from "#metalbrain/runtimes/types/HookVerdict.ts";
 
 /**

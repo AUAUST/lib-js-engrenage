@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
-import type { Lazy } from "#foundation/modules/index.ts";
+import type { EntryShape } from "#foundation/extensions";
+import type { Lazy } from "#foundation/modules";
 import type { Options } from "#tools/prettier/types/Options.ts";
 import type { Plugin } from "#tools/prettier/types/Plugin.ts";
 import type { Globs } from "#types/Globs.ts";

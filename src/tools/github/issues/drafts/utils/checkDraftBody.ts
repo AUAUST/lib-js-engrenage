@@ -1,6 +1,5 @@
 import { entries } from "@auaust/toolkit/object";
 
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import {
   checkBlockersField,
   checkEntrySections,
@@ -13,7 +12,8 @@ import {
   type IssueAudience,
   type IssueContract,
   type IssueFinding,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 
 export function checkDraftBody(
   body: string,

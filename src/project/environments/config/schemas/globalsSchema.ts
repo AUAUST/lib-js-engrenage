@@ -9,7 +9,6 @@ import {
   type GenericSchema,
 } from "valibot";
 
-import { globalNamePattern } from "#project/config/constants.ts";
 import {
   isDeclaration,
   isDefinition,
@@ -18,7 +17,8 @@ import {
   resolveGlobal,
   type ResolvedGlobal,
   type ResolvedGlobals,
-} from "#project/config/index.ts";
+} from "#project/config";
+import { globalNamePattern } from "#project/config/constants.ts";
 
 const globalValueSchema: GenericSchema<unknown, ResolvedGlobal> = pipe(
   unknown(),

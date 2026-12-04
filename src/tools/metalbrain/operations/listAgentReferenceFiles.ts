@@ -1,6 +1,6 @@
-import { listReferenceFiles } from "#metalbrain/instructions/index.ts";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { listReferenceFiles } from "#metalbrain/instructions";
+import { hasPreferredAgents } from "#metalbrain/runtimes";
+import type { LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

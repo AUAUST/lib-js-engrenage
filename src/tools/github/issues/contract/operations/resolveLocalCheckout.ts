@@ -1,9 +1,9 @@
 import { join } from "node:path";
 
-import { pathExists } from "#foundation/filesystem/index.ts";
+import { pathExists } from "#foundation/filesystem";
+import { findRepositoryRoot } from "#tools/git";
 import { gitDirectory } from "#tools/git/constants.ts";
-import { findRepositoryRoot } from "#tools/git/index.ts";
-import { resolveCurrentRepository } from "#tools/github/issues/api/index.ts";
+import { resolveCurrentRepository } from "#tools/github/issues/api";
 import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
 import type { Directory } from "#types/Directory.ts";
 

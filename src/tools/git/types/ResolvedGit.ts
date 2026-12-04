@@ -1,5 +1,5 @@
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { ListOption } from "#foundation/options/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { ListOption } from "#foundation/options";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 import type { Files } from "#types/Files.ts";

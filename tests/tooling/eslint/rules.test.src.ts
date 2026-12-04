@@ -3,13 +3,13 @@ import { describe, expect, test } from "vitest";
 
 import { assign } from "@auaust/toolkit/object";
 
-import { loadConfig } from "#project/config/index.ts";
-import { entrypoint } from "#project/roles/index.ts";
+import { loadConfig } from "#project/config";
+import { entrypoint } from "#project/roles";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
-import { definerEntries, sectionDeclarations } from "#tooling/eslint/index.ts";
-import { createEslintConfig } from "#tools/eslint/index.ts";
-import { extension } from "#tools/eslint/roles/index.ts";
+import { definerEntries, sectionDeclarations } from "#tooling/eslint";
+import { createEslintConfig } from "#tools/eslint";
+import { extension } from "#tools/eslint/roles";
 
 const configRole = `{ name: "config", roles: [{ name: "definers", file: "define*Config.ts" }, { name: "schemas", accepts: "*Schema.ts" }, { name: "sections", accepts: "*Section.ts" }] }`;
 

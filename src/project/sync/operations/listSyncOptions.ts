@@ -1,7 +1,7 @@
 import { flatMap, map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { SyncOption } from "#project/sync/types/SyncOption.ts";
 
 export async function listSyncOptions(config: LoadedConfig): Promise<{

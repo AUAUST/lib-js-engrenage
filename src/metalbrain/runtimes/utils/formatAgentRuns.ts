@@ -1,7 +1,7 @@
 import { round } from "@auaust/toolkit/math";
 
 import { tokenWeights } from "#metalbrain/runtimes/constants.ts";
-import { mainAgent } from "#metalbrain/runtimes/hooks/index.ts";
+import { mainAgent } from "#metalbrain/runtimes/hooks";
 import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { formatMarkdownTable } from "#metalbrain/runtimes/utils/formatMarkdownTable.ts";

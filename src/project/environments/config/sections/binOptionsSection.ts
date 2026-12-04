@@ -1,7 +1,7 @@
-import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { declareSection, type OutputOf } from "#foundation/options";
 import { binSchema } from "#project/environments/config/schemas/binSchema.ts";
 import { readLayoutContext } from "#project/environments/operations/readLayoutContext.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 
 export const binOptionsSection = declareSection({
   declaration: binSchema,

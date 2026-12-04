@@ -1,6 +1,6 @@
-import { option, type OptionDeclaration } from "#nexus/cli/index.ts";
-import { listSyncOptions } from "#project/sync/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { option, type OptionDeclaration } from "#nexus/cli";
+import { listSyncOptions } from "#project/sync";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<readonly OptionDeclaration[]> {
   const {

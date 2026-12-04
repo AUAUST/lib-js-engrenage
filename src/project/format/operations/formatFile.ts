@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-import { resolve } from "#foundation/filesystem/index.ts";
+import { resolve } from "#foundation/filesystem";
 import { formatContent } from "#project/format/operations/formatContent.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { Formatter } from "#project/format/ports/Formatter.ts";
 import type { File } from "#types/File.ts";
 

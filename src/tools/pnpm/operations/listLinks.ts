@@ -5,9 +5,9 @@ import { looseObject, string } from "valibot";
 import { entries, keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { isMissingError, readJsonFile } from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import { checkBuildSources } from "#project/build/index.ts";
+import { isMissingError, readJsonFile } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
+import { checkBuildSources } from "#project/build";
 import { modulesDirectory } from "#tools/pnpm/constants.ts";
 import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";

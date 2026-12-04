@@ -1,5 +1,5 @@
-import { runSync } from "#project/sync/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { runSync } from "#project/sync";
+import type { LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

@@ -1,5 +1,5 @@
-import type { Role } from "#batiment/roles/index.ts";
-import type { NamespaceDeclaration } from "#batiment/scopes/index.ts";
+import type { Role } from "#batiment/roles";
+import type { NamespaceDeclaration } from "#batiment/scopes";
 import type { Directory } from "#types/Directory.ts";
 
 /**

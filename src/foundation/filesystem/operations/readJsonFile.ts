@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 
-import { parseJson } from "#foundation/json/index.ts";
+import { parseJson } from "#foundation/json";
 import type { File } from "#types/File.ts";
 
 /**

@@ -4,9 +4,10 @@ import { array, optional, string } from "valibot";
 
 import { entries } from "@auaust/toolkit/object";
 
+import { readJsonValue, writeJsonValue } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants.ts";
-import { readJsonValue, writeJsonValue } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { validate } from "#foundation/options";
+import { syncHooks, type SubagentCacheTtl } from "#metalbrain/runtimes";
 import {
   claudeHiddenAttribution,
   claudeHookMarkers,
@@ -14,14 +15,10 @@ import {
   claudePermissions,
   claudeSettingsFile,
 } from "#metalbrain/runtimes/constants.ts";
-import {
-  syncHooks,
-  type SubagentCacheTtl,
-} from "#metalbrain/runtimes/index.ts";
 import { jsonIndentation } from "#project/format/constants.ts";
 import { hookRoots } from "#tools/metalbrain/constants.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { LoadedConfig } from "#project/config";
 
 async function syncAttribution(
   config: {

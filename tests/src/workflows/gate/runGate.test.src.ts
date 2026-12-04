@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync/index.ts";
+import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createGateRepository } from "#tests/utils/createGateRepository.ts";

@@ -11,16 +11,13 @@ import {
   resolveRegisteredEnvironments,
   type DiscoveredEnvironment,
   type RegisteredEnvironment,
-} from "#batiment/environments/index.ts";
+} from "#batiment/environments";
+import { createScopeFinder, type DiscoveredWorkspace } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants.ts";
-import {
-  createScopeFinder,
-  type DiscoveredWorkspace,
-} from "#batiment/scopes/index.ts";
 import type { DiscoveredScope } from "#batiment/context/types/DiscoveredScope.ts";
 import type { EnvironmentDiscovery } from "#batiment/context/types/EnvironmentDiscovery.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Globs } from "#types/Globs.ts";
 
 function assertOwnPlacements(

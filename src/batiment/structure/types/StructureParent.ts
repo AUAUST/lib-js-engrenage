@@ -1,4 +1,4 @@
-import type { RoleLocation } from "#batiment/roles/index.ts";
+import type { RoleLocation } from "#batiment/roles";
 import type { MirrorRoot } from "#batiment/structure/types/MirrorRoot.ts";
 import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
 import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";

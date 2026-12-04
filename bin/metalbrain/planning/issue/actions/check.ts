@@ -1,7 +1,7 @@
-import { getRunContext } from "#nexus/cli/index.ts";
-import { checkIssues } from "#tools/github/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
-import { readLinkedCheckouts } from "#tools/pnpm/index.ts";
+import { getRunContext } from "#nexus/cli";
+import { checkIssues } from "#tools/github";
+import { loadRunConfig } from "#tools/nexus";
+import { readLinkedCheckouts } from "#tools/pnpm";
 
 export default async function (
   stems: readonly string[],

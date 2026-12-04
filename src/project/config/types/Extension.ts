@@ -1,7 +1,4 @@
-import type {
-  ExtensionShape,
-  SlotDeclaration,
-} from "#foundation/extensions/index.ts";
+import type { ExtensionShape, SlotDeclaration } from "#foundation/extensions";
 import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration.ts";
 import type { ExtensionActivation } from "#project/config/types/ExtensionActivation.ts";
 import type { FileResource } from "#project/config/types/FileResource.ts";

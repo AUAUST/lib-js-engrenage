@@ -2,8 +2,8 @@ import { existsSync } from "node:fs";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createProjectConfig } from "#project/config/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
+import { createProjectConfig } from "#project/config";
+import { settleChanges } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestGithubClient } from "#tests/utils/createTestGithubClient.ts";
 import { respondJson } from "#tests/utils/respondJson.ts";

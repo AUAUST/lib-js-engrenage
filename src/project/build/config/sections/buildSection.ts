@@ -1,9 +1,9 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { buildSchema } from "#project/build/config/schemas/buildSchema.ts";
 import type { ResolvedBuild } from "#project/build/types/ResolvedBuild.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 
 export const buildSection = declareSection({
   declaration: buildSchema,

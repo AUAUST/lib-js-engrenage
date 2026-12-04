@@ -1,9 +1,9 @@
-import { listTsconfigRegistrations } from "#project/environments/index.ts";
+import { listTsconfigRegistrations } from "#project/environments";
 import type {
   EnvironmentInstance,
   EnvironmentPlacements,
-} from "#batiment/environments/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+} from "#batiment/environments";
+import type { ConfigResolver } from "#project/config";
 
 /**
  * Lists the active environment instances in every scope, each with its scope's

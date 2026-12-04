@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { filter } from "@auaust/toolkit/array";
 import { map } from "@auaust/toolkit/iterable";
 
-import { pathExists } from "#foundation/filesystem/index.ts";
+import { pathExists } from "#foundation/filesystem";
 import { gitDirectory } from "#tools/git/constants.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types/Directory.ts";

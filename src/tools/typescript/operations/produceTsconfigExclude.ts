@@ -3,22 +3,19 @@ import { posix } from "node:path";
 import { iterable } from "@auaust/toolkit";
 import { isNonEmptyArray, toArray } from "@auaust/toolkit/array";
 
-import { filesIn, withExtensions } from "#foundation/filesystem/index.ts";
-import { resolveListOption } from "#foundation/options/index.ts";
+import { filesIn, withExtensions } from "#foundation/filesystem";
+import { resolveListOption } from "#foundation/options";
 import {
   readEnvironmentLanguages,
   type LanguageEntry,
-} from "#project/environments/index.ts";
-import {
-  toTsconfigGlobs,
-  type TsconfigTarget,
-} from "#project/tsconfig/index.ts";
+} from "#project/environments";
+import { toTsconfigGlobs, type TsconfigTarget } from "#project/tsconfig";
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
 import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
-import type { EnvironmentInstance } from "#batiment/environments/index.ts";
-import type { JsonEdit } from "#foundation/json/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { EnvironmentInstance } from "#batiment/environments";
+import type { JsonEdit } from "#foundation/json";
+import type { LoadedConfig } from "#project/config";
 import type { Directories } from "#types/Directories.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { Files } from "#types/Files.ts";

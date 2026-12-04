@@ -1,5 +1,5 @@
-import { listScopeConfigs } from "#project/workspaces/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import { listScopeConfigs } from "#project/workspaces";
+import type { ConfigResolver } from "#project/config";
 import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
 
 /**

@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { EffectGlobals, EffectState } from "#batiment/effects/index.ts";
+import type { EffectGlobals, EffectState } from "#batiment/effects";
 
 export const functionNodeTypes: readonly string[] = freeze([
   "FunctionDeclaration",

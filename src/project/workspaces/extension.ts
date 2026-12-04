@@ -1,4 +1,4 @@
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Owns the `name`, `workspaces`, `workspaces.options`, `scopes` and

@@ -6,7 +6,7 @@ import {
   isWithin,
   relativeWithin,
   resolveWithin,
-} from "#foundation/filesystem/index.ts";
+} from "#foundation/filesystem";
 import { buildSourcesFile } from "#project/build/constants.ts";
 import { digestSources } from "#project/build/operations/digestSources.ts";
 import type { Directory } from "#types/Directory.ts";

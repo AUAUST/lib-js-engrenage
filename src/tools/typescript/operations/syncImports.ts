@@ -13,14 +13,14 @@ import {
 
 import { keys } from "@auaust/toolkit/object";
 
-import { syncFiles } from "#foundation/blocks/index.ts";
-import { readJsonValue } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { syncFiles } from "#foundation/blocks";
+import { readJsonValue } from "#foundation/json";
+import { validate } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants.ts";
-import { writePackageJsonValue } from "#project/package/index.ts";
-import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync/index.ts";
+import { writePackageJsonValue } from "#project/package";
+import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync";
 import { mergeGenerated } from "#tools/typescript/utils/mergeGenerated.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { ImportTarget } from "#tools/typescript/types/ImportTarget.ts";
 import type { File } from "#types/File.ts";
 

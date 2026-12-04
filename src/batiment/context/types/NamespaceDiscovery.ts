@@ -1,4 +1,4 @@
-import type { NamespaceKind } from "#batiment/scopes/index.ts";
+import type { NamespaceKind } from "#batiment/scopes";
 import type { Directories } from "#types/Directories.ts";
 import type { Globs } from "#types/Globs.ts";
 

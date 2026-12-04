@@ -3,9 +3,9 @@ import { Document, visit } from "yaml";
 
 import { isString } from "@auaust/toolkit";
 
-import { replaceOutsideCode } from "#foundation/markdown/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import { splitRepository } from "#tools/github/issues/api/index.ts";
+import { replaceOutsideCode } from "#foundation/markdown";
+import { validate } from "#foundation/options";
+import { splitRepository } from "#tools/github/issues/api";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue.ts";
@@ -14,8 +14,8 @@ import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueMa
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
-import { locateDraft, resolveStem } from "#tools/github/issues/reads/index.ts";
-import type { FetchedIssue } from "#tools/github/issues/contract/index.ts";
+import { locateDraft, resolveStem } from "#tools/github/issues/reads";
+import type { FetchedIssue } from "#tools/github/issues/contract";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";

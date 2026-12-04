@@ -1,6 +1,6 @@
 import type { Rule } from "eslint";
 
-import type { Entity, ImportEdge } from "#batiment/structure/index.ts";
+import type { Entity, ImportEdge } from "#batiment/structure";
 import type { File } from "#types/File.ts";
 
 /**

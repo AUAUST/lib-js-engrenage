@@ -10,7 +10,7 @@ import { getExecutable } from "#tests/utils/getExecutable.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runCommand } from "#tests/utils/runCommand.ts";
 
-import backlog from "#bin/metalbrain/backlog/index.ts";
+import backlog from "#bin/metalbrain/backlog";
 
 const tools = "purpose: Tools.\nentries:\n  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/a.ts:3]\n    want: [one, two]\n";
 

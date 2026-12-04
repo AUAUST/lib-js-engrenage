@@ -1,4 +1,4 @@
-import { formatBlockMarker } from "#foundation/blocks/index.ts";
+import { formatBlockMarker } from "#foundation/blocks";
 import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
 
 /**

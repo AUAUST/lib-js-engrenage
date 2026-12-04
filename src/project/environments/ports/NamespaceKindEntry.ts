@@ -1,5 +1,5 @@
-import type { NamespaceKind } from "#batiment/scopes/index.ts";
-import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { NamespaceKind } from "#batiment/scopes";
+import type { EntryShape } from "#foundation/extensions";
 
 /**
  * A namespace kind, contributed to the `namespaceKinds` slot.

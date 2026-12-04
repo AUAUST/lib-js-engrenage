@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { entrypoint } from "#project/roles/index.ts";
+import { entrypoint } from "#project/roles";
 import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
 import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
 

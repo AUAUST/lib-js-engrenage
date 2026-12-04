@@ -1,4 +1,4 @@
-import { runGit } from "#tools/git/index.ts";
+import { runGit } from "#tools/git";
 import { parseRepository } from "#tools/github/utils/parseRepository.ts";
 import type { Directory } from "#types/Directory.ts";
 

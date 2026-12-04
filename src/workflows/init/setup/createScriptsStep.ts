@@ -13,7 +13,7 @@ import {
   vitestCoverageIstanbul,
 } from "#constants";
 import { testScript } from "#tools/github/constants.ts";
-import type { Step, StepContext } from "#project/steps/index.ts";
+import type { Step, StepContext } from "#project/steps";
 import type { PackageName } from "#types/PackageName.ts";
 
 type Command = string | false;

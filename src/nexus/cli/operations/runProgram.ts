@@ -19,12 +19,12 @@ import {
   type Reporter,
   type ReportKind,
   type Verbosity,
-} from "#nexus/reports/index.ts";
+} from "#nexus/reports";
 import {
   detectScenario,
   loadScenarioPrinter,
   type ScenarioPrinters,
-} from "#nexus/scenarios/index.ts";
+} from "#nexus/scenarios";
 import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
 import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
 import type { Resolution } from "#nexus/cli/types/Resolution.ts";

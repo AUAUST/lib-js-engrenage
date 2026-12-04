@@ -5,7 +5,7 @@ import { memoize, once } from "@auaust/toolkit/function";
 
 import { indexRoleName } from "#batiment/roles/constants.ts";
 import { resolveExportedSymbol } from "#tools/eslint/utils/resolveExportedSymbol.ts";
-import type { EntityIndex } from "#batiment/structure/index.ts";
+import type { EntityIndex } from "#batiment/structure";
 import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex.ts";
 import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach.ts";
 import type { Directory } from "#types/Directory.ts";

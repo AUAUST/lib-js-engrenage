@@ -8,7 +8,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const run = promisify(execFile);
 
-const surface = import.meta.resolve("#nexus/cli/index.ts");
+const surface = import.meta.resolve("#nexus/cli");
 
 function createExecutable(options: string) {
   return `import { getCompileCacheDir } from "node:module";

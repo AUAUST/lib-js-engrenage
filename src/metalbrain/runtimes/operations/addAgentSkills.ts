@@ -1,10 +1,10 @@
 import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { FragmentSources } from "#metalbrain/facts/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { FragmentSources } from "#metalbrain/facts";
 import type {
   FragmentRenderer,
   InstructionRegistry,
-} from "#metalbrain/instructions/index.ts";
+} from "#metalbrain/instructions";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
 import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
 import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";

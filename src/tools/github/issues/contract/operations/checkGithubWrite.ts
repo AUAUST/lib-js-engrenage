@@ -1,8 +1,8 @@
-import { ShellSyntaxError } from "#foundation/shell/index.ts";
+import { ShellSyntaxError } from "#foundation/shell";
 import {
   createGithubClient,
   resolveRepository,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue.ts";
 import { parseGithubCommand } from "#tools/github/issues/contract/operations/parseGithubCommand.ts";
 import { readGithubBody } from "#tools/github/issues/contract/operations/readGithubBody.ts";

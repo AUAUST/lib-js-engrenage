@@ -1,14 +1,8 @@
 import { toSorted } from "@auaust/toolkit/array";
 
-import {
-  listNamespaceRoles,
-  type NamespaceRoles,
-} from "#batiment/roles/index.ts";
-import {
-  memoizeByContext,
-  type ConfigResolver,
-} from "#project/config/index.ts";
-import { listNamespaceEnvironments } from "#project/environments/index.ts";
+import { listNamespaceRoles, type NamespaceRoles } from "#batiment/roles";
+import { memoizeByContext, type ConfigResolver } from "#project/config";
+import { listNamespaceEnvironments } from "#project/environments";
 import { listDefaultRoles } from "#project/structure/operations/listDefaultRoles.ts";
 import { readStructureOption } from "#project/structure/operations/readStructureOption.ts";
 

@@ -1,15 +1,15 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import { findLogKind } from "#metalbrain/logs/lookup/index.ts";
+import { findLogKind } from "#metalbrain/logs/lookup";
 import {
   formatRecordRename,
   pickRecordValues,
   updateRecord,
   type RecordKind,
-} from "#metalbrain/records/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+} from "#metalbrain/records";
+import { getRunContext } from "#nexus/cli";
+import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   name: string,

@@ -24,12 +24,9 @@ import {
   relativeWithin,
   resolveWithin,
   writeFileAtomically,
-} from "#foundation/filesystem/index.ts";
-import { splitFrontmatter } from "#foundation/markdown/index.ts";
-import {
-  isSameIssue,
-  type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+} from "#foundation/filesystem";
+import { splitFrontmatter } from "#foundation/markdown";
+import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import { refreshIssue } from "#tools/github/issues/reads/operations/refreshIssue.ts";
 import type { IssueCache } from "#tools/github/issues/reads/apis/IssueCache.ts";
 import type { CachedComment } from "#tools/github/issues/reads/types/CachedComment.ts";

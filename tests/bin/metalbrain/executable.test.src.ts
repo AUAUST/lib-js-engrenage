@@ -9,22 +9,22 @@ import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { getExecutable } from "#tests/utils/getExecutable.ts";
 
-const hookCore = "#metalbrain/runtimes/hooks/";
+const hookCore = "#metalbrain/runtimes/hooks";
 
 const followedAliases = [
-  "#bin/metalbrain/",
+  "#bin/metalbrain",
   hookCore,
   "#metalbrain/runtimes/constants.ts",
 ];
 
-const followedLoads = ["#bin/metalbrain/index.ts", "#bin/metalbrain/hook/"];
+const followedLoads = ["#bin/metalbrain/hook"];
 
 const allowedPrefixes = [
   "node:",
-  "#workflows/cli/",
-  "#nexus/cli/",
-  "#nexus/reports/",
-  "#tools/nexus/",
+  "#workflows/cli",
+  "#nexus/cli",
+  "#nexus/reports",
+  "#tools/nexus",
 ];
 
 const runtimeImport = /^(?:import|export)\s+(?!type\b)[^;]*?\bfrom\s+"(?<specifier>[^"]+)"|\bimport\("(?<loaded>[^"]+)"\)/gmv;
@@ -37,10 +37,20 @@ function resolveSource(specifier: string): string {
   return fileURLToPath(import.meta.resolve(specifier));
 }
 
+function isWithin(specifier: string, alias: string): boolean {
+  return (
+    specifier === alias ||
+    specifier.startsWith(alias.endsWith(":") ? alias : `${alias}/`)
+  );
+}
+
 function isFollowed({ specifier, loaded }: Record<string, string | undefined>) {
   return (
     specifier !== undefined ||
-    followedLoads.some((prefix) => loaded?.startsWith(prefix) === true)
+    loaded === "#bin/metalbrain" ||
+    followedLoads.some((alias) => {
+      return loaded !== undefined && isWithin(loaded, alias);
+    })
   );
 }
 
@@ -89,11 +99,11 @@ function listOutsideImports(
     visited.add(file);
 
     for (const specifier of listRuntimeImports(file)) {
-      if (followed.some((alias) => specifier.startsWith(alias))) {
+      if (followed.some((alias) => isWithin(specifier, alias))) {
         pending.push(resolveSource(specifier));
       } else if (
-        !allowed.some((prefix) => {
-          return specifier.startsWith(prefix);
+        !allowed.some((alias) => {
+          return isWithin(specifier, alias);
         })
       ) {
         outside.add(specifier);
@@ -126,8 +136,8 @@ test("the call-log and budget actions load only the hook core, the run's reporti
     ["postToolUse", "preToolUse", "thoroughness"].map((action) => {
       return resolveSource(`#bin/metalbrain/hook/claude/actions/${action}.ts`);
     }),
-    ["#bin/metalbrain/hook/", hookCore],
-    ["node:", "#nexus/cli/", "#nexus/reports/"],
+    ["#bin/metalbrain/hook", hookCore],
+    ["node:", "#nexus/cli", "#nexus/reports"],
   );
 
   expect(outside).toEqual([]);

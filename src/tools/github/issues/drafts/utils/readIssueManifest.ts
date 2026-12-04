@@ -1,17 +1,17 @@
 import { entries, record } from "@auaust/toolkit/object";
 
 import {
-  closeReasonParameters,
-  issueContracts,
-} from "#tools/github/issues/contract/constants.ts";
-import {
   findContractMeaning,
   isSameIssue,
   parseIssueBody,
   type FetchedIssue,
   type IssueContract,
   type RoadmapEntry,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
+import {
+  closeReasonParameters,
+  issueContracts,
+} from "#tools/github/issues/contract/constants.ts";
 import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";

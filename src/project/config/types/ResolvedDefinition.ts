@@ -1,4 +1,4 @@
-import type { JsonValue } from "#foundation/json/index.ts";
+import type { JsonValue } from "#foundation/json";
 import type { GlobalScope } from "#project/config/types/GlobalScope.ts";
 
 export interface ResolvedDefinition {

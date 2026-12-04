@@ -1,15 +1,11 @@
-import { defineLogGroup, search } from "#bin/metalbrain/logs/index.ts";
+import { defineLogGroup, search } from "#bin/metalbrain/logs";
 import { logKinds } from "#metalbrain/logs/constants.ts";
-import {
-  argument,
-  command,
-  type CommandDeclaration,
-} from "#nexus/cli/index.ts";
+import { argument, command, type CommandDeclaration } from "#nexus/cli";
 
-import agents from "#bin/metalbrain/agents/index.ts";
-import backlog from "#bin/metalbrain/backlog/index.ts";
-import github from "#bin/metalbrain/github/index.ts";
-import planning from "#bin/metalbrain/planning/index.ts";
+import agents from "#bin/metalbrain/agents";
+import backlog from "#bin/metalbrain/backlog";
+import github from "#bin/metalbrain/github";
+import planning from "#bin/metalbrain/planning";
 
 const builtins: readonly CommandDeclaration[] = [
   agents,

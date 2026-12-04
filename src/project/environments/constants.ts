@@ -14,7 +14,7 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { environmentPresetFields } from "#batiment/environments/constants.ts";
 import { namespaceKindFields } from "#batiment/scopes/constants.ts";
-import type { NamespaceKind, TestVariant } from "#batiment/scopes/index.ts";
+import type { NamespaceKind, TestVariant } from "#batiment/scopes";
 import type { EnvironmentPresetEntry } from "#project/environments/ports/EnvironmentPresetEntry.ts";
 import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
 import type { Directories } from "#types/Directories.ts";

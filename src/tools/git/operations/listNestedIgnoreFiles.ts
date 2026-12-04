@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { filterMap, map, sort } from "@auaust/toolkit/array";
 
 import { gitignoreFile } from "#constants";
-import { pathExists, resolveWithin } from "#foundation/filesystem/index.ts";
+import { pathExists, resolveWithin } from "#foundation/filesystem";
 import { gitDirectory } from "#tools/git/constants.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types/Directory.ts";

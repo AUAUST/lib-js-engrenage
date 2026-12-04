@@ -1,5 +1,5 @@
-export { createEnvironmentPreset } from "#batiment/environments/index.ts";
-export { createNamespaceKindPreset } from "#batiment/scopes/index.ts";
+export { createEnvironmentPreset } from "#batiment/environments";
+export { createNamespaceKindPreset } from "#batiment/scopes";
 export {
   declare,
   declareList,
@@ -8,30 +8,30 @@ export {
   declareObject,
   declareRecord,
   declareSection,
-} from "#foundation/options/index.ts";
-export { loadConfig, loadValidatedConfig } from "#project/config/index.ts";
-export type { EnvironmentPreset } from "#batiment/environments/index.ts";
+} from "#foundation/options";
+export { loadConfig, loadValidatedConfig } from "#project/config";
+export type { EnvironmentPreset } from "#batiment/environments";
 export type {
   StructureDiagnostic,
   StructureDiagnosticCode,
-} from "#batiment/report/index.ts";
+} from "#batiment/report";
 export type {
   ReexportMode,
   RoleLocation,
   RoleLocationMember,
   RoleRules,
-} from "#batiment/roles/index.ts";
+} from "#batiment/roles";
 export type {
   ResolvedRoleContract,
   ResolvedRoleExports,
-} from "#batiment/roles/index.ts";
+} from "#batiment/roles";
 export type {
   InwardPolicy,
   NamespaceKind,
   NamespaceKindPreset,
   NamespaceRelation,
   TestVariant,
-} from "#batiment/scopes/index.ts";
+} from "#batiment/scopes";
 export type {
   CardinalityViolation,
   NamespaceFileNames,
@@ -45,22 +45,18 @@ export type {
   StructureRole,
   StructureSource,
   UnclassifiedReason,
-} from "#batiment/structure/index.ts";
-export type { HookEntry } from "#foundation/extensions/index.ts";
-export type { Filesystem } from "#foundation/filesystem/index.ts";
-export type { Section } from "#foundation/options/index.ts";
-export type {
-  ReportData,
-  Reporter,
-  ReportingContext,
-} from "#nexus/reports/index.ts";
+} from "#batiment/structure";
+export type { HookEntry } from "#foundation/extensions";
+export type { Filesystem } from "#foundation/filesystem";
+export type { Section } from "#foundation/options";
+export type { ReportData, Reporter, ReportingContext } from "#nexus/reports";
 export type {
   Extension,
   ExtensionSections,
   FileLocation,
   FileResource,
   LoadedConfig,
-} from "#project/config/index.ts";
+} from "#project/config";
 export type {
   GateChanges,
   GateCheck,
@@ -68,20 +64,15 @@ export type {
   GateRun,
   GateStage,
   GateStepEntry,
-} from "#project/gate/index.ts";
-export type { Prompter, Step, StepContext } from "#project/steps/index.ts";
-export type {
-  SyncDone,
-  SyncFlags,
-  SyncRun,
-  SyncTarget,
-} from "#project/sync/index.ts";
+} from "#project/gate";
+export type { Prompter, Step, StepContext } from "#project/steps";
+export type { SyncDone, SyncFlags, SyncRun, SyncTarget } from "#project/sync";
 export type {
   BarrelExport,
   BarrelExportsEntry,
   BarrelExportsResolver,
-} from "#tools/typescript/index.ts";
-export type { CommandContribution } from "#workflows/cli/index.ts";
+} from "#tools/typescript";
+export type { CommandContribution } from "#workflows/cli";
 
 // @barrel utils
 export { defineExtension } from "#workflows/extensions/utils/defineExtension.ts";

@@ -1,6 +1,6 @@
 import { createBarrelRenderer } from "#tools/typescript/operations/createBarrelRenderer.ts";
 import { planBarrelBlock } from "#tools/typescript/operations/planBarrelBlock.ts";
-import type { DirectiveFill } from "#project/config/index.ts";
+import type { DirectiveFill } from "#project/config";
 
 // @debt a block rendered here cannot read the names a hand-written flat entry spreads, so their collisions surface only in TypeScript
 // @debt each block creates its own barrel renderer, loading the `barrels.exports` resolvers again for every block of a run

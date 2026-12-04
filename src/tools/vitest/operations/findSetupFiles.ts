@@ -1,9 +1,6 @@
-import {
-  listStaticFileGlobs,
-  type ResolvedRoles,
-} from "#batiment/roles/index.ts";
-import { filesIn, type Filesystem } from "#foundation/filesystem/index.ts";
-import { testsetup } from "#project/roles/index.ts";
+import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
+import { filesIn, type Filesystem } from "#foundation/filesystem";
+import { testsetup } from "#project/roles";
 import type { Directories } from "#types/Directories.ts";
 import type { Files } from "#types/Files.ts";
 

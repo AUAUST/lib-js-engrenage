@@ -1,6 +1,6 @@
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { resolveEnvironment } from "#project/environments/operations/resolveEnvironment.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { ResolvedSource } from "#project/environments/types/ResolvedSource.ts";
 
 export const sourceSection = declareSection({

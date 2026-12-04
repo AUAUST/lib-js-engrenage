@@ -1,6 +1,6 @@
-import { command } from "#nexus/cli/index.ts";
-import { scriptsSource } from "#tools/nexus/index.ts";
-import { extensionsSource } from "#workflows/cli/index.ts";
+import { command } from "#nexus/cli";
+import { scriptsSource } from "#tools/nexus";
+import { extensionsSource } from "#workflows/cli";
 
 import packageJson from "#package.json" with { type: "json" };
 

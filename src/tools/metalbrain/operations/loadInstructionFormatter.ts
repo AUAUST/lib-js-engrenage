@@ -1,6 +1,6 @@
-import { formatContent, loadFormatter } from "#project/format/index.ts";
-import type { InstructionFormatter } from "#metalbrain/instructions/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { formatContent, loadFormatter } from "#project/format";
+import type { InstructionFormatter } from "#metalbrain/instructions";
+import type { LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

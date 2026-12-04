@@ -1,10 +1,7 @@
 import { number, object } from "valibot";
 
-import { validate } from "#foundation/options/index.ts";
-import {
-  splitRepository,
-  type GithubClient,
-} from "#tools/github/issues/api/index.ts";
+import { validate } from "#foundation/options";
+import { splitRepository, type GithubClient } from "#tools/github/issues/api";
 import { closeReasonParameters } from "#tools/github/issues/contract/constants.ts";
 import {
   findIssueStem,
@@ -12,10 +9,10 @@ import {
   refreshAfterWrites,
   resolveIssueReadContext,
   resolveIssueReference,
-} from "#tools/github/issues/reads/index.ts";
+} from "#tools/github/issues/reads";
 import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { IssueLocation } from "#tools/github/issues/contract";
 import type { CloseReason } from "#tools/github/issues/writes/types/CloseReason.ts";
 
 const issueSchema = object({ id: number() });

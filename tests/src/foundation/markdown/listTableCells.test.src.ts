@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { listTableCells } from "#foundation/markdown/index.ts";
+import { listTableCells } from "#foundation/markdown";
 
 describe("listTableCells", () => {
   test("lists each cell with its line, escaped pipes in code spans and tables in list items included", () => {

@@ -1,4 +1,4 @@
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 
 /**
  * The ids and types of the issues a publication links, each fetched from

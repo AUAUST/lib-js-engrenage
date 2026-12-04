@@ -1,4 +1,4 @@
-import type { EnvironmentInstance } from "#batiment/environments/index.ts";
+import type { EnvironmentInstance } from "#batiment/environments";
 import type { ManagedTsconfigFields } from "#project/tsconfig/types/ManagedTsconfigFields.ts";
 import type { TsconfigKey } from "#project/tsconfig/types/TsconfigKey.ts";
 import type { Directory } from "#types/Directory.ts";

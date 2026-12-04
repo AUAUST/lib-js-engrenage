@@ -2,14 +2,11 @@ import { unique } from "@auaust/toolkit/iterable";
 import { entries } from "@auaust/toolkit/object";
 import { capitalize } from "@auaust/toolkit/string";
 
+import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
 import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
-import {
-  listStaticFileGlobs,
-  type ResolvedRoles,
-} from "#batiment/roles/index.ts";
 import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
-import { renderDenseEntry } from "#nexus/reports/index.ts";
+import { renderDenseEntry } from "#nexus/reports";
 import type { Alias } from "#batiment/structure/types/Alias.ts";
 import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
 import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";

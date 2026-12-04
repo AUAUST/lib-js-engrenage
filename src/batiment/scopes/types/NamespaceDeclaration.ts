@@ -1,4 +1,4 @@
-import type { Role } from "#batiment/roles/index.ts";
+import type { Role } from "#batiment/roles";
 import type { DomainDeclaration } from "#batiment/scopes/types/DomainDeclaration.ts";
 
 export interface NamespaceDeclaration {

@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { createFilesystem } from "#foundation/filesystem";
 import {
   addRecord,
   createRecordGroup,
   readRecordGroups,
   type GroupedRecordKind,
-} from "#metalbrain/records/index.ts";
+} from "#metalbrain/records";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const notes = {

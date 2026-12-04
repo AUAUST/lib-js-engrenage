@@ -1,4 +1,4 @@
-import { argument, command, option } from "#nexus/cli/index.ts";
+import { argument, command, option } from "#nexus/cli";
 
 export default command({
   name: "issue",

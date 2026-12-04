@@ -1,6 +1,6 @@
 import { picklist, string } from "valibot";
 
-import { declare, unset } from "#foundation/options/index.ts";
+import { declare, unset } from "#foundation/options";
 import type { LayoutContext } from "#batiment/scopes/types/LayoutContext.ts";
 
 const domainsLayout = "domains";

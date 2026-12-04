@@ -9,15 +9,11 @@ import { iterable, pascal } from "@auaust/toolkit";
 import { map, sort } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
-import {
-  pathExists,
-  resolve,
-  toPosixPath,
-} from "#foundation/filesystem/index.ts";
+import { pathExists, resolve, toPosixPath } from "#foundation/filesystem";
 import { createRuleDeclarations } from "#scripts/codegen/operations/createRuleDeclarations.ts";
+import { createEslintConfig } from "#tools/eslint";
 import { rolesPluginName } from "#tools/eslint/constants.ts";
-import { createEslintConfig } from "#tools/eslint/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { RuleSource } from "#scripts/codegen/types/RuleSource.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";

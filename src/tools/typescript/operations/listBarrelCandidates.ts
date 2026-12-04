@@ -1,8 +1,8 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import { filesIn, type Filesystem } from "#foundation/filesystem/index.ts";
-import type { ResolvedStructure } from "#batiment/structure/index.ts";
+import { filesIn, type Filesystem } from "#foundation/filesystem";
+import type { ResolvedStructure } from "#batiment/structure";
 import type { File } from "#types/File.ts";
 
 export async function listBarrelCandidates(

@@ -5,7 +5,7 @@ import { ESLint } from "eslint";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync/index.ts";
+import { runSync } from "#project/sync";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { getExecutable } from "#tests/utils/getExecutable.ts";

@@ -1,7 +1,7 @@
 import { dirname } from "node:path";
 
 import { engrenage } from "#constants";
-import { resolveDataFile } from "#foundation/data/index.ts";
+import { resolveDataFile } from "#foundation/data";
 import type { Directory } from "#types/Directory.ts";
 
 export function resolveTsconfigPresets(): Directory {

@@ -1,9 +1,5 @@
 import { prettier, prettierignoreFile } from "#constants";
-import {
-  hasConfigFile,
-  type Step,
-  type StepContext,
-} from "#project/steps/index.ts";
+import { hasConfigFile, type Step, type StepContext } from "#project/steps";
 import { ignoreBlocks } from "#tools/git/constants.ts";
 import type { File } from "#types/File.ts";
 

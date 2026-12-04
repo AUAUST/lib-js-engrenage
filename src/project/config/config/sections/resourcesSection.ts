@@ -4,8 +4,8 @@ import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, freeze, values } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
-import { relativeWithin, resolveWithin } from "#foundation/filesystem/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
+import { relativeWithin, resolveWithin } from "#foundation/filesystem";
+import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
 import type { Extension } from "#project/config/types/Extension.ts";
 import type { FileLocation } from "#project/config/types/FileLocation.ts";

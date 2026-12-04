@@ -1,6 +1,6 @@
-import { resolveCurrentRepository } from "#tools/github/index.ts";
-import type { RecordSiteContext } from "#metalbrain/records/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { resolveCurrentRepository } from "#tools/github";
+import type { RecordSiteContext } from "#metalbrain/records";
+import type { LoadedConfig } from "#project/config";
 
 /**
  * The context record sites resolve their short issue forms in: the current

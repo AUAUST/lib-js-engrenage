@@ -3,9 +3,9 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { defineLogGroup, search } from "#bin/metalbrain/logs/index.ts";
+import { defineLogGroup, search } from "#bin/metalbrain/logs";
 import { logKinds } from "#metalbrain/logs/constants.ts";
-import { CommandUsageError } from "#nexus/cli/index.ts";
+import { CommandUsageError } from "#nexus/cli";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";

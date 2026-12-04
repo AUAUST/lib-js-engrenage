@@ -38,6 +38,7 @@ taps:
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e77c57: sed -E with \\b matched nothing"}
   - {id: IL-5c5a40, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e3ec6b: leaf over standard, warning before first edit"}
   - {id: IL-da143d, at: 2026-11-30T18:53:51Z, note: "third writer round: Basis cell at 26 words, no friction recorded"}
+  - {id: IL-b68581, at: 2026-12-04T13:17:00Z, note: thoroughness-stop work left uncommitted}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -379,3 +380,8 @@ entries:
     happened: "#1141 stop left an uncommitted tree failing tests; the commit gate refuses it, so the successor continues it uncommitted"
     expected: a stated path for a stopped agent whose work cannot pass the commit gate
     created: 2026-12-04T11:37:55Z
+  - id: IL-29ebd4
+    subject: hint request read as a feature
+    happened: "asked for a codemod hint for interscript #180; proposed an engrenage command, then wrote and trialled a script"
+    expected: a short throwaway-script hint on the issue, nothing built or tested
+    created: 2026-12-04T12:26:25Z

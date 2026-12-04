@@ -6,7 +6,7 @@ import { entryRoleName } from "#batiment/roles/constants.ts";
 import { getRootEntryFile } from "#batiment/structure/utils/getRootEntryFile.ts";
 import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
 import type { NamespaceFileNames } from "#batiment/structure/types/NamespaceFileNames.ts";
 import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
 import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";

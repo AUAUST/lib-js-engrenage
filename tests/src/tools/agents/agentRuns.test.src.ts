@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 import { expect, test } from "vitest";
 
-import { findModelFact, readModelFacts } from "#metalbrain/runtimes/index.ts";
+import { findModelFact, readModelFacts } from "#metalbrain/runtimes";
 import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
 import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript.ts";
 import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";
@@ -15,7 +15,7 @@ import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { findBriefedIssue } from "#tools/github/index.ts";
+import { findBriefedIssue } from "#tools/github";
 
 const usage = {
   input_tokens: 2,

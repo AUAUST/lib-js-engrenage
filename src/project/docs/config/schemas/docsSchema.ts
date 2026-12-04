@@ -16,7 +16,7 @@ import {
   declareObject,
   declareRecord,
   unset,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 import { tagDeclarationSchema } from "#project/docs/config/schemas/tagDeclarationSchema.ts";
 import {
   docBudgets,

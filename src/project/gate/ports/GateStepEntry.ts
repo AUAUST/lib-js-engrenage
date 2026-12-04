@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
-import type { Lazy } from "#foundation/modules/index.ts";
+import type { EntryShape } from "#foundation/extensions";
+import type { Lazy } from "#foundation/modules";
 import type { GateCheck } from "#project/gate/ports/GateCheck.ts";
 import type { GateRun } from "#project/gate/ports/GateRun.ts";
 import type { GateStage } from "#project/gate/ports/GateStage.ts";

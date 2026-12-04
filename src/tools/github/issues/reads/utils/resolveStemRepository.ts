@@ -1,7 +1,7 @@
 import {
   findRegisteredRepository,
   requireCurrentRepository,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
 
 export function resolveStemRepository(

@@ -12,7 +12,7 @@ import { startVitest, type Vitest } from "vitest/node";
 import { flatMap, map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { testsetup } from "#project/roles/index.ts";
+import { testsetup } from "#project/roles";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { getFixture } from "#tests/utils/getFixture.ts";

@@ -2,8 +2,8 @@ import { map } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import { getEnvironmentCoverage } from "#batiment/environments/utils/getEnvironmentCoverage.ts";
+import { createScopeFinder } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants.ts";
-import { createScopeFinder } from "#batiment/scopes/index.ts";
 import type { EnvironmentInstance } from "#batiment/environments/types/EnvironmentInstance.ts";
 import type { EnvironmentPlacement } from "#batiment/environments/types/EnvironmentPlacement.ts";
 import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";

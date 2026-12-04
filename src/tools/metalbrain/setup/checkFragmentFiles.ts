@@ -1,12 +1,12 @@
 import {
   listMentionedFiles,
   listReferenceBlocks,
-} from "#metalbrain/instructions/index.ts";
-import { throwViolations } from "#metalbrain/records/index.ts";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
+} from "#metalbrain/instructions";
+import { throwViolations } from "#metalbrain/records";
+import { hasPreferredAgents } from "#metalbrain/runtimes";
 import { addRuleCommand } from "#tools/metalbrain/constants.ts";
 import { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

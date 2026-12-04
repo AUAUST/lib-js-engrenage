@@ -11,9 +11,9 @@ import {
 } from "typescript";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { checkWorkspaces } from "#batiment/structure/index.ts";
+import { checkWorkspaces } from "#batiment/structure";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync/index.ts";
+import { runSync } from "#project/sync";
 import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { linkPackage } from "#tests/utils/linkPackage.ts";

@@ -1,4 +1,4 @@
-import { createDefiner } from "#project/config/index.ts";
+import { createDefiner } from "#project/config";
 import { createViteConfigFn } from "#tools/vite/operations/createViteConfigFn.ts";
 
 /**

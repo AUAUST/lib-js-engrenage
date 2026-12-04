@@ -1,20 +1,17 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
+import { listDiscoveredGlobs } from "#batiment/roles";
 import { noRoles } from "#batiment/roles/constants.ts";
-import { listDiscoveredGlobs } from "#batiment/roles/index.ts";
-import { filesIn } from "#foundation/filesystem/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
-import {
-  listLocationGlobs,
-  type ConfigResolver,
-} from "#project/config/index.ts";
+import { filesIn } from "#foundation/filesystem";
+import { declareSection } from "#foundation/options";
+import { listLocationGlobs, type ConfigResolver } from "#project/config";
 import {
   readEnvironments,
   type ContributedEnvironment,
-} from "#project/environments/index.ts";
-import { listGenerators } from "#project/generators/index.ts";
-import { listScopeConfigs } from "#project/workspaces/index.ts";
+} from "#project/environments";
+import { listGenerators } from "#project/generators";
+import { listScopeConfigs } from "#project/workspaces";
 import type { ResolvedFiles } from "#project/structure/types/ResolvedFiles.ts";
 import type { Globs } from "#types/Globs.ts";
 

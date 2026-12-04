@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { resolveEslintSuppressArguments } from "#tools/eslint/index.ts";
+import { resolveEslintSuppressArguments } from "#tools/eslint";
 
 test("adds no --suppress-all beside --prune-suppressions", () => {
   expect(

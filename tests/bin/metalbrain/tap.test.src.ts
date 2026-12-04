@@ -3,11 +3,11 @@ import { spawnSync } from "node:child_process";
 import { describe, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
-import { defineLogGroup } from "#bin/metalbrain/logs/index.ts";
-import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { defineLogGroup } from "#bin/metalbrain/logs";
+import { createFilesystem } from "#foundation/filesystem";
 import { recordFiles } from "#metalbrain/kinds/constants.ts";
 import { friction } from "#metalbrain/logs/constants.ts";
-import { findRecordViolations } from "#metalbrain/records/index.ts";
+import { findRecordViolations } from "#metalbrain/records";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";

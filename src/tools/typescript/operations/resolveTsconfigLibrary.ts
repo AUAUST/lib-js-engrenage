@@ -1,8 +1,8 @@
-import { resolveListOption } from "#foundation/options/index.ts";
-import { memoizeByContext, type LoadedConfig } from "#project/config/index.ts";
+import { resolveListOption } from "#foundation/options";
+import { memoizeByContext, type LoadedConfig } from "#project/config";
 import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution.ts";
 import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
-import type { TsconfigTarget } from "#project/tsconfig/index.ts";
+import type { TsconfigTarget } from "#project/tsconfig";
 
 const librariesOf = memoizeByContext(() => {
   return new Map<string, Promise<readonly string[] | false>>();

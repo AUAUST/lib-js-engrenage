@@ -1,6 +1,6 @@
-import { listScopeConfigs } from "#project/workspaces/index.ts";
+import { listScopeConfigs } from "#project/workspaces";
 import { planBarrels } from "#tools/typescript/operations/planBarrels.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
 
 /**

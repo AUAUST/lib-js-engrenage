@@ -3,11 +3,11 @@ import {
   formatRecordRename,
   resolveRecordSites,
   updateRecord,
-} from "#metalbrain/records/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
-import { createRecordSiteContext } from "#tools/metalbrain/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+} from "#metalbrain/records";
+import { getRunContext } from "#nexus/cli";
+import { settleChanges } from "#project/sync";
+import { createRecordSiteContext } from "#tools/metalbrain";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   given: string,

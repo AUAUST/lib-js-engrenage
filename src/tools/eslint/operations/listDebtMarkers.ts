@@ -3,7 +3,7 @@ import { relative } from "node:path";
 import { pluginName } from "#tools/eslint/constants.ts";
 import { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
 import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { DebtMarker } from "#tools/eslint/types/DebtMarker.ts";
 
 function compareMarkers(a: DebtMarker, b: DebtMarker): number {

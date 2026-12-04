@@ -1,10 +1,7 @@
 import { memoize } from "@auaust/toolkit/function";
 
-import { declareSection } from "#foundation/options/index.ts";
-import {
-  memoizeByContext,
-  type ConfigResolver,
-} from "#project/config/index.ts";
+import { declareSection } from "#foundation/options";
+import { memoizeByContext, type ConfigResolver } from "#project/config";
 import { createPackageJson } from "#project/package/operations/createPackageJson.ts";
 import type { PackageJson } from "#project/package/types/PackageJson.ts";
 import type { File } from "#types/File.ts";

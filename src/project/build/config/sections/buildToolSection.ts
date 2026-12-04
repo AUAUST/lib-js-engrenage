@@ -1,7 +1,7 @@
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { buildSchema } from "#project/build/config/schemas/buildSchema.ts";
-import { selectEntry, type ConfigResolver } from "#project/config/index.ts";
-import { readPreferredEntry } from "#project/presets/index.ts";
+import { selectEntry, type ConfigResolver } from "#project/config";
+import { readPreferredEntry } from "#project/presets";
 import type { BuildTool } from "#project/build/ports/BuildTool.ts";
 
 export const buildToolSection = declareSection({

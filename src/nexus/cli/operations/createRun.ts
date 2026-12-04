@@ -1,6 +1,6 @@
 import type { Run } from "#nexus/cli/apis/Run.ts";
 import type { RunSlot } from "#nexus/cli/types/RunSlot.ts";
-import type { Reporter } from "#nexus/reports/index.ts";
+import type { Reporter } from "#nexus/reports";
 
 /**
  * Creates a program run reporting through `reporter`, its slots empty until read.

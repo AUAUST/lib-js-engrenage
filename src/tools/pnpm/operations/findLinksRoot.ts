@@ -1,6 +1,6 @@
 import { dirname } from "node:path";
 
-import { pathExists, resolve } from "#foundation/filesystem/index.ts";
+import { pathExists, resolve } from "#foundation/filesystem";
 import { linksFile } from "#tools/pnpm/constants.ts";
 import type { Directory } from "#types/Directory.ts";
 

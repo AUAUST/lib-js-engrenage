@@ -1,5 +1,5 @@
 import { prettierignoreFile } from "#constants";
-import { declareLocation, declareObject } from "#foundation/options/index.ts";
+import { declareLocation, declareObject } from "#foundation/options";
 
 export const prettierSchema = declareObject(
   {

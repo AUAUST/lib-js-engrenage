@@ -14,7 +14,7 @@ import { values } from "@auaust/toolkit/object";
 
 import type { RoleRuleLoader } from "#tools/eslint/types/RoleRuleLoader.ts";
 
-import type * as conventionCategories from "#tools/eslint/conventions/index.ts";
+import type * as conventionCategories from "#tools/eslint/conventions";
 
 function isConventionSettings(input: unknown): boolean {
   return isPlainObject(input) && every(values(input), isBoolean);

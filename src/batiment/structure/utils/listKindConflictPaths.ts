@@ -1,9 +1,6 @@
 import { entries, hasOwn, keys } from "@auaust/toolkit/object";
 
-import type {
-  DomainDeclaration,
-  NamespaceDeclaration,
-} from "#batiment/scopes/index.ts";
+import type { DomainDeclaration, NamespaceDeclaration } from "#batiment/scopes";
 
 export function listKindConflictPaths({
   root,

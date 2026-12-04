@@ -1,6 +1,6 @@
-import { command } from "#nexus/cli/index.ts";
+import { command } from "#nexus/cli";
 
-import labels from "#bin/metalbrain/github/labels/index.ts";
+import labels from "#bin/metalbrain/github/labels";
 
 export default command({
   name: "github",

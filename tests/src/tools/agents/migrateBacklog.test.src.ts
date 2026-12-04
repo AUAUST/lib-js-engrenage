@@ -5,7 +5,7 @@ import { parse } from "yaml";
 
 import { legacyBacklogIndex } from "#metalbrain/backlog/constants.ts";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { collectChanges, runSync } from "#project/sync/index.ts";
+import { collectChanges, runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";

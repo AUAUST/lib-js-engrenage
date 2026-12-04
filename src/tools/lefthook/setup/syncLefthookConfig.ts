@@ -19,7 +19,7 @@ import {
 } from "#tools/lefthook/constants.ts";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 function listAnchored(node: unknown): Set<Node> {
   const anchored = new Set<Node>();

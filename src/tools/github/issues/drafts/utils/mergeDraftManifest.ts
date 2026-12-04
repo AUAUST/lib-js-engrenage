@@ -2,7 +2,7 @@ import { isArray } from "@auaust/toolkit";
 import { sort } from "@auaust/toolkit/array";
 import { hasOwn, keys } from "@auaust/toolkit/object";
 
-import type { ContractNames } from "#tools/github/issues/contract/index.ts";
+import type { ContractNames } from "#tools/github/issues/contract";
 
 type Manifest = Readonly<Record<string, unknown>>;
 

@@ -2,11 +2,11 @@ import { mergeConfig } from "vite";
 
 import { value } from "@auaust/toolkit";
 
-import { validate } from "#foundation/options/index.ts";
+import { validate } from "#foundation/options";
 import { optionsSchema } from "#tools/vite/config/schemas/optionsSchema.ts";
 import { testOptionSkipped } from "#tools/vite/constants.ts";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { Config } from "#tools/vite/types/Config.ts";
 import type { ConfigEnv } from "#tools/vite/types/ConfigEnv.ts";
 import type { ConfigFn } from "#tools/vite/types/ConfigFn.ts";

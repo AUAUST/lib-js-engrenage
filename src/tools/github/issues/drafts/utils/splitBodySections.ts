@@ -1,4 +1,4 @@
-import { splitSections } from "#foundation/markdown/index.ts";
+import { splitSections } from "#foundation/markdown";
 import type { BodySection } from "#tools/github/issues/drafts/types/BodySection.ts";
 
 export function splitBodySections(body: string): readonly BodySection[] {

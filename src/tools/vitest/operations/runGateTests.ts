@@ -6,15 +6,15 @@ import { filter } from "@auaust/toolkit/array";
 import {
   collectStructureNodes,
   type NamespaceStructure,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import { packages } from "#constants";
 import {
   runGateBinary,
   type GateChanges,
   type GateResult,
-} from "#project/gate/index.ts";
+} from "#project/gate";
 import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 import type { Files } from "#types/Files.ts";

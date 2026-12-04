@@ -1,16 +1,16 @@
 import { resolve } from "node:path";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
+import { applyJsonEdits, type JsonEdit } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants.ts";
-import { applyJsonEdits, type JsonEdit } from "#foundation/json/index.ts";
 import { jsonIndentation } from "#project/format/constants.ts";
 import {
   createTsconfig,
   toTsconfigSpecifier,
   type TsconfigTarget,
-} from "#project/tsconfig/index.ts";
+} from "#project/tsconfig";
 import { produceTsconfigExtends } from "#tools/typescript/operations/produceTsconfigExtends.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 
 const outDirLocation = ["compilerOptions", "outDir"];

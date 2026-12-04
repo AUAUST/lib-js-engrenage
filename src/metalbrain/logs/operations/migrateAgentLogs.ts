@@ -8,8 +8,8 @@ import {
   listRecordIds,
   readRecordDocument,
   throwViolations,
-} from "#metalbrain/records/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#metalbrain/records";
+import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types/File.ts";
 import type { Globs } from "#types/Globs.ts";
 

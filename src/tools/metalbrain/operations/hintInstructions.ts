@@ -1,9 +1,9 @@
 import {
   listInstructionHints,
   type InstructionHint,
-} from "#metalbrain/instructions/index.ts";
-import { listChangedLines, type ChangedLines } from "#tools/git/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#metalbrain/instructions";
+import { listChangedLines, type ChangedLines } from "#tools/git";
+import type { LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 
 async function readInstruction(

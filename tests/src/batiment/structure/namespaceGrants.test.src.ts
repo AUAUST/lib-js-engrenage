@@ -1,10 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { resolveNamespaceGrants } from "#batiment/structure/index.ts";
-import type {
-  NamespaceInstance,
-  NamespaceKind,
-} from "#batiment/scopes/index.ts";
+import { resolveNamespaceGrants } from "#batiment/structure";
+import type { NamespaceInstance, NamespaceKind } from "#batiment/scopes";
 
 import environments from "#project/environments/extension.ts";
 

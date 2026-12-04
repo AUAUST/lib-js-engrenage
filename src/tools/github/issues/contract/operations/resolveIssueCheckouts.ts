@@ -1,10 +1,10 @@
 import { resolve } from "node:path";
 
-import { readCommit } from "#tools/git/index.ts";
+import { readCommit } from "#tools/git";
 import {
   findRegisteredRepository,
   readOriginRepository,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 import { resolveLocalCheckout } from "#tools/github/issues/contract/operations/resolveLocalCheckout.ts";
 import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
 import type { LinkedCheckout } from "#tools/github/issues/contract/types/LinkedCheckout.ts";

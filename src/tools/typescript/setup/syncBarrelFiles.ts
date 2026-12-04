@@ -1,10 +1,10 @@
-import { listScopeConfigs } from "#project/workspaces/index.ts";
+import { listScopeConfigs } from "#project/workspaces";
 import { barrelHeader } from "#tools/typescript/constants.ts";
 import { createBarrelRenderer } from "#tools/typescript/operations/createBarrelRenderer.ts";
 import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel.ts";
 import { listBarrelCandidates } from "#tools/typescript/operations/listBarrelCandidates.ts";
 import { planBarrels } from "#tools/typescript/operations/planBarrels.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
 import type { File } from "#types/File.ts";
 

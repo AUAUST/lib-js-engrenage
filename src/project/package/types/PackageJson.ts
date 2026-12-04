@@ -1,4 +1,4 @@
-import type { Accessors } from "#foundation/options/index.ts";
+import type { Accessors } from "#foundation/options";
 import type { DevEngine } from "#project/package/types/DevEngine.ts";
 import type { PackageType } from "#project/package/types/PackageType.ts";
 import type { Person } from "#project/package/types/Person.ts";

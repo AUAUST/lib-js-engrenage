@@ -1,6 +1,6 @@
 import { createLanguageExtensions } from "#project/environments/operations/createLanguageExtensions.ts";
 import { findFileExtension } from "#project/environments/utils/findFileExtension.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { LanguageFileMatcher } from "#project/environments/types/LanguageFileMatcher.ts";
 import type { File } from "#types/File.ts";
 

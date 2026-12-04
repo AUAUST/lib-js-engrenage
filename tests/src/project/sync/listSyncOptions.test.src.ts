@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/index.ts";
-import { listSyncOptions } from "#project/sync/index.ts";
+import { loadConfig } from "#project/config";
+import { listSyncOptions } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 async function listTargets(

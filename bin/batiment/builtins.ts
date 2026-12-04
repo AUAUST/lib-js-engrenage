@@ -1,4 +1,4 @@
-import { command, option, type CommandDeclaration } from "#nexus/cli/index.ts";
+import { command, option, type CommandDeclaration } from "#nexus/cli";
 
 const builtins: readonly CommandDeclaration[] = [
   command({

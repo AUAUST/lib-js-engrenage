@@ -1,4 +1,4 @@
-import type { ResolvedGlobals } from "#project/config/index.ts";
+import type { ResolvedGlobals } from "#project/config";
 
 export interface ResolvedDefine {
   readonly types: boolean;

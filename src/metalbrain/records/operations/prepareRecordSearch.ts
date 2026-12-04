@@ -4,9 +4,9 @@ import {
   prepareDocuments,
   type DocumentField,
   type PreparedDocuments,
-} from "#foundation/matching/index.ts";
+} from "#foundation/matching";
 import { listRecords } from "#metalbrain/records/operations/listRecords.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord.ts";
 

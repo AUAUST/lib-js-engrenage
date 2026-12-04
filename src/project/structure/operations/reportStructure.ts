@@ -2,13 +2,10 @@ import { flatMap, map } from "@auaust/toolkit/array";
 import { unique } from "@auaust/toolkit/iterable";
 import { values } from "@auaust/toolkit/object";
 
-import {
-  renderImportCycle,
-  type StructureReport,
-} from "#batiment/structure/index.ts";
-import { readSelectedLanguages } from "#project/environments/index.ts";
+import { renderImportCycle, type StructureReport } from "#batiment/structure";
+import { readSelectedLanguages } from "#project/environments";
 import { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 export async function reportStructure(
   config: LoadedConfig,

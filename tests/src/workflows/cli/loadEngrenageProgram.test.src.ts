@@ -9,13 +9,13 @@ import { createBuildSources } from "#project/build/operations/createBuildSources
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { loadEngrenageProgram } from "#workflows/cli/index.ts";
+import { loadEngrenageProgram } from "#workflows/cli";
 
 const execute = promisify(execFile);
 
 const surfaces = {
-  nexus: import.meta.resolve("#nexus/cli/index.ts"),
-  workflows: import.meta.resolve("#workflows/cli/index.ts"),
+  nexus: import.meta.resolve("#nexus/cli"),
+  workflows: import.meta.resolve("#workflows/cli"),
 };
 
 const store = "node_modules/.pnpm/fixture/node_modules/fixture";

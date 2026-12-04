@@ -1,4 +1,4 @@
-import { createRolePreset } from "#batiment/roles/index.ts";
+import { createRolePreset } from "#batiment/roles";
 
 /**
  * Preset of the `types` role: type-only modules, each exporting its file's name

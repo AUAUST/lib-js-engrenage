@@ -1,5 +1,5 @@
 import { typescript as name } from "#tools/typescript/constants.ts";
-import type { LanguageSelection } from "#batiment/environments/index.ts";
+import type { LanguageSelection } from "#batiment/environments";
 import type { TypescriptOptions } from "#tools/typescript/types/TypescriptOptions.ts";
 
 // @debt the options parameter should be optional so using the language without overrides is simply `typescript()`

@@ -1,4 +1,4 @@
-import type { ContractNames } from "#tools/github/issues/contract/index.ts";
+import type { ContractNames } from "#tools/github/issues/contract";
 import type { Label } from "#tools/github/types/Label.ts";
 import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
 

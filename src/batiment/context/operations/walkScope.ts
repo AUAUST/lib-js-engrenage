@@ -4,11 +4,8 @@ import { readStructureMetadata } from "#batiment/context/operations/readStructur
 import { resolveStructure } from "#batiment/context/operations/resolveStructure.ts";
 import type { ContextDiscovery } from "#batiment/context/types/ContextDiscovery.ts";
 import type { ScopeDeclarations } from "#batiment/context/types/ScopeDeclarations.ts";
-import type {
-  DeclaredNamespace,
-  ResolvedStructure,
-} from "#batiment/structure/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { DeclaredNamespace, ResolvedStructure } from "#batiment/structure";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 
 export async function walkScope({

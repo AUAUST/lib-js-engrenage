@@ -1,10 +1,12 @@
-import { createLanguageFileMatcher } from "#project/environments/index.ts";
+import {
+  createLanguageFileMatcher,
+  type ModuleMatcher,
+} from "#project/environments";
 import {
   declarationExtension,
   typescript,
 } from "#tools/typescript/constants.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
+import type { ConfigResolver } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

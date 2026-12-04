@@ -16,10 +16,10 @@ import {
   type StructureNode,
   type StructureOptions,
   type TestsContext,
-} from "#batiment/structure/index.ts";
-import type { EnvironmentPlacements } from "#batiment/environments/index.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#batiment/structure";
+import type { EnvironmentPlacements } from "#batiment/environments";
+import type { StructureDiagnostic } from "#batiment/report";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 
 const namespaceRoot = ".";

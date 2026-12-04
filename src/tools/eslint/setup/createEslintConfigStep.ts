@@ -1,9 +1,5 @@
 import { engrenage, eslint, typescript } from "#constants";
-import {
-  createConfigModule,
-  hasConfigFile,
-  type Step,
-} from "#project/steps/index.ts";
+import { createConfigModule, hasConfigFile, type Step } from "#project/steps";
 
 /**
  * Init step writing an `eslint.config.ts` that calls `defineEslintConfig` and

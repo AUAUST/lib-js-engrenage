@@ -4,7 +4,7 @@ import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveI
 import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 import type { Resplit } from "#tools/github/issues/drafts/types/Resplit.ts";

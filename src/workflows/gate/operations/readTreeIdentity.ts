@@ -1,13 +1,13 @@
-import { listIgnoredOutputs } from "#project/generators/index.ts";
+import { listIgnoredOutputs } from "#project/generators";
 import {
   hashTrees,
   listChangedFiles,
   listLocalFiles,
   readHead,
   type ChangeMode,
-} from "#tools/git/index.ts";
-import { listLocalFilePatterns } from "#tools/metalbrain/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#tools/git";
+import { listLocalFilePatterns } from "#tools/metalbrain";
+import type { LoadedConfig } from "#project/config";
 import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity.ts";
 
 /**

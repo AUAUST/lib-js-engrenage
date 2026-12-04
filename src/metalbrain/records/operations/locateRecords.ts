@@ -1,5 +1,5 @@
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { LocatedRecord } from "#metalbrain/records/types/LocatedRecord.ts";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 

@@ -1,4 +1,4 @@
-import { spawnProcess } from "#foundation/processes/index.ts";
+import { spawnProcess } from "#foundation/processes";
 
 export async function resolveGithubToken(): Promise<string> {
   const token = process.env["GH_TOKEN"] || process.env["GITHUB_TOKEN"];

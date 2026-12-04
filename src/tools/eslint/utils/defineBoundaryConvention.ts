@@ -5,7 +5,7 @@ import type {
   BoundaryViolation,
   ImportEdge,
   ImportGrants,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import type { Convention } from "#tools/eslint/ports/Convention.ts";
 
 export function defineBoundaryConvention({

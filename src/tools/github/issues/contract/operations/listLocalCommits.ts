@@ -1,4 +1,4 @@
-import { listIssueCommits, type IssueCommit } from "#tools/git/index.ts";
+import { listIssueCommits, type IssueCommit } from "#tools/git";
 import { findClosingCommits } from "#tools/github/issues/contract/utils/findClosingCommits.ts";
 import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
 import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";

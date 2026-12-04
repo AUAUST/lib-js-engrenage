@@ -3,9 +3,9 @@ import {
   parseQuery,
   rankDocuments,
   type QueryNode,
-} from "#foundation/matching/index.ts";
+} from "#foundation/matching";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 import type { RecordQuery } from "#metalbrain/records/types/RecordQuery.ts";
 

@@ -15,7 +15,7 @@ export {
   option,
   program,
   runProgram,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";
 export {
   completionEntry,
   createReporter,
@@ -30,7 +30,7 @@ export {
   tableEntry,
   titleEntry,
   treeEntry,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";
 export type {
   ArgumentDeclaration,
   CommandDeclaration,
@@ -55,7 +55,7 @@ export type {
   RunSlot,
   ScenarioDetector,
   ScenarioPrinters,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";
 export type {
   CompletionEntry,
   DataEntry,
@@ -79,4 +79,4 @@ export type {
   TitleEntry,
   TreeEntry,
   TreeNode,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";

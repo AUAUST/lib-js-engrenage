@@ -9,7 +9,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import rules from "#bin/metalbrain/agents/rules/index.ts";
+import rules from "#bin/metalbrain/agents/rules";
 
 vi.mock(import("@clack/prompts"), async (original) => {
   return {

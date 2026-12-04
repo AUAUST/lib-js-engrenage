@@ -5,13 +5,13 @@ import { describe, expect, test } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { validate } from "#foundation/options/index.ts";
-import { loadConfig } from "#project/config/index.ts";
+import { validate } from "#foundation/options";
+import { loadConfig } from "#project/config";
 import { eslintPackageJson } from "#tests/constants.ts";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { syncVscodeFiles } from "#tools/vscode/index.ts";
+import { syncVscodeFiles } from "#tools/vscode";
 
 const eslintEntry = fileURLToPath(
   new URL("../../../../src/tools/eslint/index.ts", import.meta.url),

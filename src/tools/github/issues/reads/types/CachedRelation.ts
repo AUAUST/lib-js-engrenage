@@ -1,4 +1,4 @@
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 
 export interface CachedRelation extends IssueLocation {
   readonly state: "open" | "closed";

@@ -1,6 +1,6 @@
 import { string } from "valibot";
 
-import { declare, unset } from "#foundation/options/index.ts";
+import { declare, unset } from "#foundation/options";
 import { directoryPlaceholder } from "#project/workspaces/constants.ts";
 
 export const nameSchema = declare(string(), {

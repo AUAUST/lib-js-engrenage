@@ -1,8 +1,8 @@
 import { map } from "@auaust/toolkit/iterable";
 import { record, values } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { loadLazy } from "#foundation/modules";
+import type { LoadedConfig } from "#project/config";
 import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
 
 import * as builtins from "#workflows/builtins/entry.ts";

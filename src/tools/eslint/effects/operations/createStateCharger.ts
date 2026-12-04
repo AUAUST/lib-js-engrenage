@@ -13,7 +13,7 @@ import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
 import { runsWithin } from "#tools/eslint/effects/utils/runsWithin.ts";
 import { stateOfReceiver } from "#tools/eslint/effects/utils/stateOfReceiver.ts";
 import { unwrapExpression } from "#tools/eslint/effects/utils/unwrapExpression.ts";
-import type { EffectState } from "#batiment/effects/index.ts";
+import type { EffectState } from "#batiment/effects";
 import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 

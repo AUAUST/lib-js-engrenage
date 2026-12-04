@@ -1,4 +1,4 @@
-import type { EffectCeilings } from "#batiment/effects/index.ts";
+import type { EffectCeilings } from "#batiment/effects";
 import type { roleSurfaces } from "#batiment/roles/constants.ts";
 import type { ReexportMode } from "#batiment/roles/types/ReexportMode.ts";
 import type { ResolvedRoleExports } from "#batiment/roles/types/ResolvedRoleExports.ts";

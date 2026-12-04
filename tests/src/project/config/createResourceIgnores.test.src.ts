@@ -4,7 +4,7 @@ import {
   createResourceIgnores,
   type FileLocation,
   type LocatedResource,
-} from "#project/config/index.ts";
+} from "#project/config";
 
 function resource(
   name: string,

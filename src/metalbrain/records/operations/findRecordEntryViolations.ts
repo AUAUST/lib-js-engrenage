@@ -1,11 +1,11 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import { countWords } from "#foundation/markdown/index.ts";
+import { countWords } from "#foundation/markdown";
 import { factWordCap } from "#metalbrain/records/constants.ts";
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 import type { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 

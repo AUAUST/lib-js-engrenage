@@ -2,7 +2,7 @@ import {
   listLogLines,
   parseIssueBody,
   type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog.ts";

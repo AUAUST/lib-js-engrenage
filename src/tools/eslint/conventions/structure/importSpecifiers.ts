@@ -2,11 +2,7 @@ import { relative } from "node:path";
 
 import { freeze, values } from "@auaust/toolkit/object";
 
-import {
-  isWithin,
-  resolve,
-  toPosixPath,
-} from "#foundation/filesystem/index.ts";
+import { isWithin, resolve, toPosixPath } from "#foundation/filesystem";
 import { boundaryMessages } from "#tools/eslint/constants.ts";
 import { defineBoundaryRule } from "#tools/eslint/utils/defineBoundaryRule.ts";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
@@ -14,7 +10,7 @@ import type {
   BoundaryCause,
   BoundaryViolation,
   ImportEdge,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import type { File } from "#types/File.ts";
 
 function violation(cause: BoundaryCause, fix?: string): BoundaryViolation {

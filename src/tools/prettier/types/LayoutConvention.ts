@@ -1,6 +1,6 @@
 import type { TSESTree } from "@typescript-eslint/types";
 
-import type { TagDeclaration } from "#project/docs/index.ts";
+import type { TagDeclaration } from "#project/docs";
 import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
 
 export type LayoutConvention = (

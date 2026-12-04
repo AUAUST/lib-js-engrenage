@@ -1,9 +1,9 @@
 import { basename } from "node:path";
 
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { nameSchema } from "#project/workspaces/config/schemas/nameSchema.ts";
 import { directoryPlaceholder } from "#project/workspaces/constants.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { PackageName } from "#types/PackageName.ts";
 
 export const nameSection = declareSection({

@@ -121,7 +121,8 @@ export interface AuaustRules {
   "auaust/import-environments"?: Rule<[]>;
   /**
    * A `#` specifier names the module file it imports, extension included, since
-   * an `imports` pattern maps it to its target without trying extensions.
+   * an `imports` pattern maps it to its target without trying extensions, and
+   * names a barrel by its exact `imports` key wherever one exists.
    */
   "auaust/import-extensions"?: Rule<[]>;
   /**

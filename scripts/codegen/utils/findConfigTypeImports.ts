@@ -22,7 +22,7 @@ export function findConfigTypeImports(
       source.specifier ??
       (source.domain === domain
         ? `#${source.domain}/types/${used}.ts`
-        : `#${source.domain}/index.ts`)
+        : `#${source.domain}`)
     );
 
     specifiers.set(specifier, [...(specifiers.get(specifier) ?? []), used]);

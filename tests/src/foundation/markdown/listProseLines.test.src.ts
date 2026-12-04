@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { listProseLines } from "#foundation/markdown/index.ts";
+import { listProseLines } from "#foundation/markdown";
 
 describe("listProseLines", () => {
   test("lists headings, paragraphs and table cells by line, without frontmatter, code, HTML or comments", () => {

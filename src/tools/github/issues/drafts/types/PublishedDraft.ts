@@ -3,7 +3,7 @@ import type {
   FetchedIssue,
   IssueAccess,
   IssueContract,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
 import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
 import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";

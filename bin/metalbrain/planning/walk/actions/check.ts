@@ -1,13 +1,13 @@
-import { getRunContext } from "#nexus/cli/index.ts";
+import { getRunContext } from "#nexus/cli";
 import {
   checkIssueTree,
   createGithubClient,
   formatIssueTreeCheck,
   resolveIssueCheckouts,
   resolveRepository,
-} from "#tools/github/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
-import { readLinkedCheckouts } from "#tools/pnpm/index.ts";
+} from "#tools/github";
+import { loadRunConfig } from "#tools/nexus";
+import { readLinkedCheckouts } from "#tools/pnpm";
 
 export default async function (
   number: number,

@@ -5,11 +5,11 @@ import {
   createProjectConfig,
   type Extension,
   type LoadedConfig,
-} from "#project/config/index.ts";
-import { runSync } from "#project/sync/index.ts";
+} from "#project/config";
+import { runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
-import type { SourceDeclaration, TagDeclaration } from "#project/docs/index.ts";
+import type { SourceDeclaration, TagDeclaration } from "#project/docs";
 
 const relationTags: readonly TagDeclaration[] = [
   {

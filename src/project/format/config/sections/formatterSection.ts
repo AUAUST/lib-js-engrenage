@@ -1,5 +1,5 @@
-import { declareSection } from "#foundation/options/index.ts";
-import { selectEntry, type ConfigResolver } from "#project/config/index.ts";
+import { declareSection } from "#foundation/options";
+import { selectEntry, type ConfigResolver } from "#project/config";
 import { formatSchema } from "#project/format/config/schemas/formatSchema.ts";
 import type { FormatterEntry } from "#project/format/ports/FormatterEntry.ts";
 

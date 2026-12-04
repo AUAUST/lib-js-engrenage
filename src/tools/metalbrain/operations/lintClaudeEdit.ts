@@ -4,11 +4,8 @@ import {
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index.ts";
-import {
-  loadValidatedConfig,
-  type LoadedConfig,
-} from "#project/config/index.ts";
+} from "#metalbrain/runtimes";
+import { loadValidatedConfig, type LoadedConfig } from "#project/config";
 import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError.ts";
 import type { File } from "#types/File.ts";
 
@@ -26,7 +23,7 @@ async function describeEdit(
   const {
     formatAdvisoryMessages,
     listAdvisoryMessages,
-  } = await import("#tools/eslint/index.ts");
+  } = await import("#tools/eslint");
 
   try {
     return formatAdvisoryMessages(

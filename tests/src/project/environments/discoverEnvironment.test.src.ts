@@ -2,15 +2,12 @@ import { execFileSync } from "node:child_process";
 
 import { describe, expect, test } from "vitest";
 
-import {
-  createProjectConfig,
-  type ConfigResolver,
-} from "#project/config/index.ts";
+import { createProjectConfig, type ConfigResolver } from "#project/config";
 import {
   discoverDeclaredEnvironment,
   discoverEnvironment,
   listEnvironmentEntries,
-} from "#project/environments/index.ts";
+} from "#project/environments";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 

@@ -1,5 +1,5 @@
 import type { ToolRuns } from "#workflows/cli/types/ToolRuns.ts";
-import type { LoadedConfig } from "#workflows/config/index.ts";
+import type { LoadedConfig } from "#workflows/config";
 
 /**
  * Resolves the arguments of a tool command's binary from the command's own: one

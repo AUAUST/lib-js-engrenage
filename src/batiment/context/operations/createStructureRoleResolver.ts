@@ -5,7 +5,6 @@ import { freeze, record } from "@auaust/toolkit/object";
 
 import { listStructureFiles } from "#batiment/context/operations/listStructureFiles.ts";
 import { listStructureFilesAtAnyDepth } from "#batiment/context/operations/listStructureFilesAtAnyDepth.ts";
-import { noRoles } from "#batiment/roles/constants.ts";
 import {
   fillRolePlaceholders,
   isLocatedRoleFile,
@@ -14,7 +13,8 @@ import {
   type ResolvedRoles,
   type RoleLocation,
   type RoleRegistry,
-} from "#batiment/roles/index.ts";
+} from "#batiment/roles";
+import { noRoles } from "#batiment/roles/constants.ts";
 import {
   constrainsFileRole,
   getLocalRoleName,
@@ -23,8 +23,8 @@ import {
   matchFileRole,
   type StructureNode,
   type StructureParent,
-} from "#batiment/structure/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#batiment/structure";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 import type { Glob } from "#types/Glob.ts";
 

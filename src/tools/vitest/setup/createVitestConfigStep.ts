@@ -1,9 +1,5 @@
 import { engrenage, vite, vitest } from "#constants";
-import {
-  createConfigModule,
-  hasConfigFile,
-  type Step,
-} from "#project/steps/index.ts";
+import { createConfigModule, hasConfigFile, type Step } from "#project/steps";
 
 export function createVitestConfigStep(): Step {
   const file = `${vitest}.config.ts`;

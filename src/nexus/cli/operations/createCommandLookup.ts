@@ -3,7 +3,7 @@ import { join } from "@auaust/toolkit/array";
 import { freeze, get } from "@auaust/toolkit/object";
 import { capitalize } from "@auaust/toolkit/string";
 
-import { loadLazy } from "#foundation/modules/index.ts";
+import { loadLazy } from "#foundation/modules";
 import { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";

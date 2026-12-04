@@ -1,4 +1,4 @@
-import { listCodeRanges } from "#foundation/markdown/index.ts";
+import { listCodeRanges } from "#foundation/markdown";
 import { agentLogFiles } from "#metalbrain/logs/constants.ts";
 import type { File } from "#types/File.ts";
 

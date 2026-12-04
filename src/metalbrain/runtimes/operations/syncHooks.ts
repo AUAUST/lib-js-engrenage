@@ -2,16 +2,16 @@ import { array, boolean, looseObject, optional, record, string } from "valibot";
 
 import { object } from "@auaust/toolkit";
 
-import { emptyObjectFile } from "#foundation/json/constants.ts";
 import {
   readJsonValue,
   writeJsonValue,
   type JsonIndentation,
-} from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+} from "#foundation/json";
+import { emptyObjectFile } from "#foundation/json/constants.ts";
+import { validate } from "#foundation/options";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { HookDefinition } from "#metalbrain/runtimes/types/HookDefinition.ts";
 import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
 import type { File } from "#types/File.ts";

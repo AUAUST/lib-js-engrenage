@@ -1,4 +1,5 @@
-import { entries } from "@auaust/toolkit/object";
+import { toSorted } from "@auaust/toolkit/array";
+import { entries, getOwn } from "@auaust/toolkit/object";
 
 import { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget.ts";
 
@@ -11,22 +12,29 @@ export function resolveSubpathImport(
   imports: Readonly<Record<string, unknown>>,
   specifier: string,
 ): string | undefined {
-  for (const [pattern, conditions] of entries(imports)) {
+  const exact = getOwn(imports, specifier);
+
+  if (exact !== undefined) {
+    return resolveImportTarget(exact);
+  }
+
+  const patterns = toSorted(
+    entries(imports).filter(([pattern]) => pattern.includes("*")),
+    ([first], [second]) => {
+      return (
+        second.indexOf("*") - first.indexOf("*") || second.length - first.length
+      );
+    },
+  );
+
+  for (const [pattern, conditions] of patterns) {
     const target = resolveImportTarget(conditions);
 
     if (target === undefined) {
       continue;
     }
 
-    const [prefix = "", suffix, ...rest] = pattern.split("*");
-
-    if (suffix === undefined) {
-      if (pattern === specifier) {
-        return target;
-      }
-
-      continue;
-    }
+    const [prefix = "", suffix = "", ...rest] = pattern.split("*");
 
     if (
       rest.length === 0 &&

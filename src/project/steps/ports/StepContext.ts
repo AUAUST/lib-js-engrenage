@@ -1,14 +1,10 @@
 import type { JSONPath } from "jsonc-parser";
 
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { JsonValue } from "#foundation/json/index.ts";
-import type { Reporter } from "#nexus/reports/index.ts";
-import type {
-  ConfigKey,
-  ConfigSections,
-  LoadedConfig,
-} from "#project/config/index.ts";
-import type { ResolvedTraits } from "#project/presets/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { JsonValue } from "#foundation/json";
+import type { Reporter } from "#nexus/reports";
+import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
+import type { ResolvedTraits } from "#project/presets";
 import type { Prompter } from "#project/steps/ports/Prompter.ts";
 import type { Invocation } from "#project/steps/types/Invocation.ts";
 import type { PackageName } from "#types/PackageName.ts";

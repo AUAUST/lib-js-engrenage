@@ -1,6 +1,6 @@
 import { array } from "valibot";
 
-import { declare } from "#foundation/options/index.ts";
+import { declare } from "#foundation/options";
 import { extensionOptionSchema } from "#project/config/config/schemas/extensionOptionSchema.ts";
 
 export const extensionsSchema = declare(array(extensionOptionSchema), {

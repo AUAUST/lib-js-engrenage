@@ -2,7 +2,7 @@ import {
   readProjectPnpmVersion,
   readSharedPnpmRange,
   type PackageJson,
-} from "#project/package/index.ts";
+} from "#project/package";
 import { onlyAllowScript, upgradeCommand } from "#tools/pnpm/constants.ts";
 import { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus.ts";
 

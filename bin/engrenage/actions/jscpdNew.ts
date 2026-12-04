@@ -1,6 +1,6 @@
-import { getRunContext } from "#nexus/cli/index.ts";
-import { reportClones } from "#tools/jscpd/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { getRunContext } from "#nexus/cli";
+import { reportClones } from "#tools/jscpd";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (reference: string): Promise<void> {
   const report = await reportClones(await loadRunConfig(), {

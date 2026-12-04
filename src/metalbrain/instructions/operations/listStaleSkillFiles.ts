@@ -2,7 +2,7 @@ import { posix } from "node:path";
 
 import { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 import { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types/File.ts";
 
 /**

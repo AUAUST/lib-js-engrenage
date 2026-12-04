@@ -1,6 +1,6 @@
 import type { ResolvedCodeEnvironment } from "#project/environments/types/ResolvedCodeEnvironment.ts";
 import type { ResolvedTestsPatterns } from "#project/environments/types/ResolvedTestsPatterns.ts";
-import type { ResolvedEnvironmentTsconfig } from "#project/tsconfig/index.ts";
+import type { ResolvedEnvironmentTsconfig } from "#project/tsconfig";
 import type { Directory } from "#types/Directory.ts";
 import type { Globs } from "#types/Globs.ts";
 

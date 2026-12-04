@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createProjectConfig } from "#project/config/index.ts";
+import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestGithubClient } from "#tests/utils/createTestGithubClient.ts";
 import { respondJson } from "#tests/utils/respondJson.ts";

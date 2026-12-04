@@ -1,9 +1,9 @@
 import {
   ensureGithubSnapshot,
   resolveCurrentRepository,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 import { backlogFallbackHint } from "#tools/github/issues/drafts/constants.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 
 export async function resolveDraftsContext(

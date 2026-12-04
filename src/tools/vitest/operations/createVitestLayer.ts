@@ -1,8 +1,8 @@
 import { value } from "@auaust/toolkit";
 
 import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { ConfigEnv, ConfigLayer } from "#tools/vite/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { ConfigEnv, ConfigLayer } from "#tools/vite";
 import type { Options } from "#tools/vitest/types/Options.ts";
 import type { Resolvable } from "#types/Resolvable.ts";
 

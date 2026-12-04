@@ -1,12 +1,9 @@
 import { map } from "@auaust/toolkit/array";
 
-import {
-  toTsconfigSpecifier,
-  type TsconfigTarget,
-} from "#project/tsconfig/index.ts";
+import { toTsconfigSpecifier, type TsconfigTarget } from "#project/tsconfig";
 import { partitionInstanceTsconfigs } from "#tools/typescript/operations/partitionInstanceTsconfigs.ts";
-import type { JsonEdit } from "#foundation/json/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { JsonEdit } from "#foundation/json";
+import type { LoadedConfig } from "#project/config";
 
 export async function produceTsconfigSolution(
   config: LoadedConfig,

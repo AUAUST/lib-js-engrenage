@@ -7,18 +7,18 @@ import { entries, freeze, getOwn, values } from "@auaust/toolkit/object";
 import {
   getFileEnvironment,
   type EnvironmentPlacements,
-} from "#batiment/environments/index.ts";
+} from "#batiment/environments";
 import {
   entryRoleName,
   indexRoleName,
   noRoles,
 } from "#batiment/roles/constants.ts";
-import { rootScope } from "#batiment/scopes/constants.ts";
 import {
   listNamespaces,
   type ScopeTree,
   type TestVariant,
-} from "#batiment/scopes/index.ts";
+} from "#batiment/scopes";
+import { rootScope } from "#batiment/scopes/constants.ts";
 import { classifyEntityFile } from "#batiment/structure/utils/classifyEntityFile.ts";
 import { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
 import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
@@ -29,8 +29,8 @@ import { inheritPublicRoles } from "#batiment/structure/utils/inheritPublicRoles
 import { isPublicRole } from "#batiment/structure/utils/isPublicRole.ts";
 import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
 import { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles.ts";
-import { resolve, toPosixPath } from "#foundation/filesystem/index.ts";
-import type { ResolvedRoles } from "#batiment/roles/index.ts";
+import { resolve, toPosixPath } from "#foundation/filesystem";
+import type { ResolvedRoles } from "#batiment/roles";
 import type { EntityIndex } from "#batiment/structure/apis/EntityIndex.ts";
 import type { Entity } from "#batiment/structure/types/Entity.ts";
 import type { LocatedEntity } from "#batiment/structure/types/LocatedEntity.ts";

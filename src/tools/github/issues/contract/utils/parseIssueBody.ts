@@ -1,8 +1,4 @@
-import {
-  splitSections,
-  stripCode,
-  stripComments,
-} from "#foundation/markdown/index.ts";
+import { splitSections, stripCode, stripComments } from "#foundation/markdown";
 import {
   partSeparator,
   qualifiedReferenceSource,

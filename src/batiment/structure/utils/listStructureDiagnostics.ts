@@ -3,7 +3,7 @@ import { flatMap } from "@auaust/toolkit/array";
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 import { listSharedPathDiagnostics } from "#batiment/structure/utils/listSharedPathDiagnostics.ts";
 import { renderCardinalityViolation } from "#batiment/structure/utils/renderCardinalityViolation.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
 import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
 import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
 

@@ -1,4 +1,4 @@
-import { ensureIncludes } from "#foundation/processes/index.ts";
+import { ensureIncludes } from "#foundation/processes";
 import { nativeConfigLoader } from "#tools/vite/constants.ts";
 
 /**

@@ -5,12 +5,12 @@ import {
   getSharedFiles,
   parseInstruction,
   resolveAgentReference,
-} from "#metalbrain/instructions/index.ts";
+} from "#metalbrain/instructions";
 import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
-import type { DirectiveFill, LoadedConfig } from "#project/config/index.ts";
+import type { DirectiveFill, LoadedConfig } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

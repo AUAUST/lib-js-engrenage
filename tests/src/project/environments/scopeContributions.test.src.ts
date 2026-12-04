@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import {
   createProjectConfig,
   type Extension,
   type RawConfig,
-} from "#project/config/index.ts";
+} from "#project/config";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 

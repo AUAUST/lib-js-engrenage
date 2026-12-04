@@ -1,3 +1,3 @@
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 
 export type IssueWriteRecorder = (location: IssueLocation) => void;

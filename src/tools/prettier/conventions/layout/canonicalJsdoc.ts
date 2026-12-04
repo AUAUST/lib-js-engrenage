@@ -9,8 +9,8 @@ import {
   printJsdoc,
   type JsdocBlock,
   type JsdocTag,
-} from "#foundation/jsdoc/index.ts";
-import { splitDocTag, type TagDeclaration } from "#project/docs/index.ts";
+} from "#foundation/jsdoc";
+import { splitDocTag, type TagDeclaration } from "#project/docs";
 import { wrapParagraph } from "#tools/prettier/utils/wrapParagraph.ts";
 import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
 import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";

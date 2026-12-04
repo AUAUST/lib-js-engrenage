@@ -1,10 +1,10 @@
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
-import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
 import {
   parseStem,
   resolveStem,
   type DraftReference,
-} from "#tools/github/issues/reads/index.ts";
+} from "#tools/github/issues/reads";
+import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 
 function parseSlug(argument: string): DraftReference | undefined {

@@ -3,11 +3,11 @@ import { cancel, isCancel, multiselect } from "@clack/prompts";
 import {
   addAgentRules,
   getMissingRuleTemplates,
-} from "#metalbrain/instructions/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
-import { loadAgentInputs } from "#tools/metalbrain/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+} from "#metalbrain/instructions";
+import { getRunContext } from "#nexus/cli";
+import { settleChanges } from "#project/sync";
+import { loadAgentInputs } from "#tools/metalbrain";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (name?: string): Promise<void> {
   const config = await loadRunConfig();

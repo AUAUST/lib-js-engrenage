@@ -1,4 +1,4 @@
-import type { RankedTarget } from "#batiment/effects/index.ts";
+import type { RankedTarget } from "#batiment/effects";
 
 export interface RankedUnit {
   unit: string;

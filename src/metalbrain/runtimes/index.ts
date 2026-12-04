@@ -37,7 +37,7 @@ export {
   thoroughnessLevels,
   toFailOpenOutput,
   toHookOutput,
-} from "#metalbrain/runtimes/hooks/index.ts";
+} from "#metalbrain/runtimes/hooks";
 
 // @barrel operations
 export { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";

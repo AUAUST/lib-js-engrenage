@@ -1,6 +1,6 @@
 import { entries } from "@auaust/toolkit/object";
 
-import type { PathAliases } from "#project/tsconfig/index.ts";
+import type { PathAliases } from "#project/tsconfig";
 import type { Entries } from "#tools/tsdown/types/Entries.ts";
 
 /**

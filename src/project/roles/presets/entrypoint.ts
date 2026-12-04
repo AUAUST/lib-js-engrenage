@@ -1,5 +1,5 @@
+import { createRolePreset } from "#batiment/roles";
 import { entryRoleName } from "#batiment/roles/constants.ts";
-import { createRolePreset } from "#batiment/roles/index.ts";
 
 /**
  * Preset of the role of `entry.ts` files, named `entrypoint`; structure reads

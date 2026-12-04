@@ -2,20 +2,17 @@ import { isArray, isString, iterable } from "@auaust/toolkit";
 import { filter, toArray } from "@auaust/toolkit/array";
 
 import { engrenage } from "#constants";
-import { resolveListOption } from "#foundation/options/index.ts";
+import { resolveListOption } from "#foundation/options";
+import { includesEsLibrary, type Runtime } from "#project/baseline";
 import { apiLibraryGroups } from "#project/baseline/constants.ts";
-import { includesEsLibrary, type Runtime } from "#project/baseline/index.ts";
-import {
-  readTsconfigValue,
-  type TsconfigTarget,
-} from "#project/tsconfig/index.ts";
+import { readTsconfigValue, type TsconfigTarget } from "#project/tsconfig";
 import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution.ts";
 import { resolveTsconfigLibrary } from "#tools/typescript/operations/resolveTsconfigLibrary.ts";
 import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
-import type { JsonEdit } from "#foundation/json/index.ts";
-import type { Reporter } from "#nexus/reports/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { ResolvedExecution } from "#project/environments/index.ts";
+import type { JsonEdit } from "#foundation/json";
+import type { Reporter } from "#nexus/reports";
+import type { LoadedConfig } from "#project/config";
+import type { ResolvedExecution } from "#project/environments";
 import type { Directory } from "#types/Directory.ts";
 
 const apiTypesPrefix = `${engrenage}/apis/`;

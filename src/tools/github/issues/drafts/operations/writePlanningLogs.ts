@@ -3,13 +3,13 @@ import {
   readPlanningLog,
   renderPlanningLog,
   type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import {
   refreshIssue,
   type IssueWriteRecorder,
-} from "#tools/github/issues/reads/index.ts";
-import { writeIssueComment } from "#tools/github/issues/writes/index.ts";
-import type { GithubClient } from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/reads";
+import { writeIssueComment } from "#tools/github/issues/writes";
+import type { GithubClient } from "#tools/github/issues/api";
 import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog.ts";
 
 /**

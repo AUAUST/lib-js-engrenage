@@ -2,7 +2,7 @@ import {
   isMissingResource,
   splitRepository,
   type GithubAccess,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 
 export async function findMissingReferences(
   { repository, client }: GithubAccess,

@@ -1,7 +1,7 @@
-import { getRunContext } from "#nexus/cli/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
-import { createGithubClient, pruneLabels } from "#tools/github/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { getRunContext } from "#nexus/cli";
+import { settleChanges } from "#project/sync";
+import { createGithubClient, pruneLabels } from "#tools/github";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();

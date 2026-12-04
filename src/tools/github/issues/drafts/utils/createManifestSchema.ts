@@ -17,13 +17,13 @@ import {
 
 import { record } from "@auaust/toolkit/object";
 
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import {
   findContractMeaning,
   findTypeMeaning,
   type ContractNames,
   type IssueType,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import {
   claimStates,
   draftStates,
@@ -31,7 +31,7 @@ import {
 } from "#tools/github/issues/drafts/constants.ts";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
-import type { GithubSnapshot } from "#tools/github/issues/api/index.ts";
+import type { GithubSnapshot } from "#tools/github/issues/api";
 import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
 import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
 

@@ -1,11 +1,11 @@
 import { getOwn } from "@auaust/toolkit/object";
 
 import { createEnvironmentTsconfig } from "#project/environments/operations/createEnvironmentTsconfig.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type {
   ResolvedEnvironmentTsconfig,
   TsconfigKey,
-} from "#project/tsconfig/index.ts";
+} from "#project/tsconfig";
 
 /**
  * The tsconfig of `key`: the `tests.dist` variant's from the tests options, any

@@ -7,7 +7,7 @@ import { entries } from "@auaust/toolkit/object";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { resolvePrettierAllArguments } from "#tools/prettier/index.ts";
+import { resolvePrettierAllArguments } from "#tools/prettier";
 
 const files = {
   "engrenage.config.ts": 'export default { workspaces: { globs: { "packages/*": { name: "@scope/{dir}" } } } };\n',

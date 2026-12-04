@@ -1,4 +1,4 @@
-import type { ManagedListOption } from "#foundation/options/index.ts";
+import type { ManagedListOption } from "#foundation/options";
 
 /**
  * The tsconfig fields a project configures per file: a list option set to `false`

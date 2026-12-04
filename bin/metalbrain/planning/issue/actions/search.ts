@@ -1,10 +1,10 @@
-import { getRunContext } from "#nexus/cli/index.ts";
+import { getRunContext } from "#nexus/cli";
 import {
   renderIssueSearch,
   searchIssues,
   type IssueSearchState,
-} from "#tools/github/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+} from "#tools/github";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   query: string | undefined,

@@ -1,8 +1,8 @@
 import type { EnvironmentDiscovery } from "#batiment/context/types/EnvironmentDiscovery.ts";
 import type { ExpectedWorkspaces } from "#batiment/context/types/ExpectedWorkspaces.ts";
 import type { NamespaceDiscovery } from "#batiment/context/types/NamespaceDiscovery.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
-import type { DiscoveredWorkspace, ScopeTree } from "#batiment/scopes/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
+import type { DiscoveredWorkspace, ScopeTree } from "#batiment/scopes";
 import type { Directory } from "#types/Directory.ts";
 import type { Globs } from "#types/Globs.ts";
 

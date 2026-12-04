@@ -9,10 +9,10 @@ import {
   option,
   type ProgramDeclaration,
   type RunSlot,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
 import { useFailingProgram } from "#tests/utils/useFailingProgram.ts";
-import type { ReportEntry } from "#nexus/reports/index.ts";
+import type { ReportEntry } from "#nexus/reports";
 
 const { getReporter, createProgram, printed } = useFailingProgram();
 

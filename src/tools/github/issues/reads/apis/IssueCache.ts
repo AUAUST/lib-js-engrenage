@@ -1,4 +1,4 @@
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy.ts";
 import type { LocatedCopy } from "#tools/github/issues/reads/types/LocatedCopy.ts";
 import type { StoredCopy } from "#tools/github/issues/reads/types/StoredCopy.ts";

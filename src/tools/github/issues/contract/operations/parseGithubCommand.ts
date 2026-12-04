@@ -7,7 +7,7 @@ import {
   readShellLiteral,
   type ShellCommand,
   type ShellWord,
-} from "#foundation/shell/index.ts";
+} from "#foundation/shell";
 import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
 import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest.ts";
 import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint.ts";

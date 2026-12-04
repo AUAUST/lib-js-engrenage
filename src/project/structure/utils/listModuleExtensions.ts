@@ -1,6 +1,6 @@
 import { toDeduplicated } from "@auaust/toolkit/array";
 
-import type { LanguageEntry } from "#project/environments/index.ts";
+import type { LanguageEntry } from "#project/environments";
 
 /**
  * The extensions of `languages` whose files are modules, in their order.

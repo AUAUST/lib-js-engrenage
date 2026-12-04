@@ -1,7 +1,7 @@
 import { settingsFile } from "#tools/vscode/constants.ts";
 import { syncVscodeFiles } from "#tools/vscode/setup/syncVscodeFiles.ts";
 import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
-import type { Step } from "#project/steps/index.ts";
+import type { Step } from "#project/steps";
 
 export function createVscodeSettingsStep(): Step {
   return {

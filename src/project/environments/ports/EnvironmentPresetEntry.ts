@@ -1,5 +1,5 @@
-import type { EnvironmentPreset } from "#batiment/environments/index.ts";
-import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { EnvironmentPreset } from "#batiment/environments";
+import type { EntryShape } from "#foundation/extensions";
 import type { Execution } from "#project/environments/types/Execution.ts";
 
 /**

@@ -5,7 +5,7 @@ import {
   writeJsonValue,
   type JsonIndentation,
   type JsonValue,
-} from "#foundation/json/index.ts";
+} from "#foundation/json";
 import { packageJsonPropertyOrder } from "#project/package/constants.ts";
 import type { File } from "#types/File.ts";
 

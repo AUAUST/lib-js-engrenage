@@ -1,5 +1,5 @@
-import { loadLazy } from "#foundation/modules/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { loadLazy } from "#foundation/modules";
+import type { LoadedConfig } from "#project/config";
 import type { Formatter } from "#project/format/ports/Formatter.ts";
 
 /**

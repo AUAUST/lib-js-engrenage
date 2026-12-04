@@ -3,9 +3,9 @@ import {
   findNamespaceViolations,
   findRecordViolations,
   throwViolations,
-} from "#metalbrain/records/index.ts";
-import { hasPreferredAgents } from "#metalbrain/runtimes/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#metalbrain/records";
+import { hasPreferredAgents } from "#metalbrain/runtimes";
+import type { LoadedConfig } from "#project/config";
 
 export async function checkRecords(config: LoadedConfig): Promise<void> {
   const agents = await config.resolve("agents");

@@ -1,4 +1,4 @@
-import { isJsdocComment } from "#foundation/jsdoc/index.ts";
+import { isJsdocComment } from "#foundation/jsdoc";
 import type { SourceComment } from "#tools/eslint/types/SourceComment.ts";
 
 export function isJsdocBlock(comment: SourceComment): boolean {

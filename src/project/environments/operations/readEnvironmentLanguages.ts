@@ -1,9 +1,6 @@
-import {
-  memoizeByContext,
-  type ConfigResolver,
-} from "#project/config/index.ts";
+import { memoizeByContext, type ConfigResolver } from "#project/config";
 import { selectLanguages } from "#project/environments/operations/selectLanguages.ts";
-import type { RegisteredEnvironment } from "#batiment/environments/index.ts";
+import type { RegisteredEnvironment } from "#batiment/environments";
 import type { EnvironmentLanguage } from "#project/environments/types/EnvironmentLanguage.ts";
 
 const readsFor = memoizeByContext(() => {

@@ -1,12 +1,9 @@
 import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
-import { registerRoles, type RoleRegistry } from "#batiment/roles/index.ts";
-import type {
-  DomainDeclaration,
-  NamespaceDeclaration,
-} from "#batiment/scopes/index.ts";
+import { registerRoles, type RoleRegistry } from "#batiment/roles";
+import type { DomainDeclaration, NamespaceDeclaration } from "#batiment/scopes";
 import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
-import type { ValueOrigin } from "#foundation/options/index.ts";
+import type { ValueOrigin } from "#foundation/options";
 import type { Directory } from "#types/Directory.ts";
 
 const namespaceRoot = ".";

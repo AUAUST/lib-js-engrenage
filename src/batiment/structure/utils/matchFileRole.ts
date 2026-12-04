@@ -2,12 +2,12 @@ import { matchesGlob } from "node:path";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { indexRoleName } from "#batiment/roles/constants.ts";
 import {
   getIndexFile,
   listStaticFileGlobs,
   type ResolvedRoles,
-} from "#batiment/roles/index.ts";
+} from "#batiment/roles";
+import { indexRoleName } from "#batiment/roles/constants.ts";
 import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole.ts";
 import type { Globs } from "#types/Globs.ts";
 

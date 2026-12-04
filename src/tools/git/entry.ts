@@ -1,1 +1,1 @@
-export type { GitInput, ResolvedGit } from "#tools/git/index.ts";
+export type { GitInput, ResolvedGit } from "#tools/git";

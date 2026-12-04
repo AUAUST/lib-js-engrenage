@@ -1,6 +1,6 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { listBlocks, type MarkdownBlock } from "#foundation/markdown/index.ts";
+import { listBlocks, type MarkdownBlock } from "#foundation/markdown";
 import {
   chainSeparator,
   entrySectionLeadLimit,

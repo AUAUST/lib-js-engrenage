@@ -11,7 +11,7 @@ import {
   rankDocuments,
   type DocumentField,
   type QueryLeaf,
-} from "#foundation/matching/index.ts";
+} from "#foundation/matching";
 
 interface Note {
   readonly title: string;

@@ -3,7 +3,7 @@ import {
   changesetDirectory,
   changesetsCli,
 } from "#tools/changesets/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Active when `@changesets/cli` is installed; owns the changelogs and the

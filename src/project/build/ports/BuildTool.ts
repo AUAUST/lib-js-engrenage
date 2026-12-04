@@ -1,5 +1,5 @@
-import type { EffectGlobals, EffectRanks } from "#batiment/effects/index.ts";
-import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { EffectGlobals, EffectRanks } from "#batiment/effects";
+import type { EntryShape } from "#foundation/extensions";
 import type { Directory } from "#types/Directory.ts";
 import type { PackageName } from "#types/PackageName.ts";
 

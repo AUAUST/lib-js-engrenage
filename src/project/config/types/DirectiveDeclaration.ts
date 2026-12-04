@@ -1,4 +1,4 @@
-import type { Loadable } from "#foundation/modules/index.ts";
+import type { Loadable } from "#foundation/modules";
 import type { DirectiveFill } from "#project/config/types/DirectiveFill.ts";
 import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
 import type { File } from "#types/File.ts";

@@ -39,7 +39,7 @@ function within(files: readonly string[], directory: string, except?: string) {
 describe("lazy loading", () => {
   test("loads only the extensions and constants of the domains a config reads through its registry", async () => {
     const files = await recordLoadedFiles(
-      `const { loadConfig } = await import("#project/config/index.ts");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nconfig.context.registry.list("slots");`,
+      `const { loadConfig } = await import("#project/config");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nconfig.context.registry.list("slots");`,
     );
 
     expect(files).toContain("src/tools/git/extension.ts");
@@ -55,7 +55,7 @@ describe("lazy loading", () => {
 
   test("loads no tool engine while locating the file resources", async () => {
     const files = await recordLoadedFiles(
-      `const { loadConfig } = await import("#project/config/index.ts");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.resolve("resources");`,
+      `const { loadConfig } = await import("#project/config");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.resolve("resources");`,
     );
 
     const engines = /^src\/tools\/[^/]+\/(?:setup|adapters|plugins|conventions|rules)\/|(?:^|\/)node_modules\/(?:eslint|prettier|tsdown|vite|jscpd)\//u;
@@ -79,7 +79,7 @@ describe("lazy loading", () => {
 
   test("loads no gate run while listing the gate steps", async () => {
     const files = await recordLoadedFiles(
-      `const { loadConfig } = await import("#project/config/index.ts");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.context.registry.contributions("gate.steps", config);`,
+      `const { loadConfig } = await import("#project/config");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.context.registry.contributions("gate.steps", config);`,
     );
 
     const contributors = [

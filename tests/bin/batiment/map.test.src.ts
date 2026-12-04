@@ -4,7 +4,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import batiment from "#bin/batiment/index.ts";
+import batiment from "#bin/batiment";
 
 const files = {
   "package.json": '{ "name": "project", "type": "module" }',

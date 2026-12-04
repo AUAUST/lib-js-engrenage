@@ -12,14 +12,14 @@ import {
 import { isString } from "@auaust/toolkit";
 import { record } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options/index.ts";
+import { validate } from "#foundation/options";
 import {
   readApiIssue,
   readApiRepository,
   splitRepository,
   type GithubAccess,
-} from "#tools/github/issues/api/index.ts";
-import { readFieldValues } from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/api";
+import { readFieldValues } from "#tools/github/issues/contract";
 import { listPageSize } from "#tools/github/issues/reads/constants.ts";
 import type { CachedComment } from "#tools/github/issues/reads/types/CachedComment.ts";
 import type { CachedList } from "#tools/github/issues/reads/types/CachedList.ts";

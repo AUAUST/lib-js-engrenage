@@ -1,4 +1,4 @@
-import type { Plugin } from "#tools/eslint/index.ts";
+import type { Plugin } from "#tools/eslint";
 
 export interface RuleSource {
   name: string;

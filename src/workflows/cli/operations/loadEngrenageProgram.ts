@@ -6,10 +6,10 @@ import {
   type CommandDeclaration,
   type ProgramLaunch,
   type RunFailure,
-} from "#nexus/cli/index.ts";
-import { createReporter, filterReports } from "#nexus/reports/index.ts";
-import { detectPrinter } from "#nexus/scenarios/index.ts";
-import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus/index.ts";
+} from "#nexus/cli";
+import { createReporter, filterReports } from "#nexus/reports";
+import { detectPrinter } from "#nexus/scenarios";
+import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
 
 /**

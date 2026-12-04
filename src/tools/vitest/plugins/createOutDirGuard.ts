@@ -1,5 +1,5 @@
-import { isWithin } from "#foundation/filesystem/index.ts";
-import type { Plugin } from "#tools/vite/index.ts";
+import { isWithin } from "#foundation/filesystem";
+import type { Plugin } from "#tools/vite";
 import type { Directory } from "#types/Directory.ts";
 import type { PackageName } from "#types/PackageName.ts";
 

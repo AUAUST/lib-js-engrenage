@@ -13,8 +13,8 @@ import {
 import { map, sort } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
 
-import { resolveWithin } from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { resolveWithin } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants.ts";
 import {
   githubSnapshotFile,
@@ -23,8 +23,8 @@ import {
 import { fetchRepositoryLabels } from "#tools/github/issues/api/operations/fetchRepositoryLabels.ts";
 import { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScopes.ts";
 import { splitRepository } from "#tools/github/issues/api/utils/splitRepository.ts";
-import type { Reporter } from "#nexus/reports/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { Reporter } from "#nexus/reports";
+import type { ConfigResolver } from "#project/config";
 import type { GithubClient } from "#tools/github/issues/api/types/GithubClient.ts";
 import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot.ts";
 

@@ -1,9 +1,9 @@
 import { compose } from "@auaust/toolkit/composer";
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { resolveEnvironment } from "#project/environments/operations/resolveEnvironment.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { ResolvedBin } from "#project/environments/types/ResolvedBin.ts";
 
 export const binSection = declareSection({

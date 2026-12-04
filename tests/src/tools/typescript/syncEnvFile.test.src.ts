@@ -4,7 +4,7 @@ import { createProjectConfig } from "#project/config/operations/createProjectCon
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
-import { define } from "#workflows/config/index.ts";
+import { define } from "#workflows/config";
 
 async function createProject(
   input: Record<string, unknown>,

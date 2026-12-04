@@ -1,11 +1,8 @@
-import {
-  createPackageJson,
-  readSharedPnpmRange,
-} from "#project/package/index.ts";
+import { createPackageJson, readSharedPnpmRange } from "#project/package";
 import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
 import { writePnpmDeclaration } from "#tools/pnpm/operations/writePnpmDeclaration.ts";
 import { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus.ts";
-import type { Step } from "#project/steps/index.ts";
+import type { Step } from "#project/steps";
 
 export function createPnpmStep(): Step {
   return {

@@ -1,4 +1,4 @@
-import { command } from "#nexus/cli/index.ts";
+import { command } from "#nexus/cli";
 
 export default command({
   name: "batiment",

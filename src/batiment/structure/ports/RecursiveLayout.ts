@@ -1,4 +1,4 @@
-import type { Role } from "#batiment/roles/index.ts";
+import type { Role } from "#batiment/roles";
 
 /**
  * A tree of nodes: every directory that is no role is a node.

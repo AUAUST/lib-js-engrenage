@@ -1,7 +1,7 @@
 import { externalWriteLog } from "#tools/github/issues/contract/constants.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { isExternalWrite } from "#tools/github/issues/drafts/utils/isExternalWrite.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog.ts";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";

@@ -2,7 +2,7 @@ import { detectScenario } from "#nexus/scenarios/operations/detectScenario.ts";
 import { loadScenarioPrinter } from "#nexus/scenarios/operations/loadScenarioPrinter.ts";
 import { nexusDetectors } from "#nexus/scenarios/operations/nexusDetectors.ts";
 import { nexusScenarios } from "#nexus/scenarios/operations/nexusScenarios.ts";
-import type { Printer } from "#nexus/reports/index.ts";
+import type { Printer } from "#nexus/reports";
 import type { ScenarioDetector } from "#nexus/scenarios/types/ScenarioDetector.ts";
 import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
 

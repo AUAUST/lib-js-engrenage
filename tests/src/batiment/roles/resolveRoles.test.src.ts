@@ -2,13 +2,13 @@ import { describe, expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { resolveEffects, type EffectLevel } from "#batiment/effects/index.ts";
+import { resolveEffects, type EffectLevel } from "#batiment/effects";
 import {
   createRolePreset,
   getIndexFile,
   resolveRoles,
   type Role,
-} from "#batiment/roles/index.ts";
+} from "#batiment/roles";
 import {
   adapters,
   constants,
@@ -16,7 +16,7 @@ import {
   index,
   types,
   utils,
-} from "#project/roles/index.ts";
+} from "#project/roles";
 
 function resolve({
   roles,

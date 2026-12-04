@@ -1,4 +1,4 @@
-import type { JsonValue } from "#foundation/json/index.ts";
+import type { JsonValue } from "#foundation/json";
 
 // @debt same JSON round-trip as serialize in defineSchema; one shared JSON-value converter could serve both
 export function toJsonValue(value: unknown, subject: string): JsonValue {

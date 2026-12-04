@@ -10,11 +10,8 @@ import {
 
 import { isArray } from "@auaust/toolkit";
 
-import { validate } from "#foundation/options/index.ts";
-import {
-  readApiRepository,
-  splitRepository,
-} from "#tools/github/issues/api/index.ts";
+import { validate } from "#foundation/options";
+import { readApiRepository, splitRepository } from "#tools/github/issues/api";
 import { fetchIssueParent } from "#tools/github/issues/contract/operations/fetchIssueParent.ts";
 import { readFieldValues } from "#tools/github/issues/contract/utils/readFieldValues.ts";
 import type { FetchedIssue } from "#tools/github/issues/contract/types/FetchedIssue.ts";

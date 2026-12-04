@@ -2,7 +2,7 @@ import { findPackageJSON } from "node:module";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { pathExists, resolve } from "#foundation/filesystem/index.ts";
+import { pathExists, resolve } from "#foundation/filesystem";
 import { linksFile } from "#tools/pnpm/constants.ts";
 import type { Directory } from "#types/Directory.ts";
 

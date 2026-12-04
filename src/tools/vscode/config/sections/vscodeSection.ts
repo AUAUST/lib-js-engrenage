@@ -1,4 +1,4 @@
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { vscodeSchema } from "#tools/vscode/config/schemas/vscodeSchema.ts";
 import type { ResolvedVscode } from "#tools/vscode/types/ResolvedVscode.ts";
 

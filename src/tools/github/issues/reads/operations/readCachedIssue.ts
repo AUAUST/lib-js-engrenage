@@ -2,7 +2,7 @@ import { issueCacheLifetime } from "#tools/github/issues/reads/constants.ts";
 import { createIssueCache } from "#tools/github/issues/reads/operations/createIssueCache.ts";
 import { findIssueStem } from "#tools/github/issues/reads/utils/findIssueStem.ts";
 import { locateDraft } from "#tools/github/issues/reads/utils/locateDraft.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
 import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext.ts";
 

@@ -1,13 +1,13 @@
 import { compose } from "@auaust/toolkit/composer";
 import { freeze } from "@auaust/toolkit/object";
 
-import { locateFile, type ConfigResolver } from "#project/config/index.ts";
+import { locateFile, type ConfigResolver } from "#project/config";
 import {
   resolveTsconfig,
   type ResolvedEnvironmentTsconfig,
   type ResolvedEnvironmentTsconfigOption,
   type TsconfigKey,
-} from "#project/tsconfig/index.ts";
+} from "#project/tsconfig";
 import type { File } from "#types/File.ts";
 
 /**

@@ -2,8 +2,8 @@ import { listReferenceFiles } from "#metalbrain/instructions/operations/listRefe
 import { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
 import { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
 import { relocateInstructionReference } from "#metalbrain/instructions/utils/relocateInstructionReference.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { Reporter } from "#nexus/reports/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { Reporter } from "#nexus/reports";
 import type { Directory } from "#types/Directory.ts";
 import type { Globs } from "#types/Globs.ts";
 

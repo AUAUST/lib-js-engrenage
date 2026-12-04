@@ -1,4 +1,4 @@
-import { splitSections } from "#foundation/markdown/index.ts";
+import { splitSections } from "#foundation/markdown";
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
 
 /**

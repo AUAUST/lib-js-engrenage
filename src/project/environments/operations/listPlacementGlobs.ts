@@ -1,8 +1,8 @@
-import { getEnvironmentCoverage } from "#batiment/environments/index.ts";
-import { filesIn } from "#foundation/filesystem/index.ts";
+import { getEnvironmentCoverage } from "#batiment/environments";
+import { filesIn } from "#foundation/filesystem";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
 import { listLanguageFiles } from "#project/environments/utils/listLanguageFiles.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { Directories } from "#types/Directories.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { Globs } from "#types/Globs.ts";

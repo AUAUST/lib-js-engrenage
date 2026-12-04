@@ -7,10 +7,10 @@ import {
   createScopeTree,
   getNamespaceId,
   listNamespaces,
-} from "#batiment/scopes/index.ts";
+} from "#batiment/scopes";
 import { reconcileEnvironmentDirs } from "#batiment/scopes/utils/reconcileEnvironmentDirs.ts";
-import { resolveNamespaceGrants } from "#batiment/structure/index.ts";
-import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { resolveNamespaceGrants } from "#batiment/structure";
+import { createFilesystem } from "#foundation/filesystem";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createPresetConfig } from "#tests/utils/createPresetConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";

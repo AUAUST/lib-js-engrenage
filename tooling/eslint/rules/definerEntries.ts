@@ -16,7 +16,7 @@ import {
 
 import { memoize } from "@auaust/toolkit/function";
 
-import { defineRoleRule } from "#tools/eslint/index.ts";
+import { defineRoleRule } from "#tools/eslint";
 import type { File } from "#types/File.ts";
 
 function isExported(statement: Statement) {

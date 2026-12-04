@@ -17,7 +17,7 @@ function createProject(domains: number) {
   const files = namespaces.flatMap((namespace) => {
     return Array.from({ length: perNamespace }, (_, index) => {
       const domain = `src/${namespace}/d${index}`;
-      const peer = `#${namespace}/d${(index + 1) % perNamespace}/index.ts`;
+      const peer = `#${namespace}/d${(index + 1) % perNamespace}`;
 
       return [
         [

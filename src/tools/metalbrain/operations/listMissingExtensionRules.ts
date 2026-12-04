@@ -1,7 +1,7 @@
-import { getMissingRuleTemplates } from "#metalbrain/instructions/index.ts";
+import { getMissingRuleTemplates } from "#metalbrain/instructions";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 /**
  * The default rule templates extensions contribute or conditions gate that the

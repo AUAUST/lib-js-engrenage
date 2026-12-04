@@ -1,8 +1,8 @@
-import { writeJsonValue } from "#foundation/json/index.ts";
+import { writeJsonValue } from "#foundation/json";
 import { jsonIndentation } from "#project/format/constants.ts";
 import { onlyAllowScript } from "#tools/pnpm/constants.ts";
 import { writePnpmDeclaration } from "#tools/pnpm/operations/writePnpmDeclaration.ts";
-import type { PackageJson } from "#project/package/index.ts";
+import type { PackageJson } from "#project/package";
 import type { File } from "#types/File.ts";
 
 export function upgradePnpmManifest(

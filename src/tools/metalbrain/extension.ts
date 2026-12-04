@@ -13,12 +13,8 @@ import type {
   AgentFiller,
   AgentRuleGenerator,
   InstructionEntry,
-} from "#metalbrain/instructions/index.ts";
-import type {
-  Extension,
-  FileLocation,
-  LoadedConfig,
-} from "#project/config/index.ts";
+} from "#metalbrain/instructions";
+import type { Extension, FileLocation, LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

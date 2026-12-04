@@ -5,8 +5,8 @@ import { isString } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { assign } from "@auaust/toolkit/object";
 
-import { createScopeFinder } from "#batiment/scopes/index.ts";
-import { relativeWithin, resolve } from "#foundation/filesystem/index.ts";
+import { createScopeFinder } from "#batiment/scopes";
+import { relativeWithin, resolve } from "#foundation/filesystem";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import type { Definer } from "#project/config/apis/Definer.ts";
 import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";

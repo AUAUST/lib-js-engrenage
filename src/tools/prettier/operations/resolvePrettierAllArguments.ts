@@ -1,8 +1,8 @@
 import { flatMap } from "@auaust/toolkit/iterable";
 
-import { findDirectories } from "#foundation/filesystem/index.ts";
-import { listLocationGlobs, type LoadedConfig } from "#project/config/index.ts";
-import { readEnvironments } from "#project/environments/index.ts";
+import { findDirectories } from "#foundation/filesystem";
+import { listLocationGlobs, type LoadedConfig } from "#project/config";
+import { readEnvironments } from "#project/environments";
 import { resolvePrettierArguments } from "#tools/prettier/operations/resolvePrettierArguments.ts";
 
 export async function resolvePrettierAllArguments(

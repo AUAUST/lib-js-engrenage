@@ -14,7 +14,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { engrenage, pnpmWorkspaceFile } from "#constants";
 import { metalbrain } from "#metalbrain/instructions/constants.ts";
 import { gitDirectory } from "#tools/git/constants.ts";
-import type { HookRoots } from "#metalbrain/runtimes/index.ts";
+import type { HookRoots } from "#metalbrain/runtimes";
 
 /**
  * Sync target writing the agent instructions.

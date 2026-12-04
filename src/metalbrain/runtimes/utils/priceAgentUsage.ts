@@ -1,7 +1,4 @@
-import {
-  findModelFact,
-  priceTokens,
-} from "#metalbrain/runtimes/hooks/index.ts";
+import { findModelFact, priceTokens } from "#metalbrain/runtimes/hooks";
 import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage.ts";
 import type { AgentPrice } from "#metalbrain/runtimes/types/AgentPrice.ts";
 import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";

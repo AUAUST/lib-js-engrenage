@@ -6,21 +6,21 @@ import { freeze, getOwn, keys, values } from "@auaust/toolkit/object";
 import {
   getFileEnvironment,
   type EnvironmentPlacements,
-} from "#batiment/environments/index.ts";
-import { getNamespaceId } from "#batiment/scopes/index.ts";
+} from "#batiment/environments";
+import { getNamespaceId } from "#batiment/scopes";
 import {
   getNamespaceCategory,
   listImportableDirectories,
   listNamespaceDirectories,
   type NamespaceStructure,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import {
   listNamespaceEnvironments,
   readScopeNamespaces,
-} from "#project/environments/index.ts";
+} from "#project/environments";
 import { resolveScopeExports } from "#project/structure/operations/resolveScopeExports.ts";
 import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { ImportableEnvironment } from "#project/structure/types/ImportableEnvironment.ts";
 import type { Directories } from "#types/Directories.ts";
 import type { Directory } from "#types/Directory.ts";

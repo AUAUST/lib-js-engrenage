@@ -3,7 +3,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { backlog } from "#metalbrain/backlog/constants.ts";
 import { legacyLogs, logKinds } from "#metalbrain/logs/constants.ts";
 import { recordFileExtension } from "#metalbrain/records/constants.ts";
-import type { RecordKind } from "#metalbrain/records/index.ts";
+import type { RecordKind } from "#metalbrain/records";
 import type { Globs } from "#types/Globs.ts";
 
 export const recordKinds = freeze([

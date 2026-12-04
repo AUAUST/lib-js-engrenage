@@ -1,23 +1,20 @@
 import { number, object, string } from "valibot";
 
-import { validate } from "#foundation/options/index.ts";
+import { validate } from "#foundation/options";
 import {
   isMissingResource,
   readApiIssue,
   splitRepository,
   type GithubClient,
-} from "#tools/github/issues/api/index.ts";
-import {
-  isSameIssue,
-  type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/api";
+import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import {
   refreshAfterWrites,
   resolveIssueReadContext,
   resolveIssueReference,
-} from "#tools/github/issues/reads/index.ts";
+} from "#tools/github/issues/reads";
 import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { CommentWrite } from "#tools/github/issues/writes/types/CommentWrite.ts";
 
 const commentSchema = object({ id: number(), issue_url: string() });

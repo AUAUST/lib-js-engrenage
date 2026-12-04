@@ -2,7 +2,7 @@ import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { isMissingError, resolve } from "#foundation/filesystem/index.ts";
+import { isMissingError, resolve } from "#foundation/filesystem";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types/Directory.ts";
 

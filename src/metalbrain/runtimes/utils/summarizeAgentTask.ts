@@ -1,5 +1,5 @@
 import { backlog } from "#metalbrain/backlog/constants.ts";
-import { parseRecordId } from "#metalbrain/records/index.ts";
+import { parseRecordId } from "#metalbrain/records";
 import { mainAgent, reportMarkers } from "#metalbrain/runtimes/constants.ts";
 import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder.ts";
 import type { AgentOutcome } from "#metalbrain/runtimes/types/AgentOutcome.ts";

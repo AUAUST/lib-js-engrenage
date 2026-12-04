@@ -1,11 +1,11 @@
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import {
   listLanguageFiles,
   readSelectedLanguages,
-} from "#project/environments/index.ts";
+} from "#project/environments";
 import { listScopeConfigs } from "#project/workspaces/operations/listScopeConfigs.ts";
 import { resolveWorkspaces } from "#project/workspaces/operations/resolveWorkspaces.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { ResolvedWorkspaceGroup } from "#project/workspaces/types/ResolvedWorkspaceGroup.ts";
 
 export const workspacesSection = declareSection({

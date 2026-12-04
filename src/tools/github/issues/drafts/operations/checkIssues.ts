@@ -3,7 +3,7 @@ import { isString } from "@auaust/toolkit";
 import {
   createGithubClient,
   resolveCurrentRepository,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 import {
   checkIssue,
   formatIssueCheck,
@@ -13,7 +13,7 @@ import {
   type IssueCheckout,
   type IssueLocation,
   type LinkedCheckout,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts.ts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
@@ -23,8 +23,8 @@ import {
   locateDraft,
   parseStem,
   resolveStem,
-} from "#tools/github/issues/reads/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#tools/github/issues/reads";
+import type { LoadedConfig } from "#project/config";
 import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 import type { IssuesCheck } from "#tools/github/issues/drafts/types/IssuesCheck.ts";

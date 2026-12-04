@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
-import { readReportText } from "#nexus/reports/index.ts";
-import { formatGateCoverage } from "#workflows/gate/index.ts";
+import { readReportText } from "#nexus/reports";
+import { formatGateCoverage } from "#workflows/gate";
 
 test("names the steps that ran, leaving out the gate's bookkeeping", () => {
   expect(

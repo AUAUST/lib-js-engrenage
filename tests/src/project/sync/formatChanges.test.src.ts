@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/index.ts";
-import { formatChanges } from "#project/sync/index.ts";
+import { createProjectConfig } from "#project/config";
+import { formatChanges } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const unformatted = '{\n  "list": [\n    "a"\n  ]\n}\n';

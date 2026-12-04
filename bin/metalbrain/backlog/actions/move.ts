@@ -1,8 +1,8 @@
 import { backlog } from "#metalbrain/backlog/constants.ts";
-import { formatRecordRename, moveRecord } from "#metalbrain/records/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { formatRecordRename, moveRecord } from "#metalbrain/records";
+import { getRunContext } from "#nexus/cli";
+import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (given: string, category: string): Promise<void> {
   const { reporter } = getRunContext();

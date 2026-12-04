@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
-import { readReportText } from "#nexus/reports/index.ts";
-import { formatGateSummary } from "#workflows/gate/index.ts";
+import { readReportText } from "#nexus/reports";
+import { formatGateSummary } from "#workflows/gate";
 
 test("names the failing steps in order", () => {
   expect(

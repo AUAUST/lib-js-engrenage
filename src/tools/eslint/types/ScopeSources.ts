@@ -1,8 +1,8 @@
 import type {
   ContributedEnvironment,
   ResolvedTests,
-} from "#project/environments/index.ts";
-import type { ResolvedFiles } from "#project/structure/index.ts";
+} from "#project/environments";
+import type { ResolvedFiles } from "#project/structure";
 
 export interface ScopeSources {
   readonly environments: Readonly<

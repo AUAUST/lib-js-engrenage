@@ -5,7 +5,7 @@ import { createGitRepository } from "#tests/utils/createGitRepository.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import agents from "#bin/metalbrain/agents/index.ts";
+import agents from "#bin/metalbrain/agents";
 
 afterEach(() => {
   vi.restoreAllMocks();

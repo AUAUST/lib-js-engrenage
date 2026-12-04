@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
-import type { Lazy } from "#foundation/modules/index.ts";
+import type { EntryShape } from "#foundation/extensions";
+import type { Lazy } from "#foundation/modules";
 import type { Convention } from "#tools/eslint/ports/Convention.ts";
 
 /**

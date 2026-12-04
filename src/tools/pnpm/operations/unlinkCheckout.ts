@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 
 import { omit } from "@auaust/toolkit/object";
 
-import { pathExists, resolve } from "#foundation/filesystem/index.ts";
+import { pathExists, resolve } from "#foundation/filesystem";
 import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
 import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";

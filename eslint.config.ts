@@ -1,4 +1,4 @@
-import { defineEslintConfig } from "#tools/eslint/index.ts";
+import { defineEslintConfig } from "#tools/eslint";
 
 const markdownPattern = String.raw`/^\^(---|#+ |#\{\d)|\(\?=#+ |\x60{3}|~{3}|[\x60~]\\?\{3/`;
 const regexpCall = `:matches(NewExpression, CallExpression)[callee.name="RegExp"]`;
@@ -8,16 +8,14 @@ export default defineEslintConfig.at(import.meta.url)(
     roleRules: {
       "config/definers": {
         "definer-entries": async () => {
-          const { definerEntries } = await import("#tooling/eslint/index.ts");
+          const { definerEntries } = await import("#tooling/eslint");
 
           return definerEntries;
         },
       },
       "config/sections": {
         "section-declarations": async () => {
-          const {
-            sectionDeclarations,
-          } = await import("#tooling/eslint/index.ts");
+          const { sectionDeclarations } = await import("#tooling/eslint");
 
           return sectionDeclarations;
         },

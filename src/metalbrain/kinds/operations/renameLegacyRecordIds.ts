@@ -4,7 +4,6 @@ import { isString } from "@auaust/toolkit";
 
 import { backlogReferenceFiles } from "#metalbrain/backlog/constants.ts";
 import { recordKinds } from "#metalbrain/kinds/constants.ts";
-import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
 import {
   createRecordId,
   isLegacyRecordId,
@@ -13,8 +12,9 @@ import {
   readRenamedRecordIds,
   writeRecordIndex,
   type RecordKind,
-} from "#metalbrain/records/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#metalbrain/records";
+import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types/File.ts";
 import type { Globs } from "#types/Globs.ts";
 

@@ -7,7 +7,7 @@ import {
   escapeGlob,
   toPosixPath,
   type Filesystem,
-} from "#foundation/filesystem/index.ts";
+} from "#foundation/filesystem";
 import type { Directories } from "#types/Directories.ts";
 import type { Directory } from "#types/Directory.ts";
 

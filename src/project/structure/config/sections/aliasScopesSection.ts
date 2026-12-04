@@ -2,20 +2,20 @@ import { flatMap } from "@auaust/toolkit/array";
 import { freeze, getOwn, record, values } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
-import { declareSection } from "#foundation/options/index.ts";
-import { dataNamespaceKind } from "#project/environments/constants.ts";
+import { declareSection } from "#foundation/options";
 import {
   aliasesSchema,
   createLanguageExtensions,
   type LanguageEntry,
-} from "#project/environments/index.ts";
+} from "#project/environments";
+import { dataNamespaceKind } from "#project/environments/constants.ts";
 import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage.ts";
 import { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
 import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";
-import type { LoadedContext } from "#batiment/context/index.ts";
-import type { Scope } from "#batiment/scopes/index.ts";
-import type { ResolvedAliases } from "#batiment/structure/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { LoadedContext } from "#batiment/context";
+import type { Scope } from "#batiment/scopes";
+import type { ResolvedAliases } from "#batiment/structure";
+import type { ConfigResolver } from "#project/config";
 
 async function resolveWorkspaceAliases({
   config,
@@ -52,10 +52,8 @@ async function resolveWorkspaceAliases({
     createLanguageExtensions(scoped, language.name),
   ]);
 
-  const source = flatMap(entries, ({ name }) => {
-    const walked = getOwn(structure, name);
-
-    return walked === undefined ? [] : [{ name, structure: walked }];
+  const source = entries.find(({ name }) => {
+    return getOwn(structure, name) !== undefined;
   });
 
   return resolveAliases({
@@ -79,7 +77,8 @@ async function resolveWorkspaceAliases({
       return kind.name === dataNamespaceKind.name ? dirs : [];
     }),
     outDir: undefined,
-    source: source[0],
+    structures: structure,
+    source: source?.name,
     language,
     extensionsOf,
   });

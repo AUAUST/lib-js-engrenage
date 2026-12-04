@@ -10,8 +10,8 @@ import {
   type ImportCategory,
   type ImportEdge,
   type ImportGrants,
-} from "#batiment/structure/index.ts";
-import { resolve, toPosixPath } from "#foundation/filesystem/index.ts";
+} from "#batiment/structure";
+import { resolve, toPosixPath } from "#foundation/filesystem";
 import { analyzeImports } from "#tools/eslint/utils/analyzeImports.ts";
 import { visitImportSources } from "#tools/eslint/utils/visitImportSources.ts";
 import type { ImportGraph } from "#tools/eslint/apis/ImportGraph.ts";

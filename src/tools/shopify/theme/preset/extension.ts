@@ -5,11 +5,7 @@ import {
   themeLayoutGlob,
   themeNamespaces,
 } from "#tools/shopify/theme/preset/constants.ts";
-import type {
-  Extension,
-  FileLocation,
-  KeyDeclaration,
-} from "#project/config/index.ts";
+import type { Extension, FileLocation, KeyDeclaration } from "#project/config";
 
 type ThemeNamespace = (typeof themeNamespaces)[number]["name"];
 

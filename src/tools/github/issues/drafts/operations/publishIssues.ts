@@ -6,14 +6,14 @@ import { isString } from "@auaust/toolkit";
 import {
   createGithubClient,
   type GithubClient,
-} from "#tools/github/issues/api/index.ts";
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+} from "#tools/github/issues/api";
 import {
   checkNesting,
   findContractMeaning,
   isBlockingFinding,
   type IssueContract,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup.ts";
 import { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue.ts";
 import { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues.ts";
@@ -45,9 +45,9 @@ import {
   refreshAfterWrites,
   resolveStem,
   type IssueWriteRecorder,
-} from "#tools/github/issues/reads/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#tools/github/issues/reads";
+import type { Filesystem } from "#foundation/filesystem";
+import type { LoadedConfig } from "#project/config";
 import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 import type { IssuesCheck } from "#tools/github/issues/drafts/types/IssuesCheck.ts";

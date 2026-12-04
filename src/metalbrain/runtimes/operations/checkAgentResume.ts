@@ -2,7 +2,7 @@ import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDef
 import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
 import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
-import type { InstructionRegistry } from "#metalbrain/instructions/index.ts";
+import type { InstructionRegistry } from "#metalbrain/instructions";
 import type { Directory } from "#types/Directory.ts";
 
 async function resolveCeiling(

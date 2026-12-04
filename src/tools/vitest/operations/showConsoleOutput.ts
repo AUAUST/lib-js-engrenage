@@ -1,4 +1,4 @@
-import { ensureAnyOf } from "#foundation/processes/index.ts";
+import { ensureAnyOf } from "#foundation/processes";
 
 /**
  * Shows every test's console output unless `args` set `--silent`, as Vitest's

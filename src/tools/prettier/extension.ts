@@ -1,5 +1,5 @@
 import { prettier, prettierPluginEntry } from "#tools/prettier/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Active when `prettier` is installed; owns the `prettier.plugins` slot, points

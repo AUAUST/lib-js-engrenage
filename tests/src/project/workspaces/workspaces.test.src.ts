@@ -4,16 +4,16 @@ import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { checkWorkspaces } from "#batiment/structure/index.ts";
+import { checkWorkspaces } from "#batiment/structure";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync/index.ts";
+import { runSync } from "#project/sync";
 import { buildLibraryCode } from "#tests/utils/buildLibraryCode.ts";
 import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import engrenage from "#bin/engrenage/index.ts";
+import engrenage from "#bin/engrenage";
 
 const placeholder = "{dir}";
 

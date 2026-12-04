@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
-import type { Lazy } from "#foundation/modules/index.ts";
+import type { EntryShape } from "#foundation/extensions";
+import type { Lazy } from "#foundation/modules";
 import type { Formatter } from "#project/format/ports/Formatter.ts";
 import type { PackageName } from "#types/PackageName.ts";
 

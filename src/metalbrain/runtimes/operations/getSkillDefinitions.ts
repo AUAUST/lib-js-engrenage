@@ -1,14 +1,11 @@
-import { validate } from "#foundation/options/index.ts";
-import {
-  createFragmentSources,
-  type FragmentSources,
-} from "#metalbrain/facts/index.ts";
+import { validate } from "#foundation/options";
+import { createFragmentSources, type FragmentSources } from "#metalbrain/facts";
 import {
   getRegisteredTemplates,
   getSharedFiles,
   type FragmentRenderer,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index.ts";
+} from "#metalbrain/instructions";
 import { skillSchema } from "#metalbrain/runtimes/config/schemas/skillSchema.ts";
 import { skillFileName } from "#metalbrain/runtimes/constants.ts";
 import type { Directory } from "#types/Directory.ts";

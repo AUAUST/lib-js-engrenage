@@ -1,4 +1,4 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { EntryShape } from "#foundation/extensions";
 import type { Trait } from "#project/presets/types/Trait.ts";
 
 /**

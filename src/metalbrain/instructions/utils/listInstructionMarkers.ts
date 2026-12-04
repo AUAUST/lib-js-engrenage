@@ -1,5 +1,5 @@
-import { listBlockMarkers } from "#foundation/blocks/index.ts";
-import { listCodeRanges } from "#foundation/markdown/index.ts";
+import { listBlockMarkers } from "#foundation/blocks";
+import { listCodeRanges } from "#foundation/markdown";
 import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
 
 /**

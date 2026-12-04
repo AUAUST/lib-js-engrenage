@@ -4,7 +4,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import engrenage from "#bin/engrenage/index.ts";
+import engrenage from "#bin/engrenage";
 
 function createProject() {
   const project = createTemporaryProject({

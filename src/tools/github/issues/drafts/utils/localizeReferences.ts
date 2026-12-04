@@ -1,7 +1,7 @@
-import { replaceOutsideCode } from "#foundation/markdown/index.ts";
+import { replaceOutsideCode } from "#foundation/markdown";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
-import { findShortName } from "#tools/github/issues/reads/index.ts";
+import { findShortName } from "#tools/github/issues/reads";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 
 const referencePattern = /(?<![\w/.&-])(?:https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/(?:issues|pull)\/(\d+)(?![\w#/-])|([\w.-]+\/[\w.-]+)#(\d+)(?![\w#/-])|#(\d+)\b)/gi;

@@ -1,5 +1,5 @@
 import { planningSheetRule } from "#tools/github/issues/planning/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the GitHub snapshot and generates the planning sheet rule while

@@ -1,7 +1,7 @@
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
 import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
 

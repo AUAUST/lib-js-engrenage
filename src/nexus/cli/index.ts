@@ -81,7 +81,7 @@ export type * from "#nexus/cli/types/UnavailableCommand.ts";
 export type * from "#nexus/cli/types/VerbosityFlag.ts";
 // @end
 
-export { launch, type ProgramLaunch } from "#nexus/cli/launch/index.ts";
+export { launch, type ProgramLaunch } from "#nexus/cli/launch";
 
 export {
   completionEntry,
@@ -97,13 +97,13 @@ export {
   tableEntry,
   titleEntry,
   treeEntry,
-} from "#nexus/reports/index.ts";
+} from "#nexus/reports";
 
 export {
   detectPrinter,
   nexusDetectors,
   nexusScenarios,
-} from "#nexus/scenarios/index.ts";
+} from "#nexus/scenarios";
 
 export type {
   CompletionEntry,
@@ -128,10 +128,10 @@ export type {
   TitleEntry,
   TreeEntry,
   TreeNode,
-} from "#nexus/reports/index.ts";
+} from "#nexus/reports";
 
 export type {
   PrinterLoader,
   ScenarioDetector,
   ScenarioPrinters,
-} from "#nexus/scenarios/index.ts";
+} from "#nexus/scenarios";

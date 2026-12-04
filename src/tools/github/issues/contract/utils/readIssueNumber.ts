@@ -1,4 +1,4 @@
-import { readShellLiteral, type ShellWord } from "#foundation/shell/index.ts";
+import { readShellLiteral, type ShellWord } from "#foundation/shell";
 
 const numberPattern = /^(?:\S*\/issues\/|#)?(\d+)$/;
 

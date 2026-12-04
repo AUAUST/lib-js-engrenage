@@ -1,5 +1,5 @@
 import { extensionsFile, settingsFile } from "#tools/vscode/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns `.vscode/settings.json`, `.vscode/extensions.json` and the `vscode` config

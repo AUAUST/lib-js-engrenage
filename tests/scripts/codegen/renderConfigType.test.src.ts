@@ -1,10 +1,7 @@
 import { looseObject, optional, picklist, strictObject, string } from "valibot";
 import { describe, expect, test } from "vitest";
 
-import {
-  listOptionSchema,
-  managedListOptionSchema,
-} from "#foundation/options/index.ts";
+import { listOptionSchema, managedListOptionSchema } from "#foundation/options";
 import { renderConfigType } from "#scripts/codegen/operations/renderConfigType.ts";
 import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
 

@@ -1,5 +1,5 @@
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { GithubClient } from "#tools/github/issues/api/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { GithubClient } from "#tools/github/issues/api";
 import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
 import type { Directory } from "#types/Directory.ts";
 

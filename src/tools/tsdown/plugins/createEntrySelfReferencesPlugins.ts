@@ -2,8 +2,8 @@ import { normalize } from "node:path";
 
 import type { TsdownPlugin } from "tsdown";
 
-import { resolve } from "#foundation/filesystem/index.ts";
-import type { PathAliases } from "#project/tsconfig/index.ts";
+import { resolve } from "#foundation/filesystem";
+import type { PathAliases } from "#project/tsconfig";
 import type { Directory } from "#types/Directory.ts";
 import type { PackageName } from "#types/PackageName.ts";
 

@@ -275,14 +275,14 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "src/foundation/base/index.ts",
-        'export { value } from "#project/feature/index.ts";\n',
+        'export { value } from "#project/feature";\n',
       ),
     ).toEqual(["auaust/import-layers"]);
 
     expect(
       await lint(
         "src/project/feature/index.ts",
-        'export { value as a } from "#foundation/base/index.ts";\nexport { value as b } from "#project/other/index.ts";\nexport { value as c } from "#foundation/base/adapters/impl.ts";\n',
+        'export { value as a } from "#foundation/base";\nexport { value as b } from "#project/other";\nexport { value as c } from "#foundation/base/adapters/impl.ts";\n',
       ),
     ).toEqual([]);
 
@@ -412,7 +412,7 @@ describe("structure boundaries", () => {
 
     expect(message).toContain("private to `project/other`");
 
-    expect(message).toContain("Import it from `#project/other/index.ts`");
+    expect(message).toContain("Import it from `#project/other`");
   });
 
   test("names the layer order of an upward import", async () => {
@@ -420,7 +420,7 @@ describe("structure boundaries", () => {
 
     const [message] = await lint.messages(
       "src/foundation/base/index.ts",
-      'export { value } from "#project/feature/index.ts";\n',
+      'export { value } from "#project/feature";\n',
     );
 
     expect(message).toContain("foundation < project");
@@ -433,11 +433,20 @@ describe("structure boundaries", () => {
     expect(
       await lint.messages(
         "src/project/feature/utils/own.ts",
-        'export { value } from "#project/feature/index.ts";\n',
+        'export { value } from "#project/feature";\n',
       ),
     ).toEqual([
-      "A module of `project/feature` imports `#project/feature/index.ts`. Import the role module directly.",
+      "A module of `project/feature` imports `#project/feature`. Import the role module directly.",
     ]);
+
+    expect(
+      await lint.messages(
+        "src/project/feature/utils/own.ts",
+        'export { value } from "#project/feature/index.ts";\n',
+      ),
+    ).toContain(
+      "A module of `project/feature` imports `#project/feature/index.ts`. Import the role module directly.",
+    );
   });
 
   test("decides layers at the container both sides share", async () => {
@@ -449,13 +458,13 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "src/project/core/index.ts",
-        'export { value } from "#foundation/base/index.ts";\n',
+        'export { value } from "#foundation/base";\n',
       ),
     ).toEqual([]);
 
     const messages = await lint.messages(
       "src/project/core/index.ts",
-      'export { value } from "#tools/kit/index.ts";\n',
+      'export { value } from "#tools/kit";\n',
     );
 
     expect(messages).toHaveLength(1);
@@ -480,10 +489,7 @@ describe("structure boundaries", () => {
     ).toEqual(["auaust/import-surfaces"]);
 
     expect(
-      await lint(
-        "src/core/index.ts",
-        'export { value } from "#ui/index.ts";\n',
-      ),
+      await lint("src/core/index.ts", 'export { value } from "#ui";\n'),
     ).toEqual([]);
 
     expect(
@@ -509,17 +515,14 @@ describe("structure boundaries", () => {
 
     const messages = await lint.messages(
       "src/core/index.ts",
-      'export { value } from "#ui/index.ts";\n',
+      'export { value } from "#ui";\n',
     );
 
     expect(messages).toHaveLength(1);
     expect(messages[0]).toContain("src < *");
 
     expect(
-      await lint(
-        "admin/ui/index.ts",
-        'export { value } from "#core/index.ts";\n',
-      ),
+      await lint("admin/ui/index.ts", 'export { value } from "#core";\n'),
     ).toEqual([]);
 
     expect(
@@ -530,18 +533,15 @@ describe("structure boundaries", () => {
     ).toEqual(["auaust/import-surfaces"]);
 
     expect(
-      await lint(
-        "admin/ui/index.ts",
-        'export { value } from "#cart/index.ts";\n',
-      ),
+      await lint("admin/ui/index.ts", 'export { value } from "#cart";\n'),
     ).toEqual([]);
 
     expect(
-      await lint("src/entry.ts", 'export { value } from "#ui/index.ts";\n'),
+      await lint("src/entry.ts", 'export { value } from "#ui";\n'),
     ).toEqual(["auaust/import-layers"]);
 
     expect(
-      await lint("admin/entry.ts", 'export { value } from "#core/index.ts";\n'),
+      await lint("admin/entry.ts", 'export { value } from "#core";\n'),
     ).toEqual([]);
   });
 
@@ -553,20 +553,17 @@ describe("structure boundaries", () => {
 
     const [message] = await lint.messages(
       "admin/ui/index.ts",
-      'export { value } from "#cart/index.ts";\n',
+      'export { value } from "#cart";\n',
     );
 
     expect(message).toContain("peers of the isolated `src`");
 
     expect(
-      await lint("admin/entry.ts", 'export { value } from "#cart/index.ts";\n'),
+      await lint("admin/entry.ts", 'export { value } from "#cart";\n'),
     ).toEqual(["auaust/import-layers"]);
 
     expect(
-      await lint(
-        "admin/ui/index.ts",
-        'export { value } from "#core/index.ts";\n',
-      ),
+      await lint("admin/ui/index.ts", 'export { value } from "#core";\n'),
     ).toEqual([]);
   });
 
@@ -608,14 +605,14 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "src/project/other/entry.ts",
-        'export { value } from "#project/other/index.ts";\n',
+        'export { value } from "#project/other";\n',
       ),
     ).toEqual([]);
 
     expect(
       await lint(
         "src/entry.ts",
-        'export { value as a } from "#project/other/entry.ts";\nexport { value as b } from "#project/feature/index.ts";\n',
+        'export { value as a } from "#project/other/entry.ts";\nexport { value as b } from "#project/feature";\n',
       ),
     ).toEqual([]);
 
@@ -633,14 +630,14 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "src/project/feature/utils/own.ts",
-        'export type { value } from "#project/other/index.ts";\n',
+        'export type { value } from "#project/other";\n',
       ),
     ).toEqual([]);
 
     expect(
       await lint(
         "src/project/feature/utils/own.ts",
-        'export { value } from "#project/other/index.ts";\n',
+        'export { value } from "#project/other";\n',
       ),
     ).toEqual([]);
   });
@@ -651,7 +648,7 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "tests/a.test.ts",
-        'import { value } from "#foundation/base/index.ts";\nexport { value };\n',
+        'import { value } from "#foundation/base";\nexport { value };\n',
       ),
     ).toEqual(["auaust/import-tests"]);
 
@@ -665,7 +662,7 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "tests/a.test.src.ts",
-        'import { value } from "#foundation/base/index.ts";\nexport { value };\n',
+        'import { value } from "#foundation/base";\nexport { value };\n',
       ),
     ).toEqual([]);
   });
@@ -709,7 +706,7 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "tests/a.test.dist.ts",
-        'import { value } from "#foundation/base/index.ts";\nexport { value };\n',
+        'import { value } from "#foundation/base";\nexport { value };\n',
       ),
     ).toEqual(["auaust/import-tests"]);
   });
@@ -725,13 +722,10 @@ describe("structure boundaries", () => {
 
     const [message] = await lint.messages("bin/command.ts", internal);
 
-    expect(message).toContain("Import it from `#workflows/cli/index.ts`");
+    expect(message).toContain("Import it from `#workflows/cli`");
 
     expect(
-      await lint(
-        "bin/command.ts",
-        'export { value } from "#workflows/cli/index.ts";\n',
-      ),
+      await lint("bin/command.ts", 'export { value } from "#workflows/cli";\n'),
     ).toEqual([]);
 
     expect(await lint("tests/a.test.src.ts", internal)).toEqual([]);
@@ -778,7 +772,7 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "scripts/app/program.ts",
-        'import { value } from "#scripts/seeds/index.ts";\n\nexport default value;\n',
+        'import { value } from "#scripts/seeds";\n\nexport default value;\n',
       ),
     ).toEqual([]);
   });
@@ -829,14 +823,11 @@ describe("structure boundaries", () => {
     );
 
     expect(
-      await lint("scripts/run.ts", 'export { value } from "#core/index.ts";\n'),
+      await lint("scripts/run.ts", 'export { value } from "#core";\n'),
     ).toEqual([]);
 
     expect(
-      await lint.messages(
-        "scripts/run.ts",
-        'export { value } from "#ui/index.ts";\n',
-      ),
+      await lint.messages("scripts/run.ts", 'export { value } from "#ui";\n'),
     ).toEqual([
       "`scripts/run.ts` imports `admin/ui/index.ts`; `scripts` imports only `src` of `src`.",
     ]);
@@ -960,16 +951,13 @@ describe("structure boundaries", () => {
     expect(await lint(utils, "export const index = 1;\n")).toEqual([]);
 
     expect(
-      await lint(
-        utils,
-        'export { value as index } from "#foundation/base/index.ts";\n',
-      ),
+      await lint(utils, 'export { value as index } from "#foundation/base";\n'),
     ).toEqual([]);
 
     for (const source of [
       "export const other = 1;\n",
       "export const index = 1;\nexport const other = 2;\n",
-      'export * from "#foundation/base/index.ts";\n',
+      'export * from "#foundation/base";\n',
     ]) {
       const [message] = await lint.messages(utils, source);
 
@@ -1091,14 +1079,14 @@ describe("structure boundaries", () => {
     expect(
       await lint(
         "src/types/Shape.ts",
-        'import type { value as a } from "#project/other/index.ts";\nimport type { value as b } from "#project/other/constants.ts";\nexport type Shape = [typeof a, typeof b];\n',
+        'import type { value as a } from "#project/other";\nimport type { value as b } from "#project/other/constants.ts";\nexport type Shape = [typeof a, typeof b];\n',
       ),
     ).toEqual([]);
 
     expect(
       await lint.messages(
         "src/types/Shape.ts",
-        'import { value } from "#project/other/index.ts";\nexport type Shape = typeof value;\n',
+        'import { value } from "#project/other";\nexport type Shape = typeof value;\n',
       ),
     ).toEqual([
       "`types/Shape.ts` belongs to a global role; global roles import domains only with `import type`.",

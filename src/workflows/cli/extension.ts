@@ -1,5 +1,5 @@
 import { commandContribution } from "#workflows/cli/constants.ts";
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Owns the `cli.commands` slot and the `debug` config key, read from

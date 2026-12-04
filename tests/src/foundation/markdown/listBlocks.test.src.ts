@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { listBlocks } from "#foundation/markdown/index.ts";
+import { listBlocks } from "#foundation/markdown";
 
 describe("listBlocks", () => {
   test("lists top-level blocks with heading names, nested lists inside their list", () => {

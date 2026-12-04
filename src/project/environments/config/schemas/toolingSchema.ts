@@ -1,12 +1,12 @@
-import { declareLanguages } from "#batiment/environments/index.ts";
-import { omitRolesSchema, rolesSchema } from "#batiment/roles/index.ts";
-import { declareStructureOptions } from "#batiment/scopes/index.ts";
+import { declareLanguages } from "#batiment/environments";
+import { omitRolesSchema, rolesSchema } from "#batiment/roles";
+import { declareStructureOptions } from "#batiment/scopes";
 import {
   declareList,
   declareObject,
   directorySchema,
   globSchema,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 import {
   defaultToolingDirectories,
   defaultToolingFiles,

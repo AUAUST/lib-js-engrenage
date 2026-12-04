@@ -9,7 +9,7 @@ export {
   resolveCurrentRepository,
   resolveRepository,
   type GithubSnapshot,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 export {
   checkGithubCommand,
   checkIssue,
@@ -28,7 +28,7 @@ export {
   type GithubWrite,
   type IssueAudience,
   type LinkedCheckout,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 export {
   checkDraftFile,
   checkIssues,
@@ -36,8 +36,7 @@ export {
   createDraft,
   publishIssues,
   releaseIssues,
-} from "#tools/github/issues/drafts/index.ts";
-export { issueDraftsDirectory } from "#tools/github/issues/reads/constants.ts";
+} from "#tools/github/issues/drafts";
 export {
   readIssue,
   readIssueTree,
@@ -46,12 +45,13 @@ export {
   renderIssueTree,
   searchIssues,
   type IssueSearchState,
-} from "#tools/github/issues/reads/index.ts";
+} from "#tools/github/issues/reads";
+export { issueDraftsDirectory } from "#tools/github/issues/reads/constants.ts";
 export {
   closeIssue,
   commentIssue,
   type CloseReason,
-} from "#tools/github/issues/writes/index.ts";
+} from "#tools/github/issues/writes";
 
 // @barrel setup
 export { createWorkflowsStep } from "#tools/github/setup/createWorkflowsStep.ts";

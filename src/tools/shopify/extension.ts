@@ -8,7 +8,7 @@ import {
   shopifyCli,
   typescript,
 } from "#tools/shopify/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Active when `@shopify/cli` is installed; owns the app's TOML and extension

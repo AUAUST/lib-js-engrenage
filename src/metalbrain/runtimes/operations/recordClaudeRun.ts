@@ -2,10 +2,10 @@ import {
   isMissingError,
   readTextFile,
   resolveWithin,
-} from "#foundation/filesystem/index.ts";
-import { parseJson } from "#foundation/json/index.ts";
+} from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { thoroughnessExtension } from "#metalbrain/runtimes/constants.ts";
-import { parseThoroughnessState } from "#metalbrain/runtimes/hooks/index.ts";
+import { parseThoroughnessState } from "#metalbrain/runtimes/hooks";
 import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript.ts";
 import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";

@@ -1,4 +1,4 @@
-import type { Loadable } from "#foundation/modules/index.ts";
+import type { Loadable } from "#foundation/modules";
 import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
 import type { CommandSource } from "#nexus/cli/types/CommandSource.ts";
 

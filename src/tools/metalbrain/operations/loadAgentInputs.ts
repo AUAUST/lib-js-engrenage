@@ -3,7 +3,7 @@ import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 /**
  * The inputs metalbrain's rule, skill and agent operations take, read from

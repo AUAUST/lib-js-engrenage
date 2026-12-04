@@ -1,5 +1,5 @@
 import { tagSetEntry } from "#project/docs/constants.ts";
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Owns the `docs` key and the `docs.tags` slot, and contributes the

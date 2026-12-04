@@ -4,8 +4,8 @@ import {
   legacyBacklogExtension,
   legacyBacklogIndex,
 } from "#metalbrain/backlog/constants.ts";
-import { createRecordGroup } from "#metalbrain/records/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import { createRecordGroup } from "#metalbrain/records";
+import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types/File.ts";
 
 /**

@@ -1,4 +1,4 @@
-import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { ReexportMode } from "#batiment/roles";
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";

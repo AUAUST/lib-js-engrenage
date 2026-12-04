@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { createRolePreset } from "#batiment/roles/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
-import { createProjectConfig, type Extension } from "#project/config/index.ts";
+import { createRolePreset } from "#batiment/roles";
+import { declareSection } from "#foundation/options";
+import { createProjectConfig, type Extension } from "#project/config";
 import { sourceOptionsSection } from "#project/environments/config/sections/sourceOptionsSection.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";

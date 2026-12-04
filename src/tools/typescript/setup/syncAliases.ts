@@ -4,20 +4,17 @@ import { map } from "@auaust/toolkit/array";
 import { getOwn, keys, record } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
+import { applyJsonEdits } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants.ts";
-import { applyJsonEdits } from "#foundation/json/index.ts";
 import { jsonIndentation } from "#project/format/constants.ts";
-import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync/index.ts";
-import {
-  readTsconfigPaths,
-  toTsconfigSpecifier,
-} from "#project/tsconfig/index.ts";
+import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync";
+import { readTsconfigPaths, toTsconfigSpecifier } from "#project/tsconfig";
 import { importPrefix } from "#tools/typescript/constants.ts";
 import { syncImports } from "#tools/typescript/operations/syncImports.ts";
 import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports.ts";
 import { mergeGenerated } from "#tools/typescript/utils/mergeGenerated.ts";
-import type { Alias } from "#batiment/structure/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { Alias } from "#batiment/structure";
+import type { LoadedConfig } from "#project/config";
 
 const pathsPart = "tsconfig#paths";
 

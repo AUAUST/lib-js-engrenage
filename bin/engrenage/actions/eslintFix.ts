@@ -1,5 +1,5 @@
-import { resolveEslintFixArguments } from "#tools/eslint/index.ts";
-import type { LoadedConfig } from "#workflows/config/index.ts";
+import { resolveEslintFixArguments } from "#tools/eslint";
+import type { LoadedConfig } from "#workflows/config";
 
 export default function (
   args: string[],

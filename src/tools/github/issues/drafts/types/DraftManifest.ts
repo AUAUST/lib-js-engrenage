@@ -1,4 +1,4 @@
-import type { RoadmapEntry } from "#tools/github/issues/contract/index.ts";
+import type { RoadmapEntry } from "#tools/github/issues/contract";
 import type {
   claimStates,
   draftStates,

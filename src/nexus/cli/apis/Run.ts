@@ -1,5 +1,5 @@
 import type { RunSlot } from "#nexus/cli/types/RunSlot.ts";
-import type { Reporter } from "#nexus/reports/index.ts";
+import type { Reporter } from "#nexus/reports";
 
 /**
  * The program run every invocation of a chain shares: its run-wide reporter, the

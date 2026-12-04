@@ -1,8 +1,8 @@
 import { iterable } from "@auaust/toolkit";
 
 import { createStepContext } from "#workflows/init/operations/createStepContext.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { Invocation, Prompter, Step } from "#project/steps/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { Invocation, Prompter, Step } from "#project/steps";
 
 export async function runSteps({
   config,

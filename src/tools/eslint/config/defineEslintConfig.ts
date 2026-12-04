@@ -2,7 +2,7 @@ import { defineConfig } from "eslint/config";
 
 import { iterable, value } from "@auaust/toolkit";
 
-import { createDefiner, type LoadedConfig } from "#project/config/index.ts";
+import { createDefiner, type LoadedConfig } from "#project/config";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
 import type { Config } from "#tools/eslint/types/Config.ts";

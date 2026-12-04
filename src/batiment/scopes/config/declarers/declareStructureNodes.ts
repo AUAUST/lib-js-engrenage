@@ -10,7 +10,7 @@ import {
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { reexportSchema, roleSchema } from "#batiment/roles/index.ts";
+import { reexportSchema, roleSchema } from "#batiment/roles";
 import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind.ts";
 import { debtSchema } from "#batiment/scopes/config/schemas/debtSchema.ts";
 import { domainExportsSchema } from "#batiment/scopes/config/schemas/domainExportsSchema.ts";
@@ -23,7 +23,7 @@ import {
   declareRecord,
   unset,
   type Declaration,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 import type { DomainDeclaration } from "#batiment/scopes/types/DomainDeclaration.ts";
 import type { NamespaceDeclaration } from "#batiment/scopes/types/NamespaceDeclaration.ts";
 

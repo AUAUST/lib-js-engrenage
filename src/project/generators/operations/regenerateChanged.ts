@@ -1,10 +1,10 @@
 import { iterable } from "@auaust/toolkit";
 
-import { createGlobMatcher } from "#foundation/filesystem/index.ts";
+import { createGlobMatcher } from "#foundation/filesystem";
 import { listGenerators } from "#project/generators/operations/listGenerators.ts";
 import { runGenerators } from "#project/generators/operations/runGenerators.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { GateChanges, GateResult } from "#project/gate/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { GateChanges, GateResult } from "#project/gate";
 import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
 import type { Files } from "#types/Files.ts";
 

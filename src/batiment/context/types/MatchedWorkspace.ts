@@ -1,4 +1,4 @@
-import type { DiscoveredWorkspace } from "#batiment/scopes/index.ts";
+import type { DiscoveredWorkspace } from "#batiment/scopes";
 import type { Glob } from "#types/Glob.ts";
 
 /**

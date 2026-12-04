@@ -1,4 +1,4 @@
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
 
 /**

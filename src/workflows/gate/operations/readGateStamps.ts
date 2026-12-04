@@ -1,8 +1,8 @@
 import { array, object, picklist, string, type GenericSchema } from "valibot";
 
-import { readTextFile } from "#foundation/filesystem/index.ts";
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { readTextFile } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
 import type { File } from "#types/File.ts";
 import type { GateStamp } from "#workflows/gate/types/GateStamp.ts";
 

@@ -5,7 +5,7 @@ import {
   recordFileExtension,
   recordIndexName,
 } from "#metalbrain/records/constants.ts";
-import type { GroupedRecordKind } from "#metalbrain/records/index.ts";
+import type { GroupedRecordKind } from "#metalbrain/records";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 import type { Globs } from "#types/Globs.ts";

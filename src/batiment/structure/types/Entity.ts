@@ -1,8 +1,5 @@
-import type { EffectCeilings } from "#batiment/effects/index.ts";
-import type {
-  ResolvedRoleContract,
-  RoleLocation,
-} from "#batiment/roles/index.ts";
+import type { EffectCeilings } from "#batiment/effects";
+import type { ResolvedRoleContract, RoleLocation } from "#batiment/roles";
 import type { LineageMember } from "#batiment/structure/types/LineageMember.ts";
 import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
 import type { Directory } from "#types/Directory.ts";

@@ -5,7 +5,7 @@ import { entries } from "@auaust/toolkit/object";
 import { identifierPattern } from "#tools/typescript/constants.ts";
 import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
 import { inferType } from "#tools/typescript/utils/inferType.ts";
-import type { DirectiveFill, ResolvedGlobal } from "#project/config/index.ts";
+import type { DirectiveFill, ResolvedGlobal } from "#project/config";
 
 function renderDescription(description: string | undefined): string {
   if (description === undefined) {

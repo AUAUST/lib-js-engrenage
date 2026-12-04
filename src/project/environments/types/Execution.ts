@@ -1,5 +1,5 @@
-import type { EnvironmentExecution } from "#batiment/environments/index.ts";
-import type { ApiGroup } from "#project/baseline/index.ts";
+import type { EnvironmentExecution } from "#batiment/environments";
+import type { ApiGroup } from "#project/baseline";
 import type { ExecutionGlobals } from "#project/environments/types/ExecutionGlobals.ts";
 import type { ModuleFormat } from "#project/environments/types/ModuleFormat.ts";
 

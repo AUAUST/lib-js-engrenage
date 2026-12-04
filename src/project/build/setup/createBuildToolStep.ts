@@ -1,6 +1,6 @@
 import { tsdown, vite } from "#constants";
-import { readPreferredEntry } from "#project/presets/index.ts";
-import { hasConfigFile, type Step } from "#project/steps/index.ts";
+import { readPreferredEntry } from "#project/presets";
+import { hasConfigFile, type Step } from "#project/steps";
 
 // @debt the build tools are listed by hand instead of read from the contributions to `build.tools`
 export function createBuildToolStep(): Step {

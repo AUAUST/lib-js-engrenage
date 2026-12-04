@@ -3,9 +3,9 @@ import {
   runGateBinary,
   type GateChanges,
   type GateResult,
-} from "#project/gate/index.ts";
+} from "#project/gate";
 import { resolveEslintArguments } from "#tools/eslint/operations/resolveEslintArguments.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 export function fixWithEslint(
   config: LoadedConfig,

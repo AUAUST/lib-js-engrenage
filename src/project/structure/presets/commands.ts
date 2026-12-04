@@ -1,5 +1,5 @@
-import { actions, executable, index } from "#project/roles/index.ts";
-import type { RecursiveLayout } from "#batiment/structure/index.ts";
+import { actions, executable, index } from "#project/roles";
+import type { RecursiveLayout } from "#batiment/structure";
 
 /**
  * The command tree of a program: every directory that is no role is a

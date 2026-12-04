@@ -1,9 +1,9 @@
 import { getOwn } from "@auaust/toolkit/object";
 
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { ResolvedExecution } from "#project/environments/index.ts";
-import type { TsconfigKey } from "#project/tsconfig/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { ResolvedExecution } from "#project/environments";
+import type { TsconfigKey } from "#project/tsconfig";
 import type { Directory } from "#types/Directory.ts";
 
 /**

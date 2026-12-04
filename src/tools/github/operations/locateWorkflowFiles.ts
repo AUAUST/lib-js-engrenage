@@ -4,9 +4,9 @@ import {
   isWithin,
   relativeWithin,
   resolveWithin,
-} from "#foundation/filesystem/index.ts";
+} from "#foundation/filesystem";
 import { workflowsDirectory, workflowSets } from "#tools/github/constants.ts";
-import type { ConfigResolver, FileLocation } from "#project/config/index.ts";
+import type { ConfigResolver, FileLocation } from "#project/config";
 
 export async function locateWorkflowFiles(
   config: ConfigResolver,

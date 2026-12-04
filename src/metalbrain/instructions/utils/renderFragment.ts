@@ -1,4 +1,4 @@
-import { syncBlocks } from "#foundation/blocks/index.ts";
+import { syncBlocks } from "#foundation/blocks";
 import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
 import { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
 import type { FragmentConditions } from "#metalbrain/instructions/types/FragmentConditions.ts";

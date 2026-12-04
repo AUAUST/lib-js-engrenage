@@ -45,9 +45,7 @@ test("tooling imports src internals like scripts do, but never bin", async () =>
       .filter((ruleId) => ruleId?.startsWith("auaust/import-") === true);
   }
 
-  expect(
-    await lint('export { value } from "#project/feature/index.ts";\n'),
-  ).toEqual([]);
+  expect(await lint('export { value } from "#project/feature";\n')).toEqual([]);
 
   expect(
     await lint('export { command } from "../bin/command.ts";\n'),

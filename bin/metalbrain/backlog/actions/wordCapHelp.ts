@@ -1,6 +1,6 @@
 import { backlog } from "#metalbrain/backlog/constants.ts";
 import { factWordCap } from "#metalbrain/records/constants.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<string> {
   const config = await loadRunConfig({ validated: false });

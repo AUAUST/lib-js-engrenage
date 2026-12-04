@@ -1,6 +1,6 @@
 import { resolveModulePath } from "exsolve";
 
-import { pathExists } from "#foundation/filesystem/index.ts";
+import { pathExists } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

@@ -5,7 +5,7 @@ import { iterable } from "@auaust/toolkit";
 import { sort } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { resolve, toPosixPath } from "#foundation/filesystem/index.ts";
+import { resolve, toPosixPath } from "#foundation/filesystem";
 import { isPackageAlias } from "#project/tsconfig/utils/isPackageAlias.ts";
 import type { PathAlias } from "#project/tsconfig/types/PathAlias.ts";
 import type { PathAliases } from "#project/tsconfig/types/PathAliases.ts";

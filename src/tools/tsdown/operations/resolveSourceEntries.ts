@@ -1,12 +1,9 @@
-import {
-  resolveExportPaths,
-  type PackageJson,
-} from "#project/package/index.ts";
+import { resolveExportPaths, type PackageJson } from "#project/package";
 import {
   resolvePathAliases,
   type PathAliases,
   type Tsconfig,
-} from "#project/tsconfig/index.ts";
+} from "#project/tsconfig";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

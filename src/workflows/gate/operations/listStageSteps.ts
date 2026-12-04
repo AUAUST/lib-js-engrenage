@@ -1,7 +1,7 @@
-import { loadLazy } from "#foundation/modules/index.ts";
+import { loadLazy } from "#foundation/modules";
 import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { GateStage } from "#project/gate/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { GateStage } from "#project/gate";
 import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
 
 /**

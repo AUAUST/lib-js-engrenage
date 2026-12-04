@@ -1,5 +1,5 @@
 import { presetEntry } from "#project/presets/constants.ts";
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Owns the `preset`, `traits` and `traits.adjustments` keys and the `presets`

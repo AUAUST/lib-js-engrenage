@@ -4,7 +4,7 @@ import {
   claudeTarget,
   wordCapsFile,
 } from "#tools/metalbrain/claude/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns `CLAUDE.md`, `.claude/settings.json` and `.engrenage/word-caps.json`,

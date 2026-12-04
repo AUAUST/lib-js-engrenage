@@ -6,7 +6,7 @@ import {
   declareObject,
   declareRecord,
   unset,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 
 const keepContributed = unset("the contributed kind's");
 

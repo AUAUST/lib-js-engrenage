@@ -2,14 +2,14 @@ import { posix } from "node:path";
 
 import { integer, minValue, number, pipe, record, string } from "valibot";
 
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
+import { parseInstruction } from "#metalbrain/instructions";
 import {
   agentsFile,
   rulesDirectory,
 } from "#metalbrain/instructions/constants.ts";
-import { parseInstruction } from "#metalbrain/instructions/index.ts";
-import { throwViolations } from "#metalbrain/records/index.ts";
+import { throwViolations } from "#metalbrain/records";
 import {
   claudeAgentsDir,
   claudeFile,
@@ -17,7 +17,7 @@ import {
   claudeSkillsDir,
   mainRole,
 } from "#metalbrain/runtimes/constants.ts";
-import { listLocationGlobs, type LoadedConfig } from "#project/config/index.ts";
+import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import {
   formerWordCapsFile,
   wordCapsFile,

@@ -3,8 +3,8 @@ import { basename } from "node:path";
 
 import { strictObject, string } from "valibot";
 
-import { listDataFiles } from "#foundation/data/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { listDataFiles } from "#foundation/data";
+import { validate } from "#foundation/options";
 import {
   instructionDirectories,
   metalbrain,

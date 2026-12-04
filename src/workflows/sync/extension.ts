@@ -1,4 +1,4 @@
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Contributes the agents' `sync --check` gate step and the sync targets writing

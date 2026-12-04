@@ -13,8 +13,8 @@ import {
   readTextFile,
   relativeWithin,
   resolve,
-} from "#foundation/filesystem/index.ts";
-import type { Reporter } from "#nexus/reports/index.ts";
+} from "#foundation/filesystem";
+import type { Reporter } from "#nexus/reports";
 import type { RawConfig } from "#project/config/types/RawConfig.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";

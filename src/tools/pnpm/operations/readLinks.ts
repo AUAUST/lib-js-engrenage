@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 
-import { isMissingError, resolve } from "#foundation/filesystem/index.ts";
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { isMissingError, resolve } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
 import { linksSchema } from "#tools/pnpm/config/schemas/linksSchema.ts";
 import { linksFile } from "#tools/pnpm/constants.ts";
 import type { Links } from "#tools/pnpm/types/Links.ts";

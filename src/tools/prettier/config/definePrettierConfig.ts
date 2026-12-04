@@ -1,6 +1,6 @@
 import { value } from "@auaust/toolkit";
 
-import { createDefiner, type LoadedConfig } from "#project/config/index.ts";
+import { createDefiner, type LoadedConfig } from "#project/config";
 import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
 import type { Config } from "#tools/prettier/types/Config.ts";
 import type { Resolvable } from "#types/Resolvable.ts";

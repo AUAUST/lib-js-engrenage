@@ -2,18 +2,18 @@ import { getDescription, strictObject } from "valibot";
 
 import { iterable } from "@auaust/toolkit";
 
-import { roleGlobsSchema, roleRulesSchema } from "#batiment/roles/index.ts";
-import { buildToolNameSchema } from "#project/build/index.ts";
-import { tagDeclarationSchema } from "#project/docs/index.ts";
-import { formatterNameSchema } from "#project/format/index.ts";
-import { presetNameSchema } from "#project/presets/index.ts";
+import { roleGlobsSchema, roleRulesSchema } from "#batiment/roles";
+import { buildToolNameSchema } from "#project/build";
+import { tagDeclarationSchema } from "#project/docs";
+import { formatterNameSchema } from "#project/format";
+import { presetNameSchema } from "#project/presets";
 import { collectConfigInputs } from "#scripts/codegen/operations/collectConfigInputs.ts";
 import { composeInputSchemas } from "#scripts/codegen/operations/composeInputSchemas.ts";
 import { renderConfigType } from "#scripts/codegen/operations/renderConfigType.ts";
 import { findConfigTypeImports } from "#scripts/codegen/utils/findConfigTypeImports.ts";
 import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
-import { preferredSchema } from "#tools/metalbrain/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { preferredSchema } from "#tools/metalbrain";
+import type { LoadedConfig } from "#project/config";
 import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
 import type { TypeSource } from "#scripts/codegen/types/TypeSource.ts";
 import type { Directory } from "#types/Directory.ts";

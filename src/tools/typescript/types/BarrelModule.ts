@@ -1,4 +1,4 @@
-import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
+import type { ResolvedRoleContract } from "#batiment/roles";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

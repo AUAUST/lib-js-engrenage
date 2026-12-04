@@ -4,16 +4,16 @@ import { build } from "tsdown";
 import { createProgram, getPreEmitDiagnostics } from "typescript";
 import { describe, expect, test } from "vitest";
 
-import { createRolePreset } from "#batiment/roles/index.ts";
+import { createRolePreset } from "#batiment/roles";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { index } from "#project/roles/index.ts";
+import { index } from "#project/roles";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { getFixture } from "#tests/utils/getFixture.ts";
 import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
 import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
-import { define } from "#workflows/config/index.ts";
+import { define } from "#workflows/config";
 
 const root = getFixture("tsdown");
 

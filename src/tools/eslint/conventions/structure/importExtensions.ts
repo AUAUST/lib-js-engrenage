@@ -2,9 +2,9 @@ import { extname } from "node:path";
 
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { visitImportSources } from "#tools/eslint/utils/visitImportSources.ts";
-import type { ResolvedSpecifier } from "#batiment/structure/index.ts";
+import type { ResolvedSpecifier } from "#batiment/structure";
 
-const description = "A `#` specifier names the module file it imports, extension included, since an `imports` pattern maps it to its target without trying extensions.";
+const description = "A `#` specifier names the module file it imports, extension included, since an `imports` pattern maps it to its target without trying extensions, and names a barrel by its exact `imports` key wherever one exists.";
 
 function isPatternAlias({ key, target }: { key: string; target: string }) {
   return key.endsWith("*") && target.endsWith("*");
@@ -39,6 +39,26 @@ function spellModuleFile(
     : undefined;
 }
 
+function spellExactKey(
+  specifier: string,
+  resolved: ResolvedSpecifier | undefined,
+  resolveImport: (specifier: string) => ResolvedSpecifier | undefined,
+): string | undefined {
+  if (resolved?.kind !== "alias" || !isPatternAlias(resolved.alias)) {
+    return;
+  }
+
+  const key = specifier.slice(0, specifier.lastIndexOf("/"));
+
+  const exact = resolveImport(key);
+
+  return exact?.kind === "alias" &&
+    exact.alias.key === key &&
+    exact.path === resolved.path
+    ? key
+    : undefined;
+}
+
 export default defineConvention({
   sections: {
     resolveImport: "importResolver",
@@ -53,6 +73,7 @@ export default defineConvention({
         },
         messages: {
           missingExtension: "Import `{{fixed}}`: an `imports` pattern adds no extension to `{{specifier}}`.",
+          exactKey: "Import `{{fixed}}`: the `imports` key naming `{{specifier}}` exactly.",
         },
         schema: [],
       },
@@ -62,10 +83,17 @@ export default defineConvention({
             return;
           }
 
-          const fixed = spellModuleFile(
-            specifier,
-            resolveImport(specifier, context.filename),
-          );
+          const resolved = resolveImport(specifier, context.filename);
+
+          const extended = spellModuleFile(specifier, resolved);
+
+          const exact = extended === undefined
+            ? spellExactKey(specifier, resolved, (key) => {
+                return resolveImport(key, context.filename);
+              })
+            : undefined;
+
+          const fixed = extended ?? exact;
 
           if (fixed === undefined) {
             return;
@@ -73,7 +101,7 @@ export default defineConvention({
 
           context.report({
             node: literal,
-            messageId: "missingExtension",
+            messageId: extended === undefined ? "exactKey" : "missingExtension",
             data: { specifier, fixed },
             fix(fixer) {
               const quote = literal.raw?.[0] ?? '"';

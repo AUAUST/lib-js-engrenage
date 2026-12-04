@@ -1,6 +1,6 @@
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 
 export async function hasConfigFile(
   filesystem: Filesystem,

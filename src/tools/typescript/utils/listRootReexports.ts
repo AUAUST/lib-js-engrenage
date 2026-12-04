@@ -7,8 +7,8 @@ import {
   collectStructureNodes,
   getRootDirectory,
   type NamespaceStructure,
-} from "#batiment/structure/index.ts";
-import type { ReexportMode } from "#batiment/roles/index.ts";
+} from "#batiment/structure";
+import type { ReexportMode } from "#batiment/roles";
 import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
 import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
 import type { File } from "#types/File.ts";

@@ -3,8 +3,8 @@ import { describe, expect, test } from "vitest";
 import { keys } from "@auaust/toolkit/object";
 
 import { noEffects } from "#batiment/effects/constants.ts";
-import { listNamespaceRoles, resolveRoles } from "#batiment/roles/index.ts";
-import { actions, executable, index, utils } from "#project/roles/index.ts";
+import { listNamespaceRoles, resolveRoles } from "#batiment/roles";
+import { actions, executable, index, utils } from "#project/roles";
 
 describe("listNamespaceRoles", () => {
   test("lets a listed role replace the layout's role of the same name", () => {

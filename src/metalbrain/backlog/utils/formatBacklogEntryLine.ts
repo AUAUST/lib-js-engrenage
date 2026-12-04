@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import type { ListedRecord } from "#metalbrain/records/index.ts";
+import type { ListedRecord } from "#metalbrain/records";
 
 /**
  * The text of a listed backlog entry after its ID: its category and its title.

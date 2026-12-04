@@ -2,16 +2,10 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { createRolePreset } from "#batiment/roles/index.ts";
-import { createEntityIndex } from "#batiment/structure/index.ts";
+import { createRolePreset } from "#batiment/roles";
+import { createEntityIndex } from "#batiment/structure";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import {
-  constants,
-  entrypoint,
-  errors,
-  index,
-  utils,
-} from "#project/roles/index.ts";
+import { constants, entrypoint, errors, index, utils } from "#project/roles";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const config = createRolePreset({
@@ -169,7 +163,7 @@ describe("createEntityIndex", () => {
         },
       ],
       surface: [
-        "#project/feature/index.ts",
+        "#project/feature",
         "#project/feature/errors/*.ts",
         "#project/feature/constants.ts",
         "library/feature/constants",

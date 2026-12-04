@@ -1,5 +1,5 @@
-import { withExtensions } from "#foundation/filesystem/index.ts";
-import { hasOption } from "#foundation/processes/index.ts";
+import { withExtensions } from "#foundation/filesystem";
+import { hasOption } from "#foundation/processes";
 import {
   everyTypescriptExtension,
   tscBuildOptions,
@@ -10,7 +10,7 @@ import { listActiveInstances } from "#tools/typescript/operations/listActiveInst
 import { partitionInstanceTsconfigs } from "#tools/typescript/operations/partitionInstanceTsconfigs.ts";
 import { resolveTscProjectArguments } from "#tools/typescript/operations/resolveTscProjectArguments.ts";
 import { describeSkippedInstance } from "#tools/typescript/utils/describeSkippedInstance.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { SkippedInstance } from "#tools/typescript/types/SkippedInstance.ts";
 
 async function listUnconfiguredInstances(

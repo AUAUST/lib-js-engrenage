@@ -6,7 +6,7 @@ import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordInde
 import { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry.ts";
 import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
 import { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind.ts";
 import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
 

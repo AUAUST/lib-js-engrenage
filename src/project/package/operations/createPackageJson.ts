@@ -16,8 +16,8 @@ import { once } from "@auaust/toolkit/function";
 import { keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { parseJson } from "#foundation/json/index.ts";
-import { createAccessors, validate } from "#foundation/options/index.ts";
+import { parseJson } from "#foundation/json";
+import { createAccessors, validate } from "#foundation/options";
 import {
   dependencyFields,
   packageTypes,

@@ -5,7 +5,7 @@ import {
   recordIndexName,
 } from "#metalbrain/records/constants.ts";
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 import type { File } from "#types/File.ts";
 

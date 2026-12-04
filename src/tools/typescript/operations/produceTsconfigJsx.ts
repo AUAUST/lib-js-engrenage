@@ -1,17 +1,17 @@
 import { map } from "@auaust/toolkit/array";
 
-import { validate } from "#foundation/options/index.ts";
-import { readEnvironmentLanguages } from "#project/environments/index.ts";
+import { validate } from "#foundation/options";
+import { readEnvironmentLanguages } from "#project/environments";
 import {
   listImportableEnvironments,
   type ImportableEnvironment,
-} from "#project/structure/index.ts";
+} from "#project/structure";
 import { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema.ts";
 import { jsxFlavours, typescript } from "#tools/typescript/constants.ts";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
-import type { JsonEdit } from "#foundation/json/index.ts";
-import type { ConfigResolver, LoadedConfig } from "#project/config/index.ts";
-import type { TsconfigTarget } from "#project/tsconfig/index.ts";
+import type { JsonEdit } from "#foundation/json";
+import type { ConfigResolver, LoadedConfig } from "#project/config";
+import type { TsconfigTarget } from "#project/tsconfig";
 
 type JsxFlavour = keyof typeof jsxFlavours;
 

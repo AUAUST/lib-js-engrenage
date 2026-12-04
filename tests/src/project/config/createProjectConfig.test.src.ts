@@ -4,11 +4,7 @@ import { describe, expect, test } from "vitest";
 import { map, toSorted } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import {
-  declare,
-  declareSection,
-  type Resolver,
-} from "#foundation/options/index.ts";
+import { declare, declareSection, type Resolver } from "#foundation/options";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
@@ -16,7 +12,7 @@ import type {
   EntryShape,
   ExtensionShape,
   Registry,
-} from "#foundation/extensions/index.ts";
+} from "#foundation/extensions";
 import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
 import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
 import type { Extension } from "#project/config/types/Extension.ts";

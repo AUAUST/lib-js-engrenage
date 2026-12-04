@@ -9,7 +9,7 @@ import {
   listNamespaceDirectories,
   type NamespaceStructure,
   type StructureNode,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import { domainsBlock } from "#tools/typescript/constants.ts";
 import { createModuleMatcher } from "#tools/typescript/operations/createModuleMatcher.ts";
 import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules.ts";
@@ -17,12 +17,12 @@ import { listDomainModules } from "#tools/typescript/operations/listDomainModule
 import { planIndexBarrels } from "#tools/typescript/operations/planIndexBarrels.ts";
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
 import { listRootReexports } from "#tools/typescript/utils/listRootReexports.ts";
-import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedRoleContract } from "#batiment/roles";
+import type { Filesystem } from "#foundation/filesystem";
+import type { ConfigResolver } from "#project/config";
+import type { ModuleMatcher } from "#project/environments";
 import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
 import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

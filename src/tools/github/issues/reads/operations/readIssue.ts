@@ -1,7 +1,7 @@
 import { readCachedIssue } from "#tools/github/issues/reads/operations/readCachedIssue.ts";
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
 import { resolveIssueReference } from "#tools/github/issues/reads/utils/resolveIssueReference.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
 
 /**

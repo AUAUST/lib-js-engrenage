@@ -1,5 +1,5 @@
 import { listInstanceTsconfigs } from "#tools/typescript/operations/listInstanceTsconfigs.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { SkippedInstance } from "#tools/typescript/types/SkippedInstance.ts";
 import type { File } from "#types/File.ts";
 

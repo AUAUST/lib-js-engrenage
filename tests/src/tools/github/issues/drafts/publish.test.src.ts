@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { isString } from "@auaust/toolkit";
 import { max } from "@auaust/toolkit/math";
 
-import { program, runProgram } from "#nexus/cli/index.ts";
+import { program, runProgram } from "#nexus/cli";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
@@ -25,7 +25,7 @@ import { publishIssues } from "#tools/github/issues/drafts/operations/publishIss
 import { releaseIssues } from "#tools/github/issues/drafts/operations/releaseIssues.ts";
 import { readIssue } from "#tools/github/issues/reads/operations/readIssue.ts";
 
-import metalbrain from "#bin/metalbrain/index.ts";
+import metalbrain from "#bin/metalbrain";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });

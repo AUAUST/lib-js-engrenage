@@ -1,9 +1,9 @@
-import { declareStructureOptions } from "#batiment/scopes/index.ts";
+import { declareStructureOptions } from "#batiment/scopes";
 import {
   declareList,
   declareObject,
   directorySchema,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 import { defaultReferenceDirectories } from "#project/environments/constants.ts";
 
 export const referenceSchema = declareObject(

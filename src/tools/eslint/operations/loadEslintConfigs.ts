@@ -3,9 +3,9 @@ import { array, custom } from "valibot";
 import { isPlainObject } from "@auaust/toolkit";
 
 import { eslint } from "#constants";
-import { importConfigFile } from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import { loadConfig } from "#project/config/index.ts";
+import { importConfigFile } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
+import { loadConfig } from "#project/config";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import type { Config } from "#tools/eslint/types/Config.ts";
 import type { Directory } from "#types/Directory.ts";

@@ -6,12 +6,12 @@ import {
   chargeEffect,
   type EffectCeilings,
   type EffectCost,
-} from "#batiment/effects/index.ts";
+} from "#batiment/effects";
 import {
   collectEffectCharges,
   type EffectCharge,
   type EffectDeclaration,
-} from "#tools/eslint/effects/index.ts";
+} from "#tools/eslint/effects";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
 import type { Convention } from "#tools/eslint/ports/Convention.ts";

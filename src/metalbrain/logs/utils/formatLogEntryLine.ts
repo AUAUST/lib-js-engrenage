@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import type { ListedRecord, RecordKind } from "#metalbrain/records/index.ts";
+import type { ListedRecord, RecordKind } from "#metalbrain/records";
 
 /**
  * The text of a listed `kind` log entry after its ID, as the legacy logs wrote

@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { createFilesystem } from "#foundation/filesystem/index.ts";
+import { createFilesystem } from "#foundation/filesystem";
 import { backlog } from "#metalbrain/backlog/constants.ts";
-import { renameLegacyRecordIds } from "#metalbrain/kinds/index.ts";
+import { renameLegacyRecordIds } from "#metalbrain/kinds";
 import { discarded } from "#metalbrain/logs/constants.ts";
-import { findRecord } from "#metalbrain/records/index.ts";
+import { findRecord } from "#metalbrain/records";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 describe("renameLegacyRecordIds", () => {

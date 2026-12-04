@@ -4,7 +4,7 @@ import { pluginName } from "#tools/eslint/constants.ts";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
-import type { ConfigContext } from "#project/config/index.ts";
+import type { ConfigContext } from "#project/config";
 import type { ConfigObject } from "#tools/eslint/types/ConfigObject.ts";
 import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections.ts";
 import type { Rules } from "#tools/eslint/types/Rules.ts";

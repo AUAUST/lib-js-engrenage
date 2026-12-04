@@ -1,4 +1,4 @@
-import { splitRepository } from "#tools/github/issues/api/index.ts";
+import { splitRepository } from "#tools/github/issues/api";
 import { closeReasonParameters } from "#tools/github/issues/contract/constants.ts";
 import { issueTypeMutation } from "#tools/github/issues/drafts/constants.ts";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";

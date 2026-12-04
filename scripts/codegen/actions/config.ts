@@ -1,9 +1,9 @@
 import { glob } from "node:fs/promises";
 import { join } from "node:path";
 
-import { settleChanges } from "#project/sync/index.ts";
+import { settleChanges } from "#project/sync";
 import { generateConfigTypes } from "#scripts/codegen/operations/generateConfigTypes.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { loadRunConfig } from "#tools/nexus";
 import type { File } from "#types/File.ts";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {

@@ -1,10 +1,10 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { resolveWithin } from "#foundation/filesystem/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
+import { resolveWithin } from "#foundation/filesystem";
+import { declareSection } from "#foundation/options";
 import { cacheSchema } from "#project/cache/config/schemas/cacheSchema.ts";
 import type { ResolvedCache } from "#project/cache/types/ResolvedCache.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { PackageName } from "#types/PackageName.ts";
 
 export const cacheSection = declareSection({

@@ -1,9 +1,5 @@
 import { engrenage, tsdown, tsx, typescript } from "#constants";
-import {
-  createConfigModule,
-  hasConfigFile,
-  type Step,
-} from "#project/steps/index.ts";
+import { createConfigModule, hasConfigFile, type Step } from "#project/steps";
 
 export function createTsdownConfigStep(): Step {
   const file = `${tsdown}.config.ts`;

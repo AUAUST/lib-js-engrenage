@@ -11,7 +11,7 @@ export {
   defineExtension,
   loadConfig,
   loadValidatedConfig,
-} from "#workflows/extensions/index.ts";
+} from "#workflows/extensions";
 export type {
   BarrelExport,
   BarrelExportsEntry,
@@ -67,4 +67,4 @@ export type {
   SyncTarget,
   TestVariant,
   UnclassifiedReason,
-} from "#workflows/extensions/index.ts";
+} from "#workflows/extensions";

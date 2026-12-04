@@ -1,4 +1,4 @@
-import { declareEnvironmentTsconfig } from "#project/tsconfig/index.ts";
+import { declareEnvironmentTsconfig } from "#project/tsconfig";
 
 export const environmentTsconfigSchema = declareEnvironmentTsconfig({
   description: [

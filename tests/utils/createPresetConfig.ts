@@ -1,7 +1,4 @@
-import {
-  createProjectConfig,
-  type LoadedConfig,
-} from "#project/config/index.ts";
+import { createProjectConfig, type LoadedConfig } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 
 /**

@@ -1,10 +1,7 @@
-import {
-  isSameIssue,
-  type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import { createIssueCache } from "#tools/github/issues/reads/operations/createIssueCache.ts";
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { IssueWriteRecorder } from "#tools/github/issues/reads/types/IssueWriteRecorder.ts";
 
 /**

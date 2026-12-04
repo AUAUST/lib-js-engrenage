@@ -9,7 +9,7 @@ import {
   getRootEntryFile,
   type NamespaceStructure,
   type ResolvedStructure,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import { createModuleMatcher } from "#tools/typescript/operations/createModuleMatcher.ts";
 import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarrel.ts";
 import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules.ts";
@@ -17,10 +17,10 @@ import { listDomainModules } from "#tools/typescript/operations/listDomainModule
 import { planIndexBarrels } from "#tools/typescript/operations/planIndexBarrels.ts";
 import { isCollected } from "#tools/typescript/utils/isCollected.ts";
 import { listRootReexports } from "#tools/typescript/utils/listRootReexports.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { ConfigResolver } from "#project/config";
+import type { ModuleMatcher } from "#project/environments";
 import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
 import type { File } from "#types/File.ts";
 
 async function isHandWritten(

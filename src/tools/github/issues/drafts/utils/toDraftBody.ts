@@ -4,7 +4,7 @@ import {
   stripExternalWriteMarker,
   stripHeaderChain,
   type IssueContract,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
 import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";

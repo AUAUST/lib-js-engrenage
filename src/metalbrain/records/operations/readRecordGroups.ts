@@ -5,7 +5,7 @@ import {
   recordIndexName,
 } from "#metalbrain/records/constants.ts";
 import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 async function listGroupNames(

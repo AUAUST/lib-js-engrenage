@@ -1,12 +1,12 @@
 import { afterEach, expect, test, vi } from "vitest";
 
-import { resolveBinary } from "#foundation/processes/index.ts";
+import { resolveBinary } from "#foundation/processes";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
-import { defineToolCommand } from "#workflows/cli/index.ts";
+import { defineToolCommand } from "#workflows/cli";
 
-vi.mock("#foundation/processes/index.ts", async (importOriginal) => {
+vi.mock("#foundation/processes", async (importOriginal) => {
   return {
     ...(await importOriginal<object>()),
     resolveBinary: vi.fn(),

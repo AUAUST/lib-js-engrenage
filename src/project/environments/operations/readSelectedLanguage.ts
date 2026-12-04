@@ -1,5 +1,5 @@
 import { readSelectedLanguages } from "#project/environments/operations/readSelectedLanguages.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
 
 /**

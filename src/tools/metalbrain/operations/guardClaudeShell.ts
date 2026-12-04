@@ -4,7 +4,7 @@ import {
   findShellTrap,
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index.ts";
+} from "#metalbrain/runtimes";
 
 const payloadSchema = object({
   tool_input: object({

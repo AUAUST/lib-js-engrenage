@@ -1,5 +1,5 @@
 import { buildToolEntry } from "#project/build/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the `build.tools` slot, from which at most one tool is selected, the

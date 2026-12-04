@@ -1,4 +1,4 @@
-import { pathExists } from "#foundation/filesystem/index.ts";
+import { pathExists } from "#foundation/filesystem";
 import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
 import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
 import { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget.ts";

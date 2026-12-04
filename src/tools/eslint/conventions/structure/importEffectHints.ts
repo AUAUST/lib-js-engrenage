@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { defineEffectConvention } from "#tools/eslint/operations/defineEffectConvention.ts";
-import type { EffectOperation } from "#batiment/effects/index.ts";
-import type { EffectCharge } from "#tools/eslint/effects/index.ts";
+import type { EffectOperation } from "#batiment/effects";
+import type { EffectCharge } from "#tools/eslint/effects";
 
 const actions = freeze({
   evaluate: "loads",

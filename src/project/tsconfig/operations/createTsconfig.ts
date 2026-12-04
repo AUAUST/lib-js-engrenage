@@ -18,8 +18,8 @@ import {
   readTextFile,
   toPosixPath,
   type Filesystem,
-} from "#foundation/filesystem/index.ts";
-import { createAccessors } from "#foundation/options/index.ts";
+} from "#foundation/filesystem";
+import { createAccessors } from "#foundation/options";
 import { noInputsDiagnostic } from "#project/tsconfig/constants.ts";
 import type { Paths } from "#project/tsconfig/types/Paths.ts";
 import type { Tsconfig } from "#project/tsconfig/types/Tsconfig.ts";

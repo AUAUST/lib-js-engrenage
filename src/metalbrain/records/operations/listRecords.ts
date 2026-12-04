@@ -1,7 +1,7 @@
 import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**

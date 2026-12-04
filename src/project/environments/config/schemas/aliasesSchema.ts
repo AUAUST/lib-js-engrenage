@@ -1,10 +1,6 @@
 import { boolean, string } from "valibot";
 
-import {
-  declare,
-  declareObject,
-  declareRecord,
-} from "#foundation/options/index.ts";
+import { declare, declareObject, declareRecord } from "#foundation/options";
 
 export const aliasesSchema = declareObject(
   {

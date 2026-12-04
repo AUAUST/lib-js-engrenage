@@ -1,14 +1,14 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Rule } from "eslint";
 
-import { readDocTag, type TagDeclaration } from "#project/docs/index.ts";
+import { readDocTag, type TagDeclaration } from "#project/docs";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock.ts";
 import { isJsdocBlock } from "#tools/eslint/utils/isJsdocBlock.ts";
 import { readDocumentedSignature } from "#tools/eslint/utils/readDocumentedSignature.ts";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
 import { readOverload } from "#tools/eslint/utils/readOverload.ts";
-import type { JsdocTag } from "#foundation/jsdoc/index.ts";
+import type { JsdocTag } from "#foundation/jsdoc";
 import type { SourceComment } from "#tools/eslint/types/SourceComment.ts";
 
 type Range = readonly [start: number, end: number];

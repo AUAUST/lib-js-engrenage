@@ -4,16 +4,9 @@ import { join } from "node:path";
 import { looseObject, optional, record, string } from "valibot";
 
 import { packageJsonFile } from "#constants";
-import {
-  pathExists,
-  readJsonFile,
-  resolve,
-} from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import {
-  findRegisteredRepository,
-  readOriginRepository,
-} from "#tools/github/index.ts";
+import { pathExists, readJsonFile, resolve } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
+import { findRegisteredRepository, readOriginRepository } from "#tools/github";
 import { linkedExecutables, rebuildCommand } from "#tools/pnpm/constants.ts";
 import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
 import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";

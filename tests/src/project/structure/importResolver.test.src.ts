@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import type { Alias } from "#batiment/structure/index.ts";
+import type { Alias } from "#batiment/structure";
 
 function aliasesOf(...aliases: Alias[]): readonly Alias[] {
   return aliases;
@@ -57,6 +57,47 @@ describe("createImportResolver", () => {
     expect(resolveImport("node:fs", from)).toEqual({
       kind: "package",
       name: "node:fs",
+    });
+  });
+
+  test("resolves an exact key before any pattern, then the pattern with the longest prefix", () => {
+    const resolve = createImportResolver({
+      ...moduleFiles,
+      root: "/project",
+      scopes: {
+        ".": {
+          aliases: aliasesOf(
+            {
+              key: "#project/*",
+              target: "./src/project/*",
+              source: "src entry src/project",
+            },
+            {
+              key: "#project/feature/*",
+              target: "./src/project/feature/*",
+              source: "src entry src/project/feature",
+            },
+            {
+              key: "#project/feature/x",
+              target: "./src/project/feature/x/index.ts",
+              source: "src entry src/project/feature/x",
+            },
+          ),
+          packageName: "library",
+        },
+      },
+    });
+
+    expect(resolve("#project/feature/x", from)).toMatchObject({
+      kind: "alias",
+      alias: { key: "#project/feature/x" },
+      path: "src/project/feature/x/index.ts",
+    });
+
+    expect(resolve("#project/feature/format.ts", from)).toMatchObject({
+      kind: "alias",
+      alias: { key: "#project/feature/*" },
+      path: "src/project/feature/format.ts",
     });
   });
 

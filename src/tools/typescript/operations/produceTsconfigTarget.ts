@@ -1,6 +1,6 @@
-import type { JsonEdit } from "#foundation/json/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { TsconfigTarget } from "#project/tsconfig/index.ts";
+import type { JsonEdit } from "#foundation/json";
+import type { LoadedConfig } from "#project/config";
+import type { TsconfigTarget } from "#project/tsconfig";
 
 export function produceTsconfigTarget(
   _config: LoadedConfig,

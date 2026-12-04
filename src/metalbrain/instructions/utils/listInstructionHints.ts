@@ -1,4 +1,4 @@
-import { listProseLines } from "#foundation/markdown/index.ts";
+import { listProseLines } from "#foundation/markdown";
 import type { HintPattern } from "#metalbrain/instructions/types/HintPattern.ts";
 import type { InstructionHint } from "#metalbrain/instructions/types/InstructionHint.ts";
 import type { File } from "#types/File.ts";

@@ -7,11 +7,11 @@ import {
   type FragmentRenderer,
   type InstructionRegistry,
   type SkillRendering,
-} from "#metalbrain/instructions/index.ts";
+} from "#metalbrain/instructions";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { MetalbrainFacts } from "#metalbrain/facts/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { BlockFillers } from "#types/BlockFillers.ts";
 import type { File } from "#types/File.ts";
 

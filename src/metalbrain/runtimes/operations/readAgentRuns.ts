@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 
-import { isMissingError } from "#foundation/filesystem/index.ts";
+import { isMissingError } from "#foundation/filesystem";
 import { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun.ts";
 import { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";
 import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";

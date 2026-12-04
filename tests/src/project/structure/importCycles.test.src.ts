@@ -4,7 +4,7 @@ import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import {
   readSelectedLanguages,
   type LanguageEntry,
-} from "#project/environments/index.ts";
+} from "#project/environments";
 import { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 

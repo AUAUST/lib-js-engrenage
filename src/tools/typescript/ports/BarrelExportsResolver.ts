@@ -1,7 +1,7 @@
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import type { StructureNode } from "#batiment/structure/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { StructureNode } from "#batiment/structure";
+import type { LoadedConfig } from "#project/config";
 import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
 
 /**

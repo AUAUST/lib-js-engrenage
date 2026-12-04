@@ -3,12 +3,9 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import {
-  createProjectConfig,
-  type LoadedConfig,
-} from "#project/config/index.ts";
-import { entrypoint, index } from "#project/roles/index.ts";
-import { runSync, settleChanges, type SyncDone } from "#project/sync/index.ts";
+import { createProjectConfig, type LoadedConfig } from "#project/config";
+import { entrypoint, index } from "#project/roles";
+import { runSync, settleChanges, type SyncDone } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { expectSettledSync } from "#tests/utils/expectSettledSync.ts";

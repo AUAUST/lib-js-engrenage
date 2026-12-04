@@ -1,6 +1,6 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
-import type { Loadable } from "#foundation/modules/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { EntryShape } from "#foundation/extensions";
+import type { Loadable } from "#foundation/modules";
+import type { LoadedConfig } from "#project/config";
 import type { IgnorePresets } from "#types/IgnorePresets.ts";
 
 /**

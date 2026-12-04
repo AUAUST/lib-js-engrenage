@@ -1,7 +1,7 @@
 import { isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
-import { resolveEffectCeilings } from "#batiment/effects/index.ts";
+import { resolveEffectCeilings } from "#batiment/effects";
 import { roleContractDefaults } from "#batiment/roles/constants.ts";
 import { listReexportModes } from "#batiment/roles/utils/listReexportModes.ts";
 import { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs.ts";

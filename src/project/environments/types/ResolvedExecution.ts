@@ -1,4 +1,4 @@
-import type { ApiGroup, Runtime } from "#project/baseline/index.ts";
+import type { ApiGroup, Runtime } from "#project/baseline";
 import type { ExecutionGlobals } from "#project/environments/types/ExecutionGlobals.ts";
 import type { ModuleFormat } from "#project/environments/types/ModuleFormat.ts";
 

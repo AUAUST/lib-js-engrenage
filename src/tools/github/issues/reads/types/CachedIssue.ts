@@ -1,4 +1,4 @@
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 import type { CachedList } from "#tools/github/issues/reads/types/CachedList.ts";
 import type { CachedRelation } from "#tools/github/issues/reads/types/CachedRelation.ts";
 

@@ -1,1 +1,1 @@
-export type { WorkspaceSettings } from "#tools/pnpm/index.ts";
+export type { WorkspaceSettings } from "#tools/pnpm";

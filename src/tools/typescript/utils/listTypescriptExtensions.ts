@@ -1,4 +1,4 @@
-import { validate } from "#foundation/options/index.ts";
+import { validate } from "#foundation/options";
 import { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema.ts";
 import { tsxExtensions } from "#tools/typescript/constants.ts";
 

@@ -4,9 +4,9 @@ import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDef
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { syncGeneratedRules } from "#tools/metalbrain/index.ts";
+import { syncGeneratedRules } from "#tools/metalbrain";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
-import type { Resolver } from "#foundation/options/index.ts";
+import type { Resolver } from "#foundation/options";
 import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
 
 function createConfig({

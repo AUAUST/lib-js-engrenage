@@ -1,8 +1,8 @@
 import { efforts } from "#metalbrain/runtimes/constants.ts";
-import { argument, command, option } from "#nexus/cli/index.ts";
+import { argument, command, option } from "#nexus/cli";
 
-import rules from "#bin/metalbrain/agents/rules/index.ts";
-import skills from "#bin/metalbrain/agents/skills/index.ts";
+import rules from "#bin/metalbrain/agents/rules";
+import skills from "#bin/metalbrain/agents/skills";
 
 export default command({
   name: "agents",

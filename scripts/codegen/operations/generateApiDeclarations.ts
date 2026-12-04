@@ -14,22 +14,16 @@ import { iterable } from "@auaust/toolkit";
 import { filter, filterMap, join, map, sort } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
-import { resolve } from "#foundation/filesystem/index.ts";
+import { resolve } from "#foundation/filesystem";
+import { includesEsLibrary, listEsSelections } from "#project/baseline";
 import {
   apiGroupRoots,
   apiLibraryGroups,
   apiSourceLibrary,
 } from "#project/baseline/constants.ts";
-import {
-  includesEsLibrary,
-  listEsSelections,
-} from "#project/baseline/index.ts";
 import { createApiDeclarationCollector } from "#scripts/codegen/utils/createApiDeclarationCollector.ts";
-import {
-  createLibraryCompiler,
-  formatModule,
-} from "#tools/typescript/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { createLibraryCompiler, formatModule } from "#tools/typescript";
+import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

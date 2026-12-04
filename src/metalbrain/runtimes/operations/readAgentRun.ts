@@ -16,15 +16,15 @@ import {
   type GenericSchema,
 } from "valibot";
 
-import { readTextFile } from "#foundation/filesystem/index.ts";
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { readTextFile } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
 import {
   agentOutcomes,
   standardTier,
   unknownModel,
 } from "#metalbrain/runtimes/constants.ts";
-import { thoroughnessLevels } from "#metalbrain/runtimes/hooks/index.ts";
+import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
 import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
 import type { File } from "#types/File.ts";
 

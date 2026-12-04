@@ -1,12 +1,12 @@
 import { number, object, string } from "valibot";
 
-import { validate } from "#foundation/options/index.ts";
+import { validate } from "#foundation/options";
 import {
   isMissingResource,
   readApiRepository,
   splitRepository,
   type GithubAccess,
-} from "#tools/github/issues/api/index.ts";
+} from "#tools/github/issues/api";
 import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
 
 const parentSchema = object({

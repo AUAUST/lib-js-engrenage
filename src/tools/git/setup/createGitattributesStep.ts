@@ -1,10 +1,10 @@
-import { listBlockMarkers } from "#foundation/blocks/index.ts";
+import { listBlockMarkers } from "#foundation/blocks";
 import {
   attributesBlock,
   gitattributesFile,
   hashBlocks,
 } from "#tools/git/constants.ts";
-import type { Step } from "#project/steps/index.ts";
+import type { Step } from "#project/steps";
 
 export function createGitattributesStep(): Step {
   return {

@@ -1,4 +1,4 @@
-import type { WordCaps } from "#metalbrain/facts/index.ts";
+import type { WordCaps } from "#metalbrain/facts";
 import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
 import type { Gate } from "#metalbrain/runtimes/types/Gate.ts";
 import type { SubagentCacheTtl } from "#metalbrain/runtimes/types/SubagentCacheTtl.ts";

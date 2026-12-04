@@ -6,27 +6,24 @@ import { entries, getOwn } from "@auaust/toolkit/object";
 import { noRoles } from "#batiment/roles/constants.ts";
 import { rootScope } from "#batiment/scopes/constants.ts";
 import { packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks/index.ts";
-import { findDirectories } from "#foundation/filesystem/index.ts";
-import { listNamespaceEnvironments } from "#project/environments/index.ts";
+import { syncFiles } from "#foundation/blocks";
+import { findDirectories } from "#foundation/filesystem";
+import { listNamespaceEnvironments } from "#project/environments";
 import { jsonIndentation } from "#project/format/constants.ts";
 import {
   createPackageJson,
   createScopeFields,
   writePackageJsonValue,
   type PackageField,
-} from "#project/package/index.ts";
-import { resolveScopeExports } from "#project/structure/index.ts";
+} from "#project/package";
+import { resolveScopeExports } from "#project/structure";
 import { changelogFile } from "#tools/changesets/constants.ts";
-import { listPnpmWarnings } from "#tools/pnpm/index.ts";
-import { resolveCommandFiles } from "#tools/tsdown/index.ts";
-import {
-  listTsconfigStubs,
-  listTsconfigTargets,
-} from "#tools/typescript/index.ts";
-import type { Runtime } from "#project/baseline/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { ResolvedTraits } from "#project/presets/index.ts";
+import { listPnpmWarnings } from "#tools/pnpm";
+import { resolveCommandFiles } from "#tools/tsdown";
+import { listTsconfigStubs, listTsconfigTargets } from "#tools/typescript";
+import type { Runtime } from "#project/baseline";
+import type { LoadedConfig } from "#project/config";
+import type { ResolvedTraits } from "#project/presets";
 
 const privateFields = ["publishConfig", "exports"] as const;
 

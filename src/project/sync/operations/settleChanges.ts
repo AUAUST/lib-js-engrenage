@@ -2,7 +2,7 @@ import { successMessage } from "#constants";
 import { collectChanges } from "#project/sync/operations/collectChanges.ts";
 import { reportSyncResults } from "#project/sync/operations/reportSyncResults.ts";
 import { formatSyncFailure } from "#project/sync/utils/formatSyncFailure.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { SyncFailure } from "#project/sync/types/SyncFailure.ts";
 
 export async function settleChanges(

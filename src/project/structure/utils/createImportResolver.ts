@@ -1,11 +1,12 @@
 import { extname, posix, relative } from "node:path";
 
+import { toSorted } from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
 
-import { createScopeFinder } from "#batiment/scopes/index.ts";
-import { resolve, toPosixPath } from "#foundation/filesystem/index.ts";
-import type { Alias, ResolvedSpecifier } from "#batiment/structure/index.ts";
+import { createScopeFinder } from "#batiment/scopes";
+import { resolve, toPosixPath } from "#foundation/filesystem";
+import type { Alias, ResolvedSpecifier } from "#batiment/structure";
 import type { ScopeImports } from "#project/structure/types/ScopeImports.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
@@ -60,6 +61,17 @@ function comparePatternKeys(first: string, second: string): number {
   return (
     second.indexOf("*") - first.indexOf("*") || second.length - first.length
   );
+}
+
+function orderAliases(aliases: readonly Alias[]): readonly Alias[] {
+  const exact = aliases.filter(({ key }) => !key.includes("*"));
+
+  const patterns = toSorted(
+    aliases.filter(({ key }) => key.includes("*")),
+    (first, second) => comparePatternKeys(first.key, second.key),
+  );
+
+  return [...exact, ...patterns];
 }
 
 function isExported(
@@ -124,11 +136,17 @@ export function createImportResolver({
     }),
   );
 
+  const ordered = new Map(
+    entries(scopes).map(([dir, { aliases }]) => {
+      return [dir, orderAliases(aliases)] as const;
+    }),
+  );
+
   const classify = memoize(
     (scope: Directory, specifier: string) => {
       const imports = getOwn(scopes, scope);
 
-      for (const alias of imports?.aliases ?? []) {
+      for (const alias of ordered.get(scope) ?? []) {
         const expanded = expandAlias(alias, specifier);
 
         if (expanded !== undefined) {

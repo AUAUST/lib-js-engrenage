@@ -1,5 +1,5 @@
 import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 /**
  * Lists the agent runtimes the active extensions contribute.

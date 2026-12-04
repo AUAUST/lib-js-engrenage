@@ -1,7 +1,7 @@
 import { entries } from "@auaust/toolkit/object";
 
-import type { ResolvedData } from "#project/environments/index.ts";
-import type { PathAliases } from "#project/tsconfig/index.ts";
+import type { ResolvedData } from "#project/environments";
+import type { PathAliases } from "#project/tsconfig";
 
 function toSubpathPattern(subpath: string): RegExp {
   const escaped = subpath.replaceAll(/[$()+.?[\\\]^{|}]/g, String.raw`\$&`);

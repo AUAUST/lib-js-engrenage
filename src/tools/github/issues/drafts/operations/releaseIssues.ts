@@ -1,11 +1,8 @@
 import {
   createGithubClient,
   requireCurrentRepository,
-} from "#tools/github/issues/api/index.ts";
-import {
-  fetchIssue,
-  type IssueAccess,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/api";
+import { fetchIssue, type IssueAccess } from "#tools/github/issues/contract";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";
@@ -15,8 +12,8 @@ import {
   parseStem,
   refreshAfterWrites,
   resolveStem,
-} from "#tools/github/issues/reads/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#tools/github/issues/reads";
+import type { LoadedConfig } from "#project/config";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 import type { ReleasedIssue } from "#tools/github/issues/drafts/types/ReleasedIssue.ts";
 

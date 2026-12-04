@@ -1,11 +1,11 @@
-import { getRunContext } from "#nexus/cli/index.ts";
+import { getRunContext } from "#nexus/cli";
 import {
   readIssue,
   readIssueTree,
   renderIssueRead,
   renderIssueTree,
-} from "#tools/github/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+} from "#tools/github";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   reference: string,

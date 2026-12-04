@@ -1,7 +1,7 @@
 import { string } from "valibot";
 
-import { schemaReferenceSchema } from "#batiment/scopes/index.ts";
-import { declare, declareObject } from "#foundation/options/index.ts";
+import { schemaReferenceSchema } from "#batiment/scopes";
+import { declare, declareObject } from "#foundation/options";
 
 export const environmentMetadataSchema = declareObject(
   {

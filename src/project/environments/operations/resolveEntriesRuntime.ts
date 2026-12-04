@@ -3,8 +3,8 @@ import { isDeepStrictEqual } from "node:util";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
-import type { Runtime } from "#project/baseline/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { Runtime } from "#project/baseline";
+import type { ConfigResolver } from "#project/config";
 
 /**
  * The runtime of the environments on the package entries, which the build targets;

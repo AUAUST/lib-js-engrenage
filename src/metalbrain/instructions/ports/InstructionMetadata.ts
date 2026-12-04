@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
-import type { MetalbrainFacts } from "#metalbrain/facts/index.ts";
+import type { EntryShape } from "#foundation/extensions";
+import type { MetalbrainFacts } from "#metalbrain/facts";
 
 /**
  * What every instruction registry entry declares about its Markdown body, the

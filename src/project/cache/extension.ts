@@ -1,4 +1,4 @@
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the `cache` config key and the uncommitted cache directory it resolves.

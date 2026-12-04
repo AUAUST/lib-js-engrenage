@@ -1,4 +1,4 @@
-import type { ValueOrigin } from "#foundation/options/index.ts";
+import type { ValueOrigin } from "#foundation/options";
 
 /**
  * The config option a structure value comes from: the environment's options

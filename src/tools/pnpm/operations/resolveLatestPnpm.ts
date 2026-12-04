@@ -2,9 +2,9 @@ import { array, pipe, regex, string, union } from "valibot";
 
 import { last, toArray, toSorted } from "@auaust/toolkit/array";
 
-import { validate } from "#foundation/options/index.ts";
-import { runProcess } from "#foundation/processes/index.ts";
-import { compareVersions } from "#project/package/index.ts";
+import { validate } from "#foundation/options";
+import { runProcess } from "#foundation/processes";
+import { compareVersions } from "#project/package";
 import type { Directory } from "#types/Directory.ts";
 
 const releaseSchema = pipe(string(), regex(/^\d+\.\d+\.\d+$/));

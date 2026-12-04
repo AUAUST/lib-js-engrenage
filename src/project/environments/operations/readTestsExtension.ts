@@ -1,8 +1,8 @@
 import { flatMap } from "@auaust/toolkit/array";
 
-import { withExtensions } from "#foundation/filesystem/index.ts";
+import { withExtensions } from "#foundation/filesystem";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { Glob } from "#types/Glob.ts";
 
 /**

@@ -1,4 +1,4 @@
-import { readPlanningLog } from "#tools/github/issues/contract/index.ts";
+import { readPlanningLog } from "#tools/github/issues/contract";
 import type { CommentRead } from "#tools/github/issues/reads/types/CommentRead.ts";
 import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
 

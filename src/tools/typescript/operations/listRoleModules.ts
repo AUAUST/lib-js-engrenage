@@ -1,7 +1,7 @@
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
-import type { StructureNode } from "#batiment/structure/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
+import type { StructureNode } from "#batiment/structure";
+import type { Filesystem } from "#foundation/filesystem";
+import type { ModuleMatcher } from "#project/environments";
 import type { Files } from "#types/Files.ts";
 
 export async function listRoleModules(

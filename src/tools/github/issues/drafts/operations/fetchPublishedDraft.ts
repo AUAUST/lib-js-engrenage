@@ -1,12 +1,9 @@
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options/index.ts";
-import { formatContent, loadFormatter } from "#project/format/index.ts";
-import {
-  fetchIssue,
-  isSameIssue,
-} from "#tools/github/issues/contract/index.ts";
+import { validate } from "#foundation/options";
+import { formatContent, loadFormatter } from "#project/format";
+import { fetchIssue, isSameIssue } from "#tools/github/issues/contract";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
@@ -20,7 +17,7 @@ import {
   locateDraft,
   parseStem,
   resolveStem,
-} from "#tools/github/issues/reads/index.ts";
+} from "#tools/github/issues/reads";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 

@@ -8,8 +8,8 @@ import { isString } from "@auaust/toolkit";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { resolve } from "#foundation/filesystem/index.ts";
-import { readJsonValue } from "#foundation/json/index.ts";
+import { resolve } from "#foundation/filesystem";
+import { readJsonValue } from "#foundation/json";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 import type { KnownPackageName } from "#types/KnownPackageName.ts";

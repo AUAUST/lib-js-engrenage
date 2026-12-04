@@ -13,13 +13,13 @@ import {
   type CommandDeclaration,
   type CommandPath,
   type ProgramDeclaration,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";
 import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { createReporter, renderDenseEntry } from "#nexus/reports";
 import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";
-import { createReporter, renderDenseEntry } from "#nexus/reports/index.ts";
 import { createRunScope } from "#tests/utils/createRunScope.ts";
 
-import metalbrain from "#bin/metalbrain/index.ts";
+import metalbrain from "#bin/metalbrain";
 
 const scenarios = { agent: vi.fn(), json: vi.fn() };
 

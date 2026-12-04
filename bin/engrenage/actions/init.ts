@@ -3,25 +3,21 @@ import { flat } from "@auaust/toolkit/array";
 import {
   listBlockingDiagnostics,
   renderStructureDiagnostic,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import { packageJsonFile } from "#constants";
-import { runProcess } from "#foundation/processes/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { loadConfig, type LoadedConfig } from "#project/config/index.ts";
+import { runProcess } from "#foundation/processes";
+import { getRunContext } from "#nexus/cli";
+import { loadConfig, type LoadedConfig } from "#project/config";
 import {
   formatChanges,
   reportSyncResults,
   runSync,
   settleChanges,
-} from "#project/sync/index.ts";
-import { createPnpmInvocation } from "#tools/pnpm/index.ts";
-import { loadValidatedConfig } from "#workflows/config/index.ts";
-import {
-  createPrompter,
-  listInitSteps,
-  runSteps,
-} from "#workflows/init/index.ts";
-import type { Invocation, Prompter } from "#project/steps/index.ts";
+} from "#project/sync";
+import { createPnpmInvocation } from "#tools/pnpm";
+import { loadValidatedConfig } from "#workflows/config";
+import { createPrompter, listInitSteps, runSteps } from "#workflows/init";
+import type { Invocation, Prompter } from "#project/steps";
 import type { Directory } from "#types/Directory.ts";
 
 function describe({ command, args }: Invocation): string {

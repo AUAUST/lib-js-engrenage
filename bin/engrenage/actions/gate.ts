@@ -1,5 +1,5 @@
-import { getRunContext } from "#nexus/cli/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { getRunContext } from "#nexus/cli";
+import { loadRunConfig } from "#tools/nexus";
 import {
   formatGateCoverage,
   formatGateEntry,
@@ -9,7 +9,7 @@ import {
   runMessageGate,
   type GateReport,
   type MessageGateReport,
-} from "#workflows/gate/index.ts";
+} from "#workflows/gate";
 
 async function checkMessage(
   message: string,

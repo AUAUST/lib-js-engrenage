@@ -1,4 +1,4 @@
-import type { OptionSource } from "#batiment/report/index.ts";
+import type { OptionSource } from "#batiment/report";
 import type { Glob } from "#types/Glob.ts";
 
 export interface WorkspaceExpectation {

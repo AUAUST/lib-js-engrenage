@@ -9,17 +9,17 @@ import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants.ts";
 import { arethetypeswrongCore, packageJsonFile, publint } from "#constants";
-import { readJsonFile, resolveWithin } from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import { resolveBuildTarget } from "#project/baseline/index.ts";
+import { readJsonFile, resolveWithin } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
+import { resolveBuildTarget } from "#project/baseline";
 import { emittedManifestFile } from "#project/build/constants.ts";
 import {
   createDefine,
   resolveEntriesRuntime,
   resolveEnvironmentTsconfig,
-} from "#project/environments/index.ts";
+} from "#project/environments";
 import { sourceCondition } from "#project/package/constants.ts";
-import { listImportedScopes } from "#project/structure/index.ts";
+import { listImportedScopes } from "#project/structure";
 import { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema.ts";
 import {
   emptyNamespaces,
@@ -38,8 +38,8 @@ import { createInternalTagsPlugins } from "#tools/tsdown/plugins/createInternalT
 import { createOmittedDeclarationsPlugins } from "#tools/tsdown/plugins/createOmittedDeclarationsPlugins.ts";
 import { createTsdownEntries } from "#tools/tsdown/utils/createTsdownEntries.ts";
 import { resolveDataExports } from "#tools/tsdown/utils/resolveDataExports.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { PathAliases } from "#project/tsconfig/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { PathAliases } from "#project/tsconfig";
 import type { Config } from "#tools/tsdown/types/Config.ts";
 import type { Options } from "#tools/tsdown/types/Options.ts";
 import type { Directory } from "#types/Directory.ts";

@@ -1,4 +1,4 @@
-import { ShellSyntaxError } from "#foundation/shell/index.ts";
+import { ShellSyntaxError } from "#foundation/shell";
 import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite.ts";
 import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls.ts";
 import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";

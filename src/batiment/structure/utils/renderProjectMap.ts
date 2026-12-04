@@ -4,15 +4,15 @@ import {
   listNamespaces,
   type NamespaceInstance,
   type ScopeTree,
-} from "#batiment/scopes/index.ts";
+} from "#batiment/scopes";
 import {
   importCategories,
   importRelations,
 } from "#batiment/structure/constants.ts";
 import { renderProjectMapRoles } from "#batiment/structure/utils/renderProjectMapRoles.ts";
 import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
-import type { ResolvedEffects } from "#batiment/effects/index.ts";
-import type { ResolvedRoles } from "#batiment/roles/index.ts";
+import type { ResolvedEffects } from "#batiment/effects";
+import type { ResolvedRoles } from "#batiment/roles";
 import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
 import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
 import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";

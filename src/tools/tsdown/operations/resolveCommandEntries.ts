@@ -1,11 +1,8 @@
-import {
-  getExecutableFile,
-  type ResolvedRoles,
-} from "#batiment/roles/index.ts";
+import { getExecutableFile, type ResolvedRoles } from "#batiment/roles";
 import { findCommands } from "#tools/tsdown/utils/findCommands.ts";
 import { toEntryName } from "#tools/tsdown/utils/toEntryName.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { ResolvedBin } from "#project/environments/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { ResolvedBin } from "#project/environments";
 import type { Entries } from "#tools/tsdown/types/Entries.ts";
 
 export async function resolveCommandEntries(config: {

@@ -6,7 +6,7 @@ import {
   ShellSyntaxError,
   type ShellCommand,
   type ShellWord,
-} from "#foundation/shell/index.ts";
+} from "#foundation/shell";
 
 const pnpmRunners = new Set(["exec", "run"]);
 

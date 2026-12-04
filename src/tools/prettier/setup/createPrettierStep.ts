@@ -1,5 +1,5 @@
 import { prettier } from "#constants";
-import { hasConfigFile, type Step } from "#project/steps/index.ts";
+import { hasConfigFile, type Step } from "#project/steps";
 import { presetSpecifier } from "#tools/prettier/constants.ts";
 
 export function createPrettierStep(): Step {

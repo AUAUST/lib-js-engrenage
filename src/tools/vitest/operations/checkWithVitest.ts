@@ -1,7 +1,7 @@
 import { packages } from "#constants";
-import { runGateBinary, type GateResult } from "#project/gate/index.ts";
+import { runGateBinary, type GateResult } from "#project/gate";
 import { resolveVitestArguments } from "#tools/vitest/operations/resolveVitestArguments.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 export function checkWithVitest(config: LoadedConfig): Promise<GateResult> {
   return runGateBinary(

@@ -3,7 +3,7 @@ import { array, optional, string } from "valibot";
 import { includes, sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import { validate } from "#foundation/options/index.ts";
+import { validate } from "#foundation/options";
 import { infoRulesSetting } from "#tools/eslint/constants.ts";
 import type { Config } from "#tools/eslint/types/Config.ts";
 

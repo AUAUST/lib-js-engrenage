@@ -1,11 +1,11 @@
-import { getRunContext } from "#nexus/cli/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { getRunContext } from "#nexus/cli";
+import { loadRunConfig } from "#tools/nexus";
 import {
   describeUncheckedInstances,
   describeUncheckedTests,
   resolveTscArguments,
-} from "#tools/typescript/index.ts";
-import type { ToolRuns } from "#workflows/cli/index.ts";
+} from "#tools/typescript";
+import type { ToolRuns } from "#workflows/cli";
 
 export default async function (args: string[]): Promise<ToolRuns> {
   const { reporter } = getRunContext();

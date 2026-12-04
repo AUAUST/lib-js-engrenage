@@ -1,6 +1,6 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
-import type { Lazy } from "#foundation/modules/index.ts";
-import type { CommandDeclaration } from "#nexus/cli/index.ts";
+import type { EntryShape } from "#foundation/extensions";
+import type { Lazy } from "#foundation/modules";
+import type { CommandDeclaration } from "#nexus/cli";
 
 /**
  * A command engrenage mounts under `name` and `aliases`, after its built-ins

@@ -1,5 +1,5 @@
 import { findShortName } from "#tools/github/issues/reads/utils/findShortName.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/index.ts";
+import type { IssueLocation } from "#tools/github/issues/contract";
 import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
 
 /**

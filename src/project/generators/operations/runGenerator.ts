@@ -1,5 +1,5 @@
-import { resolveWithin } from "#foundation/filesystem/index.ts";
-import { runGateProcess, type GateResult } from "#project/gate/index.ts";
+import { resolveWithin } from "#foundation/filesystem";
+import { runGateProcess, type GateResult } from "#project/gate";
 import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
 import type { Directory } from "#types/Directory.ts";
 

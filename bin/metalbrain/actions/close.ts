@@ -1,8 +1,8 @@
-import { createRecordKindResolver } from "#metalbrain/kinds/index.ts";
-import { closeRecords, formatRecordRename } from "#metalbrain/records/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { createRecordKindResolver } from "#metalbrain/kinds";
+import { closeRecords, formatRecordRename } from "#metalbrain/records";
+import { getRunContext } from "#nexus/cli";
+import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   ids: readonly string[],

@@ -1,4 +1,4 @@
-import { defineVitestConfig } from "#tools/vitest/index.ts";
+import { defineVitestConfig } from "#tools/vitest";
 
 export default defineVitestConfig.at(import.meta.url)(
   {

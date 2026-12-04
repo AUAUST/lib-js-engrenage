@@ -2,8 +2,8 @@ import {
   fetchGithubSnapshot,
   readGithubSnapshot,
   type GithubClient,
-} from "#tools/github/issues/api/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#tools/github/issues/api";
+import type { LoadedConfig } from "#project/config";
 
 export async function refreshGithubSnapshot(
   config: LoadedConfig,

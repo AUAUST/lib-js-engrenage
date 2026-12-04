@@ -7,7 +7,7 @@ import {
   nexusScenarios,
   type ScenarioDetector,
   type ScenarioPrinters,
-} from "#nexus/scenarios/index.ts";
+} from "#nexus/scenarios";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
 

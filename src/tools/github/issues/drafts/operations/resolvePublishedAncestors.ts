@@ -1,13 +1,10 @@
-import {
-  readApiRepository,
-  splitRepository,
-} from "#tools/github/issues/api/index.ts";
+import { readApiRepository, splitRepository } from "#tools/github/issues/api";
 import {
   fetchIssueParent,
   findAncestors,
   renderReference,
   type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
@@ -16,7 +13,7 @@ import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveI
 import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
-import { resolveStem } from "#tools/github/issues/reads/index.ts";
+import { resolveStem } from "#tools/github/issues/reads";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 

@@ -1,16 +1,16 @@
 import { writeFile } from "node:fs/promises";
 
-import { readTextFile } from "#foundation/filesystem/index.ts";
-import { commitSubjectLimit, commitTypes } from "#tools/git/constants.ts";
+import { readTextFile } from "#foundation/filesystem";
 import {
   canonicalizeCommitReferences,
   readCommitMessage,
   type CommitMessage,
-} from "#tools/git/index.ts";
+} from "#tools/git";
+import { commitSubjectLimit, commitTypes } from "#tools/git/constants.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
-import type { ResolvedAgents } from "#metalbrain/runtimes/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { GateStepEntry } from "#project/gate/index.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes";
+import type { LoadedConfig } from "#project/config";
+import type { GateStepEntry } from "#project/gate";
 import type { File } from "#types/File.ts";
 import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
 import type { MessageGateReport } from "#workflows/gate/types/MessageGateReport.ts";

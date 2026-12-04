@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { syncGeneratedRules } from "#tools/metalbrain/index.ts";
+import { syncGeneratedRules } from "#tools/metalbrain";
 
 const sheet = ".claude/rules/planning-sheet.md";
 

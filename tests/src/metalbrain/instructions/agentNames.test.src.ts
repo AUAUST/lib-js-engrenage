@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { builtInInstructions } from "#metalbrain/instructions/builtins/index.ts";
+import { builtInInstructions } from "#metalbrain/instructions/builtins";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
 

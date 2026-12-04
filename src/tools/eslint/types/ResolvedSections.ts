@@ -1,4 +1,4 @@
-import type { ConfigKey } from "#project/config/index.ts";
+import type { ConfigKey } from "#project/config";
 import type { ConventionSections } from "#tools/eslint/types/ConventionSections.ts";
 import type { ConventionValues } from "#tools/eslint/types/ConventionValues.ts";
 

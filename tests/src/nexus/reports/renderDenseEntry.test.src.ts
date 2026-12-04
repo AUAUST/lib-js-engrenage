@@ -8,7 +8,7 @@ import {
   styled,
   tableEntry,
   treeEntry,
-} from "#nexus/reports/index.ts";
+} from "#nexus/reports";
 
 const nodes = [
   {

@@ -1,9 +1,9 @@
 import { entries, freeze } from "@auaust/toolkit/object";
 
-import { filesIn } from "#foundation/filesystem/index.ts";
-import { readEnvironment } from "#project/environments/index.ts";
-import type { ResolvedStructure } from "#batiment/structure/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { filesIn } from "#foundation/filesystem";
+import { readEnvironment } from "#project/environments";
+import type { ResolvedStructure } from "#batiment/structure";
+import type { LoadedConfig } from "#project/config";
 import type { Globs } from "#types/Globs.ts";
 
 export async function listMappedEnvironments(config: LoadedConfig): Promise<{

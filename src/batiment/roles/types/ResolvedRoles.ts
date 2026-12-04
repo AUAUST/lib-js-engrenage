@@ -1,4 +1,4 @@
-import type { ResolvedEffects } from "#batiment/effects/index.ts";
+import type { ResolvedEffects } from "#batiment/effects";
 import type { ResolvedRoleContract } from "#batiment/roles/types/ResolvedRoleContract.ts";
 
 export interface ResolvedRoles {

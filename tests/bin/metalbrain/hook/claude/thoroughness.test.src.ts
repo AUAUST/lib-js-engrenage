@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 
 import { expect, test } from "vitest";
 
-import { readThoroughnessLimits } from "#metalbrain/runtimes/index.ts";
+import { readThoroughnessLimits } from "#metalbrain/runtimes";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { getExecutable } from "#tests/utils/getExecutable.ts";

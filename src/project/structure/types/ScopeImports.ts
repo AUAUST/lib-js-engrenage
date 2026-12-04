@@ -1,4 +1,4 @@
-import type { Alias } from "#batiment/structure/index.ts";
+import type { Alias } from "#batiment/structure";
 import type { PackageName } from "#types/PackageName.ts";
 
 /**

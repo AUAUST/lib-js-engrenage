@@ -1,11 +1,11 @@
-import { declareNamespaceKind } from "#batiment/scopes/index.ts";
+import { declareNamespaceKind } from "#batiment/scopes";
 import {
   declareList,
   declareObject,
   directorySchema,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 import { defaultStaticDirectories } from "#project/environments/constants.ts";
-import type { ResolvedTraits } from "#project/presets/index.ts";
+import type { ResolvedTraits } from "#project/presets";
 
 export const staticSchema = declareObject(
   {

@@ -3,7 +3,7 @@ import {
   hashBlocks,
   ignoreFileEntry,
 } from "#tools/git/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

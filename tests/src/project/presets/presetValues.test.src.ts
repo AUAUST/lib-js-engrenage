@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/index.ts";
-import { constants, types } from "#project/roles/index.ts";
+import { createProjectConfig } from "#project/config";
+import { constants, types } from "#project/roles";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 

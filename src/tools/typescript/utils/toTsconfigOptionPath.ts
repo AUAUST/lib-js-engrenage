@@ -1,4 +1,4 @@
-import type { TsconfigKey } from "#project/tsconfig/index.ts";
+import type { TsconfigKey } from "#project/tsconfig";
 
 /**
  * The config path of the tsconfig option of `key`: `tests.dist.tsconfig` for the

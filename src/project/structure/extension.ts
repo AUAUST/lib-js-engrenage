@@ -1,5 +1,5 @@
 import { layoutEntry, projectMapRule } from "#project/structure/constants.ts";
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Owns the `layouts` slot and the `structure`, `structure.options`,

@@ -1,6 +1,6 @@
 import { picklist } from "valibot";
 
-import { declare, unset } from "#foundation/options/index.ts";
+import { declare, unset } from "#foundation/options";
 import { visibilities } from "#project/package/constants.ts";
 
 export const visibilitySchema = declare(picklist(visibilities), {

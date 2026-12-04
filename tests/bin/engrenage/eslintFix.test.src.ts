@@ -6,7 +6,7 @@ import { linkPackage } from "#tests/utils/linkPackage.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
 
-import engrenage from "#bin/engrenage/index.ts";
+import engrenage from "#bin/engrenage";
 
 const suppressed = {
   "no-debugger": {

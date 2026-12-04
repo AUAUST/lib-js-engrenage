@@ -8,7 +8,7 @@ import {
   program,
   type CommandDeclaration,
   type CommandPath,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { runCommand } from "#tests/utils/runCommand.ts";

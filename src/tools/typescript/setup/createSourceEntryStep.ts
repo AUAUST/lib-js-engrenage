@@ -1,4 +1,4 @@
-import type { Step } from "#project/steps/index.ts";
+import type { Step } from "#project/steps";
 
 export function createSourceEntryStep(): Step {
   return {

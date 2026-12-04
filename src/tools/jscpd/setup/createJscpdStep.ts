@@ -1,5 +1,5 @@
 import { jscpd } from "#constants";
-import type { Step } from "#project/steps/index.ts";
+import type { Step } from "#project/steps";
 
 export function createJscpdStep(): Step {
   return {

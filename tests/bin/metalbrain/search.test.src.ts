@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { defineLogGroup, search } from "#bin/metalbrain/logs/index.ts";
+import { defineLogGroup, search } from "#bin/metalbrain/logs";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runCommand } from "#tests/utils/runCommand.ts";
 
-import backlog from "#bin/metalbrain/backlog/index.ts";
+import backlog from "#bin/metalbrain/backlog";
 
 const cli = "purpose: Commands.\nentries:\n  - id: BL-0c1100\n    title: Output to a closed pipe crashes\n  - id: BL-0c1200\n    title: Program wiring copies internals\n";
 

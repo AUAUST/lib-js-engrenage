@@ -1,8 +1,8 @@
 import { posix } from "node:path";
 
-import { filesIn } from "#foundation/filesystem/index.ts";
-import { environmentDeclarationsFile } from "#project/tsconfig/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import { filesIn } from "#foundation/filesystem";
+import { environmentDeclarationsFile } from "#project/tsconfig";
+import type { ConfigResolver } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

@@ -4,17 +4,17 @@ import { flatMap } from "@auaust/toolkit/array";
 import { startsWith } from "@auaust/toolkit/string";
 
 import { packageJsonFile } from "#constants";
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import { accessByVisibility } from "#project/package/constants.ts";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
 import {
   createPackageJson,
   type PublishAccess,
   type Visibility,
-} from "#project/package/index.ts";
+} from "#project/package";
+import { accessByVisibility } from "#project/package/constants.ts";
 import { configFile } from "#tools/changesets/constants.ts";
 import { npmrcFile } from "#tools/pnpm/constants.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

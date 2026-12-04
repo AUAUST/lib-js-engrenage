@@ -4,16 +4,16 @@ import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts.ts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
 import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts.ts";
+import { locateDraft } from "#tools/github/issues/reads";
 import {
   draftExtension,
   issueDraftsDirectory,
 } from "#tools/github/issues/reads/constants.ts";
-import { locateDraft } from "#tools/github/issues/reads/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type {
   IssueAudience,
   IssueFinding,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import type { File } from "#types/File.ts";
 
 function findDraftStem(root: string, file: File) {

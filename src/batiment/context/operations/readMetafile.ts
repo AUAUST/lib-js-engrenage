@@ -4,13 +4,13 @@ import type { GenericSchema, InferOutput } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
 import type {
   StructureDiagnostic,
   StructureDiagnosticCode,
-} from "#batiment/report/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#batiment/report";
+import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types/File.ts";
 
 function createDiagnostic(

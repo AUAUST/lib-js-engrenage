@@ -7,7 +7,7 @@ import {
   languageEntry,
   namespaceKindEntry,
 } from "#project/environments/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the `namespaceKinds`, `environmentPresets`, `environments` and

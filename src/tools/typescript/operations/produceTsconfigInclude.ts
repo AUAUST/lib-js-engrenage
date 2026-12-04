@@ -1,29 +1,29 @@
 import { map, toDeduplicated } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
-import { listStaticFileGlobs } from "#batiment/roles/index.ts";
+import { listStaticFileGlobs } from "#batiment/roles";
+import { getNamespaceId } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants.ts";
-import { getNamespaceId } from "#batiment/scopes/index.ts";
-import { filesIn } from "#foundation/filesystem/index.ts";
-import { resolveListOption } from "#foundation/options/index.ts";
+import { filesIn } from "#foundation/filesystem";
+import { resolveListOption } from "#foundation/options";
 import {
   listLanguageFiles,
   readEnvironmentLanguages,
   readScopeNamespaces,
-} from "#project/environments/index.ts";
-import { declarations, testsetup } from "#project/roles/index.ts";
-import { listImportableEnvironments } from "#project/structure/index.ts";
+} from "#project/environments";
+import { declarations, testsetup } from "#project/roles";
+import { listImportableEnvironments } from "#project/structure";
 import {
   environmentDeclarationsFile,
   globalDeclarationsFile,
   toTsconfigGlobs,
   type TsconfigTarget,
-} from "#project/tsconfig/index.ts";
+} from "#project/tsconfig";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
 import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
-import type { EnvironmentInstance } from "#batiment/environments/index.ts";
-import type { JsonEdit } from "#foundation/json/index.ts";
-import type { ConfigResolver, LoadedConfig } from "#project/config/index.ts";
+import type { EnvironmentInstance } from "#batiment/environments";
+import type { JsonEdit } from "#foundation/json";
+import type { ConfigResolver, LoadedConfig } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

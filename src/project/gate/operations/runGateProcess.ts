@@ -1,4 +1,4 @@
-import { spawnProcess } from "#foundation/processes/index.ts";
+import { spawnProcess } from "#foundation/processes";
 import type { GateResult } from "#project/gate/ports/GateResult.ts";
 import type { Directory } from "#types/Directory.ts";
 

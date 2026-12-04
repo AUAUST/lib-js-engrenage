@@ -3,11 +3,7 @@ import { dirname } from "node:path";
 
 import { isArray, isString } from "@auaust/toolkit";
 
-import {
-  isWithin,
-  pathExists,
-  resolveWithin,
-} from "#foundation/filesystem/index.ts";
+import { isWithin, pathExists, resolveWithin } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

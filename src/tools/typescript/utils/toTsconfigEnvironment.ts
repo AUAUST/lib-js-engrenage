@@ -1,4 +1,4 @@
-import type { TsconfigKey } from "#project/tsconfig/index.ts";
+import type { TsconfigKey } from "#project/tsconfig";
 
 /**
  * The environment whose files the tsconfig of `key` checks: `tests` for

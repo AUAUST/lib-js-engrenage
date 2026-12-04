@@ -6,18 +6,18 @@ import {
   program,
   runProgram,
   type ProgramDeclaration,
-} from "#nexus/cli/index.ts";
-import { nexusScenarios } from "#nexus/scenarios/index.ts";
-import { loadConfig, type LoadedConfig } from "#project/config/index.ts";
+} from "#nexus/cli";
+import { nexusScenarios } from "#nexus/scenarios";
+import { loadConfig, type LoadedConfig } from "#project/config";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { useFailingProgram } from "#tests/utils/useFailingProgram.ts";
 import { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks.ts";
-import { loadRunConfig, resolveRunDebug } from "#tools/nexus/index.ts";
+import { loadRunConfig, resolveRunDebug } from "#tools/nexus";
 
-import engrenage from "#bin/engrenage/index.ts";
+import engrenage from "#bin/engrenage";
 
 vi.mock(
   import("#foundation/processes/operations/spawnProcess.ts"),
@@ -97,17 +97,14 @@ function run(declared: ProgramDeclaration, ...args: string[]) {
 async function loadFreshRun() {
   vi.resetModules();
 
-  vi.doMock("#project/config/index.ts", () => {
+  vi.doMock("#project/config", () => {
     throw new Error("config modules loaded");
   });
 
   const [
     { runProgram: runFresh },
     { resolveRunDebug: resolveFresh },
-  ] = await Promise.all([
-    import("#nexus/cli/index.ts"),
-    import("#tools/nexus/index.ts"),
-  ]);
+  ] = await Promise.all([import("#nexus/cli"), import("#tools/nexus")]);
 
   return (declared: ProgramDeclaration, ...args: string[]) => {
     return runFresh(declared, ["node", "program", ...args], {
@@ -117,7 +114,7 @@ async function loadFreshRun() {
 }
 
 afterEach(() => {
-  vi.doUnmock("#project/config/index.ts");
+  vi.doUnmock("#project/config");
 
   loaded.length = 0;
 });

@@ -1,6 +1,6 @@
 import { looseObject, optional, parse, string } from "valibot";
 
-import type { HookVerdict } from "#metalbrain/runtimes/index.ts";
+import type { HookVerdict } from "#metalbrain/runtimes";
 
 const payloadSchema = looseObject({
   tool_name: string(),

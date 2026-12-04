@@ -2,12 +2,12 @@ import { array, is, object, optional, string, union } from "valibot";
 
 import { freeze, record } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 import { getOptionsKey } from "#project/environments/utils/getOptionsKey.ts";
 import { readInputDirs } from "#project/environments/utils/readInputDirs.ts";
-import type { EnvironmentClaim } from "#batiment/scopes/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { EnvironmentClaim } from "#batiment/scopes";
+import type { ConfigResolver } from "#project/config";
 import type { Directories } from "#types/Directories.ts";
 
 const adjustedItems = optional(union([string(), array(string())]));

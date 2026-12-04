@@ -1,7 +1,7 @@
 import { iterable } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 
-import { relativeWithin, resolveWithin } from "#foundation/filesystem/index.ts";
+import { relativeWithin, resolveWithin } from "#foundation/filesystem";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { ResolvedGit } from "#tools/git/types/ResolvedGit.ts";
 import type { Directory } from "#types/Directory.ts";

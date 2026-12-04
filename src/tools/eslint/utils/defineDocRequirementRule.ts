@@ -12,8 +12,8 @@ import { listOverloadSignatures } from "#tools/eslint/utils/listOverloadSignatur
 import { readDocBudget } from "#tools/eslint/utils/readDocBudget.ts";
 import { readOverload } from "#tools/eslint/utils/readOverload.ts";
 import { unwrapExport } from "#tools/eslint/utils/unwrapExport.ts";
-import type { EntityIndex } from "#batiment/structure/index.ts";
-import type { DocBudget, TagDeclaration } from "#project/docs/index.ts";
+import type { EntityIndex } from "#batiment/structure";
+import type { DocBudget, TagDeclaration } from "#project/docs";
 import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex.ts";
 import type { ModuleExport } from "#tools/eslint/types/ModuleExport.ts";
 import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";

@@ -1,4 +1,4 @@
-import type { EffectState } from "#batiment/effects/index.ts";
+import type { EffectState } from "#batiment/effects";
 import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
 
 /**

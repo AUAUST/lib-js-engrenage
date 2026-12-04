@@ -1,6 +1,6 @@
-import { listScopeConfigs } from "#project/workspaces/index.ts";
+import { listScopeConfigs } from "#project/workspaces";
 import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { DefineDeclarations } from "#tools/typescript/types/DefineDeclarations.ts";
 
 /**

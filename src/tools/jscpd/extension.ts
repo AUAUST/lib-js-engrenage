@@ -1,5 +1,5 @@
 import { jscpd } from "#tools/jscpd/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Active when `jscpd` is installed; owns its cache and runs duplicate detection

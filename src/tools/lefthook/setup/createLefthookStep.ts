@@ -11,8 +11,8 @@ import {
 } from "#tools/lefthook/constants.ts";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
-import { createPnpmInvocation } from "#tools/pnpm/index.ts";
-import type { Step, StepContext } from "#project/steps/index.ts";
+import { createPnpmInvocation } from "#tools/pnpm";
+import type { Step, StepContext } from "#project/steps";
 
 const prepareLocation: [string, string] = ["scripts", "prepare"];
 

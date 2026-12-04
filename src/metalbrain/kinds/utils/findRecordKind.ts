@@ -1,5 +1,5 @@
 import { recordKinds } from "#metalbrain/kinds/constants.ts";
-import { parseRecordId } from "#metalbrain/records/index.ts";
+import { parseRecordId } from "#metalbrain/records";
 
 /**
  * The record kind whose namespace opens the entry ID `id`.

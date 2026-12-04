@@ -7,7 +7,7 @@ import {
   declareLocation,
   declareManagedList,
   declareObject,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 
 export const typescriptSchema = declareObject(
   {

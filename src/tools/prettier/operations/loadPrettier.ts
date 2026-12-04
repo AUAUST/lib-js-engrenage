@@ -5,7 +5,7 @@ import type { format, getFileInfo, resolveConfig } from "prettier";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { resolve } from "#foundation/filesystem/index.ts";
+import { resolve } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 
 interface Prettier {

@@ -1,6 +1,6 @@
 import { string } from "valibot";
 
-import { declare } from "#foundation/options/index.ts";
+import { declare } from "#foundation/options";
 
 // @debt `debt` is a `tools/metalbrain` concept declared here because batiment's member schemas are closed to contributed fields
 // @debt role contracts are declared in `batiment/roles`, below `scopes`, so a role `debt` repeats this declaration there

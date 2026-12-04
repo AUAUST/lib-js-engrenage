@@ -1,4 +1,4 @@
-import { declare, unset } from "#foundation/options/index.ts";
+import { declare, unset } from "#foundation/options";
 import { presetNameSchema } from "#project/presets/config/schemas/presetNameSchema.ts";
 
 export const presetSchema = declare(presetNameSchema, {

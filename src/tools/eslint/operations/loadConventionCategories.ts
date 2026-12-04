@@ -1,10 +1,10 @@
 import { iterable, object } from "@auaust/toolkit";
 
-import { loadLazy } from "#foundation/modules/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { loadLazy } from "#foundation/modules";
+import type { LoadedConfig } from "#project/config";
 import type { Convention } from "#tools/eslint/ports/Convention.ts";
 
-import * as builtInCategories from "#tools/eslint/conventions/index.ts";
+import * as builtInCategories from "#tools/eslint/conventions";
 
 export async function loadConventionCategories(
   config: LoadedConfig,

@@ -6,14 +6,14 @@ import { Document } from "yaml";
 
 import { isArray } from "@auaust/toolkit";
 
-import { spawnProcess } from "#foundation/processes/index.ts";
-import { renderReference } from "#tools/github/issues/contract/index.ts";
+import { spawnProcess } from "#foundation/processes";
+import { renderReference } from "#tools/github/issues/contract";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues.ts";
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue.ts";
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
-import { locateDraft } from "#tools/github/issues/reads/index.ts";
+import { locateDraft } from "#tools/github/issues/reads";
 import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 import type { Directory } from "#types/Directory.ts";

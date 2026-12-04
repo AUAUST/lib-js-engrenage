@@ -1,18 +1,18 @@
 import { getOwn, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import {
   aliasesSchema,
   createLanguageExtensions,
   readEnvironments,
-} from "#project/environments/index.ts";
+} from "#project/environments";
 import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage.ts";
 import { readOutDir } from "#project/structure/operations/readOutDir.ts";
 import { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
 import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";
-import type { ResolvedAliases } from "#batiment/structure/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ResolvedAliases } from "#batiment/structure";
+import type { ConfigResolver } from "#project/config";
 
 export const aliasesSection = declareSection({
   declaration: aliasesSchema,
@@ -52,9 +52,8 @@ export const aliasesSection = declareSection({
       // @debt the root's `data` alias follows the `data` environment and the `published` trait while a workspace's follows its namespace kind (`aliasScopesSection`), so an unpublished project whose `data` namespace is of kind `shipped` still gets an alias its grants forbid
       data: data.active && !traits.published ? data.dirs : [],
       outDir: await readOutDir(config),
-      source: trees.src === undefined
-        ? undefined
-        : { name: "src", structure: trees.src },
+      structures: trees,
+      source: trees.src === undefined ? undefined : "src",
       language,
       extensionsOf: await createLanguageExtensions(config, language.name),
     });

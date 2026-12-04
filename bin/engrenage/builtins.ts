@@ -1,14 +1,9 @@
 import { packages } from "#constants";
-import {
-  argument,
-  command,
-  option,
-  type CommandDeclaration,
-} from "#nexus/cli/index.ts";
-import { scriptsSource } from "#tools/nexus/index.ts";
-import { defineToolCommand } from "#workflows/cli/index.ts";
+import { argument, command, option, type CommandDeclaration } from "#nexus/cli";
+import { scriptsSource } from "#tools/nexus";
+import { defineToolCommand } from "#workflows/cli";
 
-import pnpm from "#bin/engrenage/pnpm/index.ts";
+import pnpm from "#bin/engrenage/pnpm";
 
 const builtins: readonly CommandDeclaration[] = [
   command({

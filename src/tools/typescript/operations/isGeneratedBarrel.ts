@@ -1,5 +1,5 @@
 import { barrelHeader } from "#tools/typescript/constants.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types/File.ts";
 
 export async function isGeneratedBarrel(

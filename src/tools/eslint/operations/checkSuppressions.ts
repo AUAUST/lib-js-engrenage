@@ -2,12 +2,12 @@ import { looseObject, number, record, string } from "valibot";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { readTextFile, relativeWithin } from "#foundation/filesystem/index.ts";
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import { readCommittedFile, readRenamedFiles } from "#tools/git/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { GateChanges, GateResult } from "#project/gate/index.ts";
+import { readTextFile, relativeWithin } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
+import { readCommittedFile, readRenamedFiles } from "#tools/git";
+import type { LoadedConfig } from "#project/config";
+import type { GateChanges, GateResult } from "#project/gate";
 import type { File } from "#types/File.ts";
 
 const suppressionsSchema = record(

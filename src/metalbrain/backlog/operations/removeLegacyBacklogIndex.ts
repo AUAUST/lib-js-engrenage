@@ -1,5 +1,5 @@
 import { legacyBacklogIndex } from "#metalbrain/backlog/constants.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 
 /**
  * Stages the removal of the `index.md` page that guided agents through the

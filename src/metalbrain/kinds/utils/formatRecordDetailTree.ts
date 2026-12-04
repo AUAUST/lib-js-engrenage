@@ -8,7 +8,7 @@ import {
   type RecordKind,
   type RecordTap,
   type SearchedRecord,
-} from "#metalbrain/records/index.ts";
+} from "#metalbrain/records";
 import {
   styled,
   type FieldItems,
@@ -17,7 +17,7 @@ import {
   type ReportText,
   type TreeEntry,
   type TreeNode,
-} from "#nexus/reports/index.ts";
+} from "#nexus/reports";
 
 const fieldRoles = {
   text: "content",

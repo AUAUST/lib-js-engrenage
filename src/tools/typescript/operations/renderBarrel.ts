@@ -13,13 +13,13 @@ import {
 import { camel } from "@auaust/toolkit";
 import { toSorted } from "@auaust/toolkit/array";
 
-import { validate } from "#foundation/options/index.ts";
-import { relativeToScope, type LoadedConfig } from "#project/config/index.ts";
-import { exportGroups } from "#project/format/index.ts";
+import { validate } from "#foundation/options";
+import { relativeToScope, type LoadedConfig } from "#project/config";
+import { exportGroups } from "#project/format";
 import { identifierPattern } from "#tools/typescript/constants.ts";
 import { compareNaturally } from "#tools/typescript/utils/compareNaturally.ts";
 import { resolveImportSpecifier } from "#tools/typescript/utils/resolveImportSpecifier.ts";
-import type { SubpathImports } from "#project/package/index.ts";
+import type { SubpathImports } from "#project/package";
 import type { BarrelExportsResolver } from "#tools/typescript/ports/BarrelExportsResolver.ts";
 import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
 import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";

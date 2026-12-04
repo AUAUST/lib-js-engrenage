@@ -1,5 +1,5 @@
-export { createRolePreset, role } from "#batiment/roles/index.ts";
-export type { Role, RolePreset } from "#batiment/roles/index.ts";
+export { createRolePreset, role } from "#batiment/roles";
+export type { Role, RolePreset } from "#batiment/roles";
 
 // @barrel ports
 export type * from "#project/roles/ports/RolePresetEntry.ts";

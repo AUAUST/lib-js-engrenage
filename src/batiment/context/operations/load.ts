@@ -2,8 +2,8 @@ import { once } from "@auaust/toolkit/function";
 
 import type { LoadedContext } from "#batiment/context/apis/LoadedContext.ts";
 import type { ContextPort } from "#batiment/context/ports/ContextPort.ts";
-import type { ResolvedStructure } from "#batiment/structure/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { ResolvedStructure } from "#batiment/structure";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 
 export function load(

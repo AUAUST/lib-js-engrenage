@@ -1,6 +1,6 @@
-import { loadRunConfig } from "#tools/nexus/index.ts";
-import { resolveTscDistArguments } from "#tools/typescript/index.ts";
-import type { ToolRuns } from "#workflows/cli/index.ts";
+import { loadRunConfig } from "#tools/nexus";
+import { resolveTscDistArguments } from "#tools/typescript";
+import type { ToolRuns } from "#workflows/cli";
 
 export default async function (args: string[]): Promise<ToolRuns> {
   return {

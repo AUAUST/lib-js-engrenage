@@ -1,8 +1,5 @@
-export { definePrettierConfig } from "#tools/prettier/index.ts";
-export {
-  createPrettierConfig,
-  formatWithPrettier,
-} from "#tools/prettier/index.ts";
+export { definePrettierConfig } from "#tools/prettier";
+export { createPrettierConfig, formatWithPrettier } from "#tools/prettier";
 export type {
   Config,
   Options,
@@ -10,4 +7,4 @@ export type {
   PrettierInput,
   PrettierPlugin,
   ResolvedPrettier,
-} from "#tools/prettier/index.ts";
+} from "#tools/prettier";

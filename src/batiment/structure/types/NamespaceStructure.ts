@@ -1,4 +1,4 @@
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
 import type { Layout } from "#batiment/structure/ports/Layout.ts";
 import type { NamespaceFileNames } from "#batiment/structure/types/NamespaceFileNames.ts";
 import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";

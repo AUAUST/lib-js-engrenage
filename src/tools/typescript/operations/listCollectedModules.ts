@@ -1,12 +1,12 @@
 import {
   collectStructureNodes,
   type NamespaceStructure,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import { listDomainModules } from "#tools/typescript/operations/listDomainModules.ts";
 import { isCollected } from "#tools/typescript/utils/isCollected.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { ModuleMatcher } from "#project/environments";
 import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
 
 export async function listCollectedModules(
   filesystem: Filesystem,

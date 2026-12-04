@@ -2,9 +2,8 @@ import { getDotPath, safeParse } from "valibot";
 
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 
-import { stripCode } from "#foundation/markdown/index.ts";
-import { splitRepository } from "#tools/github/issues/api/index.ts";
-import { issueContracts } from "#tools/github/issues/contract/constants.ts";
+import { stripCode } from "#foundation/markdown";
+import { splitRepository } from "#tools/github/issues/api";
 import {
   checkIssueSpec,
   checkNesting,
@@ -15,7 +14,8 @@ import {
   type IssueAudience,
   type IssueFinding,
   type ParsedIssueBody,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
+import { issueContracts } from "#tools/github/issues/contract/constants.ts";
 import { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody.ts";
 import { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader.ts";
 import { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft.ts";
@@ -29,7 +29,7 @@ import {
   parseStem,
   resolveStem,
   resolveStemRepository,
-} from "#tools/github/issues/reads/index.ts";
+} from "#tools/github/issues/reads";
 import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
 import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";

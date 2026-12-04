@@ -13,21 +13,21 @@ import { unique } from "@auaust/toolkit/iterable";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants.ts";
-import { filesIn, resolve } from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import { relativeToScope, type LoadedConfig } from "#project/config/index.ts";
+import { filesIn, resolve } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
+import { relativeToScope, type LoadedConfig } from "#project/config";
 import {
   composeTestsPatterns,
   resolveEnvironmentTsconfig,
-} from "#project/environments/index.ts";
-import { resolveDistTsconfig } from "#tools/typescript/index.ts";
+} from "#project/environments";
+import { resolveDistTsconfig } from "#tools/typescript";
 import {
   createViteConfig,
   loadViteConfigWithoutTest,
   type ConfigEnv,
   type Plugin,
   type Config as ViteConfig,
-} from "#tools/vite/index.ts";
+} from "#tools/vite";
 import { optionsSchema } from "#tools/vitest/config/schemas/optionsSchema.ts";
 import {
   buildMode,

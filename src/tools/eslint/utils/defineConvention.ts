@@ -1,7 +1,7 @@
 import { value, type ResolvableValue } from "@auaust/toolkit";
 import { values } from "@auaust/toolkit/object";
 
-import type { ConfigContext } from "#project/config/index.ts";
+import type { ConfigContext } from "#project/config";
 import type { Convention } from "#tools/eslint/ports/Convention.ts";
 import type { Delegate } from "#tools/eslint/ports/Delegate.ts";
 import type { ConventionSections } from "#tools/eslint/types/ConventionSections.ts";

@@ -6,7 +6,7 @@ import {
   isJsdocComment,
   parseJsdoc,
   printJsdoc,
-} from "#foundation/jsdoc/index.ts";
+} from "#foundation/jsdoc";
 
 const block = `  /**
    * Parses a value.

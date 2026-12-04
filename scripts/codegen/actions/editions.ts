@@ -1,6 +1,6 @@
-import { settleChanges } from "#project/sync/index.ts";
+import { settleChanges } from "#project/sync";
 import { generateEditions } from "#scripts/codegen/operations/generateEditions.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const config = await loadRunConfig();

@@ -1,4 +1,4 @@
-import type { ChangeMode } from "#tools/git/index.ts";
+import type { ChangeMode } from "#tools/git";
 import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
 import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity.ts";
 

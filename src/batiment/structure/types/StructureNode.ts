@@ -1,5 +1,5 @@
-import type { EffectCeilings } from "#batiment/effects/index.ts";
-import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { EffectCeilings } from "#batiment/effects";
+import type { ReexportMode } from "#batiment/roles";
 import type { CardinalityViolation } from "#batiment/structure/types/CardinalityViolation.ts";
 import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
 import type { StructureMirror } from "#batiment/structure/types/StructureMirror.ts";

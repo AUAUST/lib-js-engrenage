@@ -1,13 +1,7 @@
-import {
-  splitRepository,
-  type GithubAccess,
-} from "#tools/github/issues/api/index.ts";
-import {
-  isSameIssue,
-  type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+import { splitRepository, type GithubAccess } from "#tools/github/issues/api";
+import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import type { IssueLookup } from "#tools/github/issues/drafts/apis/IssueLookup.ts";
-import type { IssueWriteRecorder } from "#tools/github/issues/reads/index.ts";
+import type { IssueWriteRecorder } from "#tools/github/issues/reads";
 
 function includes(list: readonly IssueLocation[], location: IssueLocation) {
   return list.some((entry) => isSameIssue(entry, location));

@@ -8,7 +8,7 @@ import {
   directorySchema,
   globsSchema,
   unset,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 import {
   defaultOutputLimit,
   defaultWordCapMode,

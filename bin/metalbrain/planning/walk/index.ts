@@ -1,9 +1,4 @@
-import {
-  argument,
-  command,
-  CommandUsageError,
-  option,
-} from "#nexus/cli/index.ts";
+import { argument, command, CommandUsageError, option } from "#nexus/cli";
 
 function parsePlanDepth(value: string) {
   if (value === "all") {

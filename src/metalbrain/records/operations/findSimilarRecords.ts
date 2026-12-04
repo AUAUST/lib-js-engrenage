@@ -2,14 +2,14 @@ import { isArray, isString } from "@auaust/toolkit";
 import { filterMap } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 
-import { createTextQuery, rankDocuments } from "#foundation/matching/index.ts";
+import { createTextQuery, rankDocuments } from "#foundation/matching";
 import {
   similarityThreshold,
   similarLimit,
 } from "#metalbrain/records/constants.ts";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord.ts";
 import type { SimilarRecord } from "#metalbrain/records/types/SimilarRecord.ts";

@@ -9,8 +9,8 @@ import {
   readRecordGroups,
   readRenamedRecordIds,
   sortRecordEntryNode,
-} from "#metalbrain/records/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#metalbrain/records";
+import type { Filesystem } from "#foundation/filesystem";
 
 function readFormerDay(former: string): Date {
   const year = Number(former.slice(0, 2));

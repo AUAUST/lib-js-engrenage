@@ -3,7 +3,7 @@ import { entries } from "@auaust/toolkit/object";
 import { restoreLinksCommand, unlinkCommand } from "#tools/pnpm/constants.ts";
 import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 /**
  * Fails when a recorded checkout is gone or an install repointed its link or

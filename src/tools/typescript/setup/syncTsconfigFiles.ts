@@ -2,25 +2,25 @@ import { iterable } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
+import { applyJsonEdits, type JsonEdit } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants.ts";
-import { applyJsonEdits, type JsonEdit } from "#foundation/json/index.ts";
 import {
   listTsconfigRegistrations,
   resolveEnvironmentTsconfig,
-} from "#project/environments/index.ts";
+} from "#project/environments";
 import { jsonIndentation } from "#project/format/constants.ts";
-import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync/index.ts";
+import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync";
 import {
   isLeftAlone,
   toJsonValue,
   toTsconfigSpecifier,
   type TsconfigTarget,
-} from "#project/tsconfig/index.ts";
+} from "#project/tsconfig";
 import { listTsconfigStubs } from "#tools/typescript/operations/listTsconfigStubs.ts";
 import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
 import { tsconfigProducers } from "#tools/typescript/operations/tsconfigProducers.ts";
-import type { ManagedListOption } from "#foundation/options/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { ManagedListOption } from "#foundation/options";
+import type { LoadedConfig } from "#project/config";
 import type { TsconfigStub } from "#tools/typescript/types/TsconfigStub.ts";
 import type { File } from "#types/File.ts";
 

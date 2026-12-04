@@ -1,21 +1,14 @@
 import { text } from "node:stream/consumers";
 
-import {
-  resolveMainWorktree,
-  toHookOutput,
-} from "#metalbrain/runtimes/hooks/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { dataEntry, lineEntry } from "#nexus/reports/index.ts";
-import type {
-  HookEvent,
-  HostCheck,
-  HostChecks,
-} from "#metalbrain/runtimes/index.ts";
+import { resolveMainWorktree, toHookOutput } from "#metalbrain/runtimes/hooks";
+import { getRunContext } from "#nexus/cli";
+import { dataEntry, lineEntry } from "#nexus/reports";
+import type { HookEvent, HostCheck, HostChecks } from "#metalbrain/runtimes";
 
 // @debt engrenage's host checks are composed in metalbrain's hook runner, because the gate runs in workflows/gate above tools/metalbrain's adapter; a host-provided check registry would keep the runner host-agnostic
 async function loadHostCheck(check: keyof HostChecks): Promise<HostCheck> {
   if (check === "gateStop") {
-    const { gateClaudeStop } = await import("#workflows/gate/index.ts");
+    const { gateClaudeStop } = await import("#workflows/gate");
 
     return gateClaudeStop;
   }

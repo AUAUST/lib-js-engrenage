@@ -1,4 +1,4 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { EntryShape } from "#foundation/extensions";
 import type { BlockSyntax } from "#types/BlockSyntax.ts";
 import type { Glob } from "#types/Glob.ts";
 

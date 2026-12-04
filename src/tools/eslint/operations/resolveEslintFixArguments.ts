@@ -1,11 +1,11 @@
-import { pathExists, relativeWithin } from "#foundation/filesystem/index.ts";
+import { pathExists, relativeWithin } from "#foundation/filesystem";
 import {
   ensureIncludes,
   ensureIncludesAll,
   hasOption,
-} from "#foundation/processes/index.ts";
+} from "#foundation/processes";
 import { resolveEslintArguments } from "#tools/eslint/operations/resolveEslintArguments.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 export async function resolveEslintFixArguments(
   args: readonly string[],

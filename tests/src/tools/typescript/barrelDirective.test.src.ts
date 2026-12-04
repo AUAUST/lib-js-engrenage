@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { schemas, types, utils } from "#project/roles/index.ts";
-import { collectChanges, runSync } from "#project/sync/index.ts";
+import { schemas, types, utils } from "#project/roles";
+import { collectChanges, runSync } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createBarrelProject } from "#tests/utils/createBarrelProject.ts";
-import type { Role } from "#batiment/roles/index.ts";
+import type { Role } from "#batiment/roles";
 
 function createKit({
   files,

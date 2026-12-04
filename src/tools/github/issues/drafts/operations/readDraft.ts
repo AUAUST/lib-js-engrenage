@@ -1,11 +1,11 @@
 import { parseDocument, type YAMLError } from "yaml";
 
-import { splitFrontmatter } from "#foundation/markdown/index.ts";
+import { splitFrontmatter } from "#foundation/markdown";
 import {
   quoteReferenceHint,
   quoteValueHint,
 } from "#tools/github/issues/drafts/constants.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
 import type { File } from "#types/File.ts";
 

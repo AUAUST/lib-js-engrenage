@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection, type OutputOf } from "#foundation/options/index.ts";
+import { declareSection, type OutputOf } from "#foundation/options";
 import { referenceSchema } from "#project/environments/config/schemas/referenceSchema.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 
 export const referenceOptionsSection = declareSection({
   declaration: referenceSchema,

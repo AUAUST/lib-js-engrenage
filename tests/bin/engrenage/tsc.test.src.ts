@@ -11,11 +11,11 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
-import { checkTypes } from "#tools/typescript/tsc/index.ts";
-import { loadValidatedConfig } from "#workflows/config/index.ts";
+import { checkTypes } from "#tools/typescript/tsc";
+import { loadValidatedConfig } from "#workflows/config";
 
+import engrenage from "#bin/engrenage";
 import tsc from "#bin/engrenage/actions/tsc.ts";
-import engrenage from "#bin/engrenage/index.ts";
 
 vi.mock(import("node:child_process"), { spy: true });
 

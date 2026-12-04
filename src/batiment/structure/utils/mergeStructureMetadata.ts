@@ -9,13 +9,13 @@ import {
   record,
 } from "@auaust/toolkit/object";
 
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
 import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
 import type { MetadataField } from "#batiment/structure/types/MetadataField.ts";
 import type { StructureMetadata } from "#batiment/structure/types/StructureMetadata.ts";
 import type { StructureOptions } from "#batiment/structure/types/StructureOptions.ts";
 import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";
-import type { ValueOrigin } from "#foundation/options/index.ts";
+import type { ValueOrigin } from "#foundation/options";
 import type { Directory } from "#types/Directory.ts";
 
 const namespaceRoot = ".";

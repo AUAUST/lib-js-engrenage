@@ -3,15 +3,15 @@ import { record } from "@auaust/toolkit/object";
 import {
   listBlockingDiagnostics,
   renderStructureDiagnostic,
-} from "#batiment/structure/index.ts";
-import { getRunContext, toOptionKey } from "#nexus/cli/index.ts";
+} from "#batiment/structure";
+import { getRunContext, toOptionKey } from "#nexus/cli";
 import {
   listSyncOptions,
   readSyncFlags,
   runSync,
   settleChanges,
-} from "#project/sync/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+} from "#project/sync";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   targets: readonly string[],

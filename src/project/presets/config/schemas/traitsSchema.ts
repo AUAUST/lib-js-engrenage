@@ -1,6 +1,6 @@
 import { array, picklist } from "valibot";
 
-import { declare, declareObject } from "#foundation/options/index.ts";
+import { declare, declareObject } from "#foundation/options";
 import { traits } from "#project/presets/constants.ts";
 
 const traitSchema = picklist(traits);

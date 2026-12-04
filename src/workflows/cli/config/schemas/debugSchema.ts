@@ -1,6 +1,6 @@
 import { boolean } from "valibot";
 
-import { declare } from "#foundation/options/index.ts";
+import { declare } from "#foundation/options";
 
 export const debugSchema = declare(boolean(), {
   description: [

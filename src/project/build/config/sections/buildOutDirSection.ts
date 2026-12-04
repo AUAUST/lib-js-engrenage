@@ -1,6 +1,6 @@
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { buildSchema } from "#project/build/config/schemas/buildSchema.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 
 export const buildOutDirSection = declareSection({

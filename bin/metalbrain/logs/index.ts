@@ -1,9 +1,4 @@
-import {
-  argument,
-  command,
-  option,
-  type CommandDeclaration,
-} from "#nexus/cli/index.ts";
+import { argument, command, option, type CommandDeclaration } from "#nexus/cli";
 
 export const full = option({
   name: "full",

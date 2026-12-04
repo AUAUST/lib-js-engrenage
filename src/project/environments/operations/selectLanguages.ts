@@ -2,8 +2,8 @@ import { isString } from "@auaust/toolkit";
 import { map, toDeduplicated } from "@auaust/toolkit/array";
 import { freeze, keys } from "@auaust/toolkit/object";
 
-import type { LanguageChoice } from "#batiment/environments/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { LanguageChoice } from "#batiment/environments";
+import type { ConfigResolver } from "#project/config";
 import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
 import type { EnvironmentLanguage } from "#project/environments/types/EnvironmentLanguage.ts";
 

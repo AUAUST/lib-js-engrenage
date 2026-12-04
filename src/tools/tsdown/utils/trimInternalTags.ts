@@ -14,7 +14,7 @@ import {
   isJsdocComment,
   parseJsdoc,
   printJsdoc,
-} from "#foundation/jsdoc/index.ts";
+} from "#foundation/jsdoc";
 
 const lineSpacing = /^[\t ]*$/;
 

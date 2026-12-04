@@ -2,10 +2,10 @@ import { diamond } from "@auaust/toolkit";
 import { sort } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
-import { parseJson } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { parseJson } from "#foundation/json";
+import { validate } from "#foundation/options";
 import { syncRecordSchema } from "#project/sync/config/schemas/syncRecordSchema.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 /**
  * Records `keys` as those the target producing `part` generated, keeping

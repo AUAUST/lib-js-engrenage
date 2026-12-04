@@ -1,4 +1,4 @@
-import { argument, command, option, program } from "#nexus/cli/index.ts";
+import { argument, command, option, program } from "#nexus/cli";
 import { apiSourceLibrary } from "#project/baseline/constants.ts";
 
 export default program({

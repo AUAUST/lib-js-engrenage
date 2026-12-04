@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync/index.ts";
+import { runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/utils/fillBlocks.ts";
 import { getFixture } from "#tests/utils/getFixture.ts";

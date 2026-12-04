@@ -1,7 +1,7 @@
 export {
   createFragmentSources,
   createMetalbrainFacts,
-} from "#metalbrain/facts/index.ts";
+} from "#metalbrain/facts";
 export type {
   FragmentExtension,
   FragmentSources,
@@ -9,4 +9,4 @@ export type {
   WordCapKind,
   WordCapMode,
   WordCaps,
-} from "#metalbrain/facts/index.ts";
+} from "#metalbrain/facts";

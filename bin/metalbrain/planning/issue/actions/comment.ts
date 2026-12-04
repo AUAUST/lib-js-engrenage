@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { text } from "node:stream/consumers";
 
-import { getRunContext } from "#nexus/cli/index.ts";
-import { commentIssue } from "#tools/github/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { getRunContext } from "#nexus/cli";
+import { commentIssue } from "#tools/github";
+import { loadRunConfig } from "#tools/nexus";
 
 async function readBody(
   body: string | undefined,

@@ -4,7 +4,7 @@ import { stringify } from "yaml";
 
 import { isString } from "@auaust/toolkit";
 
-import { splitSections } from "#foundation/markdown/index.ts";
+import { splitSections } from "#foundation/markdown";
 import {
   backlog,
   backlogDirectory,
@@ -12,9 +12,9 @@ import {
   legacyBacklogExtension,
   legacyBacklogIndex,
 } from "#metalbrain/backlog/constants.ts";
+import { createRecordId, listRecordIds } from "#metalbrain/records";
 import { recordFileExtension } from "#metalbrain/records/constants.ts";
-import { createRecordId, listRecordIds } from "#metalbrain/records/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Globs } from "#types/Globs.ts";
 
 type LegacyValue = string | readonly string[];

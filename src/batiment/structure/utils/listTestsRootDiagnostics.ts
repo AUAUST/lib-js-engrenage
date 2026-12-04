@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { listMirrorRoots } from "#batiment/structure/utils/listMirrorRoots.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
 import type { MirrorRoot } from "#batiment/structure/types/MirrorRoot.ts";
 import type { TestsContext } from "#batiment/structure/types/TestsContext.ts";
 

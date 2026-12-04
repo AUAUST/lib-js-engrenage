@@ -2,8 +2,8 @@ import { join } from "node:path";
 
 import { object, optional, string, union } from "valibot";
 
-import { readJsonFile } from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { readJsonFile } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
 import { parseManifestRepository } from "#tools/github/utils/parseManifestRepository.ts";
 import type { Directory } from "#types/Directory.ts";
 

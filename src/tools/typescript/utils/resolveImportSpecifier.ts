@@ -1,8 +1,8 @@
 import { max } from "@auaust/toolkit/math";
 import { entries } from "@auaust/toolkit/object";
 
-import { resolveImportTarget } from "#foundation/modules/index.ts";
-import type { SubpathImports } from "#project/package/index.ts";
+import { resolveImportTarget } from "#foundation/modules";
+import type { SubpathImports } from "#project/package";
 import type { File } from "#types/File.ts";
 
 interface Match {

@@ -3,14 +3,14 @@ import { createRequire } from "node:module";
 import { object, string } from "valibot";
 
 import { changesetsCli, changesetsConfig, packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks/index.ts";
-import { readJsonFile } from "#foundation/filesystem/index.ts";
-import { applyJsonEdits, flattenJsonObject } from "#foundation/json/index.ts";
-import { validate } from "#foundation/options/index.ts";
+import { syncFiles } from "#foundation/blocks";
+import { readJsonFile } from "#foundation/filesystem";
+import { applyJsonEdits, flattenJsonObject } from "#foundation/json";
+import { validate } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants.ts";
 import { accessByVisibility } from "#project/package/constants.ts";
 import { configFile } from "#tools/changesets/constants.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 
 // @debt `createRequire().resolve` walks node_modules synchronously; Node has no promise-based module resolution

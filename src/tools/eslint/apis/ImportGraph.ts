@@ -2,7 +2,7 @@ import type {
   EntityIndex,
   ResolvedSpecifier,
   ResolvedStructure,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import type { File } from "#types/File.ts";
 
 /**

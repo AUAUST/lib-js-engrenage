@@ -1,12 +1,12 @@
 import { string } from "valibot";
 
-import { debtSchema } from "#batiment/scopes/index.ts";
+import { debtSchema } from "#batiment/scopes";
 import {
   declare,
   declareList,
   declareObject,
   globSchema,
-} from "#foundation/options/index.ts";
+} from "#foundation/options";
 import { directoryPlaceholder } from "#project/workspaces/constants.ts";
 
 // @debt a glob entry's config keys are typed `unknown` and validated only when a workspace of its glob resolves them, not against their own declarations at the root

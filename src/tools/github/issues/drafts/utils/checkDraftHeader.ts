@@ -2,7 +2,7 @@ import {
   renderHeader,
   type IssueContract,
   type IssueFinding,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
 import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
 

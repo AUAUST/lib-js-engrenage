@@ -4,7 +4,7 @@ import { entries, freeze } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
 import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
-import type { ResolvedRoles } from "#batiment/roles/index.ts";
+import type { ResolvedRoles } from "#batiment/roles";
 import type { LocatedEntity } from "#batiment/structure/types/LocatedEntity.ts";
 import type { RootFilesPlacement } from "#batiment/structure/types/RootFilesPlacement.ts";
 

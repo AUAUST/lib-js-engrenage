@@ -11,7 +11,7 @@ import type {
   OptionSource,
   StructureDiagnostic,
   StructureDiagnosticCode,
-} from "#batiment/report/index.ts";
+} from "#batiment/report";
 import type { NamespaceKind } from "#batiment/scopes/ports/NamespaceKind.ts";
 import type { NamespaceInstance } from "#batiment/scopes/types/NamespaceInstance.ts";
 import type { Scope } from "#batiment/scopes/types/Scope.ts";

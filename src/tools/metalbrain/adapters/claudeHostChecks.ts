@@ -1,4 +1,4 @@
-import type { HostChecks } from "#metalbrain/runtimes/index.ts";
+import type { HostChecks } from "#metalbrain/runtimes";
 
 /**
  * Engrenage's host checks for metalbrain's Claude hook events, each loading its

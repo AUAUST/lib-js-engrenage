@@ -9,18 +9,18 @@ import {
   type TypeChecker,
 } from "typescript";
 
-import { noFallback } from "#batiment/effects/constants.ts";
 import {
   rankMember,
   rankUnit,
   type EffectRanks,
   type RankedTarget,
   type ResolvedEffects,
-} from "#batiment/effects/index.ts";
-import { relativeWithin } from "#foundation/filesystem/index.ts";
+} from "#batiment/effects";
+import { noFallback } from "#batiment/effects/constants.ts";
+import { relativeWithin } from "#foundation/filesystem";
 import { readDeclaredLevel } from "#tools/eslint/effects/utils/readDeclaredLevel.ts";
-import type { EntityIndex } from "#batiment/structure/index.ts";
-import type { TagDeclaration } from "#project/docs/index.ts";
+import type { EntityIndex } from "#batiment/structure";
+import type { TagDeclaration } from "#project/docs";
 import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit.ts";
 import type { Directory } from "#types/Directory.ts";
 

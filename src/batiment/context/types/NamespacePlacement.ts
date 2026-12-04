@@ -1,4 +1,4 @@
-import type { OptionSource } from "#batiment/report/index.ts";
+import type { OptionSource } from "#batiment/report";
 import type { Directories } from "#types/Directories.ts";
 import type { Globs } from "#types/Globs.ts";
 

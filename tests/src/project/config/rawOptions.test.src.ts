@@ -1,16 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/index.ts";
-import {
-  createProjectConfig,
-  type ConfigContext,
-} from "#project/config/index.ts";
-import {
-  getOptionsKey,
-  listEnvironmentEntries,
-} from "#project/environments/index.ts";
+import { createFilesystem } from "#foundation/filesystem";
+import { createProjectConfig, type ConfigContext } from "#project/config";
+import { getOptionsKey, listEnvironmentEntries } from "#project/environments";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import type { Resolver } from "#foundation/options/index.ts";
+import type { Resolver } from "#foundation/options";
 
 function createConfig(raw: Readonly<Record<string, unknown>>) {
   const { root } = createTemporaryProject({

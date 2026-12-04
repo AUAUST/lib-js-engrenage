@@ -2,7 +2,7 @@ import type { TsdownPlugin } from "tsdown";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { createEmittedManifest } from "#project/build/index.ts";
+import { createEmittedManifest } from "#project/build";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

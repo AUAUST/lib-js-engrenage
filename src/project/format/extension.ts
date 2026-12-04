@@ -1,5 +1,5 @@
 import { formatterEntry } from "#project/format/constants.ts";
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Owns the `format` and `format.formatter` keys and the `format.formatters` slot,

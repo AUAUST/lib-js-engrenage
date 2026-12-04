@@ -6,12 +6,9 @@ import {
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
-} from "#metalbrain/runtimes/index.ts";
-import {
-  loadValidatedConfig,
-  type LoadedConfig,
-} from "#project/config/index.ts";
-import { loadInstructionRegistry } from "#tools/metalbrain/index.ts";
+} from "#metalbrain/runtimes";
+import { loadValidatedConfig, type LoadedConfig } from "#project/config";
+import { loadInstructionRegistry } from "#tools/metalbrain";
 import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 
 const payloadSchema = looseObject({

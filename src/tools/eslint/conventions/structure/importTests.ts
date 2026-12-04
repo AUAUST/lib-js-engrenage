@@ -1,4 +1,4 @@
-import { checkTests } from "#batiment/structure/index.ts";
+import { checkTests } from "#batiment/structure";
 import { defineBoundaryConvention } from "#tools/eslint/utils/defineBoundaryConvention.ts";
 
 export default defineBoundaryConvention({

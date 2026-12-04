@@ -3,9 +3,9 @@ import { compose } from "@auaust/toolkit/composer";
 import { concat, unique } from "@auaust/toolkit/iterable";
 import { freeze } from "@auaust/toolkit/object";
 
-import { createFilesystem } from "#foundation/filesystem/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
-import { locateFile, type ConfigResolver } from "#project/config/index.ts";
+import { createFilesystem } from "#foundation/filesystem";
+import { declareSection } from "#foundation/options";
+import { locateFile, type ConfigResolver } from "#project/config";
 import { gitSchema } from "#tools/git/config/schemas/gitSchema.ts";
 import { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot.ts";
 import { listExcludeFiles } from "#tools/git/operations/listExcludeFiles.ts";

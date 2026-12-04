@@ -1,6 +1,6 @@
 import { findRecordKind } from "#metalbrain/kinds/utils/findRecordKind.ts";
-import { resolveRecordId } from "#metalbrain/records/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import { resolveRecordId } from "#metalbrain/records";
+import type { Filesystem } from "#foundation/filesystem";
 
 /**
  * The kind whose namespace opens the current ID of the entry `given` names, a

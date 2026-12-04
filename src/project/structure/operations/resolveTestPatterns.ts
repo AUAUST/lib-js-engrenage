@@ -1,9 +1,9 @@
-import { listNamespaces } from "#batiment/scopes/index.ts";
+import { listNamespaces } from "#batiment/scopes";
 import {
   composeVariantPatterns,
   readTestsExtension,
-} from "#project/environments/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+} from "#project/environments";
+import type { ConfigResolver } from "#project/config";
 import type { Globs } from "#types/Globs.ts";
 
 /**

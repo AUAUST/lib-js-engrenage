@@ -1,4 +1,4 @@
-import type { Trait } from "#project/presets/index.ts";
+import type { Trait } from "#project/presets";
 import type { Files } from "#types/Files.ts";
 import type { PackageNames } from "#types/PackageNames.ts";
 

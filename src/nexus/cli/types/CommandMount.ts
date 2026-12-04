@@ -1,4 +1,4 @@
-import type { Loadable } from "#foundation/modules/index.ts";
+import type { Loadable } from "#foundation/modules";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 
 /**

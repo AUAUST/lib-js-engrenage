@@ -1,13 +1,13 @@
-import { countWords } from "#foundation/markdown/index.ts";
-import { ShellSyntaxError } from "#foundation/shell/index.ts";
+import { countWords } from "#foundation/markdown";
+import { ShellSyntaxError } from "#foundation/shell";
 import {
   parseGithubCommand,
   parseIssueBody,
   readGithubBody,
   type GithubWrite,
-} from "#tools/github/index.ts";
-import type { WordCapKind, WordCaps } from "#metalbrain/facts/index.ts";
-import type { WordCapFinding } from "#metalbrain/records/index.ts";
+} from "#tools/github";
+import type { WordCapKind, WordCaps } from "#metalbrain/facts";
+import type { WordCapFinding } from "#metalbrain/records";
 import type { Directory } from "#types/Directory.ts";
 
 const sectionKinds: Readonly<Partial<Record<string, WordCapKind>>> = {

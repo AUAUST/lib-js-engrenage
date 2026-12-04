@@ -1,13 +1,13 @@
-import { listMergeHints } from "#metalbrain/kinds/index.ts";
-import { findLogKind } from "#metalbrain/logs/lookup/index.ts";
+import { listMergeHints } from "#metalbrain/kinds";
+import { findLogKind } from "#metalbrain/logs/lookup";
 import {
   addRecord,
   pickRecordValues,
   type RecordKind,
-} from "#metalbrain/records/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { settleChanges } from "#project/sync/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+} from "#metalbrain/records";
+import { getRunContext } from "#nexus/cli";
+import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   name: string,

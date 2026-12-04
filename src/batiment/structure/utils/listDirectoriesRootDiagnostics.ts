@@ -5,13 +5,10 @@ import { freeze } from "@auaust/toolkit/object";
 import {
   listForeignPlacements,
   type EnvironmentPlacements,
-} from "#batiment/environments/index.ts";
+} from "#batiment/environments";
 import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
 import { fallbackLayer } from "#batiment/structure/constants.ts";
-import type {
-  OptionSource,
-  StructureDiagnostic,
-} from "#batiment/report/index.ts";
+import type { OptionSource, StructureDiagnostic } from "#batiment/report";
 import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
 import type { Directories } from "#types/Directories.ts";
 import type { Directory } from "#types/Directory.ts";

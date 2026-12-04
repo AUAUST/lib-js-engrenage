@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { listInstructionHints } from "#metalbrain/instructions/index.ts";
+import { listInstructionHints } from "#metalbrain/instructions";
 
 describe("listInstructionHints", () => {
   const content = [

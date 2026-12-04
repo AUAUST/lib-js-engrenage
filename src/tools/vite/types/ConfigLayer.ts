@@ -1,6 +1,6 @@
 import type { AsyncFn } from "@auaust/toolkit/types";
 
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { Config } from "#tools/vite/types/Config.ts";
 import type { ConfigEnv } from "#tools/vite/types/ConfigEnv.ts";
 

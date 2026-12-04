@@ -2,13 +2,10 @@ import { posix } from "node:path";
 
 import { entries } from "@auaust/toolkit/object";
 
-import {
-  getExecutableFile,
-  type ResolvedRoles,
-} from "#batiment/roles/index.ts";
-import { filesIn, type Filesystem } from "#foundation/filesystem/index.ts";
+import { getExecutableFile, type ResolvedRoles } from "#batiment/roles";
+import { filesIn, type Filesystem } from "#foundation/filesystem";
 import { toEntryName } from "#tools/tsdown/utils/toEntryName.ts";
-import type { ResolvedBin } from "#project/environments/index.ts";
+import type { ResolvedBin } from "#project/environments";
 import type { File } from "#types/File.ts";
 
 export async function findCommands({

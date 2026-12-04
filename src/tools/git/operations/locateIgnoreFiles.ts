@@ -1,5 +1,5 @@
-import { relativeWithin } from "#foundation/filesystem/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { relativeWithin } from "#foundation/filesystem";
+import type { LoadedConfig } from "#project/config";
 import type { IgnoreFileEntry } from "#tools/git/ports/IgnoreFileEntry.ts";
 import type { File } from "#types/File.ts";
 

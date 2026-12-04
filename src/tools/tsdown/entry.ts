@@ -2,7 +2,7 @@ export {
   createTsdownConfig,
   createTsdownEntries,
   defineTsdownConfig,
-} from "#tools/tsdown/index.ts";
+} from "#tools/tsdown";
 export type {
   Config,
   ConfigContext,
@@ -10,4 +10,4 @@ export type {
   Entries,
   InlineConfig,
   Options,
-} from "#tools/tsdown/index.ts";
+} from "#tools/tsdown";

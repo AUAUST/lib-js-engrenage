@@ -1,4 +1,4 @@
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Owns the `generators` config key; runs the generators first in every gate

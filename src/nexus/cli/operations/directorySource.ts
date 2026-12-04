@@ -6,7 +6,7 @@ import { isFunction } from "@auaust/toolkit";
 import { get } from "@auaust/toolkit/object";
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import { isMissingError, pathExists } from "#foundation/filesystem/index.ts";
+import { isMissingError, pathExists } from "#foundation/filesystem";
 import { commandMount } from "#nexus/cli/operations/commandMount.ts";
 import { commandSource } from "#nexus/cli/operations/commandSource.ts";
 import { forwardingCommand } from "#nexus/cli/operations/forwardingCommand.ts";
@@ -58,7 +58,7 @@ function forwardExecutable(name: string, file: File): CommandDeclaration {
   return forwardingCommand({
     name,
     async action() {
-      const { runNodeFile } = await import("#foundation/processes/index.ts");
+      const { runNodeFile } = await import("#foundation/processes");
 
       return async (args: string[]) => {
         process.exitCode = await runNodeFile(file, args, {

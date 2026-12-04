@@ -2,8 +2,8 @@ import type {
   OptionSource,
   StructureDiagnostic,
   StructureDiagnosticCode,
-} from "#batiment/report/index.ts";
-import type { ValueOrigin } from "#foundation/options/index.ts";
+} from "#batiment/report";
+import type { ValueOrigin } from "#foundation/options";
 
 const separators = {
   "unclassified": "  ",

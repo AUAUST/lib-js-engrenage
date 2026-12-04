@@ -1,8 +1,4 @@
-import type {
-  GateChanges,
-  GateResult,
-  GateStepEntry,
-} from "#project/gate/index.ts";
+import type { GateChanges, GateResult, GateStepEntry } from "#project/gate";
 
 /**
  * A step as one gate stage runs it, its config already bound: a contributed step,

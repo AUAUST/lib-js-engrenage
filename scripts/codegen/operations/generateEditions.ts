@@ -10,8 +10,8 @@ import { join, map } from "@auaust/toolkit/iterable";
 import { entries, record } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
-import { resolve } from "#foundation/filesystem/index.ts";
-import { listEsSelections } from "#project/baseline/index.ts";
+import { resolve } from "#foundation/filesystem";
+import { listEsSelections } from "#project/baseline";
 import {
   esInterfaceAliases,
   esMemberCompatKeys,
@@ -19,11 +19,8 @@ import {
 import { parseEditionLibrary } from "#scripts/codegen/operations/parseEditionLibrary.ts";
 import { readEditionCompat } from "#scripts/codegen/operations/readEditionCompat.ts";
 import { mergeCompatDates } from "#scripts/codegen/utils/mergeCompatDates.ts";
-import {
-  createLibraryCompiler,
-  formatModule,
-} from "#tools/typescript/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { createLibraryCompiler, formatModule } from "#tools/typescript";
+import type { LoadedConfig } from "#project/config";
 import type { LibraryDeclaration } from "#scripts/codegen/types/LibraryDeclaration.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";

@@ -59,6 +59,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-04T10:40:54Z, note: unquoted grep include glob}
   - {id: FR-f8b6a2, at: 2026-12-04T10:48:36Z, note: "the earlier merge note about interscript#146 and #1142 was a mistaken merge; disregard it"}
   - {id: FR-22ab8e, at: 2026-12-04T12:00:29Z, note: macOS lacks timeout command}
+  - {id: FR-98ed18, at: 2026-12-04T12:44:38Z, note: zsh unquoted grep --include glob}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1245,3 +1246,13 @@ entries:
     tried: pnpm engrenage run codegen all --check
     stopped: too many arguments; ran codegen without one
     created: 2026-12-04T12:00:22Z
+  - id: FR-eaf393
+    subject: sed rewrite of test specifiers
+    tried: "blanket #…/index.ts to exact key in boundaries test"
+    stopped: two specifiers had no exact key (missing path, utils module named index); restored by hand
+    created: 2026-12-04T13:27:25Z
+  - id: FR-e392f7
+    subject: mainSharedFiles test timeout under gate
+    tried: worktree gate vitest step
+    stopped: request-analysis case hit 5000ms under load, passes alone; reran gate
+    created: 2026-12-04T13:32:34Z

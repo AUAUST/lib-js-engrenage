@@ -1,7 +1,7 @@
-import { findLogKind } from "#metalbrain/logs/lookup/index.ts";
-import { countRecords } from "#metalbrain/records/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { findLogKind } from "#metalbrain/logs/lookup";
+import { countRecords } from "#metalbrain/records";
+import { getRunContext } from "#nexus/cli";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (name: string): Promise<void> {
   const { reporter } = getRunContext();

@@ -1,11 +1,8 @@
 import { minimatch } from "minimatch";
 
-import { syncBlocks } from "#foundation/blocks/index.ts";
-import { loadLazy } from "#foundation/modules/index.ts";
-import type {
-  DirectiveDeclaration,
-  LoadedConfig,
-} from "#project/config/index.ts";
+import { syncBlocks } from "#foundation/blocks";
+import { loadLazy } from "#foundation/modules";
+import type { DirectiveDeclaration, LoadedConfig } from "#project/config";
 import type { BlockFillers } from "#types/BlockFillers.ts";
 import type { File } from "#types/File.ts";
 

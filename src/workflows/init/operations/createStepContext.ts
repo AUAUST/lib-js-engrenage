@@ -4,23 +4,15 @@ import { map } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import { engrenage, packageJsonFile } from "#constants";
-import { readJsonValue, type JsonValue } from "#foundation/json/index.ts";
+import { readJsonValue, type JsonValue } from "#foundation/json";
 import { jsonIndentation } from "#project/format/constants.ts";
-import { writePackageJsonValue } from "#project/package/index.ts";
-import { resolveTraits, type ResolvedTraits } from "#project/presets/index.ts";
-import { filterAgents } from "#tools/metalbrain/index.ts";
-import { createPnpmInvocation } from "#tools/pnpm/index.ts";
-import type { Agent } from "#metalbrain/runtimes/index.ts";
-import type {
-  ConfigKey,
-  ConfigSections,
-  LoadedConfig,
-} from "#project/config/index.ts";
-import type {
-  Invocation,
-  Prompter,
-  StepContext,
-} from "#project/steps/index.ts";
+import { writePackageJsonValue } from "#project/package";
+import { resolveTraits, type ResolvedTraits } from "#project/presets";
+import { filterAgents } from "#tools/metalbrain";
+import { createPnpmInvocation } from "#tools/pnpm";
+import type { Agent } from "#metalbrain/runtimes";
+import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
+import type { Invocation, Prompter, StepContext } from "#project/steps";
 import type { File } from "#types/File.ts";
 import type { PackageName } from "#types/PackageName.ts";
 

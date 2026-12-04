@@ -10,7 +10,7 @@ export {
   delegateRule,
   loadInfoRules,
   optionsSchema,
-} from "#tools/eslint/index.ts";
+} from "#tools/eslint";
 export type {
   AuaustRules,
   Config,
@@ -44,4 +44,4 @@ export type {
   TypescriptEslintRules,
   UnicornRules,
   UnusedImportsRules,
-} from "#tools/eslint/index.ts";
+} from "#tools/eslint";

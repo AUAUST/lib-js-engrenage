@@ -1,11 +1,11 @@
 import { flatMap, includes } from "@auaust/toolkit/array";
 
-import { anchorGlobs, settlePreset } from "#foundation/blocks/index.ts";
+import { anchorGlobs, settlePreset } from "#foundation/blocks";
 import {
   createResourceIgnores,
   listLocationGlobs,
   type LoadedConfig,
-} from "#project/config/index.ts";
+} from "#project/config";
 import {
   codegenTitle,
   defaultIgnores,

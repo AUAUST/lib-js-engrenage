@@ -1,4 +1,4 @@
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
 import type { ImportCycle } from "#batiment/structure/types/ImportCycle.ts";
 import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
 

@@ -1,4 +1,4 @@
-import { exportGroups } from "#project/format/index.ts";
+import { exportGroups } from "#project/format";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
 import type { RuleOptions } from "#tools/eslint/types/RuleOptions.ts";

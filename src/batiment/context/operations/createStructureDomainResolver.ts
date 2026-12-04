@@ -3,11 +3,7 @@ import { join, matchesGlob } from "node:path";
 import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
-import {
-  listReexportModes,
-  type ResolvedRoles,
-} from "#batiment/roles/index.ts";
-import { defaultReexport } from "#batiment/structure/constants.ts";
+import { listReexportModes, type ResolvedRoles } from "#batiment/roles";
 import {
   constrainsFileRole,
   getStructureCardinality,
@@ -16,12 +12,13 @@ import {
   listStrayFiles,
   type StructureNode,
   type StructureOptions,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
+import { defaultReexport } from "#batiment/structure/constants.ts";
 import type {
   StructureDiagnostic,
   StructureDiagnosticCode,
-} from "#batiment/report/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#batiment/report";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

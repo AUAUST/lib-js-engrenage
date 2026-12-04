@@ -1,4 +1,4 @@
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the `github` config key and the workflow files, and syncs the workflows.

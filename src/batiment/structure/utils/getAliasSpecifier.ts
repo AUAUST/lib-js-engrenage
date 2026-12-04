@@ -43,8 +43,9 @@ function matchTarget(key: string, target: string, path: string) {
 }
 
 /**
- * The first alias key targeting `path`, its `*` filled in; a target with one of
- * the module `extensions` matches the module under any of them.
+ * The first exact alias key targeting `path`, else the first pattern key, its
+ * `*` filled in; a target with one of the module `extensions` matches the
+ * module under any of them.
  */
 export function getAliasSpecifier(
   aliases: readonly Alias[],
@@ -53,7 +54,12 @@ export function getAliasSpecifier(
 ) {
   const pathExtension = findModuleExtension(path, extensions);
 
-  for (const { key, target } of aliases) {
+  const ordered = [
+    ...aliases.filter(({ key }) => !key.includes("*")),
+    ...aliases.filter(({ key }) => key.includes("*")),
+  ];
+
+  for (const { key, target } of ordered) {
     const normalized = posix.normalize(target);
 
     const targetExtension = findModuleExtension(normalized, extensions);

@@ -1,5 +1,5 @@
 import { packageJsonFile } from "#project/package/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the `dependencies`, `packageJsonPath`, `packageJson`, `version`,

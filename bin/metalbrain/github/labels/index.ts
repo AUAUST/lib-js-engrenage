@@ -1,4 +1,4 @@
-import { command, option } from "#nexus/cli/index.ts";
+import { command, option } from "#nexus/cli";
 
 export default command({
   name: "labels",

@@ -6,7 +6,6 @@ import { discoverNamespace } from "#batiment/context/operations/discoverNamespac
 import { discoverNamespaceMetafiles } from "#batiment/context/operations/discoverNamespaceMetafiles.ts";
 import { discoverWorkspaces } from "#batiment/context/operations/discoverWorkspaces.ts";
 import { resolveNamespaceImports } from "#batiment/context/operations/resolveNamespaceImports.ts";
-import { rootScope } from "#batiment/scopes/constants.ts";
 import {
   createScopeTree,
   findMetafileField,
@@ -14,18 +13,16 @@ import {
   resolveNamespaceKind,
   type DiscoveredWorkspace,
   type NamespaceKind,
-} from "#batiment/scopes/index.ts";
-import {
-  findDirectories,
-  type Filesystem,
-} from "#foundation/filesystem/index.ts";
+} from "#batiment/scopes";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import { findDirectories, type Filesystem } from "#foundation/filesystem";
 import type { ContextPort } from "#batiment/context/ports/ContextPort.ts";
 import type { ContextDiscovery } from "#batiment/context/types/ContextDiscovery.ts";
 import type { DiscoveredScope } from "#batiment/context/types/DiscoveredScope.ts";
 import type { ExpectedWorkspaces } from "#batiment/context/types/ExpectedWorkspaces.ts";
 import type { NamespacePlacement } from "#batiment/context/types/NamespacePlacement.ts";
 import type { RootFacts } from "#batiment/context/types/RootFacts.ts";
-import type { StructureDiagnostic } from "#batiment/report/index.ts";
+import type { StructureDiagnostic } from "#batiment/report";
 import type { Directory } from "#types/Directory.ts";
 import type { Glob } from "#types/Glob.ts";
 import type { Globs } from "#types/Globs.ts";

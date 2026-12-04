@@ -5,7 +5,7 @@ import {
   syncStages,
   syncTargetEntry,
 } from "#project/sync/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the `sync.targets` slot, ordered by stage then by the files and parts its

@@ -1,6 +1,6 @@
 import type { Rule } from "eslint";
 
-import type { Entity, NamespaceFileNames } from "#batiment/structure/index.ts";
+import type { Entity, NamespaceFileNames } from "#batiment/structure";
 import type { ModuleResolver } from "#tools/eslint/apis/ModuleResolver.ts";
 
 /**

@@ -1,6 +1,6 @@
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directories } from "#types/Directories.ts";
 import type { Globs } from "#types/Globs.ts";
 

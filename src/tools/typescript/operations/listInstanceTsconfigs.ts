@@ -4,14 +4,14 @@ import {
   listLanguageFiles,
   readEnvironmentLanguages,
   resolveEnvironmentTsconfig,
-} from "#project/environments/index.ts";
+} from "#project/environments";
 import { holdsInstanceFile } from "#tools/typescript/operations/holdsInstanceFile.ts";
 import { listActiveInstances } from "#tools/typescript/operations/listActiveInstances.ts";
 import type {
   EnvironmentInstance,
   EnvironmentPlacements,
-} from "#batiment/environments/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+} from "#batiment/environments";
+import type { ConfigResolver } from "#project/config";
 
 async function holdsLanguageFile({
   config,

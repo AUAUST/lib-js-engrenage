@@ -1,4 +1,4 @@
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { GateResult } from "#project/gate/ports/GateResult.ts";
 
 /**

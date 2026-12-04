@@ -1,5 +1,5 @@
 import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 
 /**

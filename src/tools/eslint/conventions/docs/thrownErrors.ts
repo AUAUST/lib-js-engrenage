@@ -1,4 +1,4 @@
-import { throws } from "#project/docs/index.ts";
+import { throws } from "#project/docs";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { isJsdocBlock } from "#tools/eslint/utils/isJsdocBlock.ts";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";

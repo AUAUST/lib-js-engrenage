@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/index.ts";
+import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { resolveRepository } from "#tools/github/issues/api/operations/resolveRepository.ts";
 

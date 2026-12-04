@@ -11,7 +11,7 @@ import { keys } from "@auaust/toolkit/object";
 
 import { spawnProcess } from "#foundation/processes/operations/spawnProcess.ts";
 import { scratchpadPlaceholder } from "#metalbrain/backlog/constants.ts";
-import { findCurrentMonth } from "#project/baseline/index.ts";
+import { findCurrentMonth } from "#project/baseline";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
@@ -19,11 +19,11 @@ import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
-import type { Prompter } from "#project/steps/index.ts";
+import type { Prompter } from "#project/steps";
 
 import * as prompts from "#workflows/init/operations/createPrompter.ts";
 
-import engrenage from "#bin/engrenage/index.ts";
+import engrenage from "#bin/engrenage";
 import manifest from "#package.json" with { type: "json" };
 
 vi.setConfig({ testTimeout: workflowTimeout });

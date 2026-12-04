@@ -1,7 +1,7 @@
-import { role } from "#batiment/roles/index.ts";
-import { utils } from "#project/roles/index.ts";
-import { extension } from "#tools/eslint/roles/index.ts";
-import { defineConfig } from "#workflows/config/index.ts";
+import { role } from "#batiment/roles";
+import { utils } from "#project/roles";
+import { extension } from "#tools/eslint/roles";
+import { defineConfig } from "#workflows/config";
 
 const config = role({
   name: "config",

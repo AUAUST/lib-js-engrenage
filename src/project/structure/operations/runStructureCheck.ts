@@ -1,7 +1,7 @@
-import { renderStructureDiagnostic } from "#batiment/structure/index.ts";
+import { renderStructureDiagnostic } from "#batiment/structure";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { GateResult } from "#project/gate/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { GateResult } from "#project/gate";
 
 export async function runStructureCheck(
   config: LoadedConfig,

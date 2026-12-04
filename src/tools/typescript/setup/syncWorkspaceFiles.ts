@@ -10,12 +10,12 @@ import {
   createScopeFields,
   writePackageJsonValue,
   type PackageField,
-} from "#project/package/index.ts";
-import { resolveScopeExports } from "#project/structure/index.ts";
-import { listScopeConfigs } from "#project/workspaces/index.ts";
+} from "#project/package";
+import { resolveScopeExports } from "#project/structure";
+import { listScopeConfigs } from "#project/workspaces";
 import { syncImports } from "#tools/typescript/operations/syncImports.ts";
 import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 async function createPackageFields(
   scoped: LoadedConfig,

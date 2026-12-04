@@ -1,4 +1,4 @@
-import { command, option, program } from "#nexus/cli/index.ts";
+import { command, option, program } from "#nexus/cli";
 
 export default program({
   root: command({

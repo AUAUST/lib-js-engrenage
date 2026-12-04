@@ -1,6 +1,6 @@
 import { formatRecordText } from "#metalbrain/kinds/utils/formatRecordText.ts";
 import { readRecordId } from "#metalbrain/kinds/utils/readRecordId.ts";
-import type { ListedRecord, RecordKind } from "#metalbrain/records/index.ts";
+import type { ListedRecord, RecordKind } from "#metalbrain/records";
 
 /**
  * A listed entry of `kind` on one line, as its kind's `list` prints it: its ID,

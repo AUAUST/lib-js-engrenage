@@ -1,4 +1,4 @@
-import { readShellText, type ShellWord } from "#foundation/shell/index.ts";
+import { readShellText, type ShellWord } from "#foundation/shell";
 import { readAttachedValue } from "#tools/github/issues/contract/utils/readAttachedValue.ts";
 
 function readAttachedWord(

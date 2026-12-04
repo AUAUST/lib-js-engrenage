@@ -6,7 +6,7 @@ import type {
   NamespaceGrant,
   NamespaceInstance,
   NamespaceRelation,
-} from "#batiment/scopes/index.ts";
+} from "#batiment/scopes";
 import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
 import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
 

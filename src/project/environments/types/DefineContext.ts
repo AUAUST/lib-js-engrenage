@@ -1,5 +1,5 @@
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { PackageJson } from "#project/package/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { PackageJson } from "#project/package";
 
 export interface DefineContext {
   packageJson: PackageJson;

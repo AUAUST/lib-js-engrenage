@@ -8,7 +8,7 @@ import {
   statsDirectory,
   validateHookPayload,
   type HookContext,
-} from "#metalbrain/runtimes/index.ts";
+} from "#metalbrain/runtimes";
 
 const payloadSchema = object({
   session_id: string(),

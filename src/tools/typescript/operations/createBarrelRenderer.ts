@@ -1,10 +1,10 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index.ts";
+import { loadLazy } from "#foundation/modules";
 import { renderBarrel } from "#tools/typescript/operations/renderBarrel.ts";
 import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { SubpathImports } from "#project/package/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { SubpathImports } from "#project/package";
 import type { BarrelExportsEntry } from "#tools/typescript/ports/BarrelExportsEntry.ts";
 import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
 import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";

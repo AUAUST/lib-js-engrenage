@@ -7,13 +7,13 @@ import { looseObject, string } from "valibot";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { pathExists, readJsonFile } from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
-import { createReporter } from "#nexus/reports/index.ts";
-import { detectPrinter } from "#nexus/scenarios/index.ts";
+import { pathExists, readJsonFile } from "#foundation/filesystem";
+import { validate } from "#foundation/options";
+import { createReporter } from "#nexus/reports";
+import { detectPrinter } from "#nexus/scenarios";
 import { rebuildCommand, unlinkCommand } from "#tools/pnpm/constants.ts";
 import { findLinkedConsumer } from "#workflows/cli/operations/findLinkedConsumer.ts";
-import type { Link, Links } from "#tools/pnpm/index.ts";
+import type { Link, Links } from "#tools/pnpm";
 import type { Directory } from "#types/Directory.ts";
 
 const manifestSchema = looseObject({ name: string() });
@@ -73,7 +73,7 @@ async function assertFreshBuild(
   checkout: string,
   [short, { directory }]: readonly [string, Link],
 ) {
-  const { checkBuildSources } = await import("#project/build/index.ts");
+  const { checkBuildSources } = await import("#project/build");
 
   const state = await checkBuildSources(checkout);
 
@@ -120,7 +120,7 @@ export async function prepareLinkedRun(
   }
 
   // @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
-  const { readLinks, restoreLinks } = await import("#tools/pnpm/index.ts");
+  const { readLinks, restoreLinks } = await import("#tools/pnpm");
 
   const { restored, missing } = await restoreLinks(consumer);
 

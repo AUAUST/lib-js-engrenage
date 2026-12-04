@@ -1,4 +1,4 @@
-import { densePrinter } from "#nexus/reports/index.ts";
+import { densePrinter } from "#nexus/reports";
 import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
 
 /**

@@ -3,16 +3,16 @@ import { join } from "node:path";
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
 import { project as pluginPrefix } from "#constants";
-import { resolveWithin } from "#foundation/filesystem/index.ts";
-import { resolveBuildTarget } from "#project/baseline/index.ts";
+import { resolveWithin } from "#foundation/filesystem";
+import { resolveBuildTarget } from "#project/baseline";
 import { emittedManifestFile } from "#project/build/constants.ts";
-import { relativeToScope, type LoadedConfig } from "#project/config/index.ts";
+import { relativeToScope, type LoadedConfig } from "#project/config";
 import {
   createDefine,
   resolveEntriesRuntime,
   type ResolvedSource,
-} from "#project/environments/index.ts";
-import { listImportedScopes } from "#project/structure/index.ts";
+} from "#project/environments";
+import { listImportedScopes } from "#project/structure";
 import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin.ts";
 import type { Config } from "#tools/vite/types/Config.ts";
 import type { Directories } from "#types/Directories.ts";

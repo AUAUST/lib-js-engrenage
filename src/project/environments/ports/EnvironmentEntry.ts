@@ -1,4 +1,4 @@
-import type { EntryShape } from "#foundation/extensions/index.ts";
+import type { EntryShape } from "#foundation/extensions";
 import type { Directories } from "#types/Directories.ts";
 
 /**

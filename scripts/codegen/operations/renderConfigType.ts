@@ -9,8 +9,8 @@ import { isArray, isBoolean, isObject, isString } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { mapValues } from "@auaust/toolkit/object";
 
-import { globsSchema } from "#foundation/options/index.ts";
-import { extensionOptionSchema } from "#project/config/index.ts";
+import { globsSchema } from "#foundation/options";
+import { extensionOptionSchema } from "#project/config";
 import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.ts";
 import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema.ts";
 import { isListAdjustmentSchema } from "#scripts/codegen/utils/isListAdjustmentSchema.ts";

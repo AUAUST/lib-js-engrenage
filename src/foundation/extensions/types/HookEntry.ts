@@ -1,5 +1,5 @@
 import type { EntryShape } from "#foundation/extensions/types/EntryShape.ts";
-import type { Lazy } from "#foundation/modules/index.ts";
+import type { Lazy } from "#foundation/modules";
 
 /**
  * An entry of a hook slot: the registry loads its subscriber on each emit to the

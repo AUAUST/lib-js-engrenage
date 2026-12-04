@@ -1,7 +1,7 @@
 import { findRecordEntryViolations } from "#metalbrain/records/operations/findRecordEntryViolations.ts";
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**

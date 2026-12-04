@@ -1,11 +1,8 @@
-import {
-  formatRecordDetailTree,
-  formatRecordTree,
-} from "#metalbrain/kinds/index.ts";
-import { findLogKind } from "#metalbrain/logs/lookup/index.ts";
-import { listRecords, pickRecordValues } from "#metalbrain/records/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+import { formatRecordDetailTree, formatRecordTree } from "#metalbrain/kinds";
+import { findLogKind } from "#metalbrain/logs/lookup";
+import { listRecords, pickRecordValues } from "#metalbrain/records";
+import { getRunContext } from "#nexus/cli";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   name: string,

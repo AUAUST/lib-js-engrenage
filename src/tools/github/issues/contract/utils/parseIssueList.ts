@@ -1,4 +1,4 @@
-import { listCodeRanges } from "#foundation/markdown/index.ts";
+import { listCodeRanges } from "#foundation/markdown";
 
 const numberedPattern = /^\d+\.\s+(.*)$/;
 const bulletPattern = /^[-*]\s+(.*)$/;

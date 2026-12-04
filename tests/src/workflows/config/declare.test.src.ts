@@ -7,7 +7,7 @@ import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
 import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
-import { declare, define } from "#workflows/config/index.ts";
+import { declare, define } from "#workflows/config";
 
 function createConfig(input: Record<string, unknown>) {
   const project = createTemporaryProject({

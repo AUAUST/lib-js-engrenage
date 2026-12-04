@@ -4,8 +4,8 @@ import {
   isMissingError,
   readJsonFile,
   resolveWithin,
-} from "#foundation/filesystem/index.ts";
-import { validate } from "#foundation/options/index.ts";
+} from "#foundation/filesystem";
+import { validate } from "#foundation/options";
 import { buildSourcesFile } from "#project/build/constants.ts";
 import { digestSources } from "#project/build/operations/digestSources.ts";
 import type { BuildSourcesState } from "#project/build/types/BuildSourcesState.ts";

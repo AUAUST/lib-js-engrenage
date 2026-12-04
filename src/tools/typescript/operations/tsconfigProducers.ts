@@ -12,7 +12,7 @@ import { produceTsconfigSkipLibraryCheck } from "#tools/typescript/operations/pr
 import { produceTsconfigSolution } from "#tools/typescript/operations/produceTsconfigSolution.ts";
 import { produceTsconfigTarget } from "#tools/typescript/operations/produceTsconfigTarget.ts";
 import { produceTsconfigTypes } from "#tools/typescript/operations/produceTsconfigTypes.ts";
-import type { TsconfigProducer } from "#project/tsconfig/index.ts";
+import type { TsconfigProducer } from "#project/tsconfig";
 
 // @debt most producers open with the same `key === "base"` early return; splitting base and environment producers (or declaring which targets a producer applies to) would remove the repeated guard
 export const tsconfigProducers: readonly TsconfigProducer[] = [

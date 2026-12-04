@@ -2,7 +2,7 @@ import {
   readShellLiteral,
   readShellProgram,
   type ShellWord,
-} from "#foundation/shell/index.ts";
+} from "#foundation/shell";
 
 /**
  * The index of the `gh` program word running one of `commands`, or `-1`.

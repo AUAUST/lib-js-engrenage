@@ -1,9 +1,9 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { getOwn, values } from "@auaust/toolkit/object";
 
-import { filesIn } from "#foundation/filesystem/index.ts";
+import { filesIn } from "#foundation/filesystem";
 import { anyFile } from "#tools/eslint/constants.ts";
-import type { ContributedEnvironment } from "#project/environments/index.ts";
+import type { ContributedEnvironment } from "#project/environments";
 import type { ScopeReference } from "#tools/eslint/types/ScopeReference.ts";
 import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences.ts";
 import type { ScopeSources } from "#tools/eslint/types/ScopeSources.ts";

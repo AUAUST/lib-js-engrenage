@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { splitFrontmatter } from "#foundation/markdown/index.ts";
+import { splitFrontmatter } from "#foundation/markdown";
 
 describe("splitFrontmatter", () => {
   test("splits frontmatter with CRLF line endings", () => {

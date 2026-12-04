@@ -1,6 +1,6 @@
 import { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
 import { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { FoundRecord } from "#metalbrain/records/types/FoundRecord.ts";
 
 /**

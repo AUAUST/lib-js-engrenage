@@ -3,7 +3,7 @@ import {
   type FragmentRenderer,
   type GeneratedFrontmatter,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index.ts";
+} from "#metalbrain/instructions";
 import {
   claudeAgentFrontmatterKeys,
   claudeSkillFrontmatterKeys,
@@ -15,7 +15,7 @@ import {
 } from "#metalbrain/runtimes/constants.ts";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
-import type { FragmentSources } from "#metalbrain/facts/index.ts";
+import type { FragmentSources } from "#metalbrain/facts";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
 import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
 import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";

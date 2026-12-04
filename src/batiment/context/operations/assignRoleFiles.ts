@@ -3,12 +3,9 @@ import { join } from "node:path";
 import { values } from "@auaust/toolkit/object";
 
 import { listStructureFiles } from "#batiment/context/operations/listStructureFiles.ts";
-import {
-  listStaticFileGlobs,
-  type ResolvedRoles,
-} from "#batiment/roles/index.ts";
-import { matchFileRole } from "#batiment/structure/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
+import { matchFileRole } from "#batiment/structure";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

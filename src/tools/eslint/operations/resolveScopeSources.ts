@@ -1,7 +1,7 @@
 import { record } from "@auaust/toolkit/object";
 
-import { readEnvironments } from "#project/environments/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { readEnvironments } from "#project/environments";
+import type { LoadedConfig } from "#project/config";
 import type { ScopeSources } from "#tools/eslint/types/ScopeSources.ts";
 
 export async function resolveScopeSources(

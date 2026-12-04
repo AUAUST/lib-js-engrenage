@@ -1,4 +1,4 @@
-import { runProcess } from "#foundation/processes/index.ts";
+import { runProcess } from "#foundation/processes";
 import { restoreLinks } from "#tools/pnpm/operations/restoreLinks.ts";
 import type { Directory } from "#types/Directory.ts";
 

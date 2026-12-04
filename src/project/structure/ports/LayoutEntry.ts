@@ -1,6 +1,6 @@
-import type { Layout } from "#batiment/structure/index.ts";
-import type { EntryShape } from "#foundation/extensions/index.ts";
-import type { Loadable } from "#foundation/modules/index.ts";
+import type { Layout } from "#batiment/structure";
+import type { EntryShape } from "#foundation/extensions";
+import type { Loadable } from "#foundation/modules";
 
 /**
  * A layout, contributed to the `layouts` slot: the shape of an environment's

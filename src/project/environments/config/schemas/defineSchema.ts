@@ -2,12 +2,12 @@ import { boolean, custom, union } from "valibot";
 
 import { isFunction } from "@auaust/toolkit";
 
-import { declare, declareObject, validate } from "#foundation/options/index.ts";
+import { declare, declareObject, validate } from "#foundation/options";
 import { defaultDefineTypes } from "#project/config/constants.ts";
 import { globalsSchema } from "#project/environments/config/schemas/globalsSchema.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { GlobalsFactory } from "#project/environments/types/GlobalsFactory.ts";
-import type { PackageJson } from "#project/package/index.ts";
+import type { PackageJson } from "#project/package";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

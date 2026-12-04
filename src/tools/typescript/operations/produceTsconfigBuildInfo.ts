@@ -1,12 +1,9 @@
 import { posix, relative } from "node:path";
 
-import { toPosixPath } from "#foundation/filesystem/index.ts";
-import {
-  toTsconfigSpecifier,
-  type TsconfigTarget,
-} from "#project/tsconfig/index.ts";
-import type { JsonEdit } from "#foundation/json/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { toPosixPath } from "#foundation/filesystem";
+import { toTsconfigSpecifier, type TsconfigTarget } from "#project/tsconfig";
+import type { JsonEdit } from "#foundation/json";
+import type { LoadedConfig } from "#project/config";
 
 export async function produceTsconfigBuildInfo(
   config: LoadedConfig,

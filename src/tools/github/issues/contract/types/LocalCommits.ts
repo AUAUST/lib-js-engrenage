@@ -1,4 +1,4 @@
-import type { IssueCommit } from "#tools/git/index.ts";
+import type { IssueCommit } from "#tools/git";
 import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
 import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
 

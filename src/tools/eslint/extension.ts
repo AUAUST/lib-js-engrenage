@@ -3,7 +3,7 @@ import {
   defaultSuppressionsFile,
   eslint,
 } from "#tools/eslint/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
@@ -37,7 +37,7 @@ export default {
       {
         name: "apis",
         async load() {
-          const { apis } = await import("#tools/eslint/roles/index.ts");
+          const { apis } = await import("#tools/eslint/roles");
 
           return apis;
         },

@@ -11,7 +11,7 @@ import {
   type ReportSpan,
   type TreeEntry,
   type TreeNode,
-} from "#nexus/reports/index.ts";
+} from "#nexus/reports";
 import type { HelpArgument } from "#nexus/cli/types/HelpArgument.ts";
 import type { HelpContract } from "#nexus/cli/types/HelpContract.ts";
 import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";

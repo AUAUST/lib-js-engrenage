@@ -19,9 +19,9 @@ import type {
   ImportCycle,
   ResolvedSpecifier,
   ResolvedStructure,
-} from "#batiment/structure/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { LanguageEntry } from "#project/environments/index.ts";
+} from "#batiment/structure";
+import type { Filesystem } from "#foundation/filesystem";
+import type { LanguageEntry } from "#project/environments";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 

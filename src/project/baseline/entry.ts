@@ -9,5 +9,5 @@ export {
   resolveBaselineMinimums,
   resolveNodeRuntime,
   selectEsLibraries,
-} from "#project/baseline/index.ts";
-export type { ApiGroup, Runtime } from "#project/baseline/index.ts";
+} from "#project/baseline";
+export type { ApiGroup, Runtime } from "#project/baseline";

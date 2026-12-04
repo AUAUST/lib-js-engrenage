@@ -1,5 +1,5 @@
-import type { Lazy } from "#foundation/modules/index.ts";
-import type { Section } from "#foundation/options/index.ts";
+import type { Lazy } from "#foundation/modules";
+import type { Section } from "#foundation/options";
 import type { KeyScope } from "#project/config/types/KeyScope.ts";
 
 export interface KeyDeclaration<Output = unknown> extends Lazy<

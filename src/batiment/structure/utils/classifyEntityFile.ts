@@ -1,5 +1,5 @@
+import { getIndexFile } from "#batiment/roles";
 import { indexRoleName } from "#batiment/roles/constants.ts";
-import { getIndexFile } from "#batiment/roles/index.ts";
 import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 import { matchFileRole } from "#batiment/structure/utils/matchFileRole.ts";
 import type { Entity } from "#batiment/structure/types/Entity.ts";

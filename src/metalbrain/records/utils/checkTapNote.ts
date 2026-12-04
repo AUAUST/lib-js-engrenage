@@ -1,4 +1,4 @@
-import { countWords } from "#foundation/markdown/index.ts";
+import { countWords } from "#foundation/markdown";
 
 /**
  * Checks that `note` is one line of text within `cap` words, as a tap note.

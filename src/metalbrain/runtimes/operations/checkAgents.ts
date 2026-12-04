@@ -1,5 +1,4 @@
-import { spawnProcess } from "#foundation/processes/index.ts";
-import { agentsFile } from "#metalbrain/instructions/constants.ts";
+import { spawnProcess } from "#foundation/processes";
 import {
   formatReferenceMarker,
   listStaleSkillFiles,
@@ -7,7 +6,8 @@ import {
   type FragmentRenderer,
   type InstructionFormatter,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index.ts";
+} from "#metalbrain/instructions";
+import { agentsFile } from "#metalbrain/instructions/constants.ts";
 import {
   claudeAgentsDir,
   claudeFile,
@@ -15,8 +15,8 @@ import {
 } from "#metalbrain/runtimes/constants.ts";
 import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks.ts";
 import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { FragmentSources } from "#metalbrain/facts/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { FragmentSources } from "#metalbrain/facts";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
 import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
 import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding.ts";

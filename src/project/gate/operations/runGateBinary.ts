@@ -1,4 +1,4 @@
-import { resolveBinary } from "#foundation/processes/index.ts";
+import { resolveBinary } from "#foundation/processes";
 import { runGateProcess } from "#project/gate/operations/runGateProcess.ts";
 import type { GateResult } from "#project/gate/ports/GateResult.ts";
 import type { Directory } from "#types/Directory.ts";

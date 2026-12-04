@@ -1,10 +1,10 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { readScopeNamespaces } from "#project/environments/index.ts";
+import { readScopeNamespaces } from "#project/environments";
 import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles.ts";
 import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments.ts";
-import type { NamespaceRoles } from "#batiment/roles/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { NamespaceRoles } from "#batiment/roles";
+import type { ConfigResolver } from "#project/config";
 import type { Directory } from "#types/Directory.ts";
 
 const projectRoot = ".";

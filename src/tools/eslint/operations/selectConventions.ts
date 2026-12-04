@@ -1,8 +1,8 @@
 import { isBoolean, iterable, object } from "@auaust/toolkit";
 import { every, filter, find } from "@auaust/toolkit/array";
 
-import type { Dependencies } from "#project/config/index.ts";
-import type { ResolvedTraits } from "#project/presets/index.ts";
+import type { Dependencies } from "#project/config";
+import type { ResolvedTraits } from "#project/presets";
 import type { Convention } from "#tools/eslint/ports/Convention.ts";
 import type { SelectedConvention } from "#tools/eslint/types/SelectedConvention.ts";
 

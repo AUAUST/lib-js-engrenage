@@ -2,10 +2,10 @@ import {
   checkAgents,
   formatAgentCheck,
   type AgentCheckFinding,
-} from "#metalbrain/runtimes/index.ts";
+} from "#metalbrain/runtimes";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 const levels = {
   "conflicting": "warn",

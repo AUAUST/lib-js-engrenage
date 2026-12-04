@@ -2,8 +2,8 @@ import { object } from "@auaust/toolkit";
 import { compose } from "@auaust/toolkit/composer";
 import { once } from "@auaust/toolkit/function";
 
-import { declareSection } from "#foundation/options/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import { declareSection } from "#foundation/options";
+import type { ConfigResolver } from "#project/config";
 import type { ResolvedTypescript } from "#project/tsconfig/types/ResolvedTypescript.ts";
 
 export const typescriptSection = declareSection({

@@ -1,6 +1,6 @@
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import type { Loadable } from "#foundation/modules/index.ts";
+import type { Loadable } from "#foundation/modules";
 import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
 
 /**

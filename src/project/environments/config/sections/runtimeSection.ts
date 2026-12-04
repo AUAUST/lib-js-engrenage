@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { runtimeSchema } from "#project/environments/config/schemas/runtimeSchema.ts";
-import type { ResolvedRuntimeSettings } from "#project/config/index.ts";
+import type { ResolvedRuntimeSettings } from "#project/config";
 
 export const runtimeSection = declareSection({
   declaration: runtimeSchema,

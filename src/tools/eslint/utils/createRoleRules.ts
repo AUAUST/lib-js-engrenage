@@ -5,7 +5,7 @@ import { entries, getOwn, keys, values } from "@auaust/toolkit/object";
 
 import { pluginName, rolesPluginName } from "#tools/eslint/constants.ts";
 import { analyzeImports } from "#tools/eslint/utils/analyzeImports.ts";
-import type { ImportEdge } from "#batiment/structure/index.ts";
+import type { ImportEdge } from "#batiment/structure";
 import type { ImportGraph } from "#tools/eslint/apis/ImportGraph.ts";
 import type { RoleRule } from "#tools/eslint/ports/RoleRule.ts";
 import type { Config } from "#tools/eslint/types/Config.ts";

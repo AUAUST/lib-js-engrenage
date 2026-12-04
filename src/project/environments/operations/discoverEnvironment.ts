@@ -1,8 +1,8 @@
-import { discoverNamespace } from "#batiment/context/index.ts";
+import { discoverNamespace } from "#batiment/context";
 import { rootScope } from "#batiment/scopes/constants.ts";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 
 /**
  * Reads the directories, root files and activity discovery gives the environment

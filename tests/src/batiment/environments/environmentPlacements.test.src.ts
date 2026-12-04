@@ -10,8 +10,8 @@ import {
   listEnvironmentInstances,
   resolveRegisteredEnvironments,
   type EnvironmentRegistration,
-} from "#batiment/environments/index.ts";
-import { createFilesystem } from "#foundation/filesystem/index.ts";
+} from "#batiment/environments";
+import { createFilesystem } from "#foundation/filesystem";
 import { createPresetConfig } from "#tests/utils/createPresetConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";

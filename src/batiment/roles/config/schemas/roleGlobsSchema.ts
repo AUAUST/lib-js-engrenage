@@ -1,6 +1,6 @@
 import { array, union, type GenericSchema } from "valibot";
 
-import { globSchema } from "#foundation/options/index.ts";
+import { globSchema } from "#foundation/options";
 import type { Glob } from "#types/Glob.ts";
 import type { Globs } from "#types/Globs.ts";
 

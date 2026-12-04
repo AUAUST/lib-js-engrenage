@@ -1,5 +1,5 @@
 import { environmentPresetFields } from "#batiment/environments/constants.ts";
-import { declare } from "#foundation/options/index.ts";
+import { declare } from "#foundation/options";
 
 export function declareLanguages(description: string) {
   return declare(environmentPresetFields.languages.wrapped, {

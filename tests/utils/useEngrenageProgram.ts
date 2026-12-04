@@ -1,8 +1,8 @@
-import { program } from "#nexus/cli/index.ts";
+import { program } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
 import { useFailingProgram } from "#tests/utils/useFailingProgram.ts";
 
-import engrenage from "#bin/engrenage/index.ts";
+import engrenage from "#bin/engrenage";
 
 export function useEngrenageProgram() {
   const { getReporter, printed } = useFailingProgram();

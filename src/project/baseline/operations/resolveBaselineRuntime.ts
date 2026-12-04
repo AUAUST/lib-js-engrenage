@@ -5,7 +5,7 @@ import { findCurrentMonth } from "#project/baseline/utils/findCurrentMonth.ts";
 import { listEsSelections } from "#project/baseline/utils/listEsSelections.ts";
 import { resolveBaselineMinimums } from "#project/baseline/utils/resolveBaselineMinimums.ts";
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
-import type { Reporter } from "#nexus/reports/index.ts";
+import type { Reporter } from "#nexus/reports";
 import type { Runtime } from "#project/baseline/types/Runtime.ts";
 
 /**

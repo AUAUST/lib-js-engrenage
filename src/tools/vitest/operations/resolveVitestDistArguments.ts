@@ -1,4 +1,4 @@
-import { ensureIncludes } from "#foundation/processes/index.ts";
+import { ensureIncludes } from "#foundation/processes";
 import { buildMode } from "#tools/vitest/constants.ts";
 import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader.ts";
 import { showConsoleOutput } from "#tools/vitest/operations/showConsoleOutput.ts";

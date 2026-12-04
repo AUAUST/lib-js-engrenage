@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage } from "#constants";
-import type { WordCapKind } from "#metalbrain/facts/index.ts";
+import type { WordCapKind } from "#metalbrain/facts";
 import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind.ts";
 import type { BlockSyntax } from "#types/BlockSyntax.ts";
 import type { Directory } from "#types/Directory.ts";

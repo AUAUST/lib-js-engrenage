@@ -3,11 +3,7 @@ import { picklist, string } from "valibot";
 
 import { entries } from "@auaust/toolkit/object";
 
-import {
-  declare,
-  declareObject,
-  declareRecord,
-} from "#foundation/options/index.ts";
+import { declare, declareObject, declareRecord } from "#foundation/options";
 import { workspaceSchema } from "#project/workspaces/config/schemas/workspaceSchema.ts";
 import { directoryPlaceholder } from "#project/workspaces/constants.ts";
 

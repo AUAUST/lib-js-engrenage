@@ -1,4 +1,4 @@
-import { ensureAnyOf, ensureIncludesAll } from "#foundation/processes/index.ts";
+import { ensureAnyOf, ensureIncludesAll } from "#foundation/processes";
 
 export function resolvePrettierArguments(args: readonly string[]): string[] {
   const resolved = [...args];

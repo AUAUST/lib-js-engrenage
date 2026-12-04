@@ -1,4 +1,4 @@
-import type { ResolvedEffects } from "#batiment/effects/index.ts";
+import type { ResolvedEffects } from "#batiment/effects";
 import type { Role } from "#batiment/roles/types/Role.ts";
 
 export interface NamespaceRoles {

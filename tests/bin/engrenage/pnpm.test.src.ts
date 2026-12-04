@@ -9,7 +9,7 @@ import { runDefinition } from "#tests/utils/runDefinition.ts";
 import { installDependencies } from "#tools/pnpm/operations/installDependencies.ts";
 import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
 
-import pnpm from "#bin/engrenage/pnpm/index.ts";
+import pnpm from "#bin/engrenage/pnpm";
 
 vi.mock("#tools/pnpm/operations/resolveLatestPnpm.ts");
 vi.mock("#tools/pnpm/operations/installDependencies.ts");

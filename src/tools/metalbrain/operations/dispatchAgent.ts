@@ -1,12 +1,12 @@
-import { loadLazy } from "#foundation/modules/index.ts";
+import { loadLazy } from "#foundation/modules";
 import {
   createDispatchEnvironment,
   type AgentDispatch,
   type AgentReport,
-} from "#metalbrain/runtimes/index.ts";
+} from "#metalbrain/runtimes";
 import { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch.ts";
-import { removePnpmRunEnvironment } from "#tools/pnpm/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import { removePnpmRunEnvironment } from "#tools/pnpm";
+import type { LoadedConfig } from "#project/config";
 
 /**
  * Runs an agent headless in another checkout through the client of the runtime

@@ -1,21 +1,15 @@
 import { posix } from "node:path";
 
-import { syncFiles } from "#foundation/blocks/index.ts";
+import { syncFiles } from "#foundation/blocks";
+import {
+  migrateBacklogCategories,
+  removeLegacyBacklogIndex,
+} from "#metalbrain/backlog";
 import {
   backlog,
   backlogRecordIndex,
   legacyBacklogIndex,
 } from "#metalbrain/backlog/constants.ts";
-import {
-  migrateBacklogCategories,
-  removeLegacyBacklogIndex,
-} from "#metalbrain/backlog/index.ts";
-import {
-  attributionRules,
-  mainSharedDirectory,
-  mainSharedFiles,
-  retiredRules,
-} from "#metalbrain/instructions/constants.ts";
 import {
   createInstructionFile,
   formatReferenceMarker,
@@ -30,26 +24,32 @@ import {
   type FragmentRenderer,
   type GeneratedFrontmatter,
   type InstructionRegistry,
-} from "#metalbrain/instructions/index.ts";
+} from "#metalbrain/instructions";
+import {
+  attributionRules,
+  mainSharedDirectory,
+  mainSharedFiles,
+  retiredRules,
+} from "#metalbrain/instructions/constants.ts";
 import {
   backfillRecordCreation,
   renameLegacyRecordIds,
-} from "#metalbrain/kinds/index.ts";
-import { migrateAgentLogs } from "#metalbrain/logs/index.ts";
-import { writeRecordIndex } from "#metalbrain/records/index.ts";
-import { skillFileName } from "#metalbrain/runtimes/constants.ts";
+} from "#metalbrain/kinds";
+import { migrateAgentLogs } from "#metalbrain/logs";
+import { writeRecordIndex } from "#metalbrain/records";
 import {
   getSkillTemplates,
   hasPreferredAgents,
   migrateSkillFiles,
   removeCodexFiles,
   type ResolvedAgents,
-} from "#metalbrain/runtimes/index.ts";
+} from "#metalbrain/runtimes";
+import { skillFileName } from "#metalbrain/runtimes/constants.ts";
 import { jsonIndentation } from "#project/format/constants.ts";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { FragmentSources } from "#metalbrain/facts/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { FragmentSources } from "#metalbrain/facts";
+import type { LoadedConfig } from "#project/config";
 import type { File } from "#types/File.ts";
 import type { FileSync } from "#types/FileSync.ts";
 

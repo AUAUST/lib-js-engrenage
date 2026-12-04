@@ -1,10 +1,10 @@
+import { readGithubSnapshot } from "#tools/github/issues/api";
 import { githubSnapshotFile } from "#tools/github/issues/api/constants.ts";
-import { readGithubSnapshot } from "#tools/github/issues/api/index.ts";
 import {
   checkContractNames,
   renderPlanningSheet,
-} from "#tools/github/issues/contract/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#tools/github/issues/contract";
+import type { LoadedConfig } from "#project/config";
 
 export async function fillPlanningSheet(config: LoadedConfig): Promise<string> {
   const [

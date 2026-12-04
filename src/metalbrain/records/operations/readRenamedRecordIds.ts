@@ -16,7 +16,7 @@ import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId.ts";
 import { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 
 const idSchema = pipe(
   string(),

@@ -1,6 +1,6 @@
 import { onTestFinished } from "vitest";
 
-import { program, type CommandDeclaration } from "#nexus/cli/index.ts";
+import { program, type CommandDeclaration } from "#nexus/cli";
 import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
 import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
 import { runContext } from "#nexus/cli/operations/runContext.ts";

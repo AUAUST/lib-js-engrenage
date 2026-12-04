@@ -2,7 +2,7 @@ import { iterable } from "@auaust/toolkit";
 import { filter, map } from "@auaust/toolkit/array";
 
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
-import type { GateChanges, GateResult } from "#project/gate/index.ts";
+import type { GateChanges, GateResult } from "#project/gate";
 import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
 import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
 import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming.ts";

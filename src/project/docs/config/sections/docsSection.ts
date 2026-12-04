@@ -7,11 +7,11 @@ import {
 } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn } from "@auaust/toolkit/object";
 
-import { loadLazy } from "#foundation/modules/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
+import { loadLazy } from "#foundation/modules";
+import { declareSection } from "#foundation/options";
 import { docsSchema } from "#project/docs/config/schemas/docsSchema.ts";
 import { docBudgets } from "#project/docs/constants.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { DocBudget } from "#project/docs/types/DocBudget.ts";
 import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
 

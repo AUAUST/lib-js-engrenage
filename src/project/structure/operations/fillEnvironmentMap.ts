@@ -1,9 +1,9 @@
 import { map } from "@auaust/toolkit/array";
 
-import { resolveRoles } from "#batiment/roles/index.ts";
-import { renderNamespaceMap } from "#batiment/structure/index.ts";
+import { resolveRoles } from "#batiment/roles";
+import { renderNamespaceMap } from "#batiment/structure";
 import { readDirectoryRoles } from "#project/structure/operations/readDirectoryRoles.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 export async function fillEnvironmentMap(
   config: LoadedConfig,

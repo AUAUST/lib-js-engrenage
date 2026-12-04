@@ -1,5 +1,5 @@
 import { lefthookFile } from "#tools/lefthook/constants.ts";
-import type { Extension, FileLocation } from "#project/config/index.ts";
+import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns `lefthook.yml` and syncs it.

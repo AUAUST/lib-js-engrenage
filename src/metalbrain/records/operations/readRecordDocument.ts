@@ -1,7 +1,7 @@
 import { isSeq, parseDocument } from "yaml";
 
 import { resolveRecordFile } from "#metalbrain/records/utils/resolveRecordFile.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
 
 /**

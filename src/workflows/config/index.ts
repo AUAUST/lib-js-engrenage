@@ -5,8 +5,8 @@ export {
   loadConfig,
   loadValidatedConfig,
   validateConfig,
-} from "#project/config/index.ts";
-export type { LoadedConfig } from "#project/config/index.ts";
+} from "#project/config";
+export type { LoadedConfig } from "#project/config";
 export type { Resolvable } from "#types/Resolvable.ts";
 
 // @barrel types

@@ -11,15 +11,15 @@ import {
   listNamespaceDirectories,
   type NamespaceStructure,
   type StructureNode,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";
 import { listRoleModules } from "#tools/typescript/operations/listRoleModules.ts";
 import { collectRoleNodes } from "#tools/typescript/utils/collectRoleNodes.ts";
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
 import { locateDomain } from "#tools/typescript/utils/locateDomain.ts";
-import type { ResolvedRoleContract } from "#batiment/roles/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+import type { ResolvedRoleContract } from "#batiment/roles";
+import type { Filesystem } from "#foundation/filesystem";
+import type { ModuleMatcher } from "#project/environments";
 import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { ModuleMatcher } from "#tools/typescript/types/ModuleMatcher.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { File } from "#types/File.ts";
 import type { Files } from "#types/Files.ts";

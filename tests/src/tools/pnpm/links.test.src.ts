@@ -13,7 +13,7 @@ import { describe, expect, test } from "vitest";
 
 import { runContext } from "#nexus/cli/operations/runContext.ts";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync/index.ts";
+import { runSync } from "#project/sync";
 import { createCheckout } from "#tests/utils/createCheckout.ts";
 import { createRunScope } from "#tests/utils/createRunScope.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";

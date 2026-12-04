@@ -4,9 +4,9 @@ import { dirname } from "node:path";
 import { findLast, map } from "@auaust/toolkit/array";
 import { sum } from "@auaust/toolkit/math";
 
-import { resolveWithin } from "#foundation/filesystem/index.ts";
+import { resolveWithin } from "#foundation/filesystem";
+import { withProcessLock } from "#foundation/processes";
 import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
-import { withProcessLock } from "#foundation/processes/index.ts";
 import {
   listChangedFiles,
   listLocalFiles,
@@ -14,8 +14,8 @@ import {
   listRemovedFiles,
   runGit,
   type ChangeMode,
-} from "#tools/git/index.ts";
-import { listLocalFilePatterns } from "#tools/metalbrain/index.ts";
+} from "#tools/git";
+import { listLocalFilePatterns } from "#tools/metalbrain";
 import { gateBookkeepingGroups } from "#workflows/gate/constants.ts";
 import { checkProject } from "#workflows/gate/operations/checkProject.ts";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
@@ -26,8 +26,8 @@ import { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity.ts
 import { runGenerateStage } from "#workflows/gate/operations/runGenerateStage.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import { isReusableStamp } from "#workflows/gate/utils/isReusableStamp.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
-import type { GateChanges } from "#project/gate/index.ts";
+import type { LoadedConfig } from "#project/config";
+import type { GateChanges } from "#project/gate";
 import type { Directory } from "#types/Directory.ts";
 import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
 import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";

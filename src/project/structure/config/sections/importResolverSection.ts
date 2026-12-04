@@ -6,18 +6,18 @@ import { entries, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
 import { packageJsonFile } from "#constants";
-import { resolve } from "#foundation/filesystem/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
-import { readSelectedLanguages } from "#project/environments/index.ts";
+import { resolve } from "#foundation/filesystem";
+import { declareSection } from "#foundation/options";
+import { readSelectedLanguages } from "#project/environments";
 import {
   createPackageJson,
   type PackageJson,
   type SubpathImports,
-} from "#project/package/index.ts";
+} from "#project/package";
 import { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
 import { listModuleExtensions } from "#project/structure/utils/listModuleExtensions.ts";
-import type { Alias, ResolvedAliases } from "#batiment/structure/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { Alias, ResolvedAliases } from "#batiment/structure";
+import type { ConfigResolver } from "#project/config";
 import type { ScopeImports } from "#project/structure/types/ScopeImports.ts";
 
 const sourceConditions: ReadonlySet<string> = new Set([
@@ -56,7 +56,7 @@ function selectTarget(target: unknown): string | undefined {
   }
 }
 
-// @debt drops a key whose target is `null`, so a specifier Node blocks still resolves through a broader pattern, and the resolver takes the first matching key instead of Node's most specific one
+// @debt drops a key whose target is `null`, so a specifier Node blocks still resolves through a broader pattern
 function listDeclaredAliases(
   imports: SubpathImports | undefined,
   generated: ResolvedAliases,

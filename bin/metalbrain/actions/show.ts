@@ -3,15 +3,15 @@ import { isString } from "@auaust/toolkit";
 import {
   createRecordKindResolver,
   formatRecordDetailTree,
-} from "#metalbrain/kinds/index.ts";
+} from "#metalbrain/kinds";
 import {
   formatRecordRename,
   listRecordTaps,
   locateRecords,
   orderRecordEntry,
-} from "#metalbrain/records/index.ts";
-import { getRunContext } from "#nexus/cli/index.ts";
-import { loadRunConfig } from "#tools/nexus/index.ts";
+} from "#metalbrain/records";
+import { getRunContext } from "#nexus/cli";
+import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   ids: readonly string[],

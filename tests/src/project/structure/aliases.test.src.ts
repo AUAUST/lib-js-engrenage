@@ -4,8 +4,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { entrypoint } from "#project/roles/index.ts";
-import { runSync } from "#project/sync/index.ts";
+import { entrypoint, types } from "#project/roles";
+import { runSync } from "#project/sync";
 import { buildLibraryCode } from "#tests/utils/buildLibraryCode.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { syncAliases } from "#tools/typescript/setup/syncAliases.ts";
@@ -97,6 +97,32 @@ describe("aliases", () => {
     expect(imports["#tools/*"]).toBe("./src/tools/*");
     expect(imports).not.toHaveProperty("#git");
     expect(imports).not.toHaveProperty("#git/*");
+  });
+
+  test("keys each domain index and each role barrel exactly, but no module named like an index", async () => {
+    const { read } = await sync(
+      `{ preset: "library", ${source}, src: { roles: ${JSON.stringify([types({ index: true })])}, structure: { namespaces: { tools: {} } } } }`,
+      {
+        "src/tools/git/index.ts": "",
+        "src/tools/git/hooks/index.ts": "",
+        "src/tools/git/hooks/constants.ts": "",
+        "src/tools/git/types/Hook.ts": "",
+        "src/tools/git/types/nested/Deep.ts": "",
+        "src/tools/git/utils/index.ts": "",
+      },
+    );
+
+    const imports = (await read("package.json")).imports;
+
+    expect(imports).toMatchObject({
+      "#tools/*": "./src/tools/*",
+      "#tools/git": "./src/tools/git/index.ts",
+      "#tools/git/hooks": "./src/tools/git/hooks/index.ts",
+      "#tools/git/types": "./src/tools/git/types/index.ts",
+      "#tools/git/types/nested": "./src/tools/git/types/nested/index.ts",
+    });
+
+    expect(imports).not.toHaveProperty("#tools/git/utils");
   });
 
   test("fails on a src entry colliding with a root alias", async () => {
@@ -287,6 +313,41 @@ describe("aliases", () => {
 
     expect(JSON.parse(project.read("package.json")).imports["#config/*"]).toBe(
       "./src/config/*",
+    );
+  });
+
+  test("resolves a domain index through its exact key, in source and in the built output", async () => {
+    expect(import.meta.resolve("#tools/typescript")).toBe(
+      new URL("../../../../src/tools/typescript/index.ts", import.meta.url)
+        .href,
+    );
+
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "tsconfig.json": "{}",
+      "engrenage.config.ts": `export default { preset: "library", ${source}, src: { structure: { namespaces: { tools: {} } } } };\n`,
+      "src/tools/typescript/index.ts": 'export const typed = "typed";\n',
+      "src/main.ts": 'export { typed } from "#tools/typescript";\n',
+    });
+
+    await syncOnDisk(project.root);
+
+    expect(await buildLibraryCode(project.root, "src/main.ts")).toContain(
+      '"typed"',
+    );
+
+    expect(
+      execFileSync(
+        process.execPath,
+        [
+          "--input-type=module",
+          "--eval",
+          'process.stdout.write(import.meta.resolve("#tools/typescript"));',
+        ],
+        { cwd: project.root, encoding: "utf-8" },
+      ),
+    ).toBe(
+      pathToFileURL(project.resolve("src/tools/typescript/index.ts")).href,
     );
   });
 

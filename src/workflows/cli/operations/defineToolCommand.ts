@@ -1,8 +1,8 @@
-import { loadLazy, type Loadable } from "#foundation/modules/index.ts";
+import { loadLazy, type Loadable } from "#foundation/modules";
 import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
-} from "#nexus/cli/index.ts";
+} from "#nexus/cli";
 import type { KnownPackageName } from "#types/KnownPackageName.ts";
 import type { ToolAction } from "#workflows/cli/types/ToolAction.ts";
 

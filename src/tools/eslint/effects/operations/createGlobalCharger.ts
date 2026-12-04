@@ -4,7 +4,7 @@ import {
   rankGlobal,
   type EffectGlobals,
   type ResolvedEffects,
-} from "#batiment/effects/index.ts";
+} from "#batiment/effects";
 import {
   ecmascriptGlobals,
   globalObject,

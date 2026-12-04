@@ -1,6 +1,6 @@
 import { entries } from "@auaust/toolkit/object";
 
-import type { Paths } from "#project/tsconfig/index.ts";
+import type { Paths } from "#project/tsconfig";
 import type { File } from "#types/File.ts";
 import type { PackageName } from "#types/PackageName.ts";
 

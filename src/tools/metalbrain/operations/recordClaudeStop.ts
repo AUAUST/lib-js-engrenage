@@ -9,8 +9,8 @@ import {
   statsDirectory,
   validateHookPayload,
   type HookContext,
-} from "#metalbrain/runtimes/index.ts";
-import { findBriefedIssue } from "#tools/github/index.ts";
+} from "#metalbrain/runtimes";
+import { findBriefedIssue } from "#tools/github";
 
 const payloadSchema = object({
   session_id: string(),

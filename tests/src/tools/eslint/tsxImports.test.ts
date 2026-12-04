@@ -79,7 +79,6 @@ describe("tsx module imports", () => {
 
   test.each([
     ["#project/feature/CardView", "#project/feature/CardView.tsx"],
-    ["#project/feature", "#project/feature/index.ts"],
     ["#project/feature/utils/format.js", "#project/feature/utils/format.ts"],
   ])(
     "name the module file an alias pattern maps %s to",
@@ -98,4 +97,19 @@ describe("tsx module imports", () => {
       });
     },
   );
+
+  test("name a domain index by its exact key", async () => {
+    const lint = await createLinter();
+
+    expect(
+      await lint(
+        "src/project/other/index.ts",
+        'export { value } from "#project/feature/index.ts";\n',
+      ),
+    ).toContainEqual({
+      ruleId: "auaust/import-extensions",
+      message: "Import `#project/feature`: the `imports` key naming `#project/feature/index.ts` exactly.",
+      fix: '"#project/feature"',
+    });
+  });
 });

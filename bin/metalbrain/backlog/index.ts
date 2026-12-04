@@ -1,11 +1,6 @@
-import { full, merge, search, tap } from "#bin/metalbrain/logs/index.ts";
+import { full, merge, search, tap } from "#bin/metalbrain/logs";
 import { facts } from "#metalbrain/records/constants.ts";
-import {
-  argument,
-  command,
-  CommandUsageError,
-  option,
-} from "#nexus/cli/index.ts";
+import { argument, command, CommandUsageError, option } from "#nexus/cli";
 
 function pickForm(
   name: string,

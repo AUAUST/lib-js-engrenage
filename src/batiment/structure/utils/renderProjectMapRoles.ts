@@ -5,11 +5,8 @@ import { entries, getOwn } from "@auaust/toolkit/object";
 
 import { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeilings.ts";
 import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
-import type { ResolvedEffects } from "#batiment/effects/index.ts";
-import type {
-  ResolvedRoleContract,
-  ResolvedRoles,
-} from "#batiment/roles/index.ts";
+import type { ResolvedEffects } from "#batiment/effects";
+import type { ResolvedRoleContract, ResolvedRoles } from "#batiment/roles";
 import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
 
 interface RoleRow {

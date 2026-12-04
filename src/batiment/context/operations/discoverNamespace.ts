@@ -4,12 +4,12 @@ import { map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { hasUnignoredFile } from "#batiment/context/operations/hasUnignoredFile.ts";
-import { rootScope } from "#batiment/scopes/constants.ts";
 import {
   reconcileEnvironmentDirs,
   type EnvironmentClaim,
-} from "#batiment/scopes/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
+} from "#batiment/scopes";
+import { rootScope } from "#batiment/scopes/constants.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { Directories } from "#types/Directories.ts";
 import type { Directory } from "#types/Directory.ts";
 import type { Globs } from "#types/Globs.ts";

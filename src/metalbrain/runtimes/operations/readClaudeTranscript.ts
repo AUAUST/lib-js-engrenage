@@ -23,7 +23,7 @@ import {
   findModelFact,
   findPriceTier,
   readModelFacts,
-} from "#metalbrain/runtimes/hooks/index.ts";
+} from "#metalbrain/runtimes/hooks";
 import { findCommandFamily } from "#metalbrain/runtimes/utils/findCommandFamily.ts";
 import type { AgentCall } from "#metalbrain/runtimes/types/AgentCall.ts";
 import type { AgentCompaction } from "#metalbrain/runtimes/types/AgentCompaction.ts";

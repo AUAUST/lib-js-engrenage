@@ -4,15 +4,15 @@ import { isString } from "@auaust/toolkit";
 import { hasOwn, keys, record } from "@auaust/toolkit/object";
 
 import {
-  issueContracts,
-  typeMeanings,
-} from "#tools/github/issues/contract/constants.ts";
-import {
   findContractMeaning,
   type ContractNames,
   type IssueContract,
   type RoadmapEntry,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
+import {
+  issueContracts,
+  typeMeanings,
+} from "#tools/github/issues/contract/constants.ts";
 import { headerPlaceholder } from "#tools/github/issues/drafts/constants.ts";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
@@ -21,14 +21,14 @@ import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument.ts";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
-import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
 import {
   isSlug,
   locateDraft,
   resolveStemRepository,
-} from "#tools/github/issues/reads/index.ts";
-import type { Filesystem } from "#foundation/filesystem/index.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+} from "#tools/github/issues/reads";
+import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
+import type { Filesystem } from "#foundation/filesystem";
+import type { LoadedConfig } from "#project/config";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 import type { File } from "#types/File.ts";
 

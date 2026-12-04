@@ -1,8 +1,8 @@
-import { replaceOutsideCode } from "#foundation/markdown/index.ts";
+import { replaceOutsideCode } from "#foundation/markdown";
 import {
   renderReference,
   type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 

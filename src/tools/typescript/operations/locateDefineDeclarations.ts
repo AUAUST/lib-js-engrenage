@@ -2,7 +2,7 @@ import {
   relativeToScope,
   type ConfigResolver,
   type FileLocation,
-} from "#project/config/index.ts";
+} from "#project/config";
 import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile.ts";
 
 /**

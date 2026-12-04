@@ -1,6 +1,6 @@
-import { omitRolesSchema, rolesSchema } from "#batiment/roles/index.ts";
-import { declareLayout } from "#batiment/scopes/index.ts";
-import { declareObject } from "#foundation/options/index.ts";
+import { omitRolesSchema, rolesSchema } from "#batiment/roles";
+import { declareLayout } from "#batiment/scopes";
+import { declareObject } from "#foundation/options";
 import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment.ts";
 import {
   defaultScriptsDirectories,

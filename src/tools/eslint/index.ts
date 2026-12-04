@@ -97,4 +97,4 @@ export type {
   ImportEdge,
   LineageMember,
   NamespaceFileNames,
-} from "#batiment/structure/index.ts";
+} from "#batiment/structure";

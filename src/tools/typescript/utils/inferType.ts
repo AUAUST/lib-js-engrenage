@@ -3,7 +3,7 @@ import { deduplicate, isNonEmptyArray, map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { identifierPattern } from "#tools/typescript/constants.ts";
-import type { JsonObject, JsonValue } from "#foundation/json/index.ts";
+import type { JsonObject, JsonValue } from "#foundation/json";
 
 function renderKey(key: string): string {
   return identifierPattern.test(key) ? key : JSON.stringify(key);

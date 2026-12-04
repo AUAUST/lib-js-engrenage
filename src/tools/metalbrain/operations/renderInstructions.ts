@@ -1,6 +1,6 @@
-import { runSync, settleChanges } from "#project/sync/index.ts";
+import { runSync, settleChanges } from "#project/sync";
 import { agentsTarget } from "#tools/metalbrain/constants.ts";
-import type { LoadedConfig } from "#project/config/index.ts";
+import type { LoadedConfig } from "#project/config";
 
 /**
  * Renders the agent instructions from their sources: runs the `agents` sync

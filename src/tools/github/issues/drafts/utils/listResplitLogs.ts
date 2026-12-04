@@ -1,9 +1,9 @@
-import { resplitLog } from "#tools/github/issues/contract/constants.ts";
 import {
   isSameIssue,
   renderReference,
   type IssueLocation,
-} from "#tools/github/issues/contract/index.ts";
+} from "#tools/github/issues/contract";
+import { resplitLog } from "#tools/github/issues/contract/constants.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";

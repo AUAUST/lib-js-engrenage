@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
 
 import { engrenage } from "#constants";
-import { resolveDataFile } from "#foundation/data/index.ts";
+import { resolveDataFile } from "#foundation/data";
 
 /**
  * The root of the package shipping metalbrain's own instruction fragments.

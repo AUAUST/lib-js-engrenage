@@ -2,7 +2,7 @@ import { mergeConfig } from "tsdown";
 
 import { value } from "@auaust/toolkit";
 
-import { createDefiner, type LoadedConfig } from "#project/config/index.ts";
+import { createDefiner, type LoadedConfig } from "#project/config";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
 import type { Config } from "#tools/tsdown/types/Config.ts";
 import type { ConfigContext } from "#tools/tsdown/types/ConfigContext.ts";

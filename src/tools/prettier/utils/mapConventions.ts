@@ -1,4 +1,4 @@
-import type { Conventions } from "#project/format/index.ts";
+import type { Conventions } from "#project/format";
 import type { Options } from "#tools/prettier/types/Options.ts";
 
 export function mapConventions({

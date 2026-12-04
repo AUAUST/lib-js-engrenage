@@ -3,7 +3,7 @@ import { map, toDeduplicated } from "@auaust/toolkit/array";
 import {
   getEnvironmentCoverage,
   type EnvironmentPlacements,
-} from "#batiment/environments/index.ts";
+} from "#batiment/environments";
 import type { Directory } from "#types/Directory.ts";
 
 function isWithin(path: Directory, dir: Directory): boolean {

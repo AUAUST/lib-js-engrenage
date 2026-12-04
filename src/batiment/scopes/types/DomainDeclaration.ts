@@ -1,4 +1,4 @@
-import type { ReexportMode } from "#batiment/roles/index.ts";
+import type { ReexportMode } from "#batiment/roles";
 import type { NamespaceDeclaration } from "#batiment/scopes/types/NamespaceDeclaration.ts";
 import type { File } from "#types/File.ts";
 

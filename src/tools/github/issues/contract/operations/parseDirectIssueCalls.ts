@@ -5,7 +5,7 @@ import {
   readShellText,
   type ShellCommand,
   type ShellWord,
-} from "#foundation/shell/index.ts";
+} from "#foundation/shell";
 import { issueBypassVariable } from "#tools/github/issues/contract/constants.ts";
 import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
 import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest.ts";

@@ -1,5 +1,5 @@
-import { createDefiner, type LoadedConfig } from "#project/config/index.ts";
-import { createViteConfigFn, type ConfigEnv } from "#tools/vite/index.ts";
+import { createDefiner, type LoadedConfig } from "#project/config";
+import { createViteConfigFn, type ConfigEnv } from "#tools/vite";
 import { createVitestLayer } from "#tools/vitest/operations/createVitestLayer.ts";
 import type { Config } from "#tools/vitest/types/Config.ts";
 import type { ConfigFn } from "#tools/vitest/types/ConfigFn.ts";

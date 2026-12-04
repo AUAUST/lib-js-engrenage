@@ -36,6 +36,7 @@ export type * from "#project/environments/types/GlobalsFactory.ts";
 export type * from "#project/environments/types/LanguageExtensions.ts";
 export type * from "#project/environments/types/LanguageFileMatcher.ts";
 export type * from "#project/environments/types/ModuleFormat.ts";
+export type * from "#project/environments/types/ModuleMatcher.ts";
 export type * from "#project/environments/types/ReferenceInput.ts";
 export type * from "#project/environments/types/ResolvedBin.ts";
 export type * from "#project/environments/types/ResolvedCodeEnvironment.ts";

@@ -20,9 +20,9 @@ import type {
   EffectGlobals,
   EffectRanks,
   ResolvedEffects,
-} from "#batiment/effects/index.ts";
-import type { EntityIndex } from "#batiment/structure/index.ts";
-import type { TagDeclaration } from "#project/docs/index.ts";
+} from "#batiment/effects";
+import type { EntityIndex } from "#batiment/structure";
+import type { TagDeclaration } from "#project/docs";
 import type { EffectCharge } from "#tools/eslint/effects/types/EffectCharge.ts";
 import type { EffectDeclaration } from "#tools/eslint/effects/types/EffectDeclaration.ts";
 import type { LocalCall } from "#tools/eslint/effects/types/LocalCall.ts";

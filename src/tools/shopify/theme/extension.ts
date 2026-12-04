@@ -1,5 +1,5 @@
 import { shopifyPrettierPluginLiquid } from "#tools/shopify/theme/constants.ts";
-import type { Extension } from "#project/config/index.ts";
+import type { Extension } from "#project/config";
 
 /**
  * Active when `@shopify/prettier-plugin-liquid` is installed; formats

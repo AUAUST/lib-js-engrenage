@@ -12,7 +12,7 @@ import { runDefinition } from "#tests/utils/runDefinition.ts";
 import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
 import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
-import engrenage from "#bin/engrenage/index.ts";
+import engrenage from "#bin/engrenage";
 
 vi.mock(import("node:child_process"), { spy: true });
 

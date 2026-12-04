@@ -1,5 +1,5 @@
-import type { ConfigContext, ConfigKey } from "#project/config/index.ts";
-import type { Trait } from "#project/presets/index.ts";
+import type { ConfigContext, ConfigKey } from "#project/config";
+import type { Trait } from "#project/presets";
 import type { Delegate } from "#tools/eslint/ports/Delegate.ts";
 import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections.ts";
 import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";

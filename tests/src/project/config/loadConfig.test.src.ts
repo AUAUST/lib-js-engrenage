@@ -9,7 +9,7 @@ import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { getFixture } from "#tests/utils/getFixture.ts";
-import type { Resolver } from "#foundation/options/index.ts";
+import type { Resolver } from "#foundation/options";
 import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
 
 describe("loadConfig", () => {

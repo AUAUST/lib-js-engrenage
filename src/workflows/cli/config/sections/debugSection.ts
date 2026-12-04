@@ -1,4 +1,4 @@
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { debugSchema } from "#workflows/cli/config/schemas/debugSchema.ts";
 
 export const debugSection = declareSection({

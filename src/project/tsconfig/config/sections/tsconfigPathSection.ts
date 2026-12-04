@@ -1,6 +1,6 @@
-import { declareSection } from "#foundation/options/index.ts";
+import { declareSection } from "#foundation/options";
 import { locateTsconfigPath } from "#project/tsconfig/operations/locateTsconfigPath.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import type { ConfigResolver } from "#project/config";
 import type { File } from "#types/File.ts";
 
 export const tsconfigPathSection = declareSection({

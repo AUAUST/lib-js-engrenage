@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { countWords, listTableCells } from "#foundation/markdown/index.ts";
+import { countWords, listTableCells } from "#foundation/markdown";
 import { tableCellWords } from "#metalbrain/instructions/constants.ts";
 
 const shippedData = fileURLToPath(

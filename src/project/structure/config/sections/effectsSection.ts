@@ -7,12 +7,12 @@ import {
   resolveEffects,
   type EffectRanks,
   type ResolvedEffects,
-} from "#batiment/effects/index.ts";
+} from "#batiment/effects";
 import { engrenage } from "#constants";
-import { resolveDataFile } from "#foundation/data/index.ts";
-import { readJsonFile } from "#foundation/filesystem/index.ts";
-import { declareSection } from "#foundation/options/index.ts";
-import type { ConfigResolver } from "#project/config/index.ts";
+import { resolveDataFile } from "#foundation/data";
+import { readJsonFile } from "#foundation/filesystem";
+import { declareSection } from "#foundation/options";
+import type { ConfigResolver } from "#project/config";
 
 function withBareTwins(ranks: EffectRanks): EffectRanks {
   return object.record([

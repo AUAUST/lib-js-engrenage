@@ -4,8 +4,8 @@ import {
   claudeSettingsFile,
 } from "#metalbrain/runtimes/constants.ts";
 import { syncClaudeSettings } from "#tools/metalbrain/claude/setup/syncClaudeSettings.ts";
-import type { HookDefinition } from "#metalbrain/runtimes/index.ts";
-import type { Step } from "#project/steps/index.ts";
+import type { HookDefinition } from "#metalbrain/runtimes";
+import type { Step } from "#project/steps";
 
 /**
  * Init step creating `.claude/settings.json` with engrenage's hooks, offered

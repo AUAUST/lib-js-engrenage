@@ -1,5 +1,5 @@
-import { argument, command, option } from "#nexus/cli/index.ts";
-import type { HookEvent, HostChecks } from "#metalbrain/runtimes/index.ts";
+import { argument, command, option } from "#nexus/cli";
+import type { HookEvent, HostChecks } from "#metalbrain/runtimes";
 
 export default command({
   name: "claude",
