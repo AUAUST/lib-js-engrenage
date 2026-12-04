@@ -1,5 +1,14 @@
 # @auaust/engrenage
 
+## 0.22.2
+
+### Patch Changes
+
+- [`1c1a142`](https://github.com/AUAUST/lib-js-engrenage/commit/1c1a1429e7e899bd4183ac5e285649182c8746a7) Thanks [@apademide](https://github.com/apademide)! - - Lint each file by the opt-in roles its enclosing namespaces enable, as the structure map classifies it
+  - Expose the roles classifying each walked directory as `rolesIn` on each namespace structure
+
+- [`44f6a28`](https://github.com/AUAUST/lib-js-engrenage/commit/44f6a2819d2bb7ed12fa21ee9973b62a5489f547) Thanks [@apademide](https://github.com/apademide)! - - Treat the `shopify.d.ts` the Shopify CLI writes anywhere in an extension as generated in the `shopify-app` preset, such as `src/shopify.d.ts` beside the tsconfig stub sync writes there
+
 ## 0.22.1
 
 ### Patch Changes
