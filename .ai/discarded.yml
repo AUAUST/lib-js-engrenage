@@ -1151,3 +1151,13 @@ entries:
     facts:
       - aliases.test.src.ts workspace-table test failed under it
     created: 2026-12-04T17:52:16Z
+  - id: DS-2690a4
+    subject: Claude permissions.allow rule for .ai/reports writes
+    need: stop subagent report-file write refusals
+    reason: refusals are Write tool_use_errors, not permission denials; one hit with the rule synced
+    facts:
+      - worker refusal after Edit(/**/.ai/reports/**) synced, 2026-12-04, FR-e54971
+      - "probe: four subagent Writes under .ai/, names with and without report, all succeeded, 2026-12-04"
+      - synced permission entries are add-only in consumers, src/metalbrain/runtimes/constants.ts @debt
+      - hook allow not documented to skip auto-mode classifier, code.claude.com/docs/en/permissions.md
+    created: 2026-12-04T19:38:41Z

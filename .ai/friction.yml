@@ -63,6 +63,9 @@ taps:
   - {id: FR-98ed18, at: 2026-12-04T17:01:06Z, note: zsh unquoted --include glob}
   - {id: FR-98ed18, at: 2026-12-04T17:10:24Z, note: zsh glob in grep --include}
   - {id: FR-7db798, at: 2026-12-04T17:40:58Z, note: barrel export of a new util before sync}
+  - {id: FR-cbbaf3, at: 2026-12-04T19:35:20Z, note: main checkout after a merge moved HEAD; pnpm engrenage vitest}
+  - {id: FR-e54971, at: 2026-12-04T19:35:42Z, note: "Write tool refused report write in main checkout with Edit(/**/.ai/reports/**) synced mid-session; came back as tool_use_error, not a classifier denial; wrote via Bash instead"}
+  - {id: FR-e54971, at: 2026-12-04T19:36:41Z, note: "Probe 2026-12-04: subagent Write of 4 short files under .ai/ (names with and without report) all succeeded; refusals are tool_use_error, not permission denials, and one hit after an Edit allow rule was synced"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
