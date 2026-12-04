@@ -49,12 +49,6 @@ export const changesetsConfig = "@changesets/config";
 export const engrenage = `${organization}/${project}` as const;
 
 /**
- * Export condition under which engrenage's TypeScript sources resolve, in
- * place of their build.
- */
-export const nodeCondition = project;
-
-/**
  * npm package of the linter.
  */
 export const eslint = "eslint";

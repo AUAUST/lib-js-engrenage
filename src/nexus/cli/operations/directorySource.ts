@@ -54,11 +54,7 @@ async function loadProgramRoot(file: File): Promise<CommandDeclaration> {
   return declared.root;
 }
 
-function forwardExecutable(
-  name: string,
-  file: File,
-  conditions: readonly string[],
-): CommandDeclaration {
+function forwardExecutable(name: string, file: File): CommandDeclaration {
   return forwardingCommand({
     name,
     async action() {
@@ -66,7 +62,6 @@ function forwardExecutable(
 
       return async (args: string[]) => {
         process.exitCode = await runNodeFile(file, args, {
-          conditions,
           signal: getRunContext().signal,
         });
       };
@@ -77,15 +72,7 @@ function forwardExecutable(
 async function mountDirectory(
   directory: Directory,
   name: string,
-  {
-    entry,
-    executable,
-    conditions,
-  }: {
-    entry: File;
-    executable: File | undefined;
-    conditions: readonly string[];
-  },
+  { entry, executable }: { entry: File; executable: File | undefined },
 ): Promise<CommandMount | undefined> {
   const entryFile = join(directory, name, entry);
 
@@ -110,9 +97,7 @@ async function mountDirectory(
       name,
       origin: executableFile,
       load() {
-        return Promise.resolve(
-          forwardExecutable(name, executableFile, conditions),
-        );
+        return Promise.resolve(forwardExecutable(name, executableFile));
       },
     });
   }
@@ -129,7 +114,6 @@ export function directorySource({
   directories,
   entry,
   executable,
-  conditions = [],
   shadowable = false,
 }: {
   /**
@@ -148,10 +132,6 @@ export function directorySource({
    */
   executable?: File | undefined;
   /**
-   * Extra conditions an `executable` resolves modules under.
-   */
-  conditions?: readonly string[];
-  /**
    * Whether its names that an earlier subcommand or loader provides yield,
    * instead of failing as a configuration error.
    */
@@ -169,7 +149,6 @@ export function directorySource({
             return mountDirectory(directory, name, {
               entry,
               executable,
-              conditions,
             });
           }),
         );

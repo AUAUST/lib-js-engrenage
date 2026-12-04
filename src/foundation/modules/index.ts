@@ -1,7 +1,3 @@
-// @barrel operations
-export { addImportConditions } from "#foundation/modules/operations/addImportConditions.ts";
-// @end
-
 // @barrel utils
 export { loadLazy } from "#foundation/modules/utils/loadLazy.ts";
 export { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget.ts";
