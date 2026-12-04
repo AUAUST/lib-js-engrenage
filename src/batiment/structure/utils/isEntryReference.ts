@@ -14,6 +14,7 @@ export function isEntryReference(
     target.kind !== "role" &&
     target.role === entryRoleName &&
     target.public &&
-    importer.domain !== target.domain
+    (importer.namespace !== target.namespace ||
+      importer.domain !== target.domain)
   );
 }

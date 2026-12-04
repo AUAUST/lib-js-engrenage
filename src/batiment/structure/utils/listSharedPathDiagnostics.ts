@@ -10,7 +10,40 @@ import type { NamespaceStructure } from "#batiment/structure/types";
 export function listSharedPathDiagnostics(
   namespace: Pick<NamespaceStructure, "name" | "dirs" | "root">,
 ): readonly StructureDiagnostic[] {
-  const held = listNamespaceDirectories(namespace).flatMap(({ node }) => {
+  const directories = listNamespaceDirectories(namespace);
+
+  const qualified = directories.filter(({ node }) => node.qualified === true);
+
+  const collisions = directories
+    .filter(({ node }) => node.qualified !== true)
+    .flatMap(({ node }) => node.children)
+    .flatMap((member) => {
+      return qualified
+        .filter(({ node }) => {
+          return (
+            node.name === member.name || node.name.startsWith(`${member.name}/`)
+          );
+        })
+        .map(({ node }) => {
+          const files = [member.path, node.path];
+
+          return freeze({
+            severity: "error" as const,
+            code: "qualified-address-collision" as const,
+            message: `${member.path} is addressed as ${member.name}, which the qualified directory ${node.path} addresses its members under, in the ${namespace.name} namespace: rename or move ${member.path}`,
+            blocking: true as const,
+            namespace: namespace.name,
+            path: member.path,
+            files: freeze(files),
+          });
+        });
+    });
+
+  const held = directories.flatMap(({ node }) => {
+    if (node.qualified === true) {
+      return [];
+    }
+
     return collectStructureNodes(node)
       .filter(({ kind }) => {
         return kind === "domain" || kind === "namespace";
@@ -32,8 +65,9 @@ export function listSharedPathDiagnostics(
     return parent !== "." && (sharedPaths.has(parent) || isBelowShared(parent));
   }
 
-  return freeze(
-    shared
+  return freeze([
+    ...collisions,
+    ...shared
       .filter(([path]) => !isBelowShared(path))
       .map(([path, holders]) => {
         const files = holders.map(({ node }) => node.path);
@@ -48,5 +82,5 @@ export function listSharedPathDiagnostics(
           files: freeze(files),
         });
       }),
-  );
+  ]);
 }

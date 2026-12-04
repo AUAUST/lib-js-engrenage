@@ -17,14 +17,23 @@ type Unreached = NamespaceStructure["unreached"][number];
 interface DirectoryDeclarations {
   readonly directory: Directory;
   readonly node: StructureNode;
+  /**
+   * The name prefixing its paths, when it is qualified.
+   */
+  readonly prefix: string | undefined;
   readonly declared: DeclaredStructure;
   readonly merged: Pick<StructureOptions, "namespaces" | "domains">;
   readonly metadata: readonly StructureMetadata[];
 }
 
+function addressOf(prefix: string | undefined, path: string): string {
+  return prefix === undefined ? path : `${prefix}/${path}`;
+}
+
 function listUnreachedIn({
   directory,
   node,
+  prefix,
   declared,
   merged,
   metadata,
@@ -48,7 +57,7 @@ function listUnreachedIn({
 
   function entry(path: string, kind: "namespace" | "domain"): Unreached {
     return {
-      path,
+      path: addressOf(prefix, path),
       kind,
       config: hasOwn(
         kind === "namespace" ? declared.namespaces : declared.domains,
@@ -78,6 +87,14 @@ export function listUnreachedDeclarations(
 ): NamespaceStructure["unreached"] {
   const found = new Map<string, { entry: Unreached; count: number }>();
 
+  function countDeclaring({ path, kind }: Unreached): number {
+    return directories.filter(({ prefix, declared }) => {
+      return keys(
+        kind === "namespace" ? declared.namespaces : declared.domains,
+      ).some((key) => addressOf(prefix, key) === path);
+    }).length;
+  }
+
   for (const unreached of directories.flatMap(listUnreachedIn)) {
     const key = `${unreached.kind}:${unreached.path}`;
     const previous = found.get(key);
@@ -95,7 +112,7 @@ export function listUnreachedDeclarations(
 
   return [...found.values()]
     .filter(({ entry, count }) => {
-      return !entry.config || count === directories.length;
+      return !entry.config || count === countDeclaring(entry);
     })
     .map(({ entry }) => entry)
     .sort((left, right) => left.path.localeCompare(right.path));

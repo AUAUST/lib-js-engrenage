@@ -1086,7 +1086,6 @@ describe("namespaces spanning several directories", () => {
     extra: Record<string, string> = {},
   ) {
     return createTemporaryProject({
-      ...extra,
       "package.json": '{ "name": "project", "type": "module" }',
       "engrenage.config.ts": `export default { preset: "library", src: { dirs: ["src", "admin", "storefront"], roles: ${sourceRoles}, structure: ${structure} } };\n`,
       "src/.namespace.json": '{ "layers": ["shopify", "*"] }',
@@ -1097,6 +1096,7 @@ describe("namespaces spanning several directories", () => {
       "admin/ui/index.ts": "",
       "admin/ui/entry.ts": "",
       "storefront/cart/index.ts": "",
+      ...extra,
     });
   }
 
@@ -1228,6 +1228,74 @@ describe("namespaces spanning several directories", () => {
         blocking: true,
         path: "admin/cart",
         files: ["admin/cart", "storefront/cart"],
+      },
+    ]);
+  });
+
+  test("address the members of a qualified directory under its name, in identities, config keys and export subpaths", async () => {
+    const project = createInterscriptProject(
+      '{ namespaces: { admin: { domains: { ui: { purpose: "The admin UI." } } } } }',
+      {
+        "admin/.namespace.json": '{ "qualified": true, "layers": ["*", "ui"] }',
+        "storefront/.namespace.json": '{ "qualified": true }',
+        "storefront/ui/index.ts": "",
+        "storefront/ui/entry.ts": "",
+      },
+    );
+
+    const { src } = await loadStructure(project.root);
+
+    expect(src!.root.children).toMatchObject([
+      { path: "src" },
+      { path: "admin", qualified: true },
+      { path: "storefront", qualified: true },
+    ]);
+
+    expect(src!.root.children.at(0)).not.toHaveProperty("qualified");
+
+    expect(
+      flatten(src!.root).find(({ path }) => path === "admin/ui"),
+    ).toMatchObject({ purpose: "The admin UI." });
+
+    expect(src!.entries).toMatchObject({
+      "./admin/ui": "admin/ui/entry.ts",
+      "./storefront/ui": "storefront/ui/entry.ts",
+    });
+
+    expect(src!.unreached).toEqual([]);
+
+    expect(
+      src!.diagnostics.filter(({ code }) => {
+        return (
+          code === "shared-structure-path" ||
+          code === "qualified-address-collision"
+        );
+      }),
+    ).toEqual([]);
+  });
+
+  test("fail on a member addressed like a qualified directory, naming both", async () => {
+    const project = createInterscriptProject("{}", {
+      "storefront/.namespace.json": '{ "qualified": true }',
+      "src/storefront/index.ts": "",
+      "src/storefront/cart/index.ts": "",
+    });
+
+    const { src } = await loadStructure(project.root);
+
+    expect(
+      src!.diagnostics.filter(({ code }) => {
+        return (
+          code === "shared-structure-path" ||
+          code === "qualified-address-collision"
+        );
+      }),
+    ).toMatchObject([
+      {
+        code: "qualified-address-collision",
+        blocking: true,
+        path: "src/storefront",
+        files: ["src/storefront", "storefront"],
       },
     ]);
   });

@@ -60,6 +60,9 @@ taps:
   - {id: FR-f8b6a2, at: 2026-12-04T10:48:36Z, note: "the earlier merge note about interscript#146 and #1142 was a mistaken merge; disregard it"}
   - {id: FR-22ab8e, at: 2026-12-04T12:00:29Z, note: macOS lacks timeout command}
   - {id: FR-98ed18, at: 2026-12-04T12:44:38Z, note: zsh unquoted grep --include glob}
+  - {id: FR-98ed18, at: 2026-12-04T17:01:06Z, note: zsh unquoted --include glob}
+  - {id: FR-98ed18, at: 2026-12-04T17:10:24Z, note: zsh glob in grep --include}
+  - {id: FR-7db798, at: 2026-12-04T17:40:58Z, note: barrel export of a new util before sync}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1286,3 +1289,13 @@ entries:
     tried: pnpm engrenage eslint:fix --help
     stopped: hook blocks fix without files; passed the file list through xargs
     created: 2026-12-04T14:39:03Z
+  - id: FR-3637ac
+    subject: pnpm verify-deps-before-run
+    tried: pnpm metalbrain planning issue read
+    stopped: workspace changed since install; ran pnpm install --offline
+    created: 2026-12-04T17:00:59Z
+  - id: FR-952609
+    subject: planning issue publish exit code
+    tried: publish 1152 and 1153 drafts
+    stopped: exit 1 despite publishing; verified with issue search
+    created: 2026-12-04T17:21:10Z

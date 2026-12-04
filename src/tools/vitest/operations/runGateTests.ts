@@ -1,5 +1,3 @@
-import { posix } from "node:path";
-
 import { iterable } from "@auaust/toolkit";
 import { filter } from "@auaust/toolkit/array";
 
@@ -58,11 +56,13 @@ async function partitionFiles(
       return [file];
     }
 
-    if (entity?.domain === undefined) {
+    const domain = entity?.lineage.findLast(({ kind }) => kind === "domain");
+
+    if (entity === undefined || domain === undefined) {
       return;
     }
 
-    const { namespace, domain } = entity;
+    const { namespace } = entity;
 
     const dirs = namespace === undefined
       ? []
@@ -72,15 +72,10 @@ async function partitionFiles(
       return;
     }
 
-    const owners = iterable.map(dirs, (directory) => {
-      return mirrors.get(posix.join(directory, domain));
-    });
+    const mirror = mirrors.get(domain.path);
 
     // @debt Mirror directories reach Vitest as substring filters, kept from matching sibling directories only by a trailing `/`; `owned` mixes those filters with test files as plain strings.
-    return iterable.map(
-      iterable.filter(owners, (mirror) => mirror !== undefined),
-      (mirror) => `${mirror}/`,
-    );
+    return mirror === undefined ? [] : [`${mirror}/`];
   }
 
   const owned = new Set<string>();

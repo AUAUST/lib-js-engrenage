@@ -1,5 +1,6 @@
-import { freeze, record, values } from "@auaust/toolkit/object";
+import { freeze, record } from "@auaust/toolkit/object";
 
+import { freezeNamespace } from "#batiment/context/operations/freezeNamespace.ts";
 import { resolveNamespaceStructure } from "#batiment/context/operations/resolveNamespaceStructure.ts";
 import {
   listDirectoriesRootDiagnostics,
@@ -8,12 +9,12 @@ import {
   listUnreachedDeclarations,
   mergeStructureMetadata,
   resolveDomainEntries,
+  selectDirectoryDeclarations,
   type DeclaredNamespace,
   type DeclaredStructure,
   type NamespaceStructure,
   type ResolvedStructure,
   type StructureMetadata,
-  type StructureNode,
   type StructureOptions,
   type TestsContext,
 } from "#batiment/structure";
@@ -87,13 +88,14 @@ async function resolveNamespace({
   function merge(
     declarations: DeclaredStructure,
     located: readonly StructureMetadata[],
+    paths: Readonly<Record<Directory, string>> = optionPaths,
   ) {
     const merged = mergeStructureMetadata({
       namespaceName: name,
       key,
       declared: declarations,
       metadata: located,
-      optionPaths,
+      optionPaths: paths,
       origins,
     });
 
@@ -140,18 +142,32 @@ async function resolveNamespace({
 
   const single = spansDirectories ? undefined : merge(declared, metadata);
 
-  const perDirectory = directories.map((directory) => {
+  const perDirectory = selectDirectoryDeclarations({
+    scope,
+    directories: spansDirectories ? directories : [],
+    metadata,
+    declared: { namespaces: below, domains: declared.domains },
+    optionPaths,
+  }).map((selected) => {
     return {
-      directory,
-      merged: (
-        single ??
-        merge(
-          { namespaces: below, domains: declared.domains },
-          metadata.filter((located) => located.directory === directory),
-        )
+      ...selected,
+      merged: merge(
+        selected.declared,
+        metadata.filter((located) => located.directory === selected.directory),
+        selected.optionPaths,
       ),
     };
   });
+
+  const directoryOptions = single === undefined
+    ? perDirectory
+    : directories.map((directory) => {
+        return {
+          directory,
+          qualifiedName: undefined,
+          merged: single,
+        };
+      });
 
   const rootMerged = (
     single ??
@@ -175,9 +191,15 @@ async function resolveNamespace({
     placements,
     dirs,
     options: toOptions(rootMerged),
-    directories: perDirectory.map(({ directory, merged }) => {
-      return { directory, options: toOptions(merged) };
-    }),
+    directories: directoryOptions.map(
+      ({ directory, qualifiedName, merged }) => {
+        return {
+          directory,
+          options: toOptions(merged),
+          qualified: qualifiedName !== undefined,
+        };
+      },
+    ),
     roles,
     directoryRoles,
     defined,
@@ -196,9 +218,11 @@ async function resolveNamespace({
     entries: domainEntries,
     unreached: listUnreachedDeclarations(
       single === undefined
-        ? perDirectory.map(({ directory, merged }) => {
+        ? perDirectory.map((each) => {
+            const { directory, qualifiedName, merged } = each;
+
             const node = listNamespaceDirectories(walked.structure).find(
-              (each) => each.directory === directory,
+              (listed) => listed.directory === directory,
             )?.node;
 
             if (node === undefined) {
@@ -208,7 +232,8 @@ async function resolveNamespace({
             return {
               directory,
               node,
-              declared,
+              prefix: qualifiedName,
+              declared: each.declared,
               merged,
               metadata: metadata.filter((located) => {
                 return located.directory === directory;
@@ -219,6 +244,7 @@ async function resolveNamespace({
             {
               directory: directories[0] ?? projectRoot,
               node: walked.structure.root,
+              prefix: undefined,
               declared,
               merged: single,
               metadata,
@@ -238,86 +264,6 @@ async function resolveNamespace({
       ...listStructureDiagnostics(structure),
     ],
   };
-}
-
-function freezeNode(node: StructureNode): StructureNode {
-  for (const child of node.children) {
-    freezeNode(child);
-  }
-
-  for (const files of values(node.roleFiles ?? {})) {
-    freeze(files);
-  }
-
-  for (const globs of values(node.fileNames ?? {})) {
-    freeze(globs);
-  }
-
-  for (const violation of node.cardinality ?? []) {
-    freeze(violation.files);
-    freeze(violation.globs);
-    freeze(violation);
-  }
-
-  for (const nested of [
-    node.children,
-    node.layers,
-    node.mirror,
-    node.strays,
-    node.roleFiles,
-    node.fileNames,
-    node.cardinality,
-  ]) {
-    if (nested !== undefined) {
-      freeze(nested);
-    }
-  }
-
-  return freeze(node);
-}
-
-// @debt the role contracts keep the `file`, `accepts`, `roles` and `rules` values of their definitions unfrozen, since freezing them in place would freeze caller-owned preset values
-function freezeNamespace(
-  structure: NamespaceStructure | undefined,
-): NamespaceStructure | undefined {
-  if (structure === undefined) {
-    return;
-  }
-
-  freezeNode(structure.root);
-
-  for (const role of values(structure.roles)) {
-    freeze(role.files);
-    freeze(role.ignores);
-    freeze(role);
-  }
-
-  freeze(structure.dirs);
-  freeze(structure.unclassified);
-  freeze(structure.roles);
-
-  for (const entry of structure.unreached) {
-    freeze(entry.files);
-    freeze(entry);
-  }
-
-  freeze(structure.unreached);
-
-  freeze(structure.entries);
-
-  for (const diagnostic of structure.diagnostics) {
-    freeze(diagnostic.files);
-
-    if (diagnostic.config !== undefined) {
-      freeze(diagnostic.config);
-    }
-
-    freeze(diagnostic);
-  }
-
-  freeze(structure.diagnostics);
-
-  return freeze(structure);
 }
 
 function mirrorOf({ option, layout }: DeclaredNamespace): boolean | undefined {

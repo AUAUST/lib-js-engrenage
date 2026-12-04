@@ -199,6 +199,56 @@ describe("aliases", () => {
     });
   });
 
+  test("addresses everything a qualified directory holds under its name, other directories keeping bare names", async () => {
+    const { read } = await sync(
+      `{ src: { dirs: ["src", "admin", "storefront"], structure: { layers: ["src", "*"] } } }`,
+      {
+        "src/ui/index.ts": "",
+        "admin/.namespace.json": '{ "qualified": true }',
+        "admin/ui/index.ts": "",
+        "storefront/.namespace.json": '{ "qualified": true }',
+        "storefront/ui/index.ts": "",
+        "storefront/styles/theme.css": "",
+        "storefront/types/Cart.ts": "",
+        "storefront/panel.ts": "",
+      },
+    );
+
+    const { imports } = await read("package.json");
+
+    expect(imports).toMatchObject({
+      "#ui/*": "./src/ui/*",
+      "#ui": "./src/ui/index.ts",
+      "#admin/ui/*": "./admin/ui/*",
+      "#admin/ui": "./admin/ui/index.ts",
+      "#storefront/ui/*": "./storefront/ui/*",
+      "#storefront/ui": "./storefront/ui/index.ts",
+      "#storefront/styles/*": "./storefront/styles/*",
+      "#storefront/types/*": "./storefront/types/*",
+      "#storefront/panel": "./storefront/panel.ts",
+    });
+
+    expect(imports).not.toHaveProperty("#styles/*");
+  });
+
+  test("leaves out the aliases of a member addressed like a qualified directory, which the structure check fails", async () => {
+    const { read } = await sync(`{ src: { dirs: ["src", "storefront"] } }`, {
+      "src/storefront/index.ts": "",
+      "src/storefront/ui/index.ts": "",
+      "storefront/.namespace.json": '{ "qualified": true }',
+      "storefront/ui/index.ts": "",
+    });
+
+    expect((await read("package.json")).imports).toMatchObject({
+      "#storefront/ui/*": "./storefront/ui/*",
+      "#storefront/ui": "./storefront/ui/index.ts",
+    });
+
+    expect((await read("package.json")).imports).not.toHaveProperty(
+      "#storefront/*",
+    );
+  });
+
   test("writes no tsconfig paths for a bundled app without bundler aliases", async () => {
     const { read } = await sync(bundled({ "#shop/*": "./shopify/*.ts" }));
 

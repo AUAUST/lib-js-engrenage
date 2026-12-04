@@ -6,6 +6,7 @@ import { entryRoleName } from "#batiment/roles/constants";
 import { getRootEntryFile } from "#batiment/structure/utils/getRootEntryFile.ts";
 import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
+import { qualifyPath } from "#batiment/structure/utils/qualifyPath.ts";
 import type { StructureDiagnostic } from "#batiment/report";
 import type {
   NamespaceFileNames,
@@ -16,6 +17,7 @@ import type {
 import type { File } from "#types";
 
 const subpathPrefix = "./";
+const rootSubpath = ".";
 const internalsSubpath = "internals";
 
 function toSubpath(segments: readonly string[], node: StructureNode): string {
@@ -36,14 +38,12 @@ function collectRoleSubpaths(
   subpath: string,
   node: StructureNode,
   roles: Roles,
+  atRoot = subpath === rootSubpath,
 ): (readonly [string, File])[] {
   return entries(node.roleFiles ?? {}).flatMap(([role, files]) => {
     const contract = getOwn(roles, role)?.contract;
 
-    if (
-      contract === undefined ||
-      !isPlaced(contract.subpath, subpath === ".")
-    ) {
+    if (contract === undefined || !isPlaced(contract.subpath, atRoot)) {
       return [];
     }
 
@@ -67,13 +67,12 @@ function collectRoleBarrels(
   node: StructureNode,
   files: NamespaceFileNames,
   roles: Roles,
+  atRoot = subpath === rootSubpath,
 ): (readonly [string, File])[] {
   return node.children.flatMap((child) => {
     const contract = child.kind === "role" && child.role !== undefined
       ? getOwn(roles, child.role)?.contract
       : undefined;
-
-    const atRoot = subpath === ".";
 
     if (
       contract === undefined ||
@@ -96,8 +95,17 @@ function collectEntries(
   roles: Roles,
 ): (readonly [string, File])[] {
   return node.children.flatMap((child) => {
-    if (child.kind === "namespace" || child.kind === "directory") {
+    if (child.kind === "namespace") {
       return collectEntries(child, segments, files, roles);
+    }
+
+    if (child.kind === "directory") {
+      return collectEntries(
+        child,
+        child.qualified === true ? [...segments, child.name] : segments,
+        files,
+        roles,
+      );
     }
 
     if (child.kind !== "domain") {
@@ -151,11 +159,15 @@ export function resolveDomainEntries(
   for (const [subpath, file] of [
     ...rootEntries
       .filter((file) => file === rootEntry)
-      .map((file) => [".", file] as const),
+      .map((file) => [rootSubpath, file] as const),
     ...directories.flatMap(({ node }) => {
+      const subpath = node.qualified === true
+        ? `${subpathPrefix}${qualifyPath(node, rootSubpath)}`
+        : rootSubpath;
+
       return [
-        ...collectRoleSubpaths(".", node, roles),
-        ...collectRoleBarrels(".", node, structure, roles),
+        ...collectRoleSubpaths(subpath, node, roles, true),
+        ...collectRoleBarrels(subpath, node, structure, roles, true),
       ];
     }),
     ...collectEntries(root, [], structure, roles),

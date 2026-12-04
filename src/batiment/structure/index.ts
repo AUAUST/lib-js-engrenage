@@ -66,6 +66,7 @@ export { listUnreachedDeclarations } from "#batiment/structure/utils/listUnreach
 export { loosenStructureNode } from "#batiment/structure/utils/loosenStructureNode.ts";
 export { matchFileRole } from "#batiment/structure/utils/matchFileRole.ts";
 export { mergeStructureMetadata } from "#batiment/structure/utils/mergeStructureMetadata.ts";
+export { qualifyPath } from "#batiment/structure/utils/qualifyPath.ts";
 export { renderCardinalityViolation } from "#batiment/structure/utils/renderCardinalityViolation.ts";
 export { renderDebtNote } from "#batiment/structure/utils/renderDebtNote.ts";
 export { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeilings.ts";
@@ -80,4 +81,5 @@ export { renderStructureDiagnostic } from "#batiment/structure/utils/renderStruc
 export { renderStructureLabel } from "#batiment/structure/utils/renderStructureLabel.ts";
 export { resolveDomainEntries } from "#batiment/structure/utils/resolveDomainEntries.ts";
 export { resolveNamespaceGrants } from "#batiment/structure/utils/resolveNamespaceGrants.ts";
+export { selectDirectoryDeclarations } from "#batiment/structure/utils/selectDirectoryDeclarations.ts";
 // @end

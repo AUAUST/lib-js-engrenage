@@ -52,6 +52,45 @@ describe("runGateTests", () => {
     ]);
   });
 
+  test("runs the mirror of a qualified directory's domain, not that of its same-named peers", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "engrenage.config.ts": 'export default { src: { dirs: ["src", "admin", "storefront"] }, tests: { mirror: true } };\n',
+      "src/entry.ts": "",
+      "admin/.namespace.json": '{ "qualified": true }',
+      "admin/ui/index.ts": "",
+      "storefront/.namespace.json": '{ "qualified": true }',
+      "storefront/ui/index.ts": "",
+      "storefront/ui/utils/format.ts": "",
+      "tests/admin/ui/ui.test.ts": "",
+      "tests/storefront/ui/ui.test.ts": "",
+    });
+
+    vi.mocked(runGateBinary).mockResolvedValue({
+      ok: true,
+      output: "",
+    });
+
+    await runGateTests(await loadConfig(project.root), {
+      files: ["storefront/ui/utils/format.ts"],
+      removed: [],
+    });
+
+    expect(vi.mocked(runGateBinary).mock.calls).toEqual([
+      [
+        project.root,
+        packages.vitest,
+        [
+          "run",
+          "--passWithNoTests",
+          "tests/storefront/ui/",
+          "--configLoader",
+          "native",
+        ],
+      ],
+    ]);
+  });
+
   test("passes the changed files to vitest related when tests are not mirrored", async () => {
     const project = createProject(false);
 

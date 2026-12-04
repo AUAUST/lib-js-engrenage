@@ -97,6 +97,7 @@ export async function resolveNamespaceStructure({
   directories: readonly {
     readonly directory: Directory;
     readonly options: StructureOptions;
+    readonly qualified: boolean;
   }[];
   internals?: boolean;
   roles?: NamespaceRoles | undefined;
@@ -164,79 +165,86 @@ export async function resolveNamespaceStructure({
   }
 
   const walked = await Promise.all(
-    directories.map(async ({ directory, options: directoryOptions }) => {
-      const declaration = directoryOptions.namespaces[namespaceRoot];
-      const scopes = declaration?.roles.enable ?? [];
-      const directoryRoleResolver = roleResolverOf(directory);
-      const directoryRolesFor = directoryRoleResolver.rolesFor;
+    directories.map(
+      async ({ directory, options: directoryOptions, qualified }) => {
+        const declaration = directoryOptions.namespaces[namespaceRoot];
+        const scopes = declaration?.roles.enable ?? [];
+        const directoryRoleResolver = roleResolverOf(directory);
+        const directoryRolesFor = directoryRoleResolver.rolesFor;
 
-      const domainResolver = createStructureDomainResolver({
-        name,
-        filesystem,
-        options: directoryOptions,
-        group,
-        entryFile,
-        internals,
-        rolesFor: directoryRolesFor,
-        report,
-      });
+        const domainResolver = createStructureDomainResolver({
+          name,
+          filesystem,
+          options: directoryOptions,
+          group,
+          entryFile,
+          internals,
+          rolesFor: directoryRolesFor,
+          report,
+        });
 
-      const walk = createStructureWalker({
-        filesystem,
-        options: directoryOptions,
-        group,
-        layoutEntries: layout?.nature === "static" ? layout.entries : undefined,
-        indexFile,
-        rolesIn,
-        roleResolver: directoryRoleResolver,
-        domainResolver,
-        classifyMirror,
-        stops: [
-          ...listForeignPlacements(placements, directory).map(({ dir }) => dir),
-          ...directories
-            .map((other) => other.directory)
-            .filter((other) => other.startsWith(`${directory}/`)),
-        ],
-      });
+        const walk = createStructureWalker({
+          filesystem,
+          options: directoryOptions,
+          group,
+          layoutEntries: layout?.nature === "static"
+            ? layout.entries
+            : undefined,
+          indexFile,
+          rolesIn,
+          roleResolver: directoryRoleResolver,
+          domainResolver,
+          classifyMirror,
+          stops: [
+            ...listForeignPlacements(placements, directory).map(
+              ({ dir }) => dir,
+            ),
+            ...directories
+              .map((other) => other.directory)
+              .filter((other) => other.startsWith(`${directory}/`)),
+          ],
+        });
 
-      const children = await walk(directory, namespaceRoot, {
-        kind: "root",
-        layers: declaration?.layers,
-        ...(declaration?.children === undefined
-          ? {}
-          : { childKind: declaration.children }),
-        scopes,
-        owned: scopes,
-        structured: false,
-        source: declaration?.source ?? "inferred",
-        location: freeze({
-          namespace: name,
-          lineage: freeze([
-            freeze({
-              name: basename(directory),
-              path: directory,
-              kind: "namespace" as const,
-            }),
-          ]),
-          roles: freeze([]),
-        }),
-      });
+        const children = await walk(directory, namespaceRoot, {
+          kind: "root",
+          layers: declaration?.layers,
+          ...(declaration?.children === undefined
+            ? {}
+            : { childKind: declaration.children }),
+          scopes,
+          owned: scopes,
+          structured: false,
+          source: declaration?.source ?? "inferred",
+          location: freeze({
+            namespace: name,
+            lineage: freeze([
+              freeze({
+                name: basename(directory),
+                path: directory,
+                kind: "namespace" as const,
+              }),
+            ]),
+            roles: freeze([]),
+          }),
+        });
 
-      const rootRoles = directoryRolesFor(scopes);
+        const rootRoles = directoryRolesFor(scopes);
 
-      const roleFiles = groupRoleFiles(
-        await assignRoleFiles(filesystem, directory, rootRoles),
-      );
+        const roleFiles = groupRoleFiles(
+          await assignRoleFiles(filesystem, directory, rootRoles),
+        );
 
-      return {
-        directory,
-        rootRoles,
-        declaration,
-        domainResolver,
-        children,
-        roleFiles,
-      };
-    }),
+        return {
+          directory,
+          qualified,
+          rootRoles,
+          declaration,
+          domainResolver,
+          children,
+          roleFiles,
+        };
+      },
+    ),
   );
 
   const children = flat(walked.map((each) => each.children));
@@ -300,6 +308,7 @@ export async function resolveNamespaceStructure({
             kind: "directory",
             source: each.declaration?.source ?? "inferred",
             ...(layer === undefined ? {} : { layer }),
+            ...(each.qualified ? { qualified: true as const } : {}),
             ...describeNamespace(each.declaration),
             ...(keys(each.roleFiles).length === 0
               ? {}

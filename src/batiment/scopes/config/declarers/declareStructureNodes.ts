@@ -188,6 +188,15 @@ const nodes = freeze({
           "only its kind's `imports`; ignored below a top-level namespace",
         ),
       }),
+      qualified: declare(boolean(), {
+        description: [
+          "Whether a directory of a namespace spanning several addresses everything it holds under its directory name: `storefront/ui` is the `#storefront/ui` alias, the `storefront/ui` domain in boundaries and config keys, and the `./storefront/ui` export subpath.",
+          "Unqualified directories address their members by name alone; a member of one whose address equals a qualified directory's fails.",
+        ],
+        optional: unset(
+          "addressed by name alone; ignored outside a directory of a namespace spanning several",
+        ),
+      }),
       ...namespaceFields,
       roles: declareObject(
         {

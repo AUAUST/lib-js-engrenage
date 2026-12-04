@@ -29,6 +29,7 @@ import { inheritPublicRoles } from "#batiment/structure/utils/inheritPublicRoles
 import { isPublicRole } from "#batiment/structure/utils/isPublicRole.ts";
 import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
 import { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles.ts";
+import { qualifyPath } from "#batiment/structure/utils/qualifyPath.ts";
 import { resolve, toPosixPath } from "#foundation/filesystem";
 import type { ResolvedRoles } from "#batiment/roles";
 import type { EntityIndex } from "#batiment/structure/apis";
@@ -186,7 +187,7 @@ export function createEntityIndex({
     node: StructureNode,
     parent: Entity,
     namespace: NamespaceStructure,
-    directory: Directory,
+    directory: Pick<StructureNode, "path" | "name" | "qualified">,
   ) {
     const role = node.kind === "role" ? node.role : undefined;
     const roles = rolesOf(namespace.name);
@@ -215,7 +216,7 @@ export function createEntityIndex({
       lineage: extendEntityLineage(parent.lineage, node, node.path),
       location: extendRoleLocation(parent.location, node),
       domain: node.kind === "domain"
-        ? node.path.slice(directory.length + 1)
+        ? qualifyPath(directory, posix.relative(directory.path, node.path))
         : parent.domain,
       surface: node.kind === "domain"
         ? surfaceOf(node, namespace, publicRoles)
@@ -275,7 +276,7 @@ export function createEntityIndex({
 
       for (const child of node.children) {
         if (child.path.startsWith(`${directory}/`)) {
-          visit(child, entity, namespace, directory);
+          visit(child, entity, namespace, { ...node, path: directory });
         }
       }
     }

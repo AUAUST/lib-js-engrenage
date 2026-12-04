@@ -26,6 +26,7 @@ export type StructureDiagnosticCode =
   | "unknown-directory-layer"
   | "nested-namespace-directory"
   | "shared-structure-path"
+  | "qualified-address-collision"
   | "private-domain-entry"
   | "private-domain-exports"
   | "collected-role-not-public"

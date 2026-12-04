@@ -26,6 +26,10 @@ export interface StructureNode {
   // @debt named `childKind` because `children` holds the child nodes, so the node field and the namespace option `children` it carries differ in name
   readonly childKind?: "domains";
   readonly group?: true;
+  /**
+   * Whether a `directory` node addresses what it holds under its name.
+   */
+  readonly qualified?: true;
   readonly public?: boolean;
   readonly specifier?: string;
   readonly exports?: Readonly<Record<string, File>>;

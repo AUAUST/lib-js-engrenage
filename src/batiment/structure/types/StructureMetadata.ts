@@ -13,6 +13,7 @@ export interface StructureMetadata {
     readonly layers: MetadataField<readonly string[]> | undefined;
     readonly relation: MetadataField<StructureRelation> | undefined;
     readonly children: MetadataField<"domains"> | undefined;
+    readonly qualified: MetadataField<boolean> | undefined;
     readonly roles:
       MetadataField<{ readonly enable: readonly string[] }> | undefined;
     readonly specifier: MetadataField<string> | undefined;

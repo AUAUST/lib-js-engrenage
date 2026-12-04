@@ -5,6 +5,7 @@ import { entries, freeze, getOwn } from "@auaust/toolkit/object";
 
 import {
   listNamespaceDirectories,
+  qualifyPath,
   type Alias,
   type NamespaceDirectory,
   type NamespaceStructure,
@@ -85,7 +86,7 @@ async function createExactAliases(
     isModule,
     extensionsOf,
     directory,
-    base,
+    keyOf,
     label,
   }: {
     scope: Directory;
@@ -93,7 +94,7 @@ async function createExactAliases(
     isModule: ModuleMatcher;
     extensionsOf: LanguageExtensions;
     directory: NamespaceDirectory;
-    base: Directory;
+    keyOf(path: string): string;
     label: string;
   },
 ): Promise<Alias[]> {
@@ -105,7 +106,7 @@ async function createExactAliases(
   return [
     ...indexes.map((path): Alias => {
       return {
-        key: `#${posix.relative(base, path)}`,
+        key: `#${keyOf(path)}`,
         target: targetOf(scope, join(path, structure.indexFile)),
         source: `${label} ${path}`,
         path,
@@ -113,7 +114,7 @@ async function createExactAliases(
     }),
     ...files.flatMap((path) => {
       return createFileAlias(scope, path, {
-        key: posix.relative(base, path),
+        key: keyOf(path),
         label,
         extensionsOf,
       });
@@ -129,60 +130,78 @@ async function createSourceAliases(
   extensionsOf: LanguageExtensions,
   isModule: ModuleMatcher,
 ): Promise<Alias[]> {
-  const { dirs, indexFile, entryFile } = structure;
+  const { indexFile, entryFile } = structure;
+  const namespaceDirectories = listNamespaceDirectories(structure);
 
-  const directories = flat(
-    await Promise.all(
-      listNamespaceDirectories(structure).map(async (directory) => {
-        return [
-          ...directory.node.children.map((child) => {
-            return createPatternAlias(scope, child.name, child.path);
-          }),
-          ...(await createExactAliases(filesystem, {
-            scope,
-            structure,
-            isModule,
-            extensionsOf,
-            directory,
-            base: directory.directory,
-            label: sourceLabel,
-          })),
-        ];
-      }),
-    ),
+  const qualified = namespaceDirectories
+    .filter(({ node }) => node.qualified === true)
+    .map(({ node }) => `${bundlerPrefix}${node.name}`);
+
+  function isTaken({ node }: NamespaceDirectory, { key }: Alias): boolean {
+    return (
+      node.qualified !== true &&
+      qualified.some((each) => {
+        return key === each || key.startsWith(`${each}/`);
+      })
+    );
+  }
+
+  const aliases = await Promise.all(
+    namespaceDirectories.map(async (directory) => {
+      function keyOf(path: string): string {
+        const key = posix.relative(directory.directory, path);
+
+        return qualifyPath(directory.node, key);
+      }
+
+      const listed = await filesystem.list(directory.directory, {
+        recursive: false,
+      });
+
+      const files = listed.flatMap((file): Alias[] => {
+        const name = posix.basename(file);
+
+        if (
+          name === indexFile ||
+          name === entryFile ||
+          (declarations !== undefined && name.endsWith(declarations))
+        ) {
+          return [];
+        }
+
+        return createFileAlias(scope, join(directory.directory, name), {
+          key: keyOf(join(directory.directory, name)),
+          label: sourceLabel,
+          extensionsOf,
+        });
+      });
+
+      const held = [
+        ...directory.node.children.map((child) => {
+          return createPatternAlias(scope, keyOf(child.path), child.path);
+        }),
+        ...(await createExactAliases(filesystem, {
+          scope,
+          structure,
+          isModule,
+          extensionsOf,
+          directory,
+          keyOf,
+          label: sourceLabel,
+        })),
+      ];
+
+      return [held, files].map((each) => {
+        return each.filter((alias) => !isTaken(directory, alias));
+      });
+    }),
   );
 
-  const files = flat(
-    await Promise.all(
-      dirs.map(async (dir): Promise<Alias[]> => {
-        const listed = await filesystem.list(dir, {
-          recursive: false,
-        });
-
-        return listed.flatMap((file): Alias[] => {
-          const name = posix.basename(file);
-
-          const path = join(dir, name);
-
-          if (
-            name === indexFile ||
-            name === entryFile ||
-            (declarations !== undefined && name.endsWith(declarations))
-          ) {
-            return [];
-          }
-
-          return createFileAlias(scope, path, {
-            key: name,
-            label: sourceLabel,
-            extensionsOf,
-          });
-        });
-      }),
-    ),
-  );
-
-  return [...directories, ...files];
+  return [0, 1].flatMap((part) => {
+    return aliases.flatMap((each) => {
+      return each[part] ?? [];
+    });
+  });
 }
 
 function createDefinedAliases(
@@ -297,7 +316,7 @@ export async function resolveAliases({
                 isModule,
                 extensionsOf,
                 directory,
-                base: scope,
+                keyOf: (path) => posix.relative(scope, path),
                 label,
               });
             }),

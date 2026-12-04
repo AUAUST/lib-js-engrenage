@@ -213,6 +213,27 @@ function createRuntimesProject(relation: "peers" | "isolated") {
   });
 }
 
+function createQualifiedProject() {
+  return createTemporaryProject({
+    "package.json": JSON.stringify({
+      name: "library",
+      type: "module",
+      imports: {
+        "#admin/ui/*": "./admin/ui/*",
+        "#storefront/ui/*": "./storefront/ui/*",
+      },
+    }),
+    "engrenage.config.ts": `export default { preset: "library", src: { dirs: ["src", "admin", "storefront"], roles: ${renderCodeRoles(entry())}, structure: { layers: ["src", "*"] } } };\n`,
+    "tsconfig.json": "{}",
+    "src/entry.ts": exported,
+    "admin/.namespace.json": '{ "qualified": true }',
+    "admin/ui/index.ts": exported,
+    "storefront/.namespace.json": '{ "qualified": true }',
+    "storefront/ui/index.ts": exported,
+    "storefront/ui/entry.ts": exported,
+  });
+}
+
 function createConsumerProject() {
   const operations = createRolePreset({ name: "operations" });
 
@@ -564,6 +585,17 @@ describe("structure boundaries", () => {
 
     expect(
       await lint("admin/ui/index.ts", 'export { value } from "#core";\n'),
+    ).toEqual([]);
+  });
+
+  test("tells apart same-named domains of qualified directories, one importing the other's entry as a public entry", async () => {
+    const lint = await createLinter("auaust/import-", createQualifiedProject());
+
+    expect(
+      await lint(
+        "admin/ui/index.ts",
+        'export { value } from "#storefront/ui/entry.ts";\n',
+      ),
     ).toEqual([]);
   });
 
