@@ -1299,3 +1299,18 @@ entries:
     tried: publish 1152 and 1153 drafts
     stopped: exit 1 despite publishing; verified with issue search
     created: 2026-12-04T17:21:10Z
+  - id: FR-e8854b
+    subject: Agent brief Thoroughness line
+    tried: claude-code-guide dispatch without Thoroughness line
+    stopped: dispatch hook rejected it; redispatched with the line
+    created: 2026-12-04T19:23:55Z
+  - id: FR-1db4d2
+    subject: Problem issue dispatched to worker
+    tried: "worker for #1148, a Problem without Fix"
+    stopped: dispatch hook rejected; dispatched a debugger
+    created: 2026-12-04T19:25:46Z
+  - id: FR-76cacf
+    subject: prettier on hand-written test
+    tried: full gate on uncommitted test edit
+    stopped: gate failed prettier; ran prettier --write on the file
+    created: 2026-12-04T19:31:44Z

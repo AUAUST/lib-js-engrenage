@@ -5,6 +5,7 @@ import {
   extensionsGlob,
   extensionsWorkspaceKey,
   extensionTypesFile,
+  extensionTypesGlob,
   shopifyCli,
   typescript,
 } from "#tools/shopify/constants";
@@ -61,7 +62,7 @@ export default {
               "generated/**",
               "schema.graphql",
               "manifest.json",
-              extensionTypesFile,
+              extensionTypesGlob,
             ],
             [`${extensionsEnvironmentKey}.preset`]: "src",
             // @debt the selection repeats `typescript({ tsx: "preact" })` as untyped data, since an extension cannot import the factory, so a wrong option fails only at sync

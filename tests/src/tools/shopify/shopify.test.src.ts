@@ -1,3 +1,12 @@
+import { join } from "node:path";
+
+import { ESLint } from "eslint";
+import { getFileInfo } from "prettier";
+import {
+  flattenDiagnosticMessageText,
+  getParsedCommandLineOfConfigFile,
+  sys,
+} from "typescript";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { getDirectoryEnvironment } from "#batiment/environments";
@@ -6,6 +15,7 @@ import { runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 
 import engrenage from "#bin/engrenage";
 
@@ -26,6 +36,10 @@ interface AppOptions {
    * Whether the extension `a` depends on Vite, which builds it.
    */
   readonly vite?: boolean;
+  /**
+   * Files the Shopify CLI wrote into the extension `a`, by path inside it.
+   */
+  readonly written?: Readonly<Record<string, string>>;
 }
 
 function createApp({
@@ -33,6 +47,7 @@ function createApp({
   cli = true,
   app = true,
   vite = false,
+  written = {},
 }: AppOptions = {}) {
   const project = createTemporaryProject({
     "engrenage.config.ts": config,
@@ -56,6 +71,11 @@ function createApp({
         : {},
     ),
     "extensions/a/src/index.tsx": "",
+    ...Object.fromEntries(
+      Object.entries(written).map(([file, content]) => {
+        return [`extensions/a/${file}`, content];
+      }),
+    ),
     "extensions/b/.workspace.json": "{}",
     "extensions/b/package.json": JSON.stringify({}),
     "extensions/b/src/index.tsx": "",
@@ -256,6 +276,77 @@ describe("shopify-app", () => {
 
     for (const extension of ["a", "b"]) {
       expect(ignores).toContain(`/extensions/${extension}/manifest.json\n`);
+    }
+  });
+
+  test("treats the types file the Shopify CLI writes beside the nearest tsconfig as generated and type-checked", async () => {
+    const types = "export {};\n";
+
+    const project = createApp({
+      config: `export default {
+  preset: "shopify-app",
+  workspaces: { globs: {
+    "extensions/*": {
+      environments: {
+        "shopify-extensions": { execution: { syntax: "2026-10" } },
+      },
+    },
+  } },
+  typescript: { tsconfig: { extends: false } },
+};
+`,
+      written: {
+        "shopify.d.ts": types,
+        "src/shopify.d.ts": types,
+      },
+    });
+
+    const config = await loadConfig(project.root);
+
+    await runSync(config, { names: ["tsconfig", "blocks"] });
+
+    await config.context.filesystem.flush();
+
+    const written = [
+      "extensions/a/shopify.d.ts",
+      "extensions/a/src/shopify.d.ts",
+    ];
+
+    const eslint = new ESLint({
+      cwd: project.root,
+      overrideConfigFile: true,
+      overrideConfig: await createEslintConfig(config),
+    });
+
+    const ignorePath = join(project.root, ".prettierignore");
+
+    for (const file of written) {
+      expect(await eslint.isPathIgnored(file)).toBe(true);
+
+      expect(
+        (await getFileInfo(join(project.root, file), { ignorePath })).ignored,
+      ).toBe(true);
+    }
+
+    expect(await eslint.isPathIgnored("extensions/a/src/index.tsx")).toBe(
+      false,
+    );
+
+    for (const tsconfig of ["tsconfig.json", "src/tsconfig.json"]) {
+      const parsed = getParsedCommandLineOfConfigFile(
+        join(project.root, "extensions/a", tsconfig),
+        undefined,
+        {
+          ...sys,
+          onUnRecoverableConfigFileDiagnostic({ messageText }) {
+            throw new Error(flattenDiagnosticMessageText(messageText, "\n"));
+          },
+        },
+      );
+
+      expect(
+        parsed?.fileNames.map((file) => file.slice(project.root.length + 1)),
+      ).toEqual(expect.arrayContaining(written));
     }
   });
 
