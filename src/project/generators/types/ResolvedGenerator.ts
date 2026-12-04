@@ -1,5 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, Globs } from "#types";
 
 export interface ResolvedGenerator {
   readonly name: string;

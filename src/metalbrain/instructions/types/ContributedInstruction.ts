@@ -1,4 +1,4 @@
-import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry.ts";
+import type { InstructionEntry } from "#metalbrain/instructions/ports";
 
 /**
  * An instruction registry entry a host contributes, with the root of the package

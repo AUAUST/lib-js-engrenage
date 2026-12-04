@@ -14,7 +14,7 @@ import {
 } from "#tools/eslint/effects";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
+import type { Convention } from "#tools/eslint/ports";
 
 /**
  * Creates a convention judging the effect charges of each file of a ranked role:

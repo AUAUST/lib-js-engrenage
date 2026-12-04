@@ -1,5 +1,5 @@
 import type { Alias } from "#batiment/structure/types/Alias.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export type ResolvedSpecifier =
   | { readonly kind: "relative"; readonly path: string }

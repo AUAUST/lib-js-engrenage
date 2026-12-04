@@ -4,7 +4,7 @@ import { once } from "@auaust/toolkit/function";
 
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
-import type { ResolvedTypescript } from "#project/tsconfig/types/ResolvedTypescript.ts";
+import type { ResolvedTypescript } from "#project/tsconfig/types";
 
 export const typescriptSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedTypescript> {

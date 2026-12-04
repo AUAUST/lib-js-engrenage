@@ -2,8 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
 import { resolveWithin } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * The SHA-256 digest of the paths and contents of `sources`, relative to

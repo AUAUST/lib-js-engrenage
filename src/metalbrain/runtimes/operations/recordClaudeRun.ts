@@ -10,11 +10,12 @@ import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaude
 import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
-import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder.ts";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
-import type { AgentRunThoroughness } from "#metalbrain/runtimes/types/AgentRunThoroughness.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { IssueFinder } from "#metalbrain/runtimes/ports";
+import type {
+  AgentRun,
+  AgentRunThoroughness,
+} from "#metalbrain/runtimes/types";
+import type { Directory, File } from "#types";
 
 async function readRunThoroughness(
   directory: Directory,

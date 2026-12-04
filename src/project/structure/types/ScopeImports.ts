@@ -1,5 +1,5 @@
 import type { Alias } from "#batiment/structure";
-import type { PackageName } from "#types/PackageName.ts";
+import type { PackageName } from "#types";
 
 /**
  * What a scope's importers resolve their specifiers against, and what other

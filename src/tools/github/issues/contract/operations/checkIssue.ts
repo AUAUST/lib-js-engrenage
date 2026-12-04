@@ -8,13 +8,15 @@ import { checkIssueSpec } from "#tools/github/issues/contract/utils/checkIssueSp
 import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
-import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue.ts";
-import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess.ts";
-import type { IssueAudience } from "#tools/github/issues/contract/types/IssueAudience.ts";
-import type { IssueCheck } from "#tools/github/issues/contract/types/IssueCheck.ts";
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
-import type { LocalCommits } from "#tools/github/issues/contract/types/LocalCommits.ts";
-import type { RelatedIssue } from "#tools/github/issues/contract/types/RelatedIssue.ts";
+import type {
+  GithubIssue,
+  IssueAccess,
+  IssueAudience,
+  IssueCheck,
+  IssueCheckout,
+  LocalCommits,
+  RelatedIssue,
+} from "#tools/github/issues/contract/types";
 
 function relate(
   related: GithubIssue["subIssues"],

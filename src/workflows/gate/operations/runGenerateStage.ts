@@ -1,9 +1,9 @@
 import { listUnstagedFiles, runGit, type ChangeMode } from "#tools/git";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import type { GateChanges } from "#project/gate";
-import type { Directory } from "#types/Directory.ts";
-import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
-import type { StepsOutcome } from "#workflows/gate/types/StepsOutcome.ts";
+import type { Directory } from "#types";
+import type { GateStep } from "#workflows/gate/apis";
+import type { StepsOutcome } from "#workflows/gate/types";
 
 const group = "generate";
 

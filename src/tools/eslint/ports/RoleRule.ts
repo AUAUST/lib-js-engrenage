@@ -1,7 +1,7 @@
 import type { Rule } from "eslint";
 
 import type { Entity, NamespaceFileNames } from "#batiment/structure";
-import type { ModuleResolver } from "#tools/eslint/apis/ModuleResolver.ts";
+import type { ModuleResolver } from "#tools/eslint/apis";
 
 /**
  * A rule lint runs as an error on the files of the role its loader is keyed by.

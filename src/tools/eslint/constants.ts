@@ -7,8 +7,7 @@ import type { BoundaryCause } from "#batiment/structure";
 import type { CoreRules } from "#tools/eslint/types/rules/CoreRules.ts";
 import type { TypescriptEslintRules } from "#tools/eslint/types/rules/TypescriptEslintRules.ts";
 import type { UnicornRules } from "#tools/eslint/types/rules/UnicornRules.ts";
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { File, Glob } from "#types";
 
 /**
  * Matches every file at any depth below the directory it is joined to.

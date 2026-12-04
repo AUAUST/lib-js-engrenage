@@ -13,11 +13,12 @@ import { renderProjectMapRoles } from "#batiment/structure/utils/renderProjectMa
 import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
 import type { ResolvedEffects } from "#batiment/effects";
 import type { ResolvedRoles } from "#batiment/roles";
-import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
-import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
+import type {
+  ImportCategory,
+  ImportGrants,
+  ResolvedStructure,
+} from "#batiment/structure/types";
+import type { Directory, Globs } from "#types";
 
 function code(value: string): string {
   return `\`${value}\``;

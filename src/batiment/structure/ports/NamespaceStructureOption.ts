@@ -1,6 +1,6 @@
 import type { Role } from "#batiment/roles";
 import type { NamespaceDeclaration } from "#batiment/scopes";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * The structure option an environment resolves to: disabled, or the roles, layout

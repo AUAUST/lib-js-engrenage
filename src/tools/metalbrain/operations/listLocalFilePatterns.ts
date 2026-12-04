@@ -8,7 +8,7 @@ import {
 import { readIgnorePatterns } from "#tools/git";
 import { issueDraftsDirectory } from "#tools/github";
 import type { LoadedConfig } from "#project/config";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 export async function listLocalFilePatterns(
   config: LoadedConfig,

@@ -1,4 +1,4 @@
-import type { BlockSyntax } from "#types/BlockSyntax.ts";
+import type { BlockSyntax } from "#types";
 
 /**
  * The marker lines of a content in a block syntax, in order, each with its

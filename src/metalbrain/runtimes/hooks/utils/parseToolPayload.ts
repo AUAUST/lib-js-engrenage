@@ -1,6 +1,6 @@
 import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
 import { isText } from "#metalbrain/runtimes/hooks/utils/isText.ts";
-import type { ToolPayload } from "#metalbrain/runtimes/types/ToolPayload.ts";
+import type { ToolPayload } from "#metalbrain/runtimes/types";
 
 const pathSegment = /^[\w\-]+$/v;
 

@@ -7,8 +7,7 @@ import {
 } from "#foundation/matching";
 import { listRecords } from "#metalbrain/records/operations/listRecords.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
-import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord.ts";
+import type { RecordKind, SearchedRecord } from "#metalbrain/records/types";
 
 function readText(value: unknown): string {
   if (isArray(value)) {

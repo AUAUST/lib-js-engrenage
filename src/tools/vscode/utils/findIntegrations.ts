@@ -1,8 +1,8 @@
 import { every } from "@auaust/toolkit/array";
 
 import { integrations } from "#tools/vscode/constants.ts";
-import type { Integration } from "#tools/vscode/types/Integration.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { Integration } from "#tools/vscode/types";
+import type { PackageName } from "#types";
 
 export function findIntegrations(
   hasDependency: (name: PackageName) => boolean,

@@ -1,6 +1,6 @@
 import { formatWordCapFinding, type WordCapFinding } from "#metalbrain/records";
 import type { WordCapMode } from "#metalbrain/facts";
-import type { HookVerdict } from "#metalbrain/runtimes/types/HookVerdict.ts";
+import type { HookVerdict } from "#metalbrain/runtimes/types";
 
 /**
  * The verdict on word-cap findings: a notice shown to the user too in `warn`

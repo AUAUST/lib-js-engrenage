@@ -1,8 +1,8 @@
 import { posix } from "node:path";
 
 import { getRootDirectory } from "#batiment/structure/utils/getRootDirectory.ts";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
-import type { File } from "#types/File.ts";
+import type { NamespaceStructure } from "#batiment/structure/types";
+import type { File } from "#types";
 
 export function getRootEntryFile(
   structure: Pick<NamespaceStructure, "dirs" | "root" | "entryFile">,

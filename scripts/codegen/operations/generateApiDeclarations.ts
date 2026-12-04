@@ -24,8 +24,7 @@ import {
 import { createApiDeclarationCollector } from "#scripts/codegen/utils/createApiDeclarationCollector.ts";
 import { createLibraryCompiler, formatModule } from "#tools/typescript";
 import type { LoadedConfig } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 const apisDirectory = "data/apis";
 

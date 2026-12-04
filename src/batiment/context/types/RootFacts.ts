@@ -1,7 +1,7 @@
 import type { ExtraWorkspaces } from "#batiment/context/types/ExtraWorkspaces.ts";
 import type { ScopeRegistry } from "#batiment/context/types/ScopeRegistry.ts";
 import type { WorkspaceExpectation } from "#batiment/context/types/WorkspaceExpectation.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 export interface RootFacts extends ScopeRegistry {
   readonly ignored: Globs;

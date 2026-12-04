@@ -1,4 +1,4 @@
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export interface MetadataField<Value> {
   readonly value: Value;

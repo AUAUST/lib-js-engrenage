@@ -31,19 +31,18 @@ import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLi
 import { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles.ts";
 import { resolve, toPosixPath } from "#foundation/filesystem";
 import type { ResolvedRoles } from "#batiment/roles";
-import type { EntityIndex } from "#batiment/structure/apis/EntityIndex.ts";
-import type { Entity } from "#batiment/structure/types/Entity.ts";
-import type { LocatedEntity } from "#batiment/structure/types/LocatedEntity.ts";
-import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole.ts";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
-import type { ResolvedAliases } from "#batiment/structure/types/ResolvedAliases.ts";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
-import type { RootFilesPlacement } from "#batiment/structure/types/RootFilesPlacement.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { EntityIndex } from "#batiment/structure/apis";
+import type {
+  Entity,
+  LocatedEntity,
+  NamedFileRole,
+  NamespaceStructure,
+  ResolvedAliases,
+  ResolvedStructure,
+  RootFilesPlacement,
+  StructureNode,
+} from "#batiment/structure/types";
+import type { Directories, Directory, File, Globs } from "#types";
 
 interface CodeNamespace extends RootFilesPlacement {
   readonly dirs: Directories;

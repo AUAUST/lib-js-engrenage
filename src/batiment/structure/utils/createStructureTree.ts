@@ -2,9 +2,11 @@ import { findStructureAliases } from "#batiment/structure/utils/findStructureAli
 import { listNodeViolations } from "#batiment/structure/utils/listNodeViolations.ts";
 import { renderStructureLabel } from "#batiment/structure/utils/renderStructureLabel.ts";
 import { treeEntry, type TreeEntry, type TreeNode } from "#nexus/reports";
-import type { Alias } from "#batiment/structure/types/Alias.ts";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type {
+  Alias,
+  NamespaceStructure,
+  StructureNode,
+} from "#batiment/structure/types";
 
 interface TreeRow {
   readonly line: string;

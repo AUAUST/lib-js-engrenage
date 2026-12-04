@@ -1,4 +1,4 @@
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
+import type { Convention } from "#tools/eslint/ports";
 
 export interface SelectedConvention {
   readonly category: string;

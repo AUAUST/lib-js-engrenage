@@ -5,14 +5,16 @@ import { entries, freeze } from "@auaust/toolkit/object";
 
 import { createRegistry } from "#foundation/extensions/utils/createRegistry.ts";
 import { orderListSlot } from "#foundation/extensions/utils/orderListSlot.ts";
-import type { Registry } from "#foundation/extensions/apis/Registry.ts";
-import type { Contribution } from "#foundation/extensions/types/Contribution.ts";
-import type { EdgeDeclaration } from "#foundation/extensions/types/EdgeDeclaration.ts";
-import type { EntryShape } from "#foundation/extensions/types/EntryShape.ts";
-import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape.ts";
-import type { KindOf } from "#foundation/extensions/types/KindOf.ts";
-import type { OwnedDeclaration } from "#foundation/extensions/types/OwnedDeclaration.ts";
-import type { SlotDeclaration } from "#foundation/extensions/types/SlotDeclaration.ts";
+import type { Registry } from "#foundation/extensions/apis";
+import type {
+  Contribution,
+  EdgeDeclaration,
+  EntryShape,
+  ExtensionShape,
+  KindOf,
+  OwnedDeclaration,
+  SlotDeclaration,
+} from "#foundation/extensions/types";
 
 type Owned = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 

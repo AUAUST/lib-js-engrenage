@@ -1,6 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { Directory, File, Glob } from "#types";
 
 /**
  * Where changesets keeps its config and the pending release notes.

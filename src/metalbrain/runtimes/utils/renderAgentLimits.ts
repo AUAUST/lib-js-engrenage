@@ -1,5 +1,5 @@
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
-import type { SkillDefinition } from "#metalbrain/runtimes/types/SkillDefinition.ts";
+import type { SkillDefinition } from "#metalbrain/runtimes/types";
 
 export function renderAgentLimits(
   definitions: readonly Pick<SkillDefinition, "agent">[],

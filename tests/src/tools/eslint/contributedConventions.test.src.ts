@@ -4,7 +4,7 @@ import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import { loadInfoRules } from "#tools/eslint/operations/loadInfoRules.ts";
-import type { Options } from "#tools/eslint/types/Options.ts";
+import type { Options } from "#tools/eslint/types";
 
 declare global {
   namespace Engrenage {

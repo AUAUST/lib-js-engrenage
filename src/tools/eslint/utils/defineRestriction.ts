@@ -1,7 +1,7 @@
 import type { Rule } from "eslint";
 
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
+import type { Convention } from "#tools/eslint/ports";
 
 export function defineRestriction({
   selector,

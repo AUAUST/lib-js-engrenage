@@ -24,8 +24,10 @@ import {
   unset,
   type Declaration,
 } from "#foundation/options";
-import type { DomainDeclaration } from "#batiment/scopes/types/DomainDeclaration.ts";
-import type { NamespaceDeclaration } from "#batiment/scopes/types/NamespaceDeclaration.ts";
+import type {
+  DomainDeclaration,
+  NamespaceDeclaration,
+} from "#batiment/scopes/types";
 
 type NodeDeclaration<Output> = Declaration<unknown, Output, unknown>;
 

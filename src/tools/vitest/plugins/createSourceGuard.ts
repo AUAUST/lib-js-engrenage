@@ -1,6 +1,6 @@
 import { isWithin } from "#foundation/filesystem";
 import type { Plugin } from "#tools/vite";
-import type { Directories } from "#types/Directories.ts";
+import type { Directories } from "#types";
 
 /**
  * Creates a Vite plugin failing a test run in which any import resolves into

@@ -15,8 +15,7 @@ import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.
 import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema.ts";
 import { isListAdjustmentSchema } from "#scripts/codegen/utils/isListAdjustmentSchema.ts";
 import { isUnionConfigSchema } from "#scripts/codegen/utils/isUnionConfigSchema.ts";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
-import type { ObjectConfigSchema } from "#scripts/codegen/types/ObjectConfigSchema.ts";
+import type { ConfigSchema, ObjectConfigSchema } from "#scripts/codegen/types";
 
 const namedReference = "#named/";
 

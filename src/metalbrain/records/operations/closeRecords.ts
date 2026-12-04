@@ -1,8 +1,7 @@
 import { closeRecord } from "#metalbrain/records/operations/closeRecord.ts";
 import { findRecords } from "#metalbrain/records/operations/findRecords.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { LocatedRecord } from "#metalbrain/records/types/LocatedRecord.ts";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { LocatedRecord, RecordKind } from "#metalbrain/records/types";
 
 /**
  * Stages the removal of every entry `givens` name, each closed as `closeRecord`

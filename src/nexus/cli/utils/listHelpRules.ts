@@ -1,8 +1,7 @@
 import { isString } from "@auaust/toolkit";
 import { join } from "@auaust/toolkit/array";
 
-import type { HelpArgument } from "#nexus/cli/types/HelpArgument.ts";
-import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
+import type { HelpArgument, HelpOption } from "#nexus/cli/types";
 
 function describeChoices(
   choices: readonly string[] | undefined,

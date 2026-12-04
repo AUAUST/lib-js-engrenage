@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Writes `content` to `path` through a rename, creating missing directories, so

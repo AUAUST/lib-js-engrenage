@@ -1,7 +1,6 @@
 import { runGit } from "#tools/git/operations/runGit.ts";
-import type { ChangeMode } from "#tools/git/types/ChangeMode.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
+import type { ChangeMode } from "#tools/git/types";
+import type { Directory, Files } from "#types";
 
 /**
  * The files `mode`'s changes delete or rename away, under their `HEAD` paths

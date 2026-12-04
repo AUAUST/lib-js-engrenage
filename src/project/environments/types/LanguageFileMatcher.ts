@@ -1,4 +1,4 @@
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Whether `file` takes an extension its language has in the environment

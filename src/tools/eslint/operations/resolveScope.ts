@@ -4,11 +4,12 @@ import { getOwn, values } from "@auaust/toolkit/object";
 import { filesIn } from "#foundation/filesystem";
 import { anyFile } from "#tools/eslint/constants.ts";
 import type { ContributedEnvironment } from "#project/environments";
-import type { ScopeReference } from "#tools/eslint/types/ScopeReference.ts";
-import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences.ts";
-import type { ScopeSources } from "#tools/eslint/types/ScopeSources.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type {
+  ScopeReference,
+  ScopeReferences,
+  ScopeSources,
+} from "#tools/eslint/types";
+import type { Glob, Globs } from "#types";
 
 const filesPrefix = "files.";
 const dirPrefix = "dir.";

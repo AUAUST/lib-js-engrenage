@@ -1,9 +1,11 @@
 import { log, max } from "@auaust/toolkit/math";
 
-import type { LeafWeight } from "#foundation/matching/types/LeafWeight.ts";
-import type { Matcher } from "#foundation/matching/types/Matcher.ts";
-import type { PreparedDocuments } from "#foundation/matching/types/PreparedDocuments.ts";
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
+import type {
+  LeafWeight,
+  Matcher,
+  PreparedDocuments,
+  QueryLeaf,
+} from "#foundation/matching/types";
 
 const otherFieldShare = 0.1;
 

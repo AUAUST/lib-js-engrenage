@@ -5,8 +5,7 @@ import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
 import { suggestName } from "#nexus/cli/utils/suggestName.ts";
 import type { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { CommandDeclaration, CommandPath } from "#nexus/cli/types";
 
 /**
  * The usage error for `name`, which no subcommand of `declaration` at `path`

@@ -1,5 +1,5 @@
 import { thoroughnessLevels } from "#metalbrain/runtimes/hooks/constants.ts";
-import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel.ts";
+import type { ThoroughnessLevel } from "#metalbrain/runtimes/types";
 
 /**
  * Judged against `thoroughnessLevels`, so a level only the thoroughness

@@ -9,9 +9,8 @@ import {
   ignoreBlocks,
 } from "#tools/git/constants.ts";
 import type { Step } from "#project/steps";
-import type { ResolvedGit } from "#tools/git/types/ResolvedGit.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { ResolvedGit } from "#tools/git/types";
+import type { Directory, File } from "#types";
 
 async function resolveFile(
   root: Directory,

@@ -1,6 +1,8 @@
 import { createFragmentSources } from "#metalbrain/facts/operations/createFragmentSources.ts";
-import type { FragmentExtension } from "#metalbrain/facts/types/FragmentExtension.ts";
-import type { MetalbrainFacts } from "#metalbrain/facts/types/MetalbrainFacts.ts";
+import type {
+  FragmentExtension,
+  MetalbrainFacts,
+} from "#metalbrain/facts/types";
 
 /**
  * Builds the manifest instructions render from, out of the config values it

@@ -1,7 +1,7 @@
 import type { SourceCode } from "eslint";
 
 import { parseJsdoc, type JsdocBlock } from "#foundation/jsdoc";
-import type { SourceComment } from "#tools/eslint/types/SourceComment.ts";
+import type { SourceComment } from "#tools/eslint/types";
 
 const blocks = new WeakMap<SourceComment, JsdocBlock>();
 

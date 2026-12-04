@@ -4,7 +4,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { declareSection } from "#foundation/options";
 import { locateFile, type ConfigResolver } from "#project/config";
 import { prettierSchema } from "#tools/prettier/config/schemas/prettierSchema.ts";
-import type { ResolvedPrettier } from "#tools/prettier/types/ResolvedPrettier.ts";
+import type { ResolvedPrettier } from "#tools/prettier/types";
 
 export const prettierSection = declareSection({
   declaration: prettierSchema,

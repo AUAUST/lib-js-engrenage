@@ -1,4 +1,4 @@
-import type { NamespaceKind } from "#batiment/scopes/ports/NamespaceKind.ts";
+import type { NamespaceKind } from "#batiment/scopes/ports";
 
 /**
  * Builds a frozen namespace kind from the preset's defaults, each given option

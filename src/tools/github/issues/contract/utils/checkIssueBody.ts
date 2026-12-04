@@ -9,10 +9,12 @@ import {
 import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
-import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning.ts";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
-import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract.ts";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type {
+  ContractMeaning,
+  ContractNames,
+  IssueContract,
+  IssueFinding,
+} from "#tools/github/issues/contract/types";
 
 const pendingPlanningPatterns = [
   /^settle\b/i,

@@ -18,8 +18,10 @@ import {
   parseStem,
   resolveStem,
 } from "#tools/github/issues/reads";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type {
+  Publication,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
 
 type Manifest = Readonly<Record<string, unknown>>;
 

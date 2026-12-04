@@ -3,8 +3,7 @@ import { min } from "@auaust/toolkit/math";
 import { stopwords } from "#foundation/matching/constants.ts";
 import { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf.ts";
 import { createRegexLeaf } from "#foundation/matching/utils/createRegexLeaf.ts";
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
-import type { QueryNode } from "#foundation/matching/types/QueryNode.ts";
+import type { QueryLeaf, QueryNode } from "#foundation/matching/types";
 
 type Operator = "AND" | "OR" | "NOT";
 

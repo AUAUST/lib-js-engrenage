@@ -1,4 +1,4 @@
-import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens.ts";
+import type { MessageTokens } from "#metalbrain/runtimes/types";
 
 /**
  * The context a message was sent with: every input token, cached or not.

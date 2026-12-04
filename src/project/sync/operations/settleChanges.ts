@@ -3,7 +3,7 @@ import { collectChanges } from "#project/sync/operations/collectChanges.ts";
 import { reportSyncResults } from "#project/sync/operations/reportSyncResults.ts";
 import { formatSyncFailure } from "#project/sync/utils/formatSyncFailure.ts";
 import type { LoadedConfig } from "#project/config";
-import type { SyncFailure } from "#project/sync/types/SyncFailure.ts";
+import type { SyncFailure } from "#project/sync/types";
 
 export async function settleChanges(
   config: LoadedConfig,

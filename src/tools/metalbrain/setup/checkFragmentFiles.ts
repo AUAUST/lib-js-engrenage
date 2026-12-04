@@ -7,7 +7,7 @@ import { hasPreferredAgents } from "#metalbrain/runtimes";
 import { addRuleCommand } from "#tools/metalbrain/constants.ts";
 import { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules.ts";
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * @throws {Error} A filled `@reference` block names a project file that

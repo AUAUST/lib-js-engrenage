@@ -28,7 +28,7 @@ import type { EnvironmentRegistration } from "#batiment/environments";
 import type { OptionSource } from "#batiment/report";
 import type { ValueOrigin } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 async function readPlacement(
   config: ConfigResolver,

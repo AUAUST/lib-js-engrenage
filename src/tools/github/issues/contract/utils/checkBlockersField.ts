@@ -2,8 +2,10 @@ import {
   planningSection,
   questionsSection,
 } from "#tools/github/issues/contract/constants.ts";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type {
+  ContractNames,
+  IssueFinding,
+} from "#tools/github/issues/contract/types";
 
 export function checkBlockersField(
   openSections: readonly string[],

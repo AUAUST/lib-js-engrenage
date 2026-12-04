@@ -20,8 +20,10 @@ import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHead
 import { renderDraftReferences } from "#tools/github/issues/drafts/utils/renderDraftReferences.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type {
+  Publication,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
 
 async function listMembers(
   { context, client, lookup, drafts, numbers }: Publication,

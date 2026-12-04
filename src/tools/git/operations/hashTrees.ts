@@ -3,10 +3,8 @@ import { intersection } from "@auaust/toolkit/array";
 import { readHead } from "#tools/git/operations/readHead.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
-import type { ChangeMode } from "#tools/git/types/ChangeMode.ts";
-import type { TreeHashes } from "#tools/git/types/TreeHashes.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
+import type { ChangeMode, TreeHashes } from "#tools/git/types";
+import type { Directory, Files } from "#types";
 
 async function hashIndex(
   root: Directory,

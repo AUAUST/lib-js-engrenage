@@ -9,9 +9,8 @@ import {
 import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
 import { fallbackLayer } from "#batiment/structure/constants.ts";
 import type { OptionSource, StructureDiagnostic } from "#batiment/report";
-import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { DeclaredStructure } from "#batiment/structure/types";
+import type { Directories, Directory } from "#types";
 
 function isWithin(path: Directory, directory: Directory): boolean {
   return path === directory || path.startsWith(`${directory}/`);

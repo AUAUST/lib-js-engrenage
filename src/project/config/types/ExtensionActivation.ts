@@ -1,4 +1,4 @@
-import type { PackageName } from "#types/PackageName.ts";
+import type { PackageName } from "#types";
 
 type PresetName = (string & {}) | keyof Engrenage.Presets;
 

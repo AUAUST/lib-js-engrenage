@@ -3,8 +3,10 @@ import { isSameIssue } from "#tools/github/issues/contract";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type {
+  Publication,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
 import type { IssueWriteRecorder } from "#tools/github/issues/reads";
 
 export async function detachSubIssues(

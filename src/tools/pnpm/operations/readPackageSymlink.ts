@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { resolve } from "#foundation/filesystem";
 import { modulesDirectory } from "#tools/pnpm/constants.ts";
 import { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * The symlink `root` installs the package `name` at, with its raw and resolved

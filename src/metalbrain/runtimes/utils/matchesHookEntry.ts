@@ -1,6 +1,5 @@
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
-import type { HookDefinition } from "#metalbrain/runtimes/types/HookDefinition.ts";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
+import type { HookDefinition, HookRoots } from "#metalbrain/runtimes/types";
 
 export function matchesHookEntry(
   entry: {

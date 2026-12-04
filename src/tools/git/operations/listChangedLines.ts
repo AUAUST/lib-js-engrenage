@@ -1,7 +1,6 @@
 import { runGit } from "#tools/git/operations/runGit.ts";
-import type { ChangedLines } from "#tools/git/types/ChangedLines.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
+import type { ChangedLines } from "#tools/git/types";
+import type { Directory, Files } from "#types";
 
 const targetPattern = /^\+\+\+ (.+)$/;
 

@@ -1,7 +1,7 @@
 import { isString } from "@auaust/toolkit";
 
 import { defaultEffectLevels } from "#batiment/effects/constants.ts";
-import type { DocTag } from "#project/docs/types/DocTag.ts";
+import type { DocTag } from "#project/docs/types";
 
 /**
  * The invocation level an effect doc tag declares, `undefined` for any other tag.

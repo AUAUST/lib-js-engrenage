@@ -1,10 +1,9 @@
 import { declare } from "#foundation/options/config/declarers/declare.ts";
 import { fileSchema } from "#foundation/options/config/schemas/fileSchema.ts";
 import { describeDefault } from "#foundation/options/utils/describeDefault.ts";
-import type { Declaration } from "#foundation/options/ports/Declaration.ts";
-import type { Description } from "#foundation/options/types/Description.ts";
-import type { ResolvedLocation } from "#foundation/options/types/ResolvedLocation.ts";
-import type { File } from "#types/File.ts";
+import type { Declaration } from "#foundation/options/ports";
+import type { Description, ResolvedLocation } from "#foundation/options/types";
+import type { File } from "#types";
 
 /**
  * Declares a file option resolving to the file with whether the user

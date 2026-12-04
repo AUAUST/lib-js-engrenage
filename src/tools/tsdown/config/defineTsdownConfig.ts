@@ -4,12 +4,14 @@ import { value } from "@auaust/toolkit";
 
 import { createDefiner, type LoadedConfig } from "#project/config";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
-import type { Config } from "#tools/tsdown/types/Config.ts";
-import type { ConfigContext } from "#tools/tsdown/types/ConfigContext.ts";
-import type { ConfigFn } from "#tools/tsdown/types/ConfigFn.ts";
-import type { InlineConfig } from "#tools/tsdown/types/InlineConfig.ts";
-import type { Options } from "#tools/tsdown/types/Options.ts";
-import type { Resolvable } from "#types/Resolvable.ts";
+import type {
+  Config,
+  ConfigContext,
+  ConfigFn,
+  InlineConfig,
+  Options,
+} from "#tools/tsdown/types";
+import type { Resolvable } from "#types";
 
 /**
  * Returns a tsdown config function building the config of the working directory's

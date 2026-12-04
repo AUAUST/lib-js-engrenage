@@ -1,10 +1,9 @@
 import type { StructureDiagnostic } from "#batiment/report";
-import type { Layout } from "#batiment/structure/ports/Layout.ts";
+import type { Layout } from "#batiment/structure/ports";
 import type { NamespaceFileNames } from "#batiment/structure/types/NamespaceFileNames.ts";
 import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
 import type { StructureRole } from "#batiment/structure/types/StructureRole.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { File } from "#types/File.ts";
+import type { Directories, File } from "#types";
 
 /**
  * The classified directory tree of one top-level namespace.

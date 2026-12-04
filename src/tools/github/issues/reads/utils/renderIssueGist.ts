@@ -4,8 +4,10 @@ import { entries } from "@auaust/toolkit/object";
 import { renderReference } from "#tools/github/issues/contract";
 import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs.ts";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections.ts";
-import type { CachedRelation } from "#tools/github/issues/reads/types/CachedRelation.ts";
-import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
+import type {
+  CachedRelation,
+  IssueRead,
+} from "#tools/github/issues/reads/types";
 
 function renderList(name: string, lines: readonly string[]): readonly string[] {
   return lines.length === 0

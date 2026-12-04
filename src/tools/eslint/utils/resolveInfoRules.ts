@@ -6,10 +6,12 @@ import { map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { infoRulesSetting } from "#tools/eslint/constants.ts";
-import type { ConfigObject } from "#tools/eslint/types/ConfigObject.ts";
-import type { ConfigWithExtends } from "#tools/eslint/types/ConfigWithExtends.ts";
-import type { Rule } from "#tools/eslint/types/Rule.ts";
-import type { Rules } from "#tools/eslint/types/Rules.ts";
+import type {
+  ConfigObject,
+  ConfigWithExtends,
+  Rule,
+  Rules,
+} from "#tools/eslint/types";
 
 function isInfo(rule: Rule): boolean {
   return rule === "info" || (isArray(rule) && rule[0] === "info");

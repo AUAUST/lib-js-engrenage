@@ -1,4 +1,4 @@
-import type { Files } from "#types/Files.ts";
+import type { Files } from "#types";
 
 /**
  * The changes a gate step runs on.

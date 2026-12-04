@@ -4,8 +4,8 @@ import { testVariants } from "#project/environments/constants.ts";
 import { composeVariantPatterns } from "#project/environments/utils/composeVariantPatterns.ts";
 import type { OutputOf } from "#foundation/options";
 import type { testsSchema } from "#project/environments/config/schemas/testsSchema.ts";
-import type { ResolvedTestsPatterns } from "#project/environments/types/ResolvedTestsPatterns.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { ResolvedTestsPatterns } from "#project/environments/types";
+import type { Glob } from "#types";
 
 export function composeTestsPatterns(
   option: OutputOf<typeof testsSchema>,

@@ -5,7 +5,7 @@ import type {
   EnvironmentPresetEntry,
   LanguageEntry,
 } from "#project/environments";
-import type { Glob } from "#types/Glob.ts";
+import type { Glob } from "#types";
 
 export const themeLayoutGlob = "layout/theme.liquid" satisfies Glob;
 

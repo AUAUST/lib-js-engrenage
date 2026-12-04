@@ -1,7 +1,7 @@
 import type { SpawnOptions } from "node:child_process";
 
 import { spawnProcess } from "#foundation/processes/operations/spawnProcess.ts";
-import type { ProcessResult } from "#foundation/processes/types/ProcessResult.ts";
+import type { ProcessResult } from "#foundation/processes/types";
 
 // @debt the error drops the stderr a caller captured instead of inheriting it
 export async function runProcess(

@@ -4,8 +4,7 @@ import { memoize } from "@auaust/toolkit/function";
 
 import { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";
 import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * Locates directory entries relative to `root`, resolving each parent

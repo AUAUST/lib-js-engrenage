@@ -2,7 +2,7 @@ import { filter } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { gateBookkeepingGroups } from "#workflows/gate/constants.ts";
-import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming.ts";
+import type { GateGroupTiming } from "#workflows/gate/types";
 
 /**
  * The `groups` that ran steps, in the order they started, leaving out the

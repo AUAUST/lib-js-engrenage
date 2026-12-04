@@ -4,7 +4,7 @@ import { isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import type { effectCeilingsSchema } from "#batiment/effects/config/schemas/effectCeilingsSchema.ts";
-import type { EffectCeilings } from "#batiment/effects/types/EffectCeilings.ts";
+import type { EffectCeilings } from "#batiment/effects/types";
 
 /**
  * The evaluation and invocation ceilings `stated` sets, a single level

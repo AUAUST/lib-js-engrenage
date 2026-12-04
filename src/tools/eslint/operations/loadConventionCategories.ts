@@ -2,7 +2,7 @@ import { iterable, object } from "@auaust/toolkit";
 
 import { loadLazy } from "#foundation/modules";
 import type { LoadedConfig } from "#project/config";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
+import type { Convention } from "#tools/eslint/ports";
 
 import * as builtInCategories from "#tools/eslint/conventions";
 

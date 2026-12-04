@@ -1,7 +1,7 @@
 import { checkPeerOrder } from "#batiment/structure/utils/checkPeerOrder.ts";
 import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { NamespaceStructure } from "#batiment/structure/types";
+import type { Directory } from "#types";
 
 /**
  * The directories `directory` may import: itself, those in lower layers of the

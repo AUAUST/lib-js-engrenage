@@ -18,10 +18,12 @@ import {
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
-import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
-import type { SkillDefinition } from "#metalbrain/runtimes/types/SkillDefinition.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { AgentRuntime } from "#metalbrain/runtimes/ports";
+import type {
+  ResolvedAgents,
+  SkillDefinition,
+} from "#metalbrain/runtimes/types";
+import type { Directory } from "#types";
 
 function isEngrenageSkillReference(reference: string): boolean {
   return relocateInstructionReference(reference).startsWith(

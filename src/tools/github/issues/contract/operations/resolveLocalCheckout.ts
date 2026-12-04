@@ -4,8 +4,8 @@ import { pathExists } from "#foundation/filesystem";
 import { findRepositoryRoot } from "#tools/git";
 import { gitDirectory } from "#tools/git/constants.ts";
 import { resolveCurrentRepository } from "#tools/github/issues/api";
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { IssueCheckout } from "#tools/github/issues/contract/types";
+import type { Directory } from "#types";
 
 export async function resolveLocalCheckout(
   root: Directory,

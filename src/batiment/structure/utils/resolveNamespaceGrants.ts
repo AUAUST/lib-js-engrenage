@@ -7,8 +7,7 @@ import type {
   NamespaceInstance,
   NamespaceRelation,
 } from "#batiment/scopes";
-import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
-import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
+import type { ImportCategory, ImportGrants } from "#batiment/structure/types";
 
 function capRelation(
   relation: NamespaceRelation | undefined,

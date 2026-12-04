@@ -8,7 +8,7 @@ import {
 } from "#tools/github";
 import type { WordCapKind, WordCaps } from "#metalbrain/facts";
 import type { WordCapFinding } from "#metalbrain/records";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const sectionKinds: Readonly<Partial<Record<string, WordCapKind>>> = {
   "Compass": "compass",

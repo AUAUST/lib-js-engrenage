@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * An environment whose modules another environment may import, named in the

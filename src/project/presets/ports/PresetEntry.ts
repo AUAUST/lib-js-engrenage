@@ -1,5 +1,5 @@
 import type { EntryShape } from "#foundation/extensions";
-import type { Trait } from "#project/presets/types/Trait.ts";
+import type { Trait } from "#project/presets/types";
 
 /**
  * A project preset, contributed to the `presets` slot: the traits and defaults

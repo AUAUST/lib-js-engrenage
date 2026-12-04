@@ -1,4 +1,4 @@
-import type { RoleRule } from "#tools/eslint/ports/RoleRule.ts";
+import type { RoleRule } from "#tools/eslint/ports";
 
 /**
  * Loads a role rule when lint builds the rules of the role it is keyed by.

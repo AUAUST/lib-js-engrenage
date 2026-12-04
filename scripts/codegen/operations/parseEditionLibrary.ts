@@ -23,9 +23,8 @@ import {
 
 import { map } from "@auaust/toolkit/array";
 
-import type { Library } from "#scripts/codegen/types/Library.ts";
-import type { LibraryDeclaration } from "#scripts/codegen/types/LibraryDeclaration.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Library, LibraryDeclaration } from "#scripts/codegen/types";
+import type { Directory } from "#types";
 
 function readMemberName(name: PropertyName | undefined): string | undefined {
   if (name == null) {

@@ -25,8 +25,7 @@ import {
   type StructureParent,
 } from "#batiment/structure";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { Directory, Glob } from "#types";
 
 const anyFile: Glob = "**";
 

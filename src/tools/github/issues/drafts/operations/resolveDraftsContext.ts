@@ -4,7 +4,7 @@ import {
 } from "#tools/github/issues/api";
 import { backlogFallbackHint } from "#tools/github/issues/drafts/constants.ts";
 import type { LoadedConfig } from "#project/config";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 export async function resolveDraftsContext(
   config: LoadedConfig,

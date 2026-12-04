@@ -2,9 +2,8 @@ import { getIndexFile } from "#batiment/roles";
 import { indexRoleName } from "#batiment/roles/constants.ts";
 import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 import { matchFileRole } from "#batiment/structure/utils/matchFileRole.ts";
-import type { Entity } from "#batiment/structure/types/Entity.ts";
-import type { LocatedEntity } from "#batiment/structure/types/LocatedEntity.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Entity, LocatedEntity } from "#batiment/structure/types";
+import type { Directory } from "#types";
 
 export function classifyEntityFile(
   name: string,

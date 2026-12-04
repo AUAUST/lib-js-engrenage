@@ -16,9 +16,11 @@ import { listPageSize } from "#tools/github/issues/reads/constants.ts";
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
 import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository.ts";
 import type { LoadedConfig } from "#project/config";
-import type { IssueSearch } from "#tools/github/issues/reads/types/IssueSearch.ts";
-import type { IssueSearchState } from "#tools/github/issues/reads/types/IssueSearchState.ts";
-import type { IssueSummary } from "#tools/github/issues/reads/types/IssueSummary.ts";
+import type {
+  IssueSearch,
+  IssueSearchState,
+  IssueSummary,
+} from "#tools/github/issues/reads/types";
 
 const locationSchema = object({
   number: number(),

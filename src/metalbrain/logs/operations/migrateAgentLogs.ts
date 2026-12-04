@@ -10,8 +10,7 @@ import {
   throwViolations,
 } from "#metalbrain/records";
 import type { Filesystem } from "#foundation/filesystem";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { File, Globs } from "#types";
 
 const linePattern = /^- (?<subject>.+?): (?<first>.+?) — (?<second>.+)$/u;
 

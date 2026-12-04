@@ -24,12 +24,9 @@ import { createPlugin } from "#tools/eslint/utils/createPlugin.ts";
 import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
 import type { ConfigContext, LoadedConfig } from "#project/config";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
-import type { Config } from "#tools/eslint/types/Config.ts";
-import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { Convention } from "#tools/eslint/ports";
+import type { Config, RoleRuleLoaders } from "#tools/eslint/types";
+import type { Directories, Directory, Glob } from "#types";
 
 async function readTypescriptFiles(
   config: LoadedConfig,

@@ -10,10 +10,12 @@ import {
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
-import type { SearchedRecord } from "#metalbrain/records/types/SearchedRecord.ts";
-import type { SimilarRecord } from "#metalbrain/records/types/SimilarRecord.ts";
-import type { Files } from "#types/Files.ts";
+import type {
+  RecordKind,
+  SearchedRecord,
+  SimilarRecord,
+} from "#metalbrain/records/types";
+import type { Files } from "#types";
 
 function namesFile(
   { kind, entry }: SearchedRecord,

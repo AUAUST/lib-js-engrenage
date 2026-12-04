@@ -4,7 +4,7 @@ import { sort } from "@auaust/toolkit/array";
 import { entries, hasOwn, keys, record } from "@auaust/toolkit/object";
 
 import type { JsonValue } from "#foundation/json";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 function sortByKey<Item extends readonly [string, unknown]>(items: Item[]) {
   return sort(items, ([a], [b]) => {

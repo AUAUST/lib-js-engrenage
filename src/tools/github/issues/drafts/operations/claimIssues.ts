@@ -25,7 +25,7 @@ import {
   resolveStem,
 } from "#tools/github/issues/reads";
 import type { LoadedConfig } from "#project/config";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 function toClaimedIssue(stem: string, context: DraftsContext) {
   const parsed = parseStem(stem);

@@ -29,8 +29,7 @@ import {
 import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
 import type { Reporter } from "#nexus/reports";
 import type { ConfigResolver } from "#project/config";
-import type { Execution } from "#project/environments/types/Execution.ts";
-import type { ResolvedExecution } from "#project/environments/types/ResolvedExecution.ts";
+import type { Execution, ResolvedExecution } from "#project/environments/types";
 
 const execution = object({
   globals: exactOptional(picklist(executionGlobals)),

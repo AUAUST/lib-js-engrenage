@@ -8,8 +8,8 @@ import {
   type ResolvedRoles,
 } from "#batiment/roles";
 import { indexRoleName } from "#batiment/roles/constants.ts";
-import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { NamedFileRole } from "#batiment/structure/types";
+import type { Globs } from "#types";
 
 function matchesAny(name: string, globs: Globs) {
   return globs.some((glob) => matchesGlob(name, glob));

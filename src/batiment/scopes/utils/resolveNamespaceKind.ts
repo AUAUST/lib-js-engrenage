@@ -2,9 +2,8 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { findMetafileField } from "#batiment/scopes/utils/findMetafileField.ts";
 import type { OptionSource, StructureDiagnostic } from "#batiment/report";
-import type { NamespaceKind } from "#batiment/scopes/ports/NamespaceKind.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { NamespaceKind } from "#batiment/scopes/ports";
+import type { Directory, File } from "#types";
 
 interface NamespaceMetafile {
   readonly file: File;

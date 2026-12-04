@@ -1,6 +1,5 @@
 import type { NamespaceImportsInput } from "#batiment/scopes/types/NamespaceImportsInput.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * The `.namespace.json` of a top-level namespace, with the kind it names, the

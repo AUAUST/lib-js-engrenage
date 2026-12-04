@@ -2,7 +2,7 @@ import { posix } from "node:path";
 
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
 import type { NamespaceStructure, StructureNode } from "#batiment/structure";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export function locateDomain(
   { dirs }: NamespaceStructure,

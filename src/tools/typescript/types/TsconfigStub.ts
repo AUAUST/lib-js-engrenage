@@ -1,5 +1,5 @@
 import type { TsconfigTarget } from "#project/tsconfig";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export interface TsconfigStub {
   readonly file: File;

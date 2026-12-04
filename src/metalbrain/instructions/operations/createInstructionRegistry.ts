@@ -9,11 +9,13 @@ import {
   instructionDirectories,
   metalbrain,
 } from "#metalbrain/instructions/constants.ts";
-import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry.ts";
-import type { ContributedInstruction } from "#metalbrain/instructions/types/ContributedInstruction.ts";
-import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind.ts";
-import type { InstructionRegistry } from "#metalbrain/instructions/types/InstructionRegistry.ts";
-import type { File } from "#types/File.ts";
+import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type {
+  ContributedInstruction,
+  InstructionKind,
+  InstructionRegistry,
+} from "#metalbrain/instructions/types";
+import type { File } from "#types";
 
 interface ShippedFile {
   readonly file: File;

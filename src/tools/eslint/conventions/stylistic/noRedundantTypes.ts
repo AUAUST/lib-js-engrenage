@@ -2,7 +2,7 @@ import { includes } from "@auaust/toolkit/array";
 
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
-import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor.ts";
+import type { ReportDescriptor } from "#tools/eslint/types";
 
 const inlineLiteralNodeTypes: readonly string[] = [
   "TSLiteralType",

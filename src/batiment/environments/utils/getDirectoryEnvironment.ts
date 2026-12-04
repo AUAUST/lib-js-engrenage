@@ -3,8 +3,8 @@ import { posix } from "node:path";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
-import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { EnvironmentPlacements } from "#batiment/environments/types";
+import type { Directory } from "#types";
 
 /**
  * The environment of the nearest directory placement at or above `dir`,

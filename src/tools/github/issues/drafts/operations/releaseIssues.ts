@@ -14,8 +14,10 @@ import {
   resolveStem,
 } from "#tools/github/issues/reads";
 import type { LoadedConfig } from "#project/config";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
-import type { ReleasedIssue } from "#tools/github/issues/drafts/types/ReleasedIssue.ts";
+import type {
+  DraftsContext,
+  ReleasedIssue,
+} from "#tools/github/issues/drafts/types";
 
 // @debt duplicates `claimIssues`' stem resolution and existing-draft check, which already differ from `toClaimedIssue`'s; a shared resolver would own both.
 function toReleasedNumber(

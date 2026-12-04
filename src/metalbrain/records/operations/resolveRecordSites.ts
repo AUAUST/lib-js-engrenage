@@ -1,6 +1,6 @@
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordSiteContext } from "#metalbrain/records/types/RecordSiteContext.ts";
+import type { RecordSiteContext } from "#metalbrain/records/types";
 
 // @debt settles each value and collects the refusals as `locateRecords` and `resolveStemArguments` do; one helper settling a list into results and reasons could serve all three
 /**

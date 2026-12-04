@@ -3,8 +3,8 @@ import { array, object, picklist, string, type GenericSchema } from "valibot";
 import { readTextFile } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
-import type { File } from "#types/File.ts";
-import type { GateStamp } from "#workflows/gate/types/GateStamp.ts";
+import type { File } from "#types";
+import type { GateStamp } from "#workflows/gate/types";
 
 // @debt the stamp shape is written twice, as `GateStamp` and as this schema, which the annotation checks only loosely against it
 const stampsSchema: GenericSchema<unknown, GateStamp[]> = array(

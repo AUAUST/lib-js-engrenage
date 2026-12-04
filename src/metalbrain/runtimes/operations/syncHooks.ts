@@ -12,9 +12,8 @@ import { validate } from "#foundation/options";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { HookDefinition } from "#metalbrain/runtimes/types/HookDefinition.ts";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
-import type { File } from "#types/File.ts";
+import type { HookDefinition, HookRoots } from "#metalbrain/runtimes/types";
+import type { File } from "#types";
 
 const hooksSchema = optional(
   record(

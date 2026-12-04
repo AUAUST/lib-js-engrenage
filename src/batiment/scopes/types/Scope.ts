@@ -1,5 +1,5 @@
 import type { NamespaceInstance } from "#batiment/scopes/types/NamespaceInstance.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export interface Scope {
   readonly key: string;

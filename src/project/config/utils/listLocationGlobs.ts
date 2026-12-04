@@ -1,5 +1,5 @@
-import type { FileLocation } from "#project/config/types/FileLocation.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { FileLocation } from "#project/config/types";
+import type { Globs } from "#types";
 
 export function listLocationGlobs(location: FileLocation): Globs {
   if ("globs" in location) {

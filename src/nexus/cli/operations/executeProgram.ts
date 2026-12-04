@@ -7,9 +7,11 @@ import { loadCommandFunction } from "#nexus/cli/operations/loadCommandFunction.t
 import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
 import { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
 import { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
-import type { Resolution } from "#nexus/cli/types/Resolution.ts";
+import type {
+  CommandDeclaration,
+  ProgramDeclaration,
+  Resolution,
+} from "#nexus/cli/types";
 
 function joinErrors(errors: readonly CommandUsageError[]): CommandUsageError {
   const [first, ...others] = errors;

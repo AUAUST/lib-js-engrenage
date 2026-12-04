@@ -15,8 +15,7 @@ import { accessByVisibility } from "#project/package/constants.ts";
 import { configFile } from "#tools/changesets/constants.ts";
 import { npmrcFile } from "#tools/pnpm/constants.ts";
 import type { LoadedConfig } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 interface Publishing {
   published: boolean;

@@ -5,7 +5,7 @@ import {
   type DraftReference,
 } from "#tools/github/issues/reads";
 import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 function parseSlug(argument: string): DraftReference | undefined {
   const dot = argument.lastIndexOf(".");

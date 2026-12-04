@@ -21,10 +21,8 @@ import {
 } from "#foundation/filesystem";
 import { createAccessors } from "#foundation/options";
 import { noInputsDiagnostic } from "#project/tsconfig/constants.ts";
-import type { Paths } from "#project/tsconfig/types/Paths.ts";
-import type { Tsconfig } from "#project/tsconfig/types/Tsconfig.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Paths, Tsconfig } from "#project/tsconfig/types";
+import type { Directory, File } from "#types";
 
 interface Compiler {
   readonly formatDiagnostics: typeof formatDiagnostics;

@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { NamespaceKind } from "#batiment/scopes/ports/NamespaceKind.ts";
-import type { NamespaceKindPreset } from "#batiment/scopes/types/NamespaceKindPreset.ts";
+import type { NamespaceKind } from "#batiment/scopes/ports";
+import type { NamespaceKindPreset } from "#batiment/scopes/types";
 
 /**
  * Creates a namespace kind preset declaring a kind with `defaults`, for a project

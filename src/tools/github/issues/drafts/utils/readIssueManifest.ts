@@ -15,8 +15,10 @@ import {
 import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
+import type {
+  DraftsContext,
+  ManifestTarget,
+} from "#tools/github/issues/drafts/types";
 
 function readState({ state, stateReason }: FetchedIssue) {
   if (state === "open") {

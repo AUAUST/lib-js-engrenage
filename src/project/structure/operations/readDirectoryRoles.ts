@@ -5,7 +5,7 @@ import { readEnvironmentRoles } from "#project/structure/operations/readEnvironm
 import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments.ts";
 import type { NamespaceRoles } from "#batiment/roles";
 import type { ConfigResolver } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const projectRoot = ".";
 

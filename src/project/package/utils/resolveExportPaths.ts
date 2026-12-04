@@ -1,8 +1,7 @@
 import { entries } from "@auaust/toolkit/object";
 
 import type { Paths } from "#project/tsconfig";
-import type { File } from "#types/File.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { File, PackageName } from "#types";
 
 /**
  * Maps each exposed subpath to the specifier consumers import it by, `.` to

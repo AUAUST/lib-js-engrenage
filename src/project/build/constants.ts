@@ -10,7 +10,7 @@ import {
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { stateDirectory } from "#project/config/constants.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export const emittedManifestFile = "emitted.json";
 

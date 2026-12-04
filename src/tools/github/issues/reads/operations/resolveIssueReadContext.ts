@@ -5,7 +5,7 @@ import {
 } from "#tools/github/issues/api";
 import { issueCache } from "#tools/github/issues/reads/constants.ts";
 import type { LoadedConfig } from "#project/config";
-import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext.ts";
+import type { IssueReadContext } from "#tools/github/issues/reads/types";
 
 /**
  * What reads need from `config`, with one GitHub client created on first use.

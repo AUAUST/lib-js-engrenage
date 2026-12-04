@@ -1,11 +1,13 @@
-import type { Contribution } from "#foundation/extensions/types/Contribution.ts";
-import type { DeclarationOf } from "#foundation/extensions/types/DeclarationOf.ts";
-import type { EntryOf } from "#foundation/extensions/types/EntryOf.ts";
-import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape.ts";
-import type { KindOf } from "#foundation/extensions/types/KindOf.ts";
-import type { OwnedDeclaration } from "#foundation/extensions/types/OwnedDeclaration.ts";
-import type { PayloadOf } from "#foundation/extensions/types/PayloadOf.ts";
-import type { SlotOf } from "#foundation/extensions/types/SlotOf.ts";
+import type {
+  Contribution,
+  DeclarationOf,
+  EntryOf,
+  ExtensionShape,
+  KindOf,
+  OwnedDeclaration,
+  PayloadOf,
+  SlotOf,
+} from "#foundation/extensions/types";
 
 /**
  * The extensions collected together, answering who declares each key of a kind

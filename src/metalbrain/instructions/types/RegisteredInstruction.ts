@@ -1,5 +1,5 @@
-import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry.ts";
-import type { File } from "#types/File.ts";
+import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type { File } from "#types";
 
 /**
  * An instruction registry entry resolved to its Markdown body.

@@ -1,5 +1,5 @@
 import type { Conventions } from "#project/format";
-import type { Options } from "#tools/prettier/types/Options.ts";
+import type { Options } from "#tools/prettier/types";
 
 export function mapConventions({
   indent,

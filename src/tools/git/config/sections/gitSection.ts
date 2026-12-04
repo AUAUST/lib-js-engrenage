@@ -11,8 +11,8 @@ import { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot.ts"
 import { listExcludeFiles } from "#tools/git/operations/listExcludeFiles.ts";
 import { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs.ts";
 import { listNestedIgnoreFiles } from "#tools/git/operations/listNestedIgnoreFiles.ts";
-import type { ResolvedGit } from "#tools/git/types/ResolvedGit.ts";
-import type { File } from "#types/File.ts";
+import type { ResolvedGit } from "#tools/git/types";
+import type { File } from "#types";
 
 export const gitSection = declareSection({
   declaration: gitSchema,

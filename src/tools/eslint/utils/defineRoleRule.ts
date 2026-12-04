@@ -1,5 +1,5 @@
 import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta.ts";
-import type { RoleRule } from "#tools/eslint/ports/RoleRule.ts";
+import type { RoleRule } from "#tools/eslint/ports";
 
 /**
  * Builds a role rule of type `problem`, taking no options.

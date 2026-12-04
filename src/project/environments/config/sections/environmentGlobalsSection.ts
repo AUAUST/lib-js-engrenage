@@ -8,7 +8,7 @@ import { resolveDataFile } from "#foundation/data";
 import { readJsonFile } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
-import type { EnvironmentGlobals } from "#project/environments/types/EnvironmentGlobals.ts";
+import type { EnvironmentGlobals } from "#project/environments/types";
 
 const hostSchema = strictObject({
   aliases: array(string()),

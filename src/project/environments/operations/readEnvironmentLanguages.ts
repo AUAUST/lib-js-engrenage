@@ -1,7 +1,7 @@
 import { memoizeByContext, type ConfigResolver } from "#project/config";
 import { selectLanguages } from "#project/environments/operations/selectLanguages.ts";
 import type { RegisteredEnvironment } from "#batiment/environments";
-import type { EnvironmentLanguage } from "#project/environments/types/EnvironmentLanguage.ts";
+import type { EnvironmentLanguage } from "#project/environments/types";
 
 const readsFor = memoizeByContext(() => {
   return new Map<string, Promise<readonly EnvironmentLanguage[]>>();

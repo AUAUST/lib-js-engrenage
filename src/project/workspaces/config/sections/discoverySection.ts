@@ -4,7 +4,7 @@ import { declareSection } from "#foundation/options";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { DiscoveredWorkspace } from "#batiment/scopes";
 import type { ConfigResolver } from "#project/config";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 export const discoverySection = declareSection({
   async resolve(

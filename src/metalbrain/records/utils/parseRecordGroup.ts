@@ -22,8 +22,7 @@ import { parse as parseYaml } from "yaml";
 
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
-import type { RecordFieldType } from "#metalbrain/records/types/RecordFieldType.ts";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordFieldType, RecordKind } from "#metalbrain/records/types";
 
 type FieldValue = string | readonly string[];
 

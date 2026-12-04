@@ -1,4 +1,4 @@
-import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
+import type { ConfigContext } from "#project/config/types";
 
 export function memoizeByContext<Value>(
   create: (context: ConfigContext) => Value,

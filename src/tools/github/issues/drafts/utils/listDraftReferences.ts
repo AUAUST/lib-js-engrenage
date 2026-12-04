@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
+import type { DraftManifest } from "#tools/github/issues/drafts/types";
 
 export function listDraftReferences(
   entries: DraftManifest["subIssues"],

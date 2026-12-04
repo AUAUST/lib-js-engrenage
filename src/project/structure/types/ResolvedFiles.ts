@@ -1,4 +1,4 @@
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 export interface ResolvedFiles {
   readonly generated: Globs;

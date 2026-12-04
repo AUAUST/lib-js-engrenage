@@ -1,5 +1,5 @@
 import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { CommandDeclaration } from "#nexus/cli/types";
 
 /**
  * Describes what a command takes after its name as usage text, such as

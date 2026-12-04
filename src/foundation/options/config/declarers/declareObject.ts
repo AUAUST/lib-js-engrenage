@@ -4,14 +4,15 @@ import { isPlainObject, isString, object } from "@auaust/toolkit";
 
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
-import type { Declaration } from "#foundation/options/ports/Declaration.ts";
-import type { Default } from "#foundation/options/ports/Default.ts";
-import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries.ts";
-import type { Description } from "#foundation/options/types/Description.ts";
-import type { ObjectContext } from "#foundation/options/types/ObjectContext.ts";
-import type { ObjectDeclaration } from "#foundation/options/types/ObjectDeclaration.ts";
-import type { ObjectInput } from "#foundation/options/types/ObjectInput.ts";
-import type { ObjectResolution } from "#foundation/options/types/ObjectResolution.ts";
+import type { Declaration, Default } from "#foundation/options/ports";
+import type {
+  DeclarationEntries,
+  Description,
+  ObjectContext,
+  ObjectDeclaration,
+  ObjectInput,
+  ObjectResolution,
+} from "#foundation/options/types";
 
 /**
  * Declares an object option resolving each of `entries` from its key, and

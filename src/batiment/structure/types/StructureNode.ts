@@ -6,9 +6,7 @@ import type { StructureMirror } from "#batiment/structure/types/StructureMirror.
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
 import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";
 import type { UnclassifiedReason } from "#batiment/structure/types/UnclassifiedReason.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, File, Globs } from "#types";
 
 /**
  * One directory of an environment's structure, with the options its declaration

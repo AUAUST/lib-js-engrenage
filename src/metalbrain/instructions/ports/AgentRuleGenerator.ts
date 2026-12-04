@@ -1,7 +1,7 @@
 import type { EntryShape } from "#foundation/extensions";
 import type { Lazy } from "#foundation/modules";
 import type { GeneratedRule } from "#metalbrain/instructions/ports/GeneratedRule.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Lists the rules to write, given the host's input and the rules directory;

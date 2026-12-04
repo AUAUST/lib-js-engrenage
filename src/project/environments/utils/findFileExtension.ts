@@ -1,4 +1,4 @@
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * The longest of `extensions` that `file` ends with.

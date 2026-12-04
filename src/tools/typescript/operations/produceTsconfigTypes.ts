@@ -13,7 +13,7 @@ import type { JsonEdit } from "#foundation/json";
 import type { Reporter } from "#nexus/reports";
 import type { LoadedConfig } from "#project/config";
 import type { ResolvedExecution } from "#project/environments";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const apiTypesPrefix = `${engrenage}/apis/`;
 

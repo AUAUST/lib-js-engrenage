@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 
 import { isMissingError } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export async function listAgentSessions(
   directory: Directory,

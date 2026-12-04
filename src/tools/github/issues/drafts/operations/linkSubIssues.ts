@@ -1,6 +1,6 @@
 import { splitRepository, type GithubAccess } from "#tools/github/issues/api";
 import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
-import type { IssueLookup } from "#tools/github/issues/drafts/apis/IssueLookup.ts";
+import type { IssueLookup } from "#tools/github/issues/drafts/apis";
 import type { IssueWriteRecorder } from "#tools/github/issues/reads";
 
 function includes(list: readonly IssueLocation[], location: IssueLocation) {

@@ -1,5 +1,5 @@
 import type { OptionSource } from "#batiment/report";
-import type { Glob } from "#types/Glob.ts";
+import type { Glob } from "#types";
 
 export interface WorkspaceExpectation {
   readonly glob: Glob;

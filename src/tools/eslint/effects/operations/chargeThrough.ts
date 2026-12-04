@@ -1,7 +1,9 @@
-import type { EffectCharge } from "#tools/eslint/effects/types/EffectCharge.ts";
-import type { LocalCall } from "#tools/eslint/effects/types/LocalCall.ts";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type {
+  EffectCharge,
+  LocalCall,
+  PendingCharge,
+  SyntaxNode,
+} from "#tools/eslint/effects/types";
 
 /**
  * Charges at evaluation, at `call`'s site, what the local function or class it

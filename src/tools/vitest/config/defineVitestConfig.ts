@@ -1,10 +1,8 @@
 import { createDefiner, type LoadedConfig } from "#project/config";
 import { createViteConfigFn, type ConfigEnv } from "#tools/vite";
 import { createVitestLayer } from "#tools/vitest/operations/createVitestLayer.ts";
-import type { Config } from "#tools/vitest/types/Config.ts";
-import type { ConfigFn } from "#tools/vitest/types/ConfigFn.ts";
-import type { Options } from "#tools/vitest/types/Options.ts";
-import type { Resolvable } from "#types/Resolvable.ts";
+import type { Config, ConfigFn, Options } from "#tools/vitest/types";
+import type { Resolvable } from "#types";
 
 /**
  * Returns a Vite config function adding engrenage's Vitest config to the Vite

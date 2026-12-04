@@ -1,7 +1,7 @@
 import { runGenerator } from "#project/generators/operations/runGenerator.ts";
 import type { GateResult } from "#project/gate";
-import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { ResolvedGenerator } from "#project/generators/types";
+import type { Directory } from "#types";
 
 /**
  * Runs `generators` one after another, stopping at the first that fails and

@@ -1,6 +1,8 @@
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
-import type { NamespaceDirectory } from "#batiment/structure/types/NamespaceDirectory.ts";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type {
+  NamespaceDirectory,
+  NamespaceStructure,
+} from "#batiment/structure/types";
 
 export function getRootDirectory(
   structure: Pick<NamespaceStructure, "dirs" | "root">,

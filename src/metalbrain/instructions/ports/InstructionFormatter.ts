@@ -1,4 +1,4 @@
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Generated instruction `content` as the host formats it for the file at `path`,

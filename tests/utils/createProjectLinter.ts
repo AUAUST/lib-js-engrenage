@@ -6,6 +6,15 @@ import { isString } from "@auaust/toolkit";
 
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
+function selectRules(ruleId: string | ((ruleId: string) => boolean)) {
+  return (candidate: string | null | undefined): boolean => {
+    return (
+      candidate != null &&
+      (isString(ruleId) ? candidate === ruleId : ruleId(candidate))
+    );
+  };
+}
+
 export async function createProjectLinter(
   config: string,
   files: Readonly<Record<string, string>> = {},
@@ -29,13 +38,18 @@ export async function createProjectLinter(
     ...files,
   });
 
+  const overrideConfig = await createEslintConfig(
+    await loadConfig(project.root),
+    {
+      typeAware: false,
+      ...options,
+    },
+  );
+
   const eslint = new ESLint({
     cwd: project.root,
     overrideConfigFile: true,
-    overrideConfig: await createEslintConfig(await loadConfig(project.root), {
-      typeAware: false,
-      ...options,
-    }),
+    overrideConfig,
   });
 
   async function lint(
@@ -45,17 +59,42 @@ export async function createProjectLinter(
   ): Promise<Linter.LintMessage[]> {
     const filePath = project.resolve(file);
 
+    const isSelected = selectRules(ruleId);
+
     const [result] = source === undefined
       ? await eslint.lintFiles([filePath])
       : await eslint.lintText(source, { filePath });
 
     return (result?.messages ?? []).filter((message) => {
-      return (
-        message.ruleId != null &&
-        (isString(ruleId) ? message.ruleId === ruleId : ruleId(message.ruleId))
-      );
+      return isSelected(message.ruleId);
     });
   }
 
-  return { lint, project };
+  async function fix(
+    file: string,
+    ruleId: string | ((ruleId: string) => boolean),
+    source: string,
+  ): Promise<string> {
+    const isSelected = selectRules(ruleId);
+
+    const fixer = new ESLint({
+      cwd: project.root,
+      overrideConfigFile: true,
+      overrideConfig,
+      fix: true,
+      ruleFilter: (rule) => isSelected(rule.ruleId),
+    });
+
+    const [result] = await fixer.lintText(source, {
+      filePath: project.resolve(file),
+    });
+
+    return result?.output ?? source;
+  }
+
+  return {
+    lint,
+    fix,
+    project,
+  };
 }

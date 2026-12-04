@@ -7,7 +7,7 @@ import { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeil
 import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
 import type { ResolvedEffects } from "#batiment/effects";
 import type { ResolvedRoleContract, ResolvedRoles } from "#batiment/roles";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
+import type { ResolvedStructure } from "#batiment/structure/types";
 
 interface RoleRow {
   name: string;

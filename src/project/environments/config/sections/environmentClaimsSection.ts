@@ -8,7 +8,7 @@ import { getOptionsKey } from "#project/environments/utils/getOptionsKey.ts";
 import { readInputDirs } from "#project/environments/utils/readInputDirs.ts";
 import type { EnvironmentClaim } from "#batiment/scopes";
 import type { ConfigResolver } from "#project/config";
-import type { Directories } from "#types/Directories.ts";
+import type { Directories } from "#types";
 
 const adjustedItems = optional(union([string(), array(string())]));
 

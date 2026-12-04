@@ -4,9 +4,7 @@ import { entries } from "@auaust/toolkit/object";
 
 import { readManifestRepository } from "#tools/github/issues/api/operations/readManifestRepository.ts";
 import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { PackageName } from "#types/PackageName.ts";
-import type { PackageNames } from "#types/PackageNames.ts";
+import type { Directory, PackageName, PackageNames } from "#types";
 
 function splitPackageName(name: PackageName) {
   const [

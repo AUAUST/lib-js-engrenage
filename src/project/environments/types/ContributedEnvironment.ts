@@ -1,5 +1,5 @@
 import type { NamespaceKind } from "#batiment/scopes";
-import type { ResolvedEnvironment } from "#project/environments/ports/ResolvedEnvironment.ts";
+import type { ResolvedEnvironment } from "#project/environments/ports";
 import type { ContributedEnvironmentEntry } from "#project/environments/types/ContributedEnvironmentEntry.ts";
 
 export interface ContributedEnvironment extends ContributedEnvironmentEntry {

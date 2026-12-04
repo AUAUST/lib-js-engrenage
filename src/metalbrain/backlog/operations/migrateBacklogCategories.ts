@@ -15,7 +15,7 @@ import {
 import { createRecordId, listRecordIds } from "#metalbrain/records";
 import { recordFileExtension } from "#metalbrain/records/constants.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 type LegacyValue = string | readonly string[];
 

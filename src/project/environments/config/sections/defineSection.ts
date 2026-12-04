@@ -1,7 +1,7 @@
 import { declareSection } from "#foundation/options";
 import { defineSchema } from "#project/environments/config/schemas/defineSchema.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ResolvedDefine } from "#project/environments/types/ResolvedDefine.ts";
+import type { ResolvedDefine } from "#project/environments/types";
 
 export const defineSection = declareSection({
   declaration: defineSchema,

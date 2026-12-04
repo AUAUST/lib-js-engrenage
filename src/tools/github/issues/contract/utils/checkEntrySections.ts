@@ -7,8 +7,10 @@ import {
   entrySections,
   entrySubsectionLeadLimit,
 } from "#tools/github/issues/contract/constants.ts";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
+import type {
+  IssueFinding,
+  ParsedIssueBody,
+} from "#tools/github/issues/contract/types";
 
 const subsectionDepth = 3;
 

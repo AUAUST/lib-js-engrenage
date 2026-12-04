@@ -2,8 +2,8 @@ import { every, find } from "@auaust/toolkit/array";
 
 import { workflowSetNames, workflowSets } from "#tools/github/constants.ts";
 import type { ResolvedTraits } from "#project/presets";
-import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { WorkflowSetName } from "#tools/github/types";
+import type { PackageName } from "#types";
 
 export function resolveWorkflowSet({
   traits,

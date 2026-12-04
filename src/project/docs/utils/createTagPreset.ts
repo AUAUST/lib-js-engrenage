@@ -1,7 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
-import type { TagPreset } from "#project/docs/types/TagPreset.ts";
+import type { TagDeclaration, TagPreset } from "#project/docs/types";
 
 /**
  * Creates a tag preset declaring a tag with `defaults`, for a project or an

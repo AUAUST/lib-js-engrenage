@@ -4,8 +4,7 @@ import { listReferences } from "#metalbrain/instructions/utils/listReferences.ts
 import { relocateInstructionReference } from "#metalbrain/instructions/utils/relocateInstructionReference.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { Reporter } from "#nexus/reports";
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, Globs } from "#types";
 
 // @debt a snippet named after a fragment's `formerly` name, a renamed rule or skill, stays silent although no marker names it anymore
 async function warnFormerSnippets(config: {

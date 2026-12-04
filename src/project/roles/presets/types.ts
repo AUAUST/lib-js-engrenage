@@ -9,5 +9,6 @@ export const types = createRolePreset({
   purpose: "Types only, one per module.",
   exports: { values: "none", types: "named-match" },
   typeOnly: true,
+  index: true,
   docs: "helper",
 });

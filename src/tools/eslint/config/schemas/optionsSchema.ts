@@ -12,7 +12,7 @@ import { isBoolean, isFunction, isPlainObject } from "@auaust/toolkit";
 import { every } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
-import type { RoleRuleLoader } from "#tools/eslint/types/RoleRuleLoader.ts";
+import type { RoleRuleLoader } from "#tools/eslint/types";
 
 import type * as conventionCategories from "#tools/eslint/conventions";
 

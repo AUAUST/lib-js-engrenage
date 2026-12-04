@@ -1,5 +1,7 @@
-import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning.ts";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type {
+  ContractMeaning,
+  IssueFinding,
+} from "#tools/github/issues/contract/types";
 
 /**
  * Finds a segment listed directly in a segment's sub-issues.

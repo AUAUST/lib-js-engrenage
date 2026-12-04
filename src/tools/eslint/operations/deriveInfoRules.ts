@@ -5,7 +5,7 @@ import { keys } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/options";
 import { infoRulesSetting } from "#tools/eslint/constants.ts";
-import type { Config } from "#tools/eslint/types/Config.ts";
+import type { Config } from "#tools/eslint/types";
 
 /**
  * Lists, sorted, the rules an ESLint config array sets to `info` in its last

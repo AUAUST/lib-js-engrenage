@@ -1,7 +1,9 @@
 import { listProseLines } from "#foundation/markdown";
-import type { HintPattern } from "#metalbrain/instructions/types/HintPattern.ts";
-import type { InstructionHint } from "#metalbrain/instructions/types/InstructionHint.ts";
-import type { File } from "#types/File.ts";
+import type {
+  HintPattern,
+  InstructionHint,
+} from "#metalbrain/instructions/types";
+import type { File } from "#types";
 
 const parenthesisPattern = /\(([^()]*)\)/g;
 

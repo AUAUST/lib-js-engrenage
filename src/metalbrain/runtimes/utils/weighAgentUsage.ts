@@ -1,5 +1,5 @@
 import { tokenWeights } from "#metalbrain/runtimes/constants.ts";
-import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage.ts";
+import type { AgentModelUsage } from "#metalbrain/runtimes/types";
 
 /**
  * `entries`' tokens in the units `tokenWeights` sets, a measure of cost that

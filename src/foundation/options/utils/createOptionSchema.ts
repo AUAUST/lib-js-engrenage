@@ -8,8 +8,8 @@ import {
 } from "valibot";
 
 import { describeDefault } from "#foundation/options/utils/describeDefault.ts";
-import type { Default } from "#foundation/options/ports/Default.ts";
-import type { Description } from "#foundation/options/types/Description.ts";
+import type { Default } from "#foundation/options/ports";
+import type { Description } from "#foundation/options/types";
 
 /**
  * Wraps `core` into an option's schema, its description ending with the

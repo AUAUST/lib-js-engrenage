@@ -1,7 +1,7 @@
 import { join } from "@auaust/toolkit/array";
 
 import { dataEntry, tableEntry, type DataEntry } from "#nexus/reports";
-import type { HelpUnavailable } from "#nexus/cli/types/HelpUnavailable.ts";
+import type { HelpUnavailable } from "#nexus/cli/types";
 
 /**
  * The entry listing `unavailable`, the commands a help lists apart: their value

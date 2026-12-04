@@ -1,7 +1,7 @@
 import { declareSection } from "#foundation/options";
 import { selectEntry, type ConfigResolver } from "#project/config";
 import { formatSchema } from "#project/format/config/schemas/formatSchema.ts";
-import type { FormatterEntry } from "#project/format/ports/FormatterEntry.ts";
+import type { FormatterEntry } from "#project/format/ports";
 
 export const formatterSection = declareSection({
   declaration: formatSchema,

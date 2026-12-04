@@ -3,8 +3,10 @@ import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
 import { isText } from "#metalbrain/runtimes/hooks/utils/isText.ts";
 import { measureContext } from "#metalbrain/runtimes/hooks/utils/measureContext.ts";
 import { parseTranscriptLine } from "#metalbrain/runtimes/hooks/utils/parseTranscriptLine.ts";
-import type { AssistantMessage } from "#metalbrain/runtimes/types/AssistantMessage.ts";
-import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens.ts";
+import type {
+  AssistantMessage,
+  MessageTokens,
+} from "#metalbrain/runtimes/types";
 
 const syntheticModel = "<synthetic>";
 

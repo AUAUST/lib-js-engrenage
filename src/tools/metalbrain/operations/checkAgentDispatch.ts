@@ -11,7 +11,7 @@ import {
 } from "#tools/github";
 import { readLinkedCheckouts } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const firstLinePattern = /^(Issue|Draft):[ \t]*(.*?)[ \t]*\r?(?:\n|$)/;
 

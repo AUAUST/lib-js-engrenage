@@ -1,5 +1,4 @@
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
-import type { RunSettings } from "#nexus/cli/types/RunSettings.ts";
+import type { ProgramDeclaration, RunSettings } from "#nexus/cli/types";
 
 /**
  * A program a launch runs, with the settings it runs with.

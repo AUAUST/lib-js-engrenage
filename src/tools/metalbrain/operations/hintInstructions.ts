@@ -4,7 +4,7 @@ import {
 } from "#metalbrain/instructions";
 import { listChangedLines, type ChangedLines } from "#tools/git";
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 async function readInstruction(
   config: LoadedConfig,

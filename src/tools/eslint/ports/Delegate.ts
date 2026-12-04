@@ -1,6 +1,6 @@
 import type { Rule } from "eslint";
 
-import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor.ts";
+import type { ReportDescriptor } from "#tools/eslint/types";
 
 /**
  * An upstream rule re-registered under engrenage's plugin, its reports and fixes

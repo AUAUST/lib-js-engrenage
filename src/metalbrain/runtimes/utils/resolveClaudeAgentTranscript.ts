@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Where Claude Code writes a subagent's transcript, for hook payloads omitting it.

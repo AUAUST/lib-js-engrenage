@@ -1,4 +1,4 @@
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 /**
  * Whether a top-level namespace is active, and the globs of the files at the

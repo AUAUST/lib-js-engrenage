@@ -1,7 +1,7 @@
 import { resolveWithin } from "#foundation/filesystem";
 import { runGateProcess, type GateResult } from "#project/gate";
-import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { ResolvedGenerator } from "#project/generators/types";
+import type { Directory } from "#types";
 
 /**
  * Runs the generator's command in its scope's directory, naming the

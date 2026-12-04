@@ -8,7 +8,7 @@ import { validate } from "#foundation/options";
 import { readCommittedFile, readRenamedFiles } from "#tools/git";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges, GateResult } from "#project/gate";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 const suppressionsSchema = record(
   string(),

@@ -1,9 +1,11 @@
 import { ShellSyntaxError } from "#foundation/shell";
 import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite.ts";
 import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls.ts";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
-import type { DirectIssueCall } from "#tools/github/issues/contract/types/DirectIssueCall.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  ContractNames,
+  DirectIssueCall,
+} from "#tools/github/issues/contract/types";
+import type { Directory } from "#types";
 
 const tool = "pnpm metalbrain planning issue";
 

@@ -16,10 +16,12 @@ import { parseThoroughnessState } from "#metalbrain/runtimes/hooks/utils/parseTh
 import { parseTranscriptLine } from "#metalbrain/runtimes/hooks/utils/parseTranscriptLine.ts";
 import { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText.ts";
 import { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript.ts";
-import type { HookAction } from "#metalbrain/runtimes/types/HookAction.ts";
-import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessLevel.ts";
-import type { ThoroughnessState } from "#metalbrain/runtimes/types/ThoroughnessState.ts";
-import type { File } from "#types/File.ts";
+import type {
+  HookAction,
+  ThoroughnessLevel,
+  ThoroughnessState,
+} from "#metalbrain/runtimes/types";
+import type { File } from "#types";
 
 async function readState(file: File): Promise<ThoroughnessState | undefined> {
   try {

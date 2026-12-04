@@ -5,10 +5,12 @@ import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBo
 import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
 import { hasSection } from "#tools/github/issues/contract/utils/hasSection.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
-import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning.ts";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
-import type { IssueContract } from "#tools/github/issues/contract/types/IssueContract.ts";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
+import type {
+  ContractMeaning,
+  ContractNames,
+  IssueContract,
+  IssueFinding,
+} from "#tools/github/issues/contract/types";
 
 export function checkIssueContract(
   body: string,

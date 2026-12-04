@@ -4,10 +4,7 @@ import type { PackageType } from "#project/package/types/PackageType.ts";
 import type { Person } from "#project/package/types/Person.ts";
 import type { PublishAccess } from "#project/package/types/PublishAccess.ts";
 import type { SubpathImports } from "#project/package/types/SubpathImports.ts";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
-import type { PackageName } from "#types/PackageName.ts";
-import type { PackageNames } from "#types/PackageNames.ts";
+import type { File, Globs, PackageName, PackageNames } from "#types";
 
 /**
  * The project's package manifest, each field validated on first access and failing

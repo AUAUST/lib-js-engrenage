@@ -1,4 +1,4 @@
-import type { EdgeSort } from "#foundation/extensions/types/EdgeSort.ts";
+import type { EdgeSort } from "#foundation/extensions/types";
 
 interface Node<Item> {
   readonly item: Item;

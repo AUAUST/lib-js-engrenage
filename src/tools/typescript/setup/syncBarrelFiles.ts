@@ -5,8 +5,8 @@ import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarre
 import { listBarrelCandidates } from "#tools/typescript/operations/listBarrelCandidates.ts";
 import { planBarrels } from "#tools/typescript/operations/planBarrels.ts";
 import type { LoadedConfig } from "#project/config";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
-import type { File } from "#types/File.ts";
+import type { BarrelExport } from "#tools/typescript/types";
+import type { File } from "#types";
 
 // @debt the target runs in contribution order within the `generate` stage, so a domain another generator creates after it gets its barrels only on the next sync
 // @debt a flat domain with a hand-written entry spreads names the target cannot read, so their collisions surface only in TypeScript

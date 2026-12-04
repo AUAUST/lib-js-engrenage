@@ -1,9 +1,8 @@
 import { loadConfigFromFile } from "vite";
 
 import { testOptionSkipped } from "#tools/vite/constants.ts";
-import type { Config } from "#tools/vite/types/Config.ts";
-import type { ConfigEnv } from "#tools/vite/types/ConfigEnv.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Config, ConfigEnv } from "#tools/vite/types";
+import type { Directory } from "#types";
 
 interface SkippingConfigEnv extends ConfigEnv {
   readonly [testOptionSkipped]: true;

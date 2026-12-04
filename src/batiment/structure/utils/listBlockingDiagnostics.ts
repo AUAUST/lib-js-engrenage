@@ -2,7 +2,7 @@ import { flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import type { StructureDiagnostic } from "#batiment/report";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
+import type { ResolvedStructure } from "#batiment/structure/types";
 
 export function listBlockingDiagnostics(
   structure: ResolvedStructure,

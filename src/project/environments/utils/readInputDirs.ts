@@ -1,6 +1,6 @@
 import { array, is, object, string } from "valibot";
 
-import type { Directories } from "#types/Directories.ts";
+import type { Directories } from "#types";
 
 const explicitDirs = object({ dirs: array(string()) });
 

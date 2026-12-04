@@ -4,7 +4,7 @@ import {
   domainMetadataFile,
   namespaceMetadataFile,
 } from "#batiment/scopes/constants.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export function listStrayFiles(
   assigned: readonly (readonly [File, string | undefined])[],

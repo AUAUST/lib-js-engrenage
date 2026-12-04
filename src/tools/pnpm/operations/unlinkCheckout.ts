@@ -11,8 +11,8 @@ import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.
 import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
 import { writeLinks } from "#tools/pnpm/operations/writeLinks.ts";
 import { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
-import type { Link } from "#tools/pnpm/types/Link.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Link } from "#tools/pnpm/types";
+import type { Directory } from "#types";
 
 async function removeCheckoutExecutables(
   root: Directory,

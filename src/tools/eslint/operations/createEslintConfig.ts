@@ -21,8 +21,7 @@ import { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
 import { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";
 import { roleRuleLoaders } from "#tools/eslint/roles";
 import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
-import type { Config } from "#tools/eslint/types/Config.ts";
-import type { Options } from "#tools/eslint/types/Options.ts";
+import type { Config, Options } from "#tools/eslint/types";
 
 /**
  * Builds engrenage's ESLint config objects for a loaded config: ignores and

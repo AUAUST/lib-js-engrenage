@@ -34,10 +34,8 @@ import {
 } from "#tools/vscode/constants.ts";
 import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
 import type { LoadedConfig } from "#project/config";
-import type { Integration } from "#tools/vscode/types/Integration.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { Integration } from "#tools/vscode/types";
+import type { Directory, File, Glob } from "#types";
 
 interface SettingEdit extends JsonEdit {
   identifier?: string;

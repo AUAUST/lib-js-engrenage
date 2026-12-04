@@ -19,9 +19,8 @@ import {
 } from "#project/environments";
 import { listIndexDirectories } from "#project/structure/operations/listIndexDirectories.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { AliasesOption } from "#project/structure/types/AliasesOption.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { AliasesOption } from "#project/structure/types";
+import type { Directories, Directory } from "#types";
 
 const bundlerPrefix = "#";
 

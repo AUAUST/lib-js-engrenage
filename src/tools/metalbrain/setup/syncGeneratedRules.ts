@@ -10,8 +10,8 @@ import {
 import { hasPreferredAgents } from "#metalbrain/runtimes";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
-import type { GeneratedRule } from "#metalbrain/instructions/ports/GeneratedRule.ts";
-import type { File } from "#types/File.ts";
+import type { GeneratedRule } from "#metalbrain/instructions/ports";
+import type { File } from "#types";
 
 function createFragment({ directives }: GeneratedRule): string {
   return directives

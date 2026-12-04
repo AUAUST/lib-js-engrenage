@@ -4,7 +4,7 @@ import { validate } from "#foundation/options";
 import { githubSnapshotSchema } from "#tools/github/issues/api/config/schemas/githubSnapshotSchema.ts";
 import { githubSnapshotFile } from "#tools/github/issues/api/constants.ts";
 import type { ConfigResolver } from "#project/config";
-import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot.ts";
+import type { GithubSnapshot } from "#tools/github/issues/api/types";
 
 export async function readGithubSnapshot(
   config: ConfigResolver,

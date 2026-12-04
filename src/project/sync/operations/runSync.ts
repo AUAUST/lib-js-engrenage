@@ -3,8 +3,7 @@ import { includes, map } from "@auaust/toolkit/array";
 import { loadLazy } from "#foundation/modules";
 import { formatChanges } from "#project/sync/operations/formatChanges.ts";
 import type { LoadedConfig } from "#project/config";
-import type { SyncFailure } from "#project/sync/types/SyncFailure.ts";
-import type { SyncTargetFlags } from "#project/sync/types/SyncTargetFlags.ts";
+import type { SyncFailure, SyncTargetFlags } from "#project/sync/types";
 
 export async function runSync(
   config: LoadedConfig,

@@ -10,8 +10,7 @@ import {
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 const markerSchema = object({
   role: string(),

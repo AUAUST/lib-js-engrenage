@@ -9,7 +9,7 @@ import { readDocumentedSignature } from "#tools/eslint/utils/readDocumentedSigna
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
 import { readOverload } from "#tools/eslint/utils/readOverload.ts";
 import type { JsdocTag } from "#foundation/jsdoc";
-import type { SourceComment } from "#tools/eslint/types/SourceComment.ts";
+import type { SourceComment } from "#tools/eslint/types";
 
 type Range = readonly [start: number, end: number];
 

@@ -1,9 +1,11 @@
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import { getDirectoryEnvironment } from "#batiment/environments/utils/getDirectoryEnvironment.ts";
-import type { EnvironmentCoverage } from "#batiment/environments/types/EnvironmentCoverage.ts";
-import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  EnvironmentCoverage,
+  EnvironmentPlacements,
+} from "#batiment/environments/types";
+import type { Directory } from "#types";
 
 /**
  * Lists the environments covering `dir`'s subtree: the one placed at or above

@@ -1,6 +1,6 @@
 import { runProcess } from "#foundation/processes";
 import { restoreLinks } from "#tools/pnpm/operations/restoreLinks.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Installs the dependencies of `root`, then restores the links the install

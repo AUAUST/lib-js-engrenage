@@ -1,7 +1,7 @@
 import { listScopeConfigs } from "#project/workspaces";
 import { planBarrels } from "#tools/typescript/operations/planBarrels.ts";
 import type { ConfigResolver } from "#project/config";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
+import type { BarrelPlan } from "#tools/typescript/types";
 
 /**
  * The barrels of every scope, each planned from its scope's walk.

@@ -1,8 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import type { ReexportMode } from "#batiment/roles";
-import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
-import type { ImportRelation } from "#batiment/structure/types/ImportRelation.ts";
+import type { ImportCategory, ImportRelation } from "#batiment/structure/types";
 
 export const defaultReexport = "namespace" satisfies ReexportMode;
 

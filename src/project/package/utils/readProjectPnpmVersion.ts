@@ -1,6 +1,6 @@
 import { find, toArray } from "@auaust/toolkit/array";
 
-import type { PackageJson } from "#project/package/types/PackageJson.ts";
+import type { PackageJson } from "#project/package/types";
 
 /**
  * Reads the pnpm version or range the manifest's `devEngines.packageManager`

@@ -1,5 +1,5 @@
 import { readShellText } from "#foundation/shell/utils/readShellText.ts";
-import type { ShellWord } from "#foundation/shell/types/ShellWord.ts";
+import type { ShellWord } from "#foundation/shell/types";
 
 /**
  * The name of the program `word` runs, its path dropped, as `gh` for

@@ -1,5 +1,5 @@
 import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Content of the block, or `undefined` to keep it.

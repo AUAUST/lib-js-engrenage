@@ -4,7 +4,7 @@ import { filterMap } from "@auaust/toolkit/array";
 
 import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs.ts";
 import { createPaddingEdit } from "#tools/prettier/utils/createPaddingEdit.ts";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
+import type { LayoutEdit } from "#tools/prettier/types";
 
 export function collectPaddingEdits(
   program: TSESTree.Program,

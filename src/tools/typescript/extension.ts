@@ -8,7 +8,7 @@ import {
   typescriptExtensions,
 } from "#tools/typescript/constants.ts";
 import type { Extension, FileLocation } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Owns the `barrels.exports` slot, the `declarations` config key, the TypeScript

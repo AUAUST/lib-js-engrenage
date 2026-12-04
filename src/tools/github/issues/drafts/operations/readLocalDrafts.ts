@@ -6,7 +6,7 @@ import {
   issueDraftsDirectory,
 } from "#tools/github/issues/reads/constants.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
+import type { Draft } from "#tools/github/issues/drafts/types";
 
 async function readKnownDraft(filesystem: Filesystem, file: string) {
   try {

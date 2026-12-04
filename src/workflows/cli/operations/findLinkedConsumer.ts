@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 
 import { pathExists, resolve } from "#foundation/filesystem";
 import { linksFile } from "#tools/pnpm/constants.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * The directory of the project in the working directory when it records linked

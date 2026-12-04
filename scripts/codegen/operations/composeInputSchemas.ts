@@ -3,7 +3,7 @@ import { record, values } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
 import type { LoadedConfig } from "#project/config";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
+import type { ConfigSchema } from "#scripts/codegen/types";
 
 import * as builtins from "#workflows/builtins/entry.ts";
 

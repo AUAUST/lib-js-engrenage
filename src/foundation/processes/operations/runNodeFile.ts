@@ -1,7 +1,6 @@
 import { spawn } from "node:child_process";
 
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * Runs `file` with `args` in a Node process of the running Node, sharing

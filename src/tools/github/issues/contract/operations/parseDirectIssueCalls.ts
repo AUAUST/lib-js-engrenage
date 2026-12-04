@@ -10,8 +10,10 @@ import { issueBypassVariable } from "#tools/github/issues/contract/constants.ts"
 import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
 import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest.ts";
 import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint.ts";
-import type { DirectIssueCall } from "#tools/github/issues/contract/types/DirectIssueCall.ts";
-import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest.ts";
+import type {
+  DirectIssueCall,
+  GithubApiRequest,
+} from "#tools/github/issues/contract/types";
 
 type DirectIssueShape = Omit<DirectIssueCall, "bypass" | "label">;
 

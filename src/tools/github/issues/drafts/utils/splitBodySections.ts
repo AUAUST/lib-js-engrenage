@@ -1,5 +1,5 @@
 import { splitSections } from "#foundation/markdown";
-import type { BodySection } from "#tools/github/issues/drafts/types/BodySection.ts";
+import type { BodySection } from "#tools/github/issues/drafts/types";
 
 export function splitBodySections(body: string): readonly BodySection[] {
   return splitSections(body.replaceAll("\r\n", "\n"), 2).map(

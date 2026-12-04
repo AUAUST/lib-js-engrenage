@@ -7,7 +7,7 @@ import {
   tscProjectOptions,
 } from "#tools/typescript/constants.ts";
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 function withNoEmit(args: string[]): string[] {
   ensureIncludes(args, "--noEmit");

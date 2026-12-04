@@ -5,9 +5,8 @@ import type {
   FragmentRenderer,
   InstructionRegistry,
 } from "#metalbrain/instructions";
-import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
+import type { AgentRuntime } from "#metalbrain/runtimes/ports";
+import type { HookRoots, ResolvedAgents } from "#metalbrain/runtimes/types";
 
 /**
  * Writes the files of the named skills the project lacks.

@@ -9,7 +9,7 @@ import {
 import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
-import type { DefineDeclarations } from "#tools/typescript/types/DefineDeclarations.ts";
+import type { DefineDeclarations } from "#tools/typescript/types";
 
 const marker = formatBlockMarker(typescriptBlocks, "define");
 

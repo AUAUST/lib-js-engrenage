@@ -1,4 +1,4 @@
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 export interface ResolvedTestsPatterns {
   readonly plain: Globs;

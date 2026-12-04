@@ -1,6 +1,5 @@
 import type { NamespaceKind } from "#batiment/scopes";
-import type { Directories } from "#types/Directories.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directories, Globs } from "#types";
 
 export interface NamespaceDiscovery {
   readonly dirs: Directories;

@@ -8,9 +8,11 @@ import {
 } from "#metalbrain/runtimes/constants.ts";
 import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
-import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding.ts";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
+import type {
+  Agent,
+  AgentCheckFinding,
+  HookRoots,
+} from "#metalbrain/runtimes/types";
 
 // @debt duplicates the hooks schema of syncHooks
 const hooksSchema = optional(

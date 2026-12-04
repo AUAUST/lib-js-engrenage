@@ -1,7 +1,7 @@
 import { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
 import { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { FoundRecord } from "#metalbrain/records/types/FoundRecord.ts";
+import type { FoundRecord } from "#metalbrain/records/types";
 
 /**
  * Stages the removal of the `found` entry and its taps from its group file,

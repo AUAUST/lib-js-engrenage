@@ -3,8 +3,7 @@ import type { roleSurfaces } from "#batiment/roles/constants.ts";
 import type { ReexportMode } from "#batiment/roles/types/ReexportMode.ts";
 import type { ResolvedRoleExports } from "#batiment/roles/types/ResolvedRoleExports.ts";
 import type { RoleRules } from "#batiment/roles/types/RoleRules.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Glob, Globs } from "#types";
 
 /**
  * A role's contract with every option of its preset and configuration resolved,

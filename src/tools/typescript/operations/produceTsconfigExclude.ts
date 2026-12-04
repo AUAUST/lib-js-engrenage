@@ -16,10 +16,7 @@ import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPa
 import type { EnvironmentInstance } from "#batiment/environments";
 import type { JsonEdit } from "#foundation/json";
 import type { LoadedConfig } from "#project/config";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { Directories, Directory, Files, Glob } from "#types";
 
 function listChildDirectories(files: Files, dir: Directory): Directories {
   return toArray(

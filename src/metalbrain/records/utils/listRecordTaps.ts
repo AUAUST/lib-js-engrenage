@@ -1,8 +1,7 @@
 import { exactOptional, object, parse, string } from "valibot";
 import { isMap, isSeq } from "yaml";
 
-import type { RecordDocument } from "#metalbrain/records/types/RecordDocument.ts";
-import type { RecordTap } from "#metalbrain/records/types/RecordTap.ts";
+import type { RecordDocument, RecordTap } from "#metalbrain/records/types";
 
 const tapSchema = object({
   id: string(),

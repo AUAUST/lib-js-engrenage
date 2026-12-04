@@ -1,4 +1,4 @@
-import type { RoleRuleLoaders } from "#tools/eslint/types/RoleRuleLoaders.ts";
+import type { RoleRuleLoaders } from "#tools/eslint/types";
 
 // @debt keyed by the presets' default names, so a preset renamed through its `name` option loses its rules
 /**

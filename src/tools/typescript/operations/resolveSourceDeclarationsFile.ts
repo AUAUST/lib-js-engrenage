@@ -3,7 +3,7 @@ import { posix } from "node:path";
 import { filesIn } from "#foundation/filesystem";
 import { environmentDeclarationsFile } from "#project/tsconfig";
 import type { ConfigResolver } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * The ambient declarations file of the scope's `src`, at the root of its first

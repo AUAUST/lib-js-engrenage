@@ -14,8 +14,10 @@ import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssue
 import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import { resolveStem } from "#tools/github/issues/reads";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type {
+  Publication,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
 
 // @debt Pages an issue's sub-issues into locations as `renderPublishedBody` and `fetchIssue` do; a contract operation fetching sub-issue locations would own the request.
 async function listDescendants(

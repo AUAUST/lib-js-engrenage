@@ -1,7 +1,7 @@
 import { listScopeConfigs } from "#project/workspaces";
 import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile.ts";
 import type { ConfigResolver } from "#project/config";
-import type { DefineDeclarations } from "#tools/typescript/types/DefineDeclarations.ts";
+import type { DefineDeclarations } from "#tools/typescript/types";
 
 /**
  * The `src` declarations file of each scope typing its defined globals, with the

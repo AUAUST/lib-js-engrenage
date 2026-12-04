@@ -3,8 +3,8 @@ import { map } from "@auaust/toolkit/array";
 import { getFileEnvironment } from "#batiment/environments";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
 import type { ConfigResolver } from "#project/config";
-import type { LanguageExtensions } from "#project/environments/types/LanguageExtensions.ts";
-import type { File } from "#types/File.ts";
+import type { LanguageExtensions } from "#project/environments/types";
+import type { File } from "#types";
 
 /**
  * Reads the extensions the language named `language` has in each environment of

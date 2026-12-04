@@ -1,4 +1,4 @@
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { OptionDeclaration } from "#nexus/cli/types";
 
 /**
  * Describes an option's flags as usage text and errors name it, such as

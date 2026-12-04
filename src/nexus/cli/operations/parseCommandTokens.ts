@@ -10,10 +10,12 @@ import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.t
 import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue.ts";
 import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
 import { suggestName } from "#nexus/cli/utils/suggestName.ts";
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
-import type { CommandTokens } from "#nexus/cli/types/CommandTokens.ts";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
+import type {
+  CommandPath,
+  CommandTokens,
+  OptionDeclaration,
+  ParsingCommandDeclaration,
+} from "#nexus/cli/types";
 
 const reservedOptions = {
   help: { type: "boolean", short: "h" },

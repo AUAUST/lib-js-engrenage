@@ -3,8 +3,7 @@ import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy.ts";
 import { isWritten } from "#tools/eslint/effects/utils/isWritten.ts";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
 import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName.ts";
-import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess.ts";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type { SyntaxAccess, SyntaxNode } from "#tools/eslint/effects/types";
 
 const transparentTypes: ReadonlySet<string> = new Set([
   "ChainExpression",

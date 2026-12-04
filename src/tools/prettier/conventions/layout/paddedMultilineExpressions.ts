@@ -3,7 +3,7 @@ import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { collectPaddingEdits } from "#tools/prettier/utils/collectPaddingEdits.ts";
 import { isMultiline } from "#tools/prettier/utils/isMultiline.ts";
 import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels.ts";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
+import type { LayoutConvention } from "#tools/prettier/types";
 
 function isMultilineExpression(node: TSESTree.Node): boolean {
   const statement = unwrapLabels(node);

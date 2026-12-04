@@ -3,8 +3,8 @@ import { posix } from "node:path";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { getDirectoryEnvironment } from "#batiment/environments/utils/getDirectoryEnvironment.ts";
-import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";
-import type { File } from "#types/File.ts";
+import type { EnvironmentPlacements } from "#batiment/environments/types";
+import type { File } from "#types";
 
 /**
  * The environment of `file`, relative to the scope root: its file placement,

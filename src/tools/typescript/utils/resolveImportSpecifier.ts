@@ -3,7 +3,7 @@ import { entries } from "@auaust/toolkit/object";
 
 import { resolveImportTarget } from "#foundation/modules";
 import type { SubpathImports } from "#project/package";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 interface Match {
   readonly specifier: string;

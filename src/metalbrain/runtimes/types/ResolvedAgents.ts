@@ -2,8 +2,7 @@ import type { WordCaps } from "#metalbrain/facts";
 import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
 import type { Gate } from "#metalbrain/runtimes/types/Gate.ts";
 import type { SubagentCacheTtl } from "#metalbrain/runtimes/types/SubagentCacheTtl.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, Globs } from "#types";
 
 /**
  * The resolved `agents` config section. `preferred` is `undefined` when unset,

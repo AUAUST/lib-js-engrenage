@@ -18,9 +18,7 @@ import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { MetadataField, StructureMetadata } from "#batiment/structure";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directories, Directory, File } from "#types";
 
 const namespaceRoot = ".";
 const projectRoot = ".";

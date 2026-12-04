@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import { listOptionSchema, managedListOptionSchema } from "#foundation/options";
 import { renderConfigType } from "#scripts/codegen/operations/renderConfigType.ts";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
+import type { ConfigSchema } from "#scripts/codegen/types";
 
 function render(
   core: ConfigSchema,

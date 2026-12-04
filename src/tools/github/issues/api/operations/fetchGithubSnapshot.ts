@@ -25,8 +25,10 @@ import { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScope
 import { splitRepository } from "#tools/github/issues/api/utils/splitRepository.ts";
 import type { Reporter } from "#nexus/reports";
 import type { ConfigResolver } from "#project/config";
-import type { GithubClient } from "#tools/github/issues/api/types/GithubClient.ts";
-import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot.ts";
+import type {
+  GithubClient,
+  GithubSnapshot,
+} from "#tools/github/issues/api/types";
 
 type RepositorySnapshot = GithubSnapshot["repositories"][string];
 

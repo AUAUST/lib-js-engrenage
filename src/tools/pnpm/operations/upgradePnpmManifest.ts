@@ -3,7 +3,7 @@ import { jsonIndentation } from "#project/format/constants.ts";
 import { onlyAllowScript } from "#tools/pnpm/constants.ts";
 import { writePnpmDeclaration } from "#tools/pnpm/operations/writePnpmDeclaration.ts";
 import type { PackageJson } from "#project/package";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export function upgradePnpmManifest(
   content: string,

@@ -8,8 +8,7 @@ import {
   type ScenarioDetector,
   type ScenarioPrinters,
 } from "#nexus/scenarios";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
+import type { CommandDeclaration, ProgramDeclaration } from "#nexus/cli/types";
 
 /**
  * Declares a program running `root`; a root group holds nexus's `help` command

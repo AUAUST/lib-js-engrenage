@@ -6,7 +6,7 @@ import {
 } from "#tools/github/issues/contract/constants.ts";
 import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
 import { stripExternalWriteMarker } from "#tools/github/issues/contract/utils/stripExternalWriteMarker.ts";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
+import type { ParsedIssueBody } from "#tools/github/issues/contract/types";
 
 const headerPattern = new RegExp(`^${qualifiedReferenceSource}`);
 const chainPattern = new RegExp(qualifiedReferenceSource, "g");

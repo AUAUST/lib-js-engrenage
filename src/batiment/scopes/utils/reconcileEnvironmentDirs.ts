@@ -1,7 +1,7 @@
 import { entries, getOwn } from "@auaust/toolkit/object";
 
-import type { EnvironmentClaim } from "#batiment/scopes/ports/EnvironmentClaim.ts";
-import type { Directories } from "#types/Directories.ts";
+import type { EnvironmentClaim } from "#batiment/scopes/ports";
+import type { Directories } from "#types";
 
 export function reconcileEnvironmentDirs(
   name: string,

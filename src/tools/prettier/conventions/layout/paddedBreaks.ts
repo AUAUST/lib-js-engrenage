@@ -2,7 +2,7 @@ import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
 import { collectPaddingEdits } from "#tools/prettier/utils/collectPaddingEdits.ts";
 import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels.ts";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
+import type { LayoutConvention } from "#tools/prettier/types";
 
 function isBreak(node: TSESTree.Node): boolean {
   return unwrapLabels(node).type === AST_NODE_TYPES.BreakStatement;

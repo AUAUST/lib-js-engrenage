@@ -1,6 +1,6 @@
 import { posix } from "node:path";
 
-import type { Alias } from "#batiment/structure/types/Alias.ts";
+import type { Alias } from "#batiment/structure/types";
 
 function findModuleExtension(
   path: string,

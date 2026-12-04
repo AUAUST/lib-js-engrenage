@@ -1,7 +1,7 @@
 import { renderIssueComments } from "#tools/github/issues/reads/utils/renderIssueComments.ts";
 import { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist.ts";
 import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections.ts";
-import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
+import type { IssueRead } from "#tools/github/issues/reads/types";
 
 /**
  * The named sections, else the gist, then the comments when asked for.

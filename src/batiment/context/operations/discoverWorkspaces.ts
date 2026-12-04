@@ -21,9 +21,7 @@ import {
 } from "#batiment/scopes/constants.ts";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, File, Globs } from "#types";
 
 const fields = workspaceMetadataSchema.entries;
 

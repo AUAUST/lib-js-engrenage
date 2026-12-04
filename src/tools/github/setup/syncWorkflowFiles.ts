@@ -5,7 +5,7 @@ import { resolveWithin } from "#foundation/filesystem";
 import { testScript, workflowSets } from "#tools/github/constants.ts";
 import { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet.ts";
 import type { LoadedConfig } from "#project/config";
-import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
+import type { WorkflowSetName } from "#tools/github/types";
 
 async function assertScripts(
   config: LoadedConfig,

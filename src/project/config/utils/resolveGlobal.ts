@@ -3,7 +3,7 @@ import { isDeclaration } from "#project/config/utils/isDeclaration.ts";
 import { isDefinition } from "#project/config/utils/isDefinition.ts";
 import { serialize } from "#project/config/utils/serialize.ts";
 import type { JsonValue } from "#foundation/json";
-import type { ResolvedGlobal } from "#project/config/types/ResolvedGlobal.ts";
+import type { ResolvedGlobal } from "#project/config/types";
 
 export function resolveGlobal(input: unknown): ResolvedGlobal {
   if (isDeclaration(input)) {

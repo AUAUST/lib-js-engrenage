@@ -1,5 +1,5 @@
-import type { Run } from "#nexus/cli/apis/Run.ts";
-import type { RunSlot } from "#nexus/cli/types/RunSlot.ts";
+import type { Run } from "#nexus/cli/apis";
+import type { RunSlot } from "#nexus/cli/types";
 import type { Reporter } from "#nexus/reports";
 
 /**

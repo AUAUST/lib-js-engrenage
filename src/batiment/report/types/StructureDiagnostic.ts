@@ -1,7 +1,6 @@
 import type { OptionSource } from "#batiment/report/types/OptionSource.ts";
 import type { StructureDiagnosticCode } from "#batiment/report/types/StructureDiagnosticCode.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * One finding of the structure check, which an `error` fails and a

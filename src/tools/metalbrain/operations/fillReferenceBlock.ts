@@ -11,8 +11,7 @@ import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentR
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
 import type { DirectiveFill, LoadedConfig } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 interface ShippedSkill {
   readonly skill: string;

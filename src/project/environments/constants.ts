@@ -15,12 +15,11 @@ import { freeze } from "@auaust/toolkit/object";
 import { environmentPresetFields } from "#batiment/environments/constants.ts";
 import { namespaceKindFields } from "#batiment/scopes/constants.ts";
 import type { NamespaceKind, TestVariant } from "#batiment/scopes";
-import type { EnvironmentPresetEntry } from "#project/environments/ports/EnvironmentPresetEntry.ts";
-import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type {
+  EnvironmentPresetEntry,
+  LanguageEntry,
+} from "#project/environments/ports";
+import type { Directories, Directory, Glob, Globs } from "#types";
 
 export const defaultSourceDirectories = freeze([
   "src",

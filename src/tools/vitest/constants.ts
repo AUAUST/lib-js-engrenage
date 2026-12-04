@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { Glob } from "#types/Glob.ts";
+import type { Glob } from "#types";
 
 /**
  * Vitest mode running the tests against the build output instead of the sources.

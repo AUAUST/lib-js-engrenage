@@ -11,7 +11,7 @@ import { isArray, isObject, isString } from "@auaust/toolkit";
 import { isAstNode } from "#tools/prettier/utils/isAstNode.ts";
 import { keepsOwnBreak } from "#tools/prettier/utils/keepsOwnBreak.ts";
 import { printLines } from "#tools/prettier/utils/printLines.ts";
-import type { AstNode } from "#tools/prettier/types/AstNode.ts";
+import type { AstNode } from "#tools/prettier/types";
 
 const { group, ifBreak, indent, softline } = doc.builders;
 

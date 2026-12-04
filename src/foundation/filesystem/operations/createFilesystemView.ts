@@ -5,14 +5,9 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
 import { resolveWithin } from "#foundation/filesystem/utils/resolveWithin.ts";
-import type { Filesystem } from "#foundation/filesystem/apis/Filesystem.ts";
-import type { FileFormatter } from "#foundation/filesystem/types/FileFormatter.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Files } from "#types/Files.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
-import type { SyncResults } from "#types/SyncResults.ts";
+import type { Filesystem } from "#foundation/filesystem/apis";
+import type { FileFormatter } from "#foundation/filesystem/types";
+import type { Directory, File, Files, Glob, Globs, SyncResults } from "#types";
 
 // @debt the caller must pass `filesystem`'s own root as `root`: `Filesystem` exposes no root to derive it from
 /**

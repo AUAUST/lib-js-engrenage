@@ -2,8 +2,7 @@ import type { CompilerOptions } from "typescript";
 
 import type { Accessors } from "#foundation/options";
 import type { Paths } from "#project/tsconfig/types/Paths.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * The project's tsconfig, parsed on first access, its `extends` chain read

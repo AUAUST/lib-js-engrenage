@@ -2,13 +2,14 @@ import { isSelf } from "@auaust/toolkit";
 import { keys } from "@auaust/toolkit/object";
 
 import { createInputReader } from "#foundation/options/utils/createInputReader.ts";
-import type { InputResolver } from "#foundation/options/apis/InputResolver.ts";
-import type { Resolver } from "#foundation/options/apis/Resolver.ts";
-import type { WarningReporter } from "#foundation/options/ports/WarningReporter.ts";
-import type { InputLayer } from "#foundation/options/types/InputLayer.ts";
-import type { KeyedSection } from "#foundation/options/types/KeyedSection.ts";
-import type { SectionSource } from "#foundation/options/types/SectionSource.ts";
-import type { ValueOrigin } from "#foundation/options/types/ValueOrigin.ts";
+import type { InputResolver, Resolver } from "#foundation/options/apis";
+import type { WarningReporter } from "#foundation/options/ports";
+import type {
+  InputLayer,
+  KeyedSection,
+  SectionSource,
+  ValueOrigin,
+} from "#foundation/options/types";
 
 interface Reading {
   readonly value: unknown;

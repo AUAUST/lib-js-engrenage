@@ -14,9 +14,11 @@ import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssue
 import { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber.ts";
 import { readRepositoryFlag } from "#tools/github/issues/contract/utils/readRepositoryFlag.ts";
 import { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag.ts";
-import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField.ts";
-import type { GithubBodySource } from "#tools/github/issues/contract/types/GithubBodySource.ts";
-import type { GithubWrite } from "#tools/github/issues/contract/types/GithubWrite.ts";
+import type {
+  GithubApiField,
+  GithubBodySource,
+  GithubWrite,
+} from "#tools/github/issues/contract/types";
 
 const actions = [
   "create",

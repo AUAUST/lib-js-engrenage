@@ -1,6 +1,6 @@
 import { runSync } from "#project/sync";
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Runs the `blocks` target and returns the staged content of `file`, discarding

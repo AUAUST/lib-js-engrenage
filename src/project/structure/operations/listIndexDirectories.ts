@@ -12,7 +12,7 @@ import {
 } from "#batiment/structure";
 import type { Filesystem } from "#foundation/filesystem";
 import type { ModuleMatcher } from "#project/environments";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 function contains(directory: Directory, path: string): boolean {
   return path === directory || path.startsWith(`${directory}/`);

@@ -1,7 +1,6 @@
 import type { EffectGlobals, EffectRanks } from "#batiment/effects";
 import type { EntryShape } from "#foundation/extensions";
-import type { Directory } from "#types/Directory.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { Directory, PackageName } from "#types";
 
 /**
  * A tool building the project's packages, contributed to the `build.tools` slot.

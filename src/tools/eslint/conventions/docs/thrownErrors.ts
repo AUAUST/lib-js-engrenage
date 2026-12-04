@@ -2,7 +2,7 @@ import { throws } from "#project/docs";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { isJsdocBlock } from "#tools/eslint/utils/isJsdocBlock.ts";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
-import type { SourceComment } from "#tools/eslint/types/SourceComment.ts";
+import type { SourceComment } from "#tools/eslint/types";
 
 // @debt prose detection is heuristic: it misses errors stated in other words and flags prose that mentions throwing without documenting an error
 const throwing = /throw|raise/i;

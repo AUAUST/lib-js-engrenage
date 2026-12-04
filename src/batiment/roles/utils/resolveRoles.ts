@@ -1,10 +1,12 @@
 import { entries, freeze, record } from "@auaust/toolkit/object";
 
 import { registerRoles } from "#batiment/roles/utils/registerRoles.ts";
-import type { NamespaceRoles } from "#batiment/roles/types/NamespaceRoles.ts";
-import type { ResolvedRoleContract } from "#batiment/roles/types/ResolvedRoleContract.ts";
-import type { ResolvedRoles } from "#batiment/roles/types/ResolvedRoles.ts";
-import type { RoleRegistry } from "#batiment/roles/types/RoleRegistry.ts";
+import type {
+  NamespaceRoles,
+  ResolvedRoleContract,
+  ResolvedRoles,
+  RoleRegistry,
+} from "#batiment/roles/types";
 
 // @debt `scopes` names the opt-in roles a namespace or structured role enables, as `StructureParent.scopes` and the structure resolvers do, colliding with the `batiment/scopes` scope tree the `optIn` rename cleared the flag from; `enabled` would match `roles.enable`
 export function resolveRoles({

@@ -1,6 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, File, Globs } from "#types";
 
 /**
  * Where a file resource lives, relative to the scope locating it; a file or

@@ -4,8 +4,10 @@ import { collectStructureNodes } from "#batiment/structure/utils/collectStructur
 import { listSharedPathDiagnostics } from "#batiment/structure/utils/listSharedPathDiagnostics.ts";
 import { renderCardinalityViolation } from "#batiment/structure/utils/renderCardinalityViolation.ts";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type {
+  NamespaceStructure,
+  StructureNode,
+} from "#batiment/structure/types";
 
 function listNodeErrors(
   node: StructureNode,

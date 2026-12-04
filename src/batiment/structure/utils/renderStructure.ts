@@ -4,8 +4,7 @@ import { values } from "@auaust/toolkit/object";
 import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
 import { renderStructureDiagnostic } from "#batiment/structure/utils/renderStructureDiagnostic.ts";
 import { renderDenseEntry } from "#nexus/reports";
-import type { Alias } from "#batiment/structure/types/Alias.ts";
-import type { ResolvedStructure } from "#batiment/structure/types/ResolvedStructure.ts";
+import type { Alias, ResolvedStructure } from "#batiment/structure/types";
 
 export function renderStructure(
   structure: ResolvedStructure,

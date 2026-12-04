@@ -1,4 +1,4 @@
-import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
+import type { LanguageEntry } from "#project/environments/ports";
 
 export interface EnvironmentLanguage extends LanguageEntry {
   /**

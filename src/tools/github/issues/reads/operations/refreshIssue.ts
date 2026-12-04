@@ -21,10 +21,12 @@ import {
 } from "#tools/github/issues/api";
 import { readFieldValues } from "#tools/github/issues/contract";
 import { listPageSize } from "#tools/github/issues/reads/constants.ts";
-import type { CachedComment } from "#tools/github/issues/reads/types/CachedComment.ts";
-import type { CachedList } from "#tools/github/issues/reads/types/CachedList.ts";
-import type { CachedRelation } from "#tools/github/issues/reads/types/CachedRelation.ts";
-import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy.ts";
+import type {
+  CachedComment,
+  CachedList,
+  CachedRelation,
+  IssueCopy,
+} from "#tools/github/issues/reads/types";
 
 const stateSchema = picklist(["open", "closed"]);
 

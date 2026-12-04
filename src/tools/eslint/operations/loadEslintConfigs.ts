@@ -7,8 +7,8 @@ import { importConfigFile } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { loadConfig } from "#project/config";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
-import type { Config } from "#tools/eslint/types/Config.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Config } from "#tools/eslint/types";
+import type { Directory } from "#types";
 
 // @debt checks only that each config object is a plain object; ESLint validates the rest when it receives the array
 const loadedConfigsSchema = array(

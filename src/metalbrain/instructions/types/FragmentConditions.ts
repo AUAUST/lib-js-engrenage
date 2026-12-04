@@ -1,4 +1,4 @@
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * What the conditional blocks of a fragment test: `@extension` blocks the names

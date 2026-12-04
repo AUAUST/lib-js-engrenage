@@ -1,7 +1,7 @@
 import type { EntryShape } from "#foundation/extensions";
 import type { Lazy } from "#foundation/modules";
 import type { Formatter } from "#project/format/ports/Formatter.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { PackageName } from "#types";
 
 /**
  * A formatter, which resolves `undefined` for a file it does not format.

@@ -4,7 +4,7 @@ import {
   readTestsExtension,
 } from "#project/environments";
 import type { ConfigResolver } from "#project/config";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 /**
  * Resolves the file patterns of each test variant the project's namespace kinds

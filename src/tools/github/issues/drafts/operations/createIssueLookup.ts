@@ -3,7 +3,7 @@ import { nullish, number, object, string } from "valibot";
 import { validate } from "#foundation/options";
 import { splitRepository, type GithubClient } from "#tools/github/issues/api";
 import type { IssueLocation } from "#tools/github/issues/contract";
-import type { IssueLookup } from "#tools/github/issues/drafts/apis/IssueLookup.ts";
+import type { IssueLookup } from "#tools/github/issues/drafts/apis";
 
 const issueSchema = object({
   id: number(),

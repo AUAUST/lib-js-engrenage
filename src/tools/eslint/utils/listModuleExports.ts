@@ -7,7 +7,7 @@ import {
 import type { TSESTree } from "@typescript-eslint/types";
 
 import { resolveExportedSymbol } from "#tools/eslint/utils/resolveExportedSymbol.ts";
-import type { ModuleExport } from "#tools/eslint/types/ModuleExport.ts";
+import type { ModuleExport } from "#tools/eslint/types";
 
 /**
  * The exports of the module `file` whose `root` declares them, re-exports of

@@ -9,6 +9,7 @@ export const apis = createRolePreset({
   purpose: "Interfaces of the objects the domain creates and hands out, one per module.",
   exports: "named-match",
   typeOnly: true,
+  index: true,
   public: true,
   effects: "pure",
   docs: "spec",

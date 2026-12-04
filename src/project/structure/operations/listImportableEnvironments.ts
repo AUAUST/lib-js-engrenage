@@ -21,9 +21,8 @@ import {
 import { resolveScopeExports } from "#project/structure/operations/resolveScopeExports.ts";
 import { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ImportableEnvironment } from "#project/structure/types/ImportableEnvironment.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { ImportableEnvironment } from "#project/structure/types";
+import type { Directories, Directory } from "#types";
 
 function listNamespaceDirectoryPaths(
   structure: NamespaceStructure,

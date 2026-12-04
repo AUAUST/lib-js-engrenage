@@ -1,5 +1,5 @@
 import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
-import type { FragmentConditions } from "#metalbrain/instructions/types/FragmentConditions.ts";
+import type { FragmentConditions } from "#metalbrain/instructions/types";
 
 type Marker = ReturnType<typeof listInstructionMarkers>[number];
 

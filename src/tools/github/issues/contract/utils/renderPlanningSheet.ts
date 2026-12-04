@@ -7,8 +7,8 @@ import {
   typeMeanings,
 } from "#tools/github/issues/contract/constants.ts";
 import type { GithubSnapshot } from "#tools/github/issues/api";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
-import type { File } from "#types/File.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types";
+import type { File } from "#types";
 
 type Organization = GithubSnapshot["organizations"][string];
 

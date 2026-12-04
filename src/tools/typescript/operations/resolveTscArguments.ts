@@ -11,7 +11,7 @@ import { partitionInstanceTsconfigs } from "#tools/typescript/operations/partiti
 import { resolveTscProjectArguments } from "#tools/typescript/operations/resolveTscProjectArguments.ts";
 import { describeSkippedInstance } from "#tools/typescript/utils/describeSkippedInstance.ts";
 import type { LoadedConfig } from "#project/config";
-import type { SkippedInstance } from "#tools/typescript/types/SkippedInstance.ts";
+import type { SkippedInstance } from "#tools/typescript/types";
 
 async function listUnconfiguredInstances(
   config: LoadedConfig,

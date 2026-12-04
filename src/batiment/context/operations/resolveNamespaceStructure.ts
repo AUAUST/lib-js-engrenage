@@ -34,8 +34,7 @@ import {
 } from "#batiment/structure";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directories, Directory } from "#types";
 
 const namespaceRoot = ".";
 

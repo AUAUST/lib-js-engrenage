@@ -6,7 +6,7 @@ import { listDomainModules } from "#tools/typescript/operations/listDomainModule
 import { isCollected } from "#tools/typescript/utils/isCollected.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { ModuleMatcher } from "#project/environments";
-import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
+import type { BarrelModule } from "#tools/typescript/types";
 
 export async function listCollectedModules(
   filesystem: Filesystem,

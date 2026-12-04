@@ -3,10 +3,12 @@ import { freeze } from "@auaust/toolkit/object";
 import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
 import type { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import type { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
-import type { Resolution } from "#nexus/cli/types/Resolution.ts";
-import type { SubcommandMatch } from "#nexus/cli/types/SubcommandMatch.ts";
+import type {
+  CommandDeclaration,
+  ParsingCommandDeclaration,
+  Resolution,
+  SubcommandMatch,
+} from "#nexus/cli/types";
 
 /**
  * The command `names` lead to from `root`, calling only the loaders up to the

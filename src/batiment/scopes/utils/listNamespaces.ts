@@ -1,8 +1,7 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { freeze, values } from "@auaust/toolkit/object";
 
-import type { NamespaceInstance } from "#batiment/scopes/types/NamespaceInstance.ts";
-import type { ScopeTree } from "#batiment/scopes/types/ScopeTree.ts";
+import type { NamespaceInstance, ScopeTree } from "#batiment/scopes/types";
 
 /**
  * Lists the top-level namespaces of every scope of the tree.

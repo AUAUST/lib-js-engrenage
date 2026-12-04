@@ -1,5 +1,5 @@
 import { entryRoleName } from "#batiment/roles/constants.ts";
-import type { ImportEdge } from "#batiment/structure/types/ImportEdge.ts";
+import type { ImportEdge } from "#batiment/structure/types";
 
 export function isEntryReference(
   { importer, target, resolved }: ImportEdge,

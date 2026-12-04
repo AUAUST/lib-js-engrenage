@@ -1,5 +1,4 @@
-import type { Directories } from "#types/Directories.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directories, Globs } from "#types";
 
 /**
  * The shape the config key named after an environment resolves to; reading one

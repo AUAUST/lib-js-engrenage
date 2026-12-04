@@ -7,7 +7,7 @@ import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
-import type { Options } from "#tools/tsdown/types/Options.ts";
+import type { Options } from "#tools/tsdown/types";
 
 async function buildProject(options?: Options) {
   const project = createTemporaryProject({

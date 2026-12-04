@@ -1,8 +1,10 @@
 import { isArray, isNumber, isString } from "@auaust/toolkit";
 
-import type { FieldValue } from "#tools/github/issues/drafts/types/FieldValue.ts";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type {
+  FieldValue,
+  Publication,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
 
 function readFieldValue(value: unknown): FieldValue {
   if (isString(value) || isNumber(value)) {

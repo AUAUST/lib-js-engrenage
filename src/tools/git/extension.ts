@@ -4,7 +4,7 @@ import {
   ignoreFileEntry,
 } from "#tools/git/constants.ts";
 import type { Extension, FileLocation } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Owns the `ignore.files` slot, the `git` config key, `.gitignore`,

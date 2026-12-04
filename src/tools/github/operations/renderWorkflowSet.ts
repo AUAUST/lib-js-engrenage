@@ -4,8 +4,8 @@ import { toPosixPath } from "#foundation/filesystem";
 import { workflowsDirectory, workflowSets } from "#tools/github/constants.ts";
 import { renderWorkflow } from "#tools/github/operations/renderWorkflow.ts";
 import type { LoadedConfig } from "#project/config";
-import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
-import type { File } from "#types/File.ts";
+import type { WorkflowSetName } from "#tools/github/types";
+import type { File } from "#types";
 
 interface RenderedWorkflow {
   file: File;

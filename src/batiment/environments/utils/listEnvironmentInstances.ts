@@ -4,12 +4,13 @@ import { entries, freeze } from "@auaust/toolkit/object";
 import { getEnvironmentCoverage } from "#batiment/environments/utils/getEnvironmentCoverage.ts";
 import { createScopeFinder } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants.ts";
-import type { EnvironmentInstance } from "#batiment/environments/types/EnvironmentInstance.ts";
-import type { EnvironmentPlacement } from "#batiment/environments/types/EnvironmentPlacement.ts";
-import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";
-import type { RegisteredEnvironment } from "#batiment/environments/types/RegisteredEnvironment.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  EnvironmentInstance,
+  EnvironmentPlacement,
+  EnvironmentPlacements,
+  RegisteredEnvironment,
+} from "#batiment/environments/types";
+import type { Directories, Directory } from "#types";
 
 function listNested(
   placements: EnvironmentPlacements,

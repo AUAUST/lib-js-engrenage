@@ -3,9 +3,8 @@ import type { GenericSchema } from "valibot";
 import { declare } from "#foundation/options/config/declarers/declare.ts";
 import { managedListOptionSchema } from "#foundation/options/config/schemas/managedListOptionSchema.ts";
 import { unset } from "#foundation/options/utils/unset.ts";
-import type { Declaration } from "#foundation/options/ports/Declaration.ts";
-import type { Description } from "#foundation/options/types/Description.ts";
-import type { ManagedListOption } from "#foundation/options/types/ManagedListOption.ts";
+import type { Declaration } from "#foundation/options/ports";
+import type { Description, ManagedListOption } from "#foundation/options/types";
 
 /**
  * Declares a list option that its consumer resolves against its own defaults:

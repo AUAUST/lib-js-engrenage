@@ -1,5 +1,5 @@
 import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * One directory a top-level namespace spans, with the node holding its root files

@@ -1,9 +1,11 @@
 import { abs } from "@auaust/toolkit/math";
 
 import { prepareText } from "#foundation/matching/utils/prepareText.ts";
-import type { PreparedText } from "#foundation/matching/types/PreparedText.ts";
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
-import type { TextWord } from "#foundation/matching/types/TextWord.ts";
+import type {
+  PreparedText,
+  QueryLeaf,
+  TextWord,
+} from "#foundation/matching/types";
 
 const exactScore = 1;
 const wordScore = 0.8;

@@ -1,4 +1,4 @@
-import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
+import type { GateStep } from "#workflows/gate/apis";
 import type { GateMode } from "#workflows/gate/types/GateMode.ts";
 
 export interface GateRunOptions {

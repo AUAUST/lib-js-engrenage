@@ -14,10 +14,8 @@ import { findConfigTypeImports } from "#scripts/codegen/utils/findConfigTypeImpo
 import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
 import { preferredSchema } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
-import type { TypeSource } from "#scripts/codegen/types/TypeSource.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { ConfigSchema, TypeSource } from "#scripts/codegen/types";
+import type { Directory, File } from "#types";
 
 const composedDomain: Directory = "workflows/config";
 

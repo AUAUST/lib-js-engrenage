@@ -1,7 +1,9 @@
-import type { HintedUnit } from "#tools/eslint/effects/types/HintedUnit.ts";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
-import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess.ts";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type {
+  HintedUnit,
+  PendingCharge,
+  SyntaxAccess,
+  SyntaxNode,
+} from "#tools/eslint/effects/types";
 
 /**
  * Passes to `append`, by the function or class running it, what each of `accesses`

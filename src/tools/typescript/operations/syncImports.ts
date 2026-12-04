@@ -21,8 +21,8 @@ import { writePackageJsonValue } from "#project/package";
 import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync";
 import { mergeGenerated } from "#tools/typescript/utils/mergeGenerated.ts";
 import type { LoadedConfig } from "#project/config";
-import type { ImportTarget } from "#tools/typescript/types/ImportTarget.ts";
-import type { File } from "#types/File.ts";
+import type { ImportTarget } from "#tools/typescript/types";
+import type { File } from "#types";
 
 const importTargetSchema: GenericSchema<ImportTarget> = lazy(() => {
   return union([

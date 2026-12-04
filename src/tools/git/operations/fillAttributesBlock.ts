@@ -3,8 +3,7 @@ import { join, map } from "@auaust/toolkit/iterable";
 
 import { anchorGlobs } from "#foundation/blocks";
 import { listLocationGlobs, type DirectiveFill } from "#project/config";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Glob, Globs } from "#types";
 
 function addAttribute(
   attributes: Map<Glob, string[]>,

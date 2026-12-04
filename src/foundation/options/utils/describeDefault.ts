@@ -2,7 +2,7 @@ import { isArray, isBoolean, isNumber, isPlainObject } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 
 import { listDefaults } from "#foundation/options/utils/listDefaults.ts";
-import type { Default } from "#foundation/options/ports/Default.ts";
+import type { Default } from "#foundation/options/ports";
 
 function describeValue(value: unknown): string {
   if (value == null) {

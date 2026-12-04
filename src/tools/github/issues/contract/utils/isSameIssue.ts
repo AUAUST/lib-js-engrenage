@@ -1,4 +1,4 @@
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/types";
 
 export function isSameIssue(
   left: IssueLocation,

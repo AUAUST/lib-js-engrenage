@@ -1,6 +1,6 @@
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { OptionDeclaration } from "#nexus/cli/types";
 
 /**
  * Adds to `errors` a usage error for each of `options` required yet neither given

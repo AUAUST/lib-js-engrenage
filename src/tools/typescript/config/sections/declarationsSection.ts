@@ -40,7 +40,7 @@ import {
   type TagDeclaration,
 } from "#project/docs";
 import type { ConfigResolver } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 type NamedStatement =
   | FunctionDeclaration

@@ -1,5 +1,5 @@
 import { splitSections } from "#foundation/markdown";
-import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
+import type { IssueRead } from "#tools/github/issues/reads/types";
 
 /**
  * The body's named `##` sections, each with its source, trailing blank lines

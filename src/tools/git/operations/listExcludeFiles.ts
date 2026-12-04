@@ -7,8 +7,7 @@ import { map } from "@auaust/toolkit/iterable";
 import { pathExists } from "#foundation/filesystem";
 import { gitDirectory } from "#tools/git/constants.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
+import type { Directory, Files } from "#types";
 
 function defaultExcludesFile(): string {
   const configHome = process.env.XDG_CONFIG_HOME;

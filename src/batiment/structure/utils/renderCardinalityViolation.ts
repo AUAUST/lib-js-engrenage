@@ -1,4 +1,4 @@
-import type { CardinalityViolation } from "#batiment/structure/types/CardinalityViolation.ts";
+import type { CardinalityViolation } from "#batiment/structure/types";
 
 export function renderCardinalityViolation({
   role,

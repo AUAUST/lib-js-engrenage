@@ -5,7 +5,7 @@ import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExec
 import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Repoints every recorded package whose checkout exists, and its executables, at

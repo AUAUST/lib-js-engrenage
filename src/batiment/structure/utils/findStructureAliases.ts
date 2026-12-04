@@ -1,6 +1,5 @@
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
-import type { Alias } from "#batiment/structure/types/Alias.ts";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type { Alias, NamespaceStructure } from "#batiment/structure/types";
 
 // @debt matches only the `#<name>/*` alias shape of the TypeScript binding, so another language's aliases get no tree label
 export function findStructureAliases(

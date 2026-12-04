@@ -9,7 +9,7 @@ import type {
   TsconfigKey,
   TsconfigTarget,
 } from "#project/tsconfig";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 function toTarget(
   key: TsconfigKey,

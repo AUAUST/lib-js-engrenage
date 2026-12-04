@@ -1,5 +1,5 @@
 import { glob, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { basename, dirname } from "node:path";
 
 import { flatConfigsToPlugins } from "eslint-typegen/core";
 import { builtinRules } from "eslint/use-at-your-own-risk";
@@ -14,10 +14,8 @@ import { createRuleDeclarations } from "#scripts/codegen/operations/createRuleDe
 import { createEslintConfig } from "#tools/eslint";
 import { rolesPluginName } from "#tools/eslint/constants.ts";
 import type { LoadedConfig } from "#project/config";
-import type { RuleSource } from "#scripts/codegen/types/RuleSource.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Files } from "#types/Files.ts";
+import type { RuleSource } from "#scripts/codegen/types";
+import type { Directory, File, Files } from "#types";
 
 const ruleSourcesDirectory: Directory = "src/tools/eslint/types/rules";
 
@@ -117,8 +115,9 @@ export async function generateRuleTypes({
     }),
   );
 
+  // @debt names the barrel `sync barrels` generates in the directory by its file name rather than reading the environment's index file
   const staleFiles = map(existingFiles, toPosixPath).filter((file) => {
-    return !modules.has(file);
+    return !modules.has(file) && basename(file) !== "index.ts";
   });
 
   const outdated: File[] = [...staleFiles];

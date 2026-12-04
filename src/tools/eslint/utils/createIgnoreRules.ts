@@ -2,10 +2,8 @@ import { defineConfig, globalIgnores, includeIgnoreFile } from "eslint/config";
 
 import { map } from "@auaust/toolkit/array";
 
-import type { Config } from "#tools/eslint/types/Config.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Config } from "#tools/eslint/types";
+import type { Directory, Files, Globs } from "#types";
 
 export function createIgnoreRules(config: {
   ignoreFiles: Files;

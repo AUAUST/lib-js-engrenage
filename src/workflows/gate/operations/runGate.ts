@@ -28,15 +28,17 @@ import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import { isReusableStamp } from "#workflows/gate/utils/isReusableStamp.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
-import type { Directory } from "#types/Directory.ts";
-import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
-import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
-import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming.ts";
-import type { GateMode } from "#workflows/gate/types/GateMode.ts";
-import type { GateRunOptions } from "#workflows/gate/types/GateRunOptions.ts";
-import type { GateRunReport } from "#workflows/gate/types/GateRunReport.ts";
-import type { GateStamp } from "#workflows/gate/types/GateStamp.ts";
-import type { GateStepTiming } from "#workflows/gate/types/GateStepTiming.ts";
+import type { Directory } from "#types";
+import type { GateStep } from "#workflows/gate/apis";
+import type {
+  GateEntry,
+  GateGroupTiming,
+  GateMode,
+  GateRunOptions,
+  GateRunReport,
+  GateStamp,
+  GateStepTiming,
+} from "#workflows/gate/types";
 
 const stampFile = "passed.json";
 

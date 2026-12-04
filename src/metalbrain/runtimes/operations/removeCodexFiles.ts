@@ -6,7 +6,7 @@ import { markdownBlocks } from "#metalbrain/instructions/constants.ts";
 import { formerCodexFiles } from "#metalbrain/runtimes/constants.ts";
 import { syncHooks } from "#metalbrain/runtimes/operations/syncHooks.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
+import type { HookRoots } from "#metalbrain/runtimes/types";
 
 /**
  * Removes the Codex instructions and hooks engrenage generated before Codex

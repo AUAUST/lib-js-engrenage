@@ -1,8 +1,10 @@
-import type { MatchedWorkspace } from "#batiment/context/types/MatchedWorkspace.ts";
-import type { RootFacts } from "#batiment/context/types/RootFacts.ts";
-import type { ScopeDeclarations } from "#batiment/context/types/ScopeDeclarations.ts";
-import type { ScopeRegistry } from "#batiment/context/types/ScopeRegistry.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  MatchedWorkspace,
+  RootFacts,
+  ScopeDeclarations,
+  ScopeRegistry,
+} from "#batiment/context/types";
+import type { Directory } from "#types";
 
 /**
  * The facts a host answers about a project's root and scopes, which discovery

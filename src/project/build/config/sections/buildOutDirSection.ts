@@ -1,7 +1,7 @@
 import { declareSection } from "#foundation/options";
 import { buildSchema } from "#project/build/config/schemas/buildSchema.ts";
 import type { ConfigResolver } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export const buildOutDirSection = declareSection({
   declaration: buildSchema,

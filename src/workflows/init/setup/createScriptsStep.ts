@@ -14,7 +14,7 @@ import {
 } from "#constants";
 import { testScript } from "#tools/github/constants.ts";
 import type { Step, StepContext } from "#project/steps";
-import type { PackageName } from "#types/PackageName.ts";
+import type { PackageName } from "#types";
 
 type Command = string | false;
 

@@ -2,7 +2,7 @@ import { braceExpand } from "minimatch";
 
 import { map } from "@auaust/toolkit/array";
 
-import type { Glob } from "#types/Glob.ts";
+import type { Glob } from "#types";
 
 /**
  * The ignore-file patterns matching a glob from the project root: one per brace

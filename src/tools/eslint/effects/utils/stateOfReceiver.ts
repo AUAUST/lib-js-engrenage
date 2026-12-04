@@ -1,5 +1,5 @@
 import type { EffectState } from "#batiment/effects";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types";
 
 /**
  * Who owns the state of the `this` expression ending `chain`, ancestors first.

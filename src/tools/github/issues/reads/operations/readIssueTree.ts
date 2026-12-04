@@ -4,9 +4,11 @@ import { findIssueStem } from "#tools/github/issues/reads/utils/findIssueStem.ts
 import { resolveIssueReference } from "#tools/github/issues/reads/utils/resolveIssueReference.ts";
 import type { LoadedConfig } from "#project/config";
 import type { IssueLocation } from "#tools/github/issues/contract";
-import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext.ts";
-import type { IssueTreeEntry } from "#tools/github/issues/reads/types/IssueTreeEntry.ts";
-import type { IssueTreeRead } from "#tools/github/issues/reads/types/IssueTreeRead.ts";
+import type {
+  IssueReadContext,
+  IssueTreeEntry,
+  IssueTreeRead,
+} from "#tools/github/issues/reads/types";
 
 function renderTreeReference(
   location: IssueLocation,

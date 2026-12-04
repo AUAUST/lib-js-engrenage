@@ -2,7 +2,7 @@ import type { TSESTree } from "@typescript-eslint/types";
 
 import { findLast } from "@auaust/toolkit/array";
 
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
+import type { LayoutEdit } from "#tools/prettier/types";
 
 function findPaddedLine(
   program: TSESTree.Program,

@@ -16,12 +16,13 @@ import {
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import type { FragmentSources } from "#metalbrain/facts";
-import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
-import type { SkillDefinition } from "#metalbrain/runtimes/types/SkillDefinition.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { AgentRuntime } from "#metalbrain/runtimes/ports";
+import type {
+  HookRoots,
+  ResolvedAgents,
+  SkillDefinition,
+} from "#metalbrain/runtimes/types";
+import type { Directory, File } from "#types";
 
 export async function getSkillTemplates({
   agents,

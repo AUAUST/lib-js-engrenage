@@ -1,6 +1,6 @@
 import { join } from "@auaust/toolkit/array";
 
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { CommandPath } from "#nexus/cli/types";
 
 function findVariedIndex(
   first: CommandPath,

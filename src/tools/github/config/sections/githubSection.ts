@@ -6,8 +6,7 @@ import { declareSection } from "#foundation/options";
 import { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
 import { defaultLabelColor } from "#tools/github/constants.ts";
 import type { ConfigResolver } from "#project/config";
-import type { Label } from "#tools/github/types/Label.ts";
-import type { ResolvedGithub } from "#tools/github/types/ResolvedGithub.ts";
+import type { Label, ResolvedGithub } from "#tools/github/types";
 
 export const githubSection = declareSection({
   declaration: githubSchema,

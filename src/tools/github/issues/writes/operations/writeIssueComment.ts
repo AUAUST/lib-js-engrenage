@@ -3,7 +3,7 @@ import { number, object } from "valibot";
 import { validate } from "#foundation/options";
 import { splitRepository, type GithubClient } from "#tools/github/issues/api";
 import type { IssueLocation } from "#tools/github/issues/contract";
-import type { CommentWrite } from "#tools/github/issues/writes/types/CommentWrite.ts";
+import type { CommentWrite } from "#tools/github/issues/writes/types";
 
 const commentSchema = object({ id: number() });
 

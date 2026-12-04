@@ -19,10 +19,8 @@ import { locateDomain } from "#tools/typescript/utils/locateDomain.ts";
 import type { ResolvedRoleContract } from "#batiment/roles";
 import type { Filesystem } from "#foundation/filesystem";
 import type { ModuleMatcher } from "#project/environments";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Files } from "#types/Files.ts";
+import type { BarrelPlan } from "#tools/typescript/types";
+import type { Directory, File, Files } from "#types";
 
 function planRoleBarrels(
   node: StructureNode,
@@ -50,7 +48,11 @@ function planRoleBarrels(
 
       return barrel === undefined
         ? []
-        : { file: barrel.file, name: camel(name) };
+        : {
+            file: barrel.file,
+            name: camel(name),
+            typeOnly: contract.typeOnly,
+          };
     });
 
     const modules = files.filter((file) => {

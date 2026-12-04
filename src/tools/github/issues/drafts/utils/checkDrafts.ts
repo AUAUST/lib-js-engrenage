@@ -30,9 +30,11 @@ import {
   resolveStem,
   resolveStemRepository,
 } from "#tools/github/issues/reads";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
-import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type {
+  Draft,
+  DraftManifest,
+  DraftsContext,
+} from "#tools/github/issues/drafts/types";
 
 function listRelations({ subIssues = [], blockedBy = [] }: DraftManifest) {
   return [

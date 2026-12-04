@@ -3,8 +3,8 @@ import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
 } from "#nexus/cli";
-import type { KnownPackageName } from "#types/KnownPackageName.ts";
-import type { ToolAction } from "#workflows/cli/types/ToolAction.ts";
+import type { KnownPackageName } from "#types";
+import type { ToolAction } from "#workflows/cli/types";
 
 export function defineToolCommand({
   name,

@@ -1,8 +1,7 @@
 import { resolveWithin } from "#foundation/filesystem";
 import { agentRunExtensions } from "#metalbrain/runtimes/constants.ts";
-import type { AgentRunState } from "#metalbrain/runtimes/types/AgentRunState.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { AgentRunState } from "#metalbrain/runtimes/types";
+import type { Directory, File } from "#types";
 
 export function resolveAgentRunFile(
   directory: Directory,

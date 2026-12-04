@@ -1,6 +1,6 @@
 import { constants, enableCompileCache } from "node:module";
 
-import type { ProgramLaunch } from "#nexus/cli/launch/types/ProgramLaunch.ts";
+import type { ProgramLaunch } from "#nexus/cli/launch/types";
 
 function shareCompileCache(): void {
   const { directory, status } = enableCompileCache();

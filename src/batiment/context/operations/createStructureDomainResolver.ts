@@ -19,8 +19,7 @@ import type {
   StructureDiagnosticCode,
 } from "#batiment/report";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 type DomainDeclaration = StructureOptions["domains"][string];
 

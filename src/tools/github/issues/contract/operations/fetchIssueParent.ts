@@ -7,7 +7,7 @@ import {
   splitRepository,
   type GithubAccess,
 } from "#tools/github/issues/api";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
+import type { IssueLocation } from "#tools/github/issues/contract/types";
 
 const parentSchema = object({
   number: number(),

@@ -1,6 +1,6 @@
 import { isArray, isString } from "@auaust/toolkit";
 
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 /**
  * The values `options` gives for the fields of `kind`, each a text or a list of

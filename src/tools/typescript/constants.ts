@@ -3,7 +3,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { BlockSyntax } from "#types/BlockSyntax.ts";
+import type { BlockSyntax } from "#types";
 
 /**
  * Extensions of TypeScript files every project checks.

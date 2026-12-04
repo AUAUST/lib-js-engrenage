@@ -9,9 +9,8 @@ import {
   type NamespaceStructure,
 } from "#batiment/structure";
 import type { ReexportMode } from "#batiment/roles";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { File } from "#types/File.ts";
+import type { BarrelExport, BarrelPlan } from "#tools/typescript/types";
+import type { File } from "#types";
 
 const subpathPrefix = "./";
 

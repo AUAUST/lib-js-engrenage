@@ -3,7 +3,7 @@ import type {
   ResolvedSpecifier,
   ResolvedStructure,
 } from "#batiment/structure";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * What the boundary and role rules resolve each import against.

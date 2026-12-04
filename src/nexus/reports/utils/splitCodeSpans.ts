@@ -1,8 +1,7 @@
 import { isString } from "@auaust/toolkit";
 
 import { styled } from "#nexus/reports/utils/styled.ts";
-import type { ReportSpan } from "#nexus/reports/types/ReportSpan.ts";
-import type { ReportText } from "#nexus/reports/types/ReportText.ts";
+import type { ReportSpan, ReportText } from "#nexus/reports/types";
 
 /**
  * The spans of `text`, each backtick span of its plain spans turned into a

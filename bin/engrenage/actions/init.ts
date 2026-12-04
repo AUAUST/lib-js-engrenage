@@ -18,7 +18,7 @@ import { createPnpmInvocation } from "#tools/pnpm";
 import { loadValidatedConfig } from "#workflows/config";
 import { createPrompter, listInitSteps, runSteps } from "#workflows/init";
 import type { Invocation, Prompter } from "#project/steps";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 function describe({ command, args }: Invocation): string {
   return [command, ...args].join(" ");

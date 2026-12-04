@@ -6,7 +6,7 @@ import {
 } from "#metalbrain/backlog/constants.ts";
 import { createRecordGroup } from "#metalbrain/records";
 import type { Filesystem } from "#foundation/filesystem";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Stages the backlog category `name` with `purpose` and no entries, as

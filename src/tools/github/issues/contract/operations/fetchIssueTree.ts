@@ -16,9 +16,11 @@ import {
 
 import { validate } from "#foundation/options";
 import { splitRepository, type GithubClient } from "#tools/github/issues/api";
-import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
-import type { IssueTree } from "#tools/github/issues/contract/types/IssueTree.ts";
+import type {
+  IssueAccess,
+  IssueLocation,
+  IssueTree,
+} from "#tools/github/issues/contract/types";
 
 const pageSize = 25;
 const pageLimit = 100;

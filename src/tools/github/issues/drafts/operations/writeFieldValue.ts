@@ -3,8 +3,10 @@ import { sort } from "@auaust/toolkit/array";
 
 import { splitRepository } from "#tools/github/issues/api";
 import type { IssueAccess } from "#tools/github/issues/contract";
-import type { FieldValue } from "#tools/github/issues/drafts/types/FieldValue.ts";
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
+import type {
+  FieldValue,
+  ManifestTarget,
+} from "#tools/github/issues/drafts/types";
 
 type ManifestField = ManifestTarget["types"][number]["fields"][number];
 

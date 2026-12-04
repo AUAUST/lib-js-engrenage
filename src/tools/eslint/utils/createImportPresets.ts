@@ -2,10 +2,8 @@ import { createTypeScriptImportResolver } from "eslint-import-resolver-typescrip
 import { importX } from "eslint-plugin-import-x";
 import { defineConfig } from "eslint/config";
 
-import type { Config } from "#tools/eslint/types/Config.ts";
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Config } from "#tools/eslint/types";
+import type { File, Glob, Globs } from "#types";
 
 export function createImportPresets({
   codeFiles,

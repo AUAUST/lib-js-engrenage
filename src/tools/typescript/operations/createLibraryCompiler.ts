@@ -15,8 +15,7 @@ import {
 import { iterable } from "@auaust/toolkit";
 import { filter, flatMap, join, map } from "@auaust/toolkit/array";
 
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 const sourcesRoot = "/__engrenage_sources__";
 

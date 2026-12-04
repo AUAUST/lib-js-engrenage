@@ -4,7 +4,7 @@ import {
   invocationDirectoryVariable,
   scriptDirectoryVariable,
 } from "#tools/pnpm/constants.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * The directory the user invoked the program from: pnpm's own when the program

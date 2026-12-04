@@ -1,5 +1,5 @@
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export interface DefineDeclarations {
   /**

@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export interface Alias {
   readonly key: string;

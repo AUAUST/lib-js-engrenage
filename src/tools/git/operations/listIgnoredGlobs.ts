@@ -5,8 +5,7 @@ import { filterMap, map } from "@auaust/toolkit/array";
 import { escapeGlob, pathExists, toPosixPath } from "#foundation/filesystem";
 import { gitDirectory } from "#tools/git/constants.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, Globs } from "#types";
 
 const ignoredStatus = "!! ";
 

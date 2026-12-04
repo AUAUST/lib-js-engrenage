@@ -11,7 +11,7 @@ import type {
   BoundaryViolation,
   ImportEdge,
 } from "#batiment/structure";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 function violation(cause: BoundaryCause, fix?: string): BoundaryViolation {
   return freeze({

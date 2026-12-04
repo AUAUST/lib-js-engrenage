@@ -9,7 +9,7 @@ import {
 } from "#tools/github/issues/api";
 import { diffLabels } from "#tools/github/utils/diffLabels.ts";
 import type { LoadedConfig } from "#project/config";
-import type { LabelDiff } from "#tools/github/types/LabelDiff.ts";
+import type { LabelDiff } from "#tools/github/types";
 
 export async function fetchLabelDiff(
   config: LoadedConfig,

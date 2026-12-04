@@ -7,7 +7,7 @@ import { resolveEnvironment } from "#project/environments/operations/resolveEnvi
 import { resolveEnvironmentTsconfig } from "#project/environments/operations/resolveEnvironmentTsconfig.ts";
 import { composeTestsPatterns } from "#project/environments/utils/composeTestsPatterns.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ResolvedTests } from "#project/environments/types/ResolvedTests.ts";
+import type { ResolvedTests } from "#project/environments/types";
 
 export const testsSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedTests> {

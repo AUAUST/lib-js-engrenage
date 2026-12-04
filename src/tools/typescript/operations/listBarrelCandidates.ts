@@ -3,7 +3,7 @@ import { values } from "@auaust/toolkit/object";
 
 import { filesIn, type Filesystem } from "#foundation/filesystem";
 import type { ResolvedStructure } from "#batiment/structure";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export async function listBarrelCandidates(
   filesystem: Filesystem,

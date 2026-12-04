@@ -8,7 +8,7 @@ import {
 } from "#tools/git";
 import { listLocalFilePatterns } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
-import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity.ts";
+import type { TreeIdentity } from "#workflows/gate/types";
 
 /**
  * The identity of the tree a gate run in `mode` verifies, holding the generated

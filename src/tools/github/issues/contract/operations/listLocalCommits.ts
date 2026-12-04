@@ -1,8 +1,10 @@
 import { listIssueCommits, type IssueCommit } from "#tools/git";
 import { findClosingCommits } from "#tools/github/issues/contract/utils/findClosingCommits.ts";
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
-import type { LocalCommits } from "#tools/github/issues/contract/types/LocalCommits.ts";
+import type {
+  IssueCheckout,
+  IssueLocation,
+  LocalCommits,
+} from "#tools/github/issues/contract/types";
 
 export async function listLocalCommits(
   checkouts: readonly IssueCheckout[],

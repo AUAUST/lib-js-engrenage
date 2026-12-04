@@ -2,8 +2,10 @@ import { isFiniteNumber } from "#metalbrain/runtimes/hooks/utils/isFiniteNumber.
 import { isRecord } from "#metalbrain/runtimes/hooks/utils/isRecord.ts";
 import { isText } from "#metalbrain/runtimes/hooks/utils/isText.ts";
 import { isThoroughnessLevel } from "#metalbrain/runtimes/hooks/utils/isThoroughnessLevel.ts";
-import type { ThoroughnessState } from "#metalbrain/runtimes/types/ThoroughnessState.ts";
-import type { ThoroughnessWarning } from "#metalbrain/runtimes/types/ThoroughnessWarning.ts";
+import type {
+  ThoroughnessState,
+  ThoroughnessWarning,
+} from "#metalbrain/runtimes/types";
 
 function fail(path: string, expected: string): never {
   throw new Error(`Thoroughness state: ${path} must be ${expected}`);

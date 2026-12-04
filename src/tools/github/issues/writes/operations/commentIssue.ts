@@ -15,7 +15,7 @@ import {
 } from "#tools/github/issues/reads";
 import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";
 import type { LoadedConfig } from "#project/config";
-import type { CommentWrite } from "#tools/github/issues/writes/types/CommentWrite.ts";
+import type { CommentWrite } from "#tools/github/issues/writes/types";
 
 const commentSchema = object({ id: number(), issue_url: string() });
 

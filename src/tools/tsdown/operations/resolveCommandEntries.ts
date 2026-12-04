@@ -3,7 +3,7 @@ import { findCommands } from "#tools/tsdown/utils/findCommands.ts";
 import { toEntryName } from "#tools/tsdown/utils/toEntryName.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { ResolvedBin } from "#project/environments";
-import type { Entries } from "#tools/tsdown/types/Entries.ts";
+import type { Entries } from "#tools/tsdown/types";
 
 export async function resolveCommandEntries(config: {
   bin: ResolvedBin;

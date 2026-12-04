@@ -10,9 +10,7 @@ import { get } from "@auaust/toolkit/object";
 import { packageJsonFile } from "#constants";
 import { resolve } from "#foundation/filesystem";
 import { readJsonValue } from "#foundation/json";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { KnownPackageName } from "#types/KnownPackageName.ts";
+import type { Directory, File, KnownPackageName } from "#types";
 
 const binSchema = union([string(), record(string(), string())]);
 

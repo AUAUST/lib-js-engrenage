@@ -1,7 +1,7 @@
 import type { Filesystem } from "#foundation/filesystem";
 import type { GithubClient } from "#tools/github/issues/api";
 import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export interface IssueReadContext extends StemContext {
   readonly root: Directory;

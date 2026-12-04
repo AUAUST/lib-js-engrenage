@@ -4,8 +4,8 @@ import { deepEquals } from "@auaust/toolkit/general";
 import { freeze } from "@auaust/toolkit/object";
 
 import type { StructureDiagnostic } from "#batiment/report";
-import type { DiscoveredNamespace } from "#batiment/scopes/types/DiscoveredNamespace.ts";
-import type { File } from "#types/File.ts";
+import type { DiscoveredNamespace } from "#batiment/scopes/types";
+import type { File } from "#types";
 
 type MetafileField = Exclude<keyof DiscoveredNamespace, "dir" | "file">;
 

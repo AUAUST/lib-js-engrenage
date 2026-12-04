@@ -4,7 +4,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { declareSection } from "#foundation/options";
 import { resolveEnvironment } from "#project/environments/operations/resolveEnvironment.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ResolvedBin } from "#project/environments/types/ResolvedBin.ts";
+import type { ResolvedBin } from "#project/environments/types";
 
 export const binSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedBin> {

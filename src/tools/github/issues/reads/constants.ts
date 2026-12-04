@@ -1,5 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { Directory, PackageName } from "#types";
 
 export const issueDraftsDirectory = ".ai/issues/" satisfies Directory;
 

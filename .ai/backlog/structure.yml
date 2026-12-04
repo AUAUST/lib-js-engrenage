@@ -395,3 +395,13 @@ entries:
       - AGENTS.md › Precedence and conflicts defines a Fact as an input staying true were every decision reversed (2026-11-30)
       - src/metalbrain/facts holds word caps and config values, which are choices, not facts in that sense
     created: 2026-11-30T15:39:15Z
+  - id: BL-34cd0b
+    title: Barrel and collector generation sits outside tools/typescript purpose
+    sites:
+      - src/tools/typescript/operations/planBarrels.ts
+      - src/tools/typescript/operations/renderBarrel.ts
+      - src/tools/typescript/setup/syncBarrelFiles.ts
+    want: "generated-module planning in its own domain before #1147 adds a second kind"
+    facts:
+      - "tools/typescript purpose: Configure and run TypeScript checks (.domain.json)"
+    created: 2026-12-04T13:42:45Z

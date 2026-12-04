@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export interface IssueCheckout {
   readonly repository: string;

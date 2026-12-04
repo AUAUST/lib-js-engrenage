@@ -7,10 +7,12 @@ import {
 } from "#batiment/roles/constants.ts";
 import { getImportCategory } from "#batiment/structure/utils/getImportCategory.ts";
 import { getLineageDirectory } from "#batiment/structure/utils/getLineageDirectory.ts";
-import type { BoundaryViolation } from "#batiment/structure/types/BoundaryViolation.ts";
-import type { Entity } from "#batiment/structure/types/Entity.ts";
-import type { ImportEdge } from "#batiment/structure/types/ImportEdge.ts";
-import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
+import type {
+  BoundaryViolation,
+  Entity,
+  ImportEdge,
+  ImportGrants,
+} from "#batiment/structure/types";
 
 function isRootFile(
   { namespace, lineage, path, role }: Entity,

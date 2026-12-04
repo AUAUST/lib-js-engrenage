@@ -7,11 +7,8 @@ import { entries } from "@auaust/toolkit/object";
 
 import { resolve, toPosixPath } from "#foundation/filesystem";
 import { isPackageAlias } from "#project/tsconfig/utils/isPackageAlias.ts";
-import type { PathAlias } from "#project/tsconfig/types/PathAlias.ts";
-import type { PathAliases } from "#project/tsconfig/types/PathAliases.ts";
-import type { Paths } from "#project/tsconfig/types/Paths.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { PathAlias, PathAliases, Paths } from "#project/tsconfig/types";
+import type { Directory, PackageName } from "#types";
 
 function toEntryName(
   packageName: PackageName,

@@ -10,7 +10,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { getFixture } from "#tests/utils/getFixture.ts";
 import type { Resolver } from "#foundation/options";
-import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
+import type { ConfigContext } from "#project/config/types";
 
 describe("loadConfig", () => {
   test("caches a config per reporter and reports through the load's reporter", async () => {

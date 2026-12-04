@@ -6,10 +6,8 @@ import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema.
 import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
 import { isListAdjustmentSchema } from "#scripts/codegen/utils/isListAdjustmentSchema.ts";
 import { isUnionConfigSchema } from "#scripts/codegen/utils/isUnionConfigSchema.ts";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
-import type { ObjectConfigSchema } from "#scripts/codegen/types/ObjectConfigSchema.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { ConfigSchema, ObjectConfigSchema } from "#scripts/codegen/types";
+import type { Directory, File } from "#types";
 
 interface Declaration {
   schema: ConfigSchema;

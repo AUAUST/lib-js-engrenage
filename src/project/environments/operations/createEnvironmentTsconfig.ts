@@ -8,7 +8,7 @@ import {
   type ResolvedEnvironmentTsconfigOption,
   type TsconfigKey,
 } from "#project/tsconfig";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * The tsconfig of `key` from its resolved option, its `path` located on first

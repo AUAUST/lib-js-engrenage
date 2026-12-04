@@ -1,7 +1,7 @@
 import { entries, getOwn } from "@auaust/toolkit/object";
 
-import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { DeclaredStructure } from "#batiment/structure/types";
+import type { Directory } from "#types";
 
 export function listDeclaredOptionPaths({
   declared,

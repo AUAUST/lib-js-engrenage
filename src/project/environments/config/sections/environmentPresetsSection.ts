@@ -3,7 +3,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { rootScope } from "#batiment/scopes/constants.ts";
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
-import type { EnvironmentPresetEntry } from "#project/environments/ports/EnvironmentPresetEntry.ts";
+import type { EnvironmentPresetEntry } from "#project/environments/ports";
 
 export const environmentPresetsSection = declareSection({
   async resolve(

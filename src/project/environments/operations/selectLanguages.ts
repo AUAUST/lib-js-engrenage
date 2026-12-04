@@ -4,8 +4,8 @@ import { freeze, keys } from "@auaust/toolkit/object";
 
 import type { LanguageChoice } from "#batiment/environments";
 import type { ConfigResolver } from "#project/config";
-import type { LanguageEntry } from "#project/environments/ports/LanguageEntry.ts";
-import type { EnvironmentLanguage } from "#project/environments/types/EnvironmentLanguage.ts";
+import type { LanguageEntry } from "#project/environments/ports";
+import type { EnvironmentLanguage } from "#project/environments/types";
 
 async function configureExtensions(
   language: LanguageEntry,

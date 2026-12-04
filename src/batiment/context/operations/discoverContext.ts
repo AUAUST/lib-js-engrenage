@@ -16,16 +16,16 @@ import {
 } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants.ts";
 import { findDirectories, type Filesystem } from "#foundation/filesystem";
-import type { ContextPort } from "#batiment/context/ports/ContextPort.ts";
-import type { ContextDiscovery } from "#batiment/context/types/ContextDiscovery.ts";
-import type { DiscoveredScope } from "#batiment/context/types/DiscoveredScope.ts";
-import type { ExpectedWorkspaces } from "#batiment/context/types/ExpectedWorkspaces.ts";
-import type { NamespacePlacement } from "#batiment/context/types/NamespacePlacement.ts";
-import type { RootFacts } from "#batiment/context/types/RootFacts.ts";
+import type { ContextPort } from "#batiment/context/ports";
+import type {
+  ContextDiscovery,
+  DiscoveredScope,
+  ExpectedWorkspaces,
+  NamespacePlacement,
+  RootFacts,
+} from "#batiment/context/types";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { Directory } from "#types/Directory.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, Glob, Globs } from "#types";
 
 async function matchWorkspaces(
   filesystem: Filesystem,

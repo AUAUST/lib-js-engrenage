@@ -22,8 +22,7 @@ import type {
 } from "#batiment/structure";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LanguageEntry } from "#project/environments";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 // @debt keeps its own skip list, apart from the structure walk's, so the cycle check skips neither git-ignored files nor the shared skip constants
 const ignoredDirectories = ["**/.*", "**/node_modules", "**/dist"];

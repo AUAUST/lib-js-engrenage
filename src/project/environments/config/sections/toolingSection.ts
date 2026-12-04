@@ -4,7 +4,7 @@ import { declareSection } from "#foundation/options";
 import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
 import { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ResolvedTooling } from "#project/environments/types/ResolvedTooling.ts";
+import type { ResolvedTooling } from "#project/environments/types";
 
 export const toolingSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedTooling> {

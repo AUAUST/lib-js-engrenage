@@ -1,6 +1,6 @@
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import type { Resolver } from "#foundation/options/apis/Resolver.ts";
+import type { Resolver } from "#foundation/options/apis";
 import type { KeyedSection } from "#foundation/options/types/KeyedSection.ts";
 
 /**

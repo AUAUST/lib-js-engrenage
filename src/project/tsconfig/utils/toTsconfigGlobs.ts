@@ -2,8 +2,7 @@ import { iterable } from "@auaust/toolkit";
 import { flatMap, map, toArray } from "@auaust/toolkit/array";
 
 import { relativeToTsconfig } from "#project/tsconfig/utils/relativeToTsconfig.ts";
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { File, Glob } from "#types";
 
 function splitBraceGroup(glob: Glob, open: number) {
   const alternatives: string[] = [];

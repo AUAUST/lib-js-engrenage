@@ -31,10 +31,12 @@ import { readDialectError } from "#foundation/shell/utils/readDialectError.ts";
 import { readLiteral } from "#foundation/shell/utils/readLiteral.ts";
 import { readParseError } from "#foundation/shell/utils/readParseError.ts";
 import { unescapeShell } from "#foundation/shell/utils/unescapeShell.ts";
-import type { ShellAssignment } from "#foundation/shell/types/ShellAssignment.ts";
-import type { ShellCommand } from "#foundation/shell/types/ShellCommand.ts";
-import type { ShellRedirect } from "#foundation/shell/types/ShellRedirect.ts";
-import type { ShellWord } from "#foundation/shell/types/ShellWord.ts";
+import type {
+  ShellAssignment,
+  ShellCommand,
+  ShellRedirect,
+  ShellWord,
+} from "#foundation/shell/types";
 
 interface Parser {
   readonly parse: typeof parse;
@@ -111,21 +113,11 @@ function readHeredocBody(
 function readSubstitution(word: Word) {
   const [part, ...others] = word.parts;
 
-  if (others.length > 0) {
-    return;
-  }
+  const inner = part?.type === "DblQuoted" && part.parts.length === 1
+    ? part.parts[0]
+    : part;
 
-  if (part?.type === "CmdSubst") {
-    return part;
-  }
-
-  if (part?.type !== "DblQuoted" || part.parts.length !== 1) {
-    return;
-  }
-
-  const [inner] = part.parts;
-
-  return inner?.type === "CmdSubst" ? inner : undefined;
+  return others.length === 0 && inner?.type === "CmdSubst" ? inner : undefined;
 }
 
 function createReader(

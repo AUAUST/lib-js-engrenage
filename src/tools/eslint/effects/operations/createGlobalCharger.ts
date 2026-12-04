@@ -11,8 +11,7 @@ import {
   typeNodeTypes,
 } from "#tools/eslint/effects/constants.ts";
 import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type { PendingCharge, SyntaxNode } from "#tools/eslint/effects/types";
 
 /**
  * Collects the `import.meta` uses `meta` is passed and, once `charge` runs,

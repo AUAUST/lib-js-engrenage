@@ -1,6 +1,5 @@
 import { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
-import type { RecordDocument } from "#metalbrain/records/types/RecordDocument.ts";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordDocument, RecordKind } from "#metalbrain/records/types";
 
 /**
  * Appends `entry` to the `entries` list of `record`, its keys in the order `kind`

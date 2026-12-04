@@ -1,8 +1,7 @@
 import { isObject } from "@auaust/toolkit";
 import { getOwn, keys } from "@auaust/toolkit/object";
 
-import type { Lazy } from "#foundation/modules/types/Lazy.ts";
-import type { Loadable } from "#foundation/modules/types/Loadable.ts";
+import type { Lazy, Loadable } from "#foundation/modules/types";
 
 function isModuleNamespace<T>(
   loaded: Loadable<T>,

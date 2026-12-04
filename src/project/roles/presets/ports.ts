@@ -10,6 +10,7 @@ export const ports = createRolePreset({
   exports: "named-match",
   public: true,
   typeOnly: true,
+  index: true,
   effects: "pure",
   docs: "spec",
 });

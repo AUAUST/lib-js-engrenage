@@ -1,4 +1,4 @@
-import type { Directories } from "#types/Directories.ts";
+import type { Directories } from "#types";
 
 /**
  * A root key of a mirrored `tests` environment and the directories below it

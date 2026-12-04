@@ -1,7 +1,6 @@
 import { isFunction } from "@auaust/toolkit";
 
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
+import type { CommandDeclaration, CommandEntry } from "#nexus/cli/types";
 
 /**
  * The subcommand `declaration` declares or mounts that `name` names, by its name

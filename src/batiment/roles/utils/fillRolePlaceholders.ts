@@ -3,9 +3,8 @@ import { getOwn } from "@auaust/toolkit/object";
 import { pascal, uncapitalize } from "@auaust/toolkit/string";
 
 import { rolePlaceholderPattern } from "#batiment/roles/constants.ts";
-import type { RoleLocation } from "#batiment/roles/types/RoleLocation.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { RoleLocation } from "#batiment/roles/types";
+import type { Glob, Globs } from "#types";
 
 export function fillRolePlaceholders(
   globs: Glob | Globs,

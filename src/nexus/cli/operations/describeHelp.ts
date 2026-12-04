@@ -14,16 +14,18 @@ import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
 import { loadHelpLayer } from "#nexus/cli/operations/loadHelpLayer.ts";
 import { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts.ts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
-import type { HelpArgument } from "#nexus/cli/types/HelpArgument.ts";
-import type { HelpDescription } from "#nexus/cli/types/HelpDescription.ts";
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
-import type { HelpListing } from "#nexus/cli/types/HelpListing.ts";
-import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
-import type { HelpUnavailable } from "#nexus/cli/types/HelpUnavailable.ts";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
+import type {
+  CommandDeclaration,
+  CommandPath,
+  HelpArgument,
+  HelpDescription,
+  HelpFacts,
+  HelpListing,
+  HelpOption,
+  HelpUnavailable,
+  OptionDeclaration,
+  ProgramDeclaration,
+} from "#nexus/cli/types";
 
 interface Mounted {
   readonly declaration: CommandDeclaration;

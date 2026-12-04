@@ -12,11 +12,11 @@ import {
   defaultBuildClean,
   defaultSourcemap,
 } from "#project/build/constants.ts";
-import type { BuildTool } from "#project/build/ports/BuildTool.ts";
+import type { BuildTool } from "#project/build/ports";
 import type { ResolvedDefine } from "#project/environments";
 import type { ResolvedTraits } from "#project/presets";
 import type { Tsconfig } from "#project/tsconfig";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 interface OutDirContext {
   readonly root: Directory;

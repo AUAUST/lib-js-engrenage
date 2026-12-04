@@ -5,11 +5,13 @@ import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
 import type { ConfigContext } from "#project/config";
-import type { ConfigObject } from "#tools/eslint/types/ConfigObject.ts";
-import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections.ts";
-import type { Rules } from "#tools/eslint/types/Rules.ts";
-import type { ScopeSources } from "#tools/eslint/types/ScopeSources.ts";
-import type { SelectedConvention } from "#tools/eslint/types/SelectedConvention.ts";
+import type {
+  ConfigObject,
+  ResolvedSections,
+  Rules,
+  ScopeSources,
+  SelectedConvention,
+} from "#tools/eslint/types";
 
 function createRules(
   { name, convention: { delegates, rule, severity } }: SelectedConvention,

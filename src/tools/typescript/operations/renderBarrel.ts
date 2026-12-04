@@ -20,11 +20,13 @@ import { identifierPattern } from "#tools/typescript/constants.ts";
 import { compareNaturally } from "#tools/typescript/utils/compareNaturally.ts";
 import { resolveImportSpecifier } from "#tools/typescript/utils/resolveImportSpecifier.ts";
 import type { SubpathImports } from "#project/package";
-import type { BarrelExportsResolver } from "#tools/typescript/ports/BarrelExportsResolver.ts";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
-import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { File } from "#types/File.ts";
+import type { BarrelExportsResolver } from "#tools/typescript/ports";
+import type {
+  BarrelExport,
+  BarrelModule,
+  BarrelPlan,
+} from "#tools/typescript/types";
+import type { File } from "#types";
 
 const defaultBinding = "default";
 

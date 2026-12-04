@@ -2,7 +2,7 @@ import { loadLazy } from "#foundation/modules";
 import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateStage } from "#project/gate";
-import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
+import type { GateStep } from "#workflows/gate/apis";
 
 /**
  * The steps the gate runs for `audience`, by stage; for agents, the `commands`

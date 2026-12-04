@@ -25,12 +25,14 @@ import {
   readModelFacts,
 } from "#metalbrain/runtimes/hooks";
 import { findCommandFamily } from "#metalbrain/runtimes/utils/findCommandFamily.ts";
-import type { AgentCall } from "#metalbrain/runtimes/types/AgentCall.ts";
-import type { AgentCompaction } from "#metalbrain/runtimes/types/AgentCompaction.ts";
-import type { AgentToolResult } from "#metalbrain/runtimes/types/AgentToolResult.ts";
-import type { AgentTranscript } from "#metalbrain/runtimes/types/AgentTranscript.ts";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
-import type { File } from "#types/File.ts";
+import type {
+  AgentCall,
+  AgentCompaction,
+  AgentToolResult,
+  AgentTranscript,
+  ModelFacts,
+} from "#metalbrain/runtimes/types";
+import type { File } from "#types";
 
 const textBlockSchema = looseObject({
   type: string(),

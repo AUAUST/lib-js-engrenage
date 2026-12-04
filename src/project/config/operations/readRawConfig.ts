@@ -15,10 +15,8 @@ import {
   resolve,
 } from "#foundation/filesystem";
 import type { Reporter } from "#nexus/reports";
-import type { RawConfig } from "#project/config/types/RawConfig.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { RawConfig } from "#project/config/types";
+import type { Directory, File, Glob } from "#types";
 
 interface FoundConfig {
   root: Directory;

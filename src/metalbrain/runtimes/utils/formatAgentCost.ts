@@ -1,4 +1,4 @@
-import type { AgentPrice } from "#metalbrain/runtimes/types/AgentPrice.ts";
+import type { AgentPrice } from "#metalbrain/runtimes/types";
 
 /**
  * Dollars to the cent, or `?` when a model went unpriced, as a partial sum

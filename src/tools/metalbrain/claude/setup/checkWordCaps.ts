@@ -22,7 +22,7 @@ import {
   formerWordCapsFile,
   wordCapsFile,
 } from "#tools/metalbrain/claude/constants.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 const wordCapsSchema = record(string(), pipe(number(), integer(), minValue(0)));
 

@@ -4,8 +4,7 @@ import {
   startsDirectory,
   statsDirectory,
 } from "#metalbrain/runtimes/hooks/constants.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * The file holding a tool call's start time, between its PreToolUse and

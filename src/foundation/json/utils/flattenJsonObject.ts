@@ -4,8 +4,7 @@ import { isPlainObject } from "@auaust/toolkit";
 import { flatMap } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import type { JsonEdit } from "#foundation/json/types/JsonEdit.ts";
-import type { JsonObject } from "#foundation/json/types/JsonObject.ts";
+import type { JsonEdit, JsonObject } from "#foundation/json/types";
 
 export function flattenJsonObject(
   object: JsonObject,

@@ -13,7 +13,7 @@ import { resolveBinary, spawnProcess } from "#foundation/processes";
 import { baselineFile } from "#tools/jscpd/constants.ts";
 import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles.ts";
 import type { LoadedConfig } from "#project/config";
-import type { Files } from "#types/Files.ts";
+import type { Files } from "#types";
 
 const newClonesStatus = 1;
 

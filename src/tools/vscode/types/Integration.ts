@@ -1,5 +1,5 @@
 import type { Settings } from "#tools/vscode/types/Settings.ts";
-import type { PackageNames } from "#types/PackageNames.ts";
+import type { PackageNames } from "#types";
 
 /**
  * Editor settings and recommended extensions of a tool, applied when every

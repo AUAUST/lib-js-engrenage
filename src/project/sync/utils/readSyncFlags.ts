@@ -1,8 +1,7 @@
 import { boolean, optional } from "valibot";
 
 import { validate } from "#foundation/options";
-import type { SyncOption } from "#project/sync/types/SyncOption.ts";
-import type { SyncTargetFlags } from "#project/sync/types/SyncTargetFlags.ts";
+import type { SyncOption, SyncTargetFlags } from "#project/sync/types";
 
 export function readSyncFlags(
   options: readonly SyncOption[],

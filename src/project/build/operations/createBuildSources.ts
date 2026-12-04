@@ -9,8 +9,7 @@ import {
 } from "#foundation/filesystem";
 import { buildSourcesFile } from "#project/build/constants.ts";
 import { digestSources } from "#project/build/operations/digestSources.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 async function isFile(path: string) {
   try {

@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { formatBlockMarker } from "#foundation/blocks/utils/formatBlockMarker.ts";
 import { listBlockMarkers } from "#foundation/blocks/utils/listBlockMarkers.ts";
-import type { BlockSyntax } from "#types/BlockSyntax.ts";
+import type { BlockSyntax } from "#types";
 
 const markdownBlocks: BlockSyntax = {
   open: "<!-- ",

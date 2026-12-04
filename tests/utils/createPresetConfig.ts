@@ -1,5 +1,5 @@
 import { createProjectConfig, type LoadedConfig } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Loads the project at `root` from `input`, its defaults from a preset

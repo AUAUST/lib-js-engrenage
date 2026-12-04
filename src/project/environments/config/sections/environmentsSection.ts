@@ -8,7 +8,7 @@ import { listEnvironmentEntries } from "#project/environments/operations/listEnv
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
 import type { EnvironmentRegistration } from "#batiment/environments";
 import type { ConfigResolver } from "#project/config";
-import type { Execution } from "#project/environments/types/Execution.ts";
+import type { Execution } from "#project/environments/types";
 
 async function listDefaultRegistrations(
   config: ConfigResolver,

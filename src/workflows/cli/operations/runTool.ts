@@ -8,10 +8,8 @@ import { resolveBinary, runNodeFile } from "#foundation/processes";
 import { getRunContext } from "#nexus/cli";
 import { loadRunConfig } from "#tools/nexus";
 import { resolveInvocationDirectory } from "#tools/pnpm";
-import type { Directory } from "#types/Directory.ts";
-import type { KnownPackageName } from "#types/KnownPackageName.ts";
-import type { ToolAction } from "#workflows/cli/types/ToolAction.ts";
-import type { ToolRuns } from "#workflows/cli/types/ToolRuns.ts";
+import type { Directory, KnownPackageName } from "#types";
+import type { ToolAction, ToolRuns } from "#workflows/cli/types";
 
 const globSyntax = new RegExp(`[${RegExp.escape(globCharacters)}]`, "u");
 

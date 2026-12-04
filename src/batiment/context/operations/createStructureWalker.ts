@@ -17,9 +17,7 @@ import type { createStructureDomainResolver } from "#batiment/context/operations
 import type { createStructureRoleResolver } from "#batiment/context/operations/createStructureRoleResolver.ts";
 import type { ResolvedRoles, RoleLocation } from "#batiment/roles";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directories, Directory, File } from "#types";
 
 const namespaceRoot = ".";
 

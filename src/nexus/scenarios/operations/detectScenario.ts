@@ -1,8 +1,10 @@
 import { join } from "@auaust/toolkit/array";
 import { hasOwn, keys } from "@auaust/toolkit/object";
 
-import type { ScenarioDetector } from "#nexus/scenarios/types/ScenarioDetector.ts";
-import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
+import type {
+  ScenarioDetector,
+  ScenarioPrinters,
+} from "#nexus/scenarios/types";
 
 /**
  * The first scenario of `scenarios` one of `detectors` names, tried in order.

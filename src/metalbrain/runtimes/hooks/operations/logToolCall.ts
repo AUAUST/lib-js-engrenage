@@ -15,10 +15,12 @@ import { isText } from "#metalbrain/runtimes/hooks/utils/isText.ts";
 import { priceMessage } from "#metalbrain/runtimes/hooks/utils/priceMessage.ts";
 import { resolveStartFile } from "#metalbrain/runtimes/hooks/utils/resolveStartFile.ts";
 import { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript.ts";
-import type { HookContext } from "#metalbrain/runtimes/types/HookContext.ts";
-import type { ToolCall } from "#metalbrain/runtimes/types/ToolCall.ts";
-import type { ToolPayload } from "#metalbrain/runtimes/types/ToolPayload.ts";
-import type { File } from "#types/File.ts";
+import type {
+  HookContext,
+  ToolCall,
+  ToolPayload,
+} from "#metalbrain/runtimes/types";
+import type { File } from "#types";
 
 const shellTool = "Bash";
 

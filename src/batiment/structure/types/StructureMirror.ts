@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * The directory of another top-level namespace a `tests` directory mirrors.

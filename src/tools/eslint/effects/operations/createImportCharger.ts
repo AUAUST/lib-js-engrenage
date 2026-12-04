@@ -12,10 +12,12 @@ import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
 import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName.ts";
 import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 import type { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker.ts";
-import type { HintedUnit } from "#tools/eslint/effects/types/HintedUnit.ts";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
-import type { SyntaxAccess } from "#tools/eslint/effects/types/SyntaxAccess.ts";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type {
+  HintedUnit,
+  PendingCharge,
+  SyntaxAccess,
+  SyntaxNode,
+} from "#tools/eslint/effects/types";
 
 type ImportNode = Parameters<
   NonNullable<Rule.RuleListener["ImportDeclaration"]>

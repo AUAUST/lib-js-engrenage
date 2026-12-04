@@ -1,8 +1,7 @@
 import { sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
-import type { ObjectConfigSchema } from "#scripts/codegen/types/ObjectConfigSchema.ts";
+import type { ConfigSchema, ObjectConfigSchema } from "#scripts/codegen/types";
 
 const adjustmentKeys = ["append", "exclude", "prepend"];
 

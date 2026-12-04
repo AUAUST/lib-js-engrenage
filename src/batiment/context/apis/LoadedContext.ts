@@ -1,6 +1,6 @@
-import type { ContextDiscovery } from "#batiment/context/types/ContextDiscovery.ts";
+import type { ContextDiscovery } from "#batiment/context/types";
 import type { ResolvedStructure } from "#batiment/structure";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * The context a host's answers load into, memoizing discovery and each scope's

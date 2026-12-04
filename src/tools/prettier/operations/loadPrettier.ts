@@ -6,7 +6,7 @@ import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
 import { resolve } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 interface Prettier {
   format: typeof format;

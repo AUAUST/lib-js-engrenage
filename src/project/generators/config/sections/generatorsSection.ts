@@ -5,7 +5,7 @@ import { filesIn } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
 import { generatorsSchema } from "#project/generators/config/schemas/generatorsSchema.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
+import type { ResolvedGenerator } from "#project/generators/types";
 
 export const generatorsSection = declareSection({
   declaration: generatorsSchema,

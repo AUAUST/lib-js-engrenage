@@ -15,8 +15,7 @@ import {
 } from "#metalbrain/records";
 import { renamedRecordIdsFile } from "#metalbrain/records/constants.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { File, Globs } from "#types";
 
 const quotePattern = /(?<![\w-])\d{6}-[\da-f]{4}(?![\w-])/gu;
 

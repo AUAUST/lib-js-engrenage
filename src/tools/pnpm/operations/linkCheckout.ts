@@ -14,7 +14,7 @@ import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
 import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
 import { writeLinks } from "#tools/pnpm/operations/writeLinks.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const consumerSchema = looseObject({
   dependencies: optional(record(string(), string())),

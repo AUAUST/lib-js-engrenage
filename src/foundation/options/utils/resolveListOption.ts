@@ -2,10 +2,12 @@ import { isArray, isPlainObject } from "@auaust/toolkit";
 import { difference, isNonEmptyArray } from "@auaust/toolkit/array";
 import type { MaybeArray } from "@auaust/toolkit/types";
 
-import type { WarningReporter } from "#foundation/options/ports/WarningReporter.ts";
-import type { ListAdjustment } from "#foundation/options/types/ListAdjustment.ts";
-import type { ListOption } from "#foundation/options/types/ListOption.ts";
-import type { ManagedListOption } from "#foundation/options/types/ManagedListOption.ts";
+import type { WarningReporter } from "#foundation/options/ports";
+import type {
+  ListAdjustment,
+  ListOption,
+  ManagedListOption,
+} from "#foundation/options/types";
 
 function toItems<Item extends string>(
   value: MaybeArray<Item> | undefined,

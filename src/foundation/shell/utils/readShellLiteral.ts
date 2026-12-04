@@ -1,4 +1,4 @@
-import type { ShellWord } from "#foundation/shell/types/ShellWord.ts";
+import type { ShellWord } from "#foundation/shell/types";
 
 /**
  * The text `word` stands for, only when static.

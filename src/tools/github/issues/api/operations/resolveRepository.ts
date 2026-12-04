@@ -1,6 +1,6 @@
 import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository.ts";
 import { findRegisteredRepository } from "#tools/github/issues/api/utils/findRegisteredRepository.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export async function resolveRepository(
   {

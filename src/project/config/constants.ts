@@ -1,8 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { GlobalScope } from "#project/config/types/GlobalScope.ts";
-import type { KeyScope } from "#project/config/types/KeyScope.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { GlobalScope, KeyScope } from "#project/config/types";
+import type { Directory } from "#types";
 
 export const stateDirectory = ".engrenage" satisfies Directory;
 

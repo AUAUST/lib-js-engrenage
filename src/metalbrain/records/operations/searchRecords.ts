@@ -6,8 +6,7 @@ import {
 } from "#foundation/matching";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
-import type { RecordQuery } from "#metalbrain/records/types/RecordQuery.ts";
+import type { RecordKind, RecordQuery } from "#metalbrain/records/types";
 
 const explicitAnd = /(?:^|[\s(])AND(?=[\s)]|$)/u;
 

@@ -4,7 +4,7 @@ import {
   getEnvironmentCoverage,
   type EnvironmentPlacements,
 } from "#batiment/environments";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 function isWithin(path: Directory, dir: Directory): boolean {
   return path === dir || path.startsWith(`${dir}/`);

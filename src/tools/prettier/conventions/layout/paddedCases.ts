@@ -5,8 +5,7 @@ import { filterMap } from "@auaust/toolkit/array";
 import { createPaddingEdit } from "#tools/prettier/utils/createPaddingEdit.ts";
 import { isMultiline } from "#tools/prettier/utils/isMultiline.ts";
 import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
+import type { LayoutConvention, LayoutEdit } from "#tools/prettier/types";
 
 function hasMultilineBody(node: TSESTree.SwitchCase): boolean {
   const [first] = node.consequent;

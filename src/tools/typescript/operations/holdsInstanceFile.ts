@@ -5,7 +5,7 @@ import {
 } from "#batiment/environments";
 import { filesIn } from "#foundation/filesystem";
 import type { ConfigResolver } from "#project/config";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 /**
  * Whether a file Git does not ignore matches `files` in the directories of

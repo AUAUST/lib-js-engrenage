@@ -1,8 +1,10 @@
 import { isModelSection } from "#tools/github/issues/contract/utils/isModelSection.ts";
 import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
 import { parseProvides } from "#tools/github/issues/contract/utils/parseProvides.ts";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
+import type {
+  IssueFinding,
+  ParsedIssueBody,
+} from "#tools/github/issues/contract/types";
 
 interface SpecContext {
   readonly plan: ParsedIssueBody | "unresolved" | undefined;

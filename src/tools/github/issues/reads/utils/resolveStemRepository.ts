@@ -2,7 +2,7 @@ import {
   findRegisteredRepository,
   requireCurrentRepository,
 } from "#tools/github/issues/api";
-import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
+import type { StemContext } from "#tools/github/issues/reads/types";
 
 export function resolveStemRepository(
   short: string | undefined,

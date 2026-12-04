@@ -2,9 +2,11 @@ import { findModelFact } from "#metalbrain/runtimes/hooks/utils/findModelFact.ts
 import { findPriceTier } from "#metalbrain/runtimes/hooks/utils/findPriceTier.ts";
 import { measureContext } from "#metalbrain/runtimes/hooks/utils/measureContext.ts";
 import { priceTokens } from "#metalbrain/runtimes/hooks/utils/priceTokens.ts";
-import type { MessagePrice } from "#metalbrain/runtimes/types/MessagePrice.ts";
-import type { MessageTokens } from "#metalbrain/runtimes/types/MessageTokens.ts";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
+import type {
+  MessagePrice,
+  MessageTokens,
+  ModelFacts,
+} from "#metalbrain/runtimes/types";
 
 /**
  * Prices one assistant message: its tier as `findPriceTier` picks it, and its

@@ -14,9 +14,8 @@ import {
 } from "#project/environments";
 import { listImportedScopes } from "#project/structure";
 import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin.ts";
-import type { Config } from "#tools/vite/types/Config.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Config } from "#tools/vite/types";
+import type { Directories, Directory } from "#types";
 
 function resolveScopeDirectory(
   config: LoadedConfig,

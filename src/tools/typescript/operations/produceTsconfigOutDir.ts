@@ -11,7 +11,7 @@ import {
 } from "#project/tsconfig";
 import { produceTsconfigExtends } from "#tools/typescript/operations/produceTsconfigExtends.ts";
 import type { LoadedConfig } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const outDirLocation = ["compilerOptions", "outDir"];
 

@@ -7,8 +7,10 @@ import { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry.t
 import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
 import { removeRecordTaps } from "#metalbrain/records/utils/removeRecordTaps.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind.ts";
-import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
+import type {
+  GroupedRecordKind,
+  RecordWriteOptions,
+} from "#metalbrain/records/types";
 
 /**
  * Stages the `kind` entry `id`, its ID, `created` and taps kept, at the end

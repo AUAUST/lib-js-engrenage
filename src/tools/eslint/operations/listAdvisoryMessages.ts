@@ -2,8 +2,8 @@ import { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 import { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
 import { loadEslintConfigs } from "#tools/eslint/operations/loadEslintConfigs.ts";
 import type { LoadedConfig } from "#project/config";
-import type { AdvisoryMessage } from "#tools/eslint/types/AdvisoryMessage.ts";
-import type { File } from "#types/File.ts";
+import type { AdvisoryMessage } from "#tools/eslint/types";
+import type { File } from "#types";
 
 /**
  * Lists the reports of a file's `warn` and `info` rules that carry no fix, since

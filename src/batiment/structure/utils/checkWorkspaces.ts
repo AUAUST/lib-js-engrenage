@@ -2,10 +2,12 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
 import { getTargetScope } from "#batiment/structure/utils/getTargetScope.ts";
-import type { BoundaryCause } from "#batiment/structure/types/BoundaryCause.ts";
-import type { BoundaryViolation } from "#batiment/structure/types/BoundaryViolation.ts";
-import type { ImportEdge } from "#batiment/structure/types/ImportEdge.ts";
-import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
+import type {
+  BoundaryCause,
+  BoundaryViolation,
+  ImportEdge,
+  ImportGrants,
+} from "#batiment/structure/types";
 
 function violation(cause: BoundaryCause): BoundaryViolation {
   return freeze({

@@ -1,4 +1,4 @@
-import type { Directories } from "#types/Directories.ts";
+import type { Directories } from "#types";
 
 export interface ResolvedStatic {
   readonly active: boolean;

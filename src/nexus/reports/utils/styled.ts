@@ -1,5 +1,4 @@
-import type { SpanStyle } from "#nexus/reports/types/SpanStyle.ts";
-import type { StyledSpan } from "#nexus/reports/types/StyledSpan.ts";
+import type { SpanStyle, StyledSpan } from "#nexus/reports/types";
 
 /**
  * A span of `text` marked with the meaning `style` names.

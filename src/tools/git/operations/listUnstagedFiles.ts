@@ -1,6 +1,5 @@
 import { runGit } from "#tools/git/operations/runGit.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
+import type { Directory, Files } from "#types";
 
 /**
  * The tracked files whose working tree content differs from the index, paths

@@ -20,8 +20,8 @@ import { listRootReexports } from "#tools/typescript/utils/listRootReexports.ts"
 import type { Filesystem } from "#foundation/filesystem";
 import type { ConfigResolver } from "#project/config";
 import type { ModuleMatcher } from "#project/environments";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { File } from "#types/File.ts";
+import type { BarrelPlan } from "#tools/typescript/types";
+import type { File } from "#types";
 
 async function isHandWritten(
   filesystem: Filesystem,

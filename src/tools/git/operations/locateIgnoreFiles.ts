@@ -1,7 +1,7 @@
 import { relativeWithin } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
-import type { IgnoreFileEntry } from "#tools/git/ports/IgnoreFileEntry.ts";
-import type { File } from "#types/File.ts";
+import type { IgnoreFileEntry } from "#tools/git/ports";
+import type { File } from "#types";
 
 /**
  * Each `ignore.files` contribution whose resource is located, with that resource's

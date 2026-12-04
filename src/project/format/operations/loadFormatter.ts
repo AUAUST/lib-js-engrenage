@@ -1,6 +1,6 @@
 import { loadLazy } from "#foundation/modules";
 import type { LoadedConfig } from "#project/config";
-import type { Formatter } from "#project/format/ports/Formatter.ts";
+import type { Formatter } from "#project/format/ports";
 
 /**
  * The formatter `format.formatter` selects, or `undefined` when it is `false`.

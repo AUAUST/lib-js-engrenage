@@ -1,7 +1,6 @@
 import { isWithin } from "#foundation/filesystem";
 import type { Plugin } from "#tools/vite";
-import type { Directory } from "#types/Directory.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { Directory, PackageName } from "#types";
 
 /**
  * Creates a Vite plugin failing a test run that imports the package by its own

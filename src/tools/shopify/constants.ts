@@ -1,5 +1,4 @@
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { File, Glob } from "#types";
 
 export { shopifyCli } from "#constants";
 export { typescript } from "#constants";

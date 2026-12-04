@@ -14,7 +14,7 @@ import type {
   IssueAudience,
   IssueFinding,
 } from "#tools/github/issues/contract";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 function findDraftStem(root: string, file: File) {
   const path = relative(root, file);

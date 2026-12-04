@@ -1256,3 +1256,28 @@ entries:
     tried: worktree gate vitest step
     stopped: request-analysis case hit 5000ms under load, passes alone; reran gate
     created: 2026-12-04T13:32:34Z
+  - id: FR-92930d
+    subject: "planning issue claim #123 ref"
+    tried: claim '#1144' '#1146'
+    stopped: silent exit 1; bare numbers worked
+    created: 2026-12-04T13:43:12Z
+  - id: FR-b541d5
+    subject: zsh hook rejects word starting with =
+    tried: shell word starting with =
+    stopped: hook refused; reworded (analyser)
+    created: 2026-12-04T13:43:13Z
+  - id: FR-add939
+    subject: codegen rule types removes sync barrel
+    tried: enabling type-role barrels; gate ran codegen
+    stopped: generateRuleTypes deleted types/rules/index.ts as stale; excluded index.ts
+    created: 2026-12-04T14:12:22Z
+  - id: FR-e28d05
+    subject: test temp project lacks verbatimModuleSyntax rule id
+    tried: filtering @typescript-eslint/no-import-type-side-effects in fix test
+    stopped: delegated rules register as auaust/<name>; matched by suffix
+    created: 2026-12-04T14:12:23Z
+  - id: FR-d92a7b
+    subject: max-lines tipped by autofixed imports
+    tried: repository-wide eslint:fix merging imports
+    stopped: parseShell.ts reached 352 lines; simplified readSubstitution
+    created: 2026-12-04T14:12:23Z

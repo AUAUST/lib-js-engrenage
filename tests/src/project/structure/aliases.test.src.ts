@@ -63,6 +63,7 @@ describe("aliases", () => {
       "#constants": "./src/constants.ts",
       "#package.json": "./package.json",
       "#tests/*": "./tests/*",
+      "#types": "./src/types/index.ts",
       "#types/*": "./src/types/*",
       "#utils": "./src/utils/index.ts",
       "#utils/*": "./src/utils/*",

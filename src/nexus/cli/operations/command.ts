@@ -1,14 +1,16 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import type { Loadable } from "#foundation/modules";
-import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
-import type { CommandInvocation } from "#nexus/cli/types/CommandInvocation.ts";
-import type { CommandLoader } from "#nexus/cli/types/CommandLoader.ts";
-import type { DeclaredParameters } from "#nexus/cli/types/DeclaredParameters.ts";
-import type { LayerLoader } from "#nexus/cli/types/LayerLoader.ts";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
+import type {
+  ArgumentDeclaration,
+  CommandEntry,
+  CommandInvocation,
+  CommandLoader,
+  DeclaredParameters,
+  LayerLoader,
+  OptionDeclaration,
+  ParsingCommandDeclaration,
+} from "#nexus/cli/types";
 import type { ScenarioPrinters } from "#nexus/scenarios";
 
 type OptionEntry =

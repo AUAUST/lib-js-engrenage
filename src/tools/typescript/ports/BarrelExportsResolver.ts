@@ -2,7 +2,7 @@ import type { MaybePromise } from "@auaust/toolkit/types";
 
 import type { StructureNode } from "#batiment/structure";
 import type { LoadedConfig } from "#project/config";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
+import type { BarrelExport } from "#tools/typescript/types";
 
 /**
  * Returns the exports a barrel renders for `node`, given those found so far: its

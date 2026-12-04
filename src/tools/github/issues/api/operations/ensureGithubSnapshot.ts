@@ -3,7 +3,7 @@ import { createGithubClient } from "#tools/github/issues/api/operations/createGi
 import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
 import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot.ts";
 import type { ConfigResolver } from "#project/config";
-import type { GithubSnapshot } from "#tools/github/issues/api/types/GithubSnapshot.ts";
+import type { GithubSnapshot } from "#tools/github/issues/api/types";
 
 export async function ensureGithubSnapshot(
   config: ConfigResolver,

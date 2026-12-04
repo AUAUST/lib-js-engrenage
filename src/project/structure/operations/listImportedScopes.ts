@@ -2,7 +2,7 @@ import { map, toDeduplicated } from "@auaust/toolkit/array";
 
 import { listImportableEnvironments } from "#project/structure/operations/listImportableEnvironments.ts";
 import type { ConfigResolver } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Lists the scopes, other than the one `config` resolves, registering an

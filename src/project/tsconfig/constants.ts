@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export const noInputsDiagnostic = 18_003;
 

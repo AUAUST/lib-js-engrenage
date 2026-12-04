@@ -2,7 +2,7 @@ import type { Rule, SourceCode } from "eslint";
 
 import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 import type { EntityIndex, ImportEdge } from "#batiment/structure";
-import type { ImportGraph } from "#tools/eslint/apis/ImportGraph.ts";
+import type { ImportGraph } from "#tools/eslint/apis";
 
 interface ImportAnalysis {
   edgeOf(node: Rule.Node, specifier: string): ImportEdge;

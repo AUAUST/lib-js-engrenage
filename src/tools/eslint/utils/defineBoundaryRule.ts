@@ -14,9 +14,9 @@ import {
 import { resolve, toPosixPath } from "#foundation/filesystem";
 import { analyzeImports } from "#tools/eslint/utils/analyzeImports.ts";
 import { visitImportSources } from "#tools/eslint/utils/visitImportSources.ts";
-import type { ImportGraph } from "#tools/eslint/apis/ImportGraph.ts";
-import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { ImportGraph } from "#tools/eslint/apis";
+import type { RuleModule } from "#tools/eslint/types";
+import type { Directory } from "#types";
 
 const projectRoot = ".";
 

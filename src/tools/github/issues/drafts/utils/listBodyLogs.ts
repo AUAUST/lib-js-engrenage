@@ -4,9 +4,11 @@ import {
   type IssueLocation,
 } from "#tools/github/issues/contract";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
-import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type {
+  DraftsContext,
+  PlanLog,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
 
 /**
  * The planning logs each published issue among `drafts` still holds as body

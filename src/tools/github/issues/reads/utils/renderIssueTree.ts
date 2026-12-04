@@ -2,9 +2,11 @@ import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs.ts
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections.ts";
 import { renderIssueComments } from "#tools/github/issues/reads/utils/renderIssueComments.ts";
 import { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead.ts";
-import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
-import type { IssueTreeEntry } from "#tools/github/issues/reads/types/IssueTreeEntry.ts";
-import type { IssueTreeRead } from "#tools/github/issues/reads/types/IssueTreeRead.ts";
+import type {
+  IssueRead,
+  IssueTreeEntry,
+  IssueTreeRead,
+} from "#tools/github/issues/reads/types";
 
 function listReads(entry: IssueTreeEntry): readonly IssueRead[] {
   return entry.kind === "closed"

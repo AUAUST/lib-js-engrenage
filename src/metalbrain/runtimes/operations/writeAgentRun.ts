@@ -3,8 +3,8 @@ import { dirname } from "node:path";
 
 import { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun.ts";
 import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types";
+import type { Directory } from "#types";
 
 export async function writeAgentRun(
   directory: Directory,

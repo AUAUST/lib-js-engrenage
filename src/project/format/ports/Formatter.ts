@@ -1,5 +1,5 @@
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Resolves the formatted content, or `undefined` for a file it does not format.

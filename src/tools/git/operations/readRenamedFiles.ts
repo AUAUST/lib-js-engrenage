@@ -1,8 +1,7 @@
 import { readHead } from "#tools/git/operations/readHead.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * The files the working tree renames since the `HEAD` commit, staged or not,

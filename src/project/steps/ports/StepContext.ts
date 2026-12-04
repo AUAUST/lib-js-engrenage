@@ -6,8 +6,8 @@ import type { Reporter } from "#nexus/reports";
 import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
 import type { ResolvedTraits } from "#project/presets";
 import type { Prompter } from "#project/steps/ports/Prompter.ts";
-import type { Invocation } from "#project/steps/types/Invocation.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { Invocation } from "#project/steps/types";
+import type { PackageName } from "#types";
 
 /**
  * What an init step reads and stages: the config, the user's answers, the package

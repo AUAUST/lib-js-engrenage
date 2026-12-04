@@ -15,9 +15,7 @@ import {
 } from "#project/gate";
 import { ensureNativeConfigLoader } from "#tools/vitest/operations/ensureNativeConfigLoader.ts";
 import type { LoadedConfig } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Files } from "#types/Files.ts";
+import type { Directory, File, Files } from "#types";
 
 interface GateTests {
   readonly owned: readonly string[];

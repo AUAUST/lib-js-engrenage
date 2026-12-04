@@ -14,8 +14,10 @@ import { validate } from "#foundation/options";
 import { readApiRepository, splitRepository } from "#tools/github/issues/api";
 import { fetchIssueParent } from "#tools/github/issues/contract/operations/fetchIssueParent.ts";
 import { readFieldValues } from "#tools/github/issues/contract/utils/readFieldValues.ts";
-import type { FetchedIssue } from "#tools/github/issues/contract/types/FetchedIssue.ts";
-import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess.ts";
+import type {
+  FetchedIssue,
+  IssueAccess,
+} from "#tools/github/issues/contract/types";
 
 const stateSchema = picklist(["open", "closed"]);
 

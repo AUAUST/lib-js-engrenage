@@ -7,9 +7,8 @@ import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeA
 import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
 import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";
 import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
-import type { IssueFinder } from "#metalbrain/runtimes/ports/IssueFinder.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { IssueFinder } from "#metalbrain/runtimes/ports";
+import type { Directory, File } from "#types";
 
 async function listDirectory(directory: Directory): Promise<readonly string[]> {
   try {

@@ -7,11 +7,13 @@ import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { formatMarkdownTable } from "#metalbrain/runtimes/utils/formatMarkdownTable.ts";
 import { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
 import { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage.ts";
-import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage.ts";
-import type { AgentResultTotals } from "#metalbrain/runtimes/types/AgentResultTotals.ts";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
-import type { AgentTokens } from "#metalbrain/runtimes/types/AgentTokens.ts";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
+import type {
+  AgentModelUsage,
+  AgentResultTotals,
+  AgentRun,
+  AgentTokens,
+  ModelFacts,
+} from "#metalbrain/runtimes/types";
 
 const largestResultCount = 10;
 

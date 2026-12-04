@@ -2,7 +2,7 @@ import type { TSESTree } from "@typescript-eslint/types";
 import type { SourceCode } from "eslint";
 
 import { isJsdocBlock } from "#tools/eslint/utils/isJsdocBlock.ts";
-import type { SourceComment } from "#tools/eslint/types/SourceComment.ts";
+import type { SourceComment } from "#tools/eslint/types";
 
 export function findJsdocBlock(
   sourceCode: SourceCode,

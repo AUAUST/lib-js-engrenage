@@ -4,9 +4,11 @@ import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordInde
 import { sortRecordEntryNode } from "#metalbrain/records/utils/sortRecordEntryNode.ts";
 import { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordChanges } from "#metalbrain/records/types/RecordChanges.ts";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
-import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
+import type {
+  RecordChanges,
+  RecordKind,
+  RecordWriteOptions,
+} from "#metalbrain/records/types";
 
 /**
  * Stages the `kind` entry `id` with its fields changed, its ID, `created`,

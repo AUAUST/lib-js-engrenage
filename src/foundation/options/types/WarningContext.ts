@@ -1,4 +1,4 @@
-import type { WarningReporter } from "#foundation/options/ports/WarningReporter.ts";
+import type { WarningReporter } from "#foundation/options/ports";
 
 /**
  * A context carrying the reporter its options warn through while resolving.

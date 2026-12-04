@@ -4,8 +4,8 @@ import { packageJsonFile } from "#constants";
 import { readJsonFile } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { packageManifestSchema } from "#tools/pnpm/config/schemas/packageManifestSchema.ts";
-import type { PackageManifest } from "#tools/pnpm/types/PackageManifest.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { PackageManifest } from "#tools/pnpm/types";
+import type { Directory } from "#types";
 
 /**
  * The package name, executables and peer dependencies of the package

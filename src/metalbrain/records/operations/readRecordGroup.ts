@@ -1,7 +1,7 @@
 import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 import { resolveRecordFile } from "#metalbrain/records/utils/resolveRecordFile.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 /**
  * The `kind` group `name`, its file read through the kind's schema as

@@ -1,6 +1,6 @@
 import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
 import type { ResolvedRoles } from "#batiment/roles";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type { NamespaceStructure } from "#batiment/structure/types";
 
 export function getNamespaceRootRole(
   { entryFile, indexFile }: NamespaceStructure,

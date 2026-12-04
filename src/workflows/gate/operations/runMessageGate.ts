@@ -11,9 +11,8 @@ import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecord
 import type { ResolvedAgents } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
 import type { GateStepEntry } from "#project/gate";
-import type { File } from "#types/File.ts";
-import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
-import type { MessageGateReport } from "#workflows/gate/types/MessageGateReport.ts";
+import type { File } from "#types";
+import type { GateEntry, MessageGateReport } from "#workflows/gate/types";
 
 const step = "commit message";
 

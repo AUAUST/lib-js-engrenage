@@ -3,8 +3,8 @@ import { dirname } from "node:path";
 
 import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
 import { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
-import type { PackageManifest } from "#tools/pnpm/types/PackageManifest.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { PackageManifest } from "#tools/pnpm/types";
+import type { Directory } from "#types";
 
 /**
  * Replaces the executables `root` installs for the package `manifest` describes

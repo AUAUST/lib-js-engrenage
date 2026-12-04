@@ -1,8 +1,7 @@
 import { isArray } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
-import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
-import type { LayerLoader } from "#nexus/cli/types/LayerLoader.ts";
+import type { ArgumentDeclaration, LayerLoader } from "#nexus/cli/types";
 
 interface ArgumentInput {
   readonly name: string;

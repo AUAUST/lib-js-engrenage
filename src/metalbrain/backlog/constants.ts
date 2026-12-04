@@ -6,9 +6,7 @@ import {
   recordIndexName,
 } from "#metalbrain/records/constants.ts";
 import type { GroupedRecordKind } from "#metalbrain/records";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directory, File, Globs } from "#types";
 
 /**
  * Directory holding a group file per backlog category and their index.

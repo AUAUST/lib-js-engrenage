@@ -4,10 +4,8 @@ import { entries, values } from "@auaust/toolkit/object";
 import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
 import { resolveDelegate } from "#tools/eslint/utils/resolveDelegate.ts";
 import type { ConfigContext } from "#project/config";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
-import type { Plugin } from "#tools/eslint/types/Plugin.ts";
-import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections.ts";
-import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
+import type { Convention } from "#tools/eslint/ports";
+import type { Plugin, ResolvedSections, RuleModule } from "#tools/eslint/types";
 
 export function createPlugin(
   categories: Readonly<Record<string, Readonly<Record<string, Convention>>>>,

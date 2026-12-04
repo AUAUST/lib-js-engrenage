@@ -10,9 +10,7 @@ import {
 } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directories, Directory, Globs } from "#types";
 
 /**
  * Resolves the directories and root files of the top-level namespace `name`

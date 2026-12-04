@@ -2,7 +2,7 @@ import { isArray } from "@auaust/toolkit";
 
 import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
 import { isUnionConfigSchema } from "#scripts/codegen/utils/isUnionConfigSchema.ts";
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
+import type { ConfigSchema } from "#scripts/codegen/types";
 
 export function getCoreConfigSchema(schema: ConfigSchema): ConfigSchema {
   if ("pipe" in schema && isArray(schema.pipe)) {

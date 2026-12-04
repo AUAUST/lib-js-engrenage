@@ -7,7 +7,7 @@ import {
 } from "#metalbrain/runtimes";
 import { loadValidatedConfig, type LoadedConfig } from "#project/config";
 import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 const payloadSchema = looseObject({
   cwd: string(),

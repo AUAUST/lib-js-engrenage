@@ -4,8 +4,7 @@ import { map } from "@auaust/toolkit/array";
 
 import { isMultiline } from "#tools/prettier/utils/isMultiline.ts";
 import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
+import type { LayoutConvention, LayoutEdit } from "#tools/prettier/types";
 
 function collectObjects(
   nodes: readonly (TSESTree.Node | null)[],

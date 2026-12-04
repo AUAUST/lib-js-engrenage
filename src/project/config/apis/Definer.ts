@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * A tool config definer, loading the config of the working directory's project,

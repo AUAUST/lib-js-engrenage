@@ -7,9 +7,8 @@ import { entries, getOwn, keys } from "@auaust/toolkit/object";
 import { createScopeFinder } from "#batiment/scopes";
 import { resolve, toPosixPath } from "#foundation/filesystem";
 import type { Alias, ResolvedSpecifier } from "#batiment/structure";
-import type { ScopeImports } from "#project/structure/types/ScopeImports.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { ScopeImports } from "#project/structure/types";
+import type { Directory, File } from "#types";
 
 const aliasPrefix = "#";
 const scopePrefix = "@";

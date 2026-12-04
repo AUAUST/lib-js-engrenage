@@ -2,9 +2,11 @@ import { join } from "@auaust/toolkit/array";
 
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue.ts";
-import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
+import type {
+  ArgumentDeclaration,
+  CommandPath,
+  ParsingCommandDeclaration,
+} from "#nexus/cli/types";
 
 /** @confined */
 function readArgument(

@@ -1,6 +1,6 @@
 import type { Symbol } from "typescript";
 
-import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach.ts";
+import type { SurfaceReach } from "#tools/eslint/types";
 
 /**
  * Answers which symbols a program exposes at each reach, collecting the exports

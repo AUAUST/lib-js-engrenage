@@ -5,10 +5,8 @@ import { iterable, value } from "@auaust/toolkit";
 import { createDefiner, type LoadedConfig } from "#project/config";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
-import type { Config } from "#tools/eslint/types/Config.ts";
-import type { ConfigWithExtends } from "#tools/eslint/types/ConfigWithExtends.ts";
-import type { Options } from "#tools/eslint/types/Options.ts";
-import type { Resolvable } from "#types/Resolvable.ts";
+import type { Config, ConfigWithExtends, Options } from "#tools/eslint/types";
+import type { Resolvable } from "#types";
 
 /**
  * Builds the ESLint config of the working directory's project from engrenage's

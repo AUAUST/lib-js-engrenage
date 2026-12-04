@@ -1,4 +1,4 @@
-import type { Run } from "#nexus/cli/apis/Run.ts";
+import type { Run } from "#nexus/cli/apis";
 import type { Reporter } from "#nexus/reports";
 
 /**

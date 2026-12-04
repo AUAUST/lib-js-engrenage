@@ -1,9 +1,11 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { CardinalityViolation } from "#batiment/structure/types/CardinalityViolation.ts";
-import type { NamedFileRole } from "#batiment/structure/types/NamedFileRole.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
-import type { File } from "#types/File.ts";
+import type {
+  CardinalityViolation,
+  NamedFileRole,
+  StructureNode,
+} from "#batiment/structure/types";
+import type { File } from "#types";
 
 export function getStructureCardinality(
   assigned: readonly (readonly [File, string | undefined])[],

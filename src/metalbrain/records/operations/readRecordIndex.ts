@@ -7,8 +7,8 @@ import {
 } from "#metalbrain/records/constants.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { GroupedRecordKind } from "#metalbrain/records/types/GroupedRecordKind.ts";
-import type { File } from "#types/File.ts";
+import type { GroupedRecordKind } from "#metalbrain/records/types";
+import type { File } from "#types";
 
 const indexSchema = record(
   string(),

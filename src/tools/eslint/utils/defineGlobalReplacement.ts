@@ -1,7 +1,7 @@
 import { join } from "@auaust/toolkit/array";
 
 import { defineReplacement } from "#tools/eslint/utils/defineReplacement.ts";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
+import type { Convention } from "#tools/eslint/ports";
 
 function createSelector(
   name: string,

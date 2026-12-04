@@ -1,7 +1,7 @@
 import type { LoadedConfig } from "#project/config";
 import type { GithubClient } from "#tools/github/issues/api";
 import type { IssueLocation } from "#tools/github/issues/contract";
-import type { IssueLookup } from "#tools/github/issues/drafts/apis/IssueLookup.ts";
+import type { IssueLookup } from "#tools/github/issues/drafts/apis";
 import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
 import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
 

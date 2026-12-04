@@ -5,7 +5,7 @@ import { object, optional, string, union } from "valibot";
 import { readJsonFile } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { parseManifestRepository } from "#tools/github/utils/parseManifestRepository.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const manifestSchema = object({
   repository: optional(union([string(), object({ url: string() })])),

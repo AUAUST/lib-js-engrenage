@@ -1,6 +1,6 @@
-import type { NamespaceKind } from "#batiment/scopes/ports/NamespaceKind.ts";
+import type { NamespaceKind } from "#batiment/scopes/ports";
 import type { NamespaceGrant } from "#batiment/scopes/types/NamespaceGrant.ts";
-import type { Directories } from "#types/Directories.ts";
+import type { Directories } from "#types";
 
 /**
  * A top-level namespace of a scope, with the namespace kind giving its

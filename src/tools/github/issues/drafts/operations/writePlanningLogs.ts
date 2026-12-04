@@ -10,7 +10,7 @@ import {
 } from "#tools/github/issues/reads";
 import { writeIssueComment } from "#tools/github/issues/writes";
 import type { GithubClient } from "#tools/github/issues/api";
-import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog.ts";
+import type { PlanLog } from "#tools/github/issues/drafts/types";
 
 /**
  * `logs` gathered by plan, then by log name in first-seen order, their lines

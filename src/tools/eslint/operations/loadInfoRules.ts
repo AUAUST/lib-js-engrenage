@@ -1,6 +1,6 @@
 import { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 import { loadEslintConfigs } from "#tools/eslint/operations/loadEslintConfigs.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Lists, sorted, the rules the project's ESLint config sets to `info` in its

@@ -6,7 +6,7 @@ import type {
   GlobalScope,
   LoadedConfig,
 } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 async function listExpressions(
   config: ConfigResolver,

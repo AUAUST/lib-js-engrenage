@@ -13,9 +13,8 @@ import {
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
-import type { Config } from "#tools/eslint/types/Config.ts";
-import type { ScopeSources } from "#tools/eslint/types/ScopeSources.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Config, ScopeSources } from "#tools/eslint/types";
+import type { Directory } from "#types";
 
 export function createRecommendedRules({
   root,

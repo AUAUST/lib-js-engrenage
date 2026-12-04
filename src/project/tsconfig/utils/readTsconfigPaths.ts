@@ -1,7 +1,7 @@
 import { readJsonValue } from "#foundation/json";
 import type { LoadedConfig } from "#project/config";
-import type { Paths } from "#project/tsconfig/types/Paths.ts";
-import type { File } from "#types/File.ts";
+import type { Paths } from "#project/tsconfig/types";
+import type { File } from "#types";
 
 export async function readTsconfigPaths(
   config: LoadedConfig,

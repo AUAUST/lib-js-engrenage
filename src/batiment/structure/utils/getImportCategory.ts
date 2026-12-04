@@ -1,7 +1,6 @@
 import { getNamespaceCategory } from "#batiment/structure/utils/getNamespaceCategory.ts";
 import { isEntryReference } from "#batiment/structure/utils/isEntryReference.ts";
-import type { ImportCategory } from "#batiment/structure/types/ImportCategory.ts";
-import type { ImportEdge } from "#batiment/structure/types/ImportEdge.ts";
+import type { ImportCategory, ImportEdge } from "#batiment/structure/types";
 
 export function getImportCategory(
   edge: ImportEdge,

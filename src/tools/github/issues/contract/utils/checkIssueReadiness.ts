@@ -14,13 +14,15 @@ import { findTypeMeaning } from "#tools/github/issues/contract/utils/findTypeMea
 import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
 import { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
 import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
-import type { GithubIssue } from "#tools/github/issues/contract/types/GithubIssue.ts";
-import type { IssueAudience } from "#tools/github/issues/contract/types/IssueAudience.ts";
-import type { IssueFinding } from "#tools/github/issues/contract/types/IssueFinding.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
-import type { LocalCommits } from "#tools/github/issues/contract/types/LocalCommits.ts";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
+import type {
+  ContractNames,
+  GithubIssue,
+  IssueAudience,
+  IssueFinding,
+  IssueLocation,
+  LocalCommits,
+  ParsedIssueBody,
+} from "#tools/github/issues/contract/types";
 
 interface ReadinessContext {
   readonly issue: GithubIssue;

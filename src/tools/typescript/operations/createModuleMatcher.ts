@@ -7,7 +7,7 @@ import {
   typescript,
 } from "#tools/typescript/constants.ts";
 import type { ConfigResolver } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Matches the TypeScript modules of the scope `config` resolves: its TypeScript

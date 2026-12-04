@@ -3,7 +3,7 @@ import { flatMap } from "@auaust/toolkit/array";
 import { withExtensions } from "#foundation/filesystem";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
 import type { ConfigResolver } from "#project/config";
-import type { Glob } from "#types/Glob.ts";
+import type { Glob } from "#types";
 
 /**
  * The extension glob ending the test file patterns: `tests.extension`, else the

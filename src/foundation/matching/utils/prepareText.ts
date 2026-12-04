@@ -1,6 +1,5 @@
 import { normalizeText } from "#foundation/matching/utils/normalizeText.ts";
-import type { PreparedText } from "#foundation/matching/types/PreparedText.ts";
-import type { TextWord } from "#foundation/matching/types/TextWord.ts";
+import type { PreparedText, TextWord } from "#foundation/matching/types";
 
 const word = /[\p{L}\p{N}]+/gu;
 

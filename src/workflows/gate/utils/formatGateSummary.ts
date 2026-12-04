@@ -1,5 +1,5 @@
 import { styled, type ReportText } from "#nexus/reports";
-import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
+import type { GateEntry } from "#workflows/gate/types";
 
 export function formatGateSummary(failures: readonly GateEntry[]): ReportText {
   return [

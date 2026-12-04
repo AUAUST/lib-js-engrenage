@@ -1,6 +1,5 @@
 import type { ChangeMode } from "#tools/git";
-import type { GateStamp } from "#workflows/gate/types/GateStamp.ts";
-import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity.ts";
+import type { GateStamp, TreeIdentity } from "#workflows/gate/types";
 
 /**
  * Whether a run in `mode` on `identity` may reuse `stamp`: a worktree run needs

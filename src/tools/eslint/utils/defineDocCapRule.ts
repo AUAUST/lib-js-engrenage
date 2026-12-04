@@ -8,7 +8,7 @@ import { readDocBudget } from "#tools/eslint/utils/readDocBudget.ts";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
 import type { EntityIndex } from "#batiment/structure";
 import type { DocBudget } from "#project/docs";
-import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
+import type { RuleModule } from "#tools/eslint/types";
 
 type DocPosition = "declaration" | "member";
 

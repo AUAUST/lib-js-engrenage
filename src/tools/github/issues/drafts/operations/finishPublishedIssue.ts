@@ -14,9 +14,11 @@ import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/list
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue.ts";
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
 import { locateDraft } from "#tools/github/issues/reads";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  Publication,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
+import type { Directory } from "#types";
 
 interface PublishedIssueReport {
   readonly diff: readonly string[];

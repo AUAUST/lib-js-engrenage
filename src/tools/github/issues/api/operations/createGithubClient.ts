@@ -4,7 +4,7 @@ import { RequestError } from "@octokit/request-error";
 
 import { githubApiVersion } from "#tools/github/issues/api/constants.ts";
 import { resolveGithubToken } from "#tools/github/issues/api/operations/resolveGithubToken.ts";
-import type { GithubClient } from "#tools/github/issues/api/types/GithubClient.ts";
+import type { GithubClient } from "#tools/github/issues/api/types";
 
 const PaginatingOctokit = Octokit.plugin(paginateRest);
 

@@ -1,8 +1,7 @@
 import { keys } from "@auaust/toolkit/object";
 
 import { listBlockMarkers } from "#foundation/blocks/utils/listBlockMarkers.ts";
-import type { BlockFillers } from "#types/BlockFillers.ts";
-import type { BlockSyntax } from "#types/BlockSyntax.ts";
+import type { BlockFillers, BlockSyntax } from "#types";
 
 /**
  * Replaces each block's content with what its directive's filler returns, keeping

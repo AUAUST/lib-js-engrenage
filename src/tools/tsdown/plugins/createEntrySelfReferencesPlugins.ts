@@ -4,8 +4,7 @@ import type { TsdownPlugin } from "tsdown";
 
 import { resolve } from "#foundation/filesystem";
 import type { PathAliases } from "#project/tsconfig";
-import type { Directory } from "#types/Directory.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { Directory, PackageName } from "#types";
 
 const declarationFile = /\.d\.[cm]?ts$/;
 

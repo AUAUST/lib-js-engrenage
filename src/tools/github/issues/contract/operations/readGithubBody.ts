@@ -1,8 +1,8 @@
 import { isAbsolute, resolve } from "node:path";
 
 import { readTextFile } from "#foundation/filesystem";
-import type { GithubBodySource } from "#tools/github/issues/contract/types/GithubBodySource.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { GithubBodySource } from "#tools/github/issues/contract/types";
+import type { Directory } from "#types";
 
 export async function readGithubBody(
   source: GithubBodySource,

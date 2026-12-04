@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { isMissingError, resolve } from "#foundation/filesystem";
 import { runGit } from "#tools/git/operations/runGit.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Runs `use` with the environment pointing git at a copy of the index of the

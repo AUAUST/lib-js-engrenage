@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 const suffixes = 0x1_00_00_00;
 

@@ -6,9 +6,11 @@ import {
 import { resplitLog } from "#tools/github/issues/contract/constants.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
-import type { PlanLog } from "#tools/github/issues/drafts/types/PlanLog.ts";
-import type { Resplit } from "#tools/github/issues/drafts/types/Resplit.ts";
+import type {
+  DraftsContext,
+  PlanLog,
+  Resplit,
+} from "#tools/github/issues/drafts/types";
 
 export function listResplitLogs(
   resplits: readonly Resplit[],

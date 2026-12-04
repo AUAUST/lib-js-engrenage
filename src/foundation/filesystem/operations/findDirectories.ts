@@ -1,5 +1,5 @@
-import type { Filesystem } from "#foundation/filesystem/apis/Filesystem.ts";
-import type { Directories } from "#types/Directories.ts";
+import type { Filesystem } from "#foundation/filesystem/apis";
+import type { Directories } from "#types";
 
 /**
  * Those of `directories` existing on disk or holding a staged file,

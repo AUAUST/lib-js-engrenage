@@ -1,6 +1,6 @@
 import { planningLogs } from "#tools/github/issues/contract/constants.ts";
 import { listLogLines } from "#tools/github/issues/contract/utils/listLogLines.ts";
-import type { PlanningLog } from "#tools/github/issues/contract/types/PlanningLog.ts";
+import type { PlanningLog } from "#tools/github/issues/contract/types";
 
 /**
  * The planning log a comment body holds, named by its first line; `undefined`

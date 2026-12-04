@@ -6,7 +6,7 @@ import { listEsSelections } from "#project/baseline/utils/listEsSelections.ts";
 import { resolveBaselineMinimums } from "#project/baseline/utils/resolveBaselineMinimums.ts";
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 import type { Reporter } from "#nexus/reports";
-import type { Runtime } from "#project/baseline/types/Runtime.ts";
+import type { Runtime } from "#project/baseline/types";
 
 /**
  * The baseline runtime of `snapshot`, the setting `subject` names; without one,

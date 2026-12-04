@@ -6,9 +6,8 @@ import { max } from "@auaust/toolkit/math";
 import { create, entries } from "@auaust/toolkit/object";
 
 import { findUpstreamRule } from "#tools/eslint/utils/findUpstreamRule.ts";
-import type { Delegate } from "#tools/eslint/ports/Delegate.ts";
-import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor.ts";
-import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
+import type { Delegate } from "#tools/eslint/ports";
+import type { ReportDescriptor, RuleModule } from "#tools/eslint/types";
 
 function mergeOption(defaults: unknown, override: unknown): unknown {
   if (override === undefined) {

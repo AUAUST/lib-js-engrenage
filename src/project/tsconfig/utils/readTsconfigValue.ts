@@ -1,6 +1,6 @@
 import { readJsonValue } from "#foundation/json";
 import type { LoadedConfig } from "#project/config";
-import type { TsconfigTarget } from "#project/tsconfig/types/TsconfigTarget.ts";
+import type { TsconfigTarget } from "#project/tsconfig/types";
 
 export async function readTsconfigValue(
   config: LoadedConfig,

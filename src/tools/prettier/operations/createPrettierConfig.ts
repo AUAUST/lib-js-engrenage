@@ -7,9 +7,8 @@ import { createLayoutPlugin } from "#tools/prettier/plugins/createLayoutPlugin.t
 import { createPrinterPlugin } from "#tools/prettier/plugins/createPrinterPlugin.ts";
 import { mapConventions } from "#tools/prettier/utils/mapConventions.ts";
 import type { LoadedConfig } from "#project/config";
-import type { PrettierPlugin } from "#tools/prettier/ports/PrettierPlugin.ts";
-import type { Config } from "#tools/prettier/types/Config.ts";
-import type { Plugin } from "#tools/prettier/types/Plugin.ts";
+import type { PrettierPlugin } from "#tools/prettier/ports";
+import type { Config, Plugin } from "#tools/prettier/types";
 
 import * as layoutConventions from "#tools/prettier/conventions/layout";
 

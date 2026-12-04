@@ -6,14 +6,15 @@ import { entries, freeze, values } from "@auaust/toolkit/object";
 import { rootScope } from "#batiment/scopes/constants.ts";
 import { relativeWithin, resolveWithin } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
-import type { Extension } from "#project/config/types/Extension.ts";
-import type { FileLocation } from "#project/config/types/FileLocation.ts";
-import type { FileResource } from "#project/config/types/FileResource.ts";
-import type { LocatedResource } from "#project/config/types/LocatedResource.ts";
-import type { ResolvedResources } from "#project/config/types/ResolvedResources.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Glob } from "#types/Glob.ts";
+import type {
+  ConfigResolver,
+  Extension,
+  FileLocation,
+  FileResource,
+  LocatedResource,
+  ResolvedResources,
+} from "#project/config/types";
+import type { Directory, Glob } from "#types";
 
 type ResourceFlags = Pick<
   LocatedResource,

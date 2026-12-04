@@ -6,7 +6,7 @@ import {
   packageJsonPropertyOrder,
 } from "#project/package/constants.ts";
 import { pluginName } from "#tools/eslint/constants.ts";
-import type { Config } from "#tools/eslint/types/Config.ts";
+import type { Config } from "#tools/eslint/types";
 
 export function createPackageJsonRules(): Config {
   return {

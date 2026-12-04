@@ -1,6 +1,5 @@
-import type { Delegate } from "#tools/eslint/ports/Delegate.ts";
-import type { RuleOptions } from "#tools/eslint/types/RuleOptions.ts";
-import type { Rules } from "#tools/eslint/types/Rules.ts";
+import type { Delegate } from "#tools/eslint/ports";
+import type { RuleOptions, Rules } from "#tools/eslint/types";
 
 /**
  * Wraps the `upstream` rule as a delegate, named after it without its plugin

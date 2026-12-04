@@ -2,7 +2,7 @@ import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import { createIssueCache } from "#tools/github/issues/reads/operations/createIssueCache.ts";
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
 import type { LoadedConfig } from "#project/config";
-import type { IssueWriteRecorder } from "#tools/github/issues/reads/types/IssueWriteRecorder.ts";
+import type { IssueWriteRecorder } from "#tools/github/issues/reads/types";
 
 /**
  * Writes the copy of each written issue and of each cached issue listing one from

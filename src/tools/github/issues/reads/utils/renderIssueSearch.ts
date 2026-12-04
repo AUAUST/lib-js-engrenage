@@ -1,7 +1,9 @@
 import { renderReference } from "#tools/github/issues/contract";
 import { partSeparator } from "#tools/github/issues/contract/constants.ts";
-import type { IssueSearch } from "#tools/github/issues/reads/types/IssueSearch.ts";
-import type { IssueSummary } from "#tools/github/issues/reads/types/IssueSummary.ts";
+import type {
+  IssueSearch,
+  IssueSummary,
+} from "#tools/github/issues/reads/types";
 
 function renderSummary(summary: IssueSummary, repository: string): string {
   const { state, type, title, labels, parent, gist } = summary;

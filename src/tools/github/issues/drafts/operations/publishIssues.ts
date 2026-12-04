@@ -48,12 +48,14 @@ import {
 } from "#tools/github/issues/reads";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
-import type { IssuesCheck } from "#tools/github/issues/drafts/types/IssuesCheck.ts";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
-import type { Resplit } from "#tools/github/issues/drafts/types/Resplit.ts";
+import type {
+  Draft,
+  DraftsContext,
+  IssuesCheck,
+  Publication,
+  PublishedDraft,
+  Resplit,
+} from "#tools/github/issues/drafts/types";
 
 function failed(lines: readonly string[]): IssuesCheck {
   return { lines, passed: false };

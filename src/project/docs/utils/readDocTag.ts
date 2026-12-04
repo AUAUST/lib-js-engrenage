@@ -2,8 +2,7 @@ import { isPromise } from "@auaust/toolkit";
 
 import { splitDocTag } from "#project/docs/utils/splitDocTag.ts";
 import type { JsdocTag } from "#foundation/jsdoc";
-import type { DocTag } from "#project/docs/types/DocTag.ts";
-import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
+import type { DocTag, TagDeclaration } from "#project/docs/types";
 
 type ReadDocTag =
   | {

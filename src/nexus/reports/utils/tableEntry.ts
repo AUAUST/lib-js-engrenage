@@ -1,7 +1,9 @@
-import type { ReportText } from "#nexus/reports/types/ReportText.ts";
-import type { TableColumn } from "#nexus/reports/types/TableColumn.ts";
-import type { TableEntry } from "#nexus/reports/types/TableEntry.ts";
-import type { TableRow } from "#nexus/reports/types/TableRow.ts";
+import type {
+  ReportText,
+  TableColumn,
+  TableEntry,
+  TableRow,
+} from "#nexus/reports/types";
 
 /**
  * A table entry, its cells aligned in columns.

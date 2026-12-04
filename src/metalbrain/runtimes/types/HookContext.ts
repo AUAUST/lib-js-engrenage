@@ -1,4 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * What a hook action runs against: the project root its stats go under and the

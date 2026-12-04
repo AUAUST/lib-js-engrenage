@@ -21,9 +21,8 @@ import { readEditionCompat } from "#scripts/codegen/operations/readEditionCompat
 import { mergeCompatDates } from "#scripts/codegen/utils/mergeCompatDates.ts";
 import { createLibraryCompiler, formatModule } from "#tools/typescript";
 import type { LoadedConfig } from "#project/config";
-import type { LibraryDeclaration } from "#scripts/codegen/types/LibraryDeclaration.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { LibraryDeclaration } from "#scripts/codegen/types";
+import type { Directory, File } from "#types";
 
 const editionsFile: File = "src/project/baseline/editions/constants.ts";
 

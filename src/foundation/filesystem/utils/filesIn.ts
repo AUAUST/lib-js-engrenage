@@ -1,10 +1,7 @@
 import { a } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directories, Directory, Glob, Globs } from "#types";
 
 /**
  * Each glob of `files` under each of `directories`, a `.` directory leaving

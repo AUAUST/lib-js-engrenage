@@ -2,7 +2,7 @@ import { isString } from "@auaust/toolkit";
 
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 /**
  * Every entry ID the parsable group files of `kind` hold, valid or not.

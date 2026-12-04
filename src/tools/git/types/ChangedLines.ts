@@ -1,4 +1,4 @@
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * The working-tree lines of `file` changed against a base; `lines` is absent

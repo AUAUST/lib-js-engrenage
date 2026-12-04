@@ -5,8 +5,7 @@ import { tapRecord } from "#metalbrain/records/operations/tapRecord.ts";
 import { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { LocatedRecord } from "#metalbrain/records/types/LocatedRecord.ts";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { LocatedRecord, RecordKind } from "#metalbrain/records/types";
 
 /**
  * Stages one tap at the current time, with `note` when given, on every entry

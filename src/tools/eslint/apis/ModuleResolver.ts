@@ -1,7 +1,7 @@
 import type { Rule } from "eslint";
 
 import type { Entity, ImportEdge } from "#batiment/structure";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Places in the structure the modules a role rule meets while linting a file.

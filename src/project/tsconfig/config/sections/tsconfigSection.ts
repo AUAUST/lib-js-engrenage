@@ -3,8 +3,8 @@ import { memoize } from "@auaust/toolkit/function";
 import { declareSection } from "#foundation/options";
 import { memoizeByContext, type ConfigResolver } from "#project/config";
 import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
-import type { Tsconfig } from "#project/tsconfig/types/Tsconfig.ts";
-import type { File } from "#types/File.ts";
+import type { Tsconfig } from "#project/tsconfig/types";
+import type { File } from "#types";
 
 const parserFor = memoizeByContext(({ root, filesystem }) => {
   return memoize(

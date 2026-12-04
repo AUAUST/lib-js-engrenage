@@ -1,5 +1,5 @@
 import { renderDenseEntry } from "#nexus/reports/utils/renderDenseEntry.ts";
-import type { Printer } from "#nexus/reports/ports/Printer.ts";
+import type { Printer } from "#nexus/reports/ports";
 
 /**
  * Prints each entry as plain, dense text: results and completion lines to stdout,

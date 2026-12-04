@@ -1,4 +1,4 @@
-import type { Declaration } from "#foundation/options/ports/Declaration.ts";
+import type { Declaration } from "#foundation/options/ports";
 import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries.ts";
 
 /**

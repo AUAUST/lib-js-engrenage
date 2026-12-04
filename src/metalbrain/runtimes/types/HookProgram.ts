@@ -1,4 +1,4 @@
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * A program a hook command runs: its `node_modules/.bin` name, and its

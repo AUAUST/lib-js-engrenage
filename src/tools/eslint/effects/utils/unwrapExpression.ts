@@ -1,7 +1,7 @@
 import { isObject } from "@auaust/toolkit";
 
 import { wrapperTypes } from "#tools/eslint/effects/constants.ts";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types";
 
 /**
  * The expression `expression` wraps in optional chains, non-null and type

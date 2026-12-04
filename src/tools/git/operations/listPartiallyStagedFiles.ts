@@ -1,7 +1,6 @@
 import { listChangedFiles } from "#tools/git/operations/listChangedFiles.ts";
 import { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
+import type { Directory, Files } from "#types";
 
 export async function listPartiallyStagedFiles(
   root: Directory,

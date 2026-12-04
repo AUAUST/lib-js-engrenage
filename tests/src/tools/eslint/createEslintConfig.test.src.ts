@@ -17,13 +17,14 @@ import { getFixture } from "#tests/utils/getFixture.ts";
 import { infoRulesSetting } from "#tools/eslint/constants.ts";
 import { createEslintConfig as createConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
-import type { ConfigKey } from "#project/config/types/ConfigKey.ts";
-import type { ConfigSections } from "#project/config/types/ConfigSections.ts";
-import type { Dependencies } from "#project/config/types/Dependencies.ts";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
-import type { ResolvedTraits } from "#project/presets/types/ResolvedTraits.ts";
-import type { Config } from "#tools/eslint/types/Config.ts";
-import type { Options } from "#tools/eslint/types/Options.ts";
+import type {
+  ConfigKey,
+  ConfigSections,
+  Dependencies,
+  LoadedConfig,
+} from "#project/config/types";
+import type { ResolvedTraits } from "#project/presets/types";
+import type { Config, Options } from "#tools/eslint/types";
 
 const root = getFixture("eslint");
 

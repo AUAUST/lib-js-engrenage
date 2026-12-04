@@ -1,5 +1,5 @@
 import type { NamespaceRelation } from "#batiment/scopes/types/NamespaceRelation.ts";
-import type { Directories } from "#types/Directories.ts";
+import type { Directories } from "#types";
 
 /**
  * A top-level namespace's grant into another of its scope.

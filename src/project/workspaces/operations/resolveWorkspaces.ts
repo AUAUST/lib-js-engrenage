@@ -7,11 +7,11 @@ import { createPackageJson } from "#project/package";
 import type { ExpectedWorkspaces } from "#batiment/context";
 import type { OutputOf } from "#foundation/options";
 import type { workspacesSchema } from "#project/workspaces/config/schemas/workspacesSchema.ts";
-import type { ResolvedWorkspace } from "#project/workspaces/types/ResolvedWorkspace.ts";
-import type { ResolvedWorkspaceGroup } from "#project/workspaces/types/ResolvedWorkspaceGroup.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type {
+  ResolvedWorkspace,
+  ResolvedWorkspaceGroup,
+} from "#project/workspaces/types";
+import type { Directory, Globs, PackageName } from "#types";
 
 export async function resolveWorkspaces({
   root,

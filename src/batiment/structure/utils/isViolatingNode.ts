@@ -1,5 +1,7 @@
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type {
+  NamespaceStructure,
+  StructureNode,
+} from "#batiment/structure/types";
 
 export function isViolatingNode(
   node: StructureNode,

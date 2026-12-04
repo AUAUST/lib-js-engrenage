@@ -5,10 +5,8 @@ import { listGenerators } from "#project/generators/operations/listGenerators.ts
 import { runGenerator } from "#project/generators/operations/runGenerator.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateResult } from "#project/gate";
-import type { ResolvedGenerator } from "#project/generators/types/ResolvedGenerator.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Files } from "#types/Files.ts";
+import type { ResolvedGenerator } from "#project/generators/types";
+import type { Directory, File, Files } from "#types";
 
 async function readOutputs(
   root: Directory,

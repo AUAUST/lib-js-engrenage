@@ -1,5 +1,4 @@
-import type { ListEntry } from "#nexus/reports/types/ListEntry.ts";
-import type { ReportText } from "#nexus/reports/types/ReportText.ts";
+import type { ListEntry, ReportText } from "#nexus/reports/types";
 
 /**
  * A list reporting `items` one after another.

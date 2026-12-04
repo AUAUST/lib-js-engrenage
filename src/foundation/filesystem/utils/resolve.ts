@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { isString } from "@auaust/toolkit";
 
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Node's `path.resolve`, also taking a file URL as `base`.

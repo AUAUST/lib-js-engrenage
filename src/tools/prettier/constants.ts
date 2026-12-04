@@ -5,9 +5,8 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage } from "#constants";
 import { lockfileIgnores } from "#tools/git/constants.ts";
-import type { Options } from "#tools/prettier/types/Options.ts";
-import type { GlobGroup } from "#types/GlobGroup.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Options } from "#tools/prettier/types";
+import type { GlobGroup, Globs } from "#types";
 
 /**
  * Prettier options no convention derives, alike in every project, applied before

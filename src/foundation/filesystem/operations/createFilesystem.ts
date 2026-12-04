@@ -21,15 +21,17 @@ import { isMissingError } from "#foundation/filesystem/utils/isMissingError.ts";
 import { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";
 import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
 import { resolveWithin } from "#foundation/filesystem/utils/resolveWithin.ts";
-import type { Filesystem } from "#foundation/filesystem/apis/Filesystem.ts";
-import type { FileFormatter } from "#foundation/filesystem/types/FileFormatter.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Files } from "#types/Files.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
-import type { SyncResult } from "#types/SyncResult.ts";
-import type { SyncResults } from "#types/SyncResults.ts";
+import type { Filesystem } from "#foundation/filesystem/apis";
+import type { FileFormatter } from "#foundation/filesystem/types";
+import type {
+  Directory,
+  File,
+  Files,
+  Glob,
+  Globs,
+  SyncResult,
+  SyncResults,
+} from "#types";
 
 interface Backup {
   path: File;

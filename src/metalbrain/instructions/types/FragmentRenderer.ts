@@ -1,5 +1,5 @@
 import type { SkillRendering } from "#metalbrain/instructions/types/SkillRendering.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Renders an instruction fragment's body, read from `source`; given a skill, it

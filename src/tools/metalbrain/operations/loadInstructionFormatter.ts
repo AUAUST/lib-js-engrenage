@@ -1,7 +1,7 @@
 import { formatContent, loadFormatter } from "#project/format";
 import type { InstructionFormatter } from "#metalbrain/instructions";
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * The project's formatter as metalbrain formats generated instructions with it:

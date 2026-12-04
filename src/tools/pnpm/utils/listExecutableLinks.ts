@@ -7,8 +7,8 @@ import {
   executablesDirectory,
   modulesDirectory,
 } from "#tools/pnpm/constants.ts";
-import type { PackageManifest } from "#tools/pnpm/types/PackageManifest.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { PackageManifest } from "#tools/pnpm/types";
+import type { Directory } from "#types";
 
 /**
  * Each executable of `bin` as `root` installs it: its path in `node_modules/.bin`

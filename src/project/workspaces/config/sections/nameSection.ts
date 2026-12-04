@@ -4,7 +4,7 @@ import { declareSection } from "#foundation/options";
 import { nameSchema } from "#project/workspaces/config/schemas/nameSchema.ts";
 import { directoryPlaceholder } from "#project/workspaces/constants.ts";
 import type { ConfigResolver } from "#project/config";
-import type { PackageName } from "#types/PackageName.ts";
+import type { PackageName } from "#types";
 
 export const nameSection = declareSection({
   declaration: nameSchema,

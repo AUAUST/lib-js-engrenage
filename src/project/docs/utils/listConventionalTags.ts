@@ -41,7 +41,7 @@ import { type } from "#project/docs/presets/type.ts";
 import { typedef } from "#project/docs/presets/typedef.ts";
 import { typeParam } from "#project/docs/presets/typeParam.ts";
 import { virtual } from "#project/docs/presets/virtual.ts";
-import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
+import type { TagDeclaration } from "#project/docs/types";
 
 const docTagPresets = freeze([
   description,

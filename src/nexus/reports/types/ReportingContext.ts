@@ -1,4 +1,4 @@
-import type { Reporter } from "#nexus/reports/ports/Reporter.ts";
+import type { Reporter } from "#nexus/reports/ports";
 
 /**
  * A context carrying the reporter its holder reports through.

@@ -7,11 +7,8 @@ import { optionsSchema } from "#tools/vite/config/schemas/optionsSchema.ts";
 import { testOptionSkipped } from "#tools/vite/constants.ts";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
 import type { LoadedConfig } from "#project/config";
-import type { Config } from "#tools/vite/types/Config.ts";
-import type { ConfigEnv } from "#tools/vite/types/ConfigEnv.ts";
-import type { ConfigFn } from "#tools/vite/types/ConfigFn.ts";
-import type { Options } from "#tools/vite/types/Options.ts";
-import type { Resolvable } from "#types/Resolvable.ts";
+import type { Config, ConfigEnv, ConfigFn, Options } from "#tools/vite/types";
+import type { Resolvable } from "#types";
 
 /**
  * Returns a Vite config function building the config of the project `load`

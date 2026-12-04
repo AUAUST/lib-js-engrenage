@@ -25,14 +25,16 @@ import {
   loadScenarioPrinter,
   type ScenarioPrinters,
 } from "#nexus/scenarios";
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
-import type { Resolution } from "#nexus/cli/types/Resolution.ts";
-import type { RunContext } from "#nexus/cli/types/RunContext.ts";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
-import type { RunResolution } from "#nexus/cli/types/RunResolution.ts";
-import type { RunSettings } from "#nexus/cli/types/RunSettings.ts";
-import type { VerbosityFlag } from "#nexus/cli/types/VerbosityFlag.ts";
+import type {
+  CommandPath,
+  ProgramDeclaration,
+  Resolution,
+  RunContext,
+  RunOptionValues,
+  RunResolution,
+  RunSettings,
+  VerbosityFlag,
+} from "#nexus/cli/types";
 
 const abortingSignals = ["SIGHUP", "SIGINT", "SIGTERM"] as const;
 

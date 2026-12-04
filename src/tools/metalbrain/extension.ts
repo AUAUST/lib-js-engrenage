@@ -15,7 +15,7 @@ import type {
   InstructionEntry,
 } from "#metalbrain/instructions";
 import type { Extension, FileLocation, LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Owns the `agents` config key, the `agents.runtimes`, `agents.instructions`,

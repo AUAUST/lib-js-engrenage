@@ -1,6 +1,8 @@
-import type { InwardPolicy } from "#batiment/scopes/types/InwardPolicy.ts";
-import type { NamespaceImports } from "#batiment/scopes/types/NamespaceImports.ts";
-import type { TestVariant } from "#batiment/scopes/types/TestVariant.ts";
+import type {
+  InwardPolicy,
+  NamespaceImports,
+  TestVariant,
+} from "#batiment/scopes/types";
 
 /**
  * The boundary facts of a top-level namespace, reusable by name: each top-level

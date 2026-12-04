@@ -12,14 +12,13 @@ import type {
   StructureDiagnostic,
   StructureDiagnosticCode,
 } from "#batiment/report";
-import type { NamespaceKind } from "#batiment/scopes/ports/NamespaceKind.ts";
-import type { NamespaceInstance } from "#batiment/scopes/types/NamespaceInstance.ts";
-import type { Scope } from "#batiment/scopes/types/Scope.ts";
-import type { ScopeTree } from "#batiment/scopes/types/ScopeTree.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { NamespaceKind } from "#batiment/scopes/ports";
+import type {
+  NamespaceInstance,
+  Scope,
+  ScopeTree,
+} from "#batiment/scopes/types";
+import type { Directories, Directory, File, Glob } from "#types";
 
 const noFiles = freeze([]);
 

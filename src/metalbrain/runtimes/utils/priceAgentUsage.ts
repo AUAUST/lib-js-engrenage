@@ -1,7 +1,9 @@
 import { findModelFact, priceTokens } from "#metalbrain/runtimes/hooks";
-import type { AgentModelUsage } from "#metalbrain/runtimes/types/AgentModelUsage.ts";
-import type { AgentPrice } from "#metalbrain/runtimes/types/AgentPrice.ts";
-import type { ModelFacts } from "#metalbrain/runtimes/types/ModelFacts.ts";
+import type {
+  AgentModelUsage,
+  AgentPrice,
+  ModelFacts,
+} from "#metalbrain/runtimes/types";
 
 /**
  * The dollar cost of `entries` at their recorded tiers, listing each model whose

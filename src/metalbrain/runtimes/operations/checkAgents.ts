@@ -17,12 +17,14 @@ import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks
 import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
-import type { AgentRuntime } from "#metalbrain/runtimes/ports/AgentRuntime.ts";
-import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
-import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding.ts";
-import type { HookRoots } from "#metalbrain/runtimes/types/HookRoots.ts";
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { AgentRuntime } from "#metalbrain/runtimes/ports";
+import type {
+  Agent,
+  AgentCheckFinding,
+  HookRoots,
+  ResolvedAgents,
+} from "#metalbrain/runtimes/types";
+import type { Directory } from "#types";
 
 // @debt matches each runtime's skills and agents directories by hand instead of reading them from its `agents.runtimes` contribution
 export async function checkAgents({

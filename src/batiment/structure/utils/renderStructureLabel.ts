@@ -1,6 +1,6 @@
 import { renderDebtNote } from "#batiment/structure/utils/renderDebtNote.ts";
 import { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeilings.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
+import type { StructureNode } from "#batiment/structure/types";
 
 function members(node: StructureNode): StructureNode[] {
   return node.children.filter(({ kind }) => {

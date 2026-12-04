@@ -6,8 +6,10 @@ import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPub
 import { findTypeNodeId } from "#tools/github/issues/drafts/utils/findTypeNodeId.ts";
 import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues.ts";
 import { renderDraftReferences } from "#tools/github/issues/drafts/utils/renderDraftReferences.ts";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type {
+  Publication,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
 
 export async function updatePublishedIssue(
   publication: Publication,

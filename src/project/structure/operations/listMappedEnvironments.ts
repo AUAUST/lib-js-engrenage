@@ -4,7 +4,7 @@ import { filesIn } from "#foundation/filesystem";
 import { readEnvironment } from "#project/environments";
 import type { ResolvedStructure } from "#batiment/structure";
 import type { LoadedConfig } from "#project/config";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 export async function listMappedEnvironments(config: LoadedConfig): Promise<{
   structure: ResolvedStructure;

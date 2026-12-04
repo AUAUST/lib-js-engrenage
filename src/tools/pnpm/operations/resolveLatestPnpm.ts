@@ -5,7 +5,7 @@ import { last, toArray, toSorted } from "@auaust/toolkit/array";
 import { validate } from "#foundation/options";
 import { runProcess } from "#foundation/processes";
 import { compareVersions } from "#project/package";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const releaseSchema = pipe(string(), regex(/^\d+\.\d+\.\d+$/));
 

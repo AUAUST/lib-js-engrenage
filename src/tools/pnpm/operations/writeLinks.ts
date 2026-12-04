@@ -5,8 +5,8 @@ import { keys } from "@auaust/toolkit/object";
 
 import { resolve } from "#foundation/filesystem";
 import { linksFile } from "#tools/pnpm/constants.ts";
-import type { Links } from "#tools/pnpm/types/Links.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Links } from "#tools/pnpm/types";
+import type { Directory } from "#types";
 
 /**
  * Records `links` for `root`, removing the record once it holds none.

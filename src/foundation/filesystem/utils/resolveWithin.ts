@@ -2,7 +2,7 @@ import { sep } from "node:path";
 
 import { isWithin } from "#foundation/filesystem/utils/isWithin.ts";
 import { resolve } from "#foundation/filesystem/utils/resolve.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Resolves as `resolve` does, refusing paths outside `base`.

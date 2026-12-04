@@ -20,10 +20,12 @@ import { isFunction, isPlainObject } from "@auaust/toolkit";
 
 import { keyScopes } from "#project/config/constants.ts";
 import type { SlotDeclaration } from "#foundation/extensions";
-import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration.ts";
-import type { Extension } from "#project/config/types/Extension.ts";
-import type { FileResource } from "#project/config/types/FileResource.ts";
-import type { KeyDeclaration } from "#project/config/types/KeyDeclaration.ts";
+import type {
+  DirectiveDeclaration,
+  Extension,
+  FileResource,
+  KeyDeclaration,
+} from "#project/config/types";
 
 type Owned = NonNullable<Extension["owns"]>;
 

@@ -24,7 +24,7 @@ import { workflowSetNames } from "#tools/github/constants.ts";
 import { parseManifestRepository } from "#tools/github/utils/parseManifestRepository.ts";
 import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 import type { ResolvedTraits } from "#project/presets";
-import type { PackageName } from "#types/PackageName.ts";
+import type { PackageName } from "#types";
 
 // @debt `declare` infers a `{}` default as its own type, which empties the record's member type in consumers; this constant only widens it
 const noLabels: Readonly<Record<string, string>> = {};

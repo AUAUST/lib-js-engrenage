@@ -2,11 +2,13 @@ import { getOwn } from "@auaust/toolkit/object";
 
 import { readStructureMetadata } from "#batiment/context/operations/readStructureMetadata.ts";
 import { resolveStructure } from "#batiment/context/operations/resolveStructure.ts";
-import type { ContextDiscovery } from "#batiment/context/types/ContextDiscovery.ts";
-import type { ScopeDeclarations } from "#batiment/context/types/ScopeDeclarations.ts";
+import type {
+  ContextDiscovery,
+  ScopeDeclarations,
+} from "#batiment/context/types";
 import type { DeclaredNamespace, ResolvedStructure } from "#batiment/structure";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export async function walkScope({
   dir,

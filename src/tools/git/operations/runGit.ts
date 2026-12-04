@@ -1,5 +1,5 @@
 import { spawnProcess } from "#foundation/processes";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 export async function runGit(
   root: Directory,

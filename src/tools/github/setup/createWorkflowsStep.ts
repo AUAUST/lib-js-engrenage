@@ -2,7 +2,7 @@ import { workflowsDirectory } from "#tools/github/constants.ts";
 import { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet.ts";
 import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 import type { Step, StepContext } from "#project/steps";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 interface MissingWorkflow {
   file: File;

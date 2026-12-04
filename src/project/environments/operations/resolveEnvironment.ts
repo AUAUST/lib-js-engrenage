@@ -3,7 +3,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
 import { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
 import type { ConfigResolver } from "#project/config";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 export async function resolveEnvironment(
   config: ConfigResolver,

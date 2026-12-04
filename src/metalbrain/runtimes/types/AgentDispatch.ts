@@ -1,5 +1,5 @@
 import type { Effort } from "#metalbrain/runtimes/types/Effort.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * A headless agent run in a checkout, started for an agent or resuming

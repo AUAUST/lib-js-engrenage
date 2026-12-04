@@ -1,8 +1,8 @@
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import type { Reporter } from "#nexus/reports";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { LoadedConfig } from "#project/config/types";
+import type { Directory } from "#types";
 
 const validated = new WeakSet<LoadedConfig>();
 

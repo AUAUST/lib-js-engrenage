@@ -4,8 +4,7 @@ import { dirname } from "node:path";
 import { isArray, isString } from "@auaust/toolkit";
 
 import { isWithin, pathExists, resolveWithin } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 async function readManifest(manifest: File): Promise<string[]> {
   if (!(await pathExists(manifest))) {

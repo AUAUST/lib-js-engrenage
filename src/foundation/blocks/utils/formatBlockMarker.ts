@@ -1,4 +1,4 @@
-import type { BlockSyntax } from "#types/BlockSyntax.ts";
+import type { BlockSyntax } from "#types";
 
 /**
  * The marker line of a directive with its arguments in a block syntax.

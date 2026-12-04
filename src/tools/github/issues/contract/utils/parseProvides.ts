@@ -1,5 +1,5 @@
 import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
+import type { ParsedIssueBody } from "#tools/github/issues/contract/types";
 
 const providesPattern = /^([^:\n]+?):\s*\S/;
 

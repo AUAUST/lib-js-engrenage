@@ -21,10 +21,8 @@ import type { ResolvedRoleContract } from "#batiment/roles";
 import type { Filesystem } from "#foundation/filesystem";
 import type { ConfigResolver } from "#project/config";
 import type { ModuleMatcher } from "#project/environments";
-import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { BarrelModule, BarrelPlan } from "#tools/typescript/types";
+import type { Directory, File } from "#types";
 
 async function planDomainsBlock(
   filesystem: Filesystem,

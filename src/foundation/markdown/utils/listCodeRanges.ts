@@ -2,7 +2,7 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { frontmatterFromMarkdown } from "mdast-util-frontmatter";
 import { frontmatter } from "micromark-extension-frontmatter";
 
-import type { CodeRange } from "#foundation/markdown/types/CodeRange.ts";
+import type { CodeRange } from "#foundation/markdown/types";
 
 type MarkdownNode = ReturnType<typeof fromMarkdown>["children"][number];
 

@@ -24,8 +24,7 @@ import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPa
 import type { EnvironmentInstance } from "#batiment/environments";
 import type { JsonEdit } from "#foundation/json";
 import type { ConfigResolver, LoadedConfig } from "#project/config";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 async function listGlobalDeclarations(
   config: LoadedConfig,

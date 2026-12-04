@@ -23,9 +23,8 @@ import {
   packageTypes,
   publishAccess,
 } from "#project/package/constants.ts";
-import type { PackageJson } from "#project/package/types/PackageJson.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { PackageJson } from "#project/package/types";
+import type { Directory, File } from "#types";
 
 const devEngineSchema = looseObject({
   name: string(),

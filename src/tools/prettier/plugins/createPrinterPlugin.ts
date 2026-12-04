@@ -6,8 +6,7 @@ import { findLast } from "@auaust/toolkit/array";
 import { printAssignedConditional } from "#tools/prettier/utils/printAssignedConditional.ts";
 import { printAssignment } from "#tools/prettier/utils/printAssignment.ts";
 import { printConditional } from "#tools/prettier/utils/printConditional.ts";
-import type { AstNode } from "#tools/prettier/types/AstNode.ts";
-import type { Plugin } from "#tools/prettier/types/Plugin.ts";
+import type { AstNode, Plugin } from "#tools/prettier/types";
 
 const rightKeys = new Map([
   ["VariableDeclarator", "init"],

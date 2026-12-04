@@ -17,9 +17,11 @@ import { mapValues, values } from "@auaust/toolkit/object";
 
 import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
 import type { TagDeclaration } from "#project/docs";
-import type { LayoutConvention } from "#tools/prettier/types/LayoutConvention.ts";
-import type { LayoutEdit } from "#tools/prettier/types/LayoutEdit.ts";
-import type { Plugin } from "#tools/prettier/types/Plugin.ts";
+import type {
+  LayoutConvention,
+  LayoutEdit,
+  Plugin,
+} from "#tools/prettier/types";
 
 type Parser = NonNullable<Plugin["parsers"]>[string];
 

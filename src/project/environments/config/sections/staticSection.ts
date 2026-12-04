@@ -3,7 +3,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { declareSection } from "#foundation/options";
 import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ResolvedStatic } from "#project/environments/types/ResolvedStatic.ts";
+import type { ResolvedStatic } from "#project/environments/types";
 
 export const staticSection = declareSection({
   async resolve(_input, config: ConfigResolver): Promise<ResolvedStatic> {

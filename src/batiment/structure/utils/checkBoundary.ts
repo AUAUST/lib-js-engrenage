@@ -4,12 +4,14 @@ import { freeze } from "@auaust/toolkit/object";
 import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
 import { checkPeerOrder } from "#batiment/structure/utils/checkPeerOrder.ts";
 import { getLineageDirectory } from "#batiment/structure/utils/getLineageDirectory.ts";
-import type { BoundaryCause } from "#batiment/structure/types/BoundaryCause.ts";
-import type { BoundaryViolation } from "#batiment/structure/types/BoundaryViolation.ts";
-import type { Entity } from "#batiment/structure/types/Entity.ts";
-import type { ImportGrants } from "#batiment/structure/types/ImportGrants.ts";
-import type { ImportKind } from "#batiment/structure/types/ImportKind.ts";
-import type { LineageMember } from "#batiment/structure/types/LineageMember.ts";
+import type {
+  BoundaryCause,
+  BoundaryViolation,
+  Entity,
+  ImportGrants,
+  ImportKind,
+  LineageMember,
+} from "#batiment/structure/types";
 
 function isIndexOrEntry({ kind, role }: Entity): boolean {
   return kind !== "role" && (role === indexRoleName || role === entryRoleName);

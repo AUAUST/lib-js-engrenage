@@ -8,7 +8,7 @@ import { split, toLowerCase } from "@auaust/toolkit/string";
 
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
-import type { ReportDescriptor } from "#tools/eslint/types/ReportDescriptor.ts";
+import type { ReportDescriptor } from "#tools/eslint/types";
 
 const formatMessages = ["doesNotMatchFormat", "doesNotMatchFormatTrimmed"];
 

@@ -12,8 +12,7 @@ import { declareSection } from "#foundation/options";
 import { docsSchema } from "#project/docs/config/schemas/docsSchema.ts";
 import { docBudgets } from "#project/docs/constants.ts";
 import type { ConfigResolver } from "#project/config";
-import type { DocBudget } from "#project/docs/types/DocBudget.ts";
-import type { TagDeclaration } from "#project/docs/types/TagDeclaration.ts";
+import type { DocBudget, TagDeclaration } from "#project/docs/types";
 
 type DocBudgetInput = {
   readonly [Key in keyof DocBudget]: DocBudget[Key] | undefined;

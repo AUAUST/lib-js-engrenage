@@ -7,10 +7,12 @@ import { entryRoleName, indexRoleName } from "#batiment/roles/constants.ts";
 import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
 import { renderDenseEntry } from "#nexus/reports";
-import type { Alias } from "#batiment/structure/types/Alias.ts";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  Alias,
+  NamespaceStructure,
+  StructureNode,
+} from "#batiment/structure/types";
+import type { Directory } from "#types";
 
 // @debt map renderers repeat code and list text formatting helpers
 function code(value: string): string {

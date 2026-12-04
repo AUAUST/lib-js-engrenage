@@ -1,6 +1,6 @@
 import { findShortName } from "#tools/github/issues/reads";
 import type { IssueLocation } from "#tools/github/issues/contract";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 export function toLocalStem(
   { repository, number }: IssueLocation,

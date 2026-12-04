@@ -1,7 +1,7 @@
 import { listInstanceTsconfigs } from "#tools/typescript/operations/listInstanceTsconfigs.ts";
 import type { ConfigResolver } from "#project/config";
-import type { SkippedInstance } from "#tools/typescript/types/SkippedInstance.ts";
-import type { File } from "#types/File.ts";
+import type { SkippedInstance } from "#tools/typescript/types";
+import type { File } from "#types";
 
 /**
  * Splits the instance tsconfigs into the ones the base tsconfig references, which

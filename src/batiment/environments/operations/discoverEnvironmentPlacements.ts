@@ -4,14 +4,13 @@ import { freeze, record } from "@auaust/toolkit/object";
 
 import { createScopeFinder } from "#batiment/scopes";
 import { findDirectories, type Filesystem } from "#foundation/filesystem";
-import type { DiscoveredEnvironment } from "#batiment/environments/types/DiscoveredEnvironment.ts";
-import type { EnvironmentPlacements } from "#batiment/environments/types/EnvironmentPlacements.ts";
-import type { RegisteredEnvironment } from "#batiment/environments/types/RegisteredEnvironment.ts";
+import type {
+  DiscoveredEnvironment,
+  EnvironmentPlacements,
+  RegisteredEnvironment,
+} from "#batiment/environments/types";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directories, Directory, File, Globs } from "#types";
 
 async function expandDirectories(
   dirs: Directories,

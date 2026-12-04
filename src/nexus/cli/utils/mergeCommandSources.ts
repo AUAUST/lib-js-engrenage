@@ -1,8 +1,10 @@
 import { join } from "@auaust/toolkit/array";
 
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
-import type { ProvidedEntry } from "#nexus/cli/types/ProvidedEntry.ts";
-import type { ProvidedSource } from "#nexus/cli/types/ProvidedSource.ts";
+import type {
+  CommandPath,
+  ProvidedEntry,
+  ProvidedSource,
+} from "#nexus/cli/types";
 
 /**
  * Checks that no two of `sources`, provided in order by the group at `path`,

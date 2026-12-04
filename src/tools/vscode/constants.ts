@@ -8,8 +8,8 @@ import {
 } from "#batiment/scopes/constants.ts";
 import { engrenage, eslint, prettier, typescript } from "#constants";
 import { eslintFlags } from "#tools/eslint/constants.ts";
-import type { Integration } from "#tools/vscode/types/Integration.ts";
-import type { File } from "#types/File.ts";
+import type { Integration } from "#tools/vscode/types";
+import type { File } from "#types";
 
 /**
  * Workspace file recommending VS Code extensions, which sync fills.

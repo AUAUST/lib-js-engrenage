@@ -2,7 +2,7 @@ import { readCachedIssue } from "#tools/github/issues/reads/operations/readCache
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
 import { resolveIssueReference } from "#tools/github/issues/reads/utils/resolveIssueReference.ts";
 import type { LoadedConfig } from "#project/config";
-import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
+import type { IssueRead } from "#tools/github/issues/reads/types";
 
 /**
  * Reads the issue `reference` names, as `claim` takes it, from its cached copy.

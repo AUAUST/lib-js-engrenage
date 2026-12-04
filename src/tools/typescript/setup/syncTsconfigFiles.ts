@@ -21,8 +21,8 @@ import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTa
 import { tsconfigProducers } from "#tools/typescript/operations/tsconfigProducers.ts";
 import type { ManagedListOption } from "#foundation/options";
 import type { LoadedConfig } from "#project/config";
-import type { TsconfigStub } from "#tools/typescript/types/TsconfigStub.ts";
-import type { File } from "#types/File.ts";
+import type { TsconfigStub } from "#tools/typescript/types";
+import type { File } from "#types";
 
 const stubsPart = "tsconfig#stubs";
 

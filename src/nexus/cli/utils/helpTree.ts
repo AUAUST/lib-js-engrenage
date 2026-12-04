@@ -12,12 +12,14 @@ import {
   type TreeEntry,
   type TreeNode,
 } from "#nexus/reports";
-import type { HelpArgument } from "#nexus/cli/types/HelpArgument.ts";
-import type { HelpContract } from "#nexus/cli/types/HelpContract.ts";
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
-import type { HelpListing } from "#nexus/cli/types/HelpListing.ts";
-import type { HelpMount } from "#nexus/cli/types/HelpMount.ts";
-import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
+import type {
+  HelpArgument,
+  HelpContract,
+  HelpFacts,
+  HelpListing,
+  HelpMount,
+  HelpOption,
+} from "#nexus/cli/types";
 
 function joinLines(lines: readonly (readonly ReportSpan[])[]): ReportSpan[] {
   return lines.flatMap((line, index) => {

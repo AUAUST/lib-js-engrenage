@@ -1,5 +1,5 @@
 import type { ResolvedRoleContract } from "#batiment/roles";
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 /**
  * A role of an environment: its contract and the files it covers, minus

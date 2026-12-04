@@ -5,9 +5,11 @@ import { resolveEffectCeilings } from "#batiment/effects";
 import { roleContractDefaults } from "#batiment/roles/constants.ts";
 import { listReexportModes } from "#batiment/roles/utils/listReexportModes.ts";
 import { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs.ts";
-import type { ResolvedRoleContract } from "#batiment/roles/types/ResolvedRoleContract.ts";
-import type { ResolvedRoleExports } from "#batiment/roles/types/ResolvedRoleExports.ts";
-import type { RoleDefinition } from "#batiment/roles/types/RoleDefinition.ts";
+import type {
+  ResolvedRoleContract,
+  ResolvedRoleExports,
+  RoleDefinition,
+} from "#batiment/roles/types";
 
 function resolveExports(
   declared: RoleDefinition["exports"],

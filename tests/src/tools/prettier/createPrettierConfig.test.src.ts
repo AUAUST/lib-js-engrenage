@@ -6,7 +6,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig.ts";
 import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
-import type { Config } from "#tools/prettier/types/Config.ts";
+import type { Config } from "#tools/prettier/types";
 
 async function createContextOf(config: string) {
   const project = createTemporaryProject({

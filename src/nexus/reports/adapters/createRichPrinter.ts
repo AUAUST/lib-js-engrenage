@@ -9,15 +9,17 @@ import { renderEntry } from "#nexus/reports/utils/renderEntry.ts";
 import { splitCodeSpans } from "#nexus/reports/utils/splitCodeSpans.ts";
 import { styled } from "#nexus/reports/utils/styled.ts";
 import { wrapReportText } from "#nexus/reports/utils/wrapReportText.ts";
-import type { Printer } from "#nexus/reports/ports/Printer.ts";
-import type { EntryPainter } from "#nexus/reports/types/EntryPainter.ts";
-import type { ReportEntry } from "#nexus/reports/types/ReportEntry.ts";
-import type { ReportField } from "#nexus/reports/types/ReportField.ts";
-import type { ReportKind } from "#nexus/reports/types/ReportKind.ts";
-import type { ReportSpan } from "#nexus/reports/types/ReportSpan.ts";
-import type { ReportText } from "#nexus/reports/types/ReportText.ts";
-import type { SpanStyle } from "#nexus/reports/types/SpanStyle.ts";
-import type { TreeNode } from "#nexus/reports/types/TreeNode.ts";
+import type { Printer } from "#nexus/reports/ports";
+import type {
+  EntryPainter,
+  ReportEntry,
+  ReportField,
+  ReportKind,
+  ReportSpan,
+  ReportText,
+  SpanStyle,
+  TreeNode,
+} from "#nexus/reports/types";
 
 type TextFormat = Parameters<typeof styleText>[0];
 

@@ -4,9 +4,7 @@ import { getOwn, keys } from "@auaust/toolkit/object";
 import { loadLazy } from "#foundation/modules";
 import { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
 import type { DirectiveFill, LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
-import type { GlobGroup } from "#types/GlobGroup.ts";
-import type { IgnorePresets } from "#types/IgnorePresets.ts";
+import type { File, GlobGroup, IgnorePresets } from "#types";
 
 const loaded = new WeakMap<LoadedConfig, Map<File, Promise<IgnorePresets>>>();
 

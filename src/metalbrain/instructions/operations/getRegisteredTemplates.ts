@@ -10,11 +10,13 @@ import {
   metalbrain,
 } from "#metalbrain/instructions/constants.ts";
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
-import type { InstructionEntry } from "#metalbrain/instructions/ports/InstructionEntry.ts";
-import type { FragmentRenderer } from "#metalbrain/instructions/types/FragmentRenderer.ts";
-import type { InstructionKind } from "#metalbrain/instructions/types/InstructionKind.ts";
-import type { InstructionRegistry } from "#metalbrain/instructions/types/InstructionRegistry.ts";
-import type { RegisteredInstruction } from "#metalbrain/instructions/types/RegisteredInstruction.ts";
+import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type {
+  FragmentRenderer,
+  InstructionKind,
+  InstructionRegistry,
+  RegisteredInstruction,
+} from "#metalbrain/instructions/types";
 
 const frontmatterSchema = strictObject({
   title: string(),

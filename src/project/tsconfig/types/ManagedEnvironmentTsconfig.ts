@@ -1,5 +1,5 @@
 import type { ManagedTsconfigFields } from "#project/tsconfig/types/ManagedTsconfigFields.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export interface ManagedEnvironmentTsconfig extends ManagedTsconfigFields {
   readonly enabled: true;

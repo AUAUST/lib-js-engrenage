@@ -2,7 +2,7 @@ import { map } from "@auaust/toolkit/array";
 
 import { formatDuration } from "#nexus/reports";
 import { listStageGroups } from "#workflows/gate/utils/listStageGroups.ts";
-import type { GateTimings } from "#workflows/gate/types/GateTimings.ts";
+import type { GateTimings } from "#workflows/gate/types";
 
 /**
  * The run's total on one line, followed by the duration of each stage group that

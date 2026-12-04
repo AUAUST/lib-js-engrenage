@@ -21,8 +21,8 @@ import { relativeWithin } from "#foundation/filesystem";
 import { readDeclaredLevel } from "#tools/eslint/effects/utils/readDeclaredLevel.ts";
 import type { EntityIndex } from "#batiment/structure";
 import type { TagDeclaration } from "#project/docs";
-import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { RankedUnit } from "#tools/eslint/effects/types";
+import type { Directory } from "#types";
 
 /**
  * Ranks the modules and bindings a file imports, and the globals no source ranks,

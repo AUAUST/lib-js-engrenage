@@ -6,9 +6,11 @@ import {
   readOriginRepository,
 } from "#tools/github/issues/api";
 import { resolveLocalCheckout } from "#tools/github/issues/contract/operations/resolveLocalCheckout.ts";
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
-import type { LinkedCheckout } from "#tools/github/issues/contract/types/LinkedCheckout.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  IssueCheckout,
+  LinkedCheckout,
+} from "#tools/github/issues/contract/types";
+import type { Directory } from "#types";
 
 interface CheckoutRequest {
   readonly short: string;

@@ -1,0 +1,108 @@
+import { format } from "prettier";
+import { describe, expect, test } from "vitest";
+
+import { entry } from "@auaust/engrenage/roles";
+
+import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
+import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+
+const names = ["Alpha", "Beta", "Gamma", "Delta"];
+
+const typeModules = Object.fromEntries(
+  names.map((name) => {
+    return [
+      `src/project/feature/types/${name}.ts`,
+      `export type ${name} = "${name}";\n`,
+    ];
+  }),
+);
+
+const typesBarrel = names
+  .map((name) => `export type * from "#project/feature/types/${name}.ts";\n`)
+  .join("");
+
+async function createFixer() {
+  const { fix } = await createProjectLinter(
+    `export default { preset: "library", src: { roles: ${renderCodeRoles(entry())}, structure: { layers: ["project"] } } };\n`,
+    {
+      ...typeModules,
+      "src/project/feature/types/index.ts": `${typesBarrel}export type * as rules from "#project/feature/types/rules";\n`,
+      "src/project/feature/types/rules/AuaustRules.ts": "export type AuaustRules = 1;\n",
+      "src/project/feature/types/rules/index.ts": 'export type * from "#project/feature/types/rules/AuaustRules.ts";\n',
+      "src/project/feature/index.ts": 'export const value = 1;\nexport type * from "#project/feature/types";\n',
+      "src/project/other/index.ts": "export {};\n",
+    },
+  );
+
+  return async function fixImports(
+    file: string,
+    source: string,
+  ): Promise<string> {
+    const fixed = await fix(
+      file,
+      (ruleId) => {
+        return (
+          ruleId === "auaust/import-type-barrels" ||
+          ruleId.endsWith("no-duplicates") ||
+          ruleId.endsWith("no-import-type-side-effects")
+        );
+      },
+      source,
+    );
+
+    return format(fixed, { parser: "typescript" });
+  };
+}
+
+const typeUse = `export type All = ${names.join(" | ")};\n`;
+
+describe("type barrel imports", () => {
+  test("merge imports of a type-only role's modules into one barrel import", async () => {
+    const fixImports = await createFixer();
+
+    const source = names
+      .map((name) => {
+        return `import type { ${name} } from "#project/feature/types/${name}.ts";\n`;
+      })
+      .join("");
+
+    expect(
+      await fixImports(
+        "src/project/feature/utils/describe.ts",
+        `${source}\n${typeUse}`,
+      ),
+    ).toBe(
+      `import type { ${names.join(", ")} } from "#project/feature/types";\n\n${typeUse}`,
+    );
+  });
+
+  test("merge a value and a type import of one domain index, the types inline", async () => {
+    const fixImports = await createFixer();
+
+    expect(
+      await fixImports(
+        "src/project/other/index.ts",
+        'import { value } from "#project/feature";\nimport type { Alpha } from "#project/feature";\n\nexport const used: Alpha | number = value;\n',
+      ),
+    ).toBe(
+      'import { value, type Alpha } from "#project/feature";\n\nexport const used: Alpha | number = value;\n',
+    );
+  });
+
+  test.each([
+    [
+      "a module of a role subdirectory",
+      "src/project/feature/utils/describe.ts",
+      'import type { AuaustRules } from "#project/feature/types/rules/AuaustRules.ts";\n\nexport type Rules = AuaustRules;\n',
+    ],
+    [
+      "a sibling inside the role directory",
+      "src/project/feature/types/Pair.ts",
+      'import type { Alpha } from "#project/feature/types/Alpha.ts";\n\nexport type Pair = [Alpha, Alpha];\n',
+    ],
+  ])("keep an import of %s", async (_case, file, source) => {
+    const fixImports = await createFixer();
+
+    expect(await fixImports(file, source)).toBe(source);
+  });
+});

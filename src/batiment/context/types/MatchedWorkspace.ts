@@ -1,5 +1,5 @@
 import type { DiscoveredWorkspace } from "#batiment/scopes";
-import type { Glob } from "#types/Glob.ts";
+import type { Glob } from "#types";
 
 /**
  * A discovered workspace with the `workspaces` glob matching it, unset

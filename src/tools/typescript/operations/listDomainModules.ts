@@ -15,8 +15,8 @@ import { locateDomain } from "#tools/typescript/utils/locateDomain.ts";
 import type { ResolvedRoleContract } from "#batiment/roles";
 import type { Filesystem } from "#foundation/filesystem";
 import type { ModuleMatcher } from "#project/environments";
-import type { BarrelModule } from "#tools/typescript/types/BarrelModule.ts";
-import type { File } from "#types/File.ts";
+import type { BarrelModule } from "#tools/typescript/types";
+import type { File } from "#types";
 
 // @debt re-derives the role of each file inside a role directory from `fileNames`, which the structure walker already classifies; the resolved structure could carry each role node's files with their roles
 function nameRoleFiles(node: StructureNode) {

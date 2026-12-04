@@ -6,8 +6,8 @@ import { findRunContext } from "#nexus/cli";
 import { createConsoleReporter, type Reporter } from "#nexus/reports";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { readRawConfig } from "#project/config/operations/readRawConfig.ts";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { LoadedConfig } from "#project/config/types";
+import type { Directory } from "#types";
 
 const defaultReporter = createConsoleReporter();
 

@@ -7,7 +7,7 @@ import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { syncGeneratedRules } from "#tools/metalbrain";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import type { Resolver } from "#foundation/options";
-import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
+import type { ConfigContext } from "#project/config/types";
 
 function createConfig({
   repository,

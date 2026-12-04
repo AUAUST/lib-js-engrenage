@@ -1,7 +1,7 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { resolve } from "#foundation/filesystem/utils/resolve.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 describe("resolve", () => {
   test("resolves string and URL bases to the same absolute path", () => {

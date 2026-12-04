@@ -13,7 +13,7 @@ import { max } from "@auaust/toolkit/math";
 import { isAstNode } from "#tools/prettier/utils/isAstNode.ts";
 import { keepsOwnBreak } from "#tools/prettier/utils/keepsOwnBreak.ts";
 import { printLines } from "#tools/prettier/utils/printLines.ts";
-import type { AstNode } from "#tools/prettier/types/AstNode.ts";
+import type { AstNode } from "#tools/prettier/types";
 
 type Print = Parameters<Printer<AstNode>["print"]>[2];
 

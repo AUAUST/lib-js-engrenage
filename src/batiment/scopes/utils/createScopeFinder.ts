@@ -1,7 +1,7 @@
 import { sort } from "@auaust/toolkit/array";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * Creates the lookup of the scope a root-relative path belongs to: the nearest

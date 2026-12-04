@@ -12,8 +12,8 @@ import { modulesDirectory } from "#tools/pnpm/constants.ts";
 import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
-import type { LinkState } from "#tools/pnpm/types/LinkState.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { LinkState } from "#tools/pnpm/types";
+import type { Directory } from "#types";
 
 const versionSchema = looseObject({ version: string() });
 

@@ -40,11 +40,8 @@ import { createTsdownEntries } from "#tools/tsdown/utils/createTsdownEntries.ts"
 import { resolveDataExports } from "#tools/tsdown/utils/resolveDataExports.ts";
 import type { LoadedConfig } from "#project/config";
 import type { PathAliases } from "#project/tsconfig";
-import type { Config } from "#tools/tsdown/types/Config.ts";
-import type { Options } from "#tools/tsdown/types/Options.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { Config, Options } from "#tools/tsdown/types";
+import type { Directory, File, PackageName } from "#types";
 
 interface PluginContext {
   packageName: PackageName;

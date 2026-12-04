@@ -5,10 +5,9 @@ import { renderBarrel } from "#tools/typescript/operations/renderBarrel.ts";
 import { listSubpathImports } from "#tools/typescript/utils/listSubpathImports.ts";
 import type { LoadedConfig } from "#project/config";
 import type { SubpathImports } from "#project/package";
-import type { BarrelExportsEntry } from "#tools/typescript/ports/BarrelExportsEntry.ts";
-import type { BarrelExport } from "#tools/typescript/types/BarrelExport.ts";
-import type { BarrelPlan } from "#tools/typescript/types/BarrelPlan.ts";
-import type { File } from "#types/File.ts";
+import type { BarrelExportsEntry } from "#tools/typescript/ports";
+import type { BarrelExport, BarrelPlan } from "#tools/typescript/types";
+import type { File } from "#types";
 
 async function resolveSubpathImports(
   config: LoadedConfig,

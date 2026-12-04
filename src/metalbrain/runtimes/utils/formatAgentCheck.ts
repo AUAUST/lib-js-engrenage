@@ -1,4 +1,4 @@
-import type { AgentCheckFinding } from "#metalbrain/runtimes/types/AgentCheckFinding.ts";
+import type { AgentCheckFinding } from "#metalbrain/runtimes/types";
 
 /**
  * The line reporting `finding` in the agent setup check's output.

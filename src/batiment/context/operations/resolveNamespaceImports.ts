@@ -11,9 +11,7 @@ import {
   type NamespaceKind,
 } from "#batiment/scopes";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directories, Directory, File } from "#types";
 
 function reportImport(
   diagnostics: StructureDiagnostic[],

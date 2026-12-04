@@ -4,7 +4,7 @@ import {
   type IssueLocation,
 } from "#tools/github/issues/contract";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 export function renderDraftReferences(
   text: string,

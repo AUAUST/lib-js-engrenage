@@ -21,7 +21,7 @@ import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
 import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig.ts";
 import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig.ts";
 import { createVitestLayer } from "#tools/vitest/operations/createVitestLayer.ts";
-import type { Options } from "#tools/vitest/types/Options.ts";
+import type { Options } from "#tools/vitest/types";
 
 const root = getFixture("vitest");
 

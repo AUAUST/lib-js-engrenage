@@ -1,8 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { LineageMember } from "#batiment/structure/types/LineageMember.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { LineageMember, StructureNode } from "#batiment/structure/types";
+import type { Directory } from "#types";
 
 export function extendEntityLineage(
   lineage: readonly LineageMember[],

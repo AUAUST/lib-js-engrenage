@@ -11,13 +11,13 @@ import { commandMount } from "#nexus/cli/operations/commandMount.ts";
 import { commandSource } from "#nexus/cli/operations/commandSource.ts";
 import { forwardingCommand } from "#nexus/cli/operations/forwardingCommand.ts";
 import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { CommandLoader } from "#nexus/cli/types/CommandLoader.ts";
-import type { CommandMount } from "#nexus/cli/types/CommandMount.ts";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type {
+  CommandDeclaration,
+  CommandLoader,
+  CommandMount,
+  ProgramDeclaration,
+} from "#nexus/cli/types";
+import type { Directories, Directory, File } from "#types";
 
 function isProgram(value: unknown): value is ProgramDeclaration {
   return get(value, "kind") === "program";

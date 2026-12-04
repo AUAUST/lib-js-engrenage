@@ -1,5 +1,5 @@
-import type { LockHolder } from "#foundation/processes/types/LockHolder.ts";
-import type { File } from "#types/File.ts";
+import type { LockHolder } from "#foundation/processes/types";
+import type { File } from "#types";
 
 export class LockTimeoutError extends Error {
   readonly file: File;

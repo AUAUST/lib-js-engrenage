@@ -1,7 +1,7 @@
 import { basename, dirname, join } from "node:path";
 
-import type { ToolPayload } from "#metalbrain/runtimes/types/ToolPayload.ts";
-import type { File } from "#types/File.ts";
+import type { ToolPayload } from "#metalbrain/runtimes/types";
+import type { File } from "#types";
 
 /**
  * The transcript of the agent issuing a tool call: the session's own, or its

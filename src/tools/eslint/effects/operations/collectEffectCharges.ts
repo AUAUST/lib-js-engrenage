@@ -23,13 +23,15 @@ import type {
 } from "#batiment/effects";
 import type { EntityIndex } from "#batiment/structure";
 import type { TagDeclaration } from "#project/docs";
-import type { EffectCharge } from "#tools/eslint/effects/types/EffectCharge.ts";
-import type { EffectDeclaration } from "#tools/eslint/effects/types/EffectDeclaration.ts";
-import type { LocalCall } from "#tools/eslint/effects/types/LocalCall.ts";
-import type { PendingCharge } from "#tools/eslint/effects/types/PendingCharge.ts";
-import type { RankedUnit } from "#tools/eslint/effects/types/RankedUnit.ts";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  EffectCharge,
+  EffectDeclaration,
+  LocalCall,
+  PendingCharge,
+  RankedUnit,
+  SyntaxNode,
+} from "#tools/eslint/effects/types";
+import type { Directory } from "#types";
 
 function isGenerator(node: SyntaxNode): boolean {
   return "generator" in node && node.generator === true;

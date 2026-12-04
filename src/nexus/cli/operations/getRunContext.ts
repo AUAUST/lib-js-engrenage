@@ -1,5 +1,5 @@
 import { findRunContext } from "#nexus/cli/operations/findRunContext.ts";
-import type { RunContext } from "#nexus/cli/types/RunContext.ts";
+import type { RunContext } from "#nexus/cli/types";
 
 /**
  * The context of the program run the caller runs within.

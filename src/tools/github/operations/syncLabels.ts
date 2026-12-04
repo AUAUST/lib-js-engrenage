@@ -2,7 +2,7 @@ import { fetchLabelDiff } from "#tools/github/operations/fetchLabelDiff.ts";
 import { refreshGithubSnapshot } from "#tools/github/operations/refreshGithubSnapshot.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GithubClient } from "#tools/github/issues/api";
-import type { LabelDiff } from "#tools/github/types/LabelDiff.ts";
+import type { LabelDiff } from "#tools/github/types";
 
 export async function syncLabels(
   config: LoadedConfig,

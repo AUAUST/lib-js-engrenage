@@ -14,9 +14,8 @@ import { isString } from "@auaust/toolkit";
 import { vitest } from "#constants";
 import { resolveDataFile } from "#foundation/data";
 import { testScript, workflowTemplates } from "#tools/github/constants.ts";
-import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { WorkflowSetName } from "#tools/github/types";
+import type { Directory, File } from "#types";
 
 const checkJob = "check";
 

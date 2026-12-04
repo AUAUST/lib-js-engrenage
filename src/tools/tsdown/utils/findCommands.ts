@@ -6,7 +6,7 @@ import { getExecutableFile, type ResolvedRoles } from "#batiment/roles";
 import { filesIn, type Filesystem } from "#foundation/filesystem";
 import { toEntryName } from "#tools/tsdown/utils/toEntryName.ts";
 import type { ResolvedBin } from "#project/environments";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export async function findCommands({
   bin,

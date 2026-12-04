@@ -3,9 +3,8 @@ import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
-import type { GateStep } from "#workflows/gate/apis/GateStep.ts";
-import type { GateGroupTiming } from "#workflows/gate/types/GateGroupTiming.ts";
-import type { GateRunReport } from "#workflows/gate/types/GateRunReport.ts";
+import type { GateStep } from "#workflows/gate/apis";
+import type { GateGroupTiming, GateRunReport } from "#workflows/gate/types";
 
 const noChanges: GateChanges = { files: [], removed: [] };
 

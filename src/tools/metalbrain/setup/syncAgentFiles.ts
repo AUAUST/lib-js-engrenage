@@ -50,8 +50,7 @@ import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts
 import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
-import type { FileSync } from "#types/FileSync.ts";
+import type { File, FileSync } from "#types";
 
 async function syncAttributionRules(config: {
   filesystem: Filesystem;

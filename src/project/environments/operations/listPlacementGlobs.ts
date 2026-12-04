@@ -3,9 +3,7 @@ import { filesIn } from "#foundation/filesystem";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
 import { listLanguageFiles } from "#project/environments/utils/listLanguageFiles.ts";
 import type { ConfigResolver } from "#project/config";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directories, Directory, Globs } from "#types";
 
 async function listEnvironmentFiles(
   config: ConfigResolver,

@@ -1,7 +1,5 @@
 import type { ResolvedWorkspace } from "#project/workspaces/types/ResolvedWorkspace.ts";
-import type { Directories } from "#types/Directories.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directories, Glob, Globs } from "#types";
 
 // @debt nothing reads `purpose`, copied from `workspaces.globs`: the project maps take a workspace's purpose from its scope
 export interface ResolvedWorkspaceGroup {

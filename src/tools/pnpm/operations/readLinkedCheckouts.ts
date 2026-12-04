@@ -4,7 +4,7 @@ import { pathExists } from "#foundation/filesystem";
 import { unlinkCommand } from "#tools/pnpm/constants.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import type { LinkedCheckout } from "#tools/github";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * The checkouts `root` links, by registered short name, for the issue checks

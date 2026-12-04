@@ -7,9 +7,11 @@ import { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry.t
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
-import type { RecordValues } from "#metalbrain/records/types/RecordValues.ts";
-import type { RecordWriteOptions } from "#metalbrain/records/types/RecordWriteOptions.ts";
+import type {
+  RecordKind,
+  RecordValues,
+  RecordWriteOptions,
+} from "#metalbrain/records/types";
 
 /**
  * Stages a new entry at the end of the `kind` group file `<group>.yml`, then

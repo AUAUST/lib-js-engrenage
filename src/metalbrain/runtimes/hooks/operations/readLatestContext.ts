@@ -1,6 +1,6 @@
 import { scanTranscriptTail } from "#metalbrain/runtimes/hooks/operations/scanTranscriptTail.ts";
 import { parseAssistantMessages } from "#metalbrain/runtimes/hooks/utils/parseAssistantMessages.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * Reads, from a transcript's tail, the context of the latest assistant message it

@@ -6,7 +6,7 @@ import { readRecordIndex } from "#metalbrain/records/operations/readRecordIndex.
 import { resolveRecordId } from "#metalbrain/records/operations/resolveRecordId.ts";
 import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 const entrySchema = record(string(), unknown());
 

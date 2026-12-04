@@ -1,5 +1,5 @@
 import type { ManagedListOption } from "#foundation/options";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export interface ResolvedBaseTsconfig {
   readonly file: File;

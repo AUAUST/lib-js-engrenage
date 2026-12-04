@@ -8,13 +8,15 @@ import { readRunOptions } from "#nexus/cli/operations/readRunOptions.ts";
 import { resolveInvocation } from "#nexus/cli/operations/resolveInvocation.ts";
 import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
 import { splitInvocations } from "#nexus/cli/utils/splitInvocations.ts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
-import type { Resolution } from "#nexus/cli/types/Resolution.ts";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
-import type { RunResolution } from "#nexus/cli/types/RunResolution.ts";
+import type {
+  CommandDeclaration,
+  CommandPath,
+  OptionDeclaration,
+  ProgramDeclaration,
+  Resolution,
+  RunOptionValues,
+  RunResolution,
+} from "#nexus/cli/types";
 
 /**
  * Records in `given` the run options `values` sets, adding to `errors` each one

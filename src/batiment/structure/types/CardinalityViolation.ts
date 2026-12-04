@@ -1,5 +1,4 @@
-import type { Files } from "#types/Files.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Files, Globs } from "#types";
 
 /**
  * A role a directory holds too many files of (`unique`) or none of (`required`),

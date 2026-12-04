@@ -4,9 +4,7 @@ import {
   escapedBackslash,
   globCharacters,
 } from "#foundation/filesystem/constants.ts";
-import type { File } from "#types/File.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { File, Glob, Globs } from "#types";
 
 const treeSuffix = "/**";
 

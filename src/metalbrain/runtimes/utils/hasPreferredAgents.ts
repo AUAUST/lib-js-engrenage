@@ -1,4 +1,4 @@
-import type { ResolvedAgents } from "#metalbrain/runtimes/types/ResolvedAgents.ts";
+import type { ResolvedAgents } from "#metalbrain/runtimes/types";
 
 /**
  * Whether `agents.preferred` names an agent, which every agent file needs.

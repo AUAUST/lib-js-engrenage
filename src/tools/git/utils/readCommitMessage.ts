@@ -1,5 +1,5 @@
 import { commitScissors } from "#tools/git/constants.ts";
-import type { CommitMessage } from "#tools/git/types/CommitMessage.ts";
+import type { CommitMessage } from "#tools/git/types";
 
 // @debt comment lines are recognized by `#` only, while `core.commentChar` lets a repository pick another character
 export function readCommitMessage(message: string): CommitMessage {

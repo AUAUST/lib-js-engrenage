@@ -2,9 +2,8 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { lefthook, organization } from "#constants";
 import { stateDirectory } from "#project/config/constants.ts";
-import type { WorkspaceSettings } from "#tools/pnpm/types/WorkspaceSettings.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { WorkspaceSettings } from "#tools/pnpm/types";
+import type { Directory, File } from "#types";
 
 /**
  * Registry and auth config pnpm reads from the project root.

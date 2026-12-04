@@ -1,6 +1,6 @@
 import { functionNodeTypes } from "#tools/eslint/effects/constants.ts";
 import { isInvokedBy } from "#tools/eslint/effects/utils/isInvokedBy.ts";
-import type { SyntaxNode } from "#tools/eslint/effects/types/SyntaxNode.ts";
+import type { SyntaxNode } from "#tools/eslint/effects/types";
 
 /**
  * The function or class whose invocation runs the last node of `chain`, ancestors

@@ -2,7 +2,7 @@ import { declareSection } from "#foundation/options";
 import { buildSchema } from "#project/build/config/schemas/buildSchema.ts";
 import { selectEntry, type ConfigResolver } from "#project/config";
 import { readPreferredEntry } from "#project/presets";
-import type { BuildTool } from "#project/build/ports/BuildTool.ts";
+import type { BuildTool } from "#project/build/ports";
 
 export const buildToolSection = declareSection({
   declaration: buildSchema,

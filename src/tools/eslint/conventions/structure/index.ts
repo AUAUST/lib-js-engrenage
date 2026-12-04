@@ -10,6 +10,7 @@ export { default as importLayers } from "#tools/eslint/conventions/structure/imp
 export { default as importSpecifiers } from "#tools/eslint/conventions/structure/importSpecifiers.ts";
 export { default as importSurfaces } from "#tools/eslint/conventions/structure/importSurfaces.ts";
 export { default as importTests } from "#tools/eslint/conventions/structure/importTests.ts";
+export { default as importTypeBarrels } from "#tools/eslint/conventions/structure/importTypeBarrels.ts";
 export { default as importWorkspaces } from "#tools/eslint/conventions/structure/importWorkspaces.ts";
 export { default as indexDeclarations } from "#tools/eslint/conventions/structure/indexDeclarations.ts";
 export { default as noMisplacedTests } from "#tools/eslint/conventions/structure/noMisplacedTests.ts";

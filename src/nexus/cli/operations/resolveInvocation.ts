@@ -14,12 +14,14 @@ import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens.ts"
 import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments.ts";
 import { readRunOptions } from "#nexus/cli/operations/readRunOptions.ts";
 import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
-import type { CommandTokens } from "#nexus/cli/types/CommandTokens.ts";
-import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
-import type { ProgramDeclaration } from "#nexus/cli/types/ProgramDeclaration.ts";
-import type { Resolution } from "#nexus/cli/types/Resolution.ts";
+import type {
+  CommandPath,
+  CommandTokens,
+  OptionDeclaration,
+  ParsingCommandDeclaration,
+  ProgramDeclaration,
+  Resolution,
+} from "#nexus/cli/types";
 
 type GivenValues = ReadonlyMap<OptionDeclaration, unknown>;
 

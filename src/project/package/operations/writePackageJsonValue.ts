@@ -7,7 +7,7 @@ import {
   type JsonValue,
 } from "#foundation/json";
 import { packageJsonPropertyOrder } from "#project/package/constants.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 function rankOf(property: string): number {
   return findIndex(packageJsonPropertyOrder, (known) => known === property);

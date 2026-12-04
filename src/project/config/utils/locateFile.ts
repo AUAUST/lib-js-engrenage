@@ -1,6 +1,5 @@
 import { resolveWithin, type Filesystem } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 export async function locateFile(
   { root, filesystem }: { root: Directory; filesystem: Filesystem },

@@ -5,10 +5,12 @@ import { map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants.ts";
-import type { EnvironmentPreset } from "#batiment/environments/ports/EnvironmentPreset.ts";
-import type { EnvironmentRegistration } from "#batiment/environments/types/EnvironmentRegistration.ts";
-import type { RegisteredEnvironment } from "#batiment/environments/types/RegisteredEnvironment.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { EnvironmentPreset } from "#batiment/environments/ports";
+import type {
+  EnvironmentRegistration,
+  RegisteredEnvironment,
+} from "#batiment/environments/types";
+import type { Directory } from "#types";
 
 /**
  * Pairs each registration of the scope at `scope` with the preset it names,

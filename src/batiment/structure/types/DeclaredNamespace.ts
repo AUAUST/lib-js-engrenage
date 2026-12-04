@@ -1,12 +1,13 @@
 import type { StructureDiagnostic } from "#batiment/report";
 import type { NamespaceRoles, RoleRegistry } from "#batiment/roles";
-import type { Layout } from "#batiment/structure/ports/Layout.ts";
-import type { NamespaceStructureOption } from "#batiment/structure/ports/NamespaceStructureOption.ts";
+import type {
+  Layout,
+  NamespaceStructureOption,
+} from "#batiment/structure/ports";
 import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
 import type { StructureMetadata } from "#batiment/structure/types/StructureMetadata.ts";
 import type { ValueOrigin } from "#foundation/options";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directories, Directory } from "#types";
 
 // @debt `declared` and `read` are undefined together for a disabled or inactive environment, checked at runtime; a union discriminated by state would type it
 export interface DeclaredNamespace {

@@ -9,7 +9,7 @@ import { isObject } from "@auaust/toolkit";
 import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
 import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 import { visitImportSources } from "#tools/eslint/utils/visitImportSources.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 function resolveSpecifier(from: File, specifier: string): File | undefined {
   try {

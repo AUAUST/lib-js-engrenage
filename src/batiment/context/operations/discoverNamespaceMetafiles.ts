@@ -10,9 +10,7 @@ import {
 import { namespaceMetadataFile } from "#batiment/scopes/constants.ts";
 import { filesIn, type Filesystem } from "#foundation/filesystem";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { Directories } from "#types/Directories.ts";
-import type { File } from "#types/File.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Directories, File, Globs } from "#types";
 
 async function readNamespace(
   filesystem: Filesystem,

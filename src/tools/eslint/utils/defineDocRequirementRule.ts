@@ -14,10 +14,12 @@ import { readOverload } from "#tools/eslint/utils/readOverload.ts";
 import { unwrapExport } from "#tools/eslint/utils/unwrapExport.ts";
 import type { EntityIndex } from "#batiment/structure";
 import type { DocBudget, TagDeclaration } from "#project/docs";
-import type { SurfaceIndex } from "#tools/eslint/apis/SurfaceIndex.ts";
-import type { ModuleExport } from "#tools/eslint/types/ModuleExport.ts";
-import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
-import type { SurfaceReach } from "#tools/eslint/types/SurfaceReach.ts";
+import type { SurfaceIndex } from "#tools/eslint/apis";
+import type {
+  ModuleExport,
+  RuleModule,
+  SurfaceReach,
+} from "#tools/eslint/types";
 
 /**
  * Creates the rule reporting undocumented user-facing declarations, members of

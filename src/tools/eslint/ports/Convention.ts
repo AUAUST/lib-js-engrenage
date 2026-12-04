@@ -1,10 +1,12 @@
 import type { ConfigContext, ConfigKey } from "#project/config";
 import type { Trait } from "#project/presets";
 import type { Delegate } from "#tools/eslint/ports/Delegate.ts";
-import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections.ts";
-import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
-import type { ScopeReferences } from "#tools/eslint/types/ScopeReferences.ts";
-import type { PackageNames } from "#types/PackageNames.ts";
+import type {
+  ResolvedSections,
+  RuleModule,
+  ScopeReferences,
+} from "#tools/eslint/types";
+import type { PackageNames } from "#types";
 
 /**
  * A lint convention: where and when it applies, and the rules it registers, built

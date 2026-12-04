@@ -11,7 +11,7 @@ import { jsonIndentation } from "#project/format/constants.ts";
 import { accessByVisibility } from "#project/package/constants.ts";
 import { configFile } from "#tools/changesets/constants.ts";
 import type { LoadedConfig } from "#project/config";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 // @debt `createRequire().resolve` walks node_modules synchronously; Node has no promise-based module resolution
 async function resolveConfigVersion(packageJsonPath: File): Promise<string> {

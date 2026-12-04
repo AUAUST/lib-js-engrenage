@@ -1,5 +1,4 @@
-import type { ConfigSchema } from "#scripts/codegen/types/ConfigSchema.ts";
-import type { UnionConfigSchema } from "#scripts/codegen/types/UnionConfigSchema.ts";
+import type { ConfigSchema, UnionConfigSchema } from "#scripts/codegen/types";
 
 export function isUnionConfigSchema(
   schema: ConfigSchema,

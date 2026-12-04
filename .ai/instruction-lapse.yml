@@ -385,3 +385,8 @@ entries:
     happened: "asked for a codemod hint for interscript #180; proposed an engrenage command, then wrote and trialled a script"
     expected: a short throwaway-script hint on the issue, nothing built or tested
     created: 2026-12-04T12:26:25Z
+  - id: IL-2b6386
+    subject: mid-run brief extension
+    happened: main session forwarded a new requirement to a running worker
+    expected: worker finishes its brief; new requirement committed and dispatched after
+    created: 2026-12-04T13:53:01Z

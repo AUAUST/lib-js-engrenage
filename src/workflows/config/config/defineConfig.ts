@@ -1,5 +1,5 @@
-import type { Resolvable } from "#types/Resolvable.ts";
-import type { ConfigInput } from "#workflows/config/types/ConfigInput.ts";
+import type { Resolvable } from "#types";
+import type { ConfigInput } from "#workflows/config/types";
 
 /**
  * Returns `config` unchanged, typing the project's configuration; a function

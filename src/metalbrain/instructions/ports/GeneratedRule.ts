@@ -1,4 +1,4 @@
-import type { Globs } from "#types/Globs.ts";
+import type { Globs } from "#types";
 
 /**
  * A rule file a rule generator asks sync to write.

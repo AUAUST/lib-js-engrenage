@@ -12,8 +12,7 @@ import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDef
 import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { MetalbrainFacts } from "#metalbrain/facts";
-import type { BlockFillers } from "#types/BlockFillers.ts";
-import type { File } from "#types/File.ts";
+import type { BlockFillers, File } from "#types";
 
 function createAgentLimitsFiller(
   instructions: InstructionRegistry,

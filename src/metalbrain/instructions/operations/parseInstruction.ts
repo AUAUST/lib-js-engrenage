@@ -3,7 +3,7 @@ import { parse } from "yaml";
 
 import { splitFrontmatter } from "#foundation/markdown";
 import { validate } from "#foundation/options";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 const metadataSchema = looseObject({
   paths: optional(array(string())),

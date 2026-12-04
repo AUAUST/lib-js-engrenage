@@ -11,7 +11,7 @@ import type {
   StructureDiagnosticCode,
 } from "#batiment/report";
 import type { Filesystem } from "#foundation/filesystem";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 function createDiagnostic(
   code: StructureDiagnosticCode,

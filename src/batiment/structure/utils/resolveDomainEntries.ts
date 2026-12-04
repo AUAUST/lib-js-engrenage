@@ -7,11 +7,13 @@ import { getRootEntryFile } from "#batiment/structure/utils/getRootEntryFile.ts"
 import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { NamespaceFileNames } from "#batiment/structure/types/NamespaceFileNames.ts";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
-import type { StructureNode } from "#batiment/structure/types/StructureNode.ts";
-import type { StructureRole } from "#batiment/structure/types/StructureRole.ts";
-import type { File } from "#types/File.ts";
+import type {
+  NamespaceFileNames,
+  NamespaceStructure,
+  StructureNode,
+  StructureRole,
+} from "#batiment/structure/types";
+import type { File } from "#types";
 
 const subpathPrefix = "./";
 const internalsSubpath = "internals";

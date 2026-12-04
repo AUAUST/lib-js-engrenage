@@ -8,8 +8,7 @@ import {
   toPosixPath,
   type Filesystem,
 } from "#foundation/filesystem";
-import type { Directories } from "#types/Directories.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directories, Directory } from "#types";
 
 const ignoredDirectories = ["**/node_modules"];
 

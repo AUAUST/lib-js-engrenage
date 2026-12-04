@@ -2,9 +2,11 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { defaultKeyScope } from "#project/config/constants.ts";
 import type { Registry } from "#foundation/extensions";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
-import type { Extension } from "#project/config/types/Extension.ts";
-import type { InputScope } from "#project/config/types/InputScope.ts";
+import type {
+  ConfigResolver,
+  Extension,
+  InputScope,
+} from "#project/config/types";
 
 /**
  * Each config input's scope, by input name, with a key reading it in that scope:

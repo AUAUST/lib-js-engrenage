@@ -1,10 +1,12 @@
 import { iterable, object } from "@auaust/toolkit";
 
 import type { ConfigKey, LoadedConfig } from "#project/config";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
-import type { ConventionSections } from "#tools/eslint/types/ConventionSections.ts";
-import type { ConventionValues } from "#tools/eslint/types/ConventionValues.ts";
-import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections.ts";
+import type { Convention } from "#tools/eslint/ports";
+import type {
+  ConventionSections,
+  ConventionValues,
+  ResolvedSections,
+} from "#tools/eslint/types";
 
 export async function resolveConventionSections(
   config: LoadedConfig,

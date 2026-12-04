@@ -2,9 +2,8 @@ import { iterable } from "@auaust/toolkit";
 import { toArray } from "@auaust/toolkit/array";
 
 import { runGit, type ChangeMode } from "#tools/git";
-import type { Directory } from "#types/Directory.ts";
-import type { GateEntry } from "#workflows/gate/types/GateEntry.ts";
-import type { TreeIdentity } from "#workflows/gate/types/TreeIdentity.ts";
+import type { Directory } from "#types";
+import type { GateEntry, TreeIdentity } from "#workflows/gate/types";
 
 /**
  * Fails the run when the tree changed between the identity the checks verified

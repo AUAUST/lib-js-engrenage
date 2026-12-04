@@ -6,7 +6,7 @@ import {
 import { listScopeConfigs } from "#project/workspaces/operations/listScopeConfigs.ts";
 import { resolveWorkspaces } from "#project/workspaces/operations/resolveWorkspaces.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ResolvedWorkspaceGroup } from "#project/workspaces/types/ResolvedWorkspaceGroup.ts";
+import type { ResolvedWorkspaceGroup } from "#project/workspaces/types";
 
 export const workspacesSection = declareSection({
   async resolve(

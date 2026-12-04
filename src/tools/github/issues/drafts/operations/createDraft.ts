@@ -29,8 +29,8 @@ import {
 import { newDraftPrefix } from "#tools/github/issues/reads/constants.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
-import type { File } from "#types/File.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types";
+import type { File } from "#types";
 
 interface Placement {
   readonly parent?: string | undefined;

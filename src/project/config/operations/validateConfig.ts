@@ -1,6 +1,6 @@
 import { map } from "@auaust/toolkit/array";
 
-import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
+import type { LoadedConfig } from "#project/config/types";
 
 export async function validateConfig(
   config: LoadedConfig,

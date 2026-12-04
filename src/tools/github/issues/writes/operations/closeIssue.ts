@@ -13,7 +13,7 @@ import {
 import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";
 import type { LoadedConfig } from "#project/config";
 import type { IssueLocation } from "#tools/github/issues/contract";
-import type { CloseReason } from "#tools/github/issues/writes/types/CloseReason.ts";
+import type { CloseReason } from "#tools/github/issues/writes/types";
 
 const issueSchema = object({ id: number() });
 

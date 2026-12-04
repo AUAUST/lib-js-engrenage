@@ -12,8 +12,8 @@ import {
 } from "#project/environments";
 import { listGenerators } from "#project/generators";
 import { listScopeConfigs } from "#project/workspaces";
-import type { ResolvedFiles } from "#project/structure/types/ResolvedFiles.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { ResolvedFiles } from "#project/structure/types";
+import type { Globs } from "#types";
 
 function shippedGlobs(
   environments: readonly ContributedEnvironment[],

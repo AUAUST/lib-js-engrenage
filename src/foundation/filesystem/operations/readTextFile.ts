@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 import { isMissingError } from "#foundation/filesystem/utils/isMissingError.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * The file's UTF-8 content; `undefined` when it or a parent directory is missing.

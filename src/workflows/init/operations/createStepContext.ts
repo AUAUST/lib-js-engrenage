@@ -13,8 +13,7 @@ import { createPnpmInvocation } from "#tools/pnpm";
 import type { Agent } from "#metalbrain/runtimes";
 import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
 import type { Invocation, Prompter, StepContext } from "#project/steps";
-import type { File } from "#types/File.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { File, PackageName } from "#types";
 
 import manifest from "#package.json" with { type: "json" };
 

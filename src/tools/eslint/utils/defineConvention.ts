@@ -2,12 +2,13 @@ import { value, type ResolvableValue } from "@auaust/toolkit";
 import { values } from "@auaust/toolkit/object";
 
 import type { ConfigContext } from "#project/config";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
-import type { Delegate } from "#tools/eslint/ports/Delegate.ts";
-import type { ConventionSections } from "#tools/eslint/types/ConventionSections.ts";
-import type { ConventionValues } from "#tools/eslint/types/ConventionValues.ts";
-import type { ResolvedSections } from "#tools/eslint/types/ResolvedSections.ts";
-import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
+import type { Convention, Delegate } from "#tools/eslint/ports";
+import type {
+  ConventionSections,
+  ConventionValues,
+  ResolvedSections,
+  RuleModule,
+} from "#tools/eslint/types";
 
 /**
  * Creates a convention whose rule and delegates may be functions of the picked

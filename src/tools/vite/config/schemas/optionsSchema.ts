@@ -3,9 +3,8 @@ import { custom, optional, strictObject } from "valibot";
 import { isFunction, isPlainObject } from "@auaust/toolkit";
 
 import type { LoadedConfig } from "#project/config";
-import type { Config } from "#tools/vite/types/Config.ts";
-import type { ConfigEnv } from "#tools/vite/types/ConfigEnv.ts";
-import type { Resolvable } from "#types/Resolvable.ts";
+import type { Config, ConfigEnv } from "#tools/vite/types";
+import type { Resolvable } from "#types";
 
 function isResolvable(input: unknown): boolean {
   return isPlainObject(input) || isFunction(input);

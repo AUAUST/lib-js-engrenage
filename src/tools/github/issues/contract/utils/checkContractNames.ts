@@ -6,7 +6,7 @@ import {
   typeMeanings,
 } from "#tools/github/issues/contract/constants.ts";
 import type { GithubSnapshot } from "#tools/github/issues/api";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
+import type { ContractNames } from "#tools/github/issues/contract/types";
 
 export function checkContractNames(
   contractNames: ContractNames,

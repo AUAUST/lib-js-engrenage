@@ -1,7 +1,7 @@
 import { scanTranscriptTail } from "#metalbrain/runtimes/hooks/operations/scanTranscriptTail.ts";
 import { findIssuingMessage } from "#metalbrain/runtimes/hooks/utils/findIssuingMessage.ts";
-import type { AssistantMessage } from "#metalbrain/runtimes/types/AssistantMessage.ts";
-import type { File } from "#types/File.ts";
+import type { AssistantMessage } from "#metalbrain/runtimes/types";
+import type { File } from "#types";
 
 /**
  * Reads, from a transcript's tail, the assistant message issuing a tool use and

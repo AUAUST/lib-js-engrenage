@@ -3,10 +3,8 @@ import { map } from "@auaust/toolkit/array";
 
 import { relativeWithin, resolveWithin } from "#foundation/filesystem";
 import { runGit } from "#tools/git/operations/runGit.ts";
-import type { ResolvedGit } from "#tools/git/types/ResolvedGit.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Files } from "#types/Files.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { ResolvedGit } from "#tools/git/types";
+import type { Directory, Files, Globs } from "#types";
 
 export async function listLocalFiles(
   git: ResolvedGit,

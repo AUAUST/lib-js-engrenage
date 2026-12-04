@@ -40,10 +40,8 @@ import {
 import { findSetupFiles } from "#tools/vitest/operations/findSetupFiles.ts";
 import { createOutDirGuard } from "#tools/vitest/plugins/createOutDirGuard.ts";
 import { createSourceGuard } from "#tools/vitest/plugins/createSourceGuard.ts";
-import type { Config } from "#tools/vitest/types/Config.ts";
-import type { Options } from "#tools/vitest/types/Options.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Config, Options } from "#tools/vitest/types";
+import type { Directory, Globs } from "#types";
 
 type ValidatedOptions = InferOutput<typeof optionsSchema>;
 

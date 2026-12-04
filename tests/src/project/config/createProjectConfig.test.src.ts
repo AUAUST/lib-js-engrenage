@@ -13,9 +13,11 @@ import type {
   ExtensionShape,
   Registry,
 } from "#foundation/extensions";
-import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
-import type { Extension } from "#project/config/types/Extension.ts";
+import type {
+  ConfigContext,
+  ConfigResolver,
+  Extension,
+} from "#project/config/types";
 
 import * as builtins from "#workflows/builtins/entry.ts";
 

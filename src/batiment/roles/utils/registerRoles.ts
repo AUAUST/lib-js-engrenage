@@ -10,10 +10,8 @@ import {
 import { completeRole } from "#batiment/roles/utils/completeRole.ts";
 import { isLocatedRoleFile } from "#batiment/roles/utils/isLocatedRoleFile.ts";
 import { listRolePlaceholders } from "#batiment/roles/utils/listRolePlaceholders.ts";
-import type { Role } from "#batiment/roles/types/Role.ts";
-import type { RoleRegistry } from "#batiment/roles/types/RoleRegistry.ts";
-import type { Glob } from "#types/Glob.ts";
-import type { Globs } from "#types/Globs.ts";
+import type { Role, RoleRegistry } from "#batiment/roles/types";
+import type { Glob, Globs } from "#types";
 
 function assertPlaceholders(
   globs: Glob | Globs | undefined,

@@ -5,7 +5,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { NamespaceStructure } from "#batiment/structure/types/NamespaceStructure.ts";
+import type { NamespaceStructure } from "#batiment/structure/types";
 
 export function listSharedPathDiagnostics(
   namespace: Pick<NamespaceStructure, "name" | "dirs" | "root">,

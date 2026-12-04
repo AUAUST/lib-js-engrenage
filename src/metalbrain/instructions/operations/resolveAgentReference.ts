@@ -1,8 +1,7 @@
 import { resolveModulePath } from "exsolve";
 
 import { pathExists } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 function isRelative(reference: string): boolean {
   return reference.startsWith("./") || reference.startsWith("../");

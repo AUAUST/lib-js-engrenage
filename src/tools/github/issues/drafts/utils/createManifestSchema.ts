@@ -32,8 +32,10 @@ import {
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import type { GithubSnapshot } from "#tools/github/issues/api";
-import type { DraftManifest } from "#tools/github/issues/drafts/types/DraftManifest.ts";
-import type { ManifestTarget } from "#tools/github/issues/drafts/types/ManifestTarget.ts";
+import type {
+  DraftManifest,
+  ManifestTarget,
+} from "#tools/github/issues/drafts/types";
 
 type ManifestField = ManifestTarget["types"][number]["fields"][number];
 

@@ -3,8 +3,10 @@ import { loadScenarioPrinter } from "#nexus/scenarios/operations/loadScenarioPri
 import { nexusDetectors } from "#nexus/scenarios/operations/nexusDetectors.ts";
 import { nexusScenarios } from "#nexus/scenarios/operations/nexusScenarios.ts";
 import type { Printer } from "#nexus/reports";
-import type { ScenarioDetector } from "#nexus/scenarios/types/ScenarioDetector.ts";
-import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
+import type {
+  ScenarioDetector,
+  ScenarioPrinters,
+} from "#nexus/scenarios/types";
 
 /**
  * Loads the printer of the scenario `detectors` resolve among `scenarios`, for

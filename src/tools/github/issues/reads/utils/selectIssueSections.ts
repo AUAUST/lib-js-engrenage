@@ -1,6 +1,6 @@
 import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs.ts";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections.ts";
-import type { IssueRead } from "#tools/github/issues/reads/types/IssueRead.ts";
+import type { IssueRead } from "#tools/github/issues/reads/types";
 
 /**
  * The named sections' sources, in the order `names` gives, a planning log's

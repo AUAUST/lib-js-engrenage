@@ -8,9 +8,11 @@ import { parseGithubCommand } from "#tools/github/issues/contract/operations/par
 import { readGithubBody } from "#tools/github/issues/contract/operations/readGithubBody.ts";
 import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody.ts";
 import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
-import type { GithubWrite } from "#tools/github/issues/contract/types/GithubWrite.ts";
-import type { Directory } from "#types/Directory.ts";
+import type {
+  ContractNames,
+  GithubWrite,
+} from "#tools/github/issues/contract/types";
+import type { Directory } from "#types";
 
 async function checkWrite(
   write: GithubWrite,

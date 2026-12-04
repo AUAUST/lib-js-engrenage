@@ -11,8 +11,7 @@ import {
   defaultIgnores,
   prettierDefaultIgnores,
 } from "#tools/prettier/constants.ts";
-import type { GlobGroup } from "#types/GlobGroup.ts";
-import type { IgnorePresets } from "#types/IgnorePresets.ts";
+import type { GlobGroup, IgnorePresets } from "#types";
 
 async function createProjectPrettierIgnores(
   config: LoadedConfig,

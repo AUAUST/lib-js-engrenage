@@ -2,8 +2,7 @@ import { pathToFileURL } from "node:url";
 
 import { loadConfig } from "c12";
 
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 let importCount = 0;
 

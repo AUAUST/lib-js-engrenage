@@ -7,7 +7,7 @@ import {
 } from "#tools/github/issues/contract";
 import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
 import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
+import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 export function toDraftBody(
   body: string,

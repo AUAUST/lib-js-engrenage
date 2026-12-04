@@ -12,16 +12,18 @@ import { isModelSection } from "#tools/github/issues/contract/utils/isModelSecti
 import { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 import { parseProvides } from "#tools/github/issues/contract/utils/parseProvides.ts";
-import type { ContractMeaning } from "#tools/github/issues/contract/types/ContractMeaning.ts";
-import type { ContractNames } from "#tools/github/issues/contract/types/ContractNames.ts";
-import type { IssueAccess } from "#tools/github/issues/contract/types/IssueAccess.ts";
-import type { IssueCheckout } from "#tools/github/issues/contract/types/IssueCheckout.ts";
-import type { IssueLocation } from "#tools/github/issues/contract/types/IssueLocation.ts";
-import type { IssueTree } from "#tools/github/issues/contract/types/IssueTree.ts";
-import type { IssueTreeCheck } from "#tools/github/issues/contract/types/IssueTreeCheck.ts";
-import type { ParsedIssueBody } from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
-import type { ReadyIssue } from "#tools/github/issues/contract/types/ReadyIssue.ts";
-import type { WalkedIssue } from "#tools/github/issues/contract/types/WalkedIssue.ts";
+import type {
+  ContractMeaning,
+  ContractNames,
+  IssueAccess,
+  IssueCheckout,
+  IssueLocation,
+  IssueTree,
+  IssueTreeCheck,
+  ParsedIssueBody,
+  ReadyIssue,
+  WalkedIssue,
+} from "#tools/github/issues/contract/types";
 
 interface PlacedIssue {
   readonly tree: IssueTree;

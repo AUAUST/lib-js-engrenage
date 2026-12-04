@@ -8,9 +8,9 @@ import { assign } from "@auaust/toolkit/object";
 import { createScopeFinder } from "#batiment/scopes";
 import { relativeWithin, resolve } from "#foundation/filesystem";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import type { Definer } from "#project/config/apis/Definer.ts";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Definer } from "#project/config/apis";
+import type { LoadedConfig } from "#project/config/types";
+import type { Directory } from "#types";
 
 function directoryOf(root: Directory | URL): Directory {
   if (isString(root)) {

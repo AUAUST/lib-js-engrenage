@@ -1,6 +1,5 @@
 import { stateDirectory } from "#project/config/constants.ts";
-import type { Extension } from "#project/config/types/Extension.ts";
-import type { FileLocation } from "#project/config/types/FileLocation.ts";
+import type { Extension, FileLocation } from "#project/config/types";
 
 /**
  * Owns the `extensions` and `resources` keys and the `state` directory resource.

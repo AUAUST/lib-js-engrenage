@@ -25,9 +25,11 @@ import {
   resolveStem,
 } from "#tools/github/issues/reads";
 import type { LoadedConfig } from "#project/config";
-import type { Draft } from "#tools/github/issues/drafts/types/Draft.ts";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
-import type { IssuesCheck } from "#tools/github/issues/drafts/types/IssuesCheck.ts";
+import type {
+  Draft,
+  DraftsContext,
+  IssuesCheck,
+} from "#tools/github/issues/drafts/types";
 
 async function checkPublished(
   config: LoadedConfig,

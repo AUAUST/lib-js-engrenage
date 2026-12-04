@@ -9,7 +9,7 @@ import { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 /**
  * Stages the removal of the `kind` entry `removed` and a tap at the current

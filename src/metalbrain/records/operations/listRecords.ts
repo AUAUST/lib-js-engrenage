@@ -2,7 +2,7 @@ import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 /**
  * Every entry of the group files of `kind`, or of `group` alone, in file order,

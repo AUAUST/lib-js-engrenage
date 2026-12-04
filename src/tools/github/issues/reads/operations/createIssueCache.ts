@@ -28,12 +28,13 @@ import {
 import { splitFrontmatter } from "#foundation/markdown";
 import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import { refreshIssue } from "#tools/github/issues/reads/operations/refreshIssue.ts";
-import type { IssueCache } from "#tools/github/issues/reads/apis/IssueCache.ts";
-import type { CachedComment } from "#tools/github/issues/reads/types/CachedComment.ts";
-import type { IssueCopy } from "#tools/github/issues/reads/types/IssueCopy.ts";
-import type { IssueReadContext } from "#tools/github/issues/reads/types/IssueReadContext.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { IssueCache } from "#tools/github/issues/reads/apis";
+import type {
+  CachedComment,
+  IssueCopy,
+  IssueReadContext,
+} from "#tools/github/issues/reads/types";
+import type { Directory, File } from "#types";
 
 const stateSchema = picklist(["open", "closed"]);
 

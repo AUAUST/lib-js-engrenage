@@ -14,7 +14,7 @@ import { detectPrinter } from "#nexus/scenarios";
 import { rebuildCommand, unlinkCommand } from "#tools/pnpm/constants.ts";
 import { findLinkedConsumer } from "#workflows/cli/operations/findLinkedConsumer.ts";
 import type { Link, Links } from "#tools/pnpm";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 const manifestSchema = looseObject({ name: string() });
 

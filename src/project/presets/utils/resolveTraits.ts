@@ -2,9 +2,11 @@ import { includes } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { traits } from "#project/presets/constants.ts";
-import type { ResolvedTraitAdjustments } from "#project/presets/types/ResolvedTraitAdjustments.ts";
-import type { ResolvedTraits } from "#project/presets/types/ResolvedTraits.ts";
-import type { Trait } from "#project/presets/types/Trait.ts";
+import type {
+  ResolvedTraitAdjustments,
+  ResolvedTraits,
+  Trait,
+} from "#project/presets/types";
 
 export function resolveTraits(
   bundled: readonly Trait[],

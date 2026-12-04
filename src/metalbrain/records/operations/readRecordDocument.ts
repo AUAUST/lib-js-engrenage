@@ -2,7 +2,7 @@ import { isSeq, parseDocument } from "yaml";
 
 import { resolveRecordFile } from "#metalbrain/records/utils/resolveRecordFile.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 /**
  * The file of the `kind` group `group` as an editable YAML document, with

@@ -6,8 +6,7 @@ import { listStructureFiles } from "#batiment/context/operations/listStructureFi
 import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
 import { matchFileRole } from "#batiment/structure";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 export async function assignRoleFiles(
   filesystem: Filesystem,

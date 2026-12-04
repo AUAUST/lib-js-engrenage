@@ -16,9 +16,11 @@ import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftRefer
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import { locateDraft, resolveStem } from "#tools/github/issues/reads";
 import type { FetchedIssue } from "#tools/github/issues/contract";
-import type { DraftsContext } from "#tools/github/issues/drafts/types/DraftsContext.ts";
-import type { Publication } from "#tools/github/issues/drafts/types/Publication.ts";
-import type { PublishedDraft } from "#tools/github/issues/drafts/types/PublishedDraft.ts";
+import type {
+  DraftsContext,
+  Publication,
+  PublishedDraft,
+} from "#tools/github/issues/drafts/types";
 
 const createdSchema = object({
   id: number(),

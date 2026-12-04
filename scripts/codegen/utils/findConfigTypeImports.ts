@@ -1,7 +1,7 @@
 import { map, sort } from "@auaust/toolkit/array";
 
-import type { TypeSource } from "#scripts/codegen/types/TypeSource.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { TypeSource } from "#scripts/codegen/types";
+import type { Directory } from "#types";
 
 export function findConfigTypeImports(
   declarations: string,

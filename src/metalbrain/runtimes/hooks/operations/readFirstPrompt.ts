@@ -3,7 +3,7 @@ import { createInterface } from "node:readline";
 
 import { isMissingFile } from "#metalbrain/runtimes/hooks/utils/isMissingFile.ts";
 import { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 // @debt reads Claude's transcript entries, whose format Claude does not document as a contract
 /**

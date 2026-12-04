@@ -4,8 +4,10 @@ import {
   type ShellWord,
 } from "#foundation/shell";
 import { readAttachedValue } from "#tools/github/issues/contract/utils/readAttachedValue.ts";
-import type { GithubApiField } from "#tools/github/issues/contract/types/GithubApiField.ts";
-import type { GithubApiRequest } from "#tools/github/issues/contract/types/GithubApiRequest.ts";
+import type {
+  GithubApiField,
+  GithubApiRequest,
+} from "#tools/github/issues/contract/types";
 
 const valueFlags = new Set([
   "-X",

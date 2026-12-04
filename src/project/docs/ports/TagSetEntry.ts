@@ -1,6 +1,6 @@
 import type { EntryShape } from "#foundation/extensions";
 import type { Lazy } from "#foundation/modules";
-import type { TagSet } from "#project/docs/types/TagSet.ts";
+import type { TagSet } from "#project/docs/types";
 
 /**
  * Tag declarations, each tag name declared by no other set; their order is the

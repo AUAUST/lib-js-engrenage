@@ -6,8 +6,7 @@ import unusedImports from "eslint-plugin-unused-imports";
 import { builtinRules } from "eslint/use-at-your-own-risk";
 import { plugin as typescript } from "typescript-eslint";
 
-import type { Plugin } from "#tools/eslint/types/Plugin.ts";
-import type { RuleModule } from "#tools/eslint/types/RuleModule.ts";
+import type { Plugin, RuleModule } from "#tools/eslint/types";
 
 const upstreamPlugins: Record<string, Plugin> = {
   "@typescript-eslint": typescript,

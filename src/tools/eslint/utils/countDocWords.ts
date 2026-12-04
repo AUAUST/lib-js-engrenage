@@ -2,7 +2,7 @@ import type { SourceCode } from "eslint";
 
 import { countDescriptionWords, type JsdocBlock } from "#foundation/jsdoc";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
-import type { SourceComment } from "#tools/eslint/types/SourceComment.ts";
+import type { SourceComment } from "#tools/eslint/types";
 
 const counts = new WeakMap<JsdocBlock, number>();
 

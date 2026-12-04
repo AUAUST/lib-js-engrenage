@@ -1,5 +1,5 @@
 import { densePrinter } from "#nexus/reports";
-import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
+import type { ScenarioPrinters } from "#nexus/scenarios/types";
 
 /**
  * Nexus's scenarios: `agent` printing dense text, `human` rich text and `json`

@@ -1,4 +1,4 @@
-import type { EnvironmentEntry } from "#project/environments/ports/EnvironmentEntry.ts";
+import type { EnvironmentEntry } from "#project/environments/ports";
 
 export interface ContributedEnvironmentEntry {
   readonly entry: EnvironmentEntry;

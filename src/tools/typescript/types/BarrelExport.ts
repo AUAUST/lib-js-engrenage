@@ -1,4 +1,4 @@
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * One export statement of a barrel from `file`: `export { binding as name }`, or

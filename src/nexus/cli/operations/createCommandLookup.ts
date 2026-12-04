@@ -5,15 +5,17 @@ import { capitalize } from "@auaust/toolkit/string";
 
 import { loadLazy } from "#foundation/modules";
 import { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
-import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
-import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
-import type { CommandLoader } from "#nexus/cli/types/CommandLoader.ts";
-import type { CommandMount } from "#nexus/cli/types/CommandMount.ts";
-import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
-import type { ParsingCommandDeclaration } from "#nexus/cli/types/ParsingCommandDeclaration.ts";
-import type { ProvidedSource } from "#nexus/cli/types/ProvidedSource.ts";
-import type { SubcommandMatch } from "#nexus/cli/types/SubcommandMatch.ts";
-import type { UnavailableCommand } from "#nexus/cli/types/UnavailableCommand.ts";
+import type {
+  CommandDeclaration,
+  CommandEntry,
+  CommandLoader,
+  CommandMount,
+  CommandPath,
+  ParsingCommandDeclaration,
+  ProvidedSource,
+  SubcommandMatch,
+  UnavailableCommand,
+} from "#nexus/cli/types";
 
 type GroupSource =
   | {

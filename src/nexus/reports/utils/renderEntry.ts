@@ -3,10 +3,12 @@ import { max } from "@auaust/toolkit/math";
 import { formatDuration } from "#nexus/reports/utils/formatDuration.ts";
 import { listChildNodes } from "#nexus/reports/utils/listChildNodes.ts";
 import { readReportText } from "#nexus/reports/utils/readReportText.ts";
-import type { EntryPainter } from "#nexus/reports/types/EntryPainter.ts";
-import type { ReportEntry } from "#nexus/reports/types/ReportEntry.ts";
-import type { TableEntry } from "#nexus/reports/types/TableEntry.ts";
-import type { TreeNode } from "#nexus/reports/types/TreeNode.ts";
+import type {
+  EntryPainter,
+  ReportEntry,
+  TableEntry,
+  TreeNode,
+} from "#nexus/reports/types";
 
 const indent = "  ";
 

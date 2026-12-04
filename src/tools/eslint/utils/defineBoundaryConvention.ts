@@ -6,7 +6,7 @@ import type {
   ImportEdge,
   ImportGrants,
 } from "#batiment/structure";
-import type { Convention } from "#tools/eslint/ports/Convention.ts";
+import type { Convention } from "#tools/eslint/ports";
 
 export function defineBoundaryConvention({
   check,

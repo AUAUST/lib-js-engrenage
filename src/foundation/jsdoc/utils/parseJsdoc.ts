@@ -2,7 +2,7 @@ import { min } from "@auaust/toolkit/math";
 
 import { isJsdocComment } from "#foundation/jsdoc/utils/isJsdocComment.ts";
 import { listCodeRanges } from "#foundation/markdown";
-import type { JsdocBlock } from "#foundation/jsdoc/types/JsdocBlock.ts";
+import type { JsdocBlock } from "#foundation/jsdoc/types";
 
 const indentPattern = /^[\t ]*/;
 const spacePattern = /^\s*/;

@@ -5,9 +5,8 @@ import { entries, freeze } from "@auaust/toolkit/object";
 
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
-import type { Declaration } from "#foundation/options/ports/Declaration.ts";
-import type { Default } from "#foundation/options/ports/Default.ts";
-import type { Description } from "#foundation/options/types/Description.ts";
+import type { Declaration, Default } from "#foundation/options/ports";
+import type { Description } from "#foundation/options/types";
 
 /**
  * Declares a record option whose keys `key` validates and whose members `value`

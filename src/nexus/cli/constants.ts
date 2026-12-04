@@ -1,7 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { HelpFacts } from "#nexus/cli/types/HelpFacts.ts";
-import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
+import type { HelpFacts, HelpOption } from "#nexus/cli/types";
 import type { Verbosity } from "#nexus/reports";
 
 /**

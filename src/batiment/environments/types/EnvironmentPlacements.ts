@@ -1,5 +1,4 @@
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type { Directory, File } from "#types";
 
 /**
  * The registered environment placed on each directory, covering its subtree, and

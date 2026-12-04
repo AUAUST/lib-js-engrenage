@@ -1,6 +1,6 @@
 import { listCodeRanges } from "#foundation/markdown";
 import { agentLogFiles } from "#metalbrain/logs/constants.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 const relativeFile = /^[\w.-]+(?:\/[\w.-]+)+\.\w+$/u;
 

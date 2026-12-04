@@ -4,7 +4,7 @@ import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnviron
 import type { LoadedConfig } from "#project/config";
 import type { ResolvedExecution } from "#project/environments";
 import type { TsconfigKey } from "#project/tsconfig";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 /**
  * The execution of the registered environment the tsconfig of `key` checks,

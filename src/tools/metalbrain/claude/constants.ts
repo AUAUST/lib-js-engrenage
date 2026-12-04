@@ -1,5 +1,5 @@
 import { stateDirectory } from "#project/config/constants.ts";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * State file holding each Claude role's cap on the words it loads, which sync

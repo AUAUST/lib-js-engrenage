@@ -4,7 +4,7 @@ import { discoverDeclaredEnvironment } from "#project/environments/operations/di
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 import { readEnvironment } from "#project/environments/operations/readEnvironment.ts";
 import type { ConfigResolver } from "#project/config";
-import type { ContributedEnvironment } from "#project/environments/types/ContributedEnvironment.ts";
+import type { ContributedEnvironment } from "#project/environments/types";
 
 export async function readEnvironments(
   config: ConfigResolver,

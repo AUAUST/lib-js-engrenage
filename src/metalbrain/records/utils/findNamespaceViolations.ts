@@ -1,4 +1,4 @@
-import type { RecordKind } from "#metalbrain/records/types/RecordKind.ts";
+import type { RecordKind } from "#metalbrain/records/types";
 
 const namespacePattern = /^[A-Z]+$/u;
 

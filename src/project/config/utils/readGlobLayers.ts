@@ -5,9 +5,8 @@ import { entries, getOwn, record } from "@auaust/toolkit/object";
 import { applyInputDefaults, type InputLayer } from "#foundation/options";
 import { flattenInput } from "#project/config/utils/flattenInput.ts";
 import type { Reporter } from "#nexus/reports";
-import type { InputScope } from "#project/config/types/InputScope.ts";
-import type { RawConfig } from "#project/config/types/RawConfig.ts";
-import type { Glob } from "#types/Glob.ts";
+import type { InputScope, RawConfig } from "#project/config/types";
+import type { Glob } from "#types";
 
 function pickInputs(
   scopes: ReadonlyMap<string, InputScope>,

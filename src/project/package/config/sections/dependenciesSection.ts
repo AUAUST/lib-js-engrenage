@@ -2,9 +2,8 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver, Dependencies } from "#project/config";
-import type { PackageJson } from "#project/package/types/PackageJson.ts";
-import type { KnownPackageName } from "#types/KnownPackageName.ts";
-import type { PackageName } from "#types/PackageName.ts";
+import type { PackageJson } from "#project/package/types";
+import type { KnownPackageName, PackageName } from "#types";
 
 const dependencies = new WeakMap<PackageJson, Dependencies>();
 

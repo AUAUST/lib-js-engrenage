@@ -3,7 +3,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { PackageName } from "#types/PackageName.ts";
+import type { PackageName } from "#types";
 
 export const gateCache = "gate" satisfies PackageName;
 

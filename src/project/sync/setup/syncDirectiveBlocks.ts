@@ -3,8 +3,7 @@ import { minimatch } from "minimatch";
 import { syncBlocks } from "#foundation/blocks";
 import { loadLazy } from "#foundation/modules";
 import type { DirectiveDeclaration, LoadedConfig } from "#project/config";
-import type { BlockFillers } from "#types/BlockFillers.ts";
-import type { File } from "#types/File.ts";
+import type { BlockFillers, File } from "#types";
 
 /**
  * Fills the blocks of every directive in the files the directives declare,

@@ -1,7 +1,7 @@
 import { getPath } from "@auaust/toolkit/object";
 
 import type { Resolver } from "#foundation/options";
-import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
+import type { ConfigContext } from "#project/config/types";
 
 export async function readConfigPath(
   config: Resolver<ConfigContext>,

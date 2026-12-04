@@ -9,7 +9,7 @@ import { map } from "@auaust/toolkit/array";
 import { getFixture } from "#tests/utils/getFixture.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { defineEslintConfig } from "#tools/eslint/config/defineEslintConfig.ts";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
+import type { LoadedConfig } from "#project/config/types";
 
 const root = getFixture("eslint");
 

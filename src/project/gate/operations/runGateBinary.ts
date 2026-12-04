@@ -1,8 +1,7 @@
 import { resolveBinary } from "#foundation/processes";
 import { runGateProcess } from "#project/gate/operations/runGateProcess.ts";
-import type { GateResult } from "#project/gate/ports/GateResult.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { KnownPackageName } from "#types/KnownPackageName.ts";
+import type { GateResult } from "#project/gate/ports";
+import type { Directory, KnownPackageName } from "#types";
 
 export async function runGateBinary(
   root: Directory,

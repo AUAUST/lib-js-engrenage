@@ -5,7 +5,7 @@ import { listNamedFileRoles, type StructureNode } from "#batiment/structure";
 import { relativeWithin } from "#foundation/filesystem";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
-import type { Directory } from "#types/Directory.ts";
+import type { Directory } from "#types";
 
 function findNode(
   node: StructureNode,

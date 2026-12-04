@@ -25,8 +25,8 @@ import {
   unknownModel,
 } from "#metalbrain/runtimes/constants.ts";
 import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
-import type { AgentRun } from "#metalbrain/runtimes/types/AgentRun.ts";
-import type { File } from "#types/File.ts";
+import type { AgentRun } from "#metalbrain/runtimes/types";
+import type { File } from "#types";
 
 // @debt reads run records written before the budget-to-thoroughness rename; drop once no stats directory keeps one
 const legacyThoroughness = "budget";

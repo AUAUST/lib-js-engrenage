@@ -13,7 +13,7 @@ import {
 import { readTextFile } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 const transcriptExtension = ".jsonl";
 

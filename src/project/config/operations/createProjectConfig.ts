@@ -37,15 +37,16 @@ import { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";
 import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 import { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
 import type { MatchedWorkspace } from "#batiment/context";
-import type { ConfigContext } from "#project/config/types/ConfigContext.ts";
-import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
-import type { ConfigSections } from "#project/config/types/ConfigSections.ts";
-import type { ConfigSlots } from "#project/config/types/ConfigSlots.ts";
-import type { Extension } from "#project/config/types/Extension.ts";
-import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
-import type { RawConfig } from "#project/config/types/RawConfig.ts";
-import type { Directory } from "#types/Directory.ts";
-import type { File } from "#types/File.ts";
+import type {
+  ConfigContext,
+  ConfigResolver,
+  ConfigSections,
+  ConfigSlots,
+  Extension,
+  LoadedConfig,
+  RawConfig,
+} from "#project/config/types";
+import type { Directory, File } from "#types";
 
 import * as builtins from "#workflows/builtins/entry.ts";
 

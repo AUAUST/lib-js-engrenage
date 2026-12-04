@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { settleChanges } from "#project/sync";
 import { generateConfigTypes } from "#scripts/codegen/operations/generateConfigTypes.ts";
 import { loadRunConfig } from "#tools/nexus";
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const resolved = await loadRunConfig();

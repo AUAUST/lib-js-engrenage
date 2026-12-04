@@ -10,9 +10,8 @@ import {
 
 import { isNumber } from "@auaust/toolkit";
 
-import type { JsonIndentation } from "#foundation/json/types/JsonIndentation.ts";
-import type { JsonValue } from "#foundation/json/types/JsonValue.ts";
-import type { File } from "#types/File.ts";
+import type { JsonIndentation, JsonValue } from "#foundation/json/types";
+import type { File } from "#types";
 
 export function writeJsonValue(
   content: string,
