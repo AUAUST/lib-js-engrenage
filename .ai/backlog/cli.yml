@@ -116,3 +116,20 @@ entries:
     facts:
       - "`backlog list coding-style --output json` prints nodes holding only label and children; the human tree shows each ID as a tag (run 2026-12-03)"
     created: 2026-12-03T18:39:56Z
+  - id: BL-f9b533
+    title: Program-load failures are reported by engrenage loader instead of nexus launch
+    sites:
+      - src/workflows/cli/operations/loadEngrenageProgram.ts:20
+      - src/nexus/cli/launch/operations/launch.ts
+    want: launch reports a failing load with the program debug variable and an explain hook
+    facts:
+      - loadEngrenageProgram failure handling uses only nexus and foundation APIs (analyser read, 2026-12-04)
+    created: 2026-12-04T10:14:40Z
+  - id: BL-39f2f2
+    title: Nexus split needs foundation filesystem, modules and processes pieces
+    sites:
+      - src/nexus/cli/operations/directorySource.ts:9
+    want: nexus imports no foundation module its split package cannot carry
+    facts:
+      - "nexus imports #foundation/filesystem, #foundation/modules, #foundation/processes and #types (import scan, 2026-12-04)"
+    created: 2026-12-04T10:14:40Z

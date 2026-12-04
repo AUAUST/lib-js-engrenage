@@ -54,6 +54,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-03T17:54:12Z, note: zsh expands a word starting with =}
   - {id: FR-37dbe0, at: 2026-12-03T18:45:57Z, note: cat -A on macOS}
   - {id: FR-c72c82, at: 2026-12-03T20:28:39Z, note: "help layout capture: stubbed isTTY again ignored NO_COLOR; stripped ANSI with perl"}
+  - {id: FR-fdcc37, at: 2026-12-04T09:56:45Z, note: zsh = word expansion}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1200,3 +1201,18 @@ entries:
     tried: ran the CLI under script -q /dev/null for an 80-column TTY
     stopped: tcgetattr unsupported on socket; stubbed process.stdout isTTY/columns from a node wrapper
     created: 2026-12-03T20:28:39Z
+  - id: FR-b848e7
+    subject: backlog update replaces facts
+    tried: update with one --facts to add a fact
+    stopped: other facts dropped; reran with all facts
+    created: 2026-12-04T10:08:46Z
+  - id: FR-35e21a
+    subject: unquoted grep --include glob under zsh
+    tried: grep -rn --include=*.ts and ls -R after the path on macOS
+    stopped: zsh no-match abort and BSD ls option order; quoted the glob, listed with find
+    created: 2026-12-04T10:12:25Z
+  - id: FR-cbbaf3
+    subject: pnpm verify-deps after HEAD moved
+    tried: metalbrain chain after a release merge landed
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; offline frozen install
+    created: 2026-12-04T10:14:45Z
