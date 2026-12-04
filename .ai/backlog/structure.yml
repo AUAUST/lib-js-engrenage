@@ -422,12 +422,3 @@ entries:
     facts:
       - src/ui.ts beside admin/ui/index.ts throws Alias … is declared by (#1153 worker report)
     created: 2026-12-04T17:56:49Z
-  - id: BL-ec921d
-    title: Discovered-file globs miss opt-in discovered roles a namespace enables
-    sites:
-      - src/project/structure/config/sections/filesSection.ts
-    want: Discovered globs read the per-directory roles, as lint and the map do
-    facts:
-      - filesSection lists discovered globs from environment roles alone (filesSection.ts:72-77)
-      - "NamespaceStructure.rolesIn holds each directory resolved roles since the #1157 fix"
-    created: 2026-12-04T20:56:12Z

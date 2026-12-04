@@ -1,8 +1,7 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
-import { listDiscoveredGlobs } from "#batiment/roles";
-import { noRoles } from "#batiment/roles/constants";
+import { listDiscoveredFiles } from "#batiment/structure";
 import { filesIn } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
 import { listLocationGlobs, type ConfigResolver } from "#project/config";
@@ -42,14 +41,14 @@ export const filesSection = declareSection({
       environments,
       scopes,
       groups,
-      roles,
+      structure,
       resources,
       generators,
     ] = await Promise.all([
       readEnvironments(config),
       listScopeConfigs(config),
       config.resolve("workspaces"),
-      config.resolve("environmentRoles"),
+      config.resolve("structure"),
       config.resolve("resources"),
       listGenerators(config),
     ]);
@@ -67,15 +66,12 @@ export const filesSection = declareSection({
       ],
       discovered: [
         ...flatMap(environments, ({ entry, environment }) => {
-          const { dirs, discovered } = environment;
+          const namespace = getOwn(structure, entry.name);
 
-          // @debt lists the discovered files of the environment's roles alone, missing an opt-in discovered role a namespace enables, which `NamespaceStructure.rolesIn` holds
-          const environmentRoles = getOwn(roles, entry.name) ?? noRoles;
-
-          return filesIn(dirs, [
-            ...(discovered ?? []),
-            ...listDiscoveredGlobs(environmentRoles),
-          ]);
+          return [
+            ...filesIn(environment.dirs, environment.discovered ?? []),
+            ...(namespace === undefined ? [] : listDiscoveredFiles(namespace)),
+          ];
         }),
         ...flatMap(groups, ({ dirs, discovered }) => {
           return filesIn(dirs, discovered);

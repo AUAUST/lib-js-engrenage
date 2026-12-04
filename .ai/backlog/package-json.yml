@@ -2,6 +2,7 @@ purpose: Published package contents and the `package.json` fields derived by the
 taps:
   - {id: BL-008270, at: 2026-12-04T20:52:02Z, note: "Rests on AUAUST/lib-js-engrenage#1158: its role for modules whose evaluation is their behavior is the declaration sideEffects derives from; cheap once it lands"}
   - {id: BL-008270, at: 2026-12-04T20:53:33Z, note: "Correction: not dependent on #1158; derivation works from any role evaluation level, but interscript roles under-declare evaluation today"}
+  - {id: BL-008270, at: 2026-12-04T20:57:27Z, note: "interscript declares those roles confined only because engrenage forbids a package entry importing an effectful module (#1158); truthful levels, hence a correct derivation, wait on #1158"}
 entries:
   - id: BL-048819
     title: A stray file in `data` would ship in the published package.

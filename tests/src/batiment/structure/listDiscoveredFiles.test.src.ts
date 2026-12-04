@@ -1,10 +1,7 @@
 import { expect, test } from "vitest";
 
-import {
-  listDiscoveredGlobs,
-  type ResolvedRoleContract,
-} from "#batiment/roles";
-import { noRoles } from "#batiment/roles/constants";
+import { listDiscoveredFiles } from "#batiment/structure";
+import type { ResolvedRoleContract } from "#batiment/roles";
 
 function contract(
   overrides: Partial<ResolvedRoleContract>,
@@ -38,28 +35,26 @@ function contract(
   };
 }
 
-test("lists a discovered directory role as everything inside it", () => {
+test("lists the files of each discovered role and skips undiscovered roles", () => {
   expect(
-    listDiscoveredGlobs({
-      roles: { conventions: contract({ discovered: true }) },
-      aliases: {},
-      effects: noRoles.effects,
-    }),
-  ).toEqual(["**/conventions/**"]);
-});
-
-test("lists the files of a discovered file role and skips undiscovered roles", () => {
-  expect(
-    listDiscoveredGlobs({
+    listDiscoveredFiles({
       roles: {
-        "setup.ts": contract({
-          discovered: true,
-          file: ["setup.ts"],
-        }),
-        "utils": contract({}),
+        pages: {
+          contract: contract({ discovered: true }),
+          files: ["src/app/pages/**"],
+          ignores: [],
+        },
+        testsetup: {
+          contract: contract({ discovered: true, file: ["setup.ts"] }),
+          files: ["tests/setup.ts"],
+          ignores: [],
+        },
+        utils: {
+          contract: contract({}),
+          files: ["src/app/utils/**"],
+          ignores: [],
+        },
       },
-      aliases: {},
-      effects: noRoles.effects,
     }),
-  ).toEqual(["**/setup.ts"]);
+  ).toEqual(["src/app/pages/**", "tests/setup.ts"]);
 });

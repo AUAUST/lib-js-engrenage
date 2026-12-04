@@ -413,7 +413,6 @@ structure:
     - BL-34cd0b
     - BL-afe1e7
     - BL-71b640
-    - BL-ec921d
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

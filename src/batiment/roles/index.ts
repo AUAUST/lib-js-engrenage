@@ -26,7 +26,6 @@ export { getExecutableFile } from "#batiment/roles/utils/getExecutableFile.ts";
 export { getIndexFile } from "#batiment/roles/utils/getIndexFile.ts";
 export { getProgramFile } from "#batiment/roles/utils/getProgramFile.ts";
 export { isLocatedRoleFile } from "#batiment/roles/utils/isLocatedRoleFile.ts";
-export { listDiscoveredGlobs } from "#batiment/roles/utils/listDiscoveredGlobs.ts";
 export { listNamespaceRoles } from "#batiment/roles/utils/listNamespaceRoles.ts";
 export { listReexportModes } from "#batiment/roles/utils/listReexportModes.ts";
 export { listRolePlaceholders } from "#batiment/roles/utils/listRolePlaceholders.ts";

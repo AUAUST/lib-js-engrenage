@@ -68,6 +68,11 @@ taps:
   - {id: FR-e54971, at: 2026-12-04T19:36:41Z, note: "Probe 2026-12-04: subagent Write of 4 short files under .ai/ (names with and without report) all succeeded; refusals are tool_use_error, not permission denials, and one hit after an Edit allow rule was synced"}
   - {id: FR-fe8a70, at: 2026-12-04T20:42:31Z, note: ugrep regex complexity limit}
   - {id: FR-a8c97b, at: 2026-12-04T20:42:39Z, note: zsh hook on bare = word}
+  - {id: FR-fdcc37, at: 2026-12-04T21:08:02Z, note: unquoted = word in echo separator}
+  - {id: FR-98ed18, at: 2026-12-04T21:08:18Z, note: again with --include=*.ts in an analyser run}
+  - {id: FR-2388d0, at: 2026-12-04T21:10:59Z, note: metalbrain chain output filtered}
+  - {id: FR-7db798, at: 2026-12-04T21:32:27Z, note: barrel export for new util before sync}
+  - {id: FR-a95e52, at: 2026-12-04T21:32:33Z, note: pnpm deps verify before run}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

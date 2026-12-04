@@ -1,7 +1,7 @@
 entries:
-  - id: PD-740a73
-    subject: "#1156 scope edit"
-    what: "Narrow to C2+C4, name #1157 as blocker, reword Done when bullet 2, decide domain roles.enable covers its own root files (user, 2026-12-04)"
-    why: "Waits for #1157 fix and Q2 on nested namespace roots"
-    owner: AUAUST/lib-js-engrenage#1156
-    created: 2026-12-04T20:48:21Z
+  - id: PD-006b2c
+    subject: "dispatch #1158"
+    what: "Worker on #1158 once the BL-ec921d debugger is committed"
+    why: "K = 1: one file-changing agent at a time"
+    owner: AUAUST/lib-js-engrenage#1158
+    created: 2026-12-04T21:24:57Z
