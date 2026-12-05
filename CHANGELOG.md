@@ -1,5 +1,13 @@
 # @auaust/engrenage
 
+## 0.22.3
+
+### Patch Changes
+
+- [`512817f`](https://github.com/AUAUST/lib-js-engrenage/commit/512817f9f15bc09ba68c313c5e0e6b6883ab1322) Thanks [@apademide](https://github.com/apademide)! - - List the files of discovered roles where the structure walk classifies them, opt-in roles a namespace enables included, in the `files.discovered` scope
+
+- [`d479be5`](https://github.com/AUAUST/lib-js-engrenage/commit/d479be50a9ddefb752903f7876aa46ce7098857f) Thanks [@apademide](https://github.com/apademide)! - - Point code consumers run by importing it, in the `auaust/index-declarations` and `auaust/import-effects` messages, to an effectful-evaluation role exposed through `src.exports` as a package subpath
+
 ## 0.22.2
 
 ### Patch Changes
