@@ -218,10 +218,6 @@ extensions:
     - BL-910442
     - BL-e81759
     - BL-58a0bd
-file-editing:
-  purpose: In-memory editing of JSON and YAML files in the codegen tooling.
-  entries:
-    - BL-315ef9
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:
@@ -308,7 +304,13 @@ machinery:
     - BL-97ef29
     - BL-30de07
     - BL-3805e9
-    - BL-588165
+    - BL-baf77b
+    - BL-3f0de6
+    - BL-bbdc40
+    - BL-d14deb
+    - BL-c763c2
+    - BL-315ef9
+    - BL-0c1548
 package-json:
   purpose: Published package contents and the `package.json` fields derived by the sync `package` target.
   entries:
@@ -468,6 +470,13 @@ toolkit:
     - BL-b09e80
     - BL-2fdd18
     - BL-41f7f9
+    - BL-a132ac
+    - BL-461e90
+    - BL-e3ff3a
+    - BL-583fd8
+    - BL-cda57a
+    - BL-166885
+    - BL-33bc93
 tsdown:
   purpose: "Generated tsdown build configuration: entries, outputs and declaration files."
   entries:
@@ -513,7 +522,6 @@ utils:
     - BL-35fd7d
     - BL-7a7336
     - BL-2692c9
-    - BL-0c1548
     - BL-e410b4
     - BL-423fa9
 vite:

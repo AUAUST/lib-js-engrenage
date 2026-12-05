@@ -19,14 +19,6 @@ entries:
     why: a shared `parseMarkdown` would join the public barrel, and a `constants.ts` value must be deeply readonly, which the parser's option types reject.
     want: one parser setup the four utilities share.
     created: 2026-11-22T00:00:00Z
-  - id: BL-0c1548
-    title: Shell parser types are trusted or flattened
-    sites:
-      - src/foundation/shell/operations/parseShell.ts:45
-      - src/foundation/shell/types/ShellRedirect.ts:4
-    why: "`createRequire` returns `any`, so `sh-syntax/sync` is trusted to match its declarations; a redirect `operator` is source text, so comparing it to `<` misses an explicit `0<`."
-    want: the module validated or typed by import; a typed operator and descriptor.
-    created: 2026-11-22T00:00:00Z
   - id: BL-e410b4
     title: Nearest-ancestor directory lookup reimplemented for namespaces
     sites:

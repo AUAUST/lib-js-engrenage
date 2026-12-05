@@ -1,4 +1,8 @@
 purpose: "The planned @auaust/machinery library: swappable abstractions over system operations (filesystem, paths, parsers) shared by all AUAUST projects."
+taps:
+  - {id: BL-9d2089, at: 2026-12-05T21:39:33Z, note: "BL-b9b869 asks which injected interfaces (Filesystem, FileFormatter, Prompter) are ports"}
+  - {id: BL-315ef9, at: 2026-12-05T21:39:59Z, note: Machinery owns the file-editing port}
+  - {id: BL-0c1548, at: 2026-12-05T21:39:59Z, note: Machinery owns the shell parser}
 entries:
   - id: BL-2f394a
     title: Create @auaust/machinery, the systems counterpart of @auaust/toolkit
@@ -42,10 +46,67 @@ entries:
     facts:
       - Scratchpad note, 2026-12-05 (user)
     created: 2026-12-05T21:36:41Z
-  - id: BL-588165
-    title: Provide a semver toolkit
-    why: Version parsing, comparison and range handling are needed across AUAUST projects.
-    want: A semver toolkit, its home (machinery or toolkit) and whether it wraps an existing library to be decided.
+  - id: BL-baf77b
+    title: Machinery filesystem port lacks a synchronous existence probe
+    sites:
+      - src/project/structure/config/sections/importResolverSection.ts
+    why: Lint import resolution probes module files with statSync because the project filesystem offers no synchronous probe.
+    want: A sync existence probe on the filesystem port.
     facts:
-      - Requested by the user in chat, 2026-12-05
-    created: 2026-12-05T21:36:41Z
+      - Missing log MI-7329b3
+    created: 2026-12-05T21:39:32Z
+  - id: BL-3f0de6
+    title: Machinery path module scopes project-relative directories
+    sites:
+      - src/tools/vite/operations/createViteConfig.ts
+    why: Vite root and public dir in a workspace need project-relative directories rebased onto a scope, done by a local resolveScopeDirectory.
+    want: A scope-rebasing path operation beside resolveWithin.
+    facts:
+      - Missing log MI-09eea1 (1 tap)
+    created: 2026-12-05T21:39:33Z
+  - id: BL-bbdc40
+    title: Machinery glob module owns literal escaping, files-only results and dot segments
+    sites:
+      - src/foundation/filesystem/operations/createFilesystem.ts:185
+      - src/foundation/blocks/utils/anchorGlobs.ts:11
+      - src/tools/typescript/extension.ts:74
+    why: Local glob helpers escape literals, drop directories and render braces separately; relative specifier matching with dot segments needs a basename glob.
+    want: One glob module covering them behind the path module.
+    facts:
+      - BL-07f164, BL-0dbb36 and missing log MI-d894e0 record each gap
+    created: 2026-12-05T21:39:33Z
+  - id: BL-d14deb
+    title: Machinery markdown module parses once and renders frontmatter documents
+    sites:
+      - src/foundation/markdown/utils/listCodeRanges.ts:9
+      - src/tools/prettier/conventions/layout/canonicalJsdoc.ts:65
+      - src/foundation/jsdoc/utils/countDescriptionWords.ts
+    why: Markdown utilities repeat parser options, five sites render frontmatter by hand, canonicalJsdoc approximates Markdown by line prefixes and doc budgets count code spans with a private splitter.
+    want: A markdown module with one parser setup, a frontmatter renderer, a code-span-aware word count and parser-based structure detection.
+    facts:
+      - BL-2692c9, BL-423fa9, BL-941f37 and missing log MI-c492e7 record each gap
+    created: 2026-12-05T21:39:33Z
+  - id: BL-c763c2
+    title: Machinery processes and module resolution ports
+    sites:
+      - src/foundation/processes/operations/resolveBinary.ts:23
+      - src/foundation/modules/utils/resolveSubpathImport.ts:6
+    why: Binary and module resolution run synchronously or by hand, and a nexus split needs these foundation pieces.
+    want: Process spawning, binary lookup and module resolution as swappable ports, async where Node allows.
+    facts:
+      - BL-41f6f8 and BL-39f2f2 record the need; resolveSubpathImport debt marker
+    created: 2026-12-05T21:39:33Z
+  - id: BL-315ef9
+    title: No virtualized files for JSON and YAML.
+    why: "tooling steps re-read and rewrite `package.json`, tsconfigs and the like to change a small part each time. Related: #153 (init builds its answers on a declarative config state)."
+    want: a codegen filesystem abstraction opening a file as a virtual file, edited in memory through path-based accessors and written back only when changed; it keeps files consistent and preserves formatting, so steps compose over one open file with fewer reads and writes.
+    done: sync and init steps edit files through the abstraction and a single-field edit leaves the rest of the file byte-identical.
+    created: 2026-11-22T00:00:00Z
+  - id: BL-0c1548
+    title: Shell parser types are trusted or flattened
+    sites:
+      - src/foundation/shell/operations/parseShell.ts:45
+      - src/foundation/shell/types/ShellRedirect.ts:4
+    why: "`createRequire` returns `any`, so `sh-syntax/sync` is trusted to match its declarations; a redirect `operator` is source text, so comparing it to `<` misses an explicit `0<`."
+    want: the module validated or typed by import; a typed operator and descriptor.
+    created: 2026-11-22T00:00:00Z
