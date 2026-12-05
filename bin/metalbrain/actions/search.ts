@@ -3,7 +3,11 @@ import { isNumber, isString } from "@auaust/toolkit";
 import { quoteShellWord } from "#foundation/shell";
 import { findNamedRecordKind, formatRecordTree } from "#metalbrain/kinds";
 import { recordKinds } from "#metalbrain/kinds/constants";
-import { searchRecords, type RecordQuery } from "#metalbrain/records";
+import {
+  searchRecords,
+  type RecordPeriod,
+  type RecordQuery,
+} from "#metalbrain/records";
 import {
   CommandUsageError,
   getRunContext,
@@ -29,12 +33,14 @@ function formatRerun({
   kindName,
   words,
   text,
+  period: { since, until },
   limit,
   offset,
 }: {
   kindName: string | undefined;
   words: readonly string[];
   text: unknown;
+  period: RecordPeriod;
   limit: number;
   offset: number;
 }) {
@@ -44,6 +50,8 @@ function formatRerun({
     "search",
     ...words.map(quoteShellWord),
     ...(isString(text) ? ["--text", quoteShellWord(text)] : []),
+    ...(since === undefined ? [] : ["--since", since.toISOString()]),
+    ...(until === undefined ? [] : ["--until", until.toISOString()]),
     "--limit",
     String(limit),
     "--offset",
@@ -56,6 +64,7 @@ async function search(
   words: readonly string[],
   options: Readonly<Record<string, unknown>>,
   kindName: string | undefined,
+  period: RecordPeriod,
 ): Promise<ReportContent[]> {
   const { text, limit, offset } = options;
 
@@ -71,7 +80,10 @@ async function search(
     ? recordKinds.filter(({ search }) => search !== undefined)
     : [findNamedRecordKind(kindName)];
 
-  const { relaxed, entries } = await searchRecords(filesystem, kinds, query);
+  const {
+    relaxed,
+    entries,
+  } = await searchRecords(filesystem, kinds, query, period);
 
   const end = offset + limit;
 
@@ -95,6 +107,7 @@ async function search(
               kindName,
               words,
               text,
+              period,
               limit,
               offset: end,
             })}`,
@@ -108,6 +121,7 @@ export default async function (
   words: readonly string[],
   options: Readonly<Record<string, unknown>>,
   kindName: string | undefined,
+  period: RecordPeriod,
 ): Promise<void> {
   const { reporter } = getRunContext();
 
@@ -118,6 +132,7 @@ export default async function (
     words,
     options,
     kindName,
+    period,
   );
 
   for (const report of reports) {

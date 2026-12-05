@@ -242,3 +242,12 @@ entries:
     facts:
       - hints compares the working tree against --base, so a range ending before HEAD lists later lines too (.ai/reports/1100-review-writer.md, findings 4 and 9)
     created: 2026-11-30T14:31:40Z
+  - id: BL-cb7d46
+    title: "`agents stats --since` accepts any Date.parse text, unlike the record commands"
+    sites:
+      - bin/metalbrain/agents/actions/stats.ts
+    want: one <when> form across metalbrain commands, durations included
+    facts:
+      - selectSince parses --since with Date.parse and throws a TypeError, not a CommandUsageError (bin/metalbrain/agents/actions/stats.ts)
+      - record list and search commands read --since/--until through parsePointInTime (src/foundation/time)
+    created: 2026-12-05T10:07:35Z

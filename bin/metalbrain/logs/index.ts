@@ -1,10 +1,45 @@
-import { argument, command, option, type CommandDeclaration } from "#nexus/cli";
+import { parsePointInTime } from "#foundation/time";
+import {
+  argument,
+  command,
+  CommandUsageError,
+  option,
+  type CommandDeclaration,
+} from "#nexus/cli";
 
 export const full = option({
   name: "full",
   type: "boolean",
   description: "print each entry in full, as `show` prints it",
   default: false,
+});
+
+function parseWhen(text: string): Date {
+  const when = parsePointInTime(text, new Date());
+
+  if (when === undefined) {
+    throw new CommandUsageError(
+      "Expected a duration back from now, as `<n>h`, `<n>d` or `<n>w`, or an ISO 8601 date or date-time.",
+    );
+  }
+
+  return when;
+}
+
+export const since = option({
+  name: "since",
+  type: "string",
+  placeholder: "when",
+  description: "only entries created at or after <when>: `<n>h`, `<n>d` or `<n>w` ago, or an ISO 8601 date or date-time",
+  parse: parseWhen,
+});
+
+export const until = option({
+  name: "until",
+  type: "string",
+  placeholder: "when",
+  description: "only entries created at or before <when>: `<n>h`, `<n>d` or `<n>w` ago, or an ISO 8601 date or date-time",
+  parse: parseWhen,
 });
 
 export const search = command({
@@ -19,6 +54,8 @@ export const search = command({
     }),
   ],
   options: [
+    since,
+    until,
     () => {
       return import("#bin/metalbrain/actions/searchOptions.ts");
     },
@@ -26,8 +63,8 @@ export const search = command({
   action() {
     return import("#bin/metalbrain/actions/search.ts");
   },
-  parse(words, _options, { path, options }) {
-    return [words, options, path.at(-2)];
+  parse(words, period, { path, options }) {
+    return [words, options, path.at(-2), period];
   },
 });
 
@@ -110,6 +147,8 @@ const list = command({
   description: "List the entries.",
   options: [
     full,
+    since,
+    until,
     () => {
       return import("#bin/metalbrain/logs/actions/filterOptions.ts");
     },
@@ -117,8 +156,8 @@ const list = command({
   action() {
     return import("#bin/metalbrain/logs/actions/list.ts");
   },
-  parse({ full: printsFull }, { path, options }) {
-    return [path.at(-2) ?? "", options, printsFull];
+  parse({ full: printsFull, ...period }, { path, options }) {
+    return [path.at(-2) ?? "", options, printsFull, period];
   },
 });
 

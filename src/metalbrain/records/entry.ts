@@ -21,5 +21,6 @@ export type {
   GroupedRecordKind,
   RecordField,
   RecordKind,
+  RecordPeriod,
   WordCapFinding,
 } from "#metalbrain/records";

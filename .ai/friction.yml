@@ -1330,3 +1330,8 @@ entries:
     tried: one python replace of export default defineConvention across two convention files
     stopped: importEffects uses defineEffectConvention; diff stat showed it, reapplied
     created: 2026-12-04T21:38:26Z
+  - id: FR-8e4604
+    subject: unicorn/no-unnecessary-array-flat-map
+    tried: flatMap returning [] or [entry] in listRecords
+    stopped: lint rejected; split into filter and map
+    created: 2026-12-05T10:07:35Z

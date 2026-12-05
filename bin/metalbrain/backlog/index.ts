@@ -1,4 +1,4 @@
-import { full, merge, search, tap } from "#bin/metalbrain/logs";
+import { full, merge, search, since, tap, until } from "#bin/metalbrain/logs";
 import { facts } from "#metalbrain/records/constants";
 import { argument, command, CommandUsageError, option } from "#nexus/cli";
 
@@ -104,12 +104,18 @@ export default command({
           description: "list only this category's entries; or give it as the argument",
         }),
         full,
+        since,
+        until,
       ],
       action() {
         return import("#bin/metalbrain/backlog/actions/list.ts");
       },
-      parse(positional, { category, full: printsFull }, _invocation) {
-        return [pickForm("category", positional, category), printsFull];
+      parse(
+        positional,
+        { category, full: printsFull, ...period },
+        _invocation,
+      ) {
+        return [pickForm("category", positional, category), printsFull, period];
       },
     }),
     search,

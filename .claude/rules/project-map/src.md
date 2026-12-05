@@ -27,7 +27,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ modules  Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map.
 │  ├─ options  Declare and validate configuration options.
 │  ├─ processes  Run external processes.
-│  └─ shell  Parse shell commands into the simple commands they run, and quote words for them.
+│  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
+│  └─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
 ├─ metalbrain/  #metalbrain/…  facts < records < * < instructions < runtimes  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files and runtime hooks.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories, how its entries list, and the migration of legacy Markdown categories.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.

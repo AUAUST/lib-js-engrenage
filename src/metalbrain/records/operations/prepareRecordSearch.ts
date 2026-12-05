@@ -7,7 +7,11 @@ import {
 } from "#foundation/matching";
 import { listRecords } from "#metalbrain/records/operations/listRecords.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind, SearchedRecord } from "#metalbrain/records/types";
+import type {
+  RecordKind,
+  RecordPeriod,
+  SearchedRecord,
+} from "#metalbrain/records/types";
 
 function readText(value: unknown): string {
   if (isArray(value)) {
@@ -73,8 +77,8 @@ function createFields(
 }
 
 /**
- * The entries of `kinds`, newest `created` first, prepared for any number of
- * rankings on the fields each kind's `search` weighs.
+ * The entries of `kinds` created within `period`, newest `created` first, prepared
+ * for any number of rankings on the fields each kind's `search` weighs.
  *
  * @throws {Error} When a kind declares no searchable field or weighs one it
  * lacks, two kinds weigh a field differently, or a group file read is unparsable.
@@ -82,12 +86,13 @@ function createFields(
 export async function prepareRecordSearch(
   filesystem: Filesystem,
   kinds: readonly RecordKind[],
+  period: RecordPeriod = {},
 ): Promise<PreparedDocuments<SearchedRecord>> {
   const fields = createFields(kinds);
 
   const listed = await Promise.all(
     kinds.map(async (kind) => {
-      const entries = await listRecords(filesystem, kind);
+      const entries = await listRecords(filesystem, kind, undefined, period);
 
       return entries.map((entry) => {
         return { ...entry, kind };

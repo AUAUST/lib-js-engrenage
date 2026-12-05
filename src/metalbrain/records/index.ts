@@ -48,6 +48,7 @@ export { formatRecordRename } from "#metalbrain/records/utils/formatRecordRename
 export { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 export { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 export { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
+export { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
 export { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId.ts";
 export { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
 export { joinRecordSites } from "#metalbrain/records/utils/joinRecordSites.ts";

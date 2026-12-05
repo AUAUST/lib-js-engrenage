@@ -119,6 +119,7 @@
     "#foundation/processes/types": "./src/foundation/processes/types/index.ts",
     "#foundation/shell": "./src/foundation/shell/index.ts",
     "#foundation/shell/types": "./src/foundation/shell/types/index.ts",
+    "#foundation/time": "./src/foundation/time/index.ts",
     "#metalbrain/*": "./src/metalbrain/*",
     "#metalbrain/backlog": "./src/metalbrain/backlog/index.ts",
     "#metalbrain/backlog/constants": "./src/metalbrain/backlog/constants.ts",

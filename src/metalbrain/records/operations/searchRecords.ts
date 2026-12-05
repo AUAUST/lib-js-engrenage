@@ -6,7 +6,11 @@ import {
 } from "#foundation/matching";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind, RecordQuery } from "#metalbrain/records/types";
+import type {
+  RecordKind,
+  RecordPeriod,
+  RecordQuery,
+} from "#metalbrain/records/types";
 
 const explicitAnd = /(?:^|[\s(])AND(?=[\s)]|$)/u;
 
@@ -43,10 +47,10 @@ function relaxImplicitAnd(
 }
 
 /**
- * The entries of `kinds` matching `query`, ranked together on the fields each
- * kind's `search` weighs, each with its kind, score and similarity; ties keep
- * the newest `created` first. An implicit-`AND` query nothing matches ranks the
- * entries matching any of its terms instead, `relaxed` then `true` when any does.
+ * The entries of `kinds` created within `period` matching `query`, ranked together
+ * on the fields each kind's `search` weighs; ties keep the newest `created`
+ * first. An implicit-`AND` query nothing matches ranks the entries matching any
+ * of its terms instead, `relaxed` then `true` when any does.
  *
  * @throws {Error} When a kind declares no searchable field or weighs one it
  * lacks, two kinds weigh a field differently, a query in the query syntax holds
@@ -56,8 +60,9 @@ export async function searchRecords(
   filesystem: Filesystem,
   kinds: readonly RecordKind[],
   query: RecordQuery,
+  period: RecordPeriod = {},
 ) {
-  const prepared = await prepareRecordSearch(filesystem, kinds);
+  const prepared = await prepareRecordSearch(filesystem, kinds, period);
 
   if (query.kind === "text") {
     return {

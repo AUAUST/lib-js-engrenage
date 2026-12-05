@@ -12,6 +12,7 @@ export type * from "#metalbrain/records/types/RecordFieldType.ts";
 export type * from "#metalbrain/records/types/RecordGroup.ts";
 export type * from "#metalbrain/records/types/RecordKind.ts";
 export type * from "#metalbrain/records/types/RecordLocation.ts";
+export type * from "#metalbrain/records/types/RecordPeriod.ts";
 export type * from "#metalbrain/records/types/RecordQuery.ts";
 export type * from "#metalbrain/records/types/RecordSearch.ts";
 export type * from "#metalbrain/records/types/RecordSiteContext.ts";

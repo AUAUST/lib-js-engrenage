@@ -1,6 +1,10 @@
 import { formatRecordDetailTree, formatRecordTree } from "#metalbrain/kinds";
 import { findLogKind } from "#metalbrain/logs/lookup";
-import { listRecords, pickRecordValues } from "#metalbrain/records";
+import {
+  listRecords,
+  pickRecordValues,
+  type RecordPeriod,
+} from "#metalbrain/records";
 import { getRunContext } from "#nexus/cli";
 import { loadRunConfig } from "#tools/nexus";
 
@@ -8,6 +12,7 @@ export default async function (
   name: string,
   options: Readonly<Record<string, unknown>>,
   full: boolean,
+  period: RecordPeriod,
 ): Promise<void> {
   const { reporter } = getRunContext();
 
@@ -17,7 +22,12 @@ export default async function (
 
   const config = await loadRunConfig();
 
-  const entries = await listRecords(config.context.filesystem, kind);
+  const entries = await listRecords(
+    config.context.filesystem,
+    kind,
+    undefined,
+    period,
+  );
 
   const records = entries
     .filter(({ entry }) => {
