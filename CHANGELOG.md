@@ -1,5 +1,11 @@
 # @auaust/engrenage
 
+## 0.22.4
+
+### Patch Changes
+
+- [`6c96561`](https://github.com/AUAUST/lib-js-engrenage/commit/6c96561d0e4936412af60e5d2dbcd095f4be12cd) Thanks [@apademide](https://github.com/apademide)! - - Add `--since <when>` and `--until <when>` to every metalbrain `list` and `search` command, keeping entries created at or after, or at or before, a duration back from now or an ISO 8601 date or date-time
+
 ## 0.22.3
 
 ### Patch Changes
