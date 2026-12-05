@@ -37,16 +37,23 @@ async function syncOutDir(build: unknown, files: Record<string, string> = {}) {
 
   await config.context.filesystem.flush();
 
-  return JSON.parse(project.read("tsconfig.src.json")).compilerOptions;
+  return JSON.parse(project.read("src/tsconfig.json")).compilerOptions;
 }
 
 describe("produceTsconfigOutDir", () => {
   test("writes a build.outDir that differs from the inherited one", async () => {
-    expect((await syncOutDir({ outDir: "build" })).outDir).toBe("./build");
+    expect((await syncOutDir({ outDir: "build" })).outDir).toBe("../build");
   });
 
   test("writes nothing when build.outDir matches the inherited one", async () => {
-    expect(await syncOutDir({ outDir: "dist" })).not.toHaveProperty("outDir");
+    const tsconfig = JSON.stringify({
+      extends: libraryPreset,
+      compilerOptions: { outDir: "./dist" },
+    });
+
+    expect(
+      await syncOutDir({ outDir: "dist" }, { "tsconfig.json": tsconfig }),
+    ).not.toHaveProperty("outDir");
   });
 
   test("leaves outDir untouched without build.outDir", async () => {
@@ -55,7 +62,7 @@ describe("produceTsconfigOutDir", () => {
     });
 
     expect(
-      (await syncOutDir({}, { "tsconfig.src.json": tsconfig })).outDir,
+      (await syncOutDir({}, { "src/tsconfig.json": tsconfig })).outDir,
     ).toBe("./out");
   });
 });

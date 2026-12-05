@@ -273,7 +273,7 @@ describe("root environments per runtime in one src namespace", () => {
         [
           fileURLToPath(import.meta.resolve("typescript/bin/tsc")),
           "-p",
-          `tsconfig.${environment}.json`,
+          `${environment}/tsconfig.json`,
         ],
         { cwd: project.root, stdio: "pipe" },
       );

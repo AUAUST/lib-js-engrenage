@@ -22,7 +22,7 @@ export async function produceTsconfigBuildInfo(
   const buildInfo = posix.join(
     cacheDirectory,
     scope,
-    `${posix.basename(file, ".json")}.tsbuildinfo`,
+    `tsconfig.${key}.tsbuildinfo`,
   );
 
   return [

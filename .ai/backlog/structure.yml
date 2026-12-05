@@ -430,3 +430,11 @@ entries:
     facts:
       - toolkit guards required assert<Rest>, ensure<Rest> and when<Rest> (except isNot<Upper>) for is<Rest>.ts through a resolver function, removed in 730a692; placeholders only fill the whole name
     created: 2026-12-05T20:43:08Z
+  - id: BL-699687
+    title: "Sync creates the tooling directory only to hold its tsconfig, and the root aliases then map #tooling/* to it"
+    sites:
+      - src/project/environments/utils/toDefaultTsconfigFile.ts
+    want: No alias names a directory holding no module
+    facts:
+      - 'engrenage init on a project without tooling/ writes tooling/tsconfig.json and the package.json import "#tooling/*": "./tooling/*"; source: tests/bin/engrenage/init.test.src.ts after #1171'
+    created: 2026-12-05T22:19:09Z

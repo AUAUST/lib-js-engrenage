@@ -440,7 +440,7 @@ describe("workspace modules", () => {
       [
         fileURLToPath(import.meta.resolve("typescript/bin/tsc")),
         "-p",
-        "extensions/action-a/tsconfig.actions.json",
+        "extensions/action-a/src/tsconfig.json",
       ],
       { cwd: project.root, stdio: "pipe" },
     );
@@ -497,16 +497,16 @@ describe("workspace tsconfigs", () => {
       },
     });
 
-    expect(JSON.parse(project.read("theme/tsconfig.web.json"))).toMatchObject({
-      extends: "../tsconfig.json",
-      include: ["src/**/*.ts"],
-      exclude: ["src/worker/**"],
+    expect(JSON.parse(project.read("theme/src/tsconfig.json"))).toMatchObject({
+      extends: "../../tsconfig.json",
+      include: ["**/*.ts"],
+      exclude: ["worker/**"],
     });
 
     expect(JSON.parse(project.read("tsconfig.json")).references).toEqual(
       expect.arrayContaining([
-        { path: "./theme/tsconfig.web.json" },
-        { path: "./theme/tsconfig.worker.json" },
+        { path: "./theme/src/tsconfig.json" },
+        { path: "./theme/src/worker/tsconfig.json" },
       ]),
     );
 

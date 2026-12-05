@@ -55,10 +55,10 @@ describe("solution tsconfig", () => {
     expect(read("tsconfig.json").files).toEqual([]);
 
     expect(read("tsconfig.json").references).toEqual([
-      { path: "./tsconfig.src.json" },
-      { path: "./tsconfig.tests.json" },
-      { path: "./tsconfig.bin.json" },
-      { path: "./tsconfig.scripts.json" },
+      { path: "./src/tsconfig.json" },
+      { path: "./tests/tsconfig.json" },
+      { path: "./bin/tsconfig.json" },
+      { path: "./scripts/tsconfig.json" },
     ]);
   });
 
@@ -72,9 +72,9 @@ describe("solution tsconfig", () => {
     });
 
     expect(read("tsconfig.json").references).toEqual([
-      { path: "./tsconfig.src.json" },
-      { path: "./tsconfig.bin.json" },
-      { path: "./tsconfig.scripts.json" },
+      { path: "./src/tsconfig.json" },
+      { path: "./bin/tsconfig.json" },
+      { path: "./scripts/tsconfig.json" },
     ]);
   });
 
@@ -82,7 +82,7 @@ describe("solution tsconfig", () => {
     const { read } = await syncProject({
       tests: {
         dist: {
-          tsconfig: { path: "tsconfig.tests.dist.json" },
+          tsconfig: {},
         },
       },
     });
@@ -98,18 +98,18 @@ describe("tsconfig build info", () => {
     const { read } = await syncProject({
       tests: {
         dist: {
-          tsconfig: { path: "tsconfig.tests.dist.json" },
+          tsconfig: {},
         },
       },
     });
 
-    expect(read("tsconfig.src.json").compilerOptions.tsBuildInfoFile).toBe(
-      "./node_modules/.cache/typescript/tsconfig.src.tsbuildinfo",
+    expect(read("src/tsconfig.json").compilerOptions.tsBuildInfoFile).toBe(
+      "../node_modules/.cache/typescript/tsconfig.src.tsbuildinfo",
     );
 
     expect(
-      read("tsconfig.tests.dist.json").compilerOptions.tsBuildInfoFile,
-    ).toBe("./node_modules/.cache/typescript/tsconfig.tests.dist.tsbuildinfo");
+      read("tests/tsconfig.dist.json").compilerOptions.tsBuildInfoFile,
+    ).toBe("../node_modules/.cache/typescript/tsconfig.tests.dist.tsbuildinfo");
 
     expect(read("tsconfig.json").compilerOptions).toEqual(importExtensions);
   });
@@ -117,7 +117,7 @@ describe("tsconfig build info", () => {
   test("enables incremental checks beside the build info", async () => {
     const { read } = await syncProject({});
 
-    expect(read("tsconfig.src.json").compilerOptions.incremental).toBe(true);
+    expect(read("src/tsconfig.json").compilerOptions.incremental).toBe(true);
 
     expect(read("tsconfig.json").compilerOptions).toEqual(importExtensions);
   });
@@ -127,8 +127,8 @@ describe("tsconfig build info", () => {
       cache: { dir: ".cache" },
     });
 
-    expect(read("tsconfig.bin.json").compilerOptions.tsBuildInfoFile).toBe(
-      "./.cache/typescript/tsconfig.bin.tsbuildinfo",
+    expect(read("bin/tsconfig.json").compilerOptions.tsBuildInfoFile).toBe(
+      "../.cache/typescript/tsconfig.bin.tsbuildinfo",
     );
   });
 
@@ -152,17 +152,17 @@ describe("tests.dist skipLibCheck", () => {
     const { read } = await syncProject({
       tests: {
         dist: {
-          tsconfig: { path: "tsconfig.tests.dist.json" },
+          tsconfig: {},
         },
       },
     });
 
-    expect(read("tsconfig.tests.dist.json").compilerOptions.skipLibCheck).toBe(
+    expect(read("tests/tsconfig.dist.json").compilerOptions.skipLibCheck).toBe(
       false,
     );
 
     expect(
-      read("tsconfig.tests.json").compilerOptions.skipLibCheck,
+      read("tests/tsconfig.json").compilerOptions.skipLibCheck,
     ).toBeUndefined();
   });
 });

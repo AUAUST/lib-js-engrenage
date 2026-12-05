@@ -1,17 +1,15 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type {
-  ResolvedEnvironmentTsconfigOption,
-  TsconfigKey,
-} from "#project/tsconfig/types";
+import type { ResolvedEnvironmentTsconfigOption } from "#project/tsconfig/types";
+import type { File } from "#types";
 
 /**
- * Flattens the tsconfig option of `key`, its unset `path` defaulting to
- * `tsconfig.<key>.json`.
+ * Flattens an environment tsconfig option, its unset `path` defaulting
+ * to `defaultFile`.
  */
 export function resolveTsconfig(
-  key: TsconfigKey,
   option: ResolvedEnvironmentTsconfigOption,
+  defaultFile: File,
 ) {
   if (!option.enabled) {
     return freeze({
@@ -28,7 +26,7 @@ export function resolveTsconfig(
     });
   }
 
-  const file = option.path ?? `tsconfig.${key}.json`;
+  const file = option.path ?? defaultFile;
 
   return freeze({
     file,

@@ -20,7 +20,7 @@ import { resolveScopeExports } from "#project/structure";
 import { changelogFile } from "#tools/changesets/constants";
 import { listPnpmWarnings } from "#tools/pnpm";
 import { resolveCommandFiles } from "#tools/tsdown";
-import { listTsconfigStubs, listTsconfigTargets } from "#tools/typescript";
+import { listTsconfigTargets } from "#tools/typescript";
 import type { Runtime } from "#project/baseline";
 import type { LoadedConfig } from "#project/config";
 import type { ResolvedTraits } from "#project/presets";
@@ -87,14 +87,13 @@ async function createPublishedFields(
 
   const included = toArray(unique(concat([directory], shipped, changelog)));
 
-  const stubs = await listTsconfigStubs(
-    config,
-    await listTsconfigTargets(config),
-  );
+  const targets = await listTsconfigTargets(config);
 
-  const unshipped = stubs
-    .filter(({ file }) => {
-      return included.some((dir) => file.startsWith(`${dir}/`));
+  const unshipped = targets
+    .filter(({ key, file }) => {
+      return (
+        key !== "base" && included.some((dir) => file.startsWith(`${dir}/`))
+      );
     })
     .map(({ file }) => `!${file}`);
 

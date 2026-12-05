@@ -8,6 +8,7 @@ import { produceTsconfigLibrary } from "#tools/typescript/operations/produceTsco
 import { produceTsconfigModule } from "#tools/typescript/operations/produceTsconfigModule.ts";
 import { produceTsconfigOutDir } from "#tools/typescript/operations/produceTsconfigOutDir.ts";
 import { produceTsconfigPaths } from "#tools/typescript/operations/produceTsconfigPaths.ts";
+import { produceTsconfigRootDir } from "#tools/typescript/operations/produceTsconfigRootDir.ts";
 import { produceTsconfigSkipLibraryCheck } from "#tools/typescript/operations/produceTsconfigSkipLibraryCheck.ts";
 import { produceTsconfigSolution } from "#tools/typescript/operations/produceTsconfigSolution.ts";
 import { produceTsconfigTarget } from "#tools/typescript/operations/produceTsconfigTarget.ts";
@@ -24,6 +25,7 @@ export const tsconfigProducers: readonly TsconfigProducer[] = [
   produceTsconfigPaths,
   produceTsconfigSolution,
   produceTsconfigBuildInfo,
+  produceTsconfigRootDir,
   produceTsconfigOutDir,
   produceTsconfigSkipLibraryCheck,
   produceTsconfigTarget,

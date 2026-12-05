@@ -8,13 +8,13 @@ import { syncRecordSchema } from "#project/sync/config/schemas/syncRecordSchema.
 import type { LoadedConfig } from "#project/config";
 
 /**
- * Records `keys` as those the target producing `part` generated, keeping
- * the other parts.
+ * Records `keys` as those the target producing `part` generated, keeping the
+ * other parts; `undefined` drops `part` from the record.
  */
 export async function writeGeneratedKeys(
   config: LoadedConfig,
   part: string,
-  keys: readonly string[],
+  keys: readonly string[] | undefined,
 ): Promise<void> {
   const filesystem = config.context.filesystem;
 
@@ -28,8 +28,10 @@ export async function writeGeneratedKeys(
     ? {}
     : validate(syncRecordSchema, parseJson(content, path), path);
 
+  const kept = entries(current).filter(([name]) => name !== part);
+
   const parts = sort(
-    entries({ ...current, [part]: sort([...keys], diamond) }),
+    keys === undefined ? kept : [...kept, [part, sort([...keys], diamond)]],
     ([a], [b]) => diamond(a, b),
   );
 

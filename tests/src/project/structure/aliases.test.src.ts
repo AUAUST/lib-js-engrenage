@@ -468,7 +468,7 @@ describe("aliases", () => {
       [
         fileURLToPath(import.meta.resolve("typescript/bin/tsc")),
         "-p",
-        "tsconfig.src.json",
+        "src/tsconfig.json",
       ],
       { cwd: project.root, stdio: "pipe" },
     );

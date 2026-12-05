@@ -332,22 +332,20 @@ describe("shopify-app", () => {
       false,
     );
 
-    for (const tsconfig of ["tsconfig.json", "src/tsconfig.json"]) {
-      const parsed = getParsedCommandLineOfConfigFile(
-        join(project.root, "extensions/a", tsconfig),
-        undefined,
-        {
-          ...sys,
-          onUnRecoverableConfigFileDiagnostic({ messageText }) {
-            throw new Error(flattenDiagnosticMessageText(messageText, "\n"));
-          },
+    const parsed = getParsedCommandLineOfConfigFile(
+      join(project.root, "extensions/a/tsconfig.json"),
+      undefined,
+      {
+        ...sys,
+        onUnRecoverableConfigFileDiagnostic({ messageText }) {
+          throw new Error(flattenDiagnosticMessageText(messageText, "\n"));
         },
-      );
+      },
+    );
 
-      expect(
-        parsed?.fileNames.map((file) => file.slice(project.root.length + 1)),
-      ).toEqual(expect.arrayContaining(written));
-    }
+    expect(
+      parsed?.fileNames.map((file) => file.slice(project.root.length + 1)),
+    ).toEqual(expect.arrayContaining(written));
   });
 
   test("ignores no host file without an app configuration", async () => {

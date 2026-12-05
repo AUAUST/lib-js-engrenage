@@ -23,7 +23,7 @@ export function declareEnvironmentTsconfig<Context = unknown>(options: {
       path: declare(fileSchema, {
         description: "File of this tsconfig, resolved against the root of each scope it is written in.",
         optional: unset(
-          "`tsconfig.<environment>.json`, named after its environment",
+          "`tsconfig.json` (`tsconfig.dist.json` for `tests.dist`) in the first directory placing the environment, other than the scope root or a glob; `tsconfig.<environment>.json` at the scope root without one",
         ),
       }),
       extends: declareManagedList(string(), {

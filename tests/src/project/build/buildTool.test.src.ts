@@ -107,7 +107,7 @@ describe("Vite defaults", () => {
 
     const {
       types,
-    } = JSON.parse(project.read("tsconfig.src.json")).compilerOptions;
+    } = JSON.parse(project.read("src/tsconfig.json")).compilerOptions;
 
     expect(types).toEqual(["node", "vite/client"]);
   });

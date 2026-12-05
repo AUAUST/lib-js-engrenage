@@ -331,12 +331,5 @@
     "#workflows/gate/types",
     "#workflows/init",
     "#workflows/sync/extension"
-  ],
-  "tsconfig#stubs": [
-    "bin/tsconfig.json",
-    "scripts/tsconfig.json",
-    "src/tsconfig.json",
-    "tests/tsconfig.json",
-    "tooling/tsconfig.json"
   ]
 }

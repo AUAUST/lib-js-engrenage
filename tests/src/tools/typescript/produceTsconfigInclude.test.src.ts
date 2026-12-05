@@ -94,6 +94,14 @@ async function syncPlacedProject(
   };
 }
 
+const withDist = {
+  tests: {
+    dist: {
+      tsconfig: {},
+    },
+  },
+};
+
 const adminEnvironments = {
   src: {
     dirs: ["src"],
@@ -109,9 +117,9 @@ describe("produceTsconfigInclude", () => {
   test("includes the globs of the environment", async () => {
     const read = await syncProject({});
 
-    expect(read("tsconfig.src.json").include).toEqual(["src/**/*.ts"]);
+    expect(read("src/tsconfig.json").include).toEqual(["**/*.ts"]);
 
-    expect(read("tsconfig.bin.json").include).toEqual(["bin/**/*.ts"]);
+    expect(read("bin/tsconfig.json").include).toEqual(["**/*.ts"]);
   });
 
   test("follows a custom tests.dirs in the tests and dist includes", async () => {
@@ -120,7 +128,7 @@ describe("produceTsconfigInclude", () => {
         tests: {
           dirs: ["spec"],
           dist: {
-            tsconfig: { path: "tsconfig.tests.dist.json" },
+            tsconfig: {},
           },
         },
       },
@@ -129,15 +137,13 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    const expected = ["spec/**/*.ts"];
+    expect(read("spec/tsconfig.json").include).toEqual(["**/*.ts"]);
 
-    expect(read("tsconfig.tests.json").include).toEqual(expected);
-
-    expect(read("tsconfig.tests.dist.json").include).toEqual([
-      "spec/**/*.test.ts",
-      "spec/**/*.test.dist.ts",
-      "spec/setup.ts",
-      "spec/**/*.d.ts",
+    expect(read("spec/tsconfig.dist.json").include).toEqual([
+      "**/*.test.ts",
+      "**/*.test.dist.ts",
+      "setup.ts",
+      "**/*.d.ts",
     ]);
   });
 
@@ -151,13 +157,13 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    expect(read("tsconfig.tooling.json").include).toEqual([
-      "*.config.ts",
-      ".*.ts",
-      "tooling/**/*.ts",
+    expect(read("tooling/tsconfig.json").include).toEqual([
+      "../*.config.ts",
+      "../.*.ts",
+      "**/*.ts",
     ]);
 
-    expect(read("tsconfig.scripts.json").include).toEqual(["scripts/**/*.ts"]);
+    expect(read("scripts/tsconfig.json").include).toEqual(["**/*.ts"]);
   });
 
   test("includes the declarations of src in the tests and consumers, never in tests.dist", async () => {
@@ -168,11 +174,7 @@ describe("produceTsconfigInclude", () => {
             tsconfig: { path: "config/tsconfig.bin.json" },
           },
         },
-        tests: {
-          dist: {
-            tsconfig: { path: "tsconfig.tests.dist.json" },
-          },
-        },
+        ...withDist,
       },
       {
         "src/env.d.ts": "",
@@ -180,9 +182,9 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    expect(read("tsconfig.tests.json").include).toEqual([
-      "tests/**/*.ts",
-      "src/env.d.ts",
+    expect(read("tests/tsconfig.json").include).toEqual([
+      "**/*.ts",
+      "../src/env.d.ts",
     ]);
 
     expect(read("config/tsconfig.bin.json").include).toEqual([
@@ -190,50 +192,35 @@ describe("produceTsconfigInclude", () => {
       "../src/env.d.ts",
     ]);
 
-    const dist: readonly string[] = read("tsconfig.tests.dist.json").include;
+    const dist: readonly string[] = read("tests/tsconfig.dist.json").include;
 
-    expect(dist.filter((glob) => glob.startsWith("src/"))).toEqual([]);
+    expect(dist.filter((glob) => glob.startsWith("../src/"))).toEqual([]);
   });
 
   test("adds no entry while src has no declarations file", async () => {
-    const read = await syncProject({
-      tests: {
-        dist: {
-          tsconfig: { path: "tsconfig.tests.dist.json" },
-        },
-      },
-    });
+    const read = await syncProject(withDist);
 
-    expect(read("tsconfig.tests.json").include).toEqual(["tests/**/*.ts"]);
+    expect(read("tests/tsconfig.json").include).toEqual(["**/*.ts"]);
 
-    expect(read("tsconfig.bin.json").include).toEqual(["bin/**/*.ts"]);
+    expect(read("bin/tsconfig.json").include).toEqual(["**/*.ts"]);
 
-    expect(read("tsconfig.tests.dist.json").include).toEqual([
-      "tests/**/*.test.ts",
-      "tests/**/*.test.dist.ts",
-      "tests/setup.ts",
-      "tests/**/*.d.ts",
+    expect(read("tests/tsconfig.dist.json").include).toEqual([
+      "**/*.test.ts",
+      "**/*.test.dist.ts",
+      "setup.ts",
+      "**/*.d.ts",
     ]);
   });
 
   test("includes declarations nested in the tests directories in tests.dist", async () => {
-    const read = await syncProject(
-      {
-        tests: {
-          dist: {
-            tsconfig: { path: "tsconfig.tests.dist.json" },
-          },
-        },
-      },
-      {
-        "src/env.d.ts": "",
-        "tests/nested/ambient.d.ts": "",
-      },
-    );
+    const read = await syncProject(withDist, {
+      "src/env.d.ts": "",
+      "tests/nested/ambient.d.ts": "",
+    });
 
-    const include: readonly string[] = read("tsconfig.tests.dist.json").include;
+    const include: readonly string[] = read("tests/tsconfig.dist.json").include;
 
-    expect(include).toContain("tests/**/*.d.ts");
+    expect(include).toContain("**/*.d.ts");
 
     expect(include.filter((glob) => glob.endsWith("env.d.ts"))).toEqual([]);
   });
@@ -297,30 +284,24 @@ describe("produceTsconfigInclude", () => {
   });
 
   test("includes a root global declarations file in every tsconfig once it exists", async () => {
-    const input = {
-      tests: {
-        dist: {
-          tsconfig: { path: "tsconfig.tests.dist.json" },
-        },
-      },
-    };
+    const read = await syncProject(withDist, { "global.d.ts": "" });
 
-    const read = await syncProject(input, { "global.d.ts": "" });
+    expect(read("src/tsconfig.json").include).toContain("../global.d.ts");
 
-    expect(read("tsconfig.src.json").include).toContain("global.d.ts");
+    expect(read("tests/tsconfig.json").include).toContain("../global.d.ts");
 
-    expect(read("tsconfig.tests.json").include).toContain("global.d.ts");
+    expect(read("tests/tsconfig.dist.json").include).toContain(
+      "../global.d.ts",
+    );
 
-    expect(read("tsconfig.tests.dist.json").include).toContain("global.d.ts");
-
-    const without = await syncProject(input);
+    const without = await syncProject(withDist);
 
     for (const file of [
-      "tsconfig.src.json",
-      "tsconfig.tests.json",
-      "tsconfig.tests.dist.json",
+      "src/tsconfig.json",
+      "tests/tsconfig.json",
+      "tests/tsconfig.dist.json",
     ]) {
-      expect(without(file).include).not.toContain("global.d.ts");
+      expect(without(file).include).not.toContain("../global.d.ts");
     }
   });
 
@@ -330,7 +311,7 @@ describe("produceTsconfigInclude", () => {
       { "src/web/a.tsx": "" },
     );
 
-    expect(listProgramFiles("tsconfig.web.json")).toEqual([
+    expect(listProgramFiles("src/web/tsconfig.json")).toEqual([
       "src/web/app.ts",
       "src/web/pages/home.ts",
     ]);
@@ -355,31 +336,31 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    const tsconfig = read("tsconfig.src.json");
+    const tsconfig = read("src/tsconfig.json");
 
-    expect(tsconfig.include).toContain("src/**/*.tsx");
+    expect(tsconfig.include).toContain("**/*.tsx");
 
     expect(tsconfig.compilerOptions).toMatchObject({
       jsx: "preserve",
       jsxImportSource: "solid-js",
     });
 
-    expect(read("tsconfig.tests.json").include).not.toContain("tests/**/*.tsx");
+    expect(read("tests/tsconfig.json").include).not.toContain("**/*.tsx");
 
-    expect(read("tsconfig.tests.json").compilerOptions.jsx).toBe("preserve");
+    expect(read("tests/tsconfig.json").compilerOptions.jsx).toBe("preserve");
   });
 
   test("removes the JSX keys of a dropped flavour", async () => {
     const read = await syncProject(
       {},
       {
-        "tsconfig.src.json": '{ "compilerOptions": { "jsx": "preserve", "jsxImportSource": "solid-js" } }',
+        "src/tsconfig.json": '{ "compilerOptions": { "jsx": "preserve", "jsxImportSource": "solid-js" } }',
       },
     );
 
-    expect(read("tsconfig.src.json").compilerOptions).not.toHaveProperty("jsx");
+    expect(read("src/tsconfig.json").compilerOptions).not.toHaveProperty("jsx");
 
-    expect(read("tsconfig.src.json").compilerOptions).not.toHaveProperty(
+    expect(read("src/tsconfig.json").compilerOptions).not.toHaveProperty(
       "jsxImportSource",
     );
   });
@@ -412,26 +393,21 @@ describe("produceTsconfigInclude", () => {
             },
           ],
           tsconfig: {
-            include: { exclude: ["src/**/*.cts"] },
+            include: { exclude: ["**/*.cts"] },
           },
         },
       },
     });
 
-    expect(read("tsconfig.src.json").include).toEqual([
-      "src/**/*.ts",
-      "src/**/*.mts",
-    ]);
+    expect(read("src/tsconfig.json").include).toEqual(["**/*.ts", "**/*.mts"]);
   });
 
   test("excludes fixtures from the tests tsconfig only", async () => {
     const read = await syncProject({});
 
-    expect(read("tsconfig.tests.json").exclude).toEqual([
-      "tests/**/fixtures/**",
-    ]);
+    expect(read("tests/tsconfig.json").exclude).toEqual(["**/fixtures/**"]);
 
-    expect(read("tsconfig.src.json").exclude).toBeUndefined();
+    expect(read("src/tsconfig.json").exclude).toBeUndefined();
   });
 
   test("excludes another environment's placement nested in the environment's directories", async () => {
@@ -446,7 +422,7 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    expect(read("tsconfig.src.json").exclude).toEqual(["src/server/**"]);
+    expect(read("src/tsconfig.json").exclude).toEqual(["server/**"]);
   });
 
   test("keeps the environment's directory placements nested in another environment's placement", async () => {
@@ -460,13 +436,13 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    expect(listProgramFiles("tsconfig.src.json")).toEqual([
+    expect(listProgramFiles("src/tsconfig.json")).toEqual([
       "src/index.ts",
       "src/web/legacy/deep/older.ts",
       "src/web/legacy/old.ts",
     ]);
 
-    expect(listProgramFiles("tsconfig.web.json")).toEqual([
+    expect(listProgramFiles("src/web/tsconfig.json")).toEqual([
       "src/web/app.ts",
       "src/web/pages/home.ts",
     ]);
@@ -483,7 +459,7 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    expect(listProgramFiles("tsconfig.web.json")).toEqual([
+    expect(listProgramFiles("src/web/tsconfig.json")).toEqual([
       "src/web/app.ts",
       "src/web/pages/home.ts",
     ]);
@@ -503,7 +479,7 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    expect(listProgramFiles("tsconfig.src.json")).toEqual([
+    expect(listProgramFiles("src/tsconfig.json")).toEqual([
       "src/index.ts",
       "src/web/pages/kept.ts",
     ]);
@@ -526,12 +502,12 @@ describe("produceTsconfigInclude", () => {
 
     const whole = await syncProject(layered, files);
 
-    expect(whole("tsconfig.scripts.json").include).toEqual([
-      "scripts/**/*.ts",
-      "admin/env.d.ts",
+    expect(whole("scripts/tsconfig.json").include).toEqual([
+      "**/*.ts",
+      "../admin/env.d.ts",
     ]);
 
-    expect(whole("tsconfig.src.json").include).toEqual(["src/**/*.ts"]);
+    expect(whole("src/tsconfig.json").include).toEqual(["**/*.ts"]);
 
     const scoped = await syncProject(layered, {
       ...files,
@@ -542,9 +518,7 @@ describe("produceTsconfigInclude", () => {
       }),
     });
 
-    expect(scoped("tsconfig.scripts.json").include).toEqual([
-      "scripts/**/*.ts",
-    ]);
+    expect(scoped("scripts/tsconfig.json").include).toEqual(["**/*.ts"]);
   });
 
   test("leaves out the declarations at a directory the importer's grants do not list, its environment importable through another", async () => {
@@ -568,9 +542,9 @@ describe("produceTsconfigInclude", () => {
       },
     );
 
-    expect(read("tsconfig.scripts.json").include).toEqual([
-      "scripts/**/*.ts",
-      "src/env.d.ts",
+    expect(read("scripts/tsconfig.json").include).toEqual([
+      "**/*.ts",
+      "../src/env.d.ts",
     ]);
   });
 
@@ -626,11 +600,11 @@ describe("produceTsconfigInclude", () => {
       await config.context.filesystem.flush();
 
       const include: readonly string[] = JSON.parse(
-        project.read("packages/app/tsconfig.src.json"),
+        project.read("packages/app/src/tsconfig.json"),
       ).include;
 
       expect(include.filter((glob) => glob.endsWith("env.d.ts"))).toEqual(
-        expected.map((file) => `../../${file}`),
+        expected.map((file) => `../../../${file}`),
       );
     },
   );

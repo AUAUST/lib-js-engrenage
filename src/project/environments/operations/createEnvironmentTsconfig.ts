@@ -6,20 +6,19 @@ import {
   resolveTsconfig,
   type ResolvedEnvironmentTsconfig,
   type ResolvedEnvironmentTsconfigOption,
-  type TsconfigKey,
 } from "#project/tsconfig";
 import type { File } from "#types";
 
 /**
- * The tsconfig of `key` from its resolved option, its `path` located on first
- * read; `file` is `undefined` when sync manages none.
+ * The tsconfig of a resolved option, its unset `path` defaulting to `defaultFile`
+ * and located on first read; `file` is `undefined` when sync manages none.
  */
 export function createEnvironmentTsconfig(
   config: ConfigResolver,
-  key: TsconfigKey,
   option: ResolvedEnvironmentTsconfigOption,
+  defaultFile: File,
 ): ResolvedEnvironmentTsconfig {
-  const { location, ...resolved } = resolveTsconfig(key, option);
+  const { location, ...resolved } = resolveTsconfig(option, defaultFile);
 
   function path(): Promise<File | undefined> {
     return location === undefined

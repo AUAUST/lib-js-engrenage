@@ -110,12 +110,12 @@ describe("produceTsconfigPaths", () => {
     const { read } = await syncProject({
       tests: {
         dist: {
-          tsconfig: { path: "tsconfig.tests.dist.json" },
+          tsconfig: {},
         },
       },
     });
 
-    expect(read("tsconfig.tests.dist.json").compilerOptions.paths).toEqual({});
+    expect(read("tests/tsconfig.dist.json").compilerOptions.paths).toEqual({});
   });
 
   test("writes empty paths in a workspace tsconfig extending the base one", async () => {
@@ -154,14 +154,14 @@ describe("produceTsconfigPaths", () => {
 
     await config.context.filesystem.flush();
 
-    const theme = JSON.parse(project.read("theme/tsconfig.src.json"));
+    const theme = JSON.parse(project.read("theme/src/tsconfig.json"));
 
-    expect(theme.extends).toBe("../tsconfig.json");
+    expect(theme.extends).toBe("../../tsconfig.json");
 
     expect(theme.compilerOptions.paths).toEqual({});
 
     expect(
-      JSON.parse(project.read("tsconfig.src.json")).compilerOptions,
+      JSON.parse(project.read("src/tsconfig.json")).compilerOptions,
     ).not.toHaveProperty("paths");
   });
 });

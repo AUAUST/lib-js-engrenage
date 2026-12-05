@@ -1,6 +1,9 @@
 purpose: "Generated tsconfigs: checks, variant resolution and shipped type declarations."
 taps:
   - {id: BL-e32b84, at: 2026-12-04T10:55:55Z, note: tsconfig stubs (#1142) now record the files sync wrote under the tsconfig#stubs part of .engrenage/sync.json; instance tsconfigs could reuse that record}
+  - {id: BL-1de1b3, at: 2026-12-05T21:41:55Z, note: "Environment tsconfigs moving into their directories: #1171"}
+  - {id: BL-f2ab97, at: 2026-12-05T21:41:55Z, note: "Environment tsconfigs moving into their directories: #1171"}
+  - {id: BL-1de1b3, at: 2026-12-05T22:03:40Z, note: "#1171 replaces stubs with environment tsconfigs in their directories; a published workspace shipping an environment directory still ships its tsconfig.json, which extends an unpublished root tsconfig"}
 entries:
   - id: BL-540ba1
     title: Generate the `src.apis` declarations at build time instead of committing them.
@@ -154,3 +157,13 @@ entries:
     facts:
       - Sync derives files, with stub negations, for the root package only; workspace package.json files is never synced (#1142)
     created: 2026-12-04T11:03:34Z
+  - id: BL-25ae59
+    title: The library tsconfig preset roots outDir at ${configDir}, now each environment directory rather than the scope root
+    sites:
+      - data/tsconfig/library.json
+      - src/tools/typescript/operations/produceTsconfigOutDir.ts
+    want: Environment tsconfigs inherit the outDir the scope root would give them
+    facts:
+      - 'library.json sets outDir "${configDir}/dist" and rootDir "${configDir}"; ${configDir} is the leaf tsconfig directory, src/ since #1171; source: data/tsconfig/library.json'
+      - "produceTsconfigRootDir overrides rootDir; outDir is overridden only for build.outDir on the root src tsconfig, so other environment tsconfigs inherit <dir>/dist; source: #1171 change"
+    created: 2026-12-05T22:19:08Z

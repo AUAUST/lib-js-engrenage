@@ -12,7 +12,6 @@ export { syncWorkspaceFiles } from "#tools/typescript/setup/syncWorkspaceFiles.t
 export { resolvePathAliases } from "#project/tsconfig";
 export { createLibraryCompiler } from "#tools/typescript/operations/createLibraryCompiler.ts";
 export { formatModule } from "#tools/typescript/operations/formatModule.ts";
-export { listTsconfigStubs } from "#tools/typescript/operations/listTsconfigStubs.ts";
 export { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
 export { resolveDistTsconfig } from "#tools/typescript/operations/resolveDistTsconfig.ts";
 export { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile.ts";

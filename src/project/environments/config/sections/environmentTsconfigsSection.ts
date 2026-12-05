@@ -5,6 +5,7 @@ import { environmentsSchema } from "#project/environments/config/schemas/environ
 import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
 import { createEnvironmentTsconfig } from "#project/environments/operations/createEnvironmentTsconfig.ts";
 import { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
+import { toDefaultTsconfigFile } from "#project/environments/utils/toDefaultTsconfigFile.ts";
 import type { ConfigResolver } from "#project/config";
 import type { ResolvedEnvironmentTsconfig } from "#project/tsconfig";
 
@@ -36,7 +37,9 @@ export const environmentTsconfigsSection = declareSection({
 
     return freeze(
       record(
-        withTsconfig.map(({ name }) => {
+        withTsconfig.map((registration) => {
+          const { name } = registration;
+
           const path = `environments.${name}.tsconfig`;
 
           const option = environmentTsconfigSchema.resolve(
@@ -47,7 +50,11 @@ export const environmentTsconfigsSection = declareSection({
 
           return [
             name,
-            createEnvironmentTsconfig(config, name, option),
+            createEnvironmentTsconfig(
+              config,
+              option,
+              toDefaultTsconfigFile(name, registration),
+            ),
           ] as const;
         }),
       ),

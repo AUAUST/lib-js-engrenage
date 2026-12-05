@@ -9,6 +9,7 @@ export { findFileExtension } from "#project/environments/utils/findFileExtension
 export { getOptionsKey } from "#project/environments/utils/getOptionsKey.ts";
 export { listLanguageFiles } from "#project/environments/utils/listLanguageFiles.ts";
 export { readInputDirs } from "#project/environments/utils/readInputDirs.ts";
+export { toDefaultTsconfigFile } from "#project/environments/utils/toDefaultTsconfigFile.ts";
 // @end
 
 // @barrel ports

@@ -61,7 +61,20 @@ async function syncWithoutBaseline(
     expect.stringContaining("environments.src.execution.syntax is not set"),
   );
 
-  return JSON.parse(project.read("tsconfig.src.json")).compilerOptions;
+  return JSON.parse(project.read("src/tsconfig.json")).compilerOptions;
+}
+
+function parseSourceTsconfig(root: string) {
+  return getParsedCommandLineOfConfigFile(
+    join(root, "src/tsconfig.json"),
+    undefined,
+    {
+      ...sys,
+      onUnRecoverableConfigFileDiagnostic({ messageText }) {
+        throw new Error(flattenDiagnosticMessageText(messageText, "\n"));
+      },
+    },
+  );
 }
 
 describe("runtime tsconfig fields", () => {
@@ -74,7 +87,7 @@ describe("runtime tsconfig fields", () => {
       },
     });
 
-    const options = read("tsconfig.src.json");
+    const options = read("src/tsconfig.json");
 
     expect(options.lib).toEqual([
       "es2021",
@@ -105,7 +118,7 @@ describe("runtime tsconfig fields", () => {
       },
     });
 
-    const options = read("tsconfig.src.json");
+    const options = read("src/tsconfig.json");
 
     expect(options.lib).toEqual([
       "es2022",
@@ -130,7 +143,7 @@ describe("runtime tsconfig fields", () => {
       },
     });
 
-    expect(read("tsconfig.bin.json")).toEqual(
+    expect(read("bin/tsconfig.json")).toEqual(
       expect.objectContaining({
         target: "ESNext",
         lib: ["ESNext"],
@@ -153,7 +166,7 @@ describe("runtime tsconfig fields", () => {
       },
     });
 
-    const { lib } = read("tsconfig.src.json");
+    const { lib } = read("src/tsconfig.json");
 
     expect(lib).toContain("esnext.array");
     expect(lib).not.toContain("es2023.intl");
@@ -164,7 +177,7 @@ describe("runtime tsconfig fields", () => {
       "package.json": "{}",
       "src/index.ts": "",
       "tsconfig.json": "{}",
-      "tsconfig.src.json": JSON.stringify({
+      "src/tsconfig.json": JSON.stringify({
         compilerOptions: {
           noLib: true,
           lib: null,
@@ -183,7 +196,7 @@ describe("runtime tsconfig fields", () => {
     await config.context.filesystem.flush();
 
     const options = JSON.parse(
-      project.read("tsconfig.src.json"),
+      project.read("src/tsconfig.json"),
     ).compilerOptions;
 
     expect(options).not.toHaveProperty("noLib");
@@ -258,7 +271,7 @@ describe("runtime tsconfig fields", () => {
       reporter,
     );
 
-    expect(read("tsconfig.src.json").types).toEqual([
+    expect(read("src/tsconfig.json").types).toEqual([
       "@auaust/engrenage/apis/timers",
     ]);
 
@@ -274,7 +287,7 @@ describe("runtime tsconfig fields", () => {
       },
     });
 
-    expect(earlier("tsconfig.src.json").types).toEqual([
+    expect(earlier("src/tsconfig.json").types).toEqual([
       "@auaust/engrenage/apis/float16",
       "@auaust/engrenage/apis/timers",
     ]);
@@ -285,7 +298,7 @@ describe("runtime tsconfig fields", () => {
       "package.json": "{}",
       "src/index.ts": "",
       "tsconfig.json": "{}",
-      "tsconfig.src.json": JSON.stringify({
+      "src/tsconfig.json": JSON.stringify({
         compilerOptions: {
           noLib: true,
           lib: null,
@@ -300,16 +313,7 @@ describe("runtime tsconfig fields", () => {
     expect(options).not.toHaveProperty("noLib");
     expect(options).not.toHaveProperty("lib");
 
-    const parsed = getParsedCommandLineOfConfigFile(
-      join(project.root, "tsconfig.src.json"),
-      undefined,
-      {
-        ...sys,
-        onUnRecoverableConfigFileDiagnostic({ messageText }) {
-          throw new Error(flattenDiagnosticMessageText(messageText, "\n"));
-        },
-      },
-    );
+    const parsed = parseSourceTsconfig(project.root);
 
     expect(parsed?.errors.map(({ code }) => code)).not.toContain(5053);
   });
@@ -333,16 +337,7 @@ describe("runtime tsconfig fields", () => {
       project,
     );
 
-    const parsed = getParsedCommandLineOfConfigFile(
-      join(project.root, "tsconfig.src.json"),
-      undefined,
-      {
-        ...sys,
-        onUnRecoverableConfigFileDiagnostic({ messageText }) {
-          throw new Error(flattenDiagnosticMessageText(messageText, "\n"));
-        },
-      },
-    );
+    const parsed = parseSourceTsconfig(project.root);
 
     expect(parsed?.options.noLib).toBeUndefined();
     expect(parsed?.options.lib).toContain("lib.es2021.d.ts");
@@ -385,7 +380,7 @@ describe("runtime tsconfig fields", () => {
       "package.json": "{}",
       "src/index.ts": "",
       "tsconfig.json": "{}",
-      "tsconfig.src.json": JSON.stringify({
+      "src/tsconfig.json": JSON.stringify({
         compilerOptions: { lib: ["ES2022"] },
       }),
     });
@@ -434,10 +429,10 @@ describe("runtime tsconfig fields", () => {
       },
     });
 
-    const { lib } = browser("tsconfig.src.json");
+    const { lib } = browser("src/tsconfig.json");
 
     expect(lib).toEqual([
-      ...isomorphic("tsconfig.src.json").lib,
+      ...isomorphic("src/tsconfig.json").lib,
       "DOM",
       "DOM.Iterable",
     ]);
@@ -481,7 +476,7 @@ describe("runtime tsconfig fields", () => {
       },
     });
 
-    expect(read("tsconfig.src.json").target).toBe("ES2022");
+    expect(read("src/tsconfig.json").target).toBe("ES2022");
   });
 
   test("switches the fields when the runtime changes", async () => {
@@ -509,7 +504,7 @@ describe("runtime tsconfig fields", () => {
       project,
     );
 
-    expect(read("tsconfig.src.json")).toMatchObject({
+    expect(read("src/tsconfig.json")).toMatchObject({
       target: "ESNext",
       lib: ["ESNext"],
       types: ["node"],
@@ -525,12 +520,12 @@ describe("runtime tsconfig fields", () => {
       },
     });
 
-    expect(read("tsconfig.src.json").types).toEqual([
+    expect(read("src/tsconfig.json").types).toEqual([
       "@auaust/engrenage/apis/timers",
       "@auaust/engrenage/apis/crypto",
     ]);
 
-    expect(read("tsconfig.bin.json").types).toEqual(["node"]);
+    expect(read("bin/tsconfig.json").types).toEqual(["node"]);
   });
 
   test("rejects unknown API groups and Node sources", async () => {
@@ -574,7 +569,7 @@ describe("runtime tsconfig fields", () => {
         },
       });
 
-      expect(read("tsconfig.src.json").types ?? []).not.toContainEqual(
+      expect(read("src/tsconfig.json").types ?? []).not.toContainEqual(
         expect.stringContaining("@auaust/engrenage/apis/"),
       );
     },
@@ -627,11 +622,11 @@ describe("workspace environment tsconfig fields", () => {
       project,
     );
 
-    expect(read("tsconfig.src.json").types).toEqual([
+    expect(read("src/tsconfig.json").types).toEqual([
       "@auaust/engrenage/apis/timers",
     ]);
 
-    expect(read("theme/tsconfig.src.json").types ?? []).not.toContainEqual(
+    expect(read("theme/src/tsconfig.json").types ?? []).not.toContainEqual(
       expect.stringContaining("@auaust/engrenage/apis/"),
     );
   });
@@ -670,7 +665,7 @@ describe("workspace environment tsconfig fields", () => {
       project,
     );
 
-    expect(read("theme/tsconfig.src.json").types).toEqual([
+    expect(read("theme/src/tsconfig.json").types).toEqual([
       "@auaust/engrenage/apis/timers",
     ]);
   });

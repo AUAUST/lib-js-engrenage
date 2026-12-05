@@ -76,6 +76,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-04T21:38:25Z, note: "grep --include=*.ts unquoted under zsh, again"}
   - {id: FR-b27eb4, at: 2026-12-05T21:06:37Z, note: auto mode denies issue publish}
   - {id: FR-ba7d58, at: 2026-12-05T21:11:27Z, note: planning issue publish}
+  - {id: FR-98ed18, at: 2026-12-05T22:20:14Z, note: grep --include glob under zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1357,3 +1358,8 @@ entries:
     tried: measuring in engrenage itself
     stopped: repo locks typescript-eslint 8.72, lacking the 8.74 path; read 8.74 source from the tarball instead
     created: 2026-12-05T21:26:48Z
+  - id: FR-b63156
+    subject: BSD sed basic regex alternation
+    tried: sed -e with \| alternation to rename paths
+    stopped: matched nothing silently; reran with sed -E
+    created: 2026-12-05T22:03:39Z

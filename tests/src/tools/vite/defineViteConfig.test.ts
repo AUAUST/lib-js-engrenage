@@ -271,7 +271,7 @@ describe("defineViteConfig", () => {
       expect(layered.test?.typecheck?.tsconfig).toBe(
         join(
           root,
-          mode === "build" ? "tsconfig.tests.dist.json" : "tsconfig.tests.json",
+          mode === "build" ? "tests/tsconfig.dist.json" : "tests/tsconfig.json",
         ),
       );
     }

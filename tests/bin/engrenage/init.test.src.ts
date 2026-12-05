@@ -182,6 +182,7 @@ describe("engrenage init", () => {
         private: true,
         imports: {
           "#package.json": "./package.json",
+          "#tooling/*": "./tooling/*",
         },
         scripts: {
           prepare: "pnpm engrenage link --restore",
@@ -250,7 +251,7 @@ describe("engrenage init", () => {
     expect(JSON.parse(project.read("tsconfig.json"))).toEqual({
       extends: "@auaust/engrenage/tsconfig/base.json",
       files: [],
-      references: [{ path: "./tsconfig.tooling.json" }],
+      references: [{ path: "./tooling/tsconfig.json" }],
       compilerOptions: { allowImportingTsExtensions: true, noEmit: true },
     });
 
@@ -608,19 +609,19 @@ describe("engrenage init", () => {
         extends: "@auaust/engrenage/tsconfig/library.json",
         files: [],
         references: [
-          { path: "./tsconfig.src.json" },
-          { path: "./tsconfig.tooling.json" },
+          { path: "./src/tsconfig.json" },
+          { path: "./tooling/tsconfig.json" },
         ],
         compilerOptions: { allowImportingTsExtensions: true, noEmit: true },
       });
 
       expect(project.read("src/index.ts")).toBe("export {};\n");
 
-      expect(JSON.parse(project.read("tsconfig.src.json"))).toMatchObject({
-        extends: "./tsconfig.json",
+      expect(JSON.parse(project.read("src/tsconfig.json"))).toMatchObject({
+        extends: "../tsconfig.json",
       });
 
-      expect(existsSync(project.resolve("tsconfig.tests.dist.json"))).toBe(
+      expect(existsSync(project.resolve("tests/tsconfig.dist.json"))).toBe(
         false,
       );
 

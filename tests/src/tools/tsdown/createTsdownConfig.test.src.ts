@@ -919,15 +919,15 @@ describe("createTsdownConfig", () => {
         files: [],
         references: [
           {
-            path: "./tsconfig.src.json",
+            path: "./src/tsconfig.json",
           },
         ],
       },
       files: {
-        "tsconfig.src.json": JSON.stringify({
-          extends: "./tsconfig.json",
-          compilerOptions: { composite: true },
-          include: ["src"],
+        "src/tsconfig.json": JSON.stringify({
+          extends: "../tsconfig.json",
+          compilerOptions: { composite: true, rootDir: ".." },
+          include: ["."],
         }),
         "src/index.ts": "export const value = 1;\n",
       },
@@ -944,7 +944,7 @@ describe("createTsdownConfig", () => {
     );
 
     expect((await tsdownConfig).dts).toMatchObject({
-      tsconfig: project.resolve("tsconfig.src.json"),
+      tsconfig: project.resolve("src/tsconfig.json"),
     });
 
     await build({

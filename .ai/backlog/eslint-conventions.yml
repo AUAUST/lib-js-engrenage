@@ -223,3 +223,12 @@ entries:
     facts:
       - rules/tests.md forbids fixed-delay waits in prose only (#1089 writer pass)
     created: 2026-11-30T11:05:42Z
+  - id: BL-cbb7bf
+    title: Running ESLint directly on the repository fails while loading eslint.config.ts
+    sites:
+      - src/tools/typescript/utils/listTypescriptExtensions.ts
+    want: Editors and the plain ESLint CLI load the config as the engrenage command does
+    facts:
+      - '`pnpm exec eslint src/constants.ts` throws "Cannot read properties of undefined (reading typescriptOptionsSchema)" in listTypescriptExtensions, at d2bf597fb and with #1171 work; source: run on 2026-12-05'
+      - "`pnpm engrenage eslint` loads the same config without error; source: #1171 worker report"
+    created: 2026-12-05T22:19:00Z

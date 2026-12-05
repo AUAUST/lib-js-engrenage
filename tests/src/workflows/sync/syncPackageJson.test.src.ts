@@ -57,7 +57,7 @@ const library = `{
 }`;
 
 describe("syncPackageJson", () => {
-  test("writes the runtime, engines, bin and files fields from the config, leaving out the tsconfig stubs of shipped directories", async () => {
+  test("writes the runtime, engines, bin and files fields from the config, leaving out the environment tsconfigs of shipped directories", async () => {
     const { manifest } = await sync(
       library,
       {

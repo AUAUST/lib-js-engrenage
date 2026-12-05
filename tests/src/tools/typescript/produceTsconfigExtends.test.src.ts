@@ -37,7 +37,7 @@ describe("produceTsconfigExtends", () => {
       "@auaust/engrenage/tsconfig/library.json",
     );
 
-    expect(read("tsconfig.src.json")).toBe("./tsconfig.json");
+    expect(read("src/tsconfig.json")).toBe("../tsconfig.json");
   });
 
   test("extends the base tsconfig without preset", async () => {
@@ -69,8 +69,8 @@ describe("produceTsconfigExtends", () => {
       },
     });
 
-    expect(read("tsconfig.src.json")).toEqual([
-      "./tsconfig.json",
+    expect(read("src/tsconfig.json")).toEqual([
+      "../tsconfig.json",
       "./custom.json",
     ]);
   });
@@ -80,7 +80,7 @@ describe("produceTsconfigExtends", () => {
       {
         tests: {
           dist: {
-            tsconfig: { path: "tsconfig.tests.dist.json" },
+            tsconfig: {},
           },
         },
       },
@@ -89,6 +89,6 @@ describe("produceTsconfigExtends", () => {
       },
     );
 
-    expect(read("tsconfig.tests.dist.json")).toBe("./tsconfig.tests.json");
+    expect(read("tests/tsconfig.dist.json")).toBe("./tsconfig.json");
   });
 });

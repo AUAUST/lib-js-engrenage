@@ -197,6 +197,7 @@ eslint-conventions:
     - BL-a80625
     - BL-8237ee
     - BL-7b52f2
+    - BL-cbb7bf
 eslint-import-context:
   purpose: Upstream eslint-import-context dependency and type issues.
   entries:
@@ -429,6 +430,7 @@ structure:
     - BL-afe1e7
     - BL-71b640
     - BL-a9b5db
+    - BL-699687
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:
@@ -516,6 +518,7 @@ typescript:
     - BL-c94453
     - BL-f2ab97
     - BL-1de1b3
+    - BL-25ae59
 utils:
   purpose: Shared helpers and their placement.
   entries:

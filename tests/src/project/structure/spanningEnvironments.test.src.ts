@@ -78,7 +78,7 @@ describe("namespaces spanning several environments", () => {
       "./admin/ui/*",
     );
 
-    expect(listDiagnostics(project.resolve("tsconfig.tests.json"))).toEqual([]);
+    expect(listDiagnostics(project.resolve("tests/tsconfig.json"))).toEqual([]);
 
     loadConfig.refresh(project.root);
 

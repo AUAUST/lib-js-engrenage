@@ -71,7 +71,7 @@ export const testsSchema = declareObject(
             "Options of the tsconfig that checks the tests against the built output (`engrenage typecheck:dist`).",
             "`false` manages none.",
           ],
-          explain: "`tsconfig.tests.dist.json` extending the tests tsconfig, not referenced by the base one; none without the `published` trait",
+          explain: "`tsconfig.dist.json` in the first directory of the tests environment, extending the tests tsconfig, not referenced by the base one; none without the `published` trait",
           managed(context: { readonly published: boolean }) {
             return context.published;
           },

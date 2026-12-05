@@ -400,3 +400,8 @@ entries:
     happened: gatherer returned its report as final message, skipping the briefed Report path
     expected: report written at the briefed path
     created: 2026-12-05T20:58:16Z
+  - id: IL-dd31d9
+    subject: issue left open past its Done when
+    happened: "debugger session committed a fix meeting #1169 Done when as Towards, kept it open for causes it then filed as follow-ups #1170 #1171"
+    expected: commit with Closes once Done when is met, remaining causes going to follow-ups
+    created: 2026-12-05T21:48:15Z

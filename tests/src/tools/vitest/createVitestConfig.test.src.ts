@@ -75,7 +75,7 @@ describe("createVitestConfig", () => {
         },
         typecheck: {
           exclude: [...configDefaults.exclude, "tests/**/fixtures/**"],
-          tsconfig: join(root, "tsconfig.tests.json"),
+          tsconfig: join(root, "tests/tsconfig.json"),
         },
       },
     });
@@ -147,11 +147,11 @@ describe("createVitestConfig", () => {
     });
 
     expect((await vitestConfig).tsconfig).toBe(
-      join(root, "tsconfig.tests.dist.json"),
+      join(root, "tests/tsconfig.dist.json"),
     );
 
     expect((await vitestConfig).test?.typecheck?.tsconfig).toBe(
-      join(root, "tsconfig.tests.dist.json"),
+      join(root, "tests/tsconfig.dist.json"),
     );
 
     expect((await vitestConfig).resolve?.tsconfigPaths).toBe(false);
@@ -172,7 +172,7 @@ describe("createVitestConfig", () => {
         mode: "build",
       });
     }).rejects.toThrow(
-      "The dist tsconfig tsconfig.tests.dist.json does not exist",
+      "The dist tsconfig tests/tsconfig.dist.json does not exist",
     );
   });
 
@@ -255,8 +255,8 @@ describe("createVitestConfig type checking", () => {
     const project = createTemporaryProject({
       "package.json": '{ "name": "project", "type": "module" }',
       "engrenage.config.ts": "export default {};\n",
-      "tsconfig.json": '{ "files": [], "references": [{ "path": "./tsconfig.tests.json" }] }',
-      "tsconfig.tests.json": '{ "compilerOptions": { "strict": true, "noEmit": true, "composite": true, "noEmitOnError": false, "types": [] }, "include": ["tests"] }',
+      "tsconfig.json": '{ "files": [], "references": [{ "path": "./tests/tsconfig.json" }] }',
+      "tests/tsconfig.json": '{ "compilerOptions": { "strict": true, "noEmit": true, "composite": true, "noEmitOnError": false, "types": [] }, "include": ["."] }',
       "tests/failing.test.ts": 'import { expectTypeOf, test } from "vitest";\ntest("failing", () => {\n  expectTypeOf<string>().toEqualTypeOf<number>();\n});\n',
       "tests/passing.test.ts": 'import { expectTypeOf, test } from "vitest";\ntest("passing", () => {\n  expectTypeOf<number>().toEqualTypeOf<number>();\n});\n',
       "tests/fixtures/ignored.test.ts": 'import { expectTypeOf, test } from "vitest";\ntest("ignored", () => {\n  expectTypeOf<string>().toEqualTypeOf<number>();\n});\n',
@@ -283,7 +283,7 @@ describe("createVitestConfig type checking", () => {
     });
 
     expect(vitestConfig.test?.typecheck?.tsconfig).toBe(
-      project.resolve("tsconfig.tests.json"),
+      project.resolve("tests/tsconfig.json"),
     );
 
     const vitest = await startVitest(

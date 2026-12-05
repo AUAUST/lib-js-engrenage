@@ -43,15 +43,15 @@ describe("filesystem.format", () => {
 
     await config.context.filesystem.flush();
 
-    const content = project.read("tsconfig.src.json");
+    const content = project.read("src/tsconfig.json");
 
-    expect(content).toContain('"include": ["src/**/*.ts"');
+    expect(content).toContain('"include": ["**/*.ts"');
 
     expect(content).toBe(
       await (
         await import("prettier")
       ).format(content, {
-        filepath: "tsconfig.src.json",
+        filepath: "src/tsconfig.json",
       }),
     );
   });

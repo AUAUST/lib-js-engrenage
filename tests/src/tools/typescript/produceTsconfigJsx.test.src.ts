@@ -100,12 +100,12 @@ describe("produceTsconfigJsx", () => {
   test("gives an environment the JSX settings of another environment whose modules it may import", async () => {
     const { read, listDiagnosticCodes } = await syncProject({});
 
-    expect(read("tsconfig.tests.json").compilerOptions).toMatchObject({
+    expect(read("tests/tsconfig.json").compilerOptions).toMatchObject({
       jsx: "react-jsx",
       jsxImportSource: "preact",
     });
 
-    expect(listDiagnosticCodes("tsconfig.tests.json")).not.toContain(jsxNotSet);
+    expect(listDiagnosticCodes("tests/tsconfig.json")).not.toContain(jsxNotSet);
   });
 
   test("gives an environment no JSX settings from a directory above its own in the namespace's root layers", async () => {
@@ -120,18 +120,18 @@ describe("produceTsconfigJsx", () => {
       },
     );
 
-    expect(read("tsconfig.src.json").compilerOptions).not.toHaveProperty("jsx");
+    expect(read("src/tsconfig.json").compilerOptions).not.toHaveProperty("jsx");
 
-    expect(read("tsconfig.src.json").compilerOptions).not.toHaveProperty(
+    expect(read("src/tsconfig.json").compilerOptions).not.toHaveProperty(
       "jsxImportSource",
     );
 
-    expect(read("tsconfig.admin.json").compilerOptions).toMatchObject({
+    expect(read("admin/tsconfig.json").compilerOptions).toMatchObject({
       jsx: "react-jsx",
       jsxImportSource: "preact",
     });
 
-    expect(read("tsconfig.tests.json").compilerOptions).toMatchObject({
+    expect(read("tests/tsconfig.json").compilerOptions).toMatchObject({
       jsx: "react-jsx",
       jsxImportSource: "preact",
     });
@@ -164,12 +164,12 @@ describe("produceTsconfigJsx", () => {
     );
 
     expect(
-      scoped.read("tsconfig.scripts.json").compilerOptions,
+      scoped.read("scripts/tsconfig.json").compilerOptions,
     ).not.toHaveProperty("jsxImportSource");
 
     const whole = await syncProject({}, files, layered);
 
-    expect(whole.read("tsconfig.scripts.json").compilerOptions).toMatchObject({
+    expect(whole.read("scripts/tsconfig.json").compilerOptions).toMatchObject({
       jsxImportSource: "preact",
     });
   });
@@ -227,7 +227,7 @@ describe("produceTsconfigJsx", () => {
     await config.context.filesystem.flush();
 
     expect(
-      JSON.parse(project.read("packages/app/tsconfig.src.json"))
+      JSON.parse(project.read("packages/app/src/tsconfig.json"))
         .compilerOptions,
     ).toMatchObject({
       jsx: "react-jsx",
@@ -235,7 +235,7 @@ describe("produceTsconfigJsx", () => {
     });
 
     expect(
-      JSON.parse(project.read("tsconfig.src.json")).compilerOptions,
+      JSON.parse(project.read("src/tsconfig.json")).compilerOptions,
     ).not.toHaveProperty("jsx");
   });
 

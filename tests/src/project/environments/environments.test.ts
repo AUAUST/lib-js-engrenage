@@ -262,16 +262,16 @@ describe("environment tsconfigs", () => {
     const tsconfigs = await config.resolve("environments.tsconfig");
 
     expect(tsconfigs.src).toMatchObject({
-      file: "tsconfig.src.json",
+      file: "src/tsconfig.json",
       check: true,
     });
 
     expect(tsconfigs.tooling).toMatchObject({
-      file: "tsconfig.tooling.json",
+      file: "tooling/tsconfig.json",
     });
 
     expect((await config.resolve("tests")).dist.tsconfig).toMatchObject({
-      file: "tsconfig.tests.dist.json",
+      file: "tests/tsconfig.dist.json",
       check: false,
     });
   });
@@ -299,7 +299,7 @@ describe("environment tsconfigs", () => {
 
     const { web } = await config.resolve("environments.tsconfig");
 
-    expect(web).toMatchObject({ file: "tsconfig.web.json", check: false });
+    expect(web).toMatchObject({ file: "web/tsconfig.json", check: false });
   });
 
   test("reject a tsconfig on a registration whose preset has none", async () => {

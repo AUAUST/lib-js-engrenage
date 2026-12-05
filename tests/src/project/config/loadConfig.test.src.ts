@@ -209,7 +209,7 @@ describe("loadConfig", () => {
     }).rejects.toThrow("The configured tsconfig.json does not exist");
   });
 
-  test("uses tsconfig.tests.dist.json when present, is undefined when missing and rejects a missing configured dist tsconfig", async () => {
+  test("uses tests/tsconfig.dist.json when present, is undefined when missing and rejects a missing configured dist tsconfig", async () => {
     const root = getFixture("config/custom");
 
     const config = await loadConfig(root);
@@ -220,7 +220,7 @@ describe("loadConfig", () => {
 
     const implicit = createTemporaryProject({
       "engrenage.config.ts": 'export default { preset: "library" };\n',
-      "tsconfig.tests.dist.json": "{}",
+      "tests/tsconfig.dist.json": "{}",
     }).root;
 
     const implicitConfig = await loadConfig(implicit);
@@ -229,7 +229,7 @@ describe("loadConfig", () => {
       await (
         await implicitConfig.resolve("tests")
       ).dist.tsconfig.path,
-    ).toBe(join(implicit, "tsconfig.tests.dist.json"));
+    ).toBe(join(implicit, "tests/tsconfig.dist.json"));
 
     const missing = await loadConfig(
       createTemporaryProject({
@@ -433,7 +433,7 @@ describe("traits", () => {
     });
 
     expect((await library.resolve("tests")).dist.tsconfig.file).toBe(
-      "tsconfig.tests.dist.json",
+      "tests/tsconfig.dist.json",
     );
 
     expect(await app.resolve("traits")).toEqual({ published: false });

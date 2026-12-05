@@ -34,7 +34,7 @@ const files = {
     extends: "./base.json",
     compilerOptions: { strict: true },
   }),
-  "tsconfig.src.json": JSON.stringify({
+  "src/tsconfig.json": JSON.stringify({
     include: ["custom/**/*"],
     compilerOptions: {
       lib: ["dom"],
@@ -46,7 +46,7 @@ const files = {
   }),
 };
 
-const buildInfoFile = "./node_modules/.cache/typescript/tsconfig.src.tsbuildinfo";
+const buildInfoFile = "../node_modules/.cache/typescript/tsconfig.src.tsbuildinfo";
 
 describe("syncTsconfigFiles", () => {
   test("writes managed fields and keeps every other field", async () => {
@@ -54,9 +54,9 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("tsconfig.src.json"))).toEqual({
-      extends: "./tsconfig.json",
-      include: ["src/**/*.ts"],
+    expect(JSON.parse(project.read("src/tsconfig.json"))).toEqual({
+      extends: "../tsconfig.json",
+      include: ["**/*.ts"],
       exclude: ["dist"],
       compilerOptions: {
         target: "ESNext",
@@ -67,18 +67,19 @@ describe("syncTsconfigFiles", () => {
         paths: { "#a": ["./a.ts"] },
         incremental: true,
         tsBuildInfoFile: buildInfoFile,
+        rootDir: "..",
       },
     });
 
     expect(JSON.parse(project.read("tsconfig.json"))).toEqual({
       extends: "@auaust/engrenage/tsconfig/base.json",
       files: [],
-      references: [{ path: "./tsconfig.src.json" }],
+      references: [{ path: "./src/tsconfig.json" }],
       compilerOptions: { ...importExtensions, strict: true },
     });
   });
 
-  test("writes the root tsconfig of a registration outside the built-in names", async () => {
+  test("writes the tsconfig of a registration outside the built-in names in its directory", async () => {
     const { project, config } = await createProject(
       {
         environments: {
@@ -97,13 +98,13 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("tsconfig.web.json")).include).toEqual([
-      "web/**/*.ts",
+    expect(JSON.parse(project.read("web/tsconfig.json")).include).toEqual([
+      "**/*.ts",
     ]);
 
     expect(JSON.parse(project.read("tsconfig.json")).references).toEqual([
-      { path: "./tsconfig.src.json" },
-      { path: "./tsconfig.web.json" },
+      { path: "./src/tsconfig.json" },
+      { path: "./web/tsconfig.json" },
     ]);
   });
 
@@ -129,9 +130,9 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    const tsconfig = JSON.parse(project.read("tsconfig.src.json"));
+    const tsconfig = JSON.parse(project.read("src/tsconfig.json"));
 
-    expect(tsconfig.extends).toBe("./tsconfig.json");
+    expect(tsconfig.extends).toBe("../tsconfig.json");
     expect(tsconfig.include).toEqual(["custom/**/*"]);
 
     expect(tsconfig.compilerOptions).toEqual({
@@ -142,6 +143,7 @@ describe("syncTsconfigFiles", () => {
       moduleResolution: "NodeNext",
       paths: { "#a": ["./a.ts"] },
       incremental: true,
+      rootDir: "..",
     });
   });
 
@@ -165,7 +167,7 @@ describe("syncTsconfigFiles", () => {
     await config.context.filesystem.flush();
 
     expect(
-      JSON.parse(project.read("tsconfig.src.json")).compilerOptions,
+      JSON.parse(project.read("src/tsconfig.json")).compilerOptions,
     ).toEqual({
       target: "ESNext",
       lib: selectEsLibraries("2026-10"),
@@ -175,6 +177,7 @@ describe("syncTsconfigFiles", () => {
       paths: { "#a": ["./a.ts"] },
       incremental: true,
       tsBuildInfoFile: "./custom.tsbuildinfo",
+      rootDir: "..",
       customFlag: { a: 1 },
     });
   });
@@ -216,11 +219,11 @@ describe("syncTsconfigFiles", () => {
         .discard()
         .map(({ file }) => file)
         .sort(),
-    ).toEqual([".engrenage/sync.json", "tsconfig.src.json"]);
+    ).toEqual([".engrenage/sync.json", "src/tsconfig.json"]);
 
     await (await resync(configured({ jsx: "preserve" }))).flush();
 
-    const { compilerOptions } = JSON.parse(project.read("tsconfig.src.json"));
+    const { compilerOptions } = JSON.parse(project.read("src/tsconfig.json"));
 
     expect(compilerOptions).not.toHaveProperty("customFlag");
 
@@ -254,7 +257,7 @@ describe("syncTsconfigFiles", () => {
     await next.context.filesystem.flush();
 
     expect(
-      JSON.parse(project.read("tsconfig.src.json")).compilerOptions.incremental,
+      JSON.parse(project.read("src/tsconfig.json")).compilerOptions.incremental,
     ).toBe(true);
   });
 
@@ -269,13 +272,13 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("tsconfig.src.json")).include).toEqual([
-      "src/**/*.ts",
+    expect(JSON.parse(project.read("src/tsconfig.json")).include).toEqual([
+      "**/*.ts",
     ]);
 
-    expect(() => project.read("tsconfig.tests.json")).toThrow("ENOENT");
+    expect(() => project.read("tests/tsconfig.json")).toThrow("ENOENT");
 
-    expect(() => project.read("tsconfig.scripts.json")).toThrow("ENOENT");
+    expect(() => project.read("scripts/tsconfig.json")).toThrow("ENOENT");
   });
 
   test("removes the tsconfig of an environment without files", async () => {
@@ -287,20 +290,20 @@ describe("syncTsconfigFiles", () => {
         "src/index.ts": "",
         "tsconfig.json": JSON.stringify({
           references: [
-            { path: "./tsconfig.src.json" },
-            { path: "./tsconfig.scripts.json" },
+            { path: "./src/tsconfig.json" },
+            { path: "./scripts/tsconfig.json" },
           ],
         }),
-        "tsconfig.scripts.json": "{}",
+        "scripts/tsconfig.json": "{}",
       },
     );
 
     await config.context.filesystem.flush();
 
-    expect(() => project.read("tsconfig.scripts.json")).toThrow("ENOENT");
+    expect(() => project.read("scripts/tsconfig.json")).toThrow("ENOENT");
 
     expect(JSON.parse(project.read("tsconfig.json")).references).toEqual([
-      { path: "./tsconfig.src.json" },
+      { path: "./src/tsconfig.json" },
     ]);
   });
 
@@ -316,10 +319,10 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(() => project.read("tsconfig.scripts.json")).toThrow("ENOENT");
+    expect(() => project.read("scripts/tsconfig.json")).toThrow("ENOENT");
 
     expect(JSON.parse(project.read("tsconfig.json")).references).toEqual([
-      { path: "./tsconfig.src.json" },
+      { path: "./src/tsconfig.json" },
     ]);
   });
 
@@ -339,8 +342,8 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("tsconfig.probes.json")).include).toEqual(
-      expect.arrayContaining(["probes/inner/**/*.ts"]),
+    expect(JSON.parse(project.read("probes/tsconfig.json")).include).toEqual(
+      expect.arrayContaining(["inner/**/*.ts"]),
     );
   });
 
@@ -356,15 +359,15 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("tsconfig.tooling.json")).include).toEqual(
-      expect.arrayContaining(["*.config.ts"]),
+    expect(JSON.parse(project.read("tooling/tsconfig.json")).include).toEqual(
+      expect.arrayContaining(["../*.config.ts"]),
     );
 
-    expect(() => project.read("tsconfig.scripts.json")).toThrow("ENOENT");
+    expect(() => project.read("scripts/tsconfig.json")).toThrow("ENOENT");
 
     expect(JSON.parse(project.read("tsconfig.json")).references).toEqual([
-      { path: "./tsconfig.src.json" },
-      { path: "./tsconfig.tooling.json" },
+      { path: "./src/tsconfig.json" },
+      { path: "./tooling/tsconfig.json" },
     ]);
   });
 
@@ -385,13 +388,13 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(() => project.read("tsconfig.tests.json")).toThrow("ENOENT");
+    expect(() => project.read("tests/tsconfig.json")).toThrow("ENOENT");
 
-    expect(() => project.read("tsconfig.tests.dist.json")).toThrow("ENOENT");
+    expect(() => project.read("tests/tsconfig.dist.json")).toThrow("ENOENT");
 
-    expect(JSON.parse(project.read("tsconfig.probes.json")).include).toEqual(
-      expect.arrayContaining(["tests/probes/**/*.ts"]),
-    );
+    expect(
+      JSON.parse(project.read("tests/probes/tsconfig.json")).include,
+    ).toEqual(expect.arrayContaining(["**/*.ts"]));
   });
 
   test("excludes a workspace's own fixtures and includes its own source declarations", async () => {
@@ -425,13 +428,13 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    const tests = JSON.parse(project.read("theme/tsconfig.tests.json"));
+    const tests = JSON.parse(project.read("theme/tests/tsconfig.json"));
 
-    expect(tests.exclude).toEqual(["tests/**/fixtures/**"]);
+    expect(tests.exclude).toEqual(["**/fixtures/**"]);
 
-    expect(tests.include).toContain("src/env.d.ts");
+    expect(tests.include).toContain("../src/env.d.ts");
 
-    expect(tests.include).not.toContain("../src/env.d.ts");
+    expect(tests.include).not.toContain("../../src/env.d.ts");
 
     expect((await config.resolve("files")).fixtures).toEqual([
       "tests/**/fixtures/**",
@@ -439,7 +442,7 @@ describe("syncTsconfigFiles", () => {
     ]);
   });
 
-  test("points each environment directory below a scope root to its environment's tsconfig", async () => {
+  test("writes each environment's tsconfig in its first directory, in each scope", async () => {
     const { project, config } = await createProject(
       {
         environments: {
@@ -473,29 +476,35 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("src/tsconfig.json"))).toEqual({
-      extends: "../tsconfig.src.json",
+    const read = (file: string) => JSON.parse(project.read(file));
+
+    expect(read("src/tsconfig.json")).toMatchObject({
+      extends: "../tsconfig.json",
+      exclude: ["admin/**"],
+      compilerOptions: { rootDir: ".." },
     });
 
-    expect(JSON.parse(project.read("src/admin/tsconfig.json"))).toEqual({
-      extends: "../../tsconfig.admin.json",
+    expect(read("src/admin/tsconfig.json")).toMatchObject({
+      extends: "../../tsconfig.json",
+      compilerOptions: { rootDir: "../.." },
     });
 
-    expect(JSON.parse(project.read("theme/src/tsconfig.json"))).toEqual({
-      extends: "../tsconfig.src.json",
-    });
+    expect(read("theme/src/tsconfig.json").compilerOptions.rootDir).toBe("..");
 
-    expect(() => project.read("theme/tsconfig.json")).toThrow("ENOENT");
+    expect(read("tsconfig.json").references).toEqual([
+      { path: "./src/tsconfig.json" },
+      { path: "./theme/src/tsconfig.json" },
+      { path: "./src/admin/tsconfig.json" },
+    ]);
+
+    expect(() => project.read("tsconfig.src.json")).toThrow("ENOENT");
   });
 
-  test("writes no stub over the environment's own tsconfig or in a scope root", async () => {
+  test("places the tsconfig of an environment covering its scope root in its first other directory", async () => {
     const { project, config } = await createProject(
       {
         environments: {
-          src: {
-            dirs: [".", "src"],
-            tsconfig: { path: "src/tsconfig.json" },
-          },
+          src: { dirs: [".", "src"] },
         },
       },
       {
@@ -513,7 +522,34 @@ describe("syncTsconfigFiles", () => {
     expect(JSON.parse(project.read("tsconfig.json")).files).toEqual([]);
   });
 
-  test("rejects another environment's tsconfig in an environment directory", async () => {
+  test("keeps the tsconfig of an environment placed only on its scope root and globs at that root", async () => {
+    const { project, config } = await createProject(
+      {
+        environments: {
+          probes: {
+            preset: "bin",
+            dirs: ["."],
+            files: ["probe.ts"],
+          },
+        },
+      },
+      {
+        "src/index.ts": "",
+        "probe.ts": "",
+        "tsconfig.json": "{}",
+      },
+    );
+
+    await config.context.filesystem.flush();
+
+    const probes = JSON.parse(project.read("tsconfig.probes.json"));
+
+    expect(probes.include).toContain("probe.ts");
+
+    expect(probes.compilerOptions).not.toHaveProperty("rootDir");
+  });
+
+  test("rejects two environment tsconfigs on one file", async () => {
     await expect(
       createProject(
         {
@@ -532,49 +568,77 @@ describe("syncTsconfigFiles", () => {
         },
       ),
     ).rejects.toThrow(
-      "The probes tsconfig lies at src/tsconfig.json, in a directory of the src environment",
+      "the src tsconfig and the probes tsconfig both resolve to src/tsconfig.json",
     );
   });
 
-  test("removes a stub sync no longer writes and keeps a hand-written tsconfig.json", async () => {
-    const placed = (dirs: readonly string[]) => {
-      return {
-        environments: {
-          probes: { preset: "bin", dirs },
-        },
-      };
-    };
+  test("moves a project from root environment tsconfigs and stubs to the directory layout", async () => {
+    const stub = JSON.stringify({ extends: "../tsconfig.probes.json" });
 
-    const { project, config } = await createProject(placed(["probes"]), {
-      "src/index.ts": "",
-      "probes/inner/probe.ts": "",
-      "docs/tsconfig.json": "{}",
-      "tsconfig.json": "{}",
-    });
+    const { project, config } = await createProject(
+      {
+        environments: {
+          probes: { preset: "bin", dirs: ["probes"] },
+        },
+      },
+      {
+        "src/index.ts": "",
+        "probes/probe.ts": "",
+        "old/probe.ts": "",
+        "tsconfig.json": JSON.stringify({
+          files: [],
+          references: [
+            { path: "./tsconfig.src.json" },
+            { path: "./tsconfig.probes.json" },
+          ],
+        }),
+        "tsconfig.src.json": JSON.stringify({ include: ["src/**/*.ts"] }),
+        "tsconfig.probes.json": JSON.stringify({ include: ["probes/**/*.ts"] }),
+        "src/tsconfig.json": JSON.stringify({
+          extends: "../tsconfig.src.json",
+        }),
+        "probes/tsconfig.json": stub,
+        "old/tsconfig.json": stub,
+        "docs/tsconfig.json": "{}",
+        ".engrenage/sync.json": JSON.stringify({
+          "tsconfig#stubs": [
+            "old/tsconfig.json",
+            "probes/tsconfig.json",
+            "src/tsconfig.json",
+          ],
+        }),
+      },
+    );
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("probes/tsconfig.json"))).toEqual({
-      extends: "../tsconfig.probes.json",
+    for (const file of [
+      "tsconfig.src.json",
+      "tsconfig.probes.json",
+      "old/tsconfig.json",
+    ]) {
+      expect(() => project.read(file)).toThrow("ENOENT");
+    }
+
+    expect(JSON.parse(project.read("src/tsconfig.json")).extends).toBe(
+      "../tsconfig.json",
+    );
+
+    expect(JSON.parse(project.read("probes/tsconfig.json"))).toMatchObject({
+      extends: "../tsconfig.json",
+      include: ["**/*.ts"],
     });
 
-    const next = createProjectConfig({
-      root: project.root,
-      raw: withSourceRuntime(placed(["probes/inner"])),
-      configFile: undefined,
-    });
-
-    await syncTsconfigFiles(next);
-
-    await next.context.filesystem.flush();
-
-    expect(() => project.read("probes/tsconfig.json")).toThrow("ENOENT");
-
-    expect(JSON.parse(project.read("probes/inner/tsconfig.json"))).toEqual({
-      extends: "../../tsconfig.probes.json",
-    });
+    expect(JSON.parse(project.read("tsconfig.json")).references).toEqual([
+      { path: "./src/tsconfig.json" },
+      { path: "./probes/tsconfig.json" },
+    ]);
 
     expect(project.read("docs/tsconfig.json")).toBe("{}");
+
+    expect(JSON.parse(project.read(".engrenage/sync.json"))).not.toHaveProperty(
+      "tsconfig#stubs",
+    );
   });
 
   test("creates a missing base tsconfig", async () => {
@@ -585,7 +649,7 @@ describe("syncTsconfigFiles", () => {
     expect(JSON.parse(project.read("tsconfig.json"))).toEqual({
       extends: "@auaust/engrenage/tsconfig/base.json",
       files: [],
-      references: [{ path: "./tsconfig.src.json" }],
+      references: [{ path: "./src/tsconfig.json" }],
       compilerOptions: importExtensions,
     });
   });
@@ -598,7 +662,7 @@ describe("syncTsconfigFiles", () => {
       {
         "tests/index.test.ts": "",
         "tsconfig.json": "{}",
-        "tsconfig.tests.dist.json": JSON.stringify({
+        "tests/tsconfig.dist.json": JSON.stringify({
           include: ["stale/**/*.ts"],
           compilerOptions: {
             target: "ES5",
@@ -611,15 +675,15 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read("tsconfig.tests.dist.json"))).toEqual({
-      extends: "./tsconfig.tests.json",
+    expect(JSON.parse(project.read("tests/tsconfig.dist.json"))).toEqual({
+      extends: "./tsconfig.json",
       include: expect.not.arrayContaining(["stale/**/*.ts"]),
       compilerOptions: {
         strict: true,
         paths: {},
         skipLibCheck: false,
         incremental: true,
-        tsBuildInfoFile: "./node_modules/.cache/typescript/tsconfig.tests.dist.tsbuildinfo",
+        tsBuildInfoFile: "../node_modules/.cache/typescript/tsconfig.tests.dist.tsbuildinfo",
       },
     });
   });
@@ -643,7 +707,7 @@ describe("syncTsconfigFiles", () => {
 
     const {
       compilerOptions,
-    } = JSON.parse(project.read("tsconfig.tests.dist.json"));
+    } = JSON.parse(project.read("tests/tsconfig.dist.json"));
 
     expect(compilerOptions.lib).toEqual(["ES2025", "DOM"]);
   });
@@ -654,13 +718,11 @@ describe("syncTsconfigFiles", () => {
     const outdated = config.context.filesystem.discard();
 
     expect(outdated.map(({ file }) => file).sort()).toEqual([
-      ".engrenage/sync.json",
       "src/tsconfig.json",
       "tsconfig.json",
-      "tsconfig.src.json",
     ]);
 
-    expect(project.read("tsconfig.src.json")).toBe(files["tsconfig.src.json"]);
+    expect(project.read("src/tsconfig.json")).toBe(files["src/tsconfig.json"]);
   });
 
   test("writes verbatimModuleSyntax into the base tsconfig only when it is off and rejects a contradicting compiler option", async () => {
