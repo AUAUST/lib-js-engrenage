@@ -1,8 +1,7 @@
-const collator = new Intl.Collator("en-US", {
-  numeric: true,
-  sensitivity: "base",
-});
+import { compare } from "natural-orderby";
+
+const compareOrdered = compare();
 
 export function compareNaturally(left: string, right: string): number {
-  return collator.compare(left, right);
+  return compareOrdered(left.toLowerCase(), right.toLowerCase());
 }

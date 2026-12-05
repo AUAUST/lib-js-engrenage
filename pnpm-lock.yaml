@@ -226,6 +226,9 @@ importers:
       minimatch:
         specifier: ^10.2.6
         version: 10.2.6
+      natural-orderby:
+        specifier: ^5.0.0
+        version: 5.0.0
       semver:
         specifier: ^7.8.5
         version: 7.8.5

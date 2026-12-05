@@ -191,6 +191,7 @@ export * as guard from "#panels/guard/entry.ts";
   test("orders a barrel mixing export groups as the export order lint wants", async () => {
     const { project, config, sync } = createKit({
       files: {
+        "src/modules/object/utils/keys.ts": "export function keys() {}\n",
         "src/modules/object/utils/keys10.ts": "export function keys10() {}\n",
         "src/modules/object/utils/keys2.ts": "export function keys2() {}\n",
         "src/modules/object/schemas/shape.ts": "export const shape = {};\n",
@@ -219,11 +220,13 @@ export * as guard from "#panels/guard/entry.ts";
     expect(barrel).toBe(
       `${header}export { keys2 } from "#modules/object/utils/keys2.ts";
 export { keys10 } from "#modules/object/utils/keys10.ts";
+export { keys } from "#modules/object/utils/keys.ts";
 export type { Kind } from "#modules/object/enums/Kind.ts";
 export * from "#modules/object/schemas/shape.ts";
 export type * from "#modules/object/types/Entry.ts";
 export type * from "#modules/object/utils/keys2.ts";
 export type * from "#modules/object/utils/keys10.ts";
+export type * from "#modules/object/utils/keys.ts";
 `,
     );
 

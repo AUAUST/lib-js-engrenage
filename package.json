@@ -649,6 +649,7 @@
     "micromark-extension-frontmatter": "^2.0.0",
     "micromark-extension-gfm-table": "^2.1.2",
     "minimatch": "^10.2.6",
+    "natural-orderby": "^5.0.0",
     "semver": "^7.8.5",
     "sh-syntax": "^0.8.7",
     "std-env": "^4.3.0",
