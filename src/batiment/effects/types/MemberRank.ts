@@ -7,8 +7,8 @@ export interface MemberRank {
    */
   readonly level: string | undefined;
   /**
-   * Cost of reading the path: the rank of the longest ranked member
-   * path starting it.
+   * Cost of reading the path, when it holds no function: the rank of the longest
+   * ranked member path starting it.
    */
   readonly member: string | undefined;
 }

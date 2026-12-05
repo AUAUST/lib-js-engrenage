@@ -276,6 +276,7 @@ export function createEffectRanker({
       return;
     }
 
+    // @debt a read through a ranked callable member (`stderr.cork.length`) charges that member's rank, though reading a function's properties observes nothing
     const { member } = rankMember(effects, specifier, path);
 
     return member === undefined

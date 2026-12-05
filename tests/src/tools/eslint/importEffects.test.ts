@@ -94,7 +94,7 @@ async function createLinter({
       'declare module "node:fs" { export function writeFileSync(): void; }',
       'declare module "node:path" { export function join(): void; }',
       'declare module "node:console" { export function log(): void; }',
-      'declare module "node:process" { export const env: Record<string, string | undefined>; }',
+      'declare module "node:process" { export const env: Record<string, string | undefined>; export const stderr: { cork(): void; columns: number }; }',
       "declare var packaged: { write(): void };",
     ].join("\n"),
     "node_modules/my-db/package.json": JSON.stringify({
@@ -787,6 +787,22 @@ describe("import effects", () => {
         "export function now(name: string) {\n  return Math.max(1, 2) + String(globalThis[name]);\n}\n",
       ),
     ).toEqual([]);
+
+    const passed = "export const random = Math.random;\nexport const now = globalThis.Date.now;\nexport const schedule = setTimeout;\n";
+
+    expect(await lint(constants, passed)).toEqual([]);
+
+    expect(await lint(constants, passed, "auaust/import-effect-hints")).toEqual(
+      [
+        expect.stringContaining("passes `Math.random`"),
+        expect.stringContaining("passes `globalThis.Date.now`"),
+        expect.stringContaining("passes `setTimeout`"),
+      ],
+    );
+
+    expect(
+      await lint(constants, "export const home = process.env.HOME;\n"),
+    ).toEqual([expect.stringContaining("`process.env.HOME`")]);
   });
 
   test("rank configured globals, and charge the fallback to globals no library declares", async () => {
@@ -962,6 +978,16 @@ describe("import effects", () => {
 
     expect(await lint("src/project/feature/observing/read.ts", home)).toEqual(
       [],
+    );
+
+    const stderr = 'import { stderr } from "node:process";\n\nexport const cork = stderr.cork;\nexport const columns = stderr.columns;\n';
+
+    expect(await lint(constants, stderr)).toEqual([
+      expect.stringContaining("`stderr.columns`"),
+    ]);
+
+    expect(await lint(constants, stderr, "auaust/import-effect-hints")).toEqual(
+      [expect.stringContaining("passes `stderr.cork`")],
     );
   });
 

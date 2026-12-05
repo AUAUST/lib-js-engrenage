@@ -223,9 +223,3 @@ entries:
     facts:
       - rules/tests.md forbids fixed-delay waits in prose only (#1089 writer pass)
     created: 2026-11-30T11:05:42Z
-  - id: BL-20b159
-    title: import-effects charges reading Math.random as observing without invoking it
-    want: Reading a function reference charges what reading it does, not what invoking it does
-    facts:
-      - toolkit insecureRandom = Math.random was reported as an observing read during evaluation (engrenage 0.22.4)
-    created: 2026-12-05T20:43:08Z

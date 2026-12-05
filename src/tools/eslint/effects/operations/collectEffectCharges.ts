@@ -14,6 +14,7 @@ import { createImportCharger } from "#tools/eslint/effects/operations/createImpo
 import { createStateCharger } from "#tools/eslint/effects/operations/createStateCharger.ts";
 import { accessesOf } from "#tools/eslint/effects/utils/accessesOf.ts";
 import { appendEntry } from "#tools/eslint/effects/utils/appendEntry.ts";
+import { isCallableType } from "#tools/eslint/effects/utils/isCallableType.ts";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
 import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 import type {
@@ -106,15 +107,21 @@ export function collectEffectCharges({
     appendEntry(runs, runner, pending);
   }
 
-  // @debt the ESTree-to-TS node map is untyped here, so nodes are cast `as TsNode` and `as never` with no stated invariant
+  // @debt the ESTree-to-TS node map is untyped here, so nodes are cast `as TsNode` with no stated invariant
+  function tsNodeOf(node: object): TsNode {
+    return esTreeNodeToTSNodeMap.get(node) as TsNode;
+  }
+
   function symbolOf(node: object): Symbol | undefined {
-    return checker.getSymbolAtLocation(
-      esTreeNodeToTSNodeMap.get(node) as TsNode,
-    );
+    return checker.getSymbolAtLocation(tsNodeOf(node));
+  }
+
+  function isCallableAt(node: SyntaxNode): boolean {
+    return isCallableType(checker.getTypeAtLocation(tsNodeOf(node)));
   }
 
   function declaredOf(runner: SyntaxNode): string | undefined {
-    return rankDeclared(esTreeNodeToTSNodeMap.get(runner) as TsNode);
+    return rankDeclared(tsNodeOf(runner));
   }
 
   /**
@@ -207,6 +214,7 @@ export function collectEffectCharges({
     effects,
     globals,
     aliases,
+    isCallableAt,
     rankUnranked: rankUnrankedGlobal,
     append,
   });
@@ -215,6 +223,7 @@ export function collectEffectCharges({
     sourceCode,
     checker,
     symbolOf,
+    isCallableAt,
     rankAccess,
     append,
   });

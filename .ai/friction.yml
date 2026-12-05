@@ -74,6 +74,8 @@ taps:
   - {id: FR-7db798, at: 2026-12-04T21:32:27Z, note: barrel export for new util before sync}
   - {id: FR-a95e52, at: 2026-12-04T21:32:33Z, note: pnpm deps verify before run}
   - {id: FR-98ed18, at: 2026-12-04T21:38:25Z, note: "grep --include=*.ts unquoted under zsh, again"}
+  - {id: FR-b27eb4, at: 2026-12-05T21:06:37Z, note: auto mode denies issue publish}
+  - {id: FR-ba7d58, at: 2026-12-05T21:11:27Z, note: planning issue publish}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -5,6 +5,7 @@ import { typeNodeTypes, wrapperTypes } from "#tools/eslint/effects/constants";
 import { chargeAccesses } from "#tools/eslint/effects/operations/chargeAccesses.ts";
 import { accessesOf } from "#tools/eslint/effects/utils/accessesOf.ts";
 import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
+import { isCallableType } from "#tools/eslint/effects/utils/isCallableType.ts";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
 import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName.ts";
 import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
@@ -46,19 +47,21 @@ function bindingOf(local: string | undefined, members: readonly string[]) {
 
 /**
  * Passes to `append` what each use of a module's exports charges: an invocation
- * or a read of a ranked member path at its rank, and a callable export passed or
- * stored uninvoked, outside a type or re-export, as a `pass` hint.
+ * or a read of a ranked member path at its rank, and a callable export or member
+ * passed or stored uninvoked, outside a type or re-export, as a `pass` hint.
  */
 export function createImportCharger({
   sourceCode,
   checker,
   symbolOf,
+  isCallableAt,
   rankAccess,
   append,
 }: {
   sourceCode: SourceCode;
   checker: TypeChecker;
   symbolOf(node: object): Symbol | undefined;
+  isCallableAt(node: SyntaxNode): boolean;
   rankAccess: ReturnType<typeof createEffectRanker>["rankAccess"];
   append(runner: SyntaxNode | undefined, pending: PendingCharge): void;
 }) {
@@ -75,12 +78,7 @@ export function createImportCharger({
       return false;
     }
 
-    const type = checker.getTypeOfSymbol(resolved);
-
-    return (
-      type.getCallSignatures().length > 0 ||
-      type.getConstructSignatures().length > 0
-    );
+    return isCallableType(checker.getTypeOfSymbol(resolved));
   }
 
   function passOf({
@@ -101,7 +99,7 @@ export function createImportCharger({
     if (
       ancestors.at(-1)?.type === "ExportSpecifier" ||
       ancestors.some(({ type }) => typeNodeTypes.has(type)) ||
-      !isCallable(symbol)
+      !(path.length === 1 ? isCallable(symbol) : isCallableAt(site))
     ) {
       return [];
     }
@@ -133,13 +131,13 @@ export function createImportCharger({
     local: string;
   }) {
     chargeAccesses(accesses, append, (members, invoked, site) => {
-      if (!invoked && members.length === 0) {
+      if (!invoked && (members.length === 0 || isCallableAt(site))) {
         return passOf({
           symbol,
           specifier,
-          path: [name],
+          path: [name, ...members],
           site,
-          binding: local,
+          binding: bindingOf(local, members),
         });
       }
 
@@ -191,17 +189,16 @@ export function createImportCharger({
 
       const exported = checker.tryGetMemberInModuleExports(member, module);
 
-      if (!invoked && members.length === 1) {
+      if (!invoked && (members.length === 1 || isCallableAt(site))) {
         return passOf({
           symbol: exported,
           specifier,
-          path: [member],
+          path: members,
           site,
-          binding: bindingOf(local, [member]),
+          binding: bindingOf(local, members),
         });
       }
 
-      // @debt a read takes the rank of a member key alone, so reading a ranked method through a namespace import without calling it (`fs.existsSync`) charges what calling it does
       const ranked = rankAccess(exported, specifier, members, invoked);
 
       return ranked === undefined

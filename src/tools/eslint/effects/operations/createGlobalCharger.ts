@@ -17,18 +17,20 @@ import type { PendingCharge, SyntaxNode } from "#tools/eslint/effects/types";
  * Collects the `import.meta` uses `meta` is passed and, once `charge` runs,
  * passes to `append` what each use of a global charges: a ranked static member
  * path, reached directly or through `globalThis`, charges its rank once invoked
- * and its member's rank once read.
+ * or read holding a callable, then as a `pass` hint, else its member's rank.
  */
 export function createGlobalCharger({
   sourceCode,
   effects,
   globals,
   aliases,
+  isCallableAt,
   rankUnranked,
   append,
 }: {
   sourceCode: SourceCode;
   effects: ResolvedEffects;
+  isCallableAt(node: SyntaxNode): boolean;
   /**
    * Ranks checked after the configured globals and before ECMAScript's.
    */
@@ -71,21 +73,25 @@ export function createGlobalCharger({
     const ranked = rankGlobal(effects, sources, path);
     const [global = name] = path;
 
-    // @debt a read takes the rank of a member key alone, so reading a ranked method without calling it (`const now = Date.now`) charges what calling it does
+    // @debt callability comes from the type at the read site, so a read through a ranked method (`Date.now.length`) charges the method's rank, and a member the checker types `any` reads as state
+    const passed = (
+      ranked !== undefined && !access.invoked && isCallableAt(access.site)
+    );
+
     const level = ranked === undefined
       ? root.type === "Identifier"
         ? rankUnranked(global)
         : undefined
-      : access.invoked
+      : access.invoked || passed
         ? ranked.level
         : ranked.member;
 
     if (level !== undefined) {
       append(access.runner, {
         node: access.site,
-        operation: access.invoked ? "invoke" : "read",
+        operation: access.invoked || passed ? "invoke" : "read",
         sideEffect: false,
-        hint: undefined,
+        hint: passed ? "pass" : undefined,
         binding: written.join("."),
         unit: `the global \`${global}\``,
         target: { evaluation: effects.levels[0], invocation: level },
