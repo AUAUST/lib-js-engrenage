@@ -19,16 +19,19 @@ export { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 export { fixWithEslint } from "#tools/eslint/operations/fixWithEslint.ts";
 export { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
 export { listDebtMarkers } from "#tools/eslint/operations/listDebtMarkers.ts";
+export { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
 export { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";
 export { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
 export { loadEslintConfigs } from "#tools/eslint/operations/loadEslintConfigs.ts";
 export { loadInfoRules } from "#tools/eslint/operations/loadInfoRules.ts";
+export { planEslintRuns } from "#tools/eslint/operations/planEslintRuns.ts";
 export { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections.ts";
 export { resolveEslintArguments } from "#tools/eslint/operations/resolveEslintArguments.ts";
 export { resolveEslintFixArguments } from "#tools/eslint/operations/resolveEslintFixArguments.ts";
 export { resolveEslintSuppressArguments } from "#tools/eslint/operations/resolveEslintSuppressArguments.ts";
 export { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 export { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
+export { runEslintInParts } from "#tools/eslint/operations/runEslintInParts.ts";
 export { selectConventions } from "#tools/eslint/operations/selectConventions.ts";
 // @end
 

@@ -149,7 +149,7 @@ entries:
       - Stubs go only in environment directories below a scope root; the root tsconfig.json is solution-style and carries no environment's settings (#1142)
     created: 2026-12-04T10:55:55Z
   - id: BL-1de1b3
-    title: A published workspace whose hand-written files lists an environment directory ships that directory's tsconfig.json stub
+    title: A published workspace whose hand-written files lists an environment directory ships that directory's tsconfig.json, which extends an unpublished root tsconfig
     sites:
       - src/tools/typescript/setup/syncWorkspaceFiles.ts
       - src/workflows/sync/setup/syncPackageJson.ts

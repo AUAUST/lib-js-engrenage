@@ -42,6 +42,7 @@ export { toolingSchema } from "#project/environments/config/schemas/toolingSchem
 // @barrel operations
 export { createDefine } from "#project/environments/operations/createDefine.ts";
 export { createEnvironmentTsconfig } from "#project/environments/operations/createEnvironmentTsconfig.ts";
+export { createEnvironmentTsconfigFinder } from "#project/environments/operations/createEnvironmentTsconfigFinder.ts";
 export { createLanguageExtensions } from "#project/environments/operations/createLanguageExtensions.ts";
 export { createLanguageFileMatcher } from "#project/environments/operations/createLanguageFileMatcher.ts";
 export { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";

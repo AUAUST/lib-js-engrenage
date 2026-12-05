@@ -1,9 +1,16 @@
-import { resolveEslintFixArguments } from "#tools/eslint";
+import { planEslintRuns, resolveEslintFixArguments } from "#tools/eslint";
+import type { ToolRuns } from "#workflows/cli";
 import type { LoadedConfig } from "#workflows/config";
 
-export default function (
+export default async function (
   args: string[],
   config: LoadedConfig,
-): Promise<readonly string[]> {
-  return resolveEslintFixArguments(args, config);
+): Promise<ToolRuns> {
+  return {
+    runs: await planEslintRuns(
+      config,
+      await resolveEslintFixArguments(args, config),
+    ),
+    sequential: true,
+  };
 }

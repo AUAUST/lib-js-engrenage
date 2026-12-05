@@ -77,6 +77,71 @@ export const eslintFlagArguments = freeze(
   }),
 );
 
+// @debt mirrors the non-boolean options of ESLint 10.13.0 `lib/options.js`, which ESLint does not export
+/**
+ * ESLint command-line options taking the next argument as their value.
+ */
+export const eslintValueOptions = freeze([
+  "--cache-file",
+  "--cache-location",
+  "--cache-strategy",
+  "--concurrency",
+  "--config",
+  "-c",
+  "--ext",
+  "--fix-type",
+  "--flag",
+  "--format",
+  "-f",
+  "--global",
+  "--ignore-pattern",
+  "--max-warnings",
+  "--output-file",
+  "-o",
+  "--parser",
+  "--parser-options",
+  "--plugin",
+  "--print-config",
+  "--report-unused-disable-directives-severity",
+  "--report-unused-inline-configs",
+  "--rule",
+  "--stdin-filename",
+  "--suppress-rule",
+  "--suppressions-location",
+] as const);
+
+/**
+ * ESLint command-line options whose effect spans the whole run, such as its
+ * output or warning limit, which a run split by environment would apply
+ * to each part apart.
+ */
+export const eslintRunWideOptions = freeze([
+  "--env-info",
+  "--format",
+  "-f",
+  "--help",
+  "-h",
+  "--init",
+  "--inspect-config",
+  "--max-warnings",
+  "--mcp",
+  "--output-file",
+  "-o",
+  "--print-config",
+  "--stdin",
+  "--stdin-filename",
+  "--version",
+  "-v",
+] as const);
+
+/**
+ * Paths ESLint ignores without being told to, as globs.
+ */
+export const eslintDefaultIgnores = freeze([
+  "**/node_modules/**",
+  ".git/**",
+] as const);
+
 /**
  * Settings key listing the rules set to `info`, which ESLint runs as warnings.
  */

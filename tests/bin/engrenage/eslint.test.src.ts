@@ -15,8 +15,8 @@ function createProject() {
       bin: { eslint: "./bin.mjs" },
     }),
     "node_modules/eslint/bin.mjs": [
-      'import { writeFileSync } from "node:fs";',
-      'writeFileSync(new URL("./args.json", import.meta.url), JSON.stringify(process.argv.slice(2)));',
+      'import { appendFileSync } from "node:fs";',
+      'appendFileSync(new URL("./runs.jsonl", import.meta.url), `${JSON.stringify(process.argv.slice(2))}\\n`);',
       "",
     ].join("\n"),
   });
@@ -26,36 +26,60 @@ function createProject() {
   return project;
 }
 
-function readRecordedArgs(project: ReturnType<typeof createProject>): unknown {
-  return JSON.parse(project.read("node_modules/eslint/args.json"));
+function readRecordedRuns(
+  project: ReturnType<typeof createProject>,
+): unknown[] {
+  return project
+    .read("node_modules/eslint/runs.jsonl")
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
 }
+
+const flagArguments = ["--flag", "unstable_native_nodejs_ts_config"];
 
 describe("engrenage eslint", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  test("runs without a cache", async () => {
+  test("runs without a cache, passing an operand matching no file as given", async () => {
     const project = createProject();
 
     await runDefinition(engrenage, "eslint", "src");
 
-    expect(readRecordedArgs(project)).toEqual([
-      "--flag",
-      "unstable_native_nodejs_ts_config",
-      "src",
+    expect(readRecordedRuns(project)).toEqual([
+      [...flagArguments, "--no-warn-ignored", "--", "src"],
     ]);
   });
 
-  test.each(["--debug", "--silent"])("passes %s to ESLint", async (flag) => {
+  test.each(["--debug", "--silent"])(
+    "passes %s to each run, the tooling environment's files apart from those outside every environment",
+    async (flag) => {
+      const project = createProject();
+
+      await runDefinition(engrenage, "eslint", flag);
+
+      expect(readRecordedRuns(project)).toEqual([
+        [
+          ...flagArguments,
+          flag,
+          "--no-warn-ignored",
+          "--",
+          "engrenage.config.ts",
+        ],
+        [...flagArguments, flag, "--no-warn-ignored", "--", "package.json"],
+      ]);
+    },
+  );
+
+  test("runs once with an option spanning the whole run", async () => {
     const project = createProject();
 
-    await runDefinition(engrenage, "eslint", flag);
+    await runDefinition(engrenage, "eslint", "--format", "json");
 
-    expect(readRecordedArgs(project)).toEqual([
-      "--flag",
-      "unstable_native_nodejs_ts_config",
-      flag,
+    expect(readRecordedRuns(project)).toEqual([
+      [...flagArguments, "--format", "json"],
     ]);
   });
 });

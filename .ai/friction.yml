@@ -77,6 +77,7 @@ taps:
   - {id: FR-b27eb4, at: 2026-12-05T21:06:37Z, note: auto mode denies issue publish}
   - {id: FR-ba7d58, at: 2026-12-05T21:11:27Z, note: planning issue publish}
   - {id: FR-98ed18, at: 2026-12-05T22:20:14Z, note: grep --include glob under zsh}
+  - {id: FR-0ca5a2, at: 2026-12-05T22:26:17Z, note: issue publish under auto mode}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -257,11 +258,6 @@ entries:
     subject: gh run view --log-failed
     tried: read failed job logs of a run
     stopped: printed nothing for whole runs and single jobs; got them with gh api repos/AUAUST/lib-js-engrenage/actions/jobs/<id>/logs
-    created: 2026-11-23T00:00:00Z
-  - id: FR-0150bf
-    subject: changeset version
-    tried: reproduced the release step locally
-    stopped: "@changesets/changelog-github needs GITHUB_TOKEN, and `pnpm exec` sets pnpm_config_verify_deps_before_run=false for children, hiding the failure; ran node bin.js directly with the default changelog in a scratch clone"
     created: 2026-11-23T00:00:00Z
   - id: FR-7e612e
     subject: commit gate codegen --check
@@ -1343,11 +1339,6 @@ entries:
     tried: engrenage sync after upgrading toolkit from 0.14
     stopped: "config import of #tooling aliases failed before sync could write them; added the aliases by hand first"
     created: 2026-12-05T20:43:13Z
-  - id: FR-127301
-    subject: upgrade notes spread over changelog
-    tried: finding breaking config changes 0.14 to 0.22
-    stopped: grepped CHANGELOG for removed keys; config errors named only some replacements
-    created: 2026-12-05T20:43:14Z
   - id: FR-75bb19
     subject: backlog fact word cap
     tried: one fact holding two findings
@@ -1363,3 +1354,13 @@ entries:
     tried: sed -e with \| alternation to rename paths
     stopped: matched nothing silently; reran with sed -E
     created: 2026-12-05T22:03:39Z
+  - id: FR-05bec9
+    subject: filesystem glob yields directories
+    tried: glob("**") to list every project file
+    stopped: locating "." threw a path-escape error; switched to filesystem.list with skip
+    created: 2026-12-05T22:35:41Z
+  - id: FR-ba25eb
+    subject: explicit ESLint file lists pick nested configs
+    tried: passing every project file to ESLint explicitly
+    stopped: tests/fixtures/debt linted under its own eslint.config; excluded engrenage lint ignores from the listing
+    created: 2026-12-05T22:35:42Z

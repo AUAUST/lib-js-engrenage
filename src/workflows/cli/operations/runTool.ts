@@ -97,7 +97,10 @@ export async function runTool(
     | readonly string[]
     | ToolRuns = action === undefined ? rebased : await action(rebased, config);
 
-  const runs = "runs" in resolved ? resolved.runs : [resolved];
+  const {
+    runs,
+    sequential = false,
+  } = "runs" in resolved ? resolved : { runs: [resolved] };
 
   const binaryPath = await resolveBinary(projectRoot, packageName, binary);
 
@@ -105,15 +108,23 @@ export async function runTool(
     reporter.info(message);
   }
 
-  // @debt concurrent runs share the terminal, so their diagnostics interleave with no label naming the run that reported them, and nothing bounds how many run at once
-  const exitCodes = await Promise.all(
-    runs.map((runArgs) => {
-      return runNodeFile(binaryPath, runArgs, {
-        cwd,
-        signal,
-      });
-    }),
-  );
+  function run(runArgs: readonly string[]): Promise<number> {
+    return runNodeFile(binaryPath, runArgs, {
+      cwd,
+      signal,
+    });
+  }
+
+  const exitCodes: number[] = [];
+
+  if (sequential) {
+    for (const runArgs of runs) {
+      exitCodes.push(await run(runArgs));
+    }
+  } else {
+    // @debt concurrent runs share the terminal, so their diagnostics interleave with no label naming the run that reported them, and nothing bounds how many run at once
+    exitCodes.push(...(await Promise.all(runs.map(run))));
+  }
 
   process.exitCode = exitCodes.find((code) => code !== 0) ?? 0;
 

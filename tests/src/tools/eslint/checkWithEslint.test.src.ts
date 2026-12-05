@@ -1,0 +1,41 @@
+import { expect, test } from "vitest";
+
+import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { linkPackage } from "#tests/utils/linkPackage.ts";
+import { checkWithEslint } from "#tools/eslint/operations/checkWithEslint.ts";
+import { planEslintRuns } from "#tools/eslint/operations/planEslintRuns.ts";
+
+test(
+  "lints each environment in a run of its own and reports each error once",
+  { timeout: binaryTimeout },
+  async () => {
+    const project = createTemporaryProject({
+      "package.json": '{"name":"project","type":"module","devDependencies":{"eslint":"*"}}',
+      "engrenage.config.ts": "export default {};\n",
+      "eslint.config.mjs": 'export default [{ files: ["**/*.ts"], rules: { "no-debugger": "error" } }];\n',
+      "src/a.ts": "debugger;\nexport const a = 1;\n",
+      "tests/a.test.ts": 'import { a } from "../src/a.ts";\n\ndebugger;\nexport const b = a;\n',
+    });
+
+    linkPackage("eslint", project.resolve("node_modules/eslint"));
+
+    const config = await loadConfig(project.root);
+
+    const runs = await planEslintRuns(config, []);
+
+    expect(runs.map((run) => run.slice(run.indexOf("--") + 1))).toEqual([
+      ["engrenage.config.ts"],
+      ["src/a.ts"],
+      ["tests/a.test.ts"],
+      ["eslint.config.mjs", "package.json"],
+    ]);
+
+    const { ok, output } = await checkWithEslint(config);
+
+    expect(ok).toBe(false);
+
+    expect(output.match(/no-debugger/gu)).toHaveLength(2);
+  },
+);

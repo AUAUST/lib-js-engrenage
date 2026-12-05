@@ -6,21 +6,21 @@ import unusedImports from "eslint-plugin-unused-imports";
 import { defineConfig } from "eslint/config";
 
 import { filter, map } from "@auaust/toolkit/array";
-import { flatMap } from "@auaust/toolkit/iterable";
 import { entries, getOwn, record, values } from "@auaust/toolkit/object";
 import type { Maybe, MaybeArray } from "@auaust/toolkit/types";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { validate } from "#foundation/options";
-import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { listScopeConfigs } from "#project/workspaces";
 import { optionsSchema } from "#tools/eslint/config/schemas/optionsSchema.ts";
 import { pluginName } from "#tools/eslint/constants";
 import { createPackageJsonRules } from "#tools/eslint/operations/createPackageJsonRules.ts";
 import { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
+import { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
 import { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";
 import { roleRuleLoaders } from "#tools/eslint/roles";
 import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
+import type { LoadedConfig } from "#project/config";
 import type { Config, Options } from "#tools/eslint/types";
 
 /**
@@ -48,13 +48,7 @@ export async function createEslintConfig(
   } = validate(optionsSchema, options ?? {}, "ESLint options");
 
   // @debt convention categories load from the root config only, so a contribution active in one workspace alone reaches no scope until activation is scoped (#754)
-  const [
-    files,
-    { scopes },
-    scopeConfigs,
-    conventionCategories,
-  ] = await Promise.all([
-    config.resolve("files"),
+  const [{ scopes }, scopeConfigs, conventionCategories] = await Promise.all([
     config.resolve("scopes"),
     listScopeConfigs(config),
     loadConventionCategories(config),
@@ -95,26 +89,17 @@ export async function createEslintConfig(
   const configs: MaybeArray<Config>[] = [];
 
   if (ignore) {
-    const [
-      resources,
-      git,
-    ] = await Promise.all([config.resolve("resources"), config.resolve("git")]);
+    const [ignored, git] = await Promise.all([
+      listLintIgnoredGlobs(config),
+      config.resolve("git"),
+    ]);
 
     configs.push(
       createIgnoreRules({
         ignoreFiles: await git.ignoreFiles,
         excludeFiles: await git.excludeFiles,
         root: git.root,
-        ignored: [
-          ...flatMap(resources.list({ committed: false }), ({ location }) => {
-            return listLocationGlobs(location);
-          }),
-          ...flatMap(resources.list({ linted: false }), ({ location }) => {
-            return listLocationGlobs(location);
-          }),
-          ...files.generated,
-          ...files.fixtures,
-        ],
+        ignored,
       }),
     );
   }

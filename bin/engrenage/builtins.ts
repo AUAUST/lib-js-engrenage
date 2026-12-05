@@ -217,6 +217,7 @@ const builtins: readonly CommandDeclaration[] = [
     description: "Lint the project.",
     packageName: packages.eslint,
     message: "Linting...",
+    root: true,
     action() {
       return import("#bin/engrenage/actions/eslint.ts");
     },

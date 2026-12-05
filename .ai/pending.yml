@@ -1,7 +1,0 @@
-entries:
-  - id: PD-871a23
-    subject: "#1171 worker deviations"
-    what: "record rootDir producer, no-directory fallback and tests.dist move as decisions on #1171"
-    why: awaiting the successor worker review
-    owner: "#1171"
-    created: 2026-12-05T22:06:22Z
