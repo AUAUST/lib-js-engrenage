@@ -299,6 +299,7 @@ describe("createEslintConfig", () => {
 
     expect(config?.languageOptions?.parserOptions).toMatchObject({
       projectService: true,
+      disallowAutomaticSingleRunInference: true,
     });
   });
 

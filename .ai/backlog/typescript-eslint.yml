@@ -1,0 +1,12 @@
+purpose: Upstream typescript-eslint parser and project service behavior
+entries:
+  - id: BL-db0db4
+    title: Single-run Programs for the project service duplicate the memory of every program it opens
+    sites:
+      - src/tools/eslint/utils/createTypeAwareLanguageOptions.ts
+      - AUAUST/lib-js-engrenage#1169
+    want: Report upstream, or adopt their fix, so engrenage can drop disallowAutomaticSingleRunInference
+    facts:
+      - typescript-estree 8.74.0 parser.js useSingleRunProgramForProjectService builds one standalone Program per tsconfig, kept for the run beside the project service
+      - "Consumer run in #1169: 3714 MB peak with single run, 2797 MB without, same duration"
+    created: 2026-12-05T21:26:34Z

@@ -1352,3 +1352,8 @@ entries:
     tried: one fact holding two findings
     stopped: rejected at 26 words; split into two facts
     created: 2026-12-05T20:49:28Z
+  - id: FR-dc4da1
+    subject: reproducing consumer lint memory
+    tried: measuring in engrenage itself
+    stopped: repo locks typescript-eslint 8.72, lacking the 8.74 path; read 8.74 source from the tarball instead
+    created: 2026-12-05T21:26:48Z

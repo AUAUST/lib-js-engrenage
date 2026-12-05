@@ -470,6 +470,10 @@ tsdown:
     - BL-e3cb01
     - BL-461b06
     - BL-fc9ce7
+typescript-eslint:
+  purpose: Upstream typescript-eslint parser and project service behavior
+  entries:
+    - BL-db0db4
 typescript:
   purpose: "Generated tsconfigs: checks, variant resolution and shipped type declarations."
   entries:
