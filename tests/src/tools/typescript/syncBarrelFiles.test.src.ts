@@ -26,6 +26,7 @@ function createKit({
   namespaces = {},
   extensions = [],
   dirs,
+  tests,
 }: {
   files: Record<string, string>;
   guard?: Record<string, unknown>;
@@ -34,6 +35,7 @@ function createKit({
   namespaces?: Record<string, Record<string, unknown>>;
   extensions?: readonly unknown[];
   dirs?: readonly string[];
+  tests?: Record<string, unknown>;
 }) {
   return createBarrelProject({
     files,
@@ -46,6 +48,7 @@ function createKit({
     namespaces,
     extensions,
     dirs,
+    tests,
   });
 }
 
@@ -344,6 +347,32 @@ export type * from "#modules/guard/utils/isNull.ts";
 export type * from "#modules/a/utils/isA.ts";
 `,
     );
+  });
+
+  test("lists no test file in a mirror of a role directory, generating no barrel for one holding only tests", async () => {
+    const { project, config, sync } = createKit({
+      files: {
+        "src/modules/guard/utils/isString.ts": "export function isString() {}\n",
+        "src/types/Shape.ts": "export interface Shape {}\n",
+        "tests/src/types/Shape.test.ts": "",
+      },
+      roles: [types({ index: true })],
+      tests: {
+        mirror: true,
+      },
+    });
+
+    await sync();
+
+    expect(project.read("src/types/index.ts")).toBe(
+      `${header}export type * from "#types/Shape.ts";\n`,
+    );
+
+    expect(existsSync(project.resolve("tests/src/types/index.ts"))).toBe(false);
+
+    const { global } = await config.resolve("aliases");
+
+    expect(global.map(({ path }) => path)).not.toContain("tests/src/types");
   });
 
   test("removes a generated barrel in a role without `index` and leaves it out of the domain's entry in one sync", async () => {

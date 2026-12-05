@@ -141,6 +141,7 @@ export function createStructureRoleResolver({
       return {};
     }
 
+    // @debt counts every file of the directory, test files included, which the entity index and barrels hold in no role: the walk receives no test file patterns
     const files = structured
       ? await listStructureFiles(filesystem, path)
       : await listStructureFilesAtAnyDepth(filesystem, path);

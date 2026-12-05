@@ -2,22 +2,30 @@ import {
   createLanguageFileMatcher,
   type ModuleMatcher,
 } from "#project/environments";
+import { createTestFileMatcher } from "#project/structure";
 import { declarationExtension, typescript } from "#tools/typescript/constants";
 import type { ConfigResolver } from "#project/config";
 import type { File } from "#types";
 
 /**
  * Matches the TypeScript modules of the scope `config` resolves: its TypeScript
- * files, but declarations.
+ * files, but declarations and test files.
  *
  * @throws When a matched file lies in no environment.
  */
 export async function createModuleMatcher(
   config: ConfigResolver,
 ): Promise<ModuleMatcher> {
-  const isTypescriptFile = await createLanguageFileMatcher(config, typescript);
+  const [isTypescriptFile, isTestFile] = await Promise.all([
+    createLanguageFileMatcher(config, typescript),
+    createTestFileMatcher(config),
+  ]);
 
   return (file: File) => {
-    return !file.endsWith(declarationExtension) && isTypescriptFile(file);
+    return (
+      !file.endsWith(declarationExtension) &&
+      !isTestFile(file) &&
+      isTypescriptFile(file)
+    );
   };
 }

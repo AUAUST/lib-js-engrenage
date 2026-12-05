@@ -21,7 +21,7 @@ import { createSourceAliases } from "#project/structure/operations/createSourceA
 import { getAliasTarget } from "#project/structure/utils/getAliasTarget.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { AliasesOption } from "#project/structure/types";
-import type { Directories, Directory } from "#types";
+import type { Directories, Directory, File } from "#types";
 
 const bundlerPrefix = "#";
 
@@ -79,6 +79,7 @@ export async function resolveAliases({
   source,
   language,
   extensionsOf,
+  isTestFile,
 }: {
   filesystem: Filesystem;
   scope: Directory;
@@ -94,6 +95,7 @@ export async function resolveAliases({
   source: string | undefined;
   language: LanguageEntry;
   extensionsOf: LanguageExtensions;
+  isTestFile(file: File): boolean;
 }): Promise<ResolvedAliases> {
   if (!options.global.enabled) {
     return freeze({
@@ -119,9 +121,11 @@ export async function resolveAliases({
 
   const { declarations } = language;
 
+  // @debt restates for any language the module matcher `createModuleMatcher` (`tools/typescript`) builds for TypeScript barrels; one project-level matcher would keep aliases and barrels from drifting
   function isModule(file: string): boolean {
     return (
       (declarations === undefined || !file.endsWith(declarations)) &&
+      !isTestFile(file) &&
       findFileExtension(file, extensionsOf(file)) !== undefined
     );
   }

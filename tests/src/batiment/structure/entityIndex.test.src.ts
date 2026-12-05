@@ -61,7 +61,7 @@ async function createIndex(indexFile = "index.ts", definers = staticDefiners) {
   const project = createTemporaryProject({
     "package.json": '{ "name": "library", "type": "module" }',
     "tsconfig.json": "{}",
-    "engrenage.config.ts": `export default { preset: "library", environments: { src: { execution: { globals: "node", syntax: 24 } } }, src: { roles: ${renderRoles(indexFile, definers)}, structure: { layers: ["foundation", "project"] } } };\n`,
+    "engrenage.config.ts": `export default { preset: "library", environments: { src: { execution: { globals: "node", syntax: 24 } } }, src: { roles: ${renderRoles(indexFile, definers)}, structure: { layers: ["foundation", "project"] } }, tests: { mirror: true } };\n`,
     "vitest.config.ts": "",
     "root.ts": "",
     "src/entry.ts": "",
@@ -82,6 +82,7 @@ async function createIndex(indexFile = "index.ts", definers = staticDefiners) {
     "src/project/feature/probe-el.ts": "",
     "src/foundation/base/probe-el.ts": "",
     "tests/x.test.src.ts": "",
+    "tests/src/project/feature/utils/own.test.ts": "",
   });
 
   return indexProject(project.root);
@@ -196,6 +197,22 @@ describe("createEntityIndex", () => {
       namespace: "tests",
       variant: "src",
       environment: "tests",
+    });
+  });
+
+  test("gives a test file in a mirror of a role directory no role", async () => {
+    const index = await createIndex();
+
+    expect(
+      index.entityOf("tests/src/project/feature/utils/own.test.ts"),
+    ).toMatchObject({
+      kind: "role",
+      variant: "plain",
+      role: undefined,
+      fileRole: undefined,
+      contract: undefined,
+      effects: undefined,
+      public: false,
     });
   });
 

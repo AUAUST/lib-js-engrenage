@@ -360,13 +360,14 @@ export function createEntityIndex({
     }
 
     const { entity } = located;
+    const variant = variantOf(entity.namespace, path);
 
     const {
       role,
       fileRole,
       contract,
       effects,
-    } = classifyEntityFile(posix.basename(path), directory, located);
+    } = classifyEntityFile(posix.basename(path), directory, located, variant);
 
     return freeze({
       ...entity,
@@ -379,7 +380,7 @@ export function createEntityIndex({
         role === indexRoleName ||
         role === entryRoleName
       ),
-      variant: variantOf(entity.namespace, path),
+      variant,
       environment: getFileEnvironment(environments, path),
     });
   });

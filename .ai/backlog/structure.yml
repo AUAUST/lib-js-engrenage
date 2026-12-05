@@ -422,3 +422,11 @@ entries:
     facts:
       - src/ui.ts beside admin/ui/index.ts throws Alias … is declared by (#1153 worker report)
     created: 2026-12-04T17:56:49Z
+  - id: BL-a9b5db
+    title: Role companions cannot derive a path from part of the module name
+    sites:
+      - src/batiment/roles/utils/fillRolePlaceholders.ts
+    want: A placeholder or pattern capturing part of the module name, and an exclusion, so toolkit restores its guard companions check
+    facts:
+      - toolkit guards required assert<Rest>, ensure<Rest> and when<Rest> (except isNot<Upper>) for is<Rest>.ts through a resolver function, removed in 730a692; placeholders only fill the whole name
+    created: 2026-12-05T20:43:08Z

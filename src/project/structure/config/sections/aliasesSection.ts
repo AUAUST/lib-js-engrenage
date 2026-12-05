@@ -7,6 +7,7 @@ import {
   createLanguageExtensions,
   readEnvironments,
 } from "#project/environments";
+import { createTestFileMatcher } from "#project/structure/operations/createTestFileMatcher.ts";
 import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage.ts";
 import { readOutDir } from "#project/structure/operations/readOutDir.ts";
 import { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
@@ -28,6 +29,7 @@ export const aliasesSection = declareSection({
       trees,
       execution,
       language,
+      isTestFile,
     ] = await Promise.all([
       readEnvironments(config),
       config.resolve("data"),
@@ -35,6 +37,7 @@ export const aliasesSection = declareSection({
       config.resolve("structure"),
       config.resolve("environments.execution"),
       readAliasedLanguage(config),
+      createTestFileMatcher(config),
     ]);
 
     return resolveAliases({
@@ -56,6 +59,7 @@ export const aliasesSection = declareSection({
       source: trees.src === undefined ? undefined : "src",
       language,
       extensionsOf: await createLanguageExtensions(config, language.name),
+      isTestFile,
     });
   },
 });

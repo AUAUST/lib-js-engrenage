@@ -44,6 +44,9 @@ export interface Entity {
    * The roles its enclosing domains make public in their subtree.
    */
   readonly publicRoles: readonly string[];
+  /**
+   * Its role, none for a test file.
+   */
   readonly role: string | undefined;
   readonly fileRole: string | undefined;
   readonly contract: ResolvedRoleContract | undefined;

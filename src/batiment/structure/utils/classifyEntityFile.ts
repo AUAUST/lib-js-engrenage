@@ -1,3 +1,5 @@
+import { freeze } from "@auaust/toolkit/object";
+
 import { getIndexFile } from "#batiment/roles";
 import { indexRoleName } from "#batiment/roles/constants";
 import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
@@ -5,11 +7,27 @@ import { matchFileRole } from "#batiment/structure/utils/matchFileRole.ts";
 import type { Entity, LocatedEntity } from "#batiment/structure/types";
 import type { Directory } from "#types";
 
+const roleless = freeze({
+  role: undefined,
+  fileRole: undefined,
+  contract: undefined,
+  effects: undefined,
+});
+
+/**
+ * The role of the file `name` in `directory`, none for a test file, whose
+ * `variant` is set: tests are never role modules.
+ */
 export function classifyEntityFile(
   name: string,
   directory: Directory,
   { entity, roles, named }: LocatedEntity,
+  variant: string | undefined,
 ): Pick<Entity, "role" | "fileRole" | "contract" | "effects"> {
+  if (variant !== undefined) {
+    return roleless;
+  }
+
   const atRoot = directory === entity.path;
 
   const matched = matchFileRole(name, {

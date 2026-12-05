@@ -197,6 +197,7 @@ eslint-conventions:
     - BL-a80625
     - BL-8237ee
     - BL-7b52f2
+    - BL-20b159
 eslint-import-context:
   purpose: Upstream eslint-import-context dependency and type issues.
   entries:
@@ -293,6 +294,7 @@ issues:
     - BL-071ccb
     - BL-cb1518
     - BL-39e0fb
+    - BL-c814a9
 lefthook:
   purpose: Lefthook integration.
   entries:
@@ -345,6 +347,7 @@ records:
     - BL-bb0f35
     - BL-60b8f0
     - BL-cc5744
+    - BL-d709d6
 spec-migration:
   purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is expected to break and what must be handled before walks resume."
   entries:
@@ -414,6 +417,7 @@ structure:
     - BL-34cd0b
     - BL-afe1e7
     - BL-71b640
+    - BL-a9b5db
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:
@@ -511,6 +515,7 @@ vitest:
     - BL-86f952
     - BL-657743
     - BL-e7a4a2
+    - BL-ad2a09
 vscode:
   purpose: Synced VS Code files.
   entries:

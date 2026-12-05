@@ -58,3 +58,11 @@ entries:
     facts:
       - friction add for a dispatch-hook refusal suggested merge into FR-f8b6a2, about issue publish
     created: 2026-12-04T10:48:19Z
+  - id: BL-d709d6
+    title: Backlog migration writes free-form keys its schema rejects
+    sites:
+      - src/metalbrain/backlog/operations/migrateBacklogCategories.ts
+    want: The migration maps unlabelled prose and unknown bullets onto why, want and done, or names each entry to reshape with the fields to use
+    facts:
+      - Migrating toolkit legacy categories wrote text, Outcome, Proposal, Proposed, Open and Expected keys; sync then failed on records with unknown key (engrenage 0.22.4)
+    created: 2026-12-05T20:43:07Z

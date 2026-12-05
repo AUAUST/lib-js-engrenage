@@ -14,6 +14,7 @@ export function createBarrelProject({
   extensions = [],
   published = true,
   dirs,
+  tests,
 }: {
   files: Record<string, string>;
   roles: readonly Role[];
@@ -22,6 +23,7 @@ export function createBarrelProject({
   extensions?: readonly unknown[];
   published?: boolean;
   dirs?: readonly string[] | undefined;
+  tests?: Record<string, unknown> | undefined;
 }) {
   const project = createTemporaryProject({
     "package.json": '{ "name": "@fixture/kit", "type": "module" }',
@@ -57,6 +59,7 @@ export function createBarrelProject({
           },
         },
       },
+      ...(tests === undefined ? {} : { tests }),
       extensions,
     },
     configFile: undefined,

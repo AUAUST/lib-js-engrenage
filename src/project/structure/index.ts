@@ -1,3 +1,4 @@
+export { createTestFileMatcher } from "#project/structure/operations/createTestFileMatcher.ts";
 export { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
 export { listImportableEnvironments } from "#project/structure/operations/listImportableEnvironments.ts";
 export { listImportedScopes } from "#project/structure/operations/listImportedScopes.ts";

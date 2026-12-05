@@ -212,3 +212,10 @@ entries:
     facts:
       - "after the gh relation change, issue read still showed #1142 under interscript#146 while the dispatch hook saw it detached"
     created: 2026-12-04T10:48:19Z
+  - id: BL-c814a9
+    title: planning issue publish leaves cross-repository draft references literal
+    want: Publishing renders every draft reference, ordering publication or resolving after it, code spans included
+    facts:
+      - "toolkit FR-4fd1d7: a #{engrenage.new-…} reference stayed literal when its referrer published before the new issue existed"
+      - "toolkit FR-4fd1d7: #{engrenage.521} inside a code span was not rendered"
+    created: 2026-12-05T20:49:23Z
