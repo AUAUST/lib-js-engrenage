@@ -1,0 +1,51 @@
+purpose: "The planned @auaust/machinery library: swappable abstractions over system operations (filesystem, paths, parsers) shared by all AUAUST projects."
+entries:
+  - id: BL-2f394a
+    title: Create @auaust/machinery, the systems counterpart of @auaust/toolkit
+    why: Projects keep re-reviewing common system operations (filesystem reads and writes, parsers for markdown and shell); one library gives them shared tools.
+    want: A library holding abstractions and helpers over common system operations.
+    facts:
+      - Scratchpad note, 2026-12-05 (user)
+    created: 2026-12-05T21:36:40Z
+  - id: BL-b107b4
+    title: Machinery path module combining node:path, minimatch and helpers
+    why: Path handling is split across node:path, minimatch and ad hoc helpers such as resolveWithin.
+    want: A path module in machinery combining them behind one surface.
+    facts:
+      - Scratchpad note, 2026-12-05 (user)
+    created: 2026-12-05T21:36:40Z
+  - id: BL-9d2089
+    title: Machinery exposes capabilities as ports and adapters, never a service container
+    why: A container needs massive context objects whose unrelated services every tool must satisfy to type check.
+    want: Swappable implementations whose construction favors granular requirements (SOLID, YAGNI); every operation, path and filesystem included, sits behind an abstract decoupled from Node internals, so browser support is an implementation swap.
+    facts:
+      - Scratchpad note, 2026-12-05 (user)
+    created: 2026-12-05T21:36:40Z
+  - id: BL-97ef29
+    title: Machinery patterns for defining abstracts and implementations are user-facing
+    why: Users should extend with their own abstracts the way the library does.
+    want: The pattern defining and implementing each abstract is public and reusable.
+    facts:
+      - Scratchpad note, 2026-12-05 (user)
+    created: 2026-12-05T21:36:41Z
+  - id: BL-30de07
+    title: Shared filesystem port so file operations run wherever output is written
+    why: Metalbrain records write files directly; tests writing or reading files need mocking; isomorphic code could write to browser local storage.
+    want: A filesystem port, its home (codegen, nexus or machinery) to be decided.
+    facts:
+      - Scratchpad note, 2026-12-05 (user)
+    created: 2026-12-05T21:36:41Z
+  - id: BL-3805e9
+    title: Decide whether codegen and machinery are one library
+    why: Both would hold the filesystem port and swappable implementations (codegen split).
+    want: A decision with its premise on merging them or keeping them apart.
+    facts:
+      - Scratchpad note, 2026-12-05 (user)
+    created: 2026-12-05T21:36:41Z
+  - id: BL-588165
+    title: Provide a semver toolkit
+    why: Version parsing, comparison and range handling are needed across AUAUST projects.
+    want: A semver toolkit, its home (machinery or toolkit) and whether it wraps an existing library to be decided.
+    facts:
+      - Requested by the user in chat, 2026-12-05
+    created: 2026-12-05T21:36:41Z

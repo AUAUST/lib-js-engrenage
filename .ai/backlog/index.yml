@@ -299,6 +299,16 @@ lefthook:
   entries:
     - BL-1548ee
     - BL-2c0fdf
+machinery:
+  purpose: "The planned @auaust/machinery library: swappable abstractions over system operations (filesystem, paths, parsers) shared by all AUAUST projects."
+  entries:
+    - BL-2f394a
+    - BL-b107b4
+    - BL-9d2089
+    - BL-97ef29
+    - BL-30de07
+    - BL-3805e9
+    - BL-588165
 package-json:
   purpose: Published package contents and the `package.json` fields derived by the sync `package` target.
   entries:
