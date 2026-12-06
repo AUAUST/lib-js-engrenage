@@ -758,7 +758,7 @@
     }
   },
   "inlinedDependencies": {
-    "@auaust/toolkit": "0.7.0",
+    "@auaust/toolkit": "0.10.0",
     "@clack/core": "1.5.1",
     "@clack/prompts": "1.8.1",
     "@octokit/auth-token": "6.0.0",
