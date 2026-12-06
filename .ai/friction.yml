@@ -80,6 +80,7 @@ taps:
   - {id: FR-0ca5a2, at: 2026-12-05T22:26:17Z, note: issue publish under auto mode}
   - {id: FR-990e2d, at: 2026-12-06T00:19:39Z, note: moving formatMarkdownTable into foundation/markdown}
   - {id: FR-59a747, at: 2026-12-06T00:34:42Z, note: createTemporaryProject too}
+  - {id: FR-fdcc37, at: 2026-12-06T01:17:26Z, note: zsh = word expansion}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1406,3 +1407,8 @@ entries:
     tried: python open(p,"w") before reading missing body file
     stopped: draft emptied; rewrote it by hand, read body first
     created: 2026-12-06T01:04:43Z
+  - id: FR-810650
+    subject: grep for config field uses missed spread consumer
+    tried: dropped resolve from syncAgentFiles config after grepping config.resolve
+    stopped: typecheck flagged syncFiles(config) needing resolve; restored it
+    created: 2026-12-06T01:14:34Z

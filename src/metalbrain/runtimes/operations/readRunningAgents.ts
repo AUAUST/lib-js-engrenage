@@ -41,27 +41,19 @@ async function listMarkers(
     });
 }
 
-function parseMarker(
-  content: string,
-  path: File,
-): { role: string; transcript?: File } {
-  // @debt a legacy marker holds the bare role, told apart from JSON by its first character; drop this branch once no stats directory keeps one
-  return content.startsWith("{")
-    ? validate(markerSchema, parseJson(content, path), path)
-    : { role: content };
-}
-
 async function readMarker(
   path: File,
-): Promise<{ role: string; transcript?: File } | undefined> {
+): Promise<{ role: string; transcript: File } | undefined> {
   const content = await readTextFile(path);
 
-  return content === undefined ? undefined : parseMarker(content.trim(), path);
+  return content === undefined
+    ? undefined
+    : validate(markerSchema, parseJson(content, path), path);
 }
 
 export async function readRunningAgents(
   directory: Directory,
-): Promise<readonly { agent: string; role: string; transcript?: File }[]> {
+): Promise<readonly { agent: string; role: string; transcript: File }[]> {
   const files = await listMarkers(directory);
 
   const markers = await Promise.all(

@@ -10,9 +10,7 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 
 const fakeProgram = "#!/bin/sh\npwd\nprintf '%s\\n' \"$@\"\n";
 
-const legacy = `engrenage_hook_root="$(node -e 'process.stdout.write(process.cwd())')" && cd -- "$engrenage_hook_root" && pnpm --silent engrenage agents claude hook`;
-
-const engrenageHook = 'cd -- "$r" || exit 0; if [ -x node_modules/.bin/engrenage-hook ]; then exec node_modules/.bin/engrenage-hook';
+const former = "pnpm --silent metalbrain hook claude";
 
 async function createCommand(): Promise<string> {
   const project = createTemporaryProject({
@@ -197,7 +195,7 @@ test("sync replaces the old entries with one per event, keeping the user's, idem
               },
               {
                 type: "command",
-                command: `${legacy} github || exit 2`,
+                command: `${former} github || exit 2`,
                 if: "Bash(gh issue create *)",
                 onFailure: "block",
               },
@@ -208,7 +206,7 @@ test("sync replaces the old entries with one per event, keeping the user's, idem
             hooks: [
               {
                 type: "command",
-                command: `${legacy} git || exit 2`,
+                command: `${former} git || exit 2`,
                 if: "Bash(git commit *)",
                 onFailure: "block",
               },
@@ -218,14 +216,14 @@ test("sync replaces the old entries with one per event, keeping the user's, idem
         Stop: [
           {
             matcher: "*",
-            hooks: [{ type: "command", command: `${legacy} stop || exit 2` }],
+            hooks: [{ type: "command", command: `${former} stop || exit 2` }],
           },
           {
             matcher: "*",
             hooks: [
               {
                 type: "command",
-                command: `${engrenageHook} claude Stop`,
+                command: `${former} Stop`,
                 async: true,
               },
             ],
@@ -237,7 +235,7 @@ test("sync replaces the old entries with one per event, keeping the user's, idem
             hooks: [
               {
                 type: "command",
-                command: `${engrenageHook} claude PostToolUse`,
+                command: `${former} PostToolUse`,
                 async: true,
               },
             ],
@@ -260,8 +258,7 @@ test("sync replaces the old entries with one per event, keeping the user's, idem
     hooks: [{ type: "command", command: "echo mine" }],
   });
 
-  expect(JSON.stringify(hooks)).not.toContain("engrenage agents claude hook");
-  expect(JSON.stringify(hooks)).not.toContain("engrenage-hook");
+  expect(JSON.stringify(hooks)).not.toContain(former);
 
   for (const [event, count] of [
     ["PreToolUse", 2],

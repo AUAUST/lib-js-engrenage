@@ -2,7 +2,6 @@ import {
   array,
   exactOptional,
   integer,
-  literal,
   minValue,
   number,
   object,
@@ -11,25 +10,16 @@ import {
   pipe,
   record,
   string,
-  transform,
-  union,
   type GenericSchema,
 } from "valibot";
 
 import { readTextFile } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
-import {
-  agentOutcomes,
-  standardTier,
-  unknownModel,
-} from "#metalbrain/runtimes/constants";
+import { agentOutcomes } from "#metalbrain/runtimes/constants";
 import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
 import type { AgentRun } from "#metalbrain/runtimes/types";
 import type { File } from "#types";
-
-// @debt reads run records written before the budget-to-thoroughness rename; drop once no stats directory keeps one
-const legacyThoroughness = "budget";
 
 const count = pipe(number(), integer(), minValue(0));
 
@@ -62,15 +52,7 @@ const runEntries = {
   issue: exactOptional(string()),
   draft: exactOptional(string()),
   backlog: exactOptional(array(string())),
-  outcome: exactOptional(
-    union([
-      picklist(agentOutcomes),
-      pipe(
-        literal(legacyThoroughness),
-        transform(() => "thoroughness" as const),
-      ),
-    ]),
-  ),
+  outcome: exactOptional(picklist(agentOutcomes)),
   started: exactOptional(string()),
   ended: exactOptional(string()),
   turns: count,
@@ -114,18 +96,6 @@ const runEntries = {
       warnings: warningsSchema,
     }),
   ),
-  [legacyThoroughness]: exactOptional(
-    pipe(
-      object({
-        level: picklist(thoroughnessLevels),
-        budget: number(),
-        warnings: warningsSchema,
-      }),
-      transform(({ budget, ...thoroughness }) => {
-        return { ...thoroughness, limit: budget };
-      }),
-    ),
-  ),
   compactions: exactOptional(
     array(
       object({
@@ -138,46 +108,17 @@ const runEntries = {
   ),
 };
 
-const legacyRunSchema = pipe(
-  object({
-    ...runEntries,
-    model: exactOptional(string()),
-    tokens: tokensSchema,
-  }),
-  transform(({ model = unknownModel, tokens, ...run }) => {
-    return {
-      ...run,
-      models: [
-        {
-          model,
-          tier: standardTier,
-          calls: 0,
-          tokens,
-        },
-      ],
-    };
-  }),
-);
-
-const runSchema: GenericSchema<unknown, AgentRun> = pipe(
-  union([
+const runSchema: GenericSchema<unknown, AgentRun> = object({
+  ...runEntries,
+  models: array(
     object({
-      ...runEntries,
-      models: array(
-        object({
-          model: string(),
-          tier: string(),
-          calls: optional(count, 0),
-          tokens: tokensSchema,
-        }),
-      ),
+      model: string(),
+      tier: string(),
+      calls: optional(count, 0),
+      tokens: tokensSchema,
     }),
-    legacyRunSchema,
-  ]),
-  transform(({ [legacyThoroughness]: legacy, ...run }): AgentRun => {
-    return legacy === undefined ? run : { ...run, thoroughness: legacy };
-  }),
-);
+  ),
+});
 
 export async function readAgentRun(path: File): Promise<AgentRun | undefined> {
   const content = await readTextFile(path);

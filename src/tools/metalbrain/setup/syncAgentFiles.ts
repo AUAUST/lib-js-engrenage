@@ -41,11 +41,9 @@ import {
   getSkillTemplates,
   hasPreferredAgents,
   migrateSkillFiles,
-  removeCodexFiles,
   type ResolvedAgents,
 } from "#metalbrain/runtimes";
 import { skillFileName } from "#metalbrain/runtimes/constants";
-import { jsonIndentation } from "#project/format/constants";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
@@ -218,9 +216,9 @@ async function installMainSharedFiles(config: {
 
 /**
  * Syncs agent files when an agent is preferred: migrations, former record IDs
- * renamed, the backlog index, attribution rules, the main session's shared files,
- * generated skill and rule files, removing the Codex files of former releases.
- * The `blocks` target fills their `@reference` blocks.
+ * renamed, the backlog index, attribution rules, the main session's shared
+ * files, generated skill and rule files. The `blocks` target fills their
+ * `@reference` blocks.
  */
 export async function syncAgentFiles(loaded: LoadedConfig) {
   const { context } = loaded;
@@ -229,7 +227,6 @@ export async function syncAgentFiles(loaded: LoadedConfig) {
     ...(await loadAgentInputs(loaded)),
     reporter: context.reporter,
     resolve: context.path,
-    indentation: jsonIndentation,
   };
 
   if (!hasPreferredAgents(config.agents)) {
@@ -248,8 +245,6 @@ export async function syncAgentFiles(loaded: LoadedConfig) {
   await migrateFormerRules(config);
 
   await removeRetiredRules(config.filesystem);
-
-  await removeCodexFiles(config);
 
   await migrateBacklogCategories(
     config.filesystem,

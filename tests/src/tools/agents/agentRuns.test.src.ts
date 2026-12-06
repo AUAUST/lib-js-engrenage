@@ -266,52 +266,6 @@ test("names a shell command's family after its leading bare words", () => {
   ).toBe("Bash: pnpm engrenage gate");
 });
 
-test("loads a legacy record holding one model and its tokens", async () => {
-  const tokens = {
-    input: 1,
-    cacheRead: 2,
-    cacheWrite5m: 3,
-    cacheWrite1h: 4,
-    output: 5,
-  };
-
-  const legacy = {
-    runtime: "claude",
-    session: "session",
-    agent: "agent",
-    role: "worker",
-    stops: 1,
-    turns: 1,
-    tools: {},
-    tokens,
-    startContext: 0,
-    peakContext: 0,
-  };
-
-  const project = createTemporaryProject({
-    ".ai/stats/session/agent.json": JSON.stringify({
-      ...legacy,
-      model: "claude-opus-5-5",
-    }),
-  });
-
-  const { tokens: _, ...run } = legacy;
-
-  await expect(readAgentRuns(project.resolve(".ai/stats"))).resolves.toEqual([
-    {
-      ...run,
-      models: [
-        {
-          model: "claude-opus-5-5",
-          tier: "standard",
-          calls: 0,
-          tokens,
-        },
-      ],
-    },
-  ]);
-});
-
 test("prices runs per model, naming the models it cannot price", async () => {
   const tokens = {
     input: 1_000_000,
@@ -514,39 +468,6 @@ test("records a run without the thoroughness state it cannot read, naming its fi
 
   expect(warnings).toEqual([
     `${state}: recorded the run without its thoroughness: Thoroughness state: limit must be a number`,
-  ]);
-});
-
-test("reads a run recorded before the thoroughness rename as thoroughness", async () => {
-  const { project, directory, run } = await createRecordedProject();
-
-  const recorded = await writeAgentRun(directory, run);
-
-  const warnings = [{ time: "2026-11-12T22:05:00.000Z", gain: 1200 }];
-
-  await writeFile(
-    project.resolve(".ai/stats/session/agent.json"),
-    JSON.stringify({
-      ...recorded,
-      outcome: "budget",
-      budget: {
-        level: "scoped",
-        budget: 1000,
-        warnings,
-      },
-    }),
-  );
-
-  await expect(readAgentRuns(directory)).resolves.toEqual([
-    {
-      ...recorded,
-      outcome: "thoroughness",
-      thoroughness: {
-        level: "scoped",
-        limit: 1000,
-        warnings,
-      },
-    },
   ]);
 });
 

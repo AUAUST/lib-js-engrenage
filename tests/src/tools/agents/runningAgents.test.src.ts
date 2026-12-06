@@ -9,10 +9,8 @@ import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts"
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { findBriefedIssue } from "#tools/github";
 
-test("reads running agents from JSON and legacy plain-text markers", async () => {
-  const project = createTemporaryProject({
-    ".ai/stats/session/legacy.running": "planner\n",
-  });
+test("reads running agents from their markers", async () => {
+  const project = createTemporaryProject();
 
   const directory = project.resolve(".ai/stats");
 
@@ -33,15 +31,11 @@ test("reads running agents from JSON and legacy plain-text markers", async () =>
 
   const running = await readRunningAgents(project.resolve(".ai/stats/session"));
 
-  expect(running.toSorted((a, b) => a.agent.localeCompare(b.agent))).toEqual([
+  expect(running).toEqual([
     {
       agent: "a1",
       role: "worker",
       transcript,
-    },
-    {
-      agent: "legacy",
-      role: "planner",
     },
   ]);
 

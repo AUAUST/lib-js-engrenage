@@ -176,7 +176,8 @@
 - Print `batiment --help` as the contract of every command, and its usage errors through the run's printer, without Commander's `error: ` prefix (de74536a1)
 - Turn debug on for `metalbrain` with `METALBRAIN_DEBUG=1` and for `batiment` with `BATIMENT_DEBUG=1`, instead of `ENGRENAGE_DEBUG=1` (de74536a1)
 - Derive a program's debug variable from its root command's name in upper case followed by `_DEBUG`, and drop `debugVariable` from `RunSettings` (de74536a1)
-- Remove Codex support: the `./agents/codex` export, its hooks, skills, profiles and init steps (6932a6f16)
+- Remove! Codex support: the `./agents/codex` export, its hooks, skills, profiles and init steps (6932a6f16)
+  - Migrate: delete `AGENTS.override.md` while it holds the `@dispatch` block, the `.agents/skills` directories and `.codex/agents/*.toml` files engrenage generated, and the `.codex/hooks.json` entries running `engrenage-hook codex` or `engrenage agents codex hook`
 - Delete on sync the Codex files earlier releases generated, keeping the project's own `.codex/hooks.json` entries (6932a6f16)
 - Reject `codex` in `agents.preferred` and the `codexHooks` option, naming the removal (6932a6f16)
 - Add `command`, `forwardingCommand`, `option` and `argument` to `future/nexus/cli`, declaring commands as composed values (4a34131c4)
@@ -218,7 +219,8 @@
 - Rank an exact module specifier before any glob, whatever their order (52fc1f882)
 - Rank an export by the first entry listing it in `symbols`, configured or shipped, before its module's level (52fc1f882)
 - Report an effect doc tag above its role's invocation ceiling on variables, default exports, enums and namespaces, as `auaust/import-effects` already charges their invokers (15a1c4921)
-- Remove the `engrenage-hook` binary; run `engrenage sync` to rewrite hook entries still naming it to `metalbrain hook` (f4779031a)
+- Remove! the `engrenage-hook` binary; run `engrenage sync` to rewrite hook entries still naming it to `metalbrain hook` (f4779031a)
+  - Migrate: delete each `.claude/settings.json` hook entry whose command runs `engrenage-hook claude` or `engrenage agents claude hook`
 - Remove `hookProgram` and `hookProgramSource` from `@auaust/engrenage/constants` (f4779031a)
 - Default a `HookDefinition` without `program` to `metalbrain` (f4779031a)
 - Add execution (`globals`, `apis`, `syntax`, `module`) and bundler pass (`bundled`) to environment presets, tuned per registration under `environments.<name>` (33ae283dc)
@@ -428,7 +430,8 @@
 - Rename the `metalbrain hook claude budget` command `metalbrain hook claude thoroughness` (c04499bb9)
 - Rename the agent frontmatter key `budget` `thoroughness` (c04499bb9)
 - Record a `Thoroughness stop:` report as the `thoroughness` outcome instead of `Budget stop:` as `budget` (c04499bb9)
-- Rename a run record's `budget` entry `thoroughness`, its `budget` field `limit`, reading older records as before (c04499bb9)
+- Rename! a run record's `budget` entry `thoroughness`, its `budget` field `limit`, reading older records as before (c04499bb9)
+  - Migrate: delete the `.ai/stats` run records holding a `budget` entry or outcome, and the `.running` markers holding a bare role instead of JSON
 - Rename the `metalbrain/budgets.json` subpath `metalbrain/thoroughness.json` and the subagent state files `.budget.json` to `.thoroughness.json` (c04499bb9)
 - Rename the `metalbrain/runtimes` exports `budgetExtension`, `budgetLevels`, `checkBudget`, `isBudgetLevel`, `parseBudgetState`, `readBudgets` and `AgentRunBudget` to `thoroughnessExtension`, `thoroughnessLevels`, `checkThoroughness`, `isThoroughnessLevel`, `parseThoroughnessState`, `readThoroughnessLimits` and `AgentRunThoroughness` (c04499bb9)
 - Show agent stats' level and token limit under the `Thoroughness` and `Token limit` columns (c04499bb9)
@@ -498,7 +501,8 @@
 - Have dispatchers forward reports by path, read only the parts they act on and delete each once its findings are applied or recorded (828e44e5c)
 - Show each agent run's budget level, budget and warning count in agent stats (16c66c521)
 - Show dollar cost per role, agent and model in `metalbrain agents stats` (916522706)
-- Record agent run tokens per model and price tier (916522706)
+- Record! agent run tokens per model and price tier (916522706)
+  - Migrate: delete the `.ai/stats` run records holding a `model` and `tokens` instead of `models`
 - Match model facts through aliases and dated model ids (916522706)
 - Record each subagent run's `Draft:` and `Backlog:` brief lines and its hand-back outcome (0fd960a27)
 - Add `--outcome` to `metalbrain agents stats`, aggregating runs by outcome and by role with outcome (0fd960a27)

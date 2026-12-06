@@ -11,10 +11,7 @@ import {
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import { metalbrain } from "#metalbrain/instructions/constants";
-import {
-  formerCodexFiles,
-  skillFileName,
-} from "#metalbrain/runtimes/constants";
+import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
@@ -30,8 +27,6 @@ function isEngrenageSkillReference(reference: string): boolean {
     `${engrenage}/${metalbrain}/skills/`,
   );
 }
-
-const generatedSkillFiles = [skillFileName, formerCodexFiles.skillMetadata];
 
 async function removeSupportingFiles(
   filesystem: Filesystem,
@@ -60,9 +55,7 @@ async function removeSkillFiles(
     return isSkillFileReference(found, reference);
   });
 
-  for (const file of generatedSkillFiles) {
-    await filesystem.remove(`${directory}/${file}`);
-  }
+  await filesystem.remove(`${directory}/${skillFileName}`);
 }
 
 async function moveSkillDirectory(
@@ -224,26 +217,6 @@ export async function migrateSkillFiles(config: {
           !shipped.has(found)
         );
       });
-    }
-  }
-
-  for (const file of await filesystem.glob(
-    `${formerCodexFiles.skills}/*/${skillFileName}`,
-  )) {
-    const reference = findOwned((await filesystem.read(file)) ?? "");
-
-    if (reference !== undefined) {
-      await removeSkillFiles(filesystem, posix.dirname(file), reference);
-    }
-  }
-
-  for (const file of await filesystem.glob(
-    `${formerCodexFiles.agents}/*.toml`,
-  )) {
-    const content = await filesystem.read(file);
-
-    if (content?.startsWith(formerCodexFiles.provenance) === true) {
-      await filesystem.remove(file);
     }
   }
 

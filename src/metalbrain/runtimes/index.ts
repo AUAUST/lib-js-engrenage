@@ -57,7 +57,6 @@ export { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaude
 export { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
 export { reconcileClaudeRuns } from "#metalbrain/runtimes/operations/reconcileClaudeRuns.ts";
 export { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";
-export { removeCodexFiles } from "#metalbrain/runtimes/operations/removeCodexFiles.ts";
 export { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
 export { syncHooks } from "#metalbrain/runtimes/operations/syncHooks.ts";
 export { validateHookPayload } from "#metalbrain/runtimes/operations/validateHookPayload.ts";
