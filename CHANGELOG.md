@@ -180,7 +180,8 @@
 - Remove! Codex support: the `./agents/codex` export, its hooks, skills, profiles and init steps (6932a6f16)
   - Migrate: delete `AGENTS.override.md` while it holds the `@dispatch` block, the `.agents/skills` directories and `.codex/agents/*.toml` files engrenage generated, and the `.codex/hooks.json` entries running `engrenage-hook codex` or `engrenage agents codex hook`
 - Delete on sync the Codex files earlier releases generated, keeping the project's own `.codex/hooks.json` entries (6932a6f16)
-- Reject `codex` in `agents.preferred` and the `codexHooks` option, naming the removal (6932a6f16)
+- Reject! `codex` in `agents.preferred` and the `codexHooks` option, naming the removal (6932a6f16)
+  - Migrate: drop `codex` from `agents.preferred` and remove `agents.codexHooks`
 - Add `command`, `forwardingCommand`, `option` and `argument` to `future/nexus/cli`, declaring commands as composed values (4a34131c4)
 - Accept a root command declaration in `createProgram` (4a34131c4)
 - Remove `defineForwardingCommand` in favour of `forwardingCommand` (4a34131c4)
@@ -236,7 +237,8 @@
 - Select each environment's languages with `languages`, in its options or `.environment.json`, replacing `typescript.files` (6ab2fc087)
 - Register TSX as the `tsx` language, selected by default in `src` and `tests` only (6ab2fc087)
 - Place a registered environment on any directory below a scope's root with an `.environment.json` holding `environment: <name>`, reporting an unregistered name and a directory the config also places (647da0422)
-- Drop `languages` from `.environment.json`: tune the registered environment instead (647da0422)
+- Drop! `languages` from `.environment.json`: tune the registered environment instead (647da0422)
+  - Migrate: move the `languages` of each `.environment.json` to `environments.<name>.languages`, `<name>` being the environment it names
 - Declare an environment's root namespace in its `.environment.json`, with a `kind`, in place of its `.namespace.json` (af2da6ad8)
 - Report an `.environment.json` outside a scope's direct child directory, beside a `.namespace.json` or naming an unknown kind (af2da6ad8)
 - Register a workspace's environments from the `.environment.json` in its direct child directories (af2da6ad8)
@@ -464,7 +466,8 @@
 - Require a `debug` method on reporters passed to `runProgram` (3cc649e12)
 - Collect only the tests environment's test files in Vitest, with or without the `published` trait (6b1679f1e)
 - Collect each workspace's tests by its own `tests` options, and none of a workspace without an active tests environment (6b1679f1e)
-- Rename the `agents.budgets` config section `agents.wordCaps` (5fd1d6e62)
+- Rename! the `agents.budgets` config section `agents.wordCaps` (5fd1d6e62)
+  - Migrate: rename `agents.budgets` to `agents.wordCaps` in the engrenage config
 - Rename the `word-budgets` sync check `word-caps` (5fd1d6e62)
 - Move! `.engrenage/word-budgets.json` to `.engrenage/word-caps.json` on sync (5fd1d6e62)
   - Migrate: rename `.engrenage/word-budgets.json` to `.engrenage/word-caps.json`
@@ -1138,7 +1141,8 @@
 - Add `engrenage gate --all`, checking the whole project without fixing anything (7204d14f9)
 - Write `engrenage gate --all` as the `ci:check` script on init; replace a hand-written `ci:check` with it, since init never overwrites an existing script (7204d14f9)
 - Let extensions give a gate step a `check` run by `gate --all` (7204d14f9)
-- Rename `github.protocol` to `github.contract` (b0be1877e)
+- Rename! `github.protocol` to `github.contract` (b0be1877e)
+  - Migrate: rename `github.protocol` to `github.contract` in the engrenage config
 - Rename `issueProtocolSchema` to `contractNamesSchema` and the `IssueProtocol` type to `ContractNames` (b0be1877e)
 - Deny agents' `gh issue create` in favor of planning drafts, which set the issue type and fields (74fac844d)
 - Add the `github.planning` option, on by default when `repository` in package.json names a GitHub repository (690017ef9)
@@ -1613,10 +1617,13 @@
 - Let extensions contribute languages (`languages`) with their file extensions; import cycles follow every language marked `modules`, and aliases target the `typescript` language's first extension (eb2679824)
 - Add the observing effect level between confined and effectful. (edeee8c3a)
 - Rank external imports by export name using shipped Node and dependency levels and configurable symbol overrides. (edeee8c3a)
-- **Breaking**: Replace `presets: ["library"]` with `preset: "library"` (at most one) and `traits: { enable, disable }`; the `library` preset bundles the `published` trait, which drives the published `package.json` fields, the library tsconfig, dist-mode tests, the library workflows and the library lint conventions. Upgrade: `presets: ["library"]` becomes `preset: "library"`. (7173743da)
+- Replace! `presets: ["library"]` with `preset: "library"` (at most one) and `traits: { enable, disable }`; the `library` preset bundles the `published` trait, which drives the published `package.json` fields, the library tsconfig, dist-mode tests, the library workflows and the library lint conventions (7173743da)
+  - Migrate: replace `presets: ["<name>"]` with `preset: "<name>"`
 - **Breaking**: Replace `tests.files` with `tests.location`, `tests.suffix` and `tests.extension`. Upgrade: split the glob into those three options. (7173743da)
-- **Breaking**: Replace `tests.layout` with the boolean `tests.mirror` (default `false`). Upgrade: `layout: "mirror"` becomes `mirror: true`. (7173743da)
-- **Breaking**: Rename `bin.layout` and `scripts.layout` to `tree` (default `commands`: the environment root and every non-role directory are command groups, their modules subcommands named after their file), and `bin.commands` to `bin.entries`. Upgrade: rename the keys. (7173743da)
+- Replace! `tests.layout` with the boolean `tests.mirror` (default `false`) (7173743da)
+  - Migrate: replace `tests.layout: "mirror"` with `tests.mirror: true`, and drop any other `tests.layout`
+- Rename! `bin.layout` and `scripts.layout` to `tree` (default `commands`: the environment root and every non-role directory are command groups, their modules subcommands named after their file), and `bin.commands` to `bin.entries` (7173743da)
+  - Migrate: rename `bin.layout` and `scripts.layout` to `tree`, and `bin.commands` to `bin.entries`
 - **Breaking**: Replace `build.emptyOutDir` with `build.clean`: `"all"`, `"emitted"` (only the files the previous build emitted) or `false`. Upgrade: `emptyOutDir: true` becomes `clean: "all"`. (7173743da)
 - **Breaking**: Remove the `public` domain option. Upgrade: give each public domain an `entry.ts`. (7173743da)
 - Reject each removed key with a message naming its replacement (7173743da)
@@ -1881,7 +1888,8 @@
 - Create the base `tsconfig.json` in `engrenage sync` when it is missing (6d0c51970)
 - Stop `engrenage init` from writing tsconfig files; it creates `src/index.ts` for a new library and leaves the tsconfigs to sync (6d0c51970)
 - Replace the `source`, `test`, `bin`, `scripts` and `code` config groups with the `src`, `tests`, `bin`, `scripts` and `tooling` environments, each resolved into `config.src`, `config.tests`, `config.bin`, `config.scripts` and `config.tooling` with its `active` state, and add `config.files` aggregating their `generated`, `discovered`, `fixtures`, `published` and `private` globs (1704d157d)
-- Move `source` to `src`, `test` to `tests`, `test.fixtureFiles` to `tests.fixtures`, `code.files` to `typescript.files`, `code.configFiles` to `tooling.files`, and `code.generatedFiles` and `code.discoveredFiles` to the `generated` and `discovered` lists of each environment, relative to its `dirs` (1704d157d)
+- Move! `source` to `src`, `test` to `tests`, `test.fixtureFiles` to `tests.fixtures`, `code.files` to `typescript.files`, `code.configFiles` to `tooling.files`, and `code.generatedFiles` and `code.discoveredFiles` to the `generated` and `discovered` lists of each environment, relative to its `dirs` (1704d157d)
+  - Migrate: move each of these keys to its new name, rewriting the moved `generated` and `discovered` globs relative to each environment's `dirs`
 - Add `defines` to the `src`, `tests`, `bin` and `scripts` environments, and accept `false` to disable any environment (1704d157d)
 - Accept list options for the dirs and globs of every environment and for `typescript.files` (1704d157d)
 - Rename the ESLint scope references `files.source` and `dir.source` to `files.src` and `dir.src`, and `files.config` to `files.tooling` (1704d157d)
@@ -2084,7 +2092,7 @@
 - Print a start message and "All good!" for `engrenage vitest`, `vitest:dist`, `vitest:coverage`, `prettier:check` and `sync --check` (cdcb48b14)
 - Use `engrenage typecheck:dist` in the standard `build` script (cdcb48b14)
 - Reject block markers with an unknown directive or no arguments, and `@end` markers that close no block (cdcb48b14)
-- Group `engrenage.config.ts` by meaning instead of by kind, and mirror the groups on the resolved config: (a054aa8b9)
+- Group! `engrenage.config.ts` by meaning instead of by kind, and mirror the groups on the resolved config: (a054aa8b9)
     - `code: { files, configFiles, discoveredFiles }`
     - `source: { dirs }`, `bin: { dirs }`, `scripts: { dirs }`, with `src`, `bin` and `scripts` as defaults
     - `test: { dirs, files, fixtureFiles, coverageDir }`
@@ -2092,6 +2100,7 @@
     - `codegen: { files }`
     - `typescript: { tsconfig, distTsconfig }`, `git: { gitignore }`, `prettier: { prettierignore }`
     - `agents: { instructionFiles, snippetsDir }`
+  - Migrate: move each key of `directories` and `files` into the `code`, `source`, `test`, `codegen`, `typescript`, `git`, `prettier` or `agents` group holding its replacement
 - Remove `directories`, `files`, `tsconfigPath`, `distTsconfigPath`, `gitignorePath` and `prettierignorePath` from the resolved config (a054aa8b9)
 - Accept a single string or an array for every input list, including `presets` (a054aa8b9)
 - Rename the ESLint convention scopes to `code`, `config`, `discovered`, `testFiles`, `source`, `bin`, `scripts`, `tests`, `public` (source and bin) and `private` (tests and scripts) (a054aa8b9)

@@ -31,9 +31,6 @@ export const binSchema = declareObject(
       "`false` disables it.",
     ],
     optional: true,
-    renamed: {
-      commands: "entries",
-    },
     disable: {
       value: {
         ...disabledCodeEnvironment,

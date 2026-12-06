@@ -36,7 +36,7 @@ function expandUnionIssue(issue: BaseIssue<unknown>): BaseIssue<unknown>[] {
 }
 
 function describeIssue(issue: BaseIssue<unknown>): BaseIssue<unknown> {
-  // @debt detects valibot's default key message by its wording to keep the messages a schema sets, such as the renamed keys of `declareObject`
+  // @debt detects valibot's default key message by its wording to keep the messages a schema sets
   if (
     issue.type === "strict_object" &&
     issue.expected === "never" &&

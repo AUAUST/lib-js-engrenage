@@ -39,7 +39,6 @@ export function createResolver<
     sections,
     defaults,
     unknownNote,
-    describeUnknown,
     reporter,
     parent,
   }: {
@@ -60,14 +59,9 @@ export function createResolver<
       reader: Resolver<Context>,
     ): Promise<readonly InputLayer[]>;
     /**
-     * A line closing the unknown-key error when `describeUnknown` leaves
-     * a key undescribed.
+     * A line closing the unknown-key error.
      */
     unknownNote?: string;
-    /**
-     * Explains an unknown input key in its error, such as why it was removed.
-     */
-    describeUnknown?(key: string, value: unknown): string | undefined;
     /**
      * Receives the warnings from applying default layers.
      */
@@ -408,19 +402,9 @@ export function createResolver<
     const unknown = keys(input).filter((key) => !known.has(key));
 
     if (unknown.length > 0) {
-      const descriptions = unknown.map((key) => {
-        return describeUnknown?.(key, input[key]);
-      });
+      const lines = unknown.map((key) => `Unknown key "${key}"`);
 
-      const lines = unknown.map((key, index) => {
-        const description = descriptions[index];
-
-        return description === undefined
-          ? `Unknown key "${key}"`
-          : `Unknown key "${key}", ${description}`;
-      });
-
-      if (unknownNote !== undefined && descriptions.includes(undefined)) {
+      if (unknownNote !== undefined) {
         lines.push(unknownNote);
       }
 

@@ -191,16 +191,18 @@ describe("planning sheet", () => {
     expect(contract.types.plan).toBe("Roadmap");
   });
 
-  test("rejects `github.protocol`, naming `contract`", async () => {
+  test("rejects `github.protocol` as an unknown key, without naming `contract`", async () => {
     const { config } = await createProject({
       github: {
         protocol: {},
       },
     });
 
-    await expect(config.resolve("github")).rejects.toThrow(
-      'renamed "contract"',
-    );
+    const failure = config.resolve("github");
+
+    await expect(failure).rejects.toThrow('Unknown key "protocol"');
+
+    await expect(failure).rejects.not.toThrow("contract");
   });
 
   test("warns and renders the nameless sheet without a snapshot", async () => {

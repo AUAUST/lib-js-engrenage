@@ -22,7 +22,6 @@ import {
 } from "#metalbrain/runtimes/constants";
 import { limitSchema } from "#tools/metalbrain/config/schemas/limitSchema.ts";
 import { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema.ts";
-import { codexRemoval } from "#tools/metalbrain/constants";
 
 export const agentsSchema = declareObject(
   {
@@ -142,7 +141,5 @@ export const agentsSchema = declareObject(
   },
   {
     optional: true,
-    renamed: { budgets: "wordCaps" },
-    removed: { codexHooks: codexRemoval },
   },
 );

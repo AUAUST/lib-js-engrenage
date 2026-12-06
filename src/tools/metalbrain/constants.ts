@@ -79,19 +79,6 @@ export const instructionEntry: StandardSchemaV1 = looseObject({
 });
 
 /**
- * Message telling a config that names Codex how to drop it.
- */
-export const codexRemoval = "Codex support was removed; drop it from the config, then run engrenage sync to delete the Codex files it generated";
-
-/**
- * Message rejecting each agent runtime whose support was removed, by the name a
- * config may still prefer.
- */
-export const removedRuntimes: Readonly<Record<string, string>> = freeze({
-  codex: codexRemoval,
-});
-
-/**
  * Command installing a default agent rule, given its name.
  */
 export const addRuleCommand = "pnpm metalbrain agents rules add";

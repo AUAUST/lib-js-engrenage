@@ -114,6 +114,5 @@ export const githubSchema = declareObject(
   },
   {
     optional: true,
-    renamed: { protocol: "contract" },
   },
 );

@@ -24,7 +24,6 @@ export { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 export { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
 export { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
 export { createResourceIgnores } from "#project/config/utils/createResourceIgnores.ts";
-export { describeRemovedKey } from "#project/config/utils/describeRemovedKey.ts";
 export { explainInactive } from "#project/config/utils/explainInactive.ts";
 export { flattenExtensions } from "#project/config/utils/flattenExtensions.ts";
 export { flattenInput } from "#project/config/utils/flattenInput.ts";

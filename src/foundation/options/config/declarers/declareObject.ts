@@ -1,6 +1,6 @@
-import { looseObject, strictObject, type StrictObjectIssue } from "valibot";
+import { looseObject, strictObject } from "valibot";
 
-import { isPlainObject, isString, object } from "@auaust/toolkit";
+import { isPlainObject, object } from "@auaust/toolkit";
 
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
@@ -63,15 +63,6 @@ export function declareObject<
      */
     assert?(input: ObjectInput<Entries>, path: string): void;
     /**
-     * Former keys, each with the key replacing it, named in its unknown-key error.
-     */
-    renamed?: Readonly<Record<string, keyof Entries & string>>;
-    /**
-     * Former keys, each with the reason it was removed, given in its
-     * unknown-key error.
-     */
-    removed?: Readonly<Record<string, string>>;
-    /**
      * Accepts unknown keys unvalidated, leaving them out of the resolved value.
      */
     loose?: Loose;
@@ -92,8 +83,6 @@ export function declareObject(
     optional?: true | Default<Record<string, unknown> | false, unknown>;
     disable?: { readonly value: object };
     assert?(input: Record<string, unknown>, path: string): void;
-    renamed?: Readonly<Record<string, string>>;
-    removed?: Readonly<Record<string, string>>;
     loose?: boolean;
   } = {},
 ): ObjectDeclaration<
@@ -102,30 +91,7 @@ export function declareObject(
   unknown,
   unknown
 > {
-  const {
-    optional,
-    disable,
-    assert,
-    renamed = {},
-    removed = {},
-    loose = false,
-  } = options;
-
-  function describe(issue: StrictObjectIssue): string {
-    const key = issue.expected === "never" && isString(issue.input)
-      ? issue.input
-      : undefined;
-
-    if (key !== undefined && object.hasOwn(renamed, key)) {
-      return `Unknown key ${issue.received}, renamed "${renamed[key]}"`;
-    }
-
-    if (key !== undefined && object.hasOwn(removed, key)) {
-      return `Unknown key ${issue.received}, removed: ${removed[key]}`;
-    }
-
-    return issue.message;
-  }
+  const { optional, disable, assert, loose = false } = options;
 
   const shape = object.record(
     object.entries(entries).map(([key, declaration]) => {
@@ -134,7 +100,7 @@ export function declareObject(
   );
 
   const schema = createOptionSchema(
-    loose ? looseObject(shape) : strictObject(shape, describe),
+    loose ? looseObject(shape) : strictObject(shape),
     {
       description: options.description,
       fallback: optional === true ? undefined : optional,

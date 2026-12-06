@@ -82,6 +82,7 @@ taps:
   - {id: FR-59a747, at: 2026-12-06T00:34:42Z, note: createTemporaryProject too}
   - {id: FR-fdcc37, at: 2026-12-06T01:17:26Z, note: zsh = word expansion}
   - {id: FR-b63156, at: 2026-12-06T01:38:55Z, note: also \b word boundary ignored; perl -pi works}
+  - {id: FR-fdcc37, at: 2026-12-06T01:50:46Z, note: zsh equals-word expansion in echo separator}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -29,7 +29,6 @@ import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.t
 import { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 import { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
 import { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
-import { describeRemovedKey } from "#project/config/utils/describeRemovedKey.ts";
 import { explainInactive } from "#project/config/utils/explainInactive.ts";
 import { flattenExtensions } from "#project/config/utils/flattenExtensions.ts";
 import { flattenInput } from "#project/config/utils/flattenInput.ts";
@@ -258,7 +257,6 @@ export function createProjectConfig({
         },
         defaults,
         unknownNote: `Registered extensions: ${names.join(", ")}`,
-        describeUnknown: describeRemovedKey,
         reporter,
         ...(parent === undefined
           ? {}

@@ -45,17 +45,6 @@ describe("word caps", () => {
     await expect(loadWordCaps(project.root)).rejects.toThrow("debtEntry");
   });
 
-  test("names wordCaps for the former budgets key", async () => {
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default { agents: { budgets: { compass: 60 } } };\n",
-    });
-
-    await expect(loadWordCaps(project.root)).rejects.toThrow(
-      'renamed "wordCaps"',
-    );
-  });
-
   test("measures the prose sections of a gh issue body", async () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module"}',
