@@ -64,3 +64,13 @@ entries:
     why: A published root whose entry environments differ in JSX gets wrong or failing declarations
     want: Declarations typed per entry environment
     created: 2026-11-25T17:51:53Z
+  - id: BL-90a72b
+    title: Rolldown facade of a dynamically imported barrel loads chunks of unused re-exports
+    sites:
+      - src/workflows/cli/operations/prepareLinkedRun.ts
+    why: a dynamic barrel import loaded tsdown on linked runs; prepareLinkedRun now lazily imports an own-domain module instead
+    want: Reported upstream to rolldown, so a dynamic import of a barrel loads only the chunks of the exports it uses
+    facts:
+      - "rolldown 1.3.2 build: dist build-*.mjs facade exported only checkBuildSources yet side-imported the chunk importing tsdown; source: dist inspection"
+      - "chunkOptimization false and lazyBarrel true left the facade unchanged; source: rebuilds"
+    created: 2026-12-06T18:49:28Z

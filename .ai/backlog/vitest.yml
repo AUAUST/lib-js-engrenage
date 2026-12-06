@@ -35,15 +35,3 @@ entries:
     leads:
       - "toolkit BL-6ae807: tests/tooling/tags/tags.test.src.ts stayed source-only because the dist source guard rejects tooling resolving into src/; still so per toolkit at 0.14.1, unchecked at 0.22.4"
     created: 2026-12-05T20:49:09Z
-  - id: BL-755d3c
-    title: Git-repository tests time out in the commit gate on their cold first test
-    sites:
-      - tests/src/tools/git/hashTrees.test.src.ts
-      - tests/src/tools/git/listChangedLines.test.src.ts
-      - tests/src/tools/git/listLocalFiles.test.src.ts
-    want: The cold cost removed so the git tests pass in the commit gate
-    facts:
-      - First test per file takes 2.9-3.8s alone against ~0.4s for later tests, on toolkit 0.7.0 and 0.9.0 alike (verbose vitest run)
-    leads:
-      - "2026-12-06: staging src/tools/git/config/sections/gitSection.ts made the commit gate run them; all three hit the 5000ms timeout three times"
-    created: 2026-12-06T17:58:30Z

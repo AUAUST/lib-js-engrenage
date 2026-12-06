@@ -6,6 +6,8 @@ taps:
   - {id: BL-adfd1d, at: 2026-11-27T14:44:18Z, note: "BL-69c9a1 sites now budget workflowTimeout (tests/constants.ts): the load-sensitive part is a file first test paying cold lazy imports and whole-project work, 5-6x slower beside other suites; gate alone passed 4/4"}
   - {id: BL-adfd1d, at: 2026-11-27T14:55:04Z, note: also tests/src/tools/github/issues/drafts/publish.test.src.ts "still reports a body conflict when GitHub changed another section" timed out at 5s in a full suite beside a gate}
   - {id: BL-adfd1d, at: 2026-11-27T14:59:14Z, note: "checkAgents, createEslintConfig, syncVscodeFiles, drafts/publish now budget workflowTimeout per file; hookFailures test not found under that name"}
+  - {id: BL-adfd1d, at: 2026-12-06T18:04:02Z, note: "#1205 takes up the createGitRepository tests: hashTrees, listChangedLines, listLocalFiles time out in the commit gate"}
+  - {id: BL-adfd1d, at: 2026-12-06T18:26:13Z, note: "#1205 fixed: createGitRepository no longer syncs; createSyncedRepository keeps it for gate tests; git tests' first case 0.3-0.7 s alone"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps
@@ -53,7 +55,7 @@ entries:
       - tests/src/tools/git/listExcludeFiles.test.src.ts:11
       - tests/src/tools/git/listIgnoredGlobs.test.src.ts:18
       - tests/src/tools/eslint/createEslintConfig.test.src.ts:1595
-    why: nine tests repeat the same `git init` beside `createTemporaryProject`, while `createGitRepository` covers only linked-module repositories.
+    why: nine tests repeat the same `git init` beside `createTemporaryProject`; `createGitRepository` no longer syncs (#1205) but commits an initial state they may not want.
     want: one test utility, or a `createTemporaryProject` option, creating the repository.
     created: 2026-11-22T00:00:00Z
   - id: BL-a8de8a
