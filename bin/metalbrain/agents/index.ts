@@ -7,7 +7,6 @@ import skills from "#bin/metalbrain/agents/skills";
 export default command({
   name: "agents",
   description: "Check agent integration, dispatch agents, report their runs, hint at defects in the instructions and install shared rules and skills.",
-  consider: "When checking agent integration, dispatching an agent to another checkout, or reviewing instructions or agent runs.",
   subcommands: [
     command({
       name: "check",
@@ -20,7 +19,6 @@ export default command({
     command({
       name: "dispatch",
       description: "Run an agent headless in another checkout through the client the caller names, under that checkout's instructions, agents, hooks and settings, or resume one of its sessions; block until the run ends, then print the session id and the agent's final report, exiting 1 when the run failed. A headless run cannot prompt: what would prompt is denied and listed.",
-      consider: "When work must run in another checkout, under that checkout's own instructions.",
       arguments: [
         argument({
           name: "directory",
@@ -98,7 +96,6 @@ export default command({
     command({
       name: "stats",
       description: "Report the recorded agent runs of a session by role and by agent, with token counts weighted into units: the current Claude session by default, else the latest recorded one.",
-      consider: "When reviewing what agent runs cost, by session, role, model or outcome.",
       arguments: [
         argument({
           name: "session",

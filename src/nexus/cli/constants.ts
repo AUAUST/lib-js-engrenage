@@ -19,7 +19,6 @@ export const helpCommandName = "help";
  */
 export const helpCommandFacts: HelpFacts = freeze({
   description: "print the contract of every command under <path>, the whole program without one",
-  consider: "Before running a command whose arguments or options you have not checked in this session.",
   aliases: freeze([]),
   arguments: freeze([
     freeze({

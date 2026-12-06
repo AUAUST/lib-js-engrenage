@@ -1485,3 +1485,8 @@ entries:
     tried: echo =====, cat -A, git rm on a file to delete uncommitted
     stopped: hook refused =word, BSD cat lacks -A, git rm staged; quoted, used sed, unstaged
     created: 2026-12-06T13:01:32Z
+  - id: FR-e53ef2
+    subject: zsh unsplit loop variable
+    tried: for-loop passing a multi-word command path as $p to pnpm metalbrain
+    stopped: zsh passed it as one word; wrapped in sh -c
+    created: 2026-12-06T13:10:04Z

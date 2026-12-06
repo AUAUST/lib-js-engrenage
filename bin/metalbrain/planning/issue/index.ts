@@ -3,12 +3,10 @@ import { argument, command, option } from "#nexus/cli";
 export default command({
   name: "issue",
   description: "Read published issues and their sub-issue trees, search, comment on and close them, create, claim, check and publish issue drafts, release stale claims, and check published issues.",
-  consider: "When reading, drafting or changing a published issue.",
   subcommands: [
     command({
       name: "read",
       description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, planning logs with their comment files, sections with their lines in the copy, and any local draft; with section or planning log names, print those sections only, a planning log's name printing its comment with its file after any body section of that name; with --comments, print after the gist or sections each comment with its id and the path of its cached file; with --tree, do so for the issue and each open sub-issue at any depth, in tree order, each under its path from the root, printing each closed sub-issue as one line from its parent's copy, unread with everything below it, and each issue's named sections it holds. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
-      consider: "Whenever you need an issue's content, sections, comments or sub-issue tree.",
       arguments: [
         argument({
           name: "ref",
@@ -73,7 +71,6 @@ export default command({
     command({
       name: "create",
       description: "Write `.ai/issues/new-<slug>.draft.md`, or `<repo>.new-<slug>.draft.md` with --repo, with the type's manifest, each option listed as a comment, and its contract's body skeleton; with --parent, list it in the parent draft's `subIssues`.",
-      consider: "When drafting a new issue locally.",
       arguments: [
         argument({
           name: "type",
@@ -129,7 +126,6 @@ export default command({
     command({
       name: "check",
       description: "Check each ref: a ref with a local draft checks its manifest, its body against its type's contract and its references, without network; any other issue number checks the published issue against the issue contract, reporting its sub-issues and blocking issues as open, closed by an unpushed `Closes` commit of its repository's checkout or closed on GitHub, and the checkout's commits `Towards` it. Exit 1 with one line per finding.",
-      consider: "Before working on an issue or publishing a draft, to check it against the issue contract.",
       arguments: [
         argument({
           name: "refs",
@@ -163,7 +159,6 @@ export default command({
     command({
       name: "publish",
       description: "Validate the drafts as a set, merge each claimed issue with its GitHub changes since the claim, create the new issues, then set each issue's title, body, type, labels, fields, state, sub-issues and blocked-by relations, render Plan roadmaps, clear `Drafting`, print each issue's diff and delete its files. Exit 1 with one line per finding, before any write.",
-      consider: "Once drafts are ready, to create or update their issues on GitHub.",
       arguments: [
         argument({
           name: "refs",
@@ -213,7 +208,7 @@ export default command({
     command({
       name: "close",
       description: "Close a published issue as completed, not planned or duplicate, after posting --comment on it when given; then refresh the cached copy of the issue and of each cached issue listing it. Fails before any request when the issue has a local draft: close it through the draft's `state` instead.",
-      consider: "When an issue no commit resolves is done, not planned or a duplicate.",
+      consider: "A commit's `Closes` line closes its issue once on the default branch; this closes one without waiting for such a commit.",
       arguments: [
         argument({
           name: "ref",
@@ -249,7 +244,7 @@ export default command({
     command({
       name: "release",
       description: "For each issue number, remove `Drafting` from its Blockers, keeping its other options; fails when `.ai/issues/<n>.draft.md` exists.",
-      consider: "When a claim was abandoned and its draft deleted, to unblock the issue.",
+      consider: "When an issue keeps `Drafting` after its claim's draft was deleted, which leaves it blocked.",
       arguments: [
         argument({
           name: "refs",

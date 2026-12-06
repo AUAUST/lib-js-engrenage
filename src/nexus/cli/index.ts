@@ -32,7 +32,6 @@ export { findSubcommand } from "#nexus/cli/utils/findSubcommand.ts";
 export { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
 export { helpTree } from "#nexus/cli/utils/helpTree.ts";
 export { listHelpRules } from "#nexus/cli/utils/listHelpRules.ts";
-export { listUnconsideredCommands } from "#nexus/cli/utils/listUnconsideredCommands.ts";
 export { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
 export { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts.ts";
 export { splitInvocations } from "#nexus/cli/utils/splitInvocations.ts";

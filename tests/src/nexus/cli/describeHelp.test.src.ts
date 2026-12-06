@@ -7,7 +7,6 @@ import {
   CommandUsageError,
   describeHelp,
   helpEntry,
-  listUnconsideredCommands,
   option,
   program,
   resolveInvocation,
@@ -167,7 +166,7 @@ describe("describeHelp", () => {
     expect(help).toMatch(/^ {2}friction add:\n {4}--subject <text>/mu);
 
     expect(help).toMatch(
-      /^\{friction,discarded,pending,missing,instruction-lapse\} add \[options\] {2}Add an entry and print its ID\.\n {2}consider .*\n {2}--keywords .*\n {2}friction add:/mu,
+      /^\{friction,discarded,pending,missing,instruction-lapse\} add \[options\] {2}Add an entry and print its ID\.\n {2}--keywords .*\n {2}friction add:/mu,
     );
 
     expect(help).toMatch(
@@ -241,7 +240,7 @@ describe("describeHelp", () => {
     );
   });
 
-  test("states when to consider a command, and reports a command that is not plumbing without it", async () => {
+  test("states when to consider a command", async () => {
     const declared = program({
       root: command({
         name: "tools",
@@ -251,12 +250,6 @@ describe("describeHelp", () => {
             consider: "Before releasing.",
             action: vi.fn(),
           }),
-          command({ name: "clean", action: vi.fn() }),
-          command({
-            name: "hook",
-            plumbing: true,
-            subcommands: [command({ name: "run", action: vi.fn() })],
-          }),
         ],
       }),
       scenarios,
@@ -265,12 +258,6 @@ describe("describeHelp", () => {
     expect(await printHelp(declared, "build", "--help")).toMatch(
       /^build\n {2}consider +Before releasing\.$/mu,
     );
-
-    expect(
-      listUnconsideredCommands(
-        await readContract(declared, "--help", "--plumbing"),
-      ),
-    ).toStrictEqual([["clean"]]);
   });
 
   test("states the separator of an argument and an option", async () => {

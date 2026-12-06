@@ -5,7 +5,6 @@ import labels from "#bin/metalbrain/github/labels";
 export default command({
   name: "github",
   description: "Snapshot GitHub metadata and sync the current repository's labels.",
-  consider: "When the GitHub snapshot or the repository's labels must follow GitHub or the config.",
   subcommands: [
     command({
       name: "fetch",

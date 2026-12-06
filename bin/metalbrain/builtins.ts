@@ -19,7 +19,6 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "show",
     description: "Print entries of any record kind in full.",
-    consider: "When reading entries of several record kinds by ID.",
     arguments: [
       argument({
         name: "ids",
@@ -35,7 +34,6 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "close",
     description: "Remove entries of any record kind, none when an ID is unknown.",
-    consider: "When closing entries of several record kinds by ID at once.",
     arguments: [
       argument({
         name: "ids",
@@ -51,7 +49,6 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "debt",
     description: "List the @debt markers of the project.",
-    consider: "When harvesting `@debt` markers, or reviewing those a change leaves.",
     action() {
       return import("#bin/metalbrain/actions/debt.ts");
     },
