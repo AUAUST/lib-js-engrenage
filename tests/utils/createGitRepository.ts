@@ -3,32 +3,17 @@ import { mkdirSync, symlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync";
-import { settleChanges } from "#project/sync/operations/settleChanges.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
 
 const repositoryModules = fileURLToPath(
   new URL("../../node_modules", import.meta.url),
 );
 
-async function syncProject(root: string) {
-  const config = await loadConfig(root, { reporter: createTestReporter() });
-
-  try {
-    const failures = await runSync(config);
-
-    await settleChanges(config, { check: false, failures });
-  } finally {
-    loadConfig.refresh(root);
-  }
-}
-
 export async function createGitRepository(
   files: Record<string, string>,
   modules: readonly string[],
+  prepare?: (root: string) => Promise<void>,
 ) {
   const project = createTemporaryProject(files);
 
@@ -74,7 +59,7 @@ export async function createGitRepository(
     );
   }
 
-  await syncProject(project.root);
+  await prepare?.(project.root);
 
   git("init", "--quiet");
 

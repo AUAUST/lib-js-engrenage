@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
 import { checkSuppressions } from "#tools/eslint/operations/checkSuppressions.ts";
 
 const file = "eslint-suppressions.json";
@@ -26,7 +26,7 @@ function suppress(count: number, path = "src/a.ts") {
 
 describe("checkSuppressions", { timeout: binaryTimeout }, () => {
   test("refuses a raised count and accepts a lowered one", async () => {
-    const { project } = await createGitRepository(
+    const { project } = await createSyncedRepository(
       { "package.json": manifest, [file]: suppress(2) },
       ["eslint"],
     );
@@ -52,7 +52,7 @@ describe("checkSuppressions", { timeout: binaryTimeout }, () => {
   test("refuses a file the last commit lacks, and ignores it unchanged", async () => {
     const {
       project,
-    } = await createGitRepository({ "package.json": manifest }, ["eslint"]);
+    } = await createSyncedRepository({ "package.json": manifest }, ["eslint"]);
 
     const config = await loadConfig(project.root);
 
@@ -69,7 +69,7 @@ describe("checkSuppressions", { timeout: binaryTimeout }, () => {
   });
 
   test("accepts a moved file's suppressions, and refuses them raised", async () => {
-    const { project, git } = await createGitRepository(
+    const { project, git } = await createSyncedRepository(
       {
         "package.json": manifest,
         "src/a.ts": source,
@@ -99,7 +99,7 @@ describe("checkSuppressions", { timeout: binaryTimeout }, () => {
   });
 
   test("accepts the suppressions of a file moved without staging", async () => {
-    const { project } = await createGitRepository(
+    const { project } = await createSyncedRepository(
       {
         "package.json": manifest,
         "src/a.ts": source,

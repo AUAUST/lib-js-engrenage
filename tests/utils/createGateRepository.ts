@@ -1,14 +1,14 @@
 import { map } from "@auaust/toolkit/iterable";
 import { record } from "@auaust/toolkit/object";
 
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
 import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
 
 export function createGateRepository(
   commands: readonly string[] = ["echo run >> .runs"],
   modules: readonly string[] = ["prettier", "typescript"],
 ) {
-  return createGitRepository(
+  return createSyncedRepository(
     {
       "package.json": JSON.stringify({
         name: "project",

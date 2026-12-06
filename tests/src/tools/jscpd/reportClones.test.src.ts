@@ -4,7 +4,7 @@ import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { entrypoint, index, utils } from "#project/roles";
 import { runSync, settleChanges } from "#project/sync";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { reportClones } from "#tools/jscpd/operations/reportClones.ts";
 import { resolveJscpdArguments } from "#tools/jscpd/operations/resolveJscpdArguments.ts";
@@ -29,7 +29,7 @@ function createSource(name: string): string {
 }
 
 function createRepository() {
-  return createGitRepository(
+  return createSyncedRepository(
     {
       "package.json": JSON.stringify({
         name: "project",
@@ -111,7 +111,7 @@ describe("reportClones", { timeout: binaryTimeout }, () => {
       }),
     );
 
-    const { project } = await createGitRepository(
+    const { project } = await createSyncedRepository(
       {
         "package.json": JSON.stringify({
           name: "project",
@@ -209,7 +209,7 @@ describe("reportClones", { timeout: binaryTimeout }, () => {
   });
 
   test("reports nothing since a ref when no file is scanned", async () => {
-    const { project, commit } = await createGitRepository(
+    const { project, commit } = await createSyncedRepository(
       {
         "package.json": JSON.stringify({
           name: "project",

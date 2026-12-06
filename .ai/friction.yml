@@ -1504,3 +1504,8 @@ entries:
     tried: engrenage gate --worktree
     stopped: worktree hash test hit 5s timeout; passes alone in 3s
     created: 2026-12-06T17:47:30Z
+  - id: FR-00a278
+    subject: toolkit toArray generic result
+    tried: toArray on MaybeArray<Item> | undefined with generic Item
+    stopped: ToArrayResult stays deferred; narrowed with isString instead
+    created: 2026-12-06T18:25:19Z

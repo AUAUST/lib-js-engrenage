@@ -1,7 +1,7 @@
 import { afterEach, expect, test, vi } from "vitest";
 
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
 import { runDefinition } from "#tests/utils/runDefinition.ts";
 
@@ -24,7 +24,7 @@ test(
   "hints on the lines changed against HEAD, or on every line with --all, without failing",
   { timeout: binaryTimeout },
   async () => {
-    const { project } = await createGitRepository(
+    const { project } = await createSyncedRepository(
       {
         "package.json": '{"type":"module"}',
         "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
