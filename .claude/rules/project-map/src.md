@@ -67,7 +67,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 ├─ tools/  #tools/…  One domain per external tool, holding its adapters.
 │  ├─ agents{claude}  Holds the Claude runtime registration until it joins `tools/metalbrain/claude`.
 │  │  └─ claude  The Claude runtime: its constants and headless dispatch.
-│  ├─ changesets*  Configure release versioning and changelogs.
+│  ├─ changesets*{changelog*}  Configure release versioning and changelogs.
+│  │  └─ changelog*  Engrenage's changelog format: render changesets' release lines in it and parse the changeset summaries and changelogs written in it.
 │  ├─ eslint*{effects roles*}  Configure lint rules and project-aware checks.
 │  │  ├─ effects  The ECMAScript application of the effects model: turning syntax into effect charges.
 │  │  └─ roles*  Role presets with their own lint rules, and those rules' loaders by role name, loadable without ESLint.

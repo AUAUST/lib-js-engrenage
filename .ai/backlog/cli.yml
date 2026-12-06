@@ -1,4 +1,6 @@
 purpose: Command definitions, registration and program runs.
+taps:
+  - {id: BL-dc8e50, at: 2026-12-05T22:42:46Z, note: "e2b143183: engrenage eslint actions now root, resolving operands from the invoking directory"}
 entries:
   - id: BL-97905e
     title: The abort signal stops a run only where its action checks it

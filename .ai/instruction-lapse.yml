@@ -405,3 +405,8 @@ entries:
     happened: "debugger session committed a fix meeting #1169 Done when as Towards, kept it open for causes it then filed as follow-ups #1170 #1171"
     expected: commit with Closes once Done when is met, remaining causes going to follow-ups
     created: 2026-12-05T21:48:15Z
+  - id: IL-8bf6c3
+    subject: plan fact misread debt marker
+    happened: "plan #1173 Fact 8 listed a missing-cleanup debt marker as migration code, and a decision named upgrade instructions that do not exist"
+    expected: plan facts state only what their source shows
+    created: 2026-12-05T23:48:39Z

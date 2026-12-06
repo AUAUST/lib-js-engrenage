@@ -46,6 +46,7 @@ describe("syncChangesetConfig", () => {
       access: "restricted",
       ignore: ["@owner/private"],
       $schema: "https://unpkg.com/@changesets/config@4.0.1/schema.json",
+      changelog: "@auaust/engrenage/changesets/changelog",
     });
   });
 
@@ -69,6 +70,39 @@ describe("syncChangesetConfig", () => {
       access: "restricted",
       baseBranch: "main",
       $schema: "https://unpkg.com/@changesets/config@4.0.1/schema.json",
+      changelog: "@auaust/engrenage/changesets/changelog",
+    });
+  });
+
+  test("replaces the GitHub changelog formatter and keeps one of the project's choice", async () => {
+    const github = createTemporaryProject({
+      ...changesetsProject,
+      ".changeset/config.json": JSON.stringify({
+        changelog: ["@changesets/changelog-github", { repo: "owner/repo" }],
+      }),
+    });
+
+    const chosen = createTemporaryProject({
+      ...changesetsProject,
+      ".changeset/config.json": JSON.stringify({
+        changelog: "@changesets/changelog-git",
+      }),
+    });
+
+    for (const project of [github, chosen]) {
+      const config = await loadConfig(project.root);
+
+      await syncChangesetConfig(config);
+
+      await config.context.filesystem.flush();
+    }
+
+    expect(JSON.parse(github.read(".changeset/config.json"))).toMatchObject({
+      changelog: "@auaust/engrenage/changesets/changelog",
+    });
+
+    expect(JSON.parse(chosen.read(".changeset/config.json"))).toMatchObject({
+      changelog: "@changesets/changelog-git",
     });
   });
 

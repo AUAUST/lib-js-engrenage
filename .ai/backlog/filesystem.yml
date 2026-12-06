@@ -15,3 +15,12 @@ entries:
     why: "`globFiles` also yields the directories `patterns` match, so `glob` returns them as files; minimatch's `braceExpand` unescapes `\\{`, so an anchored glob for a literal brace renders it unescaped."
     want: files only from `glob`; literal braces kept escaped.
     created: 2026-11-22T00:00:00Z
+  - id: BL-e2469d
+    title: A `<dir>/**` glob misses dot entries below the directory in createGlobMatcher
+    sites:
+      - src/foundation/filesystem
+      - src/tools/eslint/operations/planEslintRuns.ts
+    want: a `<dir>/**` glob matches every entry below the directory, dot entries included
+    facts:
+      - "node_modules/** missed node_modules/.pnpm, so planEslintRuns skips each ignored tree whole; source: #1170 worker"
+    created: 2026-12-05T22:42:47Z

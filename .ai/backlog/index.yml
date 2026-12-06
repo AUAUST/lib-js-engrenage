@@ -92,10 +92,6 @@ c12:
   entries:
     - BL-cf88c3
     - BL-8adabe
-changesets:
-  purpose: Changesets configuration and presets.
-  entries:
-    - BL-cc5ca7
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -224,6 +220,7 @@ filesystem:
   entries:
     - BL-07f164
     - BL-0dbb36
+    - BL-e2469d
 format:
   purpose: The `format` section, formatter selection and formatting vocabulary.
   entries:

@@ -3,12 +3,7 @@
   "baseBranch": "main",
   "access": "restricted",
   "format": "auto",
-  "changelog": [
-    "@changesets/changelog-github",
-    {
-      "repo": "AUAUST/lib-js-engrenage"
-    }
-  ],
+  "changelog": "@auaust/engrenage/changesets/changelog",
   "commit": false,
   "ignore": [],
   "fixed": [],

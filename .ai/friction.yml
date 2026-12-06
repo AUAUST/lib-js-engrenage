@@ -1364,3 +1364,23 @@ entries:
     tried: passing every project file to ESLint explicitly
     stopped: tests/fixtures/debt linted under its own eslint.config; excluded engrenage lint ignores from the listing
     created: 2026-12-05T22:35:42Z
+  - id: FR-d7270d
+    subject: backlog entry command name
+    tried: backlog create for an entry
+    stopped: create makes categories; used backlog add
+    created: 2026-12-05T22:42:52Z
+  - id: FR-b7ee3c
+    subject: "unquoted # in draft manifest"
+    tried: "resplit value starting with #219"
+    stopped: YAML read it as a comment, null; quoted it
+    created: 2026-12-05T22:49:33Z
+  - id: FR-ec8c9a
+    subject: escaped backtick in issue code span
+    tried: published Tests case with \` inside a code span
+    stopped: spaces around → dropped, check refused dispatch; rewrote without nested backticks
+    created: 2026-12-05T23:50:22Z
+  - id: FR-c0f2e3
+    subject: new entry export missing after sync
+    tried: engrenage sync twice after adding a sub-domain entry.ts
+    stopped: package.json exports gain the subpath only from pnpm build
+    created: 2026-12-06T00:05:12Z

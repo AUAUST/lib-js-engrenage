@@ -204,6 +204,8 @@
     "#tools/agents/claude/constants",
     "#tools/agents/claude/extension",
     "#tools/changesets",
+    "#tools/changesets/changelog",
+    "#tools/changesets/changelog/types",
     "#tools/changesets/constants",
     "#tools/changesets/extension",
     "#tools/eslint",

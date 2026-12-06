@@ -2,16 +2,43 @@ import { createRequire } from "node:module";
 
 import { object, string } from "valibot";
 
+import { isArray, isString } from "@auaust/toolkit";
+import { includes } from "@auaust/toolkit/array";
+
 import { changesetsCli, changesetsConfig, packageJsonFile } from "#constants";
 import { syncFiles } from "#foundation/blocks";
 import { readJsonFile } from "#foundation/filesystem";
-import { applyJsonEdits, flattenJsonObject } from "#foundation/json";
+import {
+  applyJsonEdits,
+  flattenJsonObject,
+  readJsonValue,
+} from "#foundation/json";
 import { validate } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants";
 import { accessByVisibility } from "#project/package/constants";
-import { configFile } from "#tools/changesets/constants";
+import {
+  changelogFormatter,
+  configFile,
+  replacedChangelogFormatters,
+} from "#tools/changesets/constants";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
+
+const changelogKey = "changelog";
+
+function keepsFormatter(content: string, path: File): boolean {
+  const value = readJsonValue(content, path, [changelogKey]);
+
+  const formatter: unknown = isArray(value) ? value[0] : value;
+
+  if (formatter == null) {
+    return false;
+  }
+
+  return (
+    !isString(formatter) || !includes(replacedChangelogFormatters, formatter)
+  );
+}
 
 // @debt `createRequire().resolve` walks node_modules synchronously; Node has no promise-based module resolution
 async function resolveConfigVersion(packageJsonPath: File): Promise<string> {
@@ -43,8 +70,9 @@ async function resolveConfigVersion(packageJsonPath: File): Promise<string> {
 
 /**
  * Points the `$schema` of an existing `.changeset/config.json` to the installed
- * config version and, for a published package, sets its `access` from the package
- * visibility. Does nothing without the file.
+ * config version, sets engrenage's changelog formatter unless the config names
+ * a formatter of the project's choice and, for a published package, sets its
+ * `access` from the package visibility. Does nothing without the file.
  *
  * @throws {Error} No `package.json` exists, or the installed version
  * cannot be read.
@@ -83,7 +111,16 @@ export async function syncChangesetConfig(config: LoadedConfig) {
       {
         file: configFile,
         update(content, path) {
-          return applyJsonEdits(content, path, options, jsonIndentation);
+          const formatter = keepsFormatter(content, path)
+            ? []
+            : flattenJsonObject({ [changelogKey]: changelogFormatter });
+
+          return applyJsonEdits(
+            content,
+            path,
+            [...options, ...formatter],
+            jsonIndentation,
+          );
         },
       },
     ],

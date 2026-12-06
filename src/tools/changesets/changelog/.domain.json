@@ -1,0 +1,3 @@
+{
+  "purpose": "Engrenage's changelog format: render changesets' release lines in it and parse the changeset summaries and changelogs written in it."
+}
