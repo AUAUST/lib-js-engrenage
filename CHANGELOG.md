@@ -13,14 +13,14 @@
 - Add **Leads** to plans, segments and tasks in `metalbrain planning issue check`, for observations kept apart from **Facts** (acbc73591)
 - Change problems to accept **Leads** beside **Fix** and on a parent, a problem without **Fix** still going to a debugger (acbc73591)
 - Change! **Leads** to come right after **Facts** and to hold entries as **Facts** does (acbc73591)
-  - Migrate: in each issue `metalbrain planning issue check` flags, move **Leads** right after **Facts** and rewrite its prose as list items
+  - Migrate: run `metalbrain planning issue check` on the open issues `metalbrain planning issue search` lists; in each it flags, move **Leads** right after **Facts** and rewrite its prose as list items
 - Add tables as entries in **Facts**, **Leads** and **Decisions** (acbc73591)
 - Add a repeatable `--leads` field to backlog and discarded log entries, shown, searched and capped like `--facts` (acbc73591)
 - Change the agent instructions' facts to statements that hold without a commit, date or session, a statement needing one being a lead (acbc73591)
 - Add leads to the agent instructions: observations or marked suspicions to check or weigh, never binding, written beside facts in issues, backlog entries and discarded solutions, and read beside facts by workers, planners, consultants and curation (acbc73591)
 - Change issues to hold code state the work is about or acts on under **Context**, and code state beside the work or supporting it under **Leads**; the `metalbrain planning issue check` message for **Steps** says so (acbc73591)
 - Add! a Definitions section to the shared agent instructions, giving each special-meaning term one meaning that the other sections and skills refer to (c9ae80013)
-  - Migrate: add `<!-- @reference @auaust/engrenage/metalbrain/sections/definitions.md -->` and `<!-- @end -->` after the Compass block of `AGENTS.md`
+  - Migrate: add `<!-- @reference @auaust/engrenage/metalbrain/sections/definitions.md -->` after the Compass block of `AGENTS.md`, followed by `<!-- @end -->` when project prose follows it
 - Change handoffs to resume prompts deferred to a later session, written to files under `.ai/handoffs/` that the session taking one over deletes, holding the session's findings: those done or handled as gists with pointers, those leaving work open with the work they need (c9ae80013)
 - Change split handoffs to one file per role holding work, `<topic>-<role>.md`, each carrying what that role can handle and the gists of handled findings bearing on its work, and a file for what fits no role only when something does (c9ae80013)
 - Add resume prompts, the chat text the user sends after compacting a session (c9ae80013)
