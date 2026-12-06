@@ -83,8 +83,6 @@ describe("ignore directive", () => {
         "/.ai/stats",
         "",
         "# Agent records",
-        "/.ai/friction.md",
-        "/.ai/discarded.md",
         "/.ai/backlog/*.yml",
         "/.ai/friction.yml",
         "/.ai/discarded.yml",

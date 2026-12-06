@@ -166,7 +166,8 @@
 - Take the category and purpose of `metalbrain backlog create` as `--category` and `--purpose`, dropping the positional form (8bb783acb)
 - Take the target category of `metalbrain backlog move` as `--category`, dropping the positional form (8bb783acb)
 - Take the category filter of `metalbrain backlog list` as `--category`, dropping the positional form (8bb783acb)
-- Store backlog categories as `.ai/backlog/<category>.yml` with a `YYMMDD-xxxx` ID per entry, sync converting legacy `.md` categories and rewriting their references in the agent records and instruction files (928a77333)
+- Store! backlog categories as `.ai/backlog/<category>.yml` with a `YYMMDD-xxxx` ID per entry, sync converting legacy `.md` categories and rewriting their references in the agent records and instruction files (928a77333)
+  - Migrate: rewrite each `.ai/backlog/<category>.md` as `.ai/backlog/<category>.yml` holding its `purpose` and its `entries` in the backlog schema, delete the `.md` file, and point the references to it in agent records and instruction files at the new entries
 - Render the backlog index's category list from each category's `purpose` (928a77333)
 - Rename the `backlog-sites` sync check `backlog`, now rejecting entries that break the backlog file schema, sites naming no file and entries over their word budget (928a77333)
 - Drop the gate's warning on long backlog entries (928a77333)
@@ -300,11 +301,13 @@
 - Move the SubagentStart, Stop and SubagentStop run records to `metalbrain hook claude <event>`, dropping them from `engrenage-hook claude`, whose `Stop` now requires its `skill` source (beda2c1a7)
 - Record agent runs and the tool-call log under the main worktree's `.ai/stats` from any linked worktree (beda2c1a7)
 - Name `pnpm metalbrain` commands in the shared instructions, and record friction and discarded solutions through `metalbrain friction|discarded`, their recurrence from `stats` (3c3c9916d)
-- Retire `.ai/backlog/index.md`: sync deletes it, the Backlog section holds its filing rules and init creates `.ai/backlog/index.yml` instead (3c3c9916d)
+- Retire! `.ai/backlog/index.md`: sync deletes it, the Backlog section holds its filing rules and init creates `.ai/backlog/index.yml` instead (3c3c9916d)
+  - Migrate: delete `.ai/backlog/index.md`
 - Render the issue and backlog word caps in the issue-drafts and word-caps rules from the config (3c3c9916d)
 - Remove `formatBacklogIndex` and `migrateBacklogIndex` from `future/metalbrain/instructions`, and rename `backlogIndex` to `legacyBacklogIndex` in `future/metalbrain/backlog/constants` (3c3c9916d)
 - Add `metalbrain friction|discarded|pending add|list|search|show|close|stats`, storing each log as `.ai/<kind>.yml` (ec2c85faa)
-- Migrate `.ai/friction.md` and `.ai/discarded.md` to YAML on sync once no instruction file names them (ec2c85faa)
+- Migrate! `.ai/friction.md` and `.ai/discarded.md` to YAML on sync once no instruction file names them (ec2c85faa)
+  - Migrate: add each `- <subject>: <…> — <…>` line of `.ai/friction.md` and `.ai/discarded.md` through `pnpm metalbrain friction|discarded add`, then delete both files and their mentions in instruction files
 - Add the `agents.wordCaps.logEntry` word cap (ec2c85faa)
 - Declare each record field in `future/metalbrain/records` as `{ type, description }`, and accept one-file kinds through `location.file` and counting by `groupBy` through `countRecords` (ec2c85faa)
 - Run `metalbrain` on nexus's own engine, resolving and validating each run before its action loads (e84fae3dd)
@@ -348,12 +351,14 @@
 - Change `searchRecords` to take several kinds and a query, returning ranked entries (c3e162448)
 - Add the `data.options`, `static.options` and `workspaces.options` config keys, resolving each section's options without discovering the project (fb14a3802)
 - Read every contributed environment's options from its `<name>.options` key, whatever its kind (fb14a3802)
-- Give record entries IDs naming their kind, such as `BL-3fa9c1` and `FR-08d2e7` (e14c66889)
+- Give! record entries IDs naming their kind, such as `BL-3fa9c1` and `FR-08d2e7` (e14c66889)
+  - Migrate: replace each `YYMMDD-xxxx` entry ID in the agent records with its kind's namespace, a dash and 6 random lowercase hex characters, and rewrite each citation of it in records, instructions and code
 - Rename former `YYMMDD-xxxx` entry IDs on sync, mapping each to its new ID in `.ai/renamed-ids.yml` (e14c66889)
 - Resolve former entry IDs passed to metalbrain commands, naming their new ID (e14c66889)
 - Add `metalbrain show` and `metalbrain close`, taking entry IDs of any kind (e14c66889)
 - Check every record kind in the `records` sync check, replacing the `backlog` check (e14c66889)
-- Write a `created` UTC time on every record entry, and backfill it on sync from former IDs (2916ce35c)
+- Write! a `created` UTC time on every record entry, and backfill it on sync from former IDs (2916ce35c)
+  - Migrate: give each record entry lacking `created` the day its former `YYMMDD-xxxx` ID names, at midnight UTC as `YYYY-MM-DDT00:00:00Z`, before replacing that ID
 - Add `tap <id…> [--note <text>]` to the backlog, friction, discarded and missing commands (2916ce35c)
 - Show tap counts in `list` and `search` lines, taps in `show`, and count taps in `stats` (2916ce35c)
 - Order search ties by newest `created` (2916ce35c)

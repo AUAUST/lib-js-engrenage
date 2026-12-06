@@ -15,7 +15,6 @@ function createProject() {
     ".ai/backlog/tools.yml": "purpose: Tools.\nentries:\n  - id: BL-3fa9c1\n    title: A claim\n",
     ".ai/backlog/index.yml": "tools:\n  purpose: Tools.\n  entries: [BL-3fa9c1]\n",
     ".ai/friction.yml": "entries:\n  - id: FR-08d2e7\n    subject: git add\n    tried: ran it\n    stopped: reran\n",
-    ".ai/renamed-ids.yml": "261122-8ede: BL-3fa9c1\n",
   });
 
   mockCwd(project.root);
@@ -24,19 +23,6 @@ function createProject() {
 }
 
 describe("metalbrain show", { timeout: binaryTimeout }, () => {
-  test("prints a renamed entry given its former ID, naming its new ID", async () => {
-    createProject();
-
-    const { messages } = await runDefinition(metalbrain, "show", "261122-8ede");
-
-    expect(messages.map(({ text }) => text)).toEqual([
-      "261122-8ede is now BL-3fa9c1",
-      "backlog:",
-      "└ tools:",
-      "  BL-3fa9c1 A claim",
-    ]);
-  });
-
   test("prints entries of several kinds, each under its kind", async () => {
     createProject();
 

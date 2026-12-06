@@ -3,7 +3,6 @@ import { isMap } from "yaml";
 
 import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument.ts";
 import { readRecordIndex } from "#metalbrain/records/operations/readRecordIndex.ts";
-import { resolveRecordId } from "#metalbrain/records/operations/resolveRecordId.ts";
 import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { RecordKind } from "#metalbrain/records/types";
@@ -31,21 +30,18 @@ async function findGroup(
 }
 
 /**
- * The `kind` entry `given` names, a former ID resolved as `resolveRecordId`
- * does, found through the kind's index or in its one file: its current ID, its
- * group file as an editable document, its position in `entries`, its node, and
- * the entry as the file holds it.
+ * The `kind` entry `id`, found through the kind's index or in its one file: its
+ * ID, its group file as an editable document, its position in `entries`, its
+ * node, and the entry as the file holds it.
  *
- * @throws {Error} When the resolved ID is not one of `kind`'s, the index or the
- * kind's one file lists no such entry, or its group file lacks it.
+ * @throws {Error} When `id` is not one of `kind`'s, the index or the kind's one
+ * file lists no such entry, or its group file lacks it.
  */
 export async function findRecord(
   filesystem: Filesystem,
   kind: RecordKind,
-  given: string,
+  id: string,
 ) {
-  const id = await resolveRecordId(filesystem, given, kind.namespace);
-
   if (parseRecordId(id)?.namespace !== kind.namespace) {
     throw new Error(
       `"${id}": expected a ${kind.name} entry ID as ${kind.namespace}-xxxxxx, 6 hex characters`,

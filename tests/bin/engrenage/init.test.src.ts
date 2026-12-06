@@ -852,7 +852,7 @@ test("does not generate agent setup without selected agents", async () => {
     "AGENTS.md",
     "CLAUDE.md",
     ".claude/settings.json",
-    ".ai/backlog/index.md",
+    ".ai/backlog/index.yml",
     ".ai/scratchpad.md",
     ".claude/rules/backlog.md",
   ]) {
@@ -877,8 +877,6 @@ test("sets up the backlog guidance without installing coding rules", async () =>
   expect(project.read("engrenage.config.ts")).toBe(input);
 
   expect(project.read(".ai/backlog/index.yml")).toContain("{}");
-
-  expect(existsSync(project.resolve(".ai/backlog/index.md"))).toBe(false);
 
   expect(project.read(".claude/skills/curation/SKILL.md")).toContain(
     "# Curation",
@@ -947,7 +945,7 @@ test("declining backlog setup leaves no backlog instructions or files", async ()
     true,
   );
 
-  expect(existsSync(project.resolve(".ai/backlog/index.md"))).toBe(false);
+  expect(existsSync(project.resolve(".ai/backlog/index.yml"))).toBe(false);
 
   expect(existsSync(project.resolve(".claude/rules/backlog.md"))).toBe(false);
 
@@ -965,7 +963,7 @@ test("adds a scratchpad to an existing backlog setup", async () => {
     "package.json": '{"name":"project","type":"module"}',
     "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
     "AGENTS.md": "# Agents\n\n<!-- @reference @auaust/engrenage/metalbrain/sections/backlog.md -->\n<!-- @end -->\n",
-    ".ai/backlog/index.md": "# Backlog\n\nOutdated guidance.\n\n## Open categories\n\nNo open categories yet.\n",
+    ".ai/backlog/index.yml": "{}\n",
     ".claude/rules/backlog.md": "<!-- @reference @auaust/engrenage/metalbrain/rules/backlog.md -->\n<!-- @end -->\n",
   });
 
@@ -974,8 +972,6 @@ test("adds a scratchpad to an existing backlog setup", async () => {
   expect(project.read(".ai/scratchpad.md")).toContain(
     "<!-- scratchpad-placeholder -->",
   );
-
-  expect(existsSync(project.resolve(".ai/backlog/index.md"))).toBe(false);
 
   expect(project.read(".ai/backlog/index.yml")).toContain("{}");
 

@@ -1,7 +1,5 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { File } from "#types";
-
 /**
  * Most words of one item of a `facts` field: room for a fact and its source,
  * too few for an argument.
@@ -31,11 +29,6 @@ export const recordIndexName = "index";
  * Entries and taps a grouped value needs to count as recurring.
  */
 export const recurringEntryCount = 3;
-
-/**
- * Committed map from former entry IDs to the IDs their entries took.
- */
-export const renamedRecordIdsFile = ".ai/renamed-ids.yml" satisfies File;
 
 /**
  * Least similarity, from 0 to 1, at which an entry counts as similar.

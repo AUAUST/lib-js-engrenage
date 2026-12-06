@@ -30,8 +30,8 @@ describe("attributes directive", () => {
     const lines = content.split("\n");
 
     expect(lines).toContain("/pnpm-lock.yaml linguist-generated -diff");
-    expect(lines).toContain("/.ai/friction.md merge=union");
-    expect(lines).toContain("/.ai/discarded.md merge=union");
+    expect(lines).toContain("/.ai/friction.yml merge=union");
+    expect(lines).toContain("/.ai/backlog/*.yml merge=union");
     expect(lines).not.toContain("stale merge=union");
 
     expect(content.endsWith("# @end\n\n*.png binary\n")).toBe(true);

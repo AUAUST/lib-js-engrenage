@@ -5,7 +5,6 @@ import {
   formatRecordDetailTree,
 } from "#metalbrain/kinds";
 import {
-  formatRecordRename,
   listRecordTaps,
   locateRecords,
   orderRecordEntry,
@@ -24,19 +23,10 @@ export default async function (
   const { filesystem } = config.context;
 
   // @debt a missed ID could be looked up in the record files' git history, telling a closed entry from one never recorded and printing its last state
-  const { located, failures } = await locateRecords(
-    filesystem,
-    ids,
-    createRecordKindResolver(filesystem, kindName),
-  );
-
-  for (const { given, found } of located) {
-    const rename = formatRecordRename(given, found.id);
-
-    if (rename !== undefined) {
-      reporter.warn(rename);
-    }
-  }
+  const {
+    located,
+    failures,
+  } = await locateRecords(filesystem, ids, createRecordKindResolver(kindName));
 
   const records = located.map(({ kind, found }) => {
     const { created, ...entry } = found.entry;

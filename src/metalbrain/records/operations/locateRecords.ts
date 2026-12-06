@@ -3,25 +3,24 @@ import type { Filesystem } from "#foundation/filesystem";
 import type { LocatedRecord, RecordKind } from "#metalbrain/records/types";
 
 /**
- * The entries `givens` name, in argument order, each found by `findRecord` in the
- * kind `kindOf` gives for its ID; an entry two IDs name, such as its former and
- * current ones, appears once. Each ID failing yields its reason in `failures`
- * instead, a reason shared by several IDs once.
+ * The entries `givens` name, in argument order, each found by `findRecord`
+ * in the kind `kindOf` gives for its ID; an entry named twice appears once.
+ * Each ID failing yields its reason in `failures` instead, a reason shared
+ * by several IDs once.
  */
 export async function locateRecords(
   filesystem: Filesystem,
   givens: readonly string[],
-  kindOf: (given: string) => RecordKind | Promise<RecordKind>,
+  kindOf: (given: string) => RecordKind,
 ): Promise<{
   located: readonly LocatedRecord[];
   failures: readonly string[];
 }> {
   const settled = await Promise.allSettled(
     givens.map(async (given): Promise<LocatedRecord> => {
-      const kind = await kindOf(given);
+      const kind = kindOf(given);
 
       return {
-        given,
         kind,
         found: await findRecord(filesystem, kind, given),
       };

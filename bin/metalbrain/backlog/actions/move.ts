@@ -1,29 +1,16 @@
 import { backlog } from "#metalbrain/backlog/constants";
-import { formatRecordRename, moveRecord } from "#metalbrain/records";
-import { getRunContext } from "#nexus/cli";
+import { moveRecord } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/nexus";
 
-export default async function (given: string, category: string): Promise<void> {
-  const { reporter } = getRunContext();
-
+export default async function (id: string, category: string): Promise<void> {
   const config = await loadRunConfig();
 
   const agents = await config.resolve("agents");
 
-  const { id } = await moveRecord(
-    config.context.filesystem,
-    backlog,
-    given,
-    category,
-    { wordCap: agents.wordCaps[backlog.wordCap] },
-  );
-
-  const rename = formatRecordRename(given, id);
-
-  if (rename !== undefined) {
-    reporter.warn(rename);
-  }
+  await moveRecord(config.context.filesystem, backlog, id, category, {
+    wordCap: agents.wordCaps[backlog.wordCap],
+  });
 
   await settleChanges(config, { check: false });
 }

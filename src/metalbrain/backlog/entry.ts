@@ -1,4 +1,1 @@
-export {
-  createBacklogCategory,
-  migrateBacklogCategories,
-} from "#metalbrain/backlog";
+export { createBacklogCategory } from "#metalbrain/backlog";

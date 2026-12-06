@@ -20,10 +20,8 @@ export { readRecordDocument } from "#metalbrain/records/operations/readRecordDoc
 export { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
 export { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 export { readRecordIndex } from "#metalbrain/records/operations/readRecordIndex.ts";
-export { readRenamedRecordIds } from "#metalbrain/records/operations/readRenamedRecordIds.ts";
 export { relocateRecordSites } from "#metalbrain/records/operations/relocateRecordSites.ts";
 export { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry.ts";
-export { resolveRecordId } from "#metalbrain/records/operations/resolveRecordId.ts";
 export { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 export { resolveRecordSites } from "#metalbrain/records/operations/resolveRecordSites.ts";
 export { searchRecords } from "#metalbrain/records/operations/searchRecords.ts";
@@ -44,12 +42,10 @@ export { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts"
 export { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
 export { findNamespaceViolations } from "#metalbrain/records/utils/findNamespaceViolations.ts";
 export { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
-export { formatRecordRename } from "#metalbrain/records/utils/formatRecordRename.ts";
 export { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 export { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 export { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
 export { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
-export { isLegacyRecordId } from "#metalbrain/records/utils/isLegacyRecordId.ts";
 export { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
 export { joinRecordSites } from "#metalbrain/records/utils/joinRecordSites.ts";
 export { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";

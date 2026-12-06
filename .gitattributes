@@ -41,8 +41,6 @@
 /src/tools/metalbrain/types/AgentsInput.ts linguist-generated
 /src/tools/prettier/types/PrettierInput.ts linguist-generated
 /src/tools/vscode/types/VscodeInput.ts linguist-generated
-/.ai/friction.md merge=union
-/.ai/discarded.md merge=union
 /.ai/backlog/*.yml merge=union
 /.ai/friction.yml merge=union
 /.ai/discarded.yml merge=union

@@ -1,9 +1,6 @@
 // @barrel operations
-export { backfillRecordCreation } from "#metalbrain/kinds/operations/backfillRecordCreation.ts";
 export { createRecordKindResolver } from "#metalbrain/kinds/operations/createRecordKindResolver.ts";
 export { listMergeHints } from "#metalbrain/kinds/operations/listMergeHints.ts";
-export { renameLegacyRecordIds } from "#metalbrain/kinds/operations/renameLegacyRecordIds.ts";
-export { resolveRecordKind } from "#metalbrain/kinds/operations/resolveRecordKind.ts";
 // @end
 
 // @barrel utils

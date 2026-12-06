@@ -2,7 +2,6 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { facts } from "#metalbrain/records/constants";
 import type { RecordKind } from "#metalbrain/records";
-import type { Globs } from "#types";
 
 const subject = freeze({
   type: "text",
@@ -156,12 +155,3 @@ export const logKinds = freeze([
   missing,
   instructionLapse,
 ] as const);
-
-export const legacyLogs = freeze([
-  freeze({ kind: friction, file: ".ai/friction.md" }),
-  freeze({ kind: discarded, file: ".ai/discarded.md" }),
-] as const);
-
-export const agentLogFiles = freeze(
-  legacyLogs.map(({ file }) => file),
-) satisfies Globs;

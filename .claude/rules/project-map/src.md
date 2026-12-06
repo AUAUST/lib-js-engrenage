@@ -30,12 +30,12 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  └─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
 ├─ metalbrain/  #metalbrain/…  facts < records < * < instructions < runtimes  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files and runtime hooks.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
-│  ├─ backlog*  The backlog record kind: its declaration, its categories, how its entries list, and the migration of legacy Markdown categories.
+│  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ instructions*{builtins}  The instruction registry of sections, rules and skills built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, and hint at mechanical defects in their prose.
 │  │  └─ builtins  The built-in instruction entries: engrenage's own sections, rules, and skills with the agents they define.
-│  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line, the namespace check across kinds, the rename of former IDs and the creation times they backfill.
-│  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, and the migration of the legacy Markdown logs, over the cheap kind lookup.
+│  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
+│  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.
 │  │  └─ lookup  Find a log kind by name from its declaration alone, so command declarations read the kinds without loading the record core.
 │  ├─ records*  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, and the generated index.
 │  └─ runtimes*{hooks}  Agent runtimes: the Claude runtime's constants and transcripts, agent runs and their stats, hook settings sync and checks, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.

@@ -19,7 +19,7 @@ import type { LocatedRecord, RecordKind } from "#metalbrain/records/types";
 export async function tapRecords(
   filesystem: Filesystem,
   givens: readonly string[],
-  kindOf: (given: string) => RecordKind | Promise<RecordKind>,
+  kindOf: (given: string) => RecordKind,
   {
     note,
     noteCap,
@@ -37,8 +37,8 @@ export async function tapRecords(
   const located = await findRecords(
     filesystem,
     givens,
-    async (given) => {
-      const kind = await kindOf(given);
+    (given) => {
+      const kind = kindOf(given);
 
       if (kind.taps !== true) {
         throw new Error(`The ${kind.name} records take no taps: ${given}`);

@@ -17,8 +17,7 @@ import type {
  * of the group file `<group>.yml`, then its removal from its current group as
  * `closeRecord` does, then regenerates the kind's index.
  *
- * @returns The entry's current ID and former group, and whether moving it
- * removed that group.
+ * @returns The entry's former group, and whether moving it removed that group.
  * @throws {Error} When `findRecord` finds no entry `id`, the entry already
  * belongs to `group`, `group` is missing, or the entry would break the kind's
  * schema there, staging nothing.
@@ -29,7 +28,7 @@ export async function moveRecord(
   id: string,
   group: string,
   { wordCap }: RecordWriteOptions,
-): Promise<{ id: string; group: string; removed: boolean }> {
+): Promise<{ group: string; removed: boolean }> {
   const found = await findRecord(filesystem, kind, id);
 
   if (found.group === group) {
@@ -54,7 +53,6 @@ export async function moveRecord(
   await writeRecordIndex(filesystem, kind);
 
   return {
-    id: found.id,
     group: found.group,
     removed,
   };

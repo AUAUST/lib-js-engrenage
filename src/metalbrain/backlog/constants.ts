@@ -62,17 +62,6 @@ export const backlog = freeze({
 export const backlogRecordIndex = `${backlogDirectory}/${recordIndexName}${recordFileExtension}` satisfies File;
 
 /**
- * Index of the Markdown backlog that predates its YAML category files,
- * read to migrate them.
- */
-export const legacyBacklogIndex = `${backlogDirectory}/index.md` satisfies File;
-
-/**
- * Extension of the Markdown category files predating the YAML ones.
- */
-export const legacyBacklogExtension = ".md";
-
-/**
  * Files outside the records whose entry IDs the record migrations rewrite.
  */
 export const backlogReferenceFiles = freeze([

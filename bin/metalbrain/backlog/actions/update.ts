@@ -1,16 +1,11 @@
 import { backlog } from "#metalbrain/backlog/constants";
-import {
-  formatRecordRename,
-  resolveRecordSites,
-  updateRecord,
-} from "#metalbrain/records";
-import { getRunContext } from "#nexus/cli";
+import { resolveRecordSites, updateRecord } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
 import { createRecordSiteContext } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
-  given: string,
+  id: string,
   {
     unset,
     sites,
@@ -25,16 +20,14 @@ export default async function (
     unset: string[];
   },
 ): Promise<void> {
-  const { reporter } = getRunContext();
-
   const config = await loadRunConfig();
 
   const agents = await config.resolve("agents");
 
-  const id = await updateRecord(
+  await updateRecord(
     config.context.filesystem,
     backlog,
-    given,
+    id,
     {
       values: {
         ...values,
@@ -50,12 +43,6 @@ export default async function (
       wordCap: agents.wordCaps[backlog.wordCap],
     },
   );
-
-  const rename = formatRecordRename(given, id);
-
-  if (rename !== undefined) {
-    reporter.warn(rename);
-  }
 
   await settleChanges(config, { check: false });
 }

@@ -1,6 +1,5 @@
 import { findNamedRecordKind } from "#metalbrain/kinds";
-import { formatRecordRename, mergeRecord } from "#metalbrain/records";
-import { getRunContext } from "#nexus/cli";
+import { mergeRecord } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/nexus";
 
@@ -10,15 +9,13 @@ export default async function (
   note: string | undefined,
   kindName: string,
 ): Promise<void> {
-  const { reporter } = getRunContext();
-
   const config = await loadRunConfig();
 
   const { wordCaps } = await config.resolve("agents");
 
   const kind = findNamedRecordKind(kindName);
 
-  const merged = await mergeRecord(
+  await mergeRecord(
     config.context.filesystem,
     kind,
     {
@@ -31,17 +28,6 @@ export default async function (
       wordCap: wordCaps[kind.wordCap],
     },
   );
-
-  const renames = [
-    formatRecordRename(removed, merged.removed),
-    formatRecordRename(kept, merged.kept),
-  ];
-
-  for (const rename of renames) {
-    if (rename !== undefined) {
-      reporter.warn(rename);
-    }
-  }
 
   await settleChanges(config, { check: false });
 }

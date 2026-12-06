@@ -1,15 +1,7 @@
 import { posix } from "node:path";
 
 import { syncFiles } from "#foundation/blocks";
-import {
-  migrateBacklogCategories,
-  removeLegacyBacklogIndex,
-} from "#metalbrain/backlog";
-import {
-  backlog,
-  backlogRecordIndex,
-  legacyBacklogIndex,
-} from "#metalbrain/backlog/constants";
+import { backlog, backlogRecordIndex } from "#metalbrain/backlog/constants";
 import {
   createInstructionFile,
   formatReferenceMarker,
@@ -28,11 +20,6 @@ import {
   mainSharedDirectory,
   mainSharedFiles,
 } from "#metalbrain/instructions/constants";
-import {
-  backfillRecordCreation,
-  renameLegacyRecordIds,
-} from "#metalbrain/kinds";
-import { migrateAgentLogs } from "#metalbrain/logs";
 import { writeRecordIndex } from "#metalbrain/records";
 import {
   getSkillTemplates,
@@ -171,10 +158,9 @@ async function installMainSharedFiles(config: {
 }
 
 /**
- * Syncs agent files when an agent is preferred: migrations, former record IDs
- * renamed, the backlog index, attribution rules, the main session's shared
- * files, generated skill and rule files. The `blocks` target fills their
- * `@reference` blocks.
+ * Syncs agent files when an agent is preferred: the backlog index, attribution
+ * rules, the main session's shared files, generated skill and rule files. The
+ * `blocks` target fills their `@reference` blocks.
  */
 export async function syncAgentFiles(loaded: LoadedConfig) {
   const { context } = loaded;
@@ -191,29 +177,7 @@ export async function syncAgentFiles(loaded: LoadedConfig) {
 
   await placeSkillFiles(config);
 
-  await migrateBacklogCategories(
-    config.filesystem,
-    config.agents.instructionFiles,
-  );
-
-  // @debt a log stays Markdown, silently, while an instruction file names it, read before this sync fills the instructions: the sync stopping their mention leaves the migration to the next one, and a project whose own rule names a log never learns why it stays
-  await migrateAgentLogs(config.filesystem, config.agents.instructionFiles);
-
-  await renameLegacyRecordIds(
-    config.filesystem,
-    config.agents.instructionFiles,
-  );
-
-  await backfillRecordCreation(config.filesystem);
-
-  const hasBacklog = (
-    (await config.filesystem.exists(backlogRecordIndex)) ||
-    (await config.filesystem.exists(legacyBacklogIndex))
-  );
-
-  await removeLegacyBacklogIndex(config.filesystem);
-
-  if (hasBacklog) {
+  if (await config.filesystem.exists(backlogRecordIndex)) {
     await writeRecordIndex(config.filesystem, backlog);
   }
 

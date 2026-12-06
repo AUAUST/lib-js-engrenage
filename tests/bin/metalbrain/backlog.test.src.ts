@@ -22,7 +22,6 @@ function createProject() {
     "engrenage.config.ts": 'export default { runtime: { node: 24 }, agents: { preferred: ["claude"] } };',
     "src/index.ts": "",
     "src/a.ts": "",
-    ".ai/backlog/index.md": "# Backlog\n",
     ".ai/backlog/tools.yml": tools,
     ".ai/backlog/docs.yml": docs,
     ".ai/backlog/index.yml": "tools:\n  purpose: Tools.\n  entries: [BL-3fa9c1]\ndocs:\n  purpose: Docs.\n  entries: [BL-0b1c2d]\n",

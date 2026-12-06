@@ -17,7 +17,6 @@ import type { RecordKind } from "#metalbrain/records/types";
  * entry's taps; the tap's note is `note`, otherwise the removed entry's `title`
  * field on one line. Then regenerates the kind's index.
  *
- * @returns Both entries' current IDs.
  * @throws {Error} When the kind takes no taps, `note` is not one line within
  * `noteCap` words, `findRecord` finds either entry not, both name one entry, or
  * the kept entry's group would break the kind's schema, staging nothing.
@@ -31,7 +30,7 @@ export async function mergeRecord(
     noteCap,
     wordCap,
   }: { note: string | undefined; noteCap: number; wordCap: number },
-): Promise<{ removed: string; kept: string }> {
+): Promise<void> {
   if (kind.taps !== true) {
     throw new Error(`The ${kind.name} records take no taps, so none merge`);
   }
@@ -80,6 +79,4 @@ export async function mergeRecord(
   });
 
   await writeRecordIndex(filesystem, kind);
-
-  return { removed: source.id, kept: current.id };
 }

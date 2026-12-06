@@ -14,7 +14,7 @@ import type { LocatedRecord, RecordKind } from "#metalbrain/records/types";
 export async function closeRecords(
   filesystem: Filesystem,
   givens: readonly string[],
-  kindOf: (given: string) => RecordKind | Promise<RecordKind>,
+  kindOf: (given: string) => RecordKind,
 ): Promise<readonly LocatedRecord[]> {
   const located = await findRecords(
     filesystem,

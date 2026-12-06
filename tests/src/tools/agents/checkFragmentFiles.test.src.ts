@@ -58,11 +58,11 @@ describe("checkFragmentFiles", () => {
     ).resolves.toBeUndefined();
   });
 
-  test("passes on agent logs, placeholders, directories and fenced paths", async () => {
+  test("passes on placeholders, directories and fenced paths", async () => {
     await expect(
       check(
         [
-          "Log to `.ai/friction.md`; draft `.ai/issues/<n>.draft.md` under `.claude/rules/`.",
+          "Draft `.ai/issues/<n>.draft.md` under `.claude/rules/`.",
           "",
           "```",
           ".ai/x/y.md",
