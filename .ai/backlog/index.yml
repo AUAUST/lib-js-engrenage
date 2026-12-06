@@ -96,6 +96,7 @@ changesets:
   purpose: "The changesets tool domain: changeset format, changelog formatter, bump policy and migration notes."
   entries:
     - BL-63cc2f
+    - BL-84c924
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:

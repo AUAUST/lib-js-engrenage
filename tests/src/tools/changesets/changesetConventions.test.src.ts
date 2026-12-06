@@ -46,7 +46,7 @@ test("renders a rule's `@changesets` block as the changelog verbs, bump levels, 
 
 | Bump | Applies to |
 | --- | --- |
-| \`major\` | From \`1.0.0\`, each breaking change. Only on the user's explicit decision |
+| \`major\` | From \`1.0.0\`, each breaking change |
 | \`minor\` | Below \`1.0.0\`, each breaking change |
 | \`patch\` | Below \`1.0.0\`, every other change |
 

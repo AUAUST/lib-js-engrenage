@@ -62,7 +62,7 @@ export const breakingBumps = freeze({
  * those `breakingBumps` assigns it.
  */
 export const bumpLevels = freeze({
-  major: freeze(["Only on the user's explicit decision"]),
+  major: freeze([]),
   minor: freeze([]),
   patch: freeze([`Below \`${stableVersion}\`, every other change`]),
 });
