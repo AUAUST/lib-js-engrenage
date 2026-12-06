@@ -6,8 +6,11 @@ await launch(async () => {
   const { loadEngrenageProgram } = await import("#workflows/cli");
 
   return loadEngrenageProgram("engrenage", import.meta.url, async () => {
-    const { default: root } = await import("#bin/engrenage");
+    const [{ default: root }, { linkCommand }] = await Promise.all([
+      import("#bin/engrenage"),
+      import("#tools/pnpm/constants"),
+    ]);
 
-    return { root };
+    return { root, linkManagement: [[linkCommand]] };
   });
 });

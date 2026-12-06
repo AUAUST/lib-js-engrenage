@@ -39,6 +39,8 @@ taps:
   - {id: IL-5c5a40, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e3ec6b: leaf over standard, warning before first edit"}
   - {id: IL-da143d, at: 2026-11-30T18:53:51Z, note: "third writer round: Basis cell at 26 words, no friction recorded"}
   - {id: IL-b68581, at: 2026-12-04T13:17:00Z, note: thoroughness-stop work left uncommitted}
+  - {id: IL-6d6694, at: 2026-12-06T10:51:45Z, note: "instruction audit, echo of ======= labels"}
+  - {id: IL-6d6694, at: 2026-12-06T10:57:38Z, note: "shape session, sed separator line"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -405,3 +407,8 @@ entries:
     happened: writer ran prettier --write on a section fragment
     expected: the commit gate formats; no formatting by hand
     created: 2026-12-06T05:47:51Z
+  - id: IL-a8ec22
+    subject: cross-repo dispatch mode
+    happened: dispatched a headless agent into the toolkit checkout via agents dispatch
+    expected: user wanted a local debugger from engrenage acting on the toolkit path, carrying engrenage context
+    created: 2026-12-06T10:32:43Z

@@ -26,7 +26,7 @@ export async function inspectLink(
   root: Directory,
   link: Link,
 ): Promise<LinkInspection> {
-  const [{ path, resolved }, present] = await Promise.all([
+  const [{ path, target, resolved }, present] = await Promise.all([
     readPackageSymlink(root, link.package),
     pathExists(link.directory),
   ]);
@@ -37,6 +37,7 @@ export async function inspectLink(
 
   return {
     path,
+    target,
     resolved,
     present,
     executablesHold,

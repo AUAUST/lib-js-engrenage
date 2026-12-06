@@ -3,6 +3,7 @@ import {
   mkdirSync,
   readlinkSync,
   realpathSync,
+  renameSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -187,6 +188,44 @@ describe("links", () => {
     await expectRestored(consumer.root, "run `engrenage link --restore`");
 
     expect(await checkLinks(consumer.root)).toBeUndefined();
+  });
+
+  test("records the installed package an upgrading install put in place, which relinking and removal keep", async () => {
+    const { consumer, checkout } = await linkEngrenage();
+
+    const upgraded = "../.pnpm/engrenage@2/node_modules/@auaust/engrenage";
+
+    const upgradedStore = consumer.resolve(
+      "node_modules/.pnpm/engrenage@2/node_modules/@auaust/engrenage",
+    );
+
+    mkdirSync(dirname(upgradedStore), { recursive: true });
+
+    renameSync(consumer.resolve(installedStore), upgradedStore);
+
+    rmSync(consumer.resolve(linkPath));
+
+    symlinkSync(upgraded, consumer.resolve(linkPath));
+
+    await expectRestored(consumer.root, "run `engrenage link --restore`");
+
+    expect(await readLinks(consumer.root)).toEqual({
+      engrenage: {
+        package: name,
+        directory: checkout.root,
+        installed: upgraded,
+      },
+    });
+
+    await linkCheckout(
+      { root: consumer.root, repositories },
+      "engrenage",
+      checkout.root,
+    );
+
+    await unlinkCheckout(consumer.root, "engrenage");
+
+    expect(readlinkSync(consumer.resolve(linkPath))).toBe(upgraded);
   });
 
   test("restores an executable the checkout gained since linking", async () => {

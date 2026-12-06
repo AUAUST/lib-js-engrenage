@@ -2,6 +2,7 @@ import { packages } from "#constants";
 import { argument, command, option, type CommandDeclaration } from "#nexus/cli";
 import { defaultMigrationsPackage } from "#tools/changesets/migrations/constants";
 import { scriptsSource } from "#tools/nexus";
+import { linkCommand } from "#tools/pnpm/constants";
 import { defineToolCommand } from "#workflows/cli";
 
 import pnpm from "#bin/engrenage/pnpm";
@@ -110,7 +111,7 @@ const builtins: readonly CommandDeclaration[] = [
     subcommands: [scriptsSource()],
   }),
   command({
-    name: "link",
+    name: linkCommand,
     description: "Link a registered repository's installed package to its local checkout without changing tracked files, or list the links with their state.",
     arguments: [
       argument({

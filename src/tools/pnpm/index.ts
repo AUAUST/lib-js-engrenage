@@ -4,6 +4,7 @@ export { createPnpmInvocation } from "#tools/pnpm/utils/createPnpmInvocation.ts"
 export { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
 export { listPnpmWarnings } from "#tools/pnpm/utils/listPnpmWarnings.ts";
 export { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument.ts";
+export { readInstalledTarget } from "#tools/pnpm/utils/readInstalledTarget.ts";
 export { removePnpmRunEnvironment } from "#tools/pnpm/utils/removePnpmRunEnvironment.ts";
 export { resolveInvocationDirectory } from "#tools/pnpm/utils/resolveInvocationDirectory.ts";
 export { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus.ts";

@@ -15,6 +15,7 @@ const execute = promisify(execFile);
 
 const surfaces = {
   nexus: import.meta.resolve("#nexus/cli"),
+  launch: import.meta.resolve("#nexus/cli/launch"),
   workflows: import.meta.resolve("#workflows/cli"),
 };
 
@@ -83,18 +84,30 @@ function run(): Promise<never> {
 
 function createExecutable(copy: string) {
   return `import { command } from ${JSON.stringify(surfaces.nexus)};
+import { launch } from ${JSON.stringify(surfaces.launch)};
 import { loadEngrenageProgram } from ${JSON.stringify(surfaces.workflows)};
 
-await loadEngrenageProgram("cli", import.meta.url, async () => {
-  console.log(${JSON.stringify(copy)});
+function print(name) {
+  return command({
+    name,
+    action: () => Promise.resolve(() => console.log(${JSON.stringify(copy)})),
+  });
+}
 
-  return { root: command({ name: "cli", action: () => Promise.resolve(() => {}) }) };
-});
+await launch(() => loadEngrenageProgram("cli", import.meta.url, async () => {
+  return {
+    root: command({ name: "cli", subcommands: [print("link"), print("other")] }),
+    linkManagement: [["link"]],
+  };
+}), { compileCache: false });
 `;
 }
 
 // @debt builds the linked-checkout fixture `prepareLinkedRun.test.src.ts` builds too, which jscpd reports as a clone
-async function runInstalled(linked: boolean) {
+async function runInstalled(
+  linked: boolean,
+  { command = "other", stale = false } = {},
+) {
   const checkout = createTemporaryProject({
     "package.json": manifest,
     "src/index.ts": "export {};\n",
@@ -127,16 +140,26 @@ async function runInstalled(linked: boolean) {
 
   symlinkSync(installed, consumer.resolve("node_modules/fixture"));
 
-  const { stdout } = await execute(
+  if (stale) {
+    checkout.write("src/index.ts", "export const changed = true;\n");
+  }
+
+  const { stdout, stderr } = await execute(
     process.execPath,
-    [consumer.resolve(`${store}/dist/bin/cli.mjs`)],
+    [consumer.resolve(`${store}/dist/bin/cli.mjs`), command],
     {
       cwd: consumer.root,
       env: { ...process.env, NODE_OPTIONS: undefined },
     },
-  );
+  ).catch((error: unknown) => {
+    return parse(object({ stdout: string(), stderr: string() }), error);
+  });
 
-  return stdout.trim().split("\n").at(-1);
+  return {
+    printed: stdout.trim().split("\n").at(-1),
+    stderr,
+    checkout,
+  };
 }
 
 describe("loadEngrenageProgram", () => {
@@ -212,7 +235,7 @@ describe("loadEngrenageProgram", () => {
     "runs the linked checkout's build instead of the installed build",
     { timeout: binaryTimeout },
     async () => {
-      expect(await runInstalled(true)).toBe("checkout build");
+      expect((await runInstalled(true)).printed).toBe("checkout build");
     },
   );
 
@@ -220,7 +243,31 @@ describe("loadEngrenageProgram", () => {
     "runs the installed build without a link",
     { timeout: binaryTimeout },
     async () => {
-      expect(await runInstalled(false)).toBe("installed build");
+      expect((await runInstalled(false)).printed).toBe("installed build");
+    },
+  );
+
+  test(
+    "runs only the link management of a stale linked checkout, in the installed build",
+    { timeout: binaryTimeout },
+    async () => {
+      expect(
+        (await runInstalled(true, { command: "link", stale: true })).printed,
+      ).toBe("installed build");
+
+      const {
+        printed,
+        stderr,
+        checkout,
+      } = await runInstalled(true, { stale: true });
+
+      expect(printed).toBe("");
+
+      expect(stderr).toContain(
+        `The build of the checkout ${checkout.root} linked to fixture is older than its sources, so this run stops before running stale code: run \`pnpm build\` in it, or \`engrenage link --remove fixture\` to run the installed package`,
+      );
+
+      expect(stderr).not.toContain("    at ");
     },
   );
 });

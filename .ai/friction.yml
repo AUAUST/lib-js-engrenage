@@ -1429,3 +1429,18 @@ entries:
     tried: asserted a compact table cell in a synced rule
     stopped: sync formats tables; asserted a code span instead
     created: 2026-12-06T05:47:51Z
+  - id: FR-7ef002
+    subject: agents stats aborts on former run record
+    tried: pnpm metalbrain agents stats at walk end
+    stopped: "a Nov 20 bare-role .running file, no longer read since #1180, fails the whole command; skipped stats"
+    created: 2026-12-06T06:05:20Z
+  - id: FR-8d833f
+    subject: "vscode json.schemas URL: install layout"
+    tried: engrenage sync after a tsdown bump in toolkit
+    stopped: "sync --check flagged .vscode/settings.json: schema URLs embed the pnpm store hash or the linked checkout path; resynced"
+    created: 2026-12-06T10:43:45Z
+  - id: FR-5d3799
+    subject: "test fixture rename: missing parent"
+    tried: renameSync of the pnpm store fixture into a new store path
+    stopped: ENOENT, the target parent did not exist; created it with mkdirSync first
+    created: 2026-12-06T11:02:53Z

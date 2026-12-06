@@ -21,3 +21,12 @@ entries:
     why: Its changeset links-survive-installs.md promises links survive installs; only pnpm install runs prepare
     want: Links restored, or the promise narrowed, after every pnpm command replacing them
     created: 2026-11-26T19:53:41Z
+  - id: BL-eaa159
+    title: Nothing checks that package scripts call existing engrenage commands
+    sites:
+      - src/workflows/init/setup/createScriptsStep.ts
+    want: a removed engrenage command in a package script fails sync --check or the gate
+    facts:
+      - toolkit ci:check called the removed engrenage structure while sync --check and gate --all passed (toolkit 080f9e7f)
+      - MI-34dadb
+    created: 2026-12-06T10:50:55Z

@@ -327,3 +327,35 @@ entries:
     facts:
       - "The #1107 scan read only compass.md in data/metalbrain/templates and only grepped agent descriptions (1107 scan report, Unchecked)"
     created: 2026-11-30T18:57:58Z
+  - id: BL-80568d
+    title: Special-meaning terms carry several meanings or no definition
+    sites:
+      - data/metalbrain
+    want: Each special-meaning term has one definition site and one meaning
+    facts:
+      - Carry-over means different things in consultant Walk and merging Report (condense instruction map audit)
+      - Handoff, context and outcome each carry several meanings; walk has no definition (same audit)
+    created: 2026-12-06T10:54:58Z
+  - id: BL-7d07b9
+    title: A scoped debugger is told to run the full gate at any thoroughness level
+    sites:
+      - data/metalbrain
+    facts:
+      - debugging Input makes full-gate run part of the task at any level; Thoroughness levels make the level a ceiling (condense audit)
+    created: 2026-12-06T10:54:59Z
+  - id: BL-e0228b
+    title: Command signatures in instructions can drift from the CLI contracts
+    sites:
+      - data/metalbrain
+    want: Instructions name commands and their purpose; signatures come from the CLI or a check validates them
+    facts:
+      - Command signatures sit in five instruction places; no check compares them with --help contracts (condense audit)
+    created: 2026-12-06T10:54:59Z
+  - id: BL-71ffbe
+    title: Brief-line order is split across five files
+    sites:
+      - data/metalbrain
+    want: One table orders every brief line
+    facts:
+      - Issue, Backlog, Walk, Base, Concurrent, Report and Thoroughness line order is stated partially in five files (condense audit)
+    created: 2026-12-06T10:54:59Z

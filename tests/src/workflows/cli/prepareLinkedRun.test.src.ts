@@ -72,7 +72,10 @@ describe("prepareLinkedRun", () => {
       deferred,
     } = await createFixture(true);
 
-    expect(await prepareLinkedRun(executable)).toBe(deferred);
+    expect(await prepareLinkedRun(executable)).toEqual({
+      kind: "defer",
+      url: deferred,
+    });
 
     expect(realpathSync(consumer.resolve("node_modules/fixture"))).toBe(
       checkout.root,
@@ -84,33 +87,50 @@ describe("prepareLinkedRun", () => {
 
     stderr.mockClear();
 
-    expect(await prepareLinkedRun(deferred)).toBeUndefined();
+    expect(await prepareLinkedRun(deferred)).toEqual({ kind: "run" });
 
     expect(stderr).not.toHaveBeenCalled();
   });
 
-  test("fails before running a build older than the checkout's sources", async () => {
+  test("blocks a build older than the checkout's sources, naming the build and the unlink", async () => {
     vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
     const { checkout, deferred } = await createFixture(true);
 
     checkout.write("src/cli.ts", "export const changed = true;\n");
 
-    await expect(prepareLinkedRun(deferred)).rejects.toThrow(
-      `The build of the checkout ${checkout.root} linked to fixture is older than its sources, so this run stops before running stale code: run \`pnpm build\` in it`,
-    );
+    expect(await prepareLinkedRun(deferred)).toEqual({
+      kind: "blocked",
+      error: new Error(
+        `The build of the checkout ${checkout.root} linked to fixture is older than its sources, so this run stops before running stale code: run \`pnpm build\` in it, or \`engrenage link --remove fixture\` to run the installed package`,
+      ),
+    });
   });
 
-  test("fails on a checkout whose build recorded no sources", async () => {
+  test("blocks a checkout whose build recorded no sources, or lacks the running executable", async () => {
     vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
     const { checkout, executable } = await createFixture(true);
 
+    rmSync(checkout.resolve("dist/bin/cli.mjs"));
+
+    expect(await prepareLinkedRun(executable)).toEqual({
+      kind: "blocked",
+      error: expect.objectContaining({
+        message: expect.stringContaining("has no built dist/bin/cli.mjs"),
+      }),
+    });
+
     rmSync(checkout.resolve(".engrenage/build-sources.json"));
 
-    await expect(prepareLinkedRun(executable)).rejects.toThrow(
-      /has no record of the sources its build consumed/u,
-    );
+    expect(await prepareLinkedRun(executable)).toEqual({
+      kind: "blocked",
+      error: expect.objectContaining({
+        message: expect.stringMatching(
+          /has no record of the sources its build consumed/u,
+        ),
+      }),
+    });
   });
 
   test("runs on silently without a link, and warns when the checkout is missing", async () => {
@@ -118,7 +138,7 @@ describe("prepareLinkedRun", () => {
 
     expect(
       await prepareLinkedRun((await createFixture(false)).executable),
-    ).toBeUndefined();
+    ).toEqual({ kind: "run" });
 
     expect(stderr).not.toHaveBeenCalled();
 
@@ -126,7 +146,7 @@ describe("prepareLinkedRun", () => {
 
     rmSync(checkout.root, { recursive: true, force: true });
 
-    expect(await prepareLinkedRun(executable)).toBeUndefined();
+    expect(await prepareLinkedRun(executable)).toEqual({ kind: "run" });
 
     expect(stderr).toHaveBeenCalledWith(
       expect.stringContaining("engrenage link --remove fixture"),

@@ -14,6 +14,7 @@ import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
 import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
 import { writeLinks } from "#tools/pnpm/operations/writeLinks.ts";
+import { readInstalledTarget } from "#tools/pnpm/utils/readInstalledTarget.ts";
 import type { Directory } from "#types";
 
 const consumerSchema = looseObject({
@@ -37,7 +38,7 @@ async function isDependency(root: Directory, name: string) {
 /**
  * Repoints the installed package of the registered repository `short` and its
  * executables at its checkout in `directory` and records the link with the
- * symlink's previous target.
+ * installed package's target.
  *
  * @throws {Error} When `short` is unregistered, the checkout's `origin` is
  * another repository, its package is no dependency of `root`, it has no built
@@ -82,19 +83,19 @@ export async function linkCheckout(
     );
   }
 
-  const symlink = await readPackageSymlink(root, name);
+  const { path, target, resolved } = await readPackageSymlink(root, name);
 
-  if (symlink.target === undefined) {
+  if (target === undefined) {
     throw new Error(
-      `${symlink.path} is no symlink: run \`pnpm install\` before linking`,
+      `${path} is no symlink: run \`pnpm install\` before linking`,
     );
   }
 
   const links = await readLinks(root);
 
-  const installed = links[short]?.installed ?? symlink.target;
+  const installed = readInstalledTarget({ target, resolved }, links[short]);
 
-  await pointSymlink(symlink.path, checkout, "dir");
+  await pointSymlink(path, checkout, "dir");
 
   await pointPackageExecutables(root, manifest);
 

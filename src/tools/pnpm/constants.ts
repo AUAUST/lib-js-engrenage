@@ -101,12 +101,18 @@ export const linkedExecutables = `${linkedOutput}/bin` satisfies Directory;
 export const rebuildCommand = "pnpm build";
 
 /**
+ * Name of the engrenage command managing linked checkouts.
+ */
+export const linkCommand = "link";
+
+/**
  * Command relinking each recorded checkout after an install replaced it.
  */
-export const restoreLinksCommand = "engrenage link --restore";
+export const restoreLinksCommand = `engrenage ${linkCommand} --restore`;
+
 /**
  * Command dropping a linked checkout, given its short name.
  */
-export const unlinkCommand = "engrenage link --remove";
+export const unlinkCommand = `engrenage ${linkCommand} --remove`;
 
 export { pnpmWorkspaceFile } from "#constants";

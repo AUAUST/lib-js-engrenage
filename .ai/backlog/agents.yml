@@ -251,3 +251,18 @@ entries:
       - selectSince parses --since with Date.parse and throws a TypeError, not a CommandUsageError (bin/metalbrain/agents/actions/stats.ts)
       - record list and search commands read --since/--until through parsePointInTime (src/foundation/time)
     created: 2026-12-05T10:07:35Z
+  - id: BL-f820b9
+    title: Committing, holding and dropping agent work is a three-layer git recipe instead of a command
+    sites:
+      - data/metalbrain
+    want: A land, hold and drop command owns the procedure; instructions keep the principle
+    facts:
+      - cross-repository.md replaces walking steps that replace worktree-dispatch.md steps; linked-checkouts.md also replaces them (condense audit)
+    created: 2026-12-06T10:55:00Z
+  - id: BL-1d9675
+    title: Whether a dispatch model overrides the gatherer agent pin is unstated
+    sites:
+      - data/metalbrain
+    facts:
+      - shape asks the smallest model for gatherers; .claude/agents/gatherer.md pins sonnet (condense audit)
+    created: 2026-12-06T10:55:00Z

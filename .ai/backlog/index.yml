@@ -47,6 +47,10 @@ agent-instructions:
     - BL-9a3d10
     - BL-845a01
     - BL-77a154
+    - BL-80568d
+    - BL-7d07b9
+    - BL-e0228b
+    - BL-71ffbe
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -87,6 +91,8 @@ agents:
     - BL-883782
     - BL-da6745
     - BL-cb7d46
+    - BL-f820b9
+    - BL-1d9675
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -97,6 +103,7 @@ changesets:
   entries:
     - BL-63cc2f
     - BL-84c924
+    - BL-d485ad
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -293,6 +300,7 @@ issues:
     - BL-cb1518
     - BL-39e0fb
     - BL-c814a9
+    - BL-7906bf
 lefthook:
   purpose: Lefthook integration.
   entries:
@@ -328,6 +336,7 @@ pnpm:
     - BL-fa8a97
     - BL-6f4769
     - BL-d168b0
+    - BL-eaa159
 prettier:
   purpose: "The Prettier tool domain: layout plugin, layout conventions and formatting runs."
   entries:

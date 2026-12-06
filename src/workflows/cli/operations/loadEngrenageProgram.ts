@@ -1,9 +1,15 @@
+import { equals } from "@auaust/toolkit/array";
+
 import {
   isDebugEnvironment,
   program,
   reportCommandError,
+  resolveInvocation,
+  splitInvocations,
   toDebugVariable,
   type CommandDeclaration,
+  type CommandPath,
+  type ProgramDeclaration,
   type ProgramLaunch,
   type RunFailure,
 } from "#nexus/cli";
@@ -13,13 +19,14 @@ import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
 
 /**
- * Reports `error` with its hand fix, its stack shown when the program's debug
- * variable is on, and fails the run.
+ * Reports `error`, which keeps the program from running, led by `explanation`
+ * when one is given, its stack shown when the program's debug variable is
+ * on, and fails the run.
  */
-async function reportStaleBarrel(
+async function reportLoadFailure(
   name: string,
   error: unknown,
-  explanation: string,
+  explanation?: string,
 ): Promise<void> {
   const debugVariable = toDebugVariable(name);
 
@@ -41,16 +48,40 @@ async function reportStaleBarrel(
   process.exitCode = 1;
 }
 
+// @debt resolves the process's arguments a second time, beside the run's own resolution, and reads `process.argv` apart from the argv the run takes
+/**
+ * Whether every invocation of the process's arguments resolves, in `declaration`,
+ * to one of the command paths `paths`.
+ */
+async function invokesOnly(
+  declaration: ProgramDeclaration,
+  paths: readonly CommandPath[],
+): Promise<boolean> {
+  const resolutions = await Promise.all(
+    splitInvocations(process.argv.slice(2)).map((args) => {
+      return resolveInvocation(declaration, args);
+    }),
+  );
+
+  return resolutions.every((resolution) => {
+    return (
+      resolution.kind === "invocation" &&
+      paths.some((path) => {
+        return equals(path, resolution.path);
+      })
+    );
+  });
+}
+
 // @debt takes the program's name apart from its root declaration's, since a stale barrel can keep that declaration from loading
 /**
  * Loads the engrenage program named `name` for nexus's `launch`: the linked
- * checkout's executable when the working project links another copy of the
- * package, else the program `load` declares, with the configured debug and
- * stale-barrel explanation. Reports a stale barrel blocking it with its hand fix.
+ * checkout's executable when the working project links another copy, else
+ * the program `load` declares. A linked build that cannot run lets only
+ * link management run, here; other runs report its fix, as a stale barrel
+ * reports its hand fix.
  *
  * @returns The program to launch, or `undefined` once the run is over.
- * @throws {Error} When the linked checkout's build is older than its sources or
- * lacks the running executable's file.
  * @throws {unknown} What `load` throws other than a stale barrel.
  */
 export async function loadEngrenageProgram(
@@ -58,21 +89,35 @@ export async function loadEngrenageProgram(
   executableUrl: string,
   load: () => Promise<{
     root: CommandDeclaration;
+    /**
+     * The command paths managing links, which run whatever the linked
+     * checkout's build state.
+     */
+    linkManagement?: readonly CommandPath[];
     onError?(error: unknown, failure: RunFailure): Promise<void> | void;
   }>,
 ): Promise<ProgramLaunch | undefined> {
   try {
-    const deferred = await prepareLinkedRun(executableUrl);
+    const linked = await prepareLinkedRun(executableUrl);
 
-    if (deferred !== undefined) {
-      return void (await import(deferred));
+    if (linked.kind === "defer") {
+      return void (await import(linked.url));
     }
 
-    const { root, ...settings } = await load();
+    const { root, linkManagement = [], ...settings } = await load();
+
+    const declaration = program({ root });
+
+    if (
+      linked.kind === "blocked" &&
+      !(await invokesOnly(declaration, linkManagement))
+    ) {
+      return void (await reportLoadFailure(name, linked.error));
+    }
 
     return {
       ...settings,
-      program: program({ root }),
+      program: declaration,
       resolveDebug: resolveRunDebug,
       explain: explainStaleBarrel,
     };
@@ -83,6 +128,6 @@ export async function loadEngrenageProgram(
       throw error;
     }
 
-    await reportStaleBarrel(name, error, explanation);
+    await reportLoadFailure(name, error, explanation);
   }
 }
