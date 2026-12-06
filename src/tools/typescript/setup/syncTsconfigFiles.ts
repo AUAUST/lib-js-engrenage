@@ -1,10 +1,7 @@
-import { posix } from "node:path";
-
 import { iterable } from "@auaust/toolkit";
-import { flatMap, map, toArray } from "@auaust/toolkit/array";
+import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
-import { rootScope } from "#batiment/scopes/constants";
 import { applyJsonEdits, type JsonEdit } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
 import {
@@ -23,9 +20,6 @@ import { tsconfigProducers } from "#tools/typescript/operations/tsconfigProducer
 import type { ManagedListOption } from "#foundation/options";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
-
-// @debt names the sync record part of the stubs the former layout wrote, read only to remove them; drop it once no project holds the part
-const stubsPart = "tsconfig#stubs";
 
 function listPaths({
   extends: extended,
@@ -178,39 +172,6 @@ async function writeTsconfig(config: LoadedConfig, target: TsconfigTarget) {
   }
 }
 
-/**
- * Lists the files the former layout wrote that no target keeps: each environment's
- * root `tsconfig.<key>.json`, in every scope a target lies in, and the stubs
- * the sync record holds.
- */
-async function listFormerTsconfigFiles(
-  config: LoadedConfig,
-  targets: readonly TsconfigTarget[],
-): Promise<readonly File[]> {
-  const registrations = await listTsconfigRegistrations(config);
-
-  const keys = [...registrations.map(({ name }) => name), "tests.dist"];
-
-  const scoped = targets.flatMap(({ key, scope }) => {
-    return key === "base" ? [] : [[scope, key] as const];
-  });
-
-  const formerTargets = [
-    ...keys.map((key) => [rootScope, key] as const),
-    ...scoped,
-  ].map(([scope, key]) => posix.join(scope, `tsconfig.${key}.json`));
-
-  const stubs = (await readGeneratedKeys(config, stubsPart)) ?? [];
-
-  const kept = new Set(targets.map(({ file }) => file));
-
-  return toArray(
-    iterable.unique(
-      [...formerTargets, ...stubs].filter((file) => !kept.has(file)),
-    ),
-  );
-}
-
 async function listDeclaredTsconfigFiles(
   config: LoadedConfig,
 ): Promise<readonly File[]> {
@@ -236,12 +197,9 @@ export async function syncTsconfigFiles(config: LoadedConfig) {
 
   const synced = new Set(targets.map(({ file }) => file));
 
-  const removed = [
-    ...(await listFormerTsconfigFiles(config, targets)),
-    ...(await listDeclaredTsconfigFiles(config)),
-  ];
+  const declared = await listDeclaredTsconfigFiles(config);
 
-  for (const file of removed) {
+  for (const file of declared) {
     if (!synced.has(file) && (await filesystem.exists(file))) {
       await filesystem.remove(file);
     }
@@ -249,9 +207,5 @@ export async function syncTsconfigFiles(config: LoadedConfig) {
 
   for (const target of targets) {
     await writeTsconfig(config, target);
-  }
-
-  if ((await readGeneratedKeys(config, stubsPart)) !== undefined) {
-    await writeGeneratedKeys(config, stubsPart, undefined);
   }
 }

@@ -29,7 +29,7 @@ export function toDraftBody(
 
   const unmarked = stripExternalWriteMarker(kept.trim());
 
-  const stripped = stripExternalWriteMarker(stripHeaderChain(unmarked)).trim();
+  const stripped = stripHeaderChain(unmarked);
 
   return localizeReferences(stripped, source, context);
 }

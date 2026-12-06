@@ -14,10 +14,7 @@ import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
-import {
-  externalWriteNotice,
-  externalWritePrefix,
-} from "#tools/github/issues/contract/constants";
+import { externalWritePrefix } from "#tools/github/issues/contract/constants";
 import { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/renderExternalWriteMarker.ts";
 import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues.ts";
 import { claimIssues } from "#tools/github/issues/drafts/operations/claimIssues.ts";
@@ -1807,38 +1804,32 @@ ${planBody}
     ]);
   });
 
-  test.each([
-    ["quoted", renderExternalWriteMarker("AUAUST/app")],
-    ["unquoted", `${externalWritePrefix} AUAUST/app: ${externalWriteNotice}`],
-  ])(
-    "drops the %s external write marker when the target repository republishes the issue",
-    async (_form, marker) => {
-      findIssue(
-        45,
-        "toolkit",
-      ).body = `${marker}\n\n${taskBody.replace("#10 · Compass: the extra\n\n", "")}`;
+  test("drops the external write marker when the target repository republishes the issue", async () => {
+    findIssue(
+      45,
+      "toolkit",
+    ).body = `${renderExternalWriteMarker("AUAUST/app")}\n\n${taskBody.replace("#10 · Compass: the extra\n\n", "")}`;
 
-      const root = createProject({
-        "package.json": JSON.stringify({
-          name: "@auaust/toolkit",
-          type: "module",
-          repository: "github:AUAUST/toolkit",
-        }),
-      });
+    const root = createProject({
+      "package.json": JSON.stringify({
+        name: "@auaust/toolkit",
+        type: "module",
+        repository: "github:AUAUST/toolkit",
+      }),
+    });
 
-      await claimIssues(await loadConfig(root), ["45"]);
+    await claimIssues(await loadConfig(root), ["45"]);
 
-      expect(read(root, "45.draft.md")).not.toContain(externalWritePrefix);
+    expect(read(root, "45.draft.md")).not.toContain(externalWritePrefix);
 
-      const { passed } = await publishIssues(await loadConfig(root), ["45"]);
+    const { passed } = await publishIssues(await loadConfig(root), ["45"]);
 
-      expect(passed).toBe(true);
+    expect(passed).toBe(true);
 
-      expect(findIssue(45, "toolkit").body).toBe(
-        taskBody.replace("#10 · Compass: the extra\n\n", ""),
-      );
-    },
-  );
+    expect(findIssue(45, "toolkit").body).toBe(
+      taskBody.replace("#10 · Compass: the extra\n\n", ""),
+    );
+  });
 
   test("claims a Plan's roadmap line naming a toolkit sub-issue and publishes it back unchanged", async () => {
     const body = planBody.replace(

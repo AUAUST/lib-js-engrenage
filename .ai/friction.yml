@@ -1414,3 +1414,8 @@ entries:
     tried: dropped resolve from syncAgentFiles config after grepping config.resolve
     stopped: typecheck flagged syncFiles(config) needing resolve; restored it
     created: 2026-12-06T01:14:34Z
+  - id: FR-130b77
+    subject: scratchpad path in redirect
+    tried: redirected sync output to /scratchpad.log
+    stopped: read-only root; used the absolute scratchpad path
+    created: 2026-12-06T01:56:20Z

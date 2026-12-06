@@ -36,11 +36,6 @@ export const fixedOptions = freeze({
 export const presetSpecifier = `${engrenage}/prettier/config` as const;
 
 /**
- * Former `prettier` field value, which sync rewrites to `presetSpecifier`.
- */
-export const replacedPresetSpecifier = `${engrenage}/prettier` as const;
-
-/**
  * Title of the `.prettierignore` group listing generated files.
  */
 export const codegenTitle = "Codegen";

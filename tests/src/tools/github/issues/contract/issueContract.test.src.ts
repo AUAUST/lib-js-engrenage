@@ -6,10 +6,6 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
 import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient.ts";
-import {
-  externalWriteNotice,
-  externalWritePrefix,
-} from "#tools/github/issues/contract/constants";
 import { checkGithubCommand } from "#tools/github/issues/contract/operations/checkGithubCommand.ts";
 import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite.ts";
 import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue.ts";
@@ -31,8 +27,6 @@ vi.stubEnv("GH_TOKEN", "t");
 const contractNames = contractNamesSchema.resolve(undefined, {}, "contract");
 
 const repositoryUrl = "https://api.github.com/repos/o/r";
-
-const unquotedMarker = `${externalWritePrefix} o/app: ${externalWriteNotice}`;
 
 const access = {
   repository: "o/r",
@@ -127,13 +121,9 @@ describe("parseIssueBody", () => {
     expect(parsed.references).toEqual([10, 11]);
   });
 
-  test.each([
-    [
-      "quoted above the header",
-      `${renderExternalWriteMarker("o/app")}\n\n#10 · Compass: gist`,
-    ],
-    ["unquoted inside the header", `#10 · ${unquotedMarker} · Compass: gist`],
-  ])("reads the header past an external write marker %s", (_form, header) => {
+  test("reads the header past an external write marker", () => {
+    const header = `${renderExternalWriteMarker("o/app")}\n\n#10 · Compass: gist`;
+
     expect(parseIssueBody(`${header}\n\n## Context\n\nc`)).toMatchObject({
       header: {
         ancestors: [{ repository: undefined, number: 10 }],

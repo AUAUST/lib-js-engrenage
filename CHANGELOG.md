@@ -641,7 +641,8 @@
 - Add `when.preset` to extensions, activating them in each scope selecting that preset (c996b3f49)
 - Accept `when.config` in listed extensions (c996b3f49)
 - Reject an extension whose `when.preset` names a preset no registered extension contributes (c996b3f49)
-- Render the external write notice of published issues as a blockquote on its own line, still reading the unquoted form of issues published before (8551a5ed9)
+- Render! the external write notice of published issues as a blockquote on its own line, still reading the unquoted form of issues published before (8551a5ed9)
+  - Migrate: in each issue body holding an unquoted `External write from <owner>/<repo>:` notice, move it to the body's first line, prefixed with `> ` and followed by a blank line
 - List every other command on `--help` when a command loader or a command's loaded options, choices or help fail to load, warning with each error (04ad7e104)
 - Report an unknown command's usage error with its suggestions when a command loader fails, followed by the loader's error (04ad7e104)
 - Fail a command a later loader provides with the error of an earlier loader that failed, running nothing (04ad7e104)
@@ -1151,7 +1152,8 @@
 - Fill `.gitignore` and `.prettierignore` blocks through `engrenage sync blocks`, which replaces the `gitignore` and `prettierignore` targets (9a1d5d903)
 - Remove `syncGitignoreFile` and `syncPrettierignoreFile` exports (9a1d5d903)
 - Remove `./config/constants`, `./jscpd/constants`, `./lefthook/constants` and `./shopify/constants`, with no replacement: their values stay internal (85a1e3757)
-- Move the ready-made Prettier config to `@auaust/engrenage/prettier/config`; `@auaust/engrenage/prettier` no longer has a default export (739144363)
+- Move! the ready-made Prettier config to `@auaust/engrenage/prettier/config`; `@auaust/engrenage/prettier` no longer has a default export (739144363)
+  - Migrate: set a `package.json` `prettier` key naming `@auaust/engrenage/prettier` to `@auaust/engrenage/prettier/config`
 - Point a `package.json` `prettier` key set to `@auaust/engrenage/prettier` to the new subpath on sync (739144363)
 - Roles take `surface`: `barrel` reaches their modules through the domain index, `modules` lets other domains import them directly. Unset, a directory role without `file` or `index` defaults to `modules` in projects without the `published` trait, whose index files no longer list it. (60f5951bd)
 - Add `.at(root)` to every `define…Config` definer, loading the config of the project holding `root`, a directory or a file URL (5be8cb008)

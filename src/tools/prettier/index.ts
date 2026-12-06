@@ -1,7 +1,6 @@
 // @barrel setup
 export { createPrettierignoreStep } from "#tools/prettier/setup/createPrettierignoreStep.ts";
 export { createPrettierStep } from "#tools/prettier/setup/createPrettierStep.ts";
-export { syncPrettierPreset } from "#tools/prettier/setup/syncPrettierPreset.ts";
 // @end
 
 // @barrel config/definers

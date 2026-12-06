@@ -42,7 +42,7 @@ function parseSectionNames(text: string) {
 function parseHeader(line: string): ParsedIssueBody["header"] {
   const [ancestors = "", ...rest] = line.split(partSeparator);
 
-  const text = stripExternalWriteMarker(rest.join(partSeparator));
+  const text = rest.join(partSeparator);
 
   const colon = text.indexOf(":");
 
