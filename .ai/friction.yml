@@ -89,6 +89,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-06T12:12:19Z, note: grep --include glob under zsh}
   - {id: FR-287d9a, at: 2026-12-06T12:13:59Z, note: "Answered: CLAUDE_PROJECT_DIR names the session start root in worktree sessions (hooks docs)"}
   - {id: FR-9faa0a, at: 2026-12-06T13:06:28Z, note: cd && git log chained with git merge-base; ran git -C alone}
+  - {id: FR-75bb19, at: 2026-12-06T13:27:58Z, note: backlog facts word cap}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1490,3 +1491,8 @@ entries:
     tried: for-loop passing a multi-word command path as $p to pnpm metalbrain
     stopped: zsh passed it as one word; wrapped in sh -c
     created: 2026-12-06T13:10:04Z
+  - id: FR-6d87b6
+    subject: engrenage build after pulling a release
+    tried: pnpm build
+    stopped: workspace changed since last install; pnpm install --frozen-lockfile, then build
+    created: 2026-12-06T13:27:47Z

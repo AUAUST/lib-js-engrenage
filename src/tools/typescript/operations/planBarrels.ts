@@ -15,6 +15,7 @@ import { isGeneratedBarrel } from "#tools/typescript/operations/isGeneratedBarre
 import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules.ts";
 import { listDomainModules } from "#tools/typescript/operations/listDomainModules.ts";
 import { planIndexBarrels } from "#tools/typescript/operations/planIndexBarrels.ts";
+import { routeRoleBarrels } from "#tools/typescript/operations/routeRoleBarrels.ts";
 import { isCollected } from "#tools/typescript/utils/isCollected.ts";
 import { listRootReexports } from "#tools/typescript/utils/listRootReexports.ts";
 import type { Filesystem } from "#foundation/filesystem";
@@ -112,8 +113,14 @@ async function planEnvironment(
       return {
         file: posix.join(domain.path, entryFile),
         node: domain,
-        modules: [...own, ...collected.filter(({ file }) => !listed.has(file))],
-        reexports: [],
+        ...(await routeRoleBarrels(filesystem, environment, domain, {
+          modules: [
+            ...own,
+            ...collected.filter(({ file }) => !listed.has(file)),
+          ],
+          accepts: (_, contract) => isCollected(contract),
+          isModule,
+        })),
       };
     }),
   );

@@ -1,4 +1,4 @@
-import { basename, dirname, posix } from "node:path";
+import { basename, dirname } from "node:path";
 
 import { getOwn, keys, values } from "@auaust/toolkit/object";
 
@@ -15,8 +15,7 @@ import { createModuleMatcher } from "#tools/typescript/operations/createModuleMa
 import { listCollectedModules } from "#tools/typescript/operations/listCollectedModules.ts";
 import { listDomainModules } from "#tools/typescript/operations/listDomainModules.ts";
 import { planIndexBarrels } from "#tools/typescript/operations/planIndexBarrels.ts";
-import { planOwnerBarrels } from "#tools/typescript/operations/planOwnerBarrels.ts";
-import { collectRoleNodes } from "#tools/typescript/utils/collectRoleNodes.ts";
+import { routeRoleBarrels } from "#tools/typescript/operations/routeRoleBarrels.ts";
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
 import { listRootReexports } from "#tools/typescript/utils/listRootReexports.ts";
 import type { ResolvedRoleContract } from "#batiment/roles";
@@ -83,40 +82,19 @@ async function listBlockExports(
     };
   }
 
-  const [modules, ownerBarrels] = await Promise.all([
-    listDomainModules(
-      filesystem,
-      owner,
-      environment,
-      (name) => name === role,
-      isModule,
-    ),
-    planOwnerBarrels(filesystem, environment, owner, isModule),
-  ]);
+  const modules = await listDomainModules(
+    filesystem,
+    owner,
+    environment,
+    (name) => name === role,
+    isModule,
+  );
 
-  const planned = new Set(ownerBarrels.map(({ file }) => file));
-
-  const barrelled = collectRoleNodes(owner).filter((node) => {
-    return (
-      node.role === role &&
-      planned.has(posix.join(node.path, environment.indexFile))
-    );
+  return routeRoleBarrels(filesystem, environment, owner, {
+    modules: modules.filter(({ file }) => isBelow(directory, file)),
+    accepts: (name) => name === role,
+    isModule,
   });
-
-  return {
-    modules: modules.filter(({ file }) => {
-      return (
-        isBelow(directory, file) &&
-        !barrelled.some((node) => isBelow(node.path, file))
-      );
-    }),
-    reexports: barrelled.map((node) => {
-      return {
-        file: posix.join(node.path, environment.indexFile),
-        typeOnly: contract.typeOnly,
-      };
-    }),
-  };
 }
 
 export async function planBarrelBlock(

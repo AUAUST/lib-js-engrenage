@@ -144,3 +144,12 @@ entries:
     leads:
       - "Consider-line worker, 2026-12-06: the group also holds issue reads, drafts and comments for any issue"
     created: 2026-12-06T13:13:37Z
+  - id: BL-53a210
+    title: '`engrenage sync` on a stale linked checkout crashes with "Commands run only within runProgram" instead of the stale-build error'
+    sites:
+      - src/nexus/cli/operations/getRunContext.ts
+    want: Every command on a stale linked checkout reports the stale-build error naming `engrenage link --remove`, without a stack trace
+    leads:
+      - "Toolkit run 2026-12-06: `engrenage sync` on a stale linked checkout threw it from loadRunConfig in sync options loading"
+      - "Same checkout: `engrenage --version` printed the stale-build message"
+    created: 2026-12-06T13:27:47Z

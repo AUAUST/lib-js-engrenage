@@ -226,7 +226,7 @@ export { keys10 } from "#modules/object/utils/keys10.ts";
 export { keys } from "#modules/object/utils/keys.ts";
 export type { Kind } from "#modules/object/enums/Kind.ts";
 export * from "#modules/object/schemas/shape.ts";
-export type * from "#modules/object/types/Entry.ts";
+export type * from "#modules/object/types";
 export type * from "#modules/object/utils/keys2.ts";
 export type * from "#modules/object/utils/keys10.ts";
 export type * from "#modules/object/utils/keys.ts";
@@ -415,7 +415,7 @@ export type * from "#modules/a/utils/isA.ts";
     );
   });
 
-  test("lists the modules of a collected role with a root-only subpath in its domain's entry", async () => {
+  test("re-exports the barrel of a collected role with a root-only subpath from its domain's entry", async () => {
     const { project, sync } = createKit({
       files: {
         "src/modules/d/models/shape.ts": "export function shape() {}\n",
@@ -434,8 +434,42 @@ export type * from "#modules/a/utils/isA.ts";
     await sync();
 
     expect(project.read("src/modules/d/entry.ts")).toContain(
-      'from "#modules/d/models/shape.ts";',
+      'export * from "#modules/d/models";',
     );
+  });
+
+  test("re-exports the barrel of an index role from its domain's entry instead of listing the role's modules, which sync --check then accepts", async () => {
+    const { project, config, sync } = createKit({
+      files: {
+        "src/modules/d/utils/area.ts": "export function area() {}\n",
+        "src/modules/d/types/Shape.ts": "export interface Shape {}\n",
+        "src/modules/d/types/Point.ts": "export interface Point {}\n",
+      },
+      roles: [
+        types({
+          index: true,
+          public: true,
+          collected: true,
+        }),
+      ],
+    });
+
+    await sync();
+
+    expect(project.read("src/modules/d/types/index.ts")).toBe(
+      `${header}export type * from "#modules/d/types/Point.ts";
+export type * from "#modules/d/types/Shape.ts";
+`,
+    );
+
+    expect(project.read("src/modules/d/entry.ts")).toBe(
+      `${header}export { area } from "#modules/d/utils/area.ts";
+export type * from "#modules/d/types";
+export type * from "#modules/d/utils/area.ts";
+`,
+    );
+
+    await expectSettledSync(config);
   });
 
   test("generates a root-only index role's barrel at the environment root only, listing a domain's modules in its entry", async () => {
