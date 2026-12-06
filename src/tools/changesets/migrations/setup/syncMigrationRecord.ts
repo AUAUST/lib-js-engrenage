@@ -47,6 +47,7 @@ export async function syncMigrationRecord(config: LoadedConfig): Promise<void> {
       continue;
     }
 
+    // @debt `sync --check` runs this target too, printing the notes without recording the upgrade, so the sync that records it prints them again
     const releases = await listMigrationNotes(installed, recorded);
 
     if (releases.length > 0) {

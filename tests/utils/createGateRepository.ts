@@ -35,16 +35,16 @@ export function createGateRepository(
         files: [],
         references: [
           {
-            path: "./tsconfig.src.json",
+            path: "./src",
           },
         ],
       }),
-      "tsconfig.src.json": JSON.stringify({
-        extends: "./tsconfig.json",
+      "src/tsconfig.json": JSON.stringify({
+        extends: "../tsconfig.json",
         compilerOptions: {
-          tsBuildInfoFile: "./node_modules/.cache/tsconfig/src.tsbuildinfo",
+          tsBuildInfoFile: "../node_modules/.cache/tsconfig/src.tsbuildinfo",
         },
-        include: ["src"],
+        include: ["."],
       }),
       "src/index.ts": "export const value: number = 1;\n",
     },

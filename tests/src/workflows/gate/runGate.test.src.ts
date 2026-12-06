@@ -144,9 +144,9 @@ describe("runGate", { timeout: binaryTimeout }, () => {
   test("fails a staged outdated synced file under sync --check without rewriting it", async () => {
     const { project, git } = await createGateRepository();
 
-    project.write("tsconfig.src.json", "{}\n");
+    project.write("src/tsconfig.json", "{}\n");
 
-    git("add", "tsconfig.src.json");
+    git("add", "src/tsconfig.json");
 
     const config = await loadConfig(project.root);
 
@@ -158,11 +158,11 @@ describe("runGate", { timeout: binaryTimeout }, () => {
       failures.find(({ step }) => {
         return step === "sync --check";
       })?.output,
-    ).toContain("outdated: tsconfig.src.json");
+    ).toContain("outdated: src/tsconfig.json");
 
-    expect(project.read("tsconfig.src.json")).toBe("{}\n");
+    expect(project.read("src/tsconfig.json")).toBe("{}\n");
 
-    expect(await config.context.filesystem.read("tsconfig.src.json")).toBe(
+    expect(await config.context.filesystem.read("src/tsconfig.json")).toBe(
       "{}\n",
     );
   });
