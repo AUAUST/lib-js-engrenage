@@ -81,6 +81,22 @@ function lockEngrenage(version: string): string {
   ].join("\n");
 }
 
+const packageManagerDocument = [
+  "---",
+  "lockfileVersion: '9.0'",
+  "",
+  "importers:",
+  "",
+  "  .:",
+  "    packageManagerDependencies:",
+  "      pnpm:",
+  "        specifier: ^12.26.0",
+  "        version: 12.26.0",
+  "",
+  "---",
+  "",
+].join("\n");
+
 function commitAll(root: string): void {
   for (const args of [
     ["init", "--quiet"],
@@ -198,24 +214,30 @@ describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
     });
   });
 
-  test("prints the notes from the version the committed lockfile locks, without a record", async () => {
-    const project = createProject({
-      [changelogPath]: changelog,
-      "pnpm-lock.yaml": lockEngrenage("0.2.0(typescript@6.0.3)"),
-    });
+  test.each([
+    ["one document", ""],
+    ["the package manager's document first", packageManagerDocument],
+  ])(
+    "prints the notes from the version the committed lockfile locks, without a record, in a lockfile of %s",
+    async (_, prefix) => {
+      const project = createProject({
+        [changelogPath]: changelog,
+        "pnpm-lock.yaml": prefix + lockEngrenage("0.2.0(typescript@6.0.3)"),
+      });
 
-    commitAll(project.root);
+      commitAll(project.root);
 
-    const { messages } = await runDefinition(engrenage, "sync", "migrations");
+      const { messages } = await runDefinition(engrenage, "sync", "migrations");
 
-    expect(messages.map(({ text }) => text)).toContain(notesFrom020);
+      expect(messages.map(({ text }) => text)).toContain(notesFrom020);
 
-    expect(
-      JSON.parse(project.read(".engrenage/migrations.json")),
-    ).toStrictEqual({
-      "@auaust/engrenage": { installed: "0.4.0", from: "0.2.0" },
-    });
-  });
+      expect(
+        JSON.parse(project.read(".engrenage/migrations.json")),
+      ).toStrictEqual({
+        "@auaust/engrenage": { installed: "0.4.0", from: "0.2.0" },
+      });
+    },
+  );
 
   test("records the installed version alone when the committed lockfile already locks it", async () => {
     const project = createProject({
