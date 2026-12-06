@@ -163,7 +163,13 @@ const builtins: readonly CommandDeclaration[] = [
         name: "from",
         type: "string",
         placeholder: "version",
-        description: "print the versions after this one up to the installed one (default: the version sync last upgraded the package from)",
+        description: "print the versions after this one (default: the version sync last upgraded the package from)",
+      }),
+      option({
+        name: "to",
+        type: "string",
+        placeholder: "version",
+        description: "print the versions up to this one, at most the installed one (default: the installed version)",
       }),
     ],
     action() {

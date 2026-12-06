@@ -131,6 +131,40 @@ describe("engrenage migrations", { timeout: workflowTimeout }, () => {
     expect(messages.map(({ text }) => text)).toStrictEqual([notesFrom020]);
   });
 
+  test("stops at --to, and fails past the installed version", async () => {
+    createProject();
+
+    const { messages } = await runDefinition(
+      engrenage,
+      "migrations",
+      "--from",
+      "0.2.0",
+      "--to",
+      "0.3.0",
+    );
+
+    expect(messages.map(({ text }) => text)).toStrictEqual([
+      [
+        "Migration notes of @auaust/engrenage from 0.2.0 to 0.3.0:",
+        "",
+        "## 0.3.0",
+        "- Change the config file name (c3d4e5f6a)",
+        "  - Migrate: rename `old.config.ts` to `new.config.ts`",
+      ].join("\n"),
+    ]);
+
+    await expect(
+      runDefinition(
+        engrenage,
+        "migrations",
+        "--from",
+        "0.2.0",
+        "--to",
+        "0.5.0",
+      ),
+    ).rejects.toThrow("--to 0.5.0 is past the installed version 0.4.0");
+  });
+
   test("fails naming the changelog's path when it is missing or in another format", async () => {
     const missing = createProject({});
 

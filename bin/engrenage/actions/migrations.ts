@@ -4,9 +4,13 @@ import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   name: string | undefined,
-  { from }: { from?: string | undefined },
+  { from, to }: { from?: string | undefined; to?: string | undefined },
 ): Promise<void> {
-  const report = await reportMigrations(await loadRunConfig(), { name, from });
+  const report = await reportMigrations(await loadRunConfig(), {
+    name,
+    from,
+    to,
+  });
 
   getRunContext().reporter.log(report);
 }

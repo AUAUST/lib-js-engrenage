@@ -7,7 +7,7 @@ import type { LoadedConfig } from "#project/config";
 
 /**
  * Renders the migration notes of `name` from `from`, or from the version sync
- * last upgraded it from, up to its installed version.
+ * last upgraded it from, up to `to`, or its installed version.
  *
  * @throws {Error} No `from` is given or recorded, the project does not resolve
  * `name`, or the notes cannot be listed.
@@ -17,7 +17,12 @@ export async function reportMigrations(
   {
     name = defaultMigrationsPackage,
     from,
-  }: { name?: string | undefined; from?: string | undefined },
+    to,
+  }: {
+    name?: string | undefined;
+    from?: string | undefined;
+    to?: string | undefined;
+  },
 ): Promise<string> {
   const recorded = await readMigrationRecord(config);
 
@@ -37,10 +42,12 @@ export async function reportMigrations(
     throw new Error(`Install ${name} in ${root} to read its migration notes`);
   }
 
+  const end = to ?? installed.version;
+
   return renderMigrationNotes(
     name,
     start,
-    installed.version,
-    await listMigrationNotes(installed, start),
+    end,
+    await listMigrationNotes(installed, start, end),
   );
 }
