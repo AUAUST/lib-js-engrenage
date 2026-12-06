@@ -1436,13 +1436,14 @@
 - Add the listing of a role's modules in a `// @barrel <role>` block per its export contract: those of the barrel's own domain or, for a `collected` role, its public modules across the environment, where default exports sharing a file name take the camelCase of their domain path (1238a32eb)
 - Add `// @barrel domains`, re-exporting in an environment's root entry what the generated root entry would (1238a32eb)
 - Change sync to fail on an unknown `// @barrel` role (1238a32eb)
-- Remove the filling of `// @barrel <glob> <mode>` blocks: name the role instead (1238a32eb)
+- Remove! the filling of `// @barrel <glob> <mode>` blocks (1238a32eb)
+  - Migrate: replace each `// @barrel <glob> <mode>` marker with `// @barrel <role>`, naming the role
 - Remove `syncBarrels` and the `BarrelMode` type from `@auaust/engrenage/typescript` (1238a32eb)
 - Change `syncBlocks` fillers and `FileSync.update` to accept returning a promise; `syncBlocks` now returns one (1238a32eb)
 - Change workers to run at `low` effort by default and `medium` for `involved` or `complex` leaves; debuggers keep `medium`, `low` for `trivial` and `high` for `complex` (4ec1db1a0)
 - Change skill agents to declare their effort per `complexity` in `agent.efforts`; Codex gets one `<agent>_<effort>` profile per effort it names besides the default, replacing the fixed `_low` and `_high` profiles of gated agents (4ec1db1a0)
 - Change issue relations, Roadmap lines and header chains to carry their repository: `planning issue claim` keeps the gist and sections of a Roadmap line naming `<owner>/<repo>#<n>`, header chains follow parents into other repositories, and `planning walk check` fetches each sub-issue and blocker from its own repository and names another repository's issue as `<owner>/<repo>#<n>` (9f97dd4d5)
-- Change a role's `file` callback and `fileDescription` to `file: { resolve, description }` (95787de8e)
+- Change! a role's `file` callback and `fileDescription` to `file: { resolve, description }` (95787de8e)
   - Migrate: move the callback into `resolve` and its `fileDescription` into `description`
 - Add the collects domain field: an entry re-exporting a role from every domain (02cd314d9)
 - Change the global maps extensions augment to live in the type-only `Engrenage` namespace: `EngrenageConfigInput`, `EngrenageSections`, `EngrenageSlots`, `EngrenageFormatters`, `EngrenagePresets`, `EngrenageEnvironments`, `EngrenageBuildTools` and `EngrenageAgentRuntimes` become `Engrenage.ConfigInput`, `Engrenage.Sections`, `Engrenage.Slots`, `Engrenage.Formatters`, `Engrenage.Presets`, `Engrenage.Environments`, `Engrenage.BuildTools` and `Engrenage.AgentRuntimes` (1261a8931)
@@ -1482,7 +1483,8 @@
 - Change the planning, debugging and analysis skills to draft issues through `planning issue create`, `claim`, `check` and `publish`, with no GitHub API mechanics, the planner in consultant mode claiming and publishing each update at once (bd92762a3)
 - Change `planning issue check` to fail on an empty draft section (bd92762a3)
 - Change the `gh` hook to check a `.draft.md` body file like any other body file, no longer reading bodies piped from drafts (bd92762a3)
-- Change the name of the `openQuestions` blocker meaning to `questions`: set its GitHub option under `questions` in the issue protocol options; its default GitHub name stays `Open questions` (f12d1e2f0)
+- Change! the name of the `openQuestions` blocker meaning to `questions`; its default GitHub name stays `Open questions` (f12d1e2f0)
+  - Migrate: move a GitHub option set under `openQuestions` in the issue protocol options to `questions`
 - Change `--repo` and `gh` issue writes to accept a repository short name: the current package and its installed same-scope dependencies register under their unscoped names, and `github.repositories` adds, replaces or drops entries (599ad2553)
 - Change `subpath: true` to also expose the barrel of a public `index: true` role, as `./<role directory>` from the environment root or `<domain subpath>/<role directory>` from a public domain (27215bed5)
 - Add the companions role option: files each module of a role requires, declared as `{ resolve, description }`, reported by lint and described in the project map (bc5c7b986)
@@ -1504,7 +1506,8 @@
 - Add the `generate` sync stage, run before `write` and `check`: targets after it read the structure, aliases and source exports afresh, so one `sync` settles the files derived from generated sources (359757459)
 - Change the structure to resolve from the staged files, so it sees files written or removed earlier in the same run (359757459)
 - Add `forget` to loaded configs, dropping their resolved keys (359757459)
-- Change test files to match `.test` alone by default; a project using `.spec` files must set `tests.suffix` (`.spec` or `.{spec,test}`) (821cf2a87)
+- Change! test files to match `.test` alone by default (821cf2a87)
+  - Migrate: in a project using `.spec` files, set `tests.suffix` (`.spec` or `.{spec,test}`)
 
 ### Patch Changes
 
@@ -1536,7 +1539,7 @@
 
 ### Minor Changes
 
-- Change the library workflows to run check, test and build as parallel jobs; the publish workflow releases in a final job that waits for all three and reuses the build job's output (1b41ec79e)
+- Change! the library workflows to run check, test and build as parallel jobs; the publish workflow releases in a final job that waits for all three and reuses the build job's output (1b41ec79e)
   - Migrate: update any required status checks to the new job names
 - Add the `github.testShards` option, splitting the tests into that many parallel CI jobs through Vitest's `--shard` (1b41ec79e)
 - Fix the publish step looking up a private package anonymously, which made changesets retry the published version on every push to the base branch: the release step now receives `NPM_READ_TOKEN` (1b41ec79e)
@@ -1583,7 +1586,7 @@
 - Change `bin` to accept `roles` (07a0471c1)
 - Change `structure --check` to fail on a module beside the command group of its name (07a0471c1)
 - Add the check of command modules against the `commands` role's default export (07a0471c1)
-- Add reports of functions above a cognitive complexity of 20 (`sonarjs/cognitive-complexity`) or longer than 125 lines (`max-lines-per-function`), and modules longer than 300 lines (`max-lines`), blank lines and comments excluded and test files exempt from the line limits, as the `stylistic` conventions `cognitiveComplexity`, `functionLines` and `fileLines` (738d5e1f4)
+- Add! reports of functions above a cognitive complexity of 20 (`sonarjs/cognitive-complexity`) or longer than 125 lines (`max-lines-per-function`), and modules longer than 300 lines (`max-lines`), blank lines and comments excluded and test files exempt from the line limits, as the `stylistic` conventions `cognitiveComplexity`, `functionLines` and `fileLines` (738d5e1f4)
   - Migrate: refactor the reported code, raise the limits, or disable the conventions
 - Add reports of functions with identical implementations (`sonarjs/no-identical-functions`) as the `stylistic` convention `noIdenticalFunctions` (738d5e1f4)
 - Add the `format.maxCognitiveComplexity`, `format.maxFunctionLines` and `format.maxFileLines` options (738d5e1f4)
@@ -1699,12 +1702,14 @@
 - Add the sync of `publishConfig.access` from the visibility at the root and in every workspace of a published project, of `"private": true` at the root of an unpublished one, and of the changesets `access` (7173743da)
 - Add the `workspaces` option (globs, a package name pattern such as `@scope/app-{dir}`, tsconfig options), syncing `pnpm-workspace.yaml#packages` and each workspace's managed `package.json` keys and `tsconfig.json`, included by tsdown, Vitest, ESLint and the base tsconfig, a workspace importing another only as a declared dependency (7173743da)
 - Change dist-mode tests to test libraries' built package through public specifiers, failing on any resolution into the sources, and to skip the managed `tsconfig.tests.dist.json` without the `published` trait (7173743da)
-- Remove! the generated `#src/*` alias beside source namespace aliases, and root index or entry file aliases such as `#entry`; import through namespace aliases (9ccc70059)
+- Remove! the generated `#src/*` alias beside source namespace aliases, and root index or entry file aliases such as `#entry` (9ccc70059)
+  - Migrate: import through namespace aliases
 - Change `.gitignore`, `.prettierignore`, ESLint's ignores and `files.generated` to derive from file resources, so a custom `cache.dir` and an extension's uncommitted files are ignored (fcb7767b9)
 - Remove `createProjectIgnores` from `@auaust/engrenage/git`, and `lockfileIgnores`, `eslintIgnores` and `changelogIgnores` from `@auaust/engrenage/prettier/constants` (fcb7767b9)
 - Change `defineEslintConfig` to fail on an unreadable tsconfig instead of leaving the build output unignored (fcb7767b9)
 - Add role presets contributed by extensions (`roles`) with the subpath exporting them, their environments and needed traits; `engrenage init` renders the generated config's role imports and lists from them (802855eef)
-- Change role rule modules to tool-agnostic `{ tool, rule }` modules, so ESLint applies only `tool: "eslint"` ones; a raw rule module (`{ create }`) is now rejected: wrap it with `defineRoleRule` from `@auaust/engrenage/eslint` (802855eef)
+- Change! role rule modules to tool-agnostic `{ tool, rule }` modules, so ESLint applies only `tool: "eslint"` ones, rejecting a raw rule module (`{ create }`) (802855eef)
+  - Migrate: wrap each raw rule module with `defineRoleRule` from `@auaust/engrenage/eslint`
 - Add the `extension` role preset, carrying its `extension-imports` rule, to `@auaust/engrenage/eslint/roles`, which loads without ESLint (802855eef)
 - Change a bin directory's entry to build from its `executable.ts` instead of its `index.ts` (bc36ac8fa)
 - Change `engrenage help <name>` to show every option of a root command (bc36ac8fa)
@@ -1734,7 +1739,7 @@
 - Add `aliases`, `src.aliases` and `src.bundled`; `engrenage sync aliases` generates `package.json#imports` and the bundled tsconfig `paths`, and `src.bundled` sets the src tsconfig `module` and `moduleResolution` (7173743da)
 - Add `engrenage structure`, printing each directory's classification, each role's effect level and runtime import cycles; `--check` fails on unclassified directories of strict environments, cycles and broken `required` or `unique` roles, type-only imports never counting toward a cycle (7173743da)
 - Fix tests mirror directories read as the role their name matches (7173743da)
-- Change each environment's structure to be declared as one nested tree under `<environment>.structure`, replacing the flat `namespaces` and `domains` records keyed by path: the root namespace takes `layers`, `relation`, `purpose` and `roles`, and every namespace and domain nests its children under `namespaces` and `domains`, keyed by directory name or, for domains, a one-segment glob (001dbcf98)
+- Change! each environment's structure to be declared as one nested tree under `<environment>.structure`, replacing the flat `namespaces` and `domains` records keyed by path: the root namespace takes `layers`, `relation`, `purpose` and `roles`, and every namespace and domain nests its children under `namespaces` and `domains`, keyed by directory name or, for domains, a one-segment glob (001dbcf98)
   - Migrate: nest each path-keyed `namespaces` and `domains` entry under its parent in `<environment>.structure`, moving the `"."` namespace's fields to the structure root: `domains: { "core/model": … }` becomes `structure: { namespaces: { core: { domains: { model: … } } } }`
 - Add sync targets contributed by extensions, built-in or listed, run in order of the files they read and produce (aa29d4015)
 - Add the active sync targets, in run order with their flags, to `engrenage sync --help` (aa29d4015)
@@ -1895,7 +1900,8 @@
 - Add the `console`, `url`, `encoding`, `events`, `abort`, `exceptions`, `microtasks`, `streams`, `compression` and `blob` groups (ed7fedfd7)
 - Change declarations shared by several groups to be emitted once in `apis/shared/common.d.ts`, which the group files reference, so any combination of groups type-checks without `skipLibCheck` (ed7fedfd7)
 - Change timer handles to be typed `number`, the DOM signature (ed7fedfd7)
-- Add the `backlog-handling` skill and its Claude Code `backlogger` agent, which bring backlog entries up to date and file the ones ready for action as issues in AUAUST repositories; backlog setup installs it, and existing projects run `engrenage agents skills add backlog-handling` (c1d7c2779)
+- Add! the `backlog-handling` skill and its Claude Code `backlogger` agent, which bring backlog entries up to date and file the ones ready for action as issues in AUAUST repositories; backlog setup installs it (c1d7c2779)
+  - Migrate: run `engrenage agents skills add backlog-handling`
 - Remove backlog entries once a GitHub issue tracks their work, in the backlog template (c1d7c2779)
 - Add the `debt-harvesting` skill and `banker` agent, which harvest `@debt` markers into `.ai/debt.md`; the backlogger takes entries from it (2d44c5993)
 - Change! the JavaScript built-in types of a baseline `src` to derive from the consumer-installed `typescript-baseline-lib`: `noLib: true`, no `lib`, `typescript-baseline-lib/year/<Y>` first in `types` and `target: "ESNext"`, with `Y` the last Baseline year entirely widely available at the `src.baseline` snapshot (e62fdc4bd)
@@ -1904,8 +1910,10 @@
 - Change! `typescript-baseline-lib`, `baseline-browser-mapping` and `node-releases` to peer dependencies, installed by `engrenage init` (e62fdc4bd)
 - Change Node majors to be validated against `node-releases` instead of the removed preset files (e62fdc4bd)
 - Add `engrenage debt [--json]`, which lists the `@debt` markers of the project through the `debt-markers` lint rule, whose new `list` option reports well-formed markers instead of malformed ones (09e6a4711)
-- Add the default `debt-markers` agent rule, which tells coding agents to mark technical debt with `@debt` comments in the code they change; existing projects run `engrenage agents rules add debt-markers` (f33d5e8eb)
-- Add the `debugging` skill and its Claude Code `debugger` agent, on Opus, which investigates problems, fixes them at their root when the fix is contained and otherwise writes the fix into a GitHub issue for a worker; run `engrenage agents skills add debugging` in existing projects (065374a77)
+- Add! the default `debt-markers` agent rule, which tells coding agents to mark technical debt with `@debt` comments in the code they change (f33d5e8eb)
+  - Migrate: run `engrenage agents rules add debt-markers`
+- Add! the `debugging` skill and its Claude Code `debugger` agent, on Opus, which investigates problems, fixes them at their root when the fix is contained and otherwise writes the fix into a GitHub issue for a worker (065374a77)
+  - Migrate: run `engrenage agents skills add debugging`
 - Change the `worker` agent to be routed only to issues whose fix or steps are already written, stopping on an issue with no Steps (065374a77)
 - Add `runtime.node`, `bin.node`, `src.baseline` and `src.node` options, resolved into a `runtime` per environment with the browser and Node minimums derived from the baseline snapshot (9a7341654)
 - Add the newest baseline snapshot as `src.baseline` to the `engrenage.config.ts` created by `engrenage init` (9a7341654)
@@ -1924,7 +1932,8 @@
 - Add the `ListOption`, `ListAdjustment` and `ManagedListOption` config types: a list replaces its default, adjusts it with `prepend`, `append` and `exclude`, resets it with `true`, or leaves it unmanaged with `false` where that differs from an empty list (4a9d962e0)
 - Add the `tsconfig` target to `engrenage sync`: it writes only the fields engrenage manages into the base and each owned environment tsconfig, leaves `false` lists and `unmanaged` scalars alone, applies `compilerOptions` as given and creates the tsconfig of every active environment (a0ace2917)
 - Add the `package` sync target, writing `devEngines.runtime`, and for the library preset `engines.node`, `bin` and `files`, from the config on `engrenage sync`; `devEngines.runtime` pins `runtime.node` with `onFail: "error"`, so CI runs the chosen Node major (87557566d)
-- Change the `scratchpad` agent rule to the `scratchpad` skill and its Claude Code `scratcher` agent, which triage scratchpad notes into the backlog strictly locally; delete `.claude/rules/scratchpad.md` and run `engrenage agents skills add scratchpad` in existing projects (53ca49957)
+- Change! the `scratchpad` agent rule to the `scratchpad` skill and its Claude Code `scratcher` agent, which triage scratchpad notes into the backlog strictly locally (53ca49957)
+  - Migrate: delete `.claude/rules/scratchpad.md` and run `engrenage agents skills add scratchpad`
 - Remove the scratchpad routing line from the `backlog` section (53ca49957)
 - Change the `implementation` section to restrict GitHub writes to AUAUST repositories (53ca49957)
 - Add the `tests.json`, `node/24.json` and `baseline/2026-10.json` tsconfig presets, and extend `tests.json` from `library.dist.json` (237bf0ddc)
@@ -2174,7 +2183,8 @@
 - Add the `@barrel` modes picking the re-export: `all` writes `export * from`, `named` writes `export { <file> } from` and `default` writes `export { default as <file> } from`; file names that are not identifiers, or that collide, fail (d692c4678)
 - Add barrel discovery under `directories.source`, selecting barrels by directory (`src/eslint`) or, when unambiguous, by directory name (d692c4678)
 - Change block fillers to receive every argument of their marker (d692c4678)
-- Change! barrel blocks to require `@barrel`: `// @reference <directory>` becomes `// @barrel /<directory>/*.ts all` (d692c4678)
+- Change! barrel blocks to require `@barrel` (d692c4678)
+  - Migrate: replace each `// @reference <directory>` with `// @barrel /<directory>/*.ts all`
 - Remove! `barrelModules` from `@auaust/engrenage/typescript/constants`; `barrelFiles` is now one glob matched in each source directory (d692c4678)
 - Add `engrenage sync changesets` (`syncChangesetConfig` from `@auaust/engrenage/changesets`), writing the shared fields of `.changeset/config.json` when `@changesets/cli` is a dependency: `baseBranch`, `commit`, `format`, `updateInternalDependencies`, `access` from `publishConfig.access` (`restricted` by default), `$schema` pinned to the installed `@changesets/config` version, and `changelog`, which uses `@changesets/changelog-github` with `repo` derived from `package.json#repository` when that generator is installed and the repository is on GitHub; other fields, such as `ignore`, `fixed` and `linked`, stay as the project sets them (b35fddbf8)
 - Add `PublishAccess` to the `@auaust/engrenage` exports (b35fddbf8)
@@ -2211,7 +2221,8 @@
 - Change `ConfigInput` to accept callback arguments (e70afad37)
 - Change validation errors from a union to name the failing nested key (e70afad37)
 - Change! `createEslintConfig` to take `(config: ResolvedConfig, options?: Options)` instead of `Conventions`, removing the `Conventions` type (e70afad37)
-- Remove! `createBaseRules`, `createImportRules`, `createStylisticRules`, `createRestrictedSyntaxRules` and `createPromiseRules`: use `defineEslintConfig` options (e70afad37)
+- Remove! `createBaseRules`, `createImportRules`, `createStylisticRules`, `createRestrictedSyntaxRules` and `createPromiseRules` (e70afad37)
+  - Migrate: use `defineEslintConfig` options
 - Change! `filesIn(directory, codeFiles)` to take the code files glob (e70afad37)
 - Change! restriction reports and `eslint-disable` comments to use the `auaust/…` rule IDs instead of `no-restricted-syntax` and `no-restricted-properties` (e70afad37)
 - Change! `syncBlocks(content, syntax, fillers)` to take a record of fillers keyed by directive instead of one fill function (e70afad37)
@@ -2248,9 +2259,11 @@
 - Change `Convention.rules` and the `rules` of `defineConvention` to accept a function of the resolved config, for rule options that depend on the project (0cc20635b)
 - Add `@auaust/engrenage/agents/rules/prefer-toolkit.md`, a shared agent rule covering the `@auaust/toolkit` conventions: object helpers instead of `Object.*`, `isArray`, `isNull`/`isUndefined` only as callbacks, subpath entries, `is<Type>` helpers, and preferring toolkit when primitive-kit provides the same helper (9c597431b)
 - Add `@auaust/engrenage/agents/rules/prefer-primitive-kit.md`, a shared agent rule covering the `@auaust/primitive-kit` conventions: subpath entries, and helpers over native methods with an equivalent; a project that depends on a library references its rule from `.claude/rules/`, so the rule is either present and strict or absent (9c597431b)
-- Remove! the toolkit and primitive-kit guidance from `code-style.md` and the `auaust-libraries` section: projects using these libraries must reference the new rules to keep it (9c597431b)
+- Remove! the toolkit and primitive-kit guidance from `code-style.md` and the `auaust-libraries` section (9c597431b)
+  - Migrate: in a project using these libraries, reference the new rules to keep that guidance
 - Add the `library.json` and `library.dist.json` tsconfig presets: `library.json` extends `base.json` and places `outDir` and `rootDir` in the consuming project; `library.dist.json` type-checks `tests/**/*.ts` and every `env.d.ts` against the built package, extended after the project's own tsconfig (`"extends": ["./tsconfig.json", "@auaust/engrenage/tsconfig/library.dist.json"]`) (7e49ec9f1)
-- Change! `base.json` to set `declaration: false`, so running `tsc` directly no longer writes `.d.ts` files next to sources; build tools that generate declarations must enable them explicitly (for tsdown: `dts: { compilerOptions: { declaration: true } }`) (7e49ec9f1)
+- Change! `base.json` to set `declaration: false`, so running `tsc` directly no longer writes `.d.ts` files next to sources (7e49ec9f1)
+  - Migrate: enable declarations in build tools that generate them (for tsdown: `dts: { compilerOptions: { declaration: true } }`)
 - Add `engrenage sync workflows` (`syncWorkflowFiles` from the new `@auaust/engrenage/github` entry), writing the GitHub Actions workflows of a workflow set into `.github/workflows/`, each file starting with a generated header and overwritten as a whole; a project uses the set named after one of its presets, provided it declares the set's required packages (426e165bf)
 - Add the `github.workflows` config key, picking a set explicitly or turning the workflows off with `false`; `@auaust/engrenage/github/constants` exports `workflowSets`, and the templates ship as `@auaust/engrenage/github/workflows/<set>/*.yml` (426e165bf)
 - Add the `library` workflow set, needing `@changesets/cli` and the `ci:check`, `ci:test`, `ci:build` and `ci:publish` scripts; sync fails when `package.json` does not declare one of them (426e165bf)
@@ -2277,13 +2290,16 @@
 - Change `engrenage agents sync` to read `agents.instructionFiles` from the config (cacf66f6c)
 - Change a bare agent reference to resolve first inside `agents.snippetsDirectory` when the file exists there, then as a package specifier; an unresolved reference fails, naming the reference and the file (cacf66f6c)
 - Add `resolveAgentReference` to the `@auaust/engrenage/agents` exports (cacf66f6c)
-- Remove! `--root` from `engrenage agents sync`: run it from the project root (cacf66f6c)
+- Remove! `--root` from `engrenage agents sync` (cacf66f6c)
+  - Migrate: run it from the project root
 - Change! `syncAgentFiles` to take `{ config, check }`, where `config` comes from `loadConfig`, instead of `{ root, check }` (cacf66f6c)
 - Remove! `baseRules`, `importRules`, `promiseRules`, `stylisticRules`, `syntaxRestrictions`, `sourceSyntaxRestrictions`, `restrictedProperties`, `misplacedTestRestriction`, `testDirectories`, `testFiles`, `toolConfigFiles` and `typescriptFiles` from the `@auaust/engrenage/eslint` exports: the global values are now the defaults of `directories.test`, `files.test`, `files.config` and `files.code` (cacf66f6c)
 - Remove! `agentFiles` (now the default of `agents.instructionFiles`) and `markdownBlocks` from the `@auaust/engrenage/agents` exports (cacf66f6c)
 - Remove! `barrelFiles` and `typescriptBlocks` from the `@auaust/engrenage/typescript` exports (cacf66f6c)
-- Remove! the `prettierOptions` named export from `@auaust/engrenage/prettier`: use its default export (cacf66f6c)
-- Remove! `resolvePath`, now an internal helper, and `resolveReference` from the `@auaust/engrenage` exports: use `resolveAgentReference` from `@auaust/engrenage/agents` (cacf66f6c)
+- Remove! the `prettierOptions` named export from `@auaust/engrenage/prettier` (cacf66f6c)
+  - Migrate: use its default export
+- Remove! `resolvePath`, now an internal helper, and `resolveReference` from the `@auaust/engrenage` exports (cacf66f6c)
+  - Migrate: replace `resolveReference` with `resolveAgentReference` from `@auaust/engrenage/agents`
 - Change! the shipped data files to move from `config/` to `data/` in the package; the public paths `@auaust/engrenage/tsconfig/*.json` and `@auaust/engrenage/agents/{rules,sections}/*.md` are unchanged (cacf66f6c)
 - Add `environment` to the resolved config, a lazy view of the packages the project declares: `config.environment.hasDependency(name)` is true for every package listed in the `dependencies`, `devDependencies`, `peerDependencies` or `optionalDependencies` of `package.json`, and for the package's own name, and always false without a `package.json` (e56930922)
 - Add the `packageJson.dependencies` accessor, listing those package names; an invalid dependency field fails with the field name (e56930922)
@@ -2296,13 +2312,14 @@
 - Add `presets` to `engrenage.config.ts`, a list of built-in preset names (for now only `"library"`), resolved as `config.presets` (default `[]`); the names live in `presets` from `@auaust/engrenage/config/constants`, and `Preset` and `Presets` are exported from `@auaust/engrenage/config` (a8cb7e0ee)
 - Add the presets that enable an ESLint convention to the convention: such a convention is on by default only when one of its presets is active, and ESLint options still turn it on or off individually or by category (a8cb7e0ee)
 - Add the `performance` ESLint category, holding conventions enabled by the `library` preset in source directories: `noToolkitRoot` and `noPrimitiveKitRoot` report root imports of `@auaust/toolkit` and `@auaust/primitive-kit` in favor of their subpath entries, `noValibotNamespace` reports `import * as v from "valibot"`, `noZodClassic` reports imports of `zod` in favor of `zod/mini`, and `noZodNamespace` reports namespace, default and `z` imports from `zod/mini` in favor of named imports (a8cb7e0ee)
-- Remove! `readSubpathImports` from the `@auaust/engrenage/typescript` exports: read `config.packageJson.imports` from `loadConfig` instead (d8c34cfc3)
+- Remove! `readSubpathImports` from the `@auaust/engrenage/typescript` exports (d8c34cfc3)
+  - Migrate: read `config.packageJson.imports` from `loadConfig` instead
 - Change! `syncBarrels` to take `{ config, barrels, check }`, where `config` comes from `loadConfig`, instead of `{ root, barrels, check }` (d8c34cfc3)
 - Change list inputs engrenage never mutates to be typed read-only: the native configs of the definers, `syncBarrels` barrels, `createTsdownEntries` path aliases and the tsdown `bundle` option; `ScopeReferences` and `PathAliases` name the read-only lists of `ScopeReference` and `PathAlias`, and `resolvePathAliases` returns `PathAliases` (b35fddbf8)
 - Remove! `createViteAliases` and the `Alias` type from `@auaust/engrenage/vite`: Vitest resolves sources through Vite's `resolve.tsconfigPaths` (b35fddbf8)
 - Remove! `alias` from `PathAlias`, keeping the `name` and `path` tsdown entries need (b35fddbf8)
-- Change! `createVitestConfig` to set `test.isolate: false`, so test files share workers instead of each starting its own, and `test.restoreMocks: true`, so spies and mocks are restored after each test instead of leaking into the next files; tests relying on a fresh module state per file, or on a mock surviving past the test that created it, must restore that state themselves (a55620dc3)
-  - Migrate: restore that state in the tests, or opt back in with `test.isolate: true` or `test.restoreMocks: false` through a native config passed to `defineVitestConfig`
+- Change! `createVitestConfig` to set `test.isolate: false`, so test files share workers instead of each starting its own, and `test.restoreMocks: true`, so spies and mocks are restored after each test instead of leaking into the next files (a55620dc3)
+  - Migrate: in tests relying on a fresh module state per file, or on a mock surviving past the test that created it, restore that state, or opt back in with `test.isolate: true` or `test.restoreMocks: false` through a native config passed to `defineVitestConfig`
 - Remove the `engrenage codegen barrels` command from the published CLI: it only served this package's own sources and now runs as an internal command; `syncBarrels` stays exported from `@auaust/engrenage/typescript` (eb5f20a3c)
 - Add tool proxy commands that run each tool with the flags the engrenage setup implies, resolving the tool from the project (an optional peer dependency) and failing with the package to install when it is missing; the tool's exit code or signal becomes engrenage's (65a9c7b2f)
 - Add the passing of further arguments to the proxied tool, `--help` included: each proxy only adds the flags you did not give, so `engrenage prettier --check` checks instead of writing, `engrenage tsc -p other.json` keeps your project, and options after `--` are left alone (65a9c7b2f)
