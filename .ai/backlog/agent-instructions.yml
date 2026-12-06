@@ -242,16 +242,6 @@ entries:
     leads:
       - Sync installed no new built-in rule in existing consumers, only init or agents rules add did (#1089 writer pass, before 2026-12-06)
     created: 2026-11-30T11:05:32Z
-  - id: BL-f419c4
-    title: Steps migration instructions outlive their need once no open issue holds Steps
-    sites:
-      - data/metalbrain/shared/steps-migration.md:1
-      - data/metalbrain/skills/consultant.md:91
-      - data/metalbrain/skills/planning.md:84
-    done: "steps-migration.md and every reference to it deleted once no open issue holds Steps or Checkpoint: lines"
-    leads:
-      - "Open issues #703, #617 and #345 still held Steps or Checkpoint: lines (gh issue list, 2026-11-30)"
-    created: 2026-11-30T12:55:43Z
   - id: BL-12290b
     title: A provisional choice made in code has no permitted mark in a project that declares no @provisional doc tag
     sites:
@@ -345,3 +335,12 @@ entries:
     leads:
       - issue-tree redefined plan, segment, task and problem against Definitions (.ai/reports/condense-definitions-review.md, finding 1, before 2026-12-06)
     created: 2026-12-06T11:58:45Z
+  - id: BL-c9219e
+    title: Command paths and flags named in agent instructions are not checked against the CLI definitions
+    sites:
+      - data/metalbrain
+    why: after the signature cuts, instructions still name command paths and the flags a rule sets (`gate --all`, `walk check --depth`, `debt --output json`); a renamed command or flag leaves them stale silently.
+    want: sync or the gate fails on an instruction naming an `engrenage` or `metalbrain` command path or option its definitions lack, naming the site.
+    facts:
+      - Help prints each command from its definition (#1195, nexus/cli).
+    created: 2026-12-06T13:01:27Z

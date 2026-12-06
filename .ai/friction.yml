@@ -1479,3 +1479,8 @@ entries:
     tried: grep -rn "source" over src files
     stopped: guard refused the call as unverifiable git; reran grep without the word
     created: 2026-12-06T12:53:54Z
+  - id: FR-97dfcb
+    subject: zsh/macOS shell slips
+    tried: echo =====, cat -A, git rm on a file to delete uncommitted
+    stopped: hook refused =word, BSD cat lacks -A, git rm staged; quoted, used sed, unstaged
+    created: 2026-12-06T13:01:32Z

@@ -4,10 +4,6 @@
 
 Read `.claude/rules/issues.md` before your first draft.
 
-An issue still holding **Steps**: convert it by this file before editing or dispatching it:
-
-`.claude/skills/shape/steps-migration.md`
-
 1. Create the issue draft as soon as a request's scope is clear, unless the task is quick: its brief and commit record all it settles. Update the draft each time the discussion settles a point.
 2. Publish the draft as the issue-drafts rule › Drafts times it, unless the user asked to dispatch it straight from the draft, never publishing it. Once none is left, check it against the issue-drafts rule › Size: when it holds more than one agent's worth, follow the shape skill's §Growing scope instead of splitting it yourself; otherwise dispatch it.
 3. Dispatch only issues of one agent's worth: an issue with sub-issues through them one at a time in order, then, unless it holds **Housekeeping** (below), the issue itself, whose worker completes its **Done when** on what they landed. Brief the worker with `Issue: <owner>/<repo>#<n>` for a published issue, `Draft: <absolute path>` for a draft.

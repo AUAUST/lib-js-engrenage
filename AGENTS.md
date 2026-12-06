@@ -213,16 +213,16 @@ Settle each choice your picture lets you weigh soundly. Raise one reaching past 
 - On a session's first request, and on any later one naming anything that may belong to another repository, check where what it names belongs. When it points elsewhere and the request does not explicitly work across repositories, ask the user to confirm the location before any change; as a subagent, stop and report the mismatch.
 - Started with worktree isolation and briefed a `Base: <sha>` line: first check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
 - Run tools through pnpm: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`; never `npx` or `npm`.
+- `pnpm engrenage --help` and `pnpm metalbrain --help` list each command with when to consider it. Take a command's arguments and options from `--help` after its command path, never from memory.
 
 | Need                                                                                                                | Command                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Run targeted tests and type checking                                                                                | `pnpm engrenage vitest <test files>`, `pnpm engrenage typecheck`                            |
+| Run targeted tests and type checking                                                                                | `pnpm engrenage vitest` on the test files, `pnpm engrenage typecheck`                       |
 | Build and test the output, after changing entries, exports or bundling                                              | `pnpm build`                                                                                |
 | Regenerate synced files, after adding, renaming or removing a module or changing what engrenage syncs               | `pnpm engrenage sync`                                                                       |
 | List `@debt` markers                                                                                                | `pnpm metalbrain debt`                                                                      |
 | Make a user-facing change, one altering what a published package gives its users, where the project uses changesets | Add a changeset in `.changeset/` with it, reading the changesets rule first where it exists |
-| After upgrading `@auaust/engrenage`, or another package whose changelog follows engrenage's changelog format        | Apply each note `pnpm engrenage migrations <package>` prints                                |
-| Any other engrenage task                                                                                            | `pnpm engrenage --help`                                                                     |
+| After upgrading `@auaust/engrenage`, or another package whose changelog follows engrenage's changelog format        | Apply each note `pnpm engrenage migrations` prints for that package                         |
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/shell.md -->
 
@@ -295,7 +295,7 @@ Place:
 
 ## Backlog
 
-Record out-of-scope findings and user-deferred work in the shared backlog, reading and changing it only through `pnpm metalbrain backlog categories|list|search|show|create|add|update|tap|merge|move|relocate|close`.
+Record out-of-scope findings and user-deferred work in the shared backlog, reading and changing it only through the `pnpm metalbrain backlog` commands.
 
 A finding outside your task that no agent record holds:
 
@@ -330,7 +330,7 @@ Filing an entry:
 
 | When                                                 | Check                                                                                                                                                                                                   |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| During implementation                                | Targeted checks; lint by hand with `pnpm engrenage eslint:fix <files>`                                                                                                                                  |
+| During implementation                                | Targeted checks; lint the files you changed by hand with `pnpm engrenage eslint:fix`                                                                                                                    |
 | Before delivery, when you changed files              | Review against architectural boundaries and quality requirements, not only behavior; run the worktree gate, `pnpm engrenage gate --worktree`, once on the uncommitted work, adding only checks it lacks |
 | Your skill, brief or the user asks for the full gate | Run `pnpm engrenage gate --all`: every check the project configures for it, the whole test suite included                                                                                               |
 | Each commit                                          | Pass the commit gate, never bypassing it; it formats, lints and checks the changed files, so never format by hand                                                                                       |

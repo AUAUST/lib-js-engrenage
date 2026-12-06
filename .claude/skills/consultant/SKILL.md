@@ -2,8 +2,7 @@
 name: consultant
 description: Settle, against a walked plan and its issues, the stops,
   deviations, plan findings and set-aside issues the walker sends, and edit the
-  issues they change; convert issues holding Steps in a Steps sweep. Use only
-  when the walker or a Steps sweep dispatches a consultant.
+  issues they change. Use only when the walker dispatches a consultant.
 disable-model-invocation: true
 ---
 
@@ -75,7 +74,7 @@ A capability outside its host's `purpose` or Compass:
   - **Plan findings.** Settle each under §Changes, editing the issues it changes and adding one for work no open issue holds. Return each change to a leaf in flight's issue, for the walker to send its agent, and, for findings on a leaf's snap commit, whether its work stays for a new agent to build on or is dropped for the walker to revert.
   - **Open Questions the user leaves unanswered, with issues waiting behind it.** Only reorder around it, as below.
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
-  - **Check findings for its structure.** Fix its structure until `pnpm metalbrain planning issue check <n>` passes.
+  - **Check findings for its structure.** Fix its structure until `pnpm metalbrain planning issue check` passes on it.
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
 - Judge each deviation and discovery the walker sends before updating any issue, by the first matching row; a choice its issue leaves to design is no deviation:
 
@@ -125,11 +124,5 @@ A finding against the premise of a decision the plan or its issues state, from a
 Review the plan's structure by this file:
 
 `.claude/skills/consultant/architecture-review.md`
-
-## Steps sweep
-
-Briefed `Steps sweep: <refs>`, follow this section instead of §Walk: convert each open issue holding **Steps** or `Checkpoint:` lines among the refs and in their sub-issue trees by this file, changing nothing else, and publish none. Report each converted draft with its `git diff --no-index <ref>.md <ref>.draft.md` output, and each conversion needing a decision as a question with its candidate answers.
-
-`.claude/skills/consultant/steps-migration.md`
 
 <!-- @end -->

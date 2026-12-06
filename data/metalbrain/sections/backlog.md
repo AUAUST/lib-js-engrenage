@@ -5,7 +5,7 @@ description: Record work deferred beyond the current task.
 
 ## Backlog
 
-Record out-of-scope findings and user-deferred work in the shared backlog, reading and changing it only through `pnpm metalbrain backlog categories|list|search|show|create|add|update|tap|merge|move|relocate|close`.
+Record out-of-scope findings and user-deferred work in the shared backlog, reading and changing it only through the `pnpm metalbrain backlog` commands.
 
 A finding outside your task that no agent record holds:
 

@@ -57,7 +57,7 @@ Deepen an item until it is ready for its agent (§Readiness).
 
 ## Readiness
 
-An issue is ready for a worker when `pnpm metalbrain planning issue check <n>` passes, it holds one agent's worth (issue-drafts rule › Size) and, read with its ancestors as a worker reads it:
+An issue is ready for a worker when `pnpm metalbrain planning issue check` passes on it, it holds one agent's worth (issue-drafts rule › Size) and, read with its ancestors as a worker reads it:
 
 - its **Done when** meets the issue-drafts rule's item row;
 - each contract other items or users rely on is stated, in a Model section or the item's **Provides**;

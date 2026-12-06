@@ -37,7 +37,6 @@ agent-instructions:
     - BL-127979
     - BL-89dddf
     - BL-df9230
-    - BL-f419c4
     - BL-12290b
     - BL-9f7733
     - BL-597412
@@ -49,6 +48,7 @@ agent-instructions:
     - BL-7d07b9
     - BL-71ffbe
     - BL-ddc099
+    - BL-c9219e
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -125,6 +125,7 @@ cli:
     - BL-4b05bb
     - BL-f9b533
     - BL-39f2f2
+    - BL-ae617b
 coding-style:
   purpose: Local coding conventions and linting.
   entries:

@@ -287,7 +287,7 @@ export const builtInInstructions = freeze([
     when: isPlanning,
     agent: {
       name: "consultant",
-      description: "Consultant subagent, never for direct requests. The walker starts it on first need and resumes it to settle what the walk raises against the plan and edit the issues it changes; a planning session starts one per Steps sweep.",
+      description: "Consultant subagent, never for direct requests. The walker starts it on first need and resumes it to settle what the walk raises against the plan and edit the issues it changes.",
       model: "opus",
       effort: "medium",
       thoroughness: "standard",

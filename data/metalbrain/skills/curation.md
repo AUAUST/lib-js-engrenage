@@ -75,7 +75,7 @@ Run every stage, in this order; each feeds the next.
    1. Merge the groups sharing a matter across batches. Set aside what is not debt, and what an entry already covers, extending that entry with what the group adds.
    2. Write each group as an entry in the category owning the code, with its `sites`, the facts it rests on as `facts`, its code state as `leads`, and a fix as `want` only when one is obvious.
 3. **Logs**, from the records report:
-   1. Rename each variant entry of a subject to the one name the report gives, with `pnpm metalbrain <log> update <id> --subject '<name>'`.
+   1. Rename each variant entry of a subject to the one name the report gives, with its log's `update`.
    2. Turn each subject a stage-0 `stats` flags as recurring in the `friction` or `missing` log into a backlog entry, or extend the entry tracking it.
    3. Report the recurring discarded and instruction-lapse subjects; never file work from them.
 4. **Triage**, over every entry the run touched, against the default branch:

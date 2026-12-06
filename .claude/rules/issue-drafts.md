@@ -9,7 +9,7 @@ paths:
 
 ## Filing
 
-- Search the target repository's issues for one on the concern, with `pnpm metalbrain planning issue search '<keywords>' --state all [--repo <repo>]`, and extend it before creating one.
+- Search the target repository's issues for one on the concern, closed ones included, with `pnpm metalbrain planning issue search`, and extend it before creating one.
 - Input issue whose fix the current repository owns: write the fix into it, condensing its original report into **Context**.
 - Open-issue index, under a skill loading one: write the output of `pnpm metalbrain planning issue search` to a temporary file outside the repository.
 
@@ -135,13 +135,13 @@ Write and edit issues as local drafts in `.ai/issues/`, revised as the work and 
 - Use only the types, fields, options and labels `.claude/rules/planning-sheet.md` lists, by their GitHub names: Read it before your first draft unless reading a draft loaded it.
 - Start by reading `.ai/issues/`, where other sessions draft too: resume only the drafts of your task, those the user names or those of the issues you were given. Edit, check and publish only those you created, claimed or resumed.
 - Read a published issue with `planning issue read`, never from its `<ref>.md`.
-- Create an issue with `pnpm metalbrain planning issue create <type> [--slug <slug>] [--repo <name>] [--parent <ref> [--after <ref>]]`: it writes the manifest and body skeleton and lists the draft in its parent's `subIssues`.
-- Claim an issue on its first edit with `pnpm metalbrain planning issue claim <refs>`. Claim another repository's issue as `<repo>.123`: it takes no `drafting` lock. When it records `claim: existing`, report it and keep working.
+- Create an issue with `pnpm metalbrain planning issue create`, giving it the parent when the issue has one.
+- Claim an issue on its first edit with `pnpm metalbrain planning issue claim`. When it records `claim: existing`, report it and keep working.
 - An issue whose body predates its type's current sections: bring that issue alone to them when you edit it, migrating no other.
 - Fill or remove every section `create` writes, to match the §Bodies shape you mean the item to take.
 - Order children only through their parent's `subIssues`: `publish` attaches and orders sub-issues, renders a plan's **Roadmap** and each header's ancestor chain, and appends to the plan's `Re-split log` and `External write log` comments each `resplit` reason, refusing a re-split without one, and each publish from another repository. Write none of them by hand.
 - End each round with the drafts it changed and the changes waiting on each question you asked.
-- Run `pnpm metalbrain planning issue check <refs>` on the drafts you changed before publishing them.
-- Publish when your skill says, by default before ending each turn, drafts with open questions included: write each question you ask that concerns a draft under its **Questions**. Run `pnpm metalbrain planning issue publish <refs>` on every draft due in one call, and put the diffs it prints in your next message or report.
+- Run `pnpm metalbrain planning issue check` on the drafts you changed before publishing them.
+- Publish when your skill says, by default before ending each turn, drafts with open questions included: write each question you ask that concerns a draft under its **Questions**. Run `pnpm metalbrain planning issue publish` on every draft due in one call, and put the diffs it prints in your next message or report.
 
 <!-- @end -->

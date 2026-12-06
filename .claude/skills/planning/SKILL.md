@@ -118,9 +118,4 @@ Review the plan's structure by this file:
 
 Read the implement and walking skills only when an issue's wording depends on how a worker or the walker handles it, never while a plan's design is open.
 
-## Steps migration
-
-- **The user asks to convert the issues holding Steps or `Checkpoint:` lines.** Dispatch one `consultant` per parent holding some, and one for the standalone ones, each briefed with `Steps sweep: <refs>` as its first line, by the dispatching file `main-session.md` names. Show the user each draft's diff from its report, then resume those drafts and publish them yourself.
-- **Meeting an issue holding Steps or `Checkpoint:` lines.** Edit nothing in it and leave it set aside; report it to whoever started you as a Steps-migration breakage, for them to record, which a Steps sweep converts.
-
 <!-- @end -->

@@ -128,3 +128,12 @@ entries:
     leads:
       - "nexus imported #foundation/filesystem, #foundation/modules, #foundation/processes and #types (import scan, 2026-12-04)"
     created: 2026-12-04T10:14:40Z
+  - id: BL-ae617b
+    title: "Help has no overview mode: every argument of every command is listed"
+    sites:
+      - src/nexus/cli
+    why: Help is the command list agents choose from (#1195 Decision 2)
+    want: An overview mode listing only the description and consider line of a chosen set of commands, likely every root command; depth to decide
+    leads:
+      - "User, 2026-12-06: listing every argument and option of every command is noise, the wrong granularity for choosing a command"
+    created: 2026-12-06T13:04:03Z
