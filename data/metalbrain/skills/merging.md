@@ -23,7 +23,7 @@ Judge your findings and fixes by §Design criteria, and read the review's criter
 
 ## Review
 
-Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together, a **Done when** clause not holding at a plan's close being a plan finding. Start from the full gate (Verification) and, where the project has jscpd, `pnpm engrenage jscpd:new` against the range's first parent, each gate failure a finding and each clone a lead; read whole each file the range changes, searching beyond them only for twins of what the range adds in the changed domains and the domains they import.
+Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification) and, where the project has jscpd, `pnpm engrenage jscpd:new` against the range's first parent, each gate failure a finding and each clone a lead; read whole each file the range changes, searching beyond them only for twins of what the range adds in the changed domains and the domains they import.
 
 Each action the brief lists as undone is a finding once you confirm its trigger holds.
 

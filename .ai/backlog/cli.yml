@@ -137,3 +137,10 @@ entries:
     leads:
       - "User, 2026-12-06: listing every argument and option of every command is noise, the wrong granularity for choosing a command"
     created: 2026-12-06T13:04:03Z
+  - id: BL-009837
+    title: The planning command group description reads as covering only planned issues
+    sites:
+      - bin/metalbrain/planning/index.ts
+    leads:
+      - "Consider-line worker, 2026-12-06: the group also holds issue reads, drafts and comments for any issue"
+    created: 2026-12-06T13:13:37Z
