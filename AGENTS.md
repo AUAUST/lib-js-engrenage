@@ -18,11 +18,12 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 
 - **Compass**: what a project, plan or piece of work does and seeks; what it leaves unstated is out of its scope (Compass section).
 - **`purpose`**: the one line stating what a structure member owns.
-- **Fact**: an input that stays true were every decision reversed, stated with its source.
+- **Fact**: a statement that holds read out of any context and were every decision reversed, stated with its source.
+- **Lead**: an observation to check or weigh, never binding, naming where and when it was observed and what it bears on.
 - **Decision**: a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording.
 - **Provisional choice**: a decision in trial, stating what it probes and what decides it.
 - **Binding statement**: a chat statement explicitly framed as binding.
-- **Settled record**: a statement of any kind Precedence and conflicts weighs, written where later sessions read it.
+- **Settled record**: a statement of any kind Precedence and conflicts weighs but leads and other chat statements, written where later sessions read it.
 - **Reach**: everything a change or choice alters; a consent's reach, the changes it covers.
 - **Picture**: what you weigh a choice against: the direction, where the work stands and goes, the work resting on the choice and the code it touches.
 - **Context**: what a session has loaded.
@@ -33,9 +34,9 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **Report**: what a dispatched agent returns per dispatch or resume (Writing › Reports).
 - **Read-only**: editing no file but the agent records and the report file.
 - **Transfer text**: a text another agent or a later session acts on.
-- **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts living only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
-- **Handoff**: a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a resume prompt's pointers and facts and, in place of its approach and steps, each finding of the session that leaves work open, with the work it makes necessary. Split per role when the user asks: a file per role, carrying only what that role can handle of the handoff, and one for what fits no role.
-- **Stop record**: the record a stop leaves (Writing › Stop records): goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
+- **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts and leads living only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
+- **Handoff**: a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a resume prompt's pointers, facts and leads and, in place of its approach and steps, the session's findings: each one done or handled as a gist with a pointer to where it lives, never restating what was implemented; each one leaving work open with the work it makes necessary. Split per role when the user asks: a file per role it holds work for, carrying only what that role can handle of the handoff, and one for what fits no role, when any does.
+- **Stop record**: the record left on stopping with unfinished work no commit or issue holds, in the cases Writing › Stop records lists: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
 - **Progress report**: a stop record's content, given in a report or pause, without committing or writing a record file.
 - **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
 - **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give; marked, never failing a check (agent-records rule › Debt).
@@ -86,9 +87,9 @@ Agent instructions: `AGENTS.md` sections, rule files, skills and agent files. Ch
 
 Transfer texts (Definitions), pauses and blocked reports included.
 
-- **Hold** what is wrong or wanted, the target state, facts costly to re-derive with their sources, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
+- **Hold** what is wrong or wanted, the target state, facts and leads costly to re-derive, each fact with its source, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat.
+- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, each file of a split one `<topic>-<role>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it.
 
 ### Reports
 
@@ -107,7 +108,7 @@ Given a report path, put each part of the report under a `## ` heading naming it
 Write one when you stop with unfinished work no commit or issue holds, in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
-2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, deleted by whoever resumes the work. Only the user deletes any other file there, a walk record (`walk-<walked issue>.md`) included: it is no stop record.
+2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, deleted by whoever resumes the work. Only the user deletes a file there that is neither a stop record nor a handoff, a walk record (`walk-<walked issue>.md`) included.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/precedence.md -->
 
@@ -117,14 +118,15 @@ Weigh each statement by its basis, never by who made it: the analysis weighing f
 
 Each kind binds by its own basis:
 
-- **Fact**: always, within its scope. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
+- **Fact**: always, within its scope. A statement needing a commit, date or session to hold is a lead, whatever heading or field holds it. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
 - **Instruction**: within its scope, even against a finding on its premise, which you report as an instruction defect.
 - **Compass**: as the durable direction, its content moving only as the Compass section states.
 - **Decision**: while its premise holds, acted on without recomputing it. It names the user as its basis only when the user asked for that, or when their preference is the only premise you found and they approved your proposal to write it so; it then stays revisable, as their preference under the facts known then. A fact the user supplied names them as that fact's source, never as the decision's basis.
 - **Provisional choice**: as a decision, each dependent's use of it being a trial.
 - **Binding statement**: once its intent and scope are clear, confirmed first when either is ambiguous, and recorded as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change, to which the framing alone never consents.
 - **Agreement or validation**: over what its giver examined, as stated; it excludes nothing else, and silence is none.
-- **Any other chat statement**: never; a lead weighed by what it costs and contributes.
+- **Lead**: never; checked or weighed by what it costs and contributes.
+- **Any other chat statement**: as a lead.
 
 - **A finding against a premise.** Suspends a decision, provisional choice or binding statement for the work resting on it, until it is revalidated, its premise updated or it changed; report the finding.
 - **Doubt.** Doubt a chat statement in proportion to what would build on it and how likely it is wrong. Reopen a settled record only on a finding.
@@ -177,7 +179,7 @@ Under Claude Code, before your first dispatch and after each compaction, read `.
 
 - **Before designing a format, convention or protocol.** Look for an established one serving the same need; name the one you find, then adopt it, copy its concepts, or depart from it stating the benefit outweighing the testing and familiarity it brings.
 - **Data of one kind.** One form, accepted the same way wherever it is accepted; a form of its own only for a benefit outweighing what one form, learned once, saves. A format another party owns follows its owner's grammar.
-- **Before building a capability or choosing what provides it.** Check whether a current dependency or an established library provides it, weighing its size, the share you would use, its maintenance, adoption and maturity: a library weak on any of these costs more but is not ruled out.
+- **Before building a capability or choosing what provides it.** Check whether a current dependency or an established library provides it, weighing its size, the share you would use, its maintenance, adoption and maturity: a library weak on any of these costs more but is not ruled out. Building it yourself, design it after its established shape, as for a format.
 - **Before adding a dependency.** Check the current ones for overlap, and propose a consolidation once several cover what one would.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/decision-protocol.md -->
@@ -303,7 +305,7 @@ A finding outside your task that no agent record holds:
 Filing an entry:
 
 - **Category.** The one owning the dependency family or project subsystem that must change, from `categories`: upstream work under its dependency's product family, one per tool, never per vendor or integration; local coding conventions and linting under `coding-style`. When none owns it, create one without asking, its purpose naming the product or behavior it owns.
-- **Entry.** Add, merge and tap it as the agent-records rule has you handle log entries. Title: the problem or need, stated exactly; then `--sites` for the sites it concerns, a `--facts` per fact it rests on, with its source, and at most three values across `--why`, `--want` and `--done`, none restating the title; for an agent instruction change, only what Writing sets, filed as an issue when it needs more.
+- **Entry.** Add, merge and tap it as the agent-records rule has you handle log entries. Title: the problem or need, stated exactly; then `--sites` for the sites it concerns, a `--facts` per fact it rests on, with its source, a `--leads` per lead, and at most three values across `--why`, `--want` and `--done`, none restating the title; for an agent instruction change, only what Writing sets, filed as an issue when it needs more.
 - **Closing.** Close an entry once resolved, obsolete or tracked in full by a GitHub issue; reduce one an issue tracks in part to what the issue leaves, linking it.
 - Cite an entry by its ID, only within this repository.
 

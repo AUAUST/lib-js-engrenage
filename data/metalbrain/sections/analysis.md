@@ -41,5 +41,5 @@ Under Claude Code, before your first dispatch and after each compaction, read `.
 
 - **Before designing a format, convention or protocol.** Look for an established one serving the same need; name the one you find, then adopt it, copy its concepts, or depart from it stating the benefit outweighing the testing and familiarity it brings.
 - **Data of one kind.** One form, accepted the same way wherever it is accepted; a form of its own only for a benefit outweighing what one form, learned once, saves. A format another party owns follows its owner's grammar.
-- **Before building a capability or choosing what provides it.** Check whether a current dependency or an established library provides it, weighing its size, the share you would use, its maintenance, adoption and maturity: a library weak on any of these costs more but is not ruled out.
+- **Before building a capability or choosing what provides it.** Check whether a current dependency or an established library provides it, weighing its size, the share you would use, its maintenance, adoption and maturity: a library weak on any of these costs more but is not ruled out. Building it yourself, design it after its established shape, as for a format.
 - **Before adding a dependency.** Check the current ones for overlap, and propose a consolidation once several cover what one would.

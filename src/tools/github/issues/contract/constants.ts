@@ -239,7 +239,7 @@ export const pendingPlanningSections = freeze([
 ] as const);
 
 // @debt the skeleton hints restate what the issue-drafts rule defines for each section, two sources an edit to either can split
-const factsHint = "Facts only for inputs this issue's work and its sub-issues' rest on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise.";
+const factsHint = "Facts only for inputs this issue's work and its sub-issues' rest on that hold read out of any context and whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise.";
 
 function createLeadsHint(work: string) {
   return `Leads only for observations steering ${work}, to check or weigh, never binding: state at a commit or date, code that exists, work done or planned, each naming where and when it was observed and what it bears on; delete it otherwise.`;
@@ -378,7 +378,7 @@ export const issueContracts = freeze({
       }),
     ] as const),
     hints: freeze({
-      [factsSection]: "Facts only for inputs its sub-issues' work rests on that stay true whatever any decision says, beyond its ancestors' facts, each holding for every issue below; delete it otherwise.",
+      [factsSection]: "Facts only for inputs its sub-issues' work rests on that hold read out of any context and whatever any decision says, beyond its ancestors' facts, each holding for every issue below; delete it otherwise.",
       [leadsSection]: createLeadsHint("its sub-issues' work"),
       [decisionsSection]: "Decisions only for choices binding every sub-issue that the plan does not settle; delete it otherwise.",
     } as const),
@@ -413,7 +413,7 @@ export const issueContracts = freeze({
       }),
     ] as const),
     hints: freeze({
-      [factsSection]: "Facts only for inputs this tree's work rests on that stay true whatever any decision says, each holding for every issue below; delete it otherwise.",
+      [factsSection]: "Facts only for inputs this tree's work rests on that hold read out of any context and whatever any decision says, each holding for every issue below; delete it otherwise.",
       [leadsSection]: createLeadsHint("this tree's work"),
     } as const),
     modelsAfter: roadmapSection,

@@ -9,14 +9,15 @@ Weigh each statement by its basis, never by who made it: the analysis weighing f
 
 Each kind binds by its own basis:
 
-- **Fact**: always, within its scope. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
+- **Fact**: always, within its scope. A statement needing a commit, date or session to hold is a lead, whatever heading or field holds it. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
 - **Instruction**: within its scope, even against a finding on its premise, which you report as an instruction defect.
 - **Compass**: as the durable direction, its content moving only as the Compass section states.
 - **Decision**: while its premise holds, acted on without recomputing it. It names the user as its basis only when the user asked for that, or when their preference is the only premise you found and they approved your proposal to write it so; it then stays revisable, as their preference under the facts known then. A fact the user supplied names them as that fact's source, never as the decision's basis.
 - **Provisional choice**: as a decision, each dependent's use of it being a trial.
 - **Binding statement**: once its intent and scope are clear, confirmed first when either is ambiguous, and recorded as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change, to which the framing alone never consents.
 - **Agreement or validation**: over what its giver examined, as stated; it excludes nothing else, and silence is none.
-- **Any other chat statement**: never; a lead weighed by what it costs and contributes.
+- **Lead**: never; checked or weighed by what it costs and contributes.
+- **Any other chat statement**: as a lead.
 
 - **A finding against a premise.** Suspends a decision, provisional choice or binding statement for the work resting on it, until it is revalidated, its premise updated or it changed; report the finding.
 - **Doubt.** Doubt a chat statement in proportion to what would build on it and how likely it is wrong. Reopen a settled record only on a finding.

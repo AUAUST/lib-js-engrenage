@@ -412,3 +412,8 @@ entries:
     happened: dispatched a headless agent into the toolkit checkout via agents dispatch
     expected: user wanted a local debugger from engrenage acting on the toolkit path, carrying engrenage context
     created: 2026-12-06T10:32:43Z
+  - id: IL-50e2d5
+    subject: CLI definitions as instruction source
+    happened: "Issue #1195 renders CLI when-to-consider lines into instructions; unclear whether a worker may write them"
+    expected: Instruction maintenance states whether code-held text rendered into instructions is an instruction source
+    created: 2026-12-06T12:22:26Z

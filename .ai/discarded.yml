@@ -1,5 +1,6 @@
 taps:
   - {id: DS-833d22, at: 2026-11-28T21:05:56Z, note: "callback timing dimension proposed in #1049"}
+  - {id: DS-2098bc, at: 2026-12-06T12:12:12Z, note: "reweighed 2026-12-06: SessionStart firing in subagents undocumented; hook fails open; AGENTS.md must keep main prose for other runtimes"}
 entries:
   - id: DS-ced0b7
     subject: init step for `.ai/discarded.md`
@@ -1161,3 +1162,17 @@ entries:
       - synced permission entries are add-only in consumers, src/metalbrain/runtimes/constants.ts @debt
       - hook allow not documented to skip auto-mode classifier, code.claude.com/docs/en/permissions.md
     created: 2026-12-04T19:38:41Z
+  - id: DS-b1e5d7
+    subject: project output style for main-only rules
+    need: main-session-only instruction slot
+    reason: takes over the user outputStyle preference and drops built-in coding instructions unless keep-coding-instructions
+    facts:
+      - "output styles apply to main and forks only: code.claude.com/docs/en/output-styles"
+    created: 2026-12-06T12:12:12Z
+  - id: DS-d9c6c8
+    subject: omitClaudeMd on generated agents now
+    need: keep AGENTS.md main-only prose out of subagents
+    reason: drops user, local CLAUDE.md and project-owned unscoped rules from every engrenage agent; forks still inherit main prompt
+    facts:
+      - "omitClaudeMd skips user, project, local CLAUDE.md: code.claude.com/docs/en/sub-agents"
+    created: 2026-12-06T12:12:12Z

@@ -60,12 +60,12 @@ A capability outside its host's `purpose` or Compass:
 
 ## Input
 
-| Given                                                  | Read first                                                                                                                            |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| A GitHub issue                                         | Its body, comments, linked issues and ancestors up to the nearest plan; a `problem`'s **Leads** as facts to verify, never a diagnosis |
-| A backlog entry                                        | The entry and the entries closely related to it                                                                                       |
-| A `@debt` marker                                       | The marked code and its callers                                                                                                       |
-| A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                       |
+| Given                                                  | Read first                                                                                                                          |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| A GitHub issue                                         | Its body, comments, linked issues and ancestors up to the nearest plan; each **Leads** entry as a lead to verify, never a diagnosis |
+| A backlog entry                                        | The entry and the entries closely related to it                                                                                     |
+| A `@debt` marker                                       | The marked code and its callers                                                                                                     |
+| A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                     |
 
 Your task, also your request or input in the issues rule › Applying: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
 

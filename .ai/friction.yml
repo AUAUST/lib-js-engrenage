@@ -86,6 +86,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-06T11:23:10Z, note: Hit again in a grep over src with --include=*.ts; quoted the pattern}
   - {id: FR-3637ac, at: 2026-12-06T11:27:51Z, note: pnpm install required before metalbrain}
   - {id: FR-9faa0a, at: 2026-12-06T12:09:21Z, note: a python heredoc editing a test under tools/github; used the edit tool}
+  - {id: FR-98ed18, at: 2026-12-06T12:12:19Z, note: grep --include glob under zsh}
+  - {id: FR-287d9a, at: 2026-12-06T12:13:59Z, note: "Answered: CLAUDE_PROJECT_DIR names the session start root in worktree sessions (hooks docs)"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1467,3 +1469,8 @@ entries:
     tried: commit gate vitest on git tool tests
     stopped: hashTrees, listChangedLines, listLocalFiles hit 5s timeout under load; pass alone in 4s; retried commit
     created: 2026-12-06T11:31:24Z
+  - id: FR-07dee5
+    subject: npx run by slip
+    tried: npx prettier --check on rule sources
+    stopped: npm refused on devEngines; left formatting to the gate
+    created: 2026-12-06T12:21:41Z

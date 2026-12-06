@@ -236,7 +236,7 @@ blockedBy: []
 
 ## Facts
 
-<!-- Facts only for inputs this issue's work and its sub-issues' rest on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise. -->
+<!-- Facts only for inputs this issue's work and its sub-issues' rest on that hold read out of any context and whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise. -->
 
 ## Leads
 
