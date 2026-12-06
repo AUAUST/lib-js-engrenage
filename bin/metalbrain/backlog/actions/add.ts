@@ -1,6 +1,10 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import { listMergeHints } from "#metalbrain/kinds";
-import { addRecord, resolveRecordSites } from "#metalbrain/records";
+import {
+  addRecord,
+  resolveRecordSites,
+  type RecordChanges,
+} from "#metalbrain/records";
 import { getRunContext } from "#nexus/cli";
 import { settleChanges } from "#project/sync";
 import { createRecordSiteContext } from "#tools/metalbrain";
@@ -13,13 +17,8 @@ export default async function (
     keywords = [],
     sites,
     ...values
-  }: {
-    sites?: string[] | undefined;
-    why?: string[] | undefined;
-    want?: string[] | undefined;
-    done?: string[] | undefined;
-    facts?: string[] | undefined;
-    keywords?: string[] | undefined;
+  }: Omit<RecordChanges<typeof backlog.fields>, "title"> & {
+    readonly keywords?: readonly string[] | undefined;
   },
 ): Promise<void> {
   const { reporter } = getRunContext();

@@ -299,7 +299,7 @@ describe("checkIssueTree", () => {
     ]);
   });
 
-  test("names each ready Problem's agent from its shape and holds back one with both Leads and Fix", async () => {
+  test("names each ready Problem's agent by whether it holds Fix, whatever its Leads", async () => {
     mockGraphql();
 
     const check = await checkIssueTree(access, 40, {
@@ -317,19 +317,15 @@ describe("checkIssueTree", () => {
         number: 43,
         audience: "worker",
       },
+      {
+        repository: "o/r",
+        number: 44,
+        audience: "worker",
+      },
     ]);
 
-    expect(
-      check.issues.find(({ number }) => number === 44)?.findings,
-    ).toContainEqual(
-      expect.objectContaining({
-        rule: "forbidden-section",
-        message: expect.stringMatching(/\*\*Fix\*\*.*\*\*Leads\*\*/),
-      }),
-    );
-
     expect(formatIssueTreeCheck(check)).toContain(
-      "Ready: #42 debugger, #43 worker",
+      "Ready: #42 debugger, #43 worker, #44 worker",
     );
   });
 

@@ -1,5 +1,5 @@
 import { full, merge, search, since, tap, until } from "#bin/metalbrain/logs";
-import { facts } from "#metalbrain/records/constants";
+import { facts, leads } from "#metalbrain/records/constants";
 import { argument, command, CommandUsageError, option } from "#nexus/cli";
 
 function pickForm(
@@ -71,6 +71,13 @@ const fieldOptions = [
     type: "string",
     placeholder: "fact",
     description: facts.description,
+    multiple: true,
+  }),
+  option({
+    name: "leads",
+    type: "string",
+    placeholder: "lead",
+    description: leads.description,
     multiple: true,
   }),
 ] as const;
@@ -240,7 +247,7 @@ export default command({
           name: "unset",
           type: "string",
           placeholder: "field",
-          description: "fields to remove: `sites`, `why`, `want`, `done` or `facts`",
+          description: "fields to remove: `sites`, `why`, `want`, `done`, `facts` or `leads`",
           default: [],
           multiple: true,
           separator: ",",

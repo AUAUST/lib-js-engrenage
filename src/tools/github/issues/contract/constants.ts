@@ -218,10 +218,13 @@ export const checkpointPrefix = "Checkpoint:";
 
 export const factsSection = "Facts";
 
+export const leadsSection = "Leads";
+
 export const decisionsSection = "Decisions";
 
 export const entrySections = freeze({
   [factsSection]: "one fact with its source",
+  [leadsSection]: "one observation with where and when it was observed and what it bears on",
   [decisionsSection]: "one decision with its premise",
 } as const);
 
@@ -238,7 +241,17 @@ export const pendingPlanningSections = freeze([
 // @debt the skeleton hints restate what the issue-drafts rule defines for each section, two sources an edit to either can split
 const factsHint = "Facts only for inputs this issue's work and its sub-issues' rest on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise.";
 
+function createLeadsHint(work: string) {
+  return `Leads only for observations steering ${work}, to check or weigh, never binding: state at a commit or date, code that exists, work done or planned, each naming where and when it was observed and what it bears on; delete it otherwise.`;
+}
+
 const decisionsHint = "Decisions only for choices binding this issue's work and every issue below it that no ancestor settles; delete it otherwise.";
+
+const itemEntryHints = freeze({
+  [factsSection]: factsHint,
+  [leadsSection]: createLeadsHint("this issue's work"),
+  [decisionsSection]: decisionsHint,
+} as const);
 
 const housekeepingHint = "Housekeeping only on a parent whose own work, once its sub-issues land, is commands, checks or record edits applied without an agent; delete it otherwise.";
 
@@ -247,7 +260,6 @@ const leafHousekeeping = "**Housekeeping** applies once the sub-issues land, and
 const housekeepingTests = "A parent whose own work is only **Housekeeping** has no **Tests**: write them in the sub-issue that owns them.";
 
 const problemParentForbidden = freeze({
-  Leads: "**Leads** on a parent belong to the sub-issue investigating them: move them there.",
   Fix: "**Fix** on a parent belongs to the sub-issue applying it: move it there.",
 });
 
@@ -275,6 +287,7 @@ export const issueContracts = freeze({
     sections: freeze([
       "Context",
       factsSection,
+      leadsSection,
       decisionsSection,
       "Prerequisites",
       "Provides",
@@ -294,8 +307,7 @@ export const issueContracts = freeze({
       }),
     ] as const),
     hints: freeze({
-      [factsSection]: factsHint,
-      [decisionsSection]: decisionsHint,
+      ...itemEntryHints,
       Provides: "Provides only for what a plan's Model contracts or a user-facing surface expect from this issue; delete it otherwise.",
       [housekeepingSection]: housekeepingHint,
     } as const),
@@ -307,9 +319,9 @@ export const issueContracts = freeze({
     sections: freeze([
       "Context",
       factsSection,
+      leadsSection,
       decisionsSection,
       "Prerequisites",
-      "Leads",
       "Fix",
       housekeepingSection,
       "Done when",
@@ -324,10 +336,7 @@ export const issueContracts = freeze({
         audience: "worker",
         when: freeze({ section: "Fix" }),
         required: freeze(["Context", "Done when"] as const),
-        forbidden: freeze({
-          Leads: "**Fix** settles the direction **Leads** would investigate: delete **Leads**, or delete **Fix** to send the issue to a debugger.",
-          [housekeepingSection]: leafHousekeeping,
-        }),
+        forbidden: freeze({ [housekeepingSection]: leafHousekeeping }),
       }),
       freeze({
         summary: "without **Fix**",
@@ -338,13 +347,11 @@ export const issueContracts = freeze({
       }),
     ] as const),
     hints: freeze({
-      [factsSection]: factsHint,
-      [decisionsSection]: decisionsHint,
-      Leads: "Leads only when genuine directions to investigate exist, for a debugger: symptoms, reproductions, suspected sites. Keep at most one of Leads and Fix.",
-      Fix: "Fix exactly when the cause is identified and its fix decided: that fix, for a worker. Keep at most one of Leads and Fix.",
+      ...itemEntryHints,
+      Fix: "Fix exactly when the cause is identified and its fix decided: that fix, for a worker; without it, a debugger takes the issue.",
       [housekeepingSection]: housekeepingHint,
     } as const),
-    externalSections: freeze(["Context", "Leads", "Done when"] as const),
+    externalSections: freeze(["Context", leadsSection, "Done when"] as const),
     hasHeader: true,
     subIssues: "references",
   } as const),
@@ -352,6 +359,7 @@ export const issueContracts = freeze({
     sections: freeze([
       "Context",
       factsSection,
+      leadsSection,
       decisionsSection,
       "Prerequisites",
       "Done when",
@@ -371,6 +379,7 @@ export const issueContracts = freeze({
     ] as const),
     hints: freeze({
       [factsSection]: "Facts only for inputs its sub-issues' work rests on that stay true whatever any decision says, beyond its ancestors' facts, each holding for every issue below; delete it otherwise.",
+      [leadsSection]: createLeadsHint("its sub-issues' work"),
       [decisionsSection]: "Decisions only for choices binding every sub-issue that the plan does not settle; delete it otherwise.",
     } as const),
     externalSections: freeze(["Context", "Done when"] as const),
@@ -381,6 +390,7 @@ export const issueContracts = freeze({
     sections: freeze([
       "Compass",
       factsSection,
+      leadsSection,
       roadmapSection,
       decisionsSection,
       "Done when",
@@ -404,6 +414,7 @@ export const issueContracts = freeze({
     ] as const),
     hints: freeze({
       [factsSection]: "Facts only for inputs this tree's work rests on that stay true whatever any decision says, each holding for every issue below; delete it otherwise.",
+      [leadsSection]: createLeadsHint("this tree's work"),
     } as const),
     modelsAfter: roadmapSection,
     hasHeader: false,

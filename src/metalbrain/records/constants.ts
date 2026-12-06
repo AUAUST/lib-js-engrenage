@@ -1,18 +1,27 @@
 import { freeze } from "@auaust/toolkit/object";
 
 /**
- * Most words of one item of a `facts` field: room for a fact and its source,
- * too few for an argument.
+ * Most words of one item of a `statements` field: room for a fact or a lead and
+ * its source, too few for an argument.
  */
-export const factWordCap = 25;
+export const statementWordCap = 25;
 
 /**
- * The `facts` field of the kinds whose entries rest on facts a later agent
- * rechecks before acting on them.
+ * The `facts` field of the kinds whose entries rest on facts a later agent relies
+ * on without re-deriving them.
  */
 export const facts = freeze({
-  type: "facts",
-  description: `a fact the entry rests on, with its source, on one line of at most ${factWordCap} words`,
+  type: "statements",
+  description: `a fact the entry rests on, true read out of any context, with its source, on one line of at most ${statementWordCap} words`,
+} as const);
+
+/**
+ * The `leads` field of the kinds holding `facts`: observations a later agent
+ * checks or weighs, never binding.
+ */
+export const leads = freeze({
+  type: "statements",
+  description: `an observation steering the entry, to check or weigh, naming where and when it was observed, on one line of at most ${statementWordCap} words`,
 } as const);
 
 /**

@@ -189,6 +189,16 @@ Settled while shaping #68.
     ).toEqual([]);
   });
 
+  test("takes a table's rows as entries, refusing prose after them", () => {
+    expect(check("| Decision | Premise |\n| - | - |\n| x | p |")).toEqual([]);
+
+    expect(check("| Decision | Premise |\n| - | - |\n| x | p |\n\ny.")).toEqual(
+      [
+        "**Decisions** holds prose after its first entry: make it an entry, one decision with its premise, or indent it under the entry it belongs to.",
+      ],
+    );
+  });
+
   test("passes a subsection whose entries sit under a deeper heading", () => {
     expect(check("### Core\n\n#### Layers\n\n- x, because p.")).toEqual([]);
   });
@@ -220,7 +230,7 @@ f
       "**Decisions** opens with a lead of 301 characters, over 300: cut it to general grounding and move what it settles into entries, each one decision with its premise.",
       "**Decisions** holds more than one paragraph before its first entry: keep one lead paragraph and make the rest entries, each one decision with its premise.",
       "**Decisions** holds prose after its first entry: make it an entry, one decision with its premise, or indent it under the entry it belongs to.",
-      "**Decisions** holds a block other than a list, a lead paragraph or a code block: rewrite it as entries, each one decision with its premise.",
+      "**Decisions** holds a block other than a list, a table, a lead paragraph or a code block: rewrite it as entries, each one decision with its premise.",
       "**Decisions** › Order opens with a lead of 151 characters, over 150: cut it to general grounding and move what it settles into entries, each one decision with its premise.",
       "**Decisions** › Empty holds no entry: add its entries, each one decision with its premise, or remove the heading.",
     ]);
@@ -361,8 +371,12 @@ describe("checkIssueBody", () => {
     ]);
   });
 
-  test("accepts a Problem with Leads and one with Fix and Done when, and rejects both together", () => {
-    for (const body of [problem, fixProblem]) {
+  test("accepts a Problem with Leads, with Fix and Done when, and with both", () => {
+    for (const body of [
+      problem,
+      fixProblem,
+      fixProblem.replace("## Fix", "## Leads\n\n- x\n\n## Fix"),
+    ]) {
       expect(
         checkIssueContract(body, "problem", contractNames, {
           subIssues: 0,
@@ -370,20 +384,6 @@ describe("checkIssueBody", () => {
         }),
       ).toEqual([]);
     }
-
-    expect(
-      checkIssueContract(
-        fixProblem.replace("## Fix", "## Leads\n\n- x\n\n## Fix"),
-        "problem",
-        contractNames,
-        { subIssues: 0, complete: true },
-      ),
-    ).toEqual([
-      {
-        rule: "forbidden-section",
-        message: expect.stringMatching(/\*\*Fix\*\*.*\*\*Leads\*\*/),
-      },
-    ]);
   });
 
   test("requires Done when on a leaf Task, and on a Problem only in a draft", () => {

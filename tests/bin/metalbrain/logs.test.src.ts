@@ -414,7 +414,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 });
 
 describe("metalbrain discarded", { timeout: binaryTimeout }, () => {
-  test("add writes facts, which list leaves to show", async () => {
+  test("add writes facts and leads, which list leaves to show", async () => {
     const project = createProject();
 
     const discarded = defineLogGroup({ name: "discarded", taps: true });
@@ -431,6 +431,8 @@ describe("metalbrain discarded", { timeout: binaryTimeout }, () => {
       "unmaintained",
       "--facts",
       "last release in 2019, per npm",
+      "--leads",
+      "src/a.ts imports it at 72640ef",
     );
 
     const id = messages.at(-1)?.text ?? "";
@@ -442,6 +444,7 @@ describe("metalbrain discarded", { timeout: binaryTimeout }, () => {
       need: "merge config layers",
       reason: "unmaintained",
       facts: ["last release in 2019, per npm"],
+      leads: ["src/a.ts imports it at 72640ef"],
     });
 
     const listed = await runCommand("discarded", discarded, "list");
@@ -453,8 +456,12 @@ describe("metalbrain discarded", { timeout: binaryTimeout }, () => {
 
     const shown = await runCommand("discarded", discarded, "show", id);
 
-    expect(shown.messages.map(({ text }) => text)).toContain(
-      "  └ last release in 2019, per npm",
+    expect(shown.messages.map(({ text }) => text)).toEqual(
+      expect.arrayContaining([
+        "  └ last release in 2019, per npm",
+        "  leads:",
+        "  └ src/a.ts imports it at 72640ef",
+      ]),
     );
   });
 });

@@ -514,7 +514,44 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     );
   });
 
-  test("add refuses a fact over the fact cap, outside the entry's word cap", async () => {
+  test("add writes leads, which show prints and search finds", async () => {
+    createProject();
+
+    const added = await runCommand(
+      "backlog",
+      backlog,
+      "add",
+      "--category",
+      "docs",
+      "--title",
+      "Another claim",
+      "--leads",
+      "the gate skipped docs on 2026-11-20, per its log",
+    );
+
+    const id = added.messages.at(-1)?.text ?? "";
+
+    const shown = await runCommand("backlog", backlog, "show", id);
+
+    expect(shown.messages.map(({ text }) => text)).toEqual([
+      "backlog:",
+      "└ docs:",
+      `  ${id} Another claim`,
+      "  ├ leads:",
+      "  │ the gate skipped docs on 2026-11-20, per its log",
+      expect.stringMatching(/^ {2}└ created: /u),
+    ]);
+
+    const found = await runCommand("backlog", backlog, "search", "skipped");
+
+    expect(found.messages.map(({ text }) => text)).toEqual([
+      "backlog:",
+      "└ docs:",
+      `  ${id} Another claim`,
+    ]);
+  });
+
+  test("add refuses a fact over the cap, outside the entry's word cap", async () => {
     const project = createProject();
 
     const fact = Array.from({ length: 20 }, () => "word").join(" ");
@@ -549,7 +586,7 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
         "--facts",
         `${fact} ${fact}`,
       ),
-    ).rejects.toThrow("facts item 1: 40 words, over the fact cap of 25");
+    ).rejects.toThrow("facts item 1: 40 words, over the cap of 25 per item");
 
     expect(project.read(".ai/backlog/tools.yml")).toBe(written);
   });

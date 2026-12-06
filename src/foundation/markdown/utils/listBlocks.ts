@@ -8,8 +8,8 @@ import type { MarkdownBlock } from "#foundation/markdown/types";
 
 /**
  * Lists the top-level blocks of `content` by source offset, in source order:
- * headings with their depth and name, paragraphs, lists, code blocks, and any
- * other block as `other`.
+ * headings with their depth and name, paragraphs, lists, code blocks, GFM tables,
+ * and any other block as `other`.
  */
 export function listBlocks(content: string): readonly MarkdownBlock[] {
   return fromMarkdown(content, {
@@ -44,7 +44,8 @@ export function listBlocks(content: string): readonly MarkdownBlock[] {
       kind: (
         node.type === "code" ||
         node.type === "list" ||
-        node.type === "paragraph"
+        node.type === "paragraph" ||
+        node.type === "table"
       )
         ? node.type
         : "other",

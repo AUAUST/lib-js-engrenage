@@ -1,7 +1,7 @@
 import { isArray, isString } from "@auaust/toolkit";
 
 import { countWords } from "#foundation/markdown";
-import { factWordCap } from "#metalbrain/records/constants";
+import { statementWordCap } from "#metalbrain/records/constants";
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
@@ -67,9 +67,10 @@ async function checkSite(
 
 /**
  * Each departure of one `kind` entry, named `subject`, from the kind's schema,
- * apart from an ID another entry holds: more detail items than the kind's limit, a
- * key the schema lacks, a value of the wrong form, a site not in canonical form, a
- * fact over `factWordCap` words or more than `wordCap` words in the other fields.
+ * apart from an ID another entry holds: more detail items than the kind's limit,
+ * a key the schema lacks, a value of the wrong form, a site not in canonical
+ * form, a statement over `statementWordCap` words or more than `wordCap` words
+ * in the other fields.
  */
 export async function findRecordEntryViolations(
   filesystem: Filesystem,
@@ -106,13 +107,13 @@ export async function findRecordEntryViolations(
     }
   }
 
-  for (const key of listKeys(kind, "facts")) {
-    for (const [index, fact] of toItems(output[key]).entries()) {
-      const words = countWords(fact);
+  for (const key of listKeys(kind, "statements")) {
+    for (const [index, statement] of toItems(output[key]).entries()) {
+      const words = countWords(statement);
 
-      if (words > factWordCap) {
+      if (words > statementWordCap) {
         violations.push(
-          `${subject}: ${key} item ${index + 1}: ${words} words, over the fact cap of ${factWordCap}. State one fact with its source; split several apart.`,
+          `${subject}: ${key} item ${index + 1}: ${words} words, over the cap of ${statementWordCap} per item. Write each as ${kind.fields[key]?.description}; split several apart.`,
         );
       }
     }
@@ -122,7 +123,7 @@ export async function findRecordEntryViolations(
     .filter((key) => {
       const type = kind.fields[key]?.type;
 
-      return type !== "sites" && type !== "facts";
+      return type !== "sites" && type !== "statements";
     })
     .flatMap((key) => toItems(output[key]));
 

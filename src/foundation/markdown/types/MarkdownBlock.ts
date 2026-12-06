@@ -8,7 +8,7 @@ export type MarkdownBlock =
       readonly end: number;
     }
   | {
-      readonly kind: "code" | "list" | "other" | "paragraph";
+      readonly kind: "code" | "list" | "other" | "paragraph" | "table";
       readonly start: number;
       readonly end: number;
     };

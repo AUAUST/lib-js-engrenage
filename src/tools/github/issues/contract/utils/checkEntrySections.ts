@@ -14,6 +14,10 @@ import type {
 
 const subsectionDepth = 3;
 
+function isEntries({ kind }: MarkdownBlock) {
+  return kind === "list" || kind === "table";
+}
+
 interface EntryGroup {
   readonly heading: string | undefined;
   readonly depth: number;
@@ -52,7 +56,7 @@ function holdsEntry(groups: readonly EntryGroup[], index: number) {
       return false;
     }
 
-    if (group.blocks.some(({ kind }) => kind === "list")) {
+    if (group.blocks.some(isEntries)) {
       return true;
     }
   }
@@ -71,7 +75,7 @@ function checkGroup(content: string, group: EntryGroup, entry: string) {
   let lead = false;
 
   for (const block of group.blocks) {
-    if (block.kind === "list") {
+    if (isEntries(block)) {
       entered = true;
     } else if (block.kind === "paragraph" && entered) {
       messages.add(
@@ -93,7 +97,7 @@ function checkGroup(content: string, group: EntryGroup, entry: string) {
       }
     } else if (block.kind !== "code") {
       messages.add(
-        `holds a block other than a list, a lead paragraph or a code block: rewrite it as entries, each ${entry}.`,
+        `holds a block other than a list, a table, a lead paragraph or a code block: rewrite it as entries, each ${entry}.`,
       );
     }
   }

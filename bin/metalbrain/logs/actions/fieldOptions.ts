@@ -12,7 +12,7 @@ export default function (path: CommandPath): readonly OptionDeclaration[] {
   const options = Object.entries(fields).map(
     ([key, { type, description, requiredOnAdd }]) => {
       const collects = (
-        type === "sites" || type === "detail" || type === "facts"
+        type === "sites" || type === "detail" || type === "statements"
       );
 
       return option({

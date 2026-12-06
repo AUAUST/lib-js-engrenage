@@ -238,6 +238,10 @@ blockedBy: []
 
 <!-- Facts only for inputs this issue's work and its sub-issues' rest on that stay true whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise. -->
 
+## Leads
+
+<!-- Leads only for observations steering this issue's work, to check or weigh, never binding: state at a commit or date, code that exists, work done or planned, each naming where and when it was observed and what it bears on; delete it otherwise. -->
+
 ## Decisions
 
 <!-- Decisions only for choices binding this issue's work and every issue below it that no ancestor settles; delete it otherwise. -->
@@ -496,6 +500,7 @@ Compass: the segment
       [
         "Context",
         "Facts",
+        "Leads",
         "Decisions",
         "Prerequisites",
         "Provides",
@@ -520,7 +525,14 @@ Compass: the segment
         .replace("Complexity: null", "Complexity: Involved")
         .replace("<sections>: <gist>", "Compass: fresh")
         .replace("## Context\n", "## Context\n\nc\n")
-        .replace(/## Facts\n[^#]*/, "## Facts\n\n- f, per `package.json`.\n\n")
+        .replace(
+          /## Facts\n[^#]*/,
+          "## Facts\n\n| Fact | Source |\n| - | - |\n| f | `package.json` |\n\n",
+        )
+        .replace(
+          /## Leads\n[^#]*/,
+          "## Leads\n\n- `a.ts` lacks g at 72640ef, bearing on f.\n\n",
+        )
         .replace(/## Decisions\n[^#]*/, "## Decisions\n\n- x, because p.\n\n")
         .replace("## Prerequisites\n", "## Prerequisites\n\n- #12: x.\n")
         .replace(/## Provides\n[^#]*/, "")
@@ -558,7 +570,7 @@ Compass: the segment
     });
   });
 
-  test("writes a fresh Problem with both Leads and Fix, each under its comment, which check reads as empty", async () => {
+  test("writes a fresh Problem with both Leads and Fix, each under its comment, which check reads as empty and accepts together", async () => {
     const config = await createProject({});
 
     const file = await createDraft(config, "problem", { slug: "fresh" });
@@ -566,17 +578,19 @@ Compass: the segment
     const content = await config.context.filesystem.read(file);
 
     expect(content).toMatch(
-      /## Leads\n\n<!-- Leads only when genuine directions[^\n]*-->\n\n## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
+      /## Leads\n\n<!-- Leads only for observations steering[^\n]*-->\n\n## Decisions\n[\s\S]*## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
     );
 
     const { lines } = await checkIssues(config, ["new-fresh"], "worker");
 
     expect(lines).toEqual(
       expect.arrayContaining([
+        "new-fresh: **Leads** is empty: fill it or remove it.",
         "new-fresh: **Fix** is empty: fill it or remove it.",
-        expect.stringMatching(/\*\*Fix\*\*.*\*\*Leads\*\*/),
       ]),
     );
+
+    expect(lines).not.toContainEqual(expect.stringMatching(/forbid|settles/u));
   });
 
   test("fails an Idea asking questions without a Questions section, and passes it with one", async () => {

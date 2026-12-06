@@ -85,6 +85,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-06T01:50:46Z, note: zsh equals-word expansion in echo separator}
   - {id: FR-98ed18, at: 2026-12-06T11:23:10Z, note: Hit again in a grep over src with --include=*.ts; quoted the pattern}
   - {id: FR-3637ac, at: 2026-12-06T11:27:51Z, note: pnpm install required before metalbrain}
+  - {id: FR-9faa0a, at: 2026-12-06T12:09:21Z, note: a python heredoc editing a test under tools/github; used the edit tool}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -23,7 +23,7 @@ const fieldRoles = {
   text: "content",
   line: "content",
   detail: "content",
-  facts: "content",
+  statements: "content",
   sites: "reference",
 } as const satisfies Record<RecordFieldType, ReportField["role"]>;
 

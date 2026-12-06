@@ -1,5 +1,5 @@
 import { backlog } from "#metalbrain/backlog/constants";
-import { factWordCap } from "#metalbrain/records/constants";
+import { statementWordCap } from "#metalbrain/records/constants";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<string> {
@@ -7,5 +7,5 @@ export default async function (): Promise<string> {
 
   const { wordCaps } = await config.resolve("agents");
 
-  return `An entry holds at most ${wordCaps[backlog.wordCap]} words across its title and details, sites and facts aside: the ${backlog.wordCap} word cap. Each fact holds at most ${factWordCap} words.`;
+  return `An entry holds at most ${wordCaps[backlog.wordCap]} words across its title and details, sites, facts and leads aside: the ${backlog.wordCap} word cap. Each fact or lead holds at most ${statementWordCap} words.`;
 }

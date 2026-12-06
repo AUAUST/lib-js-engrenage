@@ -1,5 +1,9 @@
 import { backlog } from "#metalbrain/backlog/constants";
-import { resolveRecordSites, updateRecord } from "#metalbrain/records";
+import {
+  resolveRecordSites,
+  updateRecord,
+  type RecordChanges,
+} from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
 import { createRecordSiteContext } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
@@ -10,14 +14,8 @@ export default async function (
     unset,
     sites,
     ...values
-  }: {
-    title?: string | undefined;
-    sites?: string[] | undefined;
-    why?: string[] | undefined;
-    want?: string[] | undefined;
-    done?: string[] | undefined;
-    facts?: string[] | undefined;
-    unset: string[];
+  }: RecordChanges<typeof backlog.fields> & {
+    readonly unset: readonly string[];
   },
 ): Promise<void> {
   const config = await loadRunConfig();
