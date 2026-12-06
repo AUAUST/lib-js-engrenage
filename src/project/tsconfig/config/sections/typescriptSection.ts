@@ -1,5 +1,4 @@
-import { object } from "@auaust/toolkit";
-import { compose } from "@auaust/toolkit/composer";
+import { composer, object } from "@auaust/toolkit";
 import { once } from "@auaust/toolkit/function";
 
 import { declareSection } from "#foundation/options";
@@ -35,11 +34,11 @@ export const typescriptSection = declareSection({
     });
 
     return object.freeze(
-      compose(
+      composer.compose(
         {
           verbatimModuleSyntax,
         },
-        compose.getters({
+        composer.getters({
           tsconfig: base,
         }),
       ),

@@ -1,4 +1,4 @@
-import { compose } from "@auaust/toolkit/composer";
+import { composer } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
@@ -19,7 +19,7 @@ export const testsSection = declareSection({
     );
 
     return freeze(
-      compose(
+      composer.compose(
         {
           mirror: option.enabled && option.mirror,
           patterns,
@@ -30,7 +30,7 @@ export const testsSection = declareSection({
             tsconfig: await resolveEnvironmentTsconfig(config, "tests.dist"),
           }),
         },
-        compose.values(await resolveEnvironment(config, option, "tests")),
+        composer.values(await resolveEnvironment(config, option, "tests")),
       ),
     );
   },

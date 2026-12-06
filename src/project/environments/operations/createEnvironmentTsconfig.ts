@@ -1,4 +1,4 @@
-import { compose } from "@auaust/toolkit/composer";
+import { composer } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { locateFile, type ConfigResolver } from "#project/config";
@@ -26,5 +26,5 @@ export function createEnvironmentTsconfig(
       : locateFile(config.context, location.file, location.configured);
   }
 
-  return freeze(compose({ ...resolved }, compose.getters({ path })));
+  return freeze(composer.compose({ ...resolved }, composer.getters({ path })));
 }

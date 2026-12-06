@@ -9,8 +9,7 @@ import {
   union,
 } from "valibot";
 
-import { isNumber, isString } from "@auaust/toolkit";
-import { compose } from "@auaust/toolkit/composer";
+import { composer, isNumber, isString } from "@auaust/toolkit";
 import { once } from "@auaust/toolkit/function";
 import { freeze, record } from "@auaust/toolkit/object";
 
@@ -154,14 +153,14 @@ export const executionSection = declareSection({
             return [
               name,
               freeze(
-                compose(
+                composer.compose(
                   {
                     globals: resolved.globals,
                     apis: resolved.apis ?? [],
                     module: resolved.module,
                     bundled: bundled ?? (entries.includes(name) && toolBundled),
                   },
-                  compose.getters({
+                  composer.getters({
                     runtime: once(() => {
                       return resolveRuntime(
                         name,

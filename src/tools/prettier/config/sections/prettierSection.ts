@@ -1,4 +1,4 @@
-import { compose } from "@auaust/toolkit/composer";
+import { composer } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
@@ -16,9 +16,9 @@ export const prettierSection = declareSection({
     } = prettierSchema.resolve(input, config, "prettier");
 
     return freeze(
-      compose(
+      composer.compose(
         {},
-        compose.getters({
+        composer.getters({
           prettierignore: () => {
             return locateFile(
               { root, filesystem },

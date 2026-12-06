@@ -1,6 +1,6 @@
-import { compose, type PropertyComposer } from "@auaust/toolkit/composer";
-import { once } from "@auaust/toolkit/function";
+import { composer, once } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
+import type { PropertyComposer } from "@auaust/toolkit/composer";
 
 import type { Accessors } from "#foundation/options/types";
 
@@ -29,10 +29,10 @@ export function createAccessors<Fields extends object>({
   )) {
     const resolve = once(resolver);
 
-    optionalGetters.push(compose.getter(field, resolve));
+    optionalGetters.push(composer.getter(field, resolve));
 
     strictGetters.push(
-      compose.getter(field, function () {
+      composer.getter(field, function () {
         const value = resolve();
 
         if (value == null) {
@@ -44,8 +44,11 @@ export function createAccessors<Fields extends object>({
     );
   }
 
-  const optional = compose(optionalGetters);
+  const optional = composer.compose({}, optionalGetters);
 
   // @debt double cast because compose cannot type getters built from a dynamic resolver map
-  return compose({ optional }, strictGetters) as unknown as Accessors<Fields>;
+  return composer.compose(
+    { optional },
+    strictGetters,
+  ) as unknown as Accessors<Fields>;
 }

@@ -1,5 +1,5 @@
+import { composer } from "@auaust/toolkit";
 import { toArray } from "@auaust/toolkit/array";
-import { compose } from "@auaust/toolkit/composer";
 import { concat, unique } from "@auaust/toolkit/iterable";
 import { freeze } from "@auaust/toolkit/object";
 
@@ -33,7 +33,7 @@ export const gitSection = declareSection({
 
     // @debt composing here doesn't bring any value over writing the object directly
     return freeze(
-      compose(
+      composer.compose(
         {
           local,
           root: repositoryRoot,
@@ -41,7 +41,7 @@ export const gitSection = declareSection({
             ? filesystem
             : createFilesystem(repositoryRoot),
         },
-        compose.getters({
+        composer.getters({
           gitignore: locateGitignore,
           ignored: () => listIgnoredGlobs(repositoryRoot, root),
           excludeFiles: () => listExcludeFiles(repositoryRoot),

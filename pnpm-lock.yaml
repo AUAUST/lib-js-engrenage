@@ -255,8 +255,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@auaust/toolkit':
-        specifier: ^0.7.0
-        version: 0.7.0
+        specifier: ^0.9.0
+        version: 0.9.0
       '@changesets/cli':
         specifier: ^3.0.3
         version: 3.0.3
@@ -422,8 +422,8 @@ packages:
     resolution: {integrity: sha512-dPugC04xwgk3gJl17jJvTjVjx1IXtWI9EcEQ0szlh0jg1UfvGDdZJo9/S9Pk7gzGBNd2bW8hIL3dG6K4T8PEJA==}
     engines: {node: '>= 10'}
 
-  '@auaust/toolkit@0.7.0':
-    resolution: {integrity: sha512-H3GK3F6Z8r+I0QogbnKSzN8OoDRnpnVhVUfVPoXbPP4mUPxU7updLMLI2dHBmGRC08b33xJWXaUSU7uX00uQYA==}
+  '@auaust/toolkit@0.9.0':
+    resolution: {integrity: sha512-zXIx0XbYYg4f6X3LOjC0WN24UjJux/LQ8dQVZKjkyRSSrnnDzOJR4LiZflPkNjGRMA3//wrn9j4cf6TMOBdUNQ==}
     engines: {node: '>=22'}
 
   '@babel/code-frame@8.0.6':
@@ -3247,7 +3247,7 @@ snapshots:
       '@ast-grep/napi-win32-ia32-msvc': 0.43.0
       '@ast-grep/napi-win32-x64-msvc': 0.43.0
 
-  '@auaust/toolkit@0.7.0': {}
+  '@auaust/toolkit@0.9.0': {}
 
   '@babel/code-frame@8.0.6':
     dependencies:

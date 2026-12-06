@@ -675,7 +675,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@auaust/toolkit": "^0.7.0",
+    "@auaust/toolkit": "^0.9.0",
     "@changesets/cli": "^3.0.3",
     "@clack/prompts": "^1.8.1",
     "@octokit/core": "^7.0.8",

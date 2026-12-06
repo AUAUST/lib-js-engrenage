@@ -1,4 +1,4 @@
-import { compose } from "@auaust/toolkit/composer";
+import { composer } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
@@ -11,11 +11,11 @@ export const binSection = declareSection({
     const option = await config.resolve("bin.options");
 
     return freeze(
-      compose(
+      composer.compose(
         {
           entries: option.entries,
         },
-        compose.values(await resolveEnvironment(config, option, "bin")),
+        composer.values(await resolveEnvironment(config, option, "bin")),
       ),
     );
   },
