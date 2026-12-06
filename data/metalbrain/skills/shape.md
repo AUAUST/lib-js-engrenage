@@ -21,7 +21,7 @@ The user's words override: `pool <K>` or `K = <K>` sets K, `gatherers <K>` caps 
 - Settle yourself each point the session's Compass or a settled record decides (Precedence and conflicts). Within that direction keep the work moving, designing, publishing and dispatching each next item, and ask the user only what it leaves open.
 - An aside, a point off the current thread: when it serves the session's Compass, handle it as a request of this session; otherwise write it as a backlog entry at once and carry on.
 
-Weigh leads, options and the findings agents bring back by §Design criteria and the analysis method in these files, sending their reading to agents (§Agents):
+Read these files before handling the first request; weigh requests, leads, options and findings by them and §Design criteria, sending their reading to agents (§Agents):
 
 <!-- @shared-file analysis.md -->
 <!-- @end -->

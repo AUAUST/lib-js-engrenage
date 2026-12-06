@@ -88,6 +88,7 @@ taps:
   - {id: FR-9faa0a, at: 2026-12-06T12:09:21Z, note: a python heredoc editing a test under tools/github; used the edit tool}
   - {id: FR-98ed18, at: 2026-12-06T12:12:19Z, note: grep --include glob under zsh}
   - {id: FR-287d9a, at: 2026-12-06T12:13:59Z, note: "Answered: CLAUDE_PROJECT_DIR names the session start root in worktree sessions (hooks docs)"}
+  - {id: FR-9faa0a, at: 2026-12-06T13:06:28Z, note: cd && git log chained with git merge-base; ran git -C alone}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
