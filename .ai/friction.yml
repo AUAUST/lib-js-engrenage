@@ -1439,3 +1439,8 @@ entries:
     tried: renameSync of the pnpm store fixture into a new store path
     stopped: ENOENT, the target parent did not exist; created it with mkdirSync first
     created: 2026-12-06T11:02:53Z
+  - id: FR-1c79e1
+    subject: heading regex lint restriction
+    tried: regex for markdown headings in parseChangelog
+    stopped: "no-restricted-syntax; used listBlocks from #foundation/markdown"
+    created: 2026-12-06T11:15:25Z

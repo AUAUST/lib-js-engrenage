@@ -104,6 +104,32 @@ describe("engrenage migrations", { timeout: workflowTimeout }, () => {
     }
   });
 
+  test("fails naming the release and path when a release in range holds no change line", async () => {
+    const project = createProject({
+      [changelogPath]: [
+        changelog,
+        "## 0.1.0",
+        "",
+        "### Minor Changes",
+        "",
+        "- 5c9da0d: Drop the `legacy` preset",
+        "",
+      ].join("\n"),
+    });
+
+    const {
+      messages,
+    } = await runDefinition(engrenage, "migrations", "--from", "0.2.0");
+
+    expect(messages.map(({ text }) => text)).toStrictEqual([notesFrom020]);
+
+    const failure = runDefinition(engrenage, "migrations", "--from", "0.0.1");
+
+    await expect(failure).rejects.toThrow(project.resolve(changelogPath));
+
+    await expect(failure).rejects.toThrow("Release 0.1.0");
+  });
+
   test("fails naming --from for a package without a recorded upgrade", async () => {
     createProject({
       [changelogPath]: changelog,

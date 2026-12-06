@@ -14,6 +14,7 @@ interface ChangeDraft {
   note: NoteDraft | undefined;
 }
 
+// @debt accepts any word as the verb, so a changelog release bulleted in another format, such as `- Removed foo`, reads as change lines and its breaking changes go unmarked instead of failing
 const changePattern = /^- (?<verb>\p{L}+)(?<mark>!?) (?<description>.*\S)$/u;
 
 const hashPattern = /^(?<description>.*\S) \((?<hash>[\da-f]{7,40})\)$/u;
