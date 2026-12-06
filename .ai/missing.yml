@@ -2,6 +2,7 @@ taps:
   - {id: MI-6d327a, at: 2026-11-27T20:59:09Z, note: twin in src/metalbrain/records/operations/findRecords.ts}
   - {id: MI-09eea1, at: 2026-11-29T13:08:49Z, note: also typescript.env locator in src/tools/typescript/operations/locateDefineDeclarations.ts}
   - {id: MI-82b84a, at: 2026-12-04T20:42:21Z, note: needed per-file role of structure walk vs lint entity index for opt-in file roles; wrote scratch loadConfig probe}
+  - {id: MI-c8689f, at: 2026-12-06T05:30:32Z, note: "again for 0.18.0 in #1188, grep of hashes per release"}
 entries:
   - id: MI-3ab438
     subject: commander invocation chaining
@@ -128,3 +129,8 @@ entries:
     need: confirm a hand rewrite of past releases dropped no hash or code span
     instead: scratch scripts check1187.ts and spans.py in the session scratchpad
     created: 2026-12-06T05:18:55Z
+  - id: MI-fe3006
+    subject: strict format check of a changelog release
+    need: verify a rewritten CHANGELOG.md release against §Changeset format
+    instead: scratch script turning the release into a summary for checkChangesetSummary
+    created: 2026-12-06T05:30:33Z
