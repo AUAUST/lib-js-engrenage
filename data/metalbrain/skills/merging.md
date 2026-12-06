@@ -42,12 +42,12 @@ Each action the brief lists as undone is a finding once you confirm its trigger 
 
 Sort each finding by the first matching row:
 
-| Finding                                                                     | Handling                                                                 |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| A plan finding (`review.md`) or a suspected mismatch                        | Report it: the walker sends it to the consultant                         |
-| In the reviewed files, its fix one the issues rule › Outcome lets you apply | Fix it at every site sharing its cause, with a regression test for a bug |
-| In the reviewed files, its fix going past what that rule lets you apply     | A plan finding, in place of the write-up that rule asks for              |
-| Beyond the reviewed files                                                   | The fitting agent record or backlog entry (agent-records rule, Backlog)  |
+| Finding                                                                      | Handling                                                                 |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| A plan finding (`review.md`) or a suspected mismatch                         | Report it: the walker sends it to the consultant                         |
+| In the reviewed files, its fix one the issues rule › Applying lets you apply | Fix it at every site sharing its cause, with a regression test for a bug |
+| In the reviewed files, its fix going past what that rule lets you apply      | A plan finding, in place of the write-up that rule asks for              |
+| Beyond the reviewed files                                                    | The fitting agent record or backlog entry (agent-records rule, Backlog)  |
 
 - Edit only your fixes, the backlog and the agent records, in the main checkout; never edit an issue or commit: the walker commits your work.
 

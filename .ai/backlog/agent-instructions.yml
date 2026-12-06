@@ -331,7 +331,7 @@ entries:
     title: Special-meaning terms carry several meanings or no definition
     sites:
       - data/metalbrain
-    want: Each special-meaning term has one definition site and one meaning
+    want: Rename the request-analysis step named Outcome, and settle the loose project context uses in curation and planning main-session
     facts:
       - Carry-over means different things in consultant Walk and merging Report (condense instruction map audit)
       - Handoff, context and outcome each carry several meanings; walk has no definition (same audit)

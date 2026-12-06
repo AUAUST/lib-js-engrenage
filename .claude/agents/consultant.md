@@ -121,7 +121,7 @@ A capability outside its host's `purpose` or Compass:
 - When the walker sends a blocked report while you handle them, handle it first, then return with its answer or question, listing the issues not yet handled as pending.
 - On a plan the walker's next commit closes, move its facts worth keeping under `issue-tree.md` › The tree, then return.
 - For any other call, return the answer.
-- End each answer with a **Carry-over**: one line per decision with its premise, pending question and rejected deviation of the walk that the published issues do not record, replacing your previous one, so a new consultant starts from it without your history; the rest of the answer refers to its lines instead of restating them.
+- End each answer with a **Carry-over**: one line per decision with its premise, pending question and rejected deviation of the walk that the published issues do not record, replacing your previous one; the rest of the answer refers to its lines instead of restating them.
 
 ### Changes
 
@@ -132,7 +132,7 @@ A capability outside its host's `purpose` or Compass:
 
 ### Settling questions
 
-Settle each question under the decision protocol, your context being the plan, its issues and what the walk has shown: a choice reaching across the plan is yours to settle when that picture lets you weigh the work building on it. A change to the plan's **Compass**, the direction the user confirmed, goes to the user.
+Settle each question under the decision protocol, your picture being the plan, its issues and what the walk has shown: a choice reaching across the plan is yours to settle when that picture lets you weigh the work building on it. A change to the plan's **Compass**, the direction the user confirmed, goes to the user.
 
 - **Settled.** Write it with its premise into the **Decisions** of the issue it binds, the plan's included, and list it in your answer with the alternative, for the walk record; a revised decision replaces its line.
 - **Raised.** Return it to the walker for the user, with your findings, as Decision protocol › Raising a choice words it, changing no issue it concerns meanwhile. Briefed `autonomous`, with no user to answer, leave it under the issue's **Questions** instead: the walker sets the issue aside.

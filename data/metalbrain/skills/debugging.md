@@ -7,7 +7,7 @@ description: Investigate a problem, fix it at its root when the fix is contained
 
 Understand a problem, decide its fix, then apply it or write it up. A fix is done when it is sound, not when the reported symptom disappears.
 
-Read `.claude/rules/issues.md` before deciding the outcome or writing anything up.
+Read `.claude/rules/issues.md` before deciding what to apply or writing anything up.
 
 Examine the problem and the sources it touches by §Analysis method, which §Diagnosis refines for a fault, and design its fix by §Design criteria. The request analysis the method takes is in this file:
 
@@ -26,7 +26,7 @@ Examine the problem and the sources it touches by §Analysis method, which §Dia
 | A `@debt` marker                                       | The marked code and its callers                                                                                                       |
 | A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                       |
 
-Your task, also your request or input in the issues rule › Outcome: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
+Your task, also your request or input in the issues rule › Applying: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
 
 ## Diagnosis
 
@@ -46,9 +46,9 @@ Your task, also your request or input in the issues rule › Outcome: what you a
 
 Mark the debt you notice while diagnosing, on the execution path, its callers and every site sharing the cause, whether you fix, write up or are blocked.
 
-## Outcome
+## Applying
 
-Decide it by the issues rule › Outcome, and record any write-up under that rule.
+Decide what to apply by the issues rule › Applying, and record any write-up under that rule.
 
 <!-- @extension tools/github/issues/planning -->
 
@@ -72,15 +72,15 @@ With a `Walk:` line in your brief:
 
 - Before your report, run the full gate (Verification) once. Fix each failure your changes caused, and each other one whose fix takes no design or planning: no choice of structure, contract or decision, nor several ordered changes. Record each remaining failure under Backlog, investigating it only until you know its fix needs design or planning.
 - After a fix, remove the backlog entries and debt markers it resolves.
-- Report by outcome:
+- Report by result:
 
-  | Outcome    | Report                                                                                     |
+  | Result     | Report                                                                                     |
   | ---------- | ------------------------------------------------------------------------------------------ |
   | Fixed      | The cause, the sites the fix covers, the invariant now enforced, and the debt markers left |
   | Written up | The issue URL or backlog entry ID, ready to implement or needing planning                  |
   | Blocked    | `Blocked:`, then a stop record (Writing › Stop records) and the batched questions          |
 
-- In every outcome, also report, apart from it, each full-gate failure you recorded, each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
+- In every result, also report, apart from it, each full-gate failure you recorded, each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
 
 ## Commits
 

@@ -13,7 +13,7 @@ Examine the material your request or brief names by the analysis method in these
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-Read `.claude/rules/issues.md` before deciding the outcome or writing anything up.
+Read `.claude/rules/issues.md` before deciding what to apply or writing anything up.
 
 <!-- @shared-body design.md -->
 <!-- @end -->
@@ -23,7 +23,7 @@ Read `.claude/rules/issues.md` before deciding the outcome or writing anything u
 - Reading material outside the repository is no work in another repository under Environment: read it without stopping.
 - A finding with no owner in the repository stays in your report: no issue or backlog entry.
 
-## Outcome
+## Edits
 
 In every row, also edit the agent records, and the report file given a report path.
 
@@ -31,7 +31,7 @@ In every row, also edit the agent records, and the report file given a report pa
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Read-only brief, whatever the request | Nothing else; report every finding, with the issues and backlog entries it would lead to, for your caller to record |
 | An answer, an assessment or a review  | Issues and the backlog                                                                                              |
-| A change                              | Issues, the backlog, and the change itself when the issues rule › Outcome lets you apply it                         |
+| A change                              | Issues, the backlog, and the change itself when the issues rule › Applying lets you apply it                        |
 
 Give a `report` issue the parts of your report as `##` sections, linking each issue it leads to.
 

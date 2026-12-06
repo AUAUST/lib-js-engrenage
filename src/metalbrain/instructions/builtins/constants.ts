@@ -29,6 +29,12 @@ export const builtInInstructions = freeze([
   },
   {
     kind: "section",
+    name: "definitions",
+    category: "workflow",
+    default: true,
+  },
+  {
+    kind: "section",
     name: "instruction-maintenance",
     category: "workflow",
     default: true,

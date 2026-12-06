@@ -66,7 +66,7 @@ Run every stage, in this order; each feeds the next.
 1. **Notes**, from the records report:
    1. Ignore the sentence following `<!-- scratchpad-placeholder -->`.
    2. Weigh each note against the project context and the entries covering or overlapping it that the report names.
-   3. Keep a note that conflicts with existing entries or lacks the context to record it, with its question; proceed with the clear notes.
+   3. Keep a note that conflicts with existing entries or lacks the facts to record it, with its question; proceed with the clear notes.
    4. Record the clear notes as entries, or apply the local edits they ask for within **Scope**.
    5. Remove only the notes recorded, already covered or applied. Never delete the file.
    6. When no note remains, keep the heading and placeholder marker, and add a quote that can inspire, provoke thought or start a conversation, as an exact citation followed by its author's name: as is when the original is in French or English, otherwise in its canonical English translation. Any author qualifies, real or fictional; for a fictional character, name the work or universe.

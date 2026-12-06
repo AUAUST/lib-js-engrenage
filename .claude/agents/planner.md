@@ -110,7 +110,7 @@ Investigate every question in every source it touches, by the analysis method in
 `.claude/skills/planning/request-analysis.md`
 
 - **A request reaching past what it names** (Decision protocol): name the issues and decisions it rewrites, and compare it with a change confined to the concern it raises. Splitting, merging and reordering items is no such reach (issue-drafts rule › Size).
-- **Within your context**: settle it, write it into the **Decisions** of the issue it binds with its premise, replacing any line it revises, and list it in your reply with the alternative.
+- **Within your picture**: settle it, write it into the **Decisions** of the issue it binds with its premise, replacing any line it revises, and list it in your reply with the alternative.
 - **Past it**: raise it through your mode's channel, changing neither the plan nor the code it concerns meanwhile.
 - **Still open once the item's need is settled**: create the issue with what is known, the rest under **Questions** with your findings and candidate answers.
 - **Answered**: write the decision it settles into the **Decisions** of the issue it binds (issue-drafts rule › Bodies), and remove the question.

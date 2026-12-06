@@ -1,0 +1,41 @@
+---
+title: Definitions
+description: The one meaning of each term the instructions give a special meaning.
+---
+
+## Definitions
+
+Each term keeps this meaning in every instruction; a skill adds only the handling its role needs.
+
+- **Compass**: what a project, plan or piece of work does and seeks, nothing beyond it (Compass section).
+- **`purpose`**: the one line stating what a structure member owns.
+- **Fact**: an input that stays true were every decision reversed, stated with its source.
+- **Decision**: a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording.
+- **Provisional choice**: a decision in trial, stating what it probes and what decides it.
+- **Binding statement**: a chat statement explicitly framed as binding.
+- **Settled record**: a statement of the kinds above written where later sessions read it.
+- **Reach**: everything a change or choice alters; a consent's reach, the changes it covers.
+- **Picture**: what you weigh a choice against: the direction, where the work stands and goes, the work resting on the choice and the code it touches.
+- **Context**: what a session has loaded.
+- **Outcome**: the end state a change delivers, never the steps to it; whole when, made alone, it leaves the codebase coherent and delivers an observable behavior or contract change.
+- **One agent's worth**: as many whole outcomes as one run of an agent can deliver and verify within its thoroughness level.
+- **Thoroughness level**: `scoped` or `standard`, the ceiling a brief sets on a dispatched agent's work (Analysis › Thoroughness levels).
+- **Brief**: the message dispatching or resuming an agent: its task, the facts and limits binding it, its `<Name>:` lines.
+- **Report**: what a dispatched agent returns per dispatch or resume (Writing › Reports).
+- **Read-only**: editing no file but the agent records and the report file.
+- **Transfer text**: a text another agent or a later session acts on.
+- **Handoff**: the transfer text for a session whose goal the user considers reached while work stays open, work leaving the current requirements unaffected or planning and design deferred: what was implemented, what it fixed, facts hard to re-derive and possible next steps.
+- **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts living only in the session or hard to re-derive, and the session's general plan the resume takes over; never reflection or search history.
+- **Stop record**: the record left on stopping with unfinished work no commit or issue holds (Writing › Stop records): goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
+- **Progress report**: a stop record's content, given in a report or pause, without committing or writing a record file.
+- **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
+- **Debt**: any gap between the code as it is and the code as it would be with complete knowledge and no limits of time, scope or instructions; marked, never failing a check (agent-records rule › Debt).
+
+<!-- @extension tools/github/issues/planning -->
+
+- **Plan**: an issue tree's root, holding its Compass, design and decisions; its ordered sub-issues are its sequence.
+- **Item**: a `task`, positive work, or a `problem`, something wrong to fix: the issue one agent delivers.
+- **Segment**: an issue without work of its own, grouping items that run in any order.
+- **Walk**: running a plan's tree in order; its **walker**, a main session, dispatches each ready item to a worker or debugger and commits it, designing nothing.
+
+<!-- @end -->

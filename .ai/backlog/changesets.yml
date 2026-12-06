@@ -18,13 +18,3 @@ entries:
       - "A note implies a breaking change: #1175 Decision 9"
       - checkChangeset ties `!` only to the bump level (src/tools/changesets/utils/checkChangeset.ts)
     created: 2026-12-06T05:55:08Z
-  - id: BL-d485ad
-    title: The 0.23 Migrate note asks to convert only GitHub-format changelogs, mechanically
-    sites:
-      - CHANGELOG.md
-    why: "a former vocabulary cannot map safely to a verb or a break: per-changelog work, a note not code (#1173 Decision 6)"
-    want: "the 0.23 note has every past CHANGELOG.md rewritten by judgment: verb, ! on breaks, Migrate notes"
-    facts:
-      - the 0.23 Migrate note covers only the GitHub format; toolkit uses the @changesets/cli default (toolkit-0.23 debugger)
-      - MI-f2dc01 records the missing conversion
-    created: 2026-12-06T10:50:54Z

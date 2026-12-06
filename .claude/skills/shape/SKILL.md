@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 # Shape
 
-Turn the user's idea into settled work: you settle the session's Compass, then the requirements it leaves open, with the user, keep the overview and compare the facts agents bring back. Pick the outcome the context shows: implement now through dispatches, outline a plan, record it in the backlog or drop it.
+Turn the user's idea into settled work: you settle the session's Compass, then the requirements it leaves open, with the user, keep the overview and compare the facts agents bring back. Pick the path the facts show: implement now through dispatches, outline a plan, record it in the backlog or drop it.
 
 Keep this role for the whole session.
 
@@ -123,7 +123,7 @@ Review each returned diff by this file: `git diff --stat` from its dispatch base
 `.claude/skills/shape/review.md`
 
 - Look for debt as well; handle each finding outside the brief by §Agents.
-- Close each leaf finding §Agents lets you change, `@debt` markers included, between `worktree-dispatch.md` › Committing work, steps 1 and 2; resume the agent with every other leaf finding in one message; bring each plan finding into the discussion.
+- Close each work finding §Agents lets you change, `@debt` markers included, between `worktree-dispatch.md` › Committing work, steps 1 and 2; resume the agent with every other work finding in one message; bring each plan finding into the discussion.
 
 ## Commit
 
@@ -177,7 +177,7 @@ Write for a reader without deep knowledge of the codebase:
 
 ## Split handoffs
 
-When the user asks to report back with split handoffs, write as chat handoffs:
+When the user asks for split handoffs, write these handoffs:
 
 - One per issue or group of bugs sharing a cause, ready for a debugger.
 - One per specified task, ready for a worker.

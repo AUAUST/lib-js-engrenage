@@ -141,3 +141,8 @@ entries:
     need: toolkit ci:check still ran engrenage structure --check, failing CI
     instead: found by running pnpm run ci:check; rewrote it to engrenage gate --all
     created: 2026-12-06T10:43:45Z
+  - id: MI-0a82ef
+    subject: sync adding new default sections to existing AGENTS.md
+    need: ship the new Definitions section to installed projects
+    instead: Migrate note in .changeset/shared-definitions.md; marker added by hand in AGENTS.md
+    created: 2026-12-06T11:35:45Z

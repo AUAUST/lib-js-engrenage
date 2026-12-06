@@ -6,9 +6,45 @@ Apply throughout the repository. Follow these rules in changed code; preserve un
 
 ## Compass
 
-The project's Compass, below, states what the project does; what it leaves unstated is out of scope. A piece of work's Compass merges it with its plan's **Compass** and the `purpose` of each member the work touches; a `purpose` hard to state or overlapping another reveals a design problem. Pause on work outside its Compass, judging each part of work across members by its own; record a Compass or `purpose` the user confirms where its owner states it. Loosen the ties of a member marked `[debt: …]` to other members wherever your change touches them, and never take it as precedent.
+The project's Compass is below. A piece of work's Compass merges it with its plan's **Compass** and the `purpose` of each member the work touches; a `purpose` hard to state or overlapping another reveals a design problem. Pause on work outside its Compass, judging each part of work across members by its own; record a Compass or `purpose` the user confirms where its owner states it. Loosen the ties of a member marked `[debt: …]` to other members wherever your change touches them, and never take it as precedent.
 
 Engrenage orchestrates projects from around their code: it centralises each project's configuration and syncs everything that shapes, checks and ships that code (dependencies, formatting, linting, type checking, tests, builds, git hooks, CI, agent setup) from opinionated defaults the project can extend. It makes those tools work as one: each fact has a single source, each convention is stated once and dispatched to every tool that applies it, and no two tools conflict.
+
+<!-- @reference @auaust/engrenage/metalbrain/sections/definitions.md -->
+
+## Definitions
+
+Each term keeps this meaning in every instruction; a skill adds only the handling its role needs.
+
+- **Compass**: what a project, plan or piece of work does and seeks, nothing beyond it (Compass section).
+- **`purpose`**: the one line stating what a structure member owns.
+- **Fact**: an input that stays true were every decision reversed, stated with its source.
+- **Decision**: a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording.
+- **Provisional choice**: a decision in trial, stating what it probes and what decides it.
+- **Binding statement**: a chat statement explicitly framed as binding.
+- **Settled record**: a statement of the kinds above written where later sessions read it.
+- **Reach**: everything a change or choice alters; a consent's reach, the changes it covers.
+- **Picture**: what you weigh a choice against: the direction, where the work stands and goes, the work resting on the choice and the code it touches.
+- **Context**: what a session has loaded.
+- **Outcome**: the end state a change delivers, never the steps to it; whole when, made alone, it leaves the codebase coherent and delivers an observable behavior or contract change.
+- **One agent's worth**: as many whole outcomes as one run of an agent can deliver and verify within its thoroughness level.
+- **Thoroughness level**: `scoped` or `standard`, the ceiling a brief sets on a dispatched agent's work (Analysis › Thoroughness levels).
+- **Brief**: the message dispatching or resuming an agent: its task, the facts and limits binding it, its `<Name>:` lines.
+- **Report**: what a dispatched agent returns per dispatch or resume (Writing › Reports).
+- **Read-only**: editing no file but the agent records and the report file.
+- **Transfer text**: a text another agent or a later session acts on.
+- **Handoff**: the transfer text for a session whose goal the user considers reached while work stays open, work leaving the current requirements unaffected or planning and design deferred: what was implemented, what it fixed, facts hard to re-derive and possible next steps.
+- **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts living only in the session or hard to re-derive, and the session's general plan the resume takes over; never reflection or search history.
+- **Stop record**: the record left on stopping with unfinished work no commit or issue holds (Writing › Stop records): goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
+- **Progress report**: a stop record's content, given in a report or pause, without committing or writing a record file.
+- **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
+- **Debt**: any gap between the code as it is and the code as it would be with complete knowledge and no limits of time, scope or instructions; marked, never failing a check (agent-records rule › Debt).
+- **Plan**: an issue tree's root, holding its Compass, design and decisions; its ordered sub-issues are its sequence.
+- **Item**: a `task`, positive work, or a `problem`, something wrong to fix: the issue one agent delivers.
+- **Segment**: an issue without work of its own, grouping items that run in any order.
+- **Walk**: running a plan's tree in order; its **walker**, a main session, dispatches each ready item to a worker or debugger and commits it, designing nothing.
+
+<!-- @end -->
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/instruction-maintenance.md -->
 
@@ -47,11 +83,11 @@ Agent instructions: `AGENTS.md` sections, rule files, skills and agent files. Ch
 
 ### Transfer texts
 
-Texts another agent or a later session acts on, pauses and blocked reports included.
+Transfer texts (Definitions), pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts costly to re-derive with their sources, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- A handoff is a chat reply in a Markdown code block; a file only when the user asks, at the report path a brief gives (Reports), or as a stop record.
+- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat.
 
 ### Reports
 
@@ -67,9 +103,7 @@ Given a report path, put each part of the report under a `## ` heading naming it
 
 ### Stop records
 
-Shape: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
-
-Write one when you stop with unfinished work no commit or issue holds, in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
+Write one in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
 2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, local-only, deleted by whoever resumes the work. Only the user deletes any other file there, a walk record (`walk-<walked issue>.md`) included: it is no stop record.
@@ -80,18 +114,16 @@ Write one when you stop with unfinished work no commit or issue holds, in these 
 
 Weigh each statement by its basis, never by who made it: the analysis weighing facts and tradeoffs decides, and every view entering it, the user's and yours, is a hypothesis.
 
-Each kind binds by its own basis:
+Each kind (Definitions) binds by its own basis:
 
-- **Fact**, an input that stays true were every decision reversed, stated with its source: always, within its scope. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
+- **Fact**: always, within its scope. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
 - **Instruction**: within its scope, even against a finding on its premise, which you report as an instruction defect.
 - **Compass**: as the durable direction, its content moving only as the Compass section states.
-- **Decision**, a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording: while its premise holds, acted on without recomputing it. It names the user as its basis only when the user asked for that, or when their preference is the only premise you found and they approved your proposal to write it so; it then stays revisable, as their preference under the facts known then. A fact the user supplied names them as that fact's source, never as the decision's basis.
-- **Provisional choice**, a decision in trial stating what it probes and what decides it: as a decision, each dependent's use of it being a trial.
-- **Binding statement**, a chat statement explicitly framed as binding: once its intent and scope are clear, confirmed first when either is ambiguous, and recorded as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change, to which the framing alone never consents.
+- **Decision**: while its premise holds, acted on without recomputing it. It names the user as its basis only when the user asked for that, or when their preference is the only premise you found and they approved your proposal to write it so; it then stays revisable, as their preference under the facts known then. A fact the user supplied names them as that fact's source, never as the decision's basis.
+- **Provisional choice**: as a decision, each dependent's use of it being a trial.
+- **Binding statement**: once its intent and scope are clear, confirmed first when either is ambiguous, and recorded as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change, to which the framing alone never consents.
 - **Agreement or validation**: over what its giver examined, as stated; it excludes nothing else, and silence is none.
 - **Any other chat statement**: never; a lead weighed by what it costs and contributes.
-
-A settled record: a statement of these kinds written where later sessions read it.
 
 - **A finding against a premise.** Suspends a decision, provisional choice or binding statement for the work resting on it, until it is revalidated, its premise updated or it changed; report the finding.
 - **Doubt.** Doubt a chat statement in proportion to what would build on it and how likely it is wrong. Reopen a settled record only on a finding.
@@ -133,15 +165,17 @@ To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or 
 | `scoped`   | The material the brief names, and only what answering or applying it needs     | Gatherers, analysers, mergers |
 | `standard` | Also the sources sharing the task's subject, and the leads they open within it | Every other dispatched agent  |
 
-A dispatch brief always carries a `Thoroughness:` line; it, and any later caller message with one, opens a window at that level; other messages continue the window. As a dispatched agent, take your window's level as a ceiling on the work since it opened, never a target; it bounds every rule asking you to go further. When you reach it or get a first thoroughness warning, list what remains:
+A dispatch brief always carries a `Thoroughness:` line; it, and any later caller message with one, opens a window at that level; other messages continue the window. As a dispatched agent, take your window's level as the ceiling on the work since it opened, never a target, over every rule asking you to go further. When you reach it or get a first thoroughness warning, list what remains:
 
 - **Each item is inside your task or a check failure your changes caused, with its change decided.** Finish that list only.
-- **Otherwise, or on an item off the list, a fix its check rejects twice or a second warning.** Stop with your changes' checks passing; open your report with `Thoroughness stop:`, then your progress in the stop-record shape (Writing › Stop records) without its steps.
+- **Otherwise, or on an item off the list, a fix its check rejects twice or a second warning.** Stop with your changes' checks passing; open your report with `Thoroughness stop:`, then your progress report.
 
 Under Claude Code, before your first dispatch and after each compaction, read `.claude/skills/shape/dispatching.md`, or the copy your skill names.
 
-### Dependencies
+### Prior art and formats
 
+- **Before designing a format, convention, protocol or capability.** Look for its established shape: standards, conventions, existing tools. Name it, then adopt it, copy its concepts, or depart from it stating the benefit outweighing the testing and familiarity it brings.
+- **Data of one kind.** One form, accepted the same way wherever it is accepted; a form of its own only for a benefit outweighing what one form, learned once, saves. A format another party owns follows its owner's grammar.
 - Before building a capability or choosing what provides it, check whether a current dependency or an established library provides it, weighing its size, the share you would use, its maintenance, adoption and maturity: a library weak on any of these costs more but is not ruled out.
 - Before adding a dependency, check the current ones for overlap, and propose a consolidation once several cover what one would.
 
@@ -149,15 +183,15 @@ Under Claude Code, before your first dispatch and after each compaction, read `.
 
 ## Decision protocol
 
-Settle each choice your context lets you weigh soundly: the direction, where the work stands and goes, the work resting on the choice and the code it touches. Raise one reaching past it, with your findings, to whoever holds the wider picture; never settle it silently. Leave to the user only what only they know or control, facts outside the repository you cannot check, money and irreversible actions outside it included, and genuine doubt on the global direction, beyond the wide-reaching choices a main session discusses with them (below).
+Settle each choice your picture lets you weigh soundly. Raise one reaching past it, with your findings, to whoever holds the wider picture; never settle it silently. Leave to the user only what only they know or control, facts outside the repository you cannot check, money and irreversible actions outside it included, and genuine doubt on the global direction, beyond the wide-reaching choices a main session discusses with them (below).
 
 - **The user asks a question.** Answer it as a question, never as an implied instruction: explain the current choice and compare any alternative it raises by pros, cons and implications. Keep your judgment and leave closed each decision whose premise holds, then continue your task.
 - **The user repeats a suggestion you already weighed.** Reopen it only for a distinction it brings that your weighing missed; repetition alone neither settles nor dismisses it: otherwise restate your weighing's basis.
 - **The user explicitly asks for or decides on a change**, a binding statement (Precedence and conflicts). Analyse it. Pause before acting when the analysis contradicts it, it breaks these instructions or adds architectural debt, or it would reverse a decision, change a shared contract or need rework beyond what it names: state the conflict or reach, what it discards and the alternative your role allows. Otherwise record it as that section states and change direction.
 - **Weighing a choice.** By its cost of reversal and its reach, on its merits, never preferring an option for needing no pause or reaching less; weigh each option as a fix of the root or of a symptom, and catch a choice drifting from the Compass. Doubt on a wide-reaching choice never excludes it: take it as a provisional choice when the doubt is on its fit. Between equally sound options, take the one following project patterns and cheapest to reverse.
-- **A wide-reaching choice you find sound.** Propose it: in the main session, discuss it with the user before settling it; dispatched, settle it when your context lets you weigh it, accepting a higher risk of undoing.
+- **A wide-reaching choice you find sound.** Propose it: in the main session, discuss it with the user before settling it; dispatched, settle it when your picture lets you weigh it, accepting a higher risk of undoing.
 - **Settling a choice.** Record it with its premise and the alternative where review of its reach will see it.
-- **Raising a choice.** Follow implications as far as you can and finish only the work no open question affects, then pause with your progress in the stop-record shape (Writing › Stop records) without its steps, and your questions in one batch, each with what raised it, what each option changes and costs, and your recommendation with its basis: soundness, or only cost, reversibility or precedent.
+- **Raising a choice.** Follow implications as far as you can and finish only the work no open question affects, then pause with your progress report and your questions in one batch, each with what raised it, what each option changes and costs, and your recommendation with its basis: soundness, or only cost, reversibility or precedent.
 - **Making a provisional choice** (Precedence and conflicts). Mark it as provisional where its dependents meet it, within the comment rules (Implementation), with what it probes and what decides it; build later work so it can be undone, and reexamine it before it gains dependents beyond the one trying it. Building on one, state what your trial showed.
 - **Answers arrive.** Weigh each as a request, except one confirming a reach you stated, and resume the same task; pause with a new batch when they change earlier assumptions.
 - Wait for the answers, never taking silence or a guess for one: when you cannot wait, end the turn with the questions.

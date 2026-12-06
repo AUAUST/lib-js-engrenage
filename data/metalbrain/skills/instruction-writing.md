@@ -49,7 +49,7 @@ Audit mode, for step 2:
 2. **Diagnose.** Over the inventory, find each catch of §Catches and each gap: a case the behavior needs that no rule covers, a rule one of two parallel sources holds and the other lacks, a term two sources define differently. In each instruction file you open, also note what beyond the subject could mislead the agents loading it, and record each such finding under Backlog, never resolving it. Finishing a file already open is part of your brief's work at every thoroughness level; open no other file for this noting. Audit mode: finish by the supporting file `audit.md` and stop.
 3. **Models.** Check the model facts against the models the agent definitions and harnesses run. When they miss one of them or were checked over 90 days ago, look up those vendors' current prompting guidance for the exact versions, and refresh the facts where you can edit their source, otherwise report what you found. Draft only what those facts show produces the behavior.
 4. **Placement.** Apply §Placement to each rule you write and to each rule the sources you edit hold on the subject.
-5. **Enforcement.** Apply §Form to each rule a lint rule, type, hook or test could check.
+5. **Enforcement.** Apply §Form to each rule a lint rule, type, hook or test could check, each procedure a tool could run, each case few agents meet and each step-by-step path.
 6. **Draft.** Delete before adding: within the consent's reach, replace each text whose concern your change takes over, never adding beside it, and remove or merge each rule on the subject that a check enforces or §Wording would not keep; then add only what the behavior still lacks. Group the rules by shape, pick each group's form under §Form, write under §Wording, resolving each step-2 finding under §Conflicts, then diff against the previous version: account for each removed rule as merged, moved or dropped on purpose.
 7. **Growth.** Run `pnpm engrenage sync`: its `word-caps` check caps in `.engrenage/word-caps.json` the words each role loads at start, from `AGENTS.md`, the rules without `paths` and its agent file or skill; it fails past a cap leaving every cap unchanged, and otherwise lowers each cap its role went under. For each role your change grows past its cap: move to a supporting file what only some modes or steps need (§Placement), cut what the request does not need, then report the role, its cap and its count. Raise a cap only where the user decided it, to the count sync measures after your change; otherwise a sync and gate failing on word caps alone is the expected state you deliver, a thoroughness stop included. Never make a rule vaguer or less complete to fit a cap.
 8. **Hints.** Run `pnpm metalbrain agents hints`, adding `--base <sha>` when briefed `Base: <sha>`. For each listed line your change wrote whose matched words hold a form §Wording bars, rewrite its source line; keep the others.
@@ -63,7 +63,7 @@ Audit mode, for step 2:
 | Conflict    | Holds a conflict as §Conflicts defines it, within your text or against any inventoried rule                                   |
 | Unreached   | Loads after the moment it must act, or never for some target                                                                  |
 | Misplaced   | Loads for agents that never act on it, against §Placement                                                                     |
-| Overreach   | Fires in contexts it was not meant for, or words a rule so strongly that the model overapplies it                             |
+| Overreach   | Fires in situations it was not meant for, or words a rule so strongly that the model overapplies it                           |
 | Unbounded   | Leaves fan-out, batching, waiting or retries without a stop where time or cost can grow                                       |
 | Transferred | Carries a premise, limit or mode that holds for one role or mode into another where it does not                               |
 | Example     | Holds an example, or a parenthetical or list §Wording bars                                                                    |
@@ -93,13 +93,15 @@ Put each rule with its owner, at the narrowest location every agent acting on it
 
 Refines the Writing section's structure table:
 
-| Content                                                       | Form                                             |
-| ------------------------------------------------------------- | ------------------------------------------------ |
-| Rules differing only by context, with the same kind of action | Table, context column first, one row per context |
-| A principle the other rules derive from                       | One or two sentences of prose, before the rules  |
+| Content                                                         | Form                                                 |
+| --------------------------------------------------------------- | ---------------------------------------------------- |
+| Rules differing only by situation, with the same kind of action | Table, situation column first, one row per situation |
+| A principle the other rules derive from                         | One or two sentences of prose, before the rules      |
 
-- Such rules needing sentences, which the Writing section moves to a list: one `**Context.** action` item per context.
-- A rule a tool could check: propose the check, keeping the rule as prose until it exists. Then keep prose only where it costs less than the failures and rework it spares agents before the check runs, as the shortest general rule, under "Enforced by tooling"; delete the rest.
+- Such rules needing sentences, which the Writing section moves to a list: one `**Situation.** action` item per situation.
+- A rule a tool could check, or a procedure a tool could run: propose the check or tool as a backlog entry, keeping the prose until it exists. Then keep prose only where it costs less than the failures and rework it spares agents before the check runs, as the shortest general rule, under "Enforced by tooling"; delete the rest.
+- A case few agents meet: no instruction, but a check failing on it with a message stating what to do, a backlog entry while it is missing; where no check can catch it, an instruction at the narrowest location (§Placement). An instruction loads into every agent, a check's message only into the agent meeting the case: keep as instructions the cases many agents meet, where acting right the first time saves turns.
+- A step-by-step path: the principle it follows, with its premise. Keep exact the stop and refusal lists, data agents cannot guess, and the weighing system, its criteria and units.
 
 ## Wording
 

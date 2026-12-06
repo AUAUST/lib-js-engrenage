@@ -72,8 +72,8 @@ Write **Facts** and **Decisions** as lists of entries, preferably numbered so ea
 | **Done when**     | plan                          | The capabilities that must exist to serve the **Compass**, and the structure the plan settles, placement included; never other implementation           |
 | **Done when**     | segment                       | What the rest of the plan requires from it, in general terms: what it blocks                                                                            |
 | **Done when**     | item                          | The observable end state, serving the plan's **Done when** within its **Compass** and **Decisions**                                                     |
-| **Tests**         | item without **Housekeeping** | Optional: only cases **Done when** does not imply, each with its expected outcome; a fix's regression case states its reproduction                      |
-| **Planning**      | plan, segment, item           | Design not finished yet; in a write-up of several ordered changes (issues rule › Outcome), the breakdown left to design                                 |
+| **Tests**         | item without **Housekeeping** | Optional: only cases **Done when** does not imply, each with its expected result; a fix's regression case states its reproduction                       |
+| **Planning**      | plan, segment, item           | Design not finished yet; in a write-up of several ordered changes (issues rule › Applying), the breakdown left to design                                |
 | **Questions**     | plan, segment, item           | What investigation could not settle: the findings and the candidate answers                                                                             |
 
 | Text                | Word cap |
@@ -94,7 +94,7 @@ Name in an item's **Context** the domain and role owning each capability it adds
 
 ## Size
 
-An item is one agent's worth: as many whole outcomes as one worker run can deliver and verify within its thoroughness level (Analysis › Thoroughness levels), with no part left unused until another issue lands. An outcome: a change that, made alone, leaves the codebase coherent and delivers a behavior or contract change its **Done when** observes. Judge size by outcomes, never by counting files or words.
+An item is one agent's worth (Definitions) for a worker, with no part left unused until another issue lands, each whole outcome observed by its **Done when**. Judge size by outcomes, never by counting files or words.
 
 - **More than one agent's worth.** Split it into the fewest items, each holding whole outcomes, ordered by dependency.
 - **One outcome.** Parts delivering it only together stay one item: never split by layer or activity.

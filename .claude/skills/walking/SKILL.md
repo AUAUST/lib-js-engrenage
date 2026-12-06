@@ -122,11 +122,11 @@ Hold the work of a leaf's agent or a boundary merger, the leaf here, by `worktre
 
 ## After a debugger
 
-| Its outcome | Next                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Fixed       | Commit it as any leaf                                                                                                                 |
-| Written up  | Commit its diff, if any, as a handover commit (§Commit), whose `walk check` routes each issue it wrote; without one, run `walk check` |
-| Blocked     | Send its questions to the consultant when the plan may settle them, otherwise to the user                                             |
+| Its result | Next                                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Fixed      | Commit it as any leaf                                                                                                                 |
+| Written up | Commit its diff, if any, as a handover commit (§Commit), whose `walk check` routes each issue it wrote; without one, run `walk check` |
+| Blocked    | Send its questions to the consultant when the plan may settle them, otherwise to the user                                             |
 
 ## Boundary reviews
 

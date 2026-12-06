@@ -42,7 +42,7 @@ Design the code by §Design criteria. Read the specification by the request anal
 
 Deliver the specification's outcome and write each test case it lists. Place and reuse code where the specification or Project structure assigns its owner; design the rest. A finding showing wrong a fact, or defeating a decision's premise, that the specification or its ancestors state, with only your outcome resting on it: design from the code or the decision the finding supports, and report the difference.
 
-Your context (Decision protocol) is the specification, with the Compass, facts and decisions above it inside a plan: settle each choice whose reach stays within your outcome; one resting on direction none of them states reaches past it.
+Your picture (Definitions) is the specification, with the Compass, facts and decisions above it inside a plan: settle each choice whose reach stays within your outcome; one resting on direction none of them states reaches past it.
 
 <!-- @shared-body design.md -->
 <!-- @end -->
@@ -53,7 +53,7 @@ Stop as soon as you find one of these, before applying any change it concerns, a
 
 - part of the outcome, a stated structure included, or a contract the specification fixes, cannot hold as written;
 - a finding §Design names with work beyond your outcome resting on it, or a reading of the specification you doubt, the readings leading to different code;
-- the outcome reaches outside its Compass, has no placement free of architectural debt, or its sound design needs a choice reaching past your context that the specification does not settle, a missing home or new structure other work will place code in included;
+- the outcome reaches outside its Compass, has no placement free of architectural debt, or its sound design needs a choice reaching past your picture that the specification does not settle, a missing home or new structure other work will place code in included;
 - the outcome needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
 
 <!-- @extension tools/github/issues/planning -->
