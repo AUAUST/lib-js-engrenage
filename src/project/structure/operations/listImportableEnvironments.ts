@@ -1,6 +1,7 @@
 import { posix } from "node:path";
 
-import { map, toDeduplicated } from "@auaust/toolkit/array";
+import { map, toArray, toDeduplicated } from "@auaust/toolkit/array";
+import { uniqueBy } from "@auaust/toolkit/iterable";
 import { freeze, getOwn, keys, values } from "@auaust/toolkit/object";
 
 import {
@@ -271,11 +272,7 @@ export async function listImportableEnvironments(
 
   const listed = await walk(config, environment);
 
-  return [
-    ...new Map(
-      map(listed, (entry) => {
-        return [`${entry.scope}\0${entry.environment}`, entry] as const;
-      }),
-    ).values(),
-  ];
+  return toArray(
+    uniqueBy(listed, (entry) => `${entry.scope}\0${entry.environment}`),
+  );
 }

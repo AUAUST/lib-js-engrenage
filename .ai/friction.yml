@@ -90,6 +90,9 @@ taps:
   - {id: FR-287d9a, at: 2026-12-06T12:13:59Z, note: "Answered: CLAUDE_PROJECT_DIR names the session start root in worktree sessions (hooks docs)"}
   - {id: FR-9faa0a, at: 2026-12-06T13:06:28Z, note: cd && git log chained with git merge-base; ran git -C alone}
   - {id: FR-75bb19, at: 2026-12-06T13:27:58Z, note: backlog facts word cap}
+  - {id: FR-bdddad, at: 2026-12-06T17:34:31Z, note: commit gate test timeout}
+  - {id: FR-b92d98, at: 2026-12-06T17:34:31Z, note: chained commits after failed gate}
+  - {id: FR-990e2d, at: 2026-12-06T17:34:31Z, note: barrel loaded before sync regenerates}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1126,11 +1129,6 @@ entries:
     tried: cut -c1-400 on grep output of instructions
     stopped: Read flagged output non-UTF-8; content still readable
     created: 2026-11-30T16:16:44Z
-  - id: FR-7693af
-    subject: toolkit hasOwn value typing
-    tried: hasOwn guard then indexing a frozen record
-    stopped: value typed unknown; switched to getOwn
-    created: 2026-11-30T19:45:35Z
   - id: FR-2388d0
     subject: grep hid metalbrain chain error
     tried: filtered chained add output to ID lines
@@ -1401,11 +1399,6 @@ entries:
     tried: testing a contributed filler through runSync blocks on a rule file
     stopped: only fragment rendering knows agent fillers; tested via loadFragmentRenderer
     created: 2026-12-06T00:19:32Z
-  - id: FR-ac6905
-    subject: toolkit object has no fromEntries
-    tried: fromEntries from @auaust/toolkit/object
-    stopped: not exported; record takes entries
-    created: 2026-12-06T00:34:36Z
   - id: FR-a0235f
     subject: runDefinition rethrows action errors
     tried: asserted exitCode and error messages
@@ -1496,3 +1489,18 @@ entries:
     tried: pnpm build
     stopped: workspace changed since last install; pnpm install --frozen-lockfile, then build
     created: 2026-12-06T13:27:47Z
+  - id: FR-4fb676
+    subject: pnpm install needed at session start
+    tried: first pnpm command
+    stopped: workspace structure changed; offline frozen install
+    created: 2026-12-06T17:34:23Z
+  - id: FR-aa6eff
+    subject: toolkit upgrade breaks engrenage CLI
+    tried: engrenage migrations after upgrading toolkit to 0.9.0
+    stopped: compose.getter removed, CLI and hooks crashed; read node_modules CHANGELOG directly
+    created: 2026-12-06T17:42:05Z
+  - id: FR-0a4742
+    subject: hashTrees test timeout under gate load
+    tried: engrenage gate --worktree
+    stopped: worktree hash test hit 5s timeout; passes alone in 3s
+    created: 2026-12-06T17:47:30Z

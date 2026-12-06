@@ -412,3 +412,13 @@ entries:
     happened: dispatched a headless agent into the toolkit checkout via agents dispatch
     expected: user wanted a local debugger from engrenage acting on the toolkit path, carrying engrenage context
     created: 2026-12-06T10:32:43Z
+  - id: IL-5064b7
+    subject: migration notes not runnable as written
+    happened: 0.24.0 notes asked for a check without refs and an unneeded end marker
+    expected: each Migrate note runs as written in a consumer
+    created: 2026-12-06T17:34:24Z
+  - id: IL-c374a6
+    subject: release word-cap growth unannounced
+    happened: 0.24.x shared instructions pushed consumers past word caps without a note
+    expected: a release growing shared instructions past caps says so
+    created: 2026-12-06T17:34:24Z

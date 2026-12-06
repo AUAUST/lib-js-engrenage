@@ -1176,3 +1176,11 @@ entries:
     facts:
       - "omitClaudeMd skips user, project, local CLAUDE.md: code.claude.com/docs/en/sub-agents"
     created: 2026-12-06T12:12:12Z
+  - id: DS-88b623
+    subject: toolkit natural for barrel sorting
+    need: natural order matching perfectionist in generated barrels
+    reason: case-sensitive code-unit order; compareNaturally uses natural-orderby, perfectionist's own engine
+    facts:
+      - "toolkit 0.9.0 CHANGELOG: natural orders by code unit"
+      - src/tools/typescript/utils/compareNaturally.ts imports natural-orderby
+    created: 2026-12-06T17:42:04Z

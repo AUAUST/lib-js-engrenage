@@ -1,3 +1,4 @@
+import { only } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 import { entries } from "@auaust/toolkit/object";
 
@@ -79,15 +80,17 @@ export function resolveImportSpecifier(
 
   const best = max(...matches.map(({ specificity }) => specificity));
 
-  const [first, ...others] = matches.filter(({ specificity }) => {
-    return specificity === best;
-  });
+  const matched = only(
+    matches.filter(({ specificity }) => {
+      return specificity === best;
+    }),
+  );
 
-  if (first === undefined || others.length > 0) {
+  if (matched === undefined) {
     throw new Error(
       `Expected one subpath import for "${file}", found ${matches.length}`,
     );
   }
 
-  return first.specifier;
+  return matched.specifier;
 }
