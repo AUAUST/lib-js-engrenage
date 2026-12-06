@@ -4,12 +4,11 @@ Shaping a tree of planned issues. `§…` names this file's sections.
 
 ## The tree
 
-| Issue     | What it is                                                             | Its sub-issues                                                                                  |
-| --------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `plan`    | A standalone tree's root: compass, design and decisions                | Its sequence                                                                                    |
-| `segment` | A wrapper with no work of its own, grouping items that share a context | Its members, in any order, never another segment                                                |
-| `task`    | Item: positive work, one feature taken from nothing to finished        | When split, a sequence of its inner parts, at any depth; segments group unrelated prerequisites |
-| `problem` | Item: negative work, something wrong to fix                            | When split, a sequence of its inner parts, at any depth; segments group unrelated prerequisites |
+| Issue (Definitions)  | Its sub-issues                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `plan`               | Its sequence                                                                                    |
+| `segment`            | Its members, in any order, never another segment                                                |
+| `task` and `problem` | When split, a sequence of its inner parts, at any depth; segments group unrelated prerequisites |
 
 A sequence: the ordered sub-issues of a plan or item, each an item, a segment or a nested plan. An issue with open sub-issues is worked through them: its open sub-issues first, then its own work, then it closes.
 

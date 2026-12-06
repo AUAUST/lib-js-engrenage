@@ -40,12 +40,12 @@ Transfer texts (Definitions), pauses and blocked reports included.
 Your report as a subagent, per dispatch or resume: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
-- Each item once: other parts refer to it.
-- Each file named repo-relative, in each item about it: no closing list of files, even where your harness asks for absolute paths.
+- Each point once: other parts refer to it.
+- Each file named repo-relative, in each point about it: no closing list of files, even where your harness asks for absolute paths.
 
 <!-- @extension tools/github/issues/planning -->
 
-- Briefed with a `Walk:` line, or as a merger: each item in one line, never the commands you ran, the checks that passed or commit hashes.
+- Briefed with a `Walk:` line, or as a merger: each point in one line, never the commands you ran, the checks that passed or commit hashes.
 
 <!-- @end -->
 
@@ -55,7 +55,7 @@ Given a report path, put each part of the report under a `## ` heading naming it
 
 ### Stop records
 
-Write one in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
+Write one when you stop with unfinished work no commit or issue holds, in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
-2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, local-only, deleted by whoever resumes the work. Only the user deletes any other file there, a walk record (`walk-<walked issue>.md`) included: it is no stop record.
+2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, deleted by whoever resumes the work. Only the user deletes any other file there, a walk record (`walk-<walked issue>.md`) included: it is no stop record.

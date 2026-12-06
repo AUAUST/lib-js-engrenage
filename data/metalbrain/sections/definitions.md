@@ -7,13 +7,13 @@ description: The one meaning of each term the instructions give a special meanin
 
 Each term keeps this meaning in every instruction; a skill adds only the handling its role needs.
 
-- **Compass**: what a project, plan or piece of work does and seeks, nothing beyond it (Compass section).
+- **Compass**: what a project, plan or piece of work does and seeks; what it leaves unstated is out of its scope (Compass section).
 - **`purpose`**: the one line stating what a structure member owns.
 - **Fact**: an input that stays true were every decision reversed, stated with its source.
 - **Decision**: a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording.
 - **Provisional choice**: a decision in trial, stating what it probes and what decides it.
 - **Binding statement**: a chat statement explicitly framed as binding.
-- **Settled record**: a statement of the kinds above written where later sessions read it.
+- **Settled record**: a statement of any kind Precedence and conflicts weighs, written where later sessions read it.
 - **Reach**: everything a change or choice alters; a consent's reach, the changes it covers.
 - **Picture**: what you weigh a choice against: the direction, where the work stands and goes, the work resting on the choice and the code it touches.
 - **Context**: what a session has loaded.
@@ -24,12 +24,12 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **Report**: what a dispatched agent returns per dispatch or resume (Writing › Reports).
 - **Read-only**: editing no file but the agent records and the report file.
 - **Transfer text**: a text another agent or a later session acts on.
-- **Handoff**: the transfer text for a session whose goal the user considers reached while work stays open, work leaving the current requirements unaffected or planning and design deferred: what was implemented, what it fixed, facts hard to re-derive and possible next steps.
-- **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts living only in the session or hard to re-derive, and the session's general plan the resume takes over; never reflection or search history.
-- **Stop record**: the record left on stopping with unfinished work no commit or issue holds (Writing › Stop records): goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
+- **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts living only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
+- **Handoff**: a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a resume prompt's pointers and facts and, in place of its approach and steps, each finding of the session that leaves work open, with the work it makes necessary. Split per role when the user asks: a file per role, carrying only what that role can handle of the handoff, and one for what fits no role.
+- **Stop record**: the record a stop leaves (Writing › Stop records): goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
 - **Progress report**: a stop record's content, given in a report or pause, without committing or writing a record file.
 - **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
-- **Debt**: any gap between the code as it is and the code as it would be with complete knowledge and no limits of time, scope or instructions; marked, never failing a check (agent-records rule › Debt).
+- **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give; marked, never failing a check (agent-records rule › Debt).
 
 <!-- @extension tools/github/issues/planning -->
 
@@ -37,5 +37,6 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **Item**: a `task`, positive work, or a `problem`, something wrong to fix: the issue one agent delivers.
 - **Segment**: an issue without work of its own, grouping items that run in any order.
 - **Walk**: running a plan's tree in order; its **walker**, a main session, dispatches each ready item to a worker or debugger and commits it, designing nothing.
+- **Leaf**: an item a walk dispatches to a worker or debugger.
 
 <!-- @end -->

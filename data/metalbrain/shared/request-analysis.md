@@ -7,4 +7,4 @@ Before acting on a request, suggestion or described fix:
 3. **Ideal.** The soundest solution to the cause, as if time, scope and cost had no limit.
 4. **Fit.** Map the ideal onto everything that exists and may already provide or decide it.
 5. **Reach.** Everything the ideal would alter.
-6. **Outcome.** Adopt the step toward the ideal that Analysis sets, and record what it leaves of the ideal where the agent-records and Backlog rules route it, or in your plan's or analysis's sections for such facts. When the step reaches past what your picture lets you weigh, raise it under the decision protocol, whoever asked.
+6. **Step.** Adopt the step toward the ideal that Analysis sets, and record what it leaves of the ideal where the agent-records and Backlog rules route it, or in your plan's or analysis's sections for such facts. When the step reaches past what your picture lets you weigh, raise it under the decision protocol, whoever asked.

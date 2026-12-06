@@ -28,8 +28,8 @@ To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or 
 
 A dispatch brief always carries a `Thoroughness:` line; it, and any later caller message with one, opens a window at that level; other messages continue the window. As a dispatched agent, take your window's level as the ceiling on the work since it opened, never a target, over every rule asking you to go further. When you reach it or get a first thoroughness warning, list what remains:
 
-- **Each item is inside your task or a check failure your changes caused, with its change decided.** Finish that list only.
-- **Otherwise, or on an item off the list, a fix its check rejects twice or a second warning.** Stop with your changes' checks passing; open your report with `Thoroughness stop:`, then your progress report.
+- **Everything listed is inside your task or a check failure your changes caused, with its change decided.** Finish that list only.
+- **Otherwise, or on work off the list, a fix its check rejects twice or a second warning.** Stop with your changes' checks passing; open your report with `Thoroughness stop:`, then your progress report.
 
 <!-- @file .claude/skills/shape/dispatching.md -->
 
@@ -39,7 +39,7 @@ Under Claude Code, before your first dispatch and after each compaction, read `.
 
 ### Prior art and formats
 
-- **Before designing a format, convention, protocol or capability.** Look for its established shape: standards, conventions, existing tools. Name it, then adopt it, copy its concepts, or depart from it stating the benefit outweighing the testing and familiarity it brings.
+- **Before designing a format, convention or protocol.** Look for an established one serving the same need; name the one you find, then adopt it, copy its concepts, or depart from it stating the benefit outweighing the testing and familiarity it brings.
 - **Data of one kind.** One form, accepted the same way wherever it is accepted; a form of its own only for a benefit outweighing what one form, learned once, saves. A format another party owns follows its owner's grammar.
-- Before building a capability or choosing what provides it, check whether a current dependency or an established library provides it, weighing its size, the share you would use, its maintenance, adoption and maturity: a library weak on any of these costs more but is not ruled out.
-- Before adding a dependency, check the current ones for overlap, and propose a consolidation once several cover what one would.
+- **Before building a capability or choosing what provides it.** Check whether a current dependency or an established library provides it, weighing its size, the share you would use, its maintenance, adoption and maturity: a library weak on any of these costs more but is not ruled out.
+- **Before adding a dependency.** Check the current ones for overlap, and propose a consolidation once several cover what one would.

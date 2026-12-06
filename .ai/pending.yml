@@ -1,0 +1,7 @@
+entries:
+  - id: PD-382cfe
+    subject: backlog facts to leads migration
+    what: Move observation facts of open backlog entries to leads, Sonnet agent
+    why: "Needs the #1198 --leads field committed first"
+    owner: AUAUST/lib-js-engrenage#1198
+    created: 2026-12-06T11:58:02Z

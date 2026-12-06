@@ -99,8 +99,8 @@ Refines the Writing section's structure table:
 | A principle the other rules derive from                         | One or two sentences of prose, before the rules      |
 
 - Such rules needing sentences, which the Writing section moves to a list: one `**Situation.** action` item per situation.
-- A rule a tool could check, or a procedure a tool could run: propose the check or tool as a backlog entry, keeping the prose until it exists. Then keep prose only where it costs less than the failures and rework it spares agents before the check runs, as the shortest general rule, under "Enforced by tooling"; delete the rest.
-- A case few agents meet: no instruction, but a check failing on it with a message stating what to do, a backlog entry while it is missing; where no check can catch it, an instruction at the narrowest location (§Placement). An instruction loads into every agent, a check's message only into the agent meeting the case: keep as instructions the cases many agents meet, where acting right the first time saves turns.
+- A rule a tool could check, or a procedure a tool could run: propose the check or tool as a backlog entry. Prose already stating it stays until the check exists; then keep prose only where it costs less than the failures and rework it spares agents before the check runs, as the shortest general rule, under "Enforced by tooling"; delete the rest.
+- A case few agents meet that no instruction states yet: no instruction, but a check failing on it with a message stating what to do, a backlog entry while it is missing; where no check can catch it, an instruction at the narrowest location (§Placement). An instruction loads into every agent, a check's message only into the agent meeting the case: keep as instructions the cases many agents meet, where acting right the first time saves turns.
 - A step-by-step path: the principle it follows, with its premise. Keep exact the stop and refusal lists, data agents cannot guess, and the weighing system, its criteria and units.
 
 ## Wording

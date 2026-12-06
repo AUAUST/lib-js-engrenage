@@ -143,7 +143,7 @@ Before calling anything a conflict:
 
 | Pass                  | Find                                                                                                                                                          |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Contradictions        | Two statements prescribing different outcomes for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
+| Contradictions        | Two statements prescribing different behavior for one case, within one source or across sources; one fact stated in several places, diverged or able to drift |
 | Gaps and coverage     | Terms used undefined or defined twice differently; cases no rule or branch covers; rules or branches nothing reaches                                          |
 | Cost and dependencies | Per change or option: effort, risk, reversibility, maintenance, the debt it adds or removes; what it depends on and what depends on it                        |
 

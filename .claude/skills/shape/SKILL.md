@@ -175,14 +175,6 @@ Write for a reader without deep knowledge of the codebase:
 - Draw relationships as diagrams.
 - Simplify each design resisting it.
 
-## Split handoffs
-
-When the user asks for split handoffs, write these handoffs:
-
-- One per issue or group of bugs sharing a cause, ready for a debugger.
-- One per specified task, ready for a worker.
-- One for a planner: what was discussed, the session's Compass, implications and findings.
-
 ## Agent limits
 
 | Agent      | Default effort | Effort by complexity            | Fresh up to |

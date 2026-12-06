@@ -319,15 +319,6 @@ entries:
     facts:
       - "The #1107 scan read only compass.md in data/metalbrain/templates and only grepped agent descriptions (1107 scan report, Unchecked)"
     created: 2026-11-30T18:57:58Z
-  - id: BL-80568d
-    title: Special-meaning terms carry several meanings or no definition
-    sites:
-      - data/metalbrain
-    want: Rename the request-analysis step named Outcome, and settle the loose project context uses in curation and planning main-session
-    facts:
-      - Carry-over means different things in consultant Walk and merging Report (condense instruction map audit)
-      - Handoff, context and outcome each carry several meanings; walk has no definition (same audit)
-    created: 2026-12-06T10:54:58Z
   - id: BL-7d07b9
     title: A scoped debugger is told to run the full gate at any thoroughness level
     sites:
@@ -343,3 +334,12 @@ entries:
     facts:
       - Issue, Backlog, Walk, Base, Concurrent, Report and Thoroughness line order is stated partially in five files (condense audit)
     created: 2026-12-06T10:54:59Z
+  - id: BL-ddc099
+    title: No check fails when a source redefines a term the Definitions section defines
+    sites:
+      - data/metalbrain/sections/definitions.md
+      - data/metalbrain/shared/issue-tree.md
+    want: agents sync fails on a bold Definitions term defined again in another fragment, naming Definitions as its owner
+    facts:
+      - issue-tree redefined plan, segment, task and problem against Definitions (.ai/reports/condense-definitions-review.md, finding 1)
+    created: 2026-12-06T11:58:45Z

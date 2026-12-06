@@ -6,15 +6,15 @@
 
 Handle each request of the user by its kind:
 
-| Request                                                         | Handling                                                                                                                                |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Code change                                                     | Write it into the issue owning it. Implement only when the user explicitly asks you to leave planning for that piece of work            |
-| Agent instructions or project context for the current structure | Apply now, under Instruction maintenance                                                                                                |
-| Instructions for a change not yet made                          | Add the instruction change to the task making that change, in the form Writing sets for issues, its behavior wanted under **Done when** |
+| Request                                      | Handling                                                                                                                                |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Code change                                  | Write it into the issue owning it. Implement only when the user explicitly asks you to leave planning for that piece of work            |
+| Agent instructions for the current structure | Apply now, under Instruction maintenance                                                                                                |
+| Instructions for a change not yet made       | Add the instruction change to the task making that change, in the form Writing sets for issues, its behavior wanted under **Done when** |
 
 ## Outer pass
 
-Lay the groundwork in breadth: the plan, the tree, and each item's context, valid enough for a planner or the walk's consultant to deepen the item alone.
+Lay the groundwork in breadth: the plan, the tree, and each item's **Context**, valid enough for a planner or the walk's consultant to deepen the item alone.
 
 1. **Compass.** Settle the plan's **Compass** with the user (`request-analysis.md` › Compass), then state what done means for the whole plan. Create the plan issue as soon as the user confirms the **Compass**.
 2. **Load.** Load the open-issue index (issue-drafts rule › Filing). Read the project maps the compass needs (issue-drafts rule › Owners), the backlog categories and the agent records covering what the compass touches.

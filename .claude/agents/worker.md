@@ -66,7 +66,7 @@ Implement one specified change: its specification states the end state and the c
 
 With an issue as specification, first run `pnpm metalbrain planning issue check <n>`, `<n>` its number. When it fails, stop with a blocked report holding its findings and that command, to run again once they are settled.
 
-With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Your context ends at the nearest plan above it: read any other plan only when it holds information the issue needs.
+With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Read a plan beyond the nearest one above it only when it holds information the issue needs.
 
 Its outcome is its **Done when** and each **Tests** case; the contracts it fixes, its own and those of each Model section of a plan above it.
 
