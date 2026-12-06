@@ -223,14 +223,6 @@ entries:
     why: "User: commits must pass, no held branches; the plan advances by working"
     want: A strained diff returns to a writer or a fresh agent until it holds or a decision is needed
     created: 2026-11-29T21:24:57Z
-  - id: BL-c0d149
-    title: "One agent's worth is defined twice: for workers in issue-drafts, for every role in dispatching"
-    sites:
-      - data/metalbrain/rules/issue-drafts.md:95
-      - data/metalbrain/shared/dispatching.md:20
-    why: issue-drafts loads only on .ai/issues paths, so dispatching restates the unit; the copies can drift
-    want: one definition of the unit for every role, loaded by every dispatcher and drafter
-    created: 2026-11-29T22:34:55Z
   - id: BL-89dddf
     title: Decisions recorded without a premise have no stated reading
     sites:
