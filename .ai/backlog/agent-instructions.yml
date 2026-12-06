@@ -344,3 +344,16 @@ entries:
     facts:
       - Help prints each command from its definition (#1195, nexus/cli).
     created: 2026-12-06T13:01:27Z
+  - id: BL-b0a5bc
+    title: Procedure recipes left to condense into principles after the 2026-12 cuts
+    sites:
+      - data/metalbrain/skills/planning/main-session.md
+      - data/metalbrain/skills/curation.md
+      - data/metalbrain/shared/issue-tree.md
+      - data/metalbrain/skills/debugging.md
+      - data/metalbrain/skills/walking.md
+    want: Each recipe an agent can derive becomes a principle with its premise, stop and refusal lists kept exact
+    leads:
+      - "Condense session, 2026-12-06: main-session passes, curation Stages, issue-tree Deepening and Readiness, debugging Diagnosis remain exact recipes"
+      - "Condense session, 2026-12-06: dispatch layering waits on #1197; the walking table could move into walk check"
+    created: 2026-12-06T13:15:24Z
