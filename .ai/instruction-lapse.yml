@@ -70,11 +70,6 @@ entries:
     happened: Staged paths by name from git status including a deletion already staged; the pathspec did not match and aborted the whole add.
     expected: Staging by path handles deletions already in the index.
     created: 2026-11-30T14:53:33Z
-  - id: IL-94b0db
-    subject: changeset written without its rule
-    happened: Wrote a changeset through a Bash heredoc; the path-scoped changesets rule never loaded and its summary style was found only later.
-    expected: A changeset follows the changesets rule when written.
-    created: 2026-11-30T14:53:33Z
   - id: IL-49dcd0
     subject: worktree Bash refusal of compound commands and heredocs
     happened: In a worktree-isolated session, ran heredocs writing files, loops, or chained commands naming git; Claude Code refused them as unverifiable or too complex and the work was redone through edit tools and single commands.
@@ -250,11 +245,6 @@ entries:
     happened: writer worded Basis rows so who made a statement never decides whether it binds, contradicting User consent, after dropping the permission clause the issue decided for a cell cap
     expected: cold read catches Conflict; issue decision kept or its drop raised
     created: 2026-11-30T18:41:28Z
-  - id: IL-61b4ac
-    subject: changeset line joins changes
-    happened: writer wrote two user-facing changes as one changeset line joined by and
-    expected: one line per user-facing change
-    created: 2026-11-30T18:41:28Z
   - id: IL-2fa194
     subject: admitted departure left unrecorded
     happened: writer stated in its report that dropping a decided clause was wrong, and recorded no instruction lapse
@@ -410,3 +400,8 @@ entries:
     happened: "plan #1173 Fact 8 listed a missing-cleanup debt marker as migration code, and a decision named upgrade instructions that do not exist"
     expected: plan facts state only what their source shows
     created: 2026-12-05T23:48:39Z
+  - id: IL-0cf59e
+    subject: fragment formatted by hand
+    happened: writer ran prettier --write on a section fragment
+    expected: the commit gate formats; no formatting by hand
+    created: 2026-12-06T05:47:51Z

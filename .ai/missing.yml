@@ -3,6 +3,8 @@ taps:
   - {id: MI-09eea1, at: 2026-11-29T13:08:49Z, note: also typescript.env locator in src/tools/typescript/operations/locateDefineDeclarations.ts}
   - {id: MI-82b84a, at: 2026-12-04T20:42:21Z, note: needed per-file role of structure walk vs lint entity index for opt-in file roles; wrote scratch loadConfig probe}
   - {id: MI-c8689f, at: 2026-12-06T05:30:32Z, note: "again for 0.18.0 in #1188, grep of hashes per release"}
+  - {id: MI-fe3006, at: 2026-12-06T05:36:17Z, note: "again in 1173 merger review: per-release checkChangesetSummary scratch script"}
+  - {id: MI-c8689f, at: 2026-12-06T05:36:18Z, note: "again in 1173 merger review: hashes and Migrate notes compared per release against range base"}
 entries:
   - id: MI-3ab438
     subject: commander invocation chaining

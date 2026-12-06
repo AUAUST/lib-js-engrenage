@@ -1,7 +1,10 @@
 import { entries } from "@auaust/toolkit/object";
 
 import { formatMarkdownTable } from "#foundation/markdown";
-import { changeVerbs } from "#tools/changesets/changelog/constants";
+import {
+  changeVerbs,
+  migrationCaps,
+} from "#tools/changesets/changelog/constants";
 import {
   breakingBumps,
   bumpLevels,
@@ -14,8 +17,8 @@ const stages = {
 } satisfies Record<keyof typeof breakingBumps, string>;
 
 /**
- * The changelog verbs with the change each states, and the bump levels with when
- * each applies, as Markdown tables.
+ * The changelog verbs and bump levels as Markdown tables, then how `<Verb>!`
+ * lines tie to the breaking bump and the caps of a `Migrate:` note.
  */
 export function renderChangesetConventions(): string {
   const verbs = formatMarkdownTable(
@@ -40,5 +43,9 @@ export function renderChangesetConventions(): string {
     }),
   );
 
-  return `${verbs}\n\n${bumps}`;
+  const marks = "A changeset bumping a package to the bump its breaking changes take holds a `<Verb>!` line, and one holding a `<Verb>!` line bumps a package to at least that bump.";
+
+  const caps = `A \`Migrate:\` note holds at most ${migrationCaps.words} words, code spans and paths included, and ${migrationCaps.steps} numbered steps.`;
+
+  return [verbs, bumps, marks, caps].join("\n\n");
 }

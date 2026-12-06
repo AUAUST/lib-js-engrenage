@@ -92,6 +92,10 @@ c12:
   entries:
     - BL-cf88c3
     - BL-8adabe
+changesets:
+  purpose: "The changesets tool domain: changeset format, changelog formatter, bump policy and migration notes."
+  entries:
+    - BL-63cc2f
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:

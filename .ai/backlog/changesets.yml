@@ -1,0 +1,10 @@
+purpose: "The changesets tool domain: changeset format, changelog formatter, bump policy and migration notes."
+entries:
+  - id: BL-63cc2f
+    title: The bump policy assigns no bump to a non-breaking change from 1.0.0
+    sites:
+      - src/tools/changesets/constants.ts
+    want: The @changesets block names the bump of every change from 1.0.0
+    facts:
+      - bumpLevels gives minor no use and patch only below stableVersion; read src/tools/changesets/constants.ts at 9a4160b0e
+    created: 2026-12-06T05:47:44Z

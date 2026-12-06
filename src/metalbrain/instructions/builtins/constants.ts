@@ -108,6 +108,7 @@ export const builtInInstructions = freeze([
     kind: "rule",
     name: "changesets",
     category: "tools-dependencies",
+    paths: [".changeset/**"],
   },
   {
     kind: "rule",

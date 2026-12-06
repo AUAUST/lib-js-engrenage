@@ -1419,3 +1419,13 @@ entries:
     tried: redirected sync output to /scratchpad.log
     stopped: read-only root; used the absolute scratchpad path
     created: 2026-12-06T01:56:20Z
+  - id: FR-982b03
+    subject: syncAgentFiles leaves reference blocks unfilled
+    tried: tested shipped rule rendering through syncAgentFiles
+    stopped: blocks target fills them; rendered through loadFragmentRenderer instead
+    created: 2026-12-06T05:47:50Z
+  - id: FR-f2bea3
+    subject: synced Markdown tables padded
+    tried: asserted a compact table cell in a synced rule
+    stopped: sync formats tables; asserted a code span instead
+    created: 2026-12-06T05:47:51Z

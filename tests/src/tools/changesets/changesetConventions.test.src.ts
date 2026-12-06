@@ -1,20 +1,32 @@
+import { readFileSync } from "node:fs";
+
 import { expect, test } from "vitest";
 
+import { resolveDataFile } from "#foundation/data";
+import { splitFrontmatter } from "#foundation/markdown";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 
-test("renders a rule's `@changesets` block as the changelog verbs and bump levels", async () => {
+async function loadRenderer(installed: boolean) {
   const project = createTemporaryProject({
-    "node_modules/@changesets/cli/package.json": '{ "name": "@changesets/cli", "version": "3.0.0" }',
     "package.json": JSON.stringify({
       type: "module",
-      devDependencies: { "@changesets/cli": "*" },
+      devDependencies: installed ? { "@changesets/cli": "*" } : {},
     }),
     "engrenage.config.ts": "export default {};",
+    ...(installed
+      ? {
+          "node_modules/@changesets/cli/package.json": '{ "name": "@changesets/cli", "version": "3.0.0" }',
+        }
+      : {}),
   });
 
-  const renderer = await loadFragmentRenderer(await loadConfig(project.root));
+  return await loadFragmentRenderer(await loadConfig(project.root));
+}
+
+test("renders a rule's `@changesets` block as the changelog verbs, bump levels, breaking marks and note caps", async () => {
+  const renderer = await loadRenderer(true);
 
   expect(
     await renderer.render(
@@ -37,5 +49,29 @@ test("renders a rule's `@changesets` block as the changelog verbs and bump level
 | \`major\` | From \`1.0.0\`, each breaking change. Only on the user's explicit decision |
 | \`minor\` | Below \`1.0.0\`, each breaking change |
 | \`patch\` | Below \`1.0.0\`, every other change |
+
+A changeset bumping a package to the bump its breaking changes take holds a \`<Verb>!\` line, and one holding a \`<Verb>!\` line bumps a package to at least that bump.
+
+A \`Migrate:\` note holds at most 50 words, code spans and paths included, and 5 numbered steps.
 `);
 });
+
+test.each([{ installed: true }, { installed: false }])(
+  "renders the shipped changesets rule's conventions only where `@changesets/cli` is installed: $installed",
+  async ({ installed }) => {
+    const renderer = await loadRenderer(installed);
+
+    const { body } = splitFrontmatter(
+      readFileSync(
+        resolveDataFile("@auaust/engrenage/metalbrain/rules/changesets.md"),
+        "utf-8",
+      ),
+    );
+
+    expect(
+      (await renderer.render(body, "rules/changesets.md")).includes(
+        "`Deprecate`",
+      ),
+    ).toBe(installed);
+  },
+);
