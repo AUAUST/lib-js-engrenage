@@ -1,5 +1,6 @@
 import { entries, keys, values } from "@auaust/toolkit/object";
 
+import { formatMarkdownTable } from "#foundation/markdown";
 import {
   closeReasonMeanings,
   fieldMeanings,
@@ -22,23 +23,12 @@ function cell(text: string | null) {
     : text.replaceAll("|", "\\|").replaceAll(/\s*\n\s*/gu, " ");
 }
 
-function table(
-  headers: readonly string[],
-  rows: readonly (readonly string[])[],
-) {
-  return [
-    `| ${headers.join(" | ")} |`,
-    `|${headers.map(() => " --- |").join("")}`,
-    ...rows.map((row) => `| ${row.join(" | ")} |`),
-  ].join("\n");
-}
-
 function renderRepositories(repositories: ReadonlyMap<string, string>) {
   return [
     "## Repositories",
     repositories.size === 0
       ? "No repository is registered."
-      : table(
+      : formatMarkdownTable(
           ["Short name", "Repository"],
           [...repositories].map(([short, repository]) => {
             return [code(short), code(repository)];
@@ -50,7 +40,7 @@ function renderRepositories(repositories: ReadonlyMap<string, string>) {
 function renderCloseReasons(contractNames: ContractNames) {
   return [
     "## Close reasons",
-    table(
+    formatMarkdownTable(
       ["Meaning", "GitHub reason", "Intent"],
       keys(closeReasonMeanings).map((meaning) => {
         return [
@@ -83,7 +73,7 @@ function renderLabels(
           ? "Not in the snapshot: run `metalbrain github fetch`."
           : labels.length === 0
             ? "No labels."
-            : table(
+            : formatMarkdownTable(
                 ["Label", "Description"],
                 labels.map(({ name, description }) => {
                   return [cell(name), cell(description)];
@@ -139,7 +129,7 @@ function renderOrganization(
 
   return [
     `## Types: ${name}`,
-    table(
+    formatMarkdownTable(
       ["Meaning", "GitHub name", "Description", "Pinned fields"],
       keys(typeMeanings).map((meaning) => {
         const type = findType(meaning);
@@ -153,7 +143,7 @@ function renderOrganization(
       }),
     ),
     `## Fields: ${name}`,
-    table(
+    formatMarkdownTable(
       ["Meaning", "GitHub name", "Description"],
       keys(fieldMeanings).map((meaning) => {
         return [
@@ -164,7 +154,7 @@ function renderOrganization(
       }),
     ),
     `## Options: ${name}`,
-    table(
+    formatMarkdownTable(
       ["Field", "Meaning", "GitHub name", "Description"],
       keys(optionMeanings).map((meaning) => {
         const { field } = optionMeanings[meaning];
@@ -191,21 +181,21 @@ function renderOrganization(
 function renderIntents() {
   return [
     "## Types",
-    table(
+    formatMarkdownTable(
       ["Meaning", "Intent"],
       keys(typeMeanings).map((meaning) => {
         return [code(meaning), typeMeanings[meaning].intent];
       }),
     ),
     "## Fields",
-    table(
+    formatMarkdownTable(
       ["Meaning", "Intent"],
       keys(fieldMeanings).map((meaning) => {
         return [code(meaning), fieldMeanings[meaning].intent];
       }),
     ),
     "## Options",
-    table(
+    formatMarkdownTable(
       ["Field", "Meaning", "Intent"],
       keys(optionMeanings).map((meaning) => {
         const { field, intent } = optionMeanings[meaning];

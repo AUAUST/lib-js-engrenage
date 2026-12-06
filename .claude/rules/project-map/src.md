@@ -22,7 +22,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ filesystem  Read, stage and write project files.
 │  ├─ jsdoc  Parse, print and measure JSDoc blocks.
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
-│  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose.
+│  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose; render Markdown tables.
 │  ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
 │  ├─ modules  Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map.
 │  ├─ options  Declare and validate configuration options.

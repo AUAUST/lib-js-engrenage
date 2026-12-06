@@ -1,5 +1,6 @@
 // @barrel utils
 export { countWords } from "#foundation/markdown/utils/countWords.ts";
+export { formatMarkdownTable } from "#foundation/markdown/utils/formatMarkdownTable.ts";
 export { listBlocks } from "#foundation/markdown/utils/listBlocks.ts";
 export { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges.ts";
 export { listProseLines } from "#foundation/markdown/utils/listProseLines.ts";

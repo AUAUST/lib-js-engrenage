@@ -1,3 +1,5 @@
+import { freeze } from "@auaust/toolkit/object";
+
 import {
   changesetsChangelogGithub,
   changesetsCli,
@@ -39,5 +41,19 @@ export const replacedChangelogFormatters: readonly string[] = [
   `${changesetsCli}/changelog`,
   changesetsChangelogGithub,
 ];
+
+/**
+ * Each bump level a changeset takes, with when it applies.
+ */
+export const bumpLevels = freeze({
+  major: "Only on the user's explicit decision",
+  minor: "Below `1.0.0`, each breaking change",
+  patch: "Below `1.0.0`, every other change",
+});
+
+/**
+ * Filler of each `@changesets` marker: the changelog verbs and bump levels.
+ */
+export const changesetsFiller = "changesets";
 
 export { changesetsCli } from "#constants";

@@ -2,12 +2,14 @@ import {
   changelogGlob,
   changesetDirectory,
   changesetsCli,
+  changesetsFiller,
 } from "#tools/changesets/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Active when `@changesets/cli` is installed; owns the changelogs and the
- * `.changeset` directory and syncs `.changeset/config.json`.
+ * `.changeset` directory, syncs `.changeset/config.json` and fills the
+ * `@changesets` block with the changelog verbs and bump levels.
  */
 export default {
   name: "tools/changesets",
@@ -32,6 +34,18 @@ export default {
     },
   },
   contributes: {
+    "agents.fillers": [
+      {
+        name: changesetsFiller,
+        async load() {
+          const {
+            renderChangesetConventions,
+          } = await import("#tools/changesets/utils/renderChangesetConventions.ts");
+
+          return renderChangesetConventions;
+        },
+      },
+    ],
     "sync.targets": [
       {
         name: "changesets",

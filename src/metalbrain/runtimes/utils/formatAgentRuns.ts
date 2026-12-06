@@ -1,10 +1,10 @@
 import { round } from "@auaust/toolkit/math";
 
+import { formatMarkdownTable } from "#foundation/markdown";
 import { tokenWeights } from "#metalbrain/runtimes/constants";
 import { mainAgent } from "#metalbrain/runtimes/hooks";
 import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
-import { formatMarkdownTable } from "#metalbrain/runtimes/utils/formatMarkdownTable.ts";
 import { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
 import { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage.ts";
 import type {

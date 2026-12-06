@@ -78,6 +78,7 @@ taps:
   - {id: FR-ba7d58, at: 2026-12-05T21:11:27Z, note: planning issue publish}
   - {id: FR-98ed18, at: 2026-12-05T22:20:14Z, note: grep --include glob under zsh}
   - {id: FR-0ca5a2, at: 2026-12-05T22:26:17Z, note: issue publish under auto mode}
+  - {id: FR-990e2d, at: 2026-12-06T00:19:39Z, note: moving formatMarkdownTable into foundation/markdown}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1384,3 +1385,8 @@ entries:
     tried: engrenage sync twice after adding a sub-domain entry.ts
     stopped: package.json exports gain the subpath only from pnpm build
     created: 2026-12-06T00:05:12Z
+  - id: FR-692c30
+    subject: agent fillers absent from blocks target
+    tried: testing a contributed filler through runSync blocks on a rule file
+    stopped: only fragment rendering knows agent fillers; tested via loadFragmentRenderer
+    created: 2026-12-06T00:19:32Z

@@ -70,6 +70,9 @@
       "@auaust/engrenage/changesets/changelog": [
         "./src/tools/changesets/changelog/entry.ts"
       ],
+      "@auaust/engrenage/changesets/changelog/constants": [
+        "./src/tools/changesets/changelog/constants.ts"
+      ],
       "@auaust/engrenage/eslint": ["./src/tools/eslint/entry.ts"],
       "@auaust/engrenage/eslint/constants": ["./src/tools/eslint/constants.ts"],
       "@auaust/engrenage/eslint/roles": ["./src/tools/eslint/roles/entry.ts"],

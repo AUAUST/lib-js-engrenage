@@ -81,7 +81,6 @@ export { formatAgentGroups } from "#metalbrain/runtimes/utils/formatAgentGroups.
 export { formatAgentOutcomes } from "#metalbrain/runtimes/utils/formatAgentOutcomes.ts";
 export { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns.ts";
 export { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
-export { formatMarkdownTable } from "#metalbrain/runtimes/utils/formatMarkdownTable.ts";
 export { hasPreferredAgents } from "#metalbrain/runtimes/utils/hasPreferredAgents.ts";
 export { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
 export { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";

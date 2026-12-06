@@ -247,6 +247,7 @@
     "#tools/agents/claude/extension": "./src/tools/agents/claude/extension.ts",
     "#tools/changesets": "./src/tools/changesets/index.ts",
     "#tools/changesets/changelog": "./src/tools/changesets/changelog/index.ts",
+    "#tools/changesets/changelog/constants": "./src/tools/changesets/changelog/constants.ts",
     "#tools/changesets/changelog/types": "./src/tools/changesets/changelog/types/index.ts",
     "#tools/changesets/constants": "./src/tools/changesets/constants.ts",
     "#tools/changesets/extension": "./src/tools/changesets/extension.ts",
@@ -404,6 +405,10 @@
     "./changesets/changelog": {
       "source": "./src/tools/changesets/changelog/entry.ts",
       "default": "./dist/changesets/changelog.mjs"
+    },
+    "./changesets/changelog/constants": {
+      "source": "./src/tools/changesets/changelog/constants.ts",
+      "default": "./dist/changesets/changelog/constants.mjs"
     },
     "./changesets/constants": {
       "source": "./src/tools/changesets/constants.ts",
@@ -796,6 +801,7 @@
       "./builtins": "./dist/builtins.mjs",
       "./changesets": "./dist/changesets.mjs",
       "./changesets/changelog": "./dist/changesets/changelog.mjs",
+      "./changesets/changelog/constants": "./dist/changesets/changelog/constants.mjs",
       "./changesets/constants": "./dist/changesets/constants.mjs",
       "./config": "./dist/config.mjs",
       "./constants": "./dist/constants.mjs",
