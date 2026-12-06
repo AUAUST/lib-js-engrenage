@@ -1,4 +1,4 @@
-import { relative } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
 import { array, is, looseObject, optional, string } from "valibot";
@@ -14,6 +14,7 @@ import {
   toReversed,
 } from "@auaust/toolkit/array";
 
+import { engrenage } from "#constants";
 import { resolveDataFile } from "#foundation/data";
 import { toPosixPath, type Filesystem } from "#foundation/filesystem";
 import {
@@ -294,11 +295,17 @@ async function loadEslintInfoRules(root: Directory): Promise<string[]> {
 }
 
 function createSchemas(root: Directory): Map<Glob, string> {
+  const packageRoot = dirname(resolveDataFile(`${engrenage}/package.json`));
+
+  const base = resolve(root) === packageRoot
+    ? "."
+    : `./node_modules/${engrenage}`;
+
   return new Map(
     iterable.map(metadataSchemas, ({ file, schema }): [Glob, string] => {
       return [
         `**/${file}`,
-        `./${toPosixPath(relative(root, resolveDataFile(schema)))}`,
+        `${base}/${toPosixPath(relative(packageRoot, resolveDataFile(schema)))}`,
       ];
     }),
   );

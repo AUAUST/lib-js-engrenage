@@ -1,6 +1,3 @@
-import { relative } from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { array, looseObject, strictObject, string } from "valibot";
 import { describe, expect, test, vi } from "vitest";
 
@@ -14,14 +11,14 @@ import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
 
-function schemaUrl(root: string, name: string): string {
-  return `./${relative(root, fileURLToPath(new URL(`../../../../data/schemas/${name}.schema.json`, import.meta.url)))}`;
+function schemaUrl(name: string): string {
+  return `./node_modules/@auaust/engrenage/data/schemas/${name}.schema.json`;
 }
 
-function schemaEntry(root: string, name: string) {
+function schemaEntry(name: string) {
   return {
     fileMatch: [`**/.${name}.json`],
-    url: schemaUrl(root, name),
+    url: schemaUrl(name),
   };
 }
 
@@ -99,25 +96,25 @@ describe("syncVscodeFiles", () => {
       "fileMatch": [
         "**/.namespace.json"
       ],
-      "url": "${schemaUrl(project.root, "namespace")}"
+      "url": "${schemaUrl("namespace")}"
     },
     {
       "fileMatch": [
         "**/.domain.json"
       ],
-      "url": "${schemaUrl(project.root, "domain")}"
+      "url": "${schemaUrl("domain")}"
     },
     {
       "fileMatch": [
         "**/.environment.json"
       ],
-      "url": "${schemaUrl(project.root, "environment")}"
+      "url": "${schemaUrl("environment")}"
     },
     {
       "fileMatch": [
         "**/.workspace.json"
       ],
-      "url": "${schemaUrl(project.root, "workspace")}"
+      "url": "${schemaUrl("workspace")}"
     }
   ]
 }
@@ -146,10 +143,10 @@ describe("syncVscodeFiles", () => {
 
     expect(await syncSchemas(config, project.read)).toEqual([
       own,
-      schemaEntry(project.root, "namespace"),
-      schemaEntry(project.root, "domain"),
-      schemaEntry(project.root, "environment"),
-      schemaEntry(project.root, "workspace"),
+      schemaEntry("namespace"),
+      schemaEntry("domain"),
+      schemaEntry("environment"),
+      schemaEntry("workspace"),
     ]);
   });
 
@@ -175,15 +172,15 @@ describe("syncVscodeFiles", () => {
           },
           {
             fileMatch: ["*.namespace-like.json"],
-            url: schemaUrl(project.root, "namespace"),
+            url: schemaUrl("namespace"),
           },
           {
             fileMatch: ["**/.domain.json"],
-            url: schemaUrl(project.root, "domain"),
+            url: schemaUrl("domain"),
           },
           {
             fileMatch: ["**/.domain.json"],
-            url: schemaUrl(project.root, "domain"),
+            url: schemaUrl("domain"),
           },
         ],
       }),
@@ -198,11 +195,11 @@ describe("syncVscodeFiles", () => {
       },
       {
         fileMatch: ["*.namespace-like.json", "**/.namespace.json"],
-        url: schemaUrl(project.root, "namespace"),
+        url: schemaUrl("namespace"),
       },
-      schemaEntry(project.root, "domain"),
-      schemaEntry(project.root, "environment"),
-      schemaEntry(project.root, "workspace"),
+      schemaEntry("domain"),
+      schemaEntry("environment"),
+      schemaEntry("workspace"),
     ]);
 
     await syncVscodeFiles(config);
