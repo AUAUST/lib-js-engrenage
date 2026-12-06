@@ -1,0 +1,3 @@
+{
+  "purpose": "List the migration notes between two versions of a package from its installed changelog, and show engrenage's after sync upgrades it."
+}

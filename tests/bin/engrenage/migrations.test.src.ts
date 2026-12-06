@@ -1,0 +1,167 @@
+import { afterEach, describe, expect, test, vi } from "vitest";
+
+import { workflowTimeout } from "#tests/constants.ts";
+import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { runDefinition } from "#tests/utils/runDefinition.ts";
+
+import engrenage from "#bin/engrenage";
+
+const engrenageDirectory = "node_modules/@auaust/engrenage";
+
+const changelog = [
+  "# @auaust/engrenage",
+  "",
+  "## 0.4.0",
+  "",
+  "### Minor Changes",
+  "",
+  "- Remove! the `legacy` option (a1b2c3d4e)",
+  "- Add a `fresh` option (b2c3d4e5f)",
+  "",
+  "## 0.3.0",
+  "",
+  "### Minor Changes",
+  "",
+  "- Change the config file name (c3d4e5f6a)",
+  "  - Migrate: rename `old.config.ts` to `new.config.ts`",
+  "",
+  "## 0.2.0",
+  "",
+  "### Minor Changes",
+  "",
+  "- Change! the default preset (d4e5f6a7b)",
+  "  - Migrate: set `preset` to keep the former one",
+  "",
+].join("\n");
+
+const notesFrom020 = [
+  "Migration notes of @auaust/engrenage from 0.2.0 to 0.4.0:",
+  "",
+  "## 0.4.0",
+  "- Remove! the `legacy` option (a1b2c3d4e)",
+  "",
+  "## 0.3.0",
+  "- Change the config file name (c3d4e5f6a)",
+  "  - Migrate: rename `old.config.ts` to `new.config.ts`",
+].join("\n");
+
+const changelogPath = `${engrenageDirectory}/CHANGELOG.md`;
+
+function createProject(files?: Record<string, string>) {
+  const project = createTemporaryProject({
+    "engrenage.config.ts": "export default {};\n",
+    "package.json": JSON.stringify({ type: "module" }),
+    [`${engrenageDirectory}/package.json`]: JSON.stringify({
+      name: "@auaust/engrenage",
+      version: "0.4.0",
+    }),
+    ...(files ?? { [changelogPath]: changelog }),
+  });
+
+  mockCwd(project.root);
+
+  return project;
+}
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("engrenage migrations", { timeout: workflowTimeout }, () => {
+  test("prints each breaking change and note after --from, newest first", async () => {
+    createProject();
+
+    const {
+      messages,
+    } = await runDefinition(engrenage, "migrations", "--from", "0.2.0");
+
+    expect(messages.map(({ text }) => text)).toStrictEqual([notesFrom020]);
+  });
+
+  test("fails naming the changelog's path when it is missing or in another format", async () => {
+    const missing = createProject({});
+
+    const github = createProject({
+      [changelogPath]: [
+        "# @auaust/engrenage",
+        "",
+        "## 0.4.0",
+        "",
+        "### Minor Changes",
+        "",
+        "- [#12](https://github.com/o/r/pull/12) [`a1b2c3d`](https://github.com/o/r/commit/a1b2c3d) Thanks [@someone](https://github.com/someone)! - Fresh option",
+        "",
+      ].join("\n"),
+    });
+
+    for (const project of [missing, github]) {
+      mockCwd(project.root);
+
+      await expect(
+        runDefinition(engrenage, "migrations", "--from", "0.2.0"),
+      ).rejects.toThrow(project.resolve(changelogPath));
+    }
+  });
+
+  test("fails naming --from for a package without a recorded upgrade", async () => {
+    createProject({
+      [changelogPath]: changelog,
+      "node_modules/@auaust/toolkit/package.json": JSON.stringify({
+        name: "@auaust/toolkit",
+        version: "1.0.0",
+      }),
+    });
+
+    await expect(
+      runDefinition(engrenage, "migrations", "@auaust/toolkit"),
+    ).rejects.toThrow("--from");
+  });
+});
+
+describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
+  test("records the installed version on a first sync, printing no notes", async () => {
+    const project = createProject();
+
+    const { messages } = await runDefinition(engrenage, "sync", "migrations");
+
+    expect(messages.map(({ text }) => text).join("\n")).not.toContain(
+      "Migration notes",
+    );
+
+    expect(
+      JSON.parse(project.read(".engrenage/migrations.json")),
+    ).toStrictEqual({
+      "@auaust/engrenage": { installed: "0.4.0" },
+    });
+  });
+
+  test("prints the notes of an upgrade once without changesets, then rereads them", async () => {
+    const project = createProject({
+      [changelogPath]: changelog,
+      ".engrenage/migrations.json": JSON.stringify({
+        "@auaust/engrenage": { installed: "0.2.0" },
+      }),
+    });
+
+    const upgrade = await runDefinition(engrenage, "sync", "migrations");
+
+    expect(upgrade.messages.map(({ text }) => text)).toContain(notesFrom020);
+
+    expect(
+      JSON.parse(project.read(".engrenage/migrations.json")),
+    ).toStrictEqual({
+      "@auaust/engrenage": { installed: "0.4.0", from: "0.2.0" },
+    });
+
+    const later = await runDefinition(engrenage, "sync", "migrations");
+
+    expect(later.messages.map(({ text }) => text)).not.toContain(notesFrom020);
+
+    const reread = await runDefinition(engrenage, "migrations");
+
+    expect(reread.messages.map(({ text }) => text)).toStrictEqual([
+      notesFrom020,
+    ]);
+  });
+});

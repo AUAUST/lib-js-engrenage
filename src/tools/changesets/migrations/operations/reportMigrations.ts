@@ -1,0 +1,46 @@
+import { defaultMigrationsPackage } from "#tools/changesets/migrations/constants";
+import { listMigrationNotes } from "#tools/changesets/migrations/operations/listMigrationNotes.ts";
+import { readMigrationRecord } from "#tools/changesets/migrations/operations/readMigrationRecord.ts";
+import { resolveInstalledPackage } from "#tools/changesets/migrations/operations/resolveInstalledPackage.ts";
+import { renderMigrationNotes } from "#tools/changesets/migrations/utils/renderMigrationNotes.ts";
+import type { LoadedConfig } from "#project/config";
+
+/**
+ * Renders the migration notes of `name` from `from`, or from the version sync
+ * last upgraded it from, up to its installed version.
+ *
+ * @throws {Error} No `from` is given or recorded, the project does not resolve
+ * `name`, or the notes cannot be listed.
+ */
+export async function reportMigrations(
+  config: LoadedConfig,
+  {
+    name = defaultMigrationsPackage,
+    from,
+  }: { name?: string | undefined; from?: string | undefined },
+): Promise<string> {
+  const recorded = await readMigrationRecord(config);
+
+  const start = from ?? recorded[name]?.from;
+
+  if (start == null) {
+    throw new Error(
+      `No upgrade of ${name} is recorded: pass --from <version> to read its migration notes`,
+    );
+  }
+
+  const { root } = config.context;
+
+  const installed = await resolveInstalledPackage(root, name);
+
+  if (installed == null) {
+    throw new Error(`Install ${name} in ${root} to read its migration notes`);
+  }
+
+  return renderMigrationNotes(
+    name,
+    start,
+    installed.version,
+    await listMigrationNotes(installed, start),
+  );
+}

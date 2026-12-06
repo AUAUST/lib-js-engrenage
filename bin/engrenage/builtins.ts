@@ -1,5 +1,6 @@
 import { packages } from "#constants";
 import { argument, command, option, type CommandDeclaration } from "#nexus/cli";
+import { defaultMigrationsPackage } from "#tools/changesets/migrations/constants";
 import { scriptsSource } from "#tools/nexus";
 import { defineToolCommand } from "#workflows/cli";
 
@@ -139,6 +140,28 @@ const builtins: readonly CommandDeclaration[] = [
     ],
     action() {
       return import("#bin/engrenage/actions/link.ts");
+    },
+  }),
+  command({
+    name: "migrations",
+    description: "Print each breaking change and migration note of a package's changelog between two of its versions, newest first.",
+    arguments: [
+      argument({
+        name: "package",
+        description: `package whose installed changelog to read (default: ${defaultMigrationsPackage})`,
+        optional: true,
+      }),
+    ],
+    options: [
+      option({
+        name: "from",
+        type: "string",
+        placeholder: "version",
+        description: "print the versions after this one up to the installed one (default: the version sync last upgraded the package from)",
+      }),
+    ],
+    action() {
+      return import("#bin/engrenage/actions/migrations.ts");
     },
   }),
   defineToolCommand({

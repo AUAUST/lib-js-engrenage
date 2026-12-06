@@ -1396,3 +1396,13 @@ entries:
     tried: fromEntries from @auaust/toolkit/object
     stopped: not exported; record takes entries
     created: 2026-12-06T00:34:36Z
+  - id: FR-a0235f
+    subject: runDefinition rethrows action errors
+    tried: asserted exitCode and error messages
+    stopped: tests failed; switched to rejects.toThrow
+    created: 2026-12-06T00:51:47Z
+  - id: FR-21129d
+    subject: draft fill script truncated draft
+    tried: python open(p,"w") before reading missing body file
+    stopped: draft emptied; rewrote it by hand, read body first
+    created: 2026-12-06T01:04:43Z

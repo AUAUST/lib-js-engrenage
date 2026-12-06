@@ -20,6 +20,9 @@ bun.lockb
 # Changelog
 /**/CHANGELOG.md
 
+# Migration record
+/.engrenage/migrations.json
+
 # ESLint
 /eslint-suppressions.json
 
