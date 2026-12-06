@@ -123,3 +123,8 @@ entries:
     need: record --since/--until options
     instead: parsePointInTime in src/foundation/time/utils/parsePointInTime.ts
     created: 2026-12-05T10:07:35Z
+  - id: MI-c8689f
+    subject: changelog rewrite diff by hash
+    need: confirm a hand rewrite of past releases dropped no hash or code span
+    instead: scratch scripts check1187.ts and spans.py in the session scratchpad
+    created: 2026-12-06T05:18:55Z
