@@ -49,7 +49,6 @@ agent-instructions:
     - BL-77a154
     - BL-80568d
     - BL-7d07b9
-    - BL-e0228b
     - BL-71ffbe
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
@@ -91,7 +90,6 @@ agents:
     - BL-883782
     - BL-da6745
     - BL-cb7d46
-    - BL-f820b9
     - BL-1d9675
 c12:
   purpose: Upstream c12 configuration loader issues.
@@ -260,6 +258,7 @@ git:
     - BL-157177
     - BL-b5153e
     - BL-3f3917
+    - BL-2a11e3
 github:
   purpose: Generated GitHub workflows and templates.
   entries:
@@ -300,7 +299,6 @@ issues:
     - BL-cb1518
     - BL-39e0fb
     - BL-c814a9
-    - BL-7906bf
 lefthook:
   purpose: Lefthook integration.
   entries:

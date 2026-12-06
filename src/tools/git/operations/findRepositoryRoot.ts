@@ -1,19 +1,10 @@
-import { dirname, join } from "node:path";
-
-import { pathExists } from "#foundation/filesystem";
-import { gitDirectory } from "#tools/git/constants";
+import { locateRepositoryRoot } from "#tools/git/operations/locateRepositoryRoot.ts";
 import type { Directory } from "#types";
 
+/**
+ * The root of the Git repository holding `root`, or `root` itself outside
+ * any repository.
+ */
 export async function findRepositoryRoot(root: Directory): Promise<Directory> {
-  async function search(directory: Directory): Promise<Directory> {
-    if (await pathExists(join(directory, gitDirectory))) {
-      return directory;
-    }
-
-    const parent = dirname(directory);
-
-    return parent === directory ? root : search(parent);
-  }
-
-  return search(root);
+  return (await locateRepositoryRoot(root)) ?? root;
 }

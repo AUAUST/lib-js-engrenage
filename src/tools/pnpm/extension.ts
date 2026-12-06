@@ -1,4 +1,9 @@
-import { linksFile, lockfile, pnpmWorkspaceFile } from "#tools/pnpm/constants";
+import {
+  linksFile,
+  lockfile,
+  lockfileResource,
+  pnpmWorkspaceFile,
+} from "#tools/pnpm/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
@@ -10,7 +15,7 @@ export default {
   name: "tools/pnpm",
   owns: {
     files: {
-      "pnpm-lock.yaml": {
+      [lockfileResource]: {
         title: "pnpm",
         generated: true,
         formatted: false,

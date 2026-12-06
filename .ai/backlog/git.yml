@@ -22,3 +22,12 @@ entries:
     why: "Interscript passes 2,154 globs: ~85 ms of picomatch per run, and a 70 KB exclude dump when no test file matches"
     want: a shorter list that keeps Git's semantics, tracked files and negations included
     created: 2026-11-24T00:00:00Z
+  - id: BL-2a11e3
+    title: Commit messages follow a house format close to Conventional Commits instead of the standard
+    sites:
+      - .claude/rules/git.md
+    why: "User principle: what needs no special handling gets none; the changelog structure already borrows Conventional Commits ideas"
+    want: Commit subjects follow Conventional Commits, keeping only house types it lacks a reason to drop
+    facts:
+      - "Commit subjects take the form <type>: <summary> with house types such as imp, cq, brain and snap (.claude/rules/git.md)"
+    created: 2026-12-06T11:18:21Z

@@ -5,6 +5,7 @@ export { selectMigrationNotes } from "#tools/changesets/migrations/utils/selectM
 
 // @barrel operations
 export { listMigrationNotes } from "#tools/changesets/migrations/operations/listMigrationNotes.ts";
+export { readCommittedVersion } from "#tools/changesets/migrations/operations/readCommittedVersion.ts";
 export { readMigrationRecord } from "#tools/changesets/migrations/operations/readMigrationRecord.ts";
 export { reportMigrations } from "#tools/changesets/migrations/operations/reportMigrations.ts";
 export { resolveInstalledPackage } from "#tools/changesets/migrations/operations/resolveInstalledPackage.ts";

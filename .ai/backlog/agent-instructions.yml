@@ -343,14 +343,6 @@ entries:
     facts:
       - debugging Input makes full-gate run part of the task at any level; Thoroughness levels make the level a ceiling (condense audit)
     created: 2026-12-06T10:54:59Z
-  - id: BL-e0228b
-    title: Command signatures in instructions can drift from the CLI contracts
-    sites:
-      - data/metalbrain
-    want: Instructions name commands and their purpose; signatures come from the CLI or a check validates them
-    facts:
-      - Command signatures sit in five instruction places; no check compares them with --help contracts (condense audit)
-    created: 2026-12-06T10:54:59Z
   - id: BL-71ffbe
     title: Brief-line order is split across five files
     sites:

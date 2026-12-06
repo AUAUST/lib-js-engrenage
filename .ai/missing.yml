@@ -136,11 +136,6 @@ entries:
     need: verify a rewritten CHANGELOG.md release against §Changeset format
     instead: scratch script turning the release into a summary for checkChangesetSummary
     created: 2026-12-06T05:30:33Z
-  - id: MI-f2dc01
-    subject: changelog conversion to the change line format
-    need: assess toolkit CHANGELOG.md in @changesets/cli/changelog format
-    instead: counted entries with grep in the scratchpad
-    created: 2026-12-06T10:43:45Z
   - id: MI-34dadb
     subject: check of package scripts calling removed engrenage commands
     need: toolkit ci:check still ran engrenage structure --check, failing CI

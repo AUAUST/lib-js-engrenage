@@ -31,6 +31,7 @@ export { listPartiallyStagedFiles } from "#tools/git/operations/listPartiallySta
 export { listRemovedFiles } from "#tools/git/operations/listRemovedFiles.ts";
 export { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles.ts";
 export { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
+export { locateRepositoryRoot } from "#tools/git/operations/locateRepositoryRoot.ts";
 export { readCommit } from "#tools/git/operations/readCommit.ts";
 export { readCommittedFile } from "#tools/git/operations/readCommittedFile.ts";
 export { readHead } from "#tools/git/operations/readHead.ts";

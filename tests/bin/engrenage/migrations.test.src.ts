@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { workflowTimeout } from "#tests/constants.ts";
@@ -62,6 +64,40 @@ function createProject(files?: Record<string, string>) {
   mockCwd(project.root);
 
   return project;
+}
+
+function lockEngrenage(version: string): string {
+  return [
+    "lockfileVersion: '9.0'",
+    "",
+    "importers:",
+    "",
+    "  .:",
+    "    devDependencies:",
+    "      '@auaust/engrenage':",
+    "        specifier: ^0.2.0",
+    `        version: ${version}`,
+    "",
+  ].join("\n");
+}
+
+function commitAll(root: string): void {
+  for (const args of [
+    ["init", "--quiet"],
+    ["add", "-A"],
+    [
+      "-c",
+      "user.name=Test",
+      "-c",
+      "user.email=test@example.com",
+      "commit",
+      "--quiet",
+      "-m",
+      "initial",
+    ],
+  ]) {
+    execFileSync("git", args, { cwd: root, stdio: "pipe" });
+  }
 }
 
 afterEach(() => {
@@ -148,6 +184,46 @@ describe("engrenage migrations", { timeout: workflowTimeout }, () => {
 describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
   test("records the installed version on a first sync, printing no notes", async () => {
     const project = createProject();
+
+    const { messages } = await runDefinition(engrenage, "sync", "migrations");
+
+    expect(messages.map(({ text }) => text).join("\n")).not.toContain(
+      "Migration notes",
+    );
+
+    expect(
+      JSON.parse(project.read(".engrenage/migrations.json")),
+    ).toStrictEqual({
+      "@auaust/engrenage": { installed: "0.4.0" },
+    });
+  });
+
+  test("prints the notes from the version the committed lockfile locks, without a record", async () => {
+    const project = createProject({
+      [changelogPath]: changelog,
+      "pnpm-lock.yaml": lockEngrenage("0.2.0(typescript@6.0.3)"),
+    });
+
+    commitAll(project.root);
+
+    const { messages } = await runDefinition(engrenage, "sync", "migrations");
+
+    expect(messages.map(({ text }) => text)).toContain(notesFrom020);
+
+    expect(
+      JSON.parse(project.read(".engrenage/migrations.json")),
+    ).toStrictEqual({
+      "@auaust/engrenage": { installed: "0.4.0", from: "0.2.0" },
+    });
+  });
+
+  test("records the installed version alone when the committed lockfile already locks it", async () => {
+    const project = createProject({
+      [changelogPath]: changelog,
+      "pnpm-lock.yaml": lockEngrenage("0.4.0"),
+    });
+
+    commitAll(project.root);
 
     const { messages } = await runDefinition(engrenage, "sync", "migrations");
 

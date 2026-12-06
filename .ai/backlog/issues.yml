@@ -219,16 +219,3 @@ entries:
       - "toolkit FR-4fd1d7: a #{engrenage.new-…} reference stayed literal when its referrer published before the new issue existed"
       - "toolkit FR-4fd1d7: #{engrenage.521} inside a code span was not rendered"
     created: 2026-12-05T20:49:23Z
-  - id: BL-7906bf
-    title: Issue and draft references take a different subset of forms at each site
-    sites:
-      - src/tools/github/issues
-      - src/metalbrain/records/operations/resolveRecordSite.ts
-      - src/tools/metalbrain/operations/checkAgentDispatch.ts
-    why: "User decision: a format shared by several sites is learnt once and accepted everywhere; no format gets its own form without a benefit (precedent: Keep a Changelog verbs, GitHub search syntax)"
-    want: "One reference grammar every issue-taking site accepts: N, #N, <short>.N, <owner>/<repo>#N, URL, <slug> and new-<slug> where drafts apply"
-    done: "Needs planning: shared parser, argument sites, prose sites, gate lines, records sites, instructions"
-    facts:
-      - parseStem, parseReference, readIssueNumber, findBriefedIssue and resolveRecordSite each accept a different subset (.ai/reports/shared-formats-gatherer.md)
-      - About 18 sites run their own reference regex instead of a shared parser (same report, part 4)
-    created: 2026-12-06T10:58:12Z

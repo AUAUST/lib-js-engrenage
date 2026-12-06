@@ -1,6 +1,7 @@
 // @barrel utils
 export { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings.ts";
 export { createPnpmInvocation } from "#tools/pnpm/utils/createPnpmInvocation.ts";
+export { findLockedVersion } from "#tools/pnpm/utils/findLockedVersion.ts";
 export { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
 export { listPnpmWarnings } from "#tools/pnpm/utils/listPnpmWarnings.ts";
 export { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument.ts";

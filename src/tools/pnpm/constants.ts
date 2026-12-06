@@ -16,6 +16,11 @@ export const npmrcFile = ".npmrc" satisfies File;
 export const lockfile = "pnpm-lock.yaml" satisfies File;
 
 /**
+ * Resource name of `lockfile`.
+ */
+export const lockfileResource = "pnpm-lock.yaml";
+
+/**
  * Defaults sync adds to `pnpm-workspace.yaml`: build scripts allowed per package,
  * the organization's packages exempt from the release age wait, and installs
  * verified before each run.

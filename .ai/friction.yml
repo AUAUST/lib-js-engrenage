@@ -83,6 +83,8 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-06T01:17:26Z, note: zsh = word expansion}
   - {id: FR-b63156, at: 2026-12-06T01:38:55Z, note: also \b word boundary ignored; perl -pi works}
   - {id: FR-fdcc37, at: 2026-12-06T01:50:46Z, note: zsh equals-word expansion in echo separator}
+  - {id: FR-98ed18, at: 2026-12-06T11:23:10Z, note: Hit again in a grep over src with --include=*.ts; quoted the pattern}
+  - {id: FR-3637ac, at: 2026-12-06T11:27:51Z, note: pnpm install required before metalbrain}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1444,3 +1446,18 @@ entries:
     tried: regex for markdown headings in parseChangelog
     stopped: "no-restricted-syntax; used listBlocks from #foundation/markdown"
     created: 2026-12-06T11:15:25Z
+  - id: FR-052348
+    subject: metalbrain backlog add silent
+    tried: pnpm -s metalbrain backlog add piped to grep for the ID
+    stopped: printed nothing and wrote no entry; rerun without -s wrote it
+    created: 2026-12-06T11:18:39Z
+  - id: FR-09aa04
+    subject: metalbrain backlog close exit code
+    tried: backlog close on three entries
+    stopped: exited 1 after syncing; show confirmed all three closed
+    created: 2026-12-06T11:22:13Z
+  - id: FR-bf3d04
+    subject: untracked leftovers of a stashed task
+    tried: engrenage sync and full gate in the main checkout
+    stopped: sync added their barrel lines, gate failed on them; reverted the barrels, reported the rest
+    created: 2026-12-06T11:27:43Z
