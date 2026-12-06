@@ -9,7 +9,11 @@ import {
   resolveEnvironmentTsconfig,
 } from "#project/environments";
 import { jsonIndentation } from "#project/format/constants";
-import { readGeneratedKeys, writeGeneratedKeys } from "#project/sync";
+import {
+  listGeneratedParts,
+  readGeneratedKeys,
+  writeGeneratedKeys,
+} from "#project/sync";
 import {
   isLeftAlone,
   toJsonValue,
@@ -79,8 +83,10 @@ async function listInheritedPaths(
   });
 }
 
+const compilerOptionsPartSuffix = "#compilerOptions";
+
 function toCompilerOptionsPart({ file }: TsconfigTarget) {
-  return `${file}#compilerOptions`;
+  return `${file}${compilerOptionsPartSuffix}`;
 }
 
 function removeDroppedOptions(
@@ -207,5 +213,13 @@ export async function syncTsconfigFiles(config: LoadedConfig) {
 
   for (const target of targets) {
     await writeTsconfig(config, target);
+  }
+
+  const current = new Set(targets.map(toCompilerOptionsPart));
+
+  for (const part of await listGeneratedParts(config)) {
+    if (part.endsWith(compilerOptionsPartSuffix) && !current.has(part)) {
+      await writeGeneratedKeys(config, part, undefined);
+    }
   }
 }

@@ -2,9 +2,7 @@ import { diamond } from "@auaust/toolkit";
 import { sort } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
-import { parseJson } from "#foundation/json";
-import { validate } from "#foundation/options";
-import { syncRecordSchema } from "#project/sync/config/schemas/syncRecordSchema.ts";
+import { readSyncRecord } from "#project/sync/operations/readSyncRecord.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -22,11 +20,7 @@ export async function writeGeneratedKeys(
 
   const path = resources.path("state.sync");
 
-  const content = await filesystem.read(path);
-
-  const current = content === undefined
-    ? {}
-    : validate(syncRecordSchema, parseJson(content, path), path);
+  const current = await readSyncRecord(config);
 
   const kept = entries(current).filter(([name]) => name !== part);
 

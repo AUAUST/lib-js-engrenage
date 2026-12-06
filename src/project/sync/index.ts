@@ -5,8 +5,10 @@ export type * from "#project/sync/ports";
 // @barrel operations
 export { collectChanges } from "#project/sync/operations/collectChanges.ts";
 export { formatChanges } from "#project/sync/operations/formatChanges.ts";
+export { listGeneratedParts } from "#project/sync/operations/listGeneratedParts.ts";
 export { listSyncOptions } from "#project/sync/operations/listSyncOptions.ts";
 export { readGeneratedKeys } from "#project/sync/operations/readGeneratedKeys.ts";
+export { readSyncRecord } from "#project/sync/operations/readSyncRecord.ts";
 export { reportSyncResults } from "#project/sync/operations/reportSyncResults.ts";
 export { runSync } from "#project/sync/operations/runSync.ts";
 export { settleChanges } from "#project/sync/operations/settleChanges.ts";

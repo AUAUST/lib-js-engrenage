@@ -230,6 +230,32 @@ describe("syncTsconfigFiles", () => {
     expect(compilerOptions.jsx).toBe("preserve");
   });
 
+  test("drops the record of a tsconfig sync no longer writes", async () => {
+    const { project, config } = await createProject(
+      {
+        environments: {
+          src: {
+            tsconfig: {
+              compilerOptions: { jsx: "preserve" },
+            },
+          },
+        },
+      },
+      {
+        ...files,
+        ".engrenage/sync.json": JSON.stringify({
+          "tsconfig.src.json#compilerOptions": ["jsx"],
+        }),
+      },
+    );
+
+    await config.context.filesystem.flush();
+
+    expect(JSON.parse(project.read(".engrenage/sync.json"))).toEqual({
+      "src/tsconfig.json#compilerOptions": ["jsx"],
+    });
+  });
+
   test("keeps a dropped compilerOptions entry that sync manages itself", async () => {
     const { project, config } = await createProject(
       {

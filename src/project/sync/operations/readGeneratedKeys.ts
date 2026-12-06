@@ -1,6 +1,4 @@
-import { parseJson } from "#foundation/json";
-import { validate } from "#foundation/options";
-import { syncRecordSchema } from "#project/sync/config/schemas/syncRecordSchema.ts";
+import { readSyncRecord } from "#project/sync/operations/readSyncRecord.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -11,13 +9,7 @@ export async function readGeneratedKeys(
   config: LoadedConfig,
   part: string,
 ): Promise<readonly string[] | undefined> {
-  const resources = await config.resolve("resources");
+  const record = await readSyncRecord(config);
 
-  const path = resources.path("state.sync");
-
-  const content = await config.context.filesystem.read(path);
-
-  if (content !== undefined) {
-    return validate(syncRecordSchema, parseJson(content, path), path)[part];
-  }
+  return record[part];
 }
