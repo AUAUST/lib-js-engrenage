@@ -8,7 +8,6 @@ export { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTem
 export { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFiles.ts";
 export { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
 export { listStaleSkillFiles } from "#metalbrain/instructions/operations/listStaleSkillFiles.ts";
-export { migrateInstructionLocations } from "#metalbrain/instructions/operations/migrateInstructionLocations.ts";
 export { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 export { removeReferenceBlock } from "#metalbrain/instructions/operations/removeReferenceBlock.ts";
 export { resolveAgentReference } from "#metalbrain/instructions/operations/resolveAgentReference.ts";
@@ -32,12 +31,10 @@ export { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterCo
 export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
-export { listFormerReferences } from "#metalbrain/instructions/utils/listFormerReferences.ts";
 export { listInstructionHints } from "#metalbrain/instructions/utils/listInstructionHints.ts";
 export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
 export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";
 export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
-export { relocateInstructionReference } from "#metalbrain/instructions/utils/relocateInstructionReference.ts";
 export { renderFragment } from "#metalbrain/instructions/utils/renderFragment.ts";
 // @end

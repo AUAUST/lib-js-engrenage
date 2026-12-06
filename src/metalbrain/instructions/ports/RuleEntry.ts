@@ -13,8 +13,4 @@ export interface RuleEntry extends InstructionMetadata {
    * to every file without them.
    */
   readonly paths?: readonly string[];
-  /**
-   * Former names of the rule, whose installed files sync migrates to it.
-   */
-  readonly formerly?: readonly string[];
 }

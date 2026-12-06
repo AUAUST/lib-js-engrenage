@@ -114,13 +114,6 @@ export const attributionRules = freeze({
 } as const);
 
 /**
- * Rules engrenage no longer ships, whose blocks sync removes.
- */
-export const retiredRules = freeze([
-  `${engrenage}/${metalbrain}/rules/instructions.md`,
-] as const);
-
-/**
  * Instruction files when the config lists none.
  */
 export const defaultInstructionFiles = freeze([

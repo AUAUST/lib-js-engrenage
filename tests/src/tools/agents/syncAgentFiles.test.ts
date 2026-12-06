@@ -7,7 +7,6 @@ import { resolveAgentReference } from "@auaust/engrenage/future/metalbrain/instr
 import { syncAgentFiles } from "@auaust/engrenage/metalbrain";
 
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 import { getFixture } from "#tests/utils/getFixture.ts";
 
 const root = getFixture("agents");
@@ -162,92 +161,6 @@ describe("syncAgentFiles", () => {
 });
 
 describe("fragment fillers", () => {
-  test("moves a former skill directory and rewrites references to its former fragment", async () => {
-    const former = "@auaust/engrenage/agents/skills/issue-planning.md";
-    const current = "@auaust/engrenage/metalbrain/skills/planning.md";
-
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-      ".claude/skills/issue-planning/SKILL.md": `<!-- @reference ${former} -->\n<!-- @end -->\n`,
-      ".claude/agents/planner.md": `<!-- @reference ${former} -->\n<!-- @end -->\n`,
-    });
-
-    const config = await loadConfig(project.root);
-
-    const { filesystem } = config.context;
-
-    await syncAgentFiles(config);
-
-    expect(
-      await filesystem.exists(".claude/skills/issue-planning/SKILL.md"),
-    ).toBe(false);
-
-    expect(await filesystem.read(".claude/skills/planning/SKILL.md")).toContain(
-      `<!-- @reference ${current} -->`,
-    );
-
-    expect(await filesystem.read(".claude/agents/planner.md")).toContain(
-      `<!-- @reference ${current} -->`,
-    );
-  });
-
-  test("merges former rule files into the one rule that replaces them", async () => {
-    const rules = "@auaust/engrenage/agents/rules";
-
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-      ".claude/rules/agent-friction.md": `<!-- @reference ${rules}/agent-friction.md -->\n<!-- @end -->\n`,
-      ".claude/rules/debt-markers.md": `<!-- @reference ${rules}/debt-markers.md -->\n<!-- @end -->\n`,
-    });
-
-    const config = await loadConfig(project.root);
-
-    const { filesystem } = config.context;
-
-    await syncAgentFiles(config);
-
-    expect(await filesystem.exists(".claude/rules/agent-friction.md")).toBe(
-      false,
-    );
-
-    expect(await filesystem.exists(".claude/rules/debt-markers.md")).toBe(
-      false,
-    );
-
-    const merged = await filesystem.read(".claude/rules/agent-records.md");
-
-    expect(merged).toBe(
-      "<!-- @reference @auaust/engrenage/metalbrain/rules/agent-records.md -->\n<!-- @end -->\n",
-    );
-  });
-
-  test("removes a retired rule, keeping project lines", async () => {
-    const reference = "@auaust/engrenage/metalbrain/rules/instructions.md";
-
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-      ".claude/rules/instructions.md": `<!-- @reference ${reference} -->\n<!-- @end -->\n`,
-      ".claude/rules/local.md": `# Local\n\n<!-- @reference ${reference} -->\n<!-- @end -->\n`,
-    });
-
-    const config = await loadConfig(project.root);
-
-    const { filesystem } = config.context;
-
-    await syncAgentFiles(config);
-
-    expect(await filesystem.exists(".claude/rules/instructions.md")).toBe(
-      false,
-    );
-
-    expect(await filesystem.read(".claude/rules/local.md")).not.toContain(
-      reference,
-    );
-  });
-
   test("keeps a deleted extension default rule out", async () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module","repository":"github:acme/consumer"}',
@@ -304,16 +217,14 @@ describe("fragment fillers", () => {
     ).toBe("Intro\n\nProject line\n");
   });
 
-  test("removes the generated files of a former skill directory when the new one exists", async () => {
-    const former = "@auaust/engrenage/metalbrain/skills/issue-planning.md";
-    const current = "@auaust/engrenage/metalbrain/skills/planning.md";
+  test("moves the generated files of a skill to the directories named after it", async () => {
+    const reference = "@auaust/engrenage/metalbrain/skills/planning.md";
 
     const project = createTemporaryProject({
       "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-      ".claude/skills/issue-planning/SKILL.md": `<!-- @reference ${former} -->\n<!-- @end -->\n`,
-      ".claude/skills/issue-planning/notes.md": "keep\n",
-      ".claude/skills/planning/SKILL.md": `<!-- @reference ${current} -->\n<!-- @end -->\n`,
+      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] }, github: { planning: true } };',
+      ".claude/skills/plans/SKILL.md": `<!-- @reference ${reference} -->\n<!-- @end -->\n`,
+      ".claude/agents/plans.md": `<!-- @reference ${reference} -->\n<!-- @end -->\n`,
     });
 
     const config = await loadConfig(project.root);
@@ -322,124 +233,14 @@ describe("fragment fillers", () => {
 
     await syncAgentFiles(config);
 
-    expect(
-      await filesystem.read(".claude/skills/issue-planning/notes.md"),
-    ).toBe("keep\n");
+    await filesystem.flush();
 
     expect(
-      await filesystem.exists(".claude/skills/issue-planning/SKILL.md"),
-    ).toBe(false);
-  });
-
-  test.each([true, false])(
-    "carries skills synced before the planning data root moved, with github.planning %s",
-    async (planning) => {
-      const former = "@auaust/engrenage/extensions/tools/github/issues/planning/agents/skills/planning.md";
-      const current = "@auaust/engrenage/metalbrain/skills/planning.md";
-
-      const project = createTemporaryProject({
-        "package.json": '{"type":"module"}',
-        "engrenage.config.ts": `export default { agents: { preferred: ["claude"] }, github: { planning: ${planning} } };`,
-        ".claude/skills/planning/SKILL.md": `<!-- @reference ${former} -->\n<!-- @end -->\n`,
-        ".claude/agents/planner.md": `<!-- @reference ${former} -->\n<!-- @end -->\n`,
-        ".claude/skills/walking/SKILL.md": `<!-- @reference ${current.replace("planning.md", "walking.md")} -->\n<!-- @end -->\n`,
-      });
-
-      const config = await loadConfig(project.root);
-
-      const { filesystem } = config.context;
-
-      await syncAgentFiles(config);
-
-      if (!planning) {
-        return void expect(
-          await filesystem.glob([".claude/skills/*/*", ".claude/agents/*"]),
-        ).toEqual([]);
-      }
-
-      for (const [file, name] of [
-        [".claude/skills/planning/SKILL.md", "planning"],
-        [".claude/agents/planner.md", "planner"],
-      ] as const) {
-        const content = await filesystem.read(file);
-
-        expect(content).toContain(`<!-- @reference ${current} -->`);
-
-        expect(content).toMatch(
-          new RegExp(String.raw`^---\nname: ${name}\n`, "u"),
-        );
-      }
-    },
-  );
-
-  test("relocates references to the former instruction locations", async () => {
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-      "AGENTS.md": "# Agents\n\n<!-- @reference @auaust/engrenage/agents/sections/writing.md -->\n<!-- @end -->\n\n<!-- @reference ./local.md -->\n<!-- @end -->\n",
-      ".claude/rules/git.md": "<!-- @reference @auaust/engrenage/agents/rules/git.md -->\n<!-- @end -->\n",
-    });
-
-    const config = await loadConfig(project.root);
-
-    const { filesystem } = config.context;
-
-    await syncAgentFiles(config);
-
-    expect(await filesystem.read("AGENTS.md")).toBe(
-      "# Agents\n\n<!-- @reference @auaust/engrenage/metalbrain/sections/writing.md -->\n<!-- @end -->\n\n<!-- @reference ./local.md -->\n<!-- @end -->\n",
-    );
-
-    expect(await filesystem.read(".claude/rules/git.md")).toBe(
-      "<!-- @reference @auaust/engrenage/metalbrain/rules/git.md -->\n<!-- @end -->\n",
-    );
-  });
-
-  test("warns about a snippet overriding a former reference, leaving current ones silent", async () => {
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], snippetsDir: "snippets" } };',
-      "snippets/@auaust/engrenage/agents/rules/git.md": "Former\n",
-      "snippets/@auaust/engrenage/metalbrain/rules/word-caps.md": "Current\n",
-    });
-
-    const reporter = createTestReporter();
-
-    await syncAgentFiles(await loadConfig(project.root, { reporter }));
-
-    expect(reporter.warnings).toEqual([
-      'snippets/@auaust/engrenage/agents/rules/git.md overrides the former reference "@auaust/engrenage/agents/rules/git.md", which no marker names anymore: move it to snippets/@auaust/engrenage/metalbrain/rules/git.md',
-    ]);
-  });
-
-  test("merges the skills a skill replaces into it, with its agent", async () => {
-    const skills = "@auaust/engrenage/agents/skills";
-
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-      ".claude/skills/debt-harvesting/SKILL.md": `<!-- @reference ${skills}/debt-harvesting.md -->\n<!-- @end -->\n`,
-      ".claude/skills/scratchpad/SKILL.md": `<!-- @reference ${skills}/scratchpad.md -->\n<!-- @end -->\n`,
-      ".claude/agents/banker.md": `---\nname: banker\nmodel: haiku\n---\n\n<!-- @reference ${skills}/debt-harvesting.md -->\n<!-- @end -->\n`,
-      ".claude/agents/scratcher.md": `---\nname: scratcher\n---\n\n<!-- @reference ${skills}/scratchpad.md -->\n<!-- @end -->\n`,
-    });
-
-    const config = await loadConfig(project.root);
-
-    const { filesystem } = config.context;
-
-    await syncAgentFiles(config);
-
-    expect(
-      await filesystem.glob([".claude/skills/*/*", ".claude/agents/*"]),
+      await filesystem.glob([".claude/skills/*/SKILL.md", ".claude/agents/*"]),
     ).toEqual([
-      ".claude/skills/curation/SKILL.md",
-      ".claude/skills/curation/dispatching.md",
+      ".claude/agents/planner.md",
+      ".claude/skills/planning/SKILL.md",
     ]);
-
-    expect(await filesystem.read(".claude/skills/curation/SKILL.md")).toContain(
-      "@reference @auaust/engrenage/metalbrain/skills/curation.md",
-    );
   });
 
   test("removes the generated files of a skill no longer shipped, leaving the project's own skills", async () => {
@@ -449,6 +250,7 @@ describe("fragment fillers", () => {
       "package.json": '{"type":"module","repository":"github:acme/consumer"}',
       "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
       ".claude/skills/retired/SKILL.md": `<!-- @reference ${retired} -->\n<!-- @end -->\n`,
+      ".claude/skills/retired/notes.md": "Project notes\n",
       ".claude/agents/retiree.md": `<!-- @reference ${retired} -->\n<!-- @end -->\n`,
       ".claude/skills/scratchpad/SKILL.md": "User owned skill\n",
       ".claude/agents/mine.md": "User owned agent\n",
@@ -464,6 +266,10 @@ describe("fragment fillers", () => {
 
     expect(
       await filesystem.glob([".claude/skills/**/*.*", ".claude/agents/*"]),
-    ).toEqual([".claude/agents/mine.md", ".claude/skills/scratchpad/SKILL.md"]);
+    ).toEqual([
+      ".claude/agents/mine.md",
+      ".claude/skills/retired/notes.md",
+      ".claude/skills/scratchpad/SKILL.md",
+    ]);
   });
 });

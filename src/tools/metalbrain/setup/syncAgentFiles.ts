@@ -16,9 +16,7 @@ import {
   getRuleReferences,
   getRuleTemplates,
   getSharedFiles,
-  listFormerReferences,
   listStaleSkillFiles,
-  migrateInstructionLocations,
   removeReferenceBlock,
   syncFrontmatter,
   type FragmentRenderer,
@@ -29,7 +27,6 @@ import {
   attributionRules,
   mainSharedDirectory,
   mainSharedFiles,
-  retiredRules,
 } from "#metalbrain/instructions/constants";
 import {
   backfillRecordCreation,
@@ -40,7 +37,7 @@ import { writeRecordIndex } from "#metalbrain/records";
 import {
   getSkillTemplates,
   hasPreferredAgents,
-  migrateSkillFiles,
+  placeSkillFiles,
   type ResolvedAgents,
 } from "#metalbrain/runtimes";
 import { skillFileName } from "#metalbrain/runtimes/constants";
@@ -122,47 +119,6 @@ async function removeInactiveRules(config: {
   }
 }
 
-async function removeRetiredRules(filesystem: Filesystem) {
-  const references = await getRuleReferences({ filesystem });
-
-  for (const reference of retiredRules) {
-    await removeRuleBlocks(filesystem, references, reference);
-  }
-}
-
-async function migrateFormerRules(config: {
-  filesystem: Filesystem;
-  instructions: InstructionRegistry;
-  renderer: FragmentRenderer;
-}) {
-  const [
-    references,
-    templates,
-  ] = await Promise.all([getRuleReferences(config), getRuleTemplates(config)]);
-
-  for (const template of templates) {
-    const { file, reference } = template;
-
-    for (const former of listFormerReferences(template)) {
-      for (const found of references.get(former) ?? []) {
-        const content = await config.filesystem.read(found);
-
-        // @debt a former rule file merged into an existing one loses the project lines it holds outside its block; sync could report them instead
-        if (content !== undefined && !(await config.filesystem.exists(file))) {
-          await config.filesystem.write(
-            file,
-            content
-              .split(formatReferenceMarker(former))
-              .join(formatReferenceMarker(reference)),
-          );
-        }
-
-        await config.filesystem.remove(found);
-      }
-    }
-  }
-}
-
 async function removeStaleSkillFiles(
   filesystem: Filesystem,
   skillFile: File,
@@ -233,18 +189,7 @@ export async function syncAgentFiles(loaded: LoadedConfig) {
     return;
   }
 
-  await migrateInstructionLocations({
-    filesystem: config.filesystem,
-    reporter: config.reporter,
-    instructionFiles: config.agents.instructionFiles,
-    snippetsDir: config.agents.snippetsDir,
-  });
-
-  await migrateSkillFiles(config);
-
-  await migrateFormerRules(config);
-
-  await removeRetiredRules(config.filesystem);
+  await placeSkillFiles(config);
 
   await migrateBacklogCategories(
     config.filesystem,

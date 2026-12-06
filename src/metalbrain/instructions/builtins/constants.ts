@@ -128,7 +128,6 @@ export const builtInInstructions = freeze([
     category: "workflow",
     default: true,
     paths: [".ai/issues/**", ".ai/backlog/**"],
-    formerly: ["budgets"],
   },
   {
     kind: "rule",
@@ -162,7 +161,6 @@ export const builtInInstructions = freeze([
     name: "agent-records",
     category: "workflow",
     default: true,
-    formerly: ["agent-friction", "debt-markers", "discarded-solutions"],
   },
   {
     kind: "rule",
@@ -227,7 +225,6 @@ export const builtInInstructions = freeze([
     name: "planning",
     category: "workflow",
     when: isPlanning,
-    formerly: ["issue-planning"],
     agent: {
       name: "planner",
       description: "Planner subagent, never for direct requests. A planning session starts one to deepen an item over one agent's worth or tied to a Model-section contract.",
@@ -258,7 +255,6 @@ export const builtInInstructions = freeze([
     name: "implement",
     category: "workflow",
     invocation: "explicit",
-    formerly: ["issue-implementation"],
     agent: {
       name: "worker",
       description: "Worker that implements one specified change (an issue, a draft, a brief or a request), designing the code that delivers its end state, and stops to report when its specification cannot hold as written or its work reaches past what the specification settles. Dispatch it only when a skill you follow or the user asks for a worker; otherwise do the work yourself.",
@@ -275,7 +271,6 @@ export const builtInInstructions = freeze([
     category: "workflow",
     invocation: "explicit",
     when: isPlanning,
-    formerly: ["issue-walking"],
   },
   {
     kind: "skill",
@@ -314,7 +309,6 @@ export const builtInInstructions = freeze([
     kind: "skill",
     name: "curation",
     category: "workflow",
-    formerly: ["scratchpad", "debt-harvesting", "backlog-handling"],
   },
   {
     kind: "skill",

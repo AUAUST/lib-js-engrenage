@@ -32,7 +32,7 @@ entries:
   - id: BL-9cfc6b
     title: Nothing checks that fragments name existing skills
     why: renaming `issue-implementation` to `implement` left references in `walking.md` and `planning.md` that only a grep caught.
-    want: sync fails on a fragment naming a skill that does not exist or appears only in a `formerly` list.
+    want: sync fails on a fragment naming a skill that does not exist.
     created: 2026-11-22T00:00:00Z
   - id: BL-995865
     title: Nothing checks references between shared skill files
@@ -72,7 +72,7 @@ entries:
       - src/metalbrain/runtimes/operations/checkAgents.ts:26
       - src/metalbrain/runtimes/operations/getSkillTemplates.ts:73
       - src/metalbrain/runtimes/operations/getSkillTemplates.ts:140
-      - src/metalbrain/runtimes/operations/migrateSkillFiles.ts:248
+      - src/metalbrain/runtimes/operations/placeSkillFiles.ts:156
       - src/metalbrain/runtimes/utils/createDispatchEnvironment.ts:5
       - src/metalbrain/runtimes/config/schemas/skillSchema.ts:36
     why: directories, frontmatter keys, agent file format, session variables and tool names are hand-coded for Claude, so a contributed runtime gets a bare name-and-description shape and leaks variables.

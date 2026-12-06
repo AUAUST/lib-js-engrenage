@@ -461,11 +461,13 @@
 - Collect each workspace's tests by its own `tests` options, and none of a workspace without an active tests environment (6b1679f1e)
 - Rename the `agents.budgets` config section `agents.wordCaps` (5fd1d6e62)
 - Rename the `word-budgets` sync check `word-caps` (5fd1d6e62)
-- Move `.engrenage/word-budgets.json` to `.engrenage/word-caps.json` on sync (5fd1d6e62)
+- Move! `.engrenage/word-budgets.json` to `.engrenage/word-caps.json` on sync (5fd1d6e62)
+  - Migrate: rename `.engrenage/word-budgets.json` to `.engrenage/word-caps.json`
 - Rename the `metalbrain/records` exports `BudgetFinding`, `BudgetKind`, `BudgetMode`, `Budgets` and `formatBudgetFinding` to `WordCapFinding`, `WordCapKind`, `WordCapMode`, `WordCaps` and `formatWordCapFinding` (5fd1d6e62)
 - Rename a record kind's `budget` key `wordCap` (5fd1d6e62)
 - Report texts over their word cap instead of their budget (5fd1d6e62)
-- Rename the `budgets` agent rule `word-caps`, moving `.claude/rules/budgets.md` on sync (5fd1d6e62)
+- Rename! the `budgets` agent rule `word-caps`, moving `.claude/rules/budgets.md` on sync (5fd1d6e62)
+  - Migrate: rename `.claude/rules/budgets.md` to `word-caps.md` and rewrite each `@reference` marker naming `rules/budgets.md` to `rules/word-caps.md`
 - Resolve each workspace through its own config, reached with `context.scope(dir)`: project keys resolve through the root, inherited keys over the root's values, the rest from the workspace's glob entry, preset and `.workspace.json` (4f3b920ed)
 - Let extensions declare each config key's `scope`: `project`, `scoped` or `inherited` (4f3b920ed)
 - Accept config keys in a `workspaces` glob entry, refusing project-only ones there and in `.workspace.json` (4f3b920ed)
@@ -999,7 +1001,8 @@
 - Join only overload signatures of the same function in the Prettier layout plugin (2479635f0)
 - Add `assertResolved` to `declareRecord` to check the resolved record (84db8dd85)
 - Fix the library publish workflow's release step failing when `changeset version` formats the changelog under pnpm's `verifyDepsBeforeRun` (0d1ea76bd)
-- Retire the instructions rule; sync deletes its installed copy (92455e339)
+- Retire! the instructions rule; sync deletes its installed copy (92455e339)
+  - Migrate: delete each `@reference` block naming `rules/instructions.md`, and `.claude/rules/instructions.md` once it holds nothing else
 - Name the unclassified directory as the cause of an unknown path in `auaust/import-specifiers`, instead of suggesting an editor reload (1fa8b05cb)
 - Sync pnpm's `verifyDepsBeforeRun: error` into `pnpm-workspace.yaml`, so every pnpm run fails on a stale install (e1b3ced40)
 - Find the workspace root's config from a pnpm workspace package (5d4efdddc)
@@ -1025,11 +1028,13 @@
 
 ### Minor Changes
 
-- Rename the `issue-implementation` skill to `implement`, migrating installed copies (1773bd908)
+- Rename! the `issue-implementation` skill to `implement`, migrating installed copies (1773bd908)
+  - Migrate: rename `.claude/skills/issue-implementation` to `implement` and rewrite each `@reference` marker naming `skills/issue-implementation.md` to `skills/implement.md`
 - Let the worker implement a GitHub issue, a local issue draft, a caller's brief or a request the user invokes it with (1773bd908)
 - Install the `implement` skill without the GitHub planning extension (1773bd908)
 - Commit a user-invoked implementation at each coherent state, and leave a dispatched worker's work to its caller outside `Checkpoint:` lines (1773bd908)
-- Ship every agent instruction fragment under `@auaust/engrenage/metalbrain/<kind>/`, replacing `agents/<kind>/` and `extensions/<name>/agents/<kind>/` (a195b5eda)
+- Ship! every agent instruction fragment under `@auaust/engrenage/metalbrain/<kind>/`, replacing `agents/<kind>/` and `extensions/<name>/agents/<kind>/` (a195b5eda)
+  - Migrate: rewrite each `@reference` marker naming `@auaust/engrenage/agents/<kind>/` or `@auaust/engrenage/extensions/<name>/agents/<kind>/` to `@auaust/engrenage/metalbrain/<kind>/`, and move the snippets of `agents.snippetsDir` at those paths alike
 - Rewrite `@reference` markers naming the former locations on sync (a195b5eda)
 - Warn about each `agents.snippetsDir` snippet still at a former location (a195b5eda)
 - Gate a shipped fragment on an active extension through its `extension` frontmatter key (a195b5eda)
@@ -1106,12 +1111,14 @@
 - Add `walk check --depth <n|all>`, holding nested plans past that depth out of the ready set, and a walk depth mode (cb0da4c21)
 - Default the walk pool to 3 leaves, also set by `K = <n>` (cb0da4c21)
 - Reshape the tree around an issue nobody can settle, through a fresh consultant moving independent issues ahead of it (cb0da4c21)
-- Merge the `agent-friction`, `debt-markers` and `discarded-solutions` rules into `agent-records`; sync migrates existing rule files (aaec29bf0)
+- Merge! the `agent-friction`, `debt-markers` and `discarded-solutions` rules into `agent-records`; sync migrates existing rule files (aaec29bf0)
+  - Migrate: replace `.claude/rules/agent-friction.md`, `debt-markers.md` and `discarded-solutions.md` with `.claude/rules/agent-records.md` holding the `@reference` block of `rules/agent-records.md`, keeping their project lines
 - Support `formerly` on agent rules, so sync renames and merges a project's former rule files (aaec29bf0)
 - Load the `project-map` rule only for files of the mapped environments (aaec29bf0)
 - Move the instruction-writing rules and the word budgets out of `AGENTS.md` into the path-scoped `instructions` and `budgets` rules (aaec29bf0)
 - Condense the Precedence, Decision protocol, Analysis and Implementation sections (aaec29bf0)
-- Replace the `scratchpad`, `debt-harvesting` and `backlog-handling` skills and their `scratcher`, `banker` and `backlogger` agents with one `curation` skill and its gated `curator` agent, which also harvests code clones and friction and reconciles the backlog with open issues (d041a6720)
+- Replace! the `scratchpad`, `debt-harvesting` and `backlog-handling` skills and their `scratcher`, `banker` and `backlogger` agents with one `curation` skill and its gated `curator` agent, which also harvests code clones and friction and reconciles the backlog with open issues (d041a6720)
+  - Migrate: delete the `scratchpad`, `debt-harvesting` and `backlog-handling` skill directories and the `scratcher`, `banker` and `backlogger` agent files engrenage generated, then run `pnpm metalbrain agents skills add curation`
 - Drop the debt backlog `.ai/debt.md` and the `budgets.debtEntry` config key: debt entries go to the backlog category owning the code (d041a6720)
 - Allow any gated agent role in Codex profiles (d041a6720)
 - **Breaking:** primitive-kit support is removed. The `prefer-primitive-kit.md` agent rule leaves consumers' synced rules, `prefer-toolkit.md` no longer mentions primitive-kit, and the `noPrimitiveKitRoot` ESLint convention is gone: remove it from `performance` options. (30bcc4de5)
@@ -1383,7 +1390,8 @@
 ### Minor Changes
 
 - Report inverted comparisons such as `!(a !== b)` with `sonarjs/no-inverted-boolean-check`, and autofix negated equalities to the opposite operator; negated relations stay unfixed since inverting them changes results with `NaN` (141bf5852)
-- Rename the `issue-planning` and `issue-walking` skills to `planning` and `walking`; `sync agents` moves the former skill directories and rewrites references to their former fragments, from a skill's new `formerly` frontmatter list (24ab536d0)
+- Rename! the `issue-planning` and `issue-walking` skills to `planning` and `walking`; `sync agents` moves the former skill directories and rewrites references to their former fragments, from a skill's new `formerly` frontmatter list (24ab536d0)
+  - Migrate: rename `.claude/skills/issue-planning` and `issue-walking` to `planning` and `walking`, and rewrite each `@reference` marker naming `skills/issue-planning.md` or `skills/issue-walking.md` to `skills/planning.md` or `skills/walking.md`
 - `planning walk check` prints the tree parent first and reports the ready set, every issue actionable in turn (all of a segment's open leaves, the first open item of a sequence), before the next issue (58bd25ba7)
 
 ### Patch Changes

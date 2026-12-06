@@ -16,10 +16,6 @@ export interface SkillEntry extends InstructionMetadata {
    */
   readonly invocation?: "explicit" | "implicit";
   /**
-   * Former names of the skill, whose installed files sync migrates to it.
-   */
-  readonly formerly?: readonly string[];
-  /**
    * The subagent the skill defines; none without it.
    */
   readonly agent?: SkillAgent;

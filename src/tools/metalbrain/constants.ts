@@ -76,7 +76,6 @@ export const instructionEntry: StandardSchemaV1 = looseObject({
   when: optional(function_()),
   paths: optional(array(string())),
   invocation: optional(picklist(["explicit", "implicit"])),
-  formerly: optional(array(string())),
 });
 
 /**

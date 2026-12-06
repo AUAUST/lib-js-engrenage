@@ -7,8 +7,6 @@ import { createTestReporter } from "#tests/utils/createTestReporter.ts";
 
 const capsFile = ".engrenage/word-caps.json";
 
-const formerCapsFile = ".engrenage/word-budgets.json";
-
 async function check(files: Record<string, string>) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ name: "project", type: "module" }),
@@ -32,11 +30,7 @@ async function check(files: Record<string, string>) {
 
   const caps: unknown = JSON.parse((await filesystem.read(capsFile)) ?? "");
 
-  return {
-    failure,
-    caps,
-    former: await filesystem.exists(formerCapsFile),
-  };
+  return { failure, caps };
 }
 
 describe("checkWordCaps", () => {
@@ -107,25 +101,5 @@ describe("checkWordCaps", () => {
       "main": 5,
       "rule:scoped": 4,
     });
-  });
-
-  test("moves the caps of the former word-budgets file to word-caps", async () => {
-    const { failure, caps, former } = await check({
-      [formerCapsFile]: JSON.stringify({
-        "agent:worker": 7,
-        "main": 5,
-        "rule:scoped": 4,
-      }),
-    });
-
-    expect(failure).toBeUndefined();
-
-    expect(caps).toEqual({
-      "agent:worker": 7,
-      "main": 5,
-      "rule:scoped": 4,
-    });
-
-    expect(former).toBe(false);
   });
 });

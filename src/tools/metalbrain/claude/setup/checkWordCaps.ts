@@ -15,10 +15,7 @@ import {
   mainRole,
 } from "#metalbrain/runtimes/constants";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
-import {
-  formerWordCapsFile,
-  wordCapsFile,
-} from "#tools/metalbrain/claude/constants";
+import { wordCapsFile } from "#tools/metalbrain/claude/constants";
 import type { File } from "#types";
 
 const wordCapsSchema = record(string(), pipe(number(), integer(), minValue(0)));
@@ -143,38 +140,13 @@ function sortRoles(roles: WordCaps): WordCaps {
   );
 }
 
-async function readWordCaps({
-  filesystem,
-}: LoadedConfig["context"]): Promise<string | undefined> {
-  const content = await filesystem.read(wordCapsFile);
-
-  const former = await filesystem.read(formerWordCapsFile);
-
-  if (former == null) {
-    return content;
-  }
-
-  if (content != null) {
-    throw new Error(
-      `${formerWordCapsFile} and ${wordCapsFile} both exist: keep the caps in ${wordCapsFile}, then delete ${formerWordCapsFile}`,
-    );
-  }
-
-  await filesystem.write(wordCapsFile, former);
-
-  await filesystem.remove(formerWordCapsFile);
-
-  return former;
-}
-
 /**
  * Caps in `.engrenage/word-caps.json` each Claude role's words loaded
  * at start, and each rule with `paths` sync does not generate, as
  * `rule:<path under the rules directory>`: seeds the file and each missing rule
  * cap, lowers caps and drops gone keys. Does nothing unless `claude` is preferred.
  *
- * @throws {Error} When a role or rule exceeds its word cap, a role has none,
- * or both cap files exist.
+ * @throws {Error} When a role or rule exceeds its word cap, or a role has none.
  */
 export async function checkWordCaps(config: LoadedConfig): Promise<void> {
   const { context } = config;
@@ -189,7 +161,7 @@ export async function checkWordCaps(config: LoadedConfig): Promise<void> {
 
   const measured = { ...(await measureRoles(context)), ...rules };
 
-  const content = await readWordCaps(context);
+  const content = await context.filesystem.read(wordCapsFile);
 
   if (content == null) {
     return void (await context.filesystem.write(

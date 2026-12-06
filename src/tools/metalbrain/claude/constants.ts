@@ -8,11 +8,6 @@ import type { File } from "#types";
 export const wordCapsFile = `${stateDirectory}/word-caps.json` satisfies File;
 
 /**
- * Path the word caps had before; sync moves a file found there to `wordCapsFile`.
- */
-export const formerWordCapsFile = `${stateDirectory}/word-budgets.json` satisfies File;
-
-/**
  * Sync target writing the Claude settings and checking word caps.
  */
 export const claudeTarget = "claude";

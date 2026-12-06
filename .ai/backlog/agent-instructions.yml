@@ -48,11 +48,10 @@ entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently
     sites:
-      - src/tools/metalbrain/setup/syncAgentFiles.ts:81
-      - src/tools/metalbrain/setup/syncAgentFiles.ts:134
-      - src/tools/metalbrain/setup/syncAgentFiles.ts:227
-      - src/metalbrain/instructions/operations/migrateInstructionLocations.ts:35
-    why: removed extensions leave rules installed; merged former rules lose project lines; upgrades confuse deleted and new default rules; external former markers stay unresolved.
+      - src/tools/metalbrain/setup/syncAgentFiles.ts:70
+      - src/tools/metalbrain/setup/syncAgentFiles.ts:108
+      - src/tools/metalbrain/setup/syncAgentFiles.ts:226
+    why: removed extensions leave rules installed; a project file at a wanted rule path keeps it out; upgrades confuse deleted and new default rules.
     want: "sync reports or fails each. Related: #699."
     created: 2026-11-22T00:00:00Z
   - id: BL-2130b9

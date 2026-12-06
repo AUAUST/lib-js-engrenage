@@ -49,7 +49,7 @@ export { findShellTrap } from "#metalbrain/runtimes/operations/findShellTrap.ts"
 export { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 export { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
 export { listAgentSessions } from "#metalbrain/runtimes/operations/listAgentSessions.ts";
-export { migrateSkillFiles } from "#metalbrain/runtimes/operations/migrateSkillFiles.ts";
+export { placeSkillFiles } from "#metalbrain/runtimes/operations/placeSkillFiles.ts";
 export { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun.ts";
 export { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
 export { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeAgentMeta.ts";
