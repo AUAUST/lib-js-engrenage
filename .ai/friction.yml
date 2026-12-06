@@ -1461,3 +1461,8 @@ entries:
     tried: engrenage sync and full gate in the main checkout
     stopped: sync added their barrel lines, gate failed on them; reverted the barrels, reported the rest
     created: 2026-12-06T11:27:43Z
+  - id: FR-b8db5e
+    subject: git tests time out in commit gate
+    tried: commit gate vitest on git tool tests
+    stopped: hashTrees, listChangedLines, listLocalFiles hit 5s timeout under load; pass alone in 4s; retried commit
+    created: 2026-12-06T11:31:24Z

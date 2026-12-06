@@ -8,7 +8,7 @@
 - Change! the `changelog` of `.changeset/config.json` to that formatter in `engrenage sync` where it names `@changesets/cli/changelog`, `@changesets/changelog-github` or nothing (681ef8955)
   - Migrate:
     1. Rewrite each pending `.changeset/*.md` summary as `- <Verb> <change>` lines, which `changeset version` now requires
-    2. Rewrite each `CHANGELOG.md` in the GitHub format to one `- <change> (<9-character hash>)` line per summary line, dropping links, author credits and blank lines between changes
+    2. Rewrite each `CHANGELOG.md` by judgment, whatever its former format: one `- <Verb>[!] <change> (<hash>)` line per change, `!` on each break, a `Migrate:` note where consumers must act
     3. Remove `@changesets/changelog-github` from the dependencies
 - Remove! the `renamed` and `removed` options of `declareObject` from `@auaust/engrenage/extensions` (83c9d8b1c)
 - Remove the config errors naming the replacement of a renamed or removed key, such as `agents.budgets`, `github.protocol` or `presets`: such a key fails as an unknown key (83c9d8b1c)
