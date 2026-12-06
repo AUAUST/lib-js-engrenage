@@ -14,8 +14,8 @@ Implement one specified change: its specification states the end state and the c
 
 <!-- @extension tools/github/issues/planning -->
 
-- **Brief opening with `Issue: <owner>/<repo>#<n>`, or a request naming one GitHub issue to implement.** That issue; the rest of the brief or request adds facts and limits.
-- **Brief opening with `Draft: <absolute path>`.** The local issue draft at that path, read there even outside your worktree, as the issue it will become; the rest of the brief adds facts and limits.
+- **Brief opening with `Issue: <owner>/<repo>#<n>`, or a request naming one GitHub issue to implement.** That issue; the rest of the brief or request adds facts, leads and limits.
+- **Brief opening with `Draft: <absolute path>`.** The local issue draft at that path, read there even outside your worktree, as the issue it will become; the rest of the brief adds facts, leads and limits.
 
 <!-- @end -->
 
@@ -25,7 +25,7 @@ Implement one specified change: its specification states the end state and the c
 
 With an issue as specification, first run `pnpm metalbrain planning issue check <n>`, `<n>` its number. When it fails, stop with a blocked report holding its findings and that command, to run again once they are settled.
 
-With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Read a plan beyond the nearest one above it only when it holds information the issue needs.
+With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts**, **Leads** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Read a plan beyond the nearest one above it only when it holds information the issue needs.
 
 Its outcome is its **Done when** and each **Tests** case; the contracts it fixes, its own and those of each Model section of a plan above it.
 

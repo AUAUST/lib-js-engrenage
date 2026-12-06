@@ -260,3 +260,13 @@ entries:
     leads:
       - shape asked the smallest model for gatherers while .claude/agents/gatherer.md pinned sonnet (condense audit, before 2026-12-06)
     created: 2026-12-06T10:55:00Z
+  - id: BL-29001e
+    title: Record field descriptions keep the retired Fact and Lead wording
+    sites:
+      - src/metalbrain/records/constants.ts
+    want: Align both descriptions to Definitions › Fact and Lead
+    facts:
+      - A Fact holds without a commit, date or session; a Lead is an observation or marked suspicion (Definitions)
+    leads:
+      - facts description says "true read out of any context" and leads description omits marked suspicions, at working tree after 53f1aa0e7
+    created: 2026-12-06T12:47:16Z

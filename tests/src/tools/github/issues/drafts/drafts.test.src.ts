@@ -236,11 +236,11 @@ blockedBy: []
 
 ## Facts
 
-<!-- Facts only for inputs this issue's work and its sub-issues' rest on that hold read out of any context and whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise. -->
+<!-- Facts only for inputs this issue's work and its sub-issues' rest on that hold without a commit, date or session and whatever any decision says, beyond its ancestors' facts, which hold here too; delete it otherwise. -->
 
 ## Leads
 
-<!-- Leads only for observations steering this issue's work, to check or weigh, never binding: state at a commit or date, code that exists, work done or planned, each naming where and when it was observed and what it bears on; delete it otherwise. -->
+<!-- Leads only for statements steering this issue's work that need a commit, date or session to hold, and suspicions marked as such, to check or weigh, never binding: code beside the work or supporting it, never the code it acts on, which **Context** holds; each naming where and when it was observed or what raised it, and what it bears on; delete it otherwise. -->
 
 ## Decisions
 
@@ -578,7 +578,7 @@ Compass: the segment
     const content = await config.context.filesystem.read(file);
 
     expect(content).toMatch(
-      /## Leads\n\n<!-- Leads only for observations steering[^\n]*-->\n\n## Decisions\n[\s\S]*## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
+      /## Leads\n\n<!-- Leads only for statements steering[^\n]*-->\n\n## Decisions\n[\s\S]*## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
     );
 
     const { lines } = await checkIssues(config, ["new-fresh"], "worker");

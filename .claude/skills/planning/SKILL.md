@@ -96,7 +96,7 @@ Investigate every question in every source it touches, by the analysis method in
 
 Extract a part of a plan into its own plan when its compass, design and decisions hold without reading the rest of the plan. When unsure, propose the extraction with the part's scope.
 
-- Move into it every fact only its part uses; link with their gist the facts it shares with other plans.
+- Move into it every fact and lead only its part uses; link with their gist the facts and leads it shares with other plans.
 - Other plans treat it as a task: one Roadmap entry, never expanded, with a gist stating what it contributes there.
 
 ## Inner pass

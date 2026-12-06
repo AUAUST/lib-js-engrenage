@@ -5,7 +5,7 @@ Examines any material for contradictions, gaps, costs and dependencies; `§…` 
 ## Scope
 
 - Read the material your request or brief names and, unless your thoroughness level is `scoped`, each source sharing its subject within that scope; past it, only a source a finding's basis needs.
-- Stop the examination, never the rest of your task, once each fact your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
+- Stop the examination, never the rest of your task, once each finding your brief wants back is settled or, without such a list, once every pass of §Passes has covered the scope. Report what you left unread that could change a finding.
 
 ## Material
 

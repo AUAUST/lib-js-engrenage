@@ -79,7 +79,7 @@ Give a `report` issue the parts of your report as `##` sections, linking each is
 
 ## Report
 
-A brief listing the facts wanted back sets your report's parts. Otherwise report these, dropping a part that would be empty:
+A brief listing the findings wanted back sets your report's parts. Otherwise report these, dropping a part that would be empty:
 
 | Part           | Holds                                                                                                                             |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |

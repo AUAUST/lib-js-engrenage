@@ -90,6 +90,7 @@ agents:
     - BL-da6745
     - BL-cb7d46
     - BL-1d9675
+    - BL-29001e
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:

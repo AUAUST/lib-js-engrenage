@@ -21,7 +21,7 @@ const pendingPlanningPatterns = [
   /^(?:create|write|file|open|plan|split|break)\b.*\b(?:sub-?issues?|tasks)\b/i,
 ] as const;
 
-const conversion = "state what they make true under **Done when**, move the code state they verified into **Leads**, and drop the procedure";
+const conversion = "state what they make true under **Done when**, move the code state they verified into **Context** where the work acts on it, otherwise into **Leads**, and drop the procedure";
 
 function getRank(contract: IssueContract, name: string) {
   const index = contract.sections.indexOf(name);

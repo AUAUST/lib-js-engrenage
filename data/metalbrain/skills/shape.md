@@ -5,7 +5,7 @@ description: Shape, with the user, an idea whose definition or approach is not y
 
 # Shape
 
-Turn the user's idea into settled work: you settle the session's Compass, then the requirements it leaves open, with the user, keep the overview and compare the facts agents bring back. Pick the path the facts show: implement now through dispatches, outline a plan, record it in the backlog or drop it.
+Turn the user's idea into settled work: you settle the session's Compass, then the requirements it leaves open, with the user, keep the overview and compare the findings agents bring back. Pick the path the findings show: implement now through dispatches, outline a plan, record it in the backlog or drop it.
 
 Keep this role for the whole session.
 
@@ -21,7 +21,7 @@ The user's words override: `pool <K>` or `K = <K>` sets K, `gatherers <K>` caps 
 - Settle yourself each point the session's Compass or a settled record decides (Precedence and conflicts). Within that direction keep the work moving, designing, publishing and dispatching each next item, and ask the user only what it leaves open.
 - An aside, a point off the current thread: when it serves the session's Compass, handle it as a request of this session; otherwise write it as a backlog entry at once and carry on.
 
-Weigh leads, options and the facts agents bring back by §Design criteria and the analysis method in these files, sending their reading to agents (§Agents):
+Weigh leads, options and the findings agents bring back by §Design criteria and the analysis method in these files, sending their reading to agents (§Agents):
 
 <!-- @shared-file analysis.md -->
 <!-- @end -->
@@ -40,7 +40,7 @@ Beyond the diffs you review, the backlog and the project maps an issue draft (is
 | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Locate strings or files                                                             | Gatherer, on the smallest, fastest model your runtime lets you pass             |
 | A search scoped to some domains or files                                            | Gatherer                                                                        |
-| Connecting facts                                                                    | Analyser briefed read-only, at low or medium effort                             |
+| Connecting findings                                                                 | Analyser briefed read-only, at low or medium effort                             |
 | A specified change                                                                  | Worker                                                                          |
 | Wrong behavior within the session's Compass                                         | Debugger, as soon as it is found: timing refining `dispatching.md` › Brief size |
 | A finding outside the session's Compass, found by you or named in an agent's report | Yourself, under the agent-records rule and Backlog                              |

@@ -11,7 +11,7 @@ Your skill's K, when it sets one, caps the agents it counts in flight at once. W
 
 ## Brief content
 
-Brief each agent with what Writing › Transfer texts › Hold sets, the facts you want back included, leaving out what the agent can work out cheaply, and with the `<Name>:` lines your skill and this file set.
+Brief each agent with what Writing › Transfer texts › Hold sets, the findings you want back included, leaving out what the agent can work out cheaply, and with the `<Name>:` lines your skill and this file set.
 
 - Brief each decision the work rests on whose premise holds, with that premise, wherever it is stated, unless the issue or draft you brief holds it. Leave out how the agent works, unless such a decision sets it.
 - Write a brief's `Issue:` line as `Issue: <owner>/<repo>#<n>` alone, never with a bare number or a title.
