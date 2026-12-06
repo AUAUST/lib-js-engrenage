@@ -51,6 +51,9 @@ function argumentRow(argument: HelpArgument, depth: number): TableRow {
 
 function factRows(facts: HelpFacts, depth: number): TableRow[] {
   return [
+    ...(facts.consider === undefined
+      ? []
+      : [{ cells: ["consider", facts.consider], depth }]),
     ...(facts.aliases.length > 0
       ? [{ cells: ["aliases", join(facts.aliases, ", ")], depth }]
       : []),

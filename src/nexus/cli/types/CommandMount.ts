@@ -14,6 +14,10 @@ export interface CommandMount {
    */
   readonly origin: string;
   /**
+   * Whether the command it loads is plumbing, whatever its declaration states.
+   */
+  readonly plumbing: boolean;
+  /**
    * Checks whether the command is available, without loading its declaration.
    *
    * @returns The reason it is unavailable, or `undefined` when it is available.

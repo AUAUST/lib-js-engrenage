@@ -1474,3 +1474,8 @@ entries:
     tried: npx prettier --check on rule sources
     stopped: npm refused on devEngines; left formatting to the gate
     created: 2026-12-06T12:21:41Z
+  - id: FR-4480fa
+    subject: worktree guard reads grep pattern "source" as shell source
+    tried: grep -rn "source" over src files
+    stopped: guard refused the call as unverifiable git; reran grep without the word
+    created: 2026-12-06T12:53:54Z

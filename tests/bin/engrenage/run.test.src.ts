@@ -47,10 +47,14 @@ describe("engrenage run", () => {
     expect(process.exitCode).toBe(7);
   });
 
-  test("lists the programs, never the domains they share", async () => {
+  test("lists the programs on --plumbing, never the domains they share", async () => {
     useScripts();
 
     await run("--help");
+
+    expect(printed()).not.toContain("Runs the project script.");
+
+    await run("--help", "--plumbing");
 
     expect(printed()).toContain("Runs the project script.");
     expect(printed()).not.toContain("seeds");

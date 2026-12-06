@@ -10,7 +10,7 @@ import type { OptionDeclaration, RunOptionValues } from "#nexus/cli/types";
  * @pure
  */
 export function readRunOptions(
-  [silent, quiet, verbose, debug, output, timings]: ReturnType<
+  [silent, quiet, verbose, debug, output, timings, plumbing]: ReturnType<
     typeof createRunOptions
   >,
   values: ReadonlyMap<OptionDeclaration, unknown>,
@@ -24,5 +24,6 @@ export function readRunOptions(
     debug: values.has(debug) ? true : undefined,
     output: isString(scenario) ? scenario : undefined,
     timings: values.has(timings) ? true : undefined,
+    plumbing: values.has(plumbing) ? true : undefined,
   });
 }

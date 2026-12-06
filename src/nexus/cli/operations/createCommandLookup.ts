@@ -5,6 +5,7 @@ import { capitalize } from "@auaust/toolkit/string";
 
 import { loadLazy } from "#foundation/modules";
 import { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
+import { splitSettled } from "#nexus/cli/utils/splitSettled.ts";
 import type {
   CommandDeclaration,
   CommandEntry,
@@ -178,25 +179,8 @@ async function loadMount(
     ...loaded,
     name: mount.name,
     aliases: mount.aliases,
+    plumbing: mount.plumbing || loaded.plumbing,
   });
-}
-
-function splitSettled<Value>(results: readonly PromiseSettledResult<Value>[]): {
-  readonly values: readonly Value[];
-  readonly failures: readonly unknown[];
-} {
-  const values: Value[] = [];
-  const failures: unknown[] = [];
-
-  for (const result of results) {
-    if (result.status === "fulfilled") {
-      values.push(result.value);
-    } else {
-      failures.push(result.reason);
-    }
-  }
-
-  return { values, failures };
 }
 
 function names({ name, aliases }: Pick<CommandEntry, "name" | "aliases">) {

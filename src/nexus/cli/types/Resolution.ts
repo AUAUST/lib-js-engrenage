@@ -27,6 +27,10 @@ interface ResolvedHelp {
   readonly kind: "help";
   readonly path: CommandPath;
   readonly declaration: CommandDeclaration;
+  /**
+   * Whether the command is plumbing, declared so or below a plumbing command.
+   */
+  readonly plumbing: boolean;
   readonly runOptions: RunOptionValues;
 }
 
@@ -51,7 +55,7 @@ interface ResolutionFailure {
    * The help to print with the errors: a group's own, when the path stops at it
    * without naming a command.
    */
-  readonly help?: Pick<ResolvedHelp, "path" | "declaration">;
+  readonly help?: Pick<ResolvedHelp, "path" | "declaration" | "plumbing">;
   /**
    * The scenario the deepest command of the path as far as it resolved
    * declaring one prints for.

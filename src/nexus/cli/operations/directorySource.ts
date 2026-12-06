@@ -72,7 +72,11 @@ function forwardExecutable(name: string, file: File): CommandDeclaration {
 async function mountDirectory(
   directory: Directory,
   name: string,
-  { entry, executable }: { entry: File; executable: File | undefined },
+  {
+    entry,
+    executable,
+    plumbing,
+  }: { entry: File; executable: File | undefined; plumbing: boolean },
 ): Promise<CommandMount | undefined> {
   const entryFile = join(directory, name, entry);
 
@@ -80,6 +84,7 @@ async function mountDirectory(
     return commandMount({
       name,
       origin: entryFile,
+      plumbing,
       load() {
         return loadProgramRoot(entryFile);
       },
@@ -96,6 +101,7 @@ async function mountDirectory(
     return commandMount({
       name,
       origin: executableFile,
+      plumbing,
       load() {
         return Promise.resolve(forwardExecutable(name, executableFile));
       },
@@ -115,6 +121,7 @@ export function directorySource({
   entry,
   executable,
   shadowable = false,
+  plumbing = false,
 }: {
   /**
    * Relative to the working directory, listed when the loader runs; a missing
@@ -136,6 +143,11 @@ export function directorySource({
    * instead of failing as a configuration error.
    */
   shadowable?: boolean;
+  /**
+   * Whether its commands are plumbing, like git's: help lists them only on
+   * `--plumbing` or under their own path.
+   */
+  plumbing?: boolean;
 }): CommandLoader {
   return async () => {
     const listed = isFunction(directories) ? await directories() : directories;
@@ -149,6 +161,7 @@ export function directorySource({
             return mountDirectory(directory, name, {
               entry,
               executable,
+              plumbing,
             });
           }),
         );

@@ -14,6 +14,8 @@ export function forwardingCommand({
   name,
   aliases = [],
   description,
+  consider,
+  plumbing = false,
   action,
 }: {
   /**
@@ -29,6 +31,15 @@ export function forwardingCommand({
    */
   description?: string;
   /**
+   * When to consider the command, which help prints beside its purpose.
+   */
+  consider?: string;
+  /**
+   * With `true`, the command serves other programs, like git's plumbing: help
+   * lists it only on `--plumbing`.
+   */
+  plumbing?: boolean;
+  /**
    * Loads the action, which receives every argument after the command's name.
    */
   action(): Promise<Loadable<(args: string[]) => unknown>>;
@@ -38,6 +49,8 @@ export function forwardingCommand({
     name,
     aliases: freeze([...aliases]),
     ...(description !== undefined && { description }),
+    ...(consider !== undefined && { consider }),
+    plumbing,
     action,
   });
 }

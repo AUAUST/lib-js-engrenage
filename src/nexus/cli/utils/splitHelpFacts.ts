@@ -60,6 +60,7 @@ export function splitHelpFacts(
   all: readonly HelpFacts[],
 ): HelpFacts & { readonly mounts: readonly HelpMount[] } {
   const description = readShared(all, (facts) => facts.description);
+  const consider = readShared(all, (facts) => facts.consider);
   const after = readShared(all, (facts) => facts.after);
 
   const shared = {
@@ -77,6 +78,8 @@ export function splitHelpFacts(
         facts.description !== undefined && {
           description: facts.description,
         }),
+      ...(consider === undefined &&
+        facts.consider !== undefined && { consider: facts.consider }),
       aliases: keepOwn(facts.aliases, shared.aliases),
       arguments: keepOwn(facts.arguments, shared.arguments),
       options: keepOwn(facts.options, shared.options),
@@ -87,6 +90,7 @@ export function splitHelpFacts(
 
     const isEmpty = (
       own.description === undefined &&
+      own.consider === undefined &&
       own.after === undefined &&
       own.aliases.length +
         own.arguments.length +
@@ -119,6 +123,7 @@ export function splitHelpFacts(
 
   return freeze({
     ...(description !== undefined && { description }),
+    ...(consider !== undefined && { consider }),
     ...shared,
     ...(after !== undefined && { after }),
     mounts: freeze(

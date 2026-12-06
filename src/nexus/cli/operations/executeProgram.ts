@@ -59,7 +59,9 @@ async function execute(
   switch (resolution.kind) {
     case "failure": {
       if (resolution.help !== undefined) {
-        const { contract } = await describeHelp(program, resolution.help);
+        const { contract } = await describeHelp(program, resolution.help, {
+          listPlumbing: resolution.runOptions.plumbing === true,
+        });
 
         reporter.error(helpEntry(contract));
       }
@@ -73,7 +75,9 @@ async function execute(
           contract,
           unavailable,
           failures,
-        } = await describeHelp(program, resolution);
+        } = await describeHelp(program, resolution, {
+          listPlumbing: resolution.runOptions.plumbing === true,
+        });
 
         reporter.log(helpEntry(contract));
 

@@ -109,6 +109,7 @@ async function resolvePath(
 
   let scenario: string | undefined;
   let chainable = true;
+  let plumbing = false;
 
   const lookup = createCommandLookup((load) => {
     return timer.timeAsync(runPhases.sources, load);
@@ -166,6 +167,8 @@ async function resolvePath(
     scenario = current.scenario ?? scenario;
 
     chainable &&= current.chainable;
+
+    plumbing ||= current.plumbing;
 
     const layers = await timer.timeAsync(runPhases.layers, () => {
       return loadCommandLayers(current, path);
@@ -244,6 +247,7 @@ async function resolvePath(
         kind: "help",
         path,
         declaration,
+        plumbing,
         runOptions: readRunOptions(runOptions, runValues),
       };
     }
@@ -309,7 +313,11 @@ async function resolvePath(
       if (name === undefined) {
         errors.push(new CommandUsageError("no command given"));
 
-        return finish(undefined, { path, declaration });
+        return finish(undefined, {
+          path,
+          declaration,
+          plumbing,
+        });
       }
 
       errors.push(

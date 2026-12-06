@@ -5,6 +5,7 @@ taps:
   - {id: MI-c8689f, at: 2026-12-06T05:30:32Z, note: "again for 0.18.0 in #1188, grep of hashes per release"}
   - {id: MI-fe3006, at: 2026-12-06T05:36:17Z, note: "again in 1173 merger review: per-release checkChangesetSummary scratch script"}
   - {id: MI-c8689f, at: 2026-12-06T05:36:18Z, note: "again in 1173 merger review: hashes and Migrate notes compared per release against range base"}
+  - {id: MI-6d327a, at: 2026-12-06T12:53:55Z, note: moved to src/nexus/cli/utils/splitSettled.ts}
 entries:
   - id: MI-3ab438
     subject: commander invocation chaining

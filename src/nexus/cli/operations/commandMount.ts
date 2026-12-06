@@ -13,6 +13,7 @@ export function commandMount({
   name,
   aliases = [],
   origin,
+  plumbing = false,
   check,
   load,
 }: {
@@ -29,6 +30,11 @@ export function commandMount({
    */
   origin: string;
   /**
+   * With `true`, the command it loads is plumbing, whatever its
+   * declaration states.
+   */
+  plumbing?: boolean;
+  /**
    * Resolves, before any load, to the reason the command is unavailable, or
    * `undefined` when it is available.
    */
@@ -43,6 +49,7 @@ export function commandMount({
     name,
     aliases: freeze([...aliases]),
     origin,
+    plumbing,
     ...(check !== undefined && { check }),
     load,
   });

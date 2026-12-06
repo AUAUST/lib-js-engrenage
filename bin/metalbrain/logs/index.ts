@@ -45,6 +45,7 @@ export const until = option({
 export const search = command({
   name: "search",
   description: "Rank entries against a query; at the top level, across every record kind.",
+  consider: "Before adding a record or filing work, to find entries on the same subject.",
   arguments: [
     argument({
       name: "query",
@@ -71,6 +72,7 @@ export const search = command({
 export const merge = command({
   name: "merge",
   description: "Remove a new entry recording what another does, and tap the kept one.",
+  consider: "When `add` lists an entry recording the same thing as the new one.",
   arguments: [
     argument({ name: "new-id", description: "the entry to remove" }),
     argument({ name: "kept-id", description: "the entry to keep and tap" }),
@@ -94,6 +96,7 @@ export const merge = command({
 export const tap = command({
   name: "tap",
   description: "Record that entries mattered again, none when an ID is unknown.",
+  consider: "When an existing entry records what you met again.",
   arguments: [
     argument({
       name: "ids",
@@ -121,6 +124,7 @@ export const tap = command({
 const add = command({
   name: "add",
   description: "Add an entry and print its ID.",
+  consider: "As soon as you meet what the log records.",
   options: [
     option({
       name: "keywords",
@@ -145,6 +149,7 @@ const add = command({
 const list = command({
   name: "list",
   description: "List the entries.",
+  consider: "When reviewing a log's entries.",
   options: [
     full,
     since,
@@ -164,6 +169,7 @@ const list = command({
 const show = command({
   name: "show",
   description: "Print entries in full.",
+  consider: "When an entry's one-line listing is not enough.",
   arguments: [
     argument({
       name: "ids",
@@ -183,6 +189,7 @@ const show = command({
 const update = command({
   name: "update",
   description: "Replace or remove fields of an entry.",
+  consider: "When an entry's fields are wrong or incomplete, or a merge leaves the kept one missing what the other added.",
   arguments: [argument({ name: "id", description: "the entry's ID" })],
   options: [
     () => {
@@ -200,6 +207,7 @@ const update = command({
 const close = command({
   name: "close",
   description: "Remove entries, none when an ID is unknown.",
+  consider: "Once a backlog entry, issue or change takes the entry's subject up.",
   arguments: [
     argument({
       name: "ids",
@@ -219,6 +227,7 @@ const close = command({
 const stats = command({
   name: "stats",
   description: "Count the entries per subject, flagging recurring subjects.",
+  consider: "When curating a log, to find its recurring subjects.",
   action() {
     return import("#bin/metalbrain/logs/actions/stats.ts");
   },
@@ -237,6 +246,7 @@ export function defineLogGroup({
   return command({
     name,
     description: `Manage the ${name} log's entries.`,
+    consider: "When writing, finding or settling an agent log's entries.",
     subcommands: [
       add,
       list,

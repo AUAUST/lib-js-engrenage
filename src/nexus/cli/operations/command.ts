@@ -24,6 +24,15 @@ interface CommandInput<
   readonly name: string;
   readonly aliases?: readonly string[];
   readonly description?: string;
+  /**
+   * When to consider the command, which help prints beside its purpose.
+   */
+  readonly consider?: string;
+  /**
+   * With `true`, the command and those below it serve other programs, like git's
+   * plumbing: help lists them only on `--plumbing`.
+   */
+  readonly plumbing?: boolean;
   readonly version?: string;
   readonly arguments?: Arguments;
   /**
@@ -105,6 +114,8 @@ export function command({
   name,
   aliases = [],
   description,
+  consider,
+  plumbing = false,
   version,
   arguments: declared = [],
   options = [],
@@ -130,6 +141,8 @@ export function command({
     name,
     aliases: freeze([...aliases]),
     ...(description !== undefined && { description }),
+    ...(consider !== undefined && { consider }),
+    plumbing,
     ...(version !== undefined && { version }),
     arguments: freeze([...declared]),
     options: freeze([...options]),

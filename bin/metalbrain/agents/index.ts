@@ -7,10 +7,12 @@ import skills from "#bin/metalbrain/agents/skills";
 export default command({
   name: "agents",
   description: "Check agent integration, dispatch agents, report their runs, hint at defects in the instructions and install shared rules and skills.",
+  consider: "When checking agent integration, dispatching an agent to another checkout, or reviewing instructions or agent runs.",
   subcommands: [
     command({
       name: "check",
       description: "Check local agent integration without changing settings.",
+      consider: "When hooks, settings or instructions seem not to reach agents.",
       action() {
         return import("#bin/metalbrain/agents/actions/check.ts");
       },
@@ -18,6 +20,7 @@ export default command({
     command({
       name: "dispatch",
       description: "Run an agent headless in another checkout through the client the caller names, under that checkout's instructions, agents, hooks and settings, or resume one of its sessions; block until the run ends, then print the session id and the agent's final report, exiting 1 when the run failed. A headless run cannot prompt: what would prompt is denied and listed.",
+      consider: "When work must run in another checkout, under that checkout's own instructions.",
       arguments: [
         argument({
           name: "directory",
@@ -68,6 +71,7 @@ export default command({
     command({
       name: "hints",
       description: "Render the agent instructions, then list per generated file and line each candidate example marker, parenthetical holding a list or definition, rationale clause and hedge word in their prose, with the pattern it matched: on the text the working tree changed against a base, or across every instruction with --all. Hints are for weighing, so it never fails on them.",
+      consider: "After editing agent instructions, to weigh mechanical prose defects before review.",
       options: [
         option({
           name: "base",
@@ -94,6 +98,7 @@ export default command({
     command({
       name: "stats",
       description: "Report the recorded agent runs of a session by role and by agent, with token counts weighted into units: the current Claude session by default, else the latest recorded one.",
+      consider: "When reviewing what agent runs cost, by session, role, model or outcome.",
       arguments: [
         argument({
           name: "session",

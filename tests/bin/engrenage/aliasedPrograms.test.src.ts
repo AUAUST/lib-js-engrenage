@@ -63,7 +63,7 @@ describe("programs importing a bundled src through its generated aliases", () =>
     async () => {
       const { root } = await createAliasedProject();
 
-      const { stdout: help } = await runEngrenage(root, "--help");
+      const { stdout: help } = await runEngrenage(root, "--help", "--plumbing");
 
       expect(help).toContain("Greets through an alias.");
 

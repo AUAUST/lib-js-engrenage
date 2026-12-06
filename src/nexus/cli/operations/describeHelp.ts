@@ -11,7 +11,7 @@ import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.t
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
 import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";
 import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
-import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
+import { describeHelpOption } from "#nexus/cli/operations/describeHelpOption.ts";
 import { loadHelpLayer } from "#nexus/cli/operations/loadHelpLayer.ts";
 import { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts.ts";
 import type {
@@ -21,15 +21,17 @@ import type {
   HelpDescription,
   HelpFacts,
   HelpListing,
-  HelpOption,
   HelpUnavailable,
-  OptionDeclaration,
   ProgramDeclaration,
 } from "#nexus/cli/types";
 
 interface Mounted {
   readonly declaration: CommandDeclaration;
   readonly path: CommandPath;
+  /**
+   * Whether the command is plumbing, declared so or below a plumbing command.
+   */
+  readonly plumbing: boolean;
 }
 
 /**
@@ -43,27 +45,6 @@ type Provided = ReadonlyMap<CommandDeclaration, readonly CommandDeclaration[]>;
 interface Omitted {
   readonly unavailable: HelpUnavailable[];
   readonly failures: unknown[];
-}
-
-function describeOption(option: OptionDeclaration): HelpOption {
-  const shown = option.default !== undefined && option.default !== false;
-
-  return freeze({
-    flags: describeOptionFlags(option),
-    ...(option.description !== undefined && {
-      description: option.description,
-    }),
-    required: option.required,
-    multiple: option.multiple,
-    ...(option.separator !== undefined && { separator: option.separator }),
-    ...(shown && { default: JSON.stringify(option.default) }),
-    ...(option.choices !== undefined && { choices: option.choices }),
-    conflicts: freeze(
-      option.conflicts.map((name) => {
-        return `--${name}`;
-      }),
-    ),
-  });
 }
 
 function isFoldable(declaration: CommandDeclaration): boolean {
@@ -80,10 +61,14 @@ function holdsAll(
   provided: Provided,
 ): boolean {
   const holding = provided.get(holder) ?? [];
+  const heldCommands = provided.get(held) ?? [];
 
-  return (provided.get(held) ?? []).every((subcommand) => {
-    return holding.includes(subcommand);
-  });
+  return (
+    heldCommands.length > 0 &&
+    heldCommands.every((subcommand) => {
+      return holding.includes(subcommand);
+    })
+  );
 }
 
 /**
@@ -127,15 +112,15 @@ function foldSiblings(
  *
  * @confined
  */
-function collectListings(
-  declaration: CommandDeclaration,
-  path: CommandPath,
-  provided: Provided,
-): Mounted[][] {
-  const listings: Mounted[][] = [[{ declaration, path }]];
+function collectListings(target: Mounted, provided: Provided): Mounted[][] {
+  const listings: Mounted[][] = [[target]];
   const owners = new Map<CommandDeclaration, Mounted[]>();
 
-  function visit(parent: CommandDeclaration, parentPath: CommandPath) {
+  function visit(
+    parent: CommandDeclaration,
+    parentPath: CommandPath,
+    parentPlumbing: boolean,
+  ) {
     for (const members of foldSiblings(provided.get(parent) ?? [], provided)) {
       const listing = (
         members
@@ -153,16 +138,22 @@ function collectListings(
 
       for (const member of members) {
         const memberPath = freeze([...parentPath, member.name]);
+        const memberPlumbing = parentPlumbing || member.plumbing;
 
         owners.set(member, listing);
-        listing.push({ declaration: member, path: memberPath });
 
-        visit(member, memberPath);
+        listing.push({
+          declaration: member,
+          path: memberPath,
+          plumbing: memberPlumbing,
+        });
+
+        visit(member, memberPath, memberPlumbing);
       }
     }
   }
 
-  visit(declaration, path);
+  visit(target.declaration, target.path, target.plumbing);
 
   return listings;
 }
@@ -178,7 +169,7 @@ function collectListings(
  */
 async function loadGroups(
   lookup: ReturnType<typeof createCommandLookup>,
-  { declaration, path }: Mounted,
+  { declaration, path }: Pick<Mounted, "declaration" | "path">,
   program: ProgramDeclaration,
   provided: Map<CommandDeclaration, readonly CommandDeclaration[]>,
   omitted: Omitted,
@@ -232,11 +223,12 @@ async function loadFacts(
   provided: Provided,
   { program, failures }: { program: string; failures: unknown[] },
 ): Promise<HelpFacts> {
-  const { name, description, aliases } = declaration;
+  const { name, description, consider, aliases } = declaration;
 
   if (declaration.kind === "forwarding") {
     return freeze({
       ...(description !== undefined && { description }),
+      ...(consider !== undefined && { consider }),
       aliases,
       arguments: freeze([]),
       options: freeze([]),
@@ -272,6 +264,7 @@ async function loadFacts(
 
   return freeze({
     ...(description !== undefined && { description }),
+    ...(consider !== undefined && { consider }),
     aliases,
     arguments: freeze(
       declaration.arguments.map((argument, index): HelpArgument => {
@@ -291,7 +284,7 @@ async function loadFacts(
         });
       }),
     ),
-    options: freeze(options.flat().map(describeOption)),
+    options: freeze(options.flat().map(describeHelpOption)),
     subcommands: freeze([
       ...(provided.get(declaration) ?? []).map((subcommand) => {
         return subcommand.name;
@@ -311,19 +304,50 @@ function readKind({ declaration }: Mounted): HelpListing["kind"] {
 }
 
 /**
+ * Without plumbing, `provided` keeping only the subcommands that are not plumbing.
+ *
+ * @pure
+ */
+function dropPlumbing(provided: Provided): Provided {
+  return new Map(
+    [...provided].map(([group, subcommands]) => {
+      return [
+        group,
+        subcommands.filter((subcommand) => {
+          return !subcommand.plumbing;
+        }),
+      ];
+    }),
+  );
+}
+
+/**
  * Describes the contract of every command under `declaration` at `path`, loading
- * their sources and layers but no action; nexus's `help` command lists last
- * at the program's root.
+ * their sources and layers but no action; nexus's `help` command lists last at
+ * the program's root. Plumbing commands below a target that is not plumbing list
+ * only with `listPlumbing`.
  *
  * @throws {TypeError} When two sources of a group that load provide one name,
  * the later not shadowable, or one source provides a name twice.
  */
 export async function describeHelp(
   program: ProgramDeclaration,
-  { path, declaration }: { path: CommandPath; declaration: CommandDeclaration },
+  {
+    path,
+    declaration,
+    plumbing = declaration.plumbing,
+  }: {
+    path: CommandPath;
+    declaration: CommandDeclaration;
+    /**
+     * Whether the target is plumbing, declared so or below a plumbing command.
+     */
+    plumbing?: boolean;
+  },
+  { listPlumbing = false }: { listPlumbing?: boolean } = {},
 ): Promise<HelpDescription> {
   const isRoot = path.length === 0 && isFoldable(declaration);
-  const provided = new Map<CommandDeclaration, readonly CommandDeclaration[]>();
+  const loaded = new Map<CommandDeclaration, readonly CommandDeclaration[]>();
   const unavailable: HelpUnavailable[] = [];
   const failures: unknown[] = [];
 
@@ -331,53 +355,61 @@ export async function describeHelp(
     createCommandLookup(),
     { declaration, path },
     program,
-    provided,
+    loaded,
     { unavailable, failures },
   );
 
+  const provided = listPlumbing || plumbing ? loaded : dropPlumbing(loaded);
+
   const listings = await Promise.all(
-    collectListings(declaration, path, provided).map(
-      async (members): Promise<HelpListing> => {
-        const [first] = members;
-
-        if (first === undefined) {
-          throw new Error("A help listing holds no command");
-        }
-
-        const all = await Promise.all(
-          members.map((member) => {
-            return loadFacts(
-              member,
-              isRoot && member.path.length === 0,
-              provided,
-              { program: program.root.name, failures },
-            );
-          }),
-        );
-
-        const paths = freeze(
-          members.map((member) => {
-            return member.path;
-          }),
-        );
-
-        return freeze({
-          paths,
-          kind: readKind(first),
-          usage: describeCommandUsage(first.declaration),
-          chainable: (
-            first.declaration.kind === "parsing" && first.declaration.chainable
-          ),
-          ...splitHelpFacts(paths, all),
-        });
+    collectListings(
+      {
+        declaration,
+        path,
+        plumbing,
       },
-    ),
+      provided,
+    ).map(async (members): Promise<HelpListing> => {
+      const [first] = members;
+
+      if (first === undefined) {
+        throw new Error("A help listing holds no command");
+      }
+
+      const all = await Promise.all(
+        members.map((member) => {
+          return loadFacts(
+            member,
+            isRoot && member.path.length === 0,
+            provided,
+            { program: program.root.name, failures },
+          );
+        }),
+      );
+
+      const paths = freeze(
+        members.map((member) => {
+          return member.path;
+        }),
+      );
+
+      return freeze({
+        paths,
+        kind: readKind(first),
+        usage: describeCommandUsage(first.declaration),
+        chainable: (
+          first.declaration.kind === "parsing" && first.declaration.chainable
+        ),
+        plumbing: first.plumbing,
+        ...splitHelpFacts(paths, all),
+      });
+    }),
   );
 
   const contract = freeze({
     program: program.root.name,
     runOptions: freeze([
-      ...createRunOptions(keys(program.scenarios)).map(describeOption),
+      ...createRunOptions(keys(program.scenarios)).map(describeHelpOption),
       ...reservedHelpOptions,
       ...(program.root.kind === "parsing" && program.root.version !== undefined
         ? [versionHelpOption]
@@ -393,6 +425,7 @@ export async function describeHelp(
               kind: "command" as const,
               usage: "[path...]",
               chainable: false,
+              plumbing: false,
               mounts: freeze([]),
             }),
           ]

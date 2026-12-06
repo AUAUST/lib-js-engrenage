@@ -10,6 +10,7 @@ export function defineToolCommand({
   name,
   aliases = [],
   description,
+  consider,
   packageName,
   binary = packageName,
   message,
@@ -19,6 +20,7 @@ export function defineToolCommand({
   name: string;
   aliases?: readonly string[];
   description?: string;
+  consider?: string;
   packageName: KnownPackageName;
   binary?: string;
   message?: string;
@@ -29,6 +31,7 @@ export function defineToolCommand({
     name,
     aliases,
     ...(description !== undefined && { description }),
+    ...(consider !== undefined && { consider }),
     async action() {
       const [loaded, { runTool }] = await Promise.all([
         action === undefined ? undefined : loadLazy({ load: action }),

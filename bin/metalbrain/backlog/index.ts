@@ -85,10 +85,12 @@ const fieldOptions = [
 export default command({
   name: "backlog",
   description: "Manage the backlog's categories and entries.",
+  consider: "When recording, finding or settling out-of-scope findings and deferred work.",
   subcommands: [
     command({
       name: "categories",
       description: "List the backlog categories with their purposes.",
+      consider: "Before filing a backlog entry, to pick the category owning it.",
       action() {
         return import("#bin/metalbrain/backlog/actions/categories.ts");
       },
@@ -96,6 +98,7 @@ export default command({
     command({
       name: "list",
       description: "List the backlog entries.",
+      consider: "When reviewing the backlog's entries.",
       arguments: [
         argument({
           name: "category",
@@ -129,6 +132,7 @@ export default command({
     command({
       name: "show",
       description: "Print backlog entries in full.",
+      consider: "When an entry's one-line listing is not enough.",
       arguments: [
         argument({
           name: "ids",
@@ -149,6 +153,7 @@ export default command({
     command({
       name: "create",
       description: "Create an empty backlog category.",
+      consider: "When no backlog category owns a finding.",
       options: [
         option({
           name: "category",
@@ -175,6 +180,7 @@ export default command({
     command({
       name: "add",
       description: "Add a backlog entry and print its ID.",
+      consider: "When a finding outside your task has no entry yet.",
       arguments: [
         argument({
           name: "category",
@@ -234,6 +240,7 @@ export default command({
     command({
       name: "update",
       description: "Replace or remove fields of a backlog entry.",
+      consider: "When an entry's fields are wrong or incomplete.",
       arguments: [argument({ name: "id", description: "the entry's ID" })],
       options: [
         option({
@@ -263,6 +270,7 @@ export default command({
     command({
       name: "move",
       description: "Move a backlog entry to another category, keeping its ID; deletes a category left empty.",
+      consider: "When an entry belongs to another category.",
       arguments: [argument({ name: "id", description: "the entry's ID" })],
       options: [
         option({
@@ -283,6 +291,7 @@ export default command({
     command({
       name: "relocate",
       description: "Rewrite the backlog sites under a moved file or directory to its new path.",
+      consider: "After moving a file or directory that backlog sites name.",
       arguments: [
         argument({
           name: "old",
@@ -300,6 +309,7 @@ export default command({
     command({
       name: "close",
       description: "Remove backlog entries, none when an ID is unknown; deletes a category left empty.",
+      consider: "Once an entry is resolved, obsolete or tracked in full by an issue.",
       arguments: [
         argument({
           name: "ids",

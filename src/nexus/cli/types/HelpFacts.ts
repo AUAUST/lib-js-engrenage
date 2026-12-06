@@ -6,6 +6,10 @@ import type { HelpOption } from "#nexus/cli/types/HelpOption.ts";
  */
 export interface HelpFacts {
   readonly description?: string;
+  /**
+   * When to consider the command.
+   */
+  readonly consider?: string;
   readonly aliases: readonly string[];
   readonly arguments: readonly HelpArgument[];
   readonly options: readonly HelpOption[];

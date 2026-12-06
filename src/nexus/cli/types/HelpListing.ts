@@ -19,6 +19,10 @@ export interface HelpListing extends HelpFacts {
    */
   readonly chainable: boolean;
   /**
+   * Whether the command is plumbing, declared so or below a plumbing command.
+   */
+  readonly plumbing: boolean;
+  /**
    * What only some of its paths have.
    */
   readonly mounts: readonly HelpMount[];

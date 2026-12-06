@@ -139,6 +139,10 @@ function describeSections(facts: HelpFacts): {
   };
 }
 
+function describeConsider(consider: string | undefined): ReportSpan[][] {
+  return consider === undefined ? [] : [[`consider: ${consider}`]];
+}
+
 function describeAliases(aliases: readonly string[]): ReportSpan[][] {
   return aliases.length === 0
     ? []
@@ -149,6 +153,7 @@ function mountNode({ paths, description = "", ...facts }: HelpMount): TreeNode {
   const { sections, note } = describeSections(facts);
 
   const lines = [
+    ...describeConsider(facts.consider),
     ...describeAliases(facts.aliases),
     ...(note === undefined ? [] : [[note]]),
   ];
@@ -237,6 +242,7 @@ function listingNode(
     heading: true,
     text: joinLines([
       usage,
+      ...describeConsider(listing.consider),
       ...describeAliases(listing.aliases),
       ...describeChaining(listing),
       ...(note === undefined ? [] : [[note]]),

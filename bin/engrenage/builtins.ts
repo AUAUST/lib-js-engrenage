@@ -11,6 +11,7 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "init",
     description: "Set up engrenage in the project, or add the pieces it is missing.",
+    consider: "When a project lacks engrenage, or files engrenage creates; `sync` updates the existing ones.",
     options: [
       option({
         name: "yes",
@@ -27,6 +28,7 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "sync",
     description: "Update the existing project files that engrenage derives from the config. `engrenage init` creates missing ones.",
+    consider: "After changing the config, adding, renaming or removing a module, or changing what engrenage syncs.",
     arguments: [
       argument({
         name: "targets",
@@ -59,6 +61,7 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "gate",
     description: "Fix and check the changed files: ESLint, Prettier, types, structure, sync, related tests and the configured commands; with --all, check the whole project without fixing anything.",
+    consider: "Before delivering changed files, with --worktree; on the whole project, with --all, only where asked.",
     options: [
       option({
         name: "staged",
@@ -108,11 +111,13 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "run",
     description: "Run a project script: a program a directory of the scripts environment holds, whatever engrenage's own commands are named.",
+    consider: "When running one of the project's scripts, which `run --help --plumbing` lists.",
     subcommands: [scriptsSource()],
   }),
   command({
     name: linkCommand,
     description: "Link a registered repository's installed package to its local checkout without changing tracked files, or list the links with their state.",
+    consider: "When a change spans a registered repository's local checkout, or after an install, with --restore, to repoint the links.",
     arguments: [
       argument({
         name: "repository",
@@ -146,6 +151,7 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "migrations",
     description: "Print each breaking change and migration note of a package's changelog between two of its versions, newest first.",
+    consider: "After upgrading a package whose changelog follows engrenage's format, to apply each note it prints.",
     arguments: [
       argument({
         name: "package",
@@ -169,6 +175,7 @@ const builtins: readonly CommandDeclaration[] = [
     name: "tsc",
     aliases: ["typecheck"],
     description: "Check types of every environment the base tsconfig references (those with `check: true`).",
+    consider: "To check the project's types after a change that may break them.",
     packageName: packages.typescript,
     binary: "tsc",
     message: "Typechecking...",
@@ -180,6 +187,7 @@ const builtins: readonly CommandDeclaration[] = [
     name: "tsc:dist",
     aliases: ["typecheck:dist"],
     description: "Check the types of the tests against the build output (the tests.dist tsconfig).",
+    consider: "After building, to check the tests' types against the build output.",
     packageName: packages.typescript,
     binary: "tsc",
     message: "Checking the types of the build output...",
@@ -190,6 +198,7 @@ const builtins: readonly CommandDeclaration[] = [
   defineToolCommand({
     name: "vitest",
     description: "Run the tests once; `typecheck` checks their types.",
+    consider: "To run the tests a change concerns, given their files.",
     packageName: packages.vitest,
     message: "Running the tests...",
     action() {
@@ -199,6 +208,7 @@ const builtins: readonly CommandDeclaration[] = [
   defineToolCommand({
     name: "vitest:watch",
     description: "Run the tests in watch mode; `typecheck` checks their types.",
+    consider: "When a person iterates on tests interactively; a single run takes `vitest`.",
     packageName: packages.vitest,
     action() {
       return import("#bin/engrenage/actions/vitestWatch.ts");
@@ -207,6 +217,7 @@ const builtins: readonly CommandDeclaration[] = [
   defineToolCommand({
     name: "vitest:coverage",
     description: "Run the tests once and report coverage.",
+    consider: "When measuring which code the tests cover.",
     packageName: packages.vitest,
     message: "Running the tests with coverage...",
     action() {
@@ -216,6 +227,7 @@ const builtins: readonly CommandDeclaration[] = [
   defineToolCommand({
     name: "vitest:dist",
     description: "Run the tests once against the built output.",
+    consider: "After building, to test the build output.",
     packageName: packages.vitest,
     message: "Running the tests against the build output...",
     action() {
@@ -225,6 +237,7 @@ const builtins: readonly CommandDeclaration[] = [
   defineToolCommand({
     name: "tsdown",
     description: "Build the package, loading the config with tsx.",
+    consider: "To build the package alone, without checking or testing the output.",
     packageName: packages.tsdown,
     action() {
       return import("#bin/engrenage/actions/tsdown.ts");
@@ -233,12 +246,14 @@ const builtins: readonly CommandDeclaration[] = [
   defineToolCommand({
     name: "vite",
     description: "Run Vite.",
+    consider: "When building or serving an application with Vite.",
     packageName: packages.vite,
   }),
   defineToolCommand({
     name: "eslint",
     aliases: ["lint"],
     description: "Lint the project.",
+    consider: "To list the lint errors without fixing them.",
     packageName: packages.eslint,
     message: "Linting...",
     root: true,
@@ -250,6 +265,7 @@ const builtins: readonly CommandDeclaration[] = [
     name: "eslint:fix",
     aliases: ["lint:fix"],
     description: "Fix lint errors and prune unused suppressions.",
+    consider: "To fix the lint errors of the files a change touches, given those files.",
     packageName: packages.eslint,
     message: "Fixing lint errors...",
     root: true,
@@ -261,6 +277,7 @@ const builtins: readonly CommandDeclaration[] = [
     name: "eslint:suppress",
     aliases: ["lint:suppress"],
     description: "Suppress the remaining lint errors.",
+    consider: "Only on the user's decision, to accept the remaining lint errors as suppressions.",
     packageName: packages.eslint,
     message: "Suppressing lint errors...",
     root: true,
@@ -271,6 +288,7 @@ const builtins: readonly CommandDeclaration[] = [
   defineToolCommand({
     name: "jscpd",
     description: "Detect duplicated code in the project's code files, outside tests, fixtures and generated files.",
+    consider: "When looking for duplicated code across the project.",
     packageName: packages.jscpd,
     message: "Detecting duplicated code...",
     action() {
@@ -280,6 +298,7 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "jscpd:new",
     description: "List by name the clones added since a git ref.",
+    consider: "To check that a change added no clone, against the ref it started from.",
     arguments: [
       argument({
         name: "ref",
@@ -294,6 +313,7 @@ const builtins: readonly CommandDeclaration[] = [
     name: "prettier",
     aliases: ["format"],
     description: "Format the given files.",
+    consider: "To format files outside a commit, whose gate formats the changed files itself.",
     packageName: packages.prettier,
     action() {
       return import("#bin/engrenage/actions/prettier.ts");
@@ -302,6 +322,7 @@ const builtins: readonly CommandDeclaration[] = [
   defineToolCommand({
     name: "prettier:check",
     description: "Check the formatting of the given files.",
+    consider: "To check the formatting of files without changing them.",
     packageName: packages.prettier,
     message: "Checking formatting...",
     action() {
@@ -312,6 +333,7 @@ const builtins: readonly CommandDeclaration[] = [
     name: "prettier:all",
     aliases: ["format:all"],
     description: "Format the whole project.",
+    consider: "After a formatting convention changes, to reformat every file.",
     packageName: packages.prettier,
     action() {
       return import("#bin/engrenage/actions/prettierAll.ts");

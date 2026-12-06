@@ -26,12 +26,16 @@ export async function findHelpTarget(
   names: readonly string[],
   errors: CommandUsageError[],
 ): Promise<
-  | Pick<Extract<Resolution, { kind: "help" }>, "path" | "declaration">
+  | Pick<
+      Extract<Resolution, { kind: "help" }>,
+      "path" | "declaration" | "plumbing"
+    >
   | undefined
 > {
   const path: string[] = [];
 
   let declaration: CommandDeclaration = root;
+  let plumbing = root.plumbing;
 
   for (const name of names) {
     const group = freeze([root.name, ...path]);
@@ -52,7 +56,13 @@ export async function findHelpTarget(
     path.push(match.command.name);
 
     declaration = match.command;
+
+    plumbing ||= declaration.plumbing;
   }
 
-  return { path: freeze(path), declaration };
+  return {
+    path: freeze(path),
+    declaration,
+    plumbing,
+  };
 }

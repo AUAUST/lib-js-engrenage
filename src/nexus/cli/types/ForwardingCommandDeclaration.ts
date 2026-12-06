@@ -7,5 +7,14 @@ export interface ForwardingCommandDeclaration {
   readonly name: string;
   readonly aliases: readonly string[];
   readonly description?: string;
+  /**
+   * When to consider the command, which help prints beside its purpose.
+   */
+  readonly consider?: string;
+  /**
+   * Whether the command serves other programs, like git's plumbing, and so
+   * do those below it.
+   */
+  readonly plumbing: boolean;
   action(): Promise<unknown>;
 }

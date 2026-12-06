@@ -35,16 +35,18 @@ async function loadScripts(): ReturnType<CommandLoader> {
     entry: program,
     executable: getExecutableFile(roles),
     shadowable: true,
+    plumbing: true,
   });
 
   return load();
 }
 
 /**
- * Declares the loader of the project's scripts: a command per scripts environment
- * directory holding its `program` role file, with its `executable` role file,
- * loading the config once called; shadowable, so a command engrenage provides
- * keeps its name. None without a `program` role.
+ * Declares the loader of the project's scripts: a command per scripts
+ * environment directory holding its `program` role file, with its `executable`
+ * role file, loading the config once called; shadowable, so a command engrenage
+ * provides keeps its name; plumbing, which help lists on `--plumbing`. None
+ * without a `program` role.
  *
  * @pure
  */

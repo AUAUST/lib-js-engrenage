@@ -7,6 +7,7 @@ import {
   CommandUsageError,
   describeHelp,
   helpEntry,
+  listUnconsideredCommands,
   option,
   program,
   resolveInvocation,
@@ -74,7 +75,9 @@ async function readContract(declared: ProgramDeclaration, ...args: string[]) {
   const { contract } = await runContext.run(
     createRunScope(createReporter({ print() {} })),
     () => {
-      return describeHelp(declared, resolution);
+      return describeHelp(declared, resolution, {
+        listPlumbing: resolution.runOptions.plumbing === true,
+      });
     },
   );
 
@@ -164,15 +167,11 @@ describe("describeHelp", () => {
     expect(help).toMatch(/^ {2}friction add:\n {4}--subject <text>/mu);
 
     expect(help).toMatch(
-      /^\{friction,discarded,pending,missing,instruction-lapse\} add \[options\] {2}Add an entry and print its ID\.\n {2}--keywords .*\n {2}friction add:/mu,
+      /^\{friction,discarded,pending,missing,instruction-lapse\} add \[options\] {2}Add an entry and print its ID\.\n {2}consider .*\n {2}--keywords .*\n {2}friction add:/mu,
     );
 
     expect(help).toMatch(
       /^ {2}--next +chain another invocation as --next <command path> \[arguments\] \[options\]/mu,
-    );
-
-    expect(help).toMatch(
-      /^hook <command> +Run the metalbrain agent hooks.* {2}\(never chains, nor does any command below it\)$/mu,
     );
 
     expect(help).toMatch(
@@ -201,7 +200,7 @@ describe("describeHelp", () => {
         "  │",
         "  └ run options ",
         "      --silent --quiet --verbose --debug --output --timings",
-        "      --help --next full contract: records --help",
+        "      --plumbing --help --next full contract: records --help",
         "",
       ].join("\n"),
     );
@@ -220,6 +219,58 @@ describe("describeHelp", () => {
     expect(help).toMatch(
       /^ {6}Usage: records \[run options\] <command path>(?:\n {6}| )\[arguments\]/mu,
     );
+  });
+
+  test("leaves plumbing out unless --plumbing asks for it, and lists it under its own path", async () => {
+    const declared = program({ root: metalbrain });
+
+    const listed = await readContract(declared, "--help");
+
+    expect(
+      listed.listings.flatMap(({ paths }) => paths).map(([name]) => name),
+    ).not.toContain("hook");
+
+    const all = await printHelp(declared, "--help", "--plumbing");
+
+    expect(all).toMatch(
+      /^hook <command> +Run the metalbrain agent hooks.* {2}\(never chains, nor does any command below it\)$/mu,
+    );
+
+    expect(await printHelp(declared, "hook", "claude", "--help")).toMatch(
+      /^hook claude Stop \[check\]/mu,
+    );
+  });
+
+  test("states when to consider a command, and reports a command that is not plumbing without it", async () => {
+    const declared = program({
+      root: command({
+        name: "tools",
+        subcommands: [
+          command({
+            name: "build",
+            consider: "Before releasing.",
+            action: vi.fn(),
+          }),
+          command({ name: "clean", action: vi.fn() }),
+          command({
+            name: "hook",
+            plumbing: true,
+            subcommands: [command({ name: "run", action: vi.fn() })],
+          }),
+        ],
+      }),
+      scenarios,
+    });
+
+    expect(await printHelp(declared, "build", "--help")).toMatch(
+      /^build\n {2}consider +Before releasing\.$/mu,
+    );
+
+    expect(
+      listUnconsideredCommands(
+        await readContract(declared, "--help", "--plumbing"),
+      ),
+    ).toStrictEqual([["clean"]]);
   });
 
   test("states the separator of an argument and an option", async () => {
