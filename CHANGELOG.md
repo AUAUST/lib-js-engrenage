@@ -1,5 +1,61 @@
 # @auaust/engrenage
 
+## 0.23.0
+
+### Minor Changes
+
+- Add the `@auaust/engrenage/changesets/changelog` changelog formatter, rendering one line per change ending with its short commit hash, its `Migrate:` note nested under it, with no network access or token (681ef8955)
+- Change! the `changelog` of `.changeset/config.json` to that formatter in `engrenage sync` where it names `@changesets/cli/changelog`, `@changesets/changelog-github` or nothing (681ef8955)
+  - Migrate:
+    1. Rewrite each pending `.changeset/*.md` summary as `- <Verb> <change>` lines, which `changeset version` now requires
+    2. Rewrite each `CHANGELOG.md` in the GitHub format to one `- <change> (<9-character hash>)` line per summary line, dropping links, author credits and blank lines between changes
+    3. Remove `@changesets/changelog-github` from the dependencies
+- Remove! the `renamed` and `removed` options of `declareObject` from `@auaust/engrenage/extensions` (83c9d8b1c)
+- Remove the config errors naming the replacement of a renamed or removed key, such as `agents.budgets`, `github.protocol` or `presets`: such a key fails as an unknown key (83c9d8b1c)
+- Remove the config error naming the removal of Codex support for `codex` in `agents.preferred` and `agents.codexHooks` (83c9d8b1c)
+- Change! each environment's tsconfig to `tsconfig.json` in its first directory, and the tests dist variant to `tsconfig.dist.json` beside it, instead of a root `tsconfig.<environment>.json` with stubs (f7d53fb15)
+  - Migrate: delete each root `tsconfig.<environment>.json`, each stub the `tsconfig#stubs` key of `.engrenage/sync.json` lists that sync no longer writes, and that key
+- Change `rootDir` in environment tsconfigs below the scope root to the scope root (f7d53fb15)
+- Change `include` and `exclude` globs to be relative to the environment tsconfig, so globs set in `tsconfig.include` or `tsconfig.exclude` options follow its new directory (f7d53fb15)
+- Remove! the moves on sync of skill directories, agent files and rule files under former names, and `formerly` from rule and skill entries (ed371cd6b)
+- Remove! the rewrite on sync of `@reference` markers naming the former `agents/<kind>/` and `extensions/<name>/agents/<kind>/` fragment locations, the warning on snippets at those locations, and `migrateInstructionLocations`, `listFormerReferences` and `relocateInstructionReference` from `@auaust/engrenage/future/metalbrain/instructions` (ed371cd6b)
+- Remove! the deletion on sync of the retired `instructions` rule's blocks, and `retiredRules` from `@auaust/engrenage/future/metalbrain/instructions/constants` (ed371cd6b)
+- Remove! the move on sync of `.engrenage/word-budgets.json` to `.engrenage/word-caps.json`, and `formerWordCapsFile` from `@auaust/engrenage/metalbrain/claude/constants` (ed371cd6b)
+- Remove! the conversion on sync of legacy `.ai/backlog/<category>.md` categories, the deletion of `.ai/backlog/index.md`, `migrateBacklogCategories` from `@auaust/engrenage/future/metalbrain/backlog`, and `legacyBacklogIndex` and `legacyBacklogExtension` from `@auaust/engrenage/future/metalbrain/backlog/constants` (b3c251a0a)
+- Remove! the refusal of `metalbrain backlog create` to take a name a legacy `.md` category holds (b3c251a0a)
+- Remove! the migration on sync of `.ai/friction.md` and `.ai/discarded.md` to YAML, and their union merge and Prettier ignore lines in the synced `.gitattributes` and `.prettierignore` (b3c251a0a)
+- Remove! the rename on sync of `YYMMDD-xxxx` entry IDs, the `created` times sync backfilled from them, `.ai/renamed-ids.yml` and `renamedRecordIdsFile` from `@auaust/engrenage/future/metalbrain/records/constants` (b3c251a0a)
+- Remove! the resolution of `YYMMDD-xxxx` entry IDs passed to metalbrain commands, and the line naming their new ID (b3c251a0a)
+- Change! `updateRecord` from `@auaust/engrenage/future/metalbrain/records` to return nothing, and `moveRecord` to return no `id` (b3c251a0a)
+- Remove! the deletion on sync of the Codex files releases before 0.18.0 generated, and `formerCodexFiles` from `@auaust/engrenage/future/metalbrain/runtimes/constants` (cac66139a)
+- Remove! the deletion on sync of hook entries running `engrenage-hook claude` or `engrenage agents claude hook`, and both from `claudeHookMarkers` (cac66139a)
+- Remove! the reading of run records and running markers written before 0.18.0 from agent stats, those holding a `budget` entry, a single `model` and `tokens`, or a bare role (cac66139a)
+- Remove! the `prettier` sync target, which pointed a `package.json` `prettier` key naming `@auaust/engrenage/prettier` to `@auaust/engrenage/prettier/config` (04b2f03fc)
+- Remove! the reading of the unquoted external write notice of issues published before 0.18.0 (04b2f03fc)
+
+### Patch Changes
+
+- Fix generated barrels to follow the natural order `auaust/sort-exports` checks, so a module such as `atan2.ts` comes before `atan.ts` and lint accepts the barrel (cb03731d1)
+- Fix `auaust/import-effect-hints` charging a read of a callable global or imported member, such as `const random = Math.random`, as invoking it instead of as passing it uninvoked (a00d6c5d2)
+- Add the `@changesets` agent instruction block, rendering the changelog verbs with their meanings and the bump levels with when each applies, where `@changesets/cli` is installed (0455968e1)
+- Add the `@auaust/engrenage/changesets/changelog/constants` entry, exporting the changelog verbs as `changeVerbs` (0455968e1)
+- Add `bumpLevels` to `@auaust/engrenage/changesets/constants` (0455968e1)
+- Add the `changesets` gate step, failing a changeset whose summary breaks the changeset format or whose bumps disagree with its `!` lines, where `@changesets/cli` is installed (7433276b1)
+- Add `stableVersion` and `breakingBumps` to `@auaust/engrenage/changesets/constants`, the `@changesets` block rendering the bump each breaking change takes from them (7433276b1)
+- Add `migrationCaps` to `@auaust/engrenage/changesets/changelog/constants` (7433276b1)
+- Change the `changesets` rule to state the changeset format, the conventions not checked by tools and when a change takes a `Migrate:` note, rendered only where `@changesets/cli` is installed (1b48644ec)
+- Change the `changesets` rule to load only for files under `.changeset/`, the Environment section having agents read it before adding a changeset (1b48644ec)
+- Fix sync failing on the `changesets` rule in a project without `@changesets/cli` (1b48644ec)
+- Add to the `@changesets` block the tie between `<Verb>!` lines and the breaking bump, and the caps of a `Migrate:` note (1b48644ec)
+- Change the shared design criteria to keep code moving consumers off a former release only when cheap, contained and worth more than a migration note (1b48644ec)
+- Add to the Environment section applying the migration notes `engrenage migrations` prints after upgrading a package (1b48644ec)
+- Change `engrenage eslint`, `eslint:fix`, `eslint:suppress` and the gate to lint each environment's files in an ESLint process of its own, one after another, so peak memory is that of the largest environment (e2b143183)
+- Change `engrenage eslint` to run from the project root, resolving its paths from the directory it is invoked in (e2b143183)
+- Fix type-aware lint building a second TypeScript program per tsconfig in CLI and CI runs of a project with several environments, keeping it on typescript-eslint's project service so it stays within a CI runner's default Node heap (74e505ecf)
+- Add `engrenage migrations [<package>] [--from <version>]`, printing each breaking change and `Migrate:` note of the package's installed changelog after `--from` up to its installed version, newest first, `--from` defaulting to the version sync last upgraded the package from (1c3b8634d)
+- Add the `migrations` sync target, printing the migration notes of an upgraded `@auaust/engrenage` once and recording its installed and former versions in the committed `.engrenage/migrations.json`, with or without `@changesets/cli` (1c3b8634d)
+- Change test files to take no role, so a tests directory mirroring a role directory gets no barrel or alias for its tests and lint checks them against no role contract (2855451db)
+
 ## 0.22.4
 
 ### Patch Changes
