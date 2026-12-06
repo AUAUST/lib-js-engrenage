@@ -1,4 +1,4 @@
-import { isArray, isPlainObject } from "@auaust/toolkit";
+import { isPlainObject, isString } from "@auaust/toolkit";
 import { difference, isNonEmptyArray } from "@auaust/toolkit/array";
 import type { MaybeArray } from "@auaust/toolkit/types";
 
@@ -16,7 +16,7 @@ function toItems<Item extends string>(
     return [];
   }
 
-  return isArray(value) ? value : [value];
+  return isString(value) ? [value] : value;
 }
 
 function isAdjustment<Item extends string>(
