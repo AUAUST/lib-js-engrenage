@@ -72,9 +72,9 @@ entries:
     sites:
       - package.json:30
     want: "`pnpm lint:fix <path>` from a subdirectory resolves <path> from that subdirectory"
-    facts:
-      - a nested pnpm run resets INIT_CWD to the package directory (run under pnpm 12.21.0, 2026-12-03)
-      - lint:fix and format run `pnpm run engrenage ...` here, so their paths resolve from the root
+    leads:
+      - A nested pnpm run reset INIT_CWD to the package directory (run under pnpm 12.21.0, 2026-12-03)
+      - lint:fix and format ran `pnpm run engrenage ...`, so their paths resolved from the root (package.json scripts, 2026-12-03)
     created: 2026-12-03T15:32:04Z
   - id: BL-4517f1
     title: Tool commands skip a mistyped path without a word, as they skip deleted ones
@@ -82,8 +82,8 @@ entries:
       - src/tools/eslint/operations/resolveEslintFixArguments.ts
       - src/tools/prettier/operations/resolvePrettierArguments.ts
     want: a warning listing skipped paths, from each tool argument builder, if a typo goes unnoticed in practice
-    facts:
-      - "#1131 skips missing operands through each tool flag (DS-41782e)"
+    leads:
+      - "#1131 skipped missing operands through each tool flag (DS-41782e, before 2026-12-06)"
     created: 2026-12-03T15:35:50Z
   - id: BL-207e60
     title: metalbrain close and show actions repeat their record prologue
@@ -91,16 +91,16 @@ entries:
       - bin/metalbrain/actions/close.ts:4-17
       - bin/metalbrain/actions/show.ts:13-27
     want: one shared prologue for record actions taking IDs and a kind
-    facts:
-      - "jscpd in the worktree gate flags the clone after #1136 (gate run 2026-12-03)"
+    leads:
+      - "jscpd in the worktree gate flagged the clone after #1136 (gate run 2026-12-03)"
     created: 2026-12-03T17:34:56Z
   - id: BL-88613a
     title: nexus/cli lacks a declaration for an argument given positionally or as a flag
     sites:
       - bin/metalbrain/backlog/index.ts
     want: nexus/cli owns the form once a second command group needs it
-    facts:
-      - pickForm and requireForm implement it in bin for the backlog commands only (MI-8a21ab)
+    leads:
+      - pickForm and requireForm implemented it in bin for the backlog commands only (MI-8a21ab, before 2026-12-06)
     created: 2026-12-03T17:59:55Z
   - id: BL-4b05bb
     title: JSON output of a tree drops its node tags, so `backlog list --output json` prints titles without entry IDs
@@ -108,8 +108,8 @@ entries:
       - src/nexus/reports/adapters/jsonPrinter.ts
       - bin/metalbrain/backlog/actions/list.ts
     want: JSON tree nodes carry their tag, so a consumer can address each listed entry
-    facts:
-      - "`backlog list coding-style --output json` prints nodes holding only label and children; the human tree shows each ID as a tag (run 2026-12-03)"
+    leads:
+      - "`backlog list coding-style --output json` printed nodes holding only label and children; the human tree showed each ID as a tag (run 2026-12-03)"
     created: 2026-12-03T18:39:56Z
   - id: BL-f9b533
     title: Program-load failures are reported by engrenage loader instead of nexus launch
@@ -117,14 +117,14 @@ entries:
       - src/workflows/cli/operations/loadEngrenageProgram.ts:20
       - src/nexus/cli/launch/operations/launch.ts
     want: launch reports a failing load with the program debug variable and an explain hook
-    facts:
-      - loadEngrenageProgram failure handling uses only nexus and foundation APIs (analyser read, 2026-12-04)
+    leads:
+      - loadEngrenageProgram failure handling used only nexus and foundation APIs (analyser read, 2026-12-04)
     created: 2026-12-04T10:14:40Z
   - id: BL-39f2f2
     title: Nexus split needs foundation filesystem, modules and processes pieces
     sites:
       - src/nexus/cli/operations/directorySource.ts:9
     want: nexus imports no foundation module its split package cannot carry
-    facts:
-      - "nexus imports #foundation/filesystem, #foundation/modules, #foundation/processes and #types (import scan, 2026-12-04)"
+    leads:
+      - "nexus imported #foundation/filesystem, #foundation/modules, #foundation/processes and #types (import scan, 2026-12-04)"
     created: 2026-12-04T10:14:40Z

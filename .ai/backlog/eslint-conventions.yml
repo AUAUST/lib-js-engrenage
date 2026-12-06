@@ -228,7 +228,7 @@ entries:
     sites:
       - src/tools/typescript/utils/listTypescriptExtensions.ts
     want: Editors and the plain ESLint CLI load the config as the engrenage command does
-    facts:
-      - '`pnpm exec eslint src/constants.ts` throws "Cannot read properties of undefined (reading typescriptOptionsSchema)" in listTypescriptExtensions, at d2bf597fb and with #1171 work; source: run on 2026-12-05'
-      - "`pnpm engrenage eslint` loads the same config without error; source: #1171 worker report"
+    leads:
+      - '`pnpm exec eslint src/constants.ts` threw "Cannot read properties of undefined (reading typescriptOptionsSchema)" in listTypescriptExtensions, at d2bf597fb and with #1171 work (run 2026-12-05)'
+      - "`pnpm engrenage eslint` loaded the same config without error (#1171 worker report, 2026-12-05)"
     created: 2026-12-05T22:19:00Z

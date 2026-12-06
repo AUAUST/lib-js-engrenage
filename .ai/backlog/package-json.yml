@@ -41,8 +41,8 @@ entries:
       - src/batiment/effects/constants.ts
     why: "Suggestion only: four hand-written lines today, not worth an effect-model change alone"
     want: Sync writes sideEffects from the files of roles whose evaluation is effectful, plus side-effectful asset roles such as stylesheets
-    facts:
-      - Sync package target only reads sideEffects, never writes it (createPackageJson.ts:181-183)
-      - Roles declare an evaluation level apart from invocation; evaluation effectful means loading changes state later code reads, the bundler meaning of a side effect (src/batiment/effects/constants.ts:18-24)
-      - interscript declares its entry, collector and composer roles evaluation confined, yet lists them in its hand-written sideEffects (interscript project-map/src.md:132-147)
+    leads:
+      - Sync package target only read sideEffects, never wrote it (createPackageJson.ts:181-183, before 2026-12-06)
+      - Roles declared an evaluation level apart from invocation; evaluation effectful meant loading changes state later code reads (src/batiment/effects/constants.ts:18-24)
+      - interscript declared its entry, collector and composer roles evaluation confined, yet listed them in its hand-written sideEffects (interscript project-map/src.md:132-147)
     created: 2026-12-04T20:48:57Z

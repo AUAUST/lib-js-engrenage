@@ -5,8 +5,8 @@ entries:
     sites:
       - src/tools/changesets/constants.ts
     want: The @changesets block names the bump of every change from 1.0.0
-    facts:
-      - bumpLevels gives minor no use and patch only below stableVersion; read src/tools/changesets/constants.ts at 9a4160b0e
+    leads:
+      - bumpLevels gave minor no use and patch only below stableVersion (src/tools/changesets/constants.ts at 9a4160b0e)
     created: 2026-12-06T05:47:44Z
   - id: BL-84c924
     title: The changeset gate accepts a `Migrate:` note on a line without `!`
@@ -16,5 +16,6 @@ entries:
     want: The gate fails a note on an unmarked line, and the @changesets block renders that rule so the rule prose drops it
     facts:
       - "A note implies a breaking change: #1175 Decision 9"
-      - checkChangeset ties `!` only to the bump level (src/tools/changesets/utils/checkChangeset.ts)
+    leads:
+      - checkChangeset tied `!` only to the bump level (src/tools/changesets/utils/checkChangeset.ts, before 2026-12-06)
     created: 2026-12-06T05:55:08Z

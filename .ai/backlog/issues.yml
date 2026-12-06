@@ -154,29 +154,21 @@ entries:
       - src/tools/github/issues/drafts/utils/checkDrafts.ts:192
       - src/tools/github/issues/drafts/utils/listPublishedFieldValues.ts:7
     want: one manifest field value reader in drafts/utils both use
-    facts:
-      - readBlockers in checkDrafts and readFieldValue in listPublishedFieldValues each narrow a manifest field value, the first a subset of the second (code at HEAD 3df41821d)
-      - "Set aside as DS-98bae3 as outside leaf #511's scope; design criterion Ownership now asks one definition (#1087)"
+    leads:
+      - readBlockers in checkDrafts and readFieldValue in listPublishedFieldValues each narrowed a manifest field value, the first a subset of the second (code at HEAD 3df41821d)
+      - "Set aside as DS-98bae3 as outside leaf #511 scope; design criterion Ownership then asked one definition (#1087)"
     created: 2026-11-30T14:32:10Z
-  - id: BL-e6103c
-    title: Facts and Decisions entry check refuses tables
-    sites:
-      - src/tools/github/issues/contract/utils/checkEntrySections.ts
-    want: a table of facts accepted where Writing calls for one
-    facts:
-      - Writing › Structure puts three or more facts sharing dimensions in a table (AGENTS.md)
-      - checkEntrySections refuses any block but list, lead and code (df2699719)
-    created: 2026-11-30T19:52:50Z
   - id: BL-e91cc1
     title: A draft closed as `duplicate` links no canonical issue
     sites:
       - src/tools/github/issues/drafts/operations/updatePublishedIssue.ts
     want: a draft closed as duplicate names its canonical issue, publish linking it
     facts:
-      - publish sends state_reason duplicate without duplicate_issue_id (updatePublishedIssue.ts)
       - REST issues/update takes duplicate_issue_id with state_reason duplicate (@octokit/openapi-types 29.0.1)
       - planning sheet says a duplicate is linked as its duplicate-of; curation drafts `duplicate` with the duplicate linked
-      - "planning issue close --duplicate-of links the canonical issue, but refuses an issue with a local draft (writes/operations/closeIssue.ts, #1115)"
+    leads:
+      - publish sent state_reason duplicate without duplicate_issue_id (updatePublishedIssue.ts, before 2026-12-06)
+      - "planning issue close --duplicate-of linked the canonical issue, but refused an issue with a local draft (writes/operations/closeIssue.ts, #1115)"
     created: 2026-12-02T17:18:48Z
   - id: BL-945811
     title: closeIssue fetches an issue id with its own request, twin of createIssueLookup.find
@@ -184,17 +176,17 @@ entries:
       - src/tools/github/issues/writes/operations/closeIssue.ts
       - src/tools/github/issues/drafts/operations/createIssueLookup.ts
     want: One issue id lookup in a domain below writes, used by close and publish
-    facts:
-      - drafts imports writes (writePlanningLogs), so writes cannot reach the lookup in drafts (layer order in project-map src)
+    leads:
+      - drafts imported writes (writePlanningLogs), so writes could not reach the lookup in drafts (layer order in project-map src, before 2026-12-06)
     created: 2026-12-02T18:55:51Z
   - id: BL-071ccb
     title: An issue filed from another repository as a blocker becomes a sub-issue of the consumer issue, so its Planning gates local dispatch
     sites:
       - src/tools/github/issues/contract/utils/checkIssueReadiness.ts
     want: A blocker filed from another repository blocks the consumer issue instead of nesting under it; a foreign ancestor never gates local readiness
-    facts:
+    leads:
       - "interscript#146 held #1141 and #1142 as sub-issues, bodies saying blocker 1 and 2 (issues read 2026-12-04)"
-      - "debugger dispatch for #1142 refused: ancestor interscript#146 Planning open"
+      - "Debugger dispatch for #1142 was refused: ancestor interscript#146 Planning open (2026-12-04)"
     created: 2026-12-04T10:48:18Z
   - id: BL-cb1518
     title: No planning command changes issue relations alone, and detaching or blocking needs the parent's whole draft to pass its contract
@@ -202,20 +194,29 @@ entries:
       - src/tools/github/issues/drafts/utils/checkExternalDraft.ts
       - src/tools/github/issues/contract/operations/checkGithubCommand.ts
     want: Sub-issue and blocked-by links edited by one command, across registered repositories, without republishing bodies
-    facts:
-      - "publish of interscript.146 draft refused: an external draft keeps only Context, Leads, Done when"
-      - the gh issue-read guard and cached copies lacking issue ids left the user to run the gh API calls
+    leads:
+      - "Publish of the interscript.146 draft was refused: an external draft keeps only Context, Leads, Done when (2026-12-04)"
+      - The gh issue-read guard and cached copies lacking issue ids left the user to run the gh API calls (2026-12-04)
     created: 2026-12-04T10:48:19Z
   - id: BL-39e0fb
     title: Cached issues keep parent, sub-issue and blocked-by links changed outside metalbrain
     want: issue read reflects current links, or offers a refresh
-    facts:
-      - "after the gh relation change, issue read still showed #1142 under interscript#146 while the dispatch hook saw it detached"
+    leads:
+      - "After the gh relation change, issue read still showed #1142 under interscript#146 while the dispatch hook saw it detached (2026-12-04)"
     created: 2026-12-04T10:48:19Z
   - id: BL-c814a9
     title: planning issue publish leaves cross-repository draft references literal
     want: Publishing renders every draft reference, ordering publication or resolving after it, code spans included
-    facts:
-      - "toolkit FR-4fd1d7: a #{engrenage.new-…} reference stayed literal when its referrer published before the new issue existed"
-      - "toolkit FR-4fd1d7: #{engrenage.521} inside a code span was not rendered"
+    leads:
+      - "toolkit FR-4fd1d7: a #{engrenage.new-…} reference stayed literal when its referrer published before the new issue existed (before 2026-12-06)"
+      - "toolkit FR-4fd1d7: #{engrenage.521} inside a code span was not rendered (before 2026-12-06)"
     created: 2026-12-05T20:49:23Z
+  - id: BL-e10058
+    title: No check flags a Facts entry pinned to a commit, date or session
+    sites:
+      - src/tools/github/issues/contract
+      - src/metalbrain/records
+    want: planning issue check and backlog or log add warn on a facts entry holding a commit hash or a date, pointing to Leads
+    facts:
+      - A statement needing a commit, date or session to hold is a lead (Precedence and conflicts › Fact)
+    created: 2026-12-06T12:21:34Z

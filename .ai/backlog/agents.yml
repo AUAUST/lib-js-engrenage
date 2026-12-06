@@ -216,45 +216,47 @@ entries:
     sites:
       - .claude/settings.json:1
     why: unverified against the hooks docs
-    want: known whether role-keyed injection needs a separate sync hook
+    want: A separate synchronous SubagentStart hook entry wherever context injection is needed
+    facts:
+      - Async hook output arrives on the next conversation turn (code.claude.com/docs/en/hooks, Async hooks › Limitations)
     created: 2026-11-29T20:01:35Z
   - id: BL-274397
     title: A shared file installed beside a skill cannot use @shared-file or @skill-file
     sites:
       - src/metalbrain/runtimes/operations/getSkillDefinitions.ts:104
     want: a shared copy renders skill-scoped directives against the skill it sits beside, or the error names that limit
-    facts:
-      - "the installed copy renders without skill context, so those directives fail as unknown directives (getSkillDefinitions.ts:104, seen while testing #1096)"
+    leads:
+      - "The installed copy rendered without skill context, so those directives failed as unknown directives (getSkillDefinitions.ts:104, seen while testing #1096)"
     created: 2026-11-30T11:24:20Z
   - id: BL-883782
     title: Instruction hints name only the generated line, not the source line it renders from
     sites:
       - src/tools/metalbrain/operations/hintInstructions.ts:27
     want: Each hint also names its fragment source path and line, so writers edit the source
-    facts:
-      - agents hints lists lines of generated .claude files, e.g. writer.md:144 (.ai/reports/1100-review-writer.md, finding 8)
+    leads:
+      - agents hints listed lines of generated .claude files, e.g. writer.md:144 (.ai/reports/1100-review-writer.md, finding 8)
     created: 2026-11-30T14:31:39Z
   - id: BL-da6745
     title: Instruction hints cannot bound a reviewed range's end
     sites:
       - src/tools/metalbrain/operations/hintInstructions.ts:27
     want: An optional head ref limiting hints to lines changed in base..head
-    facts:
-      - hints compares the working tree against --base, so a range ending before HEAD lists later lines too (.ai/reports/1100-review-writer.md, findings 4 and 9)
+    leads:
+      - hints compared the working tree against --base, so a range ending before HEAD listed later lines too (.ai/reports/1100-review-writer.md, findings 4 and 9)
     created: 2026-11-30T14:31:40Z
   - id: BL-cb7d46
     title: "`agents stats --since` accepts any Date.parse text, unlike the record commands"
     sites:
       - bin/metalbrain/agents/actions/stats.ts
     want: one <when> form across metalbrain commands, durations included
-    facts:
-      - selectSince parses --since with Date.parse and throws a TypeError, not a CommandUsageError (bin/metalbrain/agents/actions/stats.ts)
-      - record list and search commands read --since/--until through parsePointInTime (src/foundation/time)
+    leads:
+      - selectSince parsed --since with Date.parse and threw a TypeError, not a CommandUsageError (bin/metalbrain/agents/actions/stats.ts, before 2026-12-06)
+      - Record list and search commands read --since/--until through parsePointInTime (src/foundation/time, before 2026-12-06)
     created: 2026-12-05T10:07:35Z
   - id: BL-1d9675
     title: Whether a dispatch model overrides the gatherer agent pin is unstated
     sites:
       - data/metalbrain
-    facts:
-      - shape asks the smallest model for gatherers; .claude/agents/gatherer.md pins sonnet (condense audit)
+    leads:
+      - shape asked the smallest model for gatherers while .claude/agents/gatherer.md pinned sonnet (condense audit, before 2026-12-06)
     created: 2026-12-06T10:55:00Z

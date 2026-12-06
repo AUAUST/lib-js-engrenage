@@ -220,7 +220,7 @@ entries:
     sites:
       - src/batiment/scopes/config/declarers/declareStructureNodes.ts:33
     want: a lazy declarer in foundation/options/config/declarers that declareStructureNodes uses
-    facts:
-      - declareStructureNodes holds a private 'refer' lazy Declaration, a generic options primitive outside batiment/scopes' purpose (code at HEAD 3df41821d)
-      - Set aside as DS-7ac13a for having one consumer; design criteria Ownership and New structure › Scope now place it with foundation/options (#1087)
+    leads:
+      - declareStructureNodes held a private "refer" lazy Declaration, a generic options primitive outside batiment/scopes purpose (code at HEAD 3df41821d)
+      - Set aside as DS-7ac13a for having one consumer; design criteria Ownership and New structure › Scope placed it with foundation/options (#1087)
     created: 2026-11-30T14:32:04Z

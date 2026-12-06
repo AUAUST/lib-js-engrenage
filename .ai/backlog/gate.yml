@@ -93,3 +93,11 @@ entries:
     why: with ESLint lazy, the gate action import still takes 0.69 s; createTsconfig statically imports typescript
     want: The gate loads typescript only when a step needs it
     created: 2026-11-26T18:03:53Z
+  - id: BL-51a581
+    title: A git.local.files array omitting .ai/handoffs/ silently drops the local-only refusal for stop records and handoffs
+    sites:
+      - src/tools/metalbrain/operations/listLocalFilePatterns.ts
+    want: Sync warns when a replacing array omits .ai/handoffs/
+    facts:
+      - An array value of git.local.files replaces the defaults (gitSchema.ts, listLocalFilePatterns.ts)
+    created: 2026-12-06T12:21:33Z

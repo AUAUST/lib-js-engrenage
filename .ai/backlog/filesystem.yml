@@ -21,6 +21,6 @@ entries:
       - src/foundation/filesystem
       - src/tools/eslint/operations/planEslintRuns.ts
     want: a `<dir>/**` glob matches every entry below the directory, dot entries included
-    facts:
-      - "node_modules/** missed node_modules/.pnpm, so planEslintRuns skips each ignored tree whole; source: #1170 worker"
+    leads:
+      - node_modules/** missed node_modules/.pnpm, so planEslintRuns skipped each ignored tree whole (#1170 worker, before 2026-12-06)
     created: 2026-12-05T22:42:47Z

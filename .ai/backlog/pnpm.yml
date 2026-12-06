@@ -27,6 +27,7 @@ entries:
       - src/workflows/init/setup/createScriptsStep.ts
     want: a removed engrenage command in a package script fails sync --check or the gate
     facts:
-      - toolkit ci:check called the removed engrenage structure while sync --check and gate --all passed (toolkit 080f9e7f)
       - MI-34dadb
+    leads:
+      - toolkit ci:check called the removed engrenage structure while sync --check and gate --all passed (toolkit 080f9e7f)
     created: 2026-12-06T10:50:55Z

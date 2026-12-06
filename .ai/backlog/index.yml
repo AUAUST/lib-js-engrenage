@@ -250,6 +250,7 @@ gate:
     - BL-7b26ca
     - BL-b586d9
     - BL-08fe43
+    - BL-51a581
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -290,13 +291,13 @@ issues:
     - BL-f4306f
     - BL-1ae1ff
     - BL-fa7a6a
-    - BL-e6103c
     - BL-e91cc1
     - BL-945811
     - BL-071ccb
     - BL-cb1518
     - BL-39e0fb
     - BL-c814a9
+    - BL-e10058
 lefthook:
   purpose: Lefthook integration.
   entries:

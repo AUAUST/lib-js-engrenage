@@ -239,7 +239,8 @@ entries:
     want: Rule paths derived from the tests config, and new default rules reaching existing consumers
     facts:
       - The tests rule paths are fixed globs tests/** and **/*.test.* (#1089 writer pass)
-      - Sync installs no new built-in rule in existing consumers; only init or agents rules add does (#1089 writer pass)
+    leads:
+      - Sync installed no new built-in rule in existing consumers, only init or agents rules add did (#1089 writer pass, before 2026-12-06)
     created: 2026-11-30T11:05:32Z
   - id: BL-f419c4
     title: Steps migration instructions outlive their need once no open issue holds Steps
@@ -248,8 +249,8 @@ entries:
       - data/metalbrain/skills/consultant.md:91
       - data/metalbrain/skills/planning.md:84
     done: "steps-migration.md and every reference to it deleted once no open issue holds Steps or Checkpoint: lines"
-    facts:
-      - "Open issues #703, #617 and #345 still hold Steps or Checkpoint: lines (gh issue list, 2026-11-30)"
+    leads:
+      - "Open issues #703, #617 and #345 still held Steps or Checkpoint: lines (gh issue list, 2026-11-30)"
     created: 2026-11-30T12:55:43Z
   - id: BL-12290b
     title: A provisional choice made in code has no permitted mark in a project that declares no @provisional doc tag
@@ -267,15 +268,15 @@ entries:
       - data/metalbrain/shared/dispatching.md:24
     why: Auto mode denies deleting a pre-session file with uncommitted changes unless the user names it (AGENTS.md › Shell); reports are never committed
     want: Dispatchers delete consumed reports without a permission stop
-    facts:
-      - "Worktree-isolated agents cannot write to the main checkout: the Write tool refuses (probe, 2026-11-30)"
+    leads:
+      - "Worktree-isolated agents could not write to the main checkout: the Write tool refused (probe, 2026-11-30)"
     created: 2026-11-30T13:20:57Z
   - id: BL-597412
     title: Instruction hints flag "to avoid" naming a behavior as a rationale clause
     sites:
       - src/metalbrain/instructions/utils/listInstructionHints.ts:1
     want: the rationale pattern matches only purpose clauses
-    facts:
+    leads:
       - "#1102 writer run on 2026-11-30 kept such hints in the instruction-writing skill as legitimate"
     created: 2026-11-30T14:28:36Z
   - id: BL-941270
@@ -299,8 +300,8 @@ entries:
     sites:
       - src/metalbrain/instructions/utils/listInstructionHints.ts:1
     want: Skip hint words inside quotes or backticks, and 'since' not followed by a clause
-    facts:
-      - "1073 whole-set audit, 2026-11-30: 'since' for time in merging.md, walking.md, worktree-dispatch.md; quoted 'to avoid', 'often' in instruction-writing"
+    leads:
+      - '1073 whole-set audit, 2026-11-30: "since" for time in merging.md, walking.md, worktree-dispatch.md; quoted "to avoid", "often" in instruction-writing'
     created: 2026-11-30T15:48:37Z
   - id: BL-845a01
     title: No design check reaches a skill-less main session or curation when they propose a record kind or field
@@ -308,38 +309,39 @@ entries:
       - data/metalbrain/shared/design.md
     want: a design-time basis check loaded by every role that proposes record designs
     facts:
-      - The Basis criterion loads only through design.md, in 7 skills (review of cfd4f0ab4)
       - "The reach was deferred here, #1107 Decisions"
+    leads:
+      - The Basis criterion loaded only through design.md, in 7 skills (review of cfd4f0ab4)
     created: 2026-11-30T18:49:08Z
   - id: BL-77a154
     title: Templates beyond compass.md were never scanned for weighing by author
     sites:
       - src/metalbrain/instructions/builtins/constants.ts
     want: each template and agent description read against the Basis test
-    facts:
+    leads:
       - "The #1107 scan read only compass.md in data/metalbrain/templates and only grepped agent descriptions (1107 scan report, Unchecked)"
     created: 2026-11-30T18:57:58Z
   - id: BL-7d07b9
     title: A scoped debugger is told to run the full gate at any thoroughness level
     sites:
       - data/metalbrain
-    facts:
-      - debugging Input makes full-gate run part of the task at any level; Thoroughness levels make the level a ceiling (condense audit)
+    leads:
+      - debugging Input made full-gate run part of the task at any level while Thoroughness levels made the level a ceiling (condense audit, before 2026-12-06)
     created: 2026-12-06T10:54:59Z
   - id: BL-71ffbe
     title: Brief-line order is split across five files
     sites:
       - data/metalbrain
     want: One table orders every brief line
-    facts:
-      - Issue, Backlog, Walk, Base, Concurrent, Report and Thoroughness line order is stated partially in five files (condense audit)
+    leads:
+      - Issue, Backlog, Walk, Base, Concurrent, Report and Thoroughness line order was stated partially in five files (condense audit, before 2026-12-06)
     created: 2026-12-06T10:54:59Z
   - id: BL-ddc099
     title: No check fails when a source redefines a term the Definitions section defines
     sites:
       - data/metalbrain/sections/definitions.md
       - data/metalbrain/shared/issue-tree.md
-    want: agents sync fails on a bold Definitions term defined again in another fragment, naming Definitions as its owner
-    facts:
-      - issue-tree redefined plan, segment, task and problem against Definitions (.ai/reports/condense-definitions-review.md, finding 1)
+    want: Exempt issue section names such as Context from the redefinition check
+    leads:
+      - issue-tree redefined plan, segment, task and problem against Definitions (.ai/reports/condense-definitions-review.md, finding 1, before 2026-12-06)
     created: 2026-12-06T11:58:45Z

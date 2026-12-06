@@ -35,6 +35,6 @@ entries:
       - src/metalbrain/instructions/operations/syncFrontmatter.ts
       - src/metalbrain/instructions/utils/createInstructionFile.ts
     want: foundation/markdown renders a frontmatter document, the counterpart of splitFrontmatter
-    facts:
-      - foundation/markdown has splitFrontmatter but no renderer; each site writes the --- fences itself (grep)
+    leads:
+      - foundation/markdown had splitFrontmatter but no renderer; each site wrote the --- fences itself (grep, before 2026-12-06)
     created: 2026-12-02T18:55:52Z

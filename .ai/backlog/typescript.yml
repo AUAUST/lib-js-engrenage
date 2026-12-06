@@ -145,8 +145,8 @@ entries:
     sites:
       - src/tools/typescript/setup/syncTsconfigFiles.ts
     want: Tools reading only the nearest tsconfig.json apply the right environment's settings to scope-root files such as *.config.ts
-    facts:
-      - Stubs go only in environment directories below a scope root; the root tsconfig.json is solution-style and carries no environment's settings (#1142)
+    leads:
+      - Stubs went only in environment directories below a scope root; the root tsconfig.json was solution-style and carried no environment settings (#1142)
     created: 2026-12-04T10:55:55Z
   - id: BL-1de1b3
     title: A published workspace whose hand-written files lists an environment directory ships that directory's tsconfig.json, which extends an unpublished root tsconfig
@@ -154,8 +154,8 @@ entries:
       - src/tools/typescript/setup/syncWorkspaceFiles.ts
       - src/workflows/sync/setup/syncPackageJson.ts
     want: No published workspace ships a tsconfig.json extending a file it does not publish
-    facts:
-      - Sync derives files, with stub negations, for the root package only; workspace package.json files is never synced (#1142)
+    leads:
+      - Sync derived files, with stub negations, for the root package only; workspace package.json files was never synced (#1142)
     created: 2026-12-04T11:03:34Z
   - id: BL-25ae59
     title: The library tsconfig preset roots outDir at ${configDir}, now each environment directory rather than the scope root
@@ -163,7 +163,7 @@ entries:
       - data/tsconfig/library.json
       - src/tools/typescript/operations/produceTsconfigOutDir.ts
     want: Environment tsconfigs inherit the outDir the scope root would give them
-    facts:
-      - 'library.json sets outDir "${configDir}/dist" and rootDir "${configDir}"; ${configDir} is the leaf tsconfig directory, src/ since #1171; source: data/tsconfig/library.json'
-      - "produceTsconfigRootDir overrides rootDir; outDir is overridden only for build.outDir on the root src tsconfig, so other environment tsconfigs inherit <dir>/dist; source: #1171 change"
+    leads:
+      - 'library.json set outDir "${configDir}/dist" and rootDir "${configDir}"; ${configDir} was the leaf tsconfig directory, src/ since #1171 (data/tsconfig/library.json)'
+      - produceTsconfigRootDir overrode rootDir; outDir was overridden only for build.outDir on the root src tsconfig, so other environment tsconfigs inherited <dir>/dist (#1171 change)
     created: 2026-12-05T22:19:08Z

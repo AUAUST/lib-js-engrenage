@@ -393,7 +393,8 @@ entries:
     want: A domain name that does not collide with the Fact record kind
     facts:
       - AGENTS.md › Precedence and conflicts defines a Fact as an input staying true were every decision reversed (2026-11-30)
-      - src/metalbrain/facts holds word caps and config values, which are choices, not facts in that sense
+    leads:
+      - src/metalbrain/facts held word caps and config values, which are choices, not facts in that sense (before 2026-12-06)
     created: 2026-11-30T15:39:15Z
   - id: BL-34cd0b
     title: Barrel and collector generation sits outside tools/typescript purpose
@@ -402,8 +403,8 @@ entries:
       - src/tools/typescript/operations/renderBarrel.ts
       - src/tools/typescript/setup/syncBarrelFiles.ts
     want: "generated-module planning in its own domain before #1147 adds a second kind"
-    facts:
-      - "tools/typescript purpose: Configure and run TypeScript checks (.domain.json)"
+    leads:
+      - "tools/typescript purpose: Configure and run TypeScript checks (.domain.json, before 2026-12-06)"
     created: 2026-12-04T13:42:45Z
   - id: BL-afe1e7
     title: "Root files of namespaces other than src get no exact extensionless # key"
@@ -411,30 +412,31 @@ entries:
       - src/project/structure/operations/resolveAliases.ts
     want: "One rule for fixed-name files at any aliased root: #tests/constants"
     facts:
-      - "tests/constants.ts is imported as #tests/constants.ts by about 20 test files (grep at 58adb7379 plus #1149 work)"
       - "#1144 Decision 5 premise: root files and domains follow one rule; only src root files get #<stem> keys"
+    leads:
+      - "tests/constants.ts was imported as #tests/constants.ts by about 20 test files (grep at 58adb7379 plus #1149 work)"
     created: 2026-12-04T14:39:10Z
   - id: BL-71b640
     title: A root file and a directory of the same alias key in two unqualified directories collide with the raw alias error
     sites:
       - src/project/structure/operations/createSourceAliases.ts
     want: an error naming both and pointing to qualified
-    facts:
-      - src/ui.ts beside admin/ui/index.ts throws Alias … is declared by (#1153 worker report)
+    leads:
+      - src/ui.ts beside admin/ui/index.ts threw Alias … is declared by (#1153 worker report)
     created: 2026-12-04T17:56:49Z
   - id: BL-a9b5db
     title: Role companions cannot derive a path from part of the module name
     sites:
       - src/batiment/roles/utils/fillRolePlaceholders.ts
     want: A placeholder or pattern capturing part of the module name, and an exclusion, so toolkit restores its guard companions check
-    facts:
-      - toolkit guards required assert<Rest>, ensure<Rest> and when<Rest> (except isNot<Upper>) for is<Rest>.ts through a resolver function, removed in 730a692; placeholders only fill the whole name
+    leads:
+      - toolkit guarded required assert<Rest>, ensure<Rest> and when<Rest> (except isNot<Upper>) for is<Rest>.ts through a resolver function, removed in 730a692; placeholders only filled the whole name
     created: 2026-12-05T20:43:08Z
   - id: BL-699687
     title: "Sync creates the tooling directory only to hold its tsconfig, and the root aliases then map #tooling/* to it"
     sites:
       - src/project/environments/utils/toDefaultTsconfigFile.ts
     want: No alias names a directory holding no module
-    facts:
-      - 'engrenage init on a project without tooling/ writes tooling/tsconfig.json and the package.json import "#tooling/*": "./tooling/*"; source: tests/bin/engrenage/init.test.src.ts after #1171'
+    leads:
+      - 'engrenage init on a project without tooling/ wrote tooling/tsconfig.json and the package.json import "#tooling/*": "./tooling/*" (tests/bin/engrenage/init.test.src.ts after #1171)'
     created: 2026-12-05T22:19:09Z

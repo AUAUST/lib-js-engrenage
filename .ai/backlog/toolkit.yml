@@ -135,8 +135,8 @@ entries:
       - src/foundation/matching/utils/parseQuery.ts:54
     why: Two debt markers say these regex helpers belong in a toolkit regex module.
     want: A regex module hosting them.
-    facts:
-      - Debt markers at both sites
+    leads:
+      - Debt markers at both sites (before 2026-12-06)
     created: 2026-12-05T21:39:46Z
   - id: BL-33bc93
     title: Toolkit entry for guards loadable from node builtins only
@@ -146,6 +146,6 @@ entries:
       - src/metalbrain/runtimes/hooks/utils/isFiniteNumber.ts:1
     why: The hook restates isString, isObject and isFinite so it loads only Node builtins.
     want: A toolkit entry whose guards the hook can import without loading the rest.
-    facts:
-      - Debt markers at each site
+    leads:
+      - Debt markers at each site (before 2026-12-06)
     created: 2026-12-05T21:39:46Z
