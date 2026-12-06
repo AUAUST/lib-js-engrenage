@@ -1,5 +1,48 @@
 # @auaust/engrenage
 
+## 0.24.0
+
+### Minor Changes
+
+- Add **Leads** to plans, segments and tasks in `metalbrain planning issue check`, for observations kept apart from **Facts** (acbc73591)
+- Change problems to accept **Leads** beside **Fix** and on a parent, a problem without **Fix** still going to a debugger (acbc73591)
+- Change! **Leads** to come right after **Facts** and to hold entries as **Facts** does (acbc73591)
+  - Migrate: in each issue `metalbrain planning issue check` flags, move **Leads** right after **Facts** and rewrite its prose as list items
+- Add tables as entries in **Facts**, **Leads** and **Decisions** (acbc73591)
+- Add a repeatable `--leads` field to backlog and discarded log entries, shown, searched and capped like `--facts` (acbc73591)
+- Change the agent instructions' facts to statements that hold without a commit, date or session, a statement needing one being a lead (acbc73591)
+- Add leads to the agent instructions: observations or marked suspicions to check or weigh, never binding, written beside facts in issues, backlog entries and discarded solutions, and read beside facts by workers, planners, consultants and curation (acbc73591)
+- Change issues to hold code state the work is about or acts on under **Context**, and code state beside the work or supporting it under **Leads**; the `metalbrain planning issue check` message for **Steps** says so (acbc73591)
+- Add! a Definitions section to the shared agent instructions, giving each special-meaning term one meaning that the other sections and skills refer to (c9ae80013)
+  - Migrate: add `<!-- @reference @auaust/engrenage/metalbrain/sections/definitions.md -->` and `<!-- @end -->` after the Compass block of `AGENTS.md`
+- Change handoffs to resume prompts deferred to a later session, written to files under `.ai/handoffs/` that the session taking one over deletes, holding the session's findings: those done or handled as gists with pointers, those leaving work open with the work they need (c9ae80013)
+- Change split handoffs to one file per role holding work, `<topic>-<role>.md`, each carrying what that role can handle and the gists of handled findings bearing on its work, and a file for what fits no role only when something does (c9ae80013)
+- Add resume prompts, the chat text the user sends after compacting a session (c9ae80013)
+- Change the decision protocol to name the scope a role weighs choices in its picture, keeping context for what a session has loaded (c9ae80013)
+- Change the issues rule's Outcome section to Applying, keeping outcome for the end state a change delivers (c9ae80013)
+- Add to the Analysis section looking for a design's established shape before designing it, and one form per kind of data (c9ae80013)
+- Add to the instruction-writing skill handing rare cases to tool checks and generalising step-by-step paths into principles (c9ae80013)
+
+### Patch Changes
+
+- Fix `engrenage migrations` silently omitting releases outside the change line format: a release in the requested range holding text but no change line fails, naming the release and the changelog (b42222e17)
+- Add a "consider" line to `engrenage` and `metalbrain` commands whose help gains from it, stating the scenario where the command helps or its impact (376884538)
+- Add an optional `consider` to nexus's `command` and `forwardingCommand`, printed by help in every output scenario (376884538)
+- Add `plumbing` to nexus's `command`, `forwardingCommand`, `commandMount` and `directorySource`, marking commands that serve other programs, and the commands below them (376884538)
+- Change help to leave plumbing commands out of its listing, `metalbrain hook` and project scripts included; the `--plumbing` run option lists them, and a plumbing command's own `--help` still prints it (376884538)
+- Fix the first sync after an upgrade printing no migration notes when the project has no migration record, reading the former version from the committed lockfile (42715c514)
+- Remove the Steps migration from the agent instructions: the planning skill's Steps sweep, the consultant's sweep mode and the shared conversion steps; `metalbrain planning issue check` names the conversion of an issue still holding **Steps**, and the walker sends it to the consultant as any other check finding (571909584)
+- Change the merging skill's review to one principle: judge the landed range as one diff by the review criteria, starting from the full gate and new clones (571909584)
+- Change the agent instructions to take each command's arguments and options from `engrenage --help` and `metalbrain --help`, in place of the signatures they repeated (571909584)
+- Change the request analysis to read a request by its intent over the literal sense of its words (98257105f)
+- Change the request analysis to deliver only what a request asks, building and trialling nothing for one asking only for a weighing or a text (98257105f)
+- Change the request analysis to search past the loaded context for what already provides or decides the ideal (98257105f)
+- Change the shape skill to read the analysis and request-analysis files before handling the first request (98257105f)
+- Fix `engrenage link` and `engrenage link --remove` failing when the linked checkout's build is stale, unrecorded or missing an executable: they run in the installed package (14339998b)
+- Fix `engrenage link --remove` restoring the installed package a former install put in place, instead of the one the latest install did (14339998b)
+- Change the error any other command reports on such a linked checkout to name `engrenage link --remove` beside the build to run, without a stack trace (14339998b)
+- Fix the VS Code schema paths sync writes depending on the install layout: they point through `./node_modules/@auaust/engrenage`, the same installed, linked or after a peer bump (fb23146f5)
+
 ## 0.23.0
 
 ### Minor Changes
