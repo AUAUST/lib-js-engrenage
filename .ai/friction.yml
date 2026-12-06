@@ -79,6 +79,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-05T22:20:14Z, note: grep --include glob under zsh}
   - {id: FR-0ca5a2, at: 2026-12-05T22:26:17Z, note: issue publish under auto mode}
   - {id: FR-990e2d, at: 2026-12-06T00:19:39Z, note: moving formatMarkdownTable into foundation/markdown}
+  - {id: FR-59a747, at: 2026-12-06T00:34:42Z, note: createTemporaryProject too}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1390,3 +1391,8 @@ entries:
     tried: testing a contributed filler through runSync blocks on a rule file
     stopped: only fragment rendering knows agent fillers; tested via loadFragmentRenderer
     created: 2026-12-06T00:19:32Z
+  - id: FR-ac6905
+    subject: toolkit object has no fromEntries
+    tried: fromEntries from @auaust/toolkit/object
+    stopped: not exported; record takes entries
+    created: 2026-12-06T00:34:36Z

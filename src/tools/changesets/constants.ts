@@ -43,12 +43,28 @@ export const replacedChangelogFormatters: readonly string[] = [
 ];
 
 /**
- * Each bump level a changeset takes, with when it applies.
+ * The version from which a package is stable: below it, its public API may still
+ * change without a major bump.
+ */
+export const stableVersion = "1.0.0";
+
+/**
+ * The bump each breaking change takes, while a package is below `stableVersion`
+ * and from it.
+ */
+export const breakingBumps = freeze({
+  initial: "minor",
+  stable: "major",
+} satisfies Record<string, keyof typeof bumpLevels>);
+
+/**
+ * Each bump level a changeset takes, with when it applies to changes other than
+ * those `breakingBumps` assigns it.
  */
 export const bumpLevels = freeze({
-  major: "Only on the user's explicit decision",
-  minor: "Below `1.0.0`, each breaking change",
-  patch: "Below `1.0.0`, every other change",
+  major: freeze(["Only on the user's explicit decision"]),
+  minor: freeze([]),
+  patch: freeze([`Below \`${stableVersion}\`, every other change`]),
 });
 
 /**

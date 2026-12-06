@@ -8,8 +8,9 @@ import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Active when `@changesets/cli` is installed; owns the changelogs and the
- * `.changeset` directory, syncs `.changeset/config.json` and fills the
- * `@changesets` block with the changelog verbs and bump levels.
+ * `.changeset` directory, syncs `.changeset/config.json`, fills the `@changesets`
+ * block with the changelog verbs and bump levels, and checks changesets against
+ * the changeset format in the gate.
  */
 export default {
   name: "tools/changesets",
@@ -43,6 +44,29 @@ export default {
           } = await import("#tools/changesets/utils/renderChangesetConventions.ts");
 
           return renderChangesetConventions;
+        },
+      },
+    ],
+    "gate.steps": [
+      {
+        name: "changesets",
+        stage: "checks",
+        audience: "everyone",
+        async load() {
+          const {
+            checkChangesets,
+          } = await import("#tools/changesets/operations/checkChangesets.ts");
+
+          return checkChangesets;
+        },
+        check: {
+          async load() {
+            const {
+              checkChangesets,
+            } = await import("#tools/changesets/operations/checkChangesets.ts");
+
+            return checkChangesets;
+          },
         },
       },
     ],

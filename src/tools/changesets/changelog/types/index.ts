@@ -2,6 +2,7 @@
 
 export type * from "#tools/changesets/changelog/types/ChangeLine.ts";
 export type * from "#tools/changesets/changelog/types/ChangelogRelease.ts";
+export type * from "#tools/changesets/changelog/types/CheckedSummary.ts";
 export type * from "#tools/changesets/changelog/types/MigrationNote.ts";
 export type * from "#tools/changesets/changelog/types/ReleasedChangeset.ts";
 export type * from "#tools/changesets/changelog/types/UpdatedDependency.ts";

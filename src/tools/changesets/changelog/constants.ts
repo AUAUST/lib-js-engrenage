@@ -12,3 +12,12 @@ export const changeVerbs = freeze({
   Fix: "A bug fixed",
   Secure: "A vulnerability fixed",
 });
+
+/**
+ * The most a `Migrate:` note holds: its words, code spans and paths included,
+ * and its numbered steps.
+ */
+export const migrationCaps = freeze({
+  words: 50,
+  steps: 5,
+});
