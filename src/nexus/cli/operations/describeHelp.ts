@@ -227,16 +227,13 @@ async function loadFacts(
   const { name, description, consider, aliases } = declaration;
 
   if (declaration.kind === "forwarding") {
-    return freeze(
-      defined({
-        description,
-        consider,
-        aliases,
-        arguments: freeze([]),
-        options: freeze([]),
-        subcommands: freeze([]),
-      }),
-    );
+    return freeze({
+      ...defined({ description, consider }),
+      aliases,
+      arguments: freeze([]),
+      options: freeze([]),
+      subcommands: freeze([]),
+    });
   }
 
   const layer = {

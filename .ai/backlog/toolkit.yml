@@ -121,3 +121,13 @@ entries:
     leads:
       - Debt markers at each site (before 2026-12-06)
     created: 2026-12-05T21:39:46Z
+  - id: BL-d82d62
+    title: object.defined and array.assemble drop the contextual type of their argument, widening literals
+    sites:
+      - src/project/package/utils/createScopeFields.ts:21
+    why: 'Sites with literal properties keep fixed keys outside defined: { kind: "line", ...defined({ source }) }'
+    want: Literal properties keep their types when the result fills a typed slot
+    facts:
+      - "defined({ kind: \"line\" }) returned for a { kind: \"line\" } type fails TS2375 under engrenage's tsconfig, kind widened to string (tsc, 2026-12-07)"
+      - A const type parameter keeps literals but turns array properties into readonly tuples (tsc trial, 2026-12-07)
+    created: 2026-12-07T14:25:55Z

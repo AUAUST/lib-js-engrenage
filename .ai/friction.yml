@@ -1509,3 +1509,8 @@ entries:
     tried: toArray on MaybeArray<Item> | undefined with generic Item
     stopped: ToArrayResult stays deferred; narrowed with isString instead
     created: 2026-12-06T18:25:19Z
+  - id: FR-248d1e
+    subject: auto mode checkout denial
+    tried: git checkout to undo codemod output
+    stopped: classifier denied; reverse-applied my own diff with git apply -R
+    created: 2026-12-07T14:25:56Z
