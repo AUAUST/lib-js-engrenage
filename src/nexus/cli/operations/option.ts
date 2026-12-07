@@ -1,4 +1,4 @@
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import { toOptionKey } from "#nexus/cli/utils/toOptionKey.ts";
 import type { OptionDeclaration } from "#nexus/cli/types";
@@ -91,18 +91,15 @@ export function option(input: OptionInput): OptionDeclaration {
     name: input.name,
     key: toOptionKey(input.name),
     type: input.type,
-    ...(input.description !== undefined && {
-      description: input.description,
-    }),
-    ...(input.short !== undefined && { short: input.short }),
+    ...defined({ description: input.description, short: input.short }),
     ...(input.type === "string" &&
       input.placeholder !== undefined && {
         placeholder: input.placeholder,
       }),
-    ...(input.default !== undefined && { default: input.default }),
+    ...defined({ default: input.default }),
     required,
     multiple,
-    ...(separator !== undefined && { separator }),
+    ...defined({ separator }),
     list: multiple || separator !== undefined,
     ...(input.type === "string" &&
       input.choices !== undefined && {

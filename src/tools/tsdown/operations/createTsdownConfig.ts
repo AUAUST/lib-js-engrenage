@@ -4,7 +4,7 @@ import type { TsdownPlugin } from "tsdown";
 
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 import { flatMap } from "@auaust/toolkit/iterable";
-import { keys } from "@auaust/toolkit/object";
+import { defined, keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants";
@@ -201,17 +201,9 @@ export async function createTsdownConfig(
     outDir,
     clean: clean === "all",
     // @debt repeated === undefined checks instead of having a proper "prop if define" utility
-    ...(tsconfigPath === undefined
-      ? {}
-      : {
-          tsconfig: tsconfigPath,
-        }),
+    ...defined({ tsconfig: tsconfigPath }),
     dts: {
-      ...(declarationsTsconfigPath === undefined
-        ? {}
-        : {
-            tsconfig: declarationsTsconfigPath,
-          }),
+      ...defined({ tsconfig: declarationsTsconfigPath }),
       tsc: {
         eager: typed,
       },

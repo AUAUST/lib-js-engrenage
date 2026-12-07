@@ -1,5 +1,7 @@
 import { basename, dirname, join, matchesGlob } from "node:path";
 
+import { flatJoin } from "@auaust/toolkit/array";
+
 import { indexRoleName } from "#batiment/roles/constants";
 import { listNamedFileRoles, type StructureNode } from "#batiment/structure";
 import { relativeWithin } from "#foundation/filesystem";
@@ -110,7 +112,7 @@ export default defineConvention({
                 messageId: "accepts",
                 data: {
                   role,
-                  accepts: [contract.accepts].flat().join(", "),
+                  accepts: flatJoin(contract.accepts, ", "),
                 },
               });
             }

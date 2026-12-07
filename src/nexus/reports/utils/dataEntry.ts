@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import type { DataEntry, ReportContent } from "#nexus/reports/types";
 
 /**
@@ -22,6 +24,6 @@ export function dataEntry(
     kind: "data",
     value,
     entries,
-    ...(person !== undefined && { person }),
+    ...defined({ person }),
   };
 }

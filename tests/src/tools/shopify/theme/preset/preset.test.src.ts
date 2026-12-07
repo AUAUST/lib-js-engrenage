@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { defined } from "@auaust/toolkit/object";
+
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { readEnvironmentLanguages } from "#project/environments";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
@@ -31,7 +33,7 @@ function createThemeWorkspace({ root, preset }: ThemeWorkspaceOptions) {
 
   const project = createTemporaryProject({
     "engrenage.config.ts": `export default ${JSON.stringify({
-      ...(root === undefined ? {} : { preset: root }),
+      ...defined({ preset: root }),
       workspaces: {
         globs: {
           theme: { name: "theme" },

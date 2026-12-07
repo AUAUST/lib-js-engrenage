@@ -1,4 +1,4 @@
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import type { Loadable } from "#foundation/modules";
 import type {
@@ -140,18 +140,15 @@ export function command({
     kind: "parsing",
     name,
     aliases: freeze([...aliases]),
-    ...(description !== undefined && { description }),
-    ...(consider !== undefined && { consider }),
+    ...defined({ description, consider }),
     plumbing,
-    ...(version !== undefined && { version }),
+    ...defined({ version }),
     arguments: freeze([...declared]),
     options: freeze([...options]),
     help: freeze({ ...help }),
     subcommands: freeze([...subcommands]),
-    ...(printers !== undefined && { printers }),
-    ...(scenario !== undefined && { scenario }),
+    ...defined({ printers, scenario }),
     chainable,
-    ...(action !== undefined && { action }),
-    ...(parse !== undefined && { parse }),
+    ...defined({ action, parse }),
   });
 }

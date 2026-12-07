@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import { backlog } from "#metalbrain/backlog/constants";
 import { parseRecordId } from "#metalbrain/records";
 import { mainAgent, reportMarkers } from "#metalbrain/runtimes/constants";
@@ -67,7 +69,7 @@ export function summarizeAgentTask(
     ...(issue === undefined
       ? {}
       : { issue: `${issue.repository}#${issue.number}` }),
-    ...(draft === undefined ? {} : { draft }),
+    ...defined({ draft }),
     ...(entries.length === 0 ? {} : { backlog: entries }),
     ...(agent === mainAgent ? {} : { outcome: findOutcome(report) }),
   };

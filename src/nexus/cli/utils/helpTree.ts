@@ -1,5 +1,6 @@
 import { isNotUndefined } from "@auaust/toolkit";
 import { join } from "@auaust/toolkit/array";
+import { defined } from "@auaust/toolkit/object";
 
 import { describeHelpPaths } from "#nexus/cli/utils/describeHelpPaths.ts";
 import { describeHelpUsage } from "#nexus/cli/utils/describeHelpUsage.ts";
@@ -58,7 +59,7 @@ function optionField(option: HelpOption): ReportField {
     ],
     value: option.description ?? "",
     role: "content",
-    ...(trailer !== undefined && { trailer }),
+    ...defined({ trailer }),
   };
 }
 
@@ -69,7 +70,7 @@ function argumentField(argument: HelpArgument): ReportField {
     name: [styled("command", stripBrackets(argument.usage))],
     value: argument.description ?? "",
     role: "content",
-    ...(trailer !== undefined && { trailer }),
+    ...defined({ trailer }),
   };
 }
 
@@ -126,7 +127,7 @@ function describeSections(facts: HelpFacts): {
   if (note === undefined || last === undefined) {
     return {
       sections: [...sections, ...commands],
-      ...(note !== undefined && { note }),
+      ...defined({ note }),
     };
   }
 

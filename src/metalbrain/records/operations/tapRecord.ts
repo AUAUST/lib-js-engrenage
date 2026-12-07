@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
 import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
@@ -25,11 +27,11 @@ export async function tapRecord(
   const found = await findRecord(filesystem, kind, id);
 
   appendRecordTaps(found, [
-    {
+    defined({
       id: found.id,
       at,
-      ...(note !== undefined && { note }),
-    },
+      note,
+    }),
   ]);
 
   await writeRecordDocument(filesystem, kind, found, { id: found.id, wordCap });

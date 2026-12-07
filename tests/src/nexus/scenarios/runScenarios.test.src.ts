@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
+import { defined } from "@auaust/toolkit/object";
+
 import { command, getRunContext, program, runProgram } from "#nexus/cli";
 import {
   nexusDetectors,
@@ -60,7 +62,7 @@ function createReportingProgram(
               getRunContext().reporter.log("result");
             });
           },
-          ...(printers !== undefined && { printers }),
+          ...defined({ printers }),
         }),
       ],
     }),

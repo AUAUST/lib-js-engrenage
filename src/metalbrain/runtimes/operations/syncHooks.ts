@@ -1,6 +1,7 @@
 import { array, boolean, looseObject, optional, record, string } from "valibot";
 
 import { object } from "@auaust/toolkit";
+import { defined } from "@auaust/toolkit/object";
 
 import {
   readJsonValue,
@@ -153,7 +154,7 @@ export async function syncHooks(
             {
               type: "command",
               command: createHookCommand(args, roots, program),
-              ...(async === undefined ? {} : { async }),
+              ...defined({ async }),
             },
           ],
         },

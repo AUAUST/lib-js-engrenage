@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { keys } from "@auaust/toolkit/object";
+import { defined, keys } from "@auaust/toolkit/object";
 
 import { resolveEffects, type EffectLevel } from "#batiment/effects";
 import {
@@ -37,7 +37,7 @@ function resolve({
     effects: resolveEffects({ levels }),
     typeImports,
     published,
-    ...(scopes === undefined ? {} : { scopes }),
+    ...defined({ scopes }),
   });
 }
 

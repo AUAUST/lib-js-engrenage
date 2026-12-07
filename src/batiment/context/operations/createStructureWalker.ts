@@ -1,6 +1,6 @@
 import { join } from "node:path";
 
-import { freeze, getOwn } from "@auaust/toolkit/object";
+import { defined, freeze, getOwn } from "@auaust/toolkit/object";
 
 import { listStructureDirectories } from "#batiment/context/operations/listStructureDirectories.ts";
 import {
@@ -72,12 +72,15 @@ export function createStructureWalker({
     } = describe(subpath);
 
     function locate(kind: StructureKind, role?: string): RoleLocation {
-      return extendRoleLocation(parent.location, {
-        kind,
-        name: directory,
-        path,
-        ...(role === undefined ? {} : { role }),
-      });
+      return extendRoleLocation(
+        parent.location,
+        defined({
+          kind,
+          name: directory,
+          path,
+          role,
+        }),
+      );
     }
 
     async function node(
@@ -109,22 +112,20 @@ export function createStructureWalker({
         name: directory,
         kind,
         source,
-        ...(layer === undefined ? {} : { layer }),
+        ...defined({ layer }),
         ...extra,
         children: (
           children ??
           (await walk(envDirectory, subpath, {
             kind,
             layers: extra.layers,
-            ...(extra.childKind === undefined
-              ? {}
-              : { childKind: extra.childKind }),
+            ...defined({ childKind: extra.childKind }),
             scopes,
             owned,
             structured,
             source,
             location,
-            ...(mirrored === undefined ? {} : { mirrored }),
+            ...defined({ mirrored }),
           }))
         ),
       });
@@ -154,19 +155,13 @@ export function createStructureWalker({
       return node(
         "namespace",
         namespace.source,
-        {
-          ...(namespace.layers === undefined
-            ? {}
-            : { layers: namespace.layers }),
+        defined({
+          layers: namespace.layers,
           relation: namespace.relation,
-          ...(namespace.children === undefined
-            ? {}
-            : { childKind: namespace.children }),
-          ...(namespace.purpose === undefined
-            ? {}
-            : { purpose: namespace.purpose }),
-          ...(namespace.debt === undefined ? {} : { debt: namespace.debt }),
-        },
+          childKind: namespace.children,
+          purpose: namespace.purpose,
+          debt: namespace.debt,
+        }),
         {
           scopes: [...parent.scopes, ...namespace.roles.enable],
           owned: [...namespace.roles.enable, ...parent.owned],
@@ -233,7 +228,7 @@ export function createStructureWalker({
         {
           role,
           ...metadataOf(role, parent.scopes),
-          ...(fileNames === undefined ? {} : { fileNames }),
+          ...defined({ fileNames }),
           ...(await roleCardinality(path, role, {
             scopes,
             structured,
@@ -255,12 +250,12 @@ export function createStructureWalker({
       return node(
         kind,
         "inferred",
+        defined({
+          mirror,
+          reason,
+        }),
         {
-          ...(mirror === undefined ? {} : { mirror }),
-          ...(reason === undefined ? {} : { reason }),
-        },
-        {
-          ...(mirrored === undefined ? {} : { mirrored }),
+          ...defined({ mirrored }),
           ...(kind === "unclassified" ? { children: [] } : {}),
         },
       );

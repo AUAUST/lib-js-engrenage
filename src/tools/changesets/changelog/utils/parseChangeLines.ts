@@ -1,3 +1,5 @@
+import { filter } from "@auaust/toolkit/object";
+
 import { ChangelogFormatError } from "#tools/changesets/changelog/errors/ChangelogFormatError.ts";
 import type { ChangeLine } from "#tools/changesets/changelog/types";
 
@@ -74,8 +76,7 @@ function toChangeLine({
     verb,
     breaking,
     description,
-    ...(hash != null && { hash }),
-    ...(note != null && { migration: note }),
+    ...filter({ hash, migration: note }),
   };
 }
 

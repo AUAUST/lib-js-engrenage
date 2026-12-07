@@ -1,4 +1,4 @@
-import { freeze, keys, record } from "@auaust/toolkit/object";
+import { defined, freeze, keys, record } from "@auaust/toolkit/object";
 
 import { helpCommandName, runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
@@ -132,8 +132,7 @@ async function resolvePath(
         kind: "failure",
         path: freeze([...names]),
         errors: freeze(errors),
-        ...(help !== undefined && { help }),
-        ...(scenario !== undefined && { scenario }),
+        ...defined({ help, scenario }),
         runOptions: values,
       };
     }
@@ -141,7 +140,7 @@ async function resolvePath(
     return {
       kind: "invocation",
       ...invocation,
-      ...(scenario !== undefined && { scenario }),
+      ...defined({ scenario }),
       runOptions: values,
     };
   }

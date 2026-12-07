@@ -1,5 +1,7 @@
 import { number, object } from "valibot";
 
+import { defined } from "@auaust/toolkit/object";
+
 import { validate } from "#foundation/options";
 import { splitRepository, type GithubClient } from "#tools/github/issues/api";
 import { closeReasonParameters } from "#tools/github/issues/contract/constants";
@@ -116,7 +118,7 @@ export async function closeIssue(
       ...route,
       state: "closed",
       state_reason: closeReasonParameters[reason],
-      ...(canonical === undefined ? {} : { duplicate_issue_id: canonical }),
+      ...defined({ duplicate_issue_id: canonical }),
     });
 
     return location;

@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { defined } from "@auaust/toolkit/object";
+
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
@@ -22,7 +24,7 @@ function createConfig({
     "package.json": JSON.stringify({
       name: "app",
       type: "module",
-      ...(repository === undefined ? {} : { repository }),
+      ...defined({ repository }),
     }),
   });
 

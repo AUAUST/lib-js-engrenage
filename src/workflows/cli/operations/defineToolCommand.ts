@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import { loadLazy, type Loadable } from "#foundation/modules";
 import {
   forwardingCommand,
@@ -30,8 +32,7 @@ export function defineToolCommand({
   return forwardingCommand({
     name,
     aliases,
-    ...(description !== undefined && { description }),
-    ...(consider !== undefined && { consider }),
+    ...defined({ description, consider }),
     async action() {
       const [loaded, { runTool }] = await Promise.all([
         action === undefined ? undefined : loadLazy({ load: action }),

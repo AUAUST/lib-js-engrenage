@@ -1,7 +1,7 @@
 import { parseArgs, type ParseArgsOptionsConfig } from "node:util";
 
 import { isArray } from "@auaust/toolkit";
-import { keys, record } from "@auaust/toolkit/object";
+import { defined, keys, record } from "@auaust/toolkit/object";
 
 import { invocationSeparator } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
@@ -93,7 +93,7 @@ function createParseConfig(
     }),
     ...record(
       [...known.values()].map(({ name, type, short }) => {
-        return [name, { type, ...(short !== undefined && { short }) }];
+        return [name, defined({ type, short })];
       }),
     ),
   };
@@ -335,11 +335,11 @@ export function parseCommandTokens(
     target.set(option, value);
   }
 
-  return {
-    ...(request !== undefined && { request }),
+  return defined({
+    request,
     given,
     positionals,
     spilled,
     blocked,
-  };
+  });
 }

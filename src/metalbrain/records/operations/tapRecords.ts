@@ -1,4 +1,5 @@
 import { isNumber } from "@auaust/toolkit";
+import { defined } from "@auaust/toolkit/object";
 
 import { findRecords } from "#metalbrain/records/operations/findRecords.ts";
 import { tapRecord } from "#metalbrain/records/operations/tapRecord.ts";
@@ -62,7 +63,7 @@ export async function tapRecords(
 
     await tapRecord(filesystem, kind, found.id, {
       at,
-      ...(note !== undefined && { note }),
+      ...defined({ note }),
       wordCap: isNumber(wordCap) ? wordCap : Number.POSITIVE_INFINITY,
     });
   }

@@ -1,6 +1,6 @@
 import { join, matchesGlob } from "node:path";
 
-import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
+import { defined, entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
 import { listReexportModes, type ResolvedRoles } from "#batiment/roles";
@@ -71,32 +71,23 @@ export function createStructureDomainResolver({
         (merged, declared) => {
           return {
             ...merged,
-            ...(declared.specifier === undefined
-              ? {}
-              : { specifier: declared.specifier }),
-            ...(declared.exports === undefined
-              ? {}
-              : { exports: declared.exports }),
-            ...(declared.purpose === undefined
-              ? {}
-              : { purpose: declared.purpose }),
-            ...(declared.debt === undefined ? {} : { debt: declared.debt }),
-            ...(declared.internals === undefined
-              ? {}
-              : { internals: declared.internals }),
-            ...(declared.reexport === undefined
-              ? {}
-              : { reexport: declared.reexport }),
-            ...(declared.collects === undefined
-              ? {}
-              : { collects: declared.collects }),
-            ...(declared.publicRoles === undefined
-              ? {}
-              : { publicRoles: declared.publicRoles }),
-            sources: { ...merged.sources, ...declared.sources },
-            ...(declared.public === undefined
-              ? {}
-              : { public: declared.public }),
+            ...defined({
+              specifier: declared.specifier,
+              exports: declared.exports,
+              purpose: declared.purpose,
+              debt: declared.debt,
+              internals: declared.internals,
+              reexport: declared.reexport,
+              collects: declared.collects,
+              publicRoles: declared.publicRoles,
+            }),
+            sources: {
+              ...merged.sources,
+              ...declared.sources,
+            },
+            ...defined({
+              public: declared.public,
+            }),
           };
         },
         {},
@@ -142,7 +133,7 @@ export function createStructureDomainResolver({
         blocking: true,
         namespace: name,
         files: freeze([...(source?.files ?? [])]),
-        ...(source?.config === undefined ? {} : { config: source.config }),
+        ...defined({ config: source?.config }),
       }),
     );
   }
@@ -221,18 +212,20 @@ export function createStructureDomainResolver({
       ...cardinality,
       ...(keys(roleFiles).length === 0 ? {} : { roleFiles }),
       public: isPublic,
-      ...(metadata.specifier === undefined
-        ? {}
-        : { specifier: metadata.specifier }),
+      ...defined({
+        specifier: metadata.specifier,
+      }),
       ...resolveExports(path, isPublic, metadata),
       internals: metadata.internals ?? internals,
       reexport: listReexportModes(metadata.reexport ?? defaultReexport),
-      ...(metadata.collects === undefined
-        ? {}
-        : { collects: metadata.collects }),
+      ...defined({
+        collects: metadata.collects,
+      }),
       ...(publicRoles.length === 0 ? {} : { publicRoles }),
-      ...(metadata.purpose === undefined ? {} : { purpose: metadata.purpose }),
-      ...(metadata.debt === undefined ? {} : { debt: metadata.debt }),
+      ...defined({
+        purpose: metadata.purpose,
+        debt: metadata.debt,
+      }),
     };
   }
 

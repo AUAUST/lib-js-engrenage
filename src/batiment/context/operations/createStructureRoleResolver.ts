@@ -1,5 +1,6 @@
 import { join } from "node:path";
 
+import { object } from "@auaust/toolkit";
 import { memoize } from "@auaust/toolkit/function";
 import { freeze, record } from "@auaust/toolkit/object";
 
@@ -47,7 +48,7 @@ export function createStructureRoleResolver({
         : resolveRoles({
             ...roles,
             namespace: name,
-            ...(defined === undefined ? {} : { defined }),
+            ...object.defined({ defined }),
             scopes,
           });
     },
@@ -74,11 +75,11 @@ export function createStructureRoleResolver({
   function metadataOf(role: string, scopes: readonly string[]) {
     const { purpose, debt, effects } = rolesFor(scopes).roles[role] ?? {};
 
-    return {
-      ...(purpose === undefined ? {} : { purpose }),
-      ...(debt === undefined ? {} : { debt }),
-      ...(effects === undefined ? {} : { effects }),
-    };
+    return object.defined({
+      purpose,
+      debt,
+      effects,
+    });
   }
 
   function resolveFileNames(

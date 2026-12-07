@@ -1,5 +1,5 @@
 import { flatMap, map } from "@auaust/toolkit/array";
-import { freeze, values } from "@auaust/toolkit/object";
+import { defined, freeze, values } from "@auaust/toolkit/object";
 
 import {
   namespaceMetadataFile,
@@ -77,17 +77,19 @@ function createNamespaces(
     namespaces.map(({ name, title, kind, imports, purpose, debt, dirs }) => {
       const id = getNamespaceId(scope, name);
 
-      return freeze({
-        id,
-        scope,
-        name,
-        title: title ?? `the ${id} namespace's files`,
-        kind,
-        ...(imports === undefined ? {} : { imports }),
-        ...(purpose === undefined ? {} : { purpose }),
-        ...(debt === undefined ? {} : { debt }),
-        dirs,
-      });
+      return freeze(
+        defined({
+          id,
+          scope,
+          name,
+          title: title ?? `the ${id} namespace's files`,
+          kind,
+          imports,
+          purpose,
+          debt,
+          dirs,
+        }),
+      );
     }),
   );
 }
@@ -219,14 +221,16 @@ export function createScopeTree({
     const purpose = resolveStatement("purpose", workspace, diagnostics);
     const debt = resolveStatement("debt", workspace, diagnostics);
 
-    scopes[dir] = freeze({
-      key: dir,
-      dir,
-      parent: rootScope,
-      ...(purpose === undefined ? {} : { purpose }),
-      ...(debt === undefined ? {} : { debt }),
-      namespaces: createNamespaces(dir, workspace.namespaces),
-    });
+    scopes[dir] = freeze(
+      defined({
+        key: dir,
+        dir,
+        parent: rootScope,
+        purpose,
+        debt,
+        namespaces: createNamespaces(dir, workspace.namespaces),
+      }),
+    );
   }
 
   const unstated = flatMap(values(scopes), (scope) => {

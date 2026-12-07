@@ -1,6 +1,7 @@
 import { join, posix } from "node:path";
 
 import { memoize } from "@auaust/toolkit/function";
+import { defined } from "@auaust/toolkit/object";
 
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 import { listMirrorRoots } from "#batiment/structure/utils/listMirrorRoots.ts";
@@ -108,7 +109,7 @@ export function createMirrorClassifier(tests: TestsContext) {
             dirs,
             subpath,
           },
-          ...(counterpart === undefined ? {} : { counterpart }),
+          ...defined({ counterpart }),
         };
   };
 }

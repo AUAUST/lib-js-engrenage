@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import type { LineEntry, ReportData, ReportText } from "#nexus/reports/types";
 
 /**
@@ -13,7 +15,6 @@ export function lineEntry(
   return {
     kind: "line",
     text,
-    ...(source !== undefined && { source }),
-    ...(fix !== undefined && { fix }),
+    ...defined({ source, fix }),
   };
 }

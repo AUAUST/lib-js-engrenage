@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { defined } from "@auaust/toolkit/object";
+
 import { program } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
@@ -16,7 +18,7 @@ function defineFakeCommand(
     // @ts-expect-error
     packageName: "fake-tool",
     binary: "fake",
-    ...(message === undefined ? {} : { message }),
+    ...defined({ message }),
     action() {
       return Promise.resolve(action);
     },

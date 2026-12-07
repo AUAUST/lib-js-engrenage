@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import type { TagDeclaration } from "#project/docs/types";
 
 type SplitDocTag =
@@ -81,8 +83,7 @@ export function splitDocTag(
 
   return {
     ok: true,
-    ...(type === undefined ? {} : { type }),
-    ...(subject === undefined ? {} : { subject }),
+    ...defined({ type, subject }),
     body: rest,
   };
 }

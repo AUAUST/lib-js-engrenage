@@ -10,7 +10,7 @@ import {
   type ReportKind,
   type ScenarioPrinters,
 } from "@auaust/engrenage/future/nexus/cli";
-import { mapValues } from "@auaust/toolkit/object";
+import { defined, mapValues } from "@auaust/toolkit/object";
 
 interface ReportedMessage {
   readonly level: ReportKind;
@@ -30,7 +30,7 @@ function readData(entry: ReportEntry): ReportData | undefined {
   }
 
   return {
-    ...(source !== undefined && { source }),
+    ...defined({ source }),
     ...(fix !== undefined && { fix: readReportText(fix) }),
   };
 }

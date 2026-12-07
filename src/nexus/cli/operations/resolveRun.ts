@@ -1,5 +1,5 @@
 import { join } from "@auaust/toolkit/array";
-import { freeze, keys } from "@auaust/toolkit/object";
+import { defined, freeze, keys } from "@auaust/toolkit/object";
 
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
@@ -190,7 +190,7 @@ export async function resolveRun(
       kind: "failure",
       path: first.path,
       errors: freeze(errors),
-      ...(scenario !== undefined && { scenario }),
+      ...defined({ scenario }),
       runOptions: values,
     };
   }
@@ -199,7 +199,7 @@ export async function resolveRun(
     kind: "chain",
     path: first.path,
     invocations: freeze(invocations),
-    ...(scenario !== undefined && { scenario }),
+    ...defined({ scenario }),
     runOptions: values,
   };
 }

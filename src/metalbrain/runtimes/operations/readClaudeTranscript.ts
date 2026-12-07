@@ -13,6 +13,7 @@ import {
 } from "valibot";
 
 import { isArray, isString } from "@auaust/toolkit";
+import { defined } from "@auaust/toolkit/object";
 
 import {
   fastTier,
@@ -314,19 +315,19 @@ export async function readClaudeTranscript(
   for (const { at, results, call } of entries.values()) {
     if (call !== undefined) {
       calls.push({
-        ...(at === undefined ? {} : { at }),
+        ...defined({ at }),
         ...call,
         results,
       });
     }
   }
 
-  return {
+  return defined({
     calls,
     compactions,
-    ...(brief === undefined ? {} : { brief }),
-    ...(report === undefined ? {} : { report }),
-    ...(started === undefined ? {} : { started }),
-    ...(ended === undefined ? {} : { ended }),
-  };
+    brief,
+    report,
+    started,
+    ended,
+  });
 }

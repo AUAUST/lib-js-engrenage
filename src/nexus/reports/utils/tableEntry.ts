@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import type {
   ReportText,
   TableColumn,
@@ -30,7 +32,7 @@ export function tableEntry({
 }): TableEntry {
   return {
     kind: "table",
-    ...(title !== undefined && { title }),
+    ...defined({ title }),
     columns,
     rows,
   };

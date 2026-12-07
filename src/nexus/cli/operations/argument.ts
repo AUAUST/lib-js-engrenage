@@ -1,5 +1,5 @@
 import { isArray } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import type { ArgumentDeclaration, LayerLoader } from "#nexus/cli/types";
 
@@ -47,18 +47,16 @@ export function argument(input: ArgumentInput): ArgumentDeclaration {
 
   return freeze({
     name: input.name,
-    ...(input.description !== undefined && {
-      description: input.description,
-    }),
+    ...defined({ description: input.description }),
     optional: input.optional === true,
     variadic,
-    ...(input.separator !== undefined && { separator: input.separator }),
+    ...defined({ separator: input.separator }),
     list: variadic || input.separator !== undefined,
     ...(input.choices !== undefined && {
       choices: isArray(input.choices)
         ? freeze([...input.choices])
         : input.choices,
     }),
-    ...(input.parse !== undefined && { parse: input.parse }),
+    ...defined({ parse: input.parse }),
   });
 }

@@ -1,4 +1,5 @@
 import { max } from "@auaust/toolkit/math";
+import { defined } from "@auaust/toolkit/object";
 
 import type {
   AgentCacheLoss,
@@ -161,9 +162,9 @@ export function summarizeAgentCalls({
     misses.tokens += prefix - call.tokens.cacheRead;
   }
 
-  return {
-    ...(started === undefined ? {} : { started }),
-    ...(ended === undefined ? {} : { ended }),
+  return defined({
+    started,
+    ended,
     turns: calls.length,
     tools,
     models: summarizeModels(calls),
@@ -179,5 +180,5 @@ export function summarizeAgentCalls({
     ttl5m,
     misses,
     compactions,
-  };
+  });
 }

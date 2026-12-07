@@ -1,6 +1,7 @@
 import { join } from "node:path";
 
 import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { defined } from "@auaust/toolkit/object";
 
 import { project as pluginPrefix } from "#constants";
 import { resolveWithin } from "#foundation/filesystem";
@@ -102,11 +103,7 @@ export async function createViteConfig(
     root: resolveViteRoot(config, source, isTesting),
     envDir: root,
     publicDir: await resolvePublicDir(config),
-    ...(tsconfig === undefined
-      ? {}
-      : {
-          tsconfig,
-        }),
+    ...defined({ tsconfig }),
     define: await createDefine(config, {
       isTesting,
       imported: await listImportedScopes(config),

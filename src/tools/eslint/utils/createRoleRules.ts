@@ -1,7 +1,7 @@
 import type { Linter, Rule } from "eslint";
 
 import { isFunction, isObject } from "@auaust/toolkit";
-import { entries, getOwn, keys, values } from "@auaust/toolkit/object";
+import { defined, entries, getOwn, keys, values } from "@auaust/toolkit/object";
 
 import { indexRoleName } from "#batiment/roles/constants";
 import { pluginName, rolesPluginName } from "#tools/eslint/constants";
@@ -39,7 +39,7 @@ export async function createRoleRules(
 
   function wrap({ rule }: RoleRule): RuleModule {
     return {
-      ...(rule.meta === undefined ? {} : { meta: rule.meta }),
+      ...defined({ meta: rule.meta }),
       create(context) {
         const entity = entities.entityOf(context.filename);
 

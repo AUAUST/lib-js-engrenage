@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { defined } from "@auaust/toolkit/object";
+
 import { schemas, types, utils } from "#project/roles";
 import { collectChanges, runSync } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
@@ -24,7 +26,7 @@ function createKit({
   return createBarrelProject({
     files,
     roles,
-    ...(published === undefined ? {} : { published }),
+    ...defined({ published }),
     domains: {
       "*": { public: isPublic },
     },

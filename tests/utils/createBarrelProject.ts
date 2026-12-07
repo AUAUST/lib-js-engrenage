@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import { createProjectConfig } from "#project/config";
 import { entrypoint, index } from "#project/roles";
 import { runSync, settleChanges } from "#project/sync";
@@ -47,7 +49,7 @@ export function createBarrelProject({
         },
       },
       src: {
-        ...(dirs === undefined ? {} : { dirs }),
+        ...defined({ dirs }),
         roles: [index(), entrypoint(), ...roles],
         structure: {
           namespaces: {
@@ -59,7 +61,7 @@ export function createBarrelProject({
           },
         },
       },
-      ...(tests === undefined ? {} : { tests }),
+      ...defined({ tests }),
       extensions,
     },
     configFile: undefined,

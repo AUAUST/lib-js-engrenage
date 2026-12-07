@@ -1,4 +1,4 @@
-import { freeze, getOwn, keys } from "@auaust/toolkit/object";
+import { defined, freeze, getOwn, keys } from "@auaust/toolkit/object";
 
 import { reconcileEnvironmentDirs } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
@@ -26,18 +26,18 @@ async function listDefaultRegistrations(
 
       const kept = dirs.filter((directory) => directory !== rootScope);
 
-      return freeze({
-        name,
-        preset,
-        // @debt `<name>.languages` tunes the built-in registration beside `environments.<name>.languages`, two options for one fact, kept since dropping it changes a user surface no issue states
-        ...(option.languages === undefined
-          ? {}
-          : { languages: option.languages }),
-        dirs: freeze(kept),
-        files: freeze(
-          kept.length === dirs.length ? [] : [...(option.files ?? [])],
-        ),
-      });
+      return freeze(
+        defined({
+          name,
+          preset,
+          // @debt `<name>.languages` tunes the built-in registration beside `environments.<name>.languages`, two options for one fact, kept since dropping it changes a user surface no issue states
+          languages: option.languages,
+          dirs: freeze(kept),
+          files: freeze(
+            kept.length === dirs.length ? [] : [...(option.files ?? [])],
+          ),
+        }),
+      );
     }),
   );
 }
@@ -59,21 +59,21 @@ function registerEnvironment(
 
   const { globals, apis, syntax, module } = input?.execution ?? {};
 
-  const execution: Execution = {
-    ...(globals === undefined ? {} : { globals }),
-    ...(apis === undefined ? {} : { apis }),
-    ...(syntax === undefined ? {} : { syntax }),
-    ...(module === undefined ? {} : { module }),
-  };
+  const execution: Execution = defined({
+    globals,
+    apis,
+    syntax,
+    module,
+  });
 
   const bundled = input?.bundled;
 
   return freeze({
     name,
     preset,
-    ...(languages === undefined ? {} : { languages }),
+    ...defined({ languages }),
     ...(keys(execution).length === 0 ? {} : { execution: freeze(execution) }),
-    ...(bundled === undefined ? {} : { bundled }),
+    ...defined({ bundled }),
     dirs: input?.dirs ?? fallback?.dirs ?? freeze([]),
     files: input?.files ?? fallback?.files ?? freeze([]),
   });

@@ -1,4 +1,4 @@
-import { entries, freeze, getOwn } from "@auaust/toolkit/object";
+import { defined, entries, freeze, getOwn } from "@auaust/toolkit/object";
 
 import {
   flattenStructure,
@@ -145,11 +145,13 @@ async function readWorkspaceExpectations(
           debt,
         ] = await Promise.all([declare("purpose"), declare("debt")]);
 
-        return freeze({
-          glob,
-          ...(purpose === undefined ? {} : { purpose }),
-          ...(debt === undefined ? {} : { debt }),
-        });
+        return freeze(
+          defined({
+            glob,
+            purpose,
+            debt,
+          }),
+        );
       },
     ),
   );

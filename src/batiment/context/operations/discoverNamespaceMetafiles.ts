@@ -1,6 +1,6 @@
 import { posix } from "node:path";
 
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
 import {
@@ -27,10 +27,9 @@ async function readNamespace(
   return freeze({
     dir: posix.dirname(file),
     file,
-    ...(kind === undefined ? {} : { kind }),
+    ...defined({ kind }),
     ...(imports === undefined ? {} : { imports: freeze(imports) }),
-    ...(purpose === undefined ? {} : { purpose }),
-    ...(debt === undefined ? {} : { debt }),
+    ...defined({ purpose, debt }),
   });
 }
 

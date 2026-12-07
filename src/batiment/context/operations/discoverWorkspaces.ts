@@ -3,7 +3,7 @@ import { posix } from "node:path";
 import { looseObject } from "valibot";
 
 import { sort } from "@auaust/toolkit/array";
-import { freeze, keys, mapValues, omit } from "@auaust/toolkit/object";
+import { defined, freeze, keys, mapValues, omit } from "@auaust/toolkit/object";
 
 import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
 import {
@@ -36,13 +36,15 @@ async function readWorkspace(
 
   const { metadata } = read;
 
-  return freeze({
-    dir: posix.dirname(file),
-    file,
-    ...(metadata.purpose === undefined ? {} : { purpose: metadata.purpose }),
-    ...(metadata.debt === undefined ? {} : { debt: metadata.debt }),
-    remainder: freeze(omit(metadata, ...keys(fields))),
-  });
+  return freeze(
+    defined({
+      dir: posix.dirname(file),
+      file,
+      purpose: metadata.purpose,
+      debt: metadata.debt,
+      remainder: freeze(omit(metadata, ...keys(fields))),
+    }),
+  );
 }
 
 async function readEnvironment(

@@ -1,5 +1,7 @@
 import { spawn } from "node:child_process";
 
+import { defined } from "@auaust/toolkit/object";
+
 import type { Directory, File } from "#types";
 
 /**
@@ -19,7 +21,7 @@ export function runNodeFile(
   const child = spawn(process.execPath, [file, ...args], {
     stdio: "inherit",
     signal,
-    ...(cwd === undefined ? {} : { cwd }),
+    ...defined({ cwd }),
   });
 
   return new Promise((settle, fail) => {

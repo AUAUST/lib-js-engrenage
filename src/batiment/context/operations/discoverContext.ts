@@ -1,5 +1,5 @@
 import { flatMap, map } from "@auaust/toolkit/array";
-import { freeze, record } from "@auaust/toolkit/object";
+import { defined, freeze, record } from "@auaust/toolkit/object";
 
 import { discoverEnvironments } from "#batiment/context/operations/discoverEnvironments.ts";
 import { discoverNamespace } from "#batiment/context/operations/discoverNamespace.ts";
@@ -160,7 +160,7 @@ export async function discoverContext(
   const workspaces = await Promise.all(
     accepted.map(async ({ workspace, glob }) => {
       const registry = await port.registry(
-        freeze({ ...workspace, ...(glob === undefined ? {} : { glob }) }),
+        freeze({ ...workspace, ...defined({ glob }) }),
       );
 
       return {
@@ -281,8 +281,7 @@ export async function discoverContext(
               scope,
               diagnostics,
             }),
-            ...(purpose === undefined ? {} : { purpose }),
-            ...(debt === undefined ? {} : { debt }),
+            ...defined({ purpose, debt }),
           },
         };
       });
@@ -300,19 +299,19 @@ export async function discoverContext(
           return workspace.glob === glob;
         });
 
-        return {
+        return defined({
           dir,
           namespaces: map(
             workspaceNamespaces[index] ?? [],
             ({ namespace }) => namespace,
           ),
-          metafile: {
+          metafile: defined({
             file,
-            ...(purpose === undefined ? {} : { purpose }),
-            ...(debt === undefined ? {} : { debt }),
-          },
-          ...(declared === undefined ? {} : { declared }),
-        };
+            purpose,
+            debt,
+          }),
+          declared,
+        });
       },
     ),
     missing: flatMap(expected, ({ glob, missing }) => {

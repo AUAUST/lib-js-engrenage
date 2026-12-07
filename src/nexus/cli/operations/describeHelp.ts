@@ -1,5 +1,5 @@
 import { isArray, isFunction } from "@auaust/toolkit";
-import { freeze, keys } from "@auaust/toolkit/object";
+import { defined, freeze, keys } from "@auaust/toolkit/object";
 
 import {
   helpCommandFacts,
@@ -226,14 +226,16 @@ async function loadFacts(
   const { name, description, consider, aliases } = declaration;
 
   if (declaration.kind === "forwarding") {
-    return freeze({
-      ...(description !== undefined && { description }),
-      ...(consider !== undefined && { consider }),
-      aliases,
-      arguments: freeze([]),
-      options: freeze([]),
-      subcommands: freeze([]),
-    });
+    return freeze(
+      defined({
+        description,
+        consider,
+        aliases,
+        arguments: freeze([]),
+        options: freeze([]),
+        subcommands: freeze([]),
+      }),
+    );
   }
 
   const layer = {
@@ -262,37 +264,35 @@ async function loadFacts(
       : declaration.help.after,
   ]);
 
-  return freeze({
-    ...(description !== undefined && { description }),
-    ...(consider !== undefined && { consider }),
-    aliases,
-    arguments: freeze(
-      declaration.arguments.map((argument, index): HelpArgument => {
-        const listed = choices[index];
+  return freeze(
+    defined({
+      description,
+      consider,
+      aliases,
+      arguments: freeze(
+        declaration.arguments.map((argument, index): HelpArgument => {
+          const listed = choices[index];
 
-        return freeze({
-          usage: describeArgumentUsage(argument),
-          ...(argument.description !== undefined && {
-            description: argument.description,
-          }),
-          optional: argument.optional,
-          variadic: argument.variadic,
-          ...(argument.separator !== undefined && {
-            separator: argument.separator,
-          }),
-          ...(isArray(listed) && { choices: listed }),
-        });
-      }),
-    ),
-    options: freeze(options.flat().map(describeHelpOption)),
-    subcommands: freeze([
-      ...(provided.get(declaration) ?? []).map((subcommand) => {
-        return subcommand.name;
-      }),
-      ...(isRoot ? [helpCommandName] : []),
-    ]),
-    ...(after !== undefined && { after }),
-  });
+          return freeze({
+            usage: describeArgumentUsage(argument),
+            ...defined({ description: argument.description }),
+            optional: argument.optional,
+            variadic: argument.variadic,
+            ...defined({ separator: argument.separator }),
+            ...(isArray(listed) && { choices: listed }),
+          });
+        }),
+      ),
+      options: freeze(options.flat().map(describeHelpOption)),
+      subcommands: freeze([
+        ...(provided.get(declaration) ?? []).map((subcommand) => {
+          return subcommand.name;
+        }),
+        ...(isRoot ? [helpCommandName] : []),
+      ]),
+      after,
+    }),
+  );
 }
 
 function readKind({ declaration }: Mounted): HelpListing["kind"] {

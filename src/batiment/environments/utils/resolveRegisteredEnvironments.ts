@@ -2,7 +2,7 @@ import { posix } from "node:path";
 
 import { isString } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
 import type { EnvironmentPreset } from "#batiment/environments/ports";
@@ -38,29 +38,31 @@ export function resolveRegisteredEnvironments(
 
       const bundled = registration.bundled ?? preset.bundled;
 
-      return freeze({
-        scope,
-        registration,
-        preset,
-        languages: freeze(
-          map(registration.languages ?? preset.languages ?? [], (choice) => {
-            return isString(choice) ? freeze({ name: choice }) : choice;
+      return freeze(
+        defined({
+          scope,
+          registration,
+          preset,
+          languages: freeze(
+            map(registration.languages ?? preset.languages ?? [], (choice) => {
+              return isString(choice) ? freeze({ name: choice }) : choice;
+            }),
+          ),
+          execution: freeze({
+            ...preset.execution,
+            ...registration.execution,
           }),
-        ),
-        execution: freeze({
-          ...preset.execution,
-          ...registration.execution,
+          bundled,
+          dirs: freeze(
+            registration.dirs
+              .filter((directory) => directory !== rootScope)
+              .map((directory) => posix.join(scope, directory)),
+          ),
+          files: freeze(
+            map(registration.files, (glob) => posix.join(scope, glob)),
+          ),
         }),
-        ...(bundled === undefined ? {} : { bundled }),
-        dirs: freeze(
-          registration.dirs
-            .filter((directory) => directory !== rootScope)
-            .map((directory) => posix.join(scope, directory)),
-        ),
-        files: freeze(
-          map(registration.files, (glob) => posix.join(scope, glob)),
-        ),
-      });
+      );
     }),
   );
 }

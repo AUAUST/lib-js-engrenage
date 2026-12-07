@@ -10,6 +10,7 @@ import type { InferOutput } from "valibot";
 
 import { flatMap } from "@auaust/toolkit/array";
 import { unique } from "@auaust/toolkit/iterable";
+import { defined } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants";
@@ -201,11 +202,7 @@ async function createScopeConfig(
   ];
 
   return {
-    ...(tsconfig === undefined
-      ? {}
-      : {
-          tsconfig,
-        }),
+    ...defined({ tsconfig }),
     resolve: {
       tsconfigPaths: !testsBuild,
     },
@@ -221,9 +218,7 @@ async function createScopeConfig(
       typecheck: {
         include: [...unique([...configDefaults.typecheck.include, ...include])],
         exclude,
-        ...(typecheckTsconfig === undefined
-          ? {}
-          : { tsconfig: typecheckTsconfig }),
+        ...defined({ tsconfig: typecheckTsconfig }),
       },
     },
   };

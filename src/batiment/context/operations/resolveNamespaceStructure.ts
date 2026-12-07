@@ -1,5 +1,6 @@
 import { basename, posix } from "node:path";
 
+import { object } from "@auaust/toolkit";
 import { flat, sort } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn, keys, record } from "@auaust/toolkit/object";
 
@@ -59,17 +60,13 @@ function describeNamespace(
   declaration: NamespaceDeclaration | undefined,
 ): Partial<StructureNode> {
   return {
-    ...(declaration?.layers === undefined
-      ? {}
-      : { layers: declaration.layers }),
+    ...object.defined({ layers: declaration?.layers }),
     ...(declaration === undefined ? {} : { relation: declaration.relation }),
-    ...(declaration?.children === undefined
-      ? {}
-      : { childKind: declaration.children }),
-    ...(declaration?.purpose === undefined
-      ? {}
-      : { purpose: declaration.purpose }),
-    ...(declaration?.debt === undefined ? {} : { debt: declaration.debt }),
+    ...object.defined({
+      childKind: declaration?.children,
+      purpose: declaration?.purpose,
+      debt: declaration?.debt,
+    }),
   };
 }
 
@@ -208,9 +205,7 @@ export async function resolveNamespaceStructure({
         const children = await walk(directory, namespaceRoot, {
           kind: "root",
           layers: declaration?.layers,
-          ...(declaration?.children === undefined
-            ? {}
-            : { childKind: declaration.children }),
+          ...object.defined({ childKind: declaration?.children }),
           scopes,
           owned: scopes,
           structured: false,
@@ -308,7 +303,7 @@ export async function resolveNamespaceStructure({
             name: directoryName,
             kind: "directory",
             source: each.declaration?.source ?? "inferred",
-            ...(layer === undefined ? {} : { layer }),
+            ...object.defined({ layer }),
             ...(each.qualified ? { qualified: true as const } : {}),
             ...describeNamespace(each.declaration),
             ...(keys(each.roleFiles).length === 0
@@ -352,7 +347,7 @@ export async function resolveNamespaceStructure({
           blocking: true,
           namespace: name,
           files: freeze([...(source?.files ?? [])]),
-          ...(source?.config === undefined ? {} : { config: source.config }),
+          ...object.defined({ config: source?.config }),
         }),
       );
     }
@@ -380,7 +375,7 @@ export async function resolveNamespaceStructure({
       indexFile,
       entryFile,
       strictness,
-      ...(layout === undefined ? {} : { layout }),
+      ...object.defined({ layout }),
       root: rootNode,
       unclassified: collectStructureNodes(rootNode).filter(
         ({ kind }) => kind === "unclassified",

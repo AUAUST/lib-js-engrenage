@@ -1,4 +1,4 @@
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import type { CommandPath, HelpFacts, HelpMount } from "#nexus/cli/types";
 
@@ -122,10 +122,9 @@ export function splitHelpFacts(
   }
 
   return freeze({
-    ...(description !== undefined && { description }),
-    ...(consider !== undefined && { consider }),
+    ...defined({ description, consider }),
     ...shared,
-    ...(after !== undefined && { after }),
+    ...defined({ after }),
     mounts: freeze(
       mounts.map((mount) => {
         return freeze(mount);

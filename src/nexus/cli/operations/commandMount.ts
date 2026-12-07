@@ -1,4 +1,4 @@
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import type { Loadable } from "#foundation/modules";
 import type { CommandDeclaration, CommandMount } from "#nexus/cli/types";
@@ -50,7 +50,7 @@ export function commandMount({
     aliases: freeze([...aliases]),
     origin,
     plumbing,
-    ...(check !== undefined && { check }),
+    ...defined({ check }),
     load,
   });
 }

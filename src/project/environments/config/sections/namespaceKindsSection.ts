@@ -1,4 +1,4 @@
-import { freeze, getOwn } from "@auaust/toolkit/object";
+import { defined, freeze, getOwn } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
 import type { NamespaceKind } from "#batiment/scopes";
@@ -21,7 +21,7 @@ export const namespaceKindsSection = declareSection({
         return freeze({
           ...entry,
           ...(imports === undefined ? {} : { imports: freeze(imports) }),
-          ...(inward === undefined ? {} : { inward }),
+          ...defined({ inward }),
         });
       }),
     );

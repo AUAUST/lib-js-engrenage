@@ -1,4 +1,5 @@
 import { isPromise } from "@auaust/toolkit";
+import { defined } from "@auaust/toolkit/object";
 
 import { splitDocTag } from "#project/docs/utils/splitDocTag.ts";
 import type { JsdocTag } from "#foundation/jsdoc";
@@ -69,8 +70,7 @@ export function readDocTag(
     ok: true,
     tag: {
       name: tag.name,
-      ...(type === undefined ? {} : { type }),
-      ...(subject === undefined ? {} : { subject }),
+      ...defined({ type, subject }),
       value: read.value,
     },
     declaration,

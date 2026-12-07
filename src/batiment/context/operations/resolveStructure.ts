@@ -1,3 +1,4 @@
+import { object } from "@auaust/toolkit";
 import { freeze, record } from "@auaust/toolkit/object";
 
 import { freezeNamespace } from "#batiment/context/operations/freezeNamespace.ts";
@@ -130,11 +131,13 @@ async function resolveNamespace({
           const path = `${optionPaths[namespaceRoot] ?? namespaceRoot}.${field}`;
           const origin = origins.get(path);
 
-          return freeze({
-            key,
-            path,
-            ...(origin === undefined ? {} : { origin }),
-          });
+          return freeze(
+            object.defined({
+              key,
+              path,
+              origin,
+            }),
+          );
         },
       }),
     );
@@ -205,7 +208,7 @@ async function resolveNamespace({
     defined,
     internals,
     layout,
-    ...(tests === undefined ? {} : { tests }),
+    ...object.defined({ tests }),
   });
 
   const {

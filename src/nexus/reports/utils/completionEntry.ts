@@ -1,3 +1,5 @@
+import { defined } from "@auaust/toolkit/object";
+
 import type { CompletionEntry, ReportText } from "#nexus/reports/types";
 
 /**
@@ -13,6 +15,6 @@ export function completionEntry(
   return {
     kind: "completion",
     text,
-    ...(duration !== undefined && { duration }),
+    ...defined({ duration }),
   };
 }

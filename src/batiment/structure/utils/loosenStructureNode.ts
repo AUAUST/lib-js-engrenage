@@ -1,4 +1,4 @@
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import type { StructureKind, StructureNode } from "#batiment/structure/types";
 
@@ -14,12 +14,14 @@ export function loosenStructureNode(
     return freeze({ ...node, children });
   }
 
-  return freeze({
-    path: node.path,
-    name: node.name,
-    kind: unclassified,
-    source: node.source,
-    ...(node.layer === undefined ? {} : { layer: node.layer }),
-    children,
-  });
+  return freeze(
+    defined({
+      path: node.path,
+      name: node.name,
+      kind: unclassified,
+      source: node.source,
+      layer: node.layer,
+      children,
+    }),
+  );
 }
