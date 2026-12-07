@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs.ts";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections.ts";
 import type { IssueRead } from "#tools/github/issues/reads/types";
@@ -41,12 +43,10 @@ export function selectIssueSections(
         );
       }
 
-      return [
-        ...(section === undefined ? [] : [section.source]),
-        ...(log === undefined
-          ? []
-          : [`${log.comment.file}\n\n${log.comment.body}`]),
-      ].join("\n\n");
+      return assemble(
+        section !== undefined && [section.source],
+        log !== undefined && [`${log.comment.file}\n\n${log.comment.body}`],
+      ).join("\n\n");
     })
     .join("\n\n");
 }

@@ -1,6 +1,6 @@
 import { extname, matchesGlob, posix, relative } from "node:path";
 
-import { toSorted } from "@auaust/toolkit/array";
+import { assemble, toSorted } from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
 import { entries, freeze, getOwn, values } from "@auaust/toolkit/object";
 
@@ -222,7 +222,7 @@ export function createEntityIndex({
         ? surfaceOf(node, namespace, publicRoles)
         : parent.surface,
       collects: node.kind === "domain"
-        ? freeze([...(node.collects ?? [])])
+        ? freeze(assemble(node.collects))
         : parent.collects,
       role,
       contract,

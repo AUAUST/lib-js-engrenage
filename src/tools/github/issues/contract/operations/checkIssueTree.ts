@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { planningSection } from "#tools/github/issues/contract/constants";
 import { fetchIssueTree } from "#tools/github/issues/contract/operations/fetchIssueTree.ts";
 import { findMissingReferences } from "#tools/github/issues/contract/operations/findMissingReferences.ts";
@@ -43,12 +45,12 @@ function listModelSections(
     return [];
   }
 
-  const named = [
-    ...(parsed.header?.sections ?? []),
-    ...parseProvides(parsed).flatMap(({ heading }) => {
+  const named = assemble(
+    parsed.header?.sections,
+    parseProvides(parsed).flatMap(({ heading }) => {
       return heading ?? [];
     }),
-  ];
+  );
 
   return [...new Set(named.filter(isModelSection))];
 }

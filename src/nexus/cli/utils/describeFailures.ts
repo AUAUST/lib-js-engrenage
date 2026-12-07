@@ -1,4 +1,4 @@
-import { join } from "@auaust/toolkit/array";
+import { assemble, join } from "@auaust/toolkit/array";
 
 import { describeError } from "#nexus/cli/utils/describeError.ts";
 
@@ -20,7 +20,7 @@ export function describeFailures(failures: readonly unknown[]): string[] {
 
     const cause = `Caused by: ${describeError(failure.cause)}`;
 
-    groups.set(cause, [...(groups.get(cause) ?? []), failure.message]);
+    groups.set(cause, assemble(groups.get(cause), [failure.message]));
   }
 
   return [...groups].map(([description, messages]) => {

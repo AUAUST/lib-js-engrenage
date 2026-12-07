@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { parsePointInTime } from "#foundation/time";
 import {
   argument,
@@ -239,15 +241,10 @@ export function defineLogGroup({
   return command({
     name,
     description: `Manage the ${name} log's entries.`,
-    subcommands: [
-      add,
-      list,
-      search,
-      show,
-      ...(taps === true ? [tap, merge] : []),
-      update,
-      close,
-      stats,
-    ],
+    subcommands: assemble(
+      [add, list, search, show],
+      taps === true && [tap, merge],
+      [update, close, stats],
+    ),
   });
 }

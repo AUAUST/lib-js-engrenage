@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { unique } from "@auaust/toolkit/iterable";
 import { entries } from "@auaust/toolkit/object";
 import { capitalize } from "@auaust/toolkit/string";
@@ -77,27 +78,27 @@ export function renderNamespaceMap({
     }),
   );
 
-  return [
-    `# Project map: ${name}`,
-    "",
-    ...(namespace.strictness === "loose"
-      ? ["Strictness: loose, unclassified directories are plain domains.", ""]
-      : []),
-    "```",
-    ...tree,
-    "```",
-    ...(namespace.unclassified.length === 0
-      ? []
-      : [
-          "",
-          `Unclassified: ${list(
-            namespace.unclassified.map(({ path }) => {
-              return path;
-            }),
-          )}`,
-        ]),
-    ...(layout?.nature === "recursive" && root.group === true
-      ? ["", `${capitalize(layout.name)}: ${layout.node.description}`]
-      : []),
-  ].join("\n");
+  return assemble(
+    [`# Project map: ${name}`, ""],
+    namespace.strictness === "loose" && [
+      "Strictness: loose, unclassified directories are plain domains.",
+      "",
+    ],
+    ["```"],
+    tree,
+    ["```"],
+    namespace.unclassified.length !== 0 && [
+      "",
+      `Unclassified: ${list(
+        namespace.unclassified.map(({ path }) => {
+          return path;
+        }),
+      )}`,
+    ],
+    layout?.nature === "recursive" &&
+      root.group === true && [
+        "",
+        `${capitalize(layout.name)}: ${layout.node.description}`,
+      ],
+  ).join("\n");
 }

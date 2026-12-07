@@ -1,5 +1,6 @@
 import { join, matchesGlob } from "node:path";
 
+import { assemble } from "@auaust/toolkit/array";
 import { defined, entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
@@ -53,14 +54,14 @@ export function createStructureDomainResolver({
     const namespace = namespaces[subpath];
     const exact = domains.find(([glob]) => glob === subpath)?.[1];
 
-    const metadata: DomainDeclaration[] = [
-      ...domains
+    const metadata: DomainDeclaration[] = assemble(
+      domains
         .filter(([glob]) => {
           return glob !== subpath && matchesGlob(subpath, glob);
         })
         .map(([, declared]) => declared),
-      ...(exact === undefined ? [] : [exact]),
-    ];
+      exact !== undefined && [exact],
+    );
 
     return {
       directory,
@@ -132,7 +133,7 @@ export function createStructureDomainResolver({
         message,
         blocking: true,
         namespace: name,
-        files: freeze([...(source?.files ?? [])]),
+        files: freeze(assemble(source?.files)),
         ...defined({ config: source?.config }),
       }),
     );

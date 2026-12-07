@@ -1,5 +1,5 @@
 import { isNotUndefined } from "@auaust/toolkit";
-import { join } from "@auaust/toolkit/array";
+import { assemble, join } from "@auaust/toolkit/array";
 import { defined } from "@auaust/toolkit/object";
 
 import { describeHelpPaths } from "#nexus/cli/utils/describeHelpPaths.ts";
@@ -51,12 +51,13 @@ function optionField(option: HelpOption): ReportField {
   const trailer = toTrailer(listHelpRules(option));
 
   return {
-    name: [
-      styled("command", flag),
-      ...(placeholder === undefined
-        ? []
-        : [" ", styled("muted", placeholder.replace(/^<(.*)>$/u, "$1"))]),
-    ],
+    name: assemble(
+      [styled("command", flag)],
+      placeholder !== undefined && [
+        " ",
+        styled("muted", placeholder.replace(/^<(.*)>$/u, "$1")),
+      ],
+    ),
     value: option.description ?? "",
     role: "content",
     ...defined({ trailer }),
@@ -153,11 +154,11 @@ function describeAliases(aliases: readonly string[]): ReportSpan[][] {
 function mountNode({ paths, description = "", ...facts }: HelpMount): TreeNode {
   const { sections, note } = describeSections(facts);
 
-  const lines = [
-    ...describeConsider(facts.consider),
-    ...describeAliases(facts.aliases),
-    ...(note === undefined ? [] : [[note]]),
-  ];
+  const lines = assemble(
+    describeConsider(facts.consider),
+    describeAliases(facts.aliases),
+    note !== undefined && [[note]],
+  );
 
   return {
     tag: describeHelpPaths(paths),
@@ -232,29 +233,30 @@ function listingNode(
 
   const { sections, note } = describeSections(listing);
 
-  const usage = [
-    styled("command", describeHelpPaths(named)),
-    ...(listing.usage === "" ? [] : [" ", styled("muted", listing.usage)]),
-  ];
+  const usage = assemble(
+    [styled("command", describeHelpPaths(named))],
+    listing.usage !== "" && [" ", styled("muted", listing.usage)],
+  );
 
   return {
     tag: isRoot ? program : describeHelpPaths(listing.paths),
     label: listing.description ?? "",
     heading: true,
-    text: joinLines([
-      usage,
-      ...describeConsider(listing.consider),
-      ...describeAliases(listing.aliases),
-      ...describeChaining(listing),
-      ...(note === undefined ? [] : [[note]]),
-    ]),
-    children: [
-      ...sections,
-      ...listing.mounts.map(mountNode),
-      ...(isFirst && listing.kind !== "forwarding"
-        ? [runOptionsNode(contract, isRoot)]
-        : []),
-    ],
+    text: joinLines(
+      assemble(
+        [usage],
+        describeConsider(listing.consider),
+        describeAliases(listing.aliases),
+        describeChaining(listing),
+        note !== undefined && [[note]],
+      ),
+    ),
+    children: assemble(
+      sections,
+      listing.mounts.map(mountNode),
+      isFirst &&
+        listing.kind !== "forwarding" && [runOptionsNode(contract, isRoot)],
+    ),
   };
 }
 

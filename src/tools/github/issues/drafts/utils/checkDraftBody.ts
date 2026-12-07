@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import {
@@ -40,24 +41,17 @@ export function checkDraftBody(
   const { sections } = parsed;
   const names = new Set(sections.map(({ name }) => name));
 
-  return [
-    ...checkIssueContract(body, meaning, contractNames, {
+  return assemble(
+    checkIssueContract(body, meaning, contractNames, {
       subIssues,
       complete,
       draft: true,
     }),
-    ...(audience === undefined
-      ? []
-      : checkIssueAudience(
-          meaning,
-          parsed,
-          subIssues,
-          audience,
-          contractNames,
-        )),
-    ...checkBlockersField(listOpenSections(parsed), blockers, contractNames),
-    ...(meaning === undefined ? [] : checkEntrySections(parsed)),
-    ...sections
+    audience !== undefined &&
+      checkIssueAudience(meaning, parsed, subIssues, audience, contractNames),
+    checkBlockersField(listOpenSections(parsed), blockers, contractNames),
+    meaning !== undefined && checkEntrySections(parsed),
+    sections
       .filter(({ content }) => content === "")
       .map(({ name }) => {
         return {
@@ -65,7 +59,7 @@ export function checkDraftBody(
           message: `**${name}** is empty: fill it or remove it.`,
         };
       }),
-    ...entries(generated)
+    entries(generated)
       .filter(([name]) => names.has(name))
       .map(([name, source]) => {
         return {
@@ -73,7 +67,7 @@ export function checkDraftBody(
           message: `**${name}** is generated at publish from ${source}: remove it from the body.`,
         };
       }),
-    ...(contract?.logs ?? [])
+    (contract?.logs ?? [])
       .filter((name) => names.has(name))
       .map((name) => {
         return {
@@ -81,5 +75,5 @@ export function checkDraftBody(
           message: `**${name}** is a planning log, which publish keeps in a comment on the issue: remove it from the body.`,
         };
       }),
-  ];
+  );
 }

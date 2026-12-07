@@ -1,4 +1,4 @@
-import { join } from "@auaust/toolkit/array";
+import { assemble, join } from "@auaust/toolkit/array";
 
 import { describeHelpPaths } from "#nexus/cli/utils/describeHelpPaths.ts";
 import { describeHelpUsage } from "#nexus/cli/utils/describeHelpUsage.ts";
@@ -50,19 +50,23 @@ function argumentRow(argument: HelpArgument, depth: number): TableRow {
 }
 
 function factRows(facts: HelpFacts, depth: number): TableRow[] {
-  return [
-    ...(facts.consider === undefined
-      ? []
-      : [{ cells: ["consider", facts.consider], depth }]),
-    ...(facts.aliases.length > 0
-      ? [{ cells: ["aliases", join(facts.aliases, ", ")], depth }]
-      : []),
-    ...facts.arguments.map((argument) => argumentRow(argument, depth)),
-    ...facts.options.map((option) => optionRow(option, depth)),
-    ...(facts.subcommands.length > 0
-      ? [{ cells: ["commands", join(facts.subcommands, ", ")], depth }]
-      : []),
-  ];
+  return assemble(
+    facts.consider !== undefined && [
+      { cells: ["consider", facts.consider], depth },
+    ],
+    facts.aliases.length > 0 && [
+      { cells: ["aliases", join(facts.aliases, ", ")], depth },
+    ],
+    facts.arguments.map((argument) => {
+      return argumentRow(argument, depth);
+    }),
+    facts.options.map((option) => {
+      return optionRow(option, depth);
+    }),
+    facts.subcommands.length > 0 && [
+      { cells: ["commands", join(facts.subcommands, ", ")], depth },
+    ],
+  );
 }
 
 function afterRows({ after }: HelpFacts, depth: number): TableRow[] {
@@ -77,11 +81,11 @@ function describeTitle(
     return path.length === 0 ? [program] : path;
   });
 
-  return [
-    styled("command", describeHelpPaths(named)),
-    ...(usage === "" ? [] : [` ${usage}`]),
-    ...(description === undefined ? [] : ["  ", styled("muted", description)]),
-    ...(kind === "forwarding"
+  return assemble(
+    [styled("command", describeHelpPaths(named))],
+    usage !== "" && [` ${usage}`],
+    description !== undefined && ["  ", styled("muted", description)],
+    kind === "forwarding"
       ? [
           "  ",
           styled(
@@ -94,8 +98,8 @@ function describeTitle(
         : [
             "  ",
             styled("muted", "(never chains, nor does any command below it)"),
-          ]),
-  ];
+          ],
+  );
 }
 
 function listingEntry(listing: HelpListing, program: string): ReportContent {

@@ -1,5 +1,6 @@
 import { join } from "node:path";
 
+import { assemble } from "@auaust/toolkit/array";
 import { entries, freeze, record } from "@auaust/toolkit/object";
 
 import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
@@ -107,8 +108,8 @@ export function listStructureRoles(
           name,
           freeze({
             contract,
-            files: freeze([...(files.get(name) ?? [])]),
-            ignores: freeze([...(ignores.get(name) ?? [])]),
+            files: freeze(assemble(files.get(name))),
+            ignores: freeze(assemble(ignores.get(name))),
           }),
         ] as const;
       }),

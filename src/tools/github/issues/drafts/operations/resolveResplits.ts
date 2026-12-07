@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { resplitLog } from "#tools/github/issues/contract/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
@@ -65,10 +67,10 @@ function createChangeFinder({ drafts, context }: Publication) {
       findParent(toDraftReference(stem), parent) !== parent
     );
 
-    return [
-      ...(dropped ? ["removes a published child from its `subIssues`"] : []),
-      ...(moved ? ["moves the published issue to another parent"] : []),
-    ];
+    return assemble(
+      dropped && ["removes a published child from its `subIssues`"],
+      moved && ["moves the published issue to another parent"],
+    );
   }
 
   return { listChanges };

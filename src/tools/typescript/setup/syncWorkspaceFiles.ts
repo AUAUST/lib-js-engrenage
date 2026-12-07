@@ -1,5 +1,6 @@
 import { posix } from "node:path";
 
+import { assemble } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -37,20 +38,20 @@ async function createPackageFields(
   ]);
 
   // @debt a version or license removed from the config is never written, so the workspace package.json keeps the stale one and `sync --check` passes, as compilerOptions did before the sync record held them
-  return [
-    ...(version === undefined
-      ? []
-      : [{ location: ["version"], value: version } as const]),
-    ...(license === undefined
-      ? []
-      : [{ location: ["license"], value: license } as const]),
-    ...createScopeFields({
+  return assemble(
+    version !== undefined && [
+      { location: ["version"], value: version } as const,
+    ],
+    license !== undefined && [
+      { location: ["license"], value: license } as const,
+    ],
+    createScopeFields({
       name,
       node,
       published,
       visibility,
     }),
-  ];
+  );
 }
 
 export async function syncWorkspaceFiles(config: LoadedConfig) {
@@ -74,12 +75,12 @@ export async function syncWorkspaceFiles(config: LoadedConfig) {
 
     const exports = scopeExports.get(scopeDir);
 
-    const fields = [
-      ...(await createPackageFields(scoped)),
-      ...(exports === undefined
-        ? []
-        : [{ location: ["exports"], value: exports } as const]),
-    ];
+    const fields = assemble(
+      await createPackageFields(scoped),
+      exports !== undefined && [
+        { location: ["exports"], value: exports } as const,
+      ],
+    );
 
     await filesystem.write(
       packageFile,

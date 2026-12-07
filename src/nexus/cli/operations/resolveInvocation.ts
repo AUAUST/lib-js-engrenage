@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze, keys, record } from "@auaust/toolkit/object";
 
 import { helpCommandName, runPhases } from "#nexus/cli/constants";
@@ -65,17 +66,15 @@ function createParameters(
   argumentValues: readonly unknown[],
   errors: CommandUsageError[],
 ): readonly unknown[] {
-  const values = [
-    ...argumentValues,
-    ...(declaration.options.length > 0
-      ? [
-          recordValues(
-            options.filter((option) => declaration.options.includes(option)),
-            given,
-          ),
-        ]
-      : []),
-  ];
+  const values = assemble(
+    argumentValues,
+    declaration.options.length > 0 && [
+      recordValues(
+        options.filter((option) => declaration.options.includes(option)),
+        given,
+      ),
+    ],
+  );
 
   if (declaration.parse === undefined) {
     return values;

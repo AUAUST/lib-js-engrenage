@@ -1,7 +1,7 @@
 import { basename, posix } from "node:path";
 
 import { object } from "@auaust/toolkit";
-import { flat, sort } from "@auaust/toolkit/array";
+import { assemble, flat, sort } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn, keys, record } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
@@ -346,7 +346,7 @@ export async function resolveNamespaceStructure({
           message: `${path} collects the role ${role}, which is not a public collected role of its environment; dropping it from its collects`,
           blocking: true,
           namespace: name,
-          files: freeze([...(source?.files ?? [])]),
+          files: freeze(assemble(source?.files)),
           ...object.defined({ config: source?.config }),
         }),
       );

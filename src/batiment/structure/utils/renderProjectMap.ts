@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { entries, getOwn, values } from "@auaust/toolkit/object";
 
 import {
@@ -62,7 +63,7 @@ function renderSurface({ surface }: ImportGrants): string {
 
   for (const [importer, targets] of entries(surface)) {
     for (const target of targets ?? []) {
-      importers.set(target, [...(importers.get(target) ?? []), importer]);
+      importers.set(target, assemble(importers.get(target), [importer]));
     }
   }
 

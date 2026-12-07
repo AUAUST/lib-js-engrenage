@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { assemble, flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
@@ -13,18 +13,18 @@ export function renderStructure(
   return flatMap(values(structure), (namespace, index) => {
     return namespace === undefined
       ? []
-      : [
-          ...(index === 0 ? [] : [""]),
-          ...renderDenseEntry(
+      : assemble(
+          index !== 0 && [""],
+          renderDenseEntry(
             createStructureTree({
               namespace,
               aliases,
               detailed: true,
             }),
           ),
-          ...namespace.diagnostics
+          namespace.diagnostics
             .filter(({ code }) => code === "unreached")
             .map(renderStructureDiagnostic),
-        ];
+        );
   });
 }

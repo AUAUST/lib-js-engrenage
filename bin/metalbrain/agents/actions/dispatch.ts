@@ -1,6 +1,8 @@
 import { stat } from "node:fs/promises";
 import { resolve } from "node:path";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import { readTextFile } from "#foundation/filesystem";
 import { getRunContext } from "#nexus/cli";
 import { dispatchAgent } from "#tools/metalbrain";
@@ -66,12 +68,11 @@ export default async function (
   });
 
   reporter.log(
-    [
-      `Session: ${session}`,
-      ...(denied.length === 0 ? [] : [`Denied: ${denied.join(", ")}`]),
-      "",
-      report,
-    ].join("\n"),
+    assemble(
+      [`Session: ${session}`],
+      denied.length !== 0 && [`Denied: ${denied.join(", ")}`],
+      ["", report],
+    ).join("\n"),
   );
 
   if (!succeeded) {

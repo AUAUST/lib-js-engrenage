@@ -1,4 +1,4 @@
-import { map, sort } from "@auaust/toolkit/array";
+import { assemble, map, sort } from "@auaust/toolkit/array";
 
 import type { TypeSource } from "#scripts/codegen/types";
 import type { Directory } from "#types";
@@ -25,7 +25,7 @@ export function findConfigTypeImports(
         : `#${source.domain}`)
     );
 
-    specifiers.set(specifier, [...(specifiers.get(specifier) ?? []), used]);
+    specifiers.set(specifier, assemble(specifiers.get(specifier), [used]));
   }
 
   return map(sort([...specifiers.keys()]), (specifier) => {

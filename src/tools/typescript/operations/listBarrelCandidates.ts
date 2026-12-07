@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { assemble, flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { filesIn, type Filesystem } from "#foundation/filesystem";
@@ -16,10 +16,13 @@ export async function listBarrelCandidates(
 
     const { dirs, indexFile, entryFile } = environment;
 
-    return filesIn(dirs, [
-      `**/${indexFile}`,
-      ...(entryFile === undefined ? [] : [`**/${entryFile}`]),
-    ]);
+    return filesIn(
+      dirs,
+      assemble(
+        [`**/${indexFile}`],
+        entryFile !== undefined && [`**/${entryFile}`],
+      ),
+    );
   });
 
   return [

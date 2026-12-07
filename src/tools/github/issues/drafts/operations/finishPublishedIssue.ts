@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { Document } from "yaml";
 
 import { isArray } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 
 import { spawnProcess } from "#foundation/processes";
 import { renderReference } from "#tools/github/issues/contract";
@@ -79,10 +80,9 @@ export async function finishPublishedIssue(
         draft.access,
         location.number,
         blockers.field,
-        [
-          ...(isArray(blockers.value) ? blockers.value : []),
+        assemble(isArray(blockers.value) && blockers.value, [
           publication.context.contractNames.options.drafting,
-        ],
+        ]),
         blockers.value,
       );
     }

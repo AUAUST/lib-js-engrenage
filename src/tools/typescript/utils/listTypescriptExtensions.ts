@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { validate } from "#foundation/options";
 import { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema.ts";
 import { tsxExtensions } from "#tools/typescript/constants";
@@ -16,5 +18,5 @@ export function listTypescriptExtensions(
     moduleExtensions = [],
   } = validate(typescriptOptionsSchema, options, "TypeScript language options");
 
-  return [...(tsx === undefined ? [] : tsxExtensions), ...moduleExtensions];
+  return assemble(tsx !== undefined && tsxExtensions, moduleExtensions);
 }

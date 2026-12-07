@@ -1,4 +1,5 @@
 import { isNumber, isString } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 
 import { quoteShellWord } from "#foundation/shell";
 import { findNamedRecordKind, formatRecordTree } from "#metalbrain/kinds";
@@ -44,19 +45,16 @@ function formatRerun({
   limit: number;
   offset: number;
 }) {
-  return [
-    "pnpm metalbrain",
-    ...(kindName === undefined ? [] : [kindName]),
-    "search",
-    ...words.map(quoteShellWord),
-    ...(isString(text) ? ["--text", quoteShellWord(text)] : []),
-    ...(since === undefined ? [] : ["--since", since.toISOString()]),
-    ...(until === undefined ? [] : ["--until", until.toISOString()]),
-    "--limit",
-    String(limit),
-    "--offset",
-    String(offset),
-  ].join(" ");
+  return assemble(
+    ["pnpm metalbrain"],
+    kindName !== undefined && [kindName],
+    ["search"],
+    words.map(quoteShellWord),
+    isString(text) && ["--text", quoteShellWord(text)],
+    since !== undefined && ["--since", since.toISOString()],
+    until !== undefined && ["--until", until.toISOString()],
+    ["--limit", String(limit), "--offset", String(offset)],
+  ).join(" ");
 }
 
 async function search(
@@ -91,30 +89,24 @@ async function search(
     return document;
   });
 
-  return [
-    ...(relaxed
-      ? [
-          lineEntry(
-            "No entry matches every term; entries matching any of them:",
-          ),
-        ]
-      : []),
-    formatRecordTree(page),
-    ...(end < entries.length
-      ? [
-          lineEntry(
-            `${entries.length - end} more: ${formatRerun({
-              kindName,
-              words,
-              text,
-              period,
-              limit,
-              offset: end,
-            })}`,
-          ),
-        ]
-      : []),
-  ];
+  return assemble(
+    relaxed && [
+      lineEntry("No entry matches every term; entries matching any of them:"),
+    ],
+    [formatRecordTree(page)],
+    end < entries.length && [
+      lineEntry(
+        `${entries.length - end} more: ${formatRerun({
+          kindName,
+          words,
+          text,
+          period,
+          limit,
+          offset: end,
+        })}`,
+      ),
+    ],
+  );
 }
 
 export default async function (

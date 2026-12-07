@@ -1,5 +1,6 @@
 import { posix } from "node:path";
 
+import { assemble } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import {
@@ -59,44 +60,40 @@ export function listDirectoriesRootDiagnostics({
       .map((inner) => [outer, inner] as const);
   });
 
-  return freeze([
-    ...(declaration?.children === undefined
-      ? []
-      : [
-          freeze({
-            ...located,
-            code: "directories-root-children" as const,
-            message: `${namespace} spans the directories ${names.join(", ")}, so its root holds directories and takes no children; set children in each directory's ${namespaceMetadataFile}`,
-            config: configOf("children"),
-          }),
-        ]),
-    ...(declaration === undefined || declaration.roles.enable.length === 0
-      ? []
-      : [
-          freeze({
-            ...located,
-            code: "directories-root-roles" as const,
-            message: `${namespace} spans the directories ${names.join(", ")}, so its root enables no roles, ignoring ${declaration.roles.enable.join(", ")}; enable them in each directory's ${namespaceMetadataFile}`,
-            config: configOf("roles"),
-          }),
-        ]),
-    ...(unknownLayers.length === 0
-      ? []
-      : [
-          freeze({
-            ...located,
-            code: "unknown-directory-layer" as const,
-            message: `${namespace} orders its directories ${names.join(", ")} with root layers naming ${unknownLayers.join(", ")}, none of them; name only its directories, or ${fallbackLayer} for the rest`,
-            config: configOf("layers"),
-          }),
-        ]),
-    ...nested.map(([outer, inner]) => {
-      return freeze({
-        ...located,
-        code: "nested-namespace-directory" as const,
-        message: `${inner} lies inside ${outer}, another directory of the ${namespace} namespace, with no other environment's placement between: drop it from that namespace's directories, or place another environment between them`,
-        path: inner,
-      });
-    }),
-  ]);
+  return freeze(
+    assemble(
+      declaration?.children !== undefined && [
+        freeze({
+          ...located,
+          code: "directories-root-children" as const,
+          message: `${namespace} spans the directories ${names.join(", ")}, so its root holds directories and takes no children; set children in each directory's ${namespaceMetadataFile}`,
+          config: configOf("children"),
+        }),
+      ],
+      !(declaration === undefined || declaration.roles.enable.length === 0) && [
+        freeze({
+          ...located,
+          code: "directories-root-roles" as const,
+          message: `${namespace} spans the directories ${names.join(", ")}, so its root enables no roles, ignoring ${declaration.roles.enable.join(", ")}; enable them in each directory's ${namespaceMetadataFile}`,
+          config: configOf("roles"),
+        }),
+      ],
+      unknownLayers.length !== 0 && [
+        freeze({
+          ...located,
+          code: "unknown-directory-layer" as const,
+          message: `${namespace} orders its directories ${names.join(", ")} with root layers naming ${unknownLayers.join(", ")}, none of them; name only its directories, or ${fallbackLayer} for the rest`,
+          config: configOf("layers"),
+        }),
+      ],
+      nested.map(([outer, inner]) => {
+        return freeze({
+          ...located,
+          code: "nested-namespace-directory" as const,
+          message: `${inner} lies inside ${outer}, another directory of the ${namespace} namespace, with no other environment's placement between: drop it from that namespace's directories, or place another environment between them`,
+          path: inner,
+        });
+      }),
+    ),
+  );
 }

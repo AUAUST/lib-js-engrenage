@@ -1,5 +1,6 @@
 import { basename, extname } from "node:path";
 
+import { assemble } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn, record } from "@auaust/toolkit/object";
 
 import { entryRoleName } from "#batiment/roles/constants";
@@ -115,25 +116,22 @@ function collectEntries(
     const path = [...segments, child.name];
     const subpath = toSubpath(path, child);
 
-    return [
-      ...(child.public === true && files.entryFile !== undefined
-        ? [
-            [subpath, `${child.path}/${files.entryFile}`] as const,
-            ...collectRoleSubpaths(subpath, child, roles),
-            ...collectRoleBarrels(subpath, child, files, roles),
-            ...collectDeclaredExports(subpath, child),
-          ]
-        : []),
-      ...(child.internals === true
-        ? [
-            [
-              `${subpath}/${internalsSubpath}`,
-              `${child.path}/${files.indexFile}`,
-            ] as const,
-          ]
-        : []),
-      ...collectEntries(child, path, files, roles),
-    ];
+    return assemble(
+      child.public === true &&
+        files.entryFile !== undefined && [
+          [subpath, `${child.path}/${files.entryFile}`] as const,
+          ...collectRoleSubpaths(subpath, child, roles),
+          ...collectRoleBarrels(subpath, child, files, roles),
+          ...collectDeclaredExports(subpath, child),
+        ],
+      child.internals === true && [
+        [
+          `${subpath}/${internalsSubpath}`,
+          `${child.path}/${files.indexFile}`,
+        ] as const,
+      ],
+      collectEntries(child, path, files, roles),
+    );
   });
 }
 

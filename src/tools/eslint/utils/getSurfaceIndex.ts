@@ -1,6 +1,6 @@
 import type { Program, SourceFile, Symbol } from "typescript";
 
-import { findLast } from "@auaust/toolkit/array";
+import { assemble, findLast } from "@auaust/toolkit/array";
 import { memoize, once } from "@auaust/toolkit/function";
 
 import { indexRoleName } from "#batiment/roles/constants";
@@ -65,7 +65,7 @@ function createSurfaceIndex(
         : undefined;
 
       if (domain !== undefined) {
-        found.set(domain, [...(found.get(domain) ?? []), file]);
+        found.set(domain, assemble(found.get(domain), [file]));
       }
     }
 

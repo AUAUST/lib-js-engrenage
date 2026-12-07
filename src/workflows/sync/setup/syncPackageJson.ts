@@ -1,4 +1,4 @@
-import { toArray } from "@auaust/toolkit/array";
+import { assemble, toArray } from "@auaust/toolkit/array";
 import { concat, unique } from "@auaust/toolkit/iterable";
 import { max } from "@auaust/toolkit/math";
 import { entries, getOwn } from "@auaust/toolkit/object";
@@ -143,12 +143,12 @@ async function createFields(
 
     const exports = scopeExports.get(rootScope);
 
-    return [
-      ...fields,
-      ...(exports === undefined
-        ? []
-        : [{ location: ["exports"], value: exports } as const]),
-    ];
+    return assemble(
+      fields,
+      exports !== undefined && [
+        { location: ["exports"], value: exports } as const,
+      ],
+    );
   }
 
   return [

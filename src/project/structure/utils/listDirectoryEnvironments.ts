@@ -1,4 +1,4 @@
-import { map, toDeduplicated } from "@auaust/toolkit/array";
+import { assemble, map, toDeduplicated } from "@auaust/toolkit/array";
 
 import {
   getEnvironmentCoverage,
@@ -37,10 +37,14 @@ export function listDirectoryEnvironments(
 
       return [
         directory,
-        toDeduplicated([
-          ...(environment === undefined ? [] : [environment]),
-          ...map(own, (placement) => placement.environment),
-        ]),
+        toDeduplicated(
+          assemble(
+            environment !== undefined && [environment],
+            map(own, (placement) => {
+              return placement.environment;
+            }),
+          ),
+        ),
       ] as const;
     }),
   );

@@ -1,6 +1,6 @@
 import { extname, posix, relative } from "node:path";
 
-import { toSorted } from "@auaust/toolkit/array";
+import { assemble, toSorted } from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
 
@@ -46,14 +46,19 @@ function listModuleCandidates(
   const extension = extname(path);
   const stem = path.slice(0, path.length - extension.length);
 
-  return [
-    path,
-    ...extensions.map((candidate) => `${path}${candidate}`),
-    ...(extension === ""
-      ? []
-      : extensions.map((candidate) => `${stem}${candidate}`)),
-    ...extensions.map((candidate) => posix.join(path, `index${candidate}`)),
-  ];
+  return assemble(
+    [path],
+    extensions.map((candidate) => {
+      return `${path}${candidate}`;
+    }),
+    extension !== "" &&
+      extensions.map((candidate) => {
+        return `${stem}${candidate}`;
+      }),
+    extensions.map((candidate) => {
+      return posix.join(path, `index${candidate}`);
+    }),
+  );
 }
 
 function comparePatternKeys(first: string, second: string): number {

@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { phaseSeparator } from "#nexus/cli/constants";
 import {
   formatDuration,
@@ -49,7 +51,7 @@ export function timingsEntry(entries: readonly PerformanceEntry[]): TableEntry {
   for (const entry of sorted) {
     const parent = findParent(entry, sorted);
 
-    children.set(parent, [...(children.get(parent) ?? []), entry]);
+    children.set(parent, assemble(children.get(parent), [entry]));
   }
 
   const rows: TableRow[] = [];

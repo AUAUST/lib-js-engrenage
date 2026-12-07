@@ -1,4 +1,5 @@
 import { isString } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 
 import type {
   ReportField,
@@ -40,9 +41,13 @@ export function listChildNodes({
   text,
   children,
 }: TreeNode): TreeNode[] {
-  return [
-    ...fields.filter(({ audience }) => audience !== "person").map(toFieldNode),
-    ...(text === undefined ? [] : [{ label: text, children: [] }]),
-    ...children,
-  ];
+  return assemble(
+    fields
+      .filter(({ audience }) => {
+        return audience !== "person";
+      })
+      .map(toFieldNode),
+    text !== undefined && [{ label: text, children: [] }],
+    children,
+  );
 }

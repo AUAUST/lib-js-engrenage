@@ -1,6 +1,8 @@
 import { SymbolFlags, type Symbol, type TypeChecker } from "typescript";
 import type { Rule, Scope, SourceCode } from "eslint";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import { typeNodeTypes, wrapperTypes } from "#tools/eslint/effects/constants";
 import { chargeAccesses } from "#tools/eslint/effects/operations/chargeAccesses.ts";
 import { accessesOf } from "#tools/eslint/effects/utils/accessesOf.ts";
@@ -42,7 +44,7 @@ function localName(pattern: SyntaxNode): string | undefined {
 }
 
 function bindingOf(local: string | undefined, members: readonly string[]) {
-  return [...(local === undefined ? [] : [local]), ...members].join(".");
+  return assemble(local !== undefined && [local], members).join(".");
 }
 
 /**

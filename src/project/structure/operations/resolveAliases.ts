@@ -1,6 +1,6 @@
 import { posix } from "node:path";
 
-import { flat, map } from "@auaust/toolkit/array";
+import { assemble, flat, map } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn } from "@auaust/toolkit/object";
 
 import {
@@ -201,31 +201,28 @@ export async function resolveAliases({
     ),
   );
 
-  const global = [
-    ...(options.global.generated
-      ? [...roots, ...dataAliases, packageJsonAlias]
-      : []),
-    ...createDefinedAliases(options.global, "aliases.define", bundled),
-  ];
+  const global = assemble(
+    options.global.generated && [...roots, ...dataAliases, packageJsonAlias],
+    createDefinedAliases(options.global, "aliases.define", bundled),
+  );
 
   const sourceStructure = generatedSource === undefined
     ? undefined
     : getOwn(structures, generatedSource);
 
   const sourceAliases = options.src.enabled
-    ? [
-        ...(sourceStructure === undefined
-          ? []
-          : await createSourceAliases(
-              filesystem,
-              scope,
-              sourceStructure,
-              declarations,
-              extensionsOf,
-              isModule,
-            )),
-        ...createDefinedAliases(options.src, "src.aliases.define", bundled),
-      ]
+    ? assemble(
+        sourceStructure !== undefined &&
+          (await createSourceAliases(
+            filesystem,
+            scope,
+            sourceStructure,
+            declarations,
+            extensionsOf,
+            isModule,
+          )),
+        createDefinedAliases(options.src, "src.aliases.define", bundled),
+      )
     : [];
 
   assertUnique([...global, ...sourceAliases]);

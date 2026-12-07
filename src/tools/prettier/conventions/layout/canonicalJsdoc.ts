@@ -1,6 +1,6 @@
 import type { TSESTree } from "@typescript-eslint/types";
 
-import { filterMap, sort } from "@auaust/toolkit/array";
+import { assemble, filterMap, sort } from "@auaust/toolkit/array";
 
 import {
   findCommentLines,
@@ -189,11 +189,11 @@ function formatTag(
 
   const name = `@${tag.name}`;
 
-  const head = [
-    name,
-    ...(split.type === undefined ? [] : [`{${split.type}}`]),
-    ...(split.subject === undefined ? [] : [split.subject]),
-  ].join(" ");
+  const head = assemble(
+    [name],
+    split.type !== undefined && [`{${split.type}}`],
+    split.subject !== undefined && [split.subject],
+  ).join(" ");
 
   const printed = printTagBody(
     declaration,

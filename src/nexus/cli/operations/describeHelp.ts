@@ -1,4 +1,5 @@
 import { isArray, isFunction } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze, keys } from "@auaust/toolkit/object";
 
 import {
@@ -284,12 +285,14 @@ async function loadFacts(
         }),
       ),
       options: freeze(options.flat().map(describeHelpOption)),
-      subcommands: freeze([
-        ...(provided.get(declaration) ?? []).map((subcommand) => {
-          return subcommand.name;
-        }),
-        ...(isRoot ? [helpCommandName] : []),
-      ]),
+      subcommands: freeze(
+        assemble(
+          (provided.get(declaration) ?? []).map((subcommand) => {
+            return subcommand.name;
+          }),
+          isRoot && [helpCommandName],
+        ),
+      ),
       after,
     }),
   );
@@ -408,29 +411,30 @@ export async function describeHelp(
 
   const contract = freeze({
     program: program.root.name,
-    runOptions: freeze([
-      ...createRunOptions(keys(program.scenarios)).map(describeHelpOption),
-      ...reservedHelpOptions,
-      ...(program.root.kind === "parsing" && program.root.version !== undefined
-        ? [versionHelpOption]
-        : []),
-    ]),
-    listings: freeze([
-      ...listings,
-      ...(isRoot
-        ? [
-            freeze({
-              ...helpCommandFacts,
-              paths: freeze([freeze([helpCommandName])]),
-              kind: "command" as const,
-              usage: "[path...]",
-              chainable: false,
-              plumbing: false,
-              mounts: freeze([]),
-            }),
-          ]
-        : []),
-    ]),
+    runOptions: freeze(
+      assemble(
+        createRunOptions(keys(program.scenarios)).map(describeHelpOption),
+        reservedHelpOptions,
+        program.root.kind === "parsing" &&
+          program.root.version !== undefined && [versionHelpOption],
+      ),
+    ),
+    listings: freeze(
+      assemble(
+        listings,
+        isRoot && [
+          freeze({
+            ...helpCommandFacts,
+            paths: freeze([freeze([helpCommandName])]),
+            kind: "command" as const,
+            usage: "[path...]",
+            chainable: false,
+            plumbing: false,
+            mounts: freeze([]),
+          }),
+        ],
+      ),
+    ),
   });
 
   return freeze({

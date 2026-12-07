@@ -1,4 +1,5 @@
 import { isArray, isString } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 
 import { createRecordTree } from "#metalbrain/kinds/utils/createRecordTree.ts";
 import { readRecordId } from "#metalbrain/kinds/utils/readRecordId.ts";
@@ -76,10 +77,10 @@ function summarizeTaps(taps: readonly RecordTap[]): ReportSpan[] {
     .toSorted()
     .at(-1);
 
-  return [
-    `${taps.length}×`,
-    ...(last === undefined ? [] : [" · last ", styled("time", last)]),
-  ];
+  return assemble(
+    [`${taps.length}×`],
+    last !== undefined && [" · last ", styled("time", last)],
+  );
 }
 
 function createMetadataFields(
@@ -94,47 +95,41 @@ function createMetadataFields(
 
   const summary = created === undefined
     ? tapped
-    : [
-        styled("time", created),
-        ...(tapped.length === 0 ? [] : [" · tapped ", ...tapped]),
-      ];
+    : assemble(
+        [styled("time", created)],
+        tapped.length !== 0 && [" · tapped ", ...tapped],
+      );
 
-  return [
-    ...(created === undefined
-      ? []
-      : [
-          {
-            name: "created",
-            value: created,
-            role: "reference",
-            audience: "machine",
-          } as const,
-        ]),
-    ...(taps.length === 0
-      ? []
-      : [
-          {
-            name: "taps",
-            value: {
-              items: taps.map(({ at, note }) => {
-                return note === undefined ? at : `${at} ${note}`;
-              }),
-            },
-            role: "reference",
-            audience: "machine",
-          } as const,
-        ]),
-    ...(summary.length === 0
-      ? []
-      : [
-          {
-            name: created === undefined ? "tapped" : "added",
-            value: { items: [summary, ...notes] },
-            role: "reference",
-            audience: "person",
-          } as const,
-        ]),
-  ];
+  return assemble(
+    created !== undefined && [
+      {
+        name: "created",
+        value: created,
+        role: "reference",
+        audience: "machine",
+      } as const,
+    ],
+    taps.length !== 0 && [
+      {
+        name: "taps",
+        value: {
+          items: taps.map(({ at, note }) => {
+            return note === undefined ? at : `${at} ${note}`;
+          }),
+        },
+        role: "reference",
+        audience: "machine",
+      } as const,
+    ],
+    summary.length !== 0 && [
+      {
+        name: created === undefined ? "tapped" : "added",
+        value: { items: [summary, ...notes] },
+        role: "reference",
+        audience: "person",
+      } as const,
+    ],
+  );
 }
 
 function createEntryNode(kind: RecordKind, record: SearchedRecord): TreeNode {

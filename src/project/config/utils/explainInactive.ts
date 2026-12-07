@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import type { Extension } from "#project/config/types";
 
 export function explainInactive({ when }: Extension): string | undefined {
@@ -9,10 +11,10 @@ export function explainInactive({ when }: Extension): string | undefined {
     return `set ${when.config} to true`;
   }
 
-  const steps = [
-    ...(when.preset === undefined ? [] : [`select preset ${when.preset}`]),
-    ...("installed" in when ? [`install ${when.installed}`] : []),
-  ];
+  const steps = assemble(
+    when.preset !== undefined && [`select preset ${when.preset}`],
+    "installed" in when && [`install ${when.installed}`],
+  );
 
   return steps.join(" and ");
 }

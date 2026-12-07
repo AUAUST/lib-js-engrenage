@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { assemble, flatMap } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import { listDiscoveredFiles } from "#batiment/structure";
@@ -68,10 +68,10 @@ export const filesSection = declareSection({
         ...flatMap(environments, ({ entry, environment }) => {
           const namespace = getOwn(structure, entry.name);
 
-          return [
-            ...filesIn(environment.dirs, environment.discovered ?? []),
-            ...(namespace === undefined ? [] : listDiscoveredFiles(namespace)),
-          ];
+          return assemble(
+            filesIn(environment.dirs, environment.discovered ?? []),
+            namespace !== undefined && listDiscoveredFiles(namespace),
+          );
         }),
         ...flatMap(groups, ({ dirs, discovered }) => {
           return filesIn(dirs, discovered);

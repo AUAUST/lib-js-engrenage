@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import {
   isSameIssue,
   readPlanningLog,
@@ -28,7 +30,7 @@ function groupLogs(logs: readonly PlanLog[]) {
       plans.push(entry);
     }
 
-    entry.logs.set(name, [...(entry.logs.get(name) ?? []), ...lines]);
+    entry.logs.set(name, assemble(entry.logs.get(name), lines));
   }
 
   return plans;

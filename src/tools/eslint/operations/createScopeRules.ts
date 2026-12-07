@@ -2,7 +2,7 @@ import { defineConfig } from "eslint/config";
 import { configs as typescriptConfigs } from "typescript-eslint";
 
 import { isArray } from "@auaust/toolkit";
-import { flatMap, map } from "@auaust/toolkit/array";
+import { assemble, flatMap, map } from "@auaust/toolkit/array";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { filesIn, withExtensions } from "#foundation/filesystem";
@@ -68,7 +68,7 @@ function confine(
       return [];
     }
 
-    const ignored = [...(ignores ?? []), ...excluded];
+    const ignored = assemble(ignores, excluded);
 
     return [
       {

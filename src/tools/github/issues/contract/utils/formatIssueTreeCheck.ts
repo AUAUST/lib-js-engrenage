@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
 import type {
   IssueLocation,
@@ -62,44 +64,51 @@ function formatIssue(
 
   const open = descendants.filter((descendant) => !isClosed(descendant));
 
-  const details = [
-    ...(issue.blockers.length > 0
-      ? [`Blockers: ${issue.blockers.join(", ")}`]
-      : []),
-    ...issue.findings.map(({ rule, message }) => `[${rule}] ${message}`),
-    ...(issue.openSections.length > 0
-      ? [`Open: ${issue.openSections.map((name) => `**${name}**`).join(", ")}`]
-      : []),
-    ...(issue.modelSections.length > 0
-      ? [`Model: ${issue.modelSections.join(", ")}`]
-      : []),
-    ...issue.towards.map(({ hash, subject }) => `Towards: ${hash} ${subject}`),
-    ...issue.closes.map(({ hash, subject }) => `Closes: ${hash} ${subject}`),
-    ...(open.length > 0
-      ? [
-          `Warning: closed with open sub-issues ${open
-            .map((descendant) => renderReference(descendant, repository))
-            .join(", ")}`,
-        ]
-      : []),
-    ...(closed.length > 0
-      ? [
-          `Closed sub-issues: ${closed.length} (${closed
-            .map((descendant) => formatClosedDescendant(descendant, repository))
-            .join(", ")})`,
-        ]
-      : []),
-  ];
+  const details = assemble(
+    issue.blockers.length > 0 && [`Blockers: ${issue.blockers.join(", ")}`],
+    issue.findings.map(({ rule, message }) => {
+      return `[${rule}] ${message}`;
+    }),
+    issue.openSections.length > 0 && [
+      `Open: ${issue.openSections
+        .map((name) => {
+          return `**${name}**`;
+        })
+        .join(", ")}`,
+    ],
+    issue.modelSections.length > 0 && [
+      `Model: ${issue.modelSections.join(", ")}`,
+    ],
+    issue.towards.map(({ hash, subject }) => {
+      return `Towards: ${hash} ${subject}`;
+    }),
+    issue.closes.map(({ hash, subject }) => {
+      return `Closes: ${hash} ${subject}`;
+    }),
+    open.length > 0 && [
+      `Warning: closed with open sub-issues ${open
+        .map((descendant) => renderReference(descendant, repository))
+        .join(", ")}`,
+    ],
+    closed.length > 0 && [
+      `Closed sub-issues: ${closed.length} (${closed
+        .map((descendant) => formatClosedDescendant(descendant, repository))
+        .join(", ")})`,
+    ],
+  );
 
-  return [
-    `${indent}${renderReference(issue, repository)} ${issue.type ?? "untyped"}: ${formatState(issue)}`,
-    ...details.map((line) => `${indent}  ${line}`),
-    ...(collapsed
-      ? []
-      : node.children.flatMap((child) => {
-          return formatIssue(child, repository, ready);
-        })),
-  ];
+  return assemble(
+    [
+      `${indent}${renderReference(issue, repository)} ${issue.type ?? "untyped"}: ${formatState(issue)}`,
+    ],
+    details.map((line) => {
+      return `${indent}  ${line}`;
+    }),
+    !collapsed &&
+      node.children.flatMap((child) => {
+        return formatIssue(child, repository, ready);
+      }),
+  );
 }
 
 // @debt Rebuilds the tree from `depth` after `checkIssueTree` flattened it to walk order; the check could return the tree it holds.
@@ -129,21 +138,21 @@ export function formatIssueTreeCheck({
 }: IssueTreeCheck): readonly string[] {
   const [next] = ready;
 
-  return [
-    ...(checkouts.length === 0
+  return assemble(
+    checkouts.length === 0
       ? ["Checkouts: none, no local commit read"]
       : checkouts.map(({ repository: checkout, ref }) => {
           return `Checkout: ${checkout} at ${ref}`;
-        })),
-    ...toTree(issues).flatMap((node) => formatIssue(node, repository, ready)),
-    ...(planningDue.length > 0
-      ? [
-          `Planning due: ${planningDue
-            .map((issue) => renderReference(issue, repository))
-            .join(", ")}`,
-        ]
-      : []),
-    ...(next === undefined
+        }),
+    toTree(issues).flatMap((node) => {
+      return formatIssue(node, repository, ready);
+    }),
+    planningDue.length > 0 && [
+      `Planning due: ${planningDue
+        .map((issue) => renderReference(issue, repository))
+        .join(", ")}`,
+    ],
+    next === undefined
       ? [
           finished
             ? "Next: none, walk finished"
@@ -156,6 +165,6 @@ export function formatIssueTreeCheck({
             })
             .join(", ")}`,
           `Next: ${renderReference(next, repository)}`,
-        ]),
-  ];
+        ],
+  );
 }

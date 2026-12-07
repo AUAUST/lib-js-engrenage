@@ -1,6 +1,7 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { isMethod, isObject, isPromise } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import { createRegistry } from "#foundation/extensions/utils/createRegistry.ts";
@@ -276,7 +277,7 @@ function checkEntry<Extension extends ExtensionShape>(
       );
     }
   } else if (edges !== true) {
-    const edgeNames = [...(entry.reads ?? []), ...(entry.produces ?? [])];
+    const edgeNames = assemble(entry.reads, entry.produces);
 
     for (const name of edgeNames) {
       const declared = edges.kinds.some((kind) => {

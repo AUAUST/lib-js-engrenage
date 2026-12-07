@@ -1,4 +1,5 @@
 import { isString } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { noFallback } from "#batiment/effects/constants";
@@ -28,10 +29,11 @@ function rankEntry(
     );
   }
 
-  return rankMember(effects, entry.unit, [
-    ...(entry.member === undefined ? [] : entry.member.split(".")),
-    ...rest,
-  ]);
+  return rankMember(
+    effects,
+    entry.unit,
+    assemble(entry.member?.split("."), rest),
+  );
 }
 
 /**

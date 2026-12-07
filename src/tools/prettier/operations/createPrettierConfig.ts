@@ -1,5 +1,5 @@
 import { isString, iterable } from "@auaust/toolkit";
-import { filter, flatMap, map } from "@auaust/toolkit/array";
+import { assemble, filter, flatMap, map } from "@auaust/toolkit/array";
 
 import { loadLazy } from "#foundation/modules";
 import { fixedOptions } from "#tools/prettier/constants";
@@ -46,7 +46,7 @@ export async function createPrettierConfig(
 
   const contributed = await Promise.all(iterable.map(entries, loadLazy));
 
-  const plugins = [...(options.plugins ?? []), ...contributed];
+  const plugins = assemble(options.plugins, contributed);
 
   // @debt plugins named by a string or URL are loaded by Prettier, so the layout plugin cannot wrap their parsers nor the printer plugin chain their `estree` printer, and both shadow them with Prettier's own
   const loaded = filter(plugins, (plugin): plugin is Plugin => {
@@ -62,6 +62,6 @@ export async function createPrettierConfig(
       createLayoutPlugin(loaded, layoutConventions, docs.tags),
       createPrinterPlugin(loaded),
     ],
-    overrides: [...createOverrides(entries), ...(options.overrides ?? [])],
+    overrides: assemble(createOverrides(entries), options.overrides),
   };
 }

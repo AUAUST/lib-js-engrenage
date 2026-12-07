@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import {
@@ -15,10 +16,9 @@ export function toDraftBody(
   context: Pick<DraftsContext, "repository" | "registry">,
   contract: IssueContract | undefined,
 ): string {
-  const dropped = new Set([
-    ...keys(contract?.generated ?? {}),
-    ...(contract?.logs ?? []),
-  ]);
+  const dropped = new Set(
+    assemble(keys(contract?.generated ?? {}), contract?.logs),
+  );
 
   const kept = splitBodySections(body)
     .filter(({ name }) => {

@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { assemble, flatMap } from "@auaust/toolkit/array";
 
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 import { listSharedPathDiagnostics } from "#batiment/structure/utils/listSharedPathDiagnostics.ts";
@@ -19,20 +19,19 @@ function listNodeErrors(
     path: node.path,
   } as const;
 
-  return [
-    ...(namespace.strictness === "strict" && node.kind === "unclassified"
-      ? [
-          {
-            ...located,
-            code: "unclassified" as const,
-            message: node.reason === undefined
-              ? "unclassified"
-              : `unclassified (${node.reason})`,
-            files: [],
-          },
-        ]
-      : []),
-    ...(node.cardinality ?? []).map((violation) => {
+  return assemble(
+    namespace.strictness === "strict" &&
+      node.kind === "unclassified" && [
+        {
+          ...located,
+          code: "unclassified" as const,
+          message: node.reason === undefined
+            ? "unclassified"
+            : `unclassified (${node.reason})`,
+          files: [],
+        },
+      ],
+    (node.cardinality ?? []).map((violation) => {
       return {
         ...located,
         code: "cardinality" as const,
@@ -40,7 +39,7 @@ function listNodeErrors(
         files: violation.files,
       };
     }),
-  ];
+  );
 }
 
 export function listStructureDiagnostics(
@@ -52,7 +51,7 @@ export function listStructureDiagnostics(
     ...flatMap(nodes, (node) => listNodeErrors(node, namespace)),
     ...listSharedPathDiagnostics(namespace),
     ...namespace.unreached.map(({ path, kind, config, files }) => {
-      const sources = [...(config ? ["the config"] : []), ...files];
+      const sources = assemble(config && ["the config"], files);
 
       return {
         severity: "error" as const,

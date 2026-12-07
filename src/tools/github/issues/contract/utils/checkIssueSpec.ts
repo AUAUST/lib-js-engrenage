@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { isModelSection } from "#tools/github/issues/contract/utils/isModelSection.ts";
 import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
 import { parseProvides } from "#tools/github/issues/contract/utils/parseProvides.ts";
@@ -76,10 +78,10 @@ export function checkIssueSpec(
 ): IssueFinding[] {
   const cases = listItems(parsed, "Tests");
 
-  const findings = [
-    ...(plan === "unresolved" ? [] : checkProvides(parsed, plan)),
-    ...checkTests(cases),
-  ];
+  const findings = assemble(
+    plan !== "unresolved" && checkProvides(parsed, plan),
+    checkTests(cases),
+  );
 
   if (
     trivial &&

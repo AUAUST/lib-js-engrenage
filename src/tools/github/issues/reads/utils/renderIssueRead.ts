@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { renderIssueComments } from "#tools/github/issues/reads/utils/renderIssueComments.ts";
 import { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist.ts";
 import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections.ts";
@@ -15,10 +17,12 @@ export function renderIssueRead(
     comments,
   }: { readonly sections: readonly string[]; readonly comments: boolean },
 ): string {
-  return [
-    sections.length === 0
-      ? renderIssueGist(read)
-      : selectIssueSections(read, sections),
-    ...(comments ? [renderIssueComments(read)] : []),
-  ].join("\n\n");
+  return assemble(
+    [
+      sections.length === 0
+        ? renderIssueGist(read)
+        : selectIssueSections(read, sections),
+    ],
+    comments && [renderIssueComments(read)],
+  ).join("\n\n");
 }

@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { createGlobMatcher } from "#foundation/filesystem";
 import { createPackageJson } from "#project/package";
 import { changesetDirectory } from "#tools/changesets/constants";
@@ -37,12 +39,14 @@ async function readVersions(
       }),
   );
 
-  return new Map([
-    ...(packageJson.optional.name == null
-      ? []
-      : [[packageJson.optional.name, packageJson.optional.version] as const]),
-    ...workspaces,
-  ]);
+  return new Map(
+    assemble(
+      packageJson.optional.name != null && [
+        [packageJson.optional.name, packageJson.optional.version] as const,
+      ],
+      workspaces,
+    ),
+  );
 }
 
 /**

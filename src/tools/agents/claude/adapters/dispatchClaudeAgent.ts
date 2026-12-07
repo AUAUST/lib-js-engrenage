@@ -7,6 +7,8 @@ import {
   string,
 } from "valibot";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import { spawnProcess } from "#foundation/processes";
 import { claudeBinary } from "#metalbrain/runtimes/constants";
 import type { AgentDispatch, AgentReport } from "#metalbrain/runtimes";
@@ -37,15 +39,12 @@ export async function dispatchClaudeAgent({
   effort,
   environment,
 }: AgentDispatch): Promise<AgentReport> {
-  const args = [
-    "--print",
-    ...("agent" in run ? ["--agent", run.agent] : ["--resume", run.session]),
-    ...(effort === undefined ? [] : ["--effort", effort]),
-    "--output-format",
-    "json",
-    "--permission-prompts",
-    "none",
-  ];
+  const args = assemble(
+    ["--print"],
+    "agent" in run ? ["--agent", run.agent] : ["--resume", run.session],
+    effort !== undefined && ["--effort", effort],
+    ["--output-format", "json", "--permission-prompts", "none"],
+  );
 
   const {
     status,

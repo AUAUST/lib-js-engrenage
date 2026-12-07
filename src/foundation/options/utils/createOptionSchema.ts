@@ -7,6 +7,8 @@ import {
   type GenericSchema,
 } from "valibot";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import { describeDefault } from "#foundation/options/utils/describeDefault.ts";
 import type { Default } from "#foundation/options/ports";
 import type { Description } from "#foundation/options/types";
@@ -36,12 +38,12 @@ export function createOptionSchema(
     disabled: boolean;
   },
 ): GenericSchema {
-  const lines = [
-    ...(options.description === undefined ? [] : [options.description].flat()),
-    ...(options.fallback === undefined
-      ? []
-      : [`@default ${describeDefault(options.fallback)}`]),
-  ];
+  const lines = assemble(
+    options.description !== undefined && [options.description].flat(),
+    options.fallback !== undefined && [
+      `@default ${describeDefault(options.fallback)}`,
+    ],
+  );
 
   const flagged = options.disabled ? union([literal(false), core]) : core;
 

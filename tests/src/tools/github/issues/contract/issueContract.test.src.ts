@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { RequestError } from "@octokit/request-error";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
 import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient.ts";
@@ -551,22 +553,22 @@ function mockGithub(
           type: { name: issue.type },
         };
       } else if (rest === "/issue-field-values") {
-        json = [
-          {
-            issue_field_name: "Blockers",
-            multi_select_options: (issue.blockers ?? []).map((name) => {
-              return { name };
-            }),
-          },
-          ...(issue.complexity === undefined
-            ? []
-            : [
-                {
-                  issue_field_name: "Complexity",
-                  single_select_option: { name: issue.complexity },
-                },
-              ]),
-        ];
+        json = assemble(
+          [
+            {
+              issue_field_name: "Blockers",
+              multi_select_options: (issue.blockers ?? []).map((name) => {
+                return { name };
+              }),
+            },
+          ],
+          issue.complexity !== undefined && [
+            {
+              issue_field_name: "Complexity",
+              single_select_option: { name: issue.complexity },
+            },
+          ],
+        );
       } else if (rest === "/sub_issues") {
         json = (issue.subIssues ?? []).map((child) => {
           return {

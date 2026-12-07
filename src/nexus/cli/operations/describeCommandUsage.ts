@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";
 import type { CommandDeclaration } from "#nexus/cli/types";
 
@@ -12,13 +14,13 @@ export function describeCommandUsage(declaration: CommandDeclaration): string {
     return "[arguments...]";
   }
 
-  const parts = [
-    ...(declaration.subcommands.length === 0
-      ? []
-      : [declaration.action === undefined ? "<command>" : "[command]"]),
-    ...declaration.arguments.map(describeArgumentUsage),
-    ...(declaration.options.length > 0 ? ["[options]"] : []),
-  ];
+  const parts = assemble(
+    declaration.subcommands.length !== 0 && [
+      declaration.action === undefined ? "<command>" : "[command]",
+    ],
+    declaration.arguments.map(describeArgumentUsage),
+    declaration.options.length > 0 && ["[options]"],
+  );
 
   return parts.join(" ");
 }

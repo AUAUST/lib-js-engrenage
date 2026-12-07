@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import type {
@@ -15,7 +16,7 @@ export function getStructureCardinality(
 
   for (const [file, role] of assigned) {
     if (role !== undefined) {
-      filesByRole.set(role, [...(filesByRole.get(role) ?? []), file]);
+      filesByRole.set(role, assemble(filesByRole.get(role), [file]));
     }
   }
 

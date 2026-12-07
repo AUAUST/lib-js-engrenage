@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
+import { assemble } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
@@ -64,7 +65,7 @@ function createBaselineProject(source: string, append: string[] = []): string {
         module: "ESNext",
         moduleResolution: "bundler",
         strict: true,
-        lib: [...(selectEsLibraries("2026-11") ?? []), ...append],
+        lib: assemble(selectEsLibraries("2026-11"), append),
         types: [],
       },
       files: ["index.ts"],

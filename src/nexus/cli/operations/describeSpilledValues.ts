@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
 import type { CommandTokens } from "#nexus/cli/types";
@@ -12,12 +14,12 @@ export function describeSpilledValues(
   spilled: CommandTokens["spilled"],
 ): CommandUsageError[] {
   return spilled.map(({ value, option }) => {
-    const ways = [
-      ...(option.multiple ? [`repeat --${option.name} before each value`] : []),
-      ...(option.separator === undefined
-        ? []
-        : [`join the values with '${option.separator}'`]),
-    ];
+    const ways = assemble(
+      option.multiple && [`repeat --${option.name} before each value`],
+      option.separator !== undefined && [
+        `join the values with '${option.separator}'`,
+      ],
+    );
 
     return new CommandUsageError(
       `'${value}' follows the value of option '${describeOptionFlags(option)}', which takes one value per flag: ${ways.join(" or ")}`,

@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 /**
  * The repository `registry` maps `short` to.
  *
@@ -12,11 +14,13 @@ export function findRegisteredRepository(
 
   if (repository === undefined) {
     throw new Error(
-      [
-        `Unknown repository short name \`${short}\``,
-        `registered: ${[...registry.keys()].join(", ") || "none"}`,
-        ...(hint === undefined ? [] : [hint]),
-      ].join("; "),
+      assemble(
+        [
+          `Unknown repository short name \`${short}\``,
+          `registered: ${[...registry.keys()].join(", ") || "none"}`,
+        ],
+        hint !== undefined && [hint],
+      ).join("; "),
     );
   }
 

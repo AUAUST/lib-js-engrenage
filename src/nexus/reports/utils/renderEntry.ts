@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 
 import { formatDuration } from "#nexus/reports/utils/formatDuration.ts";
@@ -112,14 +113,14 @@ function renderNodes(
       painter.spaced && heading && !branched && body.length > 0
     );
 
-    return [
-      ...(gapped ? [gap] : []),
-      `${painter.mark(joinLead(lead, set))}${renderLabel(node, painter)}`,
-      ...(bodyGapped ? [painter.mark(`${childPrefix}${trunk}`.trimEnd())] : []),
-      ...body.map((line) => {
+    return assemble(
+      gapped && [gap],
+      [`${painter.mark(joinLead(lead, set))}${renderLabel(node, painter)}`],
+      bodyGapped && [painter.mark(`${childPrefix}${trunk}`.trimEnd())],
+      body.map((line) => {
         return `${bodyPrefix}${line}`;
       }),
-      ...renderNodes(
+      renderNodes(
         painter.body === undefined ? listChildNodes(node) : children,
         {
           compact,
@@ -129,7 +130,7 @@ function renderNodes(
         },
         painter,
       ),
-    ];
+    );
   });
 }
 

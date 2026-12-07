@@ -5,7 +5,7 @@ import { dirname, join as joinPath } from "node:path";
 import { flattenDiagnosticMessageText } from "typescript";
 import { looseObject, parse, string } from "valibot";
 
-import { sort } from "@auaust/toolkit/array";
+import { assemble, sort } from "@auaust/toolkit/array";
 import { join, map } from "@auaust/toolkit/iterable";
 import { entries, record } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
@@ -91,18 +91,16 @@ function listCandidates(
 
   const intl = intlOptionsPattern.exec(owner)?.[1];
 
-  return [
-    `javascript.builtins.${prefix}${runtime}.${declaration.name}`,
-    ...(typedArrayPattern.test(runtime)
-      ? [`javascript.builtins.TypedArray.${declaration.name}`]
-      : []),
-    ...(intl === undefined
-      ? []
-      : [
-          `javascript.builtins.Intl.${intl}.${intl}.options_parameter.options_${declaration.name}_parameter`,
-        ]),
-    ...(isFirst ? [`javascript.builtins.${prefix}${runtime}`] : []),
-  ];
+  return assemble(
+    [`javascript.builtins.${prefix}${runtime}.${declaration.name}`],
+    typedArrayPattern.test(runtime) && [
+      `javascript.builtins.TypedArray.${declaration.name}`,
+    ],
+    intl !== undefined && [
+      `javascript.builtins.Intl.${intl}.${intl}.options_parameter.options_${declaration.name}_parameter`,
+    ],
+    isFirst && [`javascript.builtins.${prefix}${runtime}`],
+  );
 }
 
 function describeDeclaration(declaration: LibraryDeclaration): string {
@@ -203,7 +201,7 @@ export async function generateEditions(
 
     const earlier = new Set(
       order.slice(0, position).flatMap((library_) => {
-        return [...(parsed.get(library_)?.interfaces ?? [])];
+        return assemble(parsed.get(library_)?.interfaces);
       }),
     );
 

@@ -9,6 +9,8 @@ import {
   type InferOutput,
 } from "valibot";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import { validate } from "#foundation/options";
 import { splitRepository, type GithubClient } from "#tools/github/issues/api";
 import { parseIssueBody } from "#tools/github/issues/contract";
@@ -124,11 +126,10 @@ function fetchIssues(
     });
   }
 
-  const qualifiers = [
-    `repo:${repository}`,
-    "is:issue",
-    ...(state === "all" ? [] : [`is:${state}`]),
-  ];
+  const qualifiers = assemble(
+    [`repo:${repository}`, "is:issue"],
+    state !== "all" && [`is:${state}`],
+  );
 
   return readPages(async (after) => {
     const response: unknown = await client.graphql(searchQuery, {

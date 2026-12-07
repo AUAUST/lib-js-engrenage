@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import {
   checkThoroughness,
   parseToolPayload,
@@ -69,13 +71,17 @@ function createLines(entries: readonly object[]): string {
  * message and its tool result, without the message issuing the tool use under way.
  */
 function createTranscript(prompt: string, context?: number): string {
-  return createLines([
-    {
-      type: "user",
-      message: { role: "user", content: prompt },
-    },
-    ...(context === undefined ? [] : createMessage(1, context)),
-  ]);
+  return createLines(
+    assemble(
+      [
+        {
+          type: "user",
+          message: { role: "user", content: prompt },
+        },
+      ],
+      context !== undefined && createMessage(1, context),
+    ),
+  );
 }
 
 function createMetaPrompt(content: string, origin?: string): object {

@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 /**
  * `repository`, the current repository, which `subject` needs.
  *
@@ -10,10 +12,12 @@ export function requireCurrentRepository(
 ): string {
   if (repository === undefined) {
     throw new Error(
-      [
-        `${subject} needs the current repository: set \`repository\` in package.json or add an \`origin\` remote`,
-        ...(hint === undefined ? [] : [hint]),
-      ].join("; "),
+      assemble(
+        [
+          `${subject} needs the current repository: set \`repository\` in package.json or add an \`origin\` remote`,
+        ],
+        hint !== undefined && [hint],
+      ).join("; "),
     );
   }
 

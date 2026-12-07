@@ -1,6 +1,7 @@
 import { parseArgs, type ParseArgsOptionsConfig } from "node:util";
 
 import { isArray } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 import { defined, keys, record } from "@auaust/toolkit/object";
 
 import { invocationSeparator } from "#nexus/cli/constants";
@@ -323,7 +324,7 @@ export function parseCommandTokens(
     }
 
     const value = option.list
-      ? [...(option.multiple && isArray(previous) ? previous : []), ...items]
+      ? assemble(option.multiple && isArray(previous) && previous, items)
       : items[0];
 
     if (target === runValues && target.has(option) && previous !== value) {

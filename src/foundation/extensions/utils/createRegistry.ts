@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
@@ -172,7 +173,7 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
   function list<Kind extends KindOf<Extension>>(
     kind: Kind,
   ): readonly OwnedDeclaration<Extension, DeclarationOf<Extension, Kind>>[] {
-    const declarations = [...(kinds.get(kind)?.values() ?? [])];
+    const declarations = assemble(kinds.get(kind)?.values());
 
     return freeze(
       declarations as OwnedDeclaration<

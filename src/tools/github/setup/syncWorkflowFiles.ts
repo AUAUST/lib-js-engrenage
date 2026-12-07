@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { hasOwn } from "@auaust/toolkit/object";
 
 import { syncFiles } from "#foundation/blocks";
@@ -59,10 +60,11 @@ export async function syncWorkflowFiles(config: LoadedConfig) {
     return;
   }
 
-  await assertScripts(config, name, [
-    ...workflowSets[name].scripts,
-    ...(testShards > 1 ? [testScript] : []),
-  ]);
+  await assertScripts(
+    config,
+    name,
+    assemble(workflowSets[name].scripts, testShards > 1 && [testScript]),
+  );
 
   await syncFiles(
     {

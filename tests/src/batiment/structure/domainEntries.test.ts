@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
+import { assemble } from "@auaust/toolkit/array";
 
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
@@ -371,7 +372,7 @@ describe("domain entries", () => {
       "{ internals: true }",
     );
 
-    expect([...(diagnostic?.files ?? [])].sort()).toEqual([
+    expect(assemble(diagnostic?.files).sort()).toEqual([
       "src/tools/alpha/index.ts",
       "src/tools/beta/entry.ts",
     ]);

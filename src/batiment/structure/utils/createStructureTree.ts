@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { findStructureAliases } from "#batiment/structure/utils/findStructureAliases.ts";
 import { listNodeViolations } from "#batiment/structure/utils/listNodeViolations.ts";
 import { renderStructureLabel } from "#batiment/structure/utils/renderStructureLabel.ts";
@@ -123,10 +125,10 @@ export function createStructureTree({
         name: spansDirectories
           ? namespace.name
           : `${namespace.dirs.join("/ ")}/`,
-        extras: [
-          ...(detailed ? [`(${namespace.strictness})`] : []),
-          ...renderGlobalRoles(root, options),
-        ],
+        extras: assemble(
+          detailed && [`(${namespace.strictness})`],
+          renderGlobalRoles(root, options),
+        ),
       }),
       children: listNodes(root, options),
     },

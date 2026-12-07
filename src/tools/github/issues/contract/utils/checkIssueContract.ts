@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { issueContracts } from "#tools/github/issues/contract/constants";
@@ -33,10 +34,10 @@ export function checkIssueContract(
   const shape = findIssueShape(meaning, parsed, subIssues);
   const generated = new Set(keys(contract.generated ?? {}));
 
-  const required = [
-    ...shape.required,
-    ...(draft ? (shape.draftRequired ?? []) : []),
-  ];
+  const required = assemble(
+    shape.required,
+    draft && (shape.draftRequired ?? []),
+  );
 
   for (const name of required) {
     if (draft && generated.has(name)) {

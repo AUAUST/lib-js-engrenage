@@ -1,6 +1,7 @@
 import { getDotPath, safeParse } from "valibot";
 
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 
 import { stripCode } from "#foundation/markdown";
 import { splitRepository } from "#tools/github/issues/api";
@@ -315,14 +316,14 @@ export function checkDrafts(
 
     const repository = findDraftRepository(stem, context);
 
-    const references = [
-      ...(manifest === undefined ? [] : listRelations(manifest)),
-      ...[
+    const references = assemble(
+      manifest !== undefined && listRelations(manifest),
+      [
         ...stripCode(`${manifest?.title ?? ""}\n${draft.body}`).matchAll(
           /#\{[^{}\s]*\}|(?<![\w/&])#\d+\b/g,
         ),
       ].map(([match]) => match),
-    ];
+    );
 
     const messages = new Set<string>();
 

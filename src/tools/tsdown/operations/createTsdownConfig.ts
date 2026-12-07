@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import type { TsdownPlugin } from "tsdown";
 
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { assemble, isNonEmptyArray } from "@auaust/toolkit/array";
 import { flatMap } from "@auaust/toolkit/iterable";
 import { defined, keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
@@ -226,8 +226,8 @@ export async function createTsdownConfig(
       customExports,
     },
     sourcemap,
-    plugins: [
-      ...flatMap(pluginNames, (name) => {
+    plugins: assemble(
+      flatMap(pluginNames, (name) => {
         return plugins[name] === false
           ? []
           : pluginFactories[name](`${pluginPrefix}:${name}`, {
@@ -236,27 +236,25 @@ export async function createTsdownConfig(
               root,
             });
       }),
-      ...createOmittedDeclarationsPlugins(
+      createOmittedDeclarationsPlugins(
         `${pluginPrefix}:bin-declarations`,
         keys(bins),
       ),
-      ...(isNonEmptyArray(internalTags)
-        ? createInternalTagsPlugins(
-            `${pluginPrefix}:internal-tags`,
-            internalTags,
-          )
-        : []),
-      ...createBuildSourcesPlugins(`${pluginPrefix}:build-sources`, {
+      isNonEmptyArray(internalTags) &&
+        createInternalTagsPlugins(
+          `${pluginPrefix}:internal-tags`,
+          internalTags,
+        ),
+      createBuildSourcesPlugins(`${pluginPrefix}:build-sources`, {
         root,
         inputs: [packageJsonFile],
       }),
-      ...(clean === "emitted"
-        ? createEmittedManifestPlugins(`${pluginPrefix}:emitted-manifest`, {
-            manifest: join(resources.path("cache.tsdown"), emittedManifestFile),
-            outDir: resolveWithin(root, outDir),
-          })
-        : []),
-    ],
+      clean === "emitted" &&
+        createEmittedManifestPlugins(`${pluginPrefix}:emitted-manifest`, {
+          manifest: join(resources.path("cache.tsdown"), emittedManifestFile),
+          outDir: resolveWithin(root, outDir),
+        }),
+    ),
     define: await createDefine(config, {
       isTesting: false,
       imported: await listImportedScopes(config),
@@ -270,9 +268,7 @@ export async function createTsdownConfig(
     },
     deps: {
       // @debt bundling a new dependency means hand-adding it and its dependency closure to the generated `inlinedDependencies` field; bundling a package should bring its own dependency closure
-      onlyBundle: [
-        ...(bundle ?? packageJson.optional.inlinedDependencies ?? []),
-      ],
+      onlyBundle: assemble(bundle ?? packageJson.optional.inlinedDependencies),
     },
     inputOptions: {
       resolve: {

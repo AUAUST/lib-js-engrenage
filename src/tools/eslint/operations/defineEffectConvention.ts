@@ -1,5 +1,6 @@
 import type { Rule } from "eslint";
 
+import { assemble } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
 import {
@@ -156,10 +157,10 @@ export function defineEffectConvention({
             effects,
             erased: bundler?.imports ?? {},
             tags: docs.tags,
-            globals: [
-              ...(replaced === undefined ? [] : [replaced]),
-              ...(host?.ranks ?? []),
-            ],
+            globals: assemble(
+              replaced !== undefined && [replaced],
+              host?.ranks,
+            ),
             aliases: host?.aliases ?? [],
             root,
             charge,

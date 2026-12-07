@@ -1,4 +1,4 @@
-import { flatMap, includes } from "@auaust/toolkit/array";
+import { assemble, flatMap, includes } from "@auaust/toolkit/array";
 
 import { anchorGlobs, settlePreset } from "#foundation/blocks";
 import {
@@ -31,12 +31,12 @@ async function createProjectPrettierIgnores(
     anchorGlobs,
   );
 
-  return [
-    ...createResourceIgnores(resources.list({ formatted: false }), {
+  return assemble(
+    createResourceIgnores(resources.list({ formatted: false }), {
       covered: prettierDefaultIgnores,
     }),
-    ...(codegen.length === 0 ? [] : [{ title: codegenTitle, globs: codegen }]),
-  ];
+    codegen.length !== 0 && [{ title: codegenTitle, globs: codegen }],
+  );
 }
 
 /**

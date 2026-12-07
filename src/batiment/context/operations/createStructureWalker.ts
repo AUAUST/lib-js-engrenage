@@ -1,5 +1,6 @@
 import { join } from "node:path";
 
+import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze, getOwn } from "@auaust/toolkit/object";
 
 import { listStructureDirectories } from "#batiment/context/operations/listStructureDirectories.ts";
@@ -216,7 +217,7 @@ export function createStructureWalker({
       !optOut.has(subpath)
     ) {
       const contained = rolesFor(parent.scopes).roles[role]?.roles;
-      const scopes = [...parent.scopes, ...(contained ?? [])];
+      const scopes = assemble(parent.scopes, contained);
       const structured = contained !== undefined;
       const location = locate("role", role);
 
@@ -237,7 +238,7 @@ export function createStructureWalker({
         },
         {
           scopes,
-          owned: [...(contained ?? []), ...parent.owned],
+          owned: assemble(contained, parent.owned),
           structured,
           location,
         },

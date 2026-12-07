@@ -1,4 +1,5 @@
 import {
+  assemble,
   includes,
   isNonEmptyArray,
   map,
@@ -322,19 +323,17 @@ export function createProjectConfig({
           ? await project.input(scope.key)
           : undefined;
 
-        return [
-          ...(configured === undefined ? [] : [configured]),
-          ...(await presetDefaults(name, reader)),
-          ...inherited,
-          ...(shared === undefined
-            ? []
-            : [
-                {
-                  name: "root config",
-                  values: flattenInput(name, shared),
-                },
-              ]),
-        ];
+        return assemble(
+          configured !== undefined && [configured],
+          await presetDefaults(name, reader),
+          inherited,
+          shared !== undefined && [
+            {
+              name: "root config",
+              values: flattenInput(name, shared),
+            },
+          ],
+        );
       },
     });
 

@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { fillEnvironmentMap } from "#project/structure/operations/fillEnvironmentMap.ts";
 import { fillProjectMap } from "#project/structure/operations/fillProjectMap.ts";
@@ -14,10 +16,10 @@ async function loadProject(
   reference: string | undefined,
   files: Record<string, string>,
 ) {
-  const options = [
-    'tooling: { structure: { purpose: "The config." } }',
-    ...(reference === undefined ? [] : [reference]),
-  ];
+  const options = assemble(
+    ['tooling: { structure: { purpose: "The config." } }'],
+    reference !== undefined && [reference],
+  );
 
   const project = createTemporaryProject({
     "package.json": '{ "name": "project", "type": "module" }',

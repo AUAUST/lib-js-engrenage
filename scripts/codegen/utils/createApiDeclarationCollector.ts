@@ -16,6 +16,8 @@ import {
   type Statement,
 } from "typescript";
 
+import { assemble } from "@auaust/toolkit/array";
+
 function declaredNames(statement: Statement): string[] {
   if (
     isInterfaceDeclaration(statement) ||
@@ -81,7 +83,7 @@ function indexStatements(source: SourceFile): Map<string, number[]> {
 
   source.statements.forEach((statement, position) => {
     for (const name of declaredNames(statement)) {
-      index.set(name, [...(index.get(name) ?? []), position]);
+      index.set(name, assemble(index.get(name), [position]));
     }
   });
 

@@ -1,4 +1,5 @@
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/options";
@@ -156,7 +157,7 @@ export async function fetchPublishedDraft(
     context.contractNames,
   );
 
-  const lines = [...(body === undefined ? ["body"] : []), ...conflicts].map(
+  const lines = assemble(body === undefined && ["body"], conflicts).map(
     (key) => {
       return `${draft.stem}: \`${key}\` changed both in the draft and on GitHub since the claim: merge ${draft.stem}'s change into the draft`;
     },

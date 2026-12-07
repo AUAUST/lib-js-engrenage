@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { commitScissors } from "#tools/git/constants";
 import { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
 
@@ -136,15 +138,15 @@ export function canonicalizeCommitReferences(
 
   const comments = head.slice(subject + 1).filter(isComment);
 
-  const rewritten = [
-    ...head.slice(0, subject + 1),
-    ...[prose, references, trailers]
+  const rewritten = assemble(
+    head.slice(0, subject + 1),
+    [prose, references, trailers]
       .filter((paragraphs) => paragraphs.length > 0)
       .flatMap((paragraphs) => {
         return ["", ...paragraphs];
       }),
-    ...(comments.length === 0 ? [] : ["", ...comments]),
-  ].join("\n");
+    comments.length !== 0 && ["", ...comments],
+  ).join("\n");
 
   return scissors === -1
     ? `${rewritten}\n`

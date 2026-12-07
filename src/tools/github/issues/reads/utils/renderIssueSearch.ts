@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { renderReference } from "#tools/github/issues/contract";
 import { partSeparator } from "#tools/github/issues/contract/constants";
 import type {
@@ -8,14 +10,14 @@ import type {
 function renderSummary(summary: IssueSummary, repository: string): string {
   const { state, type, title, labels, parent, gist } = summary;
 
-  return [
-    `${renderReference(summary, repository)} ${state}${type === undefined ? "" : ` ${type}`}: ${title}`,
-    ...(labels.length === 0 ? [] : [`labels: ${labels.join(", ")}`]),
-    ...(parent === undefined
-      ? []
-      : [`parent: ${renderReference(parent, repository)}`]),
-    ...(gist === undefined ? [] : [`gist: ${gist}`]),
-  ].join(partSeparator);
+  return assemble(
+    [
+      `${renderReference(summary, repository)} ${state}${type === undefined ? "" : ` ${type}`}: ${title}`,
+    ],
+    labels.length !== 0 && [`labels: ${labels.join(", ")}`],
+    parent !== undefined && [`parent: ${renderReference(parent, repository)}`],
+    gist !== undefined && [`gist: ${gist}`],
+  ).join(partSeparator);
 }
 
 /**

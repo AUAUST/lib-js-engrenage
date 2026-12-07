@@ -1,6 +1,7 @@
 import { styleText } from "node:util";
 
 import { isString } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 
 import { formatReportTime } from "#nexus/reports/utils/formatReportTime.ts";
@@ -281,10 +282,10 @@ function createPainter(
     { fields = [], text: closing }: TreeNode,
     indent: number,
   ): string[] {
-    return [
-      ...fieldLines(fields, indent),
-      ...(closing === undefined ? [] : paragraph(closing, indent)),
-    ];
+    return assemble(
+      fieldLines(fields, indent),
+      closing !== undefined && paragraph(closing, indent),
+    );
   }
 
   return {

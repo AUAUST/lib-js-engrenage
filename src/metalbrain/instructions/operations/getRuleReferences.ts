@@ -1,3 +1,5 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { rulesDirectory } from "#metalbrain/instructions/constants";
 import { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 import type { Filesystem } from "#foundation/filesystem";
@@ -21,7 +23,7 @@ export async function getRuleReferences({
     const content = (await filesystem.read(file)) ?? "";
 
     for (const { reference } of listReferenceBlocks(content)) {
-      references.set(reference, [...(references.get(reference) ?? []), file]);
+      references.set(reference, assemble(references.get(reference), [file]));
     }
   }
 

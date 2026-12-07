@@ -26,7 +26,7 @@ import {
   type TypeAliasDeclaration,
 } from "typescript";
 
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { assemble, isNonEmptyArray } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { isJsdocComment, parseJsdoc } from "#foundation/jsdoc";
@@ -158,10 +158,10 @@ function listLocals(statements: readonly Statement[]): Locals {
   const byStatement = new Map<Statement, Local[]>();
 
   function add(statement: Statement, name: string | undefined, local: Local) {
-    byStatement.set(statement, [...(byStatement.get(statement) ?? []), local]);
+    byStatement.set(statement, assemble(byStatement.get(statement), [local]));
 
     if (name !== undefined) {
-      byName.set(name, [...(byName.get(name) ?? []), local]);
+      byName.set(name, assemble(byName.get(name), [local]));
     }
   }
 

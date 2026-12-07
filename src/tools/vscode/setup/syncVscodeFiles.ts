@@ -5,6 +5,7 @@ import { array, is, looseObject, optional, string } from "valibot";
 
 import { isArray, isPlainObject, iterable } from "@auaust/toolkit";
 import {
+  assemble,
   every,
   filter,
   flatMap,
@@ -59,7 +60,7 @@ function groupByUrl(
     const url = schemas.get(matcher);
 
     if (url !== undefined) {
-      groups.set(url, [...(groups.get(url) ?? []), matcher]);
+      groups.set(url, assemble(groups.get(url), [matcher]));
     }
   }
 

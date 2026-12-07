@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze, getOwn, keys } from "@auaust/toolkit/object";
 
 import { reconcileEnvironmentDirs } from "#batiment/scopes";
@@ -34,7 +35,7 @@ async function listDefaultRegistrations(
           languages: option.languages,
           dirs: freeze(kept),
           files: freeze(
-            kept.length === dirs.length ? [] : [...(option.files ?? [])],
+            kept.length === dirs.length ? [] : assemble(option.files),
           ),
         }),
       );

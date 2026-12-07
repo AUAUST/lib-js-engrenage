@@ -1,3 +1,4 @@
+import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze } from "@auaust/toolkit/object";
 
 import { toOptionKey } from "#nexus/cli/utils/toOptionKey.ts";
@@ -105,7 +106,7 @@ export function option(input: OptionInput): OptionDeclaration {
       input.choices !== undefined && {
         choices: freeze([...input.choices]),
       }),
-    conflicts: freeze([...(input.conflicts ?? [])]),
+    conflicts: freeze(assemble(input.conflicts)),
     ...(input.type === "string" &&
       input.parse !== undefined && { parse: input.parse }),
   });

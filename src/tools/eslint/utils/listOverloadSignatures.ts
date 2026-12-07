@@ -1,5 +1,7 @@
 import type { TSESTree } from "@typescript-eslint/types";
 
+import { assemble } from "@auaust/toolkit/array";
+
 import { readOverload } from "#tools/eslint/utils/readOverload.ts";
 
 /**
@@ -18,7 +20,7 @@ export function listOverloadSignatures(
       continue;
     }
 
-    groups.set(overload.key, [...(groups.get(overload.key) ?? []), statement]);
+    groups.set(overload.key, assemble(groups.get(overload.key), [statement]));
   }
 
   return groups;
