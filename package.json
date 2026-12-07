@@ -675,7 +675,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@auaust/toolkit": "^0.10.0",
+    "@auaust/toolkit": "^0.10.1",
     "@changesets/cli": "^3.0.3",
     "@clack/prompts": "^1.8.1",
     "@octokit/core": "^7.0.8",
@@ -758,7 +758,7 @@
     }
   },
   "inlinedDependencies": {
-    "@auaust/toolkit": "0.10.0",
+    "@auaust/toolkit": "0.10.1",
     "@clack/core": "1.5.1",
     "@clack/prompts": "1.8.1",
     "@octokit/auth-token": "6.0.0",
