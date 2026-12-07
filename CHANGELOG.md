@@ -1,5 +1,19 @@
 # @auaust/engrenage
 
+## 0.25.0
+
+### Minor Changes
+
+- Change! The lazily computed members of resolved config sections, such as `git.gitignore`, `typescript.tsconfig` and an environment tsconfig's `path`, are non-enumerable, as class getters (3ed09ed5a)
+  - Migrate: Read these members by name instead of enumerating them with `Object.keys` or a spread.
+
+### Patch Changes
+
+- Fix every run crashing in a project recording links when tsdown is not installed (a1d9e1602)
+- Add a `--to` option to `engrenage migrations`, printing the notes up to a version before the installed one (b702ef9a6)
+- Fix sync, its check and the gate failing on a pnpm 12 lockfile holding several YAML documents (7312c3d87)
+- Fix `engrenage sync` keeping in `.engrenage/sync.json` the compiler options it recorded for a tsconfig it no longer writes, such as a root `tsconfig.<environment>.json` before 0.23.0 (ba8c96f43)
+
 ## 0.24.1
 
 ### Patch Changes
