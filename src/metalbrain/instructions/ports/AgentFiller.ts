@@ -1,7 +1,7 @@
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import type { EntryShape } from "#foundation/extensions";
 import type { Lazy } from "#foundation/modules";
+import type { EntryShape } from "#nexus/extensions";
 
 /**
  * Produces a marker's block content from the host's input and the

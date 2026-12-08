@@ -46,9 +46,9 @@ export type {
   StructureSource,
   UnclassifiedReason,
 } from "#batiment/structure";
-export type { HookEntry } from "#foundation/extensions";
 export type { Filesystem } from "#foundation/filesystem";
 export type { Section } from "#foundation/options";
+export type { HookEntry } from "#nexus/extensions";
 export type { ReportData, Reporter, ReportingContext } from "#nexus/reports";
 export type {
   Extension,

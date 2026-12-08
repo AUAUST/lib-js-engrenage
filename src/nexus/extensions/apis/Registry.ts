@@ -7,7 +7,7 @@ import type {
   OwnedDeclaration,
   PayloadOf,
   SlotOf,
-} from "#foundation/extensions/types";
+} from "#nexus/extensions/types";
 
 /**
  * The extensions collected together, answering who declares each key of a kind

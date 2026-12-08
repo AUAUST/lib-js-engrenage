@@ -1,4 +1,4 @@
-import type { ExtensionShape, SlotDeclaration } from "#foundation/extensions";
+import type { ExtensionShape, SlotDeclaration } from "#nexus/extensions";
 import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration.ts";
 import type { ExtensionActivation } from "#project/config/types/ExtensionActivation.ts";
 import type { FileResource } from "#project/config/types/FileResource.ts";
@@ -20,9 +20,7 @@ export interface Extension extends ExtensionShape<
     readonly directives?: Readonly<Record<string, DirectiveDeclaration>>;
     readonly markers?: Readonly<Record<string, true>>;
   },
-  {
-    readonly [Slot in keyof Engrenage.Slots]?: readonly Engrenage.Slots[Slot][];
-  },
+  Engrenage.Slots,
   ExtensionActivation
 > {
   /**

@@ -1,6 +1,6 @@
 import { flatMap } from "@auaust/toolkit/array";
 
-import type { Registry } from "#foundation/extensions";
+import type { Registry } from "#nexus/extensions";
 import type { ConfigResolver, Extension } from "#project/config/types";
 
 export function checkPresetActivations(

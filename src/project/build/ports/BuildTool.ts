@@ -1,5 +1,5 @@
 import type { EffectGlobals, EffectRanks } from "#batiment/effects";
-import type { EntryShape } from "#foundation/extensions";
+import type { EntryShape } from "#nexus/extensions";
 import type { Directory, PackageName } from "#types";
 
 /**

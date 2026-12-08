@@ -68,11 +68,3 @@ entries:
     why: "list items, verbatim lines and paragraphs are told apart by prefixes, approximating indented code and lazy continuations; a code body is recovered by slicing the tag text, holding only while `splitDocTag` returns it as the unmodified tail. Related: `BL-75bbcd`."
     want: a Markdown parser; `splitDocTag` returning the body's offset.
     created: 2026-11-22T00:00:00Z
-  - id: BL-48dd80
-    title: Ignore files repeat Git's hash-comment syntax
-    sites:
-      - src/tools/prettier/extension.ts:96
-      - src/tools/prettier/extension.ts:109
-    why: "`tools/git` declares the same syntax as `hashBlocks`."
-    want: one shared ignore-file syntax.
-    created: 2026-11-22T00:00:00Z

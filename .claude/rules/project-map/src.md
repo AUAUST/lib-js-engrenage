@@ -18,7 +18,6 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 ├─ foundation/  #foundation/…  Primitives without project knowledge.
 │  ├─ blocks  Composable content blocks for generated files.
 │  ├─ data  Resolve files shipped with the package.
-│  ├─ extensions  Collect extensions, check their ownership and order their contributions.
 │  ├─ filesystem  Read, stage and write project files.
 │  ├─ jsdoc  Parse, print and measure JSDoc blocks.
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
@@ -43,6 +42,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 ├─ nexus/  #nexus/…  Shared program-building tooling: command definition and grouping, program runs, reporting and interop helpers that know nothing of the project engrenage orchestrates.  [debt: A tooling area of its own, shared by engrenage, metalbrain and outside consumers, hosted here outside engrenage's Compass pending a split.]
 │  ├─ cli*{launch}  Define commands and command groups, create programs from them and run those programs with their run context, run options and error output.
 │  │  └─ launch  Launch a program from its executable: enable Node's module compile cache, then load the program and nexus's run engine, so the cache covers them.
+│  ├─ extensions  The extension registry each host instantiates with its own extension shape, slot map and activation: collect its extensions, check their ownership and order their contributions.
 │  ├─ reports  Report typed messages to the handler the running program chooses, showing only those the run's verbosity allows.
 │  └─ scenarios  Resolve the output scenario a run prints for, from a flag or the program's ordered detectors, and load the printer bound to it.
 ├─ project/  #project/…  config < docs < baseline < format < presets < roles < steps < sync < gate < cache < tsconfig < package < environments < build < workspaces < generators < structure  Tool-agnostic project models and contract domains.

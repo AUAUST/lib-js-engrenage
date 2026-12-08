@@ -1,4 +1,4 @@
-import type { EdgeSort } from "#foundation/extensions/types";
+import type { EdgeSort } from "#nexus/extensions/types";
 
 interface Node<Item> {
   readonly item: Item;

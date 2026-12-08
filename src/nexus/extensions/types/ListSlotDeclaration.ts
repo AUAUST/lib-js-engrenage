@@ -1,6 +1,6 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import type { EdgeDeclaration } from "#foundation/extensions/types/EdgeDeclaration.ts";
+import type { EdgeDeclaration } from "#nexus/extensions/types/EdgeDeclaration.ts";
 
 export interface ListSlotDeclaration {
   readonly kind?: "data";

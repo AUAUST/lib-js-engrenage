@@ -8,11 +8,7 @@ import { declare, declareSection, type Resolver } from "#foundation/options";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import type {
-  EntryShape,
-  ExtensionShape,
-  Registry,
-} from "#foundation/extensions";
+import type { EntryShape, ExtensionShape, Registry } from "#nexus/extensions";
 import type {
   ConfigContext,
   ConfigResolver,
@@ -249,7 +245,7 @@ describe("createProjectConfig", () => {
     const config = createGatedConfig({});
 
     const registry: Registry<
-      ExtensionShape<object, Readonly<Record<string, readonly EntryShape[]>>>
+      ExtensionShape<object, Readonly<Record<string, EntryShape>>>
     > = config.context.registry;
 
     const open: Resolver<ConfigContext> = config;

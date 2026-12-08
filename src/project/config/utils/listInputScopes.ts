@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { defaultKeyScope } from "#project/config/constants";
-import type { Registry } from "#foundation/extensions";
+import type { Registry } from "#nexus/extensions";
 import type {
   ConfigResolver,
   Extension,

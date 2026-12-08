@@ -1,5 +1,5 @@
 import type { EnvironmentPreset } from "#batiment/environments";
-import type { EntryShape } from "#foundation/extensions";
+import type { EntryShape } from "#nexus/extensions";
 import type { Execution } from "#project/environments/types";
 
 /**

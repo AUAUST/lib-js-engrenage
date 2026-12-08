@@ -5,6 +5,8 @@ entries:
     why: "#350 formats Liquid but keeps theme directories outside every environment. Model: environments are runtime contexts and never nest; languages are file kinds inside them."
     want: "a `liquid` environment mapping theme directories (#378, #390), and a CSS language domain (Stylelint or `@eslint/css`)."
     done: both exist, or obsolete once themes need neither.
+    leads:
+      - "#1216 registers CSS identity and comment syntax, 2026-12-08; CSS linting stays open"
     created: 2026-11-22T00:00:00Z
   - id: BL-3a5826
     title: CI and test timeouts are not configurable, nor per environment.

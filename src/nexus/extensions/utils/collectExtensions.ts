@@ -4,9 +4,9 @@ import { isMethod, isObject, isPromise } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
-import { createRegistry } from "#foundation/extensions/utils/createRegistry.ts";
-import { orderListSlot } from "#foundation/extensions/utils/orderListSlot.ts";
-import type { Registry } from "#foundation/extensions/apis";
+import { createRegistry } from "#nexus/extensions/utils/createRegistry.ts";
+import { orderListSlot } from "#nexus/extensions/utils/orderListSlot.ts";
+import type { Registry } from "#nexus/extensions/apis";
 import type {
   Contribution,
   EdgeDeclaration,
@@ -15,7 +15,7 @@ import type {
   KindOf,
   OwnedDeclaration,
   SlotDeclaration,
-} from "#foundation/extensions/types";
+} from "#nexus/extensions/types";
 
 type Owned = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
 

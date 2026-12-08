@@ -1,4 +1,4 @@
-import type { EntryShape } from "#foundation/extensions";
+import type { EntryShape } from "#nexus/extensions";
 import type { LanguageConfigurer } from "#project/environments/ports/LanguageConfigurer.ts";
 
 /**

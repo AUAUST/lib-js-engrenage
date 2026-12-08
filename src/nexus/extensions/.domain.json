@@ -1,0 +1,3 @@
+{
+  "purpose": "The extension registry each host instantiates with its own extension shape, slot map and activation: collect its extensions, check their ownership and order their contributions."
+}

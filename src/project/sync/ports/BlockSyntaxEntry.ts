@@ -1,4 +1,4 @@
-import type { EntryShape } from "#foundation/extensions";
+import type { EntryShape } from "#nexus/extensions";
 import type { BlockSyntax, Glob } from "#types";
 
 /**

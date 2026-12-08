@@ -1,4 +1,4 @@
-import type { EntryOf, SlotOf } from "#foundation/extensions";
+import type { EntryOf, SlotOf } from "#nexus/extensions";
 import type { ConfigResolver, Extension } from "#project/config/types";
 
 export async function selectEntry<Slot extends SlotOf<Extension>>(

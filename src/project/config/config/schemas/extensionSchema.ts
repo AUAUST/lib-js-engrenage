@@ -19,7 +19,7 @@ import {
 import { isFunction, isPlainObject } from "@auaust/toolkit";
 
 import { keyScopes } from "#project/config/constants";
-import type { SlotDeclaration } from "#foundation/extensions";
+import type { SlotDeclaration } from "#nexus/extensions";
 import type {
   DirectiveDeclaration,
   Extension,

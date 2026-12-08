@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions";
 import type { Loadable } from "#foundation/modules";
+import type { EntryShape } from "#nexus/extensions";
 import type { LoadedConfig } from "#project/config";
 import type { IgnorePresets } from "#types";
 

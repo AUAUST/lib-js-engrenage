@@ -1,13 +1,14 @@
 import { function_, looseObject } from "valibot";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, expectTypeOf, test, vi } from "vitest";
 
-import { collectExtensions } from "#foundation/extensions/utils/collectExtensions.ts";
+import { collectExtensions } from "#nexus/extensions/utils/collectExtensions.ts";
 import type {
+  Contribution,
   EntryShape,
   ExtensionShape,
   HookEntry,
   SlotDeclaration,
-} from "#foundation/extensions/types";
+} from "#nexus/extensions/types";
 
 interface TestExtension extends ExtensionShape<
   {
@@ -15,8 +16,22 @@ interface TestExtension extends ExtensionShape<
     readonly files?: Readonly<Record<string, string>>;
     readonly slots?: Readonly<Record<string, SlotDeclaration>>;
   },
-  Readonly<Record<string, readonly (EntryShape | HookEntry<string>)[]>>,
+  Readonly<Record<string, EntryShape | HookEntry<string>>>,
   boolean
+> {}
+
+interface HostLanguage extends EntryShape {
+  readonly files: readonly string[];
+}
+
+interface HostSlots {
+  readonly "host.languages": HostLanguage;
+}
+
+interface HostExtension extends ExtensionShape<
+  { readonly slots?: Readonly<Record<string, SlotDeclaration>> },
+  HostSlots,
+  { readonly installed: string }
 > {}
 
 function collect(
@@ -252,6 +267,85 @@ describe("collectExtensions", () => {
       "first-write",
       "first-check",
       "third-check",
+    ]);
+  });
+
+  test("collects and orders the extensions of a host with its own slot map and activation", async () => {
+    const registry = collectExtensions<HostExtension, ReadonlySet<string>>(
+      [
+        {
+          name: "host",
+          owns: {
+            slots: {
+              "host.languages": { stages: ["base", "derived"], edges: true },
+            },
+          },
+        },
+        {
+          name: "derived",
+          when: {
+            installed: "derived-package",
+          },
+          contributes: {
+            "host.languages": [
+              {
+                name: "typescript",
+                stage: "derived",
+                reads: ["javascript"],
+                files: ["*.ts"],
+              },
+            ],
+          },
+        },
+        {
+          name: "base",
+          contributes: {
+            "host.languages": [
+              {
+                name: "javascript",
+                stage: "base",
+                produces: ["javascript"],
+                files: ["*.js"],
+              },
+              {
+                name: "python",
+                stage: "derived",
+                files: ["*.py"],
+              },
+            ],
+          },
+        },
+      ],
+      {
+        slotKind: "slots",
+        isActive: ({ when }, installed) => {
+          return when === undefined || installed.has(when.installed);
+        },
+      },
+    );
+
+    const contributions = await registry.contributions(
+      "host.languages",
+      new Set(["derived-package"]),
+    );
+
+    expectTypeOf(contributions).toEqualTypeOf<
+      readonly Contribution<HostExtension, HostLanguage>[]
+    >();
+
+    expectTypeOf<Extract<keyof Engrenage.Slots, keyof HostSlots>>().toBeNever();
+
+    expect(contributions.map(({ entry }) => entry.name)).toEqual([
+      "javascript",
+      "typescript",
+      "python",
+    ]);
+
+    const inactive = await registry.contributions("host.languages", new Set());
+
+    expect(inactive.map(({ entry }) => entry.name)).toEqual([
+      "javascript",
+      "python",
     ]);
   });
 

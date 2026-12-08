@@ -127,6 +127,8 @@ entries:
       - src/tools/typescript/setup/syncAliases.ts:182
     why: an unreadable tsconfig hides the output directory, so the alias is generated and the index skips instead of failing; aliases target the language named `typescript` only, looked up apart from `readSelectedLanguage`; a `#…` import of a `.tsx` module resolves to the alias's `.ts` target; `syncAliases` strips the first extension to recover a stem.
     want: output directory resolved without the tsconfig; aliases reading their language through `readSelectedLanguage`; an `Alias` carrying its stem and every extension.
+    leads:
+      - "#1215 has aliases find TypeScript through batiment's language registry, 2026-12-08; output directory part stays open"
     created: 2026-11-22T00:00:00Z
   - id: BL-2d95c9
     title: Namespaces declared under a domain glob are ignored
@@ -440,3 +442,51 @@ entries:
     leads:
       - 'engrenage init on a project without tooling/ wrote tooling/tsconfig.json and the package.json import "#tooling/*": "./tooling/*" (tests/bin/engrenage/init.test.src.ts after #1171)'
     created: 2026-12-05T22:19:09Z
+  - id: BL-9a8829
+    title: Language-agnostic role placement checks run only as ESLint rules
+    sites:
+      - src/tools/eslint/conventions/structure/roleContracts.ts
+      - src/tools/eslint/conventions/structure/domainContent.ts
+      - src/tools/eslint/conventions/structure/roleCompanions.ts
+      - src/tools/eslint/conventions/structure/noMisplacedTests.ts
+    want: batiment's walk diagnostics run them for every file
+    facts:
+      - "They report on Program from the path alone, so files ESLint skips (Liquid, JSON, Python) escape them; source: the four rule files"
+    created: 2026-12-08T21:59:53Z
+  - id: BL-c26bb7
+    title: Effect level purposes worded for JavaScript
+    sites:
+      - src/batiment/effects/constants.ts:18
+      - src/batiment/effects/constants.ts:44
+    want: level purposes worded for any language; charge-to-level mapping stays in batiment (#1213 Decisions 4)
+    facts:
+      - "effectLevelPurposes holds JS-flavoured level meanings and stateLevels maps state charges to named levels; source: batiment/effects/constants.ts"
+    leads:
+      - BL-3eeda9 records the two readers requiring the five default levels
+    created: 2026-12-08T21:59:54Z
+  - id: BL-2b0beb
+    title: Batiment structure types carry npm packaging notions
+    sites:
+      - src/batiment/structure/types/ResolvedSpecifier.ts
+      - src/batiment/structure/utils/getImportCategory.ts:15
+      - src/batiment/scopes/types/TestVariant.ts
+      - src/batiment/context/operations/discoverWorkspaces.ts:97
+    want: module-system notions supplied by language adapters
+    facts:
+      - "Specifier kinds alias/self/scope/package, public-entries/dist-artefacts categories and node_modules skips are hardcoded in batiment; source: those sites"
+    created: 2026-12-08T21:59:55Z
+  - id: BL-bd05f0
+    title: Batiment enforces architecture for every registered language through a per-language adapter, needing planning
+    sites:
+      - AUAUST/lib-js-engrenage#1213
+      - AUAUST/lib-js-engrenage#684
+      - AUAUST/lib-js-engrenage#732
+      - src/batiment
+    want:
+      - "Adapter contract in batiment: a file's module identity, symbols and kinds, imports and resolution, effect charges"
+      - TypeScript adapter with ESLint as engine absorbs engrenage's resolver and cycle parsing; batiment's report enforces over adapter facts, then a Python adapter
+    facts:
+      - "#1213 Decisions 2-4 and its Layering section settle the layers this work fills; its Done when leaves the adapter optional"
+    leads:
+      - BL-2b0beb, BL-9a8829 and BL-c26bb7 record batiment gaps this work takes up; the index.ts default is marked @debt in src/batiment/roles/constants.ts
+    created: 2026-12-08T22:35:39Z

@@ -1,5 +1,5 @@
-import type { EntryShape } from "#foundation/extensions";
 import type { Lazy } from "#foundation/modules";
+import type { EntryShape } from "#nexus/extensions";
 import type { BarrelExportsResolver } from "#tools/typescript/ports/BarrelExportsResolver.ts";
 
 /**

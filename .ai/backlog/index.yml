@@ -137,6 +137,7 @@ coding-style:
     - BL-0804d2
     - BL-4f1e5d
     - BL-68c559
+    - BL-cb94e0
 configuration:
   purpose: "Project configuration contract: loading, environments, option shapes and list options."
   entries:
@@ -350,7 +351,6 @@ prettier:
     - BL-4cc1e2
     - BL-ee8db6
     - BL-941f37
-    - BL-48dd80
 processes:
   purpose: Spawned processes, binary and module resolution.
   entries:
@@ -443,6 +443,10 @@ structure:
     - BL-71b640
     - BL-a9b5db
     - BL-699687
+    - BL-9a8829
+    - BL-c26bb7
+    - BL-2b0beb
+    - BL-bd05f0
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

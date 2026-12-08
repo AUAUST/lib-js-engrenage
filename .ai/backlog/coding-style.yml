@@ -41,3 +41,17 @@ entries:
     why: on tsgolint these typed delegates lose their filters; 76 of 134 enabled `unicorn` rules lack a native Oxlint rule (1.94.0).
     want: "both counted in #557/#558 before planning a switch."
     created: 2026-11-22T00:00:00Z
+  - id: BL-cb94e0
+    title: Conditional spreads and map appends that existing toolkit helpers already cover
+    sites:
+      - src/batiment/context/operations/createStructureDomainResolver.ts:211
+      - src/tools/eslint/operations/createScopeRules.ts:77
+      - src/tools/typescript/config/sections/declarationsSection.ts:161
+      - src/tools/eslint/conventions/structure/roleContracts.ts:106
+    want: These sites use the toolkit helpers, behavior unchanged
+    facts:
+      - "toolkit whenNonEmptyArray returns undefined for an empty array, so defined({ strays: whenNonEmptyArray(strays) }) replaces length-guarded spreads (toolkit 0.10.1 source)"
+      - toolkit maplike getOrSet stores a fallback array to push into, replacing map.set(k, [...(map.get(k) ?? []), v]) (toolkit 0.10.1 source)
+    leads:
+      - "[contract.accepts].flat().some(...) in roleContracts.ts may read better through toolkit asArray; seen 2026-12-07"
+    created: 2026-12-07T14:38:51Z

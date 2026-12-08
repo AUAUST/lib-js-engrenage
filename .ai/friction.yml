@@ -93,6 +93,10 @@ taps:
   - {id: FR-bdddad, at: 2026-12-06T17:34:31Z, note: commit gate test timeout}
   - {id: FR-b92d98, at: 2026-12-06T17:34:31Z, note: chained commits after failed gate}
   - {id: FR-990e2d, at: 2026-12-06T17:34:31Z, note: barrel loaded before sync regenerates}
+  - {id: FR-cbbaf3, at: 2026-12-07T14:38:57Z, note: pnpm deps check after sibling install}
+  - {id: FR-fdcc37, at: 2026-12-08T21:44:15Z, note: zsh '=' word expansion}
+  - {id: FR-98ed18, at: 2026-12-08T21:57:23Z, note: grep --include unquoted glob in zsh}
+  - {id: FR-e8854b, at: 2026-12-08T22:29:08Z, note: web-fetch brief missing Thoroughness line}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1514,3 +1518,13 @@ entries:
     tried: git checkout to undo codemod output
     stopped: classifier denied; reverse-applied my own diff with git apply -R
     created: 2026-12-07T14:25:56Z
+  - id: FR-370299
+    subject: git add with missing path
+    tried: staging a file with a guessed record path
+    stopped: whole add aborted, commit lacked the file; amended
+    created: 2026-12-07T14:32:16Z
+  - id: FR-a80aff
+    subject: worker dispatch under plan with open Planning
+    tried: "dispatched #1214 after its own check passed"
+    stopped: hook refused on ancestor Planning; moved plan Planning to items, backlog
+    created: 2026-12-08T22:36:44Z

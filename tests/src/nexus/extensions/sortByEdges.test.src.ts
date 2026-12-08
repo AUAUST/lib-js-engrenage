@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { sortByEdges } from "#foundation/extensions/utils/sortByEdges.ts";
+import { sortByEdges } from "#nexus/extensions/utils/sortByEdges.ts";
 
 interface Item {
   readonly name: string;

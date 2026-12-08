@@ -2,7 +2,7 @@ import { assemble } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
-import type { Registry } from "#foundation/extensions/apis";
+import type { Registry } from "#nexus/extensions/apis";
 import type {
   Contribution,
   DeclarationOf,
@@ -14,7 +14,7 @@ import type {
   OwnedDeclaration,
   PayloadOf,
   SlotOf,
-} from "#foundation/extensions/types";
+} from "#nexus/extensions/types";
 
 export function createRegistry<Extension extends ExtensionShape, Scope>(
   {

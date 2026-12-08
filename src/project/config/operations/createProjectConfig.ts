@@ -8,7 +8,6 @@ import {
 import { freeze, keys, values } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
-import { collectExtensions } from "#foundation/extensions";
 import {
   createFilesystem,
   createFilesystemView,
@@ -22,6 +21,7 @@ import {
   type InputLayer,
   type KeyedSection,
 } from "#foundation/options";
+import { collectExtensions } from "#nexus/extensions";
 import { createConsoleReporter, type Reporter } from "#nexus/reports";
 import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
 import { unpresettable } from "#project/config/constants";

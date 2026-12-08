@@ -1,6 +1,6 @@
 export interface ExtensionShape<
   Owned extends object = object,
-  Contributed extends object = object,
+  Slots extends object = object,
   Activation = unknown,
 > {
   readonly name: string;
@@ -8,5 +8,7 @@ export interface ExtensionShape<
   readonly requires?: readonly string[];
   readonly when?: Activation;
   readonly owns?: Owned;
-  readonly contributes?: Contributed;
+  readonly contributes?: {
+    readonly [Slot in keyof Slots]?: readonly Slots[Slot][];
+  };
 }

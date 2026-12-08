@@ -1,5 +1,5 @@
-import { sortByEdges } from "#foundation/extensions/utils/sortByEdges.ts";
-import type { EdgeDeclaration, EntryShape } from "#foundation/extensions/types";
+import { sortByEdges } from "#nexus/extensions/utils/sortByEdges.ts";
+import type { EdgeDeclaration, EntryShape } from "#nexus/extensions/types";
 
 type Matches = (read: string, produced: string) => boolean;
 

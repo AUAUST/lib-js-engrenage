@@ -1,5 +1,5 @@
-import type { ExtensionShape } from "#foundation/extensions/types/ExtensionShape.ts";
-import type { KindOf } from "#foundation/extensions/types/KindOf.ts";
+import type { ExtensionShape } from "#nexus/extensions/types/ExtensionShape.ts";
+import type { KindOf } from "#nexus/extensions/types/KindOf.ts";
 
 export type DeclarationOf<
   Extension extends ExtensionShape,
