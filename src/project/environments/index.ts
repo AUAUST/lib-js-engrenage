@@ -5,7 +5,6 @@ export { declareCodeEnvironment } from "#project/environments/config/declarers/d
 // @barrel utils
 export { composeTestsPatterns } from "#project/environments/utils/composeTestsPatterns.ts";
 export { composeVariantPatterns } from "#project/environments/utils/composeVariantPatterns.ts";
-export { findFileExtension } from "#project/environments/utils/findFileExtension.ts";
 export { getOptionsKey } from "#project/environments/utils/getOptionsKey.ts";
 export { listLanguageFiles } from "#project/environments/utils/listLanguageFiles.ts";
 export { readInputDirs } from "#project/environments/utils/readInputDirs.ts";

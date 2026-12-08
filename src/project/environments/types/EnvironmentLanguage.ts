@@ -1,4 +1,4 @@
-import type { LanguageEntry } from "#project/environments/ports";
+import type { LanguageEntry } from "#batiment/languages";
 
 export interface EnvironmentLanguage extends LanguageEntry {
   /**

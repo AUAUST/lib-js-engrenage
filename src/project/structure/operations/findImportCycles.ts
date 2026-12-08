@@ -14,14 +14,15 @@ import { iterable } from "@auaust/toolkit";
 import { flat, flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
+import { listModuleDeclarations } from "#project/structure/utils/listModuleDeclarations.ts";
 import { listModuleExtensions } from "#project/structure/utils/listModuleExtensions.ts";
+import type { LanguageEntry } from "#batiment/languages";
 import type {
   ImportCycle,
   ResolvedSpecifier,
   ResolvedStructure,
 } from "#batiment/structure";
 import type { Filesystem } from "#foundation/filesystem";
-import type { LanguageEntry } from "#project/environments";
 import type { Directory, File } from "#types";
 
 // @debt keeps its own skip list, apart from the structure walk's, so the cycle check skips neither git-ignored files nor the shared skip constants
@@ -33,13 +34,9 @@ interface ModuleFiles {
 }
 
 function readModuleFiles(languages: readonly LanguageEntry[]): ModuleFiles {
-  const modules = languages.filter((language) => language.modules === true);
-
   return {
     extensions: listModuleExtensions(languages),
-    declarations: flatMap(modules, (language) => {
-      return language.declarations === undefined ? [] : [language.declarations];
-    }),
+    declarations: listModuleDeclarations(languages),
   };
 }
 

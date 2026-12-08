@@ -1,24 +1,13 @@
-import {
-  array,
-  boolean,
-  function_,
-  looseObject,
-  minLength,
-  optional,
-  pipe,
-  string,
-} from "valibot";
+import { array, boolean, looseObject, optional, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
 import { environmentPresetFields } from "#batiment/environments/constants";
 import { namespaceKindFields } from "#batiment/scopes/constants";
+import type { LanguageExtension } from "#batiment/languages";
 import type { NamespaceKind, TestVariant } from "#batiment/scopes";
-import type {
-  EnvironmentPresetEntry,
-  LanguageEntry,
-} from "#project/environments/ports";
+import type { EnvironmentPresetEntry } from "#project/environments/ports";
 import type { Directories, Directory, Glob, Globs } from "#types";
 
 export const defaultSourceDirectories = freeze([
@@ -210,17 +199,22 @@ export const builtinEnvironmentPresets = freeze([
   freeze({ name: "reference" } as const),
 ] as const) satisfies readonly EnvironmentPresetEntry[];
 
-export const builtinLanguages = freeze([
-  freeze({
-    name: "javascript",
-    extensions: freeze([".js", ".mjs", ".cjs"] as const),
-    modules: true,
-  } as const),
-  freeze({
-    name: "json",
-    extensions: freeze([".json"] as const),
-  } as const),
-] as const) satisfies readonly LanguageEntry[];
+export const builtinLanguageExtension = freeze({
+  name: "project/environments",
+  contributes: freeze({
+    languages: freeze([
+      freeze({
+        name: "javascript",
+        extensions: freeze([".js", ".mjs", ".cjs"] as const),
+        modules: true,
+      } as const),
+      freeze({
+        name: "json",
+        extensions: freeze([".json"] as const),
+      } as const),
+    ] as const),
+  }),
+} as const) satisfies LanguageExtension;
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
 export const environmentPresetEntry: StandardSchemaV1 = looseObject({
@@ -239,13 +233,4 @@ export const environmentEntry: StandardSchemaV1 = looseObject({
   title: string(),
   preset: optional(string()),
   owns: optional(array(string())),
-});
-
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
-export const languageEntry: StandardSchemaV1 = looseObject({
-  name: string(),
-  extensions: pipe(array(string()), minLength(1)),
-  modules: optional(boolean()),
-  declarations: optional(string()),
-  configure: optional(function_()),
 });

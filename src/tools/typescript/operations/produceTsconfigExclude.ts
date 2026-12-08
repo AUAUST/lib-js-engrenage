@@ -5,15 +5,13 @@ import { isNonEmptyArray, toArray } from "@auaust/toolkit/array";
 
 import { filesIn, withExtensions } from "#foundation/filesystem";
 import { resolveListOption } from "#foundation/options";
-import {
-  readEnvironmentLanguages,
-  type LanguageEntry,
-} from "#project/environments";
+import { readEnvironmentLanguages } from "#project/environments";
 import { toTsconfigGlobs, type TsconfigTarget } from "#project/tsconfig";
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
 import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
 import type { EnvironmentInstance } from "#batiment/environments";
+import type { LanguageEntry } from "#batiment/languages";
 import type { JsonEdit } from "#foundation/json";
 import type { LoadedConfig } from "#project/config";
 import type { Directories, Directory, Files, Glob } from "#types";

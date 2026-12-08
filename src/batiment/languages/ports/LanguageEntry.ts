@@ -1,14 +1,13 @@
+import type { LanguageConfigurer } from "#batiment/languages/ports/LanguageConfigurer.ts";
 import type { EntryShape } from "#nexus/extensions";
-import type { LanguageConfigurer } from "#project/environments/ports/LanguageConfigurer.ts";
 
 /**
- * A language the project's source files may be written in, contributed to
- * the `languages` slot.
+ * A language source files may be written in, contributed to the `languages` slot
+ * of a language extension.
  */
 export interface LanguageEntry extends EntryShape {
   /**
-   * Names the language; ESLint's files and the import aliases target the one
-   * named `typescript`, and fail when it is absent.
+   * Names the language, as environments select it.
    */
   readonly name: string;
   /**
@@ -16,8 +15,8 @@ export interface LanguageEntry extends EntryShape {
    */
   readonly extensions: readonly string[];
   /**
-   * Whether the language's files are modules: workspace entries and code globs
-   * and the import cycle check include them.
+   * Whether the language's files are modules: workspace entries, code globs,
+   * aliases and the import cycle check include them.
    */
   readonly modules?: boolean;
   /**
@@ -30,12 +29,4 @@ export interface LanguageEntry extends EntryShape {
    * add to `extensions`; unset, the language takes no options.
    */
   configure?(): Promise<LanguageConfigurer>;
-}
-
-declare global {
-  namespace Engrenage {
-    interface Slots {
-      languages: LanguageEntry;
-    }
-  }
 }

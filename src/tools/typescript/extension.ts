@@ -12,13 +12,34 @@ import type { File } from "#types";
 
 /**
  * Owns the `barrels.exports` slot, the `declarations` config key, the TypeScript
- * cache, env file, environment tsconfigs and barrels, contributes the TypeScript
- * language and block syntax, the `barrel` and `define` directives and the
- * TypeScript comment directives as line markers, and syncs barrels, tsconfigs,
- * aliases, globals and workspaces.
+ * cache, env file, environment tsconfigs and barrels, registers the TypeScript
+ * language through its batiment language extension, contributes the TypeScript
+ * block syntax, the `barrel` and `define` directives and the TypeScript
+ * comment directives as line markers, and syncs barrels, tsconfigs, aliases,
+ * globals and workspaces.
  */
 export default {
   name: "tools/typescript",
+  batiment: {
+    name: "tools/typescript",
+    contributes: {
+      languages: [
+        {
+          name: typescript,
+          extensions: typescriptExtensions,
+          modules: true,
+          declarations: ".d.ts",
+          async configure() {
+            const {
+              listTypescriptExtensions,
+            } = await import("#tools/typescript/utils/listTypescriptExtensions.ts");
+
+            return listTypescriptExtensions;
+          },
+        },
+      ],
+    },
+  },
   owns: {
     slots: {
       "barrels.exports": { entry: barrelExportsEntry },
@@ -132,21 +153,6 @@ export default {
     },
   },
   contributes: {
-    "languages": [
-      {
-        name: "typescript",
-        extensions: typescriptExtensions,
-        modules: true,
-        declarations: ".d.ts",
-        async configure() {
-          const {
-            listTypescriptExtensions,
-          } = await import("#tools/typescript/utils/listTypescriptExtensions.ts");
-
-          return listTypescriptExtensions;
-        },
-      },
-    ],
     "blocks.syntaxes": [
       // @debt matches every extension TypeScript can take, not the covering environment's resolved list, as a block syntax's `files` are static globs
       {

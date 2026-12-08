@@ -1,3 +1,4 @@
+import type { LanguageExtension } from "#batiment/languages";
 import type { ExtensionShape, SlotDeclaration } from "#nexus/extensions";
 import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration.ts";
 import type { ExtensionActivation } from "#project/config/types/ExtensionActivation.ts";
@@ -33,4 +34,9 @@ export interface Extension extends ExtensionShape<
    * loading fails outside it or on an invalid range.
    */
   readonly compatibility?: { readonly engrenage: string };
+  /**
+   * The batiment language extension of the same package, whose languages engrenage
+   * registers whether this extension is active or not.
+   */
+  readonly batiment?: LanguageExtension;
 }

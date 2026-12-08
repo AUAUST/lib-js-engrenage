@@ -1,4 +1,5 @@
 import type { MatchedWorkspace } from "#batiment/context";
+import type { LanguageRegistry } from "#batiment/languages";
 import type { Filesystem } from "#foundation/filesystem";
 import type { Registry } from "#nexus/extensions";
 import type { Reporter, ReportingContext } from "#nexus/reports";
@@ -17,6 +18,11 @@ export interface ConfigContext extends ReportingContext {
   readonly filesystem: Filesystem;
   readonly configFile: File | undefined;
   readonly registry: Registry<Extension, ConfigResolver>;
+  /**
+   * The languages of the batiment language extensions the registered extensions
+   * reference, active or not.
+   */
+  readonly languages: LanguageRegistry;
   path(...paths: string[]): string;
   /**
    * A fresh load of the project's root config, reporting through `reporter`.

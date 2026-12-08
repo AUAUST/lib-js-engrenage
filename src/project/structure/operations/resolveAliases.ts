@@ -3,6 +3,7 @@ import { posix } from "node:path";
 import { assemble, flat, map } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn } from "@auaust/toolkit/object";
 
+import { findFileExtension } from "#batiment/languages";
 import {
   listAddressCollisions,
   listNamespaceDirectories,
@@ -11,15 +12,11 @@ import {
   type ResolvedAliases,
   type ResolvedStructure,
 } from "#batiment/structure";
-import {
-  findFileExtension,
-  type LanguageEntry,
-  type LanguageExtensions,
-} from "#project/environments";
 import { createExactAliases } from "#project/structure/operations/createExactAliases.ts";
 import { createSourceAliases } from "#project/structure/operations/createSourceAliases.ts";
 import { getAliasTarget } from "#project/structure/utils/getAliasTarget.ts";
 import type { Filesystem } from "#foundation/filesystem";
+import type { LanguageExtensions } from "#project/environments";
 import type { AliasesOption } from "#project/structure/types";
 import type { Directories, Directory, File } from "#types";
 
@@ -77,7 +74,7 @@ export async function resolveAliases({
   outDir,
   structures,
   source,
-  language,
+  declarations,
   extensionsOf,
   isTestFile,
 }: {
@@ -93,7 +90,15 @@ export async function resolveAliases({
    * The namespace whose children get the source aliases.
    */
   source: string | undefined;
-  language: LanguageEntry;
+  /**
+   * The declaration file suffixes of the module languages, whose files
+   * get no alias.
+   */
+  declarations: readonly string[];
+  /**
+   * The extensions of the module languages the environment covering a file
+   * selects, which aliases target.
+   */
   extensionsOf: LanguageExtensions;
   isTestFile(file: File): boolean;
 }): Promise<ResolvedAliases> {
@@ -119,12 +124,10 @@ export async function resolveAliases({
     ? source
     : undefined;
 
-  const { declarations } = language;
-
   // @debt restates for any language the module matcher `createModuleMatcher` (`tools/typescript`) builds for TypeScript barrels; one project-level matcher would keep aliases and barrels from drifting
   function isModule(file: string): boolean {
     return (
-      (declarations === undefined || !file.endsWith(declarations)) &&
+      !declarations.some((suffix) => file.endsWith(suffix)) &&
       !isTestFile(file) &&
       findFileExtension(file, extensionsOf(file)) !== undefined
     );

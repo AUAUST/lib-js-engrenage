@@ -7,12 +7,7 @@ import { assemble, flatMap, map } from "@auaust/toolkit/array";
 import { rootScope } from "#batiment/scopes/constants";
 import { filesIn, withExtensions } from "#foundation/filesystem";
 import { readSelectedLanguage } from "#project/environments";
-import {
-  anyFile,
-  pluginName,
-  rolesPluginName,
-  typescriptLanguage,
-} from "#tools/eslint/constants";
+import { anyFile, pluginName, rolesPluginName } from "#tools/eslint/constants";
 import { createConventionRules } from "#tools/eslint/operations/createConventionRules.ts";
 import { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules.ts";
 import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections.ts";
@@ -23,6 +18,7 @@ import { createImportPresets } from "#tools/eslint/utils/createImportPresets.ts"
 import { createPlugin } from "#tools/eslint/utils/createPlugin.ts";
 import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
+import { typescript } from "#tools/typescript/constants";
 import type { ConfigContext, LoadedConfig } from "#project/config";
 import type { Convention } from "#tools/eslint/ports";
 import type { Config, RoleRuleLoaders } from "#tools/eslint/types";
@@ -31,7 +27,7 @@ import type { Directories, Directory, Glob } from "#types";
 async function readTypescriptFiles(
   config: LoadedConfig,
 ): Promise<Glob | undefined> {
-  const language = await readSelectedLanguage(config, typescriptLanguage);
+  const language = await readSelectedLanguage(config, typescript);
 
   return language === undefined
     ? undefined

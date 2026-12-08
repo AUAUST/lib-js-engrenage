@@ -19,7 +19,9 @@ export { createFileAlias } from "#project/structure/utils/createFileAlias.ts";
 export { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
 export { getAliasTarget } from "#project/structure/utils/getAliasTarget.ts";
 export { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";
+export { isModuleLanguage } from "#project/structure/utils/isModuleLanguage.ts";
 export { listDirectoryEnvironments } from "#project/structure/utils/listDirectoryEnvironments.ts";
+export { listModuleDeclarations } from "#project/structure/utils/listModuleDeclarations.ts";
 export { listModuleExtensions } from "#project/structure/utils/listModuleExtensions.ts";
 // @end
 

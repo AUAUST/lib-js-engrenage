@@ -1,7 +1,5 @@
 import { toDeduplicated } from "@auaust/toolkit/array";
 
-import type { LanguageEntry } from "#project/environments";
-
 /**
  * The extensions of `languages` whose files are modules, in their order.
  */
@@ -10,7 +8,10 @@ export function listModuleExtensions(
 ): readonly string[] {
   return toDeduplicated(
     languages
-      .filter((language) => language.modules === true)
+      .filter(isModuleLanguage)
       .flatMap((language) => language.extensions),
   );
 }
+
+import { isModuleLanguage } from "#project/structure/utils/isModuleLanguage.ts";
+import type { LanguageEntry } from "#batiment/languages";

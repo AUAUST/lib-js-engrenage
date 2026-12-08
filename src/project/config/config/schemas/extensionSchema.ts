@@ -16,9 +16,10 @@ import {
   type GenericSchema,
 } from "valibot";
 
-import { isFunction, isPlainObject } from "@auaust/toolkit";
+import { isFunction, isPlainObject, isString } from "@auaust/toolkit";
 
 import { keyScopes } from "#project/config/constants";
+import type { LanguageExtension } from "#batiment/languages";
 import type { SlotDeclaration } from "#nexus/extensions";
 import type {
   DirectiveDeclaration,
@@ -127,6 +128,11 @@ export const extensionSchema: GenericSchema<unknown, Extension> = looseObject({
   when: exactOptional(whenSchema),
   root: exactOptional(instance(URL)),
   compatibility: exactOptional(looseObject({ engrenage: string() })),
+  batiment: exactOptional(
+    custom<LanguageExtension>((input) => {
+      return isPlainObject(input) && isString(input.name);
+    }, "Expected a batiment language extension"),
+  ),
   owns: exactOptional(ownsSchema),
   contributes: exactOptional(contributesSchema),
 });

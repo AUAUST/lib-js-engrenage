@@ -1,5 +1,5 @@
+import { findFileExtension } from "#batiment/languages";
 import { createLanguageExtensions } from "#project/environments/operations/createLanguageExtensions.ts";
-import { findFileExtension } from "#project/environments/utils/findFileExtension.ts";
 import type { ConfigResolver } from "#project/config";
 import type { LanguageFileMatcher } from "#project/environments/types";
 import type { File } from "#types";
@@ -15,7 +15,9 @@ export async function createLanguageFileMatcher(
   config: ConfigResolver,
   language: string,
 ): Promise<LanguageFileMatcher> {
-  const extensionsOf = await createLanguageExtensions(config, language);
+  const extensionsOf = await createLanguageExtensions(config, ({ name }) => {
+    return name === language;
+  });
 
   return (file: File) => {
     return findFileExtension(file, extensionsOf(file)) !== undefined;

@@ -1,5 +1,5 @@
 import { withExtensions } from "#foundation/filesystem";
-import type { LanguageEntry } from "#project/environments/ports";
+import type { LanguageEntry } from "#batiment/languages";
 import type { Globs } from "#types";
 
 export function listLanguageFiles(languages: readonly LanguageEntry[]): Globs {

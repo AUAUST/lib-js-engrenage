@@ -12,8 +12,8 @@ import type { Directory } from "#types";
  */
 export interface ContextPort {
   /**
-   * The root's registries, environment placements and workspace expectations,
-   * answerable before discovery.
+   * The root's registries, environment placements, workspace expectations and
+   * language registry, answerable before discovery.
    */
   root(): Promise<RootFacts>;
   /**

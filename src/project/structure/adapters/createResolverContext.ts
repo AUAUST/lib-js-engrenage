@@ -276,6 +276,7 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
       ignored: await repository.ignored,
       workspaces: freeze(workspaces),
       extraWorkspaces: extra,
+      languages: config.context.languages,
     });
   }
 

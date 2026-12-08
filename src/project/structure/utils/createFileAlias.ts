@@ -1,9 +1,7 @@
-import {
-  findFileExtension,
-  type LanguageExtensions,
-} from "#project/environments";
+import { findFileExtension } from "#batiment/languages";
 import { getAliasTarget } from "#project/structure/utils/getAliasTarget.ts";
 import type { Alias } from "#batiment/structure";
+import type { LanguageExtensions } from "#project/environments";
 import type { Directory, File } from "#types";
 
 export function createFileAlias(

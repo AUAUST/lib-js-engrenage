@@ -3,16 +3,13 @@ import { freeze, getOwn, record, values } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { declareSection } from "#foundation/options";
-import {
-  aliasesSchema,
-  createLanguageExtensions,
-  type LanguageEntry,
-} from "#project/environments";
+import { aliasesSchema, createLanguageExtensions } from "#project/environments";
 import { dataNamespaceKind } from "#project/environments/constants";
 import { createTestFileMatcher } from "#project/structure/operations/createTestFileMatcher.ts";
-import { readAliasedLanguage } from "#project/structure/operations/readAliasedLanguage.ts";
 import { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
 import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";
+import { isModuleLanguage } from "#project/structure/utils/isModuleLanguage.ts";
+import { listModuleDeclarations } from "#project/structure/utils/listModuleDeclarations.ts";
 import type { LoadedContext } from "#batiment/context";
 import type { Scope } from "#batiment/scopes";
 import type { ResolvedAliases } from "#batiment/structure";
@@ -23,13 +20,11 @@ async function resolveWorkspaceAliases({
   config,
   context,
   scope,
-  language,
   isTestFile,
 }: {
   config: ConfigResolver;
   context: LoadedContext;
   scope: Scope;
-  language: LanguageEntry;
   isTestFile(file: File): boolean;
 }): Promise<ResolvedAliases> {
   const entries = scope.namespaces.filter(({ kind }) => kind.entries === true);
@@ -53,7 +48,7 @@ async function resolveWorkspaceAliases({
     scoped.input("aliases"),
     // @debt the source aliases' options come from `src.options` whatever the name of the workspace's entries namespace
     scoped.resolve("src.options"),
-    createLanguageExtensions(scoped, language.name),
+    createLanguageExtensions(scoped, isModuleLanguage),
   ]);
 
   const source = entries.find(({ name }) => {
@@ -83,7 +78,7 @@ async function resolveWorkspaceAliases({
     outDir: undefined,
     structures: structure,
     source: source?.name,
-    language,
+    declarations: listModuleDeclarations(config.context.languages.languages),
     extensionsOf,
     isTestFile,
   });
@@ -95,10 +90,9 @@ export const aliasScopesSection = declareSection({
     _input,
     config: ConfigResolver,
   ): Promise<Readonly<Record<string, ResolvedAliases>>> {
-    const [root, context, language, isTestFile] = await Promise.all([
+    const [root, context, isTestFile] = await Promise.all([
       config.resolve("aliases"),
       config.resolve("structure.context"),
-      readAliasedLanguage(config),
       createTestFileMatcher(config),
     ]);
 
@@ -114,7 +108,6 @@ export const aliasScopesSection = declareSection({
               config,
               context,
               scope,
-              language,
               isTestFile,
             }),
           ] as const;

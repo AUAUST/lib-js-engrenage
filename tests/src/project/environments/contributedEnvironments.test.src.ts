@@ -253,6 +253,43 @@ describe("environment languages", () => {
     ).toEqual([]);
   });
 
+  test("resolve a file to a language an extension registers through batiment and an environment selects", async () => {
+    const { config } = createConfig(
+      {
+        extensions: [
+          {
+            name: "fixture/x",
+            batiment: {
+              name: "fixture/x",
+              contributes: {
+                languages: [{ name: "x", extensions: [".x"] }],
+              },
+            },
+          } satisfies Extension,
+        ],
+        src: { languages: ["typescript", "x"] },
+      },
+      {
+        "src/index.ts": "",
+        "src/a.x": "",
+      },
+    );
+
+    const context = await config.resolve("structure.context");
+
+    const [{ languages }, selected, source] = await Promise.all([
+      context.discover(),
+      readEnvironmentLanguages(config, "src"),
+      config.resolve("src"),
+    ]);
+
+    expect(languages.languageOf("src/a.x")?.name).toBe("x");
+
+    expect(selected.map(({ name }) => name)).toEqual(["typescript", "x"]);
+
+    expect(source.globs).toEqual(["src/**/*.ts", "src/**/*.x"]);
+  });
+
   test("fail on an option naming a language no extension contributes", async () => {
     const { config } = createConfig(
       {
@@ -264,7 +301,7 @@ describe("environment languages", () => {
     );
 
     await expect(config.resolve("src")).rejects.toThrow(
-      "The src environment selects the language vue, which no active extension contributes",
+      "The src environment selects the language vue, which no registered extension contributes",
     );
   });
 });

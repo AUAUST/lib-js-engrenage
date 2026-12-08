@@ -97,6 +97,8 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-08T21:44:15Z, note: zsh '=' word expansion}
   - {id: FR-98ed18, at: 2026-12-08T21:57:23Z, note: grep --include unquoted glob in zsh}
   - {id: FR-e8854b, at: 2026-12-08T22:29:08Z, note: web-fetch brief missing Thoroughness line}
+  - {id: FR-e392f7, at: 2026-12-08T23:06:38Z, note: importEffects test timeout under concurrent gate}
+  - {id: FR-0a4742, at: 2026-12-08T23:17:12Z, note: test timeout under gate load}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1528,3 +1530,8 @@ entries:
     tried: "dispatched #1214 after its own check passed"
     stopped: hook refused on ancestor Planning; moved plan Planning to items, backlog
     created: 2026-12-08T22:36:44Z
+  - id: FR-cebd2a
+    subject: new domain alias missing before sync
+    tried: ran engrenage sync after importing a new batiment domain
+    stopped: "sync loads config through the missing #alias; added package.json imports by hand, then synced"
+    created: 2026-12-08T23:06:33Z

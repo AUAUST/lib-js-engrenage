@@ -17,12 +17,6 @@ import type { File, Glob } from "#types";
 export const anyFile = "**" satisfies Glob;
 
 /**
- * Language whose selection in the project config makes lint cover
- * TypeScript files.
- */
-export const typescriptLanguage = "typescript";
-
-/**
  * Prefix of engrenage's own rules and of the names of the configs it builds.
  */
 export const pluginName = "auaust";

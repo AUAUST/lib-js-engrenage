@@ -2,7 +2,5 @@
 
 export type * from "#project/environments/ports/EnvironmentEntry.ts";
 export type * from "#project/environments/ports/EnvironmentPresetEntry.ts";
-export type * from "#project/environments/ports/LanguageConfigurer.ts";
-export type * from "#project/environments/ports/LanguageEntry.ts";
 export type * from "#project/environments/ports/NamespaceKindEntry.ts";
 export type * from "#project/environments/ports/ResolvedEnvironment.ts";

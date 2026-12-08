@@ -1,6 +1,6 @@
 import { readSelectedLanguages } from "#project/environments/operations/readSelectedLanguages.ts";
+import type { LanguageEntry } from "#batiment/languages";
 import type { ConfigResolver } from "#project/config";
-import type { LanguageEntry } from "#project/environments/ports";
 
 /**
  * Reads the language named `name` as `readSelectedLanguages` gives it; `undefined`

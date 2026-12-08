@@ -1,34 +1,33 @@
 import {
   builtinEnvironmentPresets,
-  builtinLanguages,
+  builtinLanguageExtension,
   builtinNamespaceKinds,
   environmentEntry,
   environmentPresetEntry,
-  languageEntry,
   namespaceKindEntry,
 } from "#project/environments/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the `namespaceKinds`, `environmentPresets`, `environments` and
- * `languages` slots, the config keys of each built-in environment and its
- * options, `namespaceKinds`, `namespaceKinds.overrides`, `environmentPresets`,
- * `environments`, `environments.claims`, `environments.execution`,
- * `environments.tsconfig`, `environments.globals`, `define` and `runtime`,
- * the uncommitted coverage directory and the unlinted static directories.
- * Contributes the `src`, `tests`, `bin`, `scripts`, `tooling`, `data`, `static`
- * and `reference` namespace kinds and environment presets, one environment
- * of each, named after it, the `shipped` namespace kind and the `javascript`
- * and `json` languages.
+ * Owns the `namespaceKinds`, `environmentPresets` and `environments` slots, the
+ * config keys of each built-in environment and its options, `namespaceKinds`,
+ * `namespaceKinds.overrides`, `environmentPresets`, `environments`,
+ * `environments.claims`, `environments.execution`, `environments.tsconfig`,
+ * `environments.globals`, `define` and `runtime`, the uncommitted coverage
+ * directory and the unlinted static directories. Contributes the `src`, `tests`,
+ * `bin`, `scripts`, `tooling`, `data`, `static` and `reference` namespace kinds
+ * and environment presets, one environment of each, named after it, and the
+ * `shipped` namespace kind; its batiment language extension contributes the
+ * `javascript` and `json` languages.
  */
 export default {
   name: "project/environments",
+  batiment: builtinLanguageExtension,
   owns: {
     slots: {
       namespaceKinds: { entry: namespaceKindEntry },
       environmentPresets: { entry: environmentPresetEntry },
       environments: { entry: environmentEntry },
-      languages: { entry: languageEntry },
     },
     keys: {
       "namespaceKinds": {
@@ -348,7 +347,6 @@ export default {
         title: "the reference environment's files",
       },
     ],
-    languages: builtinLanguages,
   },
 } satisfies Extension;
 

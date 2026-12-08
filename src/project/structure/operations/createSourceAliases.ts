@@ -49,7 +49,7 @@ export async function createSourceAliases(
   filesystem: Filesystem,
   scope: Directory,
   structure: NamespaceStructure,
-  declarations: string | undefined,
+  declarations: readonly string[],
   extensionsOf: LanguageExtensions,
   isModule: ModuleMatcher,
 ): Promise<Alias[]> {
@@ -74,7 +74,7 @@ export async function createSourceAliases(
         if (
           name === indexFile ||
           name === entryFile ||
-          (declarations !== undefined && name.endsWith(declarations))
+          declarations.some((suffix) => name.endsWith(suffix))
         ) {
           return [];
         }

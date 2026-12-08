@@ -1,19 +1,20 @@
-import { map } from "@auaust/toolkit/array";
+import { flatMap, map } from "@auaust/toolkit/array";
 
 import { getFileEnvironment } from "#batiment/environments";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
+import type { LanguageEntry } from "#batiment/languages";
 import type { ConfigResolver } from "#project/config";
 import type { LanguageExtensions } from "#project/environments/types";
 import type { File } from "#types";
 
 /**
- * Reads the extensions the language named `language` has in each environment of
- * the scope `config` resolves, as that environment's language options resolve
- * them, looked up by the environment covering a file.
+ * Reads the extensions the languages `includes` accepts have in each environment
+ * of the scope `config` resolves, among those it selects, as that environment's
+ * language options resolve them, looked up by the environment covering a file.
  */
 export async function createLanguageExtensions(
   config: ConfigResolver,
-  language: string,
+  includes: (language: LanguageEntry) => boolean,
 ): Promise<LanguageExtensions> {
   const context = await config.resolve("structure.context");
 
@@ -27,9 +28,12 @@ export async function createLanguageExtensions(
     map(registered, async ({ registration: { name } }) => {
       const languages = await readEnvironmentLanguages(config, name);
 
-      const entry = languages.find((candidate) => candidate.name === language);
+      const extensions = flatMap(
+        languages.filter(includes),
+        (language) => language.extensions,
+      );
 
-      return [name, entry?.extensions ?? []] as const;
+      return [name, extensions] as const;
     }),
   );
 
@@ -40,7 +44,7 @@ export async function createLanguageExtensions(
 
     if (environment === undefined) {
       throw new Error(
-        `${file} lies in no environment, so no language options give its ${language} extensions`,
+        `${file} lies in no environment, so no language options give its extensions`,
       );
     }
 

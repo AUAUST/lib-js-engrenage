@@ -350,5 +350,6 @@ export async function discoverContext(
     }),
     diagnostics: freeze(diagnostics),
     ignored,
+    languages: root.languages,
   });
 }

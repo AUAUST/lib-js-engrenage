@@ -1,5 +1,6 @@
 import {
   assemble,
+  flatMap,
   includes,
   isNonEmptyArray,
   map,
@@ -7,6 +8,7 @@ import {
 } from "@auaust/toolkit/array";
 import { freeze, keys, values } from "@auaust/toolkit/object";
 
+import { collectLanguages } from "#batiment/languages";
 import { rootScope } from "#batiment/scopes/constants";
 import {
   createFilesystem,
@@ -93,6 +95,12 @@ export function createProjectConfig({
         return produced === read || produced.startsWith(`${read}#`);
       },
     },
+  );
+
+  const languages = collectLanguages(
+    flatMap(registry.extensions, ({ batiment }) => {
+      return batiment == null ? [] : [batiment];
+    }),
   );
 
   checkFileParts(registry);
@@ -242,6 +250,7 @@ export function createProjectConfig({
         reporter,
         configFile,
         registry,
+        languages,
         path(...paths: string[]) {
           return resolveWithin(directory, ...paths);
         },
