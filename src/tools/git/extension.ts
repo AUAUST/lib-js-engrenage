@@ -1,6 +1,8 @@
 import {
+  gitattributesComments,
   gitattributesFile,
-  hashBlocks,
+  gitLanguageExtension,
+  ignoreComments,
   ignoreFileEntry,
 } from "#tools/git/constants";
 import type { Extension, FileLocation } from "#project/config";
@@ -10,11 +12,13 @@ import type { File } from "#types";
  * Owns the `ignore.files` slot, the `git` config key, `.gitignore`,
  * `.gitattributes`, the `ignore` directive, through which the `blocks` target
  * fills the `@ignore` blocks of every contributed ignore file, `.gitignore`
- * included, and the `attributes` directive, which fills the `@attributes` block
- * of `.gitattributes` from resource flags.
+ * included, and the `attributes` directive, which fills the `@attributes` block of
+ * `.gitattributes` from resource flags; its batiment language extension registers
+ * the `ignore` and `gitattributes` languages, whose comment syntax it contributes.
  */
 export default {
   name: "tools/git",
+  batiment: gitLanguageExtension,
   owns: {
     slots: {
       "ignore.files": { entry: ignoreFileEntry },
@@ -92,17 +96,6 @@ export default {
         },
       },
     ],
-    "blocks.syntaxes": [
-      {
-        name: "gitignore",
-        files: ["**/.gitignore"],
-        ...hashBlocks,
-      },
-      {
-        name: "gitattributes",
-        files: ["**/.gitattributes"],
-        ...hashBlocks,
-      },
-    ],
+    "languages.comments": [ignoreComments, gitattributesComments],
   },
 } satisfies Extension;

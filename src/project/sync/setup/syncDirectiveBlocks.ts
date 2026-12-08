@@ -1,16 +1,17 @@
-import { minimatch } from "minimatch";
-
 import { syncBlocks } from "#foundation/blocks";
 import { loadLazy } from "#foundation/modules";
+import { createCommentSyntaxFinder } from "#project/languages";
+import { toBlockSyntax } from "#project/sync/utils/toBlockSyntax.ts";
 import type { DirectiveDeclaration, LoadedConfig } from "#project/config";
 import type { BlockFillers, File } from "#types";
 
 /**
- * Fills the blocks of every directive in the files the directives declare,
- * skipping the line markers extensions own.
+ * Fills the blocks of every directive in the files the directives declare, their
+ * markers written in the comment syntax of each file's language, skipping the
+ * line markers extensions own.
  *
- * @throws {Error} A file matches no block syntax, or holds an unknown marker or
- * a directive that does not declare it.
+ * @throws {Error} A file is in no registered language or one declaring no comment
+ * syntax, or holds an unknown marker or a directive that does not declare it.
  */
 export async function syncDirectiveBlocks(config: LoadedConfig) {
   const { filesystem, registry } = config.context;
@@ -19,8 +20,8 @@ export async function syncDirectiveBlocks(config: LoadedConfig) {
 
   const known = new Set(registry.list("markers").map(({ key }) => key));
 
-  const [syntaxes, listed] = await Promise.all([
-    registry.contributions("blocks.syntaxes", config),
+  const [findCommentSyntax, listed] = await Promise.all([
+    createCommentSyntaxFinder(config),
     Promise.all(
       directives.map(async ({ declaration }) => {
         return new Set<File>(await declaration.files(config));
@@ -73,18 +74,12 @@ export async function syncDirectiveBlocks(config: LoadedConfig) {
         return;
       }
 
-      const syntax = syntaxes.find(({ entry }) => {
-        return entry.files.some((glob) => minimatch(file, glob, { dot: true }));
-      });
-
-      if (syntax === undefined) {
-        throw new Error(`${file} matches no block syntax`);
-      }
+      const syntax = toBlockSyntax(findCommentSyntax(file));
 
       let synced: string;
 
       try {
-        synced = await syncBlocks(content, syntax.entry, fillersOf(file), {
+        synced = await syncBlocks(content, syntax, fillersOf(file), {
           known,
         });
       } catch (error) {

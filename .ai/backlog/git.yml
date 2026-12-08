@@ -31,3 +31,10 @@ entries:
     facts:
       - "Commit subjects take the form <type>: <summary> with house types such as imp, cq, brain and snap (.claude/rules/git.md)"
     created: 2026-12-06T11:18:21Z
+  - id: BL-8f4cd0
+    title: tools/git's ignore language lists .prettierignore, a file another tool owns
+    sites:
+      - src/tools/git
+      - AUAUST/lib-js-engrenage#1216
+    want: each tool contributes its own ignore file to the ignore language
+    created: 2026-12-08T23:42:22Z

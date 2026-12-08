@@ -1,0 +1,27 @@
+import {
+  builtinCommentSyntaxes,
+  builtinLanguageExtension,
+  commentSyntaxEntry,
+} from "#project/languages/constants";
+import type { Extension } from "#project/config";
+
+/**
+ * Owns the `languages.comments` slot, each language's comment syntax keyed by its
+ * batiment name; its batiment language extension registers the `css`, `markdown`
+ * and `yaml` languages, whose comment syntax it contributes.
+ */
+export default {
+  name: "project/languages",
+  batiment: builtinLanguageExtension,
+  owns: {
+    slots: {
+      "languages.comments": {
+        cardinality: "one",
+        entry: commentSyntaxEntry,
+      },
+    },
+  },
+  contributes: {
+    "languages.comments": builtinCommentSyntaxes,
+  },
+} satisfies Extension;

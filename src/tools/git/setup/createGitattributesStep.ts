@@ -1,8 +1,9 @@
 import { listBlockMarkers } from "#foundation/blocks";
+import { toBlockSyntax } from "#project/sync";
 import {
   attributesBlock,
+  gitattributesComments,
   gitattributesFile,
-  hashBlocks,
 } from "#tools/git/constants";
 import type { Step } from "#project/steps";
 
@@ -15,9 +16,11 @@ export function createGitattributesStep(): Step {
 
       return (
         content === undefined ||
-        !listBlockMarkers(content, hashBlocks).some(({ directive }) => {
-          return directive === "attributes";
-        })
+        !listBlockMarkers(content, toBlockSyntax(gitattributesComments)).some(
+          ({ directive }) => {
+            return directive === "attributes";
+          },
+        )
       );
     },
     async plan({ filesystem }) {

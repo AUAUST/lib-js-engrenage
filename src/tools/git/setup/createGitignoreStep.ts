@@ -3,7 +3,12 @@ import { flat, pluck } from "@auaust/toolkit/array";
 import { gitignoreFile } from "#constants";
 import { listBlockMarkers } from "#foundation/blocks";
 import { relativeWithin } from "#foundation/filesystem";
-import { defaultIgnores, hashBlocks, ignoreBlocks } from "#tools/git/constants";
+import { toBlockSyntax } from "#project/sync";
+import {
+  defaultIgnores,
+  ignoreBlocks,
+  ignoreComments,
+} from "#tools/git/constants";
 import type { Step } from "#project/steps";
 import type { ResolvedGit } from "#tools/git/types";
 import type { Directory, File } from "#types";
@@ -50,9 +55,11 @@ export function createGitignoreStep(): Step {
 
       return (
         content === undefined ||
-        !listBlockMarkers(content, hashBlocks).some(({ directive }) => {
-          return directive === "ignore";
-        })
+        !listBlockMarkers(content, toBlockSyntax(ignoreComments)).some(
+          ({ directive }) => {
+            return directive === "ignore";
+          },
+        )
       );
     },
     async plan({ resolve, context, filesystem }) {

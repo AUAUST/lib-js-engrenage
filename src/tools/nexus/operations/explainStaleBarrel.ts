@@ -10,7 +10,7 @@ import { resolveSubpathImport } from "#foundation/modules";
 import {
   barrelDirective,
   barrelHeader,
-  typescriptBlocks,
+  typescriptComments,
 } from "#tools/typescript/constants";
 import type { SubpathImports } from "#project/package";
 
@@ -24,7 +24,8 @@ const importerPattern = /^(?<url>file:\/\/\S+?):\d+$/mu;
 
 const specifierPattern = / from "(?<specifier>[^"]+)";$/u;
 
-const barrelMarker = `${typescriptBlocks.open}@${barrelDirective} `;
+// @debt repeats the marker form `toBlockSyntax` and `formatBlockMarker` own, as this module loads before the barrels they are reached through
+const barrelMarker = `${typescriptComments.lineComment} @${barrelDirective} `;
 
 const regeneration = "the barrel is loaded before `engrenage sync` can regenerate it, so fix it by hand";
 

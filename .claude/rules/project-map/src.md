@@ -46,7 +46,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ extensions  The extension registry each host instantiates with its own extension shape, slot map and activation: collect its extensions, check their ownership and order their contributions.
 │  ├─ reports  Report typed messages to the handler the running program chooses, showing only those the run's verbosity allows.
 │  └─ scenarios  Resolve the output scenario a run prints for, from a flag or the program's ordered detectors, and load the printer bound to it.
-├─ project/  #project/…  config < docs < baseline < format < presets < roles < steps < sync < gate < cache < tsconfig < package < environments < build < workspaces < generators < structure  Tool-agnostic project models and contract domains.
+├─ project/  #project/…  config < languages < docs < baseline < format < presets < roles < steps < sync < gate < cache < tsconfig < package < environments < build < workspaces < generators < structure  Tool-agnostic project models and contract domains.
 │  ├─ baseline*{editions}  Resolve browser support targets from Baseline editions.
 │  │  └─ editions  Browser targets for each Baseline edition.
 │  ├─ build  Resolve build outputs and the emitted package manifest.
@@ -57,6 +57,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ format*  Formatting contracts shared by tool adapters.
 │  ├─ gate  Contract of the steps the gate runs.
 │  ├─ generators  Declare each scope's code generators, with the input globs triggering them and the output globs they write, and run them before the gate's steps read their output.
+│  ├─ languages  Engrenage's facts about each registered language, keyed by its batiment name: its comment syntax, and the generic languages no tool registers.
 │  ├─ package*  Read and synchronize the project package manifest.
 │  ├─ presets  Project presets and their resolved traits.
 │  ├─ roles*  Contribute the generic role presets and own the `roles` slot.

@@ -44,3 +44,11 @@ entries:
     why: "in #769, `reportStructure`, imported by `bin` through `#project/structure/index`, never got its export line; typecheck failed until it was added by hand."
     want: barrel blocks counting imports from every environment.
     created: 2026-11-22T00:00:00Z
+  - id: BL-61882c
+    title: "A synced block in a .tsx, .mts or .cts file fails: the comment syntax finder matches registered base extensions only"
+    sites:
+      - src/project/languages/operations/createCommentSyntaxFinder.ts
+      - AUAUST/lib-js-engrenage#1216
+    why: the environment-aware resolver lives in project/environments, above sync; no directive targets those files today
+    want: a block's file resolves to its language whatever extension its environment's options add
+    created: 2026-12-08T23:42:16Z

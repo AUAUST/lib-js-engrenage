@@ -1535,3 +1535,8 @@ entries:
     tried: ran engrenage sync after importing a new batiment domain
     stopped: "sync loads config through the missing #alias; added package.json imports by hand, then synced"
     created: 2026-12-08T23:06:33Z
+  - id: FR-642007
+    subject: sync needs imports map of new domain
+    tried: engrenage sync after adding project/languages, imported by modules sync loads
+    stopped: sync failed resolving the new alias and unowned slot; seeded package.json imports, barrels and builtins by hand
+    created: 2026-12-08T23:34:22Z

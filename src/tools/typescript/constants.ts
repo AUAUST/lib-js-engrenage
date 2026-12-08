@@ -3,7 +3,8 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { BlockSyntax } from "#types";
+import { typescript } from "#constants";
+import type { CommentSyntaxEntry } from "#project/languages";
 
 /**
  * Extensions of TypeScript files every project checks.
@@ -98,12 +99,13 @@ export const importPrefix = "#";
 export const identifierPattern = freeze(/^[$A-Z_a-z][\w$]*$/);
 
 /**
- * Block syntax of files commented with `//`.
+ * TypeScript's comment syntax, its synced blocks set apart by a line break only.
  */
-export const typescriptBlocks = freeze({
-  open: "// ",
-  close: "",
+export const typescriptComments = freeze({
+  name: typescript,
+  lineComment: "//",
+  blockComment: freeze(["/*", "*/"] as const),
   padding: "\n",
-} as const) satisfies BlockSyntax;
+} as const) satisfies CommentSyntaxEntry;
 
 export { typescript } from "#constants";

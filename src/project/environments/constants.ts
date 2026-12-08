@@ -8,6 +8,7 @@ import { namespaceKindFields } from "#batiment/scopes/constants";
 import type { LanguageExtension } from "#batiment/languages";
 import type { NamespaceKind, TestVariant } from "#batiment/scopes";
 import type { EnvironmentPresetEntry } from "#project/environments/ports";
+import type { CommentSyntaxEntry } from "#project/languages";
 import type { Directories, Directory, Glob, Globs } from "#types";
 
 export const defaultSourceDirectories = freeze([
@@ -215,6 +216,16 @@ export const builtinLanguageExtension = freeze({
     ] as const),
   }),
 } as const) satisfies LanguageExtension;
+
+/**
+ * JavaScript's comment syntax, its synced blocks set apart by a line break only.
+ */
+export const javascriptComments = freeze({
+  name: "javascript",
+  lineComment: "//",
+  blockComment: freeze(["/*", "*/"] as const),
+  padding: "\n",
+} as const) satisfies CommentSyntaxEntry;
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
 export const environmentPresetEntry: StandardSchemaV1 = looseObject({

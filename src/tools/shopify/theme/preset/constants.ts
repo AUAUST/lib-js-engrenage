@@ -3,6 +3,7 @@ import { freeze } from "@auaust/toolkit/object";
 import type { LanguageEntry } from "#batiment/languages";
 import type { NamespaceKind } from "#batiment/scopes";
 import type { EnvironmentPresetEntry } from "#project/environments";
+import type { CommentSyntaxEntry } from "#project/languages";
 import type { Glob } from "#types";
 
 export const themeLayoutGlob = "layout/theme.liquid" satisfies Glob;
@@ -16,6 +17,11 @@ export const liquidLanguage = freeze({
   name: "liquid",
   extensions: freeze([".liquid"] as const),
 } as const) satisfies LanguageEntry;
+
+export const liquidComments = freeze({
+  name: liquidLanguage.name,
+  blockComment: freeze(["{% comment %}", "{% endcomment %}"] as const),
+} as const) satisfies CommentSyntaxEntry;
 
 export const liquidEnvironmentPreset = freeze({
   name: "liquid-theme",

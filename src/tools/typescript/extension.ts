@@ -2,19 +2,18 @@ import {
   barrelDirective,
   barrelExportsEntry,
   barrelsTarget,
-  everyTypescriptExtension,
   typescript,
-  typescriptBlocks,
+  typescriptComments,
   typescriptExtensions,
 } from "#tools/typescript/constants";
 import type { Extension, FileLocation } from "#project/config";
 import type { File } from "#types";
 
 /**
- * Owns the `barrels.exports` slot, the `declarations` config key, the TypeScript
- * cache, env file, environment tsconfigs and barrels, registers the TypeScript
- * language through its batiment language extension, contributes the TypeScript
- * block syntax, the `barrel` and `define` directives and the TypeScript
+ * Owns the `barrels.exports` slot, the `declarations` config key, the
+ * TypeScript cache, env file, environment tsconfigs and barrels, registers the
+ * TypeScript language through its batiment language extension, contributes
+ * its comment syntax, the `barrel` and `define` directives and the TypeScript
  * comment directives as line markers, and syncs barrels, tsconfigs, aliases,
  * globals and workspaces.
  */
@@ -153,16 +152,7 @@ export default {
     },
   },
   contributes: {
-    "blocks.syntaxes": [
-      // @debt matches every extension TypeScript can take, not the covering environment's resolved list, as a block syntax's `files` are static globs
-      {
-        name: "typescript",
-        files: everyTypescriptExtension.map((extension) => {
-          return `**/*${extension}`;
-        }),
-        ...typescriptBlocks,
-      },
-    ],
+    "languages.comments": [typescriptComments],
     "sync.targets": [
       {
         name: barrelsTarget,

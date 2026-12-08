@@ -3,7 +3,9 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { BlockSyntax, File, GlobGroup } from "#types";
+import type { LanguageExtension } from "#batiment/languages";
+import type { CommentSyntaxEntry } from "#project/languages";
+import type { File, GlobGroup } from "#types";
 
 /**
  * Default ignore group for dependencies, package archives and build caches
@@ -101,14 +103,40 @@ export const defaultIgnores: readonly GlobGroup[] = freeze([
 ] as const) satisfies readonly GlobGroup[];
 
 /**
- * Block syntax of files commented with `#`, such as `.gitignore` and
- * `.gitattributes`.
+ * The languages of the files Git reads: ignore files, which other tools' ignore
+ * files share, and attribute files.
  */
-export const hashBlocks = freeze({
-  open: "# ",
-  close: "",
-  padding: "\n\n",
-} as const) satisfies BlockSyntax;
+export const gitLanguageExtension = freeze({
+  name: "tools/git",
+  contributes: freeze({
+    languages: freeze([
+      freeze({
+        name: "ignore",
+        extensions: freeze([".gitignore", ".prettierignore"] as const),
+      } as const),
+      freeze({
+        name: "gitattributes",
+        extensions: freeze([".gitattributes"] as const),
+      } as const),
+    ] as const),
+  }),
+} as const) satisfies LanguageExtension;
+
+/**
+ * The comment syntax of ignore files.
+ */
+export const ignoreComments = freeze({
+  name: "ignore",
+  lineComment: "#",
+} as const) satisfies CommentSyntaxEntry;
+
+/**
+ * The comment syntax of attribute files.
+ */
+export const gitattributesComments = freeze({
+  name: "gitattributes",
+  lineComment: "#",
+} as const) satisfies CommentSyntaxEntry;
 
 /**
  * Content of a new ignore file: an empty block for the defaults, then one for

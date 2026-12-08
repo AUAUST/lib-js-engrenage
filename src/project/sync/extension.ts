@@ -1,5 +1,4 @@
 import {
-  blockSyntaxEntry,
   syncDoneEntry,
   syncRecordFile,
   syncStages,
@@ -8,11 +7,11 @@ import {
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the `sync.targets` slot, ordered by stage then by the files and parts its
- * targets read and produce, and the `sync.done` hook, emitted once every selected
- * target ran and their staged changes are formatted, and the `blocks.syntaxes`
- * slot, read by the `blocks` target filling every directive's blocks, and the
- * committed record of the keys sync targets generated.
+ * Owns the `sync.targets` slot, ordered by stage then by the files and parts
+ * its targets read and produce, and the `sync.done` hook, emitted once every
+ * selected target ran and their staged changes are formatted, and the committed
+ * record of the keys sync targets generated; its `blocks` target fills every
+ * directive's blocks.
  */
 export default {
   name: "project/sync",
@@ -26,9 +25,6 @@ export default {
       "sync.done": {
         kind: "hook",
         entry: syncDoneEntry,
-      },
-      "blocks.syntaxes": {
-        entry: blockSyntaxEntry,
       },
     },
     files: {

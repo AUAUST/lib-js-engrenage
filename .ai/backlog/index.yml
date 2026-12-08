@@ -229,6 +229,7 @@ extensions:
     - BL-910442
     - BL-e81759
     - BL-58a0bd
+    - BL-fea802
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:
@@ -264,6 +265,7 @@ git:
     - BL-b5153e
     - BL-3f3917
     - BL-2a11e3
+    - BL-8f4cd0
 github:
   purpose: Generated GitHub workflows and templates.
   entries:
@@ -457,6 +459,7 @@ sync:
     - BL-5ad68f
     - BL-545a6d
     - BL-472b1f
+    - BL-61882c
 tests:
   purpose: Test infrastructure and coverage gaps.
   entries:

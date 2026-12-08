@@ -10,7 +10,13 @@ const extension = {
     directives: {
       greet: {
         files() {
-          return Promise.resolve(["src/a.ts", ".config/.cache/a.ts"]);
+          return Promise.resolve([
+            "src/a.ts",
+            ".config/.cache/a.ts",
+            ".gitignore",
+            ".prettierignore",
+            "data/a.json",
+          ]);
         },
         load() {
           return Promise.resolve(({ args }: { args: readonly string[] }) => {
@@ -86,6 +92,37 @@ describe("blocks sync target", { timeout: workflowTimeout }, () => {
 
     await expect(sync()).rejects.toThrow(
       /^src\/a\.ts: line 1: Unknown directive/,
+    );
+  });
+
+  test("writes the markers of ignore files in their language's line comment", async () => {
+    const { project, sync } = createKit({
+      "src/a.ts": "",
+      "src/b.ts": "",
+      ".gitignore": "# @greet g\n# @end\n",
+      ".prettierignore": "# @greet p\n# @end\n",
+    });
+
+    await sync();
+
+    expect([
+      project.read(".gitignore"),
+      project.read(".prettierignore"),
+    ]).toEqual([
+      "# @greet g\n\nhello g\n\n# @end\n",
+      "# @greet p\n\nhello p\n\n# @end\n",
+    ]);
+  });
+
+  test("rejects a file whose language declares no comment syntax, naming the language", async () => {
+    const { sync } = createKit({
+      "src/a.ts": "",
+      "src/b.ts": "",
+      "data/a.json": "{}\n",
+    });
+
+    await expect(sync()).rejects.toThrow(
+      "data/a.json is in json, which declares no comment syntax",
     );
   });
 });

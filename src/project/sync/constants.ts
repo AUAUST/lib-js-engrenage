@@ -31,12 +31,3 @@ export const syncDoneEntry: StandardSchemaV1 = looseObject({
   name: optional(string()),
   load: function_(),
 });
-
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
-export const blockSyntaxEntry: StandardSchemaV1 = looseObject({
-  name: string(),
-  files: array(string()),
-  open: string(),
-  close: string(),
-  padding: string(),
-});

@@ -4,7 +4,6 @@ import {
   agentsTarget,
   compassFiller,
   instructionEntry,
-  markdownBlocks,
   recordFiles,
   rulesDirectory,
   statsDirectory,
@@ -137,13 +136,6 @@ export default {
 
           return fillCompass;
         },
-      },
-    ],
-    "blocks.syntaxes": [
-      {
-        name: "markdown",
-        files: ["**/*.md"],
-        ...markdownBlocks,
       },
     ],
     "sync.targets": [

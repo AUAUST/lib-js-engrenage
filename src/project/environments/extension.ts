@@ -4,6 +4,7 @@ import {
   builtinNamespaceKinds,
   environmentEntry,
   environmentPresetEntry,
+  javascriptComments,
   namespaceKindEntry,
 } from "#project/environments/constants";
 import type { Extension, FileLocation } from "#project/config";
@@ -14,11 +15,12 @@ import type { Extension, FileLocation } from "#project/config";
  * `namespaceKinds.overrides`, `environmentPresets`, `environments`,
  * `environments.claims`, `environments.execution`, `environments.tsconfig`,
  * `environments.globals`, `define` and `runtime`, the uncommitted coverage
- * directory and the unlinted static directories. Contributes the `src`, `tests`,
- * `bin`, `scripts`, `tooling`, `data`, `static` and `reference` namespace kinds
- * and environment presets, one environment of each, named after it, and the
- * `shipped` namespace kind; its batiment language extension contributes the
- * `javascript` and `json` languages.
+ * directory and the unlinted static directories. Contributes the `src`,
+ * `tests`, `bin`, `scripts`, `tooling`, `data`, `static` and `reference`
+ * namespace kinds and environment presets, one environment of each, named
+ * after it, and the `shipped` namespace kind; its batiment language extension
+ * contributes the `javascript` and `json` languages, and it contributes
+ * JavaScript's comment syntax.
  */
 export default {
   name: "project/environments",
@@ -311,9 +313,10 @@ export default {
     },
   },
   contributes: {
-    namespaceKinds: builtinNamespaceKinds,
-    environmentPresets: builtinEnvironmentPresets,
-    environments: [
+    "languages.comments": [javascriptComments],
+    "namespaceKinds": builtinNamespaceKinds,
+    "environmentPresets": builtinEnvironmentPresets,
+    "environments": [
       {
         name: "src",
         title: "the src environment's files",

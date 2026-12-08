@@ -125,10 +125,10 @@ entries:
       - src/project/structure/config/sections/entitiesSection.ts:16
       - src/project/structure/utils/createImportResolver.ts:16
       - src/tools/typescript/setup/syncAliases.ts:182
-    why: an unreadable tsconfig hides the output directory, so the alias is generated and the index skips instead of failing; aliases target the language named `typescript` only, looked up apart from `readSelectedLanguage`; a `#…` import of a `.tsx` module resolves to the alias's `.ts` target; `syncAliases` strips the first extension to recover a stem.
-    want: output directory resolved without the tsconfig; aliases reading their language through `readSelectedLanguage`; an `Alias` carrying its stem and every extension.
-    leads:
-      - "#1215 has aliases find TypeScript through batiment's language registry, 2026-12-08; output directory part stays open"
+    why: an unreadable tsconfig hides the output directory, so the alias is generated and the index skips instead of failing; a `#…` import of a `.tsx` module resolves to the alias's `.ts` target; `syncAliases` strips the first extension to recover a stem.
+    want: output directory resolved without the tsconfig; an `Alias` carrying its stem and every extension.
+    facts:
+      - "Aliases read their languages from batiment's language registry, naming no language: src/project/structure/utils/isModuleLanguage.ts"
     created: 2026-11-22T00:00:00Z
   - id: BL-2d95c9
     title: Namespaces declared under a domain glob are ignored
