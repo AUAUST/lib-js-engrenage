@@ -1,0 +1,30 @@
+import { getRunContext } from "#nexus/cli";
+import { resolveInvocationDirectory } from "#tools/pnpm";
+import { ensurePythonTool } from "#tools/uv/operations/ensurePythonTool.ts";
+import { spawnUv } from "#tools/uv/operations/spawnUv.ts";
+
+/**
+ * Runs the Python project's `tool` through `uv run` with `args` as given,
+ * from the directory the command was invoked in, sharing the terminal, and
+ * exits with its status.
+ *
+ * @throws When uv is not installed or the project lacks `tool`.
+ */
+export async function runPythonTool(
+  tool: string,
+  args: readonly string[],
+): Promise<void> {
+  const { signal } = getRunContext();
+
+  const cwd = resolveInvocationDirectory(process.env, process.cwd());
+
+  await ensurePythonTool(cwd, tool, signal);
+
+  const { status } = await spawnUv(["run", tool, ...args], {
+    cwd,
+    stdio: "inherit",
+    signal,
+  });
+
+  process.exitCode = status ?? 1;
+}

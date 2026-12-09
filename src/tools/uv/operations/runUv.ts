@@ -1,9 +1,6 @@
-import { get } from "@auaust/toolkit/object";
-
-import { spawnProcess } from "#foundation/processes";
 import { getRunContext } from "#nexus/cli";
 import { resolveInvocationDirectory } from "#tools/pnpm";
-import { uv } from "#tools/uv/constants";
+import { spawnUv } from "#tools/uv/operations/spawnUv.ts";
 
 /**
  * Runs uv with `args` as given, from the directory the command was invoked in,
@@ -14,21 +11,11 @@ import { uv } from "#tools/uv/constants";
 export async function runUv(args: readonly string[]): Promise<void> {
   const { signal } = getRunContext();
 
-  const { status, error } = await spawnProcess(uv, args, {
+  const { status } = await spawnUv(args, {
     cwd: resolveInvocationDirectory(process.env, process.cwd()),
     stdio: "inherit",
     signal,
   });
-
-  if (get(error, "code") === "ENOENT") {
-    throw new Error(
-      "uv is not installed: install it (https://docs.astral.sh/uv/getting-started/installation/) to run Python projects",
-    );
-  }
-
-  if (error !== undefined) {
-    throw error;
-  }
 
   process.exitCode = status ?? 1;
 }

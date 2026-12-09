@@ -18,8 +18,11 @@ const definers = {
   vite: "#tools/vite/config/defineViteConfig",
 };
 
-async function recordLoadedFiles(script: string): Promise<string[]> {
-  const urls = await recordLoadedModules(script);
+async function recordLoadedFiles(
+  script: string,
+  setup?: string,
+): Promise<string[]> {
+  const urls = await recordLoadedModules(script, setup);
 
   return urls
     .filter((url) => url.startsWith("file:"))
@@ -78,8 +81,11 @@ describe("lazy loading", () => {
   });
 
   test("loads no gate run while listing the gate steps", async () => {
+    const activation = `const { loadConfig } = await import("#project/config");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.resolve("environments.languages");`;
+
     const files = await recordLoadedFiles(
-      `const { loadConfig } = await import("#project/config");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nawait config.context.registry.contributions("gate.steps", config);`,
+      'await config.context.registry.contributions("gate.steps", config);',
+      activation,
     );
 
     const contributors = [

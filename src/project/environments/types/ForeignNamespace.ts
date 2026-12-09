@@ -24,8 +24,8 @@ export interface ForeignNamespace {
    */
   readonly languages: readonly string[];
   /**
-   * The file extensions of the languages it selects, dot included, as the
-   * registration's language options set them.
+   * The file extensions of each language it selects, by language name, dot
+   * included, as the registration's language options set them.
    */
-  readonly extensions: readonly string[];
+  readonly extensions: Readonly<Record<string, readonly string[]>>;
 }

@@ -311,6 +311,14 @@ export interface BuiltinConfigInput {
   github?: (GithubInput | undefined)
   agents?: (AgentsInput | undefined)
   prettier?: (PrettierInput | undefined)
+  /**
+   * Ruff settings sync writes into `ruff.toml` in each directory of a `foreign` environment selecting `python`, as `ruff.toml` takes them.
+   * Tables merge key by key over engrenage's defaults, which select every lint rule but those conflicting with Ruff's formatter; any other value replaces the default's.
+   * @default none
+   */
+  ruff?: ({
+    [k: string]: unknown
+  } | undefined)
   vscode?: (VscodeInput | undefined)
   /**
    * Whether commands report at debug verbosity from their first config load: info reports, the run's timings and the stack of an error and its causes.

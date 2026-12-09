@@ -1,0 +1,3 @@
+{
+  "purpose": "Write TOML files from plain values, through confbox's serializer."
+}

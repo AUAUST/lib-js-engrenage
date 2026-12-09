@@ -1,0 +1,61 @@
+import { freeze } from "@auaust/toolkit/object";
+
+import { pythonLanguage } from "#project/languages/constants";
+import type { TomlTable } from "#foundation/toml";
+import type { ToolchainEntry } from "#project/languages";
+import type { IntegrationEntry } from "#tools/vscode/ports";
+import type { File } from "#types";
+
+export const ruff = "ruff";
+
+/**
+ * Ruff's config file, which Ruff reads before `pyproject.toml`.
+ */
+export const ruffConfigFile = "ruff.toml" satisfies File;
+
+/**
+ * The directory Ruff caches its results in, beside the config it reads.
+ */
+export const ruffCacheDirectory = ".ruff_cache";
+
+/**
+ * Engrenage's Ruff defaults: every lint rule but those conflicting with Ruff's
+ * formatter and one of each incompatible pair, with Ruff's formatting defaults.
+ */
+export const ruffDefaults = freeze({
+  lint: freeze({
+    select: freeze(["ALL"] as const),
+    ignore: freeze(["COM812", "D203", "D213"] as const),
+  }),
+} as const) satisfies TomlTable;
+
+export const ruffToolchains = freeze([
+  freeze({
+    tool: ruff,
+    language: pythonLanguage,
+    command: `${ruff} format`,
+    need: "format",
+  } as const),
+  freeze({
+    tool: ruff,
+    language: pythonLanguage,
+    command: `${ruff} check`,
+    need: "lint",
+  } as const),
+] as const) satisfies readonly ToolchainEntry[];
+
+/**
+ * VS Code setup for Ruff: formatting Python files on save with Ruff's extension.
+ */
+export const ruffIntegration = freeze({
+  name: ruff,
+  settings: freeze({
+    "[python]": freeze({
+      "editor.defaultFormatter": "charliermarsh.ruff",
+      "editor.formatOnSave": true,
+    }),
+  }),
+  extensions: freeze(["charliermarsh.ruff"] as const),
+} as const) satisfies IntegrationEntry;
+
+export { pythonLanguage } from "#project/languages/constants";

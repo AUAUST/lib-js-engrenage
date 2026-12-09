@@ -29,6 +29,7 @@ export { default as toolsMetalbrainClaude } from "#tools/metalbrain/claude/exten
 export { default as toolsMetalbrain } from "#tools/metalbrain/extension";
 export { default as toolsPnpm } from "#tools/pnpm/extension";
 export { default as toolsPrettier } from "#tools/prettier/extension";
+export { default as toolsRuff } from "#tools/ruff/extension";
 export { default as toolsShopify } from "#tools/shopify/extension";
 export { default as toolsShopifyTheme } from "#tools/shopify/theme/extension";
 export { default as toolsShopifyThemePreset } from "#tools/shopify/theme/preset/extension";

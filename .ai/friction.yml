@@ -1553,3 +1553,8 @@ entries:
     tried: declaring the ruff key with a lazy recursive TOML table schema
     stopped: Missing $ref pointer error; declared record(string, unknown) and validated in the section
     created: 2026-12-09T11:01:23Z
+  - id: FR-4c0a5f
+    subject: toolkit filter keeps false in union
+    tried: filter(runs, args => args !== false)
+    stopped: TS2345 at gate; replaced with conditional pushes
+    created: 2026-12-09T11:58:47Z

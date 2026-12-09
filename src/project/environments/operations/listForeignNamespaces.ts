@@ -1,5 +1,5 @@
-import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
-import { entries, freeze } from "@auaust/toolkit/object";
+import { flatMap, map } from "@auaust/toolkit/array";
+import { entries, freeze, fromEntries } from "@auaust/toolkit/object";
 
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
 import type { ConfigResolver } from "#project/config";
@@ -58,9 +58,9 @@ export async function listForeignNamespaces(
           ]),
           languages: freeze(map(languages, (language) => language.name)),
           extensions: freeze(
-            toDeduplicated(
-              flatMap(languages, (language) => {
-                return language.extensions;
+            fromEntries(
+              map(languages, ({ name: language, extensions }) => {
+                return [language, extensions] as const;
               }),
             ),
           ),

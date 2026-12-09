@@ -28,7 +28,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ options  Declare and validate configuration options.
 │  ├─ processes  Run external processes.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
-│  └─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
+│  ├─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
+│  └─ toml  Write TOML files from plain values, through confbox's serializer.
 ├─ metalbrain/  #metalbrain/…  facts < records < * < instructions < runtimes  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files and runtime hooks.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
 │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
@@ -93,13 +94,14 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ nexus  Engrenage's wrapper around nexus: the config each run resolves once with its configured debug, the scripts command source and the stale-barrel explanation its programs run with.
 │  ├─ pnpm*  Configure package management and dependency policies.
 │  ├─ prettier*  Configure code formatting.
+│  ├─ ruff  Format and lint Python code with Ruff: the `ruff` command, its toolchain entries, gate step, synced `ruff.toml`, cache and editor setup.
 │  ├─ shopify{theme{preset}}  Configure Shopify apps and themes.
 │  │  └─ theme{preset}  Format Shopify theme files and contribute the `shopify-theme` preset.
 │  │     └─ preset  The `shopify-theme` preset's structure in each scope selecting it: the theme's namespaces, Liquid environment and Vite output.
 │  ├─ tsdown*  Configure package bundling and packaging validation.
 │  ├─ typescript*{tsc}  Configure and run TypeScript checks.
 │  │  └─ tsc  Run the TypeScript compiler.
-│  ├─ uv  Run Python projects through uv: the `uv` command, its toolchain entry and the environments and bytecode caches it leaves uncommitted.
+│  ├─ uv  Run Python projects through uv: the `uv` command, its toolchain entry, running a Python project's tools for commands and gate steps, and the environments and bytecode caches it leaves uncommitted.
 │  ├─ vite*  Configure application builds and development servers.
 │  ├─ vitest*  Configure and run source and distribution tests.
 │  └─ vscode*  Configure editor settings and extension recommendations.

@@ -1,6 +1,12 @@
 import { matchesGlob } from "node:path";
 
-import { assemble, flatMap, toDeduplicated } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filterMap,
+  flatMap,
+  toDeduplicated,
+} from "@auaust/toolkit/array";
+import { values } from "@auaust/toolkit/object";
 
 import { findFileExtension } from "#batiment/languages";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
@@ -18,7 +24,11 @@ async function listForeignFiles(
 ): Promise<Files> {
   const namespaces = await listForeignNamespaces(config);
 
-  const scanned = namespaces.filter(({ extensions }) => extensions.length > 0);
+  const scanned = filterMap(namespaces, ({ globs, extensions }) => {
+    const selected = flatMap(values(extensions), (listed) => listed);
+
+    return selected.length === 0 ? undefined : { globs, extensions: selected };
+  });
 
   if (scanned.length === 0) {
     return [];

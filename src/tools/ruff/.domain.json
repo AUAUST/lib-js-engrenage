@@ -1,0 +1,3 @@
+{
+  "purpose": "Format and lint Python code with Ruff: the `ruff` command, its toolchain entries, gate step, synced `ruff.toml`, cache and editor setup."
+}
