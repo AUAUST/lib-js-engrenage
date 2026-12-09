@@ -68,3 +68,16 @@ entries:
     why: "list items, verbatim lines and paragraphs are told apart by prefixes, approximating indented code and lazy continuations; a code body is recovered by slicing the tag text, holding only while `splitDocTag` returns it as the unmodified tail. Related: `BL-75bbcd`."
     want: a Markdown parser; `splitDocTag` returning the body's offset.
     created: 2026-11-22T00:00:00Z
+  - id: BL-787b03
+    title: A foreign namespace's Markdown, JSON and YAML files go unformatted, as no tool formats them
+    sites:
+      - src/project/environments/extension.ts
+      - AUAUST/lib-js-engrenage#1209
+    want: Decide whether Prettier formats a foreign namespace's files its own toolchain does not, and which generated files stay ignored
+    facts:
+      - "The foreign resource is formatted: false, so .prettierignore ignores the whole directory (src/project/environments/extension.ts)"
+      - "#1209 Decision 2 premise: the directory's own toolchain checks it; Ruff formats no Markdown or JSON"
+    leads:
+      - "Interscript BL-67a1ba, 2026-12-09: engineering/glyphs/README.md left unformatted"
+      - Prettier would reformat lockfiles such as composer.lock unless ignored
+    created: 2026-12-09T13:41:02Z

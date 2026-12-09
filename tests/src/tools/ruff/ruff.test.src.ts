@@ -30,11 +30,11 @@ describe("ruff", { timeout: binaryTimeout }, () => {
     const { project, git } = await createProject(true);
 
     expect(project.read("fonts/ruff.toml")).toContain(
-      'line-length = 100\n\n[lint]\nselect = [ "ALL" ]\nignore = [ "COM812", "D203", "D213" ]\nextend-select = [ "E501" ]\n',
+      'line-length = 100\n\n[lint]\nselect = [ "ALL" ]\nignore = [ "COM812", "CPY001", "D203", "D213" ]\nextend-select = [ "E501" ]\n',
     );
 
     expect(project.read("fonts/ruff.toml")).toContain(
-      '[lint.per-file-ignores]\n"test_*.py" = [ "INP001", "PLR2004", "S101" ]\n"*_test.py" = [ "INP001", "PLR2004", "S101" ]\n"conftest.py" = [ "S101" ]\n',
+      '[lint.per-file-ignores]\n"test_*.py" = [ "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107", "INP001", "PLR2004", "S101" ]\n"*_test.py" = [ "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107", "INP001", "PLR2004", "S101" ]\n"conftest.py" = [ "S101" ]\n',
     );
 
     project.write("fonts/.ruff_cache/0.15.4/1", "");

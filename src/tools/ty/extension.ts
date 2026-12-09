@@ -72,6 +72,17 @@ export default {
           return syncTyConfig;
         },
       },
+      {
+        name: `${ty} pyproject`,
+        stage: "check",
+        async load() {
+          const {
+            checkTyPyproject,
+          } = await import("#tools/ty/setup/checkTyPyproject.ts");
+
+          return checkTyPyproject;
+        },
+      },
     ],
     "gate.steps": [
       {

@@ -2,7 +2,7 @@ import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
 } from "#nexus/cli";
-import { pytest } from "#tools/pytest/constants";
+import { pytest, pytestVersion } from "#tools/pytest/constants";
 
 /**
  * The `pytest` command, passing its arguments to the Python project's pytest.
@@ -15,7 +15,9 @@ export function createPytestCommand(): ForwardingCommandDeclaration {
     async action() {
       const { runPythonTool } = await import("#tools/uv");
 
-      return async (args: readonly string[]) => runPythonTool(pytest, args);
+      return async (args: readonly string[]) => {
+        return runPythonTool(pytest, args, { version: pytestVersion });
+      };
     },
   });
 }

@@ -8,17 +8,19 @@ import { spawnUv } from "#tools/uv/operations/spawnUv.ts";
  * from the directory the command was invoked in, sharing the terminal, and
  * exits with its status.
  *
- * @throws When uv is not installed or the project lacks `tool`.
+ * @throws When uv is not installed, or the project lacks `tool` or locks it
+ * outside the semver range `version`.
  */
 export async function runPythonTool(
   tool: string,
   args: readonly string[],
+  { version }: { version?: string } = {},
 ): Promise<void> {
   const { signal } = getRunContext();
 
   const cwd = resolveInvocationDirectory(process.env, process.cwd());
 
-  await ensurePythonTool(cwd, tool, signal);
+  await ensurePythonTool(cwd, tool, { version, signal });
 
   const { status } = await spawnUv(["run", tool, ...args], {
     cwd,

@@ -12,6 +12,11 @@ import type { File } from "#types";
 export const ruff = "ruff";
 
 /**
+ * The `pyproject.toml` table `ruff.toml` shadows.
+ */
+export const ruffPyprojectTable = freeze(["tool", "ruff"] as const);
+
+/**
  * Ruff's config file, which Ruff reads before `pyproject.toml`.
  */
 export const ruffConfigFile = "ruff.toml" satisfies File;
@@ -23,12 +28,13 @@ export const ruffCacheDirectory = ".ruff_cache";
 
 /**
  * Engrenage's Ruff defaults: every lint rule but those conflicting with Ruff's
- * formatter and one of each incompatible pair, with Ruff's formatting defaults.
+ * formatter, one of each incompatible pair and the copyright notice (`CPY001`)
+ * AUAUST projects do not carry, with Ruff's formatting defaults.
  */
 export const ruffDefaults = freeze({
   lint: freeze({
     select: freeze(["ALL"] as const),
-    ignore: freeze(["COM812", "D203", "D213"] as const),
+    ignore: freeze(["COM812", "CPY001", "D203", "D213"] as const),
   }),
 } as const) satisfies TomlTable;
 

@@ -9,6 +9,11 @@ import type { File } from "#types";
 export const ty = "ty";
 
 /**
+ * The `pyproject.toml` table `ty.toml` shadows.
+ */
+export const tyPyprojectTable = freeze(["tool", "ty"] as const);
+
+/**
  * ty's config file, which ty reads before `pyproject.toml`.
  */
 export const tyConfigFile = "ty.toml" satisfies File;

@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 
 import { afterEach, describe, expect, test } from "vitest";
 
+import { runSync } from "#project/sync";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
 import { createPythonProject } from "#tests/utils/createPythonProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
@@ -25,15 +26,15 @@ function createProject(python: boolean) {
 }
 
 /**
- * A uv whose projects depend on pytest, logging each directory it runs pytest
- * in and its arguments; pytest fails in a directory holding `test_build.py` and
- * collects no test elsewhere.
+ * A uv whose projects depend on pytest at `version`, logging each directory
+ * it runs pytest in and its arguments; pytest fails in a directory holding
+ * `test_build.py` and collects no test elsewhere.
  */
-function stubPytestUv(bin: string, log: string) {
+function stubPytestUv(bin: string, log: string, version = "9.2.0") {
   stubUv(
     bin,
     `case "$1" in
-  tree) echo pytest ;;
+  tree) echo "pytest v${version}" ;;
   run)
     echo "$(basename "$(pwd)") $*" >> "${log}"
     if [ -f test_build.py ]; then echo "FAILED test_build.py::test_build"; exit 1; fi
@@ -80,7 +81,7 @@ describe("pytest", { timeout: binaryTimeout }, () => {
     });
 
     expect(project.read("fonts/ruff.toml")).toContain(
-      '[lint.per-file-ignores]\n"check_*.py" = [ "INP001", "PLR2004", "S101" ]\n"conftest.py" = [ "INP001", "PLR2004", "S101" ]\n',
+      '[lint.per-file-ignores]\n"check_*.py" = [ "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107", "INP001", "PLR2004", "S101" ]\n"conftest.py" = [ "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107", "INP001", "PLR2004", "S101" ]\n',
     );
 
     expect(project.read("fonts/ruff.toml")).not.toContain("test_*.py");
@@ -127,5 +128,44 @@ describe("pytest", { timeout: binaryTimeout }, () => {
     expect(project.read("uv-log")).toMatch(/scripts run pytest -x\n$/u);
 
     expect(process.exitCode).toBe(1);
+  });
+
+  test("fails on a project locking pytest below 9, which ignores pytest.toml", async () => {
+    const { project, config } = await createProject(true);
+
+    stubPytestUv(
+      project.resolve("fake-bin"),
+      project.resolve("uv-log"),
+      "8.3.4",
+    );
+
+    await expect(checkWithPytest(config)).rejects.toThrow(
+      "locks pytest 8.3.4, outside >=9",
+    );
+
+    expect(existsSync(project.resolve("uv-log"))).toBe(false);
+  });
+
+  test("fails sync on pytest options in a pyproject.toml, which pytest.toml shadows", async () => {
+    const { project, config } = await createProject(true);
+
+    project.write(
+      "fonts/pyproject.toml",
+      '[project]\nname = "fonts"\n\n[tool.pytest.ini_options]\naddopts = "-q"\n',
+    );
+
+    project.write("scripts/pyproject.toml", '[project]\nname = "scripts"\n');
+
+    const failures = await runSync(config, {
+      names: ["pytest pyproject"],
+    });
+
+    expect(failures).toHaveLength(1);
+
+    expect(String(failures[0]?.error)).toContain(
+      "[tool.pytest] is ignored, as the synced pytest.toml beside it takes precedence: move its settings under the `pytest` key of the engrenage config, then remove it from\n- fonts/pyproject.toml",
+    );
+
+    expect(String(failures[0]?.error)).not.toContain("scripts");
   });
 });

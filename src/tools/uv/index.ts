@@ -1,4 +1,5 @@
 // @barrel operations
+export { checkPyprojectTable } from "#tools/uv/operations/checkPyprojectTable.ts";
 export { createUvCommand } from "#tools/uv/operations/createUvCommand.ts";
 export { ensurePythonTool } from "#tools/uv/operations/ensurePythonTool.ts";
 export { listPythonConfigFiles } from "#tools/uv/operations/listPythonConfigFiles.ts";

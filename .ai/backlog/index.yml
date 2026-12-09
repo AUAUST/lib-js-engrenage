@@ -356,6 +356,7 @@ prettier:
     - BL-4cc1e2
     - BL-ee8db6
     - BL-941f37
+    - BL-787b03
 processes:
   purpose: Spawned processes, binary and module resolution.
   entries:

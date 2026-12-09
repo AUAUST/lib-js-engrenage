@@ -15,6 +15,17 @@ export const pytest = "pytest";
 export const pytestConfigFile = "pytest.toml" satisfies File;
 
 /**
+ * The pytest versions reading `pytest.toml` and its `strict` option: 9 and later.
+ */
+export const pytestVersion = ">=9";
+
+/**
+ * The `pyproject.toml` table `pytest.toml` shadows, holding both pytest's
+ * `[tool.pytest.ini_options]` and its native `[tool.pytest]` options.
+ */
+export const pytestPyprojectTable = freeze(["tool", "pytest"] as const);
+
+/**
  * The directory pytest caches its runs in, within its root directory: the one
  * holding its config file.
  */
@@ -48,10 +59,19 @@ export const conftestFile = "conftest.py" satisfies File;
 
 /**
  * The Ruff rules pytest's idioms break in test modules and `conftest.py`: bare
- * `assert` (`S101`), literal expected values (`PLR2004`) and test directories
- * without `__init__.py` (`INP001`).
+ * `assert` (`S101`), literal expected values (`PLR2004`), test directories
+ * without `__init__.py` (`INP001`) and tests named for what they check rather
+ * than documented (`D100` to `D107`).
  */
 export const pytestRuffRules = freeze([
+  "D100",
+  "D101",
+  "D102",
+  "D103",
+  "D104",
+  "D105",
+  "D106",
+  "D107",
   "INP001",
   "PLR2004",
   "S101",

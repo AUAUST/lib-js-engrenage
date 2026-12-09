@@ -3,6 +3,7 @@ export { tomlTableSchema } from "#foundation/toml/config/schemas/tomlTableSchema
 // @end
 
 // @barrel utils
+export { parseToml } from "#foundation/toml/utils/parseToml.ts";
 export { stringifyToml } from "#foundation/toml/utils/stringifyToml.ts";
 // @end
 

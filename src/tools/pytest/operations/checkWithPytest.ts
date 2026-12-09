@@ -1,4 +1,8 @@
-import { pytest, pytestPassingStatuses } from "#tools/pytest/constants";
+import {
+  pytest,
+  pytestPassingStatuses,
+  pytestVersion,
+} from "#tools/pytest/constants";
 import { runPythonToolStep } from "#tools/uv";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges, GateResult } from "#project/gate";
@@ -14,6 +18,7 @@ export async function checkWithPytest(
 ): Promise<GateResult> {
   return runPythonToolStep(config, {
     tool: pytest,
+    version: pytestVersion,
     commands() {
       return [[]];
     },

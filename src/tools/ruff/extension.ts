@@ -90,6 +90,17 @@ export default {
           return syncRuffConfig;
         },
       },
+      {
+        name: `${ruff} pyproject`,
+        stage: "check",
+        async load() {
+          const {
+            checkRuffPyproject,
+          } = await import("#tools/ruff/setup/checkRuffPyproject.ts");
+
+          return checkRuffPyproject;
+        },
+      },
     ],
     "gate.steps": [
       {

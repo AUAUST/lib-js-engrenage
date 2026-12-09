@@ -2,8 +2,15 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { pythonLanguage } from "#project/languages/constants";
 import type { ToolchainEntry } from "#project/languages";
+import type { File } from "#types";
 
 export const uv = "uv";
+
+/**
+ * The Python project's manifest, which its tools read their `[tool.<name>]` table
+ * from after their own config file.
+ */
+export const pyprojectFile = "pyproject.toml" satisfies File;
 
 /**
  * The directory names uv and the Python interpreter it runs leave uncommitted:

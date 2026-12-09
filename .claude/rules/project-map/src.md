@@ -29,7 +29,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ processes  Run external processes.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
-│  └─ toml  Write TOML files from plain values, through confbox's serializer.
+│  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
 ├─ metalbrain/  #metalbrain/…  facts < records < * < instructions < runtimes  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files and runtime hooks.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
 │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
@@ -103,7 +103,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ ty  Type-check Python code with ty: the `ty` command, its toolchain entry, gate step, synced `ty.toml` and editor setup.
 │  ├─ typescript*{tsc}  Configure and run TypeScript checks.
 │  │  └─ tsc  Run the TypeScript compiler.
-│  ├─ uv  Run Python projects through uv: the `uv` command, its toolchain entry, running a Python project's tools for commands and gate steps, writing and listing their config files in each Python directory, and the environments and bytecode caches it leaves uncommitted.
+│  ├─ uv  Run Python projects through uv: the `uv` command, its toolchain entry, running a Python project's tools for commands and gate steps, writing and listing their config files in each Python directory and failing on the `pyproject.toml` tables those files shadow, and the environments and bytecode caches it leaves uncommitted.
 │  ├─ vite*  Configure application builds and development servers.
 │  ├─ vitest*  Configure and run source and distribution tests.
 │  └─ vscode*  Configure editor settings and extension recommendations.

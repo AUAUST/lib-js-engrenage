@@ -98,6 +98,17 @@ export default {
           return syncPytestConfig;
         },
       },
+      {
+        name: `${pytest} pyproject`,
+        stage: "check",
+        async load() {
+          const {
+            checkPytestPyproject,
+          } = await import("#tools/pytest/setup/checkPytestPyproject.ts");
+
+          return checkPytestPyproject;
+        },
+      },
     ],
     "gate.steps": [
       {
