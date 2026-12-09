@@ -1,5 +1,58 @@
 # @auaust/engrenage
 
+## 0.26.0
+
+### Minor Changes
+
+- Add the `batiment` field to extensions, referencing the package's batiment language extension, whose `languages` register whether the extension is active or not (97a669185)
+- Change! Extensions register languages through their `batiment` language extension instead of the `languages` slot (97a669185)
+  - Migrate: Move each entry of your extension's `contributes.languages` to `batiment: { name, contributes: { languages } }`.
+- Change aliases to target every module language an environment selects instead of TypeScript alone (97a669185)
+- Change `metalbrain debt` to list `@debt` markers from the comments of every registered language, in each file Git does not ignore (5e9eaba92)
+- Add the `python` language, with its comment syntax (5e9eaba92)
+- Remove! the `list` option of the `auaust/debt-markers` rule and the `DebtMarker` type of `@auaust/engrenage/eslint` (5e9eaba92)
+  - Migrate: Run `pnpm metalbrain debt` to list debt markers, reading `--output json` for each marker's file, line, column and statement.
+- Change the `liquid` language and its comment syntax to register in every scope, not only where the `shopify-theme` preset is active (5e9eaba92)
+- Add the `languages.comments` slot, holding each registered language's comment syntax by its language name (a21ac4f96)
+- Change! Synced blocks write their markers in the comment syntax of their file's language, replacing the `blocks.syntaxes` slot (a21ac4f96)
+  - Migrate: Contribute each entry of `blocks.syntaxes` to `languages.comments` as its language's `lineComment` or `blockComment`, registering the language through your extension's `batiment` field when no extension does.
+- Add the `css`, `markdown`, `yaml`, `ignore` and `gitattributes` languages, with their comment syntax (a21ac4f96)
+- Add the `vscode.integrations` slot, through which an extension contributes a tool's VS Code settings and recommended extensions, applied while the extension is active (efd5688b7)
+- Change! the `Integration` type of `@auaust/engrenage/vscode` to `IntegrationEntry`, the `vscode.integrations` entry (efd5688b7)
+  - Migrate: import `IntegrationEntry` instead of `Integration`.
+- Add the `IntegrationEntry`, `SettingsResolver`, `Setting`, `Settings`, `CommentSyntaxEntry`, `ToolchainEntry` and `ToolchainNeed` types to `@auaust/engrenage/extensions` (efd5688b7)
+
+### Patch Changes
+
+- Add duplicate code detection to the files of each `foreign` namespace written in a language it selects, leaving out files Git ignores and uncommitted resources such as `.venv` and `__pycache__` (ce2498972)
+- Add the `foreign` environment preset and namespace kind: an `environments` registration of that preset places a top-level namespace named after it, mapped with its purpose and passed over by every JavaScript and TypeScript check, such as `environments: { fonts: { preset: "foreign", languages: ["python"], dirs: ["fonts"] } }` (4ef7fea37)
+- Add the `purpose` and `debt` options of an `environments` registration, stating those of the top-level namespace it places, which its `.namespace.json` overrides (4ef7fea37)
+- Add the `namespace` field of an environment preset, naming the namespace kind of the top-level namespace each `environments` registration of it places (4ef7fea37)
+- Fix `.prettierignore` and `.gitignore` listing ignored paths inside a directory a resource's `<dir>/**` glob already ignores (4ef7fea37)
+- Add `pnpm engrenage uv`, running uv with its arguments as given from the directory it is invoked in, available while an environment selects `python` (de06fb5bb)
+- Add a project map rule per `foreign` namespace, naming its languages, the engrenage commands running its tools with the need each serves, and the directories they run from (de06fb5bb)
+- Add the ignoring of `.venv` and `__pycache__` directories within each `foreign` namespace selecting `python`, through `.gitignore`'s `project` block (de06fb5bb)
+- Add the `languages.toolchains` slot, through which an extension lists the engrenage command running a tool of a language and the need it serves (de06fb5bb)
+- Add the `{ language }` extension activation, active while an active environment selects that language (de06fb5bb)
+- Add `pnpm engrenage pytest`, running the Python project's pytest through uv with its arguments as given, available while an environment selects `python`; it fails naming `pnpm engrenage uv add --dev pytest` when the project's dependencies lack pytest, and when they lock pytest below 9, which ignores `pytest.toml` (b003aa156)
+- Add the `pytest` sync target, writing `pytest.toml` in each directory of a `foreign` environment selecting `python`, its `[pytest]` table from engrenage's defaults, which turn on `strict`, merged with the new `pytest` config key (b003aa156)
+- Add the `pytest` gate step for every committer, running in whole the tests of each Python directory holding a changed or removed Python file, a directory without tests passing, and failing on a pytest locked below 9; `gate --all` runs every Python directory's tests (b003aa156)
+- Add pytest's `.pytest_cache` directories to the ignored files of each Python directory (b003aa156)
+- Add the `pytest pyproject` sync check, failing while a Python directory's `pyproject.toml` holds a `[tool.pytest]` or `[tool.pytest.ini_options]` table, which the synced `pytest.toml` makes pytest ignore (b003aa156)
+- Add the `ruff.ignores` slot, through which an extension has each synced `ruff.toml` ignore Ruff rules on the files its tool's convention governs, under `[lint.per-file-ignores]` beneath the `ruff` config key (94fbd1343)
+- Add the `PerFileIgnoreEntry` and `IgnoredFilesResolver` types to `@auaust/engrenage/extensions` (94fbd1343)
+- Change the synced `ruff.toml` to ignore `S101`, `PLR2004`, `INP001` and the missing-docstring rules `D100` to `D107` on the test modules pytest collects, from its `python_files` option, and on `conftest.py`, so pytest tests pass Ruff's defaults (94fbd1343)
+- Add `pnpm engrenage ruff`, running the Python project's Ruff through uv with its arguments as given, available while an environment selects `python`; it fails naming `pnpm engrenage uv add --dev ruff` when the project's dependencies lack Ruff (1347570f3)
+- Add the `ruff` sync target, writing `ruff.toml` in each directory of a `foreign` environment selecting `python` from engrenage's defaults, which select every lint rule but those conflicting with Ruff's formatter and the copyright notice `CPY001`, merged with the new `ruff` config key (1347570f3)
+- Add the `ruff` gate step for every committer, fixing then formatting the changed Python files and failing on the diagnostics left; `gate --all` checks every Python directory without writing (1347570f3)
+- Add the ignoring of `.ruff_cache` within each `foreign` environment selecting `python`, and VS Code's formatting of Python files with Ruff's extension, which it recommends (1347570f3)
+- Add the `ruff pyproject` sync check, failing while a Python directory's `pyproject.toml` holds a `[tool.ruff]` table, which the synced `ruff.toml` makes Ruff ignore (1347570f3)
+- Add `pnpm engrenage ty`, running the Python project's ty through uv with its arguments as given, available while an environment selects `python`; it fails naming `pnpm engrenage uv add --dev ty` when the project's dependencies lack ty (75629a8fa)
+- Add the `ty` sync target, writing `ty.toml` in each directory of a `foreign` environment selecting `python` from engrenage's defaults, which set every rule to `error`, merged with the new `ty` config key (75629a8fa)
+- Add the `ty` gate step for every committer, type-checking in whole each Python directory holding a changed or removed Python file; `gate --all` checks every Python directory (75629a8fa)
+- Add VS Code's recommendation of ty's extension, with Pylance's type checking off (75629a8fa)
+- Add the `ty pyproject` sync check, failing while a Python directory's `pyproject.toml` holds a `[tool.ty]` table, which the synced `ty.toml` makes ty ignore (75629a8fa)
+
 ## 0.25.0
 
 ### Minor Changes
