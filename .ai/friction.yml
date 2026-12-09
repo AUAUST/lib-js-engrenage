@@ -104,6 +104,7 @@ taps:
   - {id: FR-c17a58, at: 2026-12-09T09:59:51Z, note: issue check reference form}
   - {id: FR-ebc3e0, at: 2026-12-09T12:23:43Z, note: planning issue check reference form}
   - {id: FR-ebc3e0, at: 2026-12-09T12:36:01Z, note: "met again by the #1225 worker"}
+  - {id: FR-5a66c1, at: 2026-12-09T12:52:11Z, note: jscpd step silent until scratch project declared jscpd; reran after symlinking it}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1565,3 +1566,23 @@ entries:
     tried: "lazy-importing #tools/uv from an extension's locate"
     stopped: roles/extension/extension-imports error; kept per-tool wrapper operations
     created: 2026-12-09T12:36:00Z
+  - id: FR-5a66c1
+    subject: scratch project for e2e check
+    tried: loop over quoted commands, a dir named scripts
+    stopped: zsh kept words unsplit; scripts dir clashed with preset scripts environment; reran per command
+    created: 2026-12-09T12:43:55Z
+  - id: FR-8d9d8a
+    subject: barrel role missing from domain index
+    tried: added tools/ruff/ports and ran sync
+    stopped: sync left the ports out of index.ts until a hand-written @barrel ports marker was added
+    created: 2026-12-09T13:07:20Z
+  - id: FR-e7748d
+    subject: foreign environment inactive without files
+    tried: createPythonProject with no file in its dir
+    stopped: Unknown sync target ruff, Python unselected; added a Python file to the dir
+    created: 2026-12-09T13:07:21Z
+  - id: FR-e05019
+    subject: "slip: probe command piped to head -0"
+    tried: pnpm metalbrain friction add piped to head -0 to silence it
+    stopped: head errored and the add ran, leaving a stray entry; closed it
+    created: 2026-12-09T13:07:45Z

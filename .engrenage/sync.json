@@ -313,6 +313,7 @@
     "#tools/ruff",
     "#tools/ruff/constants",
     "#tools/ruff/extension",
+    "#tools/ruff/ports",
     "#tools/shopify/constants",
     "#tools/shopify/extension",
     "#tools/shopify/theme/constants",

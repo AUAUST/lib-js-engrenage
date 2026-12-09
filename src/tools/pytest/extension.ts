@@ -1,14 +1,16 @@
 import {
   pytest,
+  pytestRuffRules,
   pytestToolchain,
   pythonLanguage,
 } from "#tools/pytest/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Active while an active environment selects Python; owns the `pytest` config key,
- * each Python directory's `pytest.toml`, which it syncs, and pytest's caches;
- * contributes the `pytest` command, its toolchain entry and its gate step.
+ * Active while an active environment selects Python; owns the `pytest` config
+ * key, each Python directory's `pytest.toml`, which it syncs, and pytest's
+ * caches; contributes the `pytest` command, its toolchain entry, its gate step
+ * and the Ruff rules its idioms break, ignored on the files it collects.
  */
 export default {
   name: "tools/pytest",
@@ -59,6 +61,19 @@ export default {
   },
   contributes: {
     "languages.toolchains": [pytestToolchain],
+    "ruff.ignores": [
+      {
+        name: pytest,
+        rules: pytestRuffRules,
+        async load() {
+          const {
+            listPytestFiles,
+          } = await import("#tools/pytest/operations/listPytestFiles.ts");
+
+          return listPytestFiles;
+        },
+      },
+    ],
     "cli.commands": [
       {
         name: pytest,

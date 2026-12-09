@@ -94,8 +94,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ nexus  Engrenage's wrapper around nexus: the config each run resolves once with its configured debug, the scripts command source and the stale-barrel explanation its programs run with.
 │  ├─ pnpm*  Configure package management and dependency policies.
 │  ├─ prettier*  Configure code formatting.
-│  ├─ pytest  Test Python code with pytest: the `pytest` command, its toolchain entry, gate step, synced `pytest.toml` and cache.
-│  ├─ ruff  Format and lint Python code with Ruff: the `ruff` command, its toolchain entries, gate step, synced `ruff.toml`, cache and editor setup.
+│  ├─ pytest  Test Python code with pytest: the `pytest` command, its toolchain entry, gate step, synced `pytest.toml`, cache, and the Ruff rules its idioms break on the files it collects.
+│  ├─ ruff  Format and lint Python code with Ruff: the `ruff` command, its toolchain entries, gate step, synced `ruff.toml` with the per-file rule ignores other tools contribute, cache and editor setup.
 │  ├─ shopify{theme{preset}}  Configure Shopify apps and themes.
 │  │  └─ theme{preset}  Format Shopify theme files and contribute the `shopify-theme` preset.
 │  │     └─ preset  The `shopify-theme` preset's structure in each scope selecting it: the theme's namespaces, Liquid environment and Vite output.

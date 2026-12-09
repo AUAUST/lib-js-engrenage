@@ -68,6 +68,24 @@ describe("pytest", { timeout: binaryTimeout }, () => {
     );
   });
 
+  test("has Ruff ignore the rules its idioms break on the test files it collects", async () => {
+    const { project } = await createPythonProject({
+      python: true,
+      dirs: ["fonts"],
+      tool: "ruff",
+      settings: 'pytest: { python_files: ["check_*.py"] }',
+      files: {
+        "fonts/check_build.py": "def test_build():\n    assert True\n",
+      },
+    });
+
+    expect(project.read("fonts/ruff.toml")).toContain(
+      '[lint.per-file-ignores]\n"check_*.py" = [ "INP001", "PLR2004", "S101" ]\n"conftest.py" = [ "INP001", "PLR2004", "S101" ]\n',
+    );
+
+    expect(project.read("fonts/ruff.toml")).not.toContain("test_*.py");
+  });
+
   test("writes no pytest.toml without an environment selecting python", async () => {
     const { project } = await createProject(false);
 

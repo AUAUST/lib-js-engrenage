@@ -1,4 +1,5 @@
 import {
+  perFileIgnoreEntry,
   pythonLanguage,
   ruff,
   ruffIntegration,
@@ -7,10 +8,10 @@ import {
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Active while an active environment selects Python; owns the `ruff` config
- * key, each Python directory's `ruff.toml`, which it syncs, and Ruff's caches;
- * contributes the `ruff` command, its toolchain entries, its gate step and
- * its VS Code integration.
+ * Active while an active environment selects Python; owns the `ruff` config key,
+ * the `ruff.ignores` slot, each Python directory's `ruff.toml`, which it syncs
+ * with the slot's ignores, and Ruff's caches; contributes the `ruff` command,
+ * its toolchain entries, its gate step and its VS Code integration.
  */
 export default {
   name: "tools/ruff",
@@ -18,6 +19,9 @@ export default {
     language: pythonLanguage,
   },
   owns: {
+    slots: {
+      "ruff.ignores": { entry: perFileIgnoreEntry },
+    },
     keys: {
       ruff: {
         scope: "project",

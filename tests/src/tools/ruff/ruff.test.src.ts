@@ -18,7 +18,7 @@ function createProject(python: boolean) {
     python,
     dirs: ["fonts"],
     tool: "ruff",
-    settings: 'ruff: { "line-length": 100, lint: { "extend-select": ["E501"] } }',
+    settings: 'ruff: { "line-length": 100, lint: { "extend-select": ["E501"], "per-file-ignores": { "conftest.py": ["S101"] } } }',
     files: {
       "fonts/build.py": "import sys\n",
     },
@@ -26,11 +26,15 @@ function createProject(python: boolean) {
 }
 
 describe("ruff", { timeout: binaryTimeout }, () => {
-  test("syncs ruff.toml, ignores Ruff's caches and sets up its commands and editor", async () => {
+  test("syncs ruff.toml with the contributed per-file ignores, ignores Ruff's caches and sets up its commands and editor", async () => {
     const { project, git } = await createProject(true);
 
     expect(project.read("fonts/ruff.toml")).toContain(
       'line-length = 100\n\n[lint]\nselect = [ "ALL" ]\nignore = [ "COM812", "D203", "D213" ]\nextend-select = [ "E501" ]\n',
+    );
+
+    expect(project.read("fonts/ruff.toml")).toContain(
+      '[lint.per-file-ignores]\n"test_*.py" = [ "INP001", "PLR2004", "S101" ]\n"*_test.py" = [ "INP001", "PLR2004", "S101" ]\n"conftest.py" = [ "S101" ]\n',
     );
 
     project.write("fonts/.ruff_cache/0.15.4/1", "");

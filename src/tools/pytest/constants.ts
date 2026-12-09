@@ -3,7 +3,8 @@ import { freeze } from "@auaust/toolkit/object";
 import { pythonLanguage } from "#project/languages/constants";
 import type { TomlTable } from "#foundation/toml";
 import type { ToolchainEntry } from "#project/languages";
-import type { File } from "#types";
+import type { PerFileIgnoreEntry } from "#tools/ruff/ports";
+import type { File, Globs } from "#types";
 
 export const pytest = "pytest";
 
@@ -31,6 +32,30 @@ export const pytestPassingStatuses = freeze([0, 5] as const);
 export const pytestDefaults = freeze({
   strict: true,
 } as const) satisfies TomlTable;
+
+/**
+ * The test module globs pytest collects when its `python_files` option is unset.
+ */
+export const pytestDefaultTestFiles = freeze([
+  "test_*.py",
+  "*_test.py",
+] as const) satisfies Globs;
+
+/**
+ * The file pytest loads fixtures and hooks from in each directory it collects.
+ */
+export const conftestFile = "conftest.py" satisfies File;
+
+/**
+ * The Ruff rules pytest's idioms break in test modules and `conftest.py`: bare
+ * `assert` (`S101`), literal expected values (`PLR2004`) and test directories
+ * without `__init__.py` (`INP001`).
+ */
+export const pytestRuffRules = freeze([
+  "INP001",
+  "PLR2004",
+  "S101",
+] as const) satisfies PerFileIgnoreEntry["rules"];
 
 export const pytestToolchain = freeze({
   tool: pytest,

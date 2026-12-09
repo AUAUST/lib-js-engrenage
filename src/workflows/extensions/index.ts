@@ -73,6 +73,7 @@ export type {
 } from "#project/languages";
 export type { Prompter, Step, StepContext } from "#project/steps";
 export type { SyncDone, SyncFlags, SyncRun, SyncTarget } from "#project/sync";
+export type { IgnoredFilesResolver, PerFileIgnoreEntry } from "#tools/ruff";
 export type {
   BarrelExport,
   BarrelExportsEntry,

@@ -355,6 +355,7 @@
     "#tools/ruff": "./src/tools/ruff/index.ts",
     "#tools/ruff/constants": "./src/tools/ruff/constants.ts",
     "#tools/ruff/extension": "./src/tools/ruff/extension.ts",
+    "#tools/ruff/ports": "./src/tools/ruff/ports/index.ts",
     "#tools/shopify/constants": "./src/tools/shopify/constants.ts",
     "#tools/shopify/extension": "./src/tools/shopify/extension.ts",
     "#tools/shopify/theme/constants": "./src/tools/shopify/theme/constants.ts",

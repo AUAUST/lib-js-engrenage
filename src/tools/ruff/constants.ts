@@ -1,3 +1,6 @@
+import { array, function_, looseObject, string } from "valibot";
+import type { StandardSchemaV1 } from "@standard-schema/spec";
+
 import { freeze } from "@auaust/toolkit/object";
 
 import { pythonLanguage } from "#project/languages/constants";
@@ -57,5 +60,16 @@ export const ruffIntegration = freeze({
   }),
   extensions: freeze(["charliermarsh.ruff"] as const),
 } as const) satisfies IntegrationEntry;
+
+// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+/**
+ * Shape of each entry contributed to the `ruff.ignores` slot: a named loader of
+ * the files its rules are ignored on.
+ */
+export const perFileIgnoreEntry: StandardSchemaV1 = looseObject({
+  name: string(),
+  rules: array(string()),
+  load: function_(),
+});
 
 export { pythonLanguage } from "#project/languages/constants";
