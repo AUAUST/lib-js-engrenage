@@ -381,6 +381,7 @@
     "#tools/vscode": "./src/tools/vscode/index.ts",
     "#tools/vscode/constants": "./src/tools/vscode/constants.ts",
     "#tools/vscode/extension": "./src/tools/vscode/extension.ts",
+    "#tools/vscode/ports": "./src/tools/vscode/ports/index.ts",
     "#tools/vscode/types": "./src/tools/vscode/types/index.ts",
     "#types": "./src/types/index.ts",
     "#types/*": "./src/types/*",

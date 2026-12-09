@@ -3,9 +3,10 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { engrenage } from "#constants";
+import { engrenage, prettier } from "#constants";
 import { lockfileIgnores } from "#tools/git/constants";
 import type { Options } from "#tools/prettier/types";
+import type { IntegrationEntry } from "#tools/vscode/ports";
 import type { GlobGroup, Globs } from "#types";
 
 /**
@@ -72,3 +73,17 @@ export const prettierPluginEntry: StandardSchemaV1 = looseObject({
 });
 
 export { prettier } from "#constants";
+
+/**
+ * VS Code setup for Prettier: formatting on save with the project's config only.
+ */
+export const prettierIntegration = freeze({
+  name: prettier,
+  requires: [prettier],
+  settings: {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "prettier.requireConfig": true,
+  },
+  extensions: ["esbenp.prettier-vscode"],
+} as const) satisfies IntegrationEntry;

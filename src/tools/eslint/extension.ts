@@ -2,14 +2,15 @@ import {
   conventionEntry,
   defaultSuppressionsFile,
   eslint,
+  eslintIntegration,
 } from "#tools/eslint/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
  * Active when `eslint` is installed; owns the `eslint.conventions` slot and the
- * suppressions file, contributes the `apis` role, runs ESLint in the gate and
- * refuses new suppressions from agents.
+ * suppressions file, contributes the `apis` role and its VS Code integration,
+ * runs ESLint in the gate and refuses new suppressions from agents.
  */
 export default {
   name: "tools/eslint",
@@ -33,6 +34,20 @@ export default {
     },
   },
   contributes: {
+    "vscode.integrations": [
+      {
+        ...eslintIntegration,
+        derived: {
+          async load() {
+            const {
+              resolveInfoRuleSettings,
+            } = await import("#tools/eslint/operations/resolveInfoRuleSettings.ts");
+
+            return resolveInfoRuleSettings;
+          },
+        },
+      },
+    ],
     "roles": [
       {
         name: "apis",

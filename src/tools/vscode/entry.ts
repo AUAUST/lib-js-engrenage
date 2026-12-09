@@ -1,8 +1,9 @@
 export { syncVscodeFiles } from "#tools/vscode";
 export type {
-  Integration,
+  IntegrationEntry,
   ResolvedVscode,
   Setting,
   Settings,
+  SettingsResolver,
   VscodeInput,
 } from "#tools/vscode";

@@ -1,3 +1,7 @@
+// @barrel ports
+export type * from "#tools/vscode/ports";
+// @end
+
 // @barrel setup
 export { createVscodeExtensionsStep } from "#tools/vscode/setup/createVscodeExtensionsStep.ts";
 export { createVscodeSettingsStep } from "#tools/vscode/setup/createVscodeSettingsStep.ts";

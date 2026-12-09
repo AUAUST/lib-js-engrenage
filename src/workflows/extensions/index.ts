@@ -66,6 +66,11 @@ export type {
   GateStage,
   GateStepEntry,
 } from "#project/gate";
+export type {
+  CommentSyntaxEntry,
+  ToolchainEntry,
+  ToolchainNeed,
+} from "#project/languages";
 export type { Prompter, Step, StepContext } from "#project/steps";
 export type { SyncDone, SyncFlags, SyncRun, SyncTarget } from "#project/sync";
 export type {
@@ -73,6 +78,12 @@ export type {
   BarrelExportsEntry,
   BarrelExportsResolver,
 } from "#tools/typescript";
+export type {
+  IntegrationEntry,
+  Setting,
+  Settings,
+  SettingsResolver,
+} from "#tools/vscode";
 
 // @barrel utils
 export { defineExtension } from "#workflows/extensions/utils/defineExtension.ts";

@@ -44,3 +44,13 @@ entries:
     why: "a config load would otherwise import `tools/eslint`. Related: #616."
     done: "#331 injects the tools a run needs; then drop the loader."
     created: 2026-11-22T00:00:00Z
+  - id: BL-0bf1db
+    title: Slot entry types reach programs other than src only through incidental imports of the port augmenting Engrenage.Slots
+    sites:
+      - src/project/commands/extension.ts
+      - src/project/config/types/Extension.ts
+    want: Every program type-checking an extension sees every slot's entry type, without per-slot imports
+    facts:
+      - Each slot's entry type joins Engrenage.Slots by a declare global block in its port module (e.g. src/project/languages/ports/ToolchainEntry.ts)
+      - The bin, tests, scripts and tooling programs failed TS2353 on a tools extension contributing cli.commands until project/commands/extension.ts imported the port, marked @debt (#1218, e44d103ae)
+    created: 2026-12-09T10:09:47Z

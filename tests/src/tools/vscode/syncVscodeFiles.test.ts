@@ -236,4 +236,55 @@ describe("syncVscodeFiles", () => {
       recommendations: ["dbaeumer.vscode-eslint"],
     });
   });
+
+  test("applies an integration only while its contributing extension is active", async () => {
+    const integration = (name: string) => {
+      return `{
+      name: ${JSON.stringify(name)},
+      when: { installed: ${JSON.stringify(name)} },
+      contributes: {
+        "vscode.integrations": [
+          {
+            name: ${JSON.stringify(name)},
+            settings: { ${JSON.stringify(`${name}.enabled`)}: true },
+            extensions: [${JSON.stringify(`vendor.${name}`)}],
+          },
+        ],
+      },
+    }`;
+    };
+
+    const project = createTemporaryProject({
+      "engrenage.config.ts": `export default {
+  extensions: [
+    ${integration("present")},
+    ${integration("absent")},
+  ],
+};
+`,
+      "package.json": JSON.stringify({
+        type: "module",
+        devDependencies: { present: "*" },
+      }),
+      "node_modules/present/package.json": JSON.stringify({
+        name: "present",
+      }),
+    });
+
+    const config = await loadConfig(project.root);
+
+    await syncVscodeFiles(config, { settings: true, extensions: true });
+
+    await config.context.filesystem.flush();
+
+    const synced = JSON.parse(project.read(".vscode/settings.json"));
+
+    expect(synced).toHaveProperty(["present.enabled"], true);
+
+    expect(synced).not.toHaveProperty(["absent.enabled"]);
+
+    expect(JSON.parse(project.read(".vscode/extensions.json"))).toEqual({
+      recommendations: ["vendor.present"],
+    });
+  });
 });

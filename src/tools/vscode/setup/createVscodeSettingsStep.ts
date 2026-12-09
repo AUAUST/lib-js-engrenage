@@ -1,21 +1,21 @@
 import { settingsFile } from "#tools/vscode/constants";
+import { listIntegrations } from "#tools/vscode/operations/listIntegrations.ts";
 import { syncVscodeFiles } from "#tools/vscode/setup/syncVscodeFiles.ts";
-import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
 import type { Step } from "#project/steps";
 
 export function createVscodeSettingsStep(): Step {
   return {
     name: settingsFile,
     message: "Add the VS Code settings of the project tools?",
-    async isMissing({ resolve, filesystem }) {
-      const { hasDependency } = await resolve("dependencies");
+    async isMissing(context) {
+      const vscode = await context.resolve("vscode");
 
-      const vscode = await resolve("vscode");
+      const integrations = await listIntegrations(context);
 
       return (
         vscode.settings !== false &&
-        findIntegrations(hasDependency).length > 0 &&
-        !(await filesystem.exists(settingsFile))
+        integrations.length > 0 &&
+        !(await context.filesystem.exists(settingsFile))
       );
     },
     async plan(context) {

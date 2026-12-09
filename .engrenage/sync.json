@@ -339,6 +339,7 @@
     "#tools/vscode",
     "#tools/vscode/constants",
     "#tools/vscode/extension",
+    "#tools/vscode/ports",
     "#tools/vscode/types",
     "#types",
     "#types/*",

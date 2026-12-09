@@ -1,11 +1,15 @@
-import { prettier, prettierPluginEntry } from "#tools/prettier/constants";
+import {
+  prettier,
+  prettierIntegration,
+  prettierPluginEntry,
+} from "#tools/prettier/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Active when `prettier` is installed; owns the `prettier.plugins` slot, the
- * `prettier` config key and `.prettierignore`, formats files, runs Prettier in
- * the gate and contributes `.prettierignore` to `ignore.files`, whose `@ignore`
- * blocks the `blocks` target fills.
+ * `prettier` config key and `.prettierignore`, formats files, runs Prettier
+ * in the gate, contributes its VS Code integration and `.prettierignore` to
+ * `ignore.files`, whose `@ignore` blocks the `blocks` target fills.
  */
 export default {
   name: "tools/prettier",
@@ -42,6 +46,7 @@ export default {
     },
   },
   contributes: {
+    "vscode.integrations": [prettierIntegration],
     "format.formatters": [
       {
         name: prettier,

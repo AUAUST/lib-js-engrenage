@@ -1,13 +1,22 @@
-import { extensionsFile, settingsFile } from "#tools/vscode/constants";
+import {
+  extensionsFile,
+  integrationEntry,
+  settingsFile,
+} from "#tools/vscode/constants";
 import type { Extension, FileLocation } from "#project/config";
+import type { IntegrationEntry } from "#tools/vscode/ports";
 
 /**
- * Owns `.vscode/settings.json`, `.vscode/extensions.json` and the `vscode` config
- * key, and syncs both files.
+ * Owns `.vscode/settings.json`, `.vscode/extensions.json`, the `vscode` config
+ * key and the `vscode.integrations` slot, each entry an {@link IntegrationEntry},
+ * and syncs both files from the integrations that apply.
  */
 export default {
   name: "tools/vscode",
   owns: {
+    slots: {
+      "vscode.integrations": { entry: integrationEntry },
+    },
     files: {
       "vscode.settings": {
         title: "VS Code",

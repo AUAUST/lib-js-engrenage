@@ -104,6 +104,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-09T09:40:54Z, note: zsh equals-word expansion}
   - {id: FR-0a4742, at: 2026-12-09T09:59:45Z, note: "lazyLoading eslint definer case timed out under gate --worktree, passed alone (#1211)"}
   - {id: FR-c17a58, at: 2026-12-09T09:59:51Z, note: issue check reference form}
+  - {id: FR-0a4742, at: 2026-12-09T10:24:46Z, note: "#1220 worktree gate: importEffects case timed out at 5 s, passed alone"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1560,8 +1561,8 @@ entries:
     tried: check with owner/repo#n from brief
     stopped: "only #n accepted; used #1211"
     created: 2026-12-09T09:24:36Z
-  - id: FR-09b6ba
-    subject: slot augmentation missing in non-src programs
-    tried: contributing cli.commands from a tools extension
-    stopped: TS2353 in bin/tests/scripts programs; port imported from the slot owner's extension.ts
-    created: 2026-12-09T09:50:34Z
+  - id: FR-ebc3e0
+    subject: issue check rejects owner/repo#n reference
+    tried: planning issue check AUAUST/lib-js-engrenage#1220, as the brief's Issue line gives it
+    stopped: "only #n or n accepted; reran with #1220"
+    created: 2026-12-09T10:24:45Z

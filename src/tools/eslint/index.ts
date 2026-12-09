@@ -28,6 +28,7 @@ export { resolveConventionSections } from "#tools/eslint/operations/resolveConve
 export { resolveEslintArguments } from "#tools/eslint/operations/resolveEslintArguments.ts";
 export { resolveEslintFixArguments } from "#tools/eslint/operations/resolveEslintFixArguments.ts";
 export { resolveEslintSuppressArguments } from "#tools/eslint/operations/resolveEslintSuppressArguments.ts";
+export { resolveInfoRuleSettings } from "#tools/eslint/operations/resolveInfoRuleSettings.ts";
 export { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 export { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
 export { runEslintInParts } from "#tools/eslint/operations/runEslintInParts.ts";

@@ -3,12 +3,14 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
+import { eslint } from "#constants";
 import type { BoundaryCause } from "#batiment/structure";
 import type {
   CoreRules,
   TypescriptEslintRules,
   UnicornRules,
 } from "#tools/eslint/types";
+import type { IntegrationEntry } from "#tools/vscode/ports";
 import type { File, Glob } from "#types";
 
 /**
@@ -345,3 +347,27 @@ export { eslint } from "#constants";
  * Role of a domain's `index` module.
  */
 export const indexRole = "index";
+
+/**
+ * VS Code setup for ESLint: fixing problems on save, running with engrenage's
+ * flags, and the project's rule customizations kept by rule.
+ */
+export const eslintIntegration = freeze({
+  name: eslint,
+  requires: [eslint],
+  settings: {
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "never",
+      "source.sortImports": "never",
+    },
+    "eslint.codeActionsOnSave.mode": "problems",
+    "eslint.options": {
+      flags: [...eslintFlags],
+    },
+  },
+  identifiers: {
+    "eslint.rules.customizations": "rule",
+  },
+  extensions: ["dbaeumer.vscode-eslint"],
+} as const) satisfies IntegrationEntry;

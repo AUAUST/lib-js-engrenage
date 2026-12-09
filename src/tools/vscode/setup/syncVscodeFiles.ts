@@ -3,7 +3,7 @@ import { isDeepStrictEqual } from "node:util";
 
 import { array, is, looseObject, optional, string } from "valibot";
 
-import { isArray, isPlainObject, iterable } from "@auaust/toolkit";
+import { isArray, isPlainObject, isString, iterable } from "@auaust/toolkit";
 import {
   assemble,
   every,
@@ -26,17 +26,18 @@ import {
   type JsonEdit,
 } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
+import { loadLazy } from "#foundation/modules";
 import { validate } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants";
 import {
-  eslintIntegration,
   extensionsFile,
   metadataSchemas,
   settingsFile,
 } from "#tools/vscode/constants";
-import { findIntegrations } from "#tools/vscode/utils/findIntegrations.ts";
+import { listIntegrations } from "#tools/vscode/operations/listIntegrations.ts";
 import type { LoadedConfig } from "#project/config";
-import type { Integration } from "#tools/vscode/types";
+import type { IntegrationEntry } from "#tools/vscode/ports";
+import type { Settings } from "#tools/vscode/types";
 import type { Directory, File, Glob } from "#types";
 
 interface SettingEdit extends JsonEdit {
@@ -289,12 +290,6 @@ async function isEnabled(
   return configured === true || requested || (await filesystem.exists(file));
 }
 
-async function loadEslintInfoRules(root: Directory): Promise<string[]> {
-  const { loadInfoRules } = await import("#tools/eslint");
-
-  return loadInfoRules(root);
-}
-
 function createSchemas(root: Directory): Map<Glob, string> {
   const packageRoot = dirname(resolveDataFile(`${engrenage}/package.json`));
 
@@ -312,35 +307,41 @@ function createSchemas(root: Directory): Map<Glob, string> {
   );
 }
 
-async function createSettingsEdits(
-  root: Directory,
-  applicable: readonly Integration[],
-): Promise<SettingEdit[]> {
-  const infoRules = includes(applicable, eslintIntegration)
-    ? await loadEslintInfoRules(root)
-    : [];
+function identifySettings(
+  settings: Settings,
+  identifiers: IntegrationEntry["identifiers"],
+): SettingEdit[] {
+  return map(flattenJsonObject(settings), (edit): SettingEdit => {
+    const [key, ...rest] = edit.path;
 
-  return flatMap(applicable, (integration): SettingEdit[] => {
-    const edits = flattenJsonObject(integration.settings);
+    const identifier = rest.length === 0 && isString(key)
+      ? identifiers?.[key]
+      : undefined;
 
-    if (integration !== eslintIntegration) {
-      return edits;
-    }
-
-    return [
-      ...edits,
-      {
-        path: ["eslint.rules.customizations"],
-        identifier: "rule",
-        value: map(infoRules, (rule) => {
-          return {
-            rule,
-            severity: "info",
-          };
-        }),
-      },
-    ];
+    return identifier === undefined ? edit : { ...edit, identifier };
   });
+}
+
+async function createSettingsEdits(
+  config: LoadedConfig,
+  applicable: readonly IntegrationEntry[],
+): Promise<SettingEdit[]> {
+  const edits = await Promise.all(
+    map(applicable, async ({ settings = {}, derived, identifiers }) => {
+      const derivedSettings = derived === undefined
+        ? {}
+        : await (
+            await loadLazy(derived)
+          )(config);
+
+      return [
+        ...identifySettings(settings, identifiers),
+        ...identifySettings(derivedSettings, identifiers),
+      ];
+    }),
+  );
+
+  return flatMap(edits, (integrationEdits) => integrationEdits);
 }
 
 /**
@@ -365,20 +366,18 @@ export async function syncVscodeFiles(
     extensions?: boolean;
   } = {},
 ) {
-  const [root, filesystem, resolve, dependencies, vscode] = await Promise.all([
+  const [root, filesystem, resolve, applicable, vscode] = await Promise.all([
     config.context.root,
     config.context.filesystem,
     config.context.path,
-    config.resolve("dependencies"),
+    listIntegrations(config),
     config.resolve("vscode"),
   ]);
-
-  const applicable = findIntegrations(dependencies.hasDependency);
 
   const recommendations = toArray(
     iterable.unique(
       iterable.flatMap(applicable, (integration) => {
-        return integration.extensions;
+        return integration.extensions ?? [];
       }),
     ),
   );
@@ -386,7 +385,7 @@ export async function syncVscodeFiles(
   if (await isEnabled(filesystem, settingsFile, vscode.settings, settings)) {
     const path = resolve(settingsFile);
 
-    const edits = await createSettingsEdits(root, applicable);
+    const edits = await createSettingsEdits(config, applicable);
 
     let synced = (await filesystem.read(settingsFile)) ?? emptyObjectFile;
 

@@ -5,6 +5,7 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { typescript } from "#constants";
 import type { CommentSyntaxEntry } from "#project/languages";
+import type { IntegrationEntry } from "#tools/vscode/ports";
 
 /**
  * Extensions of TypeScript files every project checks.
@@ -109,3 +110,17 @@ export const typescriptComments = freeze({
 } as const) satisfies CommentSyntaxEntry;
 
 export { typescript } from "#constants";
+
+/**
+ * VS Code setup for TypeScript: the project's compiler and non-relative
+ * import paths.
+ */
+export const typescriptIntegration = freeze({
+  name: typescript,
+  requires: [typescript],
+  settings: freeze({
+    "js/ts.preferences.importModuleSpecifier": "non-relative",
+    "js/ts.tsdk.path": "node_modules/typescript/lib",
+    "typescript.tsdk": undefined,
+  }),
+} as const) satisfies IntegrationEntry;

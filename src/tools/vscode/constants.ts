@@ -1,3 +1,14 @@
+import {
+  array,
+  function_,
+  looseObject,
+  optional,
+  record,
+  string,
+  unknown,
+} from "valibot";
+import type { StandardSchemaV1 } from "@standard-schema/spec";
+
 import { freeze } from "@auaust/toolkit/object";
 
 import { environmentMetadataFile } from "#batiment/environments/constants";
@@ -6,9 +17,7 @@ import {
   namespaceMetadataFile,
   workspaceMetadataFile,
 } from "#batiment/scopes/constants";
-import { engrenage, eslint, prettier, typescript } from "#constants";
-import { eslintFlags } from "#tools/eslint/constants";
-import type { Integration } from "#tools/vscode/types";
+import { engrenage } from "#constants";
 import type { File } from "#types";
 
 /**
@@ -43,58 +52,15 @@ export const metadataSchemas = freeze([
   },
 ] as const);
 
+// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
 /**
- * VS Code setup for ESLint: fixing problems on save and running with
- * engrenage's flags.
+ * Shape of each entry contributed to the `vscode.integrations` slot.
  */
-export const eslintIntegration = freeze({
-  requires: [eslint],
-  settings: {
-    "editor.codeActionsOnSave": {
-      "source.fixAll.eslint": "explicit",
-      "source.organizeImports": "never",
-      "source.sortImports": "never",
-    },
-    "eslint.codeActionsOnSave.mode": "problems",
-    "eslint.options": {
-      flags: [...eslintFlags],
-    },
-  },
-  extensions: ["dbaeumer.vscode-eslint"],
-} as const) satisfies Integration;
-
-/**
- * VS Code setup for Prettier: formatting on save with the project's config only.
- */
-export const prettierIntegration = freeze({
-  requires: [prettier],
-  settings: {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true,
-    "prettier.requireConfig": true,
-  },
-  extensions: ["esbenp.prettier-vscode"],
-} as const) satisfies Integration;
-
-/**
- * VS Code setup for TypeScript: the project's compiler and non-relative
- * import paths.
- */
-export const typescriptIntegration = freeze({
-  requires: [typescript],
-  settings: freeze({
-    "js/ts.preferences.importModuleSpecifier": "non-relative",
-    "js/ts.tsdk.path": "node_modules/typescript/lib",
-    "typescript.tsdk": undefined,
-  }),
-  extensions: [],
-} as const) satisfies Integration;
-
-/**
- * Integrations sync applies, each when its tool is installed.
- */
-export const integrations = freeze([
-  eslintIntegration,
-  prettierIntegration,
-  typescriptIntegration,
-] as const) satisfies readonly Integration[];
+export const integrationEntry: StandardSchemaV1 = looseObject({
+  name: string(),
+  requires: optional(array(string())),
+  settings: optional(record(string(), unknown())),
+  derived: optional(looseObject({ load: function_() })),
+  identifiers: optional(record(string(), string())),
+  extensions: optional(array(string())),
+});
