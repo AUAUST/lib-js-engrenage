@@ -148,3 +148,8 @@ entries:
     need: debt listing skips generated, fixtures, uncommitted
     instead: listUncheckedGlobs in src/tools/metalbrain/adapters/createProjectCommentLister.ts
     created: 2026-12-09T00:56:33Z
+  - id: MI-fda66b
+    subject: codegen of recursive option schemas
+    need: typing the ruff key as a TOML table
+    instead: record(string, unknown) declaration validated by tomlTableSchema in src/tools/ruff/config/sections/ruffSection.ts
+    created: 2026-12-09T11:01:31Z

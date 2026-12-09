@@ -105,6 +105,8 @@ taps:
   - {id: FR-0a4742, at: 2026-12-09T09:59:45Z, note: "lazyLoading eslint definer case timed out under gate --worktree, passed alone (#1211)"}
   - {id: FR-c17a58, at: 2026-12-09T09:59:51Z, note: issue check reference form}
   - {id: FR-0a4742, at: 2026-12-09T10:24:46Z, note: "#1220 worktree gate: importEffects case timed out at 5 s, passed alone"}
+  - {id: FR-0a4742, at: 2026-12-09T11:01:29Z, note: vitest 5s timeouts under worktree gate}
+  - {id: FR-0a4742, at: 2026-12-09T11:12:04Z, note: "builtins lazy-value test takes 4.9s beside lazyLoading at base f37b4c249 too; commit gate refused #1222 twice"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1566,3 +1568,13 @@ entries:
     tried: planning issue check AUAUST/lib-js-engrenage#1220, as the brief's Issue line gives it
     stopped: "only #n or n accepted; reran with #1220"
     created: 2026-12-09T10:24:45Z
+  - id: FR-496e70
+    subject: issue check rejects owner/repo#n
+    tried: planning issue check AUAUST/lib-js-engrenage#1222 as the brief's Issue line gives it
+    stopped: "only #1222 accepted; retried with the short form"
+    created: 2026-12-09T11:01:22Z
+  - id: FR-832915
+    subject: codegen config fails on recursive valibot schema
+    tried: declaring the ruff key with a lazy recursive TOML table schema
+    stopped: Missing $ref pointer error; declared record(string, unknown) and validated in the section
+    created: 2026-12-09T11:01:23Z
