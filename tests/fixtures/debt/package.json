@@ -1,7 +1,4 @@
 {
   "name": "debt-fixture",
-  "type": "module",
-  "devDependencies": {
-    "eslint": "*"
-  }
+  "type": "module"
 }

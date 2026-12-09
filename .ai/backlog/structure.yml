@@ -490,3 +490,11 @@ entries:
     leads:
       - BL-2b0beb, BL-9a8829 and BL-c26bb7 record batiment gaps this work takes up; the index.ts default is marked @debt in src/batiment/roles/constants.ts
     created: 2026-12-08T22:35:39Z
+  - id: BL-57cf45
+    title: The commit gate reads debt markers of staged lines through its own comment regex, not each file's comment syntax
+    sites:
+      - src/workflows/gate/operations/listRelatedRecords.ts
+    want: staged markers read through readDebtStatement and the file's comment syntax
+    facts:
+      - "metalbrain debt reads markers through languages.comments since #1210 (src/tools/metalbrain/adapters/createProjectCommentLister.ts)"
+    created: 2026-12-09T00:56:42Z

@@ -142,3 +142,8 @@ entries:
     need: ship the new Definitions section to installed projects
     instead: Migrate note in .changeset/shared-definitions.md; marker added by hand in AGENTS.md
     created: 2026-12-06T11:35:45Z
+  - id: MI-781f2e
+    subject: shared set of files checks pass over
+    need: debt listing skips generated, fixtures, uncommitted
+    instead: listUncheckedGlobs in src/tools/metalbrain/adapters/createProjectCommentLister.ts
+    created: 2026-12-09T00:56:33Z

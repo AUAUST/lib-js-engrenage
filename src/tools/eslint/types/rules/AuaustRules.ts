@@ -49,7 +49,7 @@ export interface AuaustRules {
   /**
    * Write debt markers as `@debt <statement>` at the start of their own comment.
    */
-  "auaust/debt-markers"?: Rule<AuaustDebtMarkers>;
+  "auaust/debt-markers"?: Rule<[]>;
   /**
    * The JSDoc description of a declaration or member runs no more words than
    * its doc tier's cap for that position; reported up to `docs.overrun`
@@ -683,15 +683,6 @@ type AuaustCurly =
   | []
   | ["multi" | "multi-line" | "multi-or-nest"]
   | ["multi" | "multi-line" | "multi-or-nest", "consistent"];
-
-// ----- auaust/debt-markers -----
-type AuaustDebtMarkers =
-  | []
-  | [
-      {
-        list?: boolean;
-      },
-    ];
 
 // ----- auaust/logical-assignment-operators -----
 type AuaustLogicalAssignmentOperators = (

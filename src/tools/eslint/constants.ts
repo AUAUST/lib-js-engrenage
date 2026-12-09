@@ -22,11 +22,6 @@ export const anyFile = "**" satisfies Glob;
 export const pluginName = "auaust";
 
 /**
- * Tag opening a comment that records debt.
- */
-export const debtMarker = "@debt";
-
-/**
  * Prefix of the rules roles load, as `roles/<rule>`.
  */
 export const rolesPluginName = "roles";

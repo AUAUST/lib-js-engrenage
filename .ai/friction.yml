@@ -1540,3 +1540,8 @@ entries:
     tried: engrenage sync after adding project/languages, imported by modules sync loads
     stopped: sync failed resolving the new alias and unowned slot; seeded package.json imports, barrels and builtins by hand
     created: 2026-12-08T23:34:22Z
+  - id: FR-10397a
+    subject: sync cannot bootstrap a new domain
+    tried: engrenage sync after adding src/metalbrain/debt
+    stopped: directory import error; wrote index, barrel blocks and package.json aliases by hand
+    created: 2026-12-09T01:00:38Z

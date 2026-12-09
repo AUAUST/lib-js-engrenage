@@ -1,12 +1,15 @@
+import { listDebtMarkers } from "#metalbrain/debt";
 import { getRunContext } from "#nexus/cli";
 import { dataEntry, lineEntry } from "#nexus/reports";
-import { listDebtMarkers } from "#tools/eslint";
+import { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();
 
-  const markers = await listDebtMarkers(await loadRunConfig());
+  const markers = await listDebtMarkers(
+    createProjectCommentLister(await loadRunConfig()),
+  );
 
   const lines = markers.length === 0
     ? [lineEntry("No debt markers.")]

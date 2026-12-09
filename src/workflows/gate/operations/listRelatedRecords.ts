@@ -1,8 +1,8 @@
 import { backlog } from "#metalbrain/backlog/constants";
+import { debtMarker } from "#metalbrain/debt/constants";
 import { formatRecordTree } from "#metalbrain/kinds";
 import { findSimilarRecords } from "#metalbrain/records";
 import { renderDenseEntry } from "#nexus/reports";
-import { debtMarker } from "#tools/eslint/constants";
 import { readStagedChanges, type CommitMessage } from "#tools/git";
 import { commitSimilarityThreshold } from "#workflows/gate/constants";
 import type { LoadedConfig } from "#project/config";

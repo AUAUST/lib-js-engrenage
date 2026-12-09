@@ -31,6 +31,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  └─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
 ├─ metalbrain/  #metalbrain/…  facts < records < * < instructions < runtimes  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files and runtime hooks.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
+│  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ instructions*{builtins}  The instruction registry of sections, rules and skills built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, and hint at mechanical defects in their prose.
 │  │  └─ builtins  The built-in instruction entries: engrenage's own sections, rules, and skills with the agents they define.

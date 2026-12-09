@@ -6,7 +6,6 @@ export type * from "#tools/eslint/types/ConfigObject.ts";
 export type * from "#tools/eslint/types/ConfigWithExtends.ts";
 export type * from "#tools/eslint/types/ConventionSections.ts";
 export type * from "#tools/eslint/types/ConventionValues.ts";
-export type * from "#tools/eslint/types/DebtMarker.ts";
 export type * from "#tools/eslint/types/ModuleExport.ts";
 export type * from "#tools/eslint/types/Options.ts";
 export type * from "#tools/eslint/types/Plugin.ts";

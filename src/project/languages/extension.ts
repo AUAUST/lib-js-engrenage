@@ -7,8 +7,8 @@ import type { Extension } from "#project/config";
 
 /**
  * Owns the `languages.comments` slot, each language's comment syntax keyed by its
- * batiment name; its batiment language extension registers the `css`, `markdown`
- * and `yaml` languages, whose comment syntax it contributes.
+ * batiment name; its batiment language extension registers the `css`, `markdown`,
+ * `yaml`, `python` and `liquid` languages, whose comment syntax it contributes.
  */
 export default {
   name: "project/languages",

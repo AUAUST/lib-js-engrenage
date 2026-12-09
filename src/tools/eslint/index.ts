@@ -18,7 +18,6 @@ export { defineEffectConvention } from "#tools/eslint/operations/defineEffectCon
 export { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 export { fixWithEslint } from "#tools/eslint/operations/fixWithEslint.ts";
 export { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
-export { listDebtMarkers } from "#tools/eslint/operations/listDebtMarkers.ts";
 export { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
 export { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";
 export { loadEslint } from "#tools/eslint/operations/loadEslint.ts";

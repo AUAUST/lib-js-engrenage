@@ -44,12 +44,3 @@ entries:
     why: "a config load would otherwise import `tools/eslint`. Related: #616."
     done: "#331 injects the tools a run needs; then drop the loader."
     created: 2026-11-22T00:00:00Z
-  - id: BL-fea802
-    title: Liquid's comment syntax is contributed only where the shopify-theme preset is active, while its language registers everywhere
-    sites:
-      - src/tools/shopify
-      - AUAUST/lib-js-engrenage#1210
-      - AUAUST/lib-js-engrenage#1216
-    why: "#1213 Decisions 3 registers languages with no activation; a language fact contributed per scope leaves Liquid files outside the preset without comment syntax"
-    want: each language's comment syntax registered wherever the language is
-    created: 2026-12-08T23:42:19Z

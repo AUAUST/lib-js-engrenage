@@ -42,6 +42,14 @@ export const builtinLanguageExtension = freeze({
         name: "yaml",
         extensions: freeze([".yml", ".yaml"] as const),
       } as const),
+      freeze({
+        name: "python",
+        extensions: freeze([".py", ".pyi"] as const),
+      } as const),
+      freeze({
+        name: "liquid",
+        extensions: freeze([".liquid"] as const),
+      } as const),
     ] as const),
   }),
 } as const) satisfies LanguageExtension;
@@ -61,5 +69,13 @@ export const builtinCommentSyntaxes = freeze([
   freeze({
     name: "yaml",
     lineComment: "#",
+  } as const),
+  freeze({
+    name: "python",
+    lineComment: "#",
+  } as const),
+  freeze({
+    name: "liquid",
+    blockComment: freeze(["{% comment %}", "{% endcomment %}"] as const),
   } as const),
 ] as const) satisfies readonly CommentSyntaxEntry[];

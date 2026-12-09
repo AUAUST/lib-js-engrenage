@@ -16,10 +16,15 @@ afterEach(() => {
 });
 
 describe("metalbrain debt", { timeout: binaryTimeout }, () => {
-  test("prints one line per marker, ignoring malformed markers", async () => {
+  test("prints one line per marker of every language, ignoring malformed markers", async () => {
     const { messages } = await runDefinition(metalbrain, "debt");
 
     expect(messages).toStrictEqual([
+      {
+        level: "log",
+        text: "scripts/probe.py:1  probe marker",
+        data: undefined,
+      },
       {
         level: "log",
         text: "src/marked.ts:1  first marker in a source file",
@@ -37,6 +42,12 @@ describe("metalbrain debt", { timeout: binaryTimeout }, () => {
       {
         kind: "data",
         value: [
+          {
+            file: "scripts/probe.py",
+            line: 1,
+            column: 1,
+            statement: "probe marker",
+          },
           {
             file: "src/marked.ts",
             line: 1,

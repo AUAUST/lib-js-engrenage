@@ -189,7 +189,6 @@ eslint-conventions:
     - BL-761252
     - BL-8d4cf7
     - BL-1eadd2
-    - BL-27bff0
     - BL-9702f1
     - BL-119303
     - BL-58f13f
@@ -229,7 +228,6 @@ extensions:
     - BL-910442
     - BL-e81759
     - BL-58a0bd
-    - BL-fea802
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:
@@ -449,6 +447,7 @@ structure:
     - BL-c26bb7
     - BL-2b0beb
     - BL-bd05f0
+    - BL-57cf45
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

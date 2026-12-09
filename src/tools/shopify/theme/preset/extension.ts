@@ -1,7 +1,5 @@
 import {
-  liquidComments,
   liquidEnvironmentPreset,
-  liquidLanguage,
   liquidThemeKind,
   themeLayoutGlob,
   themeNamespaces,
@@ -38,19 +36,12 @@ function declareNamespaceOptionsKey(name: ThemeNamespace): KeyDeclaration {
  * Active in each scope selecting the `shopify-theme` preset; declares the theme's
  * top-level namespaces, owning the config keys of each, with the `liquid-theme`
  * namespace kind and environment preset, and owns Vite's theme assets when the
- * scope holds a theme layout; its batiment language extension registers the
- * `liquid` language in every scope, whose comment syntax it contributes.
+ * scope holds a theme layout.
  */
 export default {
   name: "tools/shopify/theme/preset",
   when: {
     preset: "shopify-theme",
-  },
-  batiment: {
-    name: "tools/shopify/theme/preset",
-    contributes: {
-      languages: [liquidLanguage],
-    },
   },
   owns: {
     // @debt the keys repeat the names `themeNamespaces` holds, since keys built from it type as a string record and erase every config key's section type
@@ -90,10 +81,9 @@ export default {
     },
   },
   contributes: {
-    "languages.comments": [liquidComments],
-    "namespaceKinds": [liquidThemeKind],
-    "environmentPresets": [liquidEnvironmentPreset],
-    "environments": themeNamespaces.map(({ name, title, preset }) => {
+    namespaceKinds: [liquidThemeKind],
+    environmentPresets: [liquidEnvironmentPreset],
+    environments: themeNamespaces.map(({ name, title, preset }) => {
       return {
         name,
         title,

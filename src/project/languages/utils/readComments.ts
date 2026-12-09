@@ -1,0 +1,85 @@
+import type { CommentSyntaxEntry } from "#project/languages/ports";
+import type { CodeComment } from "#project/languages/types";
+
+const whitespace = /\s/u;
+
+// @debt reads a delimiter inside a string literal as a comment when whitespace precedes it, since no language declares its string syntax
+/**
+ * The comments `content` holds in the comment syntax `syntax`, in order: each
+ * opening delimiter at the start of a line or after whitespace opens one, a line
+ * comment running to the end of its line and a block comment to its closing
+ * delimiter or the end of the content.
+ */
+export function readComments(
+  content: string,
+  { lineComment, blockComment }: CommentSyntaxEntry,
+): CodeComment[] {
+  const comments: CodeComment[] = [];
+
+  let line = 1;
+  let lineStart = 0;
+  let index = 0;
+
+  function push(open: string, end: number) {
+    comments.push({
+      line,
+      column: index - lineStart + 1,
+      text: content.slice(index + open.length, end),
+    });
+  }
+
+  function skipBlock(next: number) {
+    const skipped = content.slice(index, next);
+    const breaks = skipped.split("\n").length - 1;
+
+    if (breaks > 0) {
+      line += breaks;
+      lineStart = index + skipped.lastIndexOf("\n") + 1;
+    }
+
+    index = next;
+  }
+
+  while (index < content.length) {
+    const opens = index === lineStart || whitespace.test(content[index - 1]);
+
+    if (
+      opens &&
+      blockComment != null &&
+      content.startsWith(blockComment[0], index)
+    ) {
+      const [open, close] = blockComment;
+      const end = content.indexOf(close, index + open.length);
+
+      if (end === -1) {
+        push(open, content.length);
+
+        break;
+      }
+
+      push(open, end);
+
+      skipBlock(end + close.length);
+    } else if (
+      opens &&
+      lineComment != null &&
+      content.startsWith(lineComment, index)
+    ) {
+      const end = content.indexOf("\n", index);
+      const stop = end === -1 ? content.length : end;
+
+      push(lineComment, stop);
+
+      index = stop;
+    } else {
+      if (content[index] === "\n") {
+        line += 1;
+        lineStart = index + 1;
+      }
+
+      index += 1;
+    }
+  }
+
+  return comments;
+}

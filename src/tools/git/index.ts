@@ -29,6 +29,7 @@ export { listLocalFiles } from "#tools/git/operations/listLocalFiles.ts";
 export { listNestedIgnoreFiles } from "#tools/git/operations/listNestedIgnoreFiles.ts";
 export { listPartiallyStagedFiles } from "#tools/git/operations/listPartiallyStagedFiles.ts";
 export { listRemovedFiles } from "#tools/git/operations/listRemovedFiles.ts";
+export { listUnignoredFiles } from "#tools/git/operations/listUnignoredFiles.ts";
 export { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles.ts";
 export { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
 export { locateRepositoryRoot } from "#tools/git/operations/locateRepositoryRoot.ts";

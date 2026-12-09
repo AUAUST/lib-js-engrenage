@@ -19,7 +19,6 @@ export type {
   Convention,
   ConventionEntry,
   CoreRules,
-  DebtMarker,
   Delegate,
   Entity,
   ImportEdge,
