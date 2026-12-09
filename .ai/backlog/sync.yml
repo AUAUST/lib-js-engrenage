@@ -3,6 +3,7 @@ taps:
   - {id: BL-545a6d, at: 2026-11-25T13:28:22Z, note: "Recurred in the #916 walk on a moved module; friction FR-ff01d4 had three entries"}
   - {id: BL-545a6d, at: 2026-11-25T21:55:10Z, note: "again in #938: structure barrel"}
   - {id: BL-545a6d, at: 2026-12-03T17:12:30Z, note: a new sub-domain index left with empty barrels blocks sync until written by hand}
+  - {id: BL-61882c, at: 2026-12-09T16:10:29Z, note: "BL-09fde2 makes nexus the single owner of language identity, extensions and comment syntax"}
 entries:
   - id: BL-b3b18e
     title: Built-in `generate` targets run before extension ones, so one sync does not settle extension-generated domains

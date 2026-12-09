@@ -1,4 +1,6 @@
 purpose: "Project configuration contract: loading, environments, option shapes and list options."
+taps:
+  - {id: BL-c4dc2a, at: 2026-12-09T16:10:29Z, note: "BL-09fde2 makes nexus the single owner of language identity, extensions and comment syntax"}
 entries:
   - id: BL-c4dc2a
     title: Liquid and CSS are not languages engrenage knows.

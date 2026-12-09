@@ -54,3 +54,12 @@ entries:
       - Each slot's entry type joins Engrenage.Slots by a declare global block in its port module (e.g. src/project/languages/ports/ToolchainEntry.ts)
       - The bin, tests, scripts and tooling programs failed TS2353 on a tools extension contributing cli.commands until project/commands/extension.ts imported the port, marked @debt (#1218, e44d103ae)
     created: 2026-12-09T10:09:47Z
+  - id: BL-fa7ca6
+    title: The extension registry has no owner once nexus keeps only interop contracts
+    sites:
+      - src/nexus/extensions
+    why: Neither a language contract nor a CLI concern; engrenage, metalbrain and batiment hosts instantiate it
+    want: "A decision placing it: nexus, as the contract by which tools plug into each other, or another library"
+    leads:
+      - BL-c4f9e2 rescopes nexus; the registry is generic host machinery (src/nexus/extensions/.domain.json)
+    created: 2026-12-09T16:09:23Z

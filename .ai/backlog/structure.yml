@@ -11,6 +11,7 @@ taps:
   - {id: BL-c41c51, at: 2026-12-04T20:44:27Z, note: "Walk per-node roles never reach the entity index: lint misclassifies opt-in file roles (#1157)"}
   - {id: BL-8fcd05, at: 2026-12-04T20:44:28Z, note: Domain-level roles.enable (#1156) should share this field across config and metafiles}
   - {id: BL-c41c51, at: 2026-12-04T20:54:28Z, note: "Entity index now reads the walk roles per directory (NamespaceStructure.rolesIn, #1157), but still re-matches each file against them instead of reading roleFiles"}
+  - {id: BL-57cf45, at: 2026-12-09T16:10:29Z, note: "BL-09fde2 makes nexus the single owner of language identity, extensions and comment syntax"}
 entries:
   - id: BL-8a4f63
     title: Naming rules of the roles are broken by many modules (#141 findings).

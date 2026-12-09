@@ -3,6 +3,9 @@ taps:
   - {id: BL-9d2089, at: 2026-12-05T21:39:33Z, note: "BL-b9b869 asks which injected interfaces (Filesystem, FileFormatter, Prompter) are ports"}
   - {id: BL-315ef9, at: 2026-12-05T21:39:59Z, note: Machinery owns the file-editing port}
   - {id: BL-0c1548, at: 2026-12-05T21:39:59Z, note: Machinery owns the shell parser}
+  - {id: BL-3805e9, at: 2026-12-09T16:10:29Z, note: "User 2026-12-09: codegen generates syntax and writes to given paths, owning no location (BL-6f3fed); machinery owns system ports"}
+  - {id: BL-2f394a, at: 2026-12-09T16:10:29Z, note: "User 2026-12-09: machinery owns no locations; it operates on paths callers give, never discovering them"}
+  - {id: BL-c763c2, at: 2026-12-09T16:10:29Z, note: BL-ec2d64 wants script-facing process wrappers in extendo; boundary with this port to decide}
 entries:
   - id: BL-2f394a
     title: Create @auaust/machinery, the systems counterpart of @auaust/toolkit

@@ -1,6 +1,7 @@
 purpose: ESLint rules and conventions engrenage ships.
 taps:
   - {id: BL-38bbb2, at: 2026-12-04T21:10:46Z, note: The drop suggestion at importEffects.ts:41 is unreachable under the default scale}
+  - {id: BL-9702f1, at: 2026-12-09T16:10:29Z, note: "BL-618962: nexus convention toolkit would give every library one way to ship lint rules"}
 entries:
   - id: BL-577bde
     title: Lint rules type their nodes by cast

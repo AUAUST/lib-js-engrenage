@@ -111,25 +111,21 @@ claude-code:
 cli:
   purpose: Command definitions, registration and program runs.
   entries:
-    - BL-97905e
     - BL-dc8e50
     - BL-ab1893
     - BL-efac74
-    - BL-b46a5f
     - BL-58e88e
-    - BL-d71eff
     - BL-a84f98
     - BL-c99498
     - BL-333433
     - BL-4517f1
     - BL-207e60
-    - BL-88613a
-    - BL-4b05bb
-    - BL-f9b533
-    - BL-39f2f2
-    - BL-ae617b
     - BL-009837
     - BL-53a210
+codegen:
+  purpose: "The @auaust/codegen library: composable helpers generating syntax and writing it to paths a caller gives, never discovering or owning locations."
+  entries:
+    - BL-6f3fed
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
@@ -220,6 +216,22 @@ eslint:
   purpose: Upstream ESLint API limitations.
   entries:
     - BL-21a8d8
+extendo:
+  purpose: "The planned @auaust/extendo library: CLI programs, a lean lazy command router at its core and, under entries the core never loads, reporters, printers, scenarios, process and cross-language invocation and program discovery."
+  entries:
+    - BL-12ed49
+    - BL-9cac51
+    - BL-ec2d64
+    - BL-c1684b
+    - BL-730a4a
+    - BL-39f2f2
+    - BL-f9b533
+    - BL-88613a
+    - BL-b46a5f
+    - BL-d71eff
+    - BL-ae617b
+    - BL-97905e
+    - BL-4b05bb
 extensions:
   purpose: The extension registry and extension declarations.
   entries:
@@ -230,6 +242,7 @@ extensions:
     - BL-e81759
     - BL-58a0bd
     - BL-0bf1db
+    - BL-fa7ca6
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:
@@ -329,6 +342,12 @@ machinery:
     - BL-c763c2
     - BL-315ef9
     - BL-0c1548
+nexus:
+  purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
+  entries:
+    - BL-c4f9e2
+    - BL-09fde2
+    - BL-618962
 package-json:
   purpose: Published package contents and the `package.json` fields derived by the sync `package` target.
   entries:

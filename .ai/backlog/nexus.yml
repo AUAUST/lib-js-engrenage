@@ -1,0 +1,40 @@
+purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
+entries:
+  - id: BL-c4f9e2
+    title: Nexus hosts program-building domains outside an interop layer's scope
+    sites:
+      - src/nexus/.namespace.json
+      - src/nexus
+    why: Its purpose groups command definition, program runs, reporting and helpers, the scope leak engrenage had
+    want: Nexus purpose limited to the interop contracts AUAUST tools share; program-building domains leave for extendo
+    facts:
+      - src/nexus holds cli, extensions, reports and scenarios domains (src/nexus, 2026-12-09)
+      - "src/nexus/.namespace.json marks it debt: hosted outside engrenage's Compass pending a split"
+    leads:
+      - "User, 2026-12-09: nexus binds tools together; exact scope to decide, languages a first candidate"
+    created: 2026-12-09T16:08:58Z
+  - id: BL-09fde2
+    title: The language contract is split between batiment and engrenage
+    sites:
+      - src/batiment/languages
+      - src/project/languages
+    why: Each tool needing a language's identity, extensions or comment syntax reaches into batiment or engrenage for it
+    want: "Nexus defines languages once: identity, file extensions, comment syntax; batiment and engrenage build on it"
+    facts:
+      - batiment/languages owns language identity and registry (src/batiment/languages/.domain.json)
+      - project/languages owns comment syntax and toolchain commands per batiment name (src/project/languages/.domain.json)
+    leads:
+      - BL-61882c and BL-57cf45 record comment-syntax gaps a single owner would take up
+      - "Toolchain commands are orchestration: they likely stay in engrenage (user, 2026-12-09)"
+    created: 2026-12-09T16:09:08Z
+  - id: BL-618962
+    title: No shared toolkit creates lint and format conventions, so each library would ship rules its own way
+    sites:
+      - src/tools/eslint/conventions
+      - src/tools/prettier/conventions
+    why: Engrenage, toolkit, machinery and extendo should each provide lint rules alike
+    want: Nexus provides the generic concepts of linting and formatting and a convention-creation toolkit; it never lints or formats
+    leads:
+      - "User, 2026-12-09: nexus owns the concept and contract, the tools run them"
+      - BL-9702f1 needs extensions to attach lint rules, a consumer of this contract
+    created: 2026-12-09T16:09:11Z

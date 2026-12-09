@@ -1,0 +1,13 @@
+purpose: "The @auaust/codegen library: composable helpers generating syntax and writing it to paths a caller gives, never discovering or owning locations."
+entries:
+  - id: BL-6f3fed
+    title: "Create @auaust/codegen: composable syntax generation and writes to caller-given paths"
+    sites:
+      - src/foundation/blocks
+    why: Engrenage manages generated files through local helpers; a library would serve every tool generating code
+    want: Composable helpers generating syntax and writing it to given paths, never discovering or owning locations
+    facts:
+      - foundation/blocks holds composable content blocks for generated files (src/foundation/blocks/.domain.json)
+    leads:
+      - BL-3805e9 weighs merging codegen with machinery; BL-09fde2 would give it comment syntax through nexus
+    created: 2026-12-09T16:10:00Z

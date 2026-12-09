@@ -1,0 +1,118 @@
+purpose: "The planned @auaust/extendo library: CLI programs, a lean lazy command router at its core and, under entries the core never loads, reporters, printers, scenarios, process and cross-language invocation and program discovery."
+entries:
+  - id: BL-12ed49
+    title: Create @auaust/extendo from nexus's program-building domains
+    sites:
+      - src/nexus/cli
+      - src/nexus/reports
+      - src/nexus/scenarios
+    why: A CLI is a self-contained project; extendo would build on nexus contracts and standardise what programs share
+    want: Extendo owns command definition, program runs, reporting and output scenarios; nexus keeps none of them
+    facts:
+      - src/nexus/.namespace.json marks the program-building tooling debt pending a split
+    leads:
+      - BL-c4f9e2 rescopes nexus; BL-efac74 records what split CLIs still need from engrenage
+    created: 2026-12-09T16:09:26Z
+  - id: BL-9cac51
+    title: Extendo's core entry bundles reporters, printers, scenarios and discovery with the router
+    sites:
+      - src/nexus/cli/entry.ts
+    why: Every program pays for features it may not use; the core should stay a lean, composable, fast and lazy router
+    want: The core entry exports the router alone; reporters, printers, scenarios and discovery each ship under an entry the core never loads
+    facts:
+      - future/nexus/cli's entry exports directorySource, createReporter, printers and nexusScenarios beside program and runProgram (src/nexus/cli/entry.ts)
+    created: 2026-12-09T16:09:39Z
+  - id: BL-ec2d64
+    title: Scripts hand-roll invocation, spawning and output capture over Node built-ins
+    sites:
+      - src/foundation/processes
+    why: A program script should spawn sub-processes, capture or swallow stdout and stderr and read its invocation conveniently
+    want: An extendo entry wrapping invocation and sub-processes for programs, apart from the core
+    leads:
+      - BL-c763c2 gives machinery the swappable processes port; boundary with this entry to decide
+      - BL-77fd05 records process errors dropping captured stderr
+    created: 2026-12-09T16:09:42Z
+  - id: BL-c1684b
+    title: Programs cannot invoke programs written in other languages, Python first
+    sites:
+      - src/tools/uv
+      - src/tools/pytest
+    why: Engrenage should compose a few high-level tools instead of wiring each foreign-language run itself
+    want: An extendo entry invoking other languages' programs, Python scripts first
+    leads:
+      - "User, 2026-12-09: so engrenage only composes high-level tools"
+    created: 2026-12-09T16:09:44Z
+  - id: BL-730a4a
+    title: Program discovery takes no conventions the caller passes
+    sites:
+      - src/nexus/cli/operations/directorySource.ts
+    why: Which directory holds programs, and their layout, are conventions only engrenage and batiment enforce; BL-9cac51 moves discovery out of the core
+    want: An extendo discovery entry finding programs in a directory the caller names, optionally by conventions the caller passes; never a fixed directory such as scripts/
+    facts:
+      - directorySource takes its directory from the caller (src/nexus/cli/operations/directorySource.ts)
+      - Engrenage resolves the scripts directories through its scripts environment (src/tools/nexus/operations/scriptsSource.ts:21)
+    created: 2026-12-09T16:09:47Z
+  - id: BL-39f2f2
+    title: Extendo split needs foundation filesystem, modules and processes pieces
+    sites:
+      - src/nexus/cli/operations/directorySource.ts:9
+    want: nexus imports no foundation module its split package cannot carry
+    leads:
+      - "nexus imported #foundation/filesystem, #foundation/modules, #foundation/processes and #types (import scan, 2026-12-04)"
+    created: 2026-12-04T10:14:40Z
+  - id: BL-f9b533
+    title: Program-load failures are reported by engrenage loader instead of nexus launch
+    sites:
+      - src/workflows/cli/operations/loadEngrenageProgram.ts:20
+      - src/nexus/cli/launch/operations/launch.ts
+    want: launch reports a failing load with the program debug variable and an explain hook
+    leads:
+      - loadEngrenageProgram failure handling used only nexus and foundation APIs (analyser read, 2026-12-04)
+    created: 2026-12-04T10:14:40Z
+  - id: BL-88613a
+    title: nexus/cli lacks a declaration for an argument given positionally or as a flag
+    sites:
+      - bin/metalbrain/backlog/index.ts
+    want: nexus/cli owns the form once a second command group needs it
+    leads:
+      - pickForm and requireForm implemented it in bin for the backlog commands only (MI-8a21ab, before 2026-12-06)
+    created: 2026-12-03T17:59:55Z
+  - id: BL-b46a5f
+    title: A command defined through another nexus/cli module instance cannot read the run context
+    sites:
+      - src/nexus/cli/operations/runContext.ts:1
+    why: Registration symbols are shared by key, but each module instance holds its own AsyncLocalStorage, so getRunContext from the second instance throws and its abort check is skipped
+    want: The run context reachable from every module instance of the entry
+    created: 2026-11-26T14:40:01Z
+  - id: BL-d71eff
+    title: "The engine's usage errors suggest less than Commander did: no suggestion for a transposed command name or an inline value on a boolean flag"
+    sites:
+      - src/nexus/cli/utils/suggestName.ts:1
+    why: batiment mpa suggested map on Commander, prints none now; map --check=x suggested --check, now only unknown option '--check=x'
+    want: Suggestions catching transpositions and a boolean flag given an inline value
+    created: 2026-11-27T17:01:18Z
+  - id: BL-ae617b
+    title: "Help has no overview mode: every argument of every command is listed"
+    sites:
+      - src/nexus/cli
+    why: Help is the command list agents choose from (#1195 Decision 2)
+    want: An overview mode listing only the description and consider line of a chosen set of commands, likely every root command; depth to decide
+    leads:
+      - "User, 2026-12-06: listing every argument and option of every command is noise, the wrong granularity for choosing a command"
+    created: 2026-12-06T13:04:03Z
+  - id: BL-97905e
+    title: The abort signal stops a run only where its action checks it
+    sites:
+      - src/nexus/cli/operations/executeProgram.ts:45
+    why: past the check before an action loads, prompts, config loads and writes ignore the abort signal
+    want: the signal honoured by prompts, loads and writes
+    created: 2026-11-22T00:00:00Z
+  - id: BL-4b05bb
+    title: JSON output of a tree drops its node tags, so `backlog list --output json` prints titles without entry IDs
+    sites:
+      - src/nexus/reports/adapters/jsonPrinter.ts
+      - bin/metalbrain/backlog/actions/list.ts
+    want: JSON tree nodes carry their tag, so a consumer can address each listed entry
+    leads:
+      - "`backlog list coding-style --output json` printed nodes holding only label and children; the human tree showed each ID as a tag (run 2026-12-03)"
+    created: 2026-12-03T18:39:56Z

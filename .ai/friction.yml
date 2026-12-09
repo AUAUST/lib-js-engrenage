@@ -105,6 +105,7 @@ taps:
   - {id: FR-ebc3e0, at: 2026-12-09T12:23:43Z, note: planning issue check reference form}
   - {id: FR-ebc3e0, at: 2026-12-09T12:36:01Z, note: "met again by the #1225 worker"}
   - {id: FR-5a66c1, at: 2026-12-09T12:52:11Z, note: jscpd step silent until scratch project declared jscpd; reran after symlinking it}
+  - {id: FR-fdcc37, at: 2026-12-09T16:10:43Z, note: zsh equals-word expansion}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1586,3 +1587,13 @@ entries:
     tried: pnpm metalbrain friction add piped to head -0 to silence it
     stopped: head errored and the add ran, leaving a stray entry; closed it
     created: 2026-12-09T13:07:45Z
+  - id: FR-7a63d3
+    subject: zsh unsplit command variable
+    tried: chained metalbrain commands through an unquoted $m variable
+    stopped: zsh passed it as one word; reran with literal words
+    created: 2026-12-09T16:10:38Z
+  - id: FR-0eb465
+    subject: offline install missing metadata
+    tried: pnpm install --offline after workspace change
+    stopped: cache lacked @babel/traverse metadata; --prefer-offline --frozen-lockfile worked
+    created: 2026-12-09T16:10:38Z
