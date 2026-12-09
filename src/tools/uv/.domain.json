@@ -1,0 +1,3 @@
+{
+  "purpose": "Run Python projects through uv: the `uv` command, its toolchain entry and the environments and bytecode caches it leaves uncommitted."
+}

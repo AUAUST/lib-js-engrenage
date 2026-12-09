@@ -28,4 +28,11 @@ export type ExtensionActivation =
        * Dotted path of a config key that must resolve to `true`.
        */
       readonly config: string;
+    }
+  | {
+      /**
+       * Language an active environment of the project must select, as its batiment
+       * language extension names it.
+       */
+      readonly language: string;
     };

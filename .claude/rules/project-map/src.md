@@ -59,7 +59,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ format*  Formatting contracts shared by tool adapters.
 │  ├─ gate  Contract of the steps the gate runs.
 │  ├─ generators  Declare each scope's code generators, with the input globs triggering them and the output globs they write, and run them before the gate's steps read their output.
-│  ├─ languages  Engrenage's facts about each registered language, keyed by its batiment name: its comment syntax, and the generic languages no tool registers.
+│  ├─ languages  Engrenage's facts about each registered language, keyed by its batiment name: its comment syntax and the engrenage commands running its toolchain, and the generic languages no tool registers.
 │  ├─ package*  Read and synchronize the project package manifest.
 │  ├─ presets  Project presets and their resolved traits.
 │  ├─ roles*  Contribute the generic role presets and own the `roles` slot.
@@ -99,6 +99,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ tsdown*  Configure package bundling and packaging validation.
 │  ├─ typescript*{tsc}  Configure and run TypeScript checks.
 │  │  └─ tsc  Run the TypeScript compiler.
+│  ├─ uv  Run Python projects through uv: the `uv` command, its toolchain entry and the environments and bytecode caches it leaves uncommitted.
 │  ├─ vite*  Configure application builds and development servers.
 │  ├─ vitest*  Configure and run source and distribution tests.
 │  └─ vscode*  Configure editor settings and extension recommendations.

@@ -13,6 +13,12 @@ export async function isExtensionActive(
     return (await readConfigPath(config, when.config)) === true;
   }
 
+  if ("language" in when) {
+    const languages = await config.resolve("environments.languages");
+
+    return languages.includes(when.language);
+  }
+
   if (
     when.preset !== undefined &&
     (await config.input("preset")) !== when.preset

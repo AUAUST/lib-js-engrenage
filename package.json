@@ -366,6 +366,8 @@
     "#tools/typescript/tsc/constants": "./src/tools/typescript/tsc/constants.ts",
     "#tools/typescript/tsc/extension": "./src/tools/typescript/tsc/extension.ts",
     "#tools/typescript/types": "./src/tools/typescript/types/index.ts",
+    "#tools/uv/constants": "./src/tools/uv/constants.ts",
+    "#tools/uv/extension": "./src/tools/uv/extension.ts",
     "#tools/vite": "./src/tools/vite/index.ts",
     "#tools/vite/config/defineViteConfig": "./src/tools/vite/config/defineViteConfig.ts",
     "#tools/vite/constants": "./src/tools/vite/constants.ts",

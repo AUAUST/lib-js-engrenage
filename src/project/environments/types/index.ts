@@ -12,6 +12,7 @@ export type * from "#project/environments/types/EnvironmentGlobals.ts";
 export type * from "#project/environments/types/EnvironmentLanguage.ts";
 export type * from "#project/environments/types/Execution.ts";
 export type * from "#project/environments/types/ExecutionGlobals.ts";
+export type * from "#project/environments/types/ForeignNamespace.ts";
 export type * from "#project/environments/types/GlobalsFactory.ts";
 export type * from "#project/environments/types/LanguageExtensions.ts";
 export type * from "#project/environments/types/LanguageFileMatcher.ts";

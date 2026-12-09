@@ -324,6 +324,8 @@
     "#tools/typescript/tsc/constants",
     "#tools/typescript/tsc/extension",
     "#tools/typescript/types",
+    "#tools/uv/constants",
+    "#tools/uv/extension",
     "#tools/vite",
     "#tools/vite/config/defineViteConfig",
     "#tools/vite/constants",

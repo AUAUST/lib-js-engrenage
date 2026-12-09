@@ -102,6 +102,8 @@ taps:
   - {id: FR-990e2d, at: 2026-12-09T09:15:58Z, note: barrel export missing before sync}
   - {id: FR-6fe7ad, at: 2026-12-09T09:23:47Z, note: header line on closed issue draft}
   - {id: FR-fdcc37, at: 2026-12-09T09:40:54Z, note: zsh equals-word expansion}
+  - {id: FR-0a4742, at: 2026-12-09T09:59:45Z, note: "lazyLoading eslint definer case timed out under gate --worktree, passed alone (#1211)"}
+  - {id: FR-c17a58, at: 2026-12-09T09:59:51Z, note: issue check reference form}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

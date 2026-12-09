@@ -11,6 +11,10 @@ export function explainInactive({ when }: Extension): string | undefined {
     return `set ${when.config} to true`;
   }
 
+  if ("language" in when) {
+    return `add an environment selecting ${when.language}`;
+  }
+
   const steps = assemble(
     when.preset !== undefined && [`select preset ${when.preset}`],
     "installed" in when && [`install ${when.installed}`],

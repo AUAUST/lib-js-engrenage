@@ -1,0 +1,26 @@
+import type { Directories, Globs } from "#types";
+
+/**
+ * An active top-level namespace of the `foreign` kind level: another
+ * toolchain's project.
+ */
+export interface ForeignNamespace {
+  readonly name: string;
+  /**
+   * The root-relative directory of the scope placing it, `.` for the root.
+   */
+  readonly scope: string;
+  /**
+   * Its directories, from the project root, which its tools run from.
+   */
+  readonly dirs: Directories;
+  /**
+   * Globs, from the project root, of its files.
+   */
+  readonly globs: Globs;
+  /**
+   * The names of the languages its environment registration selects; empty for
+   * a namespace no registration places.
+   */
+  readonly languages: readonly string[];
+}

@@ -35,6 +35,7 @@ export { default as toolsShopifyThemePreset } from "#tools/shopify/theme/preset/
 export { default as toolsTsdown } from "#tools/tsdown/extension";
 export { default as toolsTypescript } from "#tools/typescript/extension";
 export { default as toolsTypescriptTsc } from "#tools/typescript/tsc/extension";
+export { default as toolsUv } from "#tools/uv/extension";
 export { default as toolsVite } from "#tools/vite/extension";
 export { default as toolsVitest } from "#tools/vitest/extension";
 export { default as toolsVscode } from "#tools/vscode/extension";

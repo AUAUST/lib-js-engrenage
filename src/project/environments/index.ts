@@ -47,7 +47,7 @@ export { createLanguageFileMatcher } from "#project/environments/operations/crea
 export { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
 export { discoverEnvironment } from "#project/environments/operations/discoverEnvironment.ts";
 export { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
-export { listForeignNamespaceGlobs } from "#project/environments/operations/listForeignNamespaceGlobs.ts";
+export { listForeignNamespaces } from "#project/environments/operations/listForeignNamespaces.ts";
 export { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
 export { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
 export { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
@@ -74,6 +74,7 @@ export { dataSection } from "#project/environments/config/sections/dataSection.t
 export { defineSection } from "#project/environments/config/sections/defineSection.ts";
 export { environmentClaimsSection } from "#project/environments/config/sections/environmentClaimsSection.ts";
 export { environmentGlobalsSection } from "#project/environments/config/sections/environmentGlobalsSection.ts";
+export { environmentLanguagesSection } from "#project/environments/config/sections/environmentLanguagesSection.ts";
 export { environmentPresetsSection } from "#project/environments/config/sections/environmentPresetsSection.ts";
 export { environmentsSection } from "#project/environments/config/sections/environmentsSection.ts";
 export { environmentTsconfigsSection } from "#project/environments/config/sections/environmentTsconfigsSection.ts";

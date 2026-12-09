@@ -204,6 +204,16 @@ export default {
           return fillEnvironmentMap;
         },
       },
+      {
+        name: "foreign-map",
+        async load() {
+          const {
+            fillForeignMap,
+          } = await import("#project/structure/operations/fillForeignMap.ts");
+
+          return fillForeignMap;
+        },
+      },
     ],
     "agents.rules": [
       {
