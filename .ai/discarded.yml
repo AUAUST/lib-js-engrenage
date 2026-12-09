@@ -1184,3 +1184,8 @@ entries:
       - "toolkit 0.9.0 CHANGELOG: natural orders by code unit"
       - src/tools/typescript/utils/compareNaturally.ts imports natural-orderby
     created: 2026-12-06T17:42:04Z
+  - id: DS-6dfa1b
+    subject: slot entry schema typed with port output
+    need: anchor cli.commands augmentation from project/commands
+    reason: auaust/readonly-constants and exactOptionalPropertyTypes reject StandardSchemaV1<unknown, CommandContribution>
+    created: 2026-12-09T09:50:35Z

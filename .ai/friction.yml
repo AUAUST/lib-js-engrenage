@@ -100,6 +100,8 @@ taps:
   - {id: FR-e392f7, at: 2026-12-08T23:06:38Z, note: importEffects test timeout under concurrent gate}
   - {id: FR-0a4742, at: 2026-12-08T23:17:12Z, note: test timeout under gate load}
   - {id: FR-990e2d, at: 2026-12-09T09:15:58Z, note: barrel export missing before sync}
+  - {id: FR-6fe7ad, at: 2026-12-09T09:23:47Z, note: header line on closed issue draft}
+  - {id: FR-fdcc37, at: 2026-12-09T09:40:54Z, note: zsh equals-word expansion}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1551,3 +1553,13 @@ entries:
     tried: read namespaces from config scopes key
     stopped: undefined; used structure.context discover tree
     created: 2026-12-09T09:15:53Z
+  - id: FR-c17a58
+    subject: issue check ref form
+    tried: check with owner/repo#n from brief
+    stopped: "only #n accepted; used #1211"
+    created: 2026-12-09T09:24:36Z
+  - id: FR-09b6ba
+    subject: slot augmentation missing in non-src programs
+    tried: contributing cli.commands from a tools extension
+    stopped: TS2353 in bin/tests/scripts programs; port imported from the slot owner's extension.ts
+    created: 2026-12-09T09:50:34Z

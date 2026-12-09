@@ -147,3 +147,8 @@ entries:
     need: debt listing skips generated, fixtures, uncommitted
     instead: listUncheckedGlobs in src/tools/metalbrain/adapters/createProjectCommentLister.ts
     created: 2026-12-09T00:56:33Z
+  - id: MI-14d50b
+    subject: tool-contributable cli.commands slot port
+    need: tools/uv contributing its uv command
+    instead: contribution left failing typecheck, src/tools/uv/extension.ts
+    created: 2026-12-09T09:35:51Z

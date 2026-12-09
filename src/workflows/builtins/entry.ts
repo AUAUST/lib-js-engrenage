@@ -2,6 +2,7 @@
 
 export { default as projectBuild } from "#project/build/extension";
 export { default as projectCache } from "#project/cache/extension";
+export { default as projectCommands } from "#project/commands/extension";
 export { default as projectConfig } from "#project/config/extension";
 export { default as projectDocs } from "#project/docs/extension";
 export { default as projectEnvironments } from "#project/environments/extension";
