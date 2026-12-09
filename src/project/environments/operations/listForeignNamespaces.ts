@@ -1,4 +1,4 @@
-import { flatMap, map } from "@auaust/toolkit/array";
+import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
@@ -7,7 +7,8 @@ import type { ForeignNamespace } from "#project/environments/types";
 
 /**
  * Lists every scope's active top-level namespaces whose kind is of level
- * `foreign`, with the languages the environment registration placing each selects.
+ * `foreign`, with the languages the environment registration placing each
+ * selects and their extensions.
  */
 export async function listForeignNamespaces(
   config: ConfigResolver,
@@ -56,6 +57,13 @@ export async function listForeignNamespaces(
             ...namespace.rootFiles,
           ]),
           languages: freeze(map(languages, (language) => language.name)),
+          extensions: freeze(
+            toDeduplicated(
+              flatMap(languages, (language) => {
+                return language.extensions;
+              }),
+            ),
+          ),
         });
       }),
     ),

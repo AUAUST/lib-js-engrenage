@@ -4,8 +4,10 @@ import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { entrypoint, index, utils } from "#project/roles";
 import { runSync, settleChanges } from "#project/sync";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { createGitRepository } from "#tests/utils/createGitRepository.ts";
 import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
 import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles.ts";
 import { reportClones } from "#tools/jscpd/operations/reportClones.ts";
 import { resolveJscpdArguments } from "#tools/jscpd/operations/resolveJscpdArguments.ts";
 
@@ -48,6 +50,56 @@ function createRepository() {
 }
 
 describe("reportClones", { timeout: binaryTimeout }, () => {
+  test("reports clones between a foreign namespace's Python files, leaving out uncommitted and ignored ones", async () => {
+    const pythonSource = `def total(values):
+    result = 0
+    for value in values:
+        if value > 10:
+            result += value * 2
+        else:
+            result -= value / 3
+    count = len(values)
+    final = result + count
+    if final > 100:
+        return final - 100
+    return final
+`;
+
+    const { project } = await createGitRepository(
+      {
+        "package.json": JSON.stringify({
+          name: "project",
+          type: "module",
+          devDependencies: { jscpd: "*" },
+        }),
+        ".gitignore": "node_modules\nfonts/out/\n",
+        "engrenage.config.ts": `export default {
+  environments: { fonts: { preset: "foreign", languages: ["python"], dirs: ["fonts"], purpose: "Builds the fonts." } },
+};\n`,
+        "fonts/first.py": pythonSource,
+        "fonts/.venv/lib/site.py": pythonSource,
+        "fonts/tools/__pycache__/first.py": pythonSource,
+        "fonts/out/copy.py": pythonSource,
+      },
+      ["jscpd"],
+    );
+
+    project.write("fonts/second.py", pythonSource);
+
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
+
+    expect(await listScannedFiles(config)).toEqual([
+      "fonts/first.py",
+      "fonts/second.py",
+    ]);
+
+    expect(await reportClones(config, { files: ["fonts/second.py"] })).toMatch(
+      /fonts\/first\.py:1-12 ~ fonts\/second\.py:1-12/,
+    );
+  });
+
   test("reports only the new clones of the changed files", async () => {
     const { project } = await createRepository();
 

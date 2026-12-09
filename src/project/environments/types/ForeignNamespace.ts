@@ -23,4 +23,9 @@ export interface ForeignNamespace {
    * a namespace no registration places.
    */
   readonly languages: readonly string[];
+  /**
+   * The file extensions of the languages it selects, dot included, as the
+   * registration's language options set them.
+   */
+  readonly extensions: readonly string[];
 }

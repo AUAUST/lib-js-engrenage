@@ -6,6 +6,7 @@ taps:
   - {id: MI-fe3006, at: 2026-12-06T05:36:17Z, note: "again in 1173 merger review: per-release checkChangesetSummary scratch script"}
   - {id: MI-c8689f, at: 2026-12-06T05:36:18Z, note: "again in 1173 merger review: hashes and Migrate notes compared per release against range base"}
   - {id: MI-6d327a, at: 2026-12-06T12:53:55Z, note: moved to src/nexus/cli/utils/splitSettled.ts}
+  - {id: MI-781f2e, at: 2026-12-09T10:32:59Z, note: jscpd listScannedFiles also derives uncommitted resource globs for foreign namespaces}
 entries:
   - id: MI-3ab438
     subject: commander invocation chaining

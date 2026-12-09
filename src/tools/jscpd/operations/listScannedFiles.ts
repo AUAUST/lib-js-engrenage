@@ -1,10 +1,61 @@
 import { matchesGlob } from "node:path";
 
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, flatMap, toDeduplicated } from "@auaust/toolkit/array";
 
+import { findFileExtension } from "#batiment/languages";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
-import type { Files } from "#types";
+import { listForeignNamespaces } from "#project/environments";
+import { listUnignoredFiles } from "#tools/git";
+import type { Files, Globs } from "#types";
 
+/**
+ * The files of the active foreign namespaces written in a language each selects,
+ * but those Git ignores and those in `uncommitted`.
+ */
+async function listForeignFiles(
+  config: LoadedConfig,
+  uncommitted: Globs,
+): Promise<Files> {
+  const namespaces = await listForeignNamespaces(config);
+
+  const scanned = namespaces.filter(({ extensions }) => extensions.length > 0);
+
+  if (scanned.length === 0) {
+    return [];
+  }
+
+  const { root, filesystem } = config.context;
+
+  const [unignored, candidates] = await Promise.all([
+    listUnignoredFiles(root),
+    filesystem.glob(
+      flatMap(scanned, ({ globs }) => globs),
+      { exclude: uncommitted },
+    ),
+  ]);
+
+  const tracked = new Set(unignored);
+
+  return candidates.filter((file) => {
+    return (
+      tracked.has(file) &&
+      scanned.some(({ globs, extensions }) => {
+        // @debt matches any selected extension the file ends with, where `LanguageRegistry.languageOf` picks the language of its longest registered one (BL-61882c)
+        return (
+          findFileExtension(file, extensions) !== undefined &&
+          globs.some((glob) => matchesGlob(file, glob))
+        );
+      })
+    );
+  });
+}
+
+/**
+ * The files jscpd scans: those of every environment and those of each active
+ * foreign namespace in the languages it selects, which jscpd reads by its own
+ * formats, but generated files, fixtures, barrels and the files Git ignores or
+ * engrenage leaves uncommitted in foreign namespaces.
+ */
 export async function listScannedFiles(config: LoadedConfig): Promise<Files> {
   const [
     files,
@@ -19,12 +70,17 @@ export async function listScannedFiles(config: LoadedConfig): Promise<Files> {
     barrels != null && listLocationGlobs(barrels),
   );
 
-  const candidates = await config.context.filesystem.glob([
-    ...files.published,
-    ...files.private,
+  const uncommitted = flatMap(
+    resources.list({ committed: false }),
+    ({ location }) => listLocationGlobs(location),
+  );
+
+  const [environments, foreign] = await Promise.all([
+    config.context.filesystem.glob([...files.published, ...files.private]),
+    listForeignFiles(config, uncommitted),
   ]);
 
-  return candidates.filter((file) => {
+  return toDeduplicated([...environments, ...foreign]).filter((file) => {
     return !excluded.some((glob) => matchesGlob(file, glob));
   });
 }
