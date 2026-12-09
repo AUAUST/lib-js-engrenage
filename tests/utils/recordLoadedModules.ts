@@ -21,8 +21,13 @@ registerHooks({
 });
 `;
 
+/**
+ * The URLs of the modules a fresh Node process loads while running `script`,
+ * after running `setup`, whose loaded modules it leaves out, in that process.
+ */
 export async function recordLoadedModules(
   script: string,
+  setup = "",
 ): Promise<readonly string[]> {
   const { stdout } = await promisify(execFile)(
     process.execPath,
@@ -31,7 +36,7 @@ export async function recordLoadedModules(
       `data:text/javascript,${encodeURIComponent(recorder)}`,
       "--input-type=module",
       "--eval",
-      `${script}\nprocess.stdout.write(JSON.stringify(globalThis.${loadedKey}));\n`,
+      `${setup}\nglobalThis.${loadedKey}.length = 0;\n${script}\nprocess.stdout.write(JSON.stringify(globalThis.${loadedKey}));\n`,
     ],
     { cwd: repositoryRoot, maxBuffer: 64 * 1024 * 1024 },
   );

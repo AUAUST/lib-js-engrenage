@@ -31,3 +31,13 @@ entries:
     leads:
       - toolkit ci:check called the removed engrenage structure while sync --check and gate --all passed (toolkit 080f9e7f)
     created: 2026-12-06T10:50:55Z
+  - id: BL-4063ba
+    title: "Offline install in a fresh worktree fails: the lockfile pins pnpm 12.16.1 while 12.26.0 runs"
+    sites:
+      - pnpm-lock.yaml
+    want: Worktree dispatches install offline from the lockfile
+    facts:
+      - pnpm-lock.yaml packageManagerDependencies resolves pnpm 12.16.1; package.json devEngines asks ^12.16.1; checked 2026-12-09
+    leads:
+      - "Walk of #1213, 2026-12-09: pnpm install --offline in a worktree failed on pnpm 12.26.0 platform binaries missing from the lockfile"
+    created: 2026-12-09T11:55:20Z

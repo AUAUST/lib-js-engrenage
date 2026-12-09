@@ -98,15 +98,10 @@ taps:
   - {id: FR-98ed18, at: 2026-12-08T21:57:23Z, note: grep --include unquoted glob in zsh}
   - {id: FR-e8854b, at: 2026-12-08T22:29:08Z, note: web-fetch brief missing Thoroughness line}
   - {id: FR-e392f7, at: 2026-12-08T23:06:38Z, note: importEffects test timeout under concurrent gate}
-  - {id: FR-0a4742, at: 2026-12-08T23:17:12Z, note: test timeout under gate load}
   - {id: FR-990e2d, at: 2026-12-09T09:15:58Z, note: barrel export missing before sync}
   - {id: FR-6fe7ad, at: 2026-12-09T09:23:47Z, note: header line on closed issue draft}
   - {id: FR-fdcc37, at: 2026-12-09T09:40:54Z, note: zsh equals-word expansion}
-  - {id: FR-0a4742, at: 2026-12-09T09:59:45Z, note: "lazyLoading eslint definer case timed out under gate --worktree, passed alone (#1211)"}
   - {id: FR-c17a58, at: 2026-12-09T09:59:51Z, note: issue check reference form}
-  - {id: FR-0a4742, at: 2026-12-09T10:24:46Z, note: "#1220 worktree gate: importEffects case timed out at 5 s, passed alone"}
-  - {id: FR-0a4742, at: 2026-12-09T11:01:29Z, note: vitest 5s timeouts under worktree gate}
-  - {id: FR-0a4742, at: 2026-12-09T11:12:04Z, note: "builtins lazy-value test takes 4.9s beside lazyLoading at base f37b4c249 too; commit gate refused #1222 twice"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1358,11 +1353,6 @@ entries:
     tried: flatMap returning [] or [entry] in listRecords
     stopped: lint rejected; split into filter and map
     created: 2026-12-05T10:07:35Z
-  - id: FR-b5a6db
-    subject: sync needs config imports it generates
-    tried: engrenage sync after upgrading toolkit from 0.14
-    stopped: "config import of #tooling aliases failed before sync could write them; added the aliases by hand first"
-    created: 2026-12-05T20:43:13Z
   - id: FR-75bb19
     subject: backlog fact word cap
     tried: one fact holding two findings
@@ -1513,11 +1503,6 @@ entries:
     tried: engrenage migrations after upgrading toolkit to 0.9.0
     stopped: compose.getter removed, CLI and hooks crashed; read node_modules CHANGELOG directly
     created: 2026-12-06T17:42:05Z
-  - id: FR-0a4742
-    subject: hashTrees test timeout under gate load
-    tried: engrenage gate --worktree
-    stopped: worktree hash test hit 5s timeout; passes alone in 3s
-    created: 2026-12-06T17:47:30Z
   - id: FR-00a278
     subject: toolkit toArray generic result
     tried: toArray on MaybeArray<Item> | undefined with generic Item
@@ -1538,16 +1523,6 @@ entries:
     tried: "dispatched #1214 after its own check passed"
     stopped: hook refused on ancestor Planning; moved plan Planning to items, backlog
     created: 2026-12-08T22:36:44Z
-  - id: FR-cebd2a
-    subject: new domain alias missing before sync
-    tried: ran engrenage sync after importing a new batiment domain
-    stopped: "sync loads config through the missing #alias; added package.json imports by hand, then synced"
-    created: 2026-12-08T23:06:33Z
-  - id: FR-642007
-    subject: sync needs imports map of new domain
-    tried: engrenage sync after adding project/languages, imported by modules sync loads
-    stopped: sync failed resolving the new alias and unowned slot; seeded package.json imports, barrels and builtins by hand
-    created: 2026-12-08T23:34:22Z
   - id: FR-10397a
     subject: sync cannot bootstrap a new domain
     tried: engrenage sync after adding src/metalbrain/debt

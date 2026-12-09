@@ -91,6 +91,35 @@ describe("runGateTests", () => {
     ]);
   });
 
+  test("runs the mirrored and the related tests one after the other", async () => {
+    const project = createProject(true);
+
+    let running = 0;
+    let concurrent = 0;
+
+    vi.mocked(runGateBinary).mockImplementation(async () => {
+      running += 1;
+      concurrent = Math.max(concurrent, running);
+
+      await new Promise(setImmediate);
+
+      running -= 1;
+
+      return { ok: true, output: "" };
+    });
+
+    await runGateTests(await loadConfig(project.root), {
+      files: ["src/tools/lefthook/setup/syncLefthookConfig.ts", "package.json"],
+      removed: [],
+    });
+
+    expect(
+      vi.mocked(runGateBinary).mock.calls.map(([, , [command]]) => command),
+    ).toEqual(["run", "related"]);
+
+    expect(concurrent).toBe(1);
+  });
+
   test("passes the changed files to vitest related when tests are not mirrored", async () => {
     const project = createProject(false);
 

@@ -270,3 +270,11 @@ entries:
     leads:
       - facts description says "true read out of any context" and leads description omits marked suspicions, at working tree after 53f1aa0e7
     created: 2026-12-06T12:47:16Z
+  - id: BL-c19525
+    title: Hooks importing project source break silently on mid-edit or unsynced states
+    sites:
+      - src/tools/eslint/conventions/structure/debtMarkers.ts
+    want: Hooks stay functional, or fail loudly, while project source is mid-edit
+    leads:
+      - "Walk of #1213, 2026-12-09: limitOutput failed on missing modules mid-edit (#1218, #1222), its checks off meanwhile"
+    created: 2026-12-09T11:55:20Z

@@ -52,3 +52,13 @@ entries:
     why: the environment-aware resolver lives in project/environments, above sync; no directive targets those files today
     want: a block's file resolves to its language whatever extension its environment's options add
     created: 2026-12-08T23:42:16Z
+  - id: BL-1ef275
+    title: Sync cannot write a new domain's import aliases while modules it loads already import them
+    sites:
+      - package.json
+    want: Sync bootstraps a new domain's aliases without hand edits
+    facts:
+      - "Sync loads the config through #-aliases it generates, so a missing alias fails the run before it can write it; source: FR-cebd2a, FR-642007, FR-b5a6db"
+    leads:
+      - "Walk of #1213, 2026-12-09: #1210's lintEdit hook failed on #metalbrain/debt until aliases were added by hand"
+    created: 2026-12-09T11:55:19Z

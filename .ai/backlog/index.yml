@@ -92,6 +92,7 @@ agents:
     - BL-cb7d46
     - BL-1d9675
     - BL-29001e
+    - BL-c19525
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -341,6 +342,7 @@ pnpm:
     - BL-6f4769
     - BL-d168b0
     - BL-eaa159
+    - BL-4063ba
 prettier:
   purpose: "The Prettier tool domain: layout plugin, layout conventions and formatting runs."
   entries:
@@ -460,6 +462,7 @@ sync:
     - BL-545a6d
     - BL-472b1f
     - BL-61882c
+    - BL-1ef275
 tests:
   purpose: Test infrastructure and coverage gaps.
   entries:

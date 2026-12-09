@@ -1,5 +1,4 @@
 import { iterable } from "@auaust/toolkit";
-import { filter } from "@auaust/toolkit/array";
 
 import {
   collectStructureNodes,
@@ -108,6 +107,10 @@ function mergeResults(results: readonly GateResult[]): GateResult {
   };
 }
 
+/**
+ * Runs the tests owning or related to the changed `files`, one Vitest run after
+ * the other, since each sizes its workers to the machine.
+ */
 export async function runGateTests(
   config: LoadedConfig,
   { files }: GateChanges,
@@ -116,29 +119,27 @@ export async function runGateTests(
 
   const { owned, related } = await partitionFiles(config, files);
 
-  const runs = [
-    owned.length === 0
-      ? undefined
-      : runGateBinary(
-          root,
-          packages.vitest,
-          ensureNativeConfigLoader(["run", "--passWithNoTests", ...owned]),
-        ),
-    related.length === 0
-      ? undefined
-      : runGateBinary(
-          root,
-          packages.vitest,
-          ensureNativeConfigLoader([
-            "related",
-            "--run",
-            "--passWithNoTests",
-            ...related,
-          ]),
-        ),
-  ];
+  const runs: string[][] = [];
 
-  return mergeResults(
-    await Promise.all(filter(runs, (run) => run !== undefined)),
-  );
+  if (owned.length > 0) {
+    runs.push(["run", "--passWithNoTests", ...owned]);
+  }
+
+  if (related.length > 0) {
+    runs.push(["related", "--run", "--passWithNoTests", ...related]);
+  }
+
+  const results: GateResult[] = [];
+
+  for (const args of runs) {
+    results.push(
+      await runGateBinary(
+        root,
+        packages.vitest,
+        ensureNativeConfigLoader(args),
+      ),
+    );
+  }
+
+  return mergeResults(results);
 }

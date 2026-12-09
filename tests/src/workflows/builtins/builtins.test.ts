@@ -53,28 +53,35 @@ describe("builtins", () => {
         "tools/shopify/theme",
       ]),
     );
+
+    expect(
+      values(builtins).flatMap((extension) => {
+        return [...findLoaders(extension, extension.name)];
+      }),
+    ).not.toEqual([]);
   });
 
-  test("loads each lazy value by its export name, never as a module namespace", async () => {
-    const loaders = values(builtins).flatMap((extension) => {
-      return [...findLoaders(extension, extension.name)];
-    });
+  test.each(values(builtins).map((extension) => [extension.name, extension]))(
+    "loads each lazy value of %s by its export name, never as a module namespace",
+    async (name, extension) => {
+      const loaders = [...findLoaders(extension, name)];
 
-    expect(loaders.length).toBeGreaterThan(0);
+      const loaded = await Promise.all(loaders.map(({ load }) => load()));
 
-    const namespaces: string[] = [];
+      const namespaces: string[] = [];
 
-    for (const { path, load } of loaders) {
-      const loaded = await load();
+      for (const [index, { path }] of loaders.entries()) {
+        const value = loaded[index];
 
-      if (
-        isObject(loaded) &&
-        Object.prototype.toString.call(loaded) === "[object Module]"
-      ) {
-        namespaces.push(`${path}: ${Object.keys(loaded).join(", ")}`);
+        if (
+          isObject(value) &&
+          Object.prototype.toString.call(value) === "[object Module]"
+        ) {
+          namespaces.push(`${path}: ${Object.keys(value).join(", ")}`);
+        }
       }
-    }
 
-    expect(namespaces).toEqual([]);
-  });
+      expect(namespaces).toEqual([]);
+    },
+  );
 });

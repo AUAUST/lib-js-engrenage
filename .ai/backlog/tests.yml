@@ -8,6 +8,7 @@ taps:
   - {id: BL-adfd1d, at: 2026-11-27T14:59:14Z, note: "checkAgents, createEslintConfig, syncVscodeFiles, drafts/publish now budget workflowTimeout per file; hookFailures test not found under that name"}
   - {id: BL-adfd1d, at: 2026-12-06T18:04:02Z, note: "#1205 takes up the createGitRepository tests: hashTrees, listChangedLines, listLocalFiles time out in the commit gate"}
   - {id: BL-adfd1d, at: 2026-12-06T18:26:13Z, note: "#1205 fixed: createGitRepository no longer syncs; createSyncedRepository keeps it for gate tests; git tests' first case 0.3-0.7 s alone"}
+  - {id: BL-c2ca61, at: 2026-12-09T11:55:29Z, note: "2026-12-09: gate ran owned and related Vitest at once (fixed, now sequential); Vitest experimental.viteModuleRunner=false cut builtins loading 1524 to 1248 ms"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps
