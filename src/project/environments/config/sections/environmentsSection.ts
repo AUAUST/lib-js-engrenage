@@ -9,7 +9,10 @@ import { listEnvironmentEntries } from "#project/environments/operations/listEnv
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
 import type { EnvironmentRegistration } from "#batiment/environments";
 import type { ConfigResolver } from "#project/config";
-import type { Execution } from "#project/environments/types";
+import type {
+  ConfiguredRegistration,
+  Execution,
+} from "#project/environments/types";
 
 async function listDefaultRegistrations(
   config: ConfigResolver,
@@ -47,7 +50,7 @@ function registerEnvironment(
   name: string,
   input: OutputOf<typeof environmentsSchema>[string] | undefined,
   fallback: EnvironmentRegistration | undefined,
-): EnvironmentRegistration {
+): ConfiguredRegistration {
   const preset = input?.preset ?? fallback?.preset;
 
   if (preset === undefined) {
@@ -67,7 +70,7 @@ function registerEnvironment(
     module,
   });
 
-  const bundled = input?.bundled;
+  const { bundled, purpose, debt } = input ?? {};
 
   return freeze({
     name,
@@ -77,6 +80,7 @@ function registerEnvironment(
     ...defined({ bundled }),
     dirs: input?.dirs ?? fallback?.dirs ?? freeze([]),
     files: input?.files ?? fallback?.files ?? freeze([]),
+    ...defined({ purpose, debt }),
   });
 }
 
@@ -85,7 +89,7 @@ export const environmentsSection = declareSection({
   async resolve(
     input,
     config: ConfigResolver,
-  ): Promise<readonly EnvironmentRegistration[]> {
+  ): Promise<readonly ConfiguredRegistration[]> {
     const registered = environmentsSchema.resolve(
       input,
       { reporter: config.context.reporter },

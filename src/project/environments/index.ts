@@ -47,6 +47,7 @@ export { createLanguageFileMatcher } from "#project/environments/operations/crea
 export { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
 export { discoverEnvironment } from "#project/environments/operations/discoverEnvironment.ts";
 export { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
+export { listForeignNamespaceGlobs } from "#project/environments/operations/listForeignNamespaceGlobs.ts";
 export { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
 export { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
 export { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";

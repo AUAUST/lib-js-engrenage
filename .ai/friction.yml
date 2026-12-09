@@ -99,6 +99,7 @@ taps:
   - {id: FR-e8854b, at: 2026-12-08T22:29:08Z, note: web-fetch brief missing Thoroughness line}
   - {id: FR-e392f7, at: 2026-12-08T23:06:38Z, note: importEffects test timeout under concurrent gate}
   - {id: FR-0a4742, at: 2026-12-08T23:17:12Z, note: test timeout under gate load}
+  - {id: FR-990e2d, at: 2026-12-09T09:15:58Z, note: barrel export missing before sync}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1545,3 +1546,8 @@ entries:
     tried: engrenage sync after adding src/metalbrain/debt
     stopped: directory import error; wrote index, barrel blocks and package.json aliases by hand
     created: 2026-12-09T01:00:38Z
+  - id: FR-c8f164
+    subject: scopes key shape guessed in test
+    tried: read namespaces from config scopes key
+    stopped: undefined; used structure.context discover tree
+    created: 2026-12-09T09:15:53Z

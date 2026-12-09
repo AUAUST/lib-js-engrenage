@@ -13,10 +13,11 @@ export interface NamespaceKind {
    * Names the kind, which the top-level namespace of the same name takes.
    */
   readonly name: string;
-  // @debt only `enforced` changes behavior, so what sets `foreign` apart from `described` is unstated
   /**
-   * How far engrenage checks the kind's namespaces: an `enforced` namespace's
-   * code files are linted and, with a `structure`, aliased.
+   * How far the host's checks reach the kind's mapped namespaces: none of them
+   * reads a `foreign` one, another toolchain's project; the tools serving its
+   * files' languages check a `described` one; an `enforced` one's code files are
+   * also linted and, with a `structure`, aliased.
    */
   readonly level: "foreign" | "described" | "enforced";
   /**

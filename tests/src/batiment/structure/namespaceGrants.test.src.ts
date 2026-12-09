@@ -46,7 +46,12 @@ describe("resolveNamespaceGrants", () => {
 
     expect(grants.namespaces.scripts).not.toContain("data");
 
-    expect(grants.namespaces.tests).toEqual(["static", "reference", "shipped"]);
+    expect(grants.namespaces.tests).toEqual([
+      "static",
+      "reference",
+      "shipped",
+      "foreign",
+    ]);
 
     expect(grants.namespaces.src).toEqual([
       "tests",
@@ -56,6 +61,7 @@ describe("resolveNamespaceGrants", () => {
       "static",
       "reference",
       "shipped",
+      "foreign",
     ]);
   });
 

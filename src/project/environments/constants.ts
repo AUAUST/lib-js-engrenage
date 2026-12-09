@@ -116,6 +116,11 @@ export const dataNamespaceKind = freeze({
   inward: "open",
 } as const) satisfies NamespaceKind;
 
+export const foreignNamespaceKind = freeze({
+  name: "foreign",
+  level: "foreign",
+} as const) satisfies NamespaceKind;
+
 export const builtinNamespaceKinds = freeze([
   freeze({
     name: "src",
@@ -160,6 +165,7 @@ export const builtinNamespaceKinds = freeze([
     structure: "domains",
   } as const),
   freeze({ name: "shipped", level: "enforced" } as const),
+  foreignNamespaceKind,
 ] as const) satisfies readonly NamespaceKind[];
 
 // @debt built as frozen data rather than with `createEnvironmentPreset`, since an extension imports statically only its constants, which import no confined util
@@ -198,6 +204,7 @@ export const builtinEnvironmentPresets = freeze([
   freeze({ name: "data" } as const),
   freeze({ name: "static" } as const),
   freeze({ name: "reference" } as const),
+  freeze({ name: "foreign", namespace: foreignNamespaceKind.name } as const),
 ] as const) satisfies readonly EnvironmentPresetEntry[];
 
 export const builtinLanguageExtension = freeze({
@@ -231,6 +238,7 @@ export const javascriptComments = freeze({
 export const environmentPresetEntry: StandardSchemaV1 = looseObject({
   ...environmentPresetFields,
   tsconfig: optional(boolean()),
+  namespace: optional(string()),
 });
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type

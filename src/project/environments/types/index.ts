@@ -2,6 +2,7 @@
 
 export type * from "#project/environments/types/AliasesInput.ts";
 export type * from "#project/environments/types/BinInput.ts";
+export type * from "#project/environments/types/ConfiguredRegistration.ts";
 export type * from "#project/environments/types/ContributedEnvironment.ts";
 export type * from "#project/environments/types/ContributedEnvironmentEntry.ts";
 export type * from "#project/environments/types/DataInput.ts";

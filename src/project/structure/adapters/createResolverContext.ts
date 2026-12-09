@@ -10,6 +10,7 @@ import {
   readEnvironmentOptions,
   readScopeNamespaces,
   type ContributedEnvironmentEntry,
+  type EnvironmentPresetEntry,
 } from "#project/environments";
 import { readDirectoryRoles } from "#project/structure/operations/readDirectoryRoles.ts";
 import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles.ts";
@@ -234,6 +235,87 @@ async function readNamespaceDeclarations(
   };
 }
 
+async function readStatement(
+  config: ConfigResolver,
+  name: string,
+  field: "purpose" | "debt",
+  value: string | undefined,
+): Promise<NamespacePlacement[typeof field]> {
+  if (value === undefined) {
+    return;
+  }
+
+  const path = `environments.${name}.${field}`;
+
+  return freeze({
+    value,
+    config: freeze({
+      key: "environments",
+      path,
+      origin: await config.origin("environments", path),
+    }),
+  });
+}
+
+// @debt placing a namespace per registration of a preset naming a namespace kind is a model rule batiment's discovery could own, with the preset's `namespace` field on batiment's `EnvironmentPreset`
+/**
+ * Places a top-level namespace for each `environments` registration that no
+ * contributed environment names, of the namespace kind its preset names.
+ *
+ * @throws When a registration states a purpose or debt but places no namespace.
+ */
+async function readRegisteredPlacements(
+  config: ConfigResolver,
+  entries: readonly ContributedEnvironmentEntry[],
+  presets: readonly EnvironmentPresetEntry[],
+): Promise<readonly NamespacePlacement[]> {
+  const registrations = await config.resolve("environments");
+
+  const contributed = new Set(entries.map(({ entry }) => entry.name));
+
+  const placements = await Promise.all(
+    registrations.map(async (registration) => {
+      const { name, purpose, debt } = registration;
+
+      const kind = presets.find((preset) => {
+        return preset.name === registration.preset;
+      })?.namespace;
+
+      if (contributed.has(name) || kind === undefined) {
+        if (purpose !== undefined || debt !== undefined) {
+          throw new Error(
+            `environments.${name} states the purpose or debt of a top-level namespace, which it places none of: its preset "${registration.preset}" names no namespace kind or an environment named ${name} is contributed`,
+          );
+        }
+
+        return;
+      }
+
+      const path = `environments.${name}.preset`;
+
+      return freeze(
+        defined({
+          name,
+          kind: freeze({
+            value: kind,
+            config: freeze({
+              key: "environments",
+              path,
+              origin: await config.origin("environments", path),
+            }),
+          }),
+          dirs: registration.dirs,
+          files: registration.files,
+          purpose: await readStatement(config, name, "purpose", purpose),
+          debt: await readStatement(config, name, "debt", debt),
+        }),
+      );
+    }),
+  );
+
+  return freeze(placements.filter((placement) => placement !== undefined));
+}
+
 async function readScopeRegistry(
   config: ConfigResolver,
 ): Promise<ScopeRegistry> {
@@ -247,11 +329,12 @@ async function readScopeRegistry(
   return freeze({
     kinds,
     presets,
-    namespaces: freeze(
-      await Promise.all(
+    namespaces: freeze([
+      ...(await Promise.all(
         entries.map((contributed) => readPlacement(config, contributed)),
-      ),
-    ),
+      )),
+      ...(await readRegisteredPlacements(config, entries, presets)),
+    ]),
     environments: await readRegistrations(config, entries),
     claims,
   });

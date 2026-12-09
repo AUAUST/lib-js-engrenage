@@ -11,6 +11,7 @@ import {
   findMetafileField,
   getNamespaceId,
   resolveNamespaceKind,
+  resolveStatement,
   type DiscoveredWorkspace,
   type NamespaceKind,
 } from "#batiment/scopes";
@@ -257,13 +258,21 @@ export async function discoverContext(
       .filter(({ discovery }) => discovery.active)
       .map(({ placement, discovery, metafiles }) => {
         function describe(field: "purpose" | "debt") {
-          return discovery.kind.structure === undefined
-            ? findMetafileField({
-                metafiles,
-                field,
-                diagnostics,
-              })?.value
-            : undefined;
+          if (discovery.kind.structure !== undefined) {
+            return;
+          }
+
+          return resolveStatement({
+            field,
+            dir: discovery.dirs[0] ?? getNamespaceId(dir, placement.name),
+            stated: findMetafileField({
+              metafiles,
+              field,
+              diagnostics,
+            }),
+            declared: placement[field],
+            diagnostics,
+          });
         }
 
         const purpose = describe("purpose");
@@ -291,7 +300,7 @@ export async function discoverContext(
 
   const tree = createScopeTree({
     namespaces: map(rootNamespaces, ({ placement, namespace }) => {
-      return { ...namespace, title: placement.title };
+      return { ...namespace, ...defined({ title: placement.title }) };
     }),
     workspaces: workspaces.map(
       ({ workspace: { dir, file, purpose, debt }, glob }, index) => {

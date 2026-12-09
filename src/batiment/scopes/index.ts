@@ -35,4 +35,5 @@ export { getNamespaceId } from "#batiment/scopes/utils/getNamespaceId.ts";
 export { listNamespaces } from "#batiment/scopes/utils/listNamespaces.ts";
 export { reconcileEnvironmentDirs } from "#batiment/scopes/utils/reconcileEnvironmentDirs.ts";
 export { resolveNamespaceKind } from "#batiment/scopes/utils/resolveNamespaceKind.ts";
+export { resolveStatement } from "#batiment/scopes/utils/resolveStatement.ts";
 // @end

@@ -185,6 +185,16 @@ export interface BuiltinConfigInput {
          */
         check?: (boolean | undefined)
       }) | undefined)
+      /**
+       * One line stating what the top-level namespace the environment places holds, when its preset names a namespace kind, such as `foreign`'s for another toolchain's project; its `.namespace.json` overrides it.
+       * @default none
+       */
+      purpose?: (string | undefined)
+      /**
+       * Why the member does not fit the project's Compass, such as the earlier decision it stands on: agents decouple it at each opportunity and never take it as precedent.
+       * @default none
+       */
+      debt?: (string | undefined)
     }
   } | undefined)
   /**

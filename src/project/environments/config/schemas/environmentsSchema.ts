@@ -1,6 +1,7 @@
 import { array, boolean, string } from "valibot";
 
 import { declareLanguages } from "#batiment/environments";
+import { debtSchema } from "#batiment/scopes";
 import {
   declare,
   declareObject,
@@ -36,6 +37,11 @@ export const environmentsSchema = declareRecord(
         optional: { value: undefined },
       }),
       tsconfig: environmentTsconfigSchema,
+      purpose: declare(string(), {
+        description: "One line stating what the top-level namespace the environment places holds, when its preset names a namespace kind, such as `foreign`'s for another toolchain's project; its `.namespace.json` overrides it.",
+        optional: { value: undefined },
+      }),
+      debt: debtSchema,
     },
     {
       description: "The registration of one environment: its preset, its tuning and its placements.",

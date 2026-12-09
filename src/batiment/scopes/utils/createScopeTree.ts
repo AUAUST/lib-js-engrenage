@@ -7,6 +7,7 @@ import {
   workspaceMetadataFile,
 } from "#batiment/scopes/constants";
 import { getNamespaceId } from "#batiment/scopes/utils/getNamespaceId.ts";
+import { resolveStatement } from "#batiment/scopes/utils/resolveStatement.ts";
 import type {
   OptionSource,
   StructureDiagnostic,
@@ -32,10 +33,12 @@ interface ScopeTreeNamespace {
 }
 
 interface ScopeTreeRootNamespace extends ScopeTreeNamespace {
-  readonly title: string;
+  readonly title?: string;
 }
 
 type WorkspaceStatement = "purpose" | "debt";
+
+const statements = freeze(["purpose", "debt"] as const);
 
 interface ScopeTreeWorkspace {
   readonly dir: Directory;
@@ -71,7 +74,7 @@ function createDiagnostic(
 
 function createNamespaces(
   scope: Directory,
-  namespaces: readonly (ScopeTreeNamespace & { readonly title?: string })[],
+  namespaces: readonly ScopeTreeRootNamespace[],
 ): readonly NamespaceInstance[] {
   return freeze(
     namespaces.map(({ name, title, kind, imports, purpose, debt, dirs }) => {
@@ -92,34 +95,6 @@ function createNamespaces(
       );
     }),
   );
-}
-
-function resolveStatement(
-  field: WorkspaceStatement,
-  { dir, metafile, declared }: ScopeTreeWorkspace,
-  diagnostics: StructureDiagnostic[],
-): string | undefined {
-  const stated = metafile?.[field];
-  const config = declared?.[field];
-
-  if (metafile === undefined || stated === undefined) {
-    return config?.value;
-  }
-
-  if (config?.config.origin?.layer === "input") {
-    diagnostics.push(
-      freeze({
-        severity: "error",
-        code: "config-metafile-conflict",
-        message: `${dir} sets ${field} in both ${config.config.path} and ${metafile.file}; keeping the value of ${metafile.file}`,
-        path: dir,
-        files: freeze([metafile.file]),
-        config: config.config,
-      }),
-    );
-  }
-
-  return stated;
 }
 
 export function createScopeTree({
@@ -218,8 +193,20 @@ export function createScopeTree({
       }
     }
 
-    const purpose = resolveStatement("purpose", workspace, diagnostics);
-    const debt = resolveStatement("debt", workspace, diagnostics);
+    const [purpose, debt] = map(statements, (field) => {
+      return resolveStatement({
+        field,
+        dir,
+        stated: (
+          workspace.metafile && {
+            value: workspace.metafile[field],
+            file: workspace.metafile.file,
+          }
+        ),
+        declared: workspace.declared?.[field],
+        diagnostics,
+      });
+    });
 
     scopes[dir] = freeze(
       defined({

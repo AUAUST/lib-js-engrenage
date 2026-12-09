@@ -15,12 +15,14 @@ import type { Extension, FileLocation } from "#project/config";
  * `namespaceKinds.overrides`, `environmentPresets`, `environments`,
  * `environments.claims`, `environments.execution`, `environments.tsconfig`,
  * `environments.globals`, `define` and `runtime`, the uncommitted coverage
- * directory and the unlinted static directories. Contributes the `src`,
- * `tests`, `bin`, `scripts`, `tooling`, `data`, `static` and `reference`
- * namespace kinds and environment presets, one environment of each, named
- * after it, and the `shipped` namespace kind; its batiment language extension
- * contributes the `javascript` and `json` languages, and it contributes
- * JavaScript's comment syntax.
+ * directory, the unlinted static directories and the unformatted, unlinted
+ * namespaces of other toolchains' projects. Contributes the `src`, `tests`,
+ * `bin`, `scripts`, `tooling`, `data`, `static` and `reference` namespace
+ * kinds and environment presets, one environment of each, named after it, the
+ * `shipped` namespace kind, and the `foreign` namespace kind and language-neutral
+ * environment preset of another toolchain's project, each registration of which
+ * places a namespace; its batiment language extension contributes the `javascript`
+ * and `json` languages, and it contributes JavaScript's comment syntax.
  */
 export default {
   name: "project/environments",
@@ -290,6 +292,20 @@ export default {
           const { coverageDir } = await config.resolve("tests");
 
           return { directory: coverageDir };
+        },
+      },
+      foreign: {
+        title: "Other toolchains' projects",
+        formatted: false,
+        linted: false,
+        async locate(config): Promise<FileLocation | undefined> {
+          const {
+            listForeignNamespaceGlobs,
+          } = await import("#project/environments/operations/listForeignNamespaceGlobs.ts");
+
+          const globs = await listForeignNamespaceGlobs(config);
+
+          return globs.length === 0 ? undefined : { globs };
         },
       },
       static: {
