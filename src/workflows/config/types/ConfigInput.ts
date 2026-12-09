@@ -312,6 +312,14 @@ export interface BuiltinConfigInput {
   agents?: (AgentsInput | undefined)
   prettier?: (PrettierInput | undefined)
   /**
+   * pytest settings sync writes into the `[pytest]` table of `pytest.toml` in each directory of a `foreign` environment selecting `python`, as that table takes them, with native TOML types.
+   * Tables merge key by key over engrenage's defaults, which turn on `strict`; any other value replaces the default's.
+   * @default none
+   */
+  pytest?: ({
+    [k: string]: unknown
+  } | undefined)
+  /**
    * Ruff settings sync writes into `ruff.toml` in each directory of a `foreign` environment selecting `python`, as `ruff.toml` takes them.
    * Tables merge key by key over engrenage's defaults, which select every lint rule but those conflicting with Ruff's formatter; any other value replaces the default's.
    * @default none

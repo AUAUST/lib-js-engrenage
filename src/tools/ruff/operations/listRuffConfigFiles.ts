@@ -1,7 +1,5 @@
-import { map } from "@auaust/toolkit/array";
-
 import { ruffConfigFile } from "#tools/ruff/constants";
-import { listPythonDirectories } from "#tools/uv";
+import { listPythonConfigFiles } from "#tools/uv";
 import type { ConfigResolver } from "#project/config";
 import type { Files } from "#types";
 
@@ -12,7 +10,5 @@ import type { Files } from "#types";
 export async function listRuffConfigFiles(
   config: ConfigResolver,
 ): Promise<Files> {
-  const directories = await listPythonDirectories(config);
-
-  return map(directories, ({ dir }) => `${dir}/${ruffConfigFile}`);
+  return listPythonConfigFiles(config, ruffConfigFile);
 }

@@ -11,17 +11,25 @@ import type { Files } from "#types";
 
 /**
  * Runs `tool` through `uv run` in each Python directory, once per argument list
- * `commands` returns. Given `files`, from the project root, only directories
- * holding one of their Python files run, receiving those relative to themselves;
- * otherwise each runs on its whole project.
+ * `commands` returns, failing on a status outside `passing`, `[0]` by default.
+ * Given `files`, from the project root, only directories holding one of their
+ * Python files run, receiving those relative to themselves.
  *
  * @throws When uv is not installed or a running directory's project lacks `tool`.
  */
 export async function runPythonToolStep(
   config: LoadedConfig,
-  tool: string,
-  commands: (files: Files | undefined) => readonly (readonly string[])[],
-  files?: Files,
+  {
+    tool,
+    commands,
+    files,
+    passing = [0],
+  }: {
+    tool: string;
+    commands(files: Files | undefined): readonly (readonly string[])[];
+    files?: Files | undefined;
+    passing?: readonly number[];
+  },
 ): Promise<GateResult> {
   const { root } = config.context;
 
@@ -56,7 +64,7 @@ export async function runPythonToolStep(
         stderr,
       } = await spawnUv(["run", tool, ...args], { cwd });
 
-      if (status !== 0) {
+      if (status === null || !passing.includes(status)) {
         failures.push(`In ${dir}:\n${stdout}${stderr}`);
       }
     }

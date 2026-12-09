@@ -11,12 +11,13 @@ export async function checkWithTy(
   config: LoadedConfig,
   changes?: GateChanges,
 ): Promise<GateResult> {
-  return runPythonToolStep(
-    config,
-    ty,
-    () => {
+  return runPythonToolStep(config, {
+    tool: ty,
+    commands() {
       return [["check"]];
     },
-    changes === undefined ? undefined : [...changes.files, ...changes.removed],
-  );
+    files: changes === undefined
+      ? undefined
+      : [...changes.files, ...changes.removed],
+  });
 }

@@ -1,7 +1,5 @@
-import { map } from "@auaust/toolkit/array";
-
 import { tyConfigFile } from "#tools/ty/constants";
-import { listPythonDirectories } from "#tools/uv";
+import { listPythonConfigFiles } from "#tools/uv";
 import type { ConfigResolver } from "#project/config";
 import type { Files } from "#types";
 
@@ -12,7 +10,5 @@ import type { Files } from "#types";
 export async function listTyConfigFiles(
   config: ConfigResolver,
 ): Promise<Files> {
-  const directories = await listPythonDirectories(config);
-
-  return map(directories, ({ dir }) => `${dir}/${tyConfigFile}`);
+  return listPythonConfigFiles(config, tyConfigFile);
 }

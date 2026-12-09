@@ -1,69 +1,37 @@
-import { chmodSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { delimiter, join } from "node:path";
+import { existsSync } from "node:fs";
 
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { runSync } from "#project/sync";
 import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createPythonProject } from "#tests/utils/createPythonProject.ts";
 import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { stubUv } from "#tests/utils/stubUv.ts";
 import { useEngrenageProgram } from "#tests/utils/useEngrenageProgram.ts";
 import { checkWithTy } from "#tools/ty/operations/checkWithTy.ts";
 
 const { run } = useEngrenageProgram();
 
-// @debt duplicates the Python project setup of `tests/src/tools/ruff/ruff.test.src.ts`; a shared test util would serve every Python tool's tests
-async function createProject(languages: "[]" | '["python"]') {
-  const { project } = await createGitRepository(
-    {
-      "package.json": '{ "name": "project", "type": "module" }',
-      ".gitignore": "node_modules\n\n# @ignore project\n# @end\n",
-      ".vscode/settings.json": "{}\n",
-      ".vscode/extensions.json": "{}\n",
-      "engrenage.config.ts": `export default {
-  preset: "library",
-  agents: { preferred: ["claude"] },
-  ty: { rules: { "unresolved-import": "warn" }, src: { exclude: ["build"] } },
-  environments: { python: { preset: "foreign", languages: ${languages}, dirs: ["fonts", "scripts"] } },
-};\n`,
-      "src/index.ts": "export const one = 1;\n",
+function createProject(python: boolean) {
+  return createPythonProject({
+    python,
+    dirs: ["fonts", "scripts"],
+    tool: "ty",
+    settings: 'ty: { rules: { "unresolved-import": "warn" }, src: { exclude: ["build"] } }',
+    files: {
       "fonts/build.py": "import sys\n",
       "scripts/broken.py": "x: int = 'a'\n",
     },
-    [],
-  );
-
-  const config = await loadConfig(project.root, {
-    reporter: createTestReporter(),
   });
-
-  await runSync(config, {
-    names: languages === "[]"
-      ? ["blocks", "agents", "vscode"]
-      : ["blocks", "agents", "ty", "vscode"],
-  });
-
-  await config.context.filesystem.flush();
-
-  return {
-    project,
-    config,
-  };
 }
 
 /**
- * Puts on `PATH` a uv whose projects depend on ty, logging each directory it
- * runs ty in and its arguments, and failing in a directory holding `broken.py`.
+ * A uv whose projects depend on ty, logging each directory it runs ty in and its
+ * arguments, and failing in a directory holding `broken.py`.
  */
-function stubUv(bin: string, log: string) {
-  mkdirSync(bin);
-
-  writeFileSync(
-    join(bin, "uv"),
-    `#!/bin/sh
-case "$1" in
+function stubTyUv(bin: string, log: string) {
+  stubUv(
+    bin,
+    `case "$1" in
   tree) echo ty ;;
   run)
     echo "$(basename "$(pwd)") $*" >> "${log}"
@@ -71,21 +39,15 @@ case "$1" in
 esac
 `,
   );
-
-  chmodSync(join(bin, "uv"), 0o755);
-
-  vi.stubEnv("PATH", `${bin}${delimiter}${process.env["PATH"] ?? ""}`);
 }
 
 afterEach(() => {
   process.exitCode = undefined;
-
-  vi.unstubAllEnvs();
 });
 
 describe("ty", { timeout: binaryTimeout }, () => {
   test("syncs ty.toml and sets up its command and editor", async () => {
-    const { project } = await createProject('["python"]');
+    const { project } = await createProject(true);
 
     for (const dir of ["fonts", "scripts"]) {
       expect(project.read(`${dir}/ty.toml`)).toContain(
@@ -105,7 +67,7 @@ describe("ty", { timeout: binaryTimeout }, () => {
   });
 
   test("writes no ty.toml without an environment selecting python", async () => {
-    const { project } = await createProject("[]");
+    const { project } = await createProject(false);
 
     expect(existsSync(project.resolve("fonts/ty.toml"))).toBe(false);
 
@@ -115,11 +77,11 @@ describe("ty", { timeout: binaryTimeout }, () => {
   });
 
   test("type-checks in whole each directory holding a changed Python file, or every directory", async () => {
-    const { project, config } = await createProject('["python"]');
+    const { project, config } = await createProject(true);
 
     const log = project.resolve("uv-log");
 
-    stubUv(project.resolve("fake-bin"), log);
+    stubTyUv(project.resolve("fake-bin"), log);
 
     await expect(
       checkWithTy(config, { files: ["fonts/build.py"], removed: [] }),

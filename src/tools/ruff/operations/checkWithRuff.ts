@@ -8,7 +8,10 @@ import type { GateResult } from "#project/gate";
  * Ruff, writing no file.
  */
 export async function checkWithRuff(config: LoadedConfig): Promise<GateResult> {
-  return runPythonToolStep(config, ruff, () => {
-    return [["check"], ["format", "--check"]];
+  return runPythonToolStep(config, {
+    tool: ruff,
+    commands() {
+      return [["check"], ["format", "--check"]];
+    },
   });
 }

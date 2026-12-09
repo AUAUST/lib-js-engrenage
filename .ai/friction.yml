@@ -103,6 +103,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-09T09:40:54Z, note: zsh equals-word expansion}
   - {id: FR-c17a58, at: 2026-12-09T09:59:51Z, note: issue check reference form}
   - {id: FR-ebc3e0, at: 2026-12-09T12:23:43Z, note: planning issue check reference form}
+  - {id: FR-ebc3e0, at: 2026-12-09T12:36:01Z, note: "met again by the #1225 worker"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1559,3 +1560,8 @@ entries:
     tried: filter(runs, args => args !== false)
     stopped: TS2345 at gate; replaced with conditional pushes
     created: 2026-12-09T11:58:47Z
+  - id: FR-e82db9
+    subject: extension imports another domain's surface
+    tried: "lazy-importing #tools/uv from an extension's locate"
+    stopped: roles/extension/extension-imports error; kept per-tool wrapper operations
+    created: 2026-12-09T12:36:00Z

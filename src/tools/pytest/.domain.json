@@ -1,0 +1,3 @@
+{
+  "purpose": "Test Python code with pytest: the `pytest` command, its toolchain entry, gate step, synced `pytest.toml` and cache."
+}

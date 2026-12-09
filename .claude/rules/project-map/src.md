@@ -94,6 +94,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ nexus  Engrenage's wrapper around nexus: the config each run resolves once with its configured debug, the scripts command source and the stale-barrel explanation its programs run with.
 │  ├─ pnpm*  Configure package management and dependency policies.
 │  ├─ prettier*  Configure code formatting.
+│  ├─ pytest  Test Python code with pytest: the `pytest` command, its toolchain entry, gate step, synced `pytest.toml` and cache.
 │  ├─ ruff  Format and lint Python code with Ruff: the `ruff` command, its toolchain entries, gate step, synced `ruff.toml`, cache and editor setup.
 │  ├─ shopify{theme{preset}}  Configure Shopify apps and themes.
 │  │  └─ theme{preset}  Format Shopify theme files and contribute the `shopify-theme` preset.
@@ -102,7 +103,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ ty  Type-check Python code with ty: the `ty` command, its toolchain entry, gate step, synced `ty.toml` and editor setup.
 │  ├─ typescript*{tsc}  Configure and run TypeScript checks.
 │  │  └─ tsc  Run the TypeScript compiler.
-│  ├─ uv  Run Python projects through uv: the `uv` command, its toolchain entry, running a Python project's tools for commands and gate steps, and the environments and bytecode caches it leaves uncommitted.
+│  ├─ uv  Run Python projects through uv: the `uv` command, its toolchain entry, running a Python project's tools for commands and gate steps, writing and listing their config files in each Python directory, and the environments and bytecode caches it leaves uncommitted.
 │  ├─ vite*  Configure application builds and development servers.
 │  ├─ vitest*  Configure and run source and distribution tests.
 │  └─ vscode*  Configure editor settings and extension recommendations.

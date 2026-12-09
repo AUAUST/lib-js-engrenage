@@ -11,15 +11,14 @@ export async function fixWithRuff(
   config: LoadedConfig,
   { files }: GateChanges,
 ): Promise<GateResult> {
-  return runPythonToolStep(
-    config,
-    ruff,
-    (own = []) => {
+  return runPythonToolStep(config, {
+    tool: ruff,
+    commands(own = []) {
       return [
         ["check", "--fix", "--force-exclude", "--", ...own],
         ["format", "--force-exclude", "--", ...own],
       ];
     },
     files,
-  );
+  });
 }
