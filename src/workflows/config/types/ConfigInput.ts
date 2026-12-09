@@ -319,6 +319,14 @@ export interface BuiltinConfigInput {
   ruff?: ({
     [k: string]: unknown
   } | undefined)
+  /**
+   * ty settings sync writes into `ty.toml` in each directory of a `foreign` environment selecting `python`, as `ty.toml` takes them.
+   * Tables merge key by key over engrenage's defaults, which set every rule to `error`; any other value replaces the default's.
+   * @default none
+   */
+  ty?: ({
+    [k: string]: unknown
+  } | undefined)
   vscode?: (VscodeInput | undefined)
   /**
    * Whether commands report at debug verbosity from their first config load: info reports, the run's timings and the stack of an error and its causes.

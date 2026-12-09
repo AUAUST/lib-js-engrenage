@@ -102,6 +102,7 @@ taps:
   - {id: FR-6fe7ad, at: 2026-12-09T09:23:47Z, note: header line on closed issue draft}
   - {id: FR-fdcc37, at: 2026-12-09T09:40:54Z, note: zsh equals-word expansion}
   - {id: FR-c17a58, at: 2026-12-09T09:59:51Z, note: issue check reference form}
+  - {id: FR-ebc3e0, at: 2026-12-09T12:23:43Z, note: planning issue check reference form}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

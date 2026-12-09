@@ -1,0 +1,3 @@
+{
+  "purpose": "Type-check Python code with ty: the `ty` command, its toolchain entry, gate step, synced `ty.toml` and editor setup."
+}

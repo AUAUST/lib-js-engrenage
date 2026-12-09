@@ -99,6 +99,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  └─ theme{preset}  Format Shopify theme files and contribute the `shopify-theme` preset.
 │  │     └─ preset  The `shopify-theme` preset's structure in each scope selecting it: the theme's namespaces, Liquid environment and Vite output.
 │  ├─ tsdown*  Configure package bundling and packaging validation.
+│  ├─ ty  Type-check Python code with ty: the `ty` command, its toolchain entry, gate step, synced `ty.toml` and editor setup.
 │  ├─ typescript*{tsc}  Configure and run TypeScript checks.
 │  │  └─ tsc  Run the TypeScript compiler.
 │  ├─ uv  Run Python projects through uv: the `uv` command, its toolchain entry, running a Python project's tools for commands and gate steps, and the environments and bytecode caches it leaves uncommitted.
