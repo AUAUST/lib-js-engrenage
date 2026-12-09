@@ -1,4 +1,4 @@
-import { isPlainObject } from "@auaust/toolkit/object";
+import { isPlainObject, keys } from "@auaust/toolkit/object";
 
 import { parseToml } from "#foundation/toml";
 import { pyprojectFile } from "#tools/uv/constants";
@@ -7,9 +7,10 @@ import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 
 /**
- * Fails when the `pyproject.toml` of a directory of an active foreign namespace
- * selecting Python holds `table`, the tool table its synced config file `file`
- * shadows, naming `key`, the engrenage config key its settings belong under.
+ * Fails when a Python directory's `pyproject.toml` holds `table`, the tool table
+ * the synced `file` shadows, naming `key`, the engrenage config key its settings
+ * belong under, and the table each file writes: `table`, or its only subtable
+ * down to one holding settings.
  */
 export async function checkPyprojectTable(
   config: LoadedConfig,
@@ -42,15 +43,35 @@ export async function checkPyprojectTable(
       value = isPlainObject(value) ? value[segment] : undefined;
     }
 
-    if (value !== undefined) {
-      shadowed.push(`- ${path}`);
+    if (value === undefined) {
+      continue;
     }
+
+    const written = [...table];
+
+    let only = isPlainObject(value) ? keys(value) : [];
+
+    while (
+      isPlainObject(value) &&
+      only.length === 1 &&
+      isPlainObject(value[only[0] ?? ""])
+    ) {
+      const [segment = ""] = only;
+
+      written.push(segment);
+
+      value = value[segment];
+
+      only = isPlainObject(value) ? keys(value) : [];
+    }
+
+    shadowed.push(`- ${path}: [${written.join(".")}]`);
   }
 
   if (shadowed.length > 0) {
     throw new Error(
       [
-        `[${table.join(".")}] is ignored, as the synced ${file} beside it takes precedence: move its settings under the \`${key}\` key of the engrenage config, then remove it from`,
+        `These tables are ignored, as the synced ${file} beside each takes precedence: move their settings under the \`${key}\` key of the engrenage config, then remove them:`,
         ...shadowed,
       ].join("\n"),
     );

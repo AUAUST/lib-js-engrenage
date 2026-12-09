@@ -154,7 +154,10 @@ describe("pytest", { timeout: binaryTimeout }, () => {
       '[project]\nname = "fonts"\n\n[tool.pytest.ini_options]\naddopts = "-q"\n',
     );
 
-    project.write("scripts/pyproject.toml", '[project]\nname = "scripts"\n');
+    project.write(
+      "scripts/pyproject.toml",
+      '[tool.pytest]\nstrict = true\n\n[tool.pytest.ini_options]\naddopts = "-q"\n',
+    );
 
     const failures = await runSync(config, {
       names: ["pytest pyproject"],
@@ -162,10 +165,8 @@ describe("pytest", { timeout: binaryTimeout }, () => {
 
     expect(failures).toHaveLength(1);
 
-    expect(String(failures[0]?.error)).toContain(
-      "[tool.pytest] is ignored, as the synced pytest.toml beside it takes precedence: move its settings under the `pytest` key of the engrenage config, then remove it from\n- fonts/pyproject.toml",
+    expect(String(failures[0]?.error)).toBe(
+      "Error: These tables are ignored, as the synced pytest.toml beside each takes precedence: move their settings under the `pytest` key of the engrenage config, then remove them:\n- fonts/pyproject.toml: [tool.pytest.ini_options]\n- scripts/pyproject.toml: [tool.pytest]",
     );
-
-    expect(String(failures[0]?.error)).not.toContain("scripts");
   });
 });
