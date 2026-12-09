@@ -61,4 +61,24 @@ describe("createResourceIgnores", () => {
       ),
     ).toEqual([{ title: "Cache", globs: ["/.cache"] }]);
   });
+
+  test("skips the lines of a resource inside another's whole-directory glob, keeping equal globs once", () => {
+    expect(
+      createResourceIgnores(
+        [
+          resource("foreign", "Foreign", { globs: ["engineering/**"] }),
+          resource("cache", "Cache", {
+            globs: ["engineering/**/.ruff_cache/**", "!engineering/keep"],
+          }),
+          resource("copy", "Copy", { globs: ["engineering/**"] }),
+          resource("other", "Other", { globs: ["fonts/**/.ruff_cache/**"] }),
+        ],
+        { covered: [] },
+      ),
+    ).toEqual([
+      { title: "Foreign", globs: ["/engineering/**"] },
+      { title: "Cache", globs: ["!/engineering/keep"] },
+      { title: "Other", globs: ["/fonts/**/.ruff_cache/**"] },
+    ]);
+  });
 });

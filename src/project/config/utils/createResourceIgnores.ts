@@ -1,4 +1,4 @@
-import { flatMap, includes } from "@auaust/toolkit/array";
+import { filterMap, flatMap, includes } from "@auaust/toolkit/array";
 
 import { anchorGlobs } from "#foundation/blocks";
 import type { LocatedResource } from "#project/config/types";
@@ -9,15 +9,28 @@ export function createResourceIgnores(
   { covered }: { covered: Globs },
 ): readonly GlobGroup[] {
   const directories = flatMap(resources, ({ location }) => {
-    return "directory" in location ? [location.directory] : [];
+    if ("directory" in location) {
+      return [location.directory];
+    }
+
+    return "globs" in location
+      ? filterMap(location.globs, (glob) => {
+          const directory = glob.slice(0, -"/**".length);
+
+          return glob.endsWith("/**") && !/[*?[\]{}!]/u.test(directory)
+            ? directory
+            : undefined;
+        })
+      : [];
   });
 
   const segments = covered.filter((glob) => !/[/*?[!]/.test(glob));
 
   function isCovered(path: string): boolean {
     return (
-      directories.some((directory) => path.startsWith(`${directory}/`)) ||
-      path.split("/").some((segment) => includes(segments, segment))
+      directories.some((directory) => {
+        return path.startsWith(`${directory}/`) && path !== `${directory}/**`;
+      }) || path.split("/").some((segment) => includes(segments, segment))
     );
   }
 
@@ -31,7 +44,9 @@ export function createResourceIgnores(
 
   for (const { title, location } of resources) {
     const lines = "globs" in location
-      ? flatMap(location.globs, anchorGlobs)
+      ? flatMap(location.globs, anchorGlobs).filter((line) => {
+          return line.startsWith("!") || !isCovered(line.slice(1));
+        })
       : listPathLine("file" in location ? location.file : location.directory);
 
     const group = groups.get(title) ?? [];
