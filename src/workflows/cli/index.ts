@@ -2,10 +2,6 @@ export { defineToolCommand } from "#workflows/cli/operations/defineToolCommand.t
 export { extensionsSource } from "#workflows/cli/operations/extensionsSource.ts";
 export { loadEngrenageProgram } from "#workflows/cli/operations/loadEngrenageProgram.ts";
 
-// @barrel ports
-
-// @end
-
 // @barrel types
 export type * from "#workflows/cli/types";
 // @end
