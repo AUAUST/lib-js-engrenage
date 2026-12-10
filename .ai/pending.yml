@@ -1,7 +1,0 @@
-entries:
-  - id: PD-e01193
-    subject: linked checkout issues 977 976
-    what: close 977 as resolved by f2d744397 (0.18.0); narrow 976 to rebuild-loop friction under the stale-build guard
-    why: closing denied by auto mode; awaiting user
-    owner: "#1229"
-    created: 2026-12-10T15:48:35Z
