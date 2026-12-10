@@ -1,11 +1,11 @@
+import { cache } from "@auaust/toolkit/function";
+
 import {
   createInstructionRegistry,
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
 import type { LoadedConfig } from "#project/config";
-
-const registries = new WeakMap<LoadedConfig, Promise<InstructionRegistry>>();
 
 async function buildRegistry(
   config: LoadedConfig,
@@ -34,16 +34,4 @@ async function buildRegistry(
  * built-in entries and the `agents.instructions` contributions of its active
  * extensions, each shipped under its extension's root.
  */
-export function loadInstructionRegistry(
-  config: LoadedConfig,
-): Promise<InstructionRegistry> {
-  let registry = registries.get(config);
-
-  if (registry === undefined) {
-    registry = buildRegistry(config);
-
-    registries.set(config, registry);
-  }
-
-  return registry;
-}
+export const loadInstructionRegistry = cache(buildRegistry);

@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 
 import { loadConfig } from "c12";
@@ -5,12 +6,10 @@ import { loadConfig } from "c12";
 import { describeThrown } from "#foundation/thrown";
 import type { Directory, File } from "#types";
 
-let importCount = 0;
-
 async function importNatively(id: string): Promise<unknown> {
   const url = pathToFileURL(id);
 
-  url.search = `_${importCount++}`;
+  url.search = `_${randomUUID()}`;
 
   try {
     return await import(url.href);

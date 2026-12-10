@@ -6,7 +6,7 @@ import { createRolePreset } from "#batiment/roles";
  */
 export const operations = createRolePreset({
   name: "operations",
-  purpose: "Effectful logic of the domain.",
+  purpose: "Effectful logic of the domain, each call keeping no state afterwards.",
   exports: "named-match",
   effects: { evaluation: "confined", invocation: "effectful" },
 });

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncGeneratedRules } from "#tools/metalbrain";

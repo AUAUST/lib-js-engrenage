@@ -16,6 +16,7 @@ export interface RoleDefinition extends Omit<
   | "optIn"
   | "strict"
   | "typeOnly"
+  | "stateful"
   | "unique"
   | "required"
   | "docs"
@@ -33,6 +34,7 @@ export interface RoleDefinition extends Omit<
   readonly optIn: boolean | undefined;
   readonly strict: boolean | undefined;
   readonly typeOnly: boolean | undefined;
+  readonly stateful: boolean | undefined;
   readonly unique: boolean | undefined;
   readonly required: boolean | undefined;
   readonly docs: string | undefined;

@@ -13,6 +13,7 @@ export { default as importTests } from "#tools/eslint/conventions/structure/impo
 export { default as importTypeBarrels } from "#tools/eslint/conventions/structure/importTypeBarrels.ts";
 export { default as importWorkspaces } from "#tools/eslint/conventions/structure/importWorkspaces.ts";
 export { default as indexDeclarations } from "#tools/eslint/conventions/structure/indexDeclarations.ts";
+export { default as moduleState } from "#tools/eslint/conventions/structure/moduleState.ts";
 export { default as noMisplacedTests } from "#tools/eslint/conventions/structure/noMisplacedTests.ts";
 export { default as readonlyConstants } from "#tools/eslint/conventions/structure/readonlyConstants.ts";
 export { default as roleCompanions } from "#tools/eslint/conventions/structure/roleCompanions.ts";

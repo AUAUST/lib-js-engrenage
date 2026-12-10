@@ -29,6 +29,7 @@ export interface ResolvedRoleContract {
   readonly optIn: boolean;
   readonly strict: boolean;
   readonly typeOnly: boolean;
+  readonly stateful: boolean;
   readonly unique: boolean;
   readonly required: boolean;
   readonly effects: EffectCeilings;

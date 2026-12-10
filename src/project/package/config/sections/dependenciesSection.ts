@@ -1,11 +1,10 @@
+import { cache } from "@auaust/toolkit/function";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver, Dependencies } from "#project/config";
 import type { PackageJson } from "#project/package/types";
 import type { KnownPackageName, PackageName } from "#types";
-
-const dependencies = new WeakMap<PackageJson, Dependencies>();
 
 function createDependencies(packageJson: PackageJson): Dependencies {
   const { optional } = packageJson;
@@ -25,21 +24,11 @@ function createDependencies(packageJson: PackageJson): Dependencies {
   });
 }
 
+const dependenciesOf = cache(createDependencies);
+
 export const dependenciesSection = declareSection({
   live: true,
   async resolve(_input, config: ConfigResolver): Promise<Dependencies> {
-    const packageJson = await config.resolve("packageJson");
-
-    const known = dependencies.get(packageJson);
-
-    if (known !== undefined) {
-      return known;
-    }
-
-    const created = createDependencies(packageJson);
-
-    dependencies.set(packageJson, created);
-
-    return created;
+    return dependenciesOf(await config.resolve("packageJson"));
   },
 });

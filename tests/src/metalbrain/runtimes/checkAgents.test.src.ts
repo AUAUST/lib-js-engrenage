@@ -3,7 +3,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { spawnProcess } from "#foundation/processes";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { formatChanges } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

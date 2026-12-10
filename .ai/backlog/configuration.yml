@@ -36,11 +36,10 @@ entries:
   - id: BL-73c8d3
     title: Config loads keep past results
     sites:
-      - src/project/config/operations/loadConfig.ts:20
-      - src/project/config/operations/loadConfig.ts:110
-      - src/project/config/operations/loadConfig.ts:121
-    why: "`loadConfig` keeps an entry per directory forever, and a read pending at `refresh` caches the stale config; `refresh` rides on `loadConfig` for want of a module-state role."
-    want: bounded, refresh-safe caches in a module-state role (planning).
+      - src/project/config/services/loadConfig.ts:19
+      - src/project/config/services/loadConfig.ts:138
+    why: "`loadConfig` keeps an entry per directory forever, and a read pending at `refresh` caches the stale config."
+    want: bounded, refresh-safe caches in the `loadConfig` service.
     created: 2026-11-22T00:00:00Z
   - id: BL-099e43
     title: Option sections and tsconfig paths are cast or unchecked

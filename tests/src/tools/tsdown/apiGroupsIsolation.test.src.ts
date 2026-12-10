@@ -6,7 +6,7 @@ import { build } from "tsdown";
 import { describe, expect, test } from "vitest";
 
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

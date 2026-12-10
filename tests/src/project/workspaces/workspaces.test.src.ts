@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { checkWorkspaces } from "#batiment/structure";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { buildLibraryCode } from "#tests/helpers/buildLibraryCode.ts";

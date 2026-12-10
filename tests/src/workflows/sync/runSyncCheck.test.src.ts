@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";

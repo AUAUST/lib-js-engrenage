@@ -12,7 +12,7 @@ import {
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { checkWorkspaces } from "#batiment/structure";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

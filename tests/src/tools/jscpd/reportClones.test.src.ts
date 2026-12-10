@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint, index, utils } from "#project/roles";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";

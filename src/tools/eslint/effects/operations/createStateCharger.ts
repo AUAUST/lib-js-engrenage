@@ -39,14 +39,17 @@ type StateRoot = { variable: Scope.Variable | null } | { receiver: SyntaxNode };
 
 /**
  * Collects the nodes `receiver` and `member` are passed and, once `charge` runs,
- * passes to `append` what each write of state charges by who owns that state,
- * and each read of a `let` or `var` by who declares it.
+ * passes to `append` what each write of state charges by who owns that state, and
+ * each read of a `let` or `var` by who declares it. Calling a member `mutates`
+ * accepts writes the value holding it.
  */
 export function createStateCharger({
   sourceCode,
+  mutates,
   append,
 }: {
   sourceCode: SourceCode;
+  mutates(member: SyntaxNode): boolean;
   append(runner: SyntaxNode | undefined, pending: PendingCharge): void;
 }) {
   const receivers: SyntaxNode[] = [];
@@ -250,6 +253,20 @@ export function createStateCharger({
 
       if (parent === undefined) {
         return;
+      }
+
+      const call = ancestors[index - 1];
+
+      if (
+        parent.type === "MemberExpression" &&
+        parent.object === site &&
+        call?.type === "CallExpression" &&
+        call.callee === parent &&
+        mutates(parent)
+      ) {
+        reached = true;
+
+        break;
       }
 
       if (parent.type === "MemberExpression" && parent.object === site) {

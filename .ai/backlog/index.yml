@@ -325,6 +325,10 @@ issues:
     - BL-c814a9
     - BL-e10058
     - BL-1342e2
+jscpd:
+  purpose: "Clone detection: jscpd and the engrenage commands running it"
+  entries:
+    - BL-8f1b6f
 lefthook:
   purpose: Lefthook integration.
   entries:

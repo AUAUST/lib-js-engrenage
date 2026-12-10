@@ -11,3 +11,9 @@ entries:
     why: closing denied by auto mode; awaiting user
     owner: "#1229"
     created: 2026-12-10T15:48:35Z
+  - id: PD-a1fc29
+    subject: merger issue 1239 writer
+    what: "dispatch a writer on #1239 once #1207 is committed"
+    why: K=1 with the 1207 worker in flight
+    owner: "#1239"
+    created: 2026-12-10T18:25:24Z

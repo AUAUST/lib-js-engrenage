@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { findOutputOverrun } from "#metalbrain/runtimes/utils/findOutputOverrun.ts";
 import { findWordCapVerdict } from "#metalbrain/runtimes/utils/findWordCapVerdict.ts";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
 

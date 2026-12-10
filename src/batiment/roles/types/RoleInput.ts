@@ -99,6 +99,11 @@ export interface RoleInput {
    */
   typeOnly?: (boolean | undefined)
   /**
+   * Whether its modules keep state across calls of their exports: once invoked, they write state their module declares. Lint reports such a write in any other role; state a module writes only while it evaluates, such as a registry it builds, passes in every role.
+   * @default false
+   */
+  stateful?: (boolean | undefined)
+  /**
    * Directory names read as this role, in place of its name: list the name among them to keep reading it (`["utils", "helpers"]` reads both as `utils`).
    * @default none
    */

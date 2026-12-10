@@ -8,7 +8,7 @@ import {
 } from "typescript";
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { createEslintConfig } from "#tools/eslint";

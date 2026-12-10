@@ -1,7 +1,7 @@
 import { format } from "prettier";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { definePrettierConfig } from "#tools/prettier/config/definePrettierConfig";

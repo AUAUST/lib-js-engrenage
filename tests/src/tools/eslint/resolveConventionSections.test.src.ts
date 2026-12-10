@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections.ts";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";

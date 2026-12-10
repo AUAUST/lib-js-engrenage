@@ -24,6 +24,7 @@ export { pages } from "#project/roles/presets/pages.ts";
 export { ports } from "#project/roles/presets/ports.ts";
 export { program } from "#project/roles/presets/program.ts";
 export { schemas } from "#project/roles/presets/schemas.ts";
+export { services } from "#project/roles/presets/services.ts";
 export { styles } from "#project/roles/presets/styles.ts";
 export { testdoubles } from "#project/roles/presets/testdoubles.ts";
 export { testfixtures } from "#project/roles/presets/testfixtures.ts";

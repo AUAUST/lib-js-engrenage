@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";

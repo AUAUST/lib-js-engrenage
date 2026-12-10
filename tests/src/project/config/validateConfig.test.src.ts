@@ -4,8 +4,8 @@ import { describe, expect, test } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 

@@ -3,7 +3,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint, types } from "#project/roles";
 import { runSync } from "#project/sync";
 import { buildLibraryCode } from "#tests/helpers/buildLibraryCode.ts";

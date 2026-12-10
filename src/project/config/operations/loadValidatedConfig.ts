@@ -1,10 +1,12 @@
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { cache } from "@auaust/toolkit/function";
+
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import type { Reporter } from "#nexus/reports";
 import type { LoadedConfig } from "#project/config/types";
 import type { Directory } from "#types";
 
-const validated = new WeakSet<LoadedConfig>();
+const validateOnce = cache(validateConfig);
 
 /**
  * Loads the config as `loadConfig` does, then validates every key the configured
@@ -28,11 +30,7 @@ export async function loadValidatedConfig(
 ): Promise<LoadedConfig> {
   const config = await loadConfig(cwd, options);
 
-  if (!validated.has(config)) {
-    await validateConfig(config);
-
-    validated.add(config);
-  }
+  await validateOnce(config);
 
   return config;
 }

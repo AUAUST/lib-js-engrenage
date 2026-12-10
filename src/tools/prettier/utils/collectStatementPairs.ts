@@ -1,5 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
+import { cache } from "@auaust/toolkit/function";
+
 import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
 
 interface StatementPair {
@@ -26,18 +28,9 @@ function listStatements(node: TSESTree.Node): readonly TSESTree.Node[] {
   }
 }
 
-// @debt the cached pairs stay valid only while no convention mutates the program between traversals
-const cache = new WeakMap<TSESTree.Program, readonly StatementPair[]>();
-
-export function collectStatementPairs(
+function listStatementPairs(
   program: TSESTree.Program,
 ): readonly StatementPair[] {
-  const cached = cache.get(program);
-
-  if (cached !== undefined) {
-    return cached;
-  }
-
   const pairs: StatementPair[] = [];
 
   visitNodes(program, (node) => {
@@ -55,7 +48,8 @@ export function collectStatementPairs(
     }
   });
 
-  cache.set(program, pairs);
-
   return pairs;
 }
+
+// @debt the cached pairs stay valid only while no convention mutates the program between traversals
+export const collectStatementPairs = cache(listStatementPairs);

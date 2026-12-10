@@ -23,6 +23,7 @@ function contract(
     discovered: false,
     optIn: false,
     typeOnly: false,
+    stateful: false,
     strict: false,
     unique: false,
     required: false,

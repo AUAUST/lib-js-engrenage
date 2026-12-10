@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { packages } from "#constants";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runGateBinary } from "#project/gate";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runGateTests } from "#tools/vitest/operations/runGateTests.ts";

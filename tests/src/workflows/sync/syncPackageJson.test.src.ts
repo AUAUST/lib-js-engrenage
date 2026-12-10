@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { lineEntry, renderDenseEntry } from "#nexus/reports";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

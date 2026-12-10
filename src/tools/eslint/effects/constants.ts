@@ -62,3 +62,26 @@ export const freshTypes: ReadonlySet<string> = new Set([
 ]);
 
 export const reassignableKinds: ReadonlySet<string> = new Set(["let", "var"]);
+
+/**
+ * The methods of each built-in collection that change it in place.
+ */
+export const collectionMutators: Readonly<
+  Record<string, ReadonlySet<string>>
+> = freeze({
+  Array: new Set([
+    "copyWithin",
+    "fill",
+    "pop",
+    "push",
+    "reverse",
+    "shift",
+    "sort",
+    "splice",
+    "unshift",
+  ]),
+  Map: new Set(["clear", "delete", "set"]),
+  Set: new Set(["add", "clear", "delete"]),
+  WeakMap: new Set(["delete", "set"]),
+  WeakSet: new Set(["add", "delete"]),
+});

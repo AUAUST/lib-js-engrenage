@@ -6,7 +6,7 @@ import { literal, object, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { program, runProgram } from "#nexus/cli";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
 

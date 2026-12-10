@@ -4,7 +4,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";

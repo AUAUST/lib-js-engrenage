@@ -7,7 +7,7 @@ import { assign } from "@auaust/toolkit/object";
 
 import { createScopeFinder } from "#batiment/scopes";
 import { relativeWithin, resolve } from "#foundation/filesystem";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import type { Definer } from "#project/config/apis";
 import type { LoadedConfig } from "#project/config/types";
 import type { Directory } from "#types";

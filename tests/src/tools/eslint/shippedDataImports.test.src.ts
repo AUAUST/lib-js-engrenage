@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 
 import { filter, map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 
 test("keeps scripts and tests from importing engrenage's shipped data", async () => {

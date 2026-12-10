@@ -1,10 +1,16 @@
 import type { SourceCode } from "eslint";
 
+import { cache } from "@auaust/toolkit/function";
+
 import { countDescriptionWords, type JsdocBlock } from "#foundation/jsdoc";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";
 import type { SourceComment } from "#tools/eslint/types";
 
-const counts = new WeakMap<JsdocBlock, number>();
+function countBlockWords(block: JsdocBlock): number {
+  return countDescriptionWords(block.description);
+}
+
+const countedWords = cache(countBlockWords);
 
 /**
  * The prose words of the description of the JSDoc `comment`, counted on first
@@ -14,16 +20,5 @@ export function countDocWords(
   sourceCode: SourceCode,
   comment: SourceComment,
 ): number {
-  const block = readJsdocBlock(sourceCode, comment);
-  const known = counts.get(block);
-
-  if (known !== undefined) {
-    return known;
-  }
-
-  const count = countDescriptionWords(block.description);
-
-  counts.set(block, count);
-
-  return count;
+  return countedWords(readJsdocBlock(sourceCode, comment));
 }

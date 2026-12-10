@@ -501,9 +501,14 @@ entries:
     created: 2026-12-09T00:56:42Z
   - id: BL-4e5ee8
     title: Project map lists tests global roles absent from the project, such as setup.ts and constants.ts
+    sites:
+      - src/batiment/structure/utils/renderProjectMapRoles.ts
     want: a map listing the roles a reader can find, or marking the optional ones
+    facts:
+      - The map's global roles line lists every configured role, present or not (toolkit .claude/rules/project-map/tests.md:9)
     leads:
       - jaune and toolkit maps list setup.ts, which neither has; FR-6bb960 in toolkit read it as no helper home (2026-12-10)
+      - "Open choice, 2026-12-10: render only roles present on disk, or mark optional ones; renderer also touched by #1207"
     created: 2026-12-10T15:32:07Z
   - id: BL-79dcf8
     title: Constants role cannot hold values built by factories or frozen at runtime

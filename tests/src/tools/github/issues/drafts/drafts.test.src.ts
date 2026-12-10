@@ -1,6 +1,6 @@
 import { assert, describe, expect, test, vi } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
 import { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues.ts";

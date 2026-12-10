@@ -13,7 +13,7 @@ import { dirname } from "node:path";
 import { describe, expect, test } from "vitest";
 
 import { runContext } from "#nexus/cli/operations/runContext.ts";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";

@@ -12,7 +12,7 @@ import { keys } from "@auaust/toolkit/object";
 import { spawnProcess } from "#foundation/processes/operations/spawnProcess.ts";
 import { scratchpadPlaceholder } from "#metalbrain/backlog/constants";
 import { findCurrentMonth } from "#project/baseline";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

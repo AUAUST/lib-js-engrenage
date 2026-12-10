@@ -22,6 +22,7 @@ import type {
 } from "sh-syntax/sync";
 
 import { isArray } from "@auaust/toolkit";
+import { once } from "@auaust/toolkit/function";
 
 import { hasBraceExpansion } from "#foundation/shell/utils/hasBraceExpansion.ts";
 import { hasTilde } from "#foundation/shell/utils/hasTilde.ts";
@@ -49,14 +50,12 @@ interface Parser {
   readonly createSourceIndex: typeof createSourceIndex;
 }
 
-let parser: Parser | undefined;
-
-function loadParser(): Parser {
+function requireParser(): Parser {
   // @debt `createRequire` returns `any`: the annotation trusts `sh-syntax/sync` to match its own declarations.
-  parser ??= createRequire(import.meta.url)("sh-syntax/sync") as Parser;
-
-  return parser;
+  return createRequire(import.meta.url)("sh-syntax/sync") as Parser;
 }
+
+const loadParser = once(requireParser);
 
 function isQuotedDelimiter(delimiter: Word | null) {
   return (

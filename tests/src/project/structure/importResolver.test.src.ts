@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { Alias } from "#batiment/structure";

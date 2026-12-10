@@ -86,7 +86,7 @@ export function renderProjectMapRoles(
     "",
     "## Roles",
     "",
-    `Effect levels, purest first: ${levels.map(code).join(" < ")}. A role's level caps both what its modules do while they evaluate and what their exports do once invoked, unless it states its \`evaluation\` and \`invocation\` ceilings apart. A role with an invocation ceiling imports at runtime only roles whose invocation ceiling is that level or a purer one. Global roles import each other, and domains only with \`import type\`. Other domains import a role's modules one by one only when it is \`public\`, otherwise only through its domain's index. They import a \`collected\` role's modules inside sub-domains too, past their parent domains' surfaces, and a \`modules\` role's directly; no index lists them.`,
+    `Effect levels, purest first: ${levels.map(code).join(" < ")}. A role's level caps both what its modules do while they evaluate and what their exports do once invoked, unless it states its \`evaluation\` and \`invocation\` ceilings apart. A role with an invocation ceiling imports at runtime only roles whose invocation ceiling is that level or a purer one. Global roles import each other, and domains only with \`import type\`. Other domains import a role's modules one by one only when it is \`public\`, otherwise only through its domain's index. They import a \`collected\` role's modules inside sub-domains too, past their parent domains' surfaces, and a \`modules\` role's directly; no index lists them. Only a \`stateful\` role's modules keep state across calls of their exports, writing state their module declares once invoked; state a module writes only while it evaluates passes in every role.`,
     "",
     ...levels.map((level) => {
       const purpose = getOwn(purposes, level);
@@ -120,7 +120,16 @@ export function renderProjectMapRoles(
 
       const purpose = renderPurpose(contract);
 
-      return `| ${code(name)} | ${purpose} | ${files} | ${companions} | ${renderExports(contract)} | ${renderEffectCeilings(contract.effects) ?? ""} | ${imports} | ${namespaces.map(code).join(", ")} |`;
+      const level = [
+        renderEffectCeilings(contract.effects),
+        contract.stateful ? "stateful" : undefined,
+      ]
+        .filter((value) => {
+          return value !== undefined && value !== "";
+        })
+        .join(", ");
+
+      return `| ${code(name)} | ${purpose} | ${files} | ${companions} | ${renderExports(contract)} | ${level} | ${imports} | ${namespaces.map(code).join(", ")} |`;
     }),
   ];
 }

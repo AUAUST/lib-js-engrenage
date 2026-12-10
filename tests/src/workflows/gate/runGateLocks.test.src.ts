@@ -8,7 +8,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { gateIdentity } from "#tests/constants.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";

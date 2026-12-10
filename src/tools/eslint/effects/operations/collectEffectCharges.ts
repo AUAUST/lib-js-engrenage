@@ -15,7 +15,9 @@ import { createStateCharger } from "#tools/eslint/effects/operations/createState
 import { accessesOf } from "#tools/eslint/effects/utils/accessesOf.ts";
 import { appendEntry } from "#tools/eslint/effects/utils/appendEntry.ts";
 import { isCallableType } from "#tools/eslint/effects/utils/isCallableType.ts";
+import { isCollectionMutator } from "#tools/eslint/effects/utils/isCollectionMutator.ts";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
+import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName.ts";
 import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 import type {
   EffectGlobals,
@@ -228,8 +230,25 @@ export function collectEffectCharges({
     append,
   });
 
+  function mutates(member: SyntaxNode): boolean {
+    return (
+      member.type === "MemberExpression" &&
+      isCollectionMutator({
+        program,
+        type: checker.getNonNullableType(
+          checker.getTypeAtLocation(tsNodeOf(member.object)),
+        ),
+        method: staticKeyName({
+          computed: member.computed,
+          key: member.property,
+        }),
+      })
+    );
+  }
+
   const stateCharger = createStateCharger({
     sourceCode,
+    mutates,
     append,
   });
 

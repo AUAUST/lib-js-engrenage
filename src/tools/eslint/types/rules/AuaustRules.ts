@@ -190,6 +190,14 @@ export interface AuaustRules {
    */
   "auaust/method-signature-style"?: Rule<AuaustMethodSignatureStyle>;
   /**
+   * Only a module of a `stateful` role keeps state across calls of its exports:
+   * once they are invoked, it writes state its module declares, assigning a
+   * module-level binding or a member of the value it holds, or calling a method
+   * changing a built-in collection it holds in place. State a module writes only
+   * while it evaluates, such as a registry it builds, passes in every role.
+   */
+  "auaust/module-state"?: Rule<[]>;
+  /**
    * Enforce replacements for variable, property, and filenames.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/name-replacements.md

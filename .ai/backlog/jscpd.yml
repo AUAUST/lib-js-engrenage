@@ -1,0 +1,12 @@
+purpose: "Clone detection: jscpd and the engrenage commands running it"
+entries:
+  - id: BL-8f1b6f
+    title: jscpd:new takes no per-run detection options, such as a lower token threshold or near-miss mode
+    sites:
+      - src/tools/jscpd
+    why: "#1239: boundary-review mergers shorten the range's code; the default threshold suits general agents"
+    want: a merger runs clone detection at a lower threshold than general agents, its clones taken as leads
+    facts:
+      - jscpd's CLI takes --min-tokens per run and a near-miss similarity mode (pnpm exec jscpd --help)
+      - engrenage jscpd:new accepts only <ref> (pnpm engrenage jscpd:new --help)
+    created: 2026-12-10T18:27:59Z

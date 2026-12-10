@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { readRawConfig } from "#project/config/operations/readRawConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
@@ -372,7 +372,6 @@ describe("loadConfig", () => {
 
     const { root, raw } = await readRawConfig(fixture, {
       searchParents: false,
-      reporter: createTestReporter(),
     });
 
     const invalid = createProjectConfig({

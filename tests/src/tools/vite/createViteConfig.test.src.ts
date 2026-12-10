@@ -4,7 +4,7 @@ import { mergeConfig } from "vite";
 import { describe, expect, test } from "vitest";
 
 import { resolveBuildTarget } from "#project/baseline";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";

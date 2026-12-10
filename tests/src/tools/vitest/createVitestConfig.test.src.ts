@@ -11,7 +11,7 @@ import { startVitest, type Vitest } from "vitest/node";
 
 import { flatMap, map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { testsetup } from "#project/roles";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

@@ -18,9 +18,10 @@ import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts"
 import type { Convention } from "#tools/eslint/ports";
 
 /**
- * Creates a convention judging the effect charges of each file of a ranked role:
- * `create` receives the file's role, its ceilings and the helpers judging against
- * them, and returns what judges each charge and each effect doc tag.
+ * Creates a convention judging the effect charges of each file of a role:
+ * `create` receives the file's role, its ceilings, whether it is stateful and
+ * the helpers judging against its ceilings, and returns what judges each charge
+ * and each effect doc tag.
  *
  * @confined
  */
@@ -40,6 +41,10 @@ export function defineEffectConvention({
     unit: {
       role: string;
       ceilings: EffectCeilings;
+      /**
+       * Whether the role's modules may keep state across calls of their exports.
+       */
+      stateful: boolean;
       /**
        * Whether `level` lies above `ceiling`; an unranked level does.
        */
@@ -77,7 +82,10 @@ export function defineEffectConvention({
         description,
         messages,
         /** @effectful */
-        create(context, { namespace, role, effects: ceilings, environment }) {
+        create(
+          context,
+          { namespace, role, effects: ceilings, environment, contract },
+        ) {
           const environmentRoles = namespace === undefined
             ? undefined
             : getOwn(roles, namespace);
@@ -133,6 +141,7 @@ export function defineEffectConvention({
           const { charge, declare } = create(context, {
             role,
             ceilings,
+            stateful: contract?.stateful === true,
             exceeds,
             exceeding,
             bound,

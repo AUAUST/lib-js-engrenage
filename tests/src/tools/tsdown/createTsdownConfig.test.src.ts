@@ -5,7 +5,7 @@ import { createProgram, getPreEmitDiagnostics } from "typescript";
 import { describe, expect, test } from "vitest";
 
 import { createRolePreset } from "#batiment/roles";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { index } from "#project/roles";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

@@ -12,9 +12,7 @@ export function prepareText(source: string): PreparedText {
 
   const words: TextWord[] = [];
 
-  word.lastIndex = 0;
-
-  for (let match = word.exec(text); match != null; match = word.exec(text)) {
+  for (const match of text.matchAll(word)) {
     const [value] = match;
 
     words.push({

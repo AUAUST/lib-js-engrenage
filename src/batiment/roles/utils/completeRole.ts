@@ -125,6 +125,7 @@ export function completeRole(
     optIn,
     strict: definition.strict ?? roleContractDefaults.strict,
     typeOnly,
+    stateful: definition.stateful ?? roleContractDefaults.stateful,
     unique: definition.unique ?? roleContractDefaults.unique,
     required: definition.required ?? roleContractDefaults.required,
     docs: definition.docs ?? roleContractDefaults.docs,

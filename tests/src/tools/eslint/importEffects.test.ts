@@ -3,7 +3,12 @@ import { describe, expect, test } from "vitest";
 
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
-import { createRolePreset, entry, type Role } from "@auaust/engrenage/roles";
+import {
+  createRolePreset,
+  entry,
+  services,
+  type Role,
+} from "@auaust/engrenage/roles";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -67,7 +72,7 @@ async function createLinter({
         "#project/*": "./src/project/*",
       },
     }),
-    "engrenage.config.ts": `export default { preset: "library", environments: { ${environments} }, structure: { effects: { ${effects} } }, src: { roles: ${renderCodeRoles(entry(), operations(), bootstrap(), handlers(), ...roles)}, structure: { layers: ["foundation", "project"] }, exports: ${JSON.stringify(exports)} } };\n`,
+    "engrenage.config.ts": `export default { preset: "library", environments: { ${environments} }, structure: { effects: { ${effects} } }, src: { roles: ${renderCodeRoles(entry(), operations(), bootstrap(), handlers(), services(), ...roles)}, structure: { layers: ["foundation", "project"] }, exports: ${JSON.stringify(exports)} } };\n`,
     "tsconfig.json": JSON.stringify({
       compilerOptions: {
         module: "nodenext",
@@ -124,6 +129,7 @@ async function createLinter({
     "src/project/feature/logging/trace.ts": "export function trace() {}\n",
     "src/project/feature/observing/read.ts": "export function read() {}\n",
     "src/project/feature/handlers/run.ts": "export function run() {}\n",
+    "src/project/feature/services/store.ts": "export const store = {};\n",
     "src/project/feature/computing/now.ts": "export function now() {}\n",
     "src/project/feature/printing/print.ts": "export function print() {}\n",
     "src/project/feature/inert/none.ts": "export {};\n",
@@ -899,7 +905,7 @@ describe("import effects", () => {
     expect(
       await lint(
         computed,
-        "const box = { x: 0 };\nbox.x = 1;\n\nexport class Now {\n  x = 0;\n\n  constructor(list: number[]) {\n    this.x = 1;\n    let n = 0;\n    n += 1;\n    list.push(n);\n  }\n}\n",
+        "const box = { x: 0 };\nbox.x = 1;\n\nexport class Now {\n  x = 0;\n\n  constructor() {\n    this.x = 1;\n    let n = 0;\n    n += 1;\n    const list: number[] = [];\n    list.push(n);\n  }\n}\n",
       ),
     ).toEqual([]);
 
@@ -1029,5 +1035,50 @@ describe("import effects", () => {
       expect.stringContaining("writes `pick(param).x`"),
       expect.stringContaining("writes `(param.x > 0 ? param : other).x`"),
     ]);
+  });
+
+  test("refuse module state written once exports are invoked outside a stateful role", async () => {
+    const lint = await createLinter();
+
+    const rule = "auaust/module-state";
+
+    const stateful = [
+      "let count = 0;\n\nexport function run() {\n  count += 1;\n}\n",
+      "const seen = new Map<string, number>();\n\nexport function run(key: string) {\n  seen.set(key, 1);\n}\n",
+      "const cache: Record<string, number> = {};\n\nexport function run(key: string) {\n  cache[key] ??= key.length;\n}\n",
+    ];
+
+    for (const source of stateful) {
+      expect(await lint(handler, source, rule)).toEqual([
+        expect.stringContaining("keeps state across their calls"),
+      ]);
+
+      expect(await lint(utility, source, rule)).toHaveLength(1);
+
+      expect(
+        await lint("src/project/feature/services/store.ts", source, rule),
+      ).toEqual([]);
+    }
+
+    expect(
+      await lint(
+        handler,
+        'const registry = new Map<string, number>();\n\nregistry.set("a", 1);\n\nexport function run(key: string) {\n  const local = new Set<string>();\n\n  local.add(key);\n\n  return registry.get(key);\n}\n',
+        rule,
+      ),
+    ).toEqual([]);
+  });
+
+  test("charge a built-in collection's mutating call as a write of its owner", async () => {
+    const lint = await createLinter({ roles: [computing()] });
+
+    const computed = "src/project/feature/computing/now.ts";
+
+    expect(
+      await lint(
+        computed,
+        'export function now(list: number[], keys: Set<string>) {\n  list.push(1);\n  keys.has("a");\n}\n',
+      ),
+    ).toEqual([expect.stringContaining("(confined) during invocation")]);
   });
 });

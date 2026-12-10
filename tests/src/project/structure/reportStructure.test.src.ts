@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import { runStructureCheck } from "#project/structure/operations/runStructureCheck.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

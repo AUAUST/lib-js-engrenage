@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { listDebtMarkers } from "#metalbrain/debt";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
 import { reportStructure } from "#project/structure";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";

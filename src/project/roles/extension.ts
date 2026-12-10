@@ -126,6 +126,18 @@ export default {
         languages: typescript,
       },
       {
+        name: "services",
+        async load() {
+          const {
+            services,
+          } = await import("#project/roles/presets/services.ts");
+
+          return services;
+        },
+        environments: codeEnvironments,
+        languages: typescript,
+      },
+      {
         name: "testfixtures",
         async load() {
           const {

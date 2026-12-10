@@ -9,7 +9,7 @@ import { isString } from "@auaust/toolkit";
 import { max } from "@auaust/toolkit/math";
 
 import { program, runProgram } from "#nexus/cli";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";

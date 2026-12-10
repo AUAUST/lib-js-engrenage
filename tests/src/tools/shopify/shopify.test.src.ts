@@ -10,7 +10,7 @@ import {
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { getDirectoryEnvironment } from "#batiment/environments";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

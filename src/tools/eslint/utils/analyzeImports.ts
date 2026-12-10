@@ -1,5 +1,7 @@
 import type { Rule, SourceCode } from "eslint";
 
+import { cache } from "@auaust/toolkit/function";
+
 import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 import type { EntityIndex, ImportEdge } from "#batiment/structure";
 import type { ImportGraph } from "#tools/eslint/apis";
@@ -7,12 +9,6 @@ import type { ImportGraph } from "#tools/eslint/apis";
 interface ImportAnalysis {
   edgeOf(node: Rule.Node, specifier: string): ImportEdge;
 }
-
-// @debt keyed by the entity index alone, so it holds only while the structure and import resolver come from the same loaded config as the index
-const analyses = new WeakMap<
-  EntityIndex,
-  WeakMap<SourceCode, ImportAnalysis>
->();
 
 function createAnalysis(graph: ImportGraph, filename: string): ImportAnalysis {
   const importer = graph.entities.entityOf(filename);
@@ -53,23 +49,28 @@ function createAnalysis(graph: ImportGraph, filename: string): ImportAnalysis {
   return { edgeOf };
 }
 
+// @debt keyed by the entity index alone, so it holds only while the structure and import resolver come from the same loaded config as the index
+function createFileAnalyses(_entities: EntityIndex) {
+  function analyze(
+    _sourceCode: SourceCode,
+    graph: ImportGraph,
+    filename: string,
+  ): ImportAnalysis {
+    return createAnalysis(graph, filename);
+  }
+
+  return cache(analyze);
+}
+
+const fileAnalysesOf = cache(createFileAnalyses);
+
 export function analyzeImports(
   graph: ImportGraph,
   context: Rule.RuleContext,
 ): ImportAnalysis {
-  let files = analyses.get(graph.entities);
-
-  if (files === undefined) {
-    files = new WeakMap();
-    analyses.set(graph.entities, files);
-  }
-
-  let analysis = files.get(context.sourceCode);
-
-  if (analysis === undefined) {
-    analysis = createAnalysis(graph, context.filename);
-    files.set(context.sourceCode, analysis);
-  }
-
-  return analysis;
+  return fileAnalysesOf(graph.entities)(
+    context.sourceCode,
+    graph,
+    context.filename,
+  );
 }

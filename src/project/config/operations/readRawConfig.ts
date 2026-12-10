@@ -14,7 +14,6 @@ import {
   relativeWithin,
   resolve,
 } from "#foundation/filesystem";
-import type { Reporter } from "#nexus/reports";
 import type { RawConfig } from "#project/config/types";
 import type { Directory, File, Glob } from "#types";
 
@@ -22,21 +21,6 @@ interface FoundConfig {
   root: Directory;
   configFile: File | undefined;
   input: unknown;
-}
-
-const warnedRoots = new WeakMap<Reporter, Set<Directory>>();
-
-function warnMissingConfig(root: Directory, reporter: Reporter): void {
-  const warned = warnedRoots.get(reporter) ?? new Set<Directory>();
-
-  if (warned.has(root)) {
-    return;
-  }
-
-  warned.add(root);
-  warnedRoots.set(reporter, warned);
-
-  reporter.warn(`No engrenage config found in ${root}, using defaults`);
 }
 
 async function findConfigFile(
@@ -193,10 +177,7 @@ async function findConfig(
 
 export async function readRawConfig(
   start: Directory,
-  {
-    searchParents = true,
-    reporter,
-  }: { searchParents?: boolean; reporter: Reporter },
+  { searchParents = true }: { searchParents?: boolean } = {},
 ): Promise<{
   root: Directory;
   configFile: File | undefined;
@@ -205,10 +186,6 @@ export async function readRawConfig(
   const { root, configFile, input } = searchParents
     ? await findConfig(start, await findWorkspace(start))
     : await findConfigIn(start);
-
-  if (configFile === undefined) {
-    warnMissingConfig(root, reporter);
-  }
 
   if (!isPlainObject(input)) {
     throw new TypeError(

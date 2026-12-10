@@ -110,6 +110,10 @@ export function declareRoleContractEntries<Nested>(
       description: "Whether its modules declare and export no runtime value and import only through top-level `import type`, from anything their domain may import and its own modules. Needs the namespace's type imports kept apart from runtime ones as written.",
       optional: describedDefault(roleContractDefaults.typeOnly),
     }),
+    stateful: declare(boolean(), {
+      description: "Whether its modules keep state across calls of their exports: once invoked, they write state their module declares. Lint reports such a write in any other role; state a module writes only while it evaluates, such as a registry it builds, passes in every role.",
+      optional: describedDefault(roleContractDefaults.stateful),
+    }),
     aliases: declare(pipe(array(string()), readonly()), {
       description: 'Directory names read as this role, in place of its name: list the name among them to keep reading it (`["utils", "helpers"]` reads both as `utils`).',
       optional: { value: undefined },

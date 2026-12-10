@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 
 import { createRolePreset } from "#batiment/roles";
 import { createEntityIndex } from "#batiment/structure";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { constants, entrypoint, errors, index, utils } from "#project/roles";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 

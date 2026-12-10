@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { defined } from "@auaust/toolkit/object";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { readEnvironmentLanguages } from "#project/environments";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

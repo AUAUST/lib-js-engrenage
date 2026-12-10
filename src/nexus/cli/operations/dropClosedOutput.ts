@@ -1,7 +1,5 @@
 import { get } from "@auaust/toolkit/object";
 
-const guarded = new WeakSet<NodeJS.WritableStream>();
-
 function rethrowUnlessClosed(error: unknown): void {
   if (get(error, "code") !== "EPIPE") {
     throw error;
@@ -13,11 +11,7 @@ function rethrowUnlessClosed(error: unknown): void {
  * neither crashes the run nor changes its exit code.
  */
 export function dropClosedOutput(stream: NodeJS.WritableStream): void {
-  if (guarded.has(stream)) {
-    return;
+  if (!stream.listeners("error").includes(rethrowUnlessClosed)) {
+    stream.on("error", rethrowUnlessClosed);
   }
-
-  guarded.add(stream);
-
-  stream.on("error", rethrowUnlessClosed);
 }

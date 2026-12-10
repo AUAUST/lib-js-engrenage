@@ -101,13 +101,17 @@ taps:
   - {id: FR-990e2d, at: 2026-12-09T09:15:58Z, note: barrel export missing before sync}
   - {id: FR-6fe7ad, at: 2026-12-09T09:23:47Z, note: header line on closed issue draft}
   - {id: FR-fdcc37, at: 2026-12-09T09:40:54Z, note: zsh equals-word expansion}
-  - {id: FR-c17a58, at: 2026-12-09T09:59:51Z, note: issue check reference form}
   - {id: FR-ebc3e0, at: 2026-12-09T12:23:43Z, note: planning issue check reference form}
   - {id: FR-ebc3e0, at: 2026-12-09T12:36:01Z, note: "met again by the #1225 worker"}
   - {id: FR-5a66c1, at: 2026-12-09T12:52:11Z, note: jscpd step silent until scratch project declared jscpd; reran after symlinking it}
   - {id: FR-fdcc37, at: 2026-12-09T16:10:43Z, note: zsh equals-word expansion}
   - {id: FR-10397a, at: 2026-12-10T15:31:08Z, note: sync loads a missing import alias}
   - {id: FR-98ed18, at: 2026-12-10T15:31:09Z, note: unquoted zsh glob in grep --include}
+  - {id: FR-ebc3e0, at: 2026-12-10T16:18:11Z, note: issue check rejects owner/repo#n refs}
+  - {id: FR-ebc3e0, at: 2026-12-09T09:59:51Z, note: issue check reference form}
+  - {id: FR-ebc3e0, at: 2026-12-10T16:18:12Z, note: issue check ref form}
+  - {id: FR-ebc3e0, at: 2026-12-10T16:18:12Z, note: issue check rejects owner/repo#n}
+  - {id: FR-b6be75, at: 2026-12-10T18:25:38Z, note: eslint unix formatter missing}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1539,21 +1543,11 @@ entries:
     tried: read namespaces from config scopes key
     stopped: undefined; used structure.context discover tree
     created: 2026-12-09T09:15:53Z
-  - id: FR-c17a58
-    subject: issue check ref form
-    tried: check with owner/repo#n from brief
-    stopped: "only #n accepted; used #1211"
-    created: 2026-12-09T09:24:36Z
   - id: FR-ebc3e0
     subject: issue check rejects owner/repo#n reference
     tried: planning issue check AUAUST/lib-js-engrenage#1220, as the brief's Issue line gives it
     stopped: "only #n or n accepted; reran with #1220"
     created: 2026-12-09T10:24:45Z
-  - id: FR-496e70
-    subject: issue check rejects owner/repo#n
-    tried: planning issue check AUAUST/lib-js-engrenage#1222 as the brief's Issue line gives it
-    stopped: "only #1222 accepted; retried with the short form"
-    created: 2026-12-09T11:01:22Z
   - id: FR-832915
     subject: codegen config fails on recursive valibot schema
     tried: declaring the ruff key with a lazy recursive TOML table schema
@@ -1634,3 +1628,8 @@ entries:
     tried: pnpm engrenage eslint:fix tests/doubles tests/helpers
     stopped: hook read directories as no files; listed each file
     created: 2026-12-10T15:52:28Z
+  - id: FR-7c63d4
+    subject: sync drops a moved module's barrel export
+    tried: git mv operations/loadConfig.ts into a new services/ role dir, then engrenage sync
+    stopped: sync removed the export, added no @barrel services block, so loadConfig broke; added the block by hand
+    created: 2026-12-10T18:25:33Z

@@ -24,6 +24,21 @@ const pendingConfigs = new Map<
 
 const roots = new Map<Directory, Directory>();
 
+const warnedRoots = new WeakMap<Reporter, Set<Directory>>();
+
+function warnMissingConfig(root: Directory, reporter: Reporter): void {
+  const warned = warnedRoots.get(reporter) ?? new Set<Directory>();
+
+  if (warned.has(root)) {
+    return;
+  }
+
+  warned.add(root);
+  warnedRoots.set(reporter, warned);
+
+  reporter.warn(`No engrenage config found in ${root}, using defaults`);
+}
+
 function entriesOf(
   cache: Map<Directory, WeakMap<Reporter, Promise<LoadedConfig>>>,
   directory: Directory,
@@ -48,8 +63,11 @@ async function readConfig(
 ): Promise<LoadedConfig> {
   const { root, configFile, raw } = await readRawConfig(start, {
     searchParents,
-    reporter,
   });
+
+  if (configFile === undefined) {
+    warnMissingConfig(root, reporter);
+  }
 
   roots.set(start, root);
 
@@ -132,7 +150,6 @@ function refresh(root: Directory): void {
   }
 }
 
-// @debt `refresh` rides on `loadConfig` because an operations module exports one name and both need the cache; a role for module-level state would let it stand alone
 /**
  * Loads the config of the project holding `cwd`, the process's by default: the
  * nearest directory upwards with an engrenage config file or `package.json`,

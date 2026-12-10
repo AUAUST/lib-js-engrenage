@@ -18,6 +18,7 @@ export {
   ports,
   role,
   schemas,
+  services,
   styles,
   testdoubles,
   testfixtures,

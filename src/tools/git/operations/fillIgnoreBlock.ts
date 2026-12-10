@@ -1,3 +1,4 @@
+import { cache, memoize } from "@auaust/toolkit/function";
 import { join, map } from "@auaust/toolkit/iterable";
 import { getOwn, keys } from "@auaust/toolkit/object";
 
@@ -5,8 +6,6 @@ import { loadLazy } from "#foundation/modules";
 import { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
 import type { DirectiveFill, LoadedConfig } from "#project/config";
 import type { File, GlobGroup, IgnorePresets } from "#types";
-
-const loaded = new WeakMap<LoadedConfig, Map<File, Promise<IgnorePresets>>>();
 
 function renderGroup({ title, globs }: GlobGroup): string {
   return [`# ${title}`, ...globs].join("\n");
@@ -29,25 +28,15 @@ async function createPresets(
   return create(config);
 }
 
-function loadPresets(config: LoadedConfig, file: File): Promise<IgnorePresets> {
-  let files = loaded.get(config);
-
-  if (files === undefined) {
-    files = new Map();
-
-    loaded.set(config, files);
+function createConfigPresets(config: LoadedConfig) {
+  function presetsOf(file: File): Promise<IgnorePresets> {
+    return createPresets(config, file);
   }
 
-  let presets = files.get(file);
-
-  if (presets === undefined) {
-    presets = createPresets(config, file);
-
-    files.set(file, presets);
-  }
-
-  return presets;
+  return memoize(presetsOf);
 }
+
+const configPresetsOf = cache(createConfigPresets);
 
 /**
  * Fills an `# @ignore <preset>` block with that preset's glob groups, taken from
@@ -66,7 +55,7 @@ export const fillIgnoreBlock: DirectiveFill = async ({
     throw new Error("Expected a single preset");
   }
 
-  const presets = await loadPresets(config, file);
+  const presets = await configPresetsOf(config)(file);
 
   const preset = getOwn(presets, name);
 

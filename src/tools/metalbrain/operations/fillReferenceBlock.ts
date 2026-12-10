@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 import { isError } from "@auaust/toolkit/error";
+import { cache } from "@auaust/toolkit/function";
 
 import {
   getRegisteredTemplates,
@@ -20,11 +21,6 @@ interface ShippedSkill {
   readonly files: readonly string[];
   readonly shared: readonly string[];
 }
-
-const loadedSkills = new WeakMap<
-  LoadedConfig,
-  Promise<ReadonlyMap<string, ShippedSkill>>
->();
 
 async function indexSkills(
   config: LoadedConfig,
@@ -63,19 +59,7 @@ async function indexSkills(
   return skills;
 }
 
-function loadSkills(
-  config: LoadedConfig,
-): Promise<ReadonlyMap<string, ShippedSkill>> {
-  let skills = loadedSkills.get(config);
-
-  if (skills === undefined) {
-    skills = indexSkills(config);
-
-    loadedSkills.set(config, skills);
-  }
-
-  return skills;
-}
+const loadSkills = cache(indexSkills);
 
 async function findRuntimeSkills(
   config: LoadedConfig,

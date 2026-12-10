@@ -1,3 +1,4 @@
+import { cache } from "@auaust/toolkit/function";
 import { abs } from "@auaust/toolkit/math";
 
 import { prepareText } from "#foundation/matching/utils/prepareText.ts";
@@ -30,8 +31,6 @@ interface LiteralLeaf {
   readonly words: readonly LeafWord[];
 }
 
-const literalLeaves = new WeakMap<QueryLeaf, LiteralLeaf>();
-
 function listStems(word: string) {
   const stems = [word];
 
@@ -62,13 +61,7 @@ function listStems(word: string) {
   });
 }
 
-function readLiteralLeaf(leaf: QueryLeaf) {
-  const known = literalLeaves.get(leaf);
-
-  if (known != null) {
-    return known;
-  }
-
+function prepareLiteralLeaf(leaf: QueryLeaf): LiteralLeaf {
   const words = prepareText(leaf.value).words.map(({ value }) => {
     return {
       value,
@@ -77,12 +70,10 @@ function readLiteralLeaf(leaf: QueryLeaf) {
     };
   });
 
-  const literal = { punctuated: punctuation.test(leaf.value), words };
-
-  literalLeaves.set(leaf, literal);
-
-  return literal;
+  return { punctuated: punctuation.test(leaf.value), words };
 }
+
+const readLiteralLeaf = cache(prepareLiteralLeaf);
 
 function isInsideWord(words: readonly TextWord[], index: number) {
   return words.some(({ start, end }) => {

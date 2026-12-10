@@ -40,6 +40,7 @@ export const roleContractDefaults = freeze({
   public: false,
   collected: false,
   typeOnly: false,
+  stateful: false,
   discovered: false,
   optIn: false,
   strict: false,

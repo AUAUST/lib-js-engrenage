@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
 

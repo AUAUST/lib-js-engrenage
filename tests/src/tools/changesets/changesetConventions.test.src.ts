@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 
 import { resolveDataFile } from "#foundation/data";
 import { splitFrontmatter } from "#foundation/markdown";
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 

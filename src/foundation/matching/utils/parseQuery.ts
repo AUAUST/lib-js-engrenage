@@ -31,7 +31,7 @@ const maximumNesting = 32;
 const whitespace = /\s*/uy;
 const openers = /\(*/uy;
 const plainText = /\S*/uy;
-const qualifier = /(-)?([\p{L}\p{N}_][\p{L}\p{N}_-]*):/uy;
+const qualifier = /^(-)?([\p{L}\p{N}_][\p{L}\p{N}_-]*):/u;
 const phraseEnd = /(?<!\\)"/gu;
 const regexEnd = /(?<!\\)\/(?=\)*(?:\s|$))/gu;
 const delimitedClosers = /\)*(?=\s|$)/uy;
@@ -141,9 +141,7 @@ function readSegment(
   const opened = measure(openers, query, start) ?? 0;
   const coreStart = start + opened;
 
-  qualifier.lastIndex = coreStart;
-
-  const prefix = qualifier.exec(query);
+  const prefix = qualifier.exec(query.slice(coreStart));
   const field = prefix?.[2];
   const known = prefix != null && field != null && fields.has(field);
   const qualified = known ? field : undefined;

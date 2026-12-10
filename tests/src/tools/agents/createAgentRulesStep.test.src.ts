@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
 import { createPrompter } from "#workflows/init/operations/createPrompter.ts";

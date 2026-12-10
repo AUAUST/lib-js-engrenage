@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { assemble } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config/operations/loadConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { fillEnvironmentMap } from "#project/structure/operations/fillEnvironmentMap.ts";
 import { fillProjectMap } from "#project/structure/operations/fillProjectMap.ts";
 import { generateProjectMapRules } from "#project/structure/operations/generateProjectMapRules.ts";
