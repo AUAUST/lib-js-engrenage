@@ -1,3 +1,4 @@
+import { isError } from "@auaust/toolkit/error";
 import { get } from "@auaust/toolkit/object";
 
 /**
@@ -5,7 +6,7 @@ import { get } from "@auaust/toolkit/object";
  * directory, `ENOTDIR`.
  */
 export function isMissingError(error: unknown): boolean {
-  const code = error instanceof Error ? get(error, "code") : undefined;
+  const code = isError(error) ? get(error, "code") : undefined;
 
   return code === "ENOENT" || code === "ENOTDIR";
 }

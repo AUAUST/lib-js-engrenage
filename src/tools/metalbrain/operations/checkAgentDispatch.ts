@@ -1,3 +1,4 @@
+import { describeThrown } from "#foundation/thrown";
 import { findBriefLevel, thoroughnessLevels } from "#metalbrain/runtimes";
 import {
   checkDraftFile,
@@ -32,7 +33,7 @@ async function explainReadFailure(
   repository: string,
   repositories: () => Promise<ReadonlyMap<string, string>>,
 ) {
-  const reason = error instanceof Error ? error.message : String(error);
+  const reason = describeThrown(error);
 
   if (!isMissingResource(error)) {
     return reason;

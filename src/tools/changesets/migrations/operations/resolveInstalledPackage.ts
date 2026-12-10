@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 
 import { looseObject, string } from "valibot";
 
+import { isError } from "@auaust/toolkit/error";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
@@ -16,9 +17,7 @@ import type { Directory, File } from "#types";
 const versionSchema = looseObject({ version: string() });
 
 function isModuleNotFound(error: unknown): boolean {
-  return (
-    error instanceof Error && get(error, "code") === "ERR_MODULE_NOT_FOUND"
-  );
+  return isError(error) && get(error, "code") === "ERR_MODULE_NOT_FOUND";
 }
 
 function findManifest(root: Directory, name: string): File | undefined {

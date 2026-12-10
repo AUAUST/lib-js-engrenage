@@ -124,3 +124,9 @@ entries:
     why: "the plan's Leads 1-2 group costs: gate scheduling and Vitest load, codegen inputs, sync, config load and CLI startup, discovery, ESLint/TypeScript/Prettier"
     want: an item per group worth its cost, building on the pulled-in issues; BL-494850 and BL-8130cc are the newest gate entries
     created: 2026-12-10T15:10:19Z
+  - id: BL-319e59
+    title: Commit gate output buries failures under agent-config sync lines
+    want: failures first, sync detail on demand
+    leads:
+      - "toolkit FR-9abdd2 and FR-b1540d, 2026-12-10: about 60 sync lines precede the failure"
+    created: 2026-12-10T15:32:41Z

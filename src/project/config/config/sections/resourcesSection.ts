@@ -1,11 +1,13 @@
 import { posix, resolve } from "node:path";
 
 import { flatMap, map } from "@auaust/toolkit/array";
+import { isError } from "@auaust/toolkit/error";
 import { entries, freeze, values } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { relativeWithin, resolveWithin } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
+import { describeThrown } from "#foundation/thrown";
 import type {
   ConfigResolver,
   Extension,
@@ -174,7 +176,7 @@ async function locateScope(
       diffed: declaration.diffed ?? true,
     };
 
-    if (location instanceof Error) {
+    if (isError(location)) {
       failures.push({
         name,
         error: location,
@@ -248,7 +250,7 @@ async function locate(
       ? freeze({ file: relativize(location.file) })
       : freeze({ directory: relativize(location.directory) });
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const message = describeThrown(error);
 
     const scope = scopeDir === rootScope ? "" : ` in ${scopeDir}`;
 

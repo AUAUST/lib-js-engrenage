@@ -278,3 +278,10 @@ entries:
     leads:
       - "Walk of #1213, 2026-12-09: limitOutput failed on missing modules mid-edit (#1218, #1222), its checks off meanwhile"
     created: 2026-12-09T11:55:20Z
+  - id: BL-eeee75
+    title: Engrenage hooks skip their checks when the project's engrenage is missing or rejects its config
+    want: hooks resolve the session's own project and fail visibly when they cannot run
+    leads:
+      - "jaune friction, 2026-12-10: PreToolUse hooks block every call in a fresh worktree until pnpm install"
+      - "FR-1e2c4e, 2026-12-10: hooks loaded jaune's 0.14.1 config from the cwd and skipped"
+    created: 2026-12-10T15:32:41Z

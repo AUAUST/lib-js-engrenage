@@ -1,6 +1,7 @@
 import { keys } from "@auaust/toolkit/object";
 
 import { listBlockMarkers } from "#foundation/blocks/utils/listBlockMarkers.ts";
+import { describeThrown } from "#foundation/thrown";
 import type { BlockFillers, BlockSyntax } from "#types";
 
 /**
@@ -84,7 +85,7 @@ export async function syncBlocks(
     try {
       returned = await fill(...args);
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = describeThrown(error);
 
       throw new Error(`${at}${message}`, { cause: error });
     }

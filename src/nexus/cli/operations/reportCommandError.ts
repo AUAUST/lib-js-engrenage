@@ -1,4 +1,5 @@
 import { join } from "@auaust/toolkit/array";
+import { isError } from "@auaust/toolkit/error";
 
 import { describeError } from "#nexus/cli/utils/describeError.ts";
 import { stackEntry, type Reporter } from "#nexus/reports";
@@ -36,7 +37,7 @@ export function reportCommandError(
 
   reporter.error(join(lines, "\n"));
 
-  if (error instanceof Error && error.stack !== undefined) {
+  if (isError(error) && error.stack !== undefined) {
     reporter.debug(stackEntry(error.stack));
   }
 }

@@ -80,6 +80,7 @@
     "#foundation/processes/types",
     "#foundation/shell",
     "#foundation/shell/types",
+    "#foundation/thrown",
     "#foundation/time",
     "#foundation/toml",
     "#foundation/toml/types",

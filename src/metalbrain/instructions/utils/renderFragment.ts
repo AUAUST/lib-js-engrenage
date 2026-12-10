@@ -1,3 +1,5 @@
+import { isError } from "@auaust/toolkit/error";
+
 import { syncBlocks } from "#foundation/blocks";
 import { markdownBlocks } from "#metalbrain/instructions/constants";
 import { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
@@ -22,7 +24,7 @@ export async function renderFragment(
       markers: "drop",
     });
   } catch (error) {
-    if (!(error instanceof Error)) {
+    if (!isError(error)) {
       throw error;
     }
 

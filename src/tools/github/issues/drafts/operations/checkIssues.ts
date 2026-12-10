@@ -1,5 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
+import { describeThrown } from "#foundation/thrown";
 import {
   createGithubClient,
   resolveCurrentRepository,
@@ -83,7 +84,7 @@ function locatePublished(
       number: parsed.number,
     };
   } catch (error) {
-    return `${stem}: ${error instanceof Error ? error.message : String(error)}`;
+    return `${stem}: ${describeThrown(error)}`;
   }
 }
 

@@ -1,5 +1,7 @@
 import { readFile } from "node:fs/promises";
 
+import { isError } from "@auaust/toolkit/error";
+
 import {
   getRegisteredTemplates,
   getSharedFiles,
@@ -103,7 +105,7 @@ async function findReference(
       config.context.path(file),
     );
   } catch (error) {
-    if (!(error instanceof Error)) {
+    if (!isError(error)) {
       throw error;
     }
 

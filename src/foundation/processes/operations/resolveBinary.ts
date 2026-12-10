@@ -5,6 +5,7 @@ import { dirname } from "node:path";
 import { parse, record, string, union } from "valibot";
 
 import { isString } from "@auaust/toolkit";
+import { isError } from "@auaust/toolkit/error";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
@@ -15,7 +16,7 @@ import type { Directory, File, KnownPackageName } from "#types";
 const binSchema = union([string(), record(string(), string())]);
 
 function isModuleNotFound(error: unknown): boolean {
-  return error instanceof Error && get(error, "code") === "MODULE_NOT_FOUND";
+  return isError(error) && get(error, "code") === "MODULE_NOT_FOUND";
 }
 
 // @debt `createRequire().resolve` walks node_modules synchronously; Node has no promise-based module resolution

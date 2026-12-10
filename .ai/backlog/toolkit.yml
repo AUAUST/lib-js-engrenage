@@ -131,3 +131,11 @@ entries:
       - "defined({ kind: \"line\" }) returned for a { kind: \"line\" } type fails TS2375 under engrenage's tsconfig, kind widened to string (tsc, 2026-12-07)"
       - A const type parameter keeps literals but turns array properties into readonly tuples (tsc trial, 2026-12-07)
     created: 2026-12-07T14:25:55Z
+  - id: BL-ef15c5
+    title: Toolkit's error module has no readable text for a thrown value
+    sites:
+      - src/foundation/thrown/utils/describeThrown.ts
+    want: the error module renders any thrown value readably, an error by its message, so engrenage drops foundation/thrown
+    facts:
+      - toolkit 0.10.1 toError renders a plain object's message as [object Object] via toStringOrTag (toolkit src/modules/error/utils/toError.ts)
+    created: 2026-12-10T15:31:02Z

@@ -1,5 +1,7 @@
 import { RequestError } from "@octokit/request-error";
 
+import { isError } from "@auaust/toolkit/error";
+
 import { issueBypassVariable } from "#tools/github/issues/contract/constants";
 
 function hasRequestError(error: unknown): boolean {
@@ -7,7 +9,7 @@ function hasRequestError(error: unknown): boolean {
 
   for (
     let current = error;
-    current instanceof Error && !seen.has(current);
+    isError(current) && !seen.has(current);
     current = current.cause
   ) {
     if (current instanceof RequestError) {

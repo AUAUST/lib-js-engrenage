@@ -17,6 +17,7 @@ export { readThoroughnessLimits } from "#metalbrain/runtimes/hooks/operations/re
 export { recordCallStart } from "#metalbrain/runtimes/hooks/operations/recordCallStart.ts";
 export { resolveMainWorktree } from "#metalbrain/runtimes/hooks/operations/resolveMainWorktree.ts";
 export { scanTranscriptTail } from "#metalbrain/runtimes/hooks/operations/scanTranscriptTail.ts";
+export { toFailOpenOutput } from "#metalbrain/runtimes/hooks/operations/toFailOpenOutput.ts";
 // @end
 
 // @barrel utils
@@ -41,6 +42,5 @@ export { priceTokens } from "#metalbrain/runtimes/hooks/utils/priceTokens.ts";
 export { readPromptText } from "#metalbrain/runtimes/hooks/utils/readPromptText.ts";
 export { resolveStartFile } from "#metalbrain/runtimes/hooks/utils/resolveStartFile.ts";
 export { resolveTranscript } from "#metalbrain/runtimes/hooks/utils/resolveTranscript.ts";
-export { toFailOpenOutput } from "#metalbrain/runtimes/hooks/utils/toFailOpenOutput.ts";
 export { toHookOutput } from "#metalbrain/runtimes/hooks/utils/toHookOutput.ts";
 // @end

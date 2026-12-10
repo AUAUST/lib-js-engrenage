@@ -167,3 +167,10 @@ entries:
       - 'library.json set outDir "${configDir}/dist" and rootDir "${configDir}"; ${configDir} was the leaf tsconfig directory, src/ since #1171 (data/tsconfig/library.json)'
       - produceTsconfigRootDir overrode rootDir; outDir was overridden only for build.outDir on the root src tsconfig, so other environment tsconfigs inherited <dir>/dist (#1171 change)
     created: 2026-12-05T22:19:08Z
+  - id: BL-98277f
+    title: No command type-checks a single file under the project's tsconfig
+    want: a targeted typecheck on files with the project's settings
+    leads:
+      - "toolkit BL-fc1899 and FR-7e0cde, 2026-12-10: tsc with file arguments refused, --ignoreConfig used"
+      - "Interscript FR-b2b5c2, 2026-12-10: tsc file.ts and ad-hoc scratch checkers"
+    created: 2026-12-10T15:32:41Z

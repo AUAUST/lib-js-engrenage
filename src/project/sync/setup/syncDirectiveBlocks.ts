@@ -1,5 +1,6 @@
 import { syncBlocks } from "#foundation/blocks";
 import { loadLazy } from "#foundation/modules";
+import { describeThrown } from "#foundation/thrown";
 import { createCommentSyntaxFinder } from "#project/languages";
 import { toBlockSyntax } from "#project/sync/utils/toBlockSyntax.ts";
 import type { DirectiveDeclaration, LoadedConfig } from "#project/config";
@@ -83,7 +84,7 @@ export async function syncDirectiveBlocks(config: LoadedConfig) {
           known,
         });
       } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
+        const message = describeThrown(error);
 
         throw new Error(`${file}: ${message}`, { cause: error });
       }

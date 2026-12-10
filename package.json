@@ -122,6 +122,7 @@
     "#foundation/processes/types": "./src/foundation/processes/types/index.ts",
     "#foundation/shell": "./src/foundation/shell/index.ts",
     "#foundation/shell/types": "./src/foundation/shell/types/index.ts",
+    "#foundation/thrown": "./src/foundation/thrown/index.ts",
     "#foundation/time": "./src/foundation/time/index.ts",
     "#foundation/toml": "./src/foundation/toml/index.ts",
     "#foundation/toml/types": "./src/foundation/toml/types/index.ts",

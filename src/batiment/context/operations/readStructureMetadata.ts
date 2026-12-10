@@ -3,6 +3,7 @@ import { posix } from "node:path";
 import type { InferOutput } from "valibot";
 
 import { sort } from "@auaust/toolkit/array";
+import { isError } from "@auaust/toolkit/error";
 import { freeze } from "@auaust/toolkit/object";
 
 import {
@@ -142,7 +143,7 @@ async function readFileMetadata(
   try {
     return parseFileMetadata(text, directory, file);
   } catch (error) {
-    if (!(error instanceof Error)) {
+    if (!isError(error)) {
       throw error;
     }
 

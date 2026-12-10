@@ -1,4 +1,5 @@
 import { assemble, join } from "@auaust/toolkit/array";
+import { isError } from "@auaust/toolkit/error";
 
 import { describeError } from "#nexus/cli/utils/describeError.ts";
 
@@ -12,7 +13,7 @@ export function describeFailures(failures: readonly unknown[]): string[] {
   const groups = new Map<string, string[]>();
 
   for (const failure of failures) {
-    if (!(failure instanceof Error) || failure.cause === undefined) {
+    if (!isError(failure) || failure.cause === undefined) {
       groups.set(describeError(failure), []);
 
       continue;

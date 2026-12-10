@@ -1,6 +1,7 @@
 import { iterable } from "@auaust/toolkit";
 import { filter, map } from "@auaust/toolkit/array";
 
+import { describeThrown } from "#foundation/thrown";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
 import type { GateChanges, GateResult } from "#project/gate";
 import type { GateStep } from "#workflows/gate/apis";
@@ -25,7 +26,7 @@ async function settleStep(
   } catch (error) {
     return {
       ok: false,
-      output: error instanceof Error ? error.message : String(error),
+      output: describeThrown(error),
     };
   }
 }

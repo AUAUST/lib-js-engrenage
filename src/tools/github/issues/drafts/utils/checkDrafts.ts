@@ -4,6 +4,7 @@ import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
 import { stripCode } from "#foundation/markdown";
+import { describeThrown } from "#foundation/thrown";
 import { splitRepository } from "#tools/github/issues/api";
 import {
   checkIssueSpec,
@@ -58,7 +59,7 @@ function resolveReference(reference: string, context: DraftsContext) {
   } catch (error) {
     return {
       parsed,
-      error: error instanceof Error ? error.message : String(error),
+      error: describeThrown(error),
     };
   }
 }

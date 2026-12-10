@@ -23,6 +23,7 @@ import {
   type InputLayer,
   type KeyedSection,
 } from "#foundation/options";
+import { describeThrown } from "#foundation/thrown";
 import { collectExtensions } from "#nexus/extensions";
 import { createConsoleReporter, type Reporter } from "#nexus/reports";
 import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
@@ -129,7 +130,7 @@ export function createProjectConfig({
         return;
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
+      const message = describeThrown(error);
 
       return `Config key "${key}" belongs to ${owner.name}, whose requirements are unmet: ${message}`;
     }

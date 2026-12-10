@@ -4,6 +4,7 @@ import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { isPlainObject, isString } from "@auaust/toolkit";
+import { isError } from "@auaust/toolkit/error";
 import { get } from "@auaust/toolkit/object";
 
 import { resolveSubpathImport } from "#foundation/modules";
@@ -151,7 +152,7 @@ function explainMissingExport(error: Error): string | undefined {
  * @returns The hand fix, or `undefined` when the failure is not a stale barrel.
  */
 export function explainStaleBarrel(error: unknown): string | undefined {
-  if (!(error instanceof Error)) {
+  if (!isError(error)) {
     return;
   }
 

@@ -422,3 +422,8 @@ entries:
     happened: 0.24.x shared instructions pushed consumers past word caps without a note
     expected: a release growing shared instructions past caps says so
     created: 2026-12-06T17:34:24Z
+  - id: IL-8cc30e
+    subject: priorities proposed on unverified leads
+    happened: proposed two cleanup items from gatherer leads; both premises failed at HEAD
+    expected: verify each lead's premise before proposing it as work
+    created: 2026-12-10T15:20:38Z

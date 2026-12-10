@@ -113,11 +113,6 @@ entries:
     need: match a stale barrel line to the missing module
     instead: manifest imports read by hand in src/tools/nexus/operations/explainStaleBarrel.ts
     created: 2026-12-03T17:09:22Z
-  - id: MI-c9c378
-    subject: error message of an unknown thrown value
-    need: reporting a caught value as text
-    instead: "inline `error instanceof Error ? error.message : String(error)`, 20 sites, e.g. src/metalbrain/records/operations/locateRecords.ts"
-    created: 2026-12-03T17:54:07Z
   - id: MI-8acd46
     subject: duration and ISO date parsing to a point in time
     need: record --since/--until options

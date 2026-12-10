@@ -28,6 +28,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ options  Declare and validate configuration options.
 │  ├─ processes  Run external processes.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
+│  ├─ thrown  Report thrown values of any type as readable text.
 │  ├─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
 │  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
 ├─ metalbrain/  #metalbrain/…  facts < records < * < instructions < runtimes  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files and runtime hooks.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]

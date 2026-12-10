@@ -2,6 +2,7 @@ import { posix } from "node:path";
 
 import type { GenericSchema, InferOutput } from "valibot";
 
+import { isError } from "@auaust/toolkit/error";
 import { freeze } from "@auaust/toolkit/object";
 
 import { parseJson } from "#foundation/json";
@@ -56,7 +57,7 @@ export async function readMetafile<Schema extends GenericSchema>(
   try {
     content = parseJson(text, file);
   } catch (error) {
-    if (!(error instanceof Error)) {
+    if (!isError(error)) {
       throw error;
     }
 
@@ -72,7 +73,7 @@ export async function readMetafile<Schema extends GenericSchema>(
   try {
     return { metadata: validate(schema, content, file) };
   } catch (error) {
-    if (!(error instanceof Error)) {
+    if (!isError(error)) {
       throw error;
     }
 

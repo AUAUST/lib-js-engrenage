@@ -1,3 +1,4 @@
+import { describeThrown } from "#foundation/thrown";
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LocatedRecord, RecordKind } from "#metalbrain/records/types";
@@ -32,7 +33,7 @@ export async function locateRecords(
       settled
         .filter((result) => result.status === "rejected")
         .map(({ reason }: PromiseRejectedResult) => {
-          return reason instanceof Error ? reason.message : String(reason);
+          return describeThrown(reason);
         }),
     ),
   ];

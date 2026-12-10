@@ -6,6 +6,7 @@ import { setTimeout } from "node:timers/promises";
 
 import { number, object, safeParse, string } from "valibot";
 
+import { isError } from "@auaust/toolkit/error";
 import { get } from "@auaust/toolkit/object";
 
 import { isMissingError, readTextFile } from "#foundation/filesystem";
@@ -25,7 +26,7 @@ const holderSchema = object({
 });
 
 function hasCode(error: unknown, code: string): boolean {
-  return error instanceof Error && get(error, "code") === code;
+  return isError(error) && get(error, "code") === code;
 }
 
 function parseHolder(content: string): LockHolder | undefined {

@@ -1,3 +1,4 @@
+import { describeThrown } from "#foundation/thrown";
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { RecordSiteContext } from "#metalbrain/records/types";
@@ -32,11 +33,7 @@ export async function resolveRecordSites(
     if (result.status === "fulfilled") {
       resolved.push(result.value);
     } else {
-      refused.push(
-        result.reason instanceof Error
-          ? result.reason.message
-          : String(result.reason),
-      );
+      refused.push(describeThrown(result.reason));
     }
   }
 

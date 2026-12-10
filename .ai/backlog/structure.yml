@@ -499,3 +499,28 @@ entries:
     facts:
       - "metalbrain debt reads markers through languages.comments since #1210 (src/tools/metalbrain/adapters/createProjectCommentLister.ts)"
     created: 2026-12-09T00:56:42Z
+  - id: BL-42360d
+    title: "Tests environment has no role for test doubles: fakes, stubs and module mocks"
+    sites:
+      - src/project/roles/presets/testutils.ts
+    want: one role placing reusable doubles, with the vitest mock-cleanup default it needs
+    facts:
+      - testutils preset debt marker asks for mocks/other roles (src/project/roles/presets/testutils.ts)
+    leads:
+      - "Interscript 2026-12-10: 15 fake*/stub* factories over 12 files, a Files fake duplicated, 5 tests vi.mock node:process (conventions-gatherer-interscript)"
+      - "toolkit 2026-12-10: 115 vi.fn, 10 restoreAllMocks, uneven cleanup across 17 files; jaune: expectCoords helpers duplicated per test file"
+    created: 2026-12-10T15:32:04Z
+  - id: BL-4e5ee8
+    title: Project map lists tests global roles absent from the project, such as setup.ts and constants.ts
+    want: a map listing the roles a reader can find, or marking the optional ones
+    leads:
+      - jaune and toolkit maps list setup.ts, which neither has; FR-6bb960 in toolkit read it as no helper home (2026-12-10)
+    created: 2026-12-10T15:32:07Z
+  - id: BL-79dcf8
+    title: Constants role cannot hold values built by factories or frozen at runtime
+    want: a constants contract covering factory-built read-only values
+    leads:
+      - "jaune .ai/discarded.md, 2026-12-10: four custom roles discarded for factory-built space constants"
+      - "toolkit FR-e02f20, 2026-12-10: Object.freeze in a pure constants module forced a debt marker"
+      - "Interscript BL-93d020, 2026-12-10: the constants preset makes each constants file a package subpath"
+    created: 2026-12-10T15:32:39Z

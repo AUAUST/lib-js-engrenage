@@ -1,3 +1,4 @@
+import { describeThrown } from "#foundation/thrown";
 import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue.ts";
 import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
 import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
@@ -50,7 +51,7 @@ export async function findAncestors(
     } catch (error) {
       findings.push({
         rule: "ancestor-unavailable",
-        message: `Ancestor ${label}: ${error instanceof Error ? error.message : String(error)}`,
+        message: `Ancestor ${label}: ${describeThrown(error)}`,
       });
 
       break;

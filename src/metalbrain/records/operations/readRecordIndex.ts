@@ -1,6 +1,7 @@
 import { array, object, optional, record, safeParse, string } from "valibot";
 import { parse } from "yaml";
 
+import { describeThrown } from "#foundation/thrown";
 import {
   recordFileExtension,
   recordIndexName,
@@ -55,7 +56,7 @@ export async function readRecordIndex(
   try {
     data = parse(content);
   } catch (error) {
-    throw new Error(`${file}: invalid YAML: ${String(error)}`, {
+    throw new Error(`${file}: invalid YAML: ${describeThrown(error)}`, {
       cause: error,
     });
   }

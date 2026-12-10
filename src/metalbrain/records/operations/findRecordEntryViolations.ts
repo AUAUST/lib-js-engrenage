@@ -1,6 +1,7 @@
 import { isArray, isString } from "@auaust/toolkit";
 
 import { countWords } from "#foundation/markdown";
+import { describeThrown } from "#foundation/thrown";
 import { statementWordCap } from "#metalbrain/records/constants";
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
@@ -56,7 +57,7 @@ async function checkSite(
     resolved = await resolveRecordSite(filesystem, site);
   } catch (error) {
     return [
-      `${subject}: ${error instanceof Error ? error.message : String(error)}; rewrite the sites naming a moved file or directory with \`pnpm metalbrain ${kind.name} relocate <old> <new>\``,
+      `${subject}: ${describeThrown(error)}; rewrite the sites naming a moved file or directory with \`pnpm metalbrain ${kind.name} relocate <old> <new>\``,
     ];
   }
 

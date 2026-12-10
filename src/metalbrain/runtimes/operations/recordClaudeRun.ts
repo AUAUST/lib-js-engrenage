@@ -4,6 +4,7 @@ import {
   resolveWithin,
 } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
+import { describeThrown } from "#foundation/thrown";
 import { thoroughnessExtension } from "#metalbrain/runtimes/constants";
 import { parseThoroughnessState } from "#metalbrain/runtimes/hooks";
 import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript.ts";
@@ -50,7 +51,7 @@ async function readRunThoroughness(
     };
   } catch (error) {
     warn?.(
-      `${path}: recorded the run without its thoroughness: ${error instanceof Error ? error.message : String(error)}`,
+      `${path}: recorded the run without its thoroughness: ${describeThrown(error)}`,
     );
 
     return {};

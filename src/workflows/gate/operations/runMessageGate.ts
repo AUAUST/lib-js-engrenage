@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 
 import { readTextFile } from "#foundation/filesystem";
+import { describeThrown } from "#foundation/thrown";
 import {
   canonicalizeCommitReferences,
   readCommitMessage,
@@ -129,7 +130,7 @@ async function listWarnings(
     return [
       {
         step: relatedStep,
-        output: `Cannot list the related records: ${error instanceof Error ? error.message : String(error)}`,
+        output: `Cannot list the related records: ${describeThrown(error)}`,
       },
     ];
   }

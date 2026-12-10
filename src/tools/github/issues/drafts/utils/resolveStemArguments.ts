@@ -1,3 +1,4 @@
+import { describeThrown } from "#foundation/thrown";
 import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
@@ -16,9 +17,7 @@ export function resolveStemArguments(
     try {
       stems.add(resolveStemArgument(value, context));
     } catch (error) {
-      lines.push(
-        `${value}: ${error instanceof Error ? error.message : String(error)}`,
-      );
+      lines.push(`${value}: ${describeThrown(error)}`);
     }
   }
 

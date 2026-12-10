@@ -93,6 +93,7 @@ agents:
     - BL-1d9675
     - BL-29001e
     - BL-c19525
+    - BL-eeee75
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -274,6 +275,7 @@ gate:
     - BL-494850
     - BL-8130cc
     - BL-3da306
+    - BL-319e59
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -475,6 +477,9 @@ structure:
     - BL-2b0beb
     - BL-bd05f0
     - BL-57cf45
+    - BL-42360d
+    - BL-4e5ee8
+    - BL-79dcf8
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:
@@ -521,6 +526,7 @@ toolkit:
     - BL-166885
     - BL-33bc93
     - BL-d82d62
+    - BL-ef15c5
 tsdown:
   purpose: "Generated tsdown build configuration: entries, outputs and declaration files."
   entries:
@@ -562,6 +568,7 @@ typescript:
     - BL-f2ab97
     - BL-1de1b3
     - BL-25ae59
+    - BL-98277f
 utils:
   purpose: Shared helpers and their placement.
   entries:

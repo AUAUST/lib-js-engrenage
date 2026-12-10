@@ -2,6 +2,7 @@ import { array, boolean, looseObject, optional, record, string } from "valibot";
 
 import { readJsonValue } from "#foundation/json";
 import { validate } from "#foundation/options";
+import { describeThrown } from "#foundation/thrown";
 import {
   claudeHooks,
   claudeSettingsFile,
@@ -102,7 +103,7 @@ export async function checkAgentHooks(
       }
     }
   } catch (error) {
-    add("conflicting", error instanceof Error ? error.message : String(error));
+    add("conflicting", describeThrown(error));
   }
 
   return findings;

@@ -2,6 +2,7 @@ import { pathToFileURL } from "node:url";
 
 import { loadConfig } from "c12";
 
+import { describeThrown } from "#foundation/thrown";
 import type { Directory, File } from "#types";
 
 let importCount = 0;
@@ -14,7 +15,7 @@ async function importNatively(id: string): Promise<unknown> {
   try {
     return await import(url.href);
   } catch (cause) {
-    const message = cause instanceof Error ? cause.message : String(cause);
+    const message = describeThrown(cause);
 
     throw new Error(
       `Cannot import ${id}: ${message}. Config files load with Node's type stripping: erasable TypeScript only, with explicit extensions on relative imports.`,

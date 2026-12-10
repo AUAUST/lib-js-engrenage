@@ -9,6 +9,7 @@ import {
   type GenericSchema,
 } from "valibot";
 
+import { describeThrown } from "#foundation/thrown";
 import {
   isDeclaration,
   isDefinition,
@@ -33,7 +34,7 @@ const globalValueSchema: GenericSchema<unknown, ResolvedGlobal> = pipe(
       return resolveGlobal(dataset.value);
     } catch (error) {
       addIssue({
-        message: error instanceof Error ? error.message : String(error),
+        message: describeThrown(error),
       });
 
       return NEVER;

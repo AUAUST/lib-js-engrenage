@@ -1,4 +1,5 @@
 import { isSelf } from "@auaust/toolkit";
+import { isError } from "@auaust/toolkit/error";
 import { keys } from "@auaust/toolkit/object";
 
 import { createInputReader } from "#foundation/options/utils/createInputReader.ts";
@@ -391,7 +392,7 @@ export function createResolver<
       try {
         await inputs.read(name, section.declaration, reader);
       } catch (error) {
-        if (!(error instanceof Error)) {
+        if (!isError(error)) {
           throw error;
         }
 
