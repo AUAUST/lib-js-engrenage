@@ -260,6 +260,33 @@ describe("reportClones", { timeout: binaryTimeout }, () => {
     expect(report).not.toMatch(/first\.ts:1-15 ~ second\.ts:1-15/);
   });
 
+  test("reports the clones added since a ref down to a minimum token count", async () => {
+    const { project, commit } = await createRepository();
+
+    const shortSource = `export function short(value: number): number {
+  const a = value + 1;
+  const b = a * 2;
+  const c = b - 3;
+  const d = c / 4;
+  return d;
+}
+`;
+
+    project.write("src/short.ts", shortSource);
+
+    project.write("src/shortCopy.ts", shortSource);
+
+    commit("short");
+
+    const config = await loadConfig(project.root);
+
+    expect(await reportClones(config, { since: "HEAD~1" })).toBeUndefined();
+
+    expect(
+      await reportClones(config, { since: "HEAD~1", minTokens: 10 }),
+    ).toMatch(/short\.ts:1-7 ~ src\/shortCopy\.ts:1-7/);
+  });
+
   test("reports nothing since a ref when no file is scanned", async () => {
     const { project, commit } = await createSyncedRepository(
       {

@@ -306,6 +306,11 @@ const builtins: readonly CommandDeclaration[] = [
         description: "git ref the clones are compared with",
       }),
     ],
+    options: [
+      () => {
+        return import("#bin/engrenage/actions/jscpdNewOptions.ts");
+      },
+    ],
     action() {
       return import("#bin/engrenage/actions/jscpdNew.ts");
     },

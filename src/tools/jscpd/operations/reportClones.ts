@@ -37,7 +37,7 @@ const reportSchema = object({
 
 export async function reportClones(
   config: LoadedConfig,
-  scope: { files: Files } | { since: string },
+  scope: { files: Files } | { since: string; minTokens?: number | undefined },
 ): Promise<Maybe<string>> {
   const { root } = config.context;
 
@@ -58,7 +58,13 @@ export async function reportClones(
 
   const range = "files" in scope
     ? ["--changed", "--baseline", resolveWithin(directory, baselineFile)]
-    : ["--baseline-from-ref", scope.since];
+    : [
+        "--baseline-from-ref",
+        scope.since,
+        ...(scope.minTokens == null
+          ? []
+          : ["--min-tokens", String(scope.minTokens)]),
+      ];
 
   const { status, stdout, stderr, error } = await spawnProcess(
     process.execPath,

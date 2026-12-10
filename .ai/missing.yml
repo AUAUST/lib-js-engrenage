@@ -148,3 +148,8 @@ entries:
     need: typing the ruff key as a TOML table
     instead: record(string, unknown) declaration validated by tomlTableSchema in src/tools/ruff/config/sections/ruffSection.ts
     created: 2026-12-09T11:01:31Z
+  - id: MI-f3c7ee
+    subject: integer option parser
+    need: validate jscpd:new --min-tokens count
+    instead: parseTokenCount in bin/engrenage/actions/jscpdNewOptions.ts, copy of parseCount in bin/metalbrain/actions/searchOptions.ts
+    created: 2026-12-10T18:47:41Z
