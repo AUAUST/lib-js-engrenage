@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url";
 import { object, parse, string } from "valibot";
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getExecutable } from "#tests/utils/getExecutable.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getExecutable } from "#tests/helpers/getExecutable.ts";
 
 const hookCore = "#metalbrain/runtimes/hooks";
 

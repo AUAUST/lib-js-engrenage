@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { syncClaudeSettings } from "@auaust/engrenage/metalbrain/claude";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const fakeProgram = "#!/bin/sh\npwd\nprintf '%s\\n' \"$@\"\n";
 

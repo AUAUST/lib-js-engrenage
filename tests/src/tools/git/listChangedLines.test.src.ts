@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { listChangedLines } from "#tools/git/operations/listChangedLines.ts";
 
 describe("listChangedLines", () => {

@@ -3,8 +3,8 @@ import { mkdirSync, symlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 
 const repositoryModules = fileURLToPath(
   new URL("../../node_modules", import.meta.url),

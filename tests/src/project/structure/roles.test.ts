@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { createRolePreset, utils } from "@auaust/engrenage/roles";
-import { keys } from "@auaust/toolkit/object";
+import { keys, record } from "@auaust/toolkit/object";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 function createProject(config: object) {
   return createTemporaryProject({
@@ -43,7 +43,12 @@ describe("roles", () => {
     });
 
     expect(keys(roles.tests?.roles ?? {})).toEqual(
-      expect.arrayContaining(["testutils", "fixtures", "testsetup"]),
+      expect.arrayContaining([
+        "testfixtures",
+        "testdoubles",
+        "testhelpers",
+        "testsetup",
+      ]),
     );
 
     expect(keys(roles.tests?.roles ?? {})).not.toContain("utils");
@@ -53,6 +58,78 @@ describe("roles", () => {
       "executable",
       "actions",
     ]);
+  });
+
+  test("read the tests environment's doubles and helpers from their plain directory names only, never from their role names", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "engrenage.config.ts": "export default {};\n",
+      "src/.gitkeep": "",
+      "tests/doubles/fakeClock.ts": "",
+      "tests/helpers/createProject.ts": "",
+      "tests/testdoubles/c.ts": "",
+      "tests/testutils/a.ts": "",
+      "tests/utils/b.ts": "",
+    });
+
+    const structure = await (
+      await loadConfig(project.root)
+    ).resolve("structure");
+
+    const nodes = new Map(
+      structure.tests!.root.children.map((node) => [node.name, node]),
+    );
+
+    expect(nodes.get("doubles")).toMatchObject({
+      kind: "role",
+      role: "testdoubles",
+    });
+
+    expect(nodes.get("helpers")).toMatchObject({
+      kind: "role",
+      role: "testhelpers",
+      effects: { evaluation: "confined", invocation: "effectful" },
+    });
+
+    for (const name of ["testdoubles", "testutils", "utils"]) {
+      expect(nodes.get(name)).not.toMatchObject({ kind: "role" });
+    }
+  });
+
+  test("read a role declaring aliases only from them, its name included when listed", async () => {
+    async function readRoles(aliases: readonly string[]) {
+      const project = createTemporaryProject({
+        "package.json": '{ "name": "project", "type": "module" }',
+        "engrenage.config.ts": `export default ${JSON.stringify({
+          src: { roles: [utils({ aliases: [...aliases] })] },
+        })};\n`,
+        "src/a/index.ts": "",
+        "src/a/helpers/x.ts": "",
+        "src/a/utils/y.ts": "",
+      });
+
+      const structure = await (
+        await loadConfig(project.root)
+      ).resolve("structure");
+
+      const domain = structure.src!.root.children.find(({ name }) => {
+        return name === "a";
+      });
+
+      return record(
+        (domain?.children ?? []).map(({ name, role }) => [name, role]),
+      );
+    }
+
+    expect(await readRoles(["helpers"])).toEqual({
+      helpers: "utils",
+      utils: undefined,
+    });
+
+    expect(await readRoles(["utils", "helpers"])).toEqual({
+      helpers: "utils",
+      utils: "utils",
+    });
   });
 
   test("resolve no roles for a disabled environment", async () => {

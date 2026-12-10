@@ -3,9 +3,9 @@ import { describe, expect, test } from "vitest";
 import { editions } from "#project/baseline/editions";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { generateEditions } from "#scripts/codegen/operations/generateEditions.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 describe("editions", () => {
   test("dates the libs of the committed editions", () => {

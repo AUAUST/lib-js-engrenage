@@ -1,10 +1,10 @@
 import { afterEach, expect, test, vi } from "vitest";
 
 import { workflowTimeout } from "#tests/constants.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkPackage } from "#tests/utils/linkPackage.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import engrenage from "#bin/engrenage";
 

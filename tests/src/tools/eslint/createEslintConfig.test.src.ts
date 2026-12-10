@@ -12,8 +12,8 @@ import type { Maybe } from "@auaust/toolkit/types";
 
 import { packageJsonFile } from "#constants";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 import { infoRulesSetting } from "#tools/eslint/constants";
 import { createEslintConfig as createConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";

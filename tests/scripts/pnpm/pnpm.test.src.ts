@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { runContext } from "#nexus/cli/operations/runContext.ts";
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
-import { createRunScope } from "#tests/utils/createRunScope.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createRunScope } from "#tests/helpers/createRunScope.ts";
 import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
 
 import checkPnpm from "#scripts/pnpm/actions/pnpm.ts";

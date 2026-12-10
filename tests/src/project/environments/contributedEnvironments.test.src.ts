@@ -20,9 +20,9 @@ import {
   readEnvironmentLanguages,
   readInputDirs,
 } from "#project/environments";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
 import { syncAgents } from "#tools/metalbrain";

@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 async function syncProjectGroup(engrenageConfig: string): Promise<string> {
   const project = createTemporaryProject({

@@ -3,8 +3,8 @@ import { renameSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
 import { checkSuppressions } from "#tools/eslint/operations/checkSuppressions.ts";
 
 const file = "eslint-suppressions.json";

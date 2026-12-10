@@ -8,10 +8,10 @@ import { createFilesystem } from "#foundation/filesystem";
 import { recordFiles } from "#metalbrain/kinds/constants";
 import { friction } from "#metalbrain/logs/constants";
 import { findRecordViolations } from "#metalbrain/records";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runCommand } from "#tests/utils/runCommand.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runCommand } from "#tests/helpers/runCommand.ts";
 
 const friction1 = "entries:\n  - id: FR-0a0a0a\n    subject: git add\n    tried: ran it\n    stopped: it failed\n    created: 2026-11-20T00:00:00Z\n";
 

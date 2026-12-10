@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncWorkflowFiles } from "#tools/github/setup/syncWorkflowFiles.ts";
 
 const libraryScripts = {

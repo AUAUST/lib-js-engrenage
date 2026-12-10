@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { entrypoint } from "#project/roles";
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const apisRole = '{ name: "apis", typeOnly: true }';
 

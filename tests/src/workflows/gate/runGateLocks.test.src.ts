@@ -10,9 +10,9 @@ import { map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { gateIdentity } from "#tests/constants.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createGateRepository } from "#tests/utils/createGateRepository.ts";
-import { getExecutable } from "#tests/utils/getExecutable.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
+import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 

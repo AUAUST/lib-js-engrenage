@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { entries, keys, record } from "@auaust/toolkit/object";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { checkChangesets } from "#tools/changesets/operations/checkChangesets.ts";
 
 const steps = [

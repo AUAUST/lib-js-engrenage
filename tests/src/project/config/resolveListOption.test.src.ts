@@ -6,7 +6,7 @@ import { listOptionSchema } from "#foundation/options/config/schemas/listOptionS
 import { managedListOptionSchema } from "#foundation/options/config/schemas/managedListOptionSchema.ts";
 import { resolveListOption } from "#foundation/options/utils/resolveListOption.ts";
 import { validate } from "#foundation/options/utils/validate.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 
 const defaults = ["a", "b", "c"] as const;
 

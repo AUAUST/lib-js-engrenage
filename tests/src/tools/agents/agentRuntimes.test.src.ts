@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 describe("agents.preferred", () => {
   test("fails on a name no active runtime contributes, naming the active ones", async () => {

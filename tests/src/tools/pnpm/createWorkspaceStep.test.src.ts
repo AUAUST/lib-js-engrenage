@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createWorkspaceStep } from "#tools/pnpm/setup/createWorkspaceStep.ts";
 import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 import { createStepContext } from "#workflows/init/operations/createStepContext.ts";

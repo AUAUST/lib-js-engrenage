@@ -6,9 +6,9 @@ import { object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { createBuildSources } from "#project/build/operations/createBuildSources.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadEngrenageProgram } from "#workflows/cli";
 
 const execute = promisify(execFile);

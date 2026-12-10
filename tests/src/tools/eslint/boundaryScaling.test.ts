@@ -7,7 +7,7 @@ import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { record } from "@auaust/toolkit/object";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const namespaces = ["foundation", "project"] as const;
 

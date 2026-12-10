@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import { loadInfoRules } from "#tools/eslint/operations/loadInfoRules.ts";
 import type { Options } from "#tools/eslint/types";

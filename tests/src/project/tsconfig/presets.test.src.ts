@@ -13,8 +13,8 @@ import { createFilesystem } from "#foundation/filesystem/operations/createFilesy
 import { apiGroupRoots } from "#project/baseline/constants";
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 
 const tsc = createRequire(import.meta.url).resolve("typescript/lib/tsc.js");
 

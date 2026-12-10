@@ -1,5 +1,5 @@
 import { command, type CommandDeclaration } from "#nexus/cli";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 export function runCommand(
   name: string,

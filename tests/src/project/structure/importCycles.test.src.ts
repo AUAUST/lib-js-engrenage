@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { readSelectedLanguages } from "#project/environments";
 import { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { LanguageEntry } from "#batiment/languages";
 
 async function cyclesOf(

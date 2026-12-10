@@ -4,8 +4,8 @@ import { build } from "tsdown";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
 import type { Options } from "#tools/tsdown/types";
 

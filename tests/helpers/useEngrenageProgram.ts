@@ -1,6 +1,6 @@
 import { program } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
-import { useFailingProgram } from "#tests/utils/useFailingProgram.ts";
+import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 
 import engrenage from "#bin/engrenage";
 

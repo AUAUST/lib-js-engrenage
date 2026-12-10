@@ -5,10 +5,10 @@ import { parse } from "yaml";
 
 import { program } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 import metalbrain from "#bin/metalbrain";
 

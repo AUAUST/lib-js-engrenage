@@ -8,9 +8,9 @@ import { map } from "@auaust/toolkit/array";
 import { validate } from "#foundation/options";
 import { loadConfig } from "#project/config";
 import { eslintPackageJson } from "#tests/constants.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncVscodeFiles } from "#tools/vscode";
 
 const eslintEntry = fileURLToPath(

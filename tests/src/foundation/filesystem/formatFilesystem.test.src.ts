@@ -2,9 +2,9 @@ import { describe, expect, test } from "vitest";
 
 import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkPrettier } from "#tests/utils/linkPrettier.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { formatWithPrettier } from "#tools/prettier/adapters/formatWithPrettier.ts";
 import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 

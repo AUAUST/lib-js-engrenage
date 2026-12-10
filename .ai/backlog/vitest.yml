@@ -35,3 +35,13 @@ entries:
     leads:
       - "toolkit BL-6ae807: tests/tooling/tags/tags.test.src.ts stayed source-only because the dist source guard rejects tooling resolving into src/; still so per toolkit at 0.14.1, unchecked at 0.22.4"
     created: 2026-12-05T20:49:09Z
+  - id: BL-42360d
+    title: Vitest config sets no mock-cleanup default, leaving test doubles' cleanup to each test
+    sites:
+      - src/tools/vitest/operations/createVitestConfig.ts
+    want: a synced Vitest default restoring mocks, stubbed env and globals after each test, which the testdoubles role (#1235) relies on
+    leads:
+      - "toolkit 2026-12-10: 115 vi.fn, 10 restoreAllMocks, uneven cleanup across 17 files"
+      - "Interscript 2026-12-10: 5 tests vi.mock node:process (conventions-gatherer-interscript)"
+      - engrenage tests/doubles/mockCwd.ts and stubUv.ts register their own onTestFinished cleanup
+    created: 2026-12-10T15:32:04Z

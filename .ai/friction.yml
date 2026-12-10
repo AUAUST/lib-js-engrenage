@@ -1614,3 +1614,23 @@ entries:
     tried: ran a read command in jaune from an engrenage session
     stopped: every metalbrain hook skipped on jaune's config (unknown key baseline); cd back to engrenage
     created: 2026-12-10T15:30:39Z
+  - id: FR-e86ad4
+    subject: GitHub API 503
+    tried: planning issue publish of a new problem and plan 1229
+    stopped: 503 twice; drafts kept for a later publish
+    created: 2026-12-10T15:48:34Z
+  - id: FR-fd816b
+    subject: sync cannot regenerate a barrel naming a moved module
+    tried: pnpm engrenage sync after git mv of role presets
+    stopped: config import failed on the stale barrel; edited src/project/roles/index.ts by hand, then synced
+    created: 2026-12-10T15:52:27Z
+  - id: FR-701dab
+    subject: backlog update rejects --unset and replace of one field
+    tried: --unset facts,want with a new --want
+    stopped: dropped want from --unset
+    created: 2026-12-10T15:52:28Z
+  - id: FR-4198aa
+    subject: eslint:fix rejects directory arguments
+    tried: pnpm engrenage eslint:fix tests/doubles tests/helpers
+    stopped: hook read directories as no files; listed each file
+    created: 2026-12-10T15:52:28Z

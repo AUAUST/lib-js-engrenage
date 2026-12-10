@@ -7,10 +7,10 @@ import { describe, expect, test } from "vitest";
 
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
 
 const require = createRequire(import.meta.url);

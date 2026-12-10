@@ -3,10 +3,10 @@ import { describe, expect, test } from "vitest";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { fillBlocks } from "#tests/utils/fillBlocks.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 
 function createProject(instructions: string, fragment = "") {

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { listLocalFiles } from "#tools/git/operations/listLocalFiles.ts";
 
 describe("listLocalFiles", () => {

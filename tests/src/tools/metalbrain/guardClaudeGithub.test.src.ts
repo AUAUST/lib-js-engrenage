@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { guardClaudeGithub } from "#tools/metalbrain/operations/guardClaudeGithub.ts";
 import { guardClaudeToolUse } from "#tools/metalbrain/operations/guardClaudeToolUse.ts";
 

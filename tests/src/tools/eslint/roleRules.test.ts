@@ -6,9 +6,9 @@ import { createEslintConfig, defineRoleRule } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { entry } from "@auaust/engrenage/roles";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const sectionsRule = defineRoleRule({
   description: "Reports the entity a role rule receives.",

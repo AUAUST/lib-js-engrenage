@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 /**
  * A temporary Git checkout of the GitHub repository `origin`, holding `files`

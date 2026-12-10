@@ -2,11 +2,11 @@ import { existsSync } from "node:fs";
 
 import { afterEach, describe, expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createPythonProject } from "#tests/utils/createPythonProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { stubUv } from "#tests/utils/stubUv.ts";
-import { useEngrenageProgram } from "#tests/utils/useEngrenageProgram.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { stubUv } from "#tests/doubles/stubUv.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createPythonProject } from "#tests/helpers/createPythonProject.ts";
+import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
 import { checkWithTy } from "#tools/ty/operations/checkWithTy.ts";
 
 const { run } = useEngrenageProgram();

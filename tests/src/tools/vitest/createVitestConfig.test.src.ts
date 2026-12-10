@@ -13,9 +13,9 @@ import { flatMap, map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { testsetup } from "#project/roles";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 import { defineViteConfig } from "#tools/vite/config/defineViteConfig";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
 import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig";

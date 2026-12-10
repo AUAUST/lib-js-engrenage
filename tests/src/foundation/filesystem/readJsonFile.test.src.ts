@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { readJsonFile } from "#foundation/filesystem/operations/readJsonFile.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 describe("readJsonFile", () => {
   test("fails on a missing file", async () => {

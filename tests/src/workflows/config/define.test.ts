@@ -4,8 +4,8 @@ import { define } from "@auaust/engrenage/config";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { defineViteConfig } from "@auaust/engrenage/vite";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const inputKey = "__engrenageDefineTestInput__";
 

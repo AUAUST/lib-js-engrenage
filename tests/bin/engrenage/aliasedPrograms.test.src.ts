@@ -5,9 +5,9 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { nexusModule } from "#tests/constants.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getExecutable } from "#tests/utils/getExecutable.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { syncAliases } from "#tools/typescript/setup/syncAliases.ts";
 
 const run = promisify(execFile);

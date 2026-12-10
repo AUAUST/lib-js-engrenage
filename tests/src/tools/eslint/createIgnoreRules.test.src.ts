@@ -1,7 +1,7 @@
 import { includeIgnoreFile } from "eslint/config";
 import { describe, expect, test } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
 
 describe("createIgnoreRules", () => {

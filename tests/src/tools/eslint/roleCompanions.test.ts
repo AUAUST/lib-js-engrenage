@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 async function createLinter(
   extra: readonly string[] = [],

@@ -214,9 +214,9 @@ entries:
     title: Role presets and structure sources leave contracts unstated
     sites:
       - src/project/roles/presets/schemas.ts:3
-      - src/project/roles/presets/testutils.ts:12
+      - src/project/roles/presets/testhelpers.ts:12
       - src/batiment/structure/types/StructureSource.ts:1
-    why: "`schemas` is pure by default though declarer-built schemas import confined utils; `testutils` waits for an observing level; no code produces the `preset` source."
+    why: "`schemas` is pure by default though declarer-built schemas import confined utils; `testhelpers` waits for an observing level; no code produces the `preset` source."
     want: role levels matching what modules import; the `preset` source produced or removed.
     created: 2026-11-22T00:00:00Z
   - id: BL-86932d
@@ -499,17 +499,6 @@ entries:
     facts:
       - "metalbrain debt reads markers through languages.comments since #1210 (src/tools/metalbrain/adapters/createProjectCommentLister.ts)"
     created: 2026-12-09T00:56:42Z
-  - id: BL-42360d
-    title: "Tests environment has no role for test doubles: fakes, stubs and module mocks"
-    sites:
-      - src/project/roles/presets/testutils.ts
-    want: one role placing reusable doubles, with the vitest mock-cleanup default it needs
-    facts:
-      - testutils preset debt marker asks for mocks/other roles (src/project/roles/presets/testutils.ts)
-    leads:
-      - "Interscript 2026-12-10: 15 fake*/stub* factories over 12 files, a Files fake duplicated, 5 tests vi.mock node:process (conventions-gatherer-interscript)"
-      - "toolkit 2026-12-10: 115 vi.fn, 10 restoreAllMocks, uneven cleanup across 17 files; jaune: expectCoords helpers duplicated per test file"
-    created: 2026-12-10T15:32:04Z
   - id: BL-4e5ee8
     title: Project map lists tests global roles absent from the project, such as setup.ts and constants.ts
     want: a map listing the roles a reader can find, or marking the optional ones

@@ -3,8 +3,8 @@ import { describe, expect, test } from "vitest";
 
 import { entry } from "@auaust/engrenage/roles";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const names = ["Alpha", "Beta", "Gamma", "Delta"];
 

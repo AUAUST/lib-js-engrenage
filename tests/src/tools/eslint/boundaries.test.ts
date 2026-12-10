@@ -6,9 +6,9 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
 import { assign } from "@auaust/toolkit/object";
 
-import { createBoundaryProject } from "#tests/utils/createBoundaryProject.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createBoundaryProject } from "#tests/helpers/createBoundaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const exported = "export const value = 1;\n";
 

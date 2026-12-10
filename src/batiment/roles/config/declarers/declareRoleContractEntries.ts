@@ -111,7 +111,7 @@ export function declareRoleContractEntries<Nested>(
       optional: describedDefault(roleContractDefaults.typeOnly),
     }),
     aliases: declare(pipe(array(string()), readonly()), {
-      description: "Directory names read as this role (`helpers` read as `utils`).",
+      description: 'Directory names read as this role, in place of its name: list the name among them to keep reading it (`["utils", "helpers"]` reads both as `utils`).',
       optional: { value: undefined },
     }),
     effects: declare(effectCeilingsSchema, {

@@ -8,7 +8,7 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { formatContent, formatFile } from "@auaust/engrenage/format";
 import { formatWithPrettier } from "@auaust/engrenage/prettier";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 function createProject() {
   const project = createTemporaryProject({

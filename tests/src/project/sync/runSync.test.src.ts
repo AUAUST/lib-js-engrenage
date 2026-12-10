@@ -6,11 +6,11 @@ import { describe, expect, test } from "vitest";
 import { createProjectConfig, type LoadedConfig } from "#project/config";
 import { entrypoint, index } from "#project/roles";
 import { runSync, settleChanges, type SyncDone } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { expectSettledSync } from "#tests/utils/expectSettledSync.ts";
-import { linkPrettier } from "#tests/utils/linkPrettier.ts";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { expectSettledSync } from "#tests/helpers/expectSettledSync.ts";
+import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
+import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 
 function createTarget(
   name: string,

@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { object } from "@auaust/toolkit";
 import { memoize } from "@auaust/toolkit/function";
-import { freeze, record } from "@auaust/toolkit/object";
+import { freeze, record, values } from "@auaust/toolkit/object";
 
 import { listStructureFiles } from "#batiment/context/operations/listStructureFiles.ts";
 import { listStructureFilesAtAnyDepth } from "#batiment/context/operations/listStructureFilesAtAnyDepth.ts";
@@ -60,16 +60,21 @@ export function createStructureRoleResolver({
     parent: StructureParent,
   ): string | undefined {
     const { roles: contracts, aliases } = rolesFor(parent.scopes);
-    const local = aliases[directory] ?? directory;
+    const aliased = aliases[directory];
+    const local = aliased ?? directory;
 
     const role = [
       ...parent.owned.filter((owned) => getLocalRoleName(owned) === local),
       local,
     ].find((candidate) => contracts[candidate] !== undefined);
 
-    return role !== undefined && contracts[role]?.file === undefined
-      ? role
-      : undefined;
+    if (role === undefined || contracts[role]?.file !== undefined) {
+      return;
+    }
+
+    return aliased === undefined && values(aliases).includes(role)
+      ? undefined
+      : role;
   }
 
   function metadataOf(role: string, scopes: readonly string[]) {

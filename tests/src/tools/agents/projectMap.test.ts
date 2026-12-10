@@ -6,9 +6,9 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { syncAgents } from "@auaust/engrenage/metalbrain";
 import { components, createRolePreset, entry } from "@auaust/engrenage/roles";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const handlers = createRolePreset({
   name: "handlers",

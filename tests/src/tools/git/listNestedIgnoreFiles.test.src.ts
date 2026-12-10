@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 
 import { expect, test } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { listNestedIgnoreFiles } from "#tools/git/operations/listNestedIgnoreFiles.ts";
 
 test("lists the nested ignore files Git reads, outside ignored directories, and none outside a repository", async () => {

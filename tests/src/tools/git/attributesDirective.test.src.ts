@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 describe("attributes directive", () => {
   test("fills the block from resource flags and keeps the lines after it", async () => {

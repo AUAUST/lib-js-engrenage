@@ -4,13 +4,13 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test, vi } from "vitest";
 
 import { runContext } from "#nexus/cli/operations/runContext.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { captureBinaryOutput } from "#tests/utils/captureBinaryOutput.ts";
-import { createRunScope } from "#tests/utils/createRunScope.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { captureBinaryOutput } from "#tests/helpers/captureBinaryOutput.ts";
+import { createRunScope } from "#tests/helpers/createRunScope.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import { checkTypes } from "#tools/typescript/tsc";
 import { loadValidatedConfig } from "#workflows/config";
 

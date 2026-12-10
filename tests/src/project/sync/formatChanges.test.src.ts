@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config";
 import { formatChanges } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const unformatted = '{\n  "list": [\n    "a"\n  ]\n}\n';
 

@@ -4,7 +4,7 @@ import { createEslintConfig, type Options } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { isString } from "@auaust/toolkit";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 function selectRules(ruleId: string | ((ruleId: string) => boolean)) {
   return (candidate: string | null | undefined): boolean => {

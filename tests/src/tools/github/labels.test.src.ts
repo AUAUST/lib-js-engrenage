@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { createProjectConfig } from "#project/config";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestGithubClient } from "#tests/utils/createTestGithubClient.ts";
-import { respondJson } from "#tests/utils/respondJson.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts";
+import { respondJson } from "#tests/helpers/respondJson.ts";
 import { pruneLabels } from "#tools/github/operations/pruneLabels.ts";
 import { syncLabels } from "#tools/github/operations/syncLabels.ts";
 import { diffLabels } from "#tools/github/utils/diffLabels.ts";

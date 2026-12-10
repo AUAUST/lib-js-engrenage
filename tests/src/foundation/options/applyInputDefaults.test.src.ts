@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { applyInputDefaults } from "#foundation/options/utils/applyInputDefaults.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 
 function apply(input: unknown, lower: Readonly<Record<string, unknown>>) {
   return applyInputDefaults(

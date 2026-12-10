@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 
 const run = promisify(execFile);
 

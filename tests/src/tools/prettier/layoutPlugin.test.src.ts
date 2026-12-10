@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 
 import { max, min } from "@auaust/toolkit/math";
 
-import { formatWithPrettierConfig } from "#tests/utils/formatWithPrettierConfig.ts";
+import { formatWithPrettierConfig } from "#tests/helpers/formatWithPrettierConfig.ts";
 import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs.ts";
 import { wrapParagraph } from "#tools/prettier/utils/wrapParagraph.ts";
 

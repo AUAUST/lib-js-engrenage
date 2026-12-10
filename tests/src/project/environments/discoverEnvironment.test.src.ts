@@ -8,8 +8,8 @@ import {
   discoverEnvironment,
   listEnvironmentEntries,
 } from "#project/environments";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 function loadProject() {
   const project = createTemporaryProject({

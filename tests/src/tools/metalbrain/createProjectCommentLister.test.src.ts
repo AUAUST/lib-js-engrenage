@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { listDebtMarkers } from "#metalbrain/debt";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 
 describe("createProjectCommentLister", { timeout: binaryTimeout }, () => {

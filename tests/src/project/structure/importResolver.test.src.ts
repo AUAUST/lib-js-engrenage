@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { Alias } from "#batiment/structure";
 
 function aliasesOf(...aliases: Alias[]): readonly Alias[] {

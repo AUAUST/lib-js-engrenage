@@ -14,9 +14,9 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { checkWorkspaces } from "#batiment/structure";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkPackage } from "#tests/utils/linkPackage.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
 
 import packageJson from "#package.json" with { type: "json" };
 

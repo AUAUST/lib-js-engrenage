@@ -9,8 +9,8 @@ import {
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkPackage } from "#tests/utils/linkPackage.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { createEslintConfig } from "#tools/eslint";
 import { syncAliases } from "#tools/typescript/setup/syncAliases.ts";
 import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";

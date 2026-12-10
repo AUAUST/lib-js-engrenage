@@ -126,25 +126,37 @@ export default {
         languages: typescript,
       },
       {
-        name: "testutils",
+        name: "testfixtures",
         async load() {
           const {
-            testutils,
-          } = await import("#project/roles/presets/testutils.ts");
+            testfixtures,
+          } = await import("#project/roles/presets/testfixtures.ts");
 
-          return testutils;
+          return testfixtures;
         },
         environments: ["tests"],
         languages: typescript,
       },
       {
-        name: "fixtures",
+        name: "testdoubles",
         async load() {
           const {
-            fixtures,
-          } = await import("#project/roles/presets/fixtures.ts");
+            testdoubles,
+          } = await import("#project/roles/presets/testdoubles.ts");
 
-          return fixtures;
+          return testdoubles;
+        },
+        environments: ["tests"],
+        languages: typescript,
+      },
+      {
+        name: "testhelpers",
+        async load() {
+          const {
+            testhelpers,
+          } = await import("#project/roles/presets/testhelpers.ts");
+
+          return testhelpers;
         },
         environments: ["tests"],
         languages: typescript,

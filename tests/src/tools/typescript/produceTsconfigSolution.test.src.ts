@@ -4,12 +4,12 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test, vi } from "vitest";
 
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { captureBinaryOutput } from "#tests/utils/captureBinaryOutput.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { captureBinaryOutput } from "#tests/helpers/captureBinaryOutput.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
 import engrenage from "#bin/engrenage";

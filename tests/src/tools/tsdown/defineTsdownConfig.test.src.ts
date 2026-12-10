@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { getFixture } from "#tests/utils/getFixture.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 import { defineTsdownConfig } from "#tools/tsdown/config/defineTsdownConfig";
 import type { LoadedConfig } from "#project/config/types";
 

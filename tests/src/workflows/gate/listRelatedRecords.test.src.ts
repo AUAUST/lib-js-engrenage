@@ -4,8 +4,8 @@ import { describe, expect, test } from "vitest";
 import { stringify } from "yaml";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 
 const backlog = stringify({

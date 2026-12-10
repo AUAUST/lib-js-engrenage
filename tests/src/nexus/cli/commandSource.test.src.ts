@@ -13,8 +13,8 @@ import {
   type CommandLoader,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
-import { useFailingProgram } from "#tests/utils/useFailingProgram.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
+import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 
 const { getReporter, printed } = useFailingProgram();
 

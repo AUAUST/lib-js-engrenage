@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
 import { define } from "#workflows/config";
 

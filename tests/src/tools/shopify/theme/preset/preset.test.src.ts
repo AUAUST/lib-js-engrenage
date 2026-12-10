@@ -4,9 +4,9 @@ import { defined } from "@auaust/toolkit/object";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { readEnvironmentLanguages } from "#project/environments";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { fillBlocks } from "#tests/utils/fillBlocks.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
 import type { LoadedConfig } from "#project/config";
 
 interface ThemeWorkspaceOptions {

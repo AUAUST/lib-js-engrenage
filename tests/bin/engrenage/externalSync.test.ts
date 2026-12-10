@@ -5,10 +5,10 @@ import { promisify } from "node:util";
 
 import { describe, expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getExecutable } from "#tests/utils/getExecutable.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getExecutable } from "#tests/helpers/getExecutable.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 
 const run = promisify(execFile);
 

@@ -99,7 +99,7 @@ export interface RoleInput {
    */
   typeOnly?: (boolean | undefined)
   /**
-   * Directory names read as this role (`helpers` read as `utils`).
+   * Directory names read as this role, in place of its name: list the name among them to keep reading it (`["utils", "helpers"]` reads both as `utils`).
    * @default none
    */
   aliases?: (string[] | undefined)

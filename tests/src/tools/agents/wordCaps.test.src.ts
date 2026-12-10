@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { findOutputOverrun } from "#metalbrain/runtimes/utils/findOutputOverrun.ts";
 import { findWordCapVerdict } from "#metalbrain/runtimes/utils/findWordCapVerdict.ts";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
 
 const words = (count: number) => {

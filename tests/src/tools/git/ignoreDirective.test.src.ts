@@ -4,9 +4,9 @@ import { map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { fillBlocks } from "#tests/utils/fillBlocks.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 import { defaultIgnores } from "#tools/git/constants";
 
 describe("ignore directive", () => {

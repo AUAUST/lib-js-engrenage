@@ -5,8 +5,8 @@ import { assign } from "@auaust/toolkit/object";
 
 import { loadConfig } from "#project/config";
 import { entrypoint } from "#project/roles";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 import { definerEntries, sectionDeclarations } from "#tooling/eslint";
 import { createEslintConfig } from "#tools/eslint";
 import { extension } from "#tools/eslint/roles";

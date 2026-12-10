@@ -3,7 +3,7 @@ import { format } from "prettier";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { createPrettierConfig, type Config } from "@auaust/engrenage/prettier";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 export async function formatWithPrettierConfig(
   source: string,

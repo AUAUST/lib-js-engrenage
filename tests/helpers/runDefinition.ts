@@ -4,8 +4,8 @@ import { program, type CommandDeclaration } from "#nexus/cli";
 import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
 import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
 import { runContext } from "#nexus/cli/operations/runContext.ts";
-import { createRunScope } from "#tests/utils/createRunScope.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createRunScope } from "#tests/helpers/createRunScope.ts";
 
 export async function runDefinition(
   declaration: CommandDeclaration,

@@ -7,7 +7,7 @@ import { values } from "@auaust/toolkit/object";
 import { declare, declareSection, type Resolver } from "#foundation/options";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { EntryShape, ExtensionShape, Registry } from "#nexus/extensions";
 import type {
   ConfigContext,

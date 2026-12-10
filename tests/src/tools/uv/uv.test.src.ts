@@ -5,11 +5,11 @@ import { describe, expect, test, vi } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { useEngrenageProgram } from "#tests/utils/useEngrenageProgram.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
+import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
 
 const { run } = useEngrenageProgram();
 

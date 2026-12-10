@@ -3,9 +3,9 @@ import { defined } from "@auaust/toolkit/object";
 import { createProjectConfig } from "#project/config";
 import { entrypoint, index } from "#project/roles";
 import { runSync, settleChanges } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import type { Role } from "#batiment/roles";
 
 export function createBarrelProject({

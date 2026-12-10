@@ -8,7 +8,7 @@ import { fillProjectMap } from "#project/structure/operations/fillProjectMap.ts"
 import { generateProjectMapRules } from "#project/structure/operations/generateProjectMapRules.ts";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import { runStructureCheck } from "#project/structure/operations/runStructureCheck.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const enabled = 'reference: { structure: { purpose: "Outside platforms." } }';
 

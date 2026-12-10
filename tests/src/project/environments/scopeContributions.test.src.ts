@@ -6,8 +6,8 @@ import {
   type Extension,
   type RawConfig,
 } from "#project/config";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 const themeDataOptionsSection = declareSection({
   resolve() {

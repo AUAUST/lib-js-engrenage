@@ -7,7 +7,7 @@ import * as config from "@auaust/engrenage/config";
 import * as extensions from "@auaust/engrenage/extensions";
 import { loadValidatedConfig } from "@auaust/engrenage/extensions";
 
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 
 describe("public configuration surface", () => {
   test("loadValidatedConfig of the extensions entry fails on an unknown key", async () => {

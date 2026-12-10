@@ -6,8 +6,8 @@ import { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { formatChanges } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkPrettier } from "#tests/utils/linkPrettier.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
 import { syncClaudeSettings } from "#tools/metalbrain/claude";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
@@ -18,7 +18,7 @@ vi.setConfig({ testTimeout: workflowTimeout });
 vi.mock("#foundation/processes/operations/spawnProcess.ts", async () => {
   const {
     resolveClaudeVersion,
-  } = await import("#tests/utils/resolveClaudeVersion.ts");
+  } = await import("#tests/helpers/resolveClaudeVersion.ts");
 
   return { spawnProcess: vi.fn(resolveClaudeVersion) };
 });

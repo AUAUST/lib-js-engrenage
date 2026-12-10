@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const exported = "export const value = 1;\n";
 

@@ -1,7 +1,7 @@
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 
 /**
  * Creates a Git repository whose `python` foreign environment spans `dirs`,

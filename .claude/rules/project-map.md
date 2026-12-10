@@ -103,8 +103,9 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `config/schemas` | Validation schemas of the option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
 | `config/declarers` | Functions creating option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |
 | `config/sections` | Section values the domain contributes to the loaded config. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
-| `testutils` | Reusable test utilities. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
-| `fixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
+| `testfixtures` | Static test inputs. |  |  |  | pure |  | `tests` |
+| `testdoubles` | Stub, fake and spy factories, each building its double on call. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
+| `testhelpers` | Reusable test helpers. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `tests` |
 | `testsetup` | Test runner setup file. | `setup.ts` |  |  | effectful |  | `tests` |
 | `executable` | A program's executable, whose importing is its behavior: it loads its domain's program and runs it. | `executable.ts` |  |  | effectful |  | `bin`, `scripts` |
 | `actions` | The behavior of one command, without its name, aliases or argument structure, loaded when it runs. |  |  | values `default`, types `none` | evaluation confined, invocation effectful |  | `bin`, `scripts` |

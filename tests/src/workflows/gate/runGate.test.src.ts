@@ -5,10 +5,10 @@ import { map } from "@auaust/toolkit/array";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createGateRepository } from "#tests/utils/createGateRepository.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
+import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 describe("runGate", { timeout: binaryTimeout }, () => {

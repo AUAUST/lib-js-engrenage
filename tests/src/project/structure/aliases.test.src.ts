@@ -6,8 +6,8 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { entrypoint, types } from "#project/roles";
 import { runSync } from "#project/sync";
-import { buildLibraryCode } from "#tests/utils/buildLibraryCode.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { buildLibraryCode } from "#tests/helpers/buildLibraryCode.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncAliases } from "#tools/typescript/setup/syncAliases.ts";
 
 async function sync(config: string, files: Record<string, string> = {}) {

@@ -5,8 +5,8 @@ import { describe, expect, test } from "vitest";
 
 import { resolveBuildTarget } from "#project/baseline";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
 import type { Reporter } from "#nexus/reports";
 

@@ -12,9 +12,9 @@ import { reconcileEnvironmentDirs } from "#batiment/scopes/utils/reconcileEnviro
 import { resolveNamespaceGrants } from "#batiment/structure";
 import { createFilesystem } from "#foundation/filesystem";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createPresetConfig } from "#tests/utils/createPresetConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createPresetConfig } from "#tests/helpers/createPresetConfig.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 const placeholder = "{dir}";
 

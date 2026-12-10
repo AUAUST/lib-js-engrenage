@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
 import { createFilesystemView } from "#foundation/filesystem/operations/createFilesystemView.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 describe("createFilesystemView", () => {
   test("reads and globs relative to its directory", async () => {

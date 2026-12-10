@@ -1,9 +1,9 @@
 import { afterEach, expect, test, vi } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import agents from "#bin/metalbrain/agents";
 

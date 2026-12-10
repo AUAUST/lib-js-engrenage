@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { createRolePreset, entry, type Role } from "@auaust/engrenage/roles";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 async function createLinter(config = "", roles: readonly Role[] = []) {
   const { lint } = await createProjectLinter(

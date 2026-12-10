@@ -6,9 +6,9 @@ import { createProjectConfig } from "#project/config/operations/createProjectCon
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { readRawConfig } from "#project/config/operations/readRawConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 import type { Resolver } from "#foundation/options";
 import type { ConfigContext } from "#project/config/types";
 

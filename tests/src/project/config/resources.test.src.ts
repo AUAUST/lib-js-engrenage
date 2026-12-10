@@ -4,9 +4,9 @@ import { describe, expect, test } from "vitest";
 
 import { stateDirectory } from "#project/config/constants";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { fillBlocks } from "#tests/utils/fillBlocks.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 function createConfig(extensions: readonly unknown[]) {
   return createProjectConfig({

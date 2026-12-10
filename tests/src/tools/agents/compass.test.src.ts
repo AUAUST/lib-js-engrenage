@@ -2,10 +2,10 @@ import { expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { fillBlocks } from "#tests/utils/fillBlocks.ts";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
+import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 
 const compass = "Acme ships widgets.";
 

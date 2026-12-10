@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { syncChangesetConfig } from "@auaust/engrenage/changesets";
 import { loadConfig } from "@auaust/engrenage/extensions";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const installedPackages = {
   "node_modules/@changesets/cli/package.json": '{ "name": "@changesets/cli", "version": "3.0.0" }',

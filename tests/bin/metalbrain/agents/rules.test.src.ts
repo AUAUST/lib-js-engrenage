@@ -5,9 +5,9 @@ import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 import { defineProperty, ownDescriptor } from "@auaust/toolkit/object";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import rules from "#bin/metalbrain/agents/rules";
 

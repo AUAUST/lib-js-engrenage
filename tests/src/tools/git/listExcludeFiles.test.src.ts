@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { listExcludeFiles } from "#tools/git/operations/listExcludeFiles.ts";
 
 function createRepository() {

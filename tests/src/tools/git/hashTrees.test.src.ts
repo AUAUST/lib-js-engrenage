@@ -2,8 +2,8 @@ import { execFileSync } from "node:child_process";
 
 import { describe, expect, test } from "vitest";
 
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hashTrees } from "#tools/git/operations/hashTrees.ts";
 
 describe("hashTrees", () => {

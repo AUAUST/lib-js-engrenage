@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
 import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";

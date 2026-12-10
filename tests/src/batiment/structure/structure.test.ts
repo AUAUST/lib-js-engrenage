@@ -7,17 +7,17 @@ import {
   components,
   createRolePreset,
   entry,
-  fixtures,
+  testfixtures,
   testsetup,
 } from "@auaust/engrenage/roles";
 import { record } from "@auaust/toolkit/object";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const sourceRoles = renderCodeRoles(entry(), components());
 
-const testsRoles = renderCodeRoles(fixtures(), testsetup());
+const testsRoles = renderCodeRoles(testfixtures(), testsetup());
 
 const files = {
   "package.json": '{ "name": "project", "type": "module" }',
@@ -595,7 +595,7 @@ describe("structure", () => {
         "src/a/b/utils/x.ts": "",
         "tests/src/a/utils/x.test.ts": "",
         "tests/src/a/b/utils/y.test.ts": "",
-        "engrenage.config.ts": `export default { src: { roles: ${sourceRoles} }, tests: { mirror: true, roles: ${testsRoles}, omitRoles: ["testutils"] } };\n`,
+        "engrenage.config.ts": `export default { src: { roles: ${sourceRoles} }, tests: { mirror: true, roles: ${testsRoles} } };\n`,
       });
 
       const structure = await loadStructure(project.root);

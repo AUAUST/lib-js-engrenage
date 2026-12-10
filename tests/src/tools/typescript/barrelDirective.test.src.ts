@@ -5,7 +5,7 @@ import { defined } from "@auaust/toolkit/object";
 import { schemas, types, utils } from "#project/roles";
 import { collectChanges, runSync } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
-import { createBarrelProject } from "#tests/utils/createBarrelProject.ts";
+import { createBarrelProject } from "#tests/helpers/createBarrelProject.ts";
 import type { Role } from "#batiment/roles";
 
 function createKit({

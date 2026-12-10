@@ -4,8 +4,8 @@ import { isString } from "@auaust/toolkit";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { respondJson } from "#tests/utils/respondJson.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { respondJson } from "#tests/helpers/respondJson.ts";
 import { readIssue } from "#tools/github/issues/reads/operations/readIssue.ts";
 import { closeIssue } from "#tools/github/issues/writes/operations/closeIssue.ts";
 import { commentIssue } from "#tools/github/issues/writes/operations/commentIssue.ts";

@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { startVitest } from "vitest/node";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig.ts";
 
 function createLibrary(config = "{ preset: 'library' }") {

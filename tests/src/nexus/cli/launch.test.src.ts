@@ -3,8 +3,8 @@ import { promisify } from "node:util";
 
 import { describe, expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const run = promisify(execFile);
 

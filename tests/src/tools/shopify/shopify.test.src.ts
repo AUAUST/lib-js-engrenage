@@ -12,9 +12,9 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { getDirectoryEnvironment } from "#batiment/environments";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 
 import engrenage from "#bin/engrenage";

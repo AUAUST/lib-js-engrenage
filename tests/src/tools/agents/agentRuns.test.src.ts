@@ -14,7 +14,7 @@ import { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { findBriefedIssue } from "#tools/github";
 
 const usage = {

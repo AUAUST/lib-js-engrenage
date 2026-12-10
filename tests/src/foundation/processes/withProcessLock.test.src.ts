@@ -7,7 +7,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
 import { withProcessLock } from "#foundation/processes/operations/withProcessLock.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const signalListenersAtLink = vi.hoisted((): number[] => []);
 

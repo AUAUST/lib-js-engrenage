@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, vi } from "vitest";
 
 import { command, program } from "#nexus/cli";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const failing = command({
   name: "failing",

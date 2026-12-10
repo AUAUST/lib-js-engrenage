@@ -4,8 +4,8 @@ import { keys } from "@auaust/toolkit/object";
 
 import { createFilesystem } from "#foundation/filesystem";
 import { createProjectConfig } from "#project/config";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 describe("context driver", () => {
   test("discovers once for every consumer of one config context", async () => {

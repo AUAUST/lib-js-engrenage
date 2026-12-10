@@ -4,9 +4,9 @@ import { defined } from "@auaust/toolkit/object";
 
 import { program } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import { defineToolCommand } from "#workflows/cli";
 
 function defineFakeCommand(

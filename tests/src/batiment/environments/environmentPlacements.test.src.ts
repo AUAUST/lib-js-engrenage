@@ -12,9 +12,9 @@ import {
   type EnvironmentRegistration,
 } from "#batiment/environments";
 import { createFilesystem } from "#foundation/filesystem";
-import { createPresetConfig } from "#tests/utils/createPresetConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createPresetConfig } from "#tests/helpers/createPresetConfig.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 const presets = [
   createEnvironmentPreset({ name: "web", languages: ["typescript", "css"] }),

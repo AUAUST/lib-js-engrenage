@@ -2,8 +2,8 @@ import { execFile } from "node:child_process";
 
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { getExecutable } from "#tests/utils/getExecutable.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { getExecutable } from "#tests/helpers/getExecutable.ts";
 
 const recordResolutions = `
 import { registerHooks } from "node:module";

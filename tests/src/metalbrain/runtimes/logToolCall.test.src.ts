@@ -7,7 +7,7 @@ import {
   parseToolPayload,
   recordCallStart,
 } from "#metalbrain/runtimes";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const session = "session-1";
 

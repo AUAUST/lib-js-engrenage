@@ -7,8 +7,8 @@ import {
   type LoadedConfig,
 } from "#project/config";
 import { runSync } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import type { SourceDeclaration, TagDeclaration } from "#project/docs";
 
 const relationTags: readonly TagDeclaration[] = [

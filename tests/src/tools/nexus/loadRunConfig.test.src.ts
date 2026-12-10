@@ -10,10 +10,10 @@ import {
 import { nexusScenarios } from "#nexus/scenarios";
 import { loadConfig, type LoadedConfig } from "#project/config";
 import { workflowTimeout } from "#tests/constants.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { useFailingProgram } from "#tests/utils/useFailingProgram.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks.ts";
 import { loadRunConfig, resolveRunDebug } from "#tools/nexus";
 
@@ -26,7 +26,7 @@ vi.mock(
 
     const {
       resolveClaudeVersion,
-    } = await import("#tests/utils/resolveClaudeVersion.ts");
+    } = await import("#tests/helpers/resolveClaudeVersion.ts");
 
     return {
       spawnProcess: vi.fn(

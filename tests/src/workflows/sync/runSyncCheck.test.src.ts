@@ -3,9 +3,9 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
 import { runSyncCheck } from "#workflows/sync/operations/runSyncCheck.ts";
 
 afterEach(() => {

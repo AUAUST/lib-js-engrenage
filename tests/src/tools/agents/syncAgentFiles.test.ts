@@ -6,8 +6,8 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { resolveAgentReference } from "@auaust/engrenage/future/metalbrain/instructions";
 import { syncAgentFiles } from "@auaust/engrenage/metalbrain";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 
 const root = getFixture("agents");
 

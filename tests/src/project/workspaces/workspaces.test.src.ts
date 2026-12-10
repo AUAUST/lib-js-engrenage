@@ -7,11 +7,11 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { checkWorkspaces } from "#batiment/structure";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { buildLibraryCode } from "#tests/utils/buildLibraryCode.ts";
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { buildLibraryCode } from "#tests/helpers/buildLibraryCode.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import engrenage from "#bin/engrenage";
 

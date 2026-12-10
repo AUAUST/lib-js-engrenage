@@ -2,8 +2,8 @@ import { RequestError } from "@octokit/request-error";
 import { beforeEach, expect, test, vi } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createCheckout } from "#tests/utils/createCheckout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createCheckout } from "#tests/helpers/createCheckout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue.ts";
 import { findBriefedIssue } from "#tools/github/issues/contract/utils/findBriefedIssue.ts";
 import { guardClaudeDispatch } from "#tools/metalbrain/operations/guardClaudeDispatch.ts";

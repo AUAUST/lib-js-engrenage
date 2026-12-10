@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createTestGithubClient } from "#tests/utils/createTestGithubClient.ts";
-import { respondJson } from "#tests/utils/respondJson.ts";
+import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts";
+import { respondJson } from "#tests/helpers/respondJson.ts";
 
 const client = await createTestGithubClient();
 

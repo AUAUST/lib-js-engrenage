@@ -1,8 +1,8 @@
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
-import { createGitRepository } from "#tests/utils/createGitRepository.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 
 async function syncProject(root: string) {
   const config = await loadConfig(root, { reporter: createTestReporter() });

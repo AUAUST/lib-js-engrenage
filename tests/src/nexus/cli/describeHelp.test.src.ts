@@ -17,7 +17,7 @@ import {
 import { runContext } from "#nexus/cli/operations/runContext.ts";
 import { createReporter, renderDenseEntry } from "#nexus/reports";
 import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";
-import { createRunScope } from "#tests/utils/createRunScope.ts";
+import { createRunScope } from "#tests/helpers/createRunScope.ts";
 
 import metalbrain from "#bin/metalbrain";
 

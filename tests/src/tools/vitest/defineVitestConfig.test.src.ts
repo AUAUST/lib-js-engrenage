@@ -2,8 +2,8 @@ import { join } from "node:path";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { getFixture } from "#tests/utils/getFixture.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 import { defineVitestConfig } from "#tools/vitest/config/defineVitestConfig";
 import type { LoadedConfig } from "#project/config/types";
 import type { ConfigEnv } from "#tools/vite/types";

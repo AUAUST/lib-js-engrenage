@@ -11,7 +11,7 @@ import {
   type RunSlot,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
-import { useFailingProgram } from "#tests/utils/useFailingProgram.ts";
+import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import type { ReportEntry } from "#nexus/reports";
 
 const { getReporter, createProgram, printed } = useFailingProgram();

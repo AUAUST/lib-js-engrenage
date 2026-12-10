@@ -3,9 +3,9 @@ import { describe, expect, test, vi } from "vitest";
 import { lineEntry, renderDenseEntry } from "#nexus/reports";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
 import { syncPackageJson } from "#workflows/sync/setup/syncPackageJson.ts";
 
 vi.mock(import("#project/package/utils/readSharedPnpmRange.ts"), {

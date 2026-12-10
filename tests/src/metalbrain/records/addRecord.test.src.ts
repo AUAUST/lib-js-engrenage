@@ -7,7 +7,7 @@ import {
   readRecordGroups,
   type GroupedRecordKind,
 } from "#metalbrain/records";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const notes = {
   name: "notes",

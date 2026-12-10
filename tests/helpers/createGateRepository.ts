@@ -1,8 +1,8 @@
 import { map } from "@auaust/toolkit/iterable";
 import { record } from "@auaust/toolkit/object";
 
-import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
+import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
+import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
 
 export function createGateRepository(
   commands: readonly string[] = ["echo run >> .runs"],

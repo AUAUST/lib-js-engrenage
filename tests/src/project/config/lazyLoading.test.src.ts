@@ -4,8 +4,8 @@ import { describe, expect, test } from "vitest";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { getFixture } from "#tests/utils/getFixture.ts";
-import { recordLoadedModules } from "#tests/utils/recordLoadedModules.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
+import { recordLoadedModules } from "#tests/helpers/recordLoadedModules.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 

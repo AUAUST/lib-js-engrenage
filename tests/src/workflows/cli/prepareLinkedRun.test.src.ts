@@ -4,8 +4,8 @@ import { pathToFileURL } from "node:url";
 import { describe, expect, test, vi } from "vitest";
 
 import { createBuildSources } from "#project/build/operations/createBuildSources.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
 
 const store = "node_modules/.pnpm/fixture/node_modules/fixture";

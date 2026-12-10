@@ -18,7 +18,7 @@ entries:
       - tests/setup.ts:15
       - tests/bin/batiment/map.test.src.ts:36
       - tests/src/project/config/resolveListOption.test.src.ts:1
-      - tests/utils/binaryTimeout.ts:1
+      - tests/helpers/binaryTimeout.ts:1
     why: 'tsdown and Vite hooks untested, no real build with `clean: "emitted"`; a bare timeout beside `binaryTimeout`; every warning silenced; structure output untested; `foundation/options` tested from `project/config`''s mirror; a comment below `binaryTimeout` explains instead of naming.'
     want: a build-level test; one named timeout scale; an owned logger so tests silence only expected warnings; structure test on its report; options test in its mirror; a name carrying the explanation.
     created: 2026-11-22T00:00:00Z
@@ -28,8 +28,8 @@ entries:
       - tests/src/tools/eslint/roleRules.test.ts:42
       - tests/src/tools/eslint/apiInterface.test.src.ts:13
       - tests/tooling/eslint/rules.test.src.ts:21
-      - tests/utils/linkSourcePackage.ts:14
-      - tests/utils/linkSourcePackage.ts:15
+      - tests/helpers/linkSourcePackage.ts:14
+      - tests/helpers/linkSourcePackage.ts:15
       - tests/src/foundation/blocks/syncBlocks.test.src.ts:5
     why: temporary configs cannot import `@auaust/engrenage` or the tooling, so rules cross through `globalThis`; every root entry is linked; a source-only test exists because generated paths resolved the former `agents/constants` subpath to the index.
     want: test configs resolve package and tooling; the link limited to published and source-mode entries; the block test through the public entry.

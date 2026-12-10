@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkPackage } from "#tests/utils/linkPackage.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { checkWithEslint } from "#tools/eslint/operations/checkWithEslint.ts";
 import { planEslintRuns } from "#tools/eslint/operations/planEslintRuns.ts";
 

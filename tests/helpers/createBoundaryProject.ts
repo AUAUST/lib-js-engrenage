@@ -1,7 +1,7 @@
 import { entry, type Role } from "@auaust/engrenage/roles";
 
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { renderCodeRoles } from "#tests/utils/renderCodeRoles.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const exported = "export const value = 1;\n";
 

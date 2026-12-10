@@ -4,11 +4,11 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getExecutable } from "#tests/utils/getExecutable.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runCommand } from "#tests/utils/runCommand.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getExecutable } from "#tests/helpers/getExecutable.ts";
+import { runCommand } from "#tests/helpers/runCommand.ts";
 
 import backlog from "#bin/metalbrain/backlog";
 

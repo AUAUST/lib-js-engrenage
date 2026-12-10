@@ -4,9 +4,9 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { createProjectConfig } from "#project/config";
 import { settleChanges } from "#project/sync";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestGithubClient } from "#tests/utils/createTestGithubClient.ts";
-import { respondJson } from "#tests/utils/respondJson.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts";
+import { respondJson } from "#tests/helpers/respondJson.ts";
 import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
 import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot.ts";
 

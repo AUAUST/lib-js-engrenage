@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import metalbrain from "#bin/metalbrain";
 

@@ -2,10 +2,10 @@ import { spawnSync } from "node:child_process";
 
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getExecutable } from "#tests/utils/getExecutable.ts";
-import { readHookOutput } from "#tests/utils/readHookOutput.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getExecutable } from "#tests/helpers/getExecutable.ts";
+import { readHookOutput } from "#tests/helpers/readHookOutput.ts";
 
 test(
   "the output limit notices a shell output past it",

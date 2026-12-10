@@ -6,7 +6,7 @@ import { createRolePreset } from "#batiment/roles";
 import { createEntityIndex } from "#batiment/structure";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { constants, entrypoint, errors, index, utils } from "#project/roles";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const config = createRolePreset({
   name: "config",
@@ -206,7 +206,7 @@ describe("createEntityIndex", () => {
     expect(
       index.entityOf("tests/src/project/feature/utils/own.test.ts"),
     ).toMatchObject({
-      kind: "role",
+      kind: "mirror",
       variant: "plain",
       role: undefined,
       fileRole: undefined,

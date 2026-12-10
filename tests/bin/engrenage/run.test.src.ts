@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
 import { nexusModule } from "#tests/constants.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { useEngrenageProgram } from "#tests/utils/useEngrenageProgram.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
 
 const { run, printed } = useEngrenageProgram();
 

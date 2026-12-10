@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 
 import { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
 import { createProjectConfig } from "#project/config";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { dispatchClaudeAgent } from "#tools/agents/claude/adapters/dispatchClaudeAgent.ts";
 import { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
 import { removePnpmRunEnvironment } from "#tools/pnpm";

@@ -4,8 +4,8 @@ import { describe, expect, test } from "vitest";
 
 import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
 import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getFixture } from "#tests/utils/getFixture.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
 
 describe("createTsconfig", () => {
   test("reads root-relative values once the tsconfig is used", async () => {

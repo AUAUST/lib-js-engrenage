@@ -10,13 +10,13 @@ import { describe, expect, test } from "vitest";
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
 import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 import { define } from "#workflows/config";
 
-// @debt syncProject duplicates the one of produceTsconfigExtends.test.src.ts; one tests/utils helper returning the parsed tsconfig would serve both
+// @debt syncProject duplicates the one of produceTsconfigExtends.test.src.ts; one tests/helpers helper returning the parsed tsconfig would serve both
 async function syncProject(
   input: Record<string, unknown>,
   files: Record<string, string> = {},

@@ -6,10 +6,10 @@ import { parse } from "yaml";
 import { defineLogGroup, search } from "#bin/metalbrain/logs";
 import { logKinds } from "#metalbrain/logs/constants";
 import { CommandUsageError } from "#nexus/cli";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runCommand } from "#tests/utils/runCommand.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runCommand } from "#tests/helpers/runCommand.ts";
 
 import builtins from "#bin/metalbrain/builtins.ts";
 

@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import codegen from "#scripts/codegen/program";
 

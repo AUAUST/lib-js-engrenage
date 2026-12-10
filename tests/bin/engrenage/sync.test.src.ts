@@ -3,10 +3,10 @@ import { existsSync } from "node:fs";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { workflowTimeout } from "#tests/constants.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import engrenage from "#bin/engrenage";
 

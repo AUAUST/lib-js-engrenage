@@ -3,10 +3,10 @@ import { spawnSync } from "node:child_process";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { program, runProgram } from "#nexus/cli";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { getExecutable } from "#tests/utils/getExecutable.ts";
-import { readHookOutput } from "#tests/utils/readHookOutput.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getExecutable } from "#tests/helpers/getExecutable.ts";
+import { readHookOutput } from "#tests/helpers/readHookOutput.ts";
 
 import metalbrain from "#bin/metalbrain";
 

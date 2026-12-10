@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { createFilesystem } from "#foundation/filesystem";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { readIgnorePatterns } from "#tools/git/operations/readIgnorePatterns.ts";
 
 describe("readIgnorePatterns", () => {

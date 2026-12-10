@@ -1,0 +1,13 @@
+entries:
+  - id: PD-0afa77
+    subject: publish gate output problem
+    what: publish drafts new-gate-output-buries-failures and 1229, then dispatch a debugger
+    why: GitHub 503; K=1 with 1235 in flight
+    owner: BL-319e59
+    created: 2026-12-10T15:48:35Z
+  - id: PD-e01193
+    subject: linked checkout issues 977 976
+    what: close 977 as resolved by f2d744397 (0.18.0); narrow 976 to rebuild-loop friction under the stale-build guard
+    why: closing denied by auto mode; awaiting user
+    owner: "#1229"
+    created: 2026-12-10T15:48:35Z

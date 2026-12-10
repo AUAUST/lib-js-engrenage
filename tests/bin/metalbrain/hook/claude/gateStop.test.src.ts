@@ -7,8 +7,8 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { program, runProgram } from "#nexus/cli";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { binaryTimeout } from "#tests/utils/binaryTimeout.ts";
-import { createSyncedRepository } from "#tests/utils/createSyncedRepository.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
 
 import metalbrain from "#bin/metalbrain";
 

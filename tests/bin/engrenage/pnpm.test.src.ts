@@ -2,10 +2,10 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
 import { workflowTimeout } from "#tests/constants.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import { installDependencies } from "#tools/pnpm/operations/installDependencies.ts";
 import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
 

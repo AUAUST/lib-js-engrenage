@@ -9,9 +9,9 @@ import { describe, expect, onTestFinished, test, vi } from "vitest";
 
 import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { withSourceRuntime } from "#tests/utils/withSourceRuntime.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
 import { produceTsconfigLibrary } from "#tools/typescript/operations/produceTsconfigLibrary.ts";
 import { produceTsconfigTypes } from "#tools/typescript/operations/produceTsconfigTypes.ts";

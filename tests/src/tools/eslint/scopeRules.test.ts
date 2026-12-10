@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectLinter } from "#tests/utils/createProjectLinter.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 
 const typeImport = "auaust/consistent-type-imports";
 

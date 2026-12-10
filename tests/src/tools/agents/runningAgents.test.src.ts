@@ -6,7 +6,7 @@ import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeA
 import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
 import { reconcileClaudeRuns } from "#metalbrain/runtimes/operations/reconcileClaudeRuns.ts";
 import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { findBriefedIssue } from "#tools/github";
 
 test("reads running agents from their markers", async () => {

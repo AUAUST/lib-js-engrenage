@@ -14,11 +14,11 @@ import { scratchpadPlaceholder } from "#metalbrain/backlog/constants";
 import { findCurrentMonth } from "#project/baseline";
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
-import { linkSourcePackage } from "#tests/utils/linkSourcePackage.ts";
-import { mockCwd } from "#tests/utils/mockCwd.ts";
-import { readTestPnpmVersions } from "#tests/utils/readTestPnpmVersions.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import type { Prompter } from "#project/steps";
 
 import * as prompts from "#workflows/init/operations/createPrompter.ts";

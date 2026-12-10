@@ -1,7 +1,7 @@
 import { printers } from "prettier/plugins/estree";
 import { describe, expect, test } from "vitest";
 
-import { formatWithPrettierConfig } from "#tests/utils/formatWithPrettierConfig.ts";
+import { formatWithPrettierConfig } from "#tests/helpers/formatWithPrettierConfig.ts";
 
 describe("printerPlugin", () => {
   test.each([

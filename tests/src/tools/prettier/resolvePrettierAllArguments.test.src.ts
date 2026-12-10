@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 import { entries } from "@auaust/toolkit/object";
 
 import { loadConfig } from "#project/config/operations/loadConfig.ts";
-import { createTemporaryProject } from "#tests/utils/createTemporaryProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { resolvePrettierAllArguments } from "#tools/prettier";
 
 const files = {

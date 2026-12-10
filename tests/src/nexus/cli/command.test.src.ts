@@ -10,9 +10,9 @@ import {
   type CommandPath,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
-import { createTestReporter } from "#tests/utils/createTestReporter.ts";
-import { runCommand } from "#tests/utils/runCommand.ts";
-import { runDefinition } from "#tests/utils/runDefinition.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { runCommand } from "#tests/helpers/runCommand.ts";
+import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 function run(declaration: CommandDeclaration, ...args: string[]) {
   return runDefinition(

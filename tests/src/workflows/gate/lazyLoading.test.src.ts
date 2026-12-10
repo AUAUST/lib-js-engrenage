@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { recordLoadedModules } from "#tests/utils/recordLoadedModules.ts";
+import { recordLoadedModules } from "#tests/helpers/recordLoadedModules.ts";
 
 const eslintModules = /\/src\/tools\/eslint\/index\.ts$|\/node_modules\/(?:eslint|typescript-eslint|@typescript-eslint\/[^/]+)\//u;
 
