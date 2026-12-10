@@ -222,3 +222,8 @@ entries:
     facts:
       - A statement needing a commit, date or session to hold is a lead (Precedence and conflicts › Fact)
     created: 2026-12-06T12:21:34Z
+  - id: BL-1342e2
+    title: "#616 and #57 not pulled into plan #1229"
+    why: "their drafts fail the issue contract: #616 holds a Steps section, #57 no Complexity"
+    done: "both refreshed and listed as sub-issues of #1229"
+    created: 2026-12-10T15:10:21Z

@@ -1597,3 +1597,13 @@ entries:
     tried: pnpm install --offline after workspace change
     stopped: cache lacked @babel/traverse metadata; --prefer-offline --frozen-lockfile worked
     created: 2026-12-09T16:10:38Z
+  - id: FR-090017
+    subject: gate --all eslint crash on vanished draft
+    tried: pnpm engrenage gate --all twice
+    stopped: "ESLint aborted: listed .ai/issues draft deleted mid-run; checked with gate --worktree"
+    created: 2026-12-10T15:13:44Z
+  - id: FR-7053f3
+    subject: node:util inspect in confined utils
+    tried: rendered values with node:util inspect
+    stopped: import-effects rejects observing call; used toolkit inspect
+    created: 2026-12-10T15:13:45Z

@@ -119,3 +119,8 @@ entries:
     facts:
       - The codegen generator's inputs include src/**; generate took 7.1-7.6 s in each gate run, 2026-12-09
     created: 2026-12-09T12:09:42Z
+  - id: BL-3da306
+    title: "Plan #1229 lacks an item per agent-records cost group"
+    why: "the plan's Leads 1-2 group costs: gate scheduling and Vitest load, codegen inputs, sync, config load and CLI startup, discovery, ESLint/TypeScript/Prettier"
+    want: an item per group worth its cost, building on the pulled-in issues; BL-494850 and BL-8130cc are the newest gate entries
+    created: 2026-12-10T15:10:19Z
