@@ -163,10 +163,10 @@ To weigh options or examine material: `.claude/skills/analysis/analysis.md`, or 
 
 ### Thoroughness levels
 
-| Level      | Work it covers                                                                 | Default for                   |
-| ---------- | ------------------------------------------------------------------------------ | ----------------------------- |
-| `scoped`   | The material the brief names, and only what answering or applying it needs     | Gatherers, analysers, mergers |
-| `standard` | Also the sources sharing the task's subject, and the leads they open within it | Every other dispatched agent  |
+| Level      | Work it covers                                                                 | Default for                  |
+| ---------- | ------------------------------------------------------------------------------ | ---------------------------- |
+| `scoped`   | The material the brief names, and only what answering or applying it needs     | Gatherers, analysers         |
+| `standard` | Also the sources sharing the task's subject, and the leads they open within it | Every other dispatched agent |
 
 A dispatch brief always carries a `Thoroughness:` line; it, and any later caller message with one, opens a window at that level; other messages continue the window. As a dispatched agent, take your window's level as the ceiling on the work since it opened, never a target, over every rule asking you to go further. When you reach it or get a first thoroughness warning, list what remains:
 

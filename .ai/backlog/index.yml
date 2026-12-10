@@ -50,6 +50,7 @@ agent-instructions:
     - BL-ddc099
     - BL-c9219e
     - BL-b0a5bc
+    - BL-bde1c7
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -276,6 +277,7 @@ gate:
     - BL-8130cc
     - BL-3da306
     - BL-319e59
+    - BL-16ab61
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -325,10 +327,6 @@ issues:
     - BL-c814a9
     - BL-e10058
     - BL-1342e2
-jscpd:
-  purpose: "Clone detection: jscpd and the engrenage commands running it"
-  entries:
-    - BL-8f1b6f
 lefthook:
   purpose: Lefthook integration.
   entries:

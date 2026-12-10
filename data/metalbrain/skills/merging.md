@@ -1,11 +1,11 @@
 ---
 title: Merging
-description: Review what a walk landed since its previous boundary review, starting from the full gate, and fix the findings. Use only when a skill you follow or the user asks for a merger.
+description: Review what a walk landed since its previous boundary review, starting from the full gate, fix the findings and shorten the landed code. Use only when a skill you follow or the user asks for a merger.
 ---
 
 # Merging
 
-Review the range a walk landed since its previous boundary review, and fix your findings yourself; route only what §Findings sends elsewhere.
+Review the range a walk landed since its previous boundary review, fix your findings yourself and shorten the range's code; route only what §Findings sends elsewhere.
 
 Judge your findings and fixes by §Design criteria, and read the review's criteria and sorting in this file before your review:
 
@@ -23,14 +23,16 @@ Judge your findings and fixes by §Design criteria, and read the review's criter
 
 ## Review
 
-Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification) and, where the project has jscpd, `pnpm engrenage jscpd:new` against the range's first parent, each gate failure a finding and each clone a lead; read whole each file the range changes, searching beyond them only for twins of what the range adds in the changed domains and the domains they import.
+Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification) and, where the project has jscpd, `pnpm engrenage jscpd:new` against the range's first parent, each gate failure a finding and each clone a lead; read whole each file the range changes, searching beyond them only for twins of what the range adds, and helpers it could reuse, in the changed domains and the domains they import.
+
+Shorten the code the range changes, its behavior kept: extract generic logic into a `utils` module placed by Project structure, reuse an existing helper, or state the same logic in less code. Each such reduction is a finding.
 
 Each action the brief lists as undone is a finding once you confirm its trigger holds.
 
 ## Findings
 
-- Base each finding on a defect, a design criterion or project rule no tool enforces, a fact or decision premise the plan or its issues state that the landed code shows wrong, or a mismatch you suspect between an issue and what its plan means, and name it.
-- A finding lies in the reviewed files when its fix stays in the files the range changes, or extracts a helper they share into their domain.
+- Base each finding on a defect, a reduction (§Review), a design criterion or project rule no tool enforces, a fact or decision premise the plan or its issues state that the landed code shows wrong, or a mismatch you suspect between an issue and what its plan means, and name it.
+- A finding lies in the reviewed files when its fix stays in the files the range changes, extracts a helper they share into their domain, or changes or adds a `utils` module, wherever it sits, to hold generic logic it extracts from them.
 
 Sort each finding by the first matching row:
 

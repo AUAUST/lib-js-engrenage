@@ -130,3 +130,15 @@ entries:
     leads:
       - "toolkit FR-9abdd2 and FR-b1540d, 2026-12-10: about 60 sync lines precede the failure"
     created: 2026-12-10T15:32:41Z
+  - id: BL-16ab61
+    title: A failing sync check listing many outdated files may bury the commit gate's other failures
+    sites:
+      - AUAUST/lib-js-engrenage#1237
+      - src/workflows/gate/utils/formatGateSummary.ts
+    want: outdated files summarised by directory or count past a threshold, full list at --verbose
+    done: reproduced and fixed, or not seen again
+    facts:
+      - At dfa3fff5f a failing gate opens with its failing steps, sync lines after (.ai/reports/1237-debugger.md)
+    leads:
+      - "Toolkit FR-9abdd2 (2026-12-05): agent filtered jscpd and sync lines; likely about 60 outdated agent files after an engrenage upgrade"
+    created: 2026-12-10T18:36:55Z

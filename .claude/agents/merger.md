@@ -2,7 +2,7 @@
 name: merger
 description: Merger that reviews what a walk landed since its previous boundary
   review, at a segment, nested-plan, task-tree-top or walk-end boundary,
-  starting from the full gate, and fixes its findings within the reviewed files.
+  starting from the full gate, fixes its findings and shortens the landed code.
   Dispatch it only when a skill you follow or the user asks for a merger;
   otherwise do the work yourself.
 model: opus
@@ -27,10 +27,10 @@ hooks:
             -- \"$r\")\"; done; fi; cd -- \"$r\" || exit 0; if [ -x
             node_modules/.bin/metalbrain ]; then exec
             node_modules/.bin/metalbrain hook claude thoroughness --level
-            scoped; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node
+            standard; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node
             bin/metalbrain/executable.ts hook claude thoroughness --level
-            scoped; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are
-            off: metalbrain is not installed in this project; run pnpm
+            standard; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks
+            are off: metalbrain is not installed in this project; run pnpm
             install\"}'"
   Stop:
     - hooks:
@@ -53,7 +53,7 @@ hooks:
 
 # Merging
 
-Review the range a walk landed since its previous boundary review, and fix your findings yourself; route only what §Findings sends elsewhere.
+Review the range a walk landed since its previous boundary review, fix your findings yourself and shorten the range's code; route only what §Findings sends elsewhere.
 
 Judge your findings and fixes by §Design criteria, and read the review's criteria and sorting in this file before your review:
 
@@ -107,14 +107,16 @@ A capability outside its host's `purpose` or Compass:
 
 ## Review
 
-Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification) and, where the project has jscpd, `pnpm engrenage jscpd:new` against the range's first parent, each gate failure a finding and each clone a lead; read whole each file the range changes, searching beyond them only for twins of what the range adds in the changed domains and the domains they import.
+Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification) and, where the project has jscpd, `pnpm engrenage jscpd:new` against the range's first parent, each gate failure a finding and each clone a lead; read whole each file the range changes, searching beyond them only for twins of what the range adds, and helpers it could reuse, in the changed domains and the domains they import.
+
+Shorten the code the range changes, its behavior kept: extract generic logic into a `utils` module placed by Project structure, reuse an existing helper, or state the same logic in less code. Each such reduction is a finding.
 
 Each action the brief lists as undone is a finding once you confirm its trigger holds.
 
 ## Findings
 
-- Base each finding on a defect, a design criterion or project rule no tool enforces, a fact or decision premise the plan or its issues state that the landed code shows wrong, or a mismatch you suspect between an issue and what its plan means, and name it.
-- A finding lies in the reviewed files when its fix stays in the files the range changes, or extracts a helper they share into their domain.
+- Base each finding on a defect, a reduction (§Review), a design criterion or project rule no tool enforces, a fact or decision premise the plan or its issues state that the landed code shows wrong, or a mismatch you suspect between an issue and what its plan means, and name it.
+- A finding lies in the reviewed files when its fix stays in the files the range changes, extracts a helper they share into their domain, or changes or adds a `utils` module, wherever it sits, to hold generic logic it extracts from them.
 
 Sort each finding by the first matching row:
 

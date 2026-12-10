@@ -112,6 +112,8 @@ taps:
   - {id: FR-ebc3e0, at: 2026-12-10T16:18:12Z, note: issue check ref form}
   - {id: FR-ebc3e0, at: 2026-12-10T16:18:12Z, note: issue check rejects owner/repo#n}
   - {id: FR-b6be75, at: 2026-12-10T18:25:38Z, note: eslint unix formatter missing}
+  - {id: FR-69f56d, at: 2026-12-10T18:39:20Z, note: instruction table cell cap}
+  - {id: FR-e53ef2, at: 2026-12-10T18:42:32Z, note: for loop over a space-separated name list in git grep search; listed the words inline}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1633,3 +1635,8 @@ entries:
     tried: git mv operations/loadConfig.ts into a new services/ role dir, then engrenage sync
     stopped: sync removed the export, added no @barrel services block, so loadConfig broke; added the block by hand
     created: 2026-12-10T18:25:33Z
+  - id: FR-3eb19a
+    subject: BSD sed extended regex
+    tried: sed -E with groups inside a double-quoted pipeline
+    stopped: parentheses error; used awk instead
+    created: 2026-12-10T18:42:07Z
