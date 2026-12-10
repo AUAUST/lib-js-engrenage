@@ -1,5 +1,43 @@
 # @auaust/engrenage
 
+## 0.27.0
+
+### Minor Changes
+
+- Add! the `factories` role, read from `factories` directories: effectful instance factories, each call returning a new instance whose methods share state, implementing an `apis/` interface (1e780960a)
+  - Migrate: Move each `create…` function in `operations/` returning an instance whose methods share state into `factories/` when lint ranks it above `confined`, otherwise into `utils/`, updating its imports.
+- Add the `services` role, read from `services` directories: modules each exporting one instance that keeps state for its runtime's lifetime (dfa3fff5f)
+- Add the `stateful` role option, letting a role's modules keep state across calls of their exports (dfa3fff5f)
+- Change! lint to report a module writing its module-level state once its exports are invoked, memo caches included, in every role but a `stateful` one; state a module builds while it evaluates still passes (dfa3fff5f)
+  - Migrate:
+    1. Move each module-level instance keeping state across calls into a `services/` directory, updating its imports.
+    2. Hold each module-level memo cache through a helper such as `memoize` or `cache` from `@auaust/toolkit/function`, or move it into `services/`.
+- Change! lint to charge a call mutating a built-in `Array`, `Map`, `Set`, `WeakMap` or `WeakSet` in place as a write of the state holding it (dfa3fff5f)
+  - Migrate: Move each such call on a value its caller passes out of `pure` and `printing` roles.
+- Change the `testsetup` role to be `stateful`, so its hooks share state across the tests they run around (dfa3fff5f)
+- Change! the `testutils` role to `testhelpers`, read from `helpers` directories under the tests environment, no longer from `testutils` or `utils` (ee20e0d27)
+  - Migrate:
+    1. Rename each `testutils/` and `utils/` directory under your tests to `helpers/`, updating its imports.
+    2. Replace the `testutils` preset and role name with `testhelpers` in your config and metafiles.
+- Change! the `fixtures` role to `testfixtures`, still read from `fixtures` directories (ee20e0d27)
+  - Migrate: Replace the `fixtures` preset and role name with `testfixtures` in your config and metafiles.
+- Add! the `testdoubles` role, read from `doubles` directories under the tests environment: stub, fake and spy factories, each building its double on call and holding no module-level state shared between tests (ee20e0d27)
+  - Migrate: Move each stub, fake and spy factory from your test helpers into a `doubles/` directory, updating its imports.
+- Change! a role declaring `aliases` to be read only from them, no longer also from its name (ee20e0d27)
+  - Migrate: In each role declaring `aliases`, list the role's name among them to keep reading directories named after it.
+
+### Patch Changes
+
+- Add a `--min-tokens <count>` option to `engrenage jscpd:new`, listing the clones added since the ref down to that many tokens; without it, detection keeps jscpd's default threshold (9349b57b2)
+- Change duplicate detection to report renamed clones, clones merged across small gaps and near-miss functions alongside exact clones, in the gate's clone warnings, `engrenage jscpd:new` and `engrenage jscpd` (dd5d6daaf)
+- Add the clone's kind to each clone `engrenage jscpd:new` lists (dd5d6daaf)
+- Add `--no-renamed`, `--no-gap` and `--no-ast` options to `engrenage jscpd:new`, each leaving out one of those detections (dd5d6daaf)
+- Fix the CLI's error output and `describeError` printing a thrown value or cause that is neither an error nor a string, such as the data a toolkit `fail` passes as its cause, as `[object Object]`: it now prints the value inspected on one line (cf4ae335a)
+- Fix a thrown value other than an error or a string printing as `[object Object]` in the messages engrenage and metalbrain report, such as sync, gate, issue and hook failures: they now show its fields (312a3aa9f)
+- Change the merger agent to run at `standard` thoroughness by default (6f2c56a99)
+- Change the merger agent to also shorten the code its range landed, extracting generic logic into `utils` modules wherever they sit (6f2c56a99)
+- Change workers in autonomous walks to commit their own leaf's work, closing its issue (6f2c56a99)
+
 ## 0.26.0
 
 ### Minor Changes
