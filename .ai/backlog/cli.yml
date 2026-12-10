@@ -90,3 +90,12 @@ entries:
       - "Toolkit run 2026-12-06: `engrenage sync` on a stale linked checkout threw it from loadRunConfig in sync options loading"
       - "Same checkout: `engrenage --version` printed the stale-build message"
     created: 2026-12-06T13:27:47Z
+  - id: BL-737c2b
+    title: Options a command loads reach its action only through its parse
+    sites:
+      - src/nexus/cli/operations/resolveInvocation.ts:61-97
+    want: A command's loaded options reach its action like declared ones, or declaring a loader without parse fails
+    facts:
+      - createParameters keeps only declared options in the action's record; loaded ones reach only parse's invocation (src/nexus/cli/operations/resolveInvocation.ts)
+      - "jscpd:new --min-tokens (#1240) never reached its action until #1241 added a parse"
+    created: 2026-12-10T22:20:26Z

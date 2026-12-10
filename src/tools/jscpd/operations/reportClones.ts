@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import { relative } from "node:path";
 
-import { array, boolean, number, object, string } from "valibot";
+import { array, boolean, number, object, optional, string } from "valibot";
 
 import { includes } from "@auaust/toolkit/array";
 import type { Maybe } from "@auaust/toolkit/types";
@@ -10,8 +10,9 @@ import { packages } from "#constants";
 import { readJsonFile, resolveWithin } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { resolveBinary, spawnProcess } from "#foundation/processes";
-import { baselineFile } from "#tools/jscpd/constants";
+import { baselineFile, type cloneDetection } from "#tools/jscpd/constants";
 import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles.ts";
+import { ensureCloneDetection } from "#tools/jscpd/utils/ensureCloneDetection.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Files } from "#types";
 
@@ -29,6 +30,8 @@ const reportSchema = object({
   duplicates: array(
     object({
       isNew: boolean(),
+      kind: string(),
+      method: optional(string()),
       firstFile: locationSchema,
       secondFile: locationSchema,
     }),
@@ -37,7 +40,13 @@ const reportSchema = object({
 
 export async function reportClones(
   config: LoadedConfig,
-  scope: { files: Files } | { since: string; minTokens?: number | undefined },
+  scope:
+    | { files: Files }
+    | {
+        since: string;
+        minTokens?: number | undefined;
+        skipped?: readonly (keyof typeof cloneDetection)[] | undefined;
+      },
 ): Promise<Maybe<string>> {
   const { root } = config.context;
 
@@ -56,7 +65,7 @@ export async function reportClones(
 
   await mkdir(directory, { recursive: true });
 
-  const range = "files" in scope
+  const options = "files" in scope
     ? ["--changed", "--baseline", resolveWithin(directory, baselineFile)]
     : [
         "--baseline-from-ref",
@@ -66,11 +75,13 @@ export async function reportClones(
           : ["--min-tokens", String(scope.minTokens)]),
       ];
 
+  ensureCloneDetection(options, "files" in scope ? [] : scope.skipped);
+
   const { status, stdout, stderr, error } = await spawnProcess(
     process.execPath,
     [
       await resolveBinary(root, packages.jscpd, packages.jscpd),
-      ...range,
+      ...options,
       "--reporters",
       "json",
       "--output",
@@ -96,25 +107,30 @@ export async function reportClones(
 
   const lines = duplicates
     .filter(({ isNew }) => isNew)
-    .map(({ firstFile, secondFile }) => {
-      return [firstFile, secondFile].map(({ name, start, end }) => {
-        return {
-          file: relative(root, name),
-          start,
-          end,
-        };
-      });
+    .map(({ firstFile, secondFile, kind, method = kind }) => {
+      return {
+        kind: method,
+        locations: [firstFile, secondFile].map(({ name, start, end }) => {
+          return {
+            file: relative(root, name),
+            start,
+            end,
+          };
+        }),
+      };
     })
-    .filter((locations) => {
+    .filter(({ locations }) => {
       return (
         !("files" in scope) ||
         locations.some(({ file }) => includes(scope.files, file))
       );
     })
-    .map((locations) => {
-      return locations
+    .map(({ kind, locations }) => {
+      const pair = locations
         .map(({ file, start, end }) => `${file}:${start}-${end}`)
         .join(" ~ ");
+
+      return `${pair} (${kind})`;
     });
 
   return lines.length === 0 ? undefined : lines.join("\n");

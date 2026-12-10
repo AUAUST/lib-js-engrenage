@@ -1,0 +1,24 @@
+purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."
+entries:
+  - id: BL-9de3ed
+    title: jscpd semantic clones need an embedding model engrenage does not provide
+    sites:
+      - src/tools/jscpd/operations/reportClones.ts
+      - bin/engrenage/actions/jscpdNewOptions.ts
+    want: "Clone detection reports semantic clones (jscpd --semantic) once a model or embeddings API is available; #1241 covers renamed, gap and near-miss clones"
+    facts:
+      - jscpd CLI takes --similarity, --max-gap-lines, --ignore-identifiers and --kinds for renamed and near-miss clones (pnpm exec jscpd --help, 2026-12-10)
+      - "jscpd:new takes only --min-tokens besides its ref (9349b57b2, #1240)"
+    leads:
+      - "#1240 Leads 1 set --similarity aside as a candidate for the boundary merger"
+    created: 2026-12-10T21:57:12Z
+  - id: BL-b2eec4
+    title: Gap merging can list an unchanged clone as new
+    sites:
+      - src/tools/jscpd/constants.ts
+    want: jscpd:new lists only clones a change introduced, gap-merged or not
+    facts:
+      - A new file taking one fragment of an old gap clone leaves the other fragment unmerged, with a fingerprint the baseline lacks (#1241 probe)
+    leads:
+      - Since-ref runs list it as new; the gate's changed-file filter hides it unless a file of the pair changed (#1241, 2026-12-10)
+    created: 2026-12-10T22:21:19Z

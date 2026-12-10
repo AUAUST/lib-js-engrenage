@@ -54,7 +54,8 @@ entries:
   - id: BL-f4dee6
     title: Hook settings checks duplicate the hook schemas
     sites:
-      - src/metalbrain/runtimes/operations/checkAgentHooks.ts:15
+      - src/metalbrain/runtimes/operations/checkAgentHooks.ts:18-38
+      - src/metalbrain/runtimes/operations/syncHooks.ts:19-38
     why: "`checkAgentHooks` clones `syncHooks`' schema (jscpd)."
     want: shared hook schemas.
     created: 2026-11-22T00:00:00Z

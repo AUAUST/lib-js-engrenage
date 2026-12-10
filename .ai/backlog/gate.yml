@@ -142,3 +142,25 @@ entries:
     leads:
       - "Toolkit FR-9abdd2 (2026-12-05): agent filtered jscpd and sync lines; likely about 60 outdated agent files after an engrenage upgrade"
     created: 2026-12-10T18:36:55Z
+  - id: BL-7d65f9
+    title: A gate step aborts when a file it was given is deleted before the step reads it
+    sites:
+      - src/tools/prettier/operations/fixWithPrettier.ts:11-21
+    want: a file vanished since the listing is skipped, never failing the step
+    facts:
+      - "FR-090017: gate --all ESLint aborted twice on an .ai/issues draft another session deleted mid-run"
+      - fixWithPrettier passes files without --no-error-on-unmatched-pattern; Prettier then errors 'Explicitly specified file was ignored due to negative glob patterns' (legacy-cli.mjs)
+    leads:
+      - "Inferred: #1235's worker saw that Prettier error on a just-deleted .ai/issues draft, 2026-12-10 (stop hook)"
+    created: 2026-12-10T22:05:00Z
+  - id: BL-e894f4
+    title: Listing gate steps pays for structure and language discovery once a language-activated extension contributes steps
+    sites:
+      - tests/src/project/config/lazyLoading.test.src.ts:83-100
+      - AUAUST/lib-js-engrenage#1229
+    want: Listing gate steps loads no discovery a step's activation does not need
+    facts:
+      - "The gate-listing lazy-loading test subtracts the files resolving environments.languages loads, accepted in #1222 (lazyLoading.test.src.ts:84, HEAD a199c0c14)"
+    leads:
+      - "No timing measured for the discovery this listing adds; seen in the #1213 walk, 2026-12-09"
+    created: 2026-12-10T22:14:42Z

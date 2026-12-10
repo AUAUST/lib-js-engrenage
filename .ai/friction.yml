@@ -114,6 +114,7 @@ taps:
   - {id: FR-b6be75, at: 2026-12-10T18:25:38Z, note: eslint unix formatter missing}
   - {id: FR-69f56d, at: 2026-12-10T18:39:20Z, note: instruction table cell cap}
   - {id: FR-e53ef2, at: 2026-12-10T18:42:32Z, note: for loop over a space-separated name list in git grep search; listed the words inline}
+  - {id: FR-75bb19, at: 2026-12-10T22:21:26Z, note: backlog fact word cap}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1640,3 +1641,23 @@ entries:
     tried: sed -E with groups inside a double-quoted pipeline
     stopped: parentheses error; used awk instead
     created: 2026-12-10T18:42:07Z
+  - id: FR-6380c9
+    subject: stray --next in metalbrain chain
+    tried: chained backlog add with a malformed --next
+    stopped: second invocation unknown, first one not run; reran without it
+    created: 2026-12-10T22:05:09Z
+  - id: FR-0f59f0
+    subject: backlog add output under --quiet
+    tried: backlog add --quiet to keep output short
+    stopped: it printed no entry ID; found it through backlog search
+    created: 2026-12-10T22:15:41Z
+  - id: FR-28a904
+    subject: chained rm after failing pipe
+    tried: backlog add piped to tail, then rm with &&
+    stopped: tail masked the failure, rm deleted the report; re-added from context
+    created: 2026-12-10T22:16:36Z
+  - id: FR-c2b9e6
+    subject: planning issue reference forms
+    tried: planning issue check with AUAUST/lib-js-engrenage#1241
+    stopped: "check takes #1241, read takes only 1241; used those"
+    created: 2026-12-10T22:21:20Z

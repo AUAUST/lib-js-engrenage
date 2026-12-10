@@ -280,11 +280,17 @@ describe("reportClones", { timeout: binaryTimeout }, () => {
 
     const config = await loadConfig(project.root);
 
-    expect(await reportClones(config, { since: "HEAD~1" })).toBeUndefined();
+    expect(
+      await reportClones(config, { since: "HEAD~1", skipped: ["ast"] }),
+    ).toBeUndefined();
 
     expect(
-      await reportClones(config, { since: "HEAD~1", minTokens: 10 }),
-    ).toMatch(/short\.ts:1-7 ~ src\/shortCopy\.ts:1-7/);
+      await reportClones(config, {
+        since: "HEAD~1",
+        minTokens: 10,
+        skipped: ["ast"],
+      }),
+    ).toMatch(/short\.ts:1-7 ~ src\/shortCopy\.ts:1-7 \(exact\)/);
   });
 
   test("reports nothing since a ref when no file is scanned", async () => {
@@ -311,15 +317,25 @@ describe("reportClones", { timeout: binaryTimeout }, () => {
   });
 });
 
-test("passes jscpd absolute paths, which it never shortens to file names", async () => {
+test("passes jscpd absolute paths, which it never shortens to file names, and the detection settings the arguments leave unset", async () => {
   const { project } = await createRepository();
 
   const args = await resolveJscpdArguments(await loadConfig(project.root), [
     "--min-tokens",
     "10",
+    "--max-gap-lines",
+    "0",
   ]);
 
-  expect(args.slice(0, 3)).toEqual(["--min-tokens", "10", "--absolute"]);
+  expect(args.slice(0, 7)).toEqual([
+    "--min-tokens",
+    "10",
+    "--max-gap-lines",
+    "0",
+    "--absolute",
+    "--ignore-identifiers=consistent",
+    "--similarity",
+  ]);
 
   expect(args).toContain(project.resolve("src/first.ts"));
 });

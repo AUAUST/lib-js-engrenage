@@ -227,3 +227,26 @@ entries:
     why: "their drafts fail the issue contract: #616 holds a Steps section, #57 no Complexity"
     done: "both refreshed and listed as sub-issues of #1229"
     created: 2026-12-10T15:10:21Z
+  - id: BL-74c83b
+    title: No planning issue command prints an issue's last update date
+    sites:
+      - src/tools/github
+    want: Issue listings and reads show each issue's last update, to weigh staleness
+    facts:
+      - planning issue search and read print no update date, and the cached manifest holds none (improvements gatherer, 2026-12-09)
+    created: 2026-12-10T22:00:15Z
+  - id: BL-b67b2b
+    title: walk check may report a segment left open after its last leaf's commit as stuck
+    want: walk check treats such a segment as ready for its boundary review, never stuck
+    leads:
+      - "Review of 6f2c56a99 (2026-12-10): autonomous walks' leaf commits leave a segment open with no open sub-issue; walk check's handling of it is unchecked"
+    created: 2026-12-10T22:13:13Z
+  - id: BL-92b142
+    title: Open issues name absent paths, closed blockers or carry a stale Outdated blocker
+    want: Each listed issue refreshed against HEAD, or closed when obsolete
+    leads:
+      - "Absent paths, survey 2026-12-09: #852 #778 #699 #313 #617 #619 #684 #105 #104 #80 #79 #386 #384"
+      - "Absent paths, survey 2026-12-09: #382 #380 #338 #375 #284 #277 #213 #496 #420 #465 #1140 #312 #1199"
+      - "Closed blockers, survey 2026-12-09: #854 #808 #901 #714 #716 #385 #339 #218 #213 #284 #375"
+      - "Outdated blocker, survey 2026-12-09: #105 #104 #80 #79 #22"
+    created: 2026-12-10T22:16:34Z

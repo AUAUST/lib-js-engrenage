@@ -1,0 +1,13 @@
+purpose: uv, Python's project and toolchain runner, as engrenage's tools/uv runs it.
+entries:
+  - id: BL-3089f0
+    title: "A Python gate step can leave uv.lock rewritten and unstaged: uv run locks and syncs the project before running the tool"
+    sites:
+      - src/tools/uv/operations/runPythonToolStep.ts:66-68
+      - src/tools/uv/operations/runPythonTool.ts:25
+    want: Gate steps and tool commands never change the Python project's lockfile as a side effect
+    facts:
+      - runPythonToolStep spawns 'uv run <tool>' with no --locked or --frozen flag (src/tools/uv/operations/runPythonToolStep.ts:68, HEAD a199c0c14)
+    leads:
+      - "#1222 worker report, 2026-12-09: uv run locks and syncs before running, so a commit-hook step may rewrite uv.lock; its @debt marker never reached a commit"
+    created: 2026-12-10T22:00:15Z

@@ -55,3 +55,13 @@ entries:
     leads:
       - "[contract.accepts].flat().some(...) in roleContracts.ts may read better through toolkit asArray; seen 2026-12-07"
     created: 2026-12-07T14:38:51Z
+  - id: BL-9b6979
+    title: findRecordEntryViolations' doc runs over the doc-length cap
+    sites:
+      - src/metalbrain/records/operations/findRecordEntryViolations.ts:69
+    want: the doc keeps only what the signature cannot state
+    facts:
+      - "Repo-wide ESLint at a199c0c14 warns auaust/doc-length: 57 words against 50"
+    leads:
+      - "Reported by #1234's debugger as present before its change, 2026-12-10"
+    created: 2026-12-10T22:05:01Z

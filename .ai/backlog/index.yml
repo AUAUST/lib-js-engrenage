@@ -124,6 +124,7 @@ cli:
     - BL-207e60
     - BL-009837
     - BL-53a210
+    - BL-737c2b
 codegen:
   purpose: "The @auaust/codegen library: composable helpers generating syntax and writing it to paths a caller gives, never discovering or owning locations."
   entries:
@@ -137,6 +138,7 @@ coding-style:
     - BL-4f1e5d
     - BL-68c559
     - BL-cb94e0
+    - BL-9b6979
 configuration:
   purpose: "Project configuration contract: loading, environments, option shapes and list options."
   entries:
@@ -278,6 +280,8 @@ gate:
     - BL-3da306
     - BL-319e59
     - BL-16ab61
+    - BL-7d65f9
+    - BL-e894f4
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -327,6 +331,14 @@ issues:
     - BL-c814a9
     - BL-e10058
     - BL-1342e2
+    - BL-74c83b
+    - BL-b67b2b
+    - BL-92b142
+jscpd:
+  purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."
+  entries:
+    - BL-9de3ed
+    - BL-b2eec4
 lefthook:
   purpose: Lefthook integration.
   entries:
@@ -578,6 +590,10 @@ utils:
     - BL-2692c9
     - BL-e410b4
     - BL-423fa9
+uv:
+  purpose: uv, Python's project and toolchain runner, as engrenage's tools/uv runs it.
+  entries:
+    - BL-3089f0
 vite:
   purpose: Generated Vite configuration and the defineViteConfig definer.
   entries:

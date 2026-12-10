@@ -298,7 +298,7 @@ const builtins: readonly CommandDeclaration[] = [
   }),
   command({
     name: "jscpd:new",
-    description: "List by name the clones added since a git ref.",
+    description: "List by name and kind the clones added since a git ref.",
     consider: "To check that a change added no clone, against the ref it started from.",
     arguments: [
       argument({
@@ -313,6 +313,9 @@ const builtins: readonly CommandDeclaration[] = [
     ],
     action() {
       return import("#bin/engrenage/actions/jscpdNew.ts");
+    },
+    parse(reference, _declared, { options }) {
+      return [reference, options];
     },
   }),
   defineToolCommand({
