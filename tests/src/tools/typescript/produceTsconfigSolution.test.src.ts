@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { captureBinaryOutput } from "#tests/helpers/captureBinaryOutput.ts";

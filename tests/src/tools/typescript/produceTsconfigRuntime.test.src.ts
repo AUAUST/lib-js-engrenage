@@ -7,7 +7,7 @@ import {
 } from "typescript";
 import { describe, expect, onTestFinished, test, vi } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

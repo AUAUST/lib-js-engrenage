@@ -70,7 +70,7 @@ entries:
   - id: BL-bbdc40
     title: Machinery glob module owns literal escaping, files-only results and dot segments
     sites:
-      - src/foundation/filesystem/operations/createFilesystem.ts:185
+      - src/foundation/filesystem/factories/createFilesystem.ts:185
       - src/foundation/blocks/utils/anchorGlobs.ts:11
       - src/tools/typescript/extension.ts:74
     why: Local glob helpers escape literals, drop directories and render braces separately; relative specifier matching with dot segments needs a basename glob.

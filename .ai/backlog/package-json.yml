@@ -17,7 +17,7 @@ entries:
       - src/tools/changesets/setup/syncChangesetConfig.ts:53
       - src/tools/pnpm/setup/createPnpmStep.ts:22
       - src/tools/tsdown/operations/createTsdownConfig.ts:115
-      - src/workflows/init/operations/createStepContext.ts:66
+      - src/workflows/init/adapters/createStepContext.ts:66
     want: the resolved config exposes a required package.json path.
     created: 2026-11-22T00:00:00Z
   - id: BL-8bc97b
@@ -37,7 +37,7 @@ entries:
   - id: BL-008270
     title: No derivation of package.json sideEffects from structure roles
     sites:
-      - src/project/package/operations/createPackageJson.ts
+      - src/project/package/utils/createPackageJson.ts
       - src/batiment/effects/constants.ts
     why: "Suggestion only: four hand-written lines today, not worth an effect-model change alone"
     want: Sync writes sideEffects from the files of roles whose evaluation is effectful, plus side-effectful asset roles such as stylesheets

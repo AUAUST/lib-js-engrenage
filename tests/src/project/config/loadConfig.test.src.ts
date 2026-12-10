@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { readRawConfig } from "#project/config/operations/readRawConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";

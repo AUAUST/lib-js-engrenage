@@ -4,10 +4,8 @@ import { attributionRules } from "#metalbrain/instructions/constants";
 import { getRuleReferences } from "#metalbrain/instructions/operations/getRuleReferences.ts";
 import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type {
-  FragmentRenderer,
-  InstructionRegistry,
-} from "#metalbrain/instructions/types";
+import type { FragmentRenderer } from "#metalbrain/instructions/ports";
+import type { InstructionRegistry } from "#metalbrain/instructions/types";
 
 export async function getMissingRuleTemplates({
   filesystem,

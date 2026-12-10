@@ -6,10 +6,9 @@ import type {
 } from "#tools/eslint/effects/types";
 
 /**
- * Passes to `append`, by the function or class running it, what each of `accesses`
- * charges: an invocation or a read of the static members it names, at the ranks
- * `rank` gives them, nothing when it gives none; an access `rank` hints as a
- * `pass` charges what invoking it costs.
+ * Passes to `append`, per running function or class, what each access charges:
+ * invoking or reading its static members at the ranks `rank` gives; a `pass`
+ * hint charges invoking it.
  */
 export function chargeAccesses(
   accesses: Iterable<SyntaxAccess>,

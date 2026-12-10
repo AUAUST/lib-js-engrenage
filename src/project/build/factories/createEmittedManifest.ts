@@ -4,6 +4,7 @@ import { dirname } from "node:path";
 import { isArray, isString } from "@auaust/toolkit";
 
 import { isWithin, pathExists, resolveWithin } from "#foundation/filesystem";
+import type { BuildRecord } from "#project/build/apis";
 import type { Directory, File } from "#types";
 
 async function readManifest(manifest: File): Promise<string[]> {
@@ -23,7 +24,7 @@ export function createEmittedManifest({
 }: {
   manifest: File;
   outDir: Directory;
-}) {
+}): BuildRecord {
   const emitted = new Set<string>();
 
   let removed = false;

@@ -737,7 +737,7 @@ describe("inline roles", () => {
     await expect(
       describeProject(`{ src: { roles: ${twice} } }`),
     ).rejects.toThrow(
-      "src.roles[12].roles[0] and src.roles[12].roles[1] are both named types",
+      "src.roles[13].roles[0] and src.roles[13].roles[1] are both named types",
     );
 
     const owners = renderCodeRoles(

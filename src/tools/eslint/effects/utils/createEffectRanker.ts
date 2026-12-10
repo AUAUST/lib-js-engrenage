@@ -25,9 +25,9 @@ import type { RankedUnit } from "#tools/eslint/effects/types";
 import type { Directory } from "#types";
 
 /**
- * Ranks the modules and bindings a file imports, and the globals no source ranks,
- * against the configured effects; a module a bundler erases ranks by `erased`,
- * keyed by glob over its specifier's last segment.
+ * Ranks a file's imported modules and bindings, and globals no source ranks, by
+ * `effects`; a module a bundler erases ranks by `erased`, keyed by glob on its
+ * specifier's last segment.
  */
 export function createEffectRanker({
   program,
@@ -190,8 +190,8 @@ export function createEffectRanker({
 
   /**
    * The rank of the module `specifier` loads, `module` once resolved: its role's
-   * ceilings, else its configured rank, else the `packages` fallback for an
-   * external module; the `project` fallback when nothing resolves it.
+   * ceilings, else its configured rank, else the `packages` fallback when
+   * external; unresolved, the `project` fallback.
    */
   function rankModule(
     module: Symbol | undefined,
@@ -255,10 +255,9 @@ export function createEffectRanker({
   }
 
   /**
-   * The rank of invoking, else reading, the member path `path` of the binding
-   * `specifier` exports, its export's name first, that `symbol` declares: a read
-   * ranks by the longest member path the configured and shipped ranks key that
-   * starts it, `undefined` when none does or the binding is internal.
+   * The rank of invoking, else reading, `path`, from its export's name, on the
+   * binding `symbol` declares; a read takes the longest ranked path prefixing
+   * it; `undefined` when none or internal.
    */
   function rankAccess(
     symbol: Symbol | undefined,

@@ -147,7 +147,7 @@ describe("roles", () => {
 
     await expect(
       (await loadConfig(duplicated.root)).resolve("environmentRoles"),
-    ).rejects.toThrow("src.roles[11] and src.roles[12] are both named utils");
+    ).rejects.toThrow("src.roles[12] and src.roles[13] are both named utils");
 
     const helpers = createRolePreset({
       name: "helpers",

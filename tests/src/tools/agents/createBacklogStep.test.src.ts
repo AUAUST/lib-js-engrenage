@@ -3,8 +3,8 @@ import { expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep.ts";
+import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
 import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
-import { createStepContext } from "#workflows/init/operations/createStepContext.ts";
 
 test("installs curation and analysis, with the analyser agent, in a project with an active extension", async () => {
   const project = createTemporaryProject({

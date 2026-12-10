@@ -64,7 +64,7 @@ test(
     expect(stdout).toBe("");
 
     expect(stderr).not.toContain(
-      "/src/metalbrain/runtimes/operations/createFragmentRenderer.ts",
+      "/src/metalbrain/runtimes/adapters/createFragmentRenderer.ts",
     );
   },
 );

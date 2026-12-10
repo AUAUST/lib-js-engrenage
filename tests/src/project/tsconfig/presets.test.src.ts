@@ -9,10 +9,10 @@ import { describe, expect, test } from "vitest";
 import { assemble } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
+import { createFilesystem } from "#foundation/filesystem/factories/createFilesystem.ts";
 import { apiGroupRoots } from "#project/baseline/constants";
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
-import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
+import { createTsconfig } from "#project/tsconfig/factories/createTsconfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 

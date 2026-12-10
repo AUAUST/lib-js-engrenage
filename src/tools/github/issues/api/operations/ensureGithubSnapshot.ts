@@ -1,5 +1,5 @@
 import { githubSnapshotFile } from "#tools/github/issues/api/constants";
-import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient.ts";
+import { createGithubClient } from "#tools/github/issues/api/factories/createGithubClient.ts";
 import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
 import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot.ts";
 import type { ConfigResolver } from "#project/config";

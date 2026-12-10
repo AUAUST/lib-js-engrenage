@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createWorkspaceStep } from "#tools/pnpm/setup/createWorkspaceStep.ts";
+import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
 import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
-import { createStepContext } from "#workflows/init/operations/createStepContext.ts";
 
 async function createContext(content: string) {
   const project = createTemporaryProject({

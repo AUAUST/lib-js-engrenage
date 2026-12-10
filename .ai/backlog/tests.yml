@@ -13,7 +13,7 @@ entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps
     sites:
-      - src/project/build/operations/createEmittedManifest.ts:25
+      - src/project/build/factories/createEmittedManifest.ts:25
       - tests/scripts/codegen/generateApiDeclarations.test.src.ts:24
       - tests/setup.ts:15
       - tests/bin/batiment/map.test.src.ts:36

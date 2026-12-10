@@ -4,10 +4,8 @@ import {
 } from "#metalbrain/instructions/constants";
 import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
 import { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";
-import type {
-  FragmentRenderer,
-  InstructionRegistry,
-} from "#metalbrain/instructions/types";
+import type { FragmentRenderer } from "#metalbrain/instructions/ports";
+import type { InstructionRegistry } from "#metalbrain/instructions/types";
 
 export async function getRuleTemplates(config: {
   renderer: FragmentRenderer;

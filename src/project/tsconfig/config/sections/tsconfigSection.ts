@@ -2,7 +2,7 @@ import { memoize } from "@auaust/toolkit/function";
 
 import { declareSection } from "#foundation/options";
 import { memoizeByContext, type ConfigResolver } from "#project/config";
-import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
+import { createTsconfig } from "#project/tsconfig/factories/createTsconfig.ts";
 import type { Tsconfig } from "#project/tsconfig/types";
 import type { File } from "#types";
 

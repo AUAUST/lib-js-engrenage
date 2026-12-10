@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
+import type { CommandLookup } from "#nexus/cli/apis";
 import type { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
-import type { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
 import type {
   CommandDeclaration,
   ParsingCommandDeclaration,
@@ -21,7 +21,7 @@ import type {
  * that loader's error.
  */
 export async function findHelpTarget(
-  lookup: ReturnType<typeof createCommandLookup>,
+  lookup: CommandLookup,
   root: ParsingCommandDeclaration,
   names: readonly string[],
   errors: CommandUsageError[],

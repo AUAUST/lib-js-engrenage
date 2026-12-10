@@ -14,10 +14,9 @@ import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
 import type { PendingCharge, SyntaxNode } from "#tools/eslint/effects/types";
 
 /**
- * Collects the `import.meta` uses `meta` is passed and, once `charge` runs,
- * passes to `append` what each use of a global charges: a ranked static member
- * path, reached directly or through `globalThis`, charges its rank once invoked
- * or read holding a callable, then as a `pass` hint, else its member's rank.
+ * Collects `import.meta` uses `meta` gets; `charge` passes to `append` each
+ * global use's charge, via `globalThis` too: a ranked path's rank once invoked
+ * or read callable, hinted `pass`, else its member's.
  */
 export function createGlobalCharger({
   sourceCode,

@@ -8,13 +8,14 @@ import {
   reservedHelpOptions,
   versionHelpOption,
 } from "#nexus/cli/constants";
-import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
+import { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
 import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";
 import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
 import { describeHelpOption } from "#nexus/cli/operations/describeHelpOption.ts";
 import { loadHelpLayer } from "#nexus/cli/operations/loadHelpLayer.ts";
 import { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts.ts";
+import type { CommandLookup } from "#nexus/cli/apis";
 import type {
   CommandDeclaration,
   CommandPath,
@@ -169,7 +170,7 @@ function collectListings(target: Mounted, provided: Provided): Mounted[][] {
  * the later not shadowable.
  */
 async function loadGroups(
-  lookup: ReturnType<typeof createCommandLookup>,
+  lookup: CommandLookup,
   { declaration, path }: Pick<Mounted, "declaration" | "path">,
   program: ProgramDeclaration,
   provided: Map<CommandDeclaration, readonly CommandDeclaration[]>,

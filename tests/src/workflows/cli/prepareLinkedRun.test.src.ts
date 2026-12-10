@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { createBuildSources } from "#project/build/operations/createBuildSources.ts";
+import { createBuildSources } from "#project/build/factories/createBuildSources.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";

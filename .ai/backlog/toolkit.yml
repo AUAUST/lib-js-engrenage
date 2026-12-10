@@ -55,7 +55,7 @@ entries:
   - id: BL-2fdd18
     title: "`isArray` does not narrow readonly lists"
     sites:
-      - src/project/config/operations/createProjectConfig.ts:50
+      - src/project/config/factories/createProjectConfig.ts:50
     why: toolkit's `isArray` narrows to `any[]`, which a readonly list is not assignable to, so engrenage keeps a local guard.
     want: "`isArray` narrowing readonly lists upstream; then the local guard deleted."
     created: 2026-11-22T00:00:00Z
@@ -76,7 +76,7 @@ entries:
   - id: BL-461e90
     title: Toolkit could offer a settled-results partition helper
     sites:
-      - src/nexus/cli/operations/createCommandLookup.ts
+      - src/nexus/cli/factories/createCommandLookup.ts
     why: Loader and mount results split into values and failures with a local splitSettled.
     want: A helper partitioning settled promise results.
     facts:

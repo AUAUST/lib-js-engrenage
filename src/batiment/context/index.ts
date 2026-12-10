@@ -13,3 +13,8 @@ export type * from "#batiment/context/types";
 // @debt `load` and `discoverNamespace` are exported by hand outside any barrel block, since a block lists every module of its role and the other operations must stay private
 export { discoverNamespace } from "#batiment/context/operations/discoverNamespace.ts";
 export { load } from "#batiment/context/operations/load.ts";
+
+// @barrel factories
+export { createStructureDomainResolver } from "#batiment/context/factories/createStructureDomainResolver.ts";
+export { createStructureRoleResolver } from "#batiment/context/factories/createStructureRoleResolver.ts";
+// @end

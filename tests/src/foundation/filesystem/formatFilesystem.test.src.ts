@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createFilesystem } from "#foundation/filesystem/factories/createFilesystem.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";

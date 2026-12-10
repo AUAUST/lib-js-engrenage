@@ -44,7 +44,7 @@ entries:
   - id: BL-cb94e0
     title: Conditional spreads and map appends that existing toolkit helpers already cover
     sites:
-      - src/batiment/context/operations/createStructureDomainResolver.ts:211
+      - src/batiment/context/factories/createStructureDomainResolver.ts:211
       - src/tools/eslint/operations/createScopeRules.ts:77
       - src/tools/typescript/config/sections/declarationsSection.ts:161
       - src/tools/eslint/conventions/structure/roleContracts.ts:106

@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 import { stateDirectory } from "#project/config/constants";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";

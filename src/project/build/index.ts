@@ -1,3 +1,7 @@
+// @barrel apis
+export type * from "#project/build/apis";
+// @end
+
 // @barrel types
 export type * from "#project/build/types";
 // @end
@@ -9,9 +13,12 @@ export { buildToolNameSchema } from "#project/build/config/schemas/buildToolName
 
 // @barrel operations
 export { checkBuildSources } from "#project/build/operations/checkBuildSources.ts";
-export { createBuildSources } from "#project/build/operations/createBuildSources.ts";
-export { createEmittedManifest } from "#project/build/operations/createEmittedManifest.ts";
 export { digestSources } from "#project/build/operations/digestSources.ts";
+// @end
+
+// @barrel factories
+export { createBuildSources } from "#project/build/factories/createBuildSources.ts";
+export { createEmittedManifest } from "#project/build/factories/createEmittedManifest.ts";
 // @end
 
 // @barrel setup

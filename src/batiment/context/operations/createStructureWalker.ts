@@ -14,8 +14,10 @@ import {
   type StructureOptions,
   type StructureParent,
 } from "#batiment/structure";
-import type { createStructureDomainResolver } from "#batiment/context/operations/createStructureDomainResolver.ts";
-import type { createStructureRoleResolver } from "#batiment/context/operations/createStructureRoleResolver.ts";
+import type {
+  StructureDomainResolver,
+  StructureRoleResolver,
+} from "#batiment/context/apis";
 import type { ResolvedRoles, RoleLocation } from "#batiment/roles";
 import type { Filesystem } from "#foundation/filesystem";
 import type { Directories, Directory, File } from "#types";
@@ -40,8 +42,8 @@ export function createStructureWalker({
   layoutEntries: StaticLayout["entries"] | undefined;
   indexFile: File;
   rolesIn: Map<Directory, ResolvedRoles>;
-  roleResolver: ReturnType<typeof createStructureRoleResolver>;
-  domainResolver: ReturnType<typeof createStructureDomainResolver>;
+  roleResolver: StructureRoleResolver;
+  domainResolver: StructureDomainResolver;
   classifyMirror: ReturnType<typeof createMirrorClassifier> | undefined;
   stops: Directories;
 }) {

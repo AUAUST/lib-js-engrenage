@@ -164,7 +164,7 @@ entries:
   - id: BL-bf98f4
     title: project/config imports the built-in extensions list from workflows, a layer above it
     sites:
-      - src/project/config/operations/createProjectConfig.ts:47
+      - src/project/config/factories/createProjectConfig.ts:47
       - src/project/config/types/ConfigSections.ts:3
     why: "Dropped from #745 as no prerequisite: child resolvers reuse the root's registry"
     want: "Registry collection apart from resolver creation, so project/config imports no #workflows/* (#731 › Groundwork steps 1-3)"

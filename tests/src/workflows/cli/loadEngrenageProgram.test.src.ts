@@ -5,7 +5,7 @@ import { promisify } from "node:util";
 import { object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createBuildSources } from "#project/build/operations/createBuildSources.ts";
+import { createBuildSources } from "#project/build/factories/createBuildSources.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

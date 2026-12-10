@@ -1,5 +1,4 @@
 // @barrel operations
-export { createIssueCache } from "#tools/github/issues/reads/operations/createIssueCache.ts";
 export { readCachedIssue } from "#tools/github/issues/reads/operations/readCachedIssue.ts";
 export { readIssue } from "#tools/github/issues/reads/operations/readIssue.ts";
 export { readIssueTree } from "#tools/github/issues/reads/operations/readIssueTree.ts";
@@ -7,6 +6,10 @@ export { refreshAfterWrites } from "#tools/github/issues/reads/operations/refres
 export { refreshIssue } from "#tools/github/issues/reads/operations/refreshIssue.ts";
 export { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
 export { searchIssues } from "#tools/github/issues/reads/operations/searchIssues.ts";
+// @end
+
+// @barrel factories
+export { createIssueCache } from "#tools/github/issues/reads/factories/createIssueCache.ts";
 // @end
 
 // @barrel utils

@@ -70,7 +70,7 @@ entries:
   - id: BL-3467fd
     title: Module-level compiler and tsconfig state keeps past results
     sites:
-      - src/tools/typescript/operations/createLibraryCompiler.ts:41
+      - src/tools/typescript/factories/createLibraryCompiler.ts:41
       - src/project/tsconfig/config/sections/tsconfigSection.ts:11
     why: the shared compiler host is a mutable binding valid only while compilations stay synchronous; the tsconfig memo key holds only the base tsconfig content, so staged changes to an extended local tsconfig go unseen within a pass.
     want: per-compilation host state; memo keys covering every extended file.

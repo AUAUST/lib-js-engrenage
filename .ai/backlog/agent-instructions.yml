@@ -357,14 +357,3 @@ entries:
       - "Condense session, 2026-12-06: main-session passes, curation Stages, issue-tree Deepening and Readiness, debugging Diagnosis remain exact recipes"
       - "Condense session, 2026-12-06: dispatch layering waits on #1197; the walking table could move into walk check"
     created: 2026-12-06T13:15:24Z
-  - id: BL-bde1c7
-    title: Walk definition says the walker commits each item, while autonomous walks' workers commit their own leaves
-    sites:
-      - data/metalbrain/sections/definitions.md:40
-      - data/metalbrain/skills/walking/autonomous.md
-      - AUAUST/lib-js-engrenage#1239
-    want: Walk definition matching who commits in each walk mode, once the user consents to the Definitions change
-    facts:
-      - definitions.md:40 defines the walker as committing each item it dispatches (read at dfa3fff5f)
-      - "#1239 Decision 6 has autonomous walks' workers commit their own leaf's work"
-    created: 2026-12-10T18:39:15Z

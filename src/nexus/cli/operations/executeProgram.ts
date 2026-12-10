@@ -1,12 +1,13 @@
 import { runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
-import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer.ts";
+import { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
 import { describeHelp } from "#nexus/cli/operations/describeHelp.ts";
 import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
 import { loadCommandFunction } from "#nexus/cli/operations/loadCommandFunction.ts";
 import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
 import { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
 import { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
+import type { PhaseTimer } from "#nexus/cli/apis";
 import type {
   CommandDeclaration,
   ProgramDeclaration,
@@ -52,7 +53,7 @@ async function loadAction(
 async function execute(
   program: ProgramDeclaration,
   resolution: Resolution,
-  timer: ReturnType<typeof createPhaseTimer>,
+  timer: PhaseTimer,
 ): Promise<void> {
   const { reporter } = getRunContext();
 

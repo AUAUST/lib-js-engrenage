@@ -11,6 +11,7 @@ export {
   errors,
   evaluated,
   executable,
+  factories,
   hooks,
   index,
   operations,

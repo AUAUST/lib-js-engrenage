@@ -6,6 +6,7 @@ import { capitalize } from "@auaust/toolkit/string";
 import { loadLazy } from "#foundation/modules";
 import { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
 import { splitSettled } from "#nexus/cli/utils/splitSettled.ts";
+import type { CommandLookup } from "#nexus/cli/apis";
 import type {
   CommandDeclaration,
   CommandEntry,
@@ -14,6 +15,7 @@ import type {
   CommandPath,
   ParsingCommandDeclaration,
   ProvidedSource,
+  SubcommandListing,
   SubcommandMatch,
   UnavailableCommand,
 } from "#nexus/cli/types";
@@ -36,18 +38,6 @@ type GroupSource =
 interface LoadedEntries {
   readonly entries: readonly CommandEntry[];
   readonly shadowable: boolean;
-}
-
-interface SubcommandListing {
-  readonly commands: readonly CommandDeclaration[];
-  /**
-   * Each mount its check reports unavailable, its declaration never loaded.
-   */
-  readonly unavailable: readonly UnavailableCommand[];
-  /**
-   * The error of each loader, check and mount that failed to load.
-   */
-  readonly failures: readonly unknown[];
 }
 
 type DeclaredEntry =
@@ -214,7 +204,7 @@ export function createCommandLookup(
   track: <Loaded>(load: () => Promise<Loaded>) => Promise<Loaded> = (load) => {
     return load();
   },
-) {
+): CommandLookup {
   const loaded = new Map<CommandLoader, Promise<LoadedEntries>>();
   const checked = new Map<CommandMount, Promise<string | undefined>>();
   const mounted = new Map<CommandMount, Promise<CommandDeclaration>>();

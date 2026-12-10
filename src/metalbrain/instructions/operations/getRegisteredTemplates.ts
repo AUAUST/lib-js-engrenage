@@ -10,9 +10,11 @@ import {
   metalbrain,
 } from "#metalbrain/instructions/constants";
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
-import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
   FragmentRenderer,
+  InstructionEntry,
+} from "#metalbrain/instructions/ports";
+import type {
   InstructionKind,
   InstructionRegistry,
   RegisteredInstruction,

@@ -4,7 +4,7 @@ import { resolve } from "#foundation/filesystem";
 // @debt reads the run context through the whole `nexus/cli` surface, loading the command engine into every config load outside a run
 import { findRunContext } from "#nexus/cli";
 import { createConsoleReporter, type Reporter } from "#nexus/reports";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { readRawConfig } from "#project/config/operations/readRawConfig.ts";
 import type { LoadedConfig } from "#project/config/types";
 import type { Directory } from "#types";

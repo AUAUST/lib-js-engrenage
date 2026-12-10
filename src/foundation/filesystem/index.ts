@@ -22,12 +22,15 @@ export type * from "#foundation/filesystem/types";
 // @end
 
 // @barrel operations
-export { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
-export { createFilesystemView } from "#foundation/filesystem/operations/createFilesystemView.ts";
 export { findDirectories } from "#foundation/filesystem/operations/findDirectories.ts";
 export { importConfigFile } from "#foundation/filesystem/operations/importConfigFile.ts";
 export { pathExists } from "#foundation/filesystem/operations/pathExists.ts";
 export { readJsonFile } from "#foundation/filesystem/operations/readJsonFile.ts";
 export { readTextFile } from "#foundation/filesystem/operations/readTextFile.ts";
 export { writeFileAtomically } from "#foundation/filesystem/operations/writeFileAtomically.ts";
+// @end
+
+// @barrel factories
+export { createFilesystem } from "#foundation/filesystem/factories/createFilesystem.ts";
+export { createFilesystemView } from "#foundation/filesystem/factories/createFilesystemView.ts";
 // @end

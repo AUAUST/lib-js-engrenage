@@ -29,7 +29,7 @@ entries:
   - id: BL-423fa9
     title: Markdown documents with YAML frontmatter are rendered by hand at each site
     sites:
-      - src/tools/github/issues/reads/operations/createIssueCache.ts
+      - src/tools/github/issues/reads/factories/createIssueCache.ts
       - src/tools/github/issues/drafts/utils/renderDraft.ts
       - src/tools/metalbrain/setup/syncGeneratedRules.ts
       - src/metalbrain/instructions/operations/syncFrontmatter.ts

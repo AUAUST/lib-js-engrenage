@@ -10,7 +10,7 @@ entries:
   - id: BL-0dbb36
     title: Glob helpers return or render more than asked
     sites:
-      - src/foundation/filesystem/operations/createFilesystem.ts:185
+      - src/foundation/filesystem/factories/createFilesystem.ts:185
       - src/foundation/blocks/utils/anchorGlobs.ts:11
     why: "`globFiles` also yields the directories `patterns` match, so `glob` returns them as files; minimatch's `braceExpand` unescapes `\\{`, so an anchored glob for a literal brace renders it unescaped."
     want: files only from `glob`; literal braces kept escaped.

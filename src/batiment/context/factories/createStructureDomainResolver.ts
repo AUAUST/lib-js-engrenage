@@ -15,6 +15,7 @@ import {
   type StructureOptions,
 } from "#batiment/structure";
 import { defaultReexport } from "#batiment/structure/constants";
+import type { StructureDomainResolver } from "#batiment/context/apis";
 import type {
   StructureDiagnostic,
   StructureDiagnosticCode,
@@ -44,7 +45,7 @@ export function createStructureDomainResolver({
   internals: boolean;
   rolesFor(scopes: readonly string[]): ResolvedRoles;
   report(diagnostic: StructureDiagnostic): void;
-}) {
+}): StructureDomainResolver {
   const { namespaces } = options;
   const domains = entries(options.domains);
   const fieldSources = new Map<Directory, FieldSources>();

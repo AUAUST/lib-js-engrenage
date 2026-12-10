@@ -33,6 +33,7 @@ export type * from "#nexus/cli/types/RunOptionValues.ts";
 export type * from "#nexus/cli/types/RunResolution.ts";
 export type * from "#nexus/cli/types/RunSettings.ts";
 export type * from "#nexus/cli/types/RunSlot.ts";
+export type * from "#nexus/cli/types/SubcommandListing.ts";
 export type * from "#nexus/cli/types/SubcommandMatch.ts";
 export type * from "#nexus/cli/types/UnavailableCommand.ts";
 export type * from "#nexus/cli/types/VerbosityFlag.ts";

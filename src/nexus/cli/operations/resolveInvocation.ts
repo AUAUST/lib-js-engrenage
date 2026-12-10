@@ -3,9 +3,9 @@ import { defined, freeze, keys, record } from "@auaust/toolkit/object";
 
 import { helpCommandName, runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts";
+import { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
 import { checkOptionValues } from "#nexus/cli/operations/checkOptionValues.ts";
-import { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
-import { createPhaseTimer } from "#nexus/cli/operations/createPhaseTimer.ts";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
 import { describeSpilledValues } from "#nexus/cli/operations/describeSpilledValues.ts";
@@ -15,6 +15,7 @@ import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens.ts"
 import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments.ts";
 import { readRunOptions } from "#nexus/cli/operations/readRunOptions.ts";
 import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
+import type { PhaseTimer } from "#nexus/cli/apis";
 import type {
   CommandPath,
   CommandTokens,
@@ -25,8 +26,6 @@ import type {
 } from "#nexus/cli/types";
 
 type GivenValues = ReadonlyMap<OptionDeclaration, unknown>;
-
-type PhaseTimer = ReturnType<typeof createPhaseTimer>;
 
 function readOptionValue(option: OptionDeclaration, given: GivenValues) {
   return given.has(option) ? given.get(option) : option.default;

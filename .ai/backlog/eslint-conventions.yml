@@ -156,7 +156,7 @@ entries:
   - id: BL-2e5c48
     title: Effect doc tags on external packages' symbols are never read
     sites:
-      - src/tools/eslint/effects/operations/createEffectRanker.ts:143
+      - src/tools/eslint/effects/utils/createEffectRanker.ts:143
     why: rankBinding reads a binding's effect tag only for internal symbols; an external binding ranks from configured effects data alone, so a published package's tagged declarations go unused
     want: A dependency's tagged declarations rank its bindings where no data ranks them
     created: 2026-11-27T01:24:40Z
@@ -184,7 +184,7 @@ entries:
   - id: BL-97de68
     title: import-effects leaves globals declared by TypeScript's libs or by packages unranked, so they escape effect ceilings
     sites:
-      - src/tools/eslint/effects/operations/createGlobalCharger.ts:62
+      - src/tools/eslint/effects/utils/createGlobalCharger.ts:62
       - src/tools/eslint/effects/constants.ts:27
     why: "Follows #1036, which charges only project-declared globals"
     want: Built-in, DOM and @types/node globals ranked, and globals that libraries declare charged the fallback.packages level
@@ -192,7 +192,7 @@ entries:
   - id: BL-edb17f
     title: "External modules declaring sideEffects: false still evaluate at the fallback level"
     sites:
-      - src/tools/eslint/effects/operations/createEffectRanker.ts:211
+      - src/tools/eslint/effects/utils/createEffectRanker.ts:211
     want: a package's sideEffects manifest field ranks its modules' evaluation where no data ranks them
     created: 2026-11-28T20:51:45Z
   - id: BL-a80625

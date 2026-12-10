@@ -1,3 +1,7 @@
+// @barrel apis
+export type * from "#tools/typescript/apis";
+// @end
+
 // @barrel setup
 export { createRuntimeDataStep } from "#tools/typescript/setup/createRuntimeDataStep.ts";
 export { createSourceEntryStep } from "#tools/typescript/setup/createSourceEntryStep.ts";
@@ -10,7 +14,7 @@ export { syncWorkspaceFiles } from "#tools/typescript/setup/syncWorkspaceFiles.t
 // @end
 
 export { resolvePathAliases } from "#project/tsconfig";
-export { createLibraryCompiler } from "#tools/typescript/operations/createLibraryCompiler.ts";
+export { createLibraryCompiler } from "#tools/typescript/factories/createLibraryCompiler.ts";
 export { formatModule } from "#tools/typescript/operations/formatModule.ts";
 export { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
 export { resolveDistTsconfig } from "#tools/typescript/operations/resolveDistTsconfig.ts";

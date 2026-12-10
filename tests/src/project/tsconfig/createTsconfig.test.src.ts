@@ -2,8 +2,8 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
-import { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
+import { createFilesystem } from "#foundation/filesystem/factories/createFilesystem.ts";
+import { createTsconfig } from "#project/tsconfig/factories/createTsconfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 

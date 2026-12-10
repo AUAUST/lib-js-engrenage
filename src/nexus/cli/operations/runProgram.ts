@@ -2,13 +2,13 @@ import { keys } from "@auaust/toolkit/object";
 
 import { runPhases, verbosityFlags } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
-import { createRun } from "#nexus/cli/operations/createRun.ts";
 import { dropClosedOutput } from "#nexus/cli/operations/dropClosedOutput.ts";
 import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
 import { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment.ts";
 import { reportCommandError } from "#nexus/cli/operations/reportCommandError.ts";
 import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
 import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { createRun } from "#nexus/cli/utils/createRun.ts";
 import { timingsEntry } from "#nexus/cli/utils/timingsEntry.ts";
 import { toDebugVariable } from "#nexus/cli/utils/toDebugVariable.ts";
 import {

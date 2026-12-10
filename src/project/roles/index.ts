@@ -17,6 +17,7 @@ export { enums } from "#project/roles/presets/enums.ts";
 export { errors } from "#project/roles/presets/errors.ts";
 export { evaluated } from "#project/roles/presets/evaluated.ts";
 export { executable } from "#project/roles/presets/executable.ts";
+export { factories } from "#project/roles/presets/factories.ts";
 export { hooks } from "#project/roles/presets/hooks.ts";
 export { index } from "#project/roles/presets/index.ts";
 export { operations } from "#project/roles/presets/operations.ts";

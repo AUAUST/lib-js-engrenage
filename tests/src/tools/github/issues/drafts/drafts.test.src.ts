@@ -117,7 +117,7 @@ c
 `;
 
 vi.mock(
-  import("#tools/github/issues/api/operations/createGithubClient.ts"),
+  import("#tools/github/issues/api/factories/createGithubClient.ts"),
   () => {
     return {
       createGithubClient: vi.fn(async () => {

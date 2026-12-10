@@ -2,7 +2,6 @@
 
 export type * from "#metalbrain/instructions/types/ContributedInstruction.ts";
 export type * from "#metalbrain/instructions/types/FragmentConditions.ts";
-export type * from "#metalbrain/instructions/types/FragmentRenderer.ts";
 export type * from "#metalbrain/instructions/types/GeneratedFrontmatter.ts";
 export type * from "#metalbrain/instructions/types/HintPattern.ts";
 export type * from "#metalbrain/instructions/types/InstructionHint.ts";

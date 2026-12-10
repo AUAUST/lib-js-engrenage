@@ -115,6 +115,7 @@ taps:
   - {id: FR-69f56d, at: 2026-12-10T18:39:20Z, note: instruction table cell cap}
   - {id: FR-e53ef2, at: 2026-12-10T18:42:32Z, note: for loop over a space-separated name list in git grep search; listed the words inline}
   - {id: FR-75bb19, at: 2026-12-10T22:21:26Z, note: backlog fact word cap}
+  - {id: FR-1da0ed, at: 2026-12-10T22:44:24Z, note: backlog relocate refuses entries naming two moved files}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1661,3 +1662,13 @@ entries:
     tried: planning issue check with AUAUST/lib-js-engrenage#1241
     stopped: "check takes #1241, read takes only 1241; used those"
     created: 2026-12-10T22:21:20Z
+  - id: FR-f98947
+    subject: sync adds no barrel section for a new role directory
+    tried: engrenage sync after moving modules into factories/ and apis/
+    stopped: sync dropped moved exports and left barrels broken, blocking later commands; added @barrel sections by hand
+    created: 2026-12-10T22:44:19Z
+  - id: FR-7d4e47
+    subject: apis role refuses type aliases and inherited-only interfaces
+    tried: moving LoadedConfig, Tsconfig and GithubClient into apis/
+    stopped: api-interface lint rejected them; kept them in types/
+    created: 2026-12-10T22:44:20Z

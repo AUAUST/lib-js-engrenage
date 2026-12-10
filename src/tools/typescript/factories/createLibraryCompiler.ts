@@ -15,6 +15,7 @@ import {
 import { iterable } from "@auaust/toolkit";
 import { filter, flatMap, join, map } from "@auaust/toolkit/array";
 
+import type { LibraryCompiler } from "#tools/typescript/apis";
 import type { Directory, File } from "#types";
 
 const sourcesRoot = "/__engrenage_sources__";
@@ -26,7 +27,7 @@ const compilerOptions = {
   module: ModuleKind.ESNext,
 } satisfies CompilerOptions;
 
-export function createLibraryCompiler(libraries?: Directory) {
+export function createLibraryCompiler(libraries?: Directory): LibraryCompiler {
   const host = createCompilerHost(compilerOptions);
 
   const files = new Map<string, SourceFile | undefined>();

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
-import { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient.ts";
+import { createGithubClient } from "#tools/github/issues/api/factories/createGithubClient.ts";
 import { checkIssueTree } from "#tools/github/issues/contract/operations/checkIssueTree.ts";
 import { resolveIssueCheckouts } from "#tools/github/issues/contract/operations/resolveIssueCheckouts.ts";
 import { formatIssueTreeCheck } from "#tools/github/issues/contract/utils/formatIssueTreeCheck.ts";

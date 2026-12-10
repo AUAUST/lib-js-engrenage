@@ -4,9 +4,9 @@ import { object } from "@auaust/toolkit";
 import { assemble, flat, sort } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn, keys, record } from "@auaust/toolkit/object";
 
+import { createStructureDomainResolver } from "#batiment/context/factories/createStructureDomainResolver.ts";
+import { createStructureRoleResolver } from "#batiment/context/factories/createStructureRoleResolver.ts";
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
-import { createStructureDomainResolver } from "#batiment/context/operations/createStructureDomainResolver.ts";
-import { createStructureRoleResolver } from "#batiment/context/operations/createStructureRoleResolver.ts";
 import { createStructureWalker } from "#batiment/context/operations/createStructureWalker.ts";
 import {
   listForeignPlacements,

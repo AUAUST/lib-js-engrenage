@@ -8,11 +8,14 @@ export type * from "#project/config/types";
 
 // @barrel operations
 export { createDefiner } from "#project/config/operations/createDefiner.ts";
-export { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
 export { loadValidatedConfig } from "#project/config/operations/loadValidatedConfig.ts";
 export { readRawConfig } from "#project/config/operations/readRawConfig.ts";
 export { selectEntry } from "#project/config/operations/selectEntry.ts";
 export { validateConfig } from "#project/config/operations/validateConfig.ts";
+// @end
+
+// @barrel factories
+export { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 // @end
 
 // @barrel services

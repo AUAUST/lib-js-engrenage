@@ -23,6 +23,7 @@ export { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 // @end
 
 // @barrel utils
+export { createRun } from "#nexus/cli/utils/createRun.ts";
 export { describeError } from "#nexus/cli/utils/describeError.ts";
 export { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
 export { describeHelpPaths } from "#nexus/cli/utils/describeHelpPaths.ts";
@@ -101,3 +102,8 @@ export type {
   ScenarioDetector,
   ScenarioPrinters,
 } from "#nexus/scenarios";
+
+// @barrel factories
+export { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts";
+export { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
+// @end

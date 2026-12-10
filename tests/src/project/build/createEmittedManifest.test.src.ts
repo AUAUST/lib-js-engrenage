@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { createEmittedManifest } from "#project/build/operations/createEmittedManifest.ts";
+import { createEmittedManifest } from "#project/build/factories/createEmittedManifest.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 function createBuild() {

@@ -25,6 +25,7 @@ import {
   type StructureNode,
   type StructureParent,
 } from "#batiment/structure";
+import type { StructureRoleResolver } from "#batiment/context/apis";
 import type { Filesystem } from "#foundation/filesystem";
 import type { Directory, Glob } from "#types";
 
@@ -40,7 +41,7 @@ export function createStructureRoleResolver({
   filesystem: Filesystem;
   roles: NamespaceRoles | undefined;
   defined: RoleRegistry | undefined;
-}) {
+}): StructureRoleResolver {
   const rolesFor = memoize(
     (scopes: readonly string[]): ResolvedRoles => {
       return roles === undefined

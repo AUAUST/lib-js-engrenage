@@ -4,20 +4,20 @@ import type { Rule, Scope, SourceCode } from "eslint";
 import { assemble } from "@auaust/toolkit/array";
 
 import { typeNodeTypes, wrapperTypes } from "#tools/eslint/effects/constants";
-import { chargeAccesses } from "#tools/eslint/effects/operations/chargeAccesses.ts";
 import { accessesOf } from "#tools/eslint/effects/utils/accessesOf.ts";
 import { accessOf } from "#tools/eslint/effects/utils/accessOf.ts";
+import { chargeAccesses } from "#tools/eslint/effects/utils/chargeAccesses.ts";
 import { isCallableType } from "#tools/eslint/effects/utils/isCallableType.ts";
 import { runnerOf } from "#tools/eslint/effects/utils/runnerOf.ts";
 import { staticKeyName } from "#tools/eslint/effects/utils/staticKeyName.ts";
 import { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
-import type { createEffectRanker } from "#tools/eslint/effects/operations/createEffectRanker.ts";
 import type {
   HintedUnit,
   PendingCharge,
   SyntaxAccess,
   SyntaxNode,
 } from "#tools/eslint/effects/types";
+import type { createEffectRanker } from "#tools/eslint/effects/utils/createEffectRanker.ts";
 
 type ImportNode = Parameters<
   NonNullable<Rule.RuleListener["ImportDeclaration"]>
@@ -48,9 +48,9 @@ function bindingOf(local: string | undefined, members: readonly string[]) {
 }
 
 /**
- * Passes to `append` what each use of a module's exports charges: an invocation
- * or a read of a ranked member path at its rank, and a callable export or member
- * passed or stored uninvoked, outside a type or re-export, as a `pass` hint.
+ * Passes to `append` each import use's charge: a ranked member path invoked or
+ * read at its rank; a callable passed or stored uninvoked, outside types and
+ * re-exports, a `pass` hint.
  */
 export function createImportCharger({
   sourceCode,

@@ -1,6 +1,6 @@
 import { iterable } from "@auaust/toolkit";
 
-import { createStepContext } from "#workflows/init/operations/createStepContext.ts";
+import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Invocation, Prompter, Step } from "#project/steps";
 

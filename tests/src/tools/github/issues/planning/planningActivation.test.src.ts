@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { defined } from "@auaust/toolkit/object";
 
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncGeneratedRules } from "#tools/metalbrain";

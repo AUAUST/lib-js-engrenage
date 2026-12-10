@@ -9,6 +9,7 @@ import {
 } from "#foundation/filesystem";
 import { buildSourcesFile } from "#project/build/constants";
 import { digestSources } from "#project/build/operations/digestSources.ts";
+import type { BuildRecord } from "#project/build/apis";
 import type { Directory, File } from "#types";
 
 async function isFile(path: string) {
@@ -37,7 +38,7 @@ export function createBuildSources({
 }: {
   root: Directory;
   inputs: readonly File[];
-}) {
+}): BuildRecord {
   const consumed = new Set<string>(inputs);
 
   const record = resolveWithin(root, buildSourcesFile);

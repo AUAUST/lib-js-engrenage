@@ -2,8 +2,8 @@ import { rmSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { createBuildSources } from "#project/build/factories/createBuildSources.ts";
 import { checkBuildSources } from "#project/build/operations/checkBuildSources.ts";
-import { createBuildSources } from "#project/build/operations/createBuildSources.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 async function recordBuild() {

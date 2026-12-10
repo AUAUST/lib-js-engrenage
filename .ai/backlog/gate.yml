@@ -90,7 +90,7 @@ entries:
   - id: BL-08fe43
     title: Gate import loads typescript through the tsconfig domain
     sites:
-      - src/project/tsconfig/operations/createTsconfig.ts:1
+      - src/project/tsconfig/factories/createTsconfig.ts:1
     why: with ESLint lazy, the gate action import still takes 0.69 s; createTsconfig statically imports typescript
     want: The gate loads typescript only when a step needs it
     created: 2026-11-26T18:03:53Z

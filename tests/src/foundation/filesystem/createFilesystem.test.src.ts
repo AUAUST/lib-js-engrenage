@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
+import { createFilesystem } from "#foundation/filesystem/factories/createFilesystem.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 describe("createFilesystem", () => {

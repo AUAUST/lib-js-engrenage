@@ -14,7 +14,7 @@ import {
   type IssueContract,
 } from "#tools/github/issues/contract";
 import { issueContracts } from "#tools/github/issues/contract/constants";
-import { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup.ts";
+import { createIssueLookup } from "#tools/github/issues/drafts/factories/createIssueLookup.ts";
 import { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue.ts";
 import { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues.ts";
 import { fetchPublishedDraft } from "#tools/github/issues/drafts/operations/fetchPublishedDraft.ts";

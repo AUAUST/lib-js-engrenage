@@ -4,7 +4,7 @@ import { helpCommandName } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
 import { suggestName } from "#nexus/cli/utils/suggestName.ts";
-import type { createCommandLookup } from "#nexus/cli/operations/createCommandLookup.ts";
+import type { CommandLookup } from "#nexus/cli/apis";
 import type { CommandDeclaration, CommandPath } from "#nexus/cli/types";
 
 /**
@@ -17,7 +17,7 @@ import type { CommandDeclaration, CommandPath } from "#nexus/cli/types";
  * the later not shadowable.
  */
 export async function rejectCommand(
-  lookup: ReturnType<typeof createCommandLookup>,
+  lookup: CommandLookup,
   declaration: CommandDeclaration,
   name: string,
   { path, group }: { path: CommandPath; group?: CommandPath },

@@ -176,7 +176,7 @@ entries:
     title: closeIssue fetches an issue id with its own request, twin of createIssueLookup.find
     sites:
       - src/tools/github/issues/writes/operations/closeIssue.ts
-      - src/tools/github/issues/drafts/operations/createIssueLookup.ts
+      - src/tools/github/issues/drafts/factories/createIssueLookup.ts
     want: One issue id lookup in a domain below writes, used by close and publish
     leads:
       - drafts imported writes (writePlanningLogs), so writes could not reach the lookup in drafts (layer order in project-map src, before 2026-12-06)

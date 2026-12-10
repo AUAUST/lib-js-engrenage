@@ -38,10 +38,9 @@ const exportTypes: ReadonlySet<string> = new Set([
 type StateRoot = { variable: Scope.Variable | null } | { receiver: SyntaxNode };
 
 /**
- * Collects the nodes `receiver` and `member` are passed and, once `charge` runs,
- * passes to `append` what each write of state charges by who owns that state, and
- * each read of a `let` or `var` by who declares it. Calling a member `mutates`
- * accepts writes the value holding it.
+ * Collects what `receiver` and `member` get; `charge` passes to `append` each
+ * state write's charge by owner, each `let` or `var` read's by declarer; a
+ * `mutates` member call writes its holder.
  */
 export function createStateCharger({
   sourceCode,
@@ -234,10 +233,9 @@ export function createStateCharger({
   }
 
   /**
-   * A write to its own variable holding a value a call result or a reassignment
-   * hides, or to a member of an expression naming no variable, such as a call
-   * result, is hinted `hidden`, charged as writing state outside its module; one
-   * to a fresh value charges nothing.
+   * Charges as foreign state, hinted `hidden`, a write through an own variable
+   * whose value a call or reassignment hides, or to an unnamed expression's
+   * member; a fresh value's charges nothing.
    */
   function chargeWrite(
     node: SyntaxNode,

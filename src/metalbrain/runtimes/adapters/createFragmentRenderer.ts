@@ -35,10 +35,10 @@ function createAgentLimitsFiller(
 }
 
 /**
- * Creates the renderer of agent instruction fragments, adding the built-in
- * `@word-caps`, `@agent-limits`, `@shared-body`, `@skill-file` and `@shared-file`
- * fillers and filtering `@extension` and `@file` blocks. `@shared-body` inlines
- * the named shared file's body, rendered in the including fragment's context.
+ * Creates the instruction fragment renderer, filtering `@extension` and `@file`
+ * blocks and adding `@word-caps`, `@agent-limits`, `@skill-file`, `@shared-file`
+ * and `@shared-body` fillers; `@shared-body` inlines a shared file's body,
+ * rendered in its includer's context.
  */
 export function createFragmentRenderer({
   facts,

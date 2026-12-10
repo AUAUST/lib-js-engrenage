@@ -4,7 +4,7 @@ import {
   bindAgentFillers,
   type FragmentRenderer,
 } from "#metalbrain/instructions";
-import { createFragmentRenderer } from "#metalbrain/runtimes";
+import { createFragmentRenderer } from "#metalbrain/runtimes/adapters/createFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
 import type { LoadedConfig } from "#project/config";

@@ -1,4 +1,5 @@
 import { phaseSeparator } from "#nexus/cli/constants";
+import type { PhaseTimer } from "#nexus/cli/apis";
 
 interface PhaseSpan {
   readonly start: number;
@@ -13,7 +14,7 @@ interface PhaseSpan {
  *
  * @pure
  */
-export function createPhaseTimer(scope?: string) {
+export function createPhaseTimer(scope?: string): PhaseTimer {
   const spans = new Map<string, PhaseSpan>();
 
   /** @observing */

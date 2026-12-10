@@ -4,10 +4,8 @@ import { attributionRules } from "#metalbrain/instructions/constants";
 import { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates.ts";
 import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type {
-  FragmentRenderer,
-  InstructionRegistry,
-} from "#metalbrain/instructions/types";
+import type { FragmentRenderer } from "#metalbrain/instructions/ports";
+import type { InstructionRegistry } from "#metalbrain/instructions/types";
 
 /**
  * Writes the named rule templates the project lacks.

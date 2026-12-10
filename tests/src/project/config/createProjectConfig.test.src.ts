@@ -5,7 +5,7 @@ import { map, toSorted } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { declare, declareSection, type Resolver } from "#foundation/options";
-import { createProjectConfig } from "#project/config/operations/createProjectConfig.ts";
+import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { EntryShape, ExtensionShape, Registry } from "#nexus/extensions";

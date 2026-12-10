@@ -22,7 +22,11 @@ import {
   apiSourceLibrary,
 } from "#project/baseline/constants";
 import { createApiDeclarationCollector } from "#scripts/codegen/utils/createApiDeclarationCollector.ts";
-import { createLibraryCompiler, formatModule } from "#tools/typescript";
+import {
+  createLibraryCompiler,
+  formatModule,
+  type LibraryCompiler,
+} from "#tools/typescript";
 import type { LoadedConfig } from "#project/config";
 import type { Directory, File } from "#types";
 
@@ -88,7 +92,7 @@ function assertCompilesWithSelections(
   groupLibrary: string | undefined,
   modules: ReadonlyMap<File, string>,
   selections: readonly { from: string; lib: readonly string[] }[],
-  compile: ReturnType<typeof createLibraryCompiler>["compile"],
+  compile: LibraryCompiler["compile"],
 ) {
   for (const { from, lib } of selections) {
     if (groupLibrary !== undefined && includesEsLibrary(lib, groupLibrary)) {

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { createFilesystem } from "#foundation/filesystem/operations/createFilesystem.ts";
-import { createFilesystemView } from "#foundation/filesystem/operations/createFilesystemView.ts";
+import { createFilesystem } from "#foundation/filesystem/factories/createFilesystem.ts";
+import { createFilesystemView } from "#foundation/filesystem/factories/createFilesystemView.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 describe("createFilesystemView", () => {

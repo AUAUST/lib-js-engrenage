@@ -1,5 +1,4 @@
 // @barrel operations
-export { createGithubClient } from "#tools/github/issues/api/operations/createGithubClient.ts";
 export { ensureGithubSnapshot } from "#tools/github/issues/api/operations/ensureGithubSnapshot.ts";
 export { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
 export { fetchRepositoryLabels } from "#tools/github/issues/api/operations/fetchRepositoryLabels.ts";
@@ -10,6 +9,10 @@ export { resolveCurrentRepository } from "#tools/github/issues/api/operations/re
 export { resolveGithubToken } from "#tools/github/issues/api/operations/resolveGithubToken.ts";
 export { resolveRegisteredRepositories } from "#tools/github/issues/api/operations/resolveRegisteredRepositories.ts";
 export { resolveRepository } from "#tools/github/issues/api/operations/resolveRepository.ts";
+// @end
+
+// @barrel factories
+export { createGithubClient } from "#tools/github/issues/api/factories/createGithubClient.ts";
 // @end
 
 // @barrel utils

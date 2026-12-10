@@ -36,8 +36,11 @@ export { typescriptSection } from "#project/tsconfig/config/sections/typescriptS
 // @end
 
 // @barrel operations
-export { createTsconfig } from "#project/tsconfig/operations/createTsconfig.ts";
 export { locateTsconfigPath } from "#project/tsconfig/operations/locateTsconfigPath.ts";
 export { resolvePathAliases } from "#project/tsconfig/operations/resolvePathAliases.ts";
 export { resolveTsconfigPresets } from "#project/tsconfig/operations/resolveTsconfigPresets.ts";
+// @end
+
+// @barrel factories
+export { createTsconfig } from "#project/tsconfig/factories/createTsconfig.ts";
 // @end

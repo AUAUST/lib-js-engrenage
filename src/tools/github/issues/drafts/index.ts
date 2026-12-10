@@ -3,7 +3,6 @@ export { checkDraftFile } from "#tools/github/issues/drafts/operations/checkDraf
 export { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues.ts";
 export { claimIssues } from "#tools/github/issues/drafts/operations/claimIssues.ts";
 export { createDraft } from "#tools/github/issues/drafts/operations/createDraft.ts";
-export { createIssueLookup } from "#tools/github/issues/drafts/operations/createIssueLookup.ts";
 export { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue.ts";
 export { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues.ts";
 export { fetchPublishedDraft } from "#tools/github/issues/drafts/operations/fetchPublishedDraft.ts";
@@ -21,6 +20,10 @@ export { resolveResplits } from "#tools/github/issues/drafts/operations/resolveR
 export { updatePublishedIssue } from "#tools/github/issues/drafts/operations/updatePublishedIssue.ts";
 export { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 export { writePlanningLogs } from "#tools/github/issues/drafts/operations/writePlanningLogs.ts";
+// @end
+
+// @barrel factories
+export { createIssueLookup } from "#tools/github/issues/drafts/factories/createIssueLookup.ts";
 // @end
 
 // @barrel utils

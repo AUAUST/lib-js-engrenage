@@ -44,7 +44,6 @@ export { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.t
 export { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks.ts";
 export { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResume.ts";
 export { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
-export { createFragmentRenderer } from "#metalbrain/runtimes/operations/createFragmentRenderer.ts";
 export { findShellTrap } from "#metalbrain/runtimes/operations/findShellTrap.ts";
 export { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 export { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
