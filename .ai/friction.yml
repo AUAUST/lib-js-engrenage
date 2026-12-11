@@ -1672,3 +1672,8 @@ entries:
     tried: moving LoadedConfig, Tsconfig and GithubClient into apis/
     stopped: api-interface lint rejected them; kept them in types/
     created: 2026-12-10T22:44:20Z
+  - id: FR-2ad617
+    subject: metalbrain backlog has no read
+    tried: backlog read <id>
+    stopped: checked --help for the command
+    created: 2026-12-11T08:59:38Z

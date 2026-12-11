@@ -3,6 +3,7 @@ taps:
   - {id: BL-79f585, at: 2026-11-29T21:06:16Z, note: "met again holding a writer diff whose only failure is word caps, its expected delivery state"}
   - {id: BL-06830b, at: 2026-12-02T19:37:19Z, note: "data/metalbrain instruction files select no test: 184a1b845 changed data/metalbrain/rules/git.md and landed, then the full gate failed tests/bin/engrenage/init.test.src.ts (2026-12-02)"}
   - {id: BL-06830b, at: 2026-12-09T12:09:42Z, note: "2026-12-09: a staged package.json makes vitest related run the whole suite, rerunning the owned run's files; one selection would avoid it"}
+  - {id: BL-494850, at: 2026-12-11T09:00:10Z, note: "gate --all too: checkProject runs whole-project ESLint, Prettier and Vitest at once; consumer tests 3x slower there (#1243)"}
 entries:
   - id: BL-a5cebb
     title: Gate checks leave unchecked paths
@@ -87,13 +88,6 @@ entries:
     why: "One measured gate --worktree run: vitest 28s, jscpd 19.8s, sync --check 12.2s, eslint fix 7.6s, generators 5.7s, total 42s"
     want: jscpd, sync --check and generators cost in proportion to the changed files
     created: 2026-11-26T17:42:44Z
-  - id: BL-08fe43
-    title: Gate import loads typescript through the tsconfig domain
-    sites:
-      - src/project/tsconfig/factories/createTsconfig.ts:1
-    why: with ESLint lazy, the gate action import still takes 0.69 s; createTsconfig statically imports typescript
-    want: The gate loads typescript only when a step needs it
-    created: 2026-11-26T18:03:53Z
   - id: BL-51a581
     title: A git.local.files array omitting .ai/handoffs/ silently drops the local-only refusal for stop records and handoffs
     sites:
@@ -106,6 +100,7 @@ entries:
     title: Gate checks all start at once beside Vitest's workers, so load-sensitive test cases time out
     sites:
       - src/workflows/gate/operations/runGate.ts:278
+      - src/workflows/gate/operations/checkProject.ts:93
     want: Gate scheduling leaves Vitest the CPU its default timeout assumes, without lengthening the gate
     facts:
       - sync --check took 6.8 s alone and 12-24 s inside gate runs, 2026-12-09 timings
