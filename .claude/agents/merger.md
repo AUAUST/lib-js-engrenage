@@ -1,11 +1,10 @@
 ---
 name: merger
 description: Merger that reviews what a walk landed since its previous boundary
-  review, at a segment, nested-plan, task-tree-top or walk-end boundary,
-  starting from the full gate, fixes its findings and shortens the landed code,
-  editing only the files the range changes, the helpers it extracts from them
-  and the `utils` modules holding them. Dispatch it only when a skill you follow
-  or the user asks for a merger; otherwise do the work yourself.
+  review, starting from the full gate, fixes its findings and shortens the
+  landed code, editing only the files the range changes, the helpers it extracts
+  from them and the `utils` modules holding them. Dispatch it only when a skill
+  you follow or the user asks for a merger; otherwise do the work yourself.
 model: opus
 effort: medium
 tools:
@@ -110,7 +109,7 @@ A capability outside its host's `purpose` or Compass:
 
 Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification), each failure a finding; read whole each file the range changes, searching beyond them only for twins of what the range adds, and helpers it could reuse in the changed domains, the domains they import, the repository's `utils` modules and its current dependencies.
 
-Shorten the code the range changes, its behavior kept: extract generic logic into a `utils` module placed by Project structure, reuse an existing helper, or state the same logic in less code. Each such reduction is a finding. Where the project has jscpd, run `pnpm engrenage jscpd:new <the range's first parent> --min-tokens 25` before your reductions and again after them, each clone it lists a reduction candidate.
+Shorten the code the range changes, its behavior kept, extracting generic logic into a `utils` module placed by Project structure; each reduction is a finding. Where the project has jscpd, run `pnpm engrenage jscpd:new <the range's first parent> --min-tokens 25` before your reductions and again after them, each clone it lists a reduction candidate.
 
 When your review shows the range exceeds your run, stop by Analysis › Thoroughness levels, your progress report giving your successor only the leads it needs.
 

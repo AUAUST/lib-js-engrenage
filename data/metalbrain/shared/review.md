@@ -13,4 +13,4 @@ Reviewing a diff an agent returns, from its dispatch base to its current tree, i
 | Release     | The changeset the Environment table requires is missing                                                                |
 
 - Judge what the specification leaves to its agent, its procedure (issue-drafts rule › Bodies), only by these criteria, the design criteria and the project's rules.
-- List every finding, whatever its severity, before sorting any. Then sort each one: a plan finding when only a change to an issue or the plan resolves it, as a fact or decision, **Done when** clause, stated contract or **Tests** case that is wrong, conflicts with another issue's or misses what the plan's **Done when** needs; otherwise a work finding. Route both by your skill.
+- List every finding, whatever its severity, before sorting any. Then sort each one: a plan finding when only a change to an issue or the plan resolves it, otherwise a work finding. Route both by your skill.

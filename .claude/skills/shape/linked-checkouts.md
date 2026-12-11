@@ -2,7 +2,7 @@
 
 # Linked checkouts
 
-Working from your session in the checkout of another registered repository: linking it, and starting, resuming, committing, holding and dropping agents' work there. Applies on top of `worktree-dispatch.md`: where a rule here covers one of its steps, it replaces that step; `§…` names this file's sections.
+Working from your session in the checkout of another registered repository. Applies on top of `worktree-dispatch.md`: where a rule here covers one of its steps, it replaces that step; `§…` names this file's sections.
 
 A repository's linked checkout is the directory `pnpm engrenage link` lists for it. An agent there works under that repository's instructions and gates.
 

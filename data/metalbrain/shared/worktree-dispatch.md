@@ -1,14 +1,13 @@
 # Worktree dispatch
 
-The lifecycle of each agent your skill dispatches under this file to change files: dispatch, resume, commit, hold and drop. Your skill sets K, the number of such agents in flight at once; `§…` names this file's sections.
+The lifecycle of each agent your skill dispatches under this file to change files. Your skill sets K, the number of such agents in flight at once; `§…` names this file's sections.
 
 The working branch: the main checkout's branch your skill commits the agents' work to. An agent's work: the commits it made since its dispatch base and its uncommitted rest, its reports (`dispatching.md` › Reports) aside, reviewed as one diff from that base.
 
 ## Dispatch
 
 - Dispatch every agent from the working branch's `HEAD` commit, its dispatch base, briefed on a `Base: <dispatch base>` line: at K = 1 in the main checkout; past it, each in the background with `isolation: "worktree"`.
-- Resume the same agent to answer its question, return the gaps and findings of its review, or return the failing commands and output from its stop or commit gate.
-- Resume an agent at most twice for one cause: a gate failure, a gap or finding, a blocked report on the same question, or a conflict in its work (§Committing work, step 3). Instead of a third resume, hold its work under §Holding work.
+- Resume the same agent with the answer to its question, its review's gaps and findings, its stop's or commit gate's failing commands and output, or a conflict in its work (§Committing work, step 3): at most twice for one cause, holding its work under §Holding work instead of a third resume.
 - Complete an agent's work on its final report, a completion or a blocked report; never wait for a later agent-finished event, which may never wake you.
 - Stay inactive between agent events: end your turn where the client wakes you, otherwise wait with its longest timeout. Never poll or sleep; request progress from the agents in flight only when a decision depends on it or after 3 consecutive timeouts with no agent event.
 

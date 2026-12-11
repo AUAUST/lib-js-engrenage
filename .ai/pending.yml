@@ -1,7 +1,0 @@
-entries:
-  - id: PD-469b74
-    subject: "second writer pass on #1242"
-    what: "dispatch writer: hunt enumerations, over-focusing examples, lists generalised into rules; whole-file reading rule for writers"
-    why: "waits for #1242 writer commit"
-    owner: user request 2026-12-11
-    created: 2026-12-11T09:38:29Z

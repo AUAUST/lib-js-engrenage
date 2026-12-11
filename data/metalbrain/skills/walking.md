@@ -42,7 +42,7 @@ walk check ──► route the ready set (§Handling table)
 
 ## Handling table
 
-Run `pnpm metalbrain planning walk check <n> --depth <plan depth>` on the issue the user names: at the start, and after each commit, consultant return, debugger write-up and drop of a leaf's work, never in between. It reports the ready set, every issue actionable in turn within the plan depth, each `task` and `problem` with the agent its shape sends it to, `worker`, `debugger`, or `orchestrator` (you) when it holds **Housekeeping**; and the next issue, or `Next: none, walk finished` once the walked issue is closed. It exits 1 only on a stuck walk: the walked issue open with an empty ready set.
+Run `pnpm metalbrain planning walk check <n> --depth <plan depth>` on the issue the user names: at the start, and after each commit, consultant return, debugger write-up and drop of a leaf's work, never in between. It reports the ready set, every issue actionable in turn within the plan depth, each `task` and `problem` with its agent, `orchestrator` naming you. It exits 1 only on a stuck walk: the walked issue open with an empty ready set.
 
 A foreign leaf: a leaf (Definitions) of another registered repository. On a foreign leaf or a worker report opening with `Linked defect:`, first read this file, which replaces each step of this skill it covers:
 
@@ -168,7 +168,7 @@ In each linked checkout holding foreign leaves, run steps 1–3 as well, by `cro
 Every turn re-reads your whole context, and a long walk outgrows it.
 
 - Read only `walk check` output, agents' final messages and the report parts you act on, an issue's **Housekeeping** with the files and output its steps name, the listings §Stops and restarts names, the walk record, and the pending log; never plans, diffs or code.
-- Make the commands of one step one call, chained with `&&` so a failure stops the rest: a leaf's record stash, cherry-picks and apply; its log entries' adds and commit; its worktree removal and the next `walk check`.
+- Chain with `&&`, as one call, consecutive commands whose output you need not read in between.
 - Message the user only with the commit lines, held work, set-aside issues and questions your mode allows, and the final report: no progress or status messages.
 - Keep only the latest report path of each consultant and merger; rebuild everything else after a compaction from `walk check`, the walk's commits, the walk record, the held leaves' branches and the pending log.
 

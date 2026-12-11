@@ -11,7 +11,7 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **`purpose`**: the one line stating what a structure member owns.
 - **Fact**: a statement that holds without a commit, date or session and were every decision reversed, stated with its source.
 - **Lead**: an observation or marked suspicion to check or weigh, never binding, naming where and when it was observed or what raised it, and what it bears on.
-- **Decision**: a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording.
+- **Decision**: a choice or claimed fact stated with the checkable premise it rests on, in any wording.
 - **Provisional choice**: a decision in trial, stating what it probes and what decides it.
 - **Binding statement**: a chat statement explicitly framed as binding.
 - **Settled record**: a statement of any kind Precedence and conflicts weighs but leads and any other chat statement, written where later sessions read it.

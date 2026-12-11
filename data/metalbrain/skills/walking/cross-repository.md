@@ -1,6 +1,6 @@
 # Cross-repository walks
 
-Applies on top of the walking skill to foreign leaves, leaves of another registered repository, and to linked defects; `walking §…` names the skill's sections, a bare `§…` this file's.
+Applies on top of the walking skill to foreign leaves and linked defects; `walking §…` names the skill's sections, a bare `§…` this file's.
 
 A foreign leaf runs, is reviewed and is committed in its linked checkout (walking §Handling table), by this file; read it with this one:
 

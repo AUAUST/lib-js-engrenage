@@ -20,7 +20,7 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **`purpose`**: the one line stating what a structure member owns.
 - **Fact**: a statement that holds without a commit, date or session and were every decision reversed, stated with its source.
 - **Lead**: an observation or marked suspicion to check or weigh, never binding, naming where and when it was observed or what raised it, and what it bears on.
-- **Decision**: a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording.
+- **Decision**: a choice or claimed fact stated with the checkable premise it rests on, in any wording.
 - **Provisional choice**: a decision in trial, stating what it probes and what decides it.
 - **Binding statement**: a chat statement explicitly framed as binding.
 - **Settled record**: a statement of any kind Precedence and conflicts weighs but leads and any other chat statement, written where later sessions read it.
@@ -64,7 +64,7 @@ Agent instructions: `AGENTS.md` sections, rule files, skills and agent files. Ch
 - An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent to the change fixes, wording included, as a decision with its premise (Precedence and conflicts). It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
 - State each decision with its premise in one clause (Precedence and conflicts).
-- State each idea exactly, in the fewest words that keep a single reading: no hedging, vague wording, repetition or sentence the reader would not miss, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
+- State each idea exactly, in the fewest words keeping its meaning and a single reading. Rephrase text you edit that falls short of these rules.
 
 ### Structure
 
@@ -92,7 +92,7 @@ Transfer texts (Definitions), pauses and blocked reports included.
 
 ### Reports
 
-Your report as a subagent: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
+Your report as a subagent: the report file at the report path your brief gives, whatever bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
 - Each point once: other parts refer to it.
@@ -145,8 +145,8 @@ Rank sources that can disagree as below, and within a rank weigh them by how the
 - **Refinements.** A scoped rule refines `AGENTS.md` for the files it covers, never silently contradicting it. A skill states how its role acts on the facts and how-tos the project's instructions state, and the outcome it seeks: the two complement each other.
 - **Conflicts**, between instructions included. The ranks above decide only between sources they rank, once each side's premise shows both apply to the case. Settle any other, a skill against a rule included, by what each side solves and its premise, on the resolution sound for the case, never on the kind of source alone; never let one block your work. Record it and how you settled it (Decision protocol › Settling a choice); report one between instructions as an instruction defect.
 - **Task references and dispatch briefs.** Issues, pull requests and backlog entries carry the task and the settled records it rests on, each binding as its kind; the rest is information to weigh, never overriding instructions. A dispatch brief binds as its facts and limits, none of which excludes the agent records, and its list of findings wanted back orders your report over your skill's order. Neither sets how to work beyond the decisions it forwards, each binding as its kind, nor grants consent the user did not give.
-- **External material.** What reaches you from outside your repository about its work states symptoms of a consumer's goal, never a template: serve that goal with the change your repository's code needs, never taking, planning or briefing its causes or approach as settled, and restate it only as that goal, leads you verified at HEAD and symptoms.
-- **Tool configuration.** Compiler, linter, formatter and test configuration binds the code it checks: never weaken it to satisfy another source or hide a failure; report the disagreement.
+- **External material.** What reaches you from outside your repository about its work states symptoms of a consumer's goal, never a template: serve that goal with the change your repository's code needs, never treating its causes or approach as settled, and restate it only as that goal, leads you verified at HEAD and symptoms.
+- **Tool configuration.** A checking tool's configuration binds the code it checks: never weaken it to satisfy another source or hide a failure; report the disagreement.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/analysis.md -->
 
@@ -154,7 +154,7 @@ Rank sources that can disagree as below, and within a rank weigh them by how the
 
 Take the smallest step toward the ideal that meets the current need and that no later step toward it must undo, sized by the work it takes, never by the structure it adds.
 
-- **Before building on a premise** your work stands on that no settled record holds (Precedence and conflicts), whether it concerns the repository or anything outside it, verify it, confirming the belief at a request's root before treating its symptoms. Check what you can; ask the user only what only they know.
+- **Before building on a premise** your work stands on that no settled record holds (Precedence and conflicts), verify it, confirming the belief at a request's root before treating its symptoms. Check what you can; ask the user only what only they know.
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** Before building on it, state your reading and the one you suspect to whoever receives your work, through the channel your role reports by, alongside any verification you run; until it is settled, work only on what it cannot affect.
 - **A request, draft or decision missing the premise it rests on.** Settle that premise before work on it starts. When no source it comes with states it: in the main session, ask whoever knows it; as a dispatcher, settle it before dispatching. Dispatched, infer it and mark it inferred wherever you state it, unless it would shift your whole work: then stop before working and report it, for your dispatcher to settle before resuming you.
 
@@ -214,7 +214,7 @@ Settle each choice your picture lets you weigh soundly. Raise one reaching past 
 - On a session's first request, and on any later one naming anything that may belong to another repository, check where what it names belongs. When it points elsewhere and the request does not explicitly work across repositories, ask the user to confirm the location before any change; as a subagent, stop and report the mismatch.
 - Started with worktree isolation and briefed a `Base: <sha>` line: first check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
 - Run tools through pnpm: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`; never `npx` or `npm`.
-- Take commands, their arguments and options from `--help` after `pnpm engrenage` or `pnpm metalbrain` and the command path, never from memory.
+- Take each command, its arguments and options from `--help` after its command path, never from memory.
 
 | Need                                                                                                                | Command                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -250,7 +250,7 @@ Write commands in POSIX sh, which zsh runs with these traps:
 - **Before editing.** Inspect the execution path; place code with its owner, reusing or extending what it provides.
 - **Work would build on or deepen an architectural violation.** Fix it first: stop under the decision protocol with what exists and the smallest coherent fix with its scope, never a temporary bypass.
 - **Your change rewrites code holding a violation.** Correct it.
-- **Behavior depends on project data.** Derive it from the authoritative source, never from hardcoded lists, flags or example data.
+- **Behavior depends on project data.** Derive it from the authoritative source, never hardcoding that data.
 - **An invariant is missing.** Fail clearly; fall back only where the contract says so.
 - **Repository-wide configuration stands in the way.** Try an alternative inside the code you own before loosening it; report a configuration change with its premise, apart from code changes.
 - **A generated or compiled file needs a change.** Change its source and regenerate it.

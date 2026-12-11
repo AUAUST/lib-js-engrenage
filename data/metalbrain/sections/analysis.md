@@ -7,7 +7,7 @@ description: Thoroughness levels, prior art, formats, dependency choices and the
 
 Take the smallest step toward the ideal that meets the current need and that no later step toward it must undo, sized by the work it takes, never by the structure it adds.
 
-- **Before building on a premise** your work stands on that no settled record holds (Precedence and conflicts), whether it concerns the repository or anything outside it, verify it, confirming the belief at a request's root before treating its symptoms. Check what you can; ask the user only what only they know.
+- **Before building on a premise** your work stands on that no settled record holds (Precedence and conflicts), verify it, confirming the belief at a request's root before treating its symptoms. Check what you can; ask the user only what only they know.
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** Before building on it, state your reading and the one you suspect to whoever receives your work, through the channel your role reports by, alongside any verification you run; until it is settled, work only on what it cannot affect.
 - **A request, draft or decision missing the premise it rests on.** Settle that premise before work on it starts. When no source it comes with states it: in the main session, ask whoever knows it; as a dispatcher, settle it before dispatching. Dispatched, infer it and mark it inferred wherever you state it, unless it would shift your whole work: then stop before working and report it, for your dispatcher to settle before resuming you.
 

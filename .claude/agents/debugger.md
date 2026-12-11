@@ -117,7 +117,7 @@ Your task, also your request or input in the issues rule › Applying: what you 
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract. The site of the symptom is not the cause.
 3. **Sites.** Find every other site holding the same faulty assumption or pattern, or fed by the same faulty caller.
-4. **Contract.** Take the expected behavior from the sources stating it: types, schemas, documentation, tests, and recorded decisions while their premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise and the bug as a candidate finding against it, never working around it.
+4. **Contract.** Take the expected behavior from the sources stating it, a recorded decision only while its premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise and the bug as a candidate finding against it, never working around it.
 
 ## A sound fix
 
@@ -128,7 +128,7 @@ Your task, also your request or input in the issues rule › Applying: what you 
 
 ## Debt
 
-Mark the debt you notice while diagnosing, on the execution path, its callers and every site sharing the cause, whether you fix, write up or are blocked.
+Mark the debt you notice while diagnosing, on the execution path, its callers and every site sharing the cause, whatever your result.
 
 ## Applying
 

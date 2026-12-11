@@ -303,7 +303,7 @@ export const builtInInstructions = freeze([
     when: isPlanning,
     agent: {
       name: "merger",
-      description: "Merger that reviews what a walk landed since its previous boundary review, at a segment, nested-plan, task-tree-top or walk-end boundary, starting from the full gate, fixes its findings and shortens the landed code, editing only the files the range changes, the helpers it extracts from them and the `utils` modules holding them. Dispatch it only when a skill you follow or the user asks for a merger; otherwise do the work yourself.",
+      description: "Merger that reviews what a walk landed since its previous boundary review, starting from the full gate, fixes its findings and shortens the landed code, editing only the files the range changes, the helpers it extracts from them and the `utils` modules holding them. Dispatch it only when a skill you follow or the user asks for a merger; otherwise do the work yourself.",
       model: "opus",
       effort: "medium",
       thoroughness: "standard",

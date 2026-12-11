@@ -1,6 +1,6 @@
 ---
 title: Implementation
-description: Implement one specified change (a GitHub issue, an issue draft, a brief or a request), designing the code that delivers the end state its specification states. Use only when the user invokes it or asks for a worker, or a skill you follow asks for one.
+description: Implement one specified change, designing the code that delivers the end state its specification states. Use only when the user invokes it or asks for a worker, or a skill you follow asks for one.
 ---
 
 # Implementation
@@ -92,6 +92,6 @@ Open the report of a linked defect with `Linked defect: <short name>`, the repos
 
 <!-- @extension tools/github/issues/planning -->
 
-- Never edit, comment on, set types or fields on, close or publish issues or drafts.
+- Never write to an issue or draft.
 
 <!-- @end -->

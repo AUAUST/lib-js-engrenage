@@ -357,3 +357,16 @@ entries:
       - "Condense session, 2026-12-06: main-session passes, curation Stages, issue-tree Deepening and Readiness, debugging Diagnosis remain exact recipes"
       - "Condense session, 2026-12-06: dispatch layering waits on #1197; the walking table could move into walk check"
     created: 2026-12-06T13:15:24Z
+  - id: BL-f204e8
+    title: Enumerations left in shared instructions whose conversion to a principle would change behavior
+    sites:
+      - data/metalbrain/shared/design.md
+      - data/metalbrain/shared/request-analysis.md
+      - data/metalbrain/skills/walking.md
+      - data/metalbrain/skills/merging.md
+    want: Each list states the principle deciding its members, once, where its owner keeps it
+    leads:
+      - "#1242 second writer pass, 2026-12-11: design.md Purpose row lists repository, package, environment, namespace, domain; a principle would be every member holding it"
+      - "#1242 second writer pass, 2026-12-11: request-analysis step 1 limits drafting a Compass to shaping, analysing or planning"
+      - "#1242 second writer pass, 2026-12-11: walking §Dispatching, §Walk record and merging §Findings each list what reaches the consultant, worded differently"
+    created: 2026-12-11T09:50:01Z

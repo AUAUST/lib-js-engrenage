@@ -9,7 +9,7 @@ description: Write every text densely, once, in the structure its content has.
 - An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent to the change fixes, wording included, as a decision with its premise (Precedence and conflicts). It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
 - State each decision with its premise in one clause (Precedence and conflicts).
-- State each idea exactly, in the fewest words that keep a single reading: no hedging, vague wording, repetition or sentence the reader would not miss, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
+- State each idea exactly, in the fewest words keeping its meaning and a single reading. Rephrase text you edit that falls short of these rules.
 
 ### Structure
 
@@ -37,7 +37,7 @@ Transfer texts (Definitions), pauses and blocked reports included.
 
 ### Reports
 
-Your report as a subagent: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
+Your report as a subagent: the report file at the report path your brief gives, whatever bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
 - Each point once: other parts refer to it.
