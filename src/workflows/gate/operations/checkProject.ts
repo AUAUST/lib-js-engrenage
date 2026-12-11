@@ -1,5 +1,8 @@
+import { flatMap } from "@auaust/toolkit/array";
+
 import { loadLazy } from "#foundation/modules";
 import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
+import { runPhase } from "#workflows/gate/operations/runPhase.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
@@ -25,9 +28,9 @@ function assertSkippable(
 
 /**
  * Runs each step's whole-project check but those `skip` names: the `generate`
- * stage's one after another first, ending the run when one fails, then the
- * others concurrently, beside the agents' commands, recording each group's
- * timing into `groups`.
+ * stage's one after another first, ending the run when one fails, then the others
+ * concurrently, beside the agents' commands, as `runPhase` runs them, recording
+ * each group's timing into `groups`.
  *
  * @throws {Error} `skip` names no step with a check nor configured command.
  */
@@ -54,6 +57,7 @@ export async function checkProject(
     (entry.stage === "generate" ? generators : steps).push({
       audience: entry.audience,
       name: entry.name,
+      exclusive: entry.exclusive === true,
       async run() {
         const run = await loadLazy(check);
 
@@ -89,15 +93,26 @@ export async function checkProject(
     };
   }
 
-  const [stepOutcome, commandOutcome] = await Promise.all([
-    runSteps(checking, noChanges, { group: "checks", concurrent: true }),
-    runSteps(commands, noChanges, { group: "commands", concurrent: false }),
-  ]);
+  const { reports, timings } = await runPhase(
+    [
+      {
+        group: "checks",
+        steps: checking,
+        concurrent: true,
+      },
+      {
+        group: "commands",
+        steps: commands,
+        concurrent: false,
+      },
+    ],
+    noChanges,
+  );
 
-  groups.push(stepOutcome.timing, commandOutcome.timing);
+  groups.push(...timings);
 
   return {
-    failures: [...stepOutcome.failures, ...commandOutcome.failures],
+    failures: flatMap(reports, ({ failures }) => failures),
     warnings: [],
     checked: { scope: "project", reused: false },
   };

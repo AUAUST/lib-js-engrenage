@@ -26,6 +26,12 @@ export interface GateStepEntry extends EntryShape, Lazy<GateRun> {
    */
   readonly audience: "everyone" | "agents";
   /**
+   * The step runs with no other gate step beside it, for a step whose outcome
+   * depends on the load around it, such as tests with timeouts: after the steps
+   * sharing its stage's phase have settled, one exclusive step at a time.
+   */
+  readonly exclusive?: true;
+  /**
    * The step's whole-project check, run by `gate --all` after the checks of the
    * stages before its own; a step without one is left out of that run.
    */

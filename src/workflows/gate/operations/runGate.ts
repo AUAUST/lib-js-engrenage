@@ -9,21 +9,21 @@ import { withProcessLock } from "#foundation/processes";
 import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
 import {
   listChangedFiles,
-  listLocalFiles,
   listPartiallyStagedFiles,
   listRemovedFiles,
   runGit,
   type ChangeMode,
 } from "#tools/git";
-import { listLocalFilePatterns } from "#tools/metalbrain";
 import { gateBookkeepingGroups } from "#workflows/gate/constants";
 import { checkProject } from "#workflows/gate/operations/checkProject.ts";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
+import { listLocalSteps } from "#workflows/gate/operations/listLocalSteps.ts";
 import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
 import { readGateStamps } from "#workflows/gate/operations/readGateStamps.ts";
 import { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity.ts";
 import { runGenerateStage } from "#workflows/gate/operations/runGenerateStage.ts";
+import { runPhase } from "#workflows/gate/operations/runPhase.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import { isReusableStamp } from "#workflows/gate/utils/isReusableStamp.ts";
 import type { LoadedConfig } from "#project/config";
@@ -53,36 +53,6 @@ const lockLabels = {
   worktree: "worktree gate",
   all: "whole-project gate",
 } as const satisfies Record<GateMode, string>;
-
-async function listLocalSteps(
-  config: LoadedConfig,
-  mode: ChangeMode,
-): Promise<GateStep[]> {
-  if (mode !== "staged") {
-    return [];
-  }
-
-  const { root } = config.context;
-
-  const git = await config.resolve("git");
-
-  const globs = await listLocalFilePatterns(config);
-
-  const local: GateStep = {
-    audience: "everyone",
-    name: "local files",
-    async run({ files: changed }) {
-      const protectedFiles = await listLocalFiles(git, root, globs, changed);
-
-      return {
-        ok: protectedFiles.length === 0,
-        output: `Local files cannot be committed:\n${protectedFiles.join("\n")}\nUse git restore --staged -- <paths> to unstage them, or git rm --cached -- <paths> to stop tracking them.`,
-      };
-    },
-  };
-
-  return [local];
-}
 
 async function warnUnstagedChanges(
   root: Directory,
@@ -275,17 +245,31 @@ async function verify(
     return readTreeIdentity(config, mode);
   });
 
-  const [checkOutcome, commandOutcome, warningOutcome] = await Promise.all([
-    runSteps(checks, changes, { group: "checks", concurrent: true }),
-    runSteps(commands, changes, { group: "commands", concurrent: false }),
-    runSteps(warnings, changes, { group: "warnings", concurrent: true }),
-  ]);
-
-  groups.push(
-    checkOutcome.timing,
-    commandOutcome.timing,
-    warningOutcome.timing,
+  const {
+    reports: [checkOutcome, commandOutcome, warningOutcome],
+    timings,
+  } = await runPhase(
+    [
+      {
+        group: "checks",
+        steps: checks,
+        concurrent: true,
+      },
+      {
+        group: "commands",
+        steps: commands,
+        concurrent: false,
+      },
+      {
+        group: "warnings",
+        steps: warnings,
+        concurrent: true,
+      },
+    ],
+    changes,
   );
+
+  groups.push(...timings);
 
   failures.push(...checkOutcome.failures, ...commandOutcome.failures);
 

@@ -116,6 +116,7 @@ taps:
   - {id: FR-e53ef2, at: 2026-12-10T18:42:32Z, note: for loop over a space-separated name list in git grep search; listed the words inline}
   - {id: FR-75bb19, at: 2026-12-10T22:21:26Z, note: backlog fact word cap}
   - {id: FR-1da0ed, at: 2026-12-10T22:44:24Z, note: backlog relocate refuses entries naming two moved files}
+  - {id: FR-3637ac, at: 2026-12-11T09:07:45Z, note: pnpm deps check before metalbrain}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

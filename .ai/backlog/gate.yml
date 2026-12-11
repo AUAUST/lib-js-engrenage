@@ -4,6 +4,7 @@ taps:
   - {id: BL-06830b, at: 2026-12-02T19:37:19Z, note: "data/metalbrain instruction files select no test: 184a1b845 changed data/metalbrain/rules/git.md and landed, then the full gate failed tests/bin/engrenage/init.test.src.ts (2026-12-02)"}
   - {id: BL-06830b, at: 2026-12-09T12:09:42Z, note: "2026-12-09: a staged package.json makes vitest related run the whole suite, rerunning the owned run's files; one selection would avoid it"}
   - {id: BL-494850, at: 2026-12-11T09:00:10Z, note: "gate --all too: checkProject runs whole-project ESLint, Prettier and Vitest at once; consumer tests 3x slower there (#1243)"}
+  - {id: BL-a5cebb, at: 2026-12-11T09:29:59Z, note: "2026-12-11 #1243: worktree gate passed, commit gate then failed max-lines 352/350 on runGate.ts after Prettier wrapped objects"}
 entries:
   - id: BL-a5cebb
     title: Gate checks leave unchecked paths

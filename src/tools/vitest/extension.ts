@@ -17,6 +17,7 @@ export default {
         name: vitest,
         stage: "checks",
         audience: "agents",
+        exclusive: true,
         async load() {
           const {
             runGateTests,

@@ -11,5 +11,7 @@ export type * from "#workflows/gate/types/GateStamp.ts";
 export type * from "#workflows/gate/types/GateStepTiming.ts";
 export type * from "#workflows/gate/types/GateTimings.ts";
 export type * from "#workflows/gate/types/MessageGateReport.ts";
+export type * from "#workflows/gate/types/PhaseGroup.ts";
+export type * from "#workflows/gate/types/PhaseOutcome.ts";
 export type * from "#workflows/gate/types/StepsOutcome.ts";
 export type * from "#workflows/gate/types/TreeIdentity.ts";

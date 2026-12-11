@@ -1,0 +1,7 @@
+entries:
+  - id: PD-5c940c
+    subject: "#1242 writer dispatch"
+    what: "dispatch writer on #1242 from the #1243 commit"
+    why: "K = 1: #1243 worker in flight"
+    owner: "#1242"
+    created: 2026-12-11T09:19:58Z

@@ -1,4 +1,11 @@
-import { function_, looseObject, optional, picklist, string } from "valibot";
+import {
+  function_,
+  literal,
+  looseObject,
+  optional,
+  picklist,
+  string,
+} from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
@@ -18,6 +25,7 @@ export const gateStepEntry: StandardSchemaV1 = looseObject({
   stage: string(),
   audience: picklist(["everyone", "agents"]),
   load: function_(),
+  exclusive: optional(literal(true)),
   check: optional(looseObject({ load: function_() })),
 });
 

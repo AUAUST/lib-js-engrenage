@@ -33,6 +33,7 @@ export async function listStageSteps(
     steps[entry.stage].push({
       audience: entry.audience,
       name: entry.name,
+      exclusive: entry.exclusive === true,
       async run(changes) {
         const run = await loadLazy(entry);
 

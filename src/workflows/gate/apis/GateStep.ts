@@ -14,6 +14,10 @@ export interface GateStep {
    */
   readonly name: string;
   /**
+   * Whether the step runs alone, as `GateStepEntry.exclusive` states.
+   */
+  readonly exclusive?: boolean;
+  /**
    * Checks or fixes the `changes`, as `GateRun` states. A result with `ok` false
    * fails the step with its `output`, an exception with its message.
    */
