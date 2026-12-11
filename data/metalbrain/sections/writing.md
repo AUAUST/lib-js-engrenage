@@ -33,11 +33,11 @@ Transfer texts (Definitions), pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts and leads costly to re-derive, each fact with its source, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, each file of a split one `<topic>-<role>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it.
+- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and one for what fits no role.
 
 ### Reports
 
-Your report as a subagent, per dispatch or resume: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
+Your report as a subagent: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
 - Each point once: other parts refer to it.
@@ -53,9 +53,11 @@ Your report as a subagent, per dispatch or resume: the report file at the report
 
 Given a report path, put each part of the report under a `## ` heading naming it, for your caller to forward or read by part. Your final message: at most three sentences introducing the file, the headings to read and what each holds, those your caller can skip, and what comes next; opened with your report's opening marker, if any, and restating none of its findings.
 
+A report file you act on, main session included: once handled, and named in no brief you will write, record what it holds beyond your task (agent-records rule, Backlog), then delete it, unless you are read-only or told to keep it.
+
 ### Stop records
 
-Write one when you stop with unfinished work no commit or issue holds, in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
+Write one (Definitions) only when: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them. It holds: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
 2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, deleted by whoever resumes the work. Only the user deletes a file there that is neither a stop record nor a handoff, a walk record (`walk-<walked issue>.md`) included.

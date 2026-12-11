@@ -80,7 +80,7 @@ Open the report of a linked defect with `Linked defect: <short name>`, the repos
 
 <!-- @extension tools/github/issues/planning -->
 
-- **A `Commit: closing` line in your brief.** Once your outcome holds, commit the rest of your work yourself, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them in your report.
+- **A `Commit: closing` line in your brief.** In place of the previous bullet's limit, once your outcome holds, commit the rest of your work yourself, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them in your report.
 
 <!-- @end -->
 

@@ -29,22 +29,21 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **Context**: what a session has loaded.
 - **Outcome**: the end state a change delivers, never the steps to it; whole when, made alone, it leaves the codebase coherent and delivers an observable behavior or contract change.
 - **One agent's worth**: as many whole outcomes as one run of an agent can deliver and verify within its thoroughness level.
-- **Thoroughness level**: `scoped` or `standard`, the ceiling a brief sets on a dispatched agent's work (Analysis › Thoroughness levels).
+- **Thoroughness level**: the ceiling a brief sets on a dispatched agent's work (Analysis › Thoroughness levels).
 - **Brief**: the message dispatching or resuming an agent: its task, the facts and limits binding it, its leads, its `<Name>:` lines.
 - **Report**: what a dispatched agent returns per dispatch or resume (Writing › Reports).
 - **Read-only**: editing no file but the agent records and the report file.
 - **Transfer text**: a text another agent or a later session acts on.
 - **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts and leads known only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
-- **Handoff**: a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a resume prompt's pointers, facts and leads and, in place of its approach and steps, the session's findings: each one done or handled as a gist with a pointer to where it lives, never restating what was implemented; each one leaving work open with the work it makes necessary. Split per role when the user asks: a file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and, when something fits no role, a file for it.
-- **Stop record**: the record left on stopping with unfinished work no commit or issue holds, in the cases Writing › Stop records lists: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
+- **Handoff**: a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a resume prompt's pointers, facts and leads and, in place of its approach and steps, the session's findings: each one done or handled as a gist with a pointer to where it lives, never restating what was implemented; each one leaving work open with the work it makes necessary.
+- **Stop record**: the record left on stopping with unfinished work no commit or issue holds (Writing › Stop records).
 - **Progress report**: a stop record's content, given in a report or pause, without committing or writing a record file.
 - **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
-- **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give; marked, never failing a check (agent-records rule › Debt).
+- **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give, never failing a check (agent-records rule › Debt).
 - **Plan**: an issue tree's root, holding its Compass, design and decisions; its ordered sub-issues are its sequence.
 - **Item**: a `task`, positive work, or a `problem`, something wrong to fix: the issue one agent delivers.
 - **Segment**: an issue without work of its own, grouping items that run in any order.
-- **Walk**: running a plan's tree in order; its **walker**, a main session, dispatches each ready item to a worker or debugger and commits it, designing nothing.
-- **Leaf**: an item a walk dispatches to a worker or debugger.
+- **Walk**: running a plan's tree in order; its **walker**, a main session, dispatches each ready item, a **leaf**, to a worker or debugger.
 
 <!-- @end -->
 
@@ -89,11 +88,11 @@ Transfer texts (Definitions), pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts and leads costly to re-derive, each fact with its source, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, each file of a split one `<topic>-<role>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it.
+- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and one for what fits no role.
 
 ### Reports
 
-Your report as a subagent, per dispatch or resume: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
+Your report as a subagent: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
 - Each point once: other parts refer to it.
@@ -103,9 +102,11 @@ Your report as a subagent, per dispatch or resume: the report file at the report
 
 Given a report path, put each part of the report under a `## ` heading naming it, for your caller to forward or read by part. Your final message: at most three sentences introducing the file, the headings to read and what each holds, those your caller can skip, and what comes next; opened with your report's opening marker, if any, and restating none of its findings.
 
+A report file you act on, main session included: once handled, and named in no brief you will write, record what it holds beyond your task (agent-records rule, Backlog), then delete it, unless you are read-only or told to keep it.
+
 ### Stop records
 
-Write one when you stop with unfinished work no commit or issue holds, in these cases only: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them.
+Write one (Definitions) only when: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them. It holds: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
 2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, deleted by whoever resumes the work. Only the user deletes a file there that is neither a stop record nor a handoff, a walk record (`walk-<walked issue>.md`) included.
@@ -213,7 +214,7 @@ Settle each choice your picture lets you weigh soundly. Raise one reaching past 
 - On a session's first request, and on any later one naming anything that may belong to another repository, check where what it names belongs. When it points elsewhere and the request does not explicitly work across repositories, ask the user to confirm the location before any change; as a subagent, stop and report the mismatch.
 - Started with worktree isolation and briefed a `Base: <sha>` line: first check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
 - Run tools through pnpm: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`; never `npx` or `npm`.
-- `pnpm engrenage --help` and `pnpm metalbrain --help` list each command. Take a command's arguments and options from `--help` after its command path, never from memory.
+- Take commands, their arguments and options from `--help` after `pnpm engrenage` or `pnpm metalbrain` and the command path, never from memory.
 
 | Need                                                                                                                | Command                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |

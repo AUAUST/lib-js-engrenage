@@ -131,7 +131,7 @@ Hold the work of a leaf's agent or a boundary merger, the leaf here, by `worktre
 
 A boundary: a commit closing a segment, a nested plan, or a `task` or `problem` with sub-issues whose parent is neither, the top of its task tree; and the walk's end, the walked plan's close. Mergers run only there, never per leaf:
 
-1. Dispatch a new merger under the merging skill in the main checkout, once per boundary commit, briefed as its §Brief states, with the range since the previous review run or the walk's start; skip it when no leaf's work landed in that range. Commit no other leaf's work until step 3's commit lands.
+1. Dispatch a new merger under the merging skill in the main checkout, once per boundary commit, briefed as its §Brief states, with the whole range since the previous review run or the walk's start, never split; skip it when no leaf's work landed in that range. Commit no other leaf's work until step 3's commit lands.
 2. Send its plan findings to the consultant.
 3. Commit the merger's work, its fixes and the backlog entries it added, when it holds any, by §Commit steps 2 to 4, the merger standing for the leaf's agent and the commit closing nothing but, at the walk's end, the walked issue; its other records follow git rules › Commits. At the walk's end, unless the consultant added an issue under the walked issue, first send a walked plan to the consultant as §Commit step 1 states, then let that commit, empty when nothing changed, close the walked issue.
 4. Dispatch nothing ordered after the boundary until that commit lands.

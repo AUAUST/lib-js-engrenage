@@ -84,7 +84,13 @@ With a `Walk:` line in your brief:
 
 ## Commits
 
-As a subagent, commit nothing: your caller commits your work.
+- As a subagent, commit nothing: your caller commits your work.
+
+<!-- @extension tools/github/issues/planning -->
+
+- **A `Commit: closing` line in your brief.** In place of that limit, once Fixed, commit your work before reporting, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+
+<!-- @end -->
 
 <!-- @shared-body analysis.md -->
 <!-- @end -->

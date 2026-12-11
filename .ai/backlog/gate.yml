@@ -3,7 +3,6 @@ taps:
   - {id: BL-79f585, at: 2026-11-29T21:06:16Z, note: "met again holding a writer diff whose only failure is word caps, its expected delivery state"}
   - {id: BL-06830b, at: 2026-12-02T19:37:19Z, note: "data/metalbrain instruction files select no test: 184a1b845 changed data/metalbrain/rules/git.md and landed, then the full gate failed tests/bin/engrenage/init.test.src.ts (2026-12-02)"}
   - {id: BL-06830b, at: 2026-12-09T12:09:42Z, note: "2026-12-09: a staged package.json makes vitest related run the whole suite, rerunning the owned run's files; one selection would avoid it"}
-  - {id: BL-494850, at: 2026-12-11T09:00:10Z, note: "gate --all too: checkProject runs whole-project ESLint, Prettier and Vitest at once; consumer tests 3x slower there (#1243)"}
   - {id: BL-a5cebb, at: 2026-12-11T09:29:59Z, note: "2026-12-11 #1243: worktree gate passed, commit gate then failed max-lines 352/350 on runGate.ts after Prettier wrapped objects"}
 entries:
   - id: BL-a5cebb
@@ -97,16 +96,6 @@ entries:
     facts:
       - An array value of git.local.files replaces the defaults (gitSchema.ts, listLocalFilePatterns.ts)
     created: 2026-12-06T12:21:33Z
-  - id: BL-494850
-    title: Gate checks all start at once beside Vitest's workers, so load-sensitive test cases time out
-    sites:
-      - src/workflows/gate/operations/runGate.ts:278
-      - src/workflows/gate/operations/checkProject.ts:93
-    want: Gate scheduling leaves Vitest the CPU its default timeout assumes, without lengthening the gate
-    facts:
-      - sync --check took 6.8 s alone and 12-24 s inside gate runs, 2026-12-09 timings
-      - vitest.config.ts sizes Vitest at 50% of cores; typecheck, sync --check, map check and jscpd run beside it (runGate.ts)
-    created: 2026-12-09T12:09:41Z
   - id: BL-8130cc
     title: Codegen reruns on any src change, costing every gate about 7 s
     sites:

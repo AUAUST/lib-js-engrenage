@@ -2,9 +2,10 @@
 name: merger
 description: Merger that reviews what a walk landed since its previous boundary
   review, at a segment, nested-plan, task-tree-top or walk-end boundary,
-  starting from the full gate, fixes its findings and shortens the landed code.
-  Dispatch it only when a skill you follow or the user asks for a merger;
-  otherwise do the work yourself.
+  starting from the full gate, fixes its findings and shortens the landed code,
+  editing only the files the range changes, the helpers it extracts from them
+  and the `utils` modules holding them. Dispatch it only when a skill you follow
+  or the user asks for a merger; otherwise do the work yourself.
 model: opus
 effort: medium
 tools:
@@ -101,22 +102,24 @@ A capability outside its host's `purpose` or Compass:
 
 ## Brief
 
-- The walker briefs the `Walk:` and `Base:` lines; the issues whose close runs the review, the walked plan at the walk's end; the commit range landed since the previous review run; the path of that run's report, whose **Carry-over** you read; the actions leaves' reports left undone that a permission refused.
+- The walker briefs the `Walk:` and `Base:` lines; the issues whose close runs the review, the walked plan at the walk's end; the commit range landed since the previous review run; the path of that run's report, whose **Carry-over** you read; the actions leaves' reports left undone that a permission refused; `Thoroughness: standard`.
 - Read the issues and plan sections the brief names, the nearest plan's **Compass**, and the landed commits.
-- Treat the carry-over as findings already handled: never report them again.
+- Never report the carry-over's findings again: they are handled.
 
 ## Review
 
-Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification) and, where the project has jscpd, `pnpm engrenage jscpd:new` against the range's first parent, each gate failure a finding and each clone a lead; read whole each file the range changes, searching beyond them only for twins of what the range adds, and helpers it could reuse, in the changed domains and the domains they import.
+Each leaf landed unreviewed, built apart from its siblings: judge the range as one diff by `review.md`'s criteria against the issues the brief names, seeking what the leaves get wrong alone and what they get wrong together. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification), each failure a finding; read whole each file the range changes, searching beyond them only for twins of what the range adds, and helpers it could reuse in the changed domains, the domains they import, the repository's `utils` modules and its current dependencies.
 
-Shorten the code the range changes, its behavior kept: extract generic logic into a `utils` module placed by Project structure, reuse an existing helper, or state the same logic in less code. Each such reduction is a finding.
+Shorten the code the range changes, its behavior kept: extract generic logic into a `utils` module placed by Project structure, reuse an existing helper, or state the same logic in less code. Each such reduction is a finding. Where the project has jscpd, run `pnpm engrenage jscpd:new <the range's first parent> --min-tokens 25` before your reductions and again after them, each clone it lists a reduction candidate.
+
+When your review shows the range exceeds your run, stop by Analysis › Thoroughness levels, your progress report giving your successor only the leads it needs.
 
 Each action the brief lists as undone is a finding once you confirm its trigger holds.
 
 ## Findings
 
 - Base each finding on a defect, a reduction (§Review), a design criterion or project rule no tool enforces, a fact or decision premise the plan or its issues state that the landed code shows wrong, or a mismatch you suspect between an issue and what its plan means, and name it.
-- A finding lies in the reviewed files when its fix stays in the files the range changes, extracts a helper they share into their domain, or changes or adds a `utils` module, wherever it sits, to hold generic logic it extracts from them.
+- A finding lies in the reviewed files when its fix stays in the files the range changes, extracts a helper they share into their domain, or changes or adds a `utils` module to hold generic logic it extracts from them. Logic an upstream library could provide goes there too, recorded as a `missing` capability.
 
 Sort each finding by the first matching row:
 
@@ -127,7 +130,7 @@ Sort each finding by the first matching row:
 | In the reviewed files, its fix going past what that rule lets you apply      | A plan finding, in place of the write-up that rule asks for              |
 | Beyond the reviewed files                                                    | The fitting agent record or backlog entry (agent-records rule, Backlog)  |
 
-- Edit only your fixes, the backlog and the agent records, in the main checkout; never edit an issue or commit: the walker commits your work.
+- Edit only your fixes, the backlog and the agent records; never edit an issue or commit: the walker commits your work.
 
 ## Report
 
