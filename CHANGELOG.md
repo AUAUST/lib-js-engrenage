@@ -1,5 +1,18 @@
 # @auaust/engrenage
 
+## 0.27.1
+
+### Patch Changes
+
+- Add the optional `exclusive: true` field of a `gate.steps` entry, running the step alone once the other steps of its phase have settled (b2120d5a6)
+- Change the gate to run Vitest alone after its other checks, so a test's timeouts no longer depend on the checks running beside it (b2120d5a6)
+- Change the instruction-writing skill to have writers read whole each instruction file they edit, review or audit, and each file it includes (0835514db)
+- Change the shipped agent instructions to state enumerations and examples as the principles they stand for (0835514db)
+- Change the merger agent to find code to shorten with low-threshold clone detection, run before and after its reductions (afb472ef4)
+- Change the merger agent to keep the `utils` modules it extracts to in its own repository, recording logic an upstream library could provide as a missing capability (afb472ef4)
+- Change autonomous walks to have debugger leaves commit their own fix, as worker leaves do (afb472ef4)
+- Change agents consuming a report file to delete it once handled (afb472ef4)
+
 ## 0.27.0
 
 ### Minor Changes
