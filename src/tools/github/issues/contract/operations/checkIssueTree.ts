@@ -2,8 +2,10 @@ import { assemble } from "@auaust/toolkit/array";
 
 import { planningSection } from "#tools/github/issues/contract/constants";
 import { fetchIssueTree } from "#tools/github/issues/contract/operations/fetchIssueTree.ts";
+import { findAncestors } from "#tools/github/issues/contract/operations/findAncestors.ts";
 import { findMissingReferences } from "#tools/github/issues/contract/operations/findMissingReferences.ts";
 import { listLocalCommits } from "#tools/github/issues/contract/operations/listLocalCommits.ts";
+import { checkAncestorsReadiness } from "#tools/github/issues/contract/utils/checkAncestorsReadiness.ts";
 import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract.ts";
 import { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIssueReadiness.ts";
 import { checkNesting } from "#tools/github/issues/contract/utils/checkNesting.ts";
@@ -22,6 +24,7 @@ import type {
   IssueLocation,
   IssueTree,
   IssueTreeCheck,
+  LocatedIssue,
   ParsedIssueBody,
   ReadyIssue,
   WalkedIssue,
@@ -31,7 +34,7 @@ interface PlacedIssue {
   readonly tree: IssueTree;
   readonly location: IssueLocation;
   readonly parsed: ParsedIssueBody;
-  readonly ancestors: readonly IssueLocation[];
+  readonly ancestors: readonly LocatedIssue[];
   readonly depth: number;
   readonly inTurn: boolean;
   readonly parentType?: string | undefined;
@@ -61,7 +64,7 @@ function toKey({ repository, number }: IssueLocation) {
 
 function placeInWalkOrder(
   tree: IssueTree,
-  ancestors: readonly IssueLocation[],
+  ancestors: readonly LocatedIssue[],
   {
     types,
     isClosed,
@@ -87,7 +90,9 @@ function placeInWalkOrder(
 
   const walked = inTurn && plans < Math.max(planDepth, 1);
 
-  const below = isPlan ? [location] : [...ancestors, location];
+  const located = { ...tree.issue, repository: tree.repository };
+
+  const below = isPlan ? [located] : [...ancestors, located];
 
   return [
     ...tree.subIssues.flatMap((sub, index) => {
@@ -131,7 +136,7 @@ function placeInWalkOrder(
 
 async function findMissing(
   access: IssueAccess,
-  placed: readonly PlacedIssue[],
+  placed: readonly Pick<PlacedIssue, "location" | "parsed">[],
   known: ReadonlySet<string>,
 ): Promise<ReadonlySet<string>> {
   const unknown = new Map<string, Set<number>>();
@@ -173,10 +178,14 @@ export async function checkIssueTree(
 ): Promise<IssueTreeCheck> {
   const { repository } = access;
 
-  const [{ tree, ancestors }, commits] = await Promise.all([
+  const [{ tree, ancestors: above }, commits] = await Promise.all([
     fetchIssueTree(access, number),
     listLocalCommits(checkouts),
   ]);
+
+  const { chain: ancestors, findings: chainFindings } = above.length === 0
+    ? { chain: [], findings: [] }
+    : await findAncestors(access, tree.issue);
 
   function isClosed(issue: IssueLocation & { readonly state: string }) {
     return issue.state === "closed" || commits.closedBy(issue) !== undefined;
@@ -190,7 +199,18 @@ export async function checkIssueTree(
 
   const missing = await findMissing(
     access,
-    placed,
+    [
+      ...ancestors.map((ancestor) => {
+        return {
+          location: {
+            repository: ancestor.repository,
+            number: ancestor.number,
+          },
+          parsed: parseIssueBody(ancestor.body),
+        };
+      }),
+      ...placed,
+    ],
     new Set(
       [
         ...ancestors,
@@ -200,6 +220,14 @@ export async function checkIssueTree(
       ].map(toKey),
     ),
   );
+
+  function listMissing(location: IssueLocation, references: readonly number[]) {
+    return references.filter((reference) => {
+      return missing.has(
+        toKey({ repository: location.repository, number: reference }),
+      );
+    });
+  }
 
   const walked = placed.map(
     ({
@@ -252,20 +280,29 @@ export async function checkIssueTree(
                   contractNames: access.contractNames,
                   parsed,
                   ancestors: chain,
-                  missingReferences: parsed.references.filter((reference) => {
-                    return missing.has(
-                      toKey({
-                        repository: location.repository,
-                        number: reference,
-                      }),
-                    );
-                  }),
+                  missingReferences: listMissing(location, parsed.references),
                   commits,
                   // @debt `checkIssueReadiness` skips prerequisites, the header chain and missing references for a debugger outside dispatch, so the walk passes `dispatch` for a debugger leaf to match the hook; readiness could take the checks it runs apart from the audience.
                   dispatch: audience === "debugger",
                 },
                 audience,
               ),
+              ...checkAncestorsReadiness(
+                {
+                  chain,
+                  currentRepository: repository,
+                  contractNames: access.contractNames,
+                  commits,
+                  missingReferences(ancestor) {
+                    return listMissing(
+                      ancestor,
+                      parseIssueBody(ancestor.body).references,
+                    );
+                  },
+                },
+                audience,
+              ),
+              ...(depth === 0 ? chainFindings : []),
             ],
         openSections: listOpenSections(parsed),
         modelSections: closed ? [] : listModelSections(parsed, meaning),

@@ -1678,3 +1678,8 @@ entries:
     tried: backlog read <id>
     stopped: checked --help for the command
     created: 2026-12-11T08:59:38Z
+  - id: FR-b155b8
+    subject: pnpm verify-deps before run
+    tried: pnpm metalbrain backlog search
+    stopped: workspace structure changed since install; ran pnpm install --offline --frozen-lockfile
+    created: 2026-12-11T17:44:44Z

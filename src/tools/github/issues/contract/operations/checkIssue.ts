@@ -2,12 +2,12 @@ import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue.
 import { findAncestors } from "#tools/github/issues/contract/operations/findAncestors.ts";
 import { findMissingReferences } from "#tools/github/issues/contract/operations/findMissingReferences.ts";
 import { listLocalCommits } from "#tools/github/issues/contract/operations/listLocalCommits.ts";
+import { checkAncestorsReadiness } from "#tools/github/issues/contract/utils/checkAncestorsReadiness.ts";
 import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract.ts";
 import { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIssueReadiness.ts";
 import { checkIssueSpec } from "#tools/github/issues/contract/utils/checkIssueSpec.ts";
 import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
 import type {
   GithubIssue,
   IssueAccess,
@@ -57,27 +57,56 @@ export async function checkIssue(
     towards: commits.towards({ repository, number }),
   };
 
-  if (audience === "debugger" && !dispatch) {
-    const findings = checkIssueReadiness(
-      {
-        issue,
-        repository,
-        currentRepository: repository,
-        contractNames: access.contractNames,
-        parsed,
-        ancestors: [],
-        missingReferences: [],
-        commits,
+  const { chain, findings } = await findAncestors(access, issue);
+
+  const { contractNames } = access;
+
+  const missingByAncestor = await Promise.all(
+    chain.map((ancestor) => {
+      return findMissingReferences(
+        { ...access, repository: ancestor.repository },
+        parseIssueBody(ancestor.body).references.filter((reference) => {
+          return reference !== ancestor.number;
+        }),
+      );
+    }),
+  );
+
+  const ancestorFindings = checkAncestorsReadiness(
+    {
+      chain,
+      currentRepository: repository,
+      contractNames,
+      commits,
+      missingReferences(ancestor) {
+        return missingByAncestor[chain.indexOf(ancestor)] ?? [];
       },
-      audience,
+    },
+    audience,
+  );
+
+  // @debt `checkIssueReadiness` skips prerequisites, the header chain and missing references for a debugger outside dispatch; readiness could take the checks it runs apart from the audience.
+  if (audience === "debugger" && !dispatch) {
+    findings.push(
+      ...checkIssueReadiness(
+        {
+          issue,
+          repository,
+          currentRepository: repository,
+          contractNames,
+          parsed,
+          ancestors: [],
+          missingReferences: [],
+          commits,
+        },
+        audience,
+      ),
+      ...ancestorFindings,
     );
 
     return { findings, ...report };
   }
 
-  const { chain, findings } = await findAncestors(access, issue);
-
-  const { contractNames } = access;
   const [topmost] = chain;
 
   const missingReferences = await findMissingReferences(
@@ -89,8 +118,8 @@ export async function checkIssue(
     ...(audience === "worker"
       ? checkIssueContract(
           issue.body,
-          findContractMeaning(access.contractNames, issue.type),
-          access.contractNames,
+          findContractMeaning(contractNames, issue.type),
+          contractNames,
           { subIssues: issue.subIssues.length, complete: true },
         )
       : []),
@@ -99,7 +128,7 @@ export async function checkIssue(
         issue,
         repository,
         currentRepository: repository,
-        contractNames: access.contractNames,
+        contractNames,
         parsed,
         ancestors: chain,
         missingReferences,
@@ -118,53 +147,8 @@ export async function checkIssue(
       ),
       subIssues: issue.subIssues.length,
     }),
+    ...ancestorFindings,
   );
-
-  // @debt Debugger dispatch skips the issue's own contract but still checks each ancestor's, so an old-format parent or a plan without **Done when** refuses a debugger the leniency its leaf gets.
-  if (dispatch) {
-    for (const [index, ancestor] of chain.entries()) {
-      const body = parseIssueBody(ancestor.body);
-
-      const missing = await findMissingReferences(
-        { ...access, repository: ancestor.repository },
-        body.references.filter((reference) => reference !== ancestor.number),
-      );
-
-      const blocked = [
-        ...checkIssueContract(
-          ancestor.body,
-          findContractMeaning(access.contractNames, ancestor.type),
-          access.contractNames,
-          { subIssues: ancestor.subIssues.length, complete: true },
-        ),
-        ...checkIssueReadiness(
-          {
-            issue: ancestor,
-            repository: ancestor.repository,
-            currentRepository: repository,
-            contractNames: access.contractNames,
-            parsed: body,
-            ancestors: chain.slice(0, index),
-            missingReferences: missing,
-            commits,
-            dispatch: true,
-            ancestor: true,
-            aboveParent: index < chain.length - 1,
-          },
-          audience,
-        ),
-      ];
-
-      findings.push(
-        ...blocked.map((finding) => {
-          return {
-            ...finding,
-            message: `Ancestor ${renderReference(ancestor, repository)}: ${finding.message}`,
-          };
-        }),
-      );
-    }
-  }
 
   return { findings, ...report };
 }

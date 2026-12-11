@@ -370,3 +370,16 @@ entries:
       - "#1242 second writer pass, 2026-12-11: request-analysis step 1 limits drafting a Compass to shaping, analysing or planning"
       - "#1242 second writer pass, 2026-12-11: walking §Dispatching, §Walk record and merging §Findings each list what reaches the consultant, worded differently"
     created: 2026-12-11T09:50:01Z
+  - id: BL-c2b0f4
+    title: Planning agents leave design covering only some items under the plan's Planning or Questions, which blocks the plan's direct children
+    sites:
+      - .claude/skills/planning/main-session.md
+      - .claude/skills/planning/issue-tree.md
+    why: "Decision: a plan's Planning and Questions hold only what applies to all its leaves; premise: they block every direct child, while deeper ancestors gate nothing"
+    want: Planning agents place design concerning a subset of items in an issue under the plan covering exactly that subset, leaving the plan's sections to what all its leaves share
+    facts:
+      - Dispatch blocks a leaf on its direct parent's open Planning or Questions only, never on higher ancestors (checkIssue.ts, aboveParent; user decision 2026-12-11)
+    leads:
+      - "interscript #434 under plan #433 refused at dispatch for #433's open Planning and Questions covering later items (user report, 2026-12-11)"
+      - User frequently asks interscript agents to create placeholder items taking over the plan's Planning and Questions (user, 2026-12-11)
+    created: 2026-12-11T17:53:23Z

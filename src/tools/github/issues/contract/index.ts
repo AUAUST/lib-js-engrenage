@@ -21,6 +21,7 @@ export { resolveLocalCheckout } from "#tools/github/issues/contract/operations/r
 // @end
 
 // @barrel utils
+export { checkAncestorsReadiness } from "#tools/github/issues/contract/utils/checkAncestorsReadiness.ts";
 export { checkBlockersField } from "#tools/github/issues/contract/utils/checkBlockersField.ts";
 export { checkContractNames } from "#tools/github/issues/contract/utils/checkContractNames.ts";
 export { checkEntrySections } from "#tools/github/issues/contract/utils/checkEntrySections.ts";

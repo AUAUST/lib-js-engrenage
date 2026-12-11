@@ -160,6 +160,12 @@ const tree: Record<number, MockIssue> = {
       "## Planning\n\n- Split it.\n\n## Tests",
     ),
   },
+  90: {
+    type: "Plan",
+    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #91\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n\n## Planning\n\n- Later items.\n",
+    subIssues: [91],
+  },
+  91: task(91, "#90 · Roadmap"),
 };
 
 function connection(nodes: readonly unknown[]) {
@@ -464,6 +470,25 @@ describe("checkIssueTree", () => {
 
     expect(formatIssueTreeCheck(check)).toContain(
       "      Model: Scope tree, Report",
+    );
+  });
+
+  test("keeps out of the ready set a leaf whose direct parent holds open Planning, as dispatch does", async () => {
+    mockGraphql();
+
+    const check = await checkIssueTree(access, 90, {
+      checkouts: checkoutAt(createWorkingCopy()),
+    });
+
+    expect(check.ready).toEqual([]);
+
+    expect(
+      check.issues.find(({ number }) => number === 91)?.findings,
+    ).toContainEqual(
+      expect.objectContaining({
+        rule: "open-section",
+        message: expect.stringContaining("Ancestor #90"),
+      }),
     );
   });
 

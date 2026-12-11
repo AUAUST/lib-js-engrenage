@@ -7,16 +7,17 @@ import type {
   IssueAccess,
   IssueFinding,
   IssueLocation,
+  LocatedIssue,
 } from "#tools/github/issues/contract/types";
 
 export async function findAncestors(
   access: IssueAccess,
   issue: GithubIssue,
 ): Promise<{
-  chain: (GithubIssue & { readonly repository: string })[];
+  chain: LocatedIssue[];
   findings: IssueFinding[];
 }> {
-  const chain: (GithubIssue & { readonly repository: string })[] = [];
+  const chain: LocatedIssue[] = [];
   const findings: IssueFinding[] = [];
 
   const seen: IssueLocation[] = [

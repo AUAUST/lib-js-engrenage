@@ -24,6 +24,7 @@ export type * from "#tools/github/issues/contract/types/IssueTreeCheck.ts";
 export type * from "#tools/github/issues/contract/types/IssueType.ts";
 export type * from "#tools/github/issues/contract/types/LinkedCheckout.ts";
 export type * from "#tools/github/issues/contract/types/LocalCommits.ts";
+export type * from "#tools/github/issues/contract/types/LocatedIssue.ts";
 export type * from "#tools/github/issues/contract/types/NamedMeaning.ts";
 export type * from "#tools/github/issues/contract/types/ParsedIssueBody.ts";
 export type * from "#tools/github/issues/contract/types/PlanningLog.ts";
