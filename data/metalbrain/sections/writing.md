@@ -9,7 +9,7 @@ description: Write every text densely, once, in the structure its content has.
 - An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent to the change fixes, wording included, as a decision with its premise (Precedence and conflicts). It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
 - State each decision with its premise in one clause (Precedence and conflicts).
-- State each idea exactly, in the fewest words keeping its meaning and a single reading. Rephrase text you edit that falls short of these rules.
+- State each idea exactly, in the fewest words keeping a single reading: no hedging or vague wording, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
 
 ### Structure
 
@@ -33,11 +33,11 @@ Transfer texts (Definitions), pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts and leads costly to re-derive, each fact with its source, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and one for what fits no role.
+- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and, when something fits no role, one for it.
 
 ### Reports
 
-Your report as a subagent: the report file at the report path your brief gives, whatever bars writing files; otherwise your final message.
+Your report as a subagent: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
 - Each point once: other parts refer to it.
@@ -53,11 +53,11 @@ Your report as a subagent: the report file at the report path your brief gives, 
 
 Given a report path, put each part of the report under a `## ` heading naming it, for your caller to forward or read by part. Your final message: at most three sentences introducing the file, the headings to read and what each holds, those your caller can skip, and what comes next; opened with your report's opening marker, if any, and restating none of its findings.
 
-A report file you act on, main session included: once handled, and named in no brief you will write, record what it holds beyond your task (agent-records rule, Backlog), then delete it, unless you are read-only or told to keep it.
+A report file whose `Report:` line you briefed: once handled and every agent you forwarded its path to has reported, record what it holds beyond your task (agent-records rule, Backlog), then delete it, unless you are read-only; never one forwarded to you.
 
 ### Stop records
 
-Write one (Definitions) only when: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them. It holds: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
+Write one on stopping with unfinished work no commit or issue holds, only when: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them. It holds: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
 2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, deleted by whoever resumes the work. Only the user deletes a file there that is neither a stop record nor a handoff, a walk record (`walk-<walked issue>.md`) included.

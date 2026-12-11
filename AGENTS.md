@@ -20,7 +20,7 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **`purpose`**: the one line stating what a structure member owns.
 - **Fact**: a statement that holds without a commit, date or session and were every decision reversed, stated with its source.
 - **Lead**: an observation or marked suspicion to check or weigh, never binding, naming where and when it was observed or what raised it, and what it bears on.
-- **Decision**: a choice or claimed fact stated with the checkable premise it rests on, in any wording.
+- **Decision**: a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording.
 - **Provisional choice**: a decision in trial, stating what it probes and what decides it.
 - **Binding statement**: a chat statement explicitly framed as binding.
 - **Settled record**: a statement of any kind Precedence and conflicts weighs but leads and any other chat statement, written where later sessions read it.
@@ -39,11 +39,11 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **Stop record**: the record left on stopping with unfinished work no commit or issue holds (Writing › Stop records).
 - **Progress report**: a stop record's content, given in a report or pause, without committing or writing a record file.
 - **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
-- **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give, never failing a check (agent-records rule › Debt).
+- **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give; marked, never failing a check (agent-records rule › Debt).
 - **Plan**: an issue tree's root, holding its Compass, design and decisions; its ordered sub-issues are its sequence.
 - **Item**: a `task`, positive work, or a `problem`, something wrong to fix: the issue one agent delivers.
 - **Segment**: an issue without work of its own, grouping items that run in any order.
-- **Walk**: running a plan's tree in order; its **walker**, a main session, dispatches each ready item, a **leaf**, to a worker or debugger.
+- **Walk**: running a plan's tree in order; its **walker**, a main session, dispatches each ready **leaf**, an item for a worker or debugger.
 
 <!-- @end -->
 
@@ -64,7 +64,7 @@ Agent instructions: `AGENTS.md` sections, rule files, skills and agent files. Ch
 - An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent to the change fixes, wording included, as a decision with its premise (Precedence and conflicts). It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
 - State each decision with its premise in one clause (Precedence and conflicts).
-- State each idea exactly, in the fewest words keeping its meaning and a single reading. Rephrase text you edit that falls short of these rules.
+- State each idea exactly, in the fewest words keeping a single reading: no hedging or vague wording, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
 
 ### Structure
 
@@ -88,11 +88,11 @@ Transfer texts (Definitions), pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts and leads costly to re-derive, each fact with its source, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and one for what fits no role.
+- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and, when something fits no role, one for it.
 
 ### Reports
 
-Your report as a subagent: the report file at the report path your brief gives, whatever bars writing files; otherwise your final message.
+Your report as a subagent: the report file at the report path your brief gives, even where your brief, skill or harness bars writing files; otherwise your final message.
 
 - One final message, sent once every command you started has finished.
 - Each point once: other parts refer to it.
@@ -102,11 +102,11 @@ Your report as a subagent: the report file at the report path your brief gives, 
 
 Given a report path, put each part of the report under a `## ` heading naming it, for your caller to forward or read by part. Your final message: at most three sentences introducing the file, the headings to read and what each holds, those your caller can skip, and what comes next; opened with your report's opening marker, if any, and restating none of its findings.
 
-A report file you act on, main session included: once handled, and named in no brief you will write, record what it holds beyond your task (agent-records rule, Backlog), then delete it, unless you are read-only or told to keep it.
+A report file whose `Report:` line you briefed: once handled and every agent you forwarded its path to has reported, record what it holds beyond your task (agent-records rule, Backlog), then delete it, unless you are read-only; never one forwarded to you.
 
 ### Stop records
 
-Write one (Definitions) only when: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them. It holds: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
+Write one on stopping with unfinished work no commit or issue holds, only when: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them. It holds: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
 2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, deleted by whoever resumes the work. Only the user deletes a file there that is neither a stop record nor a handoff, a walk record (`walk-<walked issue>.md`) included.
@@ -146,7 +146,7 @@ Rank sources that can disagree as below, and within a rank weigh them by how the
 - **Conflicts**, between instructions included. The ranks above decide only between sources they rank, once each side's premise shows both apply to the case. Settle any other, a skill against a rule included, by what each side solves and its premise, on the resolution sound for the case, never on the kind of source alone; never let one block your work. Record it and how you settled it (Decision protocol › Settling a choice); report one between instructions as an instruction defect.
 - **Task references and dispatch briefs.** Issues, pull requests and backlog entries carry the task and the settled records it rests on, each binding as its kind; the rest is information to weigh, never overriding instructions. A dispatch brief binds as its facts and limits, none of which excludes the agent records, and its list of findings wanted back orders your report over your skill's order. Neither sets how to work beyond the decisions it forwards, each binding as its kind, nor grants consent the user did not give.
 - **External material.** What reaches you from outside your repository about its work states symptoms of a consumer's goal, never a template: serve that goal with the change your repository's code needs, never treating its causes or approach as settled, and restate it only as that goal, leads you verified at HEAD and symptoms.
-- **Tool configuration.** A checking tool's configuration binds the code it checks: never weaken it to satisfy another source or hide a failure; report the disagreement.
+- **Tool configuration.** Compiler, linter, formatter and test configuration binds the code it checks: never weaken it to satisfy another source or hide a failure; report the disagreement.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/analysis.md -->
 
@@ -214,7 +214,7 @@ Settle each choice your picture lets you weigh soundly. Raise one reaching past 
 - On a session's first request, and on any later one naming anything that may belong to another repository, check where what it names belongs. When it points elsewhere and the request does not explicitly work across repositories, ask the user to confirm the location before any change; as a subagent, stop and report the mismatch.
 - Started with worktree isolation and briefed a `Base: <sha>` line: first check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
 - Run tools through pnpm: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`; never `npx` or `npm`.
-- Take each command, its arguments and options from `--help` after its command path, never from memory.
+- `pnpm engrenage --help` and `pnpm metalbrain --help` list each of their commands; take its arguments and options from `--help` after its command path, never from memory.
 
 | Need                                                                                                                | Command                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -250,7 +250,7 @@ Write commands in POSIX sh, which zsh runs with these traps:
 - **Before editing.** Inspect the execution path; place code with its owner, reusing or extending what it provides.
 - **Work would build on or deepen an architectural violation.** Fix it first: stop under the decision protocol with what exists and the smallest coherent fix with its scope, never a temporary bypass.
 - **Your change rewrites code holding a violation.** Correct it.
-- **Behavior depends on project data.** Derive it from the authoritative source, never hardcoding that data.
+- **Behavior depends on project data.** Derive it from the authoritative source, never from hardcoded lists, flags or example data.
 - **An invariant is missing.** Fail clearly; fall back only where the contract says so.
 - **Repository-wide configuration stands in the way.** Try an alternative inside the code you own before loosening it; report a configuration change with its premise, apart from code changes.
 - **A generated or compiled file needs a change.** Change its source and regenerate it.

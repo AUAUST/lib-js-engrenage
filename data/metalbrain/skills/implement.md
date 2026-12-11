@@ -92,6 +92,6 @@ Open the report of a linked defect with `Linked defect: <short name>`, the repos
 
 <!-- @extension tools/github/issues/planning -->
 
-- Never write to an issue or draft.
+- Never write to, close or publish an issue or draft.
 
 <!-- @end -->

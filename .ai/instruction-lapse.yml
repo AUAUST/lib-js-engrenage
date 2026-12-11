@@ -41,6 +41,7 @@ taps:
   - {id: IL-b68581, at: 2026-12-04T13:17:00Z, note: thoroughness-stop work left uncommitted}
   - {id: IL-6d6694, at: 2026-12-06T10:51:45Z, note: "instruction audit, echo of ======= labels"}
   - {id: IL-6d6694, at: 2026-12-06T10:57:38Z, note: "shape session, sed separator line"}
+  - {id: IL-4b2d0e, at: 2026-12-11T09:57:22Z, note: lossy cuts in reduction pass}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -427,3 +428,8 @@ entries:
     happened: proposed two cleanup items from gatherer leads; both premises failed at HEAD
     expected: verify each lead's premise before proposing it as work
     created: 2026-12-10T15:20:38Z
+  - id: IL-4b2d0e
+    subject: lossless instruction reduction
+    happened: reduction pass 0835514db cut conditions and scopes while condensing lists
+    expected: each cut keeps every condition, exception and scope
+    created: 2026-12-11T09:56:19Z
