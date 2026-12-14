@@ -118,6 +118,7 @@ taps:
   - {id: FR-1da0ed, at: 2026-12-10T22:44:24Z, note: backlog relocate refuses entries naming two moved files}
   - {id: FR-3637ac, at: 2026-12-11T09:07:45Z, note: pnpm deps check before metalbrain}
   - {id: FR-990e2d, at: 2026-12-14T11:39:06Z, note: sync loads barrel before regenerating}
+  - {id: FR-ebc3e0, at: 2026-12-14T11:55:47Z, note: issue check refuses owner/repo#n refs}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

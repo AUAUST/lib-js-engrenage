@@ -8,14 +8,16 @@ import type { PackageManifest } from "#tools/pnpm/types";
 import type { Directory } from "#types";
 
 /**
- * Each executable of `bin` as `root` installs it: its path in `node_modules/.bin`
- * and its target relative to it, through the package's symlink so it
- * follows a relink.
+ * Each executable of `publishConfig.bin`, else `bin`, as `root` installs it:
+ * its path in `node_modules/.bin` and its target relative to it, through the
+ * package's symlink so it follows a relink.
  */
 export function listExecutableLinks(
   root: Directory,
-  { name, bin }: PackageManifest,
+  { name, bin: source, publishConfig }: PackageManifest,
 ): { path: string; target: string }[] {
+  const bin = publishConfig?.bin ?? source;
+
   const executables = bin === undefined
     ? []
     : isString(bin)

@@ -2,6 +2,7 @@
 
 export type * from "#project/package/types/DevEngine.ts";
 export type * from "#project/package/types/PackageField.ts";
+export type * from "#project/package/types/PackageFieldLocation.ts";
 export type * from "#project/package/types/PackageJson.ts";
 export type * from "#project/package/types/PackageType.ts";
 export type * from "#project/package/types/Person.ts";

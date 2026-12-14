@@ -257,6 +257,9 @@ importers:
       '@arethetypeswrong/core':
         specifier: ^0.18.5
         version: 0.18.5
+      '@auaust/engrenage':
+        specifier: link:.
+        version: 'link:'
       '@auaust/toolkit':
         specifier: ^0.10.1
         version: 0.10.1

@@ -14,9 +14,9 @@
   },
   "type": "module",
   "bin": {
-    "batiment": "./dist/bin/batiment.mjs",
-    "engrenage": "./dist/bin/engrenage.mjs",
-    "metalbrain": "./dist/bin/metalbrain.mjs"
+    "batiment": "./bin/batiment/executable.ts",
+    "engrenage": "./bin/engrenage/executable.ts",
+    "metalbrain": "./bin/metalbrain/executable.ts"
   },
   "scripts": {
     "batiment": "node bin/batiment/executable.ts",
@@ -714,6 +714,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
+    "@auaust/engrenage": "link:.",
     "@auaust/toolkit": "^0.10.1",
     "@changesets/cli": "^3.0.3",
     "@clack/prompts": "^1.8.1",
@@ -836,6 +837,11 @@
   },
   "publishConfig": {
     "access": "restricted",
+    "bin": {
+      "batiment": "./dist/bin/batiment.mjs",
+      "engrenage": "./dist/bin/engrenage.mjs",
+      "metalbrain": "./dist/bin/metalbrain.mjs"
+    },
     "exports": {
       ".": "./dist/index.mjs",
       "./baseline": "./dist/baseline.mjs",

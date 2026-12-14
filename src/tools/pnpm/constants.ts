@@ -86,6 +86,12 @@ export const linksFile = `${stateDirectory}/links.json` satisfies File;
 export const modulesDirectory = "node_modules" satisfies Directory;
 
 /**
+ * The dependency specifier linking a package to itself, which makes pnpm
+ * link its own bins.
+ */
+export const selfLinkSpecifier = "link:.";
+
+/**
  * Where pnpm links the binaries of a package's dependencies.
  */
 export const executablesDirectory = `${modulesDirectory}/.bin` satisfies Directory;

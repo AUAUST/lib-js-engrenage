@@ -77,4 +77,32 @@ describe("writePackageJsonValue", () => {
 }
 `);
   });
+
+  test("creates the objects a nested location lies in, then writes into them", () => {
+    const location = ["publishConfig", "bin", "cli"] as const;
+
+    const created = writePackageJsonValue(
+      manifest,
+      "package.json",
+      location,
+      "./dist/bin/cli.mjs",
+      jsonIndentation,
+    );
+
+    const added = writePackageJsonValue(
+      created,
+      "package.json",
+      ["publishConfig", "bin", "a"],
+      "./dist/bin/a.mjs",
+      jsonIndentation,
+    );
+
+    expect(JSON.parse(added)).toMatchObject({
+      publishConfig: {
+        bin: { a: "./dist/bin/a.mjs", cli: "./dist/bin/cli.mjs" },
+      },
+    });
+
+    expect(added.indexOf('"a"')).toBeLessThan(added.indexOf('"cli"'));
+  });
 });

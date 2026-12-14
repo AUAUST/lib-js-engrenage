@@ -2,6 +2,8 @@ import { describe, expect, test, vi } from "vitest";
 
 import { lineEntry, renderDenseEntry } from "#nexus/reports";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { jsonIndentation } from "#project/format/constants";
+import { writePackageJsonValue } from "#project/package/operations/writePackageJsonValue.ts";
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -57,7 +59,7 @@ const library = `{
 }`;
 
 describe("syncPackageJson", () => {
-  test("writes the runtime, engines, bin and files fields from the config, leaving out the environment tsconfigs of shipped directories", async () => {
+  test("writes the runtime, engines, bin, self-link and files fields from the config, leaving out the environment tsconfigs of shipped directories", async () => {
     const { manifest } = await sync(
       library,
       {
@@ -81,10 +83,65 @@ describe("syncPackageJson", () => {
         node: ">=26",
       },
       bin: {
-        cli: "./dist/bin/cli.mjs",
+        cli: "./bin/cli.ts",
+      },
+      publishConfig: {
+        bin: {
+          cli: "./dist/bin/cli.mjs",
+        },
+      },
+      devDependencies: {
+        pkg: "link:.",
       },
       files: ["dist", "data", "src", "!src/tsconfig.json"],
     });
+  });
+
+  test.for([
+    ["bin", "cli"],
+    ["publishConfig", "bin", "cli"],
+    ["devDependencies", "pkg"],
+  ] as const)("reports %j drifting until written again", async (location) => {
+    const { resolved } = await sync(
+      library,
+      {
+        name: "pkg",
+      },
+      {
+        "bin/cli.ts": "",
+      },
+    );
+
+    const { filesystem } = resolved.context;
+
+    await filesystem.flush();
+
+    const synced = (await filesystem.read("package.json")) ?? "";
+
+    await filesystem.write(
+      "package.json",
+      writePackageJsonValue(
+        synced,
+        "package.json",
+        location,
+        "./drifted.js",
+        jsonIndentation,
+      ),
+    );
+
+    await filesystem.flush();
+
+    await syncPackageJson(resolved);
+
+    expect(filesystem.changes()).toEqual([
+      { file: "package.json", status: "synced" },
+    ]);
+  });
+
+  test("refuses bin commands without a package name", async () => {
+    await expect(sync(library, {}, { "bin/cli.ts": "" })).rejects.toThrow(
+      "need a package name",
+    );
   });
 
   test("lists the configured data directories in files", async () => {

@@ -1,3 +1,5 @@
+import { posix } from "node:path";
+
 import { assemble, toArray } from "@auaust/toolkit/array";
 import { concat, unique } from "@auaust/toolkit/iterable";
 import { max } from "@auaust/toolkit/math";
@@ -8,7 +10,11 @@ import { rootScope } from "#batiment/scopes/constants";
 import { packageJsonFile } from "#constants";
 import { syncFiles } from "#foundation/blocks";
 import { findDirectories } from "#foundation/filesystem";
-import { listNamespaceEnvironments } from "#project/environments";
+import {
+  listNamespaceEnvironments,
+  resolveBinExecutables,
+  type BinExecutable,
+} from "#project/environments";
 import { jsonIndentation } from "#project/format/constants";
 import {
   createPackageJson,
@@ -19,11 +25,13 @@ import {
 import { resolveScopeExports } from "#project/structure";
 import { changelogFile } from "#tools/changesets/constants";
 import { listPnpmWarnings } from "#tools/pnpm";
-import { resolveCommandFiles } from "#tools/tsdown";
+import { selfLinkSpecifier } from "#tools/pnpm/constants";
+import { resolveCommandFile } from "#tools/tsdown";
 import { listTsconfigTargets } from "#tools/typescript";
 import type { Runtime } from "#project/baseline";
 import type { LoadedConfig } from "#project/config";
 import type { ResolvedTraits } from "#project/presets";
+import type { PackageName } from "#types";
 
 const privateFields = ["publishConfig", "exports"] as const;
 
@@ -55,8 +63,52 @@ async function createEnginesFields(
       ];
 }
 
+/**
+ * Each bin command pointing at its source executable, which the package's
+ * self-link runs in its own repository, its built file in `publishConfig.bin`,
+ * and the self-link.
+ */
+function createBinFields(
+  name: PackageName | undefined,
+  executables: Readonly<Record<string, BinExecutable>>,
+  outDir: string,
+): PackageField[] {
+  const commands = entries(executables);
+
+  if (commands.length === 0) {
+    return [];
+  }
+
+  if (name === undefined) {
+    throw new Error(
+      `The bin commands ${commands
+        .map(([command]) => {
+          return `'${command}'`;
+        })
+        .join(", ")} need a package name for the package to link itself`,
+    );
+  }
+
+  return [
+    ...commands.flatMap(([command, executable]): PackageField[] => {
+      return [
+        {
+          location: ["bin", command],
+          value: `./${posix.normalize(executable.file)}`,
+        },
+        {
+          location: ["publishConfig", "bin", command],
+          value: resolveCommandFile(executable, outDir),
+        },
+      ];
+    }),
+    { location: ["devDependencies", name], value: selfLinkSpecifier },
+  ];
+}
+
 async function createPublishedFields(
   config: LoadedConfig,
+  name: PackageName | undefined,
 ): Promise<PackageField[]> {
   const { resolve, context } = config;
 
@@ -99,23 +151,16 @@ async function createPublishedFields(
 
   const files = [...included, ...unshipped];
 
-  const commands = entries(
-    await resolveCommandFiles(
-      {
-        bin,
-        roles: roles.bin ?? noRoles,
-        filesystem,
-      },
-      directory,
-    ),
-  ).map(([command, file]): PackageField => {
-    return {
-      location: ["bin", command],
-      value: file,
-    };
+  const executables = await resolveBinExecutables({
+    bin,
+    roles: roles.bin ?? noRoles,
+    filesystem,
   });
 
-  return [{ location: ["files"], value: files }, ...commands];
+  return [
+    { location: ["files"], value: files },
+    ...createBinFields(name, executables, directory),
+  ];
 }
 
 async function createFields(
@@ -154,7 +199,7 @@ async function createFields(
   return [
     ...fields,
     ...(await createEnginesFields(config)),
-    ...(await createPublishedFields(config)),
+    ...(await createPublishedFields(config, name)),
   ];
 }
 

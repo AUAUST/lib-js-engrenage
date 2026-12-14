@@ -75,7 +75,7 @@ test("the bin restores and runs a link to this checkout with no optional peer in
     [
       "--import",
       hookImport,
-      join(packageRoot, manifest.bin.engrenage),
+      join(packageRoot, manifest.publishConfig.bin.engrenage),
       "--version",
     ],
     { cwd: consumer.root },

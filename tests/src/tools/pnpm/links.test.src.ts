@@ -67,10 +67,18 @@ function createEngrenageCheckout(origin = "AUAUST/engrenage") {
       name,
       version: "1.1.0",
       bin: {
-        engrenage: "./dist/bin/engrenage.mjs",
-        metalbrain: "./dist/bin/metalbrain.mjs",
+        engrenage: "./bin/engrenage/executable.ts",
+        metalbrain: "./bin/metalbrain/executable.ts",
+      },
+      publishConfig: {
+        bin: {
+          engrenage: "./dist/bin/engrenage.mjs",
+          metalbrain: "./dist/bin/metalbrain.mjs",
+        },
       },
     }),
+    "bin/engrenage/executable.ts": "export {};\n",
+    "bin/metalbrain/executable.ts": "export {};\n",
     "dist/bin/engrenage.mjs": "export {};\n",
     "dist/bin/metalbrain.mjs": "export {};\n",
   });
@@ -117,7 +125,7 @@ async function expectRestored(root: string, message: string) {
 }
 
 describe("links", () => {
-  test("links a checkout, lists it, and restores the installed package on removal", async () => {
+  test("links a checkout's built executables, lists it, and restores the installed package on removal", async () => {
     const { consumer, checkout } = await linkEngrenage();
 
     expect(await readLinks(consumer.root)).toEqual({

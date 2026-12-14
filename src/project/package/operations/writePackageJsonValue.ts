@@ -7,6 +7,7 @@ import {
   type JsonValue,
 } from "#foundation/json";
 import { packageJsonPropertyOrder } from "#project/package/constants";
+import type { PackageFieldLocation } from "#project/package/types";
 import type { File } from "#types";
 
 function rankOf(property: string): number {
@@ -38,37 +39,56 @@ function collectionInsertionIndex(key: string, properties: string[]): number {
   return following === -1 ? properties.length : following;
 }
 
+function nest(keys: readonly string[], value: JsonValue): JsonValue {
+  return keys.reduceRight<JsonValue>((nested, key) => {
+    return { [key]: nested };
+  }, value);
+}
+
+function findWrittenDepth(
+  content: string,
+  path: File,
+  location: PackageFieldLocation,
+): number {
+  for (let depth = 1; depth < location.length; depth++) {
+    if (readJsonValue(content, path, location.slice(0, depth)) == null) {
+      return depth;
+    }
+  }
+
+  return location.length;
+}
+
+/**
+ * Writes `value` at `location`, creating the objects it lies in: a
+ * top-level property in `package.json`'s conventional order, a nested key
+ * in alphabetical order.
+ */
 export function writePackageJsonValue(
   content: string,
   path: File,
-  location: readonly [string] | readonly [string, string],
+  location: PackageFieldLocation,
   value: JsonValue,
   indentation: JsonIndentation,
 ): string {
-  const [property, key] = location;
+  const depth = findWrittenDepth(content, path, location);
 
-  if (key === undefined || readJsonValue(content, path, [property]) == null) {
-    return writeJsonValue(
-      content,
-      path,
-      [property],
-      key === undefined
-        ? value
-        : {
-            [key]: value,
-          },
-      indentation,
-      {
-        getInsertionIndex(properties) {
-          return propertyInsertionIndex(property, properties);
-        },
+  const written = location.slice(0, depth);
+
+  const key = location[depth - 1] ?? location[0];
+
+  return writeJsonValue(
+    content,
+    path,
+    written,
+    nest(location.slice(depth), value),
+    indentation,
+    {
+      getInsertionIndex(properties) {
+        return depth === 1
+          ? propertyInsertionIndex(key, properties)
+          : collectionInsertionIndex(key, properties);
       },
-    );
-  }
-
-  return writeJsonValue(content, path, [property, key], value, indentation, {
-    getInsertionIndex(properties) {
-      return collectionInsertionIndex(key, properties);
     },
-  });
+  );
 }
