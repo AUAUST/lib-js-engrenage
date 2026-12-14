@@ -1,5 +1,31 @@
 # @auaust/engrenage
 
+## 0.28.0
+
+### Minor Changes
+
+- Change! sync to point a package's `bin` at each command's source executable, its built file to `publishConfig.bin`, and add a `link:.` self-dependency, so the package's own bins run from source in its repository (bcd62b15f)
+  - Migrate: run `pnpm install` after `engrenage sync` to lock the self-dependency.
+- Change `engrenage link` to point a consumer's executables at the checkout's `publishConfig.bin` when it has one (bcd62b15f)
+- Change! sync to write the package scripts the installed tools contribute, overwriting a different value under their names and removing a leftover entry equal to the value they would get (284d2fe41)
+  - Migrate: list each script whose own value you keep in `packageScripts: { exclude: [...] }`.
+- Add the `packageScripts` option: `false` leaves scripts to `package.json`, a list or `prepend`, `append` and `exclude` adjust the managed names, an appended name running `engrenage <name>` (284d2fe41)
+- Add the `package.scripts` slot, through which an extension contributes the commands a package script runs (284d2fe41)
+- Remove the scripts step from `engrenage init`, whose sync now writes them (284d2fe41)
+- Change! sync to write `"<name>": "engrenage run <name>"` for each scripts program, so `pnpm <name>` runs it, and to remove it with its program (df246cca8)
+  - Migrate: rename each program sharing its name with a script an installed tool contributes.
+- Change! sync to throw for a managed script named after a pnpm install lifecycle script, or after a pnpm builtin or alias that `pnpm <name>` runs instead of a program or appended script (df246cca8)
+  - Migrate: rename each program or appended name sync refuses.
+- Add script sets to the `package.scripts` slot, through which an extension contributes scripts known only at sync time, each run as `pnpm <name>` (df246cca8)
+- Add the `ScriptSet`, `ResolveScriptSet` and `SetScript` types to the extensions entry, for an extension typing the script sets it contributes (df246cca8)
+
+### Patch Changes
+
+- Fix `planning issue check` and `planning walk check` calling an issue ready while its ancestors would refuse its dispatch, such as its direct parent's open Planning or Questions (523a0818d)
+- Change linked runs to block only on a checkout build older than the sources committed at its HEAD, or built from uncommitted changes to its sources, naming the build's commit and HEAD; edits left uncommitted after the build no longer block (e402c98ca)
+- Fix a command whose options read the config, such as `engrenage sync`, crashing with "Commands run only within runProgram" on a blocked linked checkout instead of reporting the stale build (e402c98ca)
+- Remove the `build.sourceExports` option and the `source` export condition it added to the package manifest (e402c98ca)
+
 ## 0.27.1
 
 ### Patch Changes
