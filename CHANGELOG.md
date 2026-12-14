@@ -1,5 +1,11 @@
 # @auaust/engrenage
 
+## 0.28.1
+
+### Patch Changes
+
+- Fix `engrenage sync` writing package scripts out of the order the `package-json/sort-collections` lint expects, which failed the gate on `package.json` until fixed by hand (ce61be173)
+
 ## 0.28.0
 
 ### Minor Changes
