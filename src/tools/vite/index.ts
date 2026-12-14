@@ -10,6 +10,7 @@ export { defineViteConfig } from "#tools/vite/config/defineViteConfig";
 export { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
 export { createViteConfigFn } from "#tools/vite/operations/createViteConfigFn.ts";
 export { loadViteConfigWithoutTest } from "#tools/vite/operations/loadViteConfigWithoutTest.ts";
+export { resolveViteBuildCommand } from "#tools/vite/operations/resolveViteBuildCommand.ts";
 // @end
 
 // @barrel types

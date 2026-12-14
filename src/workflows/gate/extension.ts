@@ -32,4 +32,15 @@ export default {
       },
     },
   },
+  contributes: {
+    "package.scripts": [
+      {
+        script: "ci:check",
+        stage: "main",
+        load() {
+          return () => Promise.resolve("engrenage gate --all");
+        },
+      },
+    ],
+  },
 } satisfies Extension;

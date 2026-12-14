@@ -32,6 +32,15 @@ export default {
     },
   },
   contributes: {
+    "package.scripts": [
+      {
+        script: "build",
+        stage: "main",
+        load() {
+          return () => Promise.resolve("engrenage tsdown");
+        },
+      },
+    ],
     "build.tools": [
       {
         name: tsdown,

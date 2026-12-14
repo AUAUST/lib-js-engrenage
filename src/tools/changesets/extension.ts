@@ -35,6 +35,19 @@ export default {
     },
   },
   contributes: {
+    "package.scripts": [
+      {
+        script: "ci:publish",
+        stage: "main",
+        async load() {
+          const {
+            resolvePublishCommand,
+          } = await import("#tools/changesets/operations/resolvePublishCommand.ts");
+
+          return resolvePublishCommand;
+        },
+      },
+    ],
     "agents.fillers": [
       {
         name: changesetsFiller,

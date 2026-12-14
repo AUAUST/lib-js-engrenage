@@ -24,7 +24,7 @@ entries:
   - id: BL-eaa159
     title: Nothing checks that package scripts call existing engrenage commands
     sites:
-      - src/workflows/init/setup/createScriptsStep.ts
+      - src/workflows/sync/setup/syncPackageScripts.ts
     want: a removed engrenage command in a package script fails sync --check or the gate
     facts:
       - MI-34dadb

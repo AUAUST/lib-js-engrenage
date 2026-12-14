@@ -2,7 +2,7 @@ import type { Extension } from "#project/config";
 
 /**
  * Contributes the agents' `sync --check` gate step and the sync targets writing
- * `package.json`, then checking its publishing.
+ * `package.json` and its scripts, then checking its publishing.
  */
 export default {
   name: "workflows/sync",
@@ -42,6 +42,18 @@ export default {
           } = await import("#workflows/sync/setup/syncPackageJson.ts");
 
           return syncPackageJson;
+        },
+      },
+      {
+        name: "scripts",
+        stage: "write",
+        produces: ["package.json"],
+        async load() {
+          const {
+            syncPackageScripts,
+          } = await import("#workflows/sync/setup/syncPackageScripts.ts");
+
+          return syncPackageScripts;
         },
       },
       {

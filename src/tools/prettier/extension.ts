@@ -46,6 +46,16 @@ export default {
     },
   },
   contributes: {
+    "package.scripts": [
+      // @debt repeats the `format` command alias of `engrenage prettier` until scripts derive from command contributions (#385)
+      {
+        script: "format",
+        stage: "main",
+        load() {
+          return () => Promise.resolve("engrenage prettier");
+        },
+      },
+    ],
     "vscode.integrations": [prettierIntegration],
     "format.formatters": [
       {

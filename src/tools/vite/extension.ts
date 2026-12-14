@@ -25,6 +25,19 @@ export default {
     },
   },
   contributes: {
+    "package.scripts": [
+      {
+        script: "build",
+        stage: "main",
+        async load() {
+          const {
+            resolveViteBuildCommand,
+          } = await import("#tools/vite/operations/resolveViteBuildCommand.ts");
+
+          return resolveViteBuildCommand;
+        },
+      },
+    ],
     "build.tools": [
       {
         name: vite,

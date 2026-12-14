@@ -89,6 +89,10 @@ const strictUtils = utils({
 export default defineConfig({
   preset: "library",
   visibility: "private",
+  // @debt the catalogue's `ready` runs no generator, so this repository keeps its own, which runs codegen
+  packageScripts: {
+    exclude: ["ready"],
+  },
   github: {
     testShards: 4,
     repositories: {
@@ -123,12 +127,12 @@ export default defineConfig({
     preferred: ["claude"],
     attribution: false,
     gate: {
-      commands: ["pnpm run engrenage run pnpm --check"],
+      commands: ["pnpm engrenage run pnpm --check"],
     },
   },
   generators: {
     codegen: {
-      command: "pnpm run engrenage run codegen",
+      command: "pnpm engrenage run codegen",
       inputs: [
         "src/**",
         "scripts/codegen/**",

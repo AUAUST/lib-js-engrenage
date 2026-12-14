@@ -3,12 +3,15 @@ export { createPackageStep } from "#project/package/setup/createPackageStep.ts";
 // @end
 
 // @barrel operations
+export { createBuildingCommand } from "#project/package/operations/createBuildingCommand.ts";
+export { resolvePackageScripts } from "#project/package/operations/resolvePackageScripts.ts";
 export { resolveVisibility } from "#project/package/operations/resolveVisibility.ts";
 export { writePackageJsonValue } from "#project/package/operations/writePackageJsonValue.ts";
 // @end
 
 // @barrel config/schemas
 export { exposedFilesSchema } from "#project/package/config/schemas/exposedFilesSchema.ts";
+export { packageScriptsSchema } from "#project/package/config/schemas/packageScriptsSchema.ts";
 export { visibilitySchema } from "#project/package/config/schemas/visibilitySchema.ts";
 // @end
 
@@ -33,6 +36,11 @@ export { dependenciesSection } from "#project/package/config/sections/dependenci
 export { licenseSection } from "#project/package/config/sections/licenseSection.ts";
 export { packageJsonPathSection } from "#project/package/config/sections/packageJsonPathSection.ts";
 export { packageJsonSection } from "#project/package/config/sections/packageJsonSection.ts";
+export { packageScriptsSection } from "#project/package/config/sections/packageScriptsSection.ts";
 export { versionSection } from "#project/package/config/sections/versionSection.ts";
 export { visibilitySection } from "#project/package/config/sections/visibilitySection.ts";
+// @end
+
+// @barrel ports
+export type * from "#project/package/ports";
 // @end

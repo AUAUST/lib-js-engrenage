@@ -1,10 +1,14 @@
-import { packageJsonFile } from "#project/package/constants";
+import {
+  packageJsonFile,
+  scriptCommandEntry,
+} from "#project/package/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the `dependencies`, `packageJsonPath`, `packageJson`, `version`,
- * `license` and `visibility` config keys and the package manifest file, whose
- * parts sync targets write.
+ * Owns the `dependencies`, `packageJsonPath`, `packageJson`, `version`, `license`,
+ * `visibility` and `packageScripts` config keys, the package manifest file,
+ * whose parts sync targets write, and the `package.scripts` slot; contributes
+ * the `ci`, `ci:build` and `ready` scripts.
  */
 export default {
   name: "project/package",
@@ -68,6 +72,23 @@ export default {
           return visibilitySection;
         },
       },
+      packageScripts: {
+        scope: "project",
+        input: "packageScripts",
+        async load() {
+          const {
+            packageScriptsSection,
+          } = await import("#project/package/config/sections/packageScriptsSection.ts");
+
+          return packageScriptsSection;
+        },
+      },
+    },
+    slots: {
+      "package.scripts": {
+        stages: ["main", "verify"],
+        entry: scriptCommandEntry,
+      },
     },
     files: {
       "package.json": {
@@ -77,5 +98,49 @@ export default {
         },
       },
     },
+  },
+  contributes: {
+    "package.scripts": [
+      {
+        script: "ci",
+        stage: "main",
+        load() {
+          return () => Promise.resolve("pnpm run ci:check");
+        },
+      },
+      {
+        script: "ci",
+        stage: "verify",
+        async load() {
+          const {
+            createBuildingCommand,
+          } = await import("#project/package/operations/createBuildingCommand.ts");
+
+          return createBuildingCommand("pnpm run ci:build");
+        },
+      },
+      {
+        script: "ci:build",
+        stage: "main",
+        async load() {
+          const {
+            createBuildingCommand,
+          } = await import("#project/package/operations/createBuildingCommand.ts");
+
+          return createBuildingCommand("pnpm run build");
+        },
+      },
+      {
+        script: "ready",
+        stage: "main",
+        load() {
+          return () => {
+            return Promise.resolve(
+              "pnpm install --frozen-lockfile && engrenage sync && pnpm run ci",
+            );
+          };
+        },
+      },
+    ],
   },
 } satisfies Extension;

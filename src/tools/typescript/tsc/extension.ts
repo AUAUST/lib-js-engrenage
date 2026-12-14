@@ -10,6 +10,34 @@ export default {
     installed: typescript,
   },
   contributes: {
+    "package.scripts": [
+      {
+        script: "build",
+        stage: "verify",
+        async load() {
+          const {
+            resolveDistTypecheckCommand,
+          } = await import("#tools/typescript/tsc/operations/resolveDistTypecheckCommand.ts");
+
+          return resolveDistTypecheckCommand;
+        },
+      },
+      // @debt repeats the `typecheck` command alias of `engrenage typecheck` until scripts derive from command contributions (#385)
+      {
+        script: "typecheck",
+        stage: "verify",
+        load() {
+          return () => Promise.resolve("engrenage typecheck");
+        },
+      },
+      {
+        script: "test",
+        stage: "verify",
+        load() {
+          return () => Promise.resolve("engrenage typecheck");
+        },
+      },
+    ],
     "gate.steps": [
       {
         name: "typecheck",

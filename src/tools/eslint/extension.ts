@@ -34,6 +34,32 @@ export default {
     },
   },
   contributes: {
+    "package.scripts": [
+      // @debt repeats the `lint` command alias of `engrenage eslint` until scripts derive from command contributions (#385)
+      {
+        script: "lint",
+        stage: "main",
+        load() {
+          return () => Promise.resolve("engrenage eslint");
+        },
+      },
+      // @debt repeats the `lint:fix` command alias of `engrenage eslint:fix` until scripts derive from command contributions (#385)
+      {
+        script: "lint:fix",
+        stage: "main",
+        load() {
+          return () => Promise.resolve("engrenage eslint:fix");
+        },
+      },
+      // @debt repeats the `lint:suppress` command alias of `engrenage eslint:suppress` until scripts derive from command contributions (#385)
+      {
+        script: "lint:suppress",
+        stage: "main",
+        load() {
+          return () => Promise.resolve("engrenage eslint:suppress");
+        },
+      },
+    ],
     "vscode.integrations": [
       {
         ...eslintIntegration,

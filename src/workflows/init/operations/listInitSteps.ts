@@ -34,7 +34,6 @@ import {
 } from "#tools/vscode";
 import { createConfigFileStep } from "#workflows/init/setup/createConfigFileStep.ts";
 import { createDependencyStep } from "#workflows/init/setup/createDependencyStep.ts";
-import { createScriptsStep } from "#workflows/init/setup/createScriptsStep.ts";
 import type { Step } from "#project/steps";
 
 export function listInitSteps(): Step[] {
@@ -70,6 +69,5 @@ export function listInitSteps(): Step[] {
     createWorkflowsStep(),
     createVscodeExtensionsStep(),
     createVscodeSettingsStep(),
-    createScriptsStep(),
   ];
 }

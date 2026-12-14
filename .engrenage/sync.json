@@ -184,6 +184,7 @@
     "#project/package",
     "#project/package/constants",
     "#project/package/extension",
+    "#project/package/ports",
     "#project/package/types",
     "#project/presets",
     "#project/presets/constants",

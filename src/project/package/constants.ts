@@ -1,3 +1,6 @@
+import { function_, looseObject, picklist, string } from "valibot";
+import type { StandardSchemaV1 } from "@standard-schema/spec";
+
 import { freeze, values } from "@auaust/toolkit/object";
 
 /**
@@ -134,3 +137,13 @@ export const packageTypes = freeze(["module", "commonjs"] as const);
 export const sourceCondition = "source";
 
 export { packageJsonFile } from "#constants";
+
+// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+/**
+ * Validates the entries of the `package.scripts` slot.
+ */
+export const scriptCommandEntry: StandardSchemaV1 = looseObject({
+  script: string(),
+  stage: picklist(["main", "verify"]),
+  load: function_(),
+});

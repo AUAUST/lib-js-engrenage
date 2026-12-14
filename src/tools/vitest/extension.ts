@@ -12,6 +12,49 @@ export default {
     installed: vitest,
   },
   contributes: {
+    "package.scripts": [
+      {
+        script: "build",
+        stage: "verify",
+        async load() {
+          const {
+            resolveDistTestCommand,
+          } = await import("#tools/vitest/operations/resolveDistTestCommand.ts");
+
+          return resolveDistTestCommand;
+        },
+      },
+      {
+        script: "test",
+        stage: "main",
+        load() {
+          return () => Promise.resolve("engrenage vitest");
+        },
+      },
+      {
+        // @debt repeats the `testScript` of `tools/github`, whose CI workflow runs the script
+        script: "ci:test",
+        stage: "main",
+        async load() {
+          const {
+            resolveShardedTestCommand,
+          } = await import("#tools/vitest/operations/resolveShardedTestCommand.ts");
+
+          return resolveShardedTestCommand;
+        },
+      },
+      {
+        script: "coverage",
+        stage: "main",
+        async load() {
+          const {
+            resolveCoverageCommand,
+          } = await import("#tools/vitest/operations/resolveCoverageCommand.ts");
+
+          return resolveCoverageCommand;
+        },
+      },
+    ],
     "gate.steps": [
       {
         name: vitest,

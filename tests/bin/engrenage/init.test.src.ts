@@ -184,9 +184,9 @@ describe("engrenage init", () => {
           "#package.json": "./package.json",
           "#tooling/*": "./tooling/*",
         },
-        scripts: {
+        scripts: expect.objectContaining({
           prepare: "pnpm engrenage link --restore",
-        },
+        }),
         devEngines: {
           runtime: {
             name: "node",
@@ -360,53 +360,6 @@ describe("engrenage init", () => {
       } else {
         expect(packageJson).toHaveProperty("devDependencies.vitest");
       }
-    },
-  );
-
-  test.each(["dependencies", "devDependencies"])(
-    "offers a missing coverage script on re-init with Istanbul in %s",
-    async (dependencies) => {
-      const project = createProject({
-        "package.json": JSON.stringify({
-          name: "project",
-          type: "module",
-          [dependencies]: { "@vitest/coverage-istanbul": "*" },
-        }),
-        "engrenage.config.ts": "export default { agents: { preferred: [] } };\n",
-        ".changeset/config.json": "{}\n",
-      });
-
-      await run("init", "--yes");
-
-      const completed = JSON.parse(project.read("package.json"));
-
-      delete completed.scripts.coverage;
-
-      project.write("package.json", JSON.stringify(completed));
-
-      loadConfig.refresh(project.root);
-
-      vi.clearAllMocks();
-
-      const confirm = vi.fn().mockResolvedValue(true);
-
-      vi.spyOn(prompts, "createPrompter").mockReturnValue({
-        ...prompts.createPrompter({ yes: true }),
-        confirm,
-      });
-
-      await run("init");
-
-      expect(confirm).toHaveBeenCalledWith("Add the standard scripts?", true);
-
-      expect(confirm).not.toHaveBeenCalledWith("Want coverage?", true);
-
-      expect(JSON.parse(project.read("package.json"))).toMatchObject({
-        [dependencies]: { "@vitest/coverage-istanbul": "*" },
-        scripts: { coverage: "engrenage vitest:coverage" },
-      });
-
-      expect(spawnProcess).not.toHaveBeenCalled();
     },
   );
 

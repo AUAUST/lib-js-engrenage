@@ -37,6 +37,7 @@ export default {
       {
         name: "workflows",
         stage: "write",
+        reads: ["package.json"],
         async load() {
           const {
             syncWorkflowFiles,
