@@ -3,15 +3,19 @@ import { mkdirSync, symlinkSync } from "node:fs";
 import { createRequire } from "node:module";
 
 import { build } from "tsdown";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
+
+// @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
+vi.setConfig({ testTimeout: workflowTimeout });
 
 const require = createRequire(import.meta.url);
 
