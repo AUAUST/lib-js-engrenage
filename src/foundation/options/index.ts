@@ -25,9 +25,12 @@ export { createOptionSchema } from "#foundation/options/utils/createOptionSchema
 export { createResolver } from "#foundation/options/utils/createResolver.ts";
 export { describeDefault } from "#foundation/options/utils/describeDefault.ts";
 export { findValueOrigin } from "#foundation/options/utils/findValueOrigin.ts";
+export { isListAdjustment } from "#foundation/options/utils/isListAdjustment.ts";
 export { listDefaults } from "#foundation/options/utils/listDefaults.ts";
+export { listExcludedItems } from "#foundation/options/utils/listExcludedItems.ts";
 export { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
 export { resolveListOption } from "#foundation/options/utils/resolveListOption.ts";
+export { toListItems } from "#foundation/options/utils/toListItems.ts";
 export { unset } from "#foundation/options/utils/unset.ts";
 export { validate } from "#foundation/options/utils/validate.ts";
 // @end

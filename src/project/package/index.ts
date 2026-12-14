@@ -4,6 +4,7 @@ export { createPackageStep } from "#project/package/setup/createPackageStep.ts";
 
 // @barrel operations
 export { createBuildingCommand } from "#project/package/operations/createBuildingCommand.ts";
+export { createDependencyCommand } from "#project/package/operations/createDependencyCommand.ts";
 export { listPackageScripts } from "#project/package/operations/listPackageScripts.ts";
 export { resolvePackageScripts } from "#project/package/operations/resolvePackageScripts.ts";
 export { resolveVisibility } from "#project/package/operations/resolveVisibility.ts";

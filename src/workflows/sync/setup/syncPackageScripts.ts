@@ -1,11 +1,11 @@
-import { isArray, isBoolean, isPlainObject, isString } from "@auaust/toolkit";
+import { isPlainObject } from "@auaust/toolkit";
 import { includes, toArray } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
 import { syncFiles } from "#foundation/blocks";
 import { readJsonValue, writeJsonValue } from "#foundation/json";
-import { resolveListOption, type ManagedListOption } from "#foundation/options";
+import { listExcludedItems, resolveListOption } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants";
 import {
   joinPackageScripts,
@@ -18,27 +18,6 @@ import { explainReservedScript } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
 
 const scriptsLocation: [string] = ["scripts"];
-
-function listExcluded(
-  option: ManagedListOption<string> | undefined,
-): readonly string[] {
-  if (
-    option == null ||
-    isBoolean(option) ||
-    isString(option) ||
-    isArray(option)
-  ) {
-    return [];
-  }
-
-  const { exclude } = option;
-
-  if (exclude === undefined) {
-    return [];
-  }
-
-  return isString(exclude) ? [exclude] : exclude;
-}
 
 function appendedScript(name: string): ListedScript {
   return {
@@ -131,11 +110,11 @@ export async function syncPackageScripts(config: LoadedConfig) {
 
   const commands = joinPackageScripts(catalogue.scripts);
 
-  const excluded = listExcluded(option);
+  const excluded = listExcludedItems(option);
 
   const managed = new Map(
     names.map((name) => {
-      return [name, commands.get(name) ?? `engrenage ${name}`];
+      return [name, commands.get(name) ?? appendedScript(name).command];
     }),
   );
 

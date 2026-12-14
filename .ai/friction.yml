@@ -1703,3 +1703,8 @@ entries:
     tried: loading the repository config in the shared helper
     stopped: dist variant forbids internal aliases the config imports; attribution test links the package unchanged
     created: 2026-12-14T13:00:38Z
+  - id: FR-9bc30a
+    subject: full gate vitest timeouts under concurrent gate
+    tried: pnpm engrenage gate --all while another worktree gate ran
+    stopped: 5 tests timed out at 5000ms; rerun alone passed
+    created: 2026-12-14T13:19:59Z

@@ -71,7 +71,13 @@ export type {
   ToolchainEntry,
   ToolchainNeed,
 } from "#project/languages";
-export type { ResolveCommand, ScriptCommand } from "#project/package";
+export type {
+  ResolveCommand,
+  ResolveScriptSet,
+  ScriptCommand,
+  ScriptSet,
+  SetScript,
+} from "#project/package";
 export type { Prompter, Step, StepContext } from "#project/steps";
 export type { SyncDone, SyncFlags, SyncRun, SyncTarget } from "#project/sync";
 export type { IgnoredFilesResolver, PerFileIgnoreEntry } from "#tools/ruff";

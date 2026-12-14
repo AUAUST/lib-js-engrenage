@@ -1,29 +1,9 @@
-import { isPlainObject, isString } from "@auaust/toolkit";
 import { difference, isNonEmptyArray } from "@auaust/toolkit/array";
-import type { MaybeArray } from "@auaust/toolkit/types";
 
+import { isListAdjustment } from "#foundation/options/utils/isListAdjustment.ts";
+import { toListItems } from "#foundation/options/utils/toListItems.ts";
 import type { WarningReporter } from "#foundation/options/ports";
-import type {
-  ListAdjustment,
-  ListOption,
-  ManagedListOption,
-} from "#foundation/options/types";
-
-function toItems<Item extends string>(
-  value: MaybeArray<Item> | undefined,
-): readonly Item[] {
-  if (value === undefined) {
-    return [];
-  }
-
-  return isString(value) ? [value] : value;
-}
-
-function isAdjustment<Item extends string>(
-  option: ListOption<Item>,
-): option is ListAdjustment<Item> {
-  return isPlainObject(option);
-}
+import type { ListOption, ManagedListOption } from "#foundation/options/types";
 
 function findDuplicates<Item extends string>(items: readonly Item[]): Item[] {
   const seen = new Set<Item>();
@@ -84,12 +64,12 @@ export function resolveListOption<Item extends string>(
     return defaults();
   }
 
-  if (!isAdjustment(option)) {
-    return warnDuplicates(toItems(option), subject, reporter);
+  if (!isListAdjustment(option)) {
+    return warnDuplicates(toListItems(option), subject, reporter);
   }
 
   const base = defaults();
-  const excluded = toItems(option.exclude);
+  const excluded = toListItems(option.exclude);
 
   const unmatched = difference(excluded, base);
 
@@ -101,9 +81,9 @@ export function resolveListOption<Item extends string>(
 
   return warnDuplicates(
     [
-      ...toItems(option.prepend),
+      ...toListItems(option.prepend),
       ...difference(base, excluded),
-      ...toItems(option.append),
+      ...toListItems(option.append),
     ],
     subject,
     reporter,

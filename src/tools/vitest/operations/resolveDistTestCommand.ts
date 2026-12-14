@@ -1,13 +1,10 @@
 import { tsdown } from "#constants";
-import type { LoadedConfig } from "#project/config";
+import { createDependencyCommand } from "#project/package";
 
 /**
  * Tests the package tsdown builds.
  */
-export async function resolveDistTestCommand(
-  config: LoadedConfig,
-): Promise<string | undefined> {
-  const { hasDependency } = await config.resolve("dependencies");
-
-  return hasDependency(tsdown) ? "engrenage vitest:dist" : undefined;
-}
+export const resolveDistTestCommand = createDependencyCommand(
+  tsdown,
+  "engrenage vitest:dist",
+);
