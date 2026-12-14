@@ -24,6 +24,7 @@ async function sync(
   config: string,
   manifest: object = {},
   reporter = createTestReporter(),
+  files: Record<string, string> = {},
 ) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
@@ -32,6 +33,7 @@ async function sync(
       ...manifest,
     }),
     "engrenage.config.ts": `export default ${config};`,
+    ...files,
   });
 
   const resolved = await loadConfig(project.root, { reporter });
@@ -111,5 +113,62 @@ describe("syncPackageScripts", () => {
     });
 
     expect(scripts?.["lint"]).toBe("engrenage eslint");
+  });
+
+  describe("scripts programs", () => {
+    function withProgram(name: string) {
+      return { [`scripts/${name}/program.ts`]: "export default undefined;" };
+    }
+
+    test("writes `engrenage run <name>`, a builtin yielding to its script included", async () => {
+      const scripts = await sync(
+        "{}",
+        {},
+        createTestReporter(),
+        withProgram("clean"),
+      );
+
+      expect(scripts?.["clean"]).toBe("engrenage run clean");
+    });
+
+    test("throws for an install lifecycle name", async () => {
+      await expect(
+        sync("{}", {}, createTestReporter(), withProgram("install")),
+      ).rejects.toThrow(/scripts\.install.*install lifecycle script/u);
+    });
+
+    test("throws for a builtin pnpm runs instead, of a program or appended name", async () => {
+      await expect(
+        sync("{}", {}, createTestReporter(), withProgram("ci")),
+      ).rejects.toThrow(/scripts\.ci.*pnpm's builtin `ci`/u);
+
+      await expect(
+        sync(`{ packageScripts: { append: ["link"] } }`),
+      ).rejects.toThrow(/scripts\.link.*pnpm's builtin `link`/u);
+    });
+
+    test("throws for a program named like a contributed script, naming both", async () => {
+      await expect(
+        sync("{}", {}, createTestReporter(), withProgram("lint")),
+      ).rejects.toThrow(
+        /scripts\.lint is given by tools\/eslint and program scripts\/lint\/program\.ts \(tools\/nexus\)/u,
+      );
+    });
+
+    test("removes a deleted program's script and keeps a hand-written one", async () => {
+      expect(
+        await sync("{}", {
+          scripts: { foo: "engrenage run foo" },
+        }),
+      ).not.toHaveProperty("foo");
+
+      expect(
+        (
+          await sync("{}", {
+            scripts: { foo: "node foo.js" },
+          })
+        )?.["foo"],
+      ).toBe("node foo.js");
+    });
   });
 });

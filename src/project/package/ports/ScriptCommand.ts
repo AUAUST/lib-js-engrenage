@@ -1,12 +1,13 @@
 import type { Lazy } from "#foundation/modules";
 import type { EntryShape } from "#nexus/extensions";
 import type { ResolveCommand } from "#project/package/ports/ResolveCommand.ts";
+import type { ScriptSet } from "#project/package/ports/ScriptSet.ts";
 
 /**
  * A command a package script runs, whose resolver loads only when sync writes
- * the scripts: a script joins its commands with `&&`, its `main` commands
- * before its `verify` ones, each stage in registration order, and is written
- * only when one resolves.
+ * the scripts: a script joins its commands with `&&`, its `main` commands before
+ * its `verify` ones, each stage in registration order, and is written only when
+ * one resolves. The project runs the script as `pnpm run <name>`.
  *
  * @experimental
  */
@@ -24,7 +25,7 @@ export interface ScriptCommand extends EntryShape, Lazy<ResolveCommand> {
 declare global {
   namespace Engrenage {
     interface Slots {
-      "package.scripts": ScriptCommand;
+      "package.scripts": ScriptCommand | ScriptSet;
     }
   }
 }

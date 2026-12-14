@@ -278,8 +278,10 @@ export interface BuiltinConfigInput {
   visibility?: (("public" | "private") | undefined)
   /**
    * Scripts sync writes into `package.json`, each owning its entry: sync overwrites a different value under its name and removes an unlisted entry equal to the value the installed tools give its name.
-   * `false` leaves every script to the file; an `exclude`d name is left as it is; a name no installed tool contributes runs `engrenage <name>`.
-   * @default every script the installed tools contribute
+   * The installed tools contribute their scripts, and one per scripts program, `engrenage run <name>`, run as `pnpm <name>`.
+   * `false` leaves every script to the file; an `exclude`d name is left as it is; a name no installed tool contributes runs `engrenage <name>`, run as `pnpm <name>`.
+   * Sync refuses pnpm's install lifecycle names, and a builtin pnpm runs in place of a script run as `pnpm <name>`.
+   * @default every script the installed tools contribute, scripts programs included
    */
   packageScripts?: (ManagedListOption<string> | undefined)
   /**

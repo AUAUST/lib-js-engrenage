@@ -127,3 +127,132 @@ export const restoreLinksCommand = `engrenage ${linkCommand} --restore`;
 export const unlinkCommand = `engrenage ${linkCommand} --remove`;
 
 export { pnpmWorkspaceFile } from "#constants";
+
+/**
+ * Install lifecycle scripts, which pnpm runs when the package is installed.
+ */
+export const installLifecycleScripts = freeze([
+  "preinstall",
+  "install",
+  "postinstall",
+  "prepare",
+] as const);
+
+/**
+ * The commands of pnpm 12 (`pnpm help --all`), each with its aliases:
+ * `pnpm <name>` runs the builtin over a script of that name, unless
+ * `yieldingBuiltins` lists it.
+ */
+export const pnpmBuiltins = freeze({
+  "access": [],
+  "init": [],
+  "recursive": ["multi", "m"],
+  "add": [],
+  "install": ["i"],
+  "install-test": ["it"],
+  "update": ["up", "upgrade"],
+  "outdated": [],
+  "audit": [],
+  "change": [],
+  "version": [],
+  "lane": [],
+  "bugs": ["issues"],
+  "list": ["ls"],
+  "ll": ["la"],
+  "licenses": ["licences"],
+  "why": [],
+  "view": ["info", "show", "v"],
+  "sbom": [],
+  "whoami": [],
+  "deprecate": [],
+  "undeprecate": [],
+  "unpublish": [],
+  "star": [],
+  "unstar": [],
+  "stars": [],
+  "dist-tag": ["dist-tags"],
+  "ping": [],
+  "doctor": [],
+  "search": ["s", "se", "find"],
+  "rebuild": [],
+  "rb": [],
+  "pack": [],
+  "publish": [],
+  "stage": [],
+  "remove": ["uninstall", "rm", "un", "uni"],
+  "patch": [],
+  "patch-commit": [],
+  "patch-remove": [],
+  "peers": [],
+  "set-script": ["ss"],
+  "test": ["t", "tst"],
+  "run": ["run-script"],
+  "tasks": [],
+  "pipeline": [],
+  "exec": [],
+  "dlx": [],
+  "create": [],
+  "completion": [],
+  "start": [],
+  "stop": [],
+  "restart": [],
+  "find-hash": [],
+  "runtime": ["rt"],
+  "env": [],
+  "shim": [],
+  "bin": [],
+  "clean": [],
+  "purge": [],
+  "ci": ["clean-install", "ic", "install-clean"],
+  "root": [],
+  "prefix": [],
+  "config": ["c"],
+  "get": [],
+  "set": [],
+  "pkg": [],
+  "pack-app": [],
+  "store": [],
+  "cache": [],
+  "cat-file": [],
+  "cat-index": [],
+  "ignored-builds": [],
+  "approve-builds": [],
+  "permissions": [],
+  "approve": [],
+  "link": ["ln"],
+  "import": [],
+  "dedupe": [],
+  "deploy": [],
+  "prune": [],
+  "fetch": [],
+  "unlink": ["dislink"],
+  "docs": ["home"],
+  "repo": [],
+  "self-update": [],
+  "setup": [],
+  "login": ["adduser"],
+  "team": [],
+  "owner": ["owners"],
+  "logout": [],
+  "with": [],
+  "edit": [],
+  "profile": [],
+  "token": [],
+  "xmas": [],
+  "help": [],
+} as const);
+
+/**
+ * Builtins of `pnpmBuiltins` that a script of the same name runs through: the
+ * builtin runs that script, or the script takes precedence over it. None of
+ * their aliases yields.
+ */
+export const yieldingBuiltins = freeze([
+  "test",
+  "start",
+  "stop",
+  "restart",
+  "clean",
+  "purge",
+  "tasks",
+] as const);

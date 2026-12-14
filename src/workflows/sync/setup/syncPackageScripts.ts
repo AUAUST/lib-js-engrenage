@@ -7,7 +7,14 @@ import { syncFiles } from "#foundation/blocks";
 import { readJsonValue, writeJsonValue } from "#foundation/json";
 import { resolveListOption, type ManagedListOption } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants";
-import { resolvePackageScripts, writePackageJsonValue } from "#project/package";
+import {
+  joinPackageScripts,
+  listPackageScripts,
+  writePackageJsonValue,
+  type ListedScript,
+  type ScriptCatalogue,
+} from "#project/package";
+import { explainReservedScript } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
 
 const scriptsLocation: [string] = ["scripts"];
@@ -33,6 +40,48 @@ function listExcluded(
   return isString(exclude) ? [exclude] : exclude;
 }
 
+function appendedScript(name: string): ListedScript {
+  return {
+    script: name,
+    command: `engrenage ${name}`,
+    promise: "pnpm <name>",
+    origin: "`packageScripts`",
+  };
+}
+
+function refuseReservedNames(
+  names: readonly string[],
+  { scripts }: ScriptCatalogue,
+): void {
+  for (const name of names) {
+    const listed = scripts.filter(({ script }) => script === name);
+
+    for (const { promise, origin } of listed.length > 0
+      ? listed
+      : [appendedScript(name)]) {
+      const reason = explainReservedScript(name, promise);
+
+      if (reason !== undefined) {
+        throw new Error(
+          `scripts.${name}, given by ${origin}: ${reason}; rename it or keep it out of \`packageScripts\``,
+        );
+      }
+    }
+  }
+}
+
+function isStale(
+  name: string,
+  value: unknown,
+  commands: ReadonlyMap<string, string>,
+  { runners }: ScriptCatalogue,
+): boolean {
+  return (
+    value === commands.get(name) ||
+    runners.some((runner) => value === `${runner} ${name}`)
+  );
+}
+
 function readScripts(content: string, path: string): Record<string, unknown> {
   const scripts = readJsonValue(content, path, scriptsLocation);
 
@@ -52,19 +101,24 @@ function readScripts(content: string, path: string): Record<string, unknown> {
  * contributions or as `engrenage <name>` for a name none contributes, reporting
  * each different value it overwrites, and removes each other entry equal to the
  * value the contributions give its name, unless excluded.
+ *
+ * @throws When a managed name is one pnpm reserves against how the project runs
+ * it, or a script set's script is given more than once.
  */
 export async function syncPackageScripts(config: LoadedConfig) {
   const { context } = config;
 
   const option = await config.resolve("packageScripts");
 
-  const catalogue = option === false
-    ? new Map<string, string>()
-    : await resolvePackageScripts(config);
+  const catalogue: ScriptCatalogue = option === false
+    ? { scripts: [], runners: [] }
+    : await listPackageScripts(config);
 
   const names = resolveListOption(
     option,
-    () => toArray(catalogue.keys()),
+    () => {
+      return toArray(new Set(catalogue.scripts.map(({ script }) => script)));
+    },
     "packageScripts",
     context.reporter,
   );
@@ -73,11 +127,15 @@ export async function syncPackageScripts(config: LoadedConfig) {
     return;
   }
 
+  refuseReservedNames(names, catalogue);
+
+  const commands = joinPackageScripts(catalogue.scripts);
+
   const excluded = listExcluded(option);
 
   const managed = new Map(
     names.map((name) => {
-      return [name, catalogue.get(name) ?? `engrenage ${name}`];
+      return [name, commands.get(name) ?? `engrenage ${name}`];
     }),
   );
 
@@ -121,7 +179,7 @@ export async function syncPackageScripts(config: LoadedConfig) {
             if (
               !managed.has(name) &&
               !includes(excluded, name) &&
-              current[name] === catalogue.get(name)
+              isStale(name, current[name], commands, catalogue)
             ) {
               written = writeJsonValue(
                 written,

@@ -92,7 +92,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ lefthook  Configure local Git hooks.
 │  ├─ metalbrain*{claude*}  Engrenage's wrapper around metalbrain: the agents config section, init steps, sync targets and the host checks agent hooks call.  [debt: Wraps metalbrain beyond the agent setup engrenage syncs, such as the host checks agent hooks call, only because metalbrain lives here by an earlier decision outside engrenage's Compass.]
 │  │  └─ claude*  Engrenage's Claude glue: Claude's init steps, settings sync and word-cap check.
-│  ├─ nexus  Engrenage's wrapper around nexus: the config each run resolves once with its configured debug, the scripts programs' layout and command source, and the stale-barrel explanation its programs run with.
+│  ├─ nexus  Engrenage's wrapper around nexus: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
 │  ├─ pnpm*  Configure package management and dependency policies.
 │  ├─ prettier*  Configure code formatting.
 │  ├─ pytest  Test Python code with pytest: the `pytest` command, its toolchain entry, gate step, synced `pytest.toml`, cache, and the Ruff rules its idioms break on the files it collects.

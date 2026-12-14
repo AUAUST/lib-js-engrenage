@@ -120,6 +120,8 @@ taps:
   - {id: FR-990e2d, at: 2026-12-14T11:39:06Z, note: sync loads barrel before regenerating}
   - {id: FR-ebc3e0, at: 2026-12-14T11:55:47Z, note: issue check refuses owner/repo#n refs}
   - {id: FR-ebc3e0, at: 2026-12-14T12:16:20Z, note: issue check reference form}
+  - {id: FR-c2b9e6, at: 2026-12-14T12:40:25Z, note: issue check reference form}
+  - {id: FR-990e2d, at: 2026-12-14T12:40:26Z, note: sync refuses new barrel export}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1691,3 +1693,8 @@ entries:
     tried: shared createScriptCommand helper loaded from project/package in tool extensions
     stopped: extension-imports lint; inline constant resolvers and per-domain operations
     created: 2026-12-14T12:16:15Z
+  - id: FR-3b4e02
+    subject: toolkit includes rejects wider value
+    tried: includes(constTuple, string)
+    stopped: NoInfer literal param; used Array.some
+    created: 2026-12-14T12:40:21Z

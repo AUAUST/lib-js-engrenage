@@ -4,6 +4,7 @@ export { createPackageStep } from "#project/package/setup/createPackageStep.ts";
 
 // @barrel operations
 export { createBuildingCommand } from "#project/package/operations/createBuildingCommand.ts";
+export { listPackageScripts } from "#project/package/operations/listPackageScripts.ts";
 export { resolvePackageScripts } from "#project/package/operations/resolvePackageScripts.ts";
 export { resolveVisibility } from "#project/package/operations/resolveVisibility.ts";
 export { writePackageJsonValue } from "#project/package/operations/writePackageJsonValue.ts";
@@ -19,6 +20,7 @@ export { visibilitySchema } from "#project/package/config/schemas/visibilitySche
 export { compareVersions } from "#project/package/utils/compareVersions.ts";
 export { createPackageJson } from "#project/package/utils/createPackageJson.ts";
 export { createScopeFields } from "#project/package/utils/createScopeFields.ts";
+export { joinPackageScripts } from "#project/package/utils/joinPackageScripts.ts";
 export { parseVersion } from "#project/package/utils/parseVersion.ts";
 export { readDeclaredVersion } from "#project/package/utils/readDeclaredVersion.ts";
 export { readProjectPnpmMajor } from "#project/package/utils/readProjectPnpmMajor.ts";
