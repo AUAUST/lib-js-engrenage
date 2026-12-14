@@ -434,37 +434,16 @@ describe("createTsdownConfig", () => {
     });
   });
 
-  test("adds the source condition only when the project enables source exports", async () => {
-    const disabled = await createTsdownConfig(
-      await loadConfig(createProject().root),
-      {
-        ci: false,
-      },
-    );
-
-    expect(disabled.exports).not.toHaveProperty("devExports");
-
-    expect(disabled.exports).toHaveProperty("bin", false);
-
-    expect(
-      await createTsdownConfig(
-        await loadConfig(
-          createProject({
-            config: {
-              build: { sourceExports: true },
-            },
-          }).root,
-        ),
-        {
-          ci: false,
-        },
-      ),
-    ).toMatchObject({
-      exports: {
-        devExports: "source",
-        bin: false,
-      },
+  test("exposes no source condition beside the built exports", async () => {
+    const {
+      exports,
+    } = await createTsdownConfig(await loadConfig(createProject().root), {
+      ci: false,
     });
+
+    expect(exports).not.toHaveProperty("devExports");
+
+    expect(exports).toHaveProperty("bin", false);
   });
 
   test("drops JSDoc from JavaScript output only when shipping declarations", async () => {

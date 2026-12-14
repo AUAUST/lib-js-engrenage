@@ -1698,3 +1698,8 @@ entries:
     tried: includes(constTuple, string)
     stopped: NoInfer literal param; used Array.some
     created: 2026-12-14T12:40:21Z
+  - id: FR-e2d958
+    subject: linkSourcePackage dist variant
+    tried: loading the repository config in the shared helper
+    stopped: dist variant forbids internal aliases the config imports; attribution test links the package unchanged
+    created: 2026-12-14T13:00:38Z

@@ -8,9 +8,10 @@ import {
   resolveWithin,
 } from "#foundation/filesystem";
 import { buildSourcesFile } from "#project/build/constants";
-import { digestSources } from "#project/build/operations/digestSources.ts";
 import type { BuildRecord } from "#project/build/apis";
-import type { Directory, File } from "#types";
+import type { SourceHistory } from "#project/build/ports";
+import type { BuildSourcesRecord } from "#project/build/types";
+import type { Directory, File, Files } from "#types";
 
 async function isFile(path: string) {
   try {
@@ -26,18 +27,42 @@ async function isFile(path: string) {
   }
 }
 
+async function describeRevision(
+  root: Directory,
+  sources: Files,
+  history: SourceHistory,
+): Promise<Omit<BuildSourcesRecord, "sources">> {
+  const commit = await history.readHead(root);
+
+  if (commit === undefined) {
+    return {};
+  }
+
+  const consumed = new Set(sources);
+
+  const changed = await history.listUncommitted(root);
+
+  const uncommitted = changed.some((file) => {
+    return consumed.has(file);
+  });
+
+  return { commit, uncommitted };
+}
+
 /**
- * Records the files under `root` a build consumed, with their digest, in the
- * project's unpublished state, so a later run can tell whether the output still
- * matches them. Module IDs outside `root` or naming no file, such as virtual
- * modules, are left out.
+ * Records the files under `root` a build consumed, the commit it ran at and
+ * whether any held uncommitted changes, so a later run can tell whether the
+ * output matches the committed sources. Module IDs outside `root` or naming no
+ * file, such as virtual modules, are left out.
  */
 export function createBuildSources({
   root,
   inputs,
+  history,
 }: {
   root: Directory;
   inputs: readonly File[];
+  history: SourceHistory;
 }): BuildRecord {
   const consumed = new Set<string>(inputs);
 
@@ -74,15 +99,14 @@ export function createBuildSources({
 
     const sources = candidates.filter((_source, index) => present[index]);
 
+    const written: BuildSourcesRecord = {
+      sources,
+      ...(await describeRevision(root, sources, history)),
+    };
+
     await mkdir(dirname(record), { recursive: true });
 
-    await writeFile(
-      record,
-      JSON.stringify({
-        sources,
-        digest: await digestSources(root, sources),
-      }),
-    );
+    await writeFile(record, JSON.stringify(written));
   }
 
   return {

@@ -8,6 +8,7 @@ import { packageJsonFile } from "#constants";
 import { isMissingError, readJsonFile } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { checkBuildSources } from "#project/build";
+import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
 import { modulesDirectory } from "#tools/pnpm/constants";
 import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
@@ -29,10 +30,6 @@ async function readInstalledVersion(root: Directory, name: string) {
 
     throw error;
   }
-}
-
-async function isStale(directory: Directory) {
-  return (await checkBuildSources(directory)) !== "fresh";
 }
 
 async function listPeerMismatches(
@@ -65,8 +62,8 @@ async function listPeerMismatches(
 
 /**
  * The state of every link `root` records: whether its checkout still exists,
- * whether its symlink and executables still point at it, whether the checkout's
- * build is older than its sources or unrecorded, and the peer dependencies `root`
+ * whether its symlink and executables still point at it, how the checkout's
+ * build stands against its committed sources, and the peer dependencies `root`
  * installs at another version than the checkout.
  */
 export async function listLinks(root: Directory): Promise<LinkState[]> {
@@ -82,15 +79,15 @@ export async function listLinks(root: Directory): Promise<LinkState[]> {
           directory,
           present,
           holds,
-          stale: false,
+          build: undefined,
           peers: [],
         };
       }
 
       const manifest = await readPackageManifest(directory);
 
-      const [stale, peers] = await Promise.all([
-        isStale(directory),
+      const [build, peers] = await Promise.all([
+        checkBuildSources(directory, gitSourceHistory),
         listPeerMismatches(root, directory, manifest.peerDependencies ?? {}),
       ]);
 
@@ -99,7 +96,7 @@ export async function listLinks(root: Directory): Promise<LinkState[]> {
         directory,
         present,
         holds,
-        stale,
+        build,
         peers,
       };
     }),

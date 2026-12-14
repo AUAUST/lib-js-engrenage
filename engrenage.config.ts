@@ -184,9 +184,6 @@ export default defineConfig({
       purpose: "Vitest suites run in Node against the source and the built package, mirroring the environments they test.",
     },
   },
-  build: {
-    sourceExports: true,
-  },
   typescript: {
     tsconfig: {
       extends: ["./data/tsconfig/library.json"],

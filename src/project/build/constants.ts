@@ -15,8 +15,8 @@ import type { File } from "#types";
 export const emittedManifestFile = "emitted.json";
 
 /**
- * Record of the sources the last build read and their digest, telling whether
- * that build is stale.
+ * Record of the sources the last build read and the commit it ran at, telling
+ * whether that build is stale.
  */
 export const buildSourcesFile = `${stateDirectory}/build-sources.json` satisfies File;
 

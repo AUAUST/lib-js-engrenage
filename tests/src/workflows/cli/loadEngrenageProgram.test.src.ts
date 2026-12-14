@@ -5,9 +5,9 @@ import { promisify } from "node:util";
 import { object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { createBuildSources } from "#project/build/factories/createBuildSources.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createBuiltCheckout } from "#tests/helpers/createBuiltCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadEngrenageProgram } from "#workflows/cli";
 
@@ -83,7 +83,7 @@ function run(): Promise<never> {
 }
 
 function createExecutable(copy: string) {
-  return `import { command } from ${JSON.stringify(surfaces.nexus)};
+  return `import { command, getRunContext } from ${JSON.stringify(surfaces.nexus)};
 import { launch } from ${JSON.stringify(surfaces.launch)};
 import { loadEngrenageProgram } from ${JSON.stringify(surfaces.workflows)};
 
@@ -96,7 +96,18 @@ function print(name) {
 
 await launch(() => loadEngrenageProgram("cli", import.meta.url, async () => {
   return {
-    root: command({ name: "cli", subcommands: [print("link"), print("other")] }),
+    root: command({
+      name: "cli",
+      subcommands: [
+        print("link"),
+        print("other"),
+        command({
+          name: "configured",
+          options: [async () => () => (getRunContext(), [])],
+          action: () => Promise.resolve(() => console.log(${JSON.stringify(copy)})),
+        }),
+      ],
+    }),
     linkManagement: [["link"]],
   };
 }), { compileCache: false });
@@ -108,17 +119,15 @@ async function runInstalled(
   linked: boolean,
   { command = "other", stale = false } = {},
 ) {
-  const checkout = createTemporaryProject({
-    "package.json": manifest,
-    "src/index.ts": "export {};\n",
-    "dist/index.mjs": "export {};\n",
-    "dist/bin/cli.mjs": createExecutable("checkout build"),
-  });
-
-  await createBuildSources({
-    root: checkout.root,
-    inputs: ["package.json", "src/index.ts"],
-  }).write();
+  const { checkout, commit } = await createBuiltCheckout(
+    {
+      "package.json": manifest,
+      "src/index.ts": "export {};\n",
+      "dist/index.mjs": "export {};\n",
+      "dist/bin/cli.mjs": createExecutable("checkout build"),
+    },
+    ["package.json", "src/index.ts"],
+  );
 
   const consumer = createTemporaryProject({
     "package.json": JSON.stringify({ name: "app", type: "module" }),
@@ -142,6 +151,8 @@ async function runInstalled(
 
   if (stale) {
     checkout.write("src/index.ts", "export const changed = true;\n");
+
+    commit();
   }
 
   const { stdout, stderr } = await execute(
@@ -264,7 +275,30 @@ describe("loadEngrenageProgram", () => {
       expect(printed).toBe("");
 
       expect(stderr).toContain(
-        `The build of the checkout ${checkout.root} linked to fixture is older than its sources, so this run stops before running stale code: run \`pnpm build\` in it, or \`engrenage link --remove fixture\` to run the installed package`,
+        `The build of the checkout ${checkout.root} linked to fixture, from commit `,
+      );
+
+      expect(stderr).toContain(
+        "run `pnpm build` in it, or `engrenage link --remove fixture` to run the installed package",
+      );
+
+      expect(stderr).not.toContain("    at ");
+    },
+  );
+
+  test(
+    "reports a stale linked checkout without a stack trace for a command whose options read the run context",
+    { timeout: binaryTimeout },
+    async () => {
+      const {
+        printed,
+        stderr,
+      } = await runInstalled(true, { command: "configured", stale: true });
+
+      expect(printed).toBe("");
+
+      expect(stderr).toContain(
+        "is older than its sources committed up to HEAD",
       );
 
       expect(stderr).not.toContain("    at ");

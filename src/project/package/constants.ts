@@ -137,12 +137,6 @@ export const publishAccess = freeze(values(accessByVisibility));
  */
 export const packageTypes = freeze(["module", "commonjs"] as const);
 
-/**
- * Export condition under which a package's entries resolve to their sources,
- * in place of their build.
- */
-export const sourceCondition = "source";
-
 export { packageJsonFile } from "#constants";
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type

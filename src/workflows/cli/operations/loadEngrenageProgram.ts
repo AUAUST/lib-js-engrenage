@@ -51,23 +51,25 @@ async function reportLoadFailure(
 // @debt resolves the process's arguments a second time, beside the run's own resolution, and reads `process.argv` apart from the argv the run takes
 /**
  * Whether every invocation of the process's arguments resolves, in `declaration`,
- * to one of the command paths `paths`.
+ * to one of the command paths `paths`; an invocation failing to resolve, such as
+ * one whose options read the run context, is none of them.
  */
 async function invokesOnly(
   declaration: ProgramDeclaration,
   paths: readonly CommandPath[],
 ): Promise<boolean> {
-  const resolutions = await Promise.all(
+  const resolutions = await Promise.allSettled(
     splitInvocations(process.argv.slice(2)).map((args) => {
       return resolveInvocation(declaration, args);
     }),
   );
 
-  return resolutions.every((resolution) => {
+  return resolutions.every((settled) => {
     return (
-      resolution.kind === "invocation" &&
+      settled.status === "fulfilled" &&
+      settled.value.kind === "invocation" &&
       paths.some((path) => {
-        return equals(path, resolution.path);
+        return equals(path, settled.value.path);
       })
     );
   });

@@ -54,3 +54,7 @@ export type * from "#tools/git/ports";
 // @barrel types
 export type * from "#tools/git/types";
 // @end
+
+// @barrel adapters
+export { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
+// @end

@@ -1,16 +1,13 @@
 import { getRunContext } from "#nexus/cli";
 import {
+  describeLinkedBuild,
   findLinksRoot,
   linkCheckout,
   listLinks,
   restoreLinks,
   unlinkCheckout,
 } from "#tools/pnpm";
-import {
-  rebuildCommand,
-  restoreLinksCommand,
-  unlinkCommand,
-} from "#tools/pnpm/constants";
+import { restoreLinksCommand, unlinkCommand } from "#tools/pnpm/constants";
 import { loadValidatedConfig } from "#workflows/config";
 import type { LoadedConfig } from "#project/config";
 
@@ -39,7 +36,7 @@ async function list(root: string) {
     return void reporter.log("No linked checkout.");
   }
 
-  for (const { short, directory, present, holds, stale, peers } of links) {
+  for (const { short, directory, present, holds, build, peers } of links) {
     reporter.log(`${short}: ${directory}`);
 
     if (!present) {
@@ -52,10 +49,12 @@ async function list(root: string) {
       );
     }
 
-    if (stale) {
-      reporter.warn(
-        `${short}: the checkout's build is older than its sources: run \`${rebuildCommand}\` in it`,
-      );
+    const blocked = build === undefined
+      ? undefined
+      : describeLinkedBuild({ short, directory }, build);
+
+    if (blocked !== undefined) {
+      reporter.warn(`${short}: ${blocked}`);
     }
 
     for (const { name, installed, linked } of peers) {

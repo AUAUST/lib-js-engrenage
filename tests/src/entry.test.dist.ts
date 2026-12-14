@@ -76,10 +76,10 @@ test("the bin restores and runs a link to this checkout with no optional peer in
       "--import",
       hookImport,
       join(packageRoot, manifest.publishConfig.bin.engrenage),
-      "--version",
+      "link",
     ],
     { cwd: consumer.root },
   );
 
-  expect(stdout.trim()).toBe(manifest.version);
+  expect(stdout).toContain(`engrenage: ${packageRoot}`);
 });

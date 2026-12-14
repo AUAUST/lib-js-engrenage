@@ -13,7 +13,6 @@ export { buildToolNameSchema } from "#project/build/config/schemas/buildToolName
 
 // @barrel operations
 export { checkBuildSources } from "#project/build/operations/checkBuildSources.ts";
-export { digestSources } from "#project/build/operations/digestSources.ts";
 // @end
 
 // @barrel factories

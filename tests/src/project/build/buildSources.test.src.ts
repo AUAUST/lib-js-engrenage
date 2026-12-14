@@ -4,76 +4,112 @@ import { describe, expect, test } from "vitest";
 
 import { createBuildSources } from "#project/build/factories/createBuildSources.ts";
 import { checkBuildSources } from "#project/build/operations/checkBuildSources.ts";
+import { createBuiltCheckout } from "#tests/helpers/createBuiltCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
 
-async function recordBuild() {
-  const project = createTemporaryProject({
-    "package.json": "{}\n",
-    "src/a.ts": "export const a = 1;\n",
-    "src/b.ts": "export const b = 2;\n",
-  });
-
-  const record = createBuildSources({
-    root: project.root,
-    inputs: ["package.json"],
-  });
-
-  record.add([
-    project.resolve("src/a.ts"),
-    project.resolve("src/b.ts"),
-    "\0virtual",
-    project.resolve("src/missing.d.ts"),
-  ]);
-
-  await record.write();
+async function createBuild() {
+  const built = await createBuiltCheckout(
+    {
+      "package.json": "{}\n",
+      "src/a.ts": "export const a = 1;\n",
+      "notes.md": "notes\n",
+    },
+    ["package.json", "src/a.ts"],
+  );
 
   return {
-    project,
+    ...built,
     check() {
-      return checkBuildSources(project.root);
+      return checkBuildSources(built.checkout.root, gitSourceHistory);
     },
   };
 }
 
 describe("build sources", () => {
-  test("stays fresh until a consumed source changes, whatever its time", async () => {
-    const { project, check } = await recordBuild();
+  test("ignore an uncommitted edit made after the build, until it is committed", async () => {
+    const { checkout, commit, check } = await createBuild();
 
-    expect(await check()).toBe("fresh");
+    checkout.write("src/a.ts", "export const a = 2;\n");
 
-    project.write("src/b.ts", "export const b = 2;\n");
+    expect(await check()).toEqual({ kind: "fresh" });
 
-    expect(await check()).toBe("fresh");
+    commit();
 
-    project.write("src/b.ts", "export const b = 3;\n");
-
-    expect(await check()).toBe("stale");
+    expect(await check()).toEqual({
+      kind: "outdated",
+      commit: expect.any(String),
+      head: expect.any(String),
+    });
   });
 
-  test("reads a removed source as stale and a missing record as unrecorded", async () => {
-    const { project, check } = await recordBuild();
+  test("stay fresh past a commit changing no consumed source", async () => {
+    const { checkout, commit, check } = await createBuild();
 
-    rmSync(project.resolve("src/a.ts"));
+    checkout.write("notes.md", "more notes\n");
 
-    expect(await check()).toBe("stale");
+    commit();
 
-    rmSync(project.resolve(".engrenage/build-sources.json"));
-
-    expect(await check()).toBe("unrecorded");
+    expect(await check()).toEqual({ kind: "fresh" });
   });
 
-  test("writes no record for a failed build", async () => {
+  test("block a build made from an uncommitted source edit", async () => {
+    const { checkout, build, check } = await createBuild();
+
+    checkout.write("src/a.ts", "export const a = 2;\n");
+
+    await build();
+
+    expect(await check()).toEqual({
+      kind: "uncommitted",
+      commit: expect.any(String),
+    });
+  });
+
+  test("read a record without a commit, or none, as unrecorded", async () => {
+    const { checkout, check } = await createBuild();
+
+    checkout.write(
+      ".engrenage/build-sources.json",
+      JSON.stringify({ sources: ["src/a.ts"], digest: "0" }),
+    );
+
+    expect(await check()).toEqual({ kind: "unrecorded" });
+
+    rmSync(checkout.resolve(".engrenage/build-sources.json"));
+
+    expect(await check()).toEqual({ kind: "unrecorded" });
+  });
+
+  test("record no commit outside a repository, nor anything for a failed build", async () => {
     const project = createTemporaryProject({ "src/a.ts": "" });
 
     const record = createBuildSources({
       root: project.root,
-      inputs: [],
+      inputs: ["src/a.ts"],
+      history: gitSourceHistory,
     });
-
-    record.fail();
 
     await record.write();
 
-    expect(await checkBuildSources(project.root)).toBe("unrecorded");
+    expect(await checkBuildSources(project.root, gitSourceHistory)).toEqual({
+      kind: "unrecorded",
+    });
+
+    const { checkout, check } = await createBuild();
+
+    const failed = createBuildSources({
+      root: checkout.root,
+      inputs: ["src/a.ts"],
+      history: gitSourceHistory,
+    });
+
+    await failed.removePrevious();
+
+    failed.fail();
+
+    await failed.write();
+
+    expect(await check()).toEqual({ kind: "unrecorded" });
   });
 });

@@ -41,3 +41,12 @@ entries:
     leads:
       - "Walk of #1213, 2026-12-09: pnpm install --offline in a worktree failed on pnpm 12.26.0 platform binaries missing from the lockfile"
     created: 2026-12-09T11:55:20Z
+  - id: BL-af1c7f
+    title: A linked build bundling a dependency stays fresh when a commit changes only the lockfile
+    sites:
+      - src/project/build/operations/checkBuildSources.ts
+    want: A dependency change committed after the build blocks linked runs as a source change does
+    facts:
+      - "the freshness check diffs consumed sources between the build's commit and HEAD through git; source: checkBuildSources.ts"
+      - "bundled dependencies such as @auaust/toolkit are consumed from node_modules, which git ignores; source: build-sources.json lists node_modules paths"
+    created: 2026-12-14T13:00:35Z

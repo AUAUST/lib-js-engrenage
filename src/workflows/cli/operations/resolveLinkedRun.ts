@@ -14,7 +14,14 @@ import { createReporter } from "#nexus/reports";
 import { detectPrinter } from "#nexus/scenarios";
 import { checkBuildSources } from "#project/build";
 // @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
-import { readLinks, restoreLinks, type Link, type Links } from "#tools/pnpm";
+import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
+import {
+  describeLinkedBuild,
+  readLinks,
+  restoreLinks,
+  type Link,
+  type Links,
+} from "#tools/pnpm";
 import { rebuildCommand, unlinkCommand } from "#tools/pnpm/constants";
 import type { Directory } from "#types";
 import type { LinkedRun } from "#workflows/cli/types";
@@ -75,24 +82,17 @@ async function findCheckoutExecutable(
   return pathToFileURL(target).href;
 }
 
-// @debt digests every source the build consumed on each run, and twice when the run defers to the checkout's executable, which checks again
+// @debt checks the build on each run, and twice when the run defers to the checkout's executable, which checks again
 async function checkFreshBuild(
   checkout: string,
   [short, { directory }]: readonly [string, Link],
 ) {
-  const state = await checkBuildSources(checkout);
+  const blocked = describeLinkedBuild(
+    { short, directory },
+    await checkBuildSources(checkout, gitSourceHistory),
+  );
 
-  if (state === "unrecorded") {
-    return new Error(
-      `The checkout ${directory} linked to ${short} has no record of the sources its build consumed, so its build may be stale: ${describeFixes(short)}`,
-    );
-  }
-
-  if (state === "stale") {
-    return new Error(
-      `The build of the checkout ${directory} linked to ${short} is older than its sources, so this run stops before running stale code: ${describeFixes(short)}`,
-    );
-  }
+  return blocked === undefined ? undefined : new Error(blocked);
 }
 
 async function findLinkedPackage(manifest: string, links: Links) {
@@ -111,9 +111,9 @@ async function findLinkedPackage(manifest: string, links: Links) {
  * finds its executable to run in place of this other copy.
  *
  * @returns `run` to run this copy's program, `defer` with the checkout
- * executable's URL to run instead, or `blocked` with the error naming the fix
- * when the checkout's build is older than its sources, unrecorded or lacks the
- * running executable's file.
+ * executable's URL to run instead, or `blocked` with the error naming the fix when
+ * the checkout's build is older than its committed sources, ran on uncommitted
+ * changes to them, is unrecorded or lacks the running executable's file.
  */
 export async function resolveLinkedRun(
   executableUrl: string,

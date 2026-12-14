@@ -18,7 +18,6 @@ import {
   resolveEntriesRuntime,
   resolveEnvironmentTsconfig,
 } from "#project/environments";
-import { sourceCondition } from "#project/package/constants";
 import { listImportedScopes } from "#project/structure";
 import { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema.ts";
 import {
@@ -141,13 +140,7 @@ export async function createTsdownConfig(
     );
   }
 
-  const {
-    typed,
-    sourcemap,
-    clean,
-    minify,
-    sourceExports,
-  } = await config.resolve("build");
+  const { typed, sourcemap, clean, minify } = await config.resolve("build");
 
   const outDir = await config.resolve("build.outDir");
 
@@ -216,11 +209,6 @@ export async function createTsdownConfig(
     exports: {
       enabled: true,
       bin: false,
-      ...(sourceExports
-        ? {
-            devExports: sourceCondition,
-          }
-        : {}),
       packageJson: false,
       exclude: keys(bins),
       customExports,

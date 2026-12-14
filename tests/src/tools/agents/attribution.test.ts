@@ -7,7 +7,7 @@ import { syncAgentFiles } from "@auaust/engrenage/metalbrain";
 import { syncClaudeSettings } from "@auaust/engrenage/metalbrain/claude";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
 
 const hidden = {
   commit: "",
@@ -29,7 +29,10 @@ function createProject(
     ...files,
   });
 
-  linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
+  linkPackage(
+    "@auaust/engrenage",
+    project.resolve("node_modules/@auaust/engrenage"),
+  );
 
   return project;
 }

@@ -433,3 +433,8 @@ entries:
     happened: reduction pass 0835514db cut conditions and scopes while condensing lists
     expected: each cut keeps every condition, exception and scope
     created: 2026-12-11T09:56:19Z
+  - id: IL-b84f6f
+    subject: worker continued past thoroughness warning
+    happened: redesigned test helper twice after warning
+    expected: list remaining work; stop on fixes rejected twice
+    created: 2026-12-14T13:06:17Z

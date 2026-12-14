@@ -87,13 +87,6 @@ export const buildSchema = declareObject(
         },
       },
     }),
-    sourceExports: declare(boolean(), {
-      description: [
-        "Whether tsdown adds a `source` export condition resolving each entry to its source file, for tools that load the package from its sources.",
-        "The published manifest keeps only the built files, through `publishConfig.exports`, which pnpm honors and npm ignores.",
-      ],
-      optional: { value: false },
-    }),
   },
   {
     optional: true,

@@ -1,4 +1,4 @@
-import { array, looseObject, string } from "valibot";
+import { array, boolean, looseObject, optional, string } from "valibot";
 
 import {
   isMissingError,
@@ -7,16 +7,22 @@ import {
 } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
 import { buildSourcesFile } from "#project/build/constants";
-import { digestSources } from "#project/build/operations/digestSources.ts";
-import type { BuildSourcesState } from "#project/build/types";
+import type { SourceHistory } from "#project/build/ports";
+import type {
+  BuildSourcesRecord,
+  BuildSourcesState,
+} from "#project/build/types";
 import type { Directory } from "#types";
 
 const recordSchema = looseObject({
   sources: array(string()),
-  digest: string(),
+  commit: optional(string()),
+  uncommitted: optional(boolean()),
 });
 
-async function readRecord(path: string) {
+async function readRecord(
+  path: string,
+): Promise<BuildSourcesRecord | undefined> {
   try {
     return validate(recordSchema, await readJsonFile(path), path);
   } catch (error) {
@@ -29,28 +35,46 @@ async function readRecord(path: string) {
 }
 
 /**
- * Whether the build of the project at `root` still matches the sources its record
- * lists, comparing their contents: `"unrecorded"` without a record, `"stale"`
- * once a listed source changed or disappeared.
+ * How the build of the project at `root` stands against the sources its record
+ * lists: built from uncommitted changes to them, or older than a commit up to
+ * the checkout's HEAD changing them, blocks; changes left uncommitted after
+ * the build never do.
  */
 export async function checkBuildSources(
   root: Directory,
+  history: SourceHistory,
 ): Promise<BuildSourcesState> {
   const record = await readRecord(resolveWithin(root, buildSourcesFile));
 
-  if (record === undefined) {
-    return "unrecorded";
+  if (record?.commit === undefined || record.uncommitted === undefined) {
+    return { kind: "unrecorded" };
   }
 
-  try {
-    return (await digestSources(root, record.sources)) === record.digest
-      ? "fresh"
-      : "stale";
-  } catch (error) {
-    if (isMissingError(error)) {
-      return "stale";
-    }
+  const { commit, sources } = record;
 
-    throw error;
+  if (record.uncommitted) {
+    return { kind: "uncommitted", commit };
   }
+
+  const head = await history.readHead(root);
+
+  if (head === commit) {
+    return { kind: "fresh" };
+  }
+
+  const changed = head === undefined
+    ? undefined
+    : await history.listCommittedChanges(root, commit, head);
+
+  const consumed = new Set(sources);
+
+  if (changed === undefined || changed.some((file) => consumed.has(file))) {
+    return {
+      kind: "outdated",
+      commit,
+      head,
+    };
+  }
+
+  return { kind: "fresh" };
 }

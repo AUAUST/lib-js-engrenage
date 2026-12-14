@@ -1,10 +1,11 @@
+import { execFileSync } from "node:child_process";
 import { realpathSync, rmSync, symlinkSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { createBuildSources } from "#project/build/factories/createBuildSources.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createBuiltCheckout } from "#tests/helpers/createBuiltCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
 
@@ -17,19 +18,22 @@ const manifest = JSON.stringify({
   bin: { fixture: "./dist/bin/cli.mjs" },
 });
 
+function readCommit(root: string, revision: string) {
+  return execFileSync("git", ["rev-parse", "--short=9", revision], {
+    cwd: root,
+    encoding: "utf-8",
+  }).trim();
+}
+
 async function createFixture(linked: boolean) {
-  const checkout = createTemporaryProject({
-    "package.json": manifest,
-    "src/cli.ts": "export {};\n",
-    "dist/bin/cli.mjs": "export {};\n",
-  });
-
-  const record = createBuildSources({
-    root: checkout.root,
-    inputs: ["package.json", "src/cli.ts"],
-  });
-
-  await record.write();
+  const { checkout, commit } = await createBuiltCheckout(
+    {
+      "package.json": manifest,
+      "src/cli.ts": "export {};\n",
+      "dist/bin/cli.mjs": "export {};\n",
+    },
+    ["package.json", "src/cli.ts"],
+  );
 
   const consumer = createTemporaryProject({
     "package.json": JSON.stringify({ name: "app", type: "module" }),
@@ -54,6 +58,7 @@ async function createFixture(linked: boolean) {
 
   return {
     checkout,
+    commit,
     consumer,
     executable: pathToFileURL(consumer.resolve(`${store}/dist/bin/cli.mjs`))
       .href,
@@ -92,17 +97,21 @@ describe("prepareLinkedRun", () => {
     expect(stderr).not.toHaveBeenCalled();
   });
 
-  test("blocks a build older than the checkout's sources, naming the build and the unlink", async () => {
+  test("blocks a build older than the checkout's committed sources, naming its commit, HEAD and the fixes", async () => {
     vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
-    const { checkout, deferred } = await createFixture(true);
+    const { checkout, commit, deferred } = await createFixture(true);
 
     checkout.write("src/cli.ts", "export const changed = true;\n");
+
+    expect(await prepareLinkedRun(deferred)).toEqual({ kind: "run" });
+
+    commit();
 
     expect(await prepareLinkedRun(deferred)).toEqual({
       kind: "blocked",
       error: new Error(
-        `The build of the checkout ${checkout.root} linked to fixture is older than its sources, so this run stops before running stale code: run \`pnpm build\` in it, or \`engrenage link --remove fixture\` to run the installed package`,
+        `The build of the checkout ${checkout.root} linked to fixture, from commit ${readCommit(checkout.root, "HEAD~1")}, is older than its sources committed up to HEAD at commit ${readCommit(checkout.root, "HEAD")}: run \`pnpm build\` in it, or \`engrenage link --remove fixture\` to run the installed package`,
       ),
     });
   });
@@ -127,7 +136,7 @@ describe("prepareLinkedRun", () => {
       kind: "blocked",
       error: expect.objectContaining({
         message: expect.stringMatching(
-          /has no record of the sources its build consumed/u,
+          /has no record of the commit its build ran at/u,
         ),
       }),
     });
