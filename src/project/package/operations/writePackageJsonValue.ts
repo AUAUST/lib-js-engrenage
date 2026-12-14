@@ -1,4 +1,8 @@
-import { findIndex, findLastIndex } from "@auaust/toolkit/array";
+import { sortPackageJson } from "sort-package-json";
+
+import { isPlainObject } from "@auaust/toolkit";
+import { findIndex, findLastIndex, includes } from "@auaust/toolkit/array";
+import { keys } from "@auaust/toolkit/object";
 
 import {
   readJsonValue,
@@ -39,6 +43,46 @@ function collectionInsertionIndex(key: string, properties: string[]): number {
   return following === -1 ? properties.length : following;
 }
 
+/**
+ * Where `script` goes among the existing `properties` of `scripts`: before the
+ * first one following it in the order `sort-package-json` gives the manifest
+ * with it added, the order `package-json/sort-collections` lints scripts by.
+ */
+function scriptInsertionIndex(
+  content: string,
+  path: File,
+  script: string,
+  value: JsonValue,
+  properties: string[],
+): number {
+  const manifest = readJsonValue(content, path, []);
+
+  const scripts = readJsonValue(content, path, ["scripts"]);
+
+  if (!isPlainObject(manifest) || !isPlainObject(scripts)) {
+    throw new Error(`${path} scripts is no object`);
+  }
+
+  const sorted = sortPackageJson({
+    ...manifest,
+    scripts: { ...scripts, [script]: value },
+  });
+
+  if (!isPlainObject(sorted.scripts)) {
+    throw new Error(`${path} scripts is no object once sorted`);
+  }
+
+  const order = keys(sorted.scripts);
+
+  const following = order.slice(order.indexOf(script) + 1);
+
+  const index = findIndex(properties, (existing) => {
+    return includes(following, existing);
+  });
+
+  return index === -1 ? properties.length : index;
+}
+
 function nest(keys: readonly string[], value: JsonValue): JsonValue {
   return keys.reduceRight<JsonValue>((nested, key) => {
     return { [key]: nested };
@@ -61,8 +105,9 @@ function findWrittenDepth(
 
 /**
  * Writes `value` at `location`, creating the objects it lies in: a
- * top-level property in `package.json`'s conventional order, a nested key
- * in alphabetical order.
+ * top-level property in `package.json`'s conventional order, a script in
+ * the order `package-json/sort-collections` lints, any other nested key in
+ * alphabetical order.
  */
 export function writePackageJsonValue(
   content: string,
@@ -85,8 +130,12 @@ export function writePackageJsonValue(
     indentation,
     {
       getInsertionIndex(properties) {
-        return depth === 1
-          ? propertyInsertionIndex(key, properties)
+        if (depth === 1) {
+          return propertyInsertionIndex(key, properties);
+        }
+
+        return depth === 2 && location.length === 2 && location[0] === "scripts"
+          ? scriptInsertionIndex(content, path, key, value, properties)
           : collectionInsertionIndex(key, properties);
       },
     },

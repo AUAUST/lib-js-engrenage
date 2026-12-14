@@ -78,6 +78,38 @@ describe("writePackageJsonValue", () => {
 `);
   });
 
+  test("inserts scripts grouped by lifecycle and name prefix, as the package.json lint orders them", () => {
+    const content = ["manifests", "ci:build", "app"].reduce(
+      (written, script) => {
+        return writePackageJsonValue(
+          written,
+          "package.json",
+          ["scripts", script],
+          `engrenage run ${script}`,
+          jsonIndentation,
+        );
+      },
+      '{\n  "scripts": {\n    "prebuild": "a",\n    "build": "b",\n    "postbuild": "c",\n    "ci-lint": "d",\n    "test": "e"\n  }\n}\n',
+    );
+
+    const scripts = [...content.matchAll(/^ {4}"([^"]+)"/gmu)].map(
+      ([, name]) => {
+        return name;
+      },
+    );
+
+    expect(scripts).toEqual([
+      "app",
+      "prebuild",
+      "build",
+      "postbuild",
+      "ci:build",
+      "ci-lint",
+      "manifests",
+      "test",
+    ]);
+  });
+
   test("creates the objects a nested location lies in, then writes into them", () => {
     const location = ["publishConfig", "bin", "cli"] as const;
 
