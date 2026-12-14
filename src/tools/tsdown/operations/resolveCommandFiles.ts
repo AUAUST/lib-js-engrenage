@@ -1,11 +1,11 @@
 import { posix } from "node:path";
 
-import { getExecutableFile, type ResolvedRoles } from "#batiment/roles";
+import { mapValues } from "@auaust/toolkit/object";
+
+import { resolveBinExecutables, type ResolvedBin } from "#project/environments";
 import { builtExtension } from "#tools/tsdown/constants";
-import { findCommands } from "#tools/tsdown/utils/findCommands.ts";
-import { toEntryName } from "#tools/tsdown/utils/toEntryName.ts";
+import type { ResolvedRoles } from "#batiment/roles";
 import type { Filesystem } from "#foundation/filesystem";
-import type { ResolvedBin } from "#project/environments";
 
 export async function resolveCommandFiles(
   config: {
@@ -15,19 +15,7 @@ export async function resolveCommandFiles(
   },
   outDir: string,
 ): Promise<Record<string, string>> {
-  const commandFiles: Record<string, string> = {};
-
-  const executableFile = getExecutableFile(config.roles);
-
-  for (const [command, file] of await findCommands(config)) {
-    if (command in commandFiles) {
-      throw new Error(`Command '${command}' is declared more than once`);
-    }
-
-    commandFiles[
-      command
-    ] = `./${posix.join(outDir, `${toEntryName(file, executableFile)}${builtExtension}`)}`;
-  }
-
-  return commandFiles;
+  return mapValues(await resolveBinExecutables(config), ({ stem }) => {
+    return `./${posix.join(outDir, `${stem}${builtExtension}`)}`;
+  });
 }

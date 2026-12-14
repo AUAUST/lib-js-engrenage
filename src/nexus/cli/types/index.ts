@@ -20,6 +20,7 @@ export type * from "#nexus/cli/types/HelpMount.ts";
 export type * from "#nexus/cli/types/HelpOption.ts";
 export type * from "#nexus/cli/types/HelpUnavailable.ts";
 export type * from "#nexus/cli/types/LayerLoader.ts";
+export type * from "#nexus/cli/types/ListedProgram.ts";
 export type * from "#nexus/cli/types/OptionDeclaration.ts";
 export type * from "#nexus/cli/types/OptionKey.ts";
 export type * from "#nexus/cli/types/ParsingCommandDeclaration.ts";

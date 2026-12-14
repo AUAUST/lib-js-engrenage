@@ -117,6 +117,7 @@ taps:
   - {id: FR-75bb19, at: 2026-12-10T22:21:26Z, note: backlog fact word cap}
   - {id: FR-1da0ed, at: 2026-12-10T22:44:24Z, note: backlog relocate refuses entries naming two moved files}
   - {id: FR-3637ac, at: 2026-12-11T09:07:45Z, note: pnpm deps check before metalbrain}
+  - {id: FR-990e2d, at: 2026-12-14T11:39:06Z, note: sync loads barrel before regenerating}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -988,11 +989,6 @@ entries:
     tried: timeout 120 node script
     stopped: hook refused; used Bash timeout parameter
     created: 2026-11-27T04:54:15Z
-  - id: FR-331b99
-    subject: stale linked engrenage build
-    tried: pnpm engrenage eslint src in interscript
-    stopped: "build guard: linked build older than sources; needs pnpm build first"
-    created: 2026-11-27T10:23:13Z
   - id: FR-6eeddc
     subject: metafile JSON schema codegen rejects valibot check and regex flags
     tried: check() then a u-flagged regex in domainExportsSchema
@@ -1683,3 +1679,8 @@ entries:
     tried: pnpm metalbrain backlog search
     stopped: workspace structure changed since install; ran pnpm install --offline --frozen-lockfile
     created: 2026-12-11T17:44:44Z
+  - id: FR-d44733
+    subject: issue check ref form
+    tried: planning issue check owner/repo#n from brief
+    stopped: "rejected; reran with #n"
+    created: 2026-12-14T11:39:01Z

@@ -8,6 +8,7 @@ export { findRunContext } from "#nexus/cli/operations/findRunContext.ts";
 export { forwardingCommand } from "#nexus/cli/operations/forwardingCommand.ts";
 export { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
 export { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment.ts";
+export { listPrograms } from "#nexus/cli/operations/listPrograms.ts";
 export { option } from "#nexus/cli/operations/option.ts";
 export { program } from "#nexus/cli/operations/program.ts";
 export { reportCommandError } from "#nexus/cli/operations/reportCommandError.ts";

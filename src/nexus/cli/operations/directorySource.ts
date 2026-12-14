@@ -1,40 +1,25 @@
-import { readdir } from "node:fs/promises";
-import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { isFunction } from "@auaust/toolkit";
 import { get } from "@auaust/toolkit/object";
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import { isMissingError, pathExists } from "#foundation/filesystem";
 import { commandMount } from "#nexus/cli/operations/commandMount.ts";
 import { commandSource } from "#nexus/cli/operations/commandSource.ts";
 import { forwardingCommand } from "#nexus/cli/operations/forwardingCommand.ts";
 import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
+import { listPrograms } from "#nexus/cli/operations/listPrograms.ts";
 import type {
   CommandDeclaration,
   CommandLoader,
   CommandMount,
+  ListedProgram,
   ProgramDeclaration,
 } from "#nexus/cli/types";
-import type { Directories, Directory, File } from "#types";
+import type { Directories, File } from "#types";
 
 function isProgram(value: unknown): value is ProgramDeclaration {
   return get(value, "kind") === "program";
-}
-
-async function listNames(directory: Directory): Promise<readonly string[]> {
-  try {
-    const names = await readdir(directory);
-
-    return names.toSorted();
-  } catch (error) {
-    if (isMissingError(error)) {
-      return [];
-    }
-
-    throw error;
-  }
 }
 
 /**
@@ -69,50 +54,26 @@ function forwardExecutable(name: string, file: File): CommandDeclaration {
   });
 }
 
-async function mountDirectory(
-  directory: Directory,
-  name: string,
-  {
-    entry,
-    executable,
+function mountProgram(
+  { name, file, kind }: ListedProgram,
+  plumbing: boolean,
+): CommandMount {
+  return commandMount({
+    name,
+    origin: file,
     plumbing,
-  }: { entry: File; executable: File | undefined; plumbing: boolean },
-): Promise<CommandMount | undefined> {
-  const entryFile = join(directory, name, entry);
-
-  if (await pathExists(entryFile)) {
-    return commandMount({
-      name,
-      origin: entryFile,
-      plumbing,
-      load() {
-        return loadProgramRoot(entryFile);
-      },
-    });
-  }
-
-  if (executable === undefined) {
-    return;
-  }
-
-  const executableFile = join(directory, name, executable);
-
-  if (await pathExists(executableFile)) {
-    return commandMount({
-      name,
-      origin: executableFile,
-      plumbing,
-      load() {
-        return Promise.resolve(forwardExecutable(name, executableFile));
-      },
-    });
-  }
+    load() {
+      return kind === "entry"
+        ? loadProgramRoot(file)
+        : Promise.resolve(forwardExecutable(name, file));
+    },
+  });
 }
 
 /**
- * Declares a loader of one command per subdirectory of `directories`, named
- * after it; two subdirectories sharing a name fail as a configuration error
- * where the whole group loads.
+ * Declares a loader of one command per program `listPrograms` finds in
+ * `directories`; two programs sharing a name fail as a configuration error where
+ * the whole group loads.
  *
  * @pure
  */
@@ -152,25 +113,15 @@ export function directorySource({
   return async () => {
     const listed = isFunction(directories) ? await directories() : directories;
 
-    const mounts = await Promise.all(
-      listed.map(async (directory) => {
-        const names = await listNames(directory);
-
-        return Promise.all(
-          names.map((name) => {
-            return mountDirectory(directory, name, {
-              entry,
-              executable,
-              plumbing,
-            });
-          }),
-        );
-      }),
-    );
+    const programs = await listPrograms({
+      directories: listed,
+      entry,
+      executable,
+    });
 
     return commandSource({
-      commands: mounts.flat().filter((mount) => {
-        return mount !== undefined;
+      commands: programs.map((program) => {
+        return mountProgram(program, plumbing);
       }),
       shadowable,
     });

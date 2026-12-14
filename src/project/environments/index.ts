@@ -60,6 +60,7 @@ export { readScopeNamespaces } from "#project/environments/operations/readScopeN
 export { readSelectedLanguage } from "#project/environments/operations/readSelectedLanguage.ts";
 export { readSelectedLanguages } from "#project/environments/operations/readSelectedLanguages.ts";
 export { readTestsExtension } from "#project/environments/operations/readTestsExtension.ts";
+export { resolveBinExecutables } from "#project/environments/operations/resolveBinExecutables.ts";
 export { resolveEntriesRuntime } from "#project/environments/operations/resolveEntriesRuntime.ts";
 export { resolveEnvironment } from "#project/environments/operations/resolveEnvironment.ts";
 export { resolveEnvironmentTsconfig } from "#project/environments/operations/resolveEnvironmentTsconfig.ts";

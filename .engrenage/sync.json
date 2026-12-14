@@ -297,6 +297,7 @@
     "#tools/metalbrain/extension",
     "#tools/metalbrain/types",
     "#tools/nexus",
+    "#tools/nexus/types",
     "#tools/pnpm",
     "#tools/pnpm/constants",
     "#tools/pnpm/extension",

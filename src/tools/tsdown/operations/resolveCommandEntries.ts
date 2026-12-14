@@ -1,8 +1,8 @@
-import { getExecutableFile, type ResolvedRoles } from "#batiment/roles";
-import { findCommands } from "#tools/tsdown/utils/findCommands.ts";
-import { toEntryName } from "#tools/tsdown/utils/toEntryName.ts";
+import { values } from "@auaust/toolkit/object";
+
+import { resolveBinExecutables, type ResolvedBin } from "#project/environments";
+import type { ResolvedRoles } from "#batiment/roles";
 import type { Filesystem } from "#foundation/filesystem";
-import type { ResolvedBin } from "#project/environments";
 import type { Entries } from "#tools/tsdown/types";
 
 export async function resolveCommandEntries(config: {
@@ -12,20 +12,16 @@ export async function resolveCommandEntries(config: {
 }): Promise<Entries> {
   const commandEntries: Entries = {};
 
-  const executableFile = getExecutableFile(config.roles);
-
-  for (const [, file] of await findCommands(config)) {
-    const name = toEntryName(file, executableFile);
-
-    const existing = commandEntries[name];
+  for (const { file, stem } of values(await resolveBinExecutables(config))) {
+    const existing = commandEntries[stem];
 
     if (existing !== undefined) {
       throw new Error(
-        `Bin entry '${name}' is declared by both ${existing} and ${file}`,
+        `Bin entry '${stem}' is declared by both ${existing} and ${file}`,
       );
     }
 
-    commandEntries[name] = file;
+    commandEntries[stem] = file;
   }
 
   return commandEntries;

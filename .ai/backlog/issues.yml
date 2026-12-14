@@ -4,7 +4,6 @@ taps:
   - {id: BL-6bd2b4, at: 2026-12-02T16:46:46Z, note: "plan #1113 republished the same subIssues gist line-wrap diff on each of three publishes"}
   - {id: BL-e10058, at: 2026-12-06T12:43:09Z, note: "Proposal: planning issue check warns when a Facts or Context entry names a path with line number or a commit hash (.ai/reports/facts-leads-review.md › Records)"}
   - {id: BL-e10058, at: 2026-12-06T12:47:15Z, note: "Context may hold code state the work acts on (issue-drafts rule › Bodies), so the warning covers Facts only, never Context"}
-  - {id: BL-c72639, at: 2026-12-11T17:44:43Z, note: "Also issue check without --dispatch ignores ancestors; plan as direct parent gates but as grandparent is exempt (aboveParent), interscript #434 under plan #433 (engrenage ^0.27.1, 2026-12-11)"}
 entries:
   - id: BL-756b4f
     title: Publishing a draft fails on a published ancestor in an unregistered repository
@@ -106,14 +105,6 @@ entries:
     title: "`planning issue check` treats every **Planning** section as open"
     why: "friction ×2: any **Planning** section counts as open, and a task for a shaper is refused without **Steps** and **Tests**."
     want: a decision on which issues may leave **Planning** open and need no **Steps**/**Tests** (planning-contract policy).
-    created: 2026-11-22T00:00:00Z
-  - id: BL-c72639
-    title: "`planning walk check` lists a leaf ready that the dispatch hook refuses for its ancestors"
-    sites:
-      - src/tools/github/issues/contract/operations/checkIssueTree.ts:233
-      - src/tools/github/issues/contract/operations/checkIssue.ts:103
-    why: "the walk checks each issue alone; dispatch also checks ancestors (a parent's **Questions**, any ancestor's `Drafting`): #733 was listed `Ready` under #732 holding both."
-    want: the walk's ready set matching what dispatch accepts.
     created: 2026-11-22T00:00:00Z
   - id: BL-4e53c9
     title: "`check` lets a **Housekeeping** step name source or test paths"

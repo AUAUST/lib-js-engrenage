@@ -124,7 +124,6 @@ cli:
     - BL-4517f1
     - BL-207e60
     - BL-009837
-    - BL-53a210
     - BL-737c2b
 codegen:
   purpose: "The @auaust/codegen library: composable helpers generating syntax and writing it to paths a caller gives, never discovering or owning locations."
@@ -314,7 +313,6 @@ issues:
     - BL-4e0b2d
     - BL-0c220f
     - BL-5a9bcc
-    - BL-c72639
     - BL-4e53c9
     - BL-f760c2
     - BL-073588

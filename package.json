@@ -339,6 +339,7 @@
     "#tools/metalbrain/extension": "./src/tools/metalbrain/extension.ts",
     "#tools/metalbrain/types": "./src/tools/metalbrain/types/index.ts",
     "#tools/nexus": "./src/tools/nexus/index.ts",
+    "#tools/nexus/types": "./src/tools/nexus/types/index.ts",
     "#tools/pnpm": "./src/tools/pnpm/index.ts",
     "#tools/pnpm/constants": "./src/tools/pnpm/constants.ts",
     "#tools/pnpm/extension": "./src/tools/pnpm/extension.ts",

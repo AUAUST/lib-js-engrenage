@@ -648,7 +648,7 @@ describe("createTsdownConfig", () => {
     });
   });
 
-  test("rejects two bin files that build the same entry", async () => {
+  test("rejects two bin files giving the same command", async () => {
     const project = createProject({
       files: {
         "bin/cli.ts": "export {};\n",
@@ -662,7 +662,9 @@ describe("createTsdownConfig", () => {
       return createTsdownConfig(config, {
         ci: false,
       });
-    }).rejects.toThrow("Bin entry 'bin/cli' is declared by both");
+    }).rejects.toThrow(
+      "Bin command 'cli' is declared by both bin/cli.ts and bin/cli/executable.ts",
+    );
   });
 
   test("rejects a package that is not an ES module", async () => {
