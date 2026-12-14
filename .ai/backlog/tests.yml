@@ -117,3 +117,16 @@ entries:
     want: agents and checks reject tests on timing, internals (imports included) and printed output, the last allowed only as explicit needles validating a fact; existing ones rewritten as behaviour tests or dropped
     done: no such test remains and new ones are caught
     created: 2026-11-28T02:14:50Z
+  - id: BL-4b97dc
+    title: Test files run git under a hand-written test identity instead of tests/helpers/runGit.ts
+    sites:
+      - tests/bin/engrenage/migrations.test.src.ts:100-116
+      - tests/bin/metalbrain/tap.test.src.ts:36-48
+      - tests/bin/metalbrain/hook/claude/stop.test.src.ts:33-39
+      - tests/src/tools/github/issues/contract/issueContract.test.src.ts:1410-1430
+      - tests/src/tools/github/issues/contract/issueTree.test.src.ts:245-262
+      - tests/src/tools/github/issues/contract/issueTree.test.src.ts:835-845
+    want: Every test git call with an identity goes through runGit
+    facts:
+      - tests/helpers/runGit.ts runs git with the test identity and returns its output (tests/helpers/runGit.ts)
+    created: 2026-12-14T13:23:46Z

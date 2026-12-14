@@ -1,6 +1,5 @@
-import { execFileSync } from "node:child_process";
-
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 
 /**
  * A temporary Git checkout of the GitHub repository `origin`, holding `files`
@@ -12,22 +11,24 @@ export function createCheckout(
 ) {
   const checkout = createTemporaryProject(files);
 
-  function git(...args: string[]) {
-    execFileSync(
-      "git",
-      ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args],
-      {
-        cwd: checkout.root,
-        stdio: "ignore",
-      },
-    );
-  }
+  runGit(checkout.root, "init", "--quiet", "--initial-branch=main");
 
-  git("init", "--quiet", "--initial-branch=main");
+  runGit(
+    checkout.root,
+    "remote",
+    "add",
+    "origin",
+    `git@github.com:${origin}.git`,
+  );
 
-  git("remote", "add", "origin", `git@github.com:${origin}.git`);
-
-  git("commit", "--quiet", "--allow-empty", "-m", "chore: start");
+  runGit(
+    checkout.root,
+    "commit",
+    "--quiet",
+    "--allow-empty",
+    "-m",
+    "chore: start",
+  );
 
   return checkout;
 }

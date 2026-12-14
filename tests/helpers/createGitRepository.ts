@@ -1,10 +1,10 @@
-import { execFileSync } from "node:child_process";
 import { mkdirSync, symlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 
 const repositoryModules = fileURLToPath(
   new URL("../../node_modules", import.meta.url),
@@ -33,11 +33,7 @@ export async function createGitRepository(
   linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
 
   function git(...args: string[]): string {
-    return execFileSync("git", args, {
-      cwd: project.root,
-      encoding: "utf-8",
-      stdio: "pipe",
-    });
+    return runGit(project.root, ...args);
   }
 
   function commit(message: string): void {
@@ -47,16 +43,7 @@ export async function createGitRepository(
       throw new Error("The test repository staged an embedded repository.");
     }
 
-    git(
-      "-c",
-      "user.name=Test",
-      "-c",
-      "user.email=test@example.com",
-      "commit",
-      "--quiet",
-      "-m",
-      message,
-    );
+    git("commit", "--quiet", "-m", message);
   }
 
   await prepare?.(project.root);

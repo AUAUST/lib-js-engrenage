@@ -1,7 +1,6 @@
-import { execFileSync } from "node:child_process";
-
 import { createBuildSources } from "#project/build/factories/createBuildSources.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
 
 /**
@@ -14,18 +13,17 @@ export async function createBuiltCheckout(
 ) {
   const checkout = createTemporaryProject(files);
 
-  function git(...args: string[]) {
-    execFileSync(
-      "git",
-      ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args],
-      { cwd: checkout.root, stdio: "ignore" },
-    );
-  }
-
   function commit() {
-    git("add", "-A");
+    runGit(checkout.root, "add", "-A");
 
-    git("commit", "--quiet", "--allow-empty", "-m", "test: change");
+    runGit(
+      checkout.root,
+      "commit",
+      "--quiet",
+      "--allow-empty",
+      "-m",
+      "test: change",
+    );
   }
 
   async function build() {
@@ -38,7 +36,7 @@ export async function createBuiltCheckout(
     await record.write();
   }
 
-  git("init", "--quiet");
+  runGit(checkout.root, "init", "--quiet");
 
   commit();
 
