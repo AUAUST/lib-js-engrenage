@@ -34,10 +34,8 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **Report**: what a dispatched agent returns per dispatch or resume (Writing › Reports).
 - **Read-only**: editing no file but the agent records and the report file.
 - **Transfer text**: a text another agent or a later session acts on.
-- **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts and leads known only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
-- **Handoff**: a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a resume prompt's pointers, facts and leads and, in place of its approach and steps, the session's findings: each one done or handled as a gist with a pointer to where it lives, never restating what was implemented; each one leaving work open with the work it makes necessary.
-- **Stop record**: the record left on stopping with unfinished work no commit or issue holds (Writing › Stop records).
-- **Progress report**: a stop record's content, given in a report or pause, without committing or writing a record file.
+- **Resume prompt**, **handoff**: Writing › Transfer texts.
+- **Stop record**, **progress report**: Writing › Stop records.
 - **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
 - **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give; marked, never failing a check (agent-records rule › Debt).
 - **Plan**: an issue tree's root, holding its Compass, design and decisions; its ordered sub-issues are its sequence.
@@ -88,7 +86,9 @@ Transfer texts (Definitions), pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts and leads costly to re-derive, each fact with its source, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- **Form.** As a subagent, your report (Reports). A resume prompt: a chat reply in a Markdown code block. A handoff: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat; the session taking a handoff file over deletes it. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and, when something fits no role, one for it.
+- **As a subagent**: your report (Reports).
+- **Resume prompt**, the transfer text the user sends after compacting the session: a chat reply in a Markdown code block holding pointers to sources, facts and leads known only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
+- **Handoff**, a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat, deleted by the session taking it over. In place of approach and steps, it holds the session's findings: each one done or handled as a gist with a pointer to where it lives, never restating what was implemented; each one leaving work open with the work it makes necessary. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and, when something fits no role, one for it.
 
 ### Reports
 
@@ -102,11 +102,9 @@ Your report as a subagent: the report file at the report path your brief gives, 
 
 Given a report path, put each part of the report under a `## ` heading naming it, for your caller to forward or read by part. Your final message: at most three sentences introducing the file, the headings to read and what each holds, those your caller can skip, and what comes next; opened with your report's opening marker, if any, and restating none of its findings.
 
-A report file whose `Report:` line you briefed: once handled and every agent you forwarded its path to has reported, record what it holds beyond your task (agent-records rule, Backlog), then delete it, unless you are read-only; never one forwarded to you.
-
 ### Stop records
 
-Write one on stopping with unfinished work no commit or issue holds, only when: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them. It holds: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step.
+Write one on stopping with unfinished work no commit or issue holds, only when: the user stops you; a limit forces you to stop; you stop midway as a subagent. A thoroughness stop (Analysis › Thoroughness levels) is none of them. It holds: goal; last operation; what is ready, and where; what is half-done, where, and what it misses; next step. A progress report: that content, given in a report or pause, without committing or writing a record file.
 
 1. Commit settled work under the git rules, and the rest of your work as a `snap` commit on a branch of your own, unless your skill or brief forbids committing. When it does, or the commit gate refuses the commit, leave that work uncommitted and name its files in the record.
 2. Write the record into your report (Reports) as a subagent, otherwise into `.ai/handoffs/<topic>.md`, deleted by whoever resumes the work. Only the user deletes a file there that is neither a stop record nor a handoff, a walk record (`walk-<walked issue>.md`) included.
@@ -154,7 +152,7 @@ Rank sources that can disagree as below, and within a rank weigh them by how the
 
 Take the smallest step toward the ideal that meets the current need and that no later step toward it must undo, sized by the work it takes, never by the structure it adds.
 
-- **Before building on a premise** your work stands on that no settled record holds (Precedence and conflicts), verify it, confirming the belief at a request's root before treating its symptoms. Check what you can; ask the user only what only they know.
+- **Before building on a premise** your work stands on that no settled record holds (Precedence and conflicts), verify it, confirming the belief at a request's root before treating its symptoms.
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** Before building on it, state your reading and the one you suspect to whoever receives your work, through the channel your role reports by, alongside any verification you run; until it is settled, work only on what it cannot affect.
 - **A request, draft or decision missing the premise it rests on.** Settle that premise before work on it starts. When no source it comes with states it: in the main session, ask whoever knows it; as a dispatcher, settle it before dispatching. Dispatched, infer it and mark it inferred wherever you state it, unless it would shift your whole work: then stop before working and report it, for your dispatcher to settle before resuming you.
 
@@ -196,7 +194,7 @@ Settle each choice your picture lets you weigh soundly. Raise one reaching past 
 - **A wide-reaching choice you find sound.** Propose it: in the main session, discuss it with the user before settling it; dispatched, settle it when your picture lets you weigh it, accepting a higher risk of undoing.
 - **Settling a choice.** Record it with its premise and the alternative where review of its reach will see it.
 - **Raising a choice.** Follow implications as far as you can and finish only the work no open question affects, then pause with your progress report and your questions in one batch, each with what raised it, what each option changes and costs, and your recommendation with its basis: soundness, or only cost, reversibility or precedent.
-- **Making a provisional choice** (Precedence and conflicts). Mark it as provisional where its dependents meet it, within the comment rules (Implementation), with what it probes and what decides it; build later work so it can be undone, and reexamine it before it gains dependents beyond the one trying it. Building on one, state what your trial showed.
+- **Making a provisional choice** (Precedence and conflicts). Mark it as provisional where its dependents meet it, within the comment rules (Implementation); build later work so it can be undone, and reexamine it before it gains dependents beyond the one trying it. Building on one, state what your trial showed.
 - **Answers arrive.** Weigh each as a request, except one confirming a reach you stated, and resume the same task; pause with a new batch when they change earlier assumptions.
 - Wait for the answers, never taking silence or a guess for one: when you cannot wait, end the turn with the questions.
 - **A request breaking these instructions, with the user's consent to that exception.** Implement it as a one-time exception, never a precedent, keeping every other rule.
@@ -298,10 +296,7 @@ Place:
 
 Record out-of-scope findings and user-deferred work in the shared backlog, reading and changing it only through the `pnpm metalbrain backlog` commands.
 
-A finding outside your task that no agent record holds:
-
-- **You may edit files.** A backlog entry at once, named in your report.
-- **Your brief or skill makes you read-only.** Name it in your report, for your caller to record.
+A finding outside your task that no agent record holds: a backlog entry at once, named in your report; read-only, only name it in your report, for your caller to record.
 
 Filing an entry:
 
@@ -329,14 +324,14 @@ Filing an entry:
 
 ## Verification
 
-| When                                                 | Check                                                                                                                                                                                                   |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| During implementation                                | Targeted checks; lint the files you changed by hand with `pnpm engrenage eslint:fix`                                                                                                                    |
-| Before delivery, when you changed files              | Review against architectural boundaries and quality requirements, not only behavior; run the worktree gate, `pnpm engrenage gate --worktree`, once on the uncommitted work, adding only checks it lacks |
-| Your skill, brief or the user asks for the full gate | Run `pnpm engrenage gate --all`: every check the project configures for it, the whole test suite included                                                                                               |
-| Each commit                                          | Pass the commit gate, never bypassing it; it formats, lints and checks the changed files, so never format by hand                                                                                       |
+| When                                                                                    | Check                                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| During implementation                                                                   | Targeted checks; lint the files you changed by hand with `pnpm engrenage eslint:fix`                                                                                                                    |
+| Before delivery, when you changed files                                                 | Review against architectural boundaries and quality requirements, not only behavior; run the worktree gate, `pnpm engrenage gate --worktree`, once on the uncommitted work, adding only checks it lacks |
+| Only where your skill, brief or the user asks for the full gate or the whole test suite | Run `pnpm engrenage gate --all`: every check the project configures for it, the whole test suite included                                                                                               |
+| Each commit                                                                             | Pass the commit gate, never bypassing it; it formats, lints and checks the changed files, so never format by hand                                                                                       |
 
-- Run the full gate or the whole test suite only where asked. Where the full gate runs, the worktree gate checks only the changes made after it.
+- Where the full gate runs, the worktree gate checks only the changes made after it.
 - Write the fewest tests covering each behavior your change adds or alters, a meaningful edge case included. Reuse existing tests before adding new ones.
 - Report actual results, what blocked you and each check you skipped.
 

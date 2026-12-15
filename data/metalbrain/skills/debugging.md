@@ -47,10 +47,6 @@ As the main session, read this file before diagnosing: it lets you dispatch help
 - Adds, as the tests Verification asks for, a regression test that fails before the fix and passes after it, and the edge case the cause suggests.
 - Weakens no check and adds no assumption on code outside it. Mark whatever still falls short with debt markers.
 
-## Debt
-
-Mark the debt you notice while diagnosing, on the execution path, its callers and every site sharing the cause, whatever your result.
-
 ## Applying
 
 Decide what to apply by the issues rule › Applying, and record any write-up under that rule.

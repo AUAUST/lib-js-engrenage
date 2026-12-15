@@ -84,8 +84,7 @@ Read this file with it:
 
 - Keep up to K leaves of the ready set in flight.
 - Dispatch every leaf to a new agent.
-- Brief a leaf's agent with `Issue: <owner>/<repo>#<n>` as the first line, then `Walk: <owner>/<repo>#<walked issue>`, then `Base: <dispatch base>`, then one `Concurrent: <owner>/<repo>#<n>` line per leaf in flight sharing a contract with it, then its `Report:` line when `dispatching.md` › Reports gives it one, then its `Thoroughness:` line. Never paste issue or plan content: the agent reads it itself.
-- Two leaves share a contract when their `walk check` `Model:` lines name a common section.
+- Brief a leaf's agent with, in order, `Issue: <owner>/<repo>#<n>`, `Walk: <owner>/<repo>#<walked issue>`, `Base: <dispatch base>`, one `Concurrent: <owner>/<repo>#<n>` line per leaf in flight whose `walk check` `Model:` line names a section its own names, its `Report:` line when `dispatching.md` › Reports gives it one, and `Thoroughness:`. Never paste issue or plan content: the agent reads it itself.
 - Commit a completion without reviewing it: the boundary merger reviews it (§Boundary reviews).
 - Send the consultant, never following or rewriting the issue yourself, each deviation, discovery for sibling work or the plan, finding against a fact or premise the plan or its issues state, and suspected mismatch between an issue and what its plan means: one a completion names before committing it, any other before dispatching work resting on it.
 - Send a scope stop, a worker report opening with `Scope stop:`, to the consultant by its report's path. Once the consultant has handled the issue, drop the leaf's work under `worktree-dispatch.md` › Dropping work instead of resuming the agent, then run `walk check`, which routes the issues it edited to new agents.
@@ -164,8 +163,6 @@ In each linked checkout holding foreign leaves, run steps 1–3 as well, by `cro
 - Linked checkouts: `cross-repository.md` › Walk start extends the walk-start step, and › Holding and dropping covers holding a foreign leaf.
 
 ## Context
-
-Every turn re-reads your whole context, and a long walk outgrows it.
 
 - Read only `walk check` output, agents' final messages and the report parts you act on, an issue's **Housekeeping** with the files and output its steps name, the listings §Stops and restarts names, the walk record, and the pending log; never plans, diffs or code.
 - Chain with `&&`, as one call, consecutive commands whose output you need not read in between.

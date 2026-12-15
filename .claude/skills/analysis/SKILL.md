@@ -26,7 +26,7 @@ Judge a design by how well it meets these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                   |
+| Purpose      | Places each capability within the `purpose` or Compass of every member holding it, repository and package included                                  |
 | Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                            |
 | Contracts    | States each contract explicitly                                                                                                                     |
 | Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                   |
@@ -67,13 +67,11 @@ A capability outside its host's `purpose` or Compass:
 
 ## Edits
 
-In every row, also edit the agent records, and the report file given a report path.
-
-| Request or brief                      | Edit                                                                                                                |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Read-only brief, whatever the request | Nothing else; report every finding, with the issues and backlog entries it would lead to, for your caller to record |
-| An answer, an assessment or a review  | Issues and the backlog                                                                                              |
-| A change                              | Issues, the backlog, and the change itself when the issues rule › Applying lets you apply it                        |
+| Request or brief                      | Edit                                                                                                           |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Read-only brief, whatever the request | Nothing; report every finding, with the issues and backlog entries it would lead to, for your caller to record |
+| An answer, an assessment or a review  | Issues and the backlog                                                                                         |
+| A change                              | Issues, the backlog, and the change itself when the issues rule › Applying lets you apply it                   |
 
 Give a `report` issue the parts of your report as `##` sections, linking each issue it leads to.
 

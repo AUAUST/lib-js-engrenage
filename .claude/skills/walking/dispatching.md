@@ -24,7 +24,6 @@ Brief each agent with what Writing › Transfer texts › Hold sets, the finding
 - Put the `Thoroughness:` line after the brief's other `<Name>:` lines, at the level your skill sets; otherwise `standard` for work whose cause is unknown; otherwise, for an issue with a `complexity`, `scoped` when `trivial`, `standard` when `involved` or `complex`; otherwise the agent's default, unless you know its work needs the other level.
 - When resuming an agent, add one only to hand it a task of its own, which opens a new window.
 - **Brief size.** Size each brief, whatever the role, to one agent's worth (Definitions). Brief only related work, trivial changes included, up to that size, never adding unrelated work however small; split work past it before dispatch: a level bounds the run, never the work handed over, so an oversized brief runs to its ceiling. Your skill's batching or dispatch timing refines this where it sets one.
-- Iterate work deeper than one agent's level across fresh agents, each taking over from its predecessor's report.
 - **A report opening with `Thoroughness stop:`.** Never resume the stopped agent. When what remains is part of what you dispatched it for, unless it is a successor that did none of what its predecessor left, commit the files it changed as your skill commits an agent's work, otherwise under the git rules, towards the task, then dispatch a new agent of the same role and level for what remains: briefed as the stopped one was, from the new dispatch base, plus that report's path and the gaps your review of its work found. Otherwise take the report as it stands and handle what remains as your skill handles a blocked report or one missing what you asked.
 
 ## Reports
@@ -33,11 +32,12 @@ Writing › Reports sets a report file's form.
 
 - **Briefing.** Give each dispatch and resume a `Report: <path>` line unless you expect its whole report to take at most three lines; without one, take its report as its final message. Its path: under `.ai/reports/` relative to the repository root, naming the task and agent, held by no other report. The agent writes it in its own checkout, where you read it.
 - **Reading.** Forward a report to the agent acting on it by its absolute path, never its content; read only the parts you act on, by its `## ` headings.
+- **Deleting.** Once a report you briefed is handled and every agent you forwarded it to has reported, record what it holds beyond your task (agent-records rule, Backlog), then delete it, unless you are read-only; never delete one forwarded to you.
 - **A writer's final message ending with `Review suggested:`.** Once that writer's work is committed, dispatch a new writer briefed read-only, with `Thoroughness: scoped`, the issues or requests served and the commit range to review: from the parent of the series' first commit changing instructions when the line names a series, otherwise of the commit holding that change, to the commit holding that change. Brief that range as material, never as a `Base:` line, which names the commit an agent's own work starts from. Raise each finding whose fix needs a behavior decision (Decision protocol); once each is decided, brief a writer to apply the findings with that review's report path and those decisions, under the reach the reviewed change's consent covered, unless the review found none. Dispatch no such review otherwise, unless the user asks.
 
 ## Pending work
 
-Log `pending` (agent-records rule), fields `--subject <the follow-up> --what <the work left> --why <why it waits> --owner <the issue, backlog entry or task it belongs to>`: as a main session, each follow-up you leave for a later step of your pass that no issue, backlog entry or agent in flight holds, a finding awaiting its backlog entry included. Close it once handled, and list the open ones with `pnpm metalbrain pending list` after a compaction.
+Log `pending` (agent-records rule), its subject the follow-up: as a main session, each follow-up you leave for a later step of your pass that no issue, backlog entry or agent in flight holds, a finding awaiting its backlog entry included. Close it once handled, and list the open ones with `pnpm metalbrain pending list` after a compaction.
 
 ## Backlog
 

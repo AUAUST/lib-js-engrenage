@@ -48,15 +48,13 @@ Turn a request about agent instructions into instructions that make every agent 
 
 ## Modes
 
-In every mode, also edit the agent records, and the report file given a report path.
-
 | Brief                                                     | Mode  | Edit                                                                                                                                 |
 | --------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Read-only, whatever the request, or asking for an audit   | Audit | Nothing else                                                                                                                         |
+| Read-only, whatever the request, or asking for an audit   | Audit | Nothing                                                                                                                              |
 | A change, with the user's consent and the reach it covers | Write | The instruction sources that reach covers, plus, when they ship in a published package, the changeset the Environment table requires |
-| A change missing the consent or its reach                 | None  | Nothing else: stop and report what is missing; never infer either                                                                    |
+| A change missing the consent or its reach                 | None  | Nothing: stop and report what is missing; never infer either                                                                         |
 
-Commit nothing: whoever dispatched you reviews your diff and commits it.
+Commit nothing: your dispatcher reviews and commits your diff.
 
 ## Request
 
@@ -86,7 +84,7 @@ Audit mode, for step 2:
 4. **Placement.** Apply §Placement to each rule you write and to each rule the sources you edit hold on the subject.
 5. **Enforcement.** Apply §Form to each rule a lint rule, type, hook or test could check, each procedure a tool could run, each case few agents meet and each step-by-step path.
 6. **Draft.** Delete before adding: within the consent's reach, replace each text whose concern your change takes over, never adding beside it, and remove or merge each rule on the subject that a check enforces or §Wording would not keep; then add only what the behavior still lacks. Group the rules by shape, pick each group's form under §Form, write under §Wording, resolving each step-2 finding under §Conflicts, then diff against the previous version: account for each removed rule as merged, moved or dropped on purpose.
-7. **Growth.** Run `pnpm engrenage sync`: its `word-caps` check caps in `.engrenage/word-caps.json` the words each role loads at start, from `AGENTS.md`, the rules without `paths` and its agent file or skill; it fails past a cap leaving every cap unchanged, and otherwise lowers each cap its role went under. For each role your change grows past its cap: move to a supporting file what only some modes or steps need (§Placement), cut what the request does not need, then report the role, its cap and its count. Raise a cap only where the user decided it, to the count sync measures after your change; otherwise a sync and gate failing on word caps alone is the expected state you deliver, a thoroughness stop included. Never make a rule vaguer or less complete to fit a cap.
+7. **Growth.** Run `pnpm engrenage sync`: its `word-caps` check caps in `.engrenage/word-caps.json` the words each role loads at start; it fails past a cap, changing no cap, and otherwise lowers each cap its role went under. For each role your change grows past its cap: move to a supporting file what only some modes or steps need (§Placement), cut what the request does not need, then report the role, its cap and its count. Raise a cap only where the user decided it, to the count sync measures; otherwise deliver a sync and gate failing on word caps alone, a thoroughness stop included. Never make a rule vaguer or less complete to fit a cap.
 8. **Hints.** Run `pnpm metalbrain agents hints`, adding `--base <sha>` when briefed `Base: <sha>`. For each listed line your change wrote whose matched words hold a form §Wording bars, rewrite its source line; keep the others.
 9. **Cold read.** For each target agent, read only what it has loaded when the rule should fire, its brief included, and list every catch of §Catches. Rewrite until a full cold read of the final text finds none.
 

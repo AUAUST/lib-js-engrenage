@@ -67,7 +67,7 @@ Judge a design by how well it meets these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                   |
+| Purpose      | Places each capability within the `purpose` or Compass of every member holding it, repository and package included                                  |
 | Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                            |
 | Contracts    | States each contract explicitly                                                                                                                     |
 | Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                   |
@@ -129,10 +129,6 @@ As the main session, read this file before diagnosing: it lets you dispatch help
 - Makes the violated invariant explicit, so the same class of bug cannot return silently.
 - Adds, as the tests Verification asks for, a regression test that fails before the fix and passes after it, and the edge case the cause suggests.
 - Weakens no check and adds no assumption on code outside it. Mark whatever still falls short with debt markers.
-
-## Debt
-
-Mark the debt you notice while diagnosing, on the execution path, its callers and every site sharing the cause, whatever your result.
 
 ## Applying
 

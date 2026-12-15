@@ -25,10 +25,8 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 - **Report**: what a dispatched agent returns per dispatch or resume (Writing › Reports).
 - **Read-only**: editing no file but the agent records and the report file.
 - **Transfer text**: a text another agent or a later session acts on.
-- **Resume prompt**: the transfer text the user sends after compacting the session: pointers to sources, facts and leads known only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
-- **Handoff**: a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a resume prompt's pointers, facts and leads and, in place of its approach and steps, the session's findings: each one done or handled as a gist with a pointer to where it lives, never restating what was implemented; each one leaving work open with the work it makes necessary.
-- **Stop record**: the record left on stopping with unfinished work no commit or issue holds (Writing › Stop records).
-- **Progress report**: a stop record's content, given in a report or pause, without committing or writing a record file.
+- **Resume prompt**, **handoff**: Writing › Transfer texts.
+- **Stop record**, **progress report**: Writing › Stop records.
 - **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
 - **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give; marked, never failing a check (agent-records rule › Debt).
 

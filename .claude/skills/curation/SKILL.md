@@ -63,13 +63,10 @@ Run every stage, in this order; each feeds the next.
    - Run `pnpm metalbrain backlog categories` and `pnpm metalbrain <log> stats` for the `friction`, `instruction-lapse` and `missing` logs, and read `.ai/scratchpad.md`.
    - Write the output of `pnpm metalbrain debt --output json`, one `{ file, line, column, statement }` per marker, and of `pnpm engrenage jscpd`, which lists code clones, to temporary files outside the repository; keep in context only the marker count per directory, to cut the debt batches.
    - Dispatch the records and debt analysers.
-1. **Notes**, from the records report:
-   1. Ignore the sentence following `<!-- scratchpad-placeholder -->`.
-   2. Weigh each note against the parts of the project it touches and the entries covering or overlapping it that the report names.
-   3. Keep a note that conflicts with existing entries or lacks the facts to record it, with its question; proceed with the clear notes.
-   4. Record the clear notes as entries, or apply the local edits they ask for within **Scope**.
-   5. Remove only the notes recorded, already covered or applied. Never delete the file.
-   6. When no note remains, keep the heading and placeholder marker, and add a quote that can inspire, provoke thought or start a conversation, as an exact citation followed by its author's name: as is when the original is in French or English, otherwise in its canonical English translation. Any author qualifies, real or fictional; for a fictional character, name the work or universe.
+1. **Notes**, from the records report, the sentence following `<!-- scratchpad-placeholder -->` being none:
+   1. Record each note as an entry, or apply the local edit it asks for within **Scope**, weighing it against what the report names; keep a note conflicting with existing entries or lacking the facts to record it, with its question.
+   2. Remove only the notes recorded, already covered or applied. Never delete the file.
+   3. When no note remains, keep the heading and placeholder marker, and add a quote that can inspire, provoke thought or start a conversation, as an exact citation followed by its author's name: as is when the original is in French or English, otherwise in its canonical English translation. Any author qualifies, real or fictional; for a fictional character, name the work or universe.
 2. **Debt**, from the debt reports:
    1. Merge the groups sharing a matter across batches. Set aside what is not debt, and what an entry already covers, extending that entry with what the group adds.
    2. Write each group as an entry in the category owning the code, with its `sites`, the facts it rests on as `facts`, its code state as `leads`, and a fix as `want` only when one is obvious.

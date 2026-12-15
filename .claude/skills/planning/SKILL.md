@@ -31,7 +31,7 @@ Judge a design by how well it meets these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability within the `purpose` or Compass of the repository, package, environment, namespace and domain receiving it                   |
+| Purpose      | Places each capability within the `purpose` or Compass of every member holding it, repository and package included                                  |
 | Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                            |
 | Contracts    | States each contract explicitly                                                                                                                     |
 | Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                   |
