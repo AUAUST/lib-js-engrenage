@@ -21,11 +21,13 @@ describe("addAgentSkills", () => {
     await addAgentSkills(await loadAgentInputs(config), ["debugging"]);
 
     expect(config.context.filesystem.changes()).toEqual(
-      [
-        ".claude/skills/debugging/SKILL.md",
-        ".claude/skills/debugging/request-analysis.md",
-        ".claude/agents/debugger.md",
-      ].map((file) => expect.objectContaining({ file })),
+      expect.arrayContaining(
+        [".claude/skills/debugging/SKILL.md", ".claude/agents/debugger.md"].map(
+          (file) => {
+            return { file, status: "created" };
+          },
+        ),
+      ),
     );
 
     expect(

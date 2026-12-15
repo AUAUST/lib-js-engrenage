@@ -422,3 +422,13 @@ entries:
     facts:
       - "Writers flagged 'Review suggested: large' on commits 1414df7 and the two reduction commits; user stopped further writers 2026-12-15"
     created: 2026-12-15T17:44:07Z
+  - id: BL-29b167
+    title: Agents closing a session's work run no full gate, so CI catches failures first
+    sites:
+      - AGENTS.md
+    want: The agent closing a session's work runs the full gate at that boundary, before committing or reporting
+    facts:
+      - Verification requires gate --all only where a skill, brief or the user asks; debugging and merger skills ask for it (AGENTS.md, metalbrain skills)
+    leads:
+      - CI run 49606084121 on main, 2026-12-15, failed on syncAgentFiles test after brain commits; user reports recurring CI failures
+    created: 2026-12-15T17:51:55Z

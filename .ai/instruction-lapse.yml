@@ -443,3 +443,8 @@ entries:
     happened: shape briefed writer a 'several agents landed' merger trigger the user never set
     expected: "brief only the rule the user stated: mergers at plan boundaries"
     created: 2026-12-15T17:23:45Z
+  - id: IL-9591ef
+    subject: closing work without full gate
+    happened: Agents other than debugger and merger end a session's work after only the worktree gate; failures only the full gate catches reach CI, as run 49606084121 on main shows (syncAgentFiles test)
+    expected: The agent closing a session's work runs the full gate before its final commit or report, so CI failures surface before push
+    created: 2026-12-15T17:51:54Z
