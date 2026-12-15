@@ -1,9 +1,9 @@
 {
   "agent:analyser": 8008,
   "agent:consultant": 8984,
-  "agent:debugger": 8957,
+  "agent:debugger": 8972,
   "agent:gatherer": 7181,
-  "agent:merger": 8300,
+  "agent:merger": 8359,
   "agent:planner": 8360,
   "agent:worker": 8647,
   "agent:writer": 9414,
@@ -21,12 +21,12 @@
   "skill:analysis": 8008,
   "skill:consultant": 8984,
   "skill:curation": 8464,
-  "skill:debugging": 8957,
+  "skill:debugging": 8972,
   "skill:gathering": 7181,
   "skill:implement": 8647,
   "skill:instruction-writing": 9414,
-  "skill:merging": 8300,
+  "skill:merging": 8359,
   "skill:planning": 8360,
-  "skill:shape": 8914,
+  "skill:shape": 8957,
   "skill:walking": 9592
 }

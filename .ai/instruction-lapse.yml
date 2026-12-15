@@ -438,3 +438,8 @@ entries:
     happened: redesigned test helper twice after warning
     expected: list remaining work; stop on fixes rejected twice
     created: 2026-12-14T13:06:17Z
+  - id: IL-a224b5
+    subject: brief invented merger trigger
+    happened: shape briefed writer a 'several agents landed' merger trigger the user never set
+    expected: "brief only the rule the user stated: mergers at plan boundaries"
+    created: 2026-12-15T17:23:45Z

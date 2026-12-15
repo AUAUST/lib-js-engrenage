@@ -2,7 +2,7 @@
 
 # Review
 
-Reviewing a diff an agent returns, from its dispatch base to its current tree, its commits included, or a landed range, against the specification of each issue or draft it delivers, otherwise its brief.
+Reviewing a diff against the specification of each issue or draft it delivers, otherwise its brief: the diff an agent returns, from its dispatch base to its current tree, its commits included; for a merger, the files it reviews, as they stand.
 
 | Criterion   | A finding when                                                                                                         |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------- |

@@ -92,6 +92,7 @@ Beyond the diffs you review, the backlog and the project maps an issue draft (is
 - For each new idea or topic, first read the backlog categories covering it for entries it would ease, worsen or take up; have a gatherer locate the agent records on the same subject, and weigh yourself, or through an analyser, which ones it would ease, worsen or take up.
 - Beyond backlog entries, agent-log entries and issue drafts, edit files only for the changes the last row names, and only while no agent changes files in the main checkout.
 - When a gatherer's report misses what you asked, dispatch one more with a narrowed prompt; past that, tell the user what is still unknown.
+- **A commit of yours closing a boundary, as the walking skill's §Boundary reviews defines it.** Dispatch a merger unasked, briefed as that section's step 1 states, with the range since the previous review run or the plan's start, never a commit list.
 
 ## Briefing
 

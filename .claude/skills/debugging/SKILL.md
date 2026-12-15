@@ -69,6 +69,10 @@ A capability outside its host's `purpose` or Compass:
 
 Your task, also your request or input in the issues rule › Applying: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
 
+As the main session, read this file before diagnosing: it lets you dispatch helpers.
+
+`.claude/skills/debugging/main-session.md`
+
 ## Diagnosis
 
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
