@@ -391,3 +391,34 @@ entries:
     leads:
       - "Interscript IL-2ebb4b, 2026-12-14: a planning main session read hundreds of issues and backlog entries itself, filling its context"
     created: 2026-12-15T17:16:24Z
+  - id: BL-9a3f35
+    title: Instruction reduction left files unread and load moves unweighed after two passes
+    sites:
+      - data/metalbrain/sections/decision-protocol.md
+      - data/metalbrain/shared/design.md
+      - data/metalbrain/sections/analysis.md
+      - data/metalbrain/shared/worktree-dispatch.md
+      - data/metalbrain/shared/dispatching.md
+      - data/metalbrain/skills/curation.md
+    want: Each listed file reduced or judged at its floor, caps lowered
+    leads:
+      - "2026-12-15 reduction pass 2: decision-protocol user bullets main-session only, moving them shifts ~130 words"
+      - "2026-12-15 pass 2: design.md §Cost rare case, a supporting file would save ~150 words per role"
+      - "2026-12-15 pass 2: shape/*, planning/main-session.md, linked-checkouts, architecture-review, merging, implement never read"
+    created: 2026-12-15T17:44:05Z
+  - id: BL-713166
+    title: Agent-records rule sends log fields to --help without having agents run it before add
+    sites:
+      - data/metalbrain/rules/agent-records.md
+    want: Fields reach agents through a command the rule has them run, or the list returns
+    facts:
+      - Commit eedb6ab dropped per-log field lists; rule says fields come from --help (data/metalbrain/rules/agent-records.md)
+    created: 2026-12-15T17:44:06Z
+  - id: BL-9f6e9b
+    title: Read-only review of the merger and instruction-reduction commits never ran
+    sites:
+      - data/metalbrain
+    want: One read-only writer review over the range 94887883e..HEAD
+    facts:
+      - "Writers flagged 'Review suggested: large' on commits 1414df7 and the two reduction commits; user stopped further writers 2026-12-15"
+    created: 2026-12-15T17:44:07Z
