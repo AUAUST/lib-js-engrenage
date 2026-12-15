@@ -162,13 +162,13 @@ In each linked checkout holding foreign leaves, run steps 1–3 as well, by `cro
 
 ## Stops and restarts
 
-- Stopping with leaves not committed: stop by `worktree-dispatch.md` › Stopping, on the hold branches §Holding a leaf names.
-- Starting a walk, before the first dispatch: list the `worker/issue-*`, `debugger/issue-*` and `merger/review-*` branches, the git worktrees other than the main checkout, and a leaf's work in the main checkout: commits and uncommitted changes a stop record ties to a leaf. Hold such main-checkout work by `worktree-dispatch.md` › Holding work, steps 1–2, on the hold branches §Holding a leaf names. Handle a branch for an issue `walk check` reports ready, a review branch, and the work just held as held leaves: report each by `worktree-dispatch.md` › Holding work, step 3, and wait as §Holding a leaf states. Report each worktree holding commits or changes beyond the walked branch with its path, as held work, and leave it in place.
-- Linked checkouts: `cross-repository.md` › Walk start extends the walk-start step, and › Holding and dropping covers holding a foreign leaf.
+Before the first dispatch of a walk, and before stopping with leaves not committed, read this file:
+
+`.claude/skills/walking/stops.md`
 
 ## Context
 
-- Read only `walk check` output, agents' final messages and the report parts you act on, an issue's **Housekeeping** with the files and output its steps name, the listings §Stops and restarts names, the walk record, and the pending log; never plans, diffs or code.
+- Read only `walk check` output, agents' final messages and the report parts you act on, an issue's **Housekeeping** with the files and output its steps name, the listings `stops.md` names, the walk record, and the pending log; never plans, diffs or code.
 - Chain with `&&`, as one call, consecutive commands whose output you need not read in between.
 - Message the user only with the commit lines, held work, set-aside issues and questions your mode allows, and the final report: no progress or status messages.
 - Keep only the latest report path of each consultant and merger; rebuild everything else after a compaction from `walk check`, the walk's commits, the walk record, the held leaves' branches and the pending log.

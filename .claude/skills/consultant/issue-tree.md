@@ -16,6 +16,14 @@ A sequence: the ordered sub-issues of a plan or item, each an item, a segment or
 
 Proposals are `idea` issues the plan relates to, never sub-issues. Before a plan or item closes, move the facts worth keeping to their owner, a `specification` or an `archive` the plan relates to.
 
+## Decisions and questions
+
+Handle each question once investigated:
+
+- **Within your picture.** Settle it: write it with its premise into the **Decisions** of the issue it binds, the plan's included, replacing any line it revises, and list it in your reply with the alternative.
+- **Past it.** Raise it through your role's channel with your findings, changing no issue it concerns meanwhile.
+- **Answered.** Write the decision it settles into the **Decisions** of the issue it binds (issue-drafts rule › Bodies), and remove the question.
+
 ## Splitting a task
 
 A task covers its option or contract, implementation, tests and whatever the project requires to release it; closing it leaves the codebase coherent, tested and with no half-wired pieces.
@@ -64,7 +72,7 @@ An issue is ready for a worker when `pnpm metalbrain planning issue check` passe
 - its **Done when** meets the issue-drafts rule's item row;
 - each contract other items or users rely on is stated, in a Model section or the item's **Provides**;
 - it names each capability's owner and fixes no procedure (issue-drafts rule › Bodies, Owners);
-- its **Facts** hold only facts (Definitions), each with its source, and what its **Context** and **Leads** state of the code was verified against it, each suspicion marked as such.
+- its **Facts** hold only facts (Precedence and conflicts), each with its source, and what its **Context** and **Leads** state of the code was verified against it, each suspicion marked as such.
 
 Move whatever falls short under **Planning** or **Questions**. Write each decision you add or edit with its premise.
 

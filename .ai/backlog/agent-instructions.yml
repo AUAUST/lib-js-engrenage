@@ -6,6 +6,7 @@ taps:
   - {id: BL-914217, at: 2026-11-30T01:01:57Z, note: same hook-restating clause at data/metalbrain/skills/walking.md:88}
   - {id: BL-914217, at: 2026-11-30T14:29:08Z, note: "#1100 (hint check, 3df41821d) takes none of it: hints never enforce"}
   - {id: BL-9f7733, at: 2026-11-30T18:25:38Z, note: denied again deleting consumed 1073 reports and resumed handoff}
+  - {id: BL-b0a5bc, at: 2026-12-15T17:42:29Z, note: "second writer pass: issue-drafts Drafts tables trimmed to what check/publish messages lack; walk stops moved to walking/stops.md; curation stages 2-6, main-session passes, issue-tree Deepening/Readiness still open"}
 entries:
   - id: BL-46f0f0
     title: Attribution rule conflicts go unreported

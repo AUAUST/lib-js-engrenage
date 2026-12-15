@@ -22,20 +22,19 @@ description: Type, write and file GitHub issues through local drafts, within the
 
 - **That outside documentation, where the project enables the `reference` environment.** Write it in the `reference` domain of its platform, within its `purpose`, filing no issue.
 
-| Field or part          | Set                                                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `complexity`           | On `task` and `problem`, by the planning sheet's option descriptions. Sets dispatch effort, never size (§Size)            |
-| `priority`             | Only for work due before or after normal work                                                                             |
-| `blockers` `questions` | While **Planning** or **Questions** is present; cleared once both are gone                                                |
-| Labels                 | The target repository's labels whose description fits                                                                     |
-| Title                  | Its subject, without prefix, in sentence case without trailing punctuation; a `task` or `problem` title states its result |
+| Field or part | Set                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `complexity`  | On `task` and `problem`, by the planning sheet's option descriptions. Sets dispatch effort, never size (§Size)            |
+| `priority`    | Only for work due before or after normal work                                                                             |
+| Labels        | The target repository's labels whose description fits                                                                     |
+| Title         | Its subject, without prefix, in sentence case without trailing punctuation; a `task` or `problem` title states its result |
 
 ## Repository
 
 - File each issue in the repository owning the code it changes, a `resource` in the repository acting on it. Filed outside your repository: the new issue names where you found the finding, and the issue or draft leading to it links to the new issue.
 - Filing in a registered repository (planning sheet › Repositories) counts as explicit cross-repository work under Environment: no confirmation needed.
 - Owner not registered, or the owner is the current repository and it has no GitHub remote: write a backlog entry naming the owner instead.
-- **Drafting for another repository**, an external write: write the symptoms you see, their reproduction and the outcome you need (Precedence and conflicts › External material); `check` refuses a new `plan` and each section an external write leaves out.
+- **Drafting for another repository**, an external write: write the symptoms you see, their reproduction and the outcome you need (Precedence and conflicts › External material).
 
 ## Bodies
 
@@ -52,14 +51,14 @@ Items are `task` and `problem` issues. Write each issue complete, through its an
 
 An item states its outcome and boundaries, never the procedure: its end state's owners, patterns and structure are outcome; steps, helpers, reuse and internal shapes are procedure. Uncertainty lives only under **Planning**, **Questions** and **Leads**, never in a vague **Done when**, **Fix** or **Housekeeping**: a suspicion taking work to confirm or handle under **Leads**, marked as such; a question the work needs settled first under **Questions** or **Planning**. Code state goes under **Context** where the work is about it or acts on it, under **Leads** where it lies beside the work or supports it, an implementation direction included.
 
-Write **Facts**, **Leads** and **Decisions** as entries, in a list, preferably numbered so each can be cited, or a table where Writing › Structure calls for one, nesting lists within an entry and grouped in sections with an introductory paragraph where their content calls for it: one fact with its source, one lead, or one decision with its premise per entry, in their Definitions and Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. An agreement is no entry: record the decision it bears on, with that decision's premise. A decision settling a question takes the premise the question's findings give it, or, for an option you did not recommend, the one the user gave, never framed as overriding another option. Place each fact, lead and decision in the lowest issue whose tree holds all the work resting on it; an ancestor's hold for every issue below it.
+Write **Facts**, **Leads** and **Decisions** as numbered entries, or a table where Writing › Structure calls for one: one fact with its source, one lead, or one decision with its premise per entry, in their Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. An agreement is no entry: record the decision it bears on, with that decision's premise. A decision settling a question takes the premise the question's findings give it, or, for an option you did not recommend, the one the user gave, never framed as overriding another option. Place each fact, lead and decision in the lowest issue whose tree holds all the work resting on it; an ancestor's hold for every issue below it.
 
 | Section           | Types                         | Holds                                                                                                                                                   |
 | ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Header line       | segment, item                 | Inside a tree only: `<plan sections it builds on>: <gist>`                                                                                              |
 | **Compass**       | plan                          | What the work seeks, why, and what it involves, in sentences; never as technical features, unless a structure is the outcome                            |
-| **Facts**         | plan, segment, item           | Facts (Definitions) its work and its sub-issues' rest on, beyond its ancestors' **Facts**                                                               |
-| **Leads**         | plan, segment, item           | Leads (Definitions) its work and its sub-issues' start from, beyond its ancestors' **Leads**                                                            |
+| **Facts**         | plan, segment, item           | Facts its work and its sub-issues' rest on, beyond its ancestors' **Facts**                                                                             |
+| **Leads**         | plan, segment, item           | Leads its work and its sub-issues' start from, beyond its ancestors' **Leads**                                                                          |
 | Model sections    | plan                          | Exact contracts only for surfaces items share while built concurrently, and for user-facing APIs; as tables, trees and diagrams                         |
 | **Decisions**     | plan, segment, item           | The choices and constraints binding the issue's work and its sub-issues' that no ancestor settles; file names or layout only when they are the decision |
 | **Context**       | segment, item                 | A segment: what it adds. An item: the problem, its cause, every site sharing it, rabbit holes, no-gos, naming exact paths                               |
@@ -109,37 +108,28 @@ An item is one agent's worth (Definitions) for a worker, with no part left unuse
 
 Write and edit issues as local drafts in `.ai/issues/`, revised as the work and the conversation settle things. Every rule on creating and editing issues applies to the drafts until they are published.
 
-| File             | Holds                                                                                                      |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- |
-| `<ref>.md`       | The issue as `claim` fetched it, never edited: the base `publish` merges against                           |
-| `<ref>.draft.md` | The manifest as frontmatter, then the body; `<ref>`: a reference of the table below without `#` and braces |
+| File             | Holds                                                                            |
+| ---------------- | -------------------------------------------------------------------------------- |
+| `<ref>.md`       | The issue as `claim` fetched it, never edited: the base `publish` merges against |
+| `<ref>.draft.md` | The manifest as frontmatter, then the body                                       |
 
-| Manifest key   | Holds                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`         | A type's GitHub name                                                                                                                              |
-| `labels`       | Label names of the target repository                                                                                                              |
-| `<field name>` | For each field pinned to the type, under its GitHub name: an option name, or a list for a multi-select field                                      |
-| `subIssues`    | The children in order; in a `plan`, `{ ref, gist, sections }` entries: what the child delivers and the plan sections it builds on                 |
-| `blockedBy`    | Prerequisites, as references                                                                                                                      |
-| `state`        | `open`, `completed`, `not planned` or `duplicate`                                                                                                 |
-| `claim`        | `existing` when another maintainer held `drafting` at claim                                                                                       |
-| `resplit`      | On a claimed issue in a plan's tree whose draft drops a published child from `subIssues` or reparents the issue: why, in one line. Omit otherwise |
-
-| Reference            | Means                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------------------------ |
-| `#123`               | Issue 123 of the current repository, only in a draft of that repository                                |
-| `#{toolkit.123}`     | Issue 123 of the registered `toolkit`, the current repository's included in another repository's draft |
-| `#{new-foo}`         | Local draft `new-foo`                                                                                  |
-| `#{toolkit.new-foo}` | Local draft created in `toolkit`                                                                       |
+| Manifest key   | Holds                                                                                                                             |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `type`         | A type's GitHub name                                                                                                              |
+| `labels`       | Label names of the target repository                                                                                              |
+| `<field name>` | For each field pinned to the type, under its GitHub name: an option name, or a list for a multi-select field                      |
+| `subIssues`    | The children in order; in a `plan`, `{ ref, gist, sections }` entries: what the child delivers and the plan sections it builds on |
+| `blockedBy`    | Prerequisites, as references                                                                                                      |
+| `state`        | `open`, `completed`, `not planned` or `duplicate`                                                                                 |
 
 - Use only the types, fields, options and labels `.claude/rules/planning-sheet.md` lists, by their GitHub names: Read it before your first draft unless reading a draft loaded it.
 - Start by reading `.ai/issues/`, where other sessions draft too: resume only the drafts of your task, those the user names or those of the issues you were given. Edit, check and publish only those you created, claimed or resumed.
 - Read a published issue with `planning issue read`, never from its `<ref>.md`.
 - Create an issue with `pnpm metalbrain planning issue create`, giving it the parent when the issue has one.
-- Claim an issue on its first edit with `pnpm metalbrain planning issue claim`. When it records `claim: existing`, report it and keep working.
+- Claim an issue on its first edit with `pnpm metalbrain planning issue claim`. When its manifest records `claim: existing`, another maintainer was drafting it: report it and keep working.
 - An issue whose body predates its type's current sections: bring that issue alone to them when you edit it, migrating no other.
 - Fill or remove every section `create` writes, to match the §Bodies shape you mean the item to take.
-- Order children only through their parent's `subIssues`: `publish` attaches and orders sub-issues, renders a plan's **Roadmap** and each header's ancestor chain, and appends to the plan's `Re-split log` and `External write log` comments each `resplit` reason, refusing a re-split without one, and each publish from another repository. Write none of them by hand.
+- Order children only through their parent's `subIssues`, which `publish` turns into sub-issues, a plan's **Roadmap** and header chains.
 - End each round with the drafts it changed and the changes waiting on each question you asked.
 - Run `pnpm metalbrain planning issue check` on the drafts you changed before publishing them.
 - Publish when your skill says, by default before ending each turn, drafts with open questions included: write each question you ask that concerns a draft under its **Questions**. Run `pnpm metalbrain planning issue publish` on every draft due in one call, and put the diffs it prints in your next message or report.

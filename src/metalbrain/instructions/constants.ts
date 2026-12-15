@@ -70,7 +70,10 @@ export const mainSharedDirectory = ".claude/shared" satisfies Directory;
 /**
  * Shared files sync installs for the main session.
  */
-export const mainSharedFiles = freeze(["request-analysis.md"] as const);
+export const mainSharedFiles = freeze([
+  "request-analysis.md",
+  "handoffs.md",
+] as const);
 
 /**
  * Data file a new project's root instruction file starts from.

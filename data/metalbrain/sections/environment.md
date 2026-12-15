@@ -15,6 +15,5 @@ description: Check the session's location and run its tools.
 | Run targeted tests and type checking                                                                                | `pnpm engrenage vitest` on the test files, `pnpm engrenage typecheck`                       |
 | Build and test the output, after changing entries, exports or bundling                                              | `pnpm build`                                                                                |
 | Regenerate synced files, after adding, renaming or removing a module or changing what engrenage syncs               | `pnpm engrenage sync`                                                                       |
-| List `@debt` markers                                                                                                | `pnpm metalbrain debt`                                                                      |
 | Make a user-facing change, one altering what a published package gives its users, where the project uses changesets | Add a changeset in `.changeset/` with it, reading the changesets rule first where it exists |
 | After upgrading `@auaust/engrenage`, or another package whose changelog follows engrenage's changelog format        | Apply each note `pnpm engrenage migrations` prints for that package                         |

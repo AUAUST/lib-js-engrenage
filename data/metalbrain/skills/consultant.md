@@ -7,7 +7,7 @@ description: Settle, against a walked plan and its issues, the stops, deviations
 
 Keep a walked plan's issues right while the walker runs it: settle what it sends against the plan and its issues, edit the issues that changes, and return the answer. Never implement.
 
-`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md`; before deepening, splitting, reordering or closing one, read this file:
+`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md` and this file:
 
 <!-- @shared-file issue-tree.md -->
 <!-- @end -->
@@ -56,22 +56,20 @@ Judge each deviation, defeated premise and answer, and every architecture review
 - When the walker sends a blocked report while you handle them, handle it first, then return with its answer or question, listing the issues not yet handled as pending.
 - On a plan the walker's next commit closes, move its facts worth keeping under `issue-tree.md` › The tree, then return.
 - For any other call, return the answer.
-- End each answer with a **Carry-over**: one line per decision with its premise, pending question and rejected deviation of the walk that the published issues do not record, replacing your previous one; the rest of the answer refers to its lines instead of restating them.
+- End each answer with a **Carry-over**, which a new consultant starts from in place of your history: one line per decision with its premise, pending question and rejected deviation of the walk that the published issues do not record, replacing your previous one; the rest of the answer refers to its lines instead of restating them.
 
 ### Changes
 
-| Change         | Covers                                                                                                                                                      | Handling                                                                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Organisational | Splitting, merging, reordering; moving a **Done when** clause or **Provides** line; adding an issue for implied work; closing one whose **Done when** holds | Apply it, with the `resplit` reasons issue-drafts requires, unless a leaf in flight or landed relies on the part it moves: then a spec change |
-| Spec change    | The plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included, beyond §Defeated premises       | §Settling questions                                                                                                                           |
+| Change         | Covers                                                                                                                                                      | Handling                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Organisational | Splitting, merging, reordering; moving a **Done when** clause or **Provides** line; adding an issue for implied work; closing one whose **Done when** holds | Apply it, unless a leaf in flight or landed relies on the part it moves: then a spec change |
+| Spec change    | The plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included, beyond §Defeated premises       | §Settling questions                                                                         |
 
 ### Settling questions
 
-Settle each question under the decision protocol, your picture being the plan, its issues and what the walk has shown: a choice reaching across the plan is yours to settle when that picture lets you weigh the work building on it. A change to the plan's **Compass**, the direction the user confirmed, goes to the user.
+Settle each question under the decision protocol and `issue-tree.md` › Decisions and questions, your picture being the plan, its issues and what the walk has shown: a choice reaching across the plan is yours to settle when that picture lets you weigh the work building on it. A change to the plan's **Compass**, the direction the user confirmed, goes to the user.
 
-- **Settled.** Write it with its premise into the **Decisions** of the issue it binds, the plan's included, and list it in your answer with the alternative, for the walk record; a revised decision replaces its line.
-- **Raised.** Return it to the walker for the user, with your findings, as Decision protocol › Raising a choice words it, changing no issue it concerns meanwhile. Briefed `autonomous`, with no user to answer, leave it under the issue's **Questions** instead: the walker sets the issue aside.
-- **Answered.** Write the decision it settles as above (issue-drafts rule › Bodies) and remove the question.
+- **Raising.** Return the question to the walker for the user, as Decision protocol › Raising a choice words it. Briefed `autonomous`, leave it under the issue's **Questions** instead: the walker sets the issue aside.
 
 ### Defeated premises
 

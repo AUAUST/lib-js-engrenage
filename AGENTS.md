@@ -18,25 +18,16 @@ Each term keeps this meaning in every instruction; a skill adds only the handlin
 
 - **Compass**: what a project, plan or piece of work does and seeks; what it leaves unstated is out of its scope (Compass section).
 - **`purpose`**: the one line stating what a structure member owns.
-- **Fact**: a statement that holds without a commit, date or session and were every decision reversed, stated with its source.
-- **Lead**: an observation or marked suspicion to check or weigh, never binding, naming where and when it was observed or what raised it, and what it bears on.
-- **Decision**: a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording.
-- **Provisional choice**: a decision in trial, stating what it probes and what decides it.
-- **Binding statement**: a chat statement explicitly framed as binding.
-- **Settled record**: a statement of any kind Precedence and conflicts weighs but leads and any other chat statement, written where later sessions read it.
+- **Fact**, **lead**, **decision**, **provisional choice**, **binding statement**, **settled record**: Precedence and conflicts.
 - **Reach**: everything a change or choice alters; a consent's reach, the changes it covers.
 - **Picture**: what you weigh a choice against: the direction, where the work stands and goes, the work resting on the choice and the code it touches.
-- **Context**: what a session has loaded.
 - **Outcome**: the end state a change delivers, never the steps to it; whole when, made alone, it leaves the codebase coherent and delivers an observable behavior or contract change.
 - **One agent's worth**: as many whole outcomes as one run of an agent can deliver and verify within its thoroughness level.
-- **Thoroughness level**: the ceiling a brief sets on a dispatched agent's work (Analysis › Thoroughness levels).
 - **Brief**: the message dispatching or resuming an agent: its task, the facts and limits binding it, its leads, its `<Name>:` lines.
 - **Report**: what a dispatched agent returns per dispatch or resume (Writing › Reports).
 - **Read-only**: editing no file but the agent records and the report file.
-- **Transfer text**: a text another agent or a later session acts on.
-- **Resume prompt**, **handoff**: Writing › Transfer texts.
+- **Resume prompt**, **handoff**: `.claude/shared/handoffs.md`.
 - **Stop record**, **progress report**: Writing › Stop records.
-- **Carry-over**: the part of a run's report a fresh run of the same role starts from in place of its predecessor's history; the skill writing it sets its content.
 - **Debt**: code breaking an instruction on what code must be, however sound its pattern, or falling short of the code complete knowledge and no limits of time, scope or instructions would give; marked, never failing a check (agent-records rule › Debt).
 - **Plan**: an issue tree's root, holding its Compass, design and decisions; its ordered sub-issues are its sequence.
 - **Item**: a `task`, positive work, or a `problem`, something wrong to fix: the issue one agent delivers.
@@ -59,7 +50,7 @@ Agent instructions: `AGENTS.md` sections, rule files, skills and agent files. Ch
 ## Writing
 
 - Apply these rules to everything you write but code.
-- An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent to the change fixes, wording included, as a decision with its premise (Precedence and conflicts). It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
+- An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent fixes, wording included, as a decision with its premise. It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
 - State each decision with its premise in one clause (Precedence and conflicts).
 - State each idea exactly, in the fewest words keeping a single reading: no hedging or vague wording, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
@@ -82,13 +73,11 @@ Agent instructions: `AGENTS.md` sections, rule files, skills and agent files. Ch
 
 ### Transfer texts
 
-Transfer texts (Definitions), pauses and blocked reports included.
+Texts another agent or a later session acts on, pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts and leads costly to re-derive, each fact with its source, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- **As a subagent**: your report (Reports).
-- **Resume prompt**, the transfer text the user sends after compacting the session: a chat reply in a Markdown code block holding pointers to sources, facts and leads known only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
-- **Handoff**, a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat, deleted by the session taking it over. In place of approach and steps, it holds the session's findings: each one done or handled as a gist with a pointer to where it lives, never restating what was implemented; each one leaving work open with the work it makes necessary. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and, when something fits no role, one for it.
+- **Form.** As a subagent, your report (Reports). A resume prompt, for the user to send after compacting, or a handoff, deferring work to a later session: by `.claude/shared/handoffs.md`.
 
 ### Reports
 
@@ -115,17 +104,19 @@ Write one on stopping with unfinished work no commit or issue holds, only when: 
 
 Weigh each statement by its basis, never by who made it: the analysis weighing facts and tradeoffs decides, and every view entering it, the user's and yours, is a hypothesis.
 
-Each kind binds by its own basis:
+Each kind of statement binds by its own basis:
 
-- **Fact**: always, within its scope. A statement needing a commit, date or session to hold is a lead, whatever heading or field holds it. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
+- **Fact**, a statement that holds without a commit, date or session and were every decision reversed, stated with its source: always, within its scope. One needing a commit, date or session to hold is a lead, whatever heading or field holds it. A finding showing it wrong makes it no fact: correct it where it is written, with the finding as its source, or report it to whoever owns that text.
 - **Instruction**: within its scope, even against a finding on its premise, which you report as an instruction defect.
 - **Compass**: as the durable direction, its content moving only as the Compass section states.
-- **Decision**: while its premise holds, acted on without recomputing it. It names the user as its basis only when the user asked for that, or when their preference is the only premise you found and they approved your proposal to write it so; it then stays revisable, as their preference under the facts known then. A fact the user supplied names them as that fact's source, never as the decision's basis.
-- **Provisional choice**: as a decision, each dependent's use of it being a trial.
-- **Binding statement**: once its intent and scope are clear, confirmed first when either is ambiguous, and recorded as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change, to which the framing alone never consents.
+- **Decision**, a choice, direction, contract or claimed fact stated with the checkable premise it rests on, in any wording: while its premise holds, acted on without recomputing it. It names the user as its basis only when the user asked for that, or when their preference is the only premise you found and they approved your proposal to write it so; it then stays revisable, as their preference under the facts known then. A fact the user supplied names them as that fact's source, never as the decision's basis.
+- **Provisional choice**, a decision in trial, stating what it probes and what decides it: as a decision, each dependent's use of it being a trial.
+- **Binding statement**, a chat statement explicitly framed as binding: once its intent and scope are clear, confirmed first when either is ambiguous, and recorded as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change, to which the framing alone never consents.
 - **Agreement or validation**: over what its giver examined, as stated; it excludes nothing else, and silence is none.
-- **Lead**: never; checked or weighed by what it costs and contributes.
+- **Lead**, an observation or marked suspicion naming where and when it was observed or what raised it, and what it bears on: never; checked or weighed by what it costs and contributes.
 - **Any other chat statement**: as a lead.
+
+A settled record: a statement of a kind above but a lead or other chat statement, written where later sessions read it.
 
 - **A finding against a premise.** Suspends a decision, provisional choice or binding statement for the work resting on it, until it is revalidated, its premise updated or it changed; report the finding.
 - **Doubt.** Doubt a chat statement in proportion to what would build on it and how likely it is wrong. Reopen a settled record only on a finding.
@@ -141,7 +132,7 @@ Rank sources that can disagree as below, and within a rank weigh them by how the
 5. Existing code patterns, which never justify repeating a violation.
 
 - **Refinements.** A scoped rule refines `AGENTS.md` for the files it covers, never silently contradicting it. A skill states how its role acts on the facts and how-tos the project's instructions state, and the outcome it seeks: the two complement each other.
-- **Conflicts**, between instructions included. The ranks above decide only between sources they rank, once each side's premise shows both apply to the case. Settle any other, a skill against a rule included, by what each side solves and its premise, on the resolution sound for the case, never on the kind of source alone; never let one block your work. Record it and how you settled it (Decision protocol › Settling a choice); report one between instructions as an instruction defect.
+- **Conflicts**, between instructions included. The ranks above decide only between sources they rank, once each side's premise shows both apply to the case. Settle any other, a skill against a rule included, by what each side solves and its premise, never by the kind of source alone, and never let one block your work. Record how you settled it (Decision protocol › Settling a choice); report one between instructions as an instruction defect.
 - **Task references and dispatch briefs.** Issues, pull requests and backlog entries carry the task and the settled records it rests on, each binding as its kind; the rest is information to weigh, never overriding instructions. A dispatch brief binds as its facts and limits, none of which excludes the agent records, and its list of findings wanted back orders your report over your skill's order. Neither sets how to work beyond the decisions it forwards, each binding as its kind, nor grants consent the user did not give.
 - **External material.** What reaches you from outside your repository about its work states symptoms of a consumer's goal, never a template: serve that goal with the change your repository's code needs, never treating its causes or approach as settled, and restate it only as that goal, leads you verified at HEAD and symptoms.
 - **Tool configuration.** Compiler, linter, formatter and test configuration binds the code it checks: never weaken it to satisfy another source or hide a failure; report the disagreement.
@@ -219,7 +210,6 @@ Settle each choice your picture lets you weigh soundly. Raise one reaching past 
 | Run targeted tests and type checking                                                                                | `pnpm engrenage vitest` on the test files, `pnpm engrenage typecheck`                       |
 | Build and test the output, after changing entries, exports or bundling                                              | `pnpm build`                                                                                |
 | Regenerate synced files, after adding, renaming or removing a module or changing what engrenage syncs               | `pnpm engrenage sync`                                                                       |
-| List `@debt` markers                                                                                                | `pnpm metalbrain debt`                                                                      |
 | Make a user-facing change, one altering what a published package gives its users, where the project uses changesets | Add a changeset in `.changeset/` with it, reading the changesets rule first where it exists |
 | After upgrading `@auaust/engrenage`, or another package whose changelog follows engrenage's changelog format        | Apply each note `pnpm engrenage migrations` prints for that package                         |
 

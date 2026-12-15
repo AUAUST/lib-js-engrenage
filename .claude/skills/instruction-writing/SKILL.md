@@ -52,7 +52,7 @@ Audit mode, for step 2:
 4. **Placement.** Apply §Placement to each rule you write and to each rule the sources you edit hold on the subject.
 5. **Enforcement.** Apply §Form to each rule a lint rule, type, hook or test could check, each procedure a tool could run, each case few agents meet and each step-by-step path.
 6. **Draft.** Delete before adding: within the consent's reach, replace each text whose concern your change takes over, never adding beside it, and remove or merge each rule on the subject that a check enforces or §Wording would not keep; then add only what the behavior still lacks. Group the rules by shape, pick each group's form under §Form, write under §Wording, resolving each step-2 finding under §Conflicts, then diff against the previous version: account for each removed rule as merged, moved or dropped on purpose.
-7. **Growth.** Run `pnpm engrenage sync`: its `word-caps` check caps in `.engrenage/word-caps.json` the words each role loads at start; it fails past a cap, changing no cap, and otherwise lowers each cap its role went under. For each role your change grows past its cap: move to a supporting file what only some modes or steps need (§Placement), cut what the request does not need, then report the role, its cap and its count. Raise a cap only where the user decided it, to the count sync measures; otherwise deliver a sync and gate failing on word caps alone, a thoroughness stop included. Never make a rule vaguer or less complete to fit a cap.
+7. **Growth.** Run `pnpm engrenage sync`, whose `word-caps` check caps the words each role loads at start. For each role your change grows past its cap: move to a supporting file what only some modes or steps need (§Placement), cut what the request does not need, then report the role, its cap and its count. Raise a cap only where the user decided it; otherwise deliver a sync and gate failing on word caps alone, a thoroughness stop included. Never make a rule vaguer or less complete to fit a cap.
 8. **Hints.** Run `pnpm metalbrain agents hints`, adding `--base <sha>` when briefed `Base: <sha>`. For each listed line your change wrote whose matched words hold a form §Wording bars, rewrite its source line; keep the others.
 9. **Cold read.** For each target agent, read only what it has loaded when the rule should fire, its brief included, and list every catch of §Catches. Rewrite until a full cold read of the final text finds none.
 
@@ -67,9 +67,7 @@ Audit mode, for step 2:
 | Overreach   | Fires in situations it was not meant for, or words a rule so strongly that the model overapplies it                           |
 | Unbounded   | Leaves fan-out, batching, waiting or retries without a stop where time or cost can grow                                       |
 | Transferred | Carries a premise, limit or mode that holds for one role or mode into another where it does not                               |
-| Example     | Holds an example, or a parenthetical or list §Wording bars                                                                    |
-| Premise     | Gives a premise §Wording bars, as a clause or folded into a condition that changes no action                                  |
-| Noise       | Holds a statement §Wording would not keep                                                                                     |
+| Wording     | Holds a statement, premise, example, parenthetical or list §Wording would not keep                                            |
 | Authority   | Weighs a statement by its author other than to decide who may permit or control an action, or as a fact's source, as evidence |
 
 ## Placement

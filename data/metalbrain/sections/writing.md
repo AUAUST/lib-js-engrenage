@@ -6,7 +6,7 @@ description: Write every text densely, once, in the structure its content has.
 ## Writing
 
 - Apply these rules to everything you write but code.
-- An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent to the change fixes, wording included, as a decision with its premise (Precedence and conflicts). It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
+- An issue or backlog entry asking for an agent instruction change states its concern, with the situation and any failures showing it, citing each instruction lapse by its ID, never copying its facts; the result, as the state agents end in, never an action; and each point the user's consent fixes, wording included, as a decision with its premise. It never holds the cases a rule must cover, nor a rule, wording or location that consent does not fix. Confirm with the user a concern you inferred from cases alone before filing.
 - State each fact once, where its owner keeps it. Elsewhere, link to it with its gist so the reader knows whether to follow the link.
 - State each decision with its premise in one clause (Precedence and conflicts).
 - State each idea exactly, in the fewest words keeping a single reading: no hedging or vague wording, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short of these rules.
@@ -29,13 +29,11 @@ description: Write every text densely, once, in the structure its content has.
 
 ### Transfer texts
 
-Transfer texts (Definitions), pauses and blocked reports included.
+Texts another agent or a later session acts on, pauses and blocked reports included.
 
 - **Hold** what is wrong or wanted, the target state, facts and leads costly to re-derive, each fact with its source, decisions with their premises (Precedence and conflicts) and open questions; references over excerpts, quoting only what no durable source keeps.
 - **Never hold**, whatever a harness or tool asks: method or rules the receiver's skill or instructions own, unless a decision you forward sets them, recommendations no finding supports, how you found the facts unless your skill asks for it.
-- **As a subagent**: your report (Reports).
-- **Resume prompt**, the transfer text the user sends after compacting the session: a chat reply in a Markdown code block holding pointers to sources, facts and leads known only in the session or hard to re-derive, and the approach and steps the session settled, which the resume takes over; never reflection or search history.
-- **Handoff**, a resume prompt deferred to a later session, ending one whose goal the user considers reached while work stays open: a file, `.ai/handoffs/<topic>.md`, unless the user asks for it in chat, deleted by the session taking it over. In place of approach and steps, it holds the session's findings: each one done or handled as a gist with a pointer to where it lives, never restating what was implemented; each one leaving work open with the work it makes necessary. Split per role when the user asks: a `<topic>-<role>.md` file per role it holds work for, carrying what that role can handle and the gists of handled findings bearing on its work, and, when something fits no role, one for it.
+- **Form.** As a subagent, your report (Reports). A resume prompt, for the user to send after compacting, or a handoff, deferring work to a later session: by `.claude/shared/handoffs.md`.
 
 ### Reports
 
