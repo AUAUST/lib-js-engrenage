@@ -10,6 +10,7 @@ export type * from "#nexus/cli/types/CommandPath.ts";
 export type * from "#nexus/cli/types/CommandSource.ts";
 export type * from "#nexus/cli/types/CommandTokens.ts";
 export type * from "#nexus/cli/types/DeclaredParameters.ts";
+export type * from "#nexus/cli/types/FailureDescriber.ts";
 export type * from "#nexus/cli/types/ForwardingCommandDeclaration.ts";
 export type * from "#nexus/cli/types/HelpArgument.ts";
 export type * from "#nexus/cli/types/HelpContract.ts";

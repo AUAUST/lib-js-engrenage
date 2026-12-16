@@ -7,6 +7,7 @@ import type {
   CommandInvocation,
   CommandLoader,
   DeclaredParameters,
+  FailureDescriber,
   LayerLoader,
   OptionDeclaration,
   ParsingCommandDeclaration,
@@ -57,6 +58,11 @@ interface CommandInput<
    * failures included, unless `--output` names another.
    */
   readonly scenario?: string;
+  /**
+   * Describes each failure of a run invoking the command or one below, causes
+   * included, unless one below declares its own; `--debug` adds the originals.
+   */
+  readonly describe?: FailureDescriber;
   /**
    * With `false`, a run never chains the command or one below through `--next`,
    * such as one reading stdin.
@@ -123,6 +129,7 @@ export function command({
   subcommands = [],
   printers,
   scenario,
+  describe,
   chainable = true,
   action,
   parse,
@@ -147,7 +154,11 @@ export function command({
     options: freeze([...options]),
     help: freeze({ ...help }),
     subcommands: freeze([...subcommands]),
-    ...defined({ printers, scenario }),
+    ...defined({
+      printers,
+      scenario,
+      describe,
+    }),
     chainable,
     ...defined({ action, parse }),
   });

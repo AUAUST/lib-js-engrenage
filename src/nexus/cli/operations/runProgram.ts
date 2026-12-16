@@ -27,6 +27,7 @@ import {
 } from "#nexus/scenarios";
 import type {
   CommandPath,
+  FailureDescriber,
   ProgramDeclaration,
   Resolution,
   RunContext,
@@ -174,29 +175,23 @@ function listenForAborts(signal: AbortSignal | undefined): {
 function reportFailure(
   error: unknown,
   {
-    reporter,
-    debug,
-    debugVariable,
     explain,
+    ...settings
   }: {
     reporter: Reporter;
     debug: boolean;
     debugVariable: string;
     explain: ((error: unknown) => string | undefined) | undefined;
+    describe: FailureDescriber | undefined;
   },
 ): void {
   process.exitCode = 1;
 
   if (error instanceof CommandUsageError) {
-    return void reporter.error(error.message);
+    return void settings.reporter.error(error.message);
   }
 
-  reportCommandError(error, {
-    reporter,
-    debug,
-    debugVariable,
-    explanation: explain?.(error),
-  });
+  reportCommandError(error, { ...settings, explanation: explain?.(error) });
 }
 
 /**
@@ -241,6 +236,8 @@ export async function runProgram(
   let scenario: string | undefined;
 
   let timed = false;
+
+  let describe: FailureDescriber | undefined;
 
   async function settle(
     runOptions: RunOptionValues | undefined,
@@ -326,7 +323,9 @@ export async function runProgram(
     run: createRun({ reporter: runReporter, enableDebug }),
   };
 
-  async function runChain(invocations: readonly Resolution[]): Promise<void> {
+  async function runChain(
+    invocations: Extract<RunResolution, { kind: "chain" }>["invocations"],
+  ): Promise<void> {
     const segments = await Promise.all(
       invocations.map(async (invocation) => {
         return {
@@ -340,6 +339,8 @@ export async function runProgram(
       const position = index + 1;
 
       start();
+
+      describe = invocation.describe;
 
       try {
         await runContext.run({ ...runScope, reporter }, () => {
@@ -376,6 +377,10 @@ export async function runProgram(
         bindings: readPrinters(resolution),
       });
 
+      if (resolution.kind === "invocation") {
+        describe = resolution.describe;
+      }
+
       await (resolution.kind === "chain"
         ? runChain(resolution.invocations)
         : executeProgram(program, resolution));
@@ -403,6 +408,7 @@ export async function runProgram(
         debug: getVerbosity() === "debug",
         debugVariable,
         explain,
+        describe,
       });
     }
 

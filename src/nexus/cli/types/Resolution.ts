@@ -1,6 +1,7 @@
 import type { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { FailureDescriber } from "#nexus/cli/types/FailureDescriber.ts";
 import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
 
 interface ResolvedInvocation {
@@ -15,6 +16,11 @@ interface ResolvedInvocation {
    * The scenario the deepest command of the path declaring one prints for.
    */
   readonly scenario?: string;
+  /**
+   * Describes the invocation's failures: the deepest command of the path
+   * declaring one.
+   */
+  readonly describe?: FailureDescriber;
   /**
    * Whether a run may chain the invocation with others: neither a forwarding
    * command nor below a command declaring itself unchainable.

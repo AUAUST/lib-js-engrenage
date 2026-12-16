@@ -19,6 +19,7 @@ import type { PhaseTimer } from "#nexus/cli/apis";
 import type {
   CommandPath,
   CommandTokens,
+  FailureDescriber,
   OptionDeclaration,
   ParsingCommandDeclaration,
   ProgramDeclaration,
@@ -106,6 +107,7 @@ async function resolvePath(
   const names: string[] = [];
 
   let scenario: string | undefined;
+  let describe: FailureDescriber | undefined;
   let chainable = true;
   let plumbing = false;
 
@@ -138,7 +140,7 @@ async function resolvePath(
     return {
       kind: "invocation",
       ...invocation,
-      ...defined({ scenario }),
+      ...defined({ scenario, describe }),
       runOptions: values,
     };
   }
@@ -162,6 +164,8 @@ async function resolvePath(
     const current = declaration;
 
     scenario = current.scenario ?? scenario;
+
+    describe = current.describe ?? describe;
 
     chainable &&= current.chainable;
 

@@ -3,11 +3,13 @@ import { isError } from "@auaust/toolkit/error";
 
 import { describeError } from "#nexus/cli/utils/describeError.ts";
 import { stackEntry, type Reporter } from "#nexus/reports";
+import type { FailureDescriber } from "#nexus/cli/types";
 
 /**
  * Reports a failed run's error with its causes, led by `explanation` when one is
- * given, and followed by how to print its stack unless `debug` is on; its stack
- * goes to the reporter's debug level.
+ * given, each as `describe` states, and followed by how to print its stack unless
+ * `debug` is on; with `describe`, its original messages go to the reporter's
+ * debug level before its stack.
  */
 export function reportCommandError(
   error: unknown,
@@ -16,14 +18,16 @@ export function reportCommandError(
     debug,
     debugVariable,
     explanation,
+    describe,
   }: {
     reporter: Reporter;
     debug: boolean;
     debugVariable: string;
     explanation?: string | undefined;
+    describe?: FailureDescriber | undefined;
   },
 ): void {
-  const described = describeError(error);
+  const described = describeError(error, describe);
 
   const lines = explanation === undefined
     ? [described]
@@ -36,6 +40,10 @@ export function reportCommandError(
   }
 
   reporter.error(join(lines, "\n"));
+
+  if (describe !== undefined) {
+    reporter.debug(describeError(error));
+  }
 
   if (isError(error) && error.stack !== undefined) {
     reporter.debug(stackEntry(error.stack));

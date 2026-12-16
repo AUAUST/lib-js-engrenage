@@ -1,6 +1,7 @@
 import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
 import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
 import type { CommandLoader } from "#nexus/cli/types/CommandLoader.ts";
+import type { FailureDescriber } from "#nexus/cli/types/FailureDescriber.ts";
 import type { LayerLoader } from "#nexus/cli/types/LayerLoader.ts";
 import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
 import type { ScenarioPrinters } from "#nexus/scenarios";
@@ -41,6 +42,11 @@ export interface ParsingCommandDeclaration {
    * unless `--output` names one.
    */
   readonly scenario?: string;
+  /**
+   * Describes the failures of a run invoking the command or one below, unless a
+   * command below declares its own.
+   */
+  readonly describe?: FailureDescriber;
   /**
    * Whether a run may chain the command through `--next`; `false` also covers
    * every command below the group.

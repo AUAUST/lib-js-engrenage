@@ -2,13 +2,21 @@ import { join } from "@auaust/toolkit/array";
 import { isError } from "@auaust/toolkit/error";
 
 import { describeThrown } from "#foundation/thrown";
+import type { FailureDescriber } from "#nexus/cli/types";
 
 /**
- * The message of `error`, followed by a `Caused by:` line for each of its causes,
- * each cause once; a value neither an error nor a string is inspected.
+ * `error`, then a `Caused by:` line per cause, each once, each as `describe`
+ * states, else its message; a value neither an error nor a string is inspected.
  */
-export function describeError(error: unknown): string {
-  const lines = [describeThrown(error)];
+export function describeError(
+  error: unknown,
+  describe?: FailureDescriber,
+): string {
+  function describeOne(failure: unknown): string {
+    return describe?.(failure) ?? describeThrown(failure);
+  }
+
+  const lines = [describeOne(error)];
   const seen = new Set<unknown>([error]);
 
   for (
@@ -17,7 +25,7 @@ export function describeError(error: unknown): string {
     cause = isError(cause) ? cause.cause : undefined
   ) {
     seen.add(cause);
-    lines.push(`Caused by: ${describeThrown(cause)}`);
+    lines.push(`Caused by: ${describeOne(cause)}`);
   }
 
   return join(lines, "\n");

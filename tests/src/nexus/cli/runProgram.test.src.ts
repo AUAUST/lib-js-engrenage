@@ -92,6 +92,59 @@ describe("runProgram", () => {
     expect(printed()).toContain("the fix\nCaused by: outer");
   });
 
+  describe("with a command describing its failures", () => {
+    function createDescribedProgram() {
+      const { root, scenarios } = createProgram();
+
+      return declareProgram({
+        root: command({
+          name: "described",
+          describe: () => "shadowed",
+          subcommands: [
+            command({
+              name: "group",
+              describe(failure) {
+                return failure instanceof Error && failure.message === "inner"
+                  ? "translated inner"
+                  : undefined;
+              },
+              subcommands: [root],
+            }),
+          ],
+        }),
+        scenarios,
+      });
+    }
+
+    test("describes the failure and its causes by the deepest describer, after the run's explanation", async () => {
+      await runProgram(
+        createDescribedProgram(),
+        ["node", "described", "group", "program", "failing"],
+        { explain: () => "the fix" },
+      );
+
+      expect(printed()).toContain(
+        "the fix\nCaused by: outer\nCaused by: translated inner",
+      );
+
+      expect(printed()).not.toContain("Caused by: inner");
+    });
+
+    test("still prints the original messages with --debug", async () => {
+      await runProgram(createDescribedProgram(), [
+        "node",
+        "described",
+        "--debug",
+        "group",
+        "program",
+        "failing",
+      ]);
+
+      expect(printed()).toContain("outer\nCaused by: translated inner");
+      expect(printed()).toContain("outer\nCaused by: inner");
+    });
+  });
+
   test("prints a usage error alone and loads no action", async () => {
     const action = vi.fn(() => Promise.resolve(() => {}));
 
