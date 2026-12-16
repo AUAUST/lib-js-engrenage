@@ -1,5 +1,17 @@
 # @auaust/engrenage
 
+## 0.28.2
+
+### Patch Changes
+
+- Change the shipped agent instructions to state rules they repeated once, in fewer words (eedb6abec)
+- Change the agent-records rule to leave each log's fields to its command's `--help` (eedb6abec)
+- Change the main session to read resume prompt and handoff formats from a synced `.claude/shared/handoffs.md`, out of every agent's start load (eedb6abec)
+- Change the merger to review the files a commit range changed as they stand at its dispatch base, never commit by commit (1414df7bb)
+- Change a merger run too large for one agent to split across successors by files (1414df7bb)
+- Change the shape skill to dispatch a merger unasked when its commit closes a plan boundary, as a walk does (1414df7bb)
+- Change the debugging skill to let a main-session debugger dispatch gatherers and read-only analysers (1414df7bb)
+
 ## 0.28.1
 
 ### Patch Changes
