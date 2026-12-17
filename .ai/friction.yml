@@ -1722,3 +1722,8 @@ entries:
     tried: --details on friction add
     stopped: unknown option; read --help for subject, tried, stopped
     created: 2026-12-16T15:41:15Z
+  - id: FR-f69cb1
+    subject: eslint binary run directly
+    tried: ran the eslint binary in a project with a TypeScript config
+    stopped: jiti missing; passed the native TypeScript config flag instead of using engrenage eslint
+    created: 2026-12-17T10:52:14Z

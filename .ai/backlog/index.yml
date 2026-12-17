@@ -179,6 +179,7 @@ configuration:
     - BL-9303dc
     - BL-eaff24
     - BL-781fa6
+    - BL-df8c19
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:

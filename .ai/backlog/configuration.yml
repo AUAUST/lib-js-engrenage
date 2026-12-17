@@ -227,3 +227,13 @@ entries:
       - declareStructureNodes held a private "refer" lazy Declaration, a generic options primitive outside batiment/scopes purpose (code at HEAD 3df41821d)
       - Set aside as DS-7ac13a for having one consumer; design criteria Ownership and New structure › Scope placed it with foundation/options (#1087)
     created: 2026-11-30T14:32:04Z
+  - id: BL-df8c19
+    title: A project building an Electron app gets no engrenage support for its several runtimes
+    sites:
+      - src/tools/vite/extension.ts
+    why: AUAUST desktop tools pair a Node main process, a preload bridge and a browser UI, built apart and packaged as an app
+    facts:
+      - "The Vite extension contributes a single build tool with one `dist` output: `src/tools/vite/extension.ts`"
+    leads:
+      - "Seen 2026-12-17 sizing admin-bureau: whether custom environments plus electron-vite suffice without an extension is untested"
+    created: 2026-12-17T10:52:13Z
