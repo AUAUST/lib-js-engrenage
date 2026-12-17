@@ -2,7 +2,7 @@ import { join, posix } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
 import { isNonEmptyArray } from "@auaust/toolkit/array";
-import { defined, getOwn } from "@auaust/toolkit/object";
+import { defined } from "@auaust/toolkit/object";
 
 import { project as pluginPrefix } from "#constants";
 import {
@@ -54,28 +54,29 @@ function resolveOnlyDirectory(
 }
 
 /**
- * The runtime of the environment covering `root`, else the one every environment
- * on the package entries shares; `undefined` when neither resolves.
+ * The environment covering `directory`; `undefined` outside the scope's root.
  */
-async function resolveRootRuntime(
+async function resolveViteDirectoryEnvironment(
   config: LoadedConfig,
-  root: Directory,
-): Promise<Runtime | undefined> {
+  directory: Directory,
+): Promise<string | undefined> {
   const { context } = config;
 
-  const environment = isWithin(context.root, root)
+  return isWithin(context.root, directory)
     ? await resolveDirectoryEnvironment(
         config,
-        posix.join(context.scopeDir, relativeWithin(context.root, root)),
+        posix.join(context.scopeDir, relativeWithin(context.root, directory)),
       )
     : undefined;
+}
 
-  if (environment !== undefined) {
-    const execution = await config.resolve("environments.execution");
-
-    return getOwn(execution, environment)?.runtime;
-  }
-
+/**
+ * The runtime every environment on the package entries shares; `undefined` when
+ * they differ or none resolves one.
+ */
+async function resolveSharedEntriesRuntime(
+  config: LoadedConfig,
+): Promise<Runtime | undefined> {
   const [first, ...others] = await listEntriesRuntimes(config);
 
   return others.every(({ runtime }) => {
@@ -108,9 +109,7 @@ function resolveViteRoot(
  * Builds the Vite config of a loaded config: tsconfig paths, defined globals,
  * public directory, build output, emptied only when `build.clean` is `all`, and
  * root, the src environment's single active directory, else the scope's root.
- * Output and env directories stay absolute, so a native `root` never moves
- * them. Each Vite environment named after an engrenage environment runs as its
- * execution states, and the others take the runtime of the root's environment.
+ * Output and env directories stay absolute, so a native `root` never moves them.
  *
  * @throws {Error} The static environment has several directories.
  */
@@ -152,8 +151,11 @@ export async function createViteConfig(
     plugins: [
       createEnvironmentRuntimesPlugin(`${pluginPrefix}:environment-runtimes`, {
         execution,
-        async resolveRootRuntime(viteRoot) {
-          return resolveRootRuntime(config, viteRoot);
+        async resolveDirectoryEnvironment(directory) {
+          return resolveViteDirectoryEnvironment(config, directory);
+        },
+        async resolveUnplacedRuntime() {
+          return resolveSharedEntriesRuntime(config);
         },
       }),
       ...(clean === "emitted" && outDir !== undefined

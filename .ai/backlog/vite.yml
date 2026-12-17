@@ -16,12 +16,11 @@ entries:
     want: Workspace vite.config.ts files generated without the test option
     created: 2026-11-29T14:51:59Z
   - id: BL-3aac49
-    title: Vite's client types reach environments whose host is isomorphic
+    title: Vite's import.meta types reference WebSocket, failing isomorphic tsconfigs without skipLibCheck
     sites:
-      - src/tools/vite/extension.ts:47
-    want: vite/client only in browser environments
-    leads:
-      - src with execution.globals isomorphic got types vite/client beside a browser preview environment; scaffolding admin-invoice with 0.28.3, 2026-12-17
+      - src/tools/vite/constants.ts
+    facts:
+      - vite/types/importMeta.d.ts references WebSocket via customEvent.d.ts; isomorphic tsconfig without DOM or node types fails tsc (scratch run, 2026-12-17)
     created: 2026-12-17T10:34:20Z
   - id: BL-addff0
     title: The definer's error on a native Vite key omits the argument that takes it
@@ -31,13 +30,3 @@ entries:
     leads:
       - defineViteConfig rejected plugins in its first argument with only Unknown key; scaffolding admin-invoice with 0.28.3, 2026-12-17
     created: 2026-12-17T10:34:22Z
-  - id: BL-b9f815
-    title: A Vite build fails when the environments on the package entries run different runtimes, though Vite targets each environment apart
-    sites:
-      - src/project/environments/operations/resolveEntriesRuntime.ts
-      - src/tools/vite/operations/createViteConfig.ts:100
-    want: a build target per Vite environment, from its engrenage environment's runtime; tsdown keeps its single target
-    facts:
-      - "engrenage vite build failed: environments src and main on the package entries run different runtimes; run on admin-invoice copy, engrenage 0.28.3, 2026-12-17"
-      - Vite 8 builds each environment with its own build.target (Vite docs)
-    created: 2026-12-17T11:20:35Z

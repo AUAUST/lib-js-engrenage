@@ -448,3 +448,8 @@ entries:
     happened: Agents other than debugger and merger end a session's work after only the worktree gate; failures only the full gate catches reach CI, as run 49606084121 on main shows (syncAgentFiles test)
     expected: The agent closing a session's work runs the full gate before its final commit or report, so CI failures surface before push
     created: 2026-12-15T17:51:54Z
+  - id: IL-0eb5f0
+    subject: issue reads via gh
+    happened: listed issues with gh issue list and gh api, hook denied twice
+    expected: reach issues through metalbrain planning issue commands
+    created: 2026-12-17T11:33:48Z

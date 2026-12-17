@@ -1737,3 +1737,8 @@ entries:
     tried: pnpm metalbrain in admin-invoice
     stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran from engrenage instead
     created: 2026-12-17T11:14:29Z
+  - id: FR-19e91f
+    subject: environment placement clash in test projects
+    tried: temporary project with src.dirs listing main and an env main placed on main
+    stopped: "src env silently kept main/: loadConfig in tests surfaces no placement-conflict diagnostic; found by probing placements, fixed by giving src env dirs"
+    created: 2026-12-17T12:21:48Z

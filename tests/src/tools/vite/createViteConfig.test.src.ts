@@ -245,6 +245,7 @@ describe("createViteConfig", () => {
           main: {},
           preload: {},
           worker: {
+            consumer: "server",
             build: { target: "es2024" },
           },
         },
@@ -265,6 +266,160 @@ describe("createViteConfig", () => {
       preload: ["client", targetOf(execution.preload?.runtime)],
       worker: ["server", "es2024"],
     });
+  });
+
+  test("targets each other environment and the client by the engrenage environment holding their inputs", async () => {
+    const config = await loadProject(
+      {
+        environments: {
+          src: {
+            dirs: ["src"],
+            execution: { globals: "isomorphic", syntax: "2026-10" },
+          },
+          main: {
+            preset: "src",
+            dirs: ["main"],
+            execution: { globals: "node", syntax: 24 },
+          },
+          preload: {
+            preset: "src",
+            dirs: ["preload"],
+            execution: { globals: "browser", syntax: "2026-10" },
+          },
+          renderer: {
+            preset: "src",
+            dirs: ["renderer"],
+            execution: { globals: "browser", syntax: "2026-04" },
+          },
+        },
+        src: {
+          dirs: ["src", "main", "preload", "renderer"],
+        },
+      },
+      {
+        "package.json": viteManifest,
+        "src/index.ts": "",
+        "main/index.ts": "",
+        "preload/index.ts": "",
+        "renderer/index.html": "",
+      },
+    );
+
+    const execution = await config.resolve("environments.execution");
+
+    const vite = await resolveConfig(
+      mergeConfig(await createViteConfig(config, { isTesting: false }), {
+        configFile: false,
+        build: {
+          rolldownOptions: { input: "renderer/index.html" },
+        },
+        environments: {
+          electron_main: {
+            build: {
+              lib: { entry: "main/index.ts" },
+            },
+          },
+          electron_preload: {
+            consumer: "server",
+            build: {
+              rolldownOptions: {
+                input: { preload: "preload/index.ts" },
+              },
+            },
+          },
+        },
+      }),
+      "build",
+    );
+
+    const { client, electron_main, electron_preload } = vite.environments;
+
+    expect({
+      client: client?.build.target,
+      electron_main: [electron_main?.consumer, electron_main?.build.target],
+      electron_preload: [
+        electron_preload?.consumer,
+        electron_preload?.build.target,
+      ],
+    }).toEqual({
+      client: targetOf(execution.renderer?.runtime),
+      electron_main: ["server", ["node24"]],
+      electron_preload: ["server", targetOf(execution.preload?.runtime)],
+    });
+  });
+
+  test.each([
+    [
+      "runs no engrenage environment",
+      {
+        build: {
+          lib: { entry: "../outside/index.ts" },
+        },
+      },
+      "runs no engrenage environment",
+    ],
+    [
+      "has inputs in several engrenage environments",
+      {
+        build: {
+          rolldownOptions: { input: ["index.ts", "main/index.ts"] },
+        },
+      },
+      "has inputs in the engrenage environments",
+    ],
+  ])(
+    "fails the build of a Vite environment that %s",
+    async (_name, environment, message) => {
+      const config = await loadProject(
+        {
+          environments: {
+            main: {
+              preset: "src",
+              dirs: ["src/main"],
+              execution: { globals: "node", syntax: 24 },
+            },
+          },
+        },
+        {
+          "package.json": viteManifest,
+          "src/index.ts": "",
+          "src/main/index.ts": "",
+          "outside/index.ts": "",
+        },
+      );
+
+      const vite = mergeConfig(
+        await createViteConfig(config, { isTesting: false }),
+        {
+          configFile: false,
+          environments: { electron: environment },
+        },
+      );
+
+      await expect(resolveConfig(vite, "build")).rejects.toThrow(message);
+    },
+  );
+
+  test("leaves a Vite environment it cannot map to Vite outside builds", async () => {
+    const config = await loadProject(
+      {},
+      {
+        "package.json": viteManifest,
+        "src/index.ts": "",
+      },
+    );
+
+    const vite = await resolveConfig(
+      mergeConfig(await createViteConfig(config, { isTesting: true }), {
+        configFile: false,
+        environments: {
+          __vitest__: {},
+        },
+      }),
+      "serve",
+    );
+
+    expect(vite.environments.__vitest__?.consumer).toBe("server");
   });
 
   test("leaves every environment's target to a top-level one the config states", async () => {
