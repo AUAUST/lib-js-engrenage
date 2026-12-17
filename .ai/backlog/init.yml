@@ -8,3 +8,46 @@ entries:
     why: '`setKey("preset", …)` bypasses the preset `getPreset` reads; an override resolving to `undefined` falls back to the config value.'
     want: overriding one key updates every accessor of it; an override can clear a key.
     created: 2026-11-22T00:00:00Z
+  - id: BL-4707a4
+    title: init adds the changesets CLI to a private project that publishes nothing
+    sites:
+      - src/tools/changesets/setup/createChangesetConfigStep.ts
+    want: Changesets proposed only where the project releases versions
+    leads:
+      - "init -y installed @changesets/cli with private: true and no preset, then asked to run changeset init; scaffolding admin-invoice with 0.28.3, 2026-12-17"
+    created: 2026-12-17T10:34:07Z
+  - id: BL-420767
+    title: No preset or init step sets up a Vite and Preact application
+    sites:
+      - src/tools/vite/setup/createViteConfigStep.ts
+    why: Presets cover libraries and Shopify only
+    want: Dev and preview scripts, the JSX plugin, index.html and a browser environment set up by init
+    leads:
+      - Each of these was written by hand, though vite was installed and an environment declared tsx preact; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:09Z
+  - id: BL-f3428c
+    title: init creates no directory for the environments the config declares
+    sites:
+      - src/workflows/init
+    why: Directories and .namespace.json purposes are written by hand, and an environment without a module gets no tsconfig
+    want: init seeds each declared environment with its .namespace.json
+    leads:
+      - src, preview, data and scripts were seeded by hand; their tsconfigs appeared only once a module existed; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:12Z
+  - id: BL-440f94
+    title: init cannot start from an empty directory
+    sites:
+      - src/workflows/init
+    why: Git, package.json and the engrenage install come first, by hand
+    want: One command taking an empty directory to an initialized project
+    leads:
+      - git init, a handwritten package.json and pnpm add preceded init; pnpm dlx was not tried; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:14Z
+  - id: BL-684372
+    title: Files init writes fail the project's own Prettier check
+    sites:
+      - src/workflows/init
+    want: A freshly initialized project passes gate --all
+    leads:
+      - prettier warned on .vscode/extensions.json, .vscode/settings.json and lefthook.yml right after init; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:17Z

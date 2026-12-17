@@ -2,6 +2,7 @@ purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
 taps:
   - {id: BL-aab2db, at: 2026-11-27T20:52:16Z, note: "met again on #1017; fitted the cap by cutting instead"}
   - {id: BL-93956a, at: 2026-11-30T14:25:27Z, note: Also hits `@skill-file` markers (#1102)}
+  - {id: BL-aab2db, at: 2026-12-17T10:34:25Z, note: "Met scaffolding admin-invoice: the user approved the raise and the file was edited by script, no command doing it"}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing
@@ -286,3 +287,29 @@ entries:
       - "jaune friction, 2026-12-10: PreToolUse hooks block every call in a fresh worktree until pnpm install"
       - "FR-1e2c4e, 2026-12-10: hooks loaded jaune's 0.14.1 config from the cwd and skipped"
     created: 2026-12-10T15:32:41Z
+  - id: BL-ceea23
+    title: Installing shared skills after init leaves the gate failing on word caps
+    sites:
+      - src/tools/metalbrain/claude/setup/checkWordCaps.ts
+    why: Init records caps for the skills it installs; a skill added later has none, and adding shape lengthens AGENTS.md past every recorded cap
+    want: Installing a shared skill records its caps and the growth it causes
+    leads:
+      - Thirteen caps failed sync --check; adding shape added 19 words to AGENTS.md; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:33:59Z
+  - id: BL-094cd4
+    title: No command installs every shared rule and skill at once
+    sites:
+      - data/metalbrain/skills
+    why: init installs a subset; each other rule or skill takes its own agents rules add or agents skills add call
+    want: One command installing all those that apply to the project
+    leads:
+      - Eleven skill names had to be read from engrenage's data directory; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:02Z
+  - id: BL-ac74f7
+    title: agents rules add and skills add call planning-gated names unknown
+    sites:
+      - src/metalbrain/instructions/builtins/constants.ts:130
+    want: The error names the condition the rule or skill waits on, GitHub planning
+    leads:
+      - planning, walking, consultant, merging, github and issue-drafts were reported as Unknown without a GitHub repository; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:04Z

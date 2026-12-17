@@ -123,6 +123,9 @@ taps:
   - {id: FR-c2b9e6, at: 2026-12-14T12:40:25Z, note: issue check reference form}
   - {id: FR-990e2d, at: 2026-12-14T12:40:26Z, note: sync refuses new barrel export}
   - {id: FR-98ed18, at: 2026-12-14T13:54:14Z, note: unquoted grep --include glob in zsh}
+  - {id: FR-bd655b, at: 2026-12-16T15:24:36Z, note: stale install blocks metalbrain}
+  - {id: FR-fdcc37, at: 2026-12-16T15:24:37Z, note: zsh expands =-prefixed separator word}
+  - {id: FR-a8c97b, at: 2026-12-16T15:41:20Z, note: zsh word starting with =}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1714,3 +1717,8 @@ entries:
     tried: pnpm metalbrain search
     stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran pnpm install --offline
     created: 2026-12-15T17:10:35Z
+  - id: FR-a8968e
+    subject: metalbrain friction add fields
+    tried: --details on friction add
+    stopped: unknown option; read --help for subject, tried, stopped
+    created: 2026-12-16T15:41:15Z

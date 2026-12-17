@@ -101,6 +101,9 @@ agents:
     - BL-29001e
     - BL-c19525
     - BL-eeee75
+    - BL-ceea23
+    - BL-094cd4
+    - BL-ac74f7
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -293,6 +296,8 @@ git:
     - BL-3f3917
     - BL-2a11e3
     - BL-8f4cd0
+    - BL-92b68b
+    - BL-49e8c8
 github:
   purpose: Generated GitHub workflows and templates.
   entries:
@@ -302,6 +307,11 @@ init:
   purpose: Init steps and their step context.
   entries:
     - BL-0185e8
+    - BL-4707a4
+    - BL-420767
+    - BL-f3428c
+    - BL-440f94
+    - BL-684372
 issues:
   purpose: GitHub issue drafts, checks and planning commands.
   entries:
@@ -606,6 +616,8 @@ vite:
   entries:
     - BL-891fdf
     - BL-3ed192
+    - BL-3aac49
+    - BL-addff0
 vitest:
   purpose: Generated Vitest configuration.
   entries:

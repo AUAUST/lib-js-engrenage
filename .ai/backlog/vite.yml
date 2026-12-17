@@ -13,3 +13,19 @@ entries:
     why: Vitest runs once from the root, which leaves out a workspace file's `test` option (#966 Workspace test settings)
     want: Workspace vite.config.ts files generated without the test option
     created: 2026-11-29T14:51:59Z
+  - id: BL-3aac49
+    title: Vite's client types reach environments whose host is isomorphic
+    sites:
+      - src/tools/vite/extension.ts:47
+    want: vite/client only in browser environments
+    leads:
+      - src with execution.globals isomorphic got types vite/client beside a browser preview environment; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:20Z
+  - id: BL-addff0
+    title: The definer's error on a native Vite key omits the argument that takes it
+    sites:
+      - src/tools/vite/config/defineViteConfig.ts
+    want: The error on a native key such as plugins points to the second argument
+    leads:
+      - defineViteConfig rejected plugins in its first argument with only Unknown key; scaffolding admin-invoice with 0.28.3, 2026-12-17
+    created: 2026-12-17T10:34:22Z
