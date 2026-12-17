@@ -1,4 +1,4 @@
-import { vite } from "#tools/vite/constants";
+import { vite, viteImportMetaTypes } from "#tools/vite/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
@@ -44,10 +44,22 @@ export default {
         package: vite,
         outDir: "dist",
         bundled: true,
-        types: ["vite/client"],
+        types: {
+          browser: ["vite/client"],
+          isomorphic: [viteImportMetaTypes],
+          node: [viteImportMetaTypes],
+        },
         globals: {
-          "import.meta.env": "pure",
-          "process.env.NODE_ENV": "pure",
+          browser: {
+            "import.meta.env": "pure",
+            "process.env.NODE_ENV": "pure",
+          },
+          isomorphic: {
+            "import.meta.env": "pure",
+          },
+          node: {
+            "import.meta.env": "pure",
+          },
         },
         imports: {
           "*.{css,less,sass,scss,styl,stylus,pcss,postcss,sss}": {

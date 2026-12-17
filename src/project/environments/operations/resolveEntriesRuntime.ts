@@ -1,34 +1,21 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { getOwn } from "@auaust/toolkit/object";
-
-import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
+import { listEntriesRuntimes } from "#project/environments/operations/listEntriesRuntimes.ts";
 import type { Runtime } from "#project/baseline";
 import type { ConfigResolver } from "#project/config";
 
 /**
- * The runtime of the environments on the package entries, which the build targets;
- * `undefined` when none resolves one.
+ * The single runtime of the environments on the package entries, for a build
+ * with one target; `undefined` when none resolves one.
  *
  * @throws {Error} Those environments resolve several runtimes.
  */
 export async function resolveEntriesRuntime(
   config: ConfigResolver,
 ): Promise<Runtime | undefined> {
-  const [names, execution] = await Promise.all([
-    listNamespaceEnvironments(config, (kind) => kind.entries === true),
-    config.resolve("environments.execution"),
-  ]);
+  const [first, ...others] = await listEntriesRuntimes(config);
 
-  const runtimes = names.flatMap((name) => {
-    const runtime = getOwn(execution, name)?.runtime;
-
-    return runtime === undefined ? [] : { name, runtime };
-  });
-
-  const [first] = runtimes;
-
-  const other = runtimes.find(({ runtime }) => {
+  const other = others.find(({ runtime }) => {
     return !isDeepStrictEqual(runtime, first?.runtime);
   });
 

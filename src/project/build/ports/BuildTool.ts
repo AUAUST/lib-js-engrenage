@@ -1,5 +1,6 @@
 import type { EffectGlobals, EffectRanks } from "#batiment/effects";
 import type { EntryShape } from "#nexus/extensions";
+import type { ExecutionGlobals } from "#project/environments";
 import type { Directory, PackageName } from "#types";
 
 /**
@@ -28,14 +29,16 @@ export interface BuildTool extends EntryShape {
   readonly bundled?: boolean;
   /**
    * Types appended to the default `types` of the tsconfig of each environment it
-   * bundles, in the scope that selects it.
+   * bundles, in the scope that selects it, keyed by that environment's host.
    */
-  readonly types?: readonly string[];
+  readonly types?: Readonly<
+    Partial<Record<ExecutionGlobals, readonly string[]>>
+  >;
   /**
    * Ranks of the globals its bundler pass replaces, keyed by member path, over
-   * the host's ranks in the environments it bundles.
+   * the host's ranks in the environments it bundles, keyed by that host.
    */
-  readonly globals?: EffectGlobals;
+  readonly globals?: Readonly<Partial<Record<ExecutionGlobals, EffectGlobals>>>;
   /**
    * Ranks of the imports its bundler pass erases, keyed by glob over the
    * specifier's last segment, over every other rank in the environments

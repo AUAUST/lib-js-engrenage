@@ -1,4 +1,6 @@
 purpose: Generated Vite configuration and the defineViteConfig definer.
+taps:
+  - {id: BL-3aac49, at: 2026-12-17T11:20:44Z, note: "also reaches node environments: main/tsconfig.json got vite/client (admin-invoice copy, 2026-12-17)"}
 entries:
   - id: BL-891fdf
     title: "A native Vite layer setting publicDir cannot resolve several static.dirs: createViteConfig throws before layers merge"
@@ -29,3 +31,13 @@ entries:
     leads:
       - defineViteConfig rejected plugins in its first argument with only Unknown key; scaffolding admin-invoice with 0.28.3, 2026-12-17
     created: 2026-12-17T10:34:22Z
+  - id: BL-b9f815
+    title: A Vite build fails when the environments on the package entries run different runtimes, though Vite targets each environment apart
+    sites:
+      - src/project/environments/operations/resolveEntriesRuntime.ts
+      - src/tools/vite/operations/createViteConfig.ts:100
+    want: a build target per Vite environment, from its engrenage environment's runtime; tsdown keeps its single target
+    facts:
+      - "engrenage vite build failed: environments src and main on the package entries run different runtimes; run on admin-invoice copy, engrenage 0.28.3, 2026-12-17"
+      - Vite 8 builds each environment with its own build.target (Vite docs)
+    created: 2026-12-17T11:20:35Z

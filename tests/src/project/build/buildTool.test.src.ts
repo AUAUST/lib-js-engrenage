@@ -77,38 +77,45 @@ describe("build.tool", () => {
 });
 
 describe("Vite defaults", () => {
-  test("adds vite/client to the src types, bundles the source and outputs to dist", async () => {
-    const project = createProject({ vite: "*" });
+  test.each([
+    ["node", 22, ["node", "vite/types/importMeta.d.ts"]],
+    ["isomorphic", "2026-10", ["vite/types/importMeta.d.ts"]],
+    ["browser", "2026-10", ["vite/client"]],
+  ])(
+    "adds Vite's types for a %s host to the src types, bundles the source and outputs to dist",
+    async (globals, syntax, expected) => {
+      const project = createProject({ vite: "*" });
 
-    project.write("src/index.ts", "");
-    project.write("tsconfig.json", "{}");
+      project.write("src/index.ts", "");
+      project.write("tsconfig.json", "{}");
 
-    const config = createProjectConfig({
-      root: project.root,
-      raw: withSourceRuntime({
-        environments: {
-          src: {
-            execution: { globals: "node", syntax: 22 },
+      const config = createProjectConfig({
+        root: project.root,
+        raw: withSourceRuntime({
+          environments: {
+            src: {
+              execution: { globals, syntax },
+            },
           },
-        },
-      }),
-      configFile: undefined,
-    });
+        }),
+        configFile: undefined,
+      });
 
-    const execution = await config.resolve("environments.execution");
+      const execution = await config.resolve("environments.execution");
 
-    expect(execution.src?.bundled).toBe(true);
+      expect(execution.src?.bundled).toBe(true);
 
-    expect(await config.resolve("build.outDir")).toBe("dist");
+      expect(await config.resolve("build.outDir")).toBe("dist");
 
-    await syncTsconfigFiles(config);
+      await syncTsconfigFiles(config);
 
-    await config.context.filesystem.flush();
+      await config.context.filesystem.flush();
 
-    const {
-      types,
-    } = JSON.parse(project.read("src/tsconfig.json")).compilerOptions;
+      const {
+        types,
+      } = JSON.parse(project.read("src/tsconfig.json")).compilerOptions;
 
-    expect(types).toEqual(["node", "vite/client"]);
-  });
+      expect(types).toEqual(expected);
+    },
+  );
 });

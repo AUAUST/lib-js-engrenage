@@ -1727,3 +1727,13 @@ entries:
     tried: ran the eslint binary in a project with a TypeScript config
     stopped: jiti missing; passed the native TypeScript config flag instead of using engrenage eslint
     created: 2026-12-17T10:52:14Z
+  - id: FR-1e8630
+    subject: unregistered repo issue search
+    tried: planning issue search --repo AUAUST/tools-admin-bureau
+    stopped: only registered short names accepted; left unchecked
+    created: 2026-12-17T11:14:29Z
+  - id: FR-818397
+    subject: shell deps out of date
+    tried: pnpm metalbrain in admin-invoice
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran from engrenage instead
+    created: 2026-12-17T11:14:29Z

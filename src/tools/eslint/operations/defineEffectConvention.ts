@@ -151,13 +151,17 @@ export function defineEffectConvention({
             ? undefined
             : getOwn(globals, environment);
 
-          const bundled = (
-            environment !== undefined &&
-            getOwn(execution, environment)?.bundled === true
-          );
+          const executed = environment === undefined
+            ? undefined
+            : getOwn(execution, environment);
 
-          const bundler = bundled && tool !== false ? tool : undefined;
-          const replaced = bundler?.globals;
+          const bundler = executed?.bundled === true && tool !== false
+            ? tool
+            : undefined;
+
+          const replaced = executed?.globals === undefined
+            ? undefined
+            : bundler?.globals?.[executed.globals];
 
           // @debt each effect convention collects the file's charges anew, so linting a file with both runs the collector twice
           return collectEffectCharges({

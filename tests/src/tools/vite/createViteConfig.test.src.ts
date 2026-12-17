@@ -1,9 +1,9 @@
 import { join } from "node:path";
 
-import { mergeConfig } from "vite";
+import { mergeConfig, resolveConfig } from "vite";
 import { describe, expect, test } from "vitest";
 
-import { resolveBuildTarget } from "#project/baseline";
+import { resolveBuildTarget, type Runtime } from "#project/baseline";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -129,6 +129,8 @@ describe("createViteConfig", () => {
 
     expect(mergeConfig(vite, { root }).build?.outDir).toBe(join(root, "dist"));
 
+    await resolveConfig(mergeConfig(vite, { configFile: false }), "build");
+
     expect(reporter.warnings).toContainEqual(
       expect.stringContaining("environments.src.execution.syntax is not set"),
     );
@@ -146,6 +148,8 @@ describe("createViteConfig", () => {
     const vite = await createViteConfig(config, { isTesting: true });
 
     expect(vite.root).toBe(config.context.root);
+
+    await resolveConfig(mergeConfig(vite, { configFile: false }), "serve");
 
     expect(reporter.warnings).toContainEqual(
       expect.stringContaining("environments.src.execution.syntax is not set"),
@@ -193,8 +197,121 @@ describe("createViteConfig", () => {
       throw new Error("expected a source runtime");
     }
 
-    const vite = await createViteConfig(config, { isTesting: false });
+    const vite = await resolveConfig(
+      mergeConfig(await createViteConfig(config, { isTesting: false }), {
+        configFile: false,
+      }),
+      "build",
+    );
 
-    expect(vite.build?.target).toEqual(resolveBuildTarget(runtime));
+    expect(vite.environments.client?.build.target).toEqual(
+      resolveBuildTarget(runtime),
+    );
+  });
+
+  test("targets each environment named after an engrenage one by its runtime, and the others by the root's", async () => {
+    const config = await loadProject(
+      {
+        environments: {
+          src: {
+            execution: { globals: "isomorphic", syntax: "2026-10" },
+          },
+          main: {
+            preset: "src",
+            dirs: ["src/main"],
+            execution: { globals: "node", syntax: 24 },
+          },
+          preload: {
+            preset: "src",
+            dirs: ["src/preload"],
+            execution: { globals: "browser", syntax: "2026-10" },
+          },
+        },
+      },
+      {
+        "package.json": viteManifest,
+        "src/index.html": "",
+        "src/main/index.ts": "",
+        "src/preload/index.ts": "",
+      },
+    );
+
+    const execution = await config.resolve("environments.execution");
+
+    const vite = await resolveConfig(
+      mergeConfig(await createViteConfig(config, { isTesting: false }), {
+        configFile: false,
+        environments: {
+          main: {},
+          preload: {},
+          worker: {
+            build: { target: "es2024" },
+          },
+        },
+      }),
+      "build",
+    );
+
+    const { client, main, preload, worker } = vite.environments;
+
+    expect({
+      client: [client?.consumer, client?.build.target],
+      main: [main?.consumer, main?.build.target],
+      preload: [preload?.consumer, preload?.build.target],
+      worker: [worker?.consumer, worker?.build.target],
+    }).toEqual({
+      client: ["client", targetOf(execution.src?.runtime)],
+      main: ["server", ["node24"]],
+      preload: ["client", targetOf(execution.preload?.runtime)],
+      worker: ["server", "es2024"],
+    });
+  });
+
+  test("leaves every environment's target to a top-level one the config states", async () => {
+    const config = await loadProject(
+      {
+        environments: {
+          main: {
+            preset: "src",
+            dirs: ["src/main"],
+            execution: { globals: "node", syntax: 24 },
+          },
+        },
+      },
+      {
+        "package.json": viteManifest,
+        "src/index.html": "",
+        "src/main/index.ts": "",
+      },
+    );
+
+    const vite = await resolveConfig(
+      mergeConfig(await createViteConfig(config, { isTesting: false }), {
+        configFile: false,
+        build: {
+          target: "es2024",
+        },
+        environments: {
+          main: {},
+        },
+      }),
+      "build",
+    );
+
+    expect({
+      client: vite.environments.client?.build.target,
+      main: vite.environments.main?.build.target,
+    }).toEqual({
+      client: "es2024",
+      main: "es2024",
+    });
   });
 });
+
+function targetOf(runtime: Runtime | undefined): string[] {
+  if (runtime === undefined) {
+    throw new Error("expected a runtime");
+  }
+
+  return resolveBuildTarget(runtime);
+}

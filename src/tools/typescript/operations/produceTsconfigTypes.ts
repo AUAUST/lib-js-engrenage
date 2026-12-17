@@ -22,10 +22,12 @@ async function createDefaultTypes(
   target: TsconfigTarget,
   {
     runtime,
+    globals,
     apis,
     bundled,
   }: {
     runtime: Runtime | undefined;
+    globals: ResolvedExecution["globals"];
     apis: ResolvedExecution["apis"];
     bundled: boolean;
   },
@@ -34,7 +36,9 @@ async function createDefaultTypes(
     return () => [];
   }
 
-  const tool = bundled ? await resolveToolTypes(config, target.scope) : [];
+  const tool = bundled
+    ? await resolveToolTypes(config, target.scope, globals)
+    : [];
 
   if (runtime.kind === "node") {
     return () => {
@@ -55,18 +59,23 @@ async function createDefaultTypes(
 }
 
 /**
- * The types of the build tool selected in `scope`, which bundles the environments
- * its execution marks `bundled` there.
+ * The types the build tool selected in `scope` gives code of the host `globals`,
+ * the tool bundling the environments its execution marks `bundled` there.
  */
 async function resolveToolTypes(
   config: LoadedConfig,
   scope: Directory,
+  globals: ResolvedExecution["globals"],
 ): Promise<readonly string[]> {
+  if (globals === undefined) {
+    return [];
+  }
+
   const scoped = await config.context.scope(scope);
 
   const tool = await scoped.resolve("build.tool");
 
-  return tool === false ? [] : (tool.types ?? []);
+  return tool === false ? [] : (tool.types?.[globals] ?? []);
 }
 
 function listBaselineTypes(
@@ -162,6 +171,7 @@ export async function produceTsconfigTypes(
     option,
     await createDefaultTypes(config, target, {
       runtime,
+      globals: execution?.globals,
       apis: execution?.apis ?? [],
       bundled: execution?.bundled ?? false,
     }),

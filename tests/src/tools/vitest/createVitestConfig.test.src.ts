@@ -682,8 +682,8 @@ describe("createVitestConfig with workspaces", () => {
     });
 
     expect(run).toEqual([
-      "app engrenage:out-dir-guard setup:0",
-      "root  setup:0",
+      "app engrenage:out-dir-guard,engrenage:environment-runtimes setup:0",
+      "root engrenage:environment-runtimes setup:0",
     ]);
   });
 });

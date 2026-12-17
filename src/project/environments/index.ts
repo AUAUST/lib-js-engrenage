@@ -46,6 +46,7 @@ export { createLanguageExtensions } from "#project/environments/operations/creat
 export { createLanguageFileMatcher } from "#project/environments/operations/createLanguageFileMatcher.ts";
 export { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
 export { discoverEnvironment } from "#project/environments/operations/discoverEnvironment.ts";
+export { listEntriesRuntimes } from "#project/environments/operations/listEntriesRuntimes.ts";
 export { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 export { listForeignNamespaces } from "#project/environments/operations/listForeignNamespaces.ts";
 export { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
@@ -61,6 +62,7 @@ export { readSelectedLanguage } from "#project/environments/operations/readSelec
 export { readSelectedLanguages } from "#project/environments/operations/readSelectedLanguages.ts";
 export { readTestsExtension } from "#project/environments/operations/readTestsExtension.ts";
 export { resolveBinExecutables } from "#project/environments/operations/resolveBinExecutables.ts";
+export { resolveDirectoryEnvironment } from "#project/environments/operations/resolveDirectoryEnvironment.ts";
 export { resolveEntriesRuntime } from "#project/environments/operations/resolveEntriesRuntime.ts";
 export { resolveEnvironment } from "#project/environments/operations/resolveEnvironment.ts";
 export { resolveEnvironmentTsconfig } from "#project/environments/operations/resolveEnvironmentTsconfig.ts";

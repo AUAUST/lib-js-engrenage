@@ -12,3 +12,17 @@ export const nativeConfigLoader = freeze(["--configLoader", "native"] as const);
  * its `test` option.
  */
 export const testOptionSkipped = "engrenage:testOptionSkipped";
+
+/**
+ * Vite's `import.meta` types, without the client's asset modules and DOM events.
+ */
+export const viteImportMetaTypes = "vite/types/importMeta.d.ts";
+
+/**
+ * The Vite environment consumer that runs the code of each host, which decides
+ * whether Vite replaces `process.env`; an isomorphic host has none.
+ */
+export const hostConsumers = freeze({
+  browser: "client",
+  node: "server",
+} as const);

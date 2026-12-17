@@ -3,6 +3,7 @@ import {
   boolean,
   looseObject,
   optional,
+  picklist,
   record,
   string,
   unknown,
@@ -10,6 +11,7 @@ import {
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { stateDirectory } from "#project/config/constants";
+import { executionGlobals } from "#project/environments/constants";
 import type { File } from "#types";
 
 export const emittedManifestFile = "emitted.json";
@@ -30,8 +32,10 @@ export const buildToolEntry: StandardSchemaV1 = looseObject({
   package: string(),
   outDir: optional(string()),
   bundled: optional(boolean()),
-  types: optional(array(string())),
+  types: optional(record(picklist(executionGlobals), array(string()))),
   // @debt `globals` and `imports` are checked only as records here, since constants cannot load the effects schemas; their ranks reach lint unvalidated
-  globals: optional(record(string(), unknown())),
+  globals: optional(
+    record(picklist(executionGlobals), record(string(), unknown())),
+  ),
   imports: optional(record(string(), unknown())),
 });
