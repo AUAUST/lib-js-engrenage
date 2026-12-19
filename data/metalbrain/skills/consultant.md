@@ -25,7 +25,7 @@ Before judging a deviation, defeated premise, answer or architecture review, rea
 
 ## Walk
 
-- Stay in the walked checkout. Read the repository of a foreign issue, one from another registered repository, at the linked checkout path the walker sends with it; draft and claim its issues as `<short name>.<n>`.
+- Stay in the walked checkout, drafting and claiming every repository's issues there. Read the repository of a foreign issue, one from another registered repository, at the linked checkout path the walker sends with it.
 - Judge every stop and deviation against the plan and its issues, using the code and the report only as findings on what exists and on the facts and premises they state.
 - Handle each issue the walker sends by why it sends it:
   - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.

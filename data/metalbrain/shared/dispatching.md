@@ -43,4 +43,4 @@ As a main session, log `pending` each follow-up a later step owes that nothing e
 
 ## Enforced by tooling
 
-The dispatch hook checks the `Thoroughness:` line and a worker's or debugger's `Issue:` or `Draft:` line. `<owner>/<repo>#<n>` is that line's form only: commands take the one their `--help` gives.
+The dispatch hook checks the `Thoroughness:` line and a worker's or debugger's `Issue:` or `Draft:` line.

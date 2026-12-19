@@ -38,7 +38,7 @@ Hold and drop a foreign leaf's work by `linked-checkouts.md` › Holding and dro
 On a worker report opening with `Linked defect:`, from any leaf:
 
 1. Drop the leaf's work under `worktree-dispatch.md` › Dropping work, through §Holding and dropping when the leaf is foreign.
-2. Dispatch a new debugger in the walked checkout, as a walked-repository leaf's agent, never through §Dispatch, the leaf foreign or not. Brief it with the `Walk:` and `Base:` lines, then `Leaf: <owner>/<repo>#<n>` naming the leaf, then the worker's report path, and no `Issue:` line.
+2. Dispatch a new debugger in the walked checkout, as a walked-repository leaf's agent, never through §Dispatch, the leaf foreign or not. Brief it with the `Walk:` and `Base:` lines, then `Leaf: <leaf>`, then the worker's report path, and no `Issue:` line.
 3. Handle its result by walking §After a debugger. When it filed no sub-issue, the defect lying outside every registered repository, set the leaf aside and report it with the debugger's backlog entry.
 
 ## Boundary reviews

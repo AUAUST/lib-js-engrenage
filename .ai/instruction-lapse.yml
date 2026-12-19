@@ -484,3 +484,8 @@ entries:
     happened: "#1272 Context, Decisions and Tests rely on a parent manifest key the draft schema never had"
     expected: the key checked in the schema before the issue stated it
     created: 2026-12-19T19:53:18Z
+  - id: IL-2c5fce
+    subject: command path from memory
+    happened: Ran planning issue view, a command that does not exist, instead of reading the parent help first.
+    expected: Command names come from --help.
+    created: 2026-12-19T20:45:23Z

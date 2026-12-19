@@ -14,7 +14,7 @@ Before the first dispatch there, report its branch and uncommitted files and lis
 
 - **Pool.** At most one agent in flight per linked checkout, counted towards K: `agents dispatch` has no worktree isolation.
 - **Base.** The checkout's `HEAD` at dispatch, recorded per agent.
-- **Start and resume.** Write the brief or message to a file outside both checkouts, then run `pnpm metalbrain agents dispatch` on the checkout in the background with it, `--effort` when your skill gives one. Treat each tool its `Denied:` line names as refused the agent.
+- **Start and resume.** Write the brief or message, each issue cited with its repository's full name, as each checkout resolves shorter references its own way, to a file outside both checkouts, then run `pnpm metalbrain agents dispatch` on the checkout in the background with it, `--effort` when your skill gives one. Treat each tool its `Denied:` line names as refused the agent.
 
 ## Review and commit
 

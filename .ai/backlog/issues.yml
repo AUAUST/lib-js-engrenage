@@ -225,3 +225,15 @@ entries:
       - "Closed blockers, survey 2026-12-09: #854 #808 #901 #714 #716 #385 #339 #218 #213 #284 #375"
       - "Outdated blocker, survey 2026-12-09: #105 #104 #80 #79 #22"
     created: 2026-12-10T22:16:34Z
+  - id: BL-87b5f1
+    title: A bare number opening a Prerequisites line passes the draft check as plain text
+    sites:
+      - src/tools/github/issues/contract/utils/parseIssueBody.ts
+      - src/foundation/references/constants.ts
+    why: Running text takes only references with a marker, and no check tells an author who wrote the bare form elsewhere accepted
+    want: The draft check refuses a Prerequisites line opening with no reference
+    facts:
+      - textReferenceSource matches no bare number (src/foundation/references/constants.ts)
+    leads:
+      - A search of the issue contract and drafts source on 2026-12-19 found no check of Prerequisites lines; not run on a draft
+    created: 2026-12-19T20:45:55Z

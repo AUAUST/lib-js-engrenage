@@ -57,7 +57,7 @@ Write **Facts**, **Leads** and **Decisions** as numbered entries, or a table whe
 | **Decisions**              | The choices and constraints binding the work and its sub-issues' that no ancestor settles; file names or layout only when they are the decision |
 | Model sections             | A plan's exact contracts, only for surfaces items share while built concurrently and for user-facing APIs; as tables, trees and diagrams        |
 | **Context**                | A segment: what it adds. An item: the problem, its cause, every site sharing it, rabbit holes and no-gos, naming exact paths                    |
-| **Prerequisites**          | Only the issues tree order does not imply, each `#<n>: <what this issue needs from it>`, also in `blockedBy`                                    |
+| **Prerequisites**          | Only issues tree order does not imply, each `<GitHub reference>: <what this issue needs from it>`, also in `blockedBy`                          |
 | **Provides**               | Only what a Model section of the nearest plan expects from the task, one line each: `<Model heading>: <what it provides>`                       |
 | **Fix**                    | Exactly when the cause is identified and its fix decided: that fix                                                                              |
 | **Housekeeping**           | Numbered steps left once the sub-issues land: commands to run, and edits stating their file and exact text, outside code and tests              |

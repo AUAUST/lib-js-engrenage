@@ -77,7 +77,7 @@ Refines the Writing section for instructions.
 ## Report
 
 - Each file changed with the behavior each target agent now gets, each catch or gap left unresolved with why, each rule added or changed with the failure it prevents, words before and after per role, proposed checks, deliberate drops, backlog entries and refreshed facts.
-- Unless your brief applies a review's findings, end your final message with `Review suggested: series #<parent issue>` when your brief says your change ends a series or your issue is its parent's last open sub-issue changing instructions; otherwise with `Review suggested: large` when it rewrites rules in two or more source files or a whole section.
+- Unless your brief applies a review's findings, end your final message with `Review suggested: series <parent issue>` when your brief says your change ends a series or your issue is its parent's last open sub-issue changing instructions; otherwise with `Review suggested: large` when it rewrites rules in two or more source files or a whole section.
 
 <!-- @shared-body dispatched.md -->
 <!-- @end -->

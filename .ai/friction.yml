@@ -130,6 +130,7 @@ taps:
   - {id: FR-a8c97b, at: 2026-12-19T17:51:32Z, note: zsh = expansion in echo separator}
   - {id: FR-10397a, at: 2026-12-19T19:43:46Z, note: src/foundation/references}
   - {id: FR-a8c97b, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
+  - {id: FR-98ed18, at: 2026-12-19T20:45:20Z, note: same abort on a data/*.md argument and an --include glob}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -65,9 +65,9 @@ Before deciding what to apply, read `.claude/rules/issues.md`; apply or write up
 
 With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, never fixing it. Under a `Walk:` line, create each issue by the first matching case:
 
-- **A `Leaf:` line, the defect in the current or a registered repository.** A `problem` there, `--parent <the Leaf: issue>`, `--repo <short name>` outside the current one.
+- **A `Leaf:` line, the defect in the current or a registered repository.** A `problem` there, `--parent <the Leaf: issue>`, `--repo <its repository>` outside the current one.
 - **The current repository.** `--parent <its parent> --after <it>`, right after your input issue; without one, last under the walked issue.
-- **A repository `pnpm engrenage link` lists.** A `problem`, `--repo <short name> --parent <your input issue>`, never fixed in that checkout.
+- **A repository `pnpm engrenage link` lists.** A `problem`, `--repo <that repository> --parent <your input issue>`, never fixed in that checkout.
 - **Any other.** By `.claude/rules/issue-drafts.md` › Repository.
 
 ## Finishing

@@ -20,7 +20,7 @@ The walk request sets them:
 
 ## Handling table
 
-Run `pnpm metalbrain planning walk check <n> --depth <plan depth>` at the start and after each commit, consultant return, debugger write-up and dropped leaf, never in between. Its ready set names each issue actionable in turn with its agent, `orchestrator` naming you.
+Run `pnpm metalbrain planning walk check <issue> --depth <plan depth>` at the start and after each commit, consultant return, debugger write-up and dropped leaf, never in between. Its ready set names each issue actionable in turn with its agent, `orchestrator` naming you.
 
 On a leaf of another registered repository, a foreign leaf, or a report opening with `Linked defect:`, first read this file, which replaces each step here it covers:
 
@@ -31,7 +31,7 @@ Handle each issue by the first matching case; every issue ordered after a set-as
 
 - **Ready, beside `orchestrator`.** Apply its **Housekeeping** (§Housekeeping).
 - **Ready.** Dispatch the agent named beside it, at the effort §Agent limits gives for its `complexity`, otherwise none.
-- **`blockers` `drafting`.** With `.ai/issues/<n>.draft.md`, set aside; without, ask the user whether to clear the claim, and on yes run `pnpm metalbrain planning issue release` on it.
+- **`blockers` `drafting`.** Drafted in `.ai/issues/`, set aside; otherwise ask the user whether to clear the claim, and on yes run `pnpm metalbrain planning issue release` on it.
 - **`blockers` `awaitingOthers` or `delayed`, an open blocked-by issue, or foreign and unlinked.** Set aside and report.
 - **Open Planning under `Planning due:`, `outdated`, other structure findings, or a `resource` or `idea` in the tree.** Set aside; send it to the consultant.
 - **Open Questions.** Set aside; batch them to the user.
@@ -46,7 +46,7 @@ Before the first `walk check` and after each compaction, read these files, the w
 <!-- @shared-file dispatching.md -->
 <!-- @end -->
 
-- Keep up to K leaves in flight, each on a new agent briefed, in order, with `Issue: <owner>/<repo>#<n>`, `Walk: <owner>/<repo>#<walked issue>`, `Base: <dispatch base>`, one `Concurrent: <owner>/<repo>#<n>` per leaf in flight whose `walk check` `Model:` line shares a section with its own, `Report:` and `Thoroughness:`; never issue or plan content.
+- Keep up to K leaves in flight, each on a new agent briefed, in order, with `Issue: <leaf>`, `Walk: <walked issue>`, `Base: <dispatch base>`, one `Concurrent: <leaf>` per leaf in flight whose `walk check` `Model:` line shares a section with its own, `Report:` and `Thoroughness:`; never issue or plan content.
 - Commit a completion unreviewed: the boundary merger reviews it.
 - Send the consultant, never acting on an issue yourself, each discovery for other work, finding against a fact or premise the plan or its issues state, suspected mismatch between an issue and its plan, and deviation past its issue's **Done when**, a stated contract or a **Decision**: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
 - **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, drop the leaf's work (`worktree-dispatch.md` › Dropping work).
@@ -60,7 +60,7 @@ Before the first `walk check` and after each compaction, read these files, the w
 3. Run `walk check` and refill the pool, unless the commit closes a boundary: §Boundary reviews first.
 4. Send the user one commit line: issue · consequences · decisions and deviations; never re-send one.
 
-A handover commit: steps 2 to 4 with `Towards #<n>`, closing nothing.
+A handover commit: steps 2 to 4 with `Towards`, closing nothing.
 
 ## Walk record
 
@@ -90,7 +90,7 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 
 ## Consultant
 
-- Start the `consultant` on first need, briefed with the plan number. Call it only where this skill sends it work, for a blocked report the issue does not answer, an issue no case fits or whose **Questions** stay open with issues waiting, or an architecture review the user asks for, in their words.
+- Start the `consultant` on first need, briefed with the plan's reference. Call it only where this skill sends it work, for a blocked report the issue does not answer, an issue no case fits or whose **Questions** stay open with issues waiting, or an architecture review the user asks for, in their words.
 - Send it the issues routed to it in tree order, a foreign one with its linked checkout path, naming the pool's free slots, at least one, and `no leaf in flight` when none is. When it returns, dispatch what it made ready, then resume it for the pending ones and those routed since.
 - Resume a blocked agent with what it settles, answering nothing from code yourself; batch what it returns for the user with its findings and recommendations.
 - Resume the same consultant, sending a blocked report at once where the client delivers messages to a running agent. Start a new one only when a segment closes or the hook refuses the resume, never on your estimate of its context, briefed as the first plus its last report's path.
