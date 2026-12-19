@@ -19,6 +19,8 @@ const agentTools = freeze([
 
 const researchTools = freeze([...agentTools, "WebSearch", "WebFetch"] as const);
 
+const dispatchTool = "Agent";
+
 export const builtInInstructions = freeze([
   // @debt the section renders through the `@compass` filler only engrenage's host contributes
   {
@@ -227,7 +229,7 @@ export const builtInInstructions = freeze([
       model: "opus",
       effort: "medium",
       thoroughness: "scoped",
-      tools: researchTools,
+      tools: [...researchTools, dispatchTool],
     },
   },
   {
@@ -257,7 +259,7 @@ export const builtInInstructions = freeze([
       thoroughness: "standard",
       efforts: { trivial: "low", complex: "high" },
       gate: true,
-      tools: agentTools,
+      tools: [...agentTools, dispatchTool],
     },
   },
   {

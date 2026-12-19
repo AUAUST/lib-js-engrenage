@@ -18,6 +18,7 @@ tools:
   - ToolSearch
   - WebSearch
   - WebFetch
+  - Agent
 hooks:
   PreToolUse:
     - matcher: "*"

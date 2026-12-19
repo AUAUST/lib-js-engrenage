@@ -47,6 +47,7 @@ tools:
   - Write
   - Skill
   - ToolSearch
+  - Agent
 ---
 
 <!-- @reference @auaust/engrenage/metalbrain/skills/debugging.md -->
