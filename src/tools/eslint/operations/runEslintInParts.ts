@@ -1,5 +1,6 @@
 import { packages } from "#constants";
 import { runGateBinary, type GateResult } from "#project/gate";
+import { adviseOnStaleSuppressions } from "#tools/eslint/operations/adviseOnStaleSuppressions.ts";
 import { planEslintRuns } from "#tools/eslint/operations/planEslintRuns.ts";
 import type { LoadedConfig } from "#project/config";
 
@@ -21,7 +22,7 @@ export async function runEslintInParts(
     } = await runGateBinary(config.context.root, packages.eslint, run);
 
     if (!ok) {
-      failures.push(output);
+      failures.push(await adviseOnStaleSuppressions(config, run, output));
     }
   }
 

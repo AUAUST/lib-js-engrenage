@@ -39,3 +39,37 @@ test(
     expect(output.match(/no-debugger/gu)).toHaveLength(2);
   },
 );
+
+test(
+  "advises pruning stale suppressions on the files holding them",
+  { timeout: binaryTimeout },
+  async () => {
+    const project = createTemporaryProject({
+      "package.json": '{"name":"project","type":"module","devDependencies":{"eslint":"*"}}',
+      "engrenage.config.ts": "export default {};\n",
+      "eslint.config.mjs": 'export default [{ files: ["**/*.ts"], rules: { "no-debugger": "error" } }];\n',
+      "eslint-suppressions.json": JSON.stringify({
+        "src/$id.ts": {
+          "no-debugger": { count: 1 },
+        },
+        "src/moved.ts": {
+          "no-debugger": { count: 1 },
+        },
+      }),
+      "src/$id.ts": "export const a = 1;\n",
+    });
+
+    linkPackage("eslint", project.resolve("node_modules/eslint"));
+
+    const {
+      ok,
+      output,
+    } = await checkWithEslint(await loadConfig(project.root));
+
+    expect(ok).toBe(false);
+
+    expect(output).toContain("`pnpm engrenage eslint:fix 'src/$id.ts'`");
+
+    expect(output).not.toContain("--prune-suppressions");
+  },
+);

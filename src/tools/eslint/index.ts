@@ -7,6 +7,7 @@ export { defineEslintConfig } from "#tools/eslint/config/defineEslintConfig";
 // @end
 
 // @barrel operations
+export { adviseOnStaleSuppressions } from "#tools/eslint/operations/adviseOnStaleSuppressions.ts";
 export { checkSuppressions } from "#tools/eslint/operations/checkSuppressions.ts";
 export { checkWithEslint } from "#tools/eslint/operations/checkWithEslint.ts";
 export { createConventionRules } from "#tools/eslint/operations/createConventionRules.ts";

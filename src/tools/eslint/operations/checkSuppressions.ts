@@ -1,25 +1,10 @@
-import { looseObject, number, record, string } from "valibot";
-
 import { entries } from "@auaust/toolkit/object";
 
 import { readTextFile, relativeWithin } from "#foundation/filesystem";
-import { parseJson } from "#foundation/json";
-import { validate } from "#foundation/options";
+import { parseSuppressions } from "#tools/eslint/utils/parseSuppressions.ts";
 import { readCommittedFile, readRenamedFiles } from "#tools/git";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges, GateResult } from "#project/gate";
-import type { File } from "#types";
-
-const suppressionsSchema = record(
-  string(),
-  record(string(), looseObject({ count: number() })),
-);
-
-function readSuppressions(content: string | undefined, file: File) {
-  return content === undefined
-    ? {}
-    : validate(suppressionsSchema, parseJson(content, file), file);
-}
 
 /**
  * Fails when the changed suppressions file suppresses more violations of a rule
@@ -41,9 +26,12 @@ export async function checkSuppressions(
     return { ok: true, output: "" };
   }
 
-  const current = readSuppressions(await readTextFile(path), file);
+  const current = parseSuppressions(await readTextFile(path), file);
 
-  const committed = readSuppressions(await readCommittedFile(root, file), file);
+  const committed = parseSuppressions(
+    await readCommittedFile(root, file),
+    file,
+  );
 
   const renamed = await readRenamedFiles(root);
 
