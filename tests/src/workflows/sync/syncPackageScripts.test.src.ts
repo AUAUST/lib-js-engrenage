@@ -68,8 +68,22 @@ describe("syncPackageScripts", () => {
     });
 
     expect(reporter.warnings).toEqual([
-      expect.stringContaining("scripts.lint overwritten"),
+      expect.stringMatching(
+        /scripts\.lint overwritten.*`prelint` or `postlint`/u,
+      ),
     ]);
+  });
+
+  test("keeps the project's `pre` and `post` scripts around a synced one", async () => {
+    const steps = {
+      prelint: "project before",
+      postlint: "project after",
+    };
+
+    expect(await sync("{}", { scripts: steps })).toMatchObject({
+      ...steps,
+      lint: "engrenage eslint",
+    });
   });
 
   test("leaves an excluded name as it is, and removes an unmanaged entry equal to its catalogue value", async () => {

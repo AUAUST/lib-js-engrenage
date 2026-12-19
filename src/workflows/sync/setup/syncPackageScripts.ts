@@ -140,7 +140,7 @@ export async function syncPackageScripts(config: LoadedConfig) {
 
             if (value !== undefined) {
               context.reporter.warn(
-                `scripts.${name} overwritten with \`${command}\`; exclude it from \`packageScripts\` to keep a value of its own`,
+                `scripts.${name} overwritten with \`${command}\`; run a step of your own around it as \`pre${name}\` or \`post${name}\`, or exclude it from \`packageScripts\` to keep a value of its own`,
                 { source: packageJsonFile },
               );
             }

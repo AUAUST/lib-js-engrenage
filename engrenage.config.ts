@@ -89,10 +89,6 @@ const strictUtils = utils({
 export default defineConfig({
   preset: "library",
   visibility: "private",
-  // @debt the catalogue's `ready` runs no generator, so this repository keeps its own, which runs codegen
-  packageScripts: {
-    exclude: ["ready"],
-  },
   github: {
     testShards: 4,
     repositories: {
