@@ -1,5 +1,6 @@
 import { getRunContext } from "#nexus/cli";
 import { checkIssues } from "#tools/github";
+import { createCitationPolicy } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 import { readLinkedCheckouts } from "#tools/pnpm";
 
@@ -12,7 +13,10 @@ export default async function (
 ): Promise<void> {
   const config = await loadRunConfig();
 
-  const { lines, passed } = await checkIssues(config, stems, audience, {
+  const {
+    lines,
+    passed,
+  } = await checkIssues(config, createCitationPolicy(config), stems, audience, {
     checkout,
     linked: await readLinkedCheckouts(config.context.root),
   });

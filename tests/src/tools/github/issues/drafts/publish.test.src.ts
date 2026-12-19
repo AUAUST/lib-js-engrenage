@@ -11,6 +11,7 @@ import { max } from "@auaust/toolkit/math";
 import { program, runProgram } from "#nexus/cli";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
+import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -669,7 +670,7 @@ async function claimTable(root: string, remote: string | undefined) {
     findIssue(13).body = tableBody.replace("- t", () => remote);
   }
 
-  return publishIssues(await loadConfig(root), ["13"]);
+  return publishIssues(await loadConfig(root), citeAnything, ["13"]);
 }
 
 describe("claimIssues and publishIssues", () => {
@@ -718,7 +719,7 @@ ${planBody}
     const {
       lines,
       passed,
-    } = await publishIssues(await loadConfig(root), ["10"]);
+    } = await publishIssues(await loadConfig(root), citeAnything, ["10"]);
 
     expect({ lines, passed }).toEqual({
       lines: ["10: published as #10"],
@@ -739,10 +740,11 @@ ${planBody}
 
     requests = [];
 
-    const {
-      lines,
-      passed,
-    } = await publishIssues(await loadConfig(root), ["10", "new-extra"]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["10", "new-extra"],
+    );
 
     expect(passed).toBe(true);
 
@@ -807,7 +809,7 @@ ${planBody}
 
     requests = [];
 
-    const { lines, passed } = await publishIssues(config, ["20"]);
+    const { lines, passed } = await publishIssues(config, citeAnything, ["20"]);
 
     expect(passed).toBe(true);
 
@@ -825,7 +827,7 @@ ${planBody}
 
     findIssue(20).fields.set("Nature", "Feature");
 
-    await expect(publishIssues(config, ["20"])).rejects.toThrow(
+    await expect(publishIssues(config, citeAnything, ["20"])).rejects.toThrow(
       /"Nature" is not a key of a Problem manifest/,
     );
   });
@@ -839,7 +841,7 @@ ${planBody}
 
     requests = [];
 
-    const { lines, passed } = await publishIssues(config, ["10"]);
+    const { lines, passed } = await publishIssues(config, citeAnything, ["10"]);
 
     expect(passed).toBe(false);
 
@@ -881,7 +883,7 @@ ${planBody}
 
     requests = [];
 
-    return publishIssues(await loadConfig(root), ["12", "20"]);
+    return publishIssues(await loadConfig(root), citeAnything, ["12", "20"]);
   }
 
   test("fails a claimed issue removing a published child without a resplit reason before any write", async () => {
@@ -906,10 +908,11 @@ ${planBody}
 
     requests = [];
 
-    const {
-      lines,
-      passed,
-    } = await publishIssues(await loadConfig(root), ["10", "new-extra"]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["10", "new-extra"],
+    );
 
     expect({ lines, passed }).toEqual({
       lines: [
@@ -982,7 +985,12 @@ ${planBody}
 
     const root = createProject();
 
-    const check = await checkIssues(await loadConfig(root), ["10"], "worker");
+    const check = await checkIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["10"],
+      "worker",
+    );
 
     expect(check).toMatchObject({ passed: true });
 
@@ -990,7 +998,9 @@ ${planBody}
 
     expect(read(root, "10.draft.md")).not.toContain("Re-split log");
 
-    const { passed } = await publishIssues(await loadConfig(root), ["10"]);
+    const {
+      passed,
+    } = await publishIssues(await loadConfig(root), citeAnything, ["10"]);
 
     expect(passed).toBe(true);
 
@@ -1018,10 +1028,11 @@ ${segmentDoneWhen}
 `,
     });
 
-    const {
-      lines,
-      passed,
-    } = await publishIssues(await loadConfig(root), ["new-group"]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["new-group"],
+    );
 
     expect(passed).toBe(false);
 
@@ -1041,11 +1052,11 @@ ${segmentDoneWhen}
       ".ai/issues/new-step.draft.md": `---\ntitle: Step\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the step")}\n`,
     });
 
-    const { lines, passed } = await publishIssues(await loadConfig(root), [
-      "new-parent",
-      "new-group",
-      "new-step",
-    ]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["new-parent", "new-group", "new-step"],
+    );
 
     expect({ lines, passed }).toMatchObject({ passed: true });
   });
@@ -1059,6 +1070,7 @@ ${segmentDoneWhen}
 
     const check = await checkIssues(
       await loadConfig(root),
+      citeAnything,
       ["new-parent", "new-group", "new-step"],
       "worker",
     );
@@ -1067,11 +1079,11 @@ ${segmentDoneWhen}
       "new-group: **Done when** is missing: write it.",
     );
 
-    const { passed } = await publishIssues(await loadConfig(root), [
-      "new-parent",
-      "new-group",
-      "new-step",
-    ]);
+    const { passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["new-parent", "new-group", "new-step"],
+    );
 
     expect(passed).toBe(true);
   });
@@ -1102,7 +1114,10 @@ ${segmentDoneWhen}
 
     await config.context.filesystem.flush();
 
-    return publishIssues(await loadConfig(root), ["31", "new-step"]);
+    return publishIssues(await loadConfig(root), citeAnything, [
+      "31",
+      "new-step",
+    ]);
   }
 
   test("changes a claimed Segment's members under a Task without the Task, never under a Plan", async () => {
@@ -1134,6 +1149,7 @@ ${segmentDoneWhen}
 
     const { lines, passed } = await checkIssues(
       await loadConfig(root),
+      citeAnything,
       ["new-outer", "new-inner"],
       "worker",
     );
@@ -1155,7 +1171,7 @@ ${segmentDoneWhen}
     failing = request;
 
     await expect(
-      publishIssues(await loadConfig(root), ["10", "new-extra"]),
+      publishIssues(await loadConfig(root), citeAnything, ["10", "new-extra"]),
     ).rejects.toThrow("500");
 
     expect(
@@ -1176,7 +1192,7 @@ ${segmentDoneWhen}
 
     const {
       passed,
-    } = await publishIssues(await loadConfig(root), ["10", "14"]);
+    } = await publishIssues(await loadConfig(root), citeAnything, ["10", "14"]);
 
     expect(passed).toBe(true);
 
@@ -1198,7 +1214,7 @@ ${segmentDoneWhen}
 
     const {
       passed,
-    } = await publishIssues(await loadConfig(root), ["10", "14"]);
+    } = await publishIssues(await loadConfig(root), citeAnything, ["10", "14"]);
 
     expect(passed).toBe(true);
 
@@ -1227,7 +1243,9 @@ ${segmentDoneWhen}
       "---\n\nPipeline: gist\n\n## Context",
     );
 
-    const { passed } = await publishIssues(await loadConfig(root), ["13"]);
+    const {
+      passed,
+    } = await publishIssues(await loadConfig(root), citeAnything, ["13"]);
 
     expect(passed).toBe(true);
 
@@ -1254,11 +1272,11 @@ ${segmentDoneWhen}
 
     await config.context.filesystem.flush();
 
-    const { lines, passed } = await publishIssues(await loadConfig(root), [
-      "10",
-      "new-group",
-      "new-step",
-    ]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["10", "new-group", "new-step"],
+    );
 
     expect({ lines, passed }).toMatchObject({ passed: true });
 
@@ -1297,10 +1315,11 @@ ${segmentDoneWhen}
 
     requests = [];
 
-    const {
-      lines,
-      passed,
-    } = await publishIssues(await loadConfig(root), ["10", "11", "new-other"]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["10", "11", "new-other"],
+    );
 
     expect(passed).toBe(false);
 
@@ -1354,7 +1373,7 @@ ${segmentDoneWhen}
 
     requests = [];
 
-    return publishIssues(await loadConfig(root), ["10", "20"]);
+    return publishIssues(await loadConfig(root), citeAnything, ["10", "20"]);
   }
 
   test("moves an issue out of a Task outside the set by replacing its parent", async () => {
@@ -1468,10 +1487,11 @@ Follows #{app.7}.
 `,
     });
 
-    const { lines, passed } = await publishIssues(await loadConfig(root), [
-      "toolkit.new-port",
-      "new-local",
-    ]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["toolkit.new-port", "new-local"],
+    );
 
     expect({ lines, passed }).toMatchObject({ passed: true });
 
@@ -1518,10 +1538,12 @@ See #{unknown.1}.
 `,
     });
 
-    const {
-      lines,
-      passed,
-    } = await checkIssues(await loadConfig(root), ["new-lost"], "worker");
+    const { lines, passed } = await checkIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["new-lost"],
+      "worker",
+    );
 
     expect(passed).toBe(false);
 
@@ -1587,10 +1609,11 @@ See #{unknown.1}.
 
     findIssue(45, "toolkit").title = "Remote";
 
-    const {
-      lines,
-      passed,
-    } = await publishIssues(await loadConfig(root), ["toolkit.45"]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["toolkit.45"],
+    );
 
     expect({ last: lines.at(-1), passed }).toEqual({
       last: "toolkit.45: published as #45",
@@ -1617,7 +1640,7 @@ See #{unknown.1}.
     const {
       lines,
       passed,
-    } = await publishIssues(await loadConfig(root), ["10", "11"]);
+    } = await publishIssues(await loadConfig(root), citeAnything, ["10", "11"]);
 
     expect(passed).toBe(false);
 
@@ -1654,6 +1677,7 @@ After ${reference}.
   test("fails a bare reference in a draft of another repository and passes its qualified form", async () => {
     const bare = await checkIssues(
       await loadConfig(createForeignDraft("#186")),
+      citeAnything,
       ["toolkit.new-foo"],
       "worker",
     );
@@ -1666,6 +1690,7 @@ After ${reference}.
 
     const qualified = await checkIssues(
       await loadConfig(createForeignDraft("#{toolkit.186}")),
+      citeAnything,
       ["toolkit.new-foo"],
       "worker",
     );
@@ -1695,10 +1720,11 @@ ${fix}`,
   test("refuses **Fix** in a draft of another repository, naming that repository's agents", async () => {
     const root = createCrashDraft("\n## Fix\n\nGuard `parse`.\n");
 
-    const {
-      lines,
-      passed,
-    } = await publishIssues(await loadConfig(root), ["toolkit.new-crash"]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["toolkit.new-crash"],
+    );
 
     expect({ lines, passed }).toEqual({
       lines: expect.arrayContaining([
@@ -1711,9 +1737,11 @@ ${fix}`,
   test("publishes a draft of another repository holding only **Context** and **Leads** with the external write marker", async () => {
     const root = createCrashDraft("");
 
-    const {
-      passed,
-    } = await publishIssues(await loadConfig(root), ["toolkit.new-crash"]);
+    const { passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["toolkit.new-crash"],
+    );
 
     expect(passed).toBe(true);
 
@@ -1735,6 +1763,7 @@ ${planBody}
 
     const { lines, passed } = await checkIssues(
       await loadConfig(root),
+      citeAnything,
       ["toolkit.new-roadmap"],
       "worker",
     );
@@ -1779,10 +1808,11 @@ ${planBody}
 
     await config.context.filesystem.flush();
 
-    const {
-      lines,
-      passed,
-    } = await publishIssues(await loadConfig(root), ["app.10", "app.new-need"]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["app.10", "app.new-need"],
+    );
 
     expect({ lines, passed }).toMatchObject({ passed: true });
 
@@ -1822,7 +1852,9 @@ ${planBody}
 
     expect(read(root, "45.draft.md")).not.toContain(externalWritePrefix);
 
-    const { passed } = await publishIssues(await loadConfig(root), ["45"]);
+    const {
+      passed,
+    } = await publishIssues(await loadConfig(root), citeAnything, ["45"]);
 
     expect(passed).toBe(true);
 
@@ -1850,7 +1882,9 @@ ${planBody}
     sections:
       - Decisions`);
 
-    const { passed } = await publishIssues(await loadConfig(root), ["10"]);
+    const {
+      passed,
+    } = await publishIssues(await loadConfig(root), citeAnything, ["10"]);
 
     expect(passed).toBe(true);
 
@@ -1872,11 +1906,11 @@ ${planBody}
 
     await config.context.filesystem.flush();
 
-    const { lines, passed } = await publishIssues(await loadConfig(root), [
-      "10",
-      "11",
-      "toolkit.new-port",
-    ]);
+    const { lines, passed } = await publishIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["10", "11", "toolkit.new-port"],
+    );
 
     expect({ lines, passed }).toMatchObject({ passed: true });
 
@@ -1890,6 +1924,7 @@ ${planBody}
 
     const check = await checkIssues(
       await loadConfig(root),
+      citeAnything,
       ["toolkit.46"],
       "worker",
     );
@@ -1900,7 +1935,12 @@ ${planBody}
   test("checks a published issue of a registered repository", async () => {
     const root = createProject();
 
-    await checkIssues(await loadConfig(root), ["toolkit.45"], "worker");
+    await checkIssues(
+      await loadConfig(root),
+      citeAnything,
+      ["toolkit.45"],
+      "worker",
+    );
 
     expect(requests).toContain("GET /repos/AUAUST/toolkit/issues/45");
   });
@@ -1975,7 +2015,9 @@ describe("cached copies after writes", () => {
 
     await config.context.filesystem.flush();
 
-    expect((await publishIssues(config, ["12"])).passed).toBe(true);
+    expect((await publishIssues(config, citeAnything, ["12"])).passed).toBe(
+      true,
+    );
 
     requests = [];
 
@@ -2031,7 +2073,7 @@ describe("metalbrain planning issue publish", () => {
       "## Provides\n\n- Storage: the step\n\n## Done when",
     );
 
-    const { lines, passed } = await publishIssues(config, ["13"]);
+    const { lines, passed } = await publishIssues(config, citeAnything, ["13"]);
 
     expect({
       passed,

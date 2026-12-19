@@ -13,7 +13,9 @@ import {
   resolveIssueReadContext,
   resolveIssueReference,
 } from "#tools/github/issues/reads";
+import { checkCommentCitations } from "#tools/github/issues/writes/operations/checkCommentCitations.ts";
 import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";
+import type { CitationPolicy } from "#metalbrain/records";
 import type { LoadedConfig } from "#project/config";
 import type { CommentWrite } from "#tools/github/issues/writes/types";
 
@@ -58,6 +60,7 @@ async function checkCommentIssue(
  */
 export async function commentIssue(
   config: LoadedConfig,
+  citations: CitationPolicy,
   reference: string,
   { body, edit }: { body: string; edit: number | undefined },
 ): Promise<CommentWrite> {
@@ -70,6 +73,8 @@ export async function commentIssue(
       `${reference}: the comment body is empty: pass its text or a file`,
     );
   }
+
+  await checkCommentCitations(citations, reference, body);
 
   const client = await context.client();
 

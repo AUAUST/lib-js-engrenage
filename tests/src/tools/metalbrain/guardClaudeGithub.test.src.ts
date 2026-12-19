@@ -81,6 +81,13 @@ describe("a bypassed comment edit by id through `gh api`", () => {
     },
   );
 
+  test("is denied for an uncitable path", async () => {
+    await expect(guard("-f body='see `.ai/scratchpad.md`'")).resolves.toEqual({
+      decision: "deny",
+      reason: expect.stringContaining("the body cites `.ai/scratchpad.md`,"),
+    });
+  });
+
   test("is denied through `--input`", async () => {
     await expect(guard("--input c.json")).resolves.toEqual({
       decision: "deny",

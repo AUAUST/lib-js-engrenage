@@ -5,6 +5,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { assemble } from "@auaust/toolkit/array";
 
+import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
 import { createGithubClient } from "#tools/github/issues/api/factories/createGithubClient.ts";
@@ -1400,6 +1401,7 @@ describe("parseGithubCommand shell constructs", () => {
         project.root,
         registry,
         contractNames,
+        citeAnything,
       ),
     ).resolves.toContain("the command is not valid shell:");
   });
@@ -1571,13 +1573,25 @@ describe("checkGithubWrite", () => {
     });
 
     await expect(
-      checkGithubWrite(command, project.root, registry, contractNames),
+      checkGithubWrite(
+        command,
+        project.root,
+        registry,
+        contractNames,
+        citeAnything,
+      ),
     ).resolves.toContain("Scope");
 
     project.write(draft, task);
 
     await expect(
-      checkGithubWrite(command, project.root, registry, contractNames),
+      checkGithubWrite(
+        command,
+        project.root,
+        registry,
+        contractNames,
+        citeAnything,
+      ),
     ).resolves.toBeUndefined();
   });
 
@@ -1592,6 +1606,7 @@ describe("checkGithubWrite", () => {
         project.root,
         registry,
         contractNames,
+        citeAnything,
       ),
     ).resolves.toBeUndefined();
   });
@@ -1603,6 +1618,7 @@ describe("checkGithubWrite", () => {
         createTemporaryProject().root,
         registry,
         contractNames,
+        citeAnything,
       ),
     ).resolves.toContain(`\`${draft}\` does not exist`);
   });
@@ -1620,6 +1636,7 @@ describe("checkGithubCommand", () => {
       createTemporaryProject().root,
       registry,
       contractNames,
+      citeAnything,
     );
   }
 
@@ -1753,6 +1770,7 @@ describe("checkGithubCommand", () => {
         project.root,
         registry,
         contractNames,
+        citeAnything,
       );
     }
 

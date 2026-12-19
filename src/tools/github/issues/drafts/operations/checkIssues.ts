@@ -15,16 +15,17 @@ import {
   type IssueLocation,
   type LinkedCheckout,
 } from "#tools/github/issues/contract";
+import { checkCitedDrafts } from "#tools/github/issues/drafts/operations/checkCitedDrafts.ts";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts.ts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
-import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts.ts";
 import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
 import {
   locateDraft,
   parseStem,
   resolveStem,
 } from "#tools/github/issues/reads";
+import type { CitationPolicy } from "#metalbrain/records";
 import type { LoadedConfig } from "#project/config";
 import type {
   Draft,
@@ -90,6 +91,7 @@ function locatePublished(
 
 export async function checkIssues(
   config: LoadedConfig,
+  citations: CitationPolicy,
   references: readonly string[],
   audience: IssueAudience,
   {
@@ -150,7 +152,7 @@ export async function checkIssues(
       readLocalDrafts(config.context.filesystem),
     ]);
 
-    const checked = checkDrafts(drafts, context, {
+    const checked = await checkCitedDrafts(drafts, citations, context, {
       known,
       complete: true,
       audience,

@@ -3,6 +3,7 @@ import { text } from "node:stream/consumers";
 
 import { getRunContext } from "#nexus/cli";
 import { commentIssue } from "#tools/github";
+import { createCitationPolicy } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 async function readBody(
@@ -56,10 +57,15 @@ export default async function (
 
   const config = await loadRunConfig();
 
-  const written = await commentIssue(config, reference, {
-    body: content,
-    edit: id,
-  });
+  const written = await commentIssue(
+    config,
+    createCitationPolicy(config),
+    reference,
+    {
+      body: content,
+      edit: id,
+    },
+  );
 
   reporter.log(
     `${reference}: comment ${written.id} ${written.edited ? "edited" : "posted"}`,

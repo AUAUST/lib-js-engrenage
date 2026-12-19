@@ -1,4 +1,5 @@
 // @barrel operations
+export { checkCitedDrafts } from "#tools/github/issues/drafts/operations/checkCitedDrafts.ts";
 export { checkDraftFile } from "#tools/github/issues/drafts/operations/checkDraftFile.ts";
 export { checkIssues } from "#tools/github/issues/drafts/operations/checkIssues.ts";
 export { claimIssues } from "#tools/github/issues/drafts/operations/claimIssues.ts";

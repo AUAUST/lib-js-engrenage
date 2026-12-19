@@ -4,11 +4,13 @@ import { isString } from "@auaust/toolkit";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
+import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
 import { readIssue } from "#tools/github/issues/reads/operations/readIssue.ts";
 import { closeIssue } from "#tools/github/issues/writes/operations/closeIssue.ts";
 import { commentIssue } from "#tools/github/issues/writes/operations/commentIssue.ts";
+import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -220,6 +222,30 @@ function listWrites() {
   return requests.filter((request) => !request.startsWith("GET "));
 }
 
+test("comments and closing comments citing a report file are refused before any request", async () => {
+  const config = await createProject();
+
+  const citations = createCitationPolicy(config);
+
+  const body = "See `.ai/reports/run.md`.";
+
+  const refusal = "11: the comment cites `.ai/reports/run.md`,";
+
+  await expect(
+    commentIssue(config, citations, "11", { body, edit: undefined }),
+  ).rejects.toThrow(refusal);
+
+  await expect(
+    closeIssue(config, citations, "11", {
+      reason: "completed",
+      duplicateOf: undefined,
+      comment: body,
+    }),
+  ).rejects.toThrow(refusal);
+
+  expect(requests).toEqual([]);
+});
+
 describe("closeIssue", () => {
   test("closes as duplicate after its comment, then serves its copy and its cached parent's as closed with no request", async () => {
     const config = await createProject();
@@ -228,7 +254,7 @@ describe("closeIssue", () => {
 
     await readIssue(config, "11");
 
-    await closeIssue(config, "11", {
+    await closeIssue(config, citeAnything, "11", {
       reason: "duplicate",
       duplicateOf: "12",
       comment: "Duplicate of #12",
@@ -279,7 +305,7 @@ describe("closeIssue", () => {
     });
 
     await expect(
-      closeIssue(config, "11", {
+      closeIssue(config, citeAnything, "11", {
         reason: "completed",
         duplicateOf: undefined,
         comment: undefined,
@@ -293,7 +319,7 @@ describe("closeIssue", () => {
     const config = await createProject();
 
     await expect(
-      closeIssue(config, "11", {
+      closeIssue(config, citeAnything, "11", {
         reason: "completed",
         duplicateOf: "12",
         comment: undefined,
@@ -301,7 +327,7 @@ describe("closeIssue", () => {
     ).rejects.toThrow("--duplicate-of takes the `duplicate` reason");
 
     await expect(
-      closeIssue(config, "11", {
+      closeIssue(config, citeAnything, "11", {
         reason: "duplicate",
         duplicateOf: undefined,
         comment: undefined,
@@ -319,7 +345,10 @@ describe("commentIssue", () => {
     await readIssue(config, "11");
 
     expect(
-      await commentIssue(config, "11", { body: "edited", edit: 5 }),
+      await commentIssue(config, citeAnything, "11", {
+        body: "edited",
+        edit: 5,
+      }),
     ).toEqual({
       location: { repository: "AUAUST/app", number: 11 },
       id: 5,
@@ -343,7 +372,7 @@ describe("commentIssue", () => {
     findIssue(12).comments.push({ id: 9, body: "elsewhere" });
 
     await expect(
-      commentIssue(config, "11", { body: "edited", edit: 9 }),
+      commentIssue(config, citeAnything, "11", { body: "edited", edit: 9 }),
     ).rejects.toThrow("AUAUST/app#11 holds no comment 9");
 
     expect(listWrites()).toEqual([]);

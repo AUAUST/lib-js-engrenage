@@ -15,6 +15,7 @@ import {
 } from "#tools/github/issues/contract";
 import { issueContracts } from "#tools/github/issues/contract/constants";
 import { createIssueLookup } from "#tools/github/issues/drafts/factories/createIssueLookup.ts";
+import { checkCitedDrafts } from "#tools/github/issues/drafts/operations/checkCitedDrafts.ts";
 import { createPublishedIssue } from "#tools/github/issues/drafts/operations/createPublishedIssue.ts";
 import { detachSubIssues } from "#tools/github/issues/drafts/operations/detachSubIssues.ts";
 import { fetchPublishedDraft } from "#tools/github/issues/drafts/operations/fetchPublishedDraft.ts";
@@ -28,7 +29,6 @@ import { resolvePublishedAncestors } from "#tools/github/issues/drafts/operation
 import { resolveResplits } from "#tools/github/issues/drafts/operations/resolveResplits.ts";
 import { updatePublishedIssue } from "#tools/github/issues/drafts/operations/updatePublishedIssue.ts";
 import { writePlanningLogs } from "#tools/github/issues/drafts/operations/writePlanningLogs.ts";
-import { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts.ts";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem.ts";
@@ -47,6 +47,7 @@ import {
   type IssueWriteRecorder,
 } from "#tools/github/issues/reads";
 import type { Filesystem } from "#foundation/filesystem";
+import type { CitationPolicy } from "#metalbrain/records";
 import type { LoadedConfig } from "#project/config";
 import type {
   Draft,
@@ -194,6 +195,7 @@ async function checkNestedSegments({ drafts, context, lookup }: Publication) {
 
 export async function publishIssues(
   config: LoadedConfig,
+  citations: CitationPolicy,
   references: readonly string[],
 ): Promise<IssuesCheck> {
   const { filesystem } = config.context;
@@ -210,11 +212,11 @@ export async function publishIssues(
 
   // @debt `complete: false` alone states that publish leaves required sections, a Segment's sub-issue count and the audience to readiness; the contract check could expose its readiness part apart instead of a flag.
   const checked = [
-    ...checkDrafts(read.drafts, context, {
+    ...(await checkCitedDrafts(read.drafts, citations, context, {
       known: await readLocalDrafts(filesystem),
       publishing: new Set(read.drafts.keys()),
       complete: false,
-    }),
+    })),
   ];
 
   const notes = checked.flatMap(([stem, found]) => {

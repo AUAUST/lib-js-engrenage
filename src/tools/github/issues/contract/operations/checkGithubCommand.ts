@@ -1,6 +1,7 @@
 import { ShellSyntaxError } from "#foundation/shell";
 import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite.ts";
 import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls.ts";
+import type { CitationPolicy } from "#metalbrain/records";
 import type {
   ContractNames,
   DirectIssueCall,
@@ -47,7 +48,7 @@ function describeRefusal({
  * Judges a command's direct `gh` issue calls: refuses each one without the escape
  * marker, naming the tool command serving it, and each bypassed text write sent
  * through `--input` or GraphQL, naming the `gh issue` form the checks read; then
- * checks every issue write against the issue contract.
+ * checks every issue write against the issue contract and `citations`.
  *
  * @returns The reason to deny the command, or `undefined` to let it run.
  */
@@ -56,6 +57,7 @@ export async function checkGithubCommand(
   cwd: Directory,
   repositories: () => Promise<ReadonlyMap<string, string>>,
   contractNames: ContractNames,
+  citations: CitationPolicy,
 ): Promise<string | undefined> {
   let calls;
 
@@ -81,5 +83,5 @@ export async function checkGithubCommand(
     return `${unjudged.label}: the issue contract and word caps judge an issue body, title or comment only when \`${unjudged.judgedForm}\` writes it: write it that way`;
   }
 
-  return checkGithubWrite(command, cwd, repositories, contractNames);
+  return checkGithubWrite(command, cwd, repositories, contractNames, citations);
 }

@@ -8,6 +8,7 @@ import {
 } from "#metalbrain/runtimes";
 import { loadValidatedConfig } from "#project/config";
 import { checkGithubCommand } from "#tools/github";
+import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
 import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
 
 const payloadSchema = object({
@@ -42,6 +43,7 @@ export async function guardClaudeGithub(
     cwd,
     repositories,
     contractNames,
+    createCitationPolicy(config),
   );
 
   if (reason !== undefined) {

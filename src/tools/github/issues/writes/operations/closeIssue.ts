@@ -12,7 +12,9 @@ import {
   resolveIssueReadContext,
   resolveIssueReference,
 } from "#tools/github/issues/reads";
+import { checkCommentCitations } from "#tools/github/issues/writes/operations/checkCommentCitations.ts";
 import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";
+import type { CitationPolicy } from "#metalbrain/records";
 import type { LoadedConfig } from "#project/config";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type { CloseReason } from "#tools/github/issues/writes/types";
@@ -49,6 +51,7 @@ async function fetchIssueId(
  */
 export async function closeIssue(
   config: LoadedConfig,
+  citations: CitationPolicy,
   reference: string,
   {
     reason,
@@ -74,6 +77,10 @@ export async function closeIssue(
 
   if (comment?.trim() === "") {
     throw new Error(`${reference}: the closing comment is empty`);
+  }
+
+  if (comment !== undefined) {
+    await checkCommentCitations(citations, reference, comment);
   }
 
   const context = await resolveIssueReadContext(config);

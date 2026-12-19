@@ -1,4 +1,5 @@
 // @barrel operations
+export { checkCommentCitations } from "#tools/github/issues/writes/operations/checkCommentCitations.ts";
 export { closeIssue } from "#tools/github/issues/writes/operations/closeIssue.ts";
 export { commentIssue } from "#tools/github/issues/writes/operations/commentIssue.ts";
 export { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";

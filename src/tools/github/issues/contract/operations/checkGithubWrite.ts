@@ -1,5 +1,9 @@
 import { ShellSyntaxError } from "#foundation/shell";
 import {
+  formatUncitableCitations,
+  type CitationPolicy,
+} from "#metalbrain/records";
+import {
   createGithubClient,
   resolveRepository,
 } from "#tools/github/issues/api";
@@ -19,8 +23,9 @@ async function checkWrite(
   cwd: Directory,
   repositories: () => Promise<ReadonlyMap<string, string>>,
   contractNames: ContractNames,
+  citations: CitationPolicy,
 ): Promise<string | undefined> {
-  if (write.action === "comment" || write.body === undefined) {
+  if (write.body === undefined) {
     return;
   }
 
@@ -32,6 +37,16 @@ async function checkWrite(
 
   if (body === undefined) {
     return "the hook reads only a literal `--body` or `-f body=` value, a literal `--body-file` or `-F body=@` path (after literal `cd`s), or a heredoc, here-string or `cat` pipe into `--body-file -` or `-F body=@-`; variables, substitutions and other pipes cannot be checked";
+  }
+
+  const uncitable = await citations.findUncitableCitations(body);
+
+  if (uncitable.length > 0) {
+    return formatUncitableCitations("the body", uncitable);
+  }
+
+  if (write.action === "comment") {
+    return;
   }
 
   const issue = write.action === "edit" && write.number !== undefined
@@ -69,6 +84,7 @@ export async function checkGithubWrite(
   cwd: Directory,
   repositories: () => Promise<ReadonlyMap<string, string>>,
   contractNames: ContractNames,
+  citations: CitationPolicy,
 ): Promise<string | undefined> {
   let writes;
 
@@ -84,7 +100,13 @@ export async function checkGithubWrite(
 
   const reasons = await Promise.all(
     writes.map(async (write) => {
-      const reason = await checkWrite(write, cwd, repositories, contractNames);
+      const reason = await checkWrite(
+        write,
+        cwd,
+        repositories,
+        contractNames,
+        citations,
+      );
 
       return reason === undefined ? undefined : `${write.label}: ${reason}`;
     }),

@@ -1,5 +1,6 @@
 import { getRunContext } from "#nexus/cli";
 import { closeIssue, type CloseReason } from "#tools/github";
+import { createCitationPolicy } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
@@ -18,7 +19,7 @@ export default async function (
 
   const config = await loadRunConfig();
 
-  await closeIssue(config, reference, {
+  await closeIssue(config, createCitationPolicy(config), reference, {
     reason,
     duplicateOf,
     comment,
