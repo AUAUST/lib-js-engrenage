@@ -1,6 +1,7 @@
 import { findNamedRecordKind } from "#metalbrain/kinds";
 import { mergeRecord } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
+import { resolveRecordWriteOptions } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
@@ -25,7 +26,7 @@ export default async function (
     {
       note,
       noteCap: wordCaps.logEntry,
-      wordCap: wordCaps[kind.wordCap],
+      ...(await resolveRecordWriteOptions(config, kind)),
     },
   );
 

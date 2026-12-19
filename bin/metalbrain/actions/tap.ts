@@ -1,6 +1,7 @@
 import { createRecordKindResolver } from "#metalbrain/kinds";
 import { tapRecords } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
+import { resolveRecordWriteOptions } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
@@ -17,7 +18,7 @@ export default async function (
   await tapRecords(filesystem, ids, createRecordKindResolver(kindName), {
     note,
     noteCap: agents.wordCaps.logEntry,
-    wordCaps: { ...agents.wordCaps },
+    optionsOf: (kind) => resolveRecordWriteOptions(config, kind),
   });
 
   await settleChanges(config, { check: false });

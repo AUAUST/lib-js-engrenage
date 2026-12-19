@@ -1,3 +1,5 @@
+import { homedir } from "node:os";
+
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -18,7 +20,9 @@ async function createPolicy(citations = "{}") {
 
   git("add", "--all");
 
-  return createCitationPolicy(await loadConfig(project.root));
+  const config = await loadConfig(project.root);
+
+  return { root: config.context.root, ...createCitationPolicy(config) };
 }
 
 describe("createCitationPolicy", () => {
@@ -27,29 +31,38 @@ describe("createCitationPolicy", () => {
 
     const uncitable = [
       "node_modules/x",
-      ".env",
       ".ai/reports/run.md",
       ".ai/scratchpad.md",
       "../x",
     ];
 
     expect(
-      await policy.findUncitablePaths([...uncitable, "src/a.ts", "src/new.ts"]),
+      await policy.findUncitablePaths([
+        ...uncitable,
+        ".env",
+        "src/a.ts",
+        "src/new.ts",
+      ]),
     ).toEqual(uncitable);
   });
 
   test("adjusts the set by the transient and lasting lists", async () => {
     const policy = await createPolicy(
-      '{ transient: { append: "notes/" }, lasting: [".env"] }',
+      '{ transient: { append: "notes/" }, lasting: ["node_modules/kept"] }',
     );
 
     expect(
       await policy.findUncitablePaths([
         ".env",
+        "node_modules/kept",
         "notes/x.md",
         ".ai/scratchpad.md",
       ]),
-    ).toEqual(["notes/x.md", ".ai/scratchpad.md"]);
+    ).toEqual([".env", "notes/x.md", ".ai/scratchpad.md"]);
+
+    expect(await policy.isLasting("node_modules/kept")).toBe(true);
+
+    expect(await policy.isLasting(".env")).toBe(false);
   });
 
   test("names the spans of a text citing an uncitable path, as they read", async () => {
@@ -59,13 +72,37 @@ describe("createCitationPolicy", () => {
       await policy.findUncitableCitations(
         [
           "Run `node_modules/.bin/x:12`, see `` .ai/reports/run.md:3-9 ``,",
-          "`src/a.ts:12`, `node_modules/*`, `node_modules`, .env and `.env`.",
+          "`src/a.ts:12`, `node_modules/*`, `node_modules` and `.ai/scratchpad.md`.",
           "",
           "```sh",
           "cat `../x`",
           "```",
         ].join("\n"),
       ),
-    ).toEqual(["node_modules/.bin/x:12", ".ai/reports/run.md:3-9", ".env"]);
+    ).toEqual([
+      "node_modules/.bin/x:12",
+      ".ai/reports/run.md:3-9",
+      ".ai/scratchpad.md",
+    ]);
+  });
+
+  test("accepts a span outside the project, but for an absolute path of this machine", async () => {
+    const policy = await createPolicy();
+
+    const local = [`${policy.root}/src/a.ts:3`, `${homedir()}/notes.md`];
+
+    const accepted = [
+      "/debugging",
+      "/api/users",
+      "../utils/x.ts",
+      "~/.zshrc",
+      "/usr/bin/env",
+    ];
+
+    expect(
+      await policy.findUncitableCitations(
+        [...accepted, ...local].map((span) => `\`${span}\``).join(" "),
+      ),
+    ).toEqual(local);
   });
 });

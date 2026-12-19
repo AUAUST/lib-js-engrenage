@@ -1,6 +1,7 @@
 import { describeThrown } from "#foundation/thrown";
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import type { Filesystem } from "#foundation/filesystem";
+import type { CitationPolicy } from "#metalbrain/records/ports";
 import type { RecordSiteContext } from "#metalbrain/records/types";
 
 // @debt settles each value and collects the refusals as `locateRecords` and `resolveStemArguments` do; one helper settling a list into results and reasons could serve all three
@@ -12,6 +13,7 @@ import type { RecordSiteContext } from "#metalbrain/records/types";
  */
 export async function resolveRecordSites(
   filesystem: Filesystem,
+  citations: Pick<CitationPolicy, "isLasting">,
   sites: readonly string[] | undefined,
   context: RecordSiteContext,
 ): Promise<string[] | undefined> {
@@ -21,7 +23,7 @@ export async function resolveRecordSites(
 
   const results = await Promise.allSettled(
     sites.map((site) => {
-      return resolveRecordSite(filesystem, site, context);
+      return resolveRecordSite(filesystem, citations, site, context);
     }),
   );
 

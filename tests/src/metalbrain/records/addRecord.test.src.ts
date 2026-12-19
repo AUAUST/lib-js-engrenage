@@ -7,6 +7,7 @@ import {
   readRecordGroups,
   type GroupedRecordKind,
 } from "#metalbrain/records";
+import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const notes = {
@@ -36,7 +37,7 @@ describe("record core", () => {
       notes,
       "tools",
       { subject: "A note", tried: ["one"] },
-      { wordCap: 50 },
+      { wordCap: 50, citations: citeAnything },
     );
 
     expect(id).toMatch(/^NT-[\da-f]{6}$/u);

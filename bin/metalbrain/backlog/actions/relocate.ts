@@ -2,6 +2,7 @@ import { backlog } from "#metalbrain/backlog/constants";
 import { relocateRecordSites } from "#metalbrain/records";
 import { getRunContext } from "#nexus/cli";
 import { settleChanges } from "#project/sync";
+import { resolveRecordWriteOptions } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (from: string, to: string): Promise<void> {
@@ -9,13 +10,11 @@ export default async function (from: string, to: string): Promise<void> {
 
   const config = await loadRunConfig();
 
-  const agents = await config.resolve("agents");
-
   const relocations = await relocateRecordSites(
     config.context.filesystem,
     backlog,
     { from, to },
-    { wordCap: agents.wordCaps[backlog.wordCap] },
+    await resolveRecordWriteOptions(config, backlog),
   );
 
   await settleChanges(config, { check: false });

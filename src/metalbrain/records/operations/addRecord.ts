@@ -27,7 +27,7 @@ export async function addRecord<Kind extends RecordKind>(
   kind: Kind,
   group: string,
   values: RecordValues<Kind["fields"]>,
-  { wordCap }: RecordWriteOptions,
+  options: RecordWriteOptions,
 ): Promise<string> {
   const record = await readRecordDocument(filesystem, kind, group);
 
@@ -47,7 +47,7 @@ export async function addRecord<Kind extends RecordKind>(
     ),
   });
 
-  await writeRecordDocument(filesystem, kind, record, { id, wordCap });
+  await writeRecordDocument(filesystem, kind, record, { id, ...options });
 
   await writeRecordIndex(filesystem, kind);
 

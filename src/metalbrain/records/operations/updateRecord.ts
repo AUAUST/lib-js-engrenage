@@ -36,7 +36,7 @@ export async function updateRecord<Kind extends RecordKind>(
      */
     unset: readonly string[];
   },
-  { wordCap }: RecordWriteOptions,
+  options: RecordWriteOptions,
 ): Promise<void> {
   const fields: Readonly<
     Record<string, string | readonly string[] | undefined>
@@ -88,7 +88,10 @@ export async function updateRecord<Kind extends RecordKind>(
 
   sortRecordEntryNode(kind, node);
 
-  await writeRecordDocument(filesystem, kind, found, { id: found.id, wordCap });
+  await writeRecordDocument(filesystem, kind, found, {
+    id: found.id,
+    ...options,
+  });
 
   await writeRecordIndex(filesystem, kind);
 }

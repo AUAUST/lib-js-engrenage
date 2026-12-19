@@ -64,6 +64,14 @@ describe("checkRecords", () => {
     ).rejects.toThrow("site `src/b.ts` names no file");
   });
 
+  test("passes a site of an absent lasting file, and prose citing the scratchpad", async () => {
+    await expect(
+      check(
+        "  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: Clear `.ai/scratchpad.md`\n    sites: [.env]\n",
+      ),
+    ).resolves.toBeUndefined();
+  });
+
   test("fails on a site outside its canonical form", async () => {
     await expect(
       check(

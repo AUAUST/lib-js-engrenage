@@ -1,4 +1,3 @@
-import { isNumber } from "@auaust/toolkit";
 import { defined } from "@auaust/toolkit/object";
 
 import { findRecords } from "#metalbrain/records/operations/findRecords.ts";
@@ -6,7 +5,11 @@ import { tapRecord } from "#metalbrain/records/operations/tapRecord.ts";
 import { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { LocatedRecord, RecordKind } from "#metalbrain/records/types";
+import type {
+  LocatedRecord,
+  RecordKind,
+  RecordWriteOptions,
+} from "#metalbrain/records/types";
 
 /**
  * Stages one tap at the current time, with `note` when given, on every entry
@@ -24,11 +27,11 @@ export async function tapRecords(
   {
     note,
     noteCap,
-    wordCaps,
+    optionsOf,
   }: {
     note: string | undefined;
     noteCap: number;
-    wordCaps: Readonly<Record<string, unknown>>;
+    optionsOf(kind: RecordKind): Promise<RecordWriteOptions>;
   },
 ): Promise<readonly LocatedRecord[]> {
   if (note !== undefined) {
@@ -45,26 +48,22 @@ export async function tapRecords(
         throw new Error(`The ${kind.name} records take no taps: ${given}`);
       }
 
-      if (!isNumber(wordCaps[kind.wordCap])) {
-        throw new Error(
-          `No word cap "${kind.wordCap}" bounds the ${kind.name} records`,
-        );
-      }
-
       return kind;
     },
     "No entry was tapped:",
   );
 
+  const options = await Promise.all(
+    located.map(async ({ kind }) => optionsOf(kind)),
+  );
+
   const at = formatRecordTime(new Date());
 
-  for (const { kind, found } of located) {
-    const wordCap = wordCaps[kind.wordCap];
-
+  for (const [index, { kind, found }] of located.entries()) {
     await tapRecord(filesystem, kind, found.id, {
       at,
       ...defined({ note }),
-      wordCap: isNumber(wordCap) ? wordCap : Number.POSITIVE_INFINITY,
+      ...options[index],
     });
   }
 

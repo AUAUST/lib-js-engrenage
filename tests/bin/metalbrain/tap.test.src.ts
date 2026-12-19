@@ -8,6 +8,7 @@ import { createFilesystem } from "#foundation/filesystem";
 import { recordFiles } from "#metalbrain/kinds/constants";
 import { friction } from "#metalbrain/logs/constants";
 import { findRecordViolations } from "#metalbrain/records";
+import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -142,6 +143,34 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
     expect(project.read(".ai/friction.yml")).toBe(friction1);
   });
 
+  test("refuses a note, or an entry, citing the scratchpad, tapping nothing", async () => {
+    const project = createProject();
+
+    const command = defineLogGroup({ name: "friction", taps: true });
+
+    await expect(
+      runCommand(
+        "friction",
+        command,
+        "tap",
+        "FR-0a0a0a",
+        "--note",
+        "see `.ai/scratchpad.md`",
+      ),
+    ).rejects.toThrow("tap note cites `.ai/scratchpad.md`,");
+
+    expect(project.read(".ai/friction.yml")).toBe(friction1);
+
+    project.write(
+      ".ai/friction.yml",
+      friction1.replace("it failed", "no `.ai/scratchpad.md` left"),
+    );
+
+    await expect(
+      runCommand("friction", command, "tap", "FR-0a0a0a"),
+    ).rejects.toThrow("stopped cites `.ai/scratchpad.md`,");
+  });
+
   test("two worktrees tapping one entry and appending one at different seconds merge without conflict", async () => {
     const project = createProject();
 
@@ -203,7 +232,10 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
     ).toEqual(["git add", "main branch", "other branch"]);
 
     expect(
-      await findRecordViolations(createFilesystem(project.root), friction, 200),
+      await findRecordViolations(createFilesystem(project.root), friction, {
+        wordCap: 200,
+        citations: citeAnything,
+      }),
     ).toEqual([]);
   });
 });

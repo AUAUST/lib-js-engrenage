@@ -10,11 +10,13 @@ export { findRecordEntryViolations } from "#metalbrain/records/operations/findRe
 export { findRecords } from "#metalbrain/records/operations/findRecords.ts";
 export { findRecordViolations } from "#metalbrain/records/operations/findRecordViolations.ts";
 export { findSimilarRecords } from "#metalbrain/records/operations/findSimilarRecords.ts";
+export { findUncitableRecordTexts } from "#metalbrain/records/operations/findUncitableRecordTexts.ts";
 export { listRecordIds } from "#metalbrain/records/operations/listRecordIds.ts";
 export { listRecords } from "#metalbrain/records/operations/listRecords.ts";
 export { locateRecords } from "#metalbrain/records/operations/locateRecords.ts";
 export { mergeRecord } from "#metalbrain/records/operations/mergeRecord.ts";
 export { moveRecord } from "#metalbrain/records/operations/moveRecord.ts";
+export { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
 export { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
 export { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument.ts";
 export { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.ts";
@@ -44,6 +46,7 @@ export { findNamespaceViolations } from "#metalbrain/records/utils/findNamespace
 export { formatRecordDocument } from "#metalbrain/records/utils/formatRecordDocument.ts";
 export { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 export { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
+export { formatUncitableCitations } from "#metalbrain/records/utils/formatUncitableCitations.ts";
 export { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
 export { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
 export { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
@@ -58,6 +61,7 @@ export { resolveRecordFile } from "#metalbrain/records/utils/resolveRecordFile.t
 export { sortRecordEntryNode } from "#metalbrain/records/utils/sortRecordEntryNode.ts";
 export { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 export { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
+export { toRecordItems } from "#metalbrain/records/utils/toRecordItems.ts";
 export { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";
 // @end
 

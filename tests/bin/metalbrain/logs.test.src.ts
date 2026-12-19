@@ -136,7 +136,9 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
         "--stopped",
         "word ".repeat(200),
       ),
-    ).rejects.toThrow(/^The entry would break the friction file/u);
+    ).rejects.toThrow(
+      /^The entry would break the rules of the friction records/u,
+    );
 
     expect(parse(project.read(".ai/friction.yml")).entries).toMatchObject([
       { subject: "git add" },

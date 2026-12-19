@@ -5,7 +5,11 @@ import {
   type RecordChanges,
 } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
-import { createRecordSiteContext } from "#tools/metalbrain";
+import {
+  createCitationPolicy,
+  createRecordSiteContext,
+  resolveRecordWriteOptions,
+} from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
@@ -20,8 +24,6 @@ export default async function (
 ): Promise<void> {
   const config = await loadRunConfig();
 
-  const agents = await config.resolve("agents");
-
   await updateRecord(
     config.context.filesystem,
     backlog,
@@ -31,15 +33,14 @@ export default async function (
         ...values,
         sites: await resolveRecordSites(
           config.context.filesystem,
+          createCitationPolicy(config),
           sites,
           createRecordSiteContext(config),
         ),
       },
       unset,
     },
-    {
-      wordCap: agents.wordCaps[backlog.wordCap],
-    },
+    await resolveRecordWriteOptions(config, backlog),
   );
 
   await settleChanges(config, { check: false });

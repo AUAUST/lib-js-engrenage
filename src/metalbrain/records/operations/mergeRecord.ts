@@ -9,7 +9,7 @@ import { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types";
+import type { RecordKind, RecordWriteOptions } from "#metalbrain/records/types";
 
 /**
  * Stages the removal of the `kind` entry `removed` and a tap at the current
@@ -18,8 +18,9 @@ import type { RecordKind } from "#metalbrain/records/types";
  * field on one line. Then regenerates the kind's index.
  *
  * @throws {Error} When the kind takes no taps, `note` is not one line within
- * `noteCap` words, `findRecord` finds either entry not, both name one entry, or
- * the kept entry's group would break the kind's schema, staging nothing.
+ * `noteCap` words, `findRecord` finds either entry not, both name one entry,
+ * or the kept entry or the note breaks what `writeRecordDocument` checks,
+ * staging nothing.
  */
 export async function mergeRecord(
   filesystem: Filesystem,
@@ -28,8 +29,8 @@ export async function mergeRecord(
   {
     note,
     noteCap,
-    wordCap,
-  }: { note: string | undefined; noteCap: number; wordCap: number },
+    ...options
+  }: { note: string | undefined; noteCap: number } & RecordWriteOptions,
 ): Promise<void> {
   if (kind.taps !== true) {
     throw new Error(`The ${kind.name} records take no taps, so none merge`);
@@ -75,7 +76,8 @@ export async function mergeRecord(
 
   await writeRecordDocument(filesystem, kind, current, {
     id: current.id,
-    wordCap,
+    note: tapNote,
+    ...options,
   });
 
   await writeRecordIndex(filesystem, kind);

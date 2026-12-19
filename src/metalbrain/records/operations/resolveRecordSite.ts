@@ -1,5 +1,7 @@
+import { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 import type { Filesystem } from "#foundation/filesystem";
+import type { CitationPolicy } from "#metalbrain/records/ports";
 import type { RecordSiteContext } from "#metalbrain/records/types";
 
 const owner = String.raw`[A-Za-z\d](?:[A-Za-z\d-]*[A-Za-z\d])?`;
@@ -22,20 +24,17 @@ const urlPattern = new RegExp(
 
 const forms = "`<path>`, `<path>:<line>`, `<path>:<start>-<end>`, `#<n>`, `<repo>.<n>`, `<owner>/<repo>#<n>`, `<owner>/<repo>` or a GitHub issue or repository URL";
 
-async function namesEntry(filesystem: Filesystem, path: string) {
-  try {
-    return (
-      (await filesystem.isDirectory(path)) || (await filesystem.exists(path))
-    );
-  } catch {
-    return false;
-  }
-}
-
-async function resolvePath(filesystem: Filesystem, site: string) {
+async function resolvePath(
+  filesystem: Filesystem,
+  citations: Pick<CitationPolicy, "isLasting">,
+  site: string,
+) {
   const { path, start, end } = splitRecordSite(site);
 
-  if (path === "" || !(await namesEntry(filesystem, path))) {
+  if (
+    path === "" ||
+    !((await namesEntry(filesystem, path)) || (await citations.isLasting(path)))
+  ) {
     return;
   }
 
@@ -133,11 +132,12 @@ async function resolveRepository(filesystem: Filesystem, site: string) {
  */
 export async function resolveRecordSite(
   filesystem: Filesystem,
+  citations: Pick<CitationPolicy, "isLasting">,
   site: string,
   context?: RecordSiteContext,
 ): Promise<string> {
   const resolved = (
-    (await resolvePath(filesystem, site)) ??
+    (await resolvePath(filesystem, citations, site)) ??
     (await resolveIssue(site, context)) ??
     (await resolveRepository(filesystem, site))
   );

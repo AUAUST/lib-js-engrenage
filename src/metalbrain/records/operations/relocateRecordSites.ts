@@ -41,7 +41,7 @@ export async function relocateRecordSites(
   filesystem: Filesystem,
   kind: RecordKind,
   { from, to }: { from: string; to: string },
-  { wordCap }: RecordWriteOptions,
+  options: RecordWriteOptions,
 ): Promise<RecordSiteRelocation[]> {
   const source = normalizePath(from);
 
@@ -93,7 +93,7 @@ export async function relocateRecordSites(
     }
 
     for (const id of changed) {
-      await writeRecordDocument(filesystem, kind, record, { id, wordCap });
+      await writeRecordDocument(filesystem, kind, record, { id, ...options });
     }
   }
 

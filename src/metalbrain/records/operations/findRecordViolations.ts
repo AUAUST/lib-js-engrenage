@@ -2,7 +2,7 @@ import { findRecordEntryViolations } from "#metalbrain/records/operations/findRe
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types";
+import type { RecordKind, RecordWriteOptions } from "#metalbrain/records/types";
 
 /**
  * Each departure of the group files of `kind` from its schema: an unparsable
@@ -13,7 +13,7 @@ import type { RecordKind } from "#metalbrain/records/types";
 export async function findRecordViolations(
   filesystem: Filesystem,
   kind: RecordKind,
-  wordCap: number,
+  options: RecordWriteOptions,
 ): Promise<string[]> {
   const violations: string[] = [];
 
@@ -55,7 +55,7 @@ export async function findRecordViolations(
           kind,
           subject,
           entry,
-          wordCap,
+          options,
         )),
       );
     }

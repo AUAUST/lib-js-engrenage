@@ -20,6 +20,12 @@ export { syncGeneratedRules } from "#tools/metalbrain/setup/syncGeneratedRules.t
 export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.ts";
 // @end
 
+// @barrel adapters
+export { claudeHostChecks } from "#tools/metalbrain/adapters/claudeHostChecks.ts";
+export { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
+// @end
+
 // @barrel operations
 export { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch.ts";
 export { createRecordSiteContext } from "#tools/metalbrain/operations/createRecordSiteContext.ts";
@@ -52,6 +58,7 @@ export { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentCheck
 export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissingCompass.ts";
 export { reportMissingExtensionRules } from "#tools/metalbrain/operations/reportMissingExtensionRules.ts";
 export { reportSyncedAgentChecks } from "#tools/metalbrain/operations/reportSyncedAgentChecks.ts";
+export { resolveRecordWriteOptions } from "#tools/metalbrain/operations/resolveRecordWriteOptions.ts";
 export { startClaudeRun } from "#tools/metalbrain/operations/startClaudeRun.ts";
 // @end
 

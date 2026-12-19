@@ -9,6 +9,7 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 
 import backlog from "#bin/metalbrain/backlog";
 
@@ -589,6 +590,61 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     ).rejects.toThrow("facts item 1: 40 words, over the cap of 25 per item");
 
     expect(project.read(".ai/backlog/tools.yml")).toBe(written);
+  });
+
+  test("add refuses an ignored site and uncitable prose, naming each field, and accepts a slash command", async () => {
+    const project = createProject();
+
+    project.write(".gitignore", "local/\n");
+
+    project.write("local/run.md", "");
+
+    runGit(project.root, "init", "--quiet");
+
+    const added = runCommand(
+      "backlog",
+      backlog,
+      "add",
+      "tools",
+      "Read `local/run.md:3`",
+      "--sites",
+      "local/run.md",
+      "--want",
+      "Run `/debugging`",
+    );
+
+    await expect(added).rejects.toThrow("title cites `local/run.md:3`,");
+
+    await expect(added).rejects.toThrow("sites cites `local/run.md`,");
+
+    await expect(added).rejects.not.toThrow("/debugging");
+
+    expect(project.read(".ai/backlog/tools.yml")).toBe(tools);
+  });
+
+  test("add beside an entry citing the scratchpad passes, and a site of an absent lasting file resolves", async () => {
+    const project = createProject();
+
+    project.write(
+      ".ai/backlog/tools.yml",
+      tools.replace("A claim", "A claim of `.ai/scratchpad.md`"),
+    );
+
+    await runCommand(
+      "backlog",
+      backlog,
+      "add",
+      "tools",
+      "Another claim",
+      "--sites",
+      ".env",
+    );
+
+    expect(project.read(".ai/backlog/tools.yml")).toContain("- .env\n");
+
+    await expect(
+      runCommand("backlog", backlog, "move", "BL-3fa9c1", "--category", "docs"),
+    ).rejects.toThrow("entry BL-3fa9c1: title cites `.ai/scratchpad.md`,");
   });
 
   test("add into a missing category fails loudly, naming backlog create", () => {

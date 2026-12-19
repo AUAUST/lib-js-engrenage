@@ -7,6 +7,7 @@ import {
 } from "#metalbrain/records";
 import { getRunContext } from "#nexus/cli";
 import { settleChanges } from "#project/sync";
+import { resolveRecordWriteOptions } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
@@ -20,18 +21,14 @@ export default async function (
 
   const { filesystem } = config.context;
 
-  const agents = await config.resolve("agents");
-
-  const logKind = findLogKind(name);
-
-  const kind: RecordKind = logKind;
+  const kind: RecordKind = findLogKind(name);
 
   const id = await addRecord(
     filesystem,
     kind,
     kind.name,
     pickRecordValues(kind, options),
-    { wordCap: agents.wordCaps[logKind.wordCap] },
+    await resolveRecordWriteOptions(config, kind),
   );
 
   await settleChanges(config, { check: false });

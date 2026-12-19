@@ -6,8 +6,10 @@ import { statementWordCap } from "#metalbrain/records/constants";
 import { resolveRecordSite } from "#metalbrain/records/operations/resolveRecordSite.ts";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFinding.ts";
+import { toRecordItems } from "#metalbrain/records/utils/toRecordItems.ts";
 import type { Filesystem } from "#foundation/filesystem";
-import type { RecordKind } from "#metalbrain/records/types";
+import type { CitationPolicy } from "#metalbrain/records/ports";
+import type { RecordKind, RecordWriteOptions } from "#metalbrain/records/types";
 import type { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 
 type RecordEntry = Extract<
@@ -19,14 +21,6 @@ function listKeys(kind: RecordKind, type: string): string[] {
   return Object.keys(kind.fields).filter((key) => {
     return kind.fields[key]?.type === type;
   });
-}
-
-function toItems(value: string | readonly string[] | undefined) {
-  if (value === undefined) {
-    return [];
-  }
-
-  return isString(value) ? [value] : value;
 }
 
 function countDetails(kind: RecordKind, { loose }: RecordEntry): number {
@@ -47,6 +41,7 @@ function countDetails(kind: RecordKind, { loose }: RecordEntry): number {
 
 async function checkSite(
   filesystem: Filesystem,
+  citations: Pick<CitationPolicy, "isLasting">,
   kind: RecordKind,
   subject: string,
   site: string,
@@ -54,7 +49,7 @@ async function checkSite(
   let resolved: string;
 
   try {
-    resolved = await resolveRecordSite(filesystem, site);
+    resolved = await resolveRecordSite(filesystem, citations, site);
   } catch (error) {
     return [
       `${subject}: ${describeThrown(error)}; rewrite the sites naming a moved file or directory with \`pnpm metalbrain ${kind.name} relocate <old> <new>\``,
@@ -71,14 +66,14 @@ async function checkSite(
  * apart from an ID another entry holds: more detail items than the kind's limit,
  * a key the schema lacks, a value of the wrong form, a site not in canonical
  * form, a statement over `statementWordCap` words or more than `wordCap` words
- * in the other fields.
+ * in the other fields. Uncitable texts are left to the writes.
  */
 export async function findRecordEntryViolations(
   filesystem: Filesystem,
   kind: RecordKind,
   subject: string,
   entry: RecordEntry,
-  wordCap: number,
+  { wordCap, citations }: RecordWriteOptions,
 ): Promise<string[]> {
   const violations: string[] = [];
 
@@ -103,13 +98,15 @@ export async function findRecordEntryViolations(
   const output = entry.entry;
 
   for (const key of listKeys(kind, "sites")) {
-    for (const site of toItems(output[key])) {
-      violations.push(...(await checkSite(filesystem, kind, subject, site)));
+    for (const site of toRecordItems(output[key])) {
+      violations.push(
+        ...(await checkSite(filesystem, citations, kind, subject, site)),
+      );
     }
   }
 
   for (const key of listKeys(kind, "statements")) {
-    for (const [index, statement] of toItems(output[key]).entries()) {
+    for (const [index, statement] of toRecordItems(output[key]).entries()) {
       const words = countWords(statement);
 
       if (words > statementWordCap) {
@@ -126,7 +123,7 @@ export async function findRecordEntryViolations(
 
       return type !== "sites" && type !== "statements";
     })
-    .flatMap((key) => toItems(output[key]));
+    .flatMap((key) => toRecordItems(output[key]));
 
   const words = countWords(prose.join("\n"));
 

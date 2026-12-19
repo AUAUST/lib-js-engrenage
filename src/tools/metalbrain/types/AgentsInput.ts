@@ -57,13 +57,13 @@ export interface AgentsInput {
   citations?: ({
     /**
      * Files agents clear or delete, in project-root-relative .gitignore syntax, which no lasting text may cite.
-     * A path git ignores, a file of `git.local.files` and a path outside the project are uncitable without being listed.
+     * A path git ignores, a file of `git.local.files` and an absolute path under the project or home directory are uncitable without being listed.
      * @default `.ai/scratchpad.md`
      */
     transient?: (ListOption<string> | undefined)
     /**
      * Paths a lasting text may cite although git ignores them, in project-root-relative .gitignore syntax: files every checkout is expected to hold under the same name, such as an environment file.
-     * @default none
+     * @default `.env`
      */
     lasting?: (ListOption<string> | undefined)
   } | undefined)

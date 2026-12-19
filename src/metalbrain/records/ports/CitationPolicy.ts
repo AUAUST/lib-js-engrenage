@@ -9,8 +9,14 @@ export interface CitationPolicy {
    */
   findUncitablePaths(paths: readonly string[]): Promise<readonly string[]>;
   /**
-   * Each citation of the Markdown `text` naming such a path, as its code
-   * span reads, once.
+   * Each citation of the Markdown `text` naming a path known to be missing for
+   * other readers, as its code span reads, once; a span naming nothing known,
+   * such as a slash command or a path outside the project, is citable.
    */
   findUncitableCitations(text: string): Promise<readonly string[]>;
+  /**
+   * Whether every checkout is expected to hold `path`, so that a lasting text
+   * may cite it while this one lacks it.
+   */
+  isLasting(path: string): Promise<boolean>;
 }

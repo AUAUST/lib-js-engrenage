@@ -7,6 +7,7 @@ import {
   type RecordKind,
 } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
+import { resolveRecordWriteOptions } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
@@ -16,11 +17,7 @@ export default async function (
 ): Promise<void> {
   const config = await loadRunConfig();
 
-  const { wordCaps } = await config.resolve("agents");
-
-  const logKind = findLogKind(name);
-
-  const kind: RecordKind = logKind;
+  const kind: RecordKind = findLogKind(name);
 
   await updateRecord(
     config.context.filesystem,
@@ -30,9 +27,7 @@ export default async function (
       values: pickRecordValues(kind, options),
       unset: isArray(options.unset) ? options.unset.filter(isString) : [],
     },
-    {
-      wordCap: wordCaps[logKind.wordCap],
-    },
+    await resolveRecordWriteOptions(config, kind),
   );
 
   await settleChanges(config, { check: false });

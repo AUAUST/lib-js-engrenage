@@ -27,7 +27,7 @@ export async function moveRecord(
   kind: GroupedRecordKind,
   id: string,
   group: string,
-  { wordCap }: RecordWriteOptions,
+  options: RecordWriteOptions,
 ): Promise<{ group: string; removed: boolean }> {
   const found = await findRecord(filesystem, kind, id);
 
@@ -45,7 +45,7 @@ export async function moveRecord(
 
   await writeRecordDocument(filesystem, kind, target, {
     id: found.id,
-    wordCap,
+    ...options,
   });
 
   const removed = await removeRecordEntry(filesystem, found);

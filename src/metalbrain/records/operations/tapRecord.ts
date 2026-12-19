@@ -18,7 +18,7 @@ export async function tapRecord(
   filesystem: Filesystem,
   kind: RecordKind,
   id: string,
-  { at, note, wordCap }: { at: string; note?: string } & RecordWriteOptions,
+  { at, note, ...options }: { at: string; note?: string } & RecordWriteOptions,
 ): Promise<string> {
   if (kind.taps !== true) {
     throw new Error(`The ${kind.name} records take no taps`);
@@ -34,7 +34,11 @@ export async function tapRecord(
     }),
   ]);
 
-  await writeRecordDocument(filesystem, kind, found, { id: found.id, wordCap });
+  await writeRecordDocument(filesystem, kind, found, {
+    id: found.id,
+    note,
+    ...options,
+  });
 
   return found.id;
 }

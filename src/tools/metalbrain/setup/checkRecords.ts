@@ -5,6 +5,7 @@ import {
   throwViolations,
 } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
+import { resolveRecordWriteOptions } from "#tools/metalbrain/operations/resolveRecordWriteOptions.ts";
 import type { LoadedConfig } from "#project/config";
 
 export async function checkRecords(config: LoadedConfig): Promise<void> {
@@ -21,7 +22,7 @@ export async function checkRecords(config: LoadedConfig): Promise<void> {
       ...(await findRecordViolations(
         config.context.filesystem,
         kind,
-        agents.wordCaps[kind.wordCap],
+        await resolveRecordWriteOptions(config, kind),
       )),
     );
   }
