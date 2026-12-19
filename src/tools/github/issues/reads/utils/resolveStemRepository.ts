@@ -1,15 +1,40 @@
 import {
   findRegisteredRepository,
-  requireCurrentRepository,
-} from "#tools/github/issues/api";
+  parseRepository,
+  type RegisteredRepository,
+} from "#foundation/references";
+import { requireCurrentRepository } from "#tools/github/issues/api";
 import type { StemContext } from "#tools/github/issues/reads/types";
 
+/**
+ * The current or registered repository `reference` names, by its short or full
+ * name; `short` is `undefined` for the current one.
+ *
+ * @throws {Error} When `reference` names neither, or the current repository is
+ * unknown and `reference` is `undefined`.
+ */
 export function resolveStemRepository(
-  short: string | undefined,
+  reference: string | undefined,
   subject: string,
-  { repository, registry, unresolvedHint }: StemContext,
-): string {
-  return short === undefined
-    ? requireCurrentRepository(repository, subject, unresolvedHint)
-    : findRegisteredRepository(registry, short, unresolvedHint);
+  { repository: current, registry, unresolvedHint }: StemContext,
+): Omit<RegisteredRepository, "short"> & {
+  readonly short: string | undefined;
+} {
+  const full = reference === undefined
+    ? requireCurrentRepository(current, subject, unresolvedHint)
+    : parseRepository(reference);
+
+  if (current !== undefined && full?.toLowerCase() === current.toLowerCase()) {
+    return { repository: current, short: undefined };
+  }
+
+  const found = findRegisteredRepository(
+    registry,
+    reference ?? "",
+    unresolvedHint,
+  );
+
+  return found.repository.toLowerCase() === current?.toLowerCase()
+    ? { repository: current, short: undefined }
+    : found;
 }

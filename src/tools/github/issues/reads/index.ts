@@ -14,12 +14,9 @@ export { createIssueCache } from "#tools/github/issues/reads/factories/createIss
 
 // @barrel utils
 export { findIssueStem } from "#tools/github/issues/reads/utils/findIssueStem.ts";
-export { findShortName } from "#tools/github/issues/reads/utils/findShortName.ts";
-export { isSlug } from "#tools/github/issues/reads/utils/isSlug.ts";
 export { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs.ts";
 export { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections.ts";
 export { locateDraft } from "#tools/github/issues/reads/utils/locateDraft.ts";
-export { parseStem } from "#tools/github/issues/reads/utils/parseStem.ts";
 export { renderIssueComments } from "#tools/github/issues/reads/utils/renderIssueComments.ts";
 export { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist.ts";
 export { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead.ts";

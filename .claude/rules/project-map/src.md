@@ -27,6 +27,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ modules  Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map.
 │  ├─ options  Declare and validate configuration options.
 │  ├─ processes  Run external processes.
+│  ├─ references  Parse and render references to GitHub repositories, issues and local issue drafts, in every form they are written in.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  ├─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.

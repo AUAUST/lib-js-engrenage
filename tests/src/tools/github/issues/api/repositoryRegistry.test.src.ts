@@ -66,7 +66,7 @@ describe("repository registry", () => {
 
     await expect(
       resolveRepository({ root, repositories }, "nope"),
-    ).rejects.toThrow("registered: app, lib");
+    ).rejects.toThrow("registered: app (scope/app), lib (scope/lib-js-lib)");
   });
 
   test("fails without --repo or a current repository, naming both sources", async () => {

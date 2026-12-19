@@ -321,14 +321,14 @@ blockedBy: []
     });
   });
 
-  test("rejects a parent that is neither a reference nor a draft stem, and an all-digit slug", async () => {
+  test("rejects a parent that names neither an issue nor a draft, and an all-digit slug", async () => {
     const config = await createProject({
       ".ai/issues/new-plan.draft.md": plan,
     });
 
     await expect(
-      createDraft(config, "task", { parent: "#{bad}" }),
-    ).rejects.toThrow("`#{bad}` is neither a reference");
+      createDraft(config, "task", { parent: "#{Bad}" }),
+    ).rejects.toThrow("`#{Bad}` names neither an issue");
 
     await expect(createDraft(config, "task", { slug: "123" })).rejects.toThrow(
       "a bare `123` names issue #123",
@@ -912,7 +912,7 @@ describe("without a current repository", () => {
     await expect(
       createDraft(config, "task", { slug: "x", repo: "unknown" }),
     ).rejects.toThrow(
-      "Unknown repository short name `unknown`; registered: toolkit; record the finding as a backlog entry naming its owner instead",
+      "Unknown repository `unknown`; registered: toolkit (AUAUST/toolkit); record the finding as a backlog entry naming its owner instead",
     );
   });
 

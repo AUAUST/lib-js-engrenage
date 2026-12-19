@@ -188,7 +188,7 @@ export async function searchIssues(
 ): Promise<IssueSearch> {
   const context = await resolveIssueReadContext(config);
 
-  const repository = resolveStemRepository(short, "search", context);
+  const { repository } = resolveStemRepository(short, "search", context);
 
   const issues = await fetchIssues(
     await context.client(),

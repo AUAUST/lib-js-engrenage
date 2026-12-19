@@ -1,37 +1,20 @@
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
-import {
-  parseStem,
-  resolveStem,
-  type DraftReference,
-} from "#tools/github/issues/reads";
-import { newDraftPrefix } from "#tools/github/issues/reads/constants";
+import { parseWorkReference } from "#foundation/references";
+import { resolveStem } from "#tools/github/issues/reads";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
-function parseSlug(argument: string): DraftReference | undefined {
-  const dot = argument.lastIndexOf(".");
-
-  const parsed = parseStem(
-    `${argument.slice(0, dot + 1)}${newDraftPrefix}${argument.slice(dot + 1)}`,
-  );
-
-  return parsed?.kind === "draft" ? parsed : undefined;
-}
-
 /**
- * Resolves a command's draft argument: a reference, a draft stem, or a new
- * draft's slug without its `new-` prefix, as `--slug` takes it.
+ * Resolves a command's draft argument, in any form an issue or a draft takes, to
+ * the stem of its draft file.
  */
 export function resolveStemArgument(
   argument: string,
   context: Pick<DraftsContext, "repository" | "registry">,
 ): string {
-  const parsed = (
-    parseReference(argument) ?? parseStem(argument) ?? parseSlug(argument)
-  );
+  const parsed = parseWorkReference(argument);
 
   if (parsed === undefined) {
     throw new Error(
-      `\`${argument}\` is neither a reference (\`#123\`, \`#{new-foo}\`), a draft stem (\`123\`, \`new-foo\`) nor a new draft's slug (\`foo\`)`,
+      `\`${argument}\` names neither an issue, such as \`123\`, \`<repo>.123\` or \`<owner>/<repo>#123\`, nor a draft, such as \`new-foo\``,
     );
   }
 

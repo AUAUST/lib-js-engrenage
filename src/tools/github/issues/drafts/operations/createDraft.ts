@@ -3,6 +3,8 @@ import { Document, isMap, isScalar, isSeq } from "yaml";
 import { isString } from "@auaust/toolkit";
 import { hasOwn, keys, record } from "@auaust/toolkit/object";
 
+import { isSlug, toDraftReference } from "#foundation/references";
+import { newDraftPrefix } from "#foundation/references/constants";
 import {
   findContractMeaning,
   type ContractNames,
@@ -20,13 +22,7 @@ import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManif
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument.ts";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
-import {
-  isSlug,
-  locateDraft,
-  resolveStemRepository,
-} from "#tools/github/issues/reads";
-import { newDraftPrefix } from "#tools/github/issues/reads/constants";
+import { locateDraft, resolveStemRepository } from "#tools/github/issues/reads";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
@@ -220,13 +216,12 @@ export async function createDraft(
 
   const meaning = findMeaning(contractNames, type);
 
-  const repository = resolveStemRepository(
-    repo,
-    "A draft without --repo",
-    context,
-  );
+  const {
+    repository,
+    short,
+  } = resolveStemRepository(repo, "A draft without --repo", context);
 
-  const prefix = `${repository === context.repository || repo === undefined ? "" : `${repo}.`}${newDraftPrefix}`;
+  const prefix = `${short === undefined ? "" : `${short}.`}${newDraftPrefix}`;
 
   const target = resolveManifestTarget(snapshot, repository);
 

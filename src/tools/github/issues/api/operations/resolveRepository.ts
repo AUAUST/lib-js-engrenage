@@ -1,5 +1,8 @@
+import {
+  findRegisteredRepository,
+  parseRepository,
+} from "#foundation/references";
 import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository.ts";
-import { findRegisteredRepository } from "#tools/github/issues/api/utils/findRegisteredRepository.ts";
 import type { Directory } from "#types";
 
 export async function resolveRepository(
@@ -12,12 +15,11 @@ export async function resolveRepository(
   },
   explicit?: string,
 ): Promise<string> {
-  if (explicit?.includes("/")) {
-    return explicit;
-  }
-
   if (explicit !== undefined) {
-    return findRegisteredRepository(await repositories(), explicit);
+    return (
+      parseRepository(explicit) ??
+      findRegisteredRepository(await repositories(), explicit).repository
+    );
   }
 
   const current = await resolveCurrentRepository(root);

@@ -61,7 +61,6 @@ export { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/r
 export { renderHeader } from "#tools/github/issues/contract/utils/renderHeader.ts";
 export { renderPlanningLog } from "#tools/github/issues/contract/utils/renderPlanningLog.ts";
 export { renderPlanningSheet } from "#tools/github/issues/contract/utils/renderPlanningSheet.ts";
-export { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
 export { renderRoadmap } from "#tools/github/issues/contract/utils/renderRoadmap.ts";
 export { stripExternalWriteMarker } from "#tools/github/issues/contract/utils/stripExternalWriteMarker.ts";
 export { stripHeaderChain } from "#tools/github/issues/contract/utils/stripHeaderChain.ts";

@@ -3,19 +3,16 @@ import {
   checkIssueTree,
   createGithubClient,
   formatIssueTreeCheck,
+  resolveCurrentRepository,
   resolveIssueCheckouts,
-  resolveRepository,
+  resolveIssueReference,
 } from "#tools/github";
 import { loadRunConfig } from "#tools/nexus";
 import { readLinkedCheckouts } from "#tools/pnpm";
 
 export default async function (
-  number: number,
-  {
-    repo,
-    depth,
-    checkout,
-  }: { repo?: string | undefined; depth: number; checkout: readonly string[] },
+  reference: string,
+  { depth, checkout }: { depth: number; checkout: readonly string[] },
 ): Promise<void> {
   const config = await loadRunConfig();
 
@@ -26,8 +23,9 @@ export default async function (
     contract: contractNames,
   } = await config.resolve("github");
 
-  const [repository, checkouts] = await Promise.all([
-    resolveRepository({ root, repositories }, repo),
+  const [current, registry, checkouts] = await Promise.all([
+    resolveCurrentRepository(root),
+    repositories(),
     readLinkedCheckouts(root).then((linked) => {
       return resolveIssueCheckouts(
         {
@@ -39,6 +37,12 @@ export default async function (
       );
     }),
   ]);
+
+  const { repository, number } = resolveIssueReference(
+    reference,
+    "walk check",
+    { repository: current, registry },
+  );
 
   const check = await checkIssueTree(
     {

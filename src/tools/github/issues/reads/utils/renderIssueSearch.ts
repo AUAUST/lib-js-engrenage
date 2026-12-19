@@ -1,6 +1,6 @@
 import { assemble } from "@auaust/toolkit/array";
 
-import { renderReference } from "#tools/github/issues/contract";
+import { renderReference } from "#foundation/references";
 import { partSeparator } from "#tools/github/issues/contract/constants";
 import type {
   IssueSearch,

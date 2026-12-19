@@ -10,7 +10,7 @@ export default command({
       arguments: [
         argument({
           name: "ref",
-          description: "an issue number of the current repository or `<repo>.<n>` of a registered repository, such as `toolkit.124`",
+          description: "the issue, in the current or a registered repository, as any issue reference: `123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or its URL",
         }),
         argument({
           name: "sections",
@@ -61,7 +61,7 @@ export default command({
           name: "repo",
           type: "string",
           placeholder: "repo",
-          description: "registered short name of the repository to search; defaults to the current one",
+          description: "short or full name of the registered repository to search; defaults to the current one",
         }),
       ],
       action() {
@@ -88,19 +88,19 @@ export default command({
           name: "repo",
           type: "string",
           placeholder: "repo",
-          description: "registered short name of the repository to create the issue in; defaults to the current one",
+          description: "short or full name of the registered repository to create the issue in; defaults to the current one",
         }),
         option({
           name: "parent",
           type: "string",
           placeholder: "ref",
-          description: "the parent: a reference (`#123`, `#{new-plan}`, `#{toolkit.new-plan}`), a draft stem (`123`, `new-plan`) or a new draft's slug (`plan`)",
+          description: "the parent, as any reference to an issue (`123`, `<owner>/<repo>#123`) or a new draft (`new-plan`, `plan`)",
         }),
         option({
           name: "after",
           type: "string",
           placeholder: "ref",
-          description: "sibling in the parent's `subIssues` to place it after, as a reference (`#123`, `#{new-plan}`, `#{toolkit.new-plan}`), a draft stem (`123`, `new-plan`) or a new draft's slug (`plan`); defaults to last",
+          description: "sibling in the parent's `subIssues` to place it after, as any reference to an issue (`123`, `<owner>/<repo>#123`) or a new draft (`new-plan`, `plan`); defaults to last",
         }),
       ],
       action() {
@@ -114,7 +114,7 @@ export default command({
       arguments: [
         argument({
           name: "refs",
-          description: "issue numbers of the current repository or `<repo>.<n>` of a registered repository, such as `toolkit.124`",
+          description: "the issues, each as any issue reference",
           variadic: true,
           separator: ",",
         }),
@@ -129,7 +129,7 @@ export default command({
       arguments: [
         argument({
           name: "refs",
-          description: "drafts or issues, each as a reference (`#123`, `#{new-plan}`, `#{toolkit.new-plan}`), a draft stem (`123`, `new-plan`) or a new draft's slug (`plan`)",
+          description: "drafts or issues, each as any reference to an issue (`123`, `<owner>/<repo>#123`) or a new draft (`new-plan`, `plan`)",
           variadic: true,
           separator: ",",
         }),
@@ -147,7 +147,7 @@ export default command({
           name: "checkout",
           type: "string",
           placeholder: "checkout",
-          description: "checkout whose commits up to `<ref>`, `HEAD` by default, count for its repository's issues, as `<registered short name>=<directory>[@<ref>]`; the current directory counts for its own repository unless a checkout names it; end with `@HEAD` when the directory holds an `@`",
+          description: "checkout whose commits up to `<ref>`, `HEAD` by default, count for its repository's issues, as `<repo>=<directory>[@<ref>]`; the current directory counts for its own repository unless a checkout names it; end with `@HEAD` when the directory holds an `@`",
           default: [],
           multiple: true,
         }),
@@ -162,7 +162,7 @@ export default command({
       arguments: [
         argument({
           name: "refs",
-          description: "drafts, each as a reference (`#123`, `#{new-plan}`, `#{toolkit.new-plan}`), a draft stem (`123`, `new-plan`) or a new draft's slug (`plan`)",
+          description: "drafts, each as any reference to an issue (`123`, `<owner>/<repo>#123`) or a new draft (`new-plan`, `plan`)",
           variadic: true,
           separator: ",",
         }),
@@ -178,7 +178,7 @@ export default command({
       arguments: [
         argument({
           name: "ref",
-          description: "an issue number of the current repository or `<repo>.<n>` of a registered repository, such as `toolkit.124`",
+          description: "the issue, in the current or a registered repository, as any issue reference: `123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or its URL",
         }),
       ],
       options: [
@@ -212,7 +212,7 @@ export default command({
       arguments: [
         argument({
           name: "ref",
-          description: "an issue number of the current repository or `<repo>.<n>` of a registered repository, such as `toolkit.124`",
+          description: "the issue, in the current or a registered repository, as any issue reference: `123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or its URL",
         }),
       ],
       options: [
@@ -228,7 +228,7 @@ export default command({
           name: "duplicate-of",
           type: "string",
           placeholder: "ref",
-          description: "the canonical issue of a duplicate, as an issue number or `<repo>.<n>`",
+          description: "the canonical issue of a duplicate, as any issue reference",
         }),
         option({
           name: "comment",
@@ -243,12 +243,12 @@ export default command({
     }),
     command({
       name: "release",
-      description: "For each issue number, remove `Drafting` from its Blockers, keeping its other options; fails when `.ai/issues/<n>.draft.md` exists.",
+      description: "For each issue of the current repository, remove `Drafting` from its Blockers, keeping its other options; fails when `.ai/issues/<n>.draft.md` exists.",
       consider: "When an issue keeps `Drafting` after its claim's draft was deleted, which leaves it blocked.",
       arguments: [
         argument({
           name: "refs",
-          description: "issue numbers",
+          description: "the issues, each as any issue reference",
           variadic: true,
           separator: ",",
         }),

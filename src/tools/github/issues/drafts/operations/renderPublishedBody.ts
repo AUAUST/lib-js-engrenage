@@ -1,12 +1,12 @@
 import { isString } from "@auaust/toolkit";
 
+import { renderReference } from "#foundation/references";
 import { readApiRepository, splitRepository } from "#tools/github/issues/api";
 import {
   isSameIssue,
   parseIssueBody,
   renderExternalWriteMarker,
   renderHeader,
-  renderReference,
   renderRoadmap,
   type IssueLocation,
   type RoadmapEntry,

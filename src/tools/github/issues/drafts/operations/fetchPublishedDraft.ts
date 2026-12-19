@@ -3,6 +3,7 @@ import { assemble } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/options";
+import { parseStem } from "#foundation/references";
 import { formatContent, loadFormatter } from "#project/format";
 import { fetchIssue, isSameIssue } from "#tools/github/issues/contract";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
@@ -14,11 +15,7 @@ import { mergeDraftBody } from "#tools/github/issues/drafts/utils/mergeDraftBody
 import { mergeDraftManifest } from "#tools/github/issues/drafts/utils/mergeDraftManifest.ts";
 import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest.ts";
 import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody.ts";
-import {
-  locateDraft,
-  parseStem,
-  resolveStem,
-} from "#tools/github/issues/reads";
+import { locateDraft, resolveStem } from "#tools/github/issues/reads";
 import type {
   Publication,
   PublishedDraft,

@@ -9,9 +9,8 @@ import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlocker
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import {
   locateDraft,
-  parseStem,
   refreshAfterWrites,
-  resolveStem,
+  resolveIssueReference,
 } from "#tools/github/issues/reads";
 import type { LoadedConfig } from "#project/config";
 import type {
@@ -19,32 +18,28 @@ import type {
   ReleasedIssue,
 } from "#tools/github/issues/drafts/types";
 
-// @debt duplicates `claimIssues`' stem resolution and existing-draft check, which already differ from `toClaimedIssue`'s; a shared resolver would own both.
 function toReleasedNumber(
-  stem: string,
+  reference: string,
   context: DraftsContext,
   current: string,
 ) {
-  const parsed = parseStem(stem);
-
-  if (parsed?.kind !== "issue") {
-    throw new Error(`${stem}: release takes the numbers of published issues`);
-  }
-
-  const { repository } = resolveStem(parsed, context);
+  const {
+    repository,
+    number,
+  } = resolveIssueReference(reference, "release", context);
 
   if (repository !== current) {
     throw new Error(
-      `${stem}: ${repository} is another repository, whose claims hold no \`drafting\` to release`,
+      `${reference}: ${repository} is another repository, whose claims hold no \`drafting\` to release`,
     );
   }
 
-  return parsed.number;
+  return number;
 }
 
 export async function releaseIssues(
   config: LoadedConfig,
-  stems: readonly string[],
+  references: readonly string[],
 ): Promise<readonly ReleasedIssue[]> {
   const { filesystem } = config.context;
 
@@ -52,7 +47,9 @@ export async function releaseIssues(
 
   const current = requireCurrentRepository(context.repository, "Release");
 
-  const numbers = stems.map((stem) => toReleasedNumber(stem, context, current));
+  const numbers = references.map((reference) => {
+    return toReleasedNumber(reference, context, current);
+  });
 
   for (const number of numbers) {
     if (await filesystem.exists(locateDraft(String(number)))) {

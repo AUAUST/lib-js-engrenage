@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import { parseRepository } from "#tools/github/utils/parseRepository.ts";
+import { parseRepository } from "#foundation/references";
 
 export function parseManifestRepository(
   repository: string | { url: string } | undefined,

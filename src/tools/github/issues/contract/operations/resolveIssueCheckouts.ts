@@ -1,10 +1,8 @@
 import { resolve } from "node:path";
 
+import { findRegisteredRepository } from "#foundation/references";
 import { readCommit } from "#tools/git";
-import {
-  findRegisteredRepository,
-  readOriginRepository,
-} from "#tools/github/issues/api";
+import { readOriginRepository } from "#tools/github/issues/api";
 import { resolveLocalCheckout } from "#tools/github/issues/contract/operations/resolveLocalCheckout.ts";
 import type {
   IssueCheckout,
@@ -45,7 +43,7 @@ async function resolveCheckout(
   root: Directory,
   registry: ReadonlyMap<string, string>,
 ): Promise<IssueCheckout> {
-  const repository = findRegisteredRepository(registry, short);
+  const { repository } = findRegisteredRepository(registry, short);
 
   const checkout = resolve(root, directory);
 
@@ -128,7 +126,7 @@ export async function resolveIssueCheckouts(
     links
       .filter(([short]) => {
         return !named.has(
-          findRegisteredRepository(registry, short).toLowerCase(),
+          findRegisteredRepository(registry, short).repository.toLowerCase(),
         );
       })
       .map(([short, { directory }]) => {

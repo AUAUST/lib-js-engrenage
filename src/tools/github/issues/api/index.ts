@@ -17,7 +17,6 @@ export { createGithubClient } from "#tools/github/issues/api/factories/createGit
 
 // @barrel utils
 export { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScopes.ts";
-export { findRegisteredRepository } from "#tools/github/issues/api/utils/findRegisteredRepository.ts";
 export { isMissingResource } from "#tools/github/issues/api/utils/isMissingResource.ts";
 export { readApiIssue } from "#tools/github/issues/api/utils/readApiIssue.ts";
 export { readApiRepository } from "#tools/github/issues/api/utils/readApiRepository.ts";

@@ -1,10 +1,10 @@
-import { parseStem } from "#tools/github/issues/reads/utils/parseStem.ts";
+import { parseIssueReference } from "#foundation/references";
 import { resolveStem } from "#tools/github/issues/reads/utils/resolveStem.ts";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type { StemContext } from "#tools/github/issues/reads/types";
 
 /**
- * The issue `reference` names, as `claim` takes it, for `command`.
+ * The issue `reference` names, in any form an issue takes, for `command`.
  *
  * @throws {Error} When it names no published issue or an unknown repository.
  */
@@ -13,11 +13,11 @@ export function resolveIssueReference(
   command: string,
   context: StemContext,
 ): IssueLocation {
-  const parsed = parseStem(reference);
+  const parsed = parseIssueReference(reference);
 
-  if (parsed?.kind !== "issue") {
+  if (parsed === undefined) {
     throw new Error(
-      `${reference}: ${command} takes published issues, such as 123 or <repo>.123`,
+      `${reference}: ${command} takes published issues, such as 123, <repo>.123 or <owner>/<repo>#123`,
     );
   }
 

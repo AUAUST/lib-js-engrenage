@@ -3,6 +3,7 @@ import { parse } from "valibot";
 
 import { isString } from "@auaust/toolkit";
 
+import { parseStem } from "#foundation/references";
 import {
   createGithubClient,
   type GithubClient,
@@ -41,7 +42,6 @@ import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolve
 import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
 import {
   locateDraft,
-  parseStem,
   refreshAfterWrites,
   resolveStem,
   type IssueWriteRecorder,

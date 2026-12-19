@@ -1,5 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
+import { parseStem } from "#foundation/references";
 import { describeThrown } from "#foundation/thrown";
 import {
   createGithubClient,
@@ -20,11 +21,7 @@ import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { readLocalDrafts } from "#tools/github/issues/drafts/operations/readLocalDrafts.ts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
 import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
-import {
-  locateDraft,
-  parseStem,
-  resolveStem,
-} from "#tools/github/issues/reads";
+import { locateDraft, resolveStem } from "#tools/github/issues/reads";
 import type { CitationPolicy } from "#metalbrain/records";
 import type { LoadedConfig } from "#project/config";
 import type {

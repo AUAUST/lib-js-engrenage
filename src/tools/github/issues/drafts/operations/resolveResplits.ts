@@ -1,10 +1,10 @@
 import { assemble } from "@auaust/toolkit/array";
 
+import { toDraftReference } from "#foundation/references";
 import { resplitLog } from "#tools/github/issues/contract/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type {

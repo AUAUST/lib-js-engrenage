@@ -1,4 +1,4 @@
-import { findShortName } from "#tools/github/issues/reads/utils/findShortName.ts";
+import { findShortName } from "#foundation/references";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type { StemContext } from "#tools/github/issues/reads/types";
 
@@ -14,7 +14,7 @@ export function findIssueStem(
     return String(number);
   }
 
-  const short = findShortName(repository, context);
+  const short = findShortName(repository, context.registry);
 
   return short === undefined ? undefined : `${short}.${number}`;
 }

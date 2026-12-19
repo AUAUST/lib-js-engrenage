@@ -1,12 +1,12 @@
-import { parseStem, type DraftReference } from "#tools/github/issues/reads";
+import { parseStem, type WorkReference } from "#foundation/references";
 
-export function parseReference(text: string): DraftReference | undefined {
+export function parseReference(text: string): WorkReference | undefined {
   const issue = /^#(\d+)$/.exec(text)?.[1];
 
   if (issue !== undefined) {
     return {
       kind: "issue",
-      short: undefined,
+      repository: undefined,
       number: Number(issue),
     };
   }
@@ -15,7 +15,7 @@ export function parseReference(text: string): DraftReference | undefined {
 
   const parsed = inner === undefined ? undefined : parseStem(inner);
 
-  return parsed?.kind === "issue" && parsed.short === undefined
+  return parsed?.kind === "issue" && parsed.repository === undefined
     ? undefined
     : parsed;
 }

@@ -8,7 +8,7 @@ import { isArray } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
 import { spawnProcess } from "#foundation/processes";
-import { renderReference } from "#tools/github/issues/contract";
+import { renderReference } from "#foundation/references";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues.ts";

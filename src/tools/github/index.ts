@@ -2,7 +2,6 @@
 export {
   createGithubClient,
   fetchGithubSnapshot,
-  findRegisteredRepository,
   isMissingResource,
   readGithubSnapshot,
   readOriginRepository,
@@ -43,6 +42,7 @@ export {
   renderIssueRead,
   renderIssueSearch,
   renderIssueTree,
+  resolveIssueReference,
   searchIssues,
   type IssueSearchState,
 } from "#tools/github/issues/reads";
@@ -75,7 +75,6 @@ export { syncLabels } from "#tools/github/operations/syncLabels.ts";
 // @barrel utils
 export { diffLabels } from "#tools/github/utils/diffLabels.ts";
 export { parseManifestRepository } from "#tools/github/utils/parseManifestRepository.ts";
-export { parseRepository } from "#tools/github/utils/parseRepository.ts";
 export { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 // @end
 

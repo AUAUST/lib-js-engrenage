@@ -1,7 +1,7 @@
+import { renderReference } from "#foundation/references";
 import { describeThrown } from "#foundation/thrown";
 import { fetchIssue } from "#tools/github/issues/contract/operations/fetchIssue.ts";
 import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
 import type {
   GithubIssue,
   IssueAccess,

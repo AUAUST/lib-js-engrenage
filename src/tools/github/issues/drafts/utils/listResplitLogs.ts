@@ -1,8 +1,5 @@
-import {
-  isSameIssue,
-  renderReference,
-  type IssueLocation,
-} from "#tools/github/issues/contract";
+import { renderReference } from "#foundation/references";
+import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import { resplitLog } from "#tools/github/issues/contract/constants";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";

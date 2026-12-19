@@ -1,5 +1,6 @@
 import { keys } from "@auaust/toolkit/object";
 
+import { renderReference } from "#foundation/references";
 import {
   chainSeparator,
   debuggerBlockingOptions,
@@ -13,7 +14,6 @@ import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueSha
 import { findTypeMeaning } from "#tools/github/issues/contract/utils/findTypeMeaning.ts";
 import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
 import { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
 import type {
   ContractNames,
   GithubIssue,

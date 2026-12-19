@@ -18,38 +18,30 @@ import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueMa
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody.ts";
+import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import {
   locateDraft,
-  parseStem,
   refreshAfterWrites,
-  resolveStem,
+  resolveIssueReference,
 } from "#tools/github/issues/reads";
 import type { LoadedConfig } from "#project/config";
-import type { DraftsContext } from "#tools/github/issues/drafts/types";
-
-function toClaimedIssue(stem: string, context: DraftsContext) {
-  const parsed = parseStem(stem);
-
-  if (parsed?.kind !== "issue") {
-    throw new Error(
-      `${stem}: claim takes published issues, such as 123 or <repo>.123`,
-    );
-  }
-
-  const resolved = resolveStem(parsed, context);
-
-  return { ...resolved, number: parsed.number };
-}
 
 export async function claimIssues(
   config: LoadedConfig,
-  stems: readonly string[],
+  references: readonly string[],
 ): Promise<readonly string[]> {
   const { filesystem } = config.context;
 
   const context = await resolveDraftsContext(config);
 
-  const claimed = stems.map((stem) => toClaimedIssue(stem, context));
+  const claimed = references.map((reference) => {
+    const location = resolveIssueReference(reference, "claim", context);
+
+    return {
+      ...location,
+      stem: toLocalStem(location, context.repository, context),
+    };
+  });
 
   for (const { stem } of claimed) {
     if (await filesystem.exists(locateDraft(stem))) {

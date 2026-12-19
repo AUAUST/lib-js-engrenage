@@ -1,7 +1,7 @@
 import { isArray } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 
-import { renderReference } from "#tools/github/issues/contract";
+import { renderReference } from "#foundation/references";
 import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs.ts";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections.ts";
 import type {

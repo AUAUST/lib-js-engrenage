@@ -5,6 +5,7 @@ import { isString } from "@auaust/toolkit";
 
 import { replaceOutsideCode } from "#foundation/markdown";
 import { validate } from "#foundation/options";
+import { toDraftReference } from "#foundation/references";
 import { splitRepository } from "#tools/github/issues/api";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";
@@ -12,7 +13,6 @@ import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetc
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest.ts";
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import { locateDraft, resolveStem } from "#tools/github/issues/reads";
 import type { FetchedIssue } from "#tools/github/issues/contract";

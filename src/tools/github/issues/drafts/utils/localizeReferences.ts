@@ -1,7 +1,6 @@
 import { replaceOutsideCode } from "#foundation/markdown";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
+import { findShortName, toDraftReference } from "#foundation/references";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
-import { findShortName } from "#tools/github/issues/reads";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 const referencePattern = /(?<![\w/.&-])(?:https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/(?:issues|pull)\/(\d+)(?![\w#/-])|([\w.-]+\/[\w.-]+)#(\d+)(?![\w#/-])|#(\d+)\b)/gi;
@@ -34,7 +33,7 @@ export function localizeReferences(
         (current !== undefined &&
           repository.toLowerCase() === current &&
           source?.toLowerCase() === current) ||
-        findShortName(repository, context) !== undefined
+        findShortName(repository, context.registry) !== undefined
       );
 
       return known

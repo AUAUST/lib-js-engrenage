@@ -1,23 +1,22 @@
 import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository.ts";
-import type {
-  DraftReference,
-  StemContext,
-} from "#tools/github/issues/reads/types";
+import type { WorkReference } from "#foundation/references";
+import type { StemContext } from "#tools/github/issues/reads/types";
 
 export function resolveStem(
-  reference: DraftReference,
+  reference: WorkReference,
   context: StemContext,
 ): { readonly repository: string; readonly stem: string } {
   const target = reference.kind === "issue"
     ? String(reference.number)
     : reference.stem;
 
-  const repository = resolveStemRepository(reference.short, target, context);
+  const {
+    repository,
+    short,
+  } = resolveStemRepository(reference.repository, target, context);
 
   return {
     repository,
-    stem: repository === context.repository
-      ? target
-      : `${reference.short}.${target}`,
+    stem: short === undefined ? target : `${short}.${target}`,
   };
 }

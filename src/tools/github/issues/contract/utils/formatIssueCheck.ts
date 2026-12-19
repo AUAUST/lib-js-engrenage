@@ -1,7 +1,7 @@
 import { entries } from "@auaust/toolkit/object";
 
+import { renderReference } from "#foundation/references";
 import { isBlockingFinding } from "#tools/github/issues/contract/utils/isBlockingFinding.ts";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
 import type {
   IssueCheck,
   RelatedIssue,

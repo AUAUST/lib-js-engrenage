@@ -1,8 +1,8 @@
+import { renderReference } from "#foundation/references";
 import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIssueContract.ts";
 import { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIssueReadiness.ts";
 import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
 import type {
   ContractNames,
   IssueAudience,

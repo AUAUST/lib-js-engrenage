@@ -1,5 +1,6 @@
 import { entries, record } from "@auaust/toolkit/object";
 
+import { toDraftReference } from "#foundation/references";
 import {
   findContractMeaning,
   isSameIssue,
@@ -13,7 +14,6 @@ import {
   issueContracts,
 } from "#tools/github/issues/contract/constants";
 import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import type {
   DraftsContext,

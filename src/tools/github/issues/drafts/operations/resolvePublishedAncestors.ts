@@ -1,8 +1,8 @@
+import { renderReference, toDraftReference } from "#foundation/references";
 import { readApiRepository, splitRepository } from "#tools/github/issues/api";
 import {
   fetchIssueParent,
   findAncestors,
-  renderReference,
   type IssueLocation,
 } from "#tools/github/issues/contract";
 import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
@@ -11,7 +11,6 @@ import { parseReference } from "#tools/github/issues/drafts/utils/parseReference
 import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import { resolveStem } from "#tools/github/issues/reads";
 import type {

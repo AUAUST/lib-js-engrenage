@@ -1,8 +1,6 @@
-import type { StemContext } from "#tools/github/issues/reads/types";
-
 export function findShortName(
   repository: string,
-  { registry }: Pick<StemContext, "registry">,
+  registry: ReadonlyMap<string, string>,
 ): string | undefined {
   const name = repository.toLowerCase();
 

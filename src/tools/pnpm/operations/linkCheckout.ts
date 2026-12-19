@@ -6,7 +6,8 @@ import { looseObject, optional, record, string } from "valibot";
 import { packageJsonFile } from "#constants";
 import { pathExists, readJsonFile, resolve } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
-import { findRegisteredRepository, readOriginRepository } from "#tools/github";
+import { findRegisteredRepository } from "#foundation/references";
+import { readOriginRepository } from "#tools/github";
 import { linkedExecutables, rebuildCommand } from "#tools/pnpm/constants";
 import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
 import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
@@ -40,7 +41,7 @@ async function isDependency(root: Directory, name: string) {
  * executables at its checkout in `directory` and records the link with the
  * installed package's target.
  *
- * @throws {Error} When `short` is unregistered, the checkout's `origin` is
+ * @throws {Error} When `reference` is unregistered, the checkout's `origin` is
  * another repository, its package is no dependency of `root`, it has no built
  * executables or its installed package is no symlink.
  */
@@ -52,10 +53,13 @@ export async function linkCheckout(
     root: Directory;
     repositories(): Promise<ReadonlyMap<string, string>>;
   },
-  short: string,
+  reference: string,
   directory: Directory,
 ): Promise<void> {
-  const repository = findRegisteredRepository(await repositories(), short);
+  const {
+    short,
+    repository,
+  } = findRegisteredRepository(await repositories(), reference);
 
   const checkout = await realpath(resolve(root, directory));
 

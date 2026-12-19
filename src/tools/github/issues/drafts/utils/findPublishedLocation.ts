@@ -1,5 +1,5 @@
+import { toDraftReference } from "#foundation/references";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
-import { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type {
   DraftsContext,

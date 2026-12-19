@@ -6,7 +6,6 @@ export type * from "#tools/github/issues/reads/types/CachedList.ts";
 export type * from "#tools/github/issues/reads/types/CachedRelation.ts";
 export type * from "#tools/github/issues/reads/types/ClosedSubIssue.ts";
 export type * from "#tools/github/issues/reads/types/CommentRead.ts";
-export type * from "#tools/github/issues/reads/types/DraftReference.ts";
 export type * from "#tools/github/issues/reads/types/IssueCopy.ts";
 export type * from "#tools/github/issues/reads/types/IssueRead.ts";
 export type * from "#tools/github/issues/reads/types/IssueReadContext.ts";

@@ -1548,7 +1548,9 @@ See #{unknown.1}.
     expect(passed).toBe(false);
 
     expect(lines).toContainEqual(
-      expect.stringContaining("registered: app, toolkit"),
+      expect.stringContaining(
+        "Unknown repository `unknown`; registered: app (",
+      ),
     );
   });
 
@@ -1570,9 +1572,9 @@ See #{unknown.1}.
 
     const root = createProject();
 
-    expect(await claimIssues(await loadConfig(root), ["toolkit.45"])).toEqual([
-      "toolkit.45",
-    ]);
+    expect(
+      await claimIssues(await loadConfig(root), ["AUAUST/toolkit#45"]),
+    ).toEqual(["toolkit.45"]);
 
     expect(
       listIssueFiles(root, ["toolkit.45.md", "toolkit.45.draft.md"]),

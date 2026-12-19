@@ -4,6 +4,7 @@ import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
 import { stripCode } from "#foundation/markdown";
+import { parseStem } from "#foundation/references";
 import { describeThrown } from "#foundation/thrown";
 import { splitRepository } from "#tools/github/issues/api";
 import {
@@ -27,11 +28,7 @@ import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem.t
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { noteUncheckedProvides } from "#tools/github/issues/drafts/utils/noteUncheckedProvides.ts";
 import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
-import {
-  parseStem,
-  resolveStem,
-  resolveStemRepository,
-} from "#tools/github/issues/reads";
+import { resolveStem, resolveStemRepository } from "#tools/github/issues/reads";
 import type {
   Draft,
   DraftManifest,
@@ -142,7 +139,7 @@ function findDraftRepository(stem: string, context: DraftsContext) {
   const parsed = parseStem(stem);
 
   return parsed === undefined
-    ? resolveStemRepository(undefined, stem, context)
+    ? resolveStemRepository(undefined, stem, context).repository
     : resolveStem(parsed, context).repository;
 }
 

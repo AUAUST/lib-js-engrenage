@@ -63,7 +63,6 @@ export { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveSt
 export { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
 export { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
 export { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody.ts";
-export { toDraftReference } from "#tools/github/issues/drafts/utils/toDraftReference.ts";
 export { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 // @end
 

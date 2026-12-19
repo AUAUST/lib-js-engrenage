@@ -1,6 +1,6 @@
 import { assemble } from "@auaust/toolkit/array";
 
-import { renderReference } from "#tools/github/issues/contract/utils/renderReference.ts";
+import { renderReference } from "#foundation/references";
 import type {
   IssueLocation,
   IssueTreeCheck,
