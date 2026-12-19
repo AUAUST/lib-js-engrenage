@@ -1739,3 +1739,8 @@ entries:
     tried: dispatched an analyser after syncing its new tools
     stopped: the session kept the old definition; only a new session loads it
     created: 2026-12-19T18:12:22Z
+  - id: FR-8bd0ad
+    subject: zsh `=` words in echo separators
+    tried: echo =====X between command parts
+    stopped: hook refused the call; quoted it
+    created: 2026-12-19T18:36:20Z

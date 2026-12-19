@@ -25,7 +25,9 @@ async function guardBash(
     }
   }
 
-  if (/(?:^|[\s;&|(])=|\bsed\b|\btimeout\b|eslint:fix/.test(command)) {
+  if (
+    /(?:^|[\s;&|(])=|\bsed\b|\btimeout\b|\bnp[mx]\b|eslint:fix/.test(command)
+  ) {
     const {
       guardClaudeShell,
     } = await import("#tools/metalbrain/operations/guardClaudeShell.ts");

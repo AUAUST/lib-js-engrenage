@@ -162,6 +162,10 @@ function findCommandTrap({ words }: ShellCommand) {
     return "macOS has no `timeout`: use the tool's own timeout, such as the Bash tool's `timeout` parameter";
   }
 
+  if (program === "npx" || program === "npm") {
+    return `the project runs its tools through pnpm, never \`${program}\`: run a binary as \`pnpm exec <bin>\` and a script as \`pnpm <script>\``;
+  }
+
   if (program !== undefined && patternSignallers.has(program)) {
     return `\`${program}\` signals every process of yours its pattern matches, apps included, and BSD \`pkill\` reads options after the pattern as more patterns: signal only a process you started, with \`kill <pid>\`, or let the tool's timeout end a hung command`;
   }
@@ -195,9 +199,9 @@ function findCommandTrap({ words }: ShellCommand) {
 
 /**
  * Finds the first shell trap the Bash `command` falls into under zsh on macOS,
- * a `metalbrain` argument the shell expands and a signal reaching processes
- * beyond one PID included, returning its fix, or `undefined` when it falls into
- * none or is no valid Bash.
+ * `npx` and `npm`, a `metalbrain` argument the shell expands and a signal
+ * reaching processes beyond one PID included, returning its fix, or `undefined`
+ * when it falls into none or is no valid Bash.
  */
 export function findShellTrap(command: string) {
   let commands;

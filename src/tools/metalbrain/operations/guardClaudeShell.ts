@@ -14,8 +14,8 @@ const payloadSchema = object({
 
 /**
  * PreToolUse on Bash: denies a command falling into a zsh or macOS shell trap,
- * passing `metalbrain` an argument the shell expands, or signalling processes
- * beyond one PID, giving its fix.
+ * running `npx` or `npm`, passing `metalbrain` an argument the shell expands, or
+ * signalling processes beyond one PID, giving its fix.
  */
 export function guardClaudeShell(payload: unknown): HookVerdict | undefined {
   const {

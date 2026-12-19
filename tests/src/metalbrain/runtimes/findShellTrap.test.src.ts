@@ -46,6 +46,8 @@ describe("findShellTrap", () => {
     ],
     ["killall by path", "/usr/bin/killall node", "every process"],
     ["pkill in a substitution", 'echo "$(pkill node)"', "every process"],
+    ["npx", "npx prettier --check x.md", "pnpm exec <bin>"],
+    ["npm after another command", "cd x && npm run build", "pnpm <script>"],
     ["kill of every process", "kill -9 -1", "PID"],
     ["kill of a process group", "kill -s TERM -- -4242", "PID"],
     ["kill of what pgrep finds", "kill $(pgrep -f vitest)", "PID"],
@@ -54,6 +56,8 @@ describe("findShellTrap", () => {
   });
 
   test.each([
+    ["pnpm", "pnpm test"],
+    ["a path and an argument naming npm", "ls ~/.npm npm/npx.md"],
     ["an unquoted glob", "ls src/*.ts"],
     ["the test command", "[ -f x ] && echo ok"],
     ["a glob beside an expansion", 'eslint "$dir"/a?.ts'],
