@@ -1,5 +1,81 @@
 # @auaust/engrenage
 
+## 0.29.0
+
+### Minor Changes
+
+- Change! the Project structure and TypeScript instructions into the `structure` and `typescript` rules, loaded only once an agent reads a code file, so sessions touching no code stop loading them (6207911a3)
+  - Migrate: run `pnpm metalbrain agents rules add structure` and `pnpm metalbrain agents rules add typescript`, then remove the Project structure and TypeScript `@reference` blocks from `AGENTS.md`.
+- Change issue drafts, the consultant and the design criteria to state the same rules in fewer words, dropping what the draft checks and command help already state (6207911a3)
+- Change the `metalbrain planning` commands to take every issue reference form: `123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` and its GitHub URL, and where a draft is taken, `new-<slug>` and `<slug>` (3e2007cfd)
+- Change draft manifests to take every issue and draft reference form, unquoted numbers included, and draft titles, bodies, Roadmap gists and `resplit` reasons to take each form with a marker: `#123`, `<owner>/<repo>#123`, its GitHub URL and `#{…}` (3e2007cfd)
+- Fix `#{…}` references in Roadmap gists and `resplit` reasons publishing as literal text (3e2007cfd)
+- Add a note to `planning issue check` and `publish` on each `#{…}` reference in a code span, which publishes as written (3e2007cfd)
+- Change agent instructions to name the issue, draft or repository a site takes instead of spelling its reference form (3e2007cfd)
+- Change the `Issue:` lines of agent briefs to take every issue reference form, and their `Draft:` lines to take draft references beside the absolute path (3e2007cfd)
+- Change backlog `--sites` to take every issue reference form, a bare `123` included when no file has that name (3e2007cfd)
+- Fix the check of direct `gh` issue writes reading an issue URL's number in the current repository instead of the URL's (3e2007cfd)
+- Fix the draft check refusing a sub-issue whose repository owner is spelled in another case than its parent's (3e2007cfd)
+- Change options naming a registered repository to take its short or full name (3e2007cfd)
+- Change the commit gate to take every closing keyword of GitHub and every issue reference form: `Fixes: #12` is committed as `Closes #12`, and `closes toolkit.12` as `Closes <owner>/<repo>#12` (3e2007cfd)
+- Fix `planning issue check` and `walk check` missing commits that close an issue by any keyword form GitHub reads, another repository's issue included (3e2007cfd)
+- Change `github.repositories` to take each repository's GitHub URL beside `owner/repo` (3e2007cfd)
+- Change `planning issue check` and `walk check` to print a commit of another repository's checkout as `<owner>/<repo>@<hash>` (3e2007cfd)
+- Change! `github.repositories` to refuse a short name holding anything but lowercase letters and digits separated by single hyphens, which no `<short>.123` reference could name; dropping a repository with `false` takes any name (3e2007cfd)
+  - Migrate: rename the refused key: `lib-js` instead of `lib.js`
+- Change! `metalbrain planning walk check` to take any issue reference, removing `--repo` (3e2007cfd)
+  - Migrate: name the repository in the reference: `walk check toolkit.123` instead of `walk check 123 --repo toolkit`
+- Add `agents.citations.transient` and `agents.citations.lasting`, the paths agent texts may not cite beside those git ignores, and the ignored ones they may, `.env` by default (acfccda72)
+- Change `metalbrain` record writes to refuse an entry or a tap note citing a path other checkouts may lack, and to accept a site of `agents.citations.lasting` whose file is absent (acfccda72)
+- Change `metalbrain planning issue` `publish`, `comment`, `close` and `check` on a draft, and the Claude hook on direct `gh` issue writes, to refuse a body or comment citing such a path (acfccda72)
+- Change! `addRecord`, `updateRecord`, `moveRecord` and `findRecordViolations` from `@auaust/engrenage/future/metalbrain/records` to take the project's `citations` policy with the word cap (acfccda72)
+- Fix Vite and Vitest configs failing when the environments on the package entries run different runtimes (813f09cd3)
+- Add the consumer and build target of each Vite environment from the host and runtime of the engrenage environment it is named after, else the one holding its inputs (the client's defaulting to the root's `index.html`) (813f09cd3)
+- Change the Vite client's build target to come from the environment holding its inputs, set on `environments.client` instead of the top-level `build.target` (813f09cd3)
+- Change! `vite build` to fail on a Vite environment that is not the client and runs no engrenage environment, or whose inputs lie in several (813f09cd3)
+  - Migrate: name such an environment after the engrenage environment it runs, give it inputs inside one, or state its `consumer` and `build.target`.
+- Change Vite's tsconfig types per host: `vite/client` only for browser environments, `vite/types/importMeta.d.ts` for Node and isomorphic ones (813f09cd3)
+- Change! a build tool's `types` and `globals` to records keyed by host (`browser`, `isomorphic`, `node`) (813f09cd3)
+  - Migrate: in an extension contributing to `build.tools`, key `types` and `globals` by each host they apply to.
+
+### Patch Changes
+
+- Change the analyser to deliver the outcome its request needs, in the shape it needs, proposing or asking for one when none is stated or implied (2d5ca98c2)
+- Change the analysis and debugging skills, run as the main session, to dispatch gatherers, analysers and debuggers on their own judgment (2d5ca98c2)
+- Change the gatherer to write its briefed report file and keep to the material its brief names (2d5ca98c2)
+- Change the analysis, debugging, gathering, implementation and merging skills and their shared files to state the same rules in fewer words (2d5ca98c2)
+- Add further `Issue:` and `Draft:` lines to a worker's or debugger's brief: the dispatch hook checks each, refuses the brief naming every one not ready, and agent stats list the carried issues beside the run's own (e9c97065d)
+- Change the dispatch hook to refuse an `Issue:` or `Draft:` line past a brief's opening lines, which it left unchecked (e9c97065d)
+- Fix reports of agents isolated in a worktree: those they write under `.ai/reports/` are copied to the dispatching session's project, and a worktree dispatch briefing another report path is refused (e9c97065d)
+- Change dispatchers to carry a thoroughness stop's remainder into their next dispatch beside the next ready work, and to split a remainder past one agent's worth into whole outcomes, sub-issues where an issue tree holds it (2d5ca98c2)
+- Change walks to have the consultant move a stopped leaf's small remainder into the next ready issue of the same agent, or split a large one into sub-issues (2d5ca98c2)
+- Change dispatchers to send gatherers and analysers unasked wherever their run costs less than the same work in their own context (2d5ca98c2)
+- Change walkers to accept a deviation that stays within its issue's Done when, contracts and Decisions without a consultant run, and to start a new consultant only on a segment's close or a refused resume (2d5ca98c2)
+- Change the dispatching, worktree, linked-checkout, handoff, walking and consultant instructions to about half their words (2d5ca98c2)
+- Fix dispatched analysers and debuggers to hold the `Agent` tool their instructions have them dispatch with (27217ef45)
+- Change the instruction-writing and curation skills and the code-style, tests, changesets, backlog, word-caps and toolkit rules to about half their words, shrinking each role's loaded instructions (2d5ca98c2)
+- Change instruction writers to delete before adding, drop prose that tooling enforces, and keep every condition a cut would lose (2d5ca98c2)
+- Add a refusal of agent shell commands running `npx` or `npm`, naming the pnpm form to use (be73a3ffd)
+- Change the warning on an overwritten package script to name `pre<name>` and `post<name>`, which run a project's own steps around a synced script (d0516c42c)
+- Change the shape and planning sessions to send wide reading, probes and record sweeps to gatherers and analysers without being asked (2d5ca98c2)
+- Change issue drafts to publish once work needs them on GitHub, with dispatched agents refused publishing leaving them to their dispatcher (2d5ca98c2)
+- Change a task a thoroughness stop shows past one agent's worth to be split into whole-outcome sub-issues, never parts a brief names (2d5ca98c2)
+- Change findings to reach their reader in the shape the request needs, an issue or backlog entry only when it leaves the shape to the agent (2d5ca98c2)
+- Change the shared `AGENTS.md` sections and the agent-records, git and attribution rules to state the same behavior in fewer words, tables of commands, checks and commit types written as lists (2d5ca98c2)
+- Change agents to dispatch gatherers, analysers and debuggers without being asked wherever the run costs less than doing the work in their own context (2d5ca98c2)
+- Change the analyser to deliver the outcome a request implies, in the shape it needs, suggesting or asking for one when the request leaves it open (2d5ca98c2)
+- Change a thoroughness stop's report to name the settled changes, each half-done one with its failing checks, and what remains as whole outcomes (2d5ca98c2)
+- Change the shared Shell section to have agents single-quote every literal argument and pass text to `sed`, `perl` or `awk` as an argument or file, never inside its program, so zsh's `=` expansion and sigils such as `@debt` no longer mangle commands or file text (ebd9dfa5d)
+- Fix the git rule to list every commit type again, so agents pick a valid type before the commit gate refuses one (ebd9dfa5d)
+- Change the commit hooks to let a `snap` commit land off the main branch whatever checks fail, reporting the failures; local files and partially staged ones stay refused (157006c98)
+- Change the gate to also check the files earlier `snap` commits touched, until a commit of another type passes (157006c98)
+- Change the commit hooks to refuse a `snap` commit on the main branch, and a merge commit bringing one no later commit completes (157006c98)
+- Add `engrenage gate --defer`, which the pre-commit hook passes to leave failures for the message check (157006c98)
+- Fix the advice on stale ESLint suppressions, which names the `eslint:fix` command pruning them on the files holding them (01ac2fd5d)
+- Change the shared `AGENTS.md` sections and the agent-records and git rules to drop rules restated elsewhere, by a command's `--help` or output, or enforced by the commit gate, so every agent role loads about 550 fewer words (03709194c)
+- Change dispatched agents to read their thoroughness ceiling, report and worktree start rules from their agent file, so main sessions no longer load them (03709194c)
+- Change dispatchers to split an issue past one agent's worth into issues of their own before dispatching, never briefing part of an issue (03709194c)
+
 ## 0.28.3
 
 ### Patch Changes
