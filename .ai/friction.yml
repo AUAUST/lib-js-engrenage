@@ -129,6 +129,7 @@ taps:
   - {id: FR-a8c97b, at: 2026-12-19T17:30:20Z}
   - {id: FR-a8c97b, at: 2026-12-19T17:51:32Z, note: zsh = expansion in echo separator}
   - {id: FR-10397a, at: 2026-12-19T19:43:46Z, note: src/foundation/references}
+  - {id: FR-a8c97b, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1770,3 +1771,8 @@ entries:
     tried: renaming a util and replacing its name across the domain, index included
     stopped: duplicate export lines in the index made sync and lint refuse to run; removed them by hand
     created: 2026-12-19T19:53:09Z
+  - id: FR-fe78d8
+    subject: shell hook refusing zsh expansion flags
+    tried: splitting a file list with a zsh parameter flag at the end of a long edit command
+    stopped: the hook refused the whole command; resent it through xargs
+    created: 2026-12-19T20:26:11Z

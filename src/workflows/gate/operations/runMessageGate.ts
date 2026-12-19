@@ -4,12 +4,15 @@ import { readTextFile } from "#foundation/filesystem";
 import { describeThrown } from "#foundation/thrown";
 import {
   canonicalizeCommitReferences,
+  isCanonicalReferenceLine,
   readCommitMessage,
   type CommitMessage,
 } from "#tools/git";
 import { commitSubjectLimit, commitTypes } from "#tools/git/constants";
+import { createReferenceContext } from "#tools/metalbrain";
 import { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
+import type { ReferenceContext } from "#foundation/references";
 import type { ResolvedAgents } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
 import type { GateStepEntry } from "#project/gate";
@@ -30,7 +33,10 @@ const typePattern = /^([a-z]+): \S/u;
 
 const generatedSubjectPattern = /^(?:Merge |Revert "|(?:fixup|squash|amend)! )/u;
 
-const referencePattern = /^(?:Closes|Towards) #\d+$/u;
+const unknownContext: ReferenceContext = {
+  repository: () => Promise.resolve(undefined),
+  registry: () => Promise.resolve(new Map()),
+};
 
 // @debt recognizes only the trailer and line Claude Code writes; another harness's attribution counts as body text, refused whatever `agents.attribution` says
 const attributionPatterns = [/^co-authored-by:/iu, /\bgenerated with\b/iu];
@@ -58,13 +64,13 @@ function listBodyFailures(
   const failures: string[] = [];
 
   for (const line of body) {
-    if (line === "" || referencePattern.test(line)) {
+    if (line === "" || isCanonicalReferenceLine(line)) {
       continue;
     }
 
     if (!isAttribution(line)) {
       failures.push(
-        `Keep the commit body to Closes #<n> and Towards #<n> lines; remove: ${line}`,
+        `Keep the commit body to Closes and Towards lines naming only issues, another repository by its full name or registered short name; remove: ${line}`,
       );
     } else if (attribution === false) {
       failures.push(
@@ -111,9 +117,8 @@ interface MessageGateOptions {
    */
   readonly attribution?: ResolvedAgents["attribution"];
   /**
-   * The loaded config, to decide on the failures the staged gate deferred and the
-   * handovers the commit brings, and to warn agents about the backlog entries it
-   * may relate to; none of it without the config.
+   * The project's loaded config; without it, the handover and related record
+   * checks are skipped, and no short name resolves.
    */
   readonly config?: LoadedConfig;
 }
@@ -156,15 +161,20 @@ export async function runMessageGate(
     };
   }
 
-  const canonical = canonicalizeCommitReferences(message);
+  const { audience, config } = options;
+
+  const canonical = await canonicalizeCommitReferences(
+    message,
+    config === undefined
+      ? unknownContext
+      : createReferenceContext(config.context.root, () => config),
+  );
 
   if (canonical !== undefined) {
     await writeFile(file, canonical);
   }
 
   const commit = readCommitMessage(canonical ?? message);
-
-  const { audience, config } = options;
 
   const handover: GateReport = config === undefined
     ? { failures: [], warnings: [] }

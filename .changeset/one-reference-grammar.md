@@ -10,5 +10,11 @@
 - Change backlog `--sites` to take every issue reference form, a bare `123` included when no file has that name
 - Fix the check of direct `gh` issue writes reading an issue URL's number in the current repository instead of the URL's
 - Change options naming a registered repository to take its short or full name
+- Change the commit gate to take every closing keyword of GitHub and every issue reference form: `Fixes: #12` is committed as `Closes #12`, and `closes toolkit.12` as `Closes <owner>/<repo>#12`
+- Fix `planning issue check` and `walk check` missing commits that close an issue by any keyword form GitHub reads, another repository's issue included
+- Change `github.repositories` to take each repository's GitHub URL beside `owner/repo`
+- Change `planning issue check` and `walk check` to print a commit of another repository's checkout as `<owner>/<repo>@<hash>`
+- Change! `github.repositories` to refuse a short name holding anything but lowercase letters and digits separated by single hyphens, which no `<short>.123` reference could name; dropping a repository with `false` takes any name
+  Migrate: rename the refused key: `lib-js` instead of `lib.js`
 - Change! `metalbrain planning walk check` to take any issue reference, removing `--repo`
   Migrate: name the repository in the reference: `walk check toolkit.123` instead of `walk check 123 --repo toolkit`

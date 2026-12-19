@@ -2,6 +2,7 @@ import { entries } from "@auaust/toolkit/object";
 
 import { renderReference } from "#foundation/references";
 import { isBlockingFinding } from "#tools/github/issues/contract/utils/isBlockingFinding.ts";
+import { renderLocalCommit } from "#tools/github/issues/contract/utils/renderLocalCommit.ts";
 import type {
   IssueCheck,
   RelatedIssue,
@@ -29,7 +30,9 @@ function formatRelated(
     const reference = renderReference(other, repository);
 
     if (other.closedBy !== undefined) {
-      groups.local.push(`${reference} (${other.closedBy.hash})`);
+      groups.local.push(
+        `${reference} (${renderLocalCommit(other.closedBy, other)})`,
+      );
     } else {
       groups[other.state].push(reference);
     }
@@ -57,8 +60,8 @@ export function formatIssueCheck(
       local: "was blocked by issues closed by unpushed commits",
       closed: "was blocked by issues closed on GitHub",
     }),
-    ...towards.map(({ hash, subject }) => {
-      return `#${number} has a commit towards it: ${hash} ${subject}`;
+    ...towards.map((commit) => {
+      return `#${number} has a commit towards it: ${renderLocalCommit(commit, { repository })} ${commit.subject}`;
     }),
   ];
 

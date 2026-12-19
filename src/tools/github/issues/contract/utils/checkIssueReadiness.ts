@@ -14,6 +14,7 @@ import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueSha
 import { findTypeMeaning } from "#tools/github/issues/contract/utils/findTypeMeaning.ts";
 import { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
 import { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
+import { renderLocalCommit } from "#tools/github/issues/contract/utils/renderLocalCommit.ts";
 import type {
   ContractNames,
   GithubIssue,
@@ -102,7 +103,7 @@ export function checkIssueReadiness(
   } else if (closedBy !== undefined) {
     findings.push({
       rule: "state",
-      message: `${self} is closed by unpushed commit ${closedBy.hash}.`,
+      message: `${self} is closed by unpushed commit ${renderLocalCommit(closedBy, { repository })}.`,
     });
   }
 

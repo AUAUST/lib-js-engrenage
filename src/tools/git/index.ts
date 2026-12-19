@@ -1,8 +1,12 @@
 // @barrel utils
 export { canonicalizeCommitReferences } from "#tools/git/utils/canonicalizeCommitReferences.ts";
 export { createIgnoreMatcher } from "#tools/git/utils/createIgnoreMatcher.ts";
+export { findCommitReferences } from "#tools/git/utils/findCommitReferences.ts";
+export { isCanonicalReferenceLine } from "#tools/git/utils/isCanonicalReferenceLine.ts";
 export { normalizeInnerPath } from "#tools/git/utils/normalizeInnerPath.ts";
+export { parseCommitReferenceLine } from "#tools/git/utils/parseCommitReferenceLine.ts";
 export { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
+export { renderCommitReference } from "#tools/git/utils/renderCommitReference.ts";
 // @end
 
 // @barrel setup

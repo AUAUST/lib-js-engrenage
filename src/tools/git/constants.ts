@@ -166,6 +166,12 @@ export const gitDirectory = ".git";
 export const commitSubjectLimit = 72;
 
 /**
+ * Matches a keyword relating a commit to an issue, in lowercase: GitHub's closing
+ * ones as the group `closes`, `toward` and `towards` as the group `towards`.
+ */
+export const commitKeywordSource = "(?:(?<closes>close[sd]?|fix(?:e[sd])?|resolve[sd]?)|(?<towards>towards?))";
+
+/**
  * Line past which git drops the rest of a commit message, as
  * `git commit --verbose` writes it.
  */

@@ -47,6 +47,7 @@ taps:
   - {id: IL-9ec1ee, at: 2026-12-19T19:43:48Z, note: three commands}
   - {id: IL-0eb5f0, at: 2026-12-19T20:07:41Z, note: "gh issue view 1194, refused by the hook"}
   - {id: IL-0eb5f0, at: 2026-12-19T20:14:33Z, note: issue read through gh}
+  - {id: IL-0eb5f0, at: 2026-12-19T20:16:22Z, note: "main session, shape start on 1194"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

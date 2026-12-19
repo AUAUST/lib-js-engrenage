@@ -264,10 +264,10 @@ function createWorkingCopy(message?: string) {
   return root;
 }
 
-function checkoutAt(root: string) {
+function checkoutAt(root: string, repository = "o/r") {
   return [
     {
-      repository: "o/r",
+      repository,
       root,
       ref: "HEAD",
     },
@@ -545,6 +545,56 @@ describe("checkIssueTree", () => {
         number: 14,
         audience: "worker",
       },
+    ]);
+  });
+
+  test.each([
+    ["o/r", "Fixes #12 for good", [12]],
+    ["o/r", "RESOLVED: O/R#12", [12]],
+    ["x/y", "Closes o/r#12", [12]],
+    ["o/r", "Closes x/y#12", []],
+    ["x/y", "Closes #12", []],
+    ["o/r", "Closes the gap of #12, fixes 12", []],
+  ])(
+    "a commit of %s saying `%s` closes %j",
+    async (repository, line, closed) => {
+      mockGraphql();
+
+      const { issues } = await checkIssueTree(access, 10, {
+        checkouts: checkoutAt(
+          createWorkingCopy(`feat: twelve\n\n${line}`),
+          repository,
+        ),
+      });
+
+      expect(
+        issues
+          .filter(({ closedBy }) => closedBy !== undefined)
+          .map(({ number }) => number),
+      ).toEqual(closed);
+    },
+  );
+
+  test("names the repository of a commit from another repository's checkout", async () => {
+    mockGraphql();
+
+    const root = createWorkingCopy("feat: x\n\nCloses o/r#12\nTowards o/r#13");
+
+    const check = await checkIssueTree(access, 10, {
+      checkouts: checkoutAt(root, "x/y"),
+    });
+
+    const hash = execFileSync("git", ["log", "--format=%h", "-1"], {
+      cwd: root,
+      encoding: "utf-8",
+      stdio: "pipe",
+    }).trim();
+
+    expect(formatIssueTreeCheck(check).slice(3, 7)).toEqual([
+      `    #12 Task: closed by unpushed commit x/y@${hash}`,
+      `      Closes: x/y@${hash} feat: x`,
+      "    #13 Task: open",
+      `      Towards: x/y@${hash} feat: x`,
     ]);
   });
 

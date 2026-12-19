@@ -1,7 +1,9 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 
@@ -25,7 +27,7 @@ describe("runMessageGate", () => {
     "fix: thing\n",
     "fix: thing\n\nCloses #1\n",
     "fix: thing\n\nCloses #1\nCloses #2\nTowards #3\n",
-    `${longest}\n\nCloses #${"1".repeat(200)}\n`,
+    `${longest}\n\nCloses a/${"b".repeat(100)}#1\n`,
     `# ${"c".repeat(100)}\n\n${longest}\n`,
     "brain: thing\n\nCloses #1\n# ------------------------ >8 ------------------------\nany diff\n",
     "Merge branch 'main' of https://github.com/x/y\n",
@@ -46,6 +48,8 @@ describe("runMessageGate", () => {
     "fix:thing\n",
     "fix: thing\n\nExplains the change.\nCloses #1\n",
     "fix: thing\n\ncloses the gap\n",
+    "fix: thing\n\nCloses unknown.1\n",
+    "fix: thing\n\nFixes #1, closes\n",
   ])("rejects %j", async (message) => {
     const { failures } = await checkMessage(message);
 
@@ -86,6 +90,15 @@ describe("runMessageGate", () => {
       "fix: thing\n\nCloses #1\n\n\nTowards #2\n",
       "fix: thing\n\nCloses #1\nTowards #2\n",
     ],
+    ["fix: thing\n\nFixes: #12\n", "fix: thing\n\nCloses #12\n"],
+    [
+      "fix: thing\n\nResolves #1, resolved: a/b#2\ntowards https://github.com/a/b/issues/3\n",
+      "fix: thing\n\nCloses #1\nCloses a/b#2\nTowards a/b#3\n",
+    ],
+    [
+      "fix: thing\n\nFixes: #1\nCo-Authored-By: A <a@b.c>\n",
+      "fix: thing\n\nCloses #1\n\nCo-Authored-By: A <a@b.c>\n",
+    ],
     [
       "fix: thing\n\nCLOSED #1\n# comment\n# ------------------------ >8 ------------------------\nany diff\n",
       "fix: thing\n\nCloses #1\n\n# comment\n# ------------------------ >8 ------------------------\nany diff\n",
@@ -121,6 +134,34 @@ describe("runMessageGate", () => {
 
     expect(readFileSync(file, "utf-8")).toBe(
       "Fix thing\n\ncloses the gap\n\nCloses #1\nCloses #2\nCloses #3\nCloses #4\nCloses #5\nTowards #6\n\nCo-Authored-By: A <a@b.c>\n",
+    );
+  });
+
+  test("resolves repositories against the project's, unknown short names staying prose", async () => {
+    const project = createTemporaryProject({
+      "package.json": JSON.stringify({
+        type: "module",
+        name: "project",
+        repository: "o/r",
+      }),
+      "engrenage.config.ts": 'export default { runtime: { node: 24 }, github: { repositories: { tool: "https://github.com/acme/tool" } } };',
+      "COMMIT_EDITMSG": "Fix thing\n\nfixes node.16\ncloses O/R#1 tool.2\n",
+    });
+
+    execFileSync("git", ["init", "--quiet"], {
+      cwd: project.root,
+      stdio: "pipe",
+    });
+
+    const file = `${project.root}/COMMIT_EDITMSG`;
+
+    await runMessageGate(file, {
+      audience: "everyone",
+      config: await loadConfig(project.root),
+    });
+
+    expect(readFileSync(file, "utf-8")).toBe(
+      "Fix thing\n\nfixes node.16\n\nCloses #1\nCloses acme/tool#2\n",
     );
   });
 

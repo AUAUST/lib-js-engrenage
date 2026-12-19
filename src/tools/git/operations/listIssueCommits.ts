@@ -1,11 +1,10 @@
 import { readCommit } from "#tools/git/operations/readCommit.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
-import type { IssueCommit } from "#tools/git/types";
+import { findCommitReferences } from "#tools/git/utils/findCommitReferences.ts";
+import type { CommitReference, IssueCommit } from "#tools/git/types";
 import type { Directory } from "#types";
 
-const referencePattern = /^(Closes|Towards) #(\d+)$/gmu;
-
-const referenceGrep = "--grep=^(Closes|Towards) #[0-9]+$";
+const numberGrep = "--grep=#[1-9]";
 
 function parseCommit(
   record: string,
@@ -18,18 +17,19 @@ function parseCommit(
     message = "",
   ] = record.split("\x1f");
 
-  const closes: number[] = [];
-  const towards: number[] = [];
+  const references = findCommitReferences(message);
 
-  for (const [, keyword, number] of message.matchAll(referencePattern)) {
-    (keyword === "Closes" ? closes : towards).push(Number(number));
+  function listIssues(wanted: CommitReference["relation"]) {
+    return references
+      .filter(({ relation }) => relation === wanted)
+      .map(({ issue }) => issue);
   }
 
   return {
     hash,
     subject,
-    closes,
-    towards,
+    closes: listIssues("closes"),
+    towards: listIssues("towards"),
     pushed: !unpushed.has(fullHash),
   };
 }
@@ -48,19 +48,11 @@ export async function listIssueCommits(
     runGit(root, [
       "log",
       "-z",
-      "-E",
-      referenceGrep,
+      numberGrep,
       "--format=%H%x1f%h%x1f%s%x1f%B",
       commit,
     ]),
-    runGit(root, [
-      "rev-list",
-      "-E",
-      referenceGrep,
-      commit,
-      "--not",
-      "--remotes",
-    ]),
+    runGit(root, ["rev-list", numberGrep, commit, "--not", "--remotes"]),
   ]);
 
   const unpushed = new Set(

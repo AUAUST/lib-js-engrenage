@@ -1,16 +1,17 @@
 import { assemble } from "@auaust/toolkit/array";
 
 import { renderReference } from "#foundation/references";
+import { renderLocalCommit } from "#tools/github/issues/contract/utils/renderLocalCommit.ts";
 import type {
   IssueLocation,
   IssueTreeCheck,
   WalkedIssue,
 } from "#tools/github/issues/contract/types";
 
-function formatState({ state, closedBy }: WalkedIssue) {
-  return closedBy === undefined
-    ? state
-    : `closed by unpushed commit ${closedBy.hash}`;
+function formatState(issue: WalkedIssue) {
+  return issue.closedBy === undefined
+    ? issue.state
+    : `closed by unpushed commit ${renderLocalCommit(issue.closedBy, issue)}`;
 }
 
 interface IssueNode {
@@ -33,7 +34,7 @@ function formatClosedDescendant(issue: WalkedIssue, repository: string) {
 
   return issue.closedBy === undefined
     ? reference
-    : `${reference} (unpushed ${issue.closedBy.hash})`;
+    : `${reference} (unpushed ${renderLocalCommit(issue.closedBy, issue)})`;
 }
 
 function isReady(issue: WalkedIssue, ready: readonly IssueLocation[]) {
@@ -79,11 +80,11 @@ function formatIssue(
     issue.modelSections.length > 0 && [
       `Model: ${issue.modelSections.join(", ")}`,
     ],
-    issue.towards.map(({ hash, subject }) => {
-      return `Towards: ${hash} ${subject}`;
+    issue.towards.map((commit) => {
+      return `Towards: ${renderLocalCommit(commit, issue)} ${commit.subject}`;
     }),
-    issue.closes.map(({ hash, subject }) => {
-      return `Closes: ${hash} ${subject}`;
+    issue.closes.map((commit) => {
+      return `Closes: ${renderLocalCommit(commit, issue)} ${commit.subject}`;
     }),
     open.length > 0 && [
       `Warning: closed with open sub-issues ${open

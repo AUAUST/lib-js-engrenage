@@ -32,7 +32,6 @@ export { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIs
 export { checkIssueSpec } from "#tools/github/issues/contract/utils/checkIssueSpec.ts";
 export { checkNesting } from "#tools/github/issues/contract/utils/checkNesting.ts";
 export { explainIssueBypass } from "#tools/github/issues/contract/utils/explainIssueBypass.ts";
-export { findClosingCommits } from "#tools/github/issues/contract/utils/findClosingCommits.ts";
 export { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
 export { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
 export { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
@@ -59,6 +58,7 @@ export { readRepositoryFlag } from "#tools/github/issues/contract/utils/readRepo
 export { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag.ts";
 export { renderExternalWriteMarker } from "#tools/github/issues/contract/utils/renderExternalWriteMarker.ts";
 export { renderHeader } from "#tools/github/issues/contract/utils/renderHeader.ts";
+export { renderLocalCommit } from "#tools/github/issues/contract/utils/renderLocalCommit.ts";
 export { renderPlanningLog } from "#tools/github/issues/contract/utils/renderPlanningLog.ts";
 export { renderPlanningSheet } from "#tools/github/issues/contract/utils/renderPlanningSheet.ts";
 export { renderRoadmap } from "#tools/github/issues/contract/utils/renderRoadmap.ts";

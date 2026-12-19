@@ -1813,7 +1813,7 @@ See #{unknown.1}.
 
     expect(lines).toEqual([
       expect.stringContaining(
-        "11: changes the ancestors of toolkit.45 outside the set: claim them with `metalbrain planning issue claim toolkit.45`",
+        "11: changes the ancestors of #{toolkit.45} outside the set: claim them with `metalbrain planning issue claim toolkit.45`",
       ),
     ]);
 

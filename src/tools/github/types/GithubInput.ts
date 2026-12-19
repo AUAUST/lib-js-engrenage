@@ -15,7 +15,7 @@ export interface GithubInput {
    */
   testShards?: (number | undefined)
   /**
-   * Repositories reached by short name, as `owner/repo`; `false` drops one.
+   * Repositories reached by short name, as `owner/repo` or a GitHub URL; `false` drops one.
    * Adds to or replaces the current package and its installed same-scope dependencies, each registered under its unscoped name.
    * Every `--repo` option accepts a short name.
    * @default none

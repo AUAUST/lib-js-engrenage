@@ -283,13 +283,7 @@ export async function resolvePublishedAncestors(
     const outside = await listDescendants(publication, changed);
 
     lines.push(
-      `${draft.stem}: changes the ancestors of ${outside
-        .map((stem) => {
-          return /^\d+$/.test(stem) ? `#${stem}` : stem;
-        })
-        .join(
-          ", ",
-        )} outside the set: claim them with \`metalbrain planning issue claim ${outside.join(",")}\` and publish them together`,
+      `${draft.stem}: changes the ancestors of ${outside.map(toDraftReference).join(", ")} outside the set: claim them with \`metalbrain planning issue claim ${outside.join(",")}\` and publish them together`,
     );
   }
 

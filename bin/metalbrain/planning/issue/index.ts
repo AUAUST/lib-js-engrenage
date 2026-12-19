@@ -125,7 +125,7 @@ export default command({
     }),
     command({
       name: "check",
-      description: "Check each ref: a ref with a local draft checks its manifest, its body against its type's contract and its references, without network; any other issue number checks the published issue against the issue contract, reporting its sub-issues and blocking issues as open, closed by an unpushed `Closes` commit of its repository's checkout or closed on GitHub, and the checkout's commits `Towards` it. Exit 1 with one line per finding.",
+      description: "Check each ref: a ref with a local draft checks its manifest, its body against its type's contract and its references, without network; any other issue number checks the published issue against the issue contract, reporting its sub-issues and blocking issues as open, closed by an unpushed commit of a checkout closing it as GitHub reads its message, or closed on GitHub, and the checkouts' commits `Towards` it. Exit 1 with one line per finding.",
       arguments: [
         argument({
           name: "refs",

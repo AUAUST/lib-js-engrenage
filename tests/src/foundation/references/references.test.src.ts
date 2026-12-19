@@ -10,7 +10,10 @@ import {
   parseWorkReference,
   renderReference,
 } from "#foundation/references";
-import { textReferenceSource } from "#foundation/references/constants";
+import {
+  closableIssueSource,
+  textReferenceSource,
+} from "#foundation/references/constants";
 
 describe("parseIssueReference", () => {
   test.each([
@@ -19,6 +22,7 @@ describe("parseIssueReference", () => {
     ["toolkit.123", "toolkit"],
     ["#{toolkit.123}", "toolkit"],
     ["AUAUST/lib.js#123", "AUAUST/lib.js"],
+    ["jane_acme/toolkit#123", "jane_acme/toolkit"],
     ["https://github.com/AUAUST/toolkit/issues/123", "AUAUST/toolkit"],
     ["https://github.com/AUAUST/toolkit/pull/123/", "AUAUST/toolkit"],
   ])("reads %s", (text, repository) => {
@@ -107,6 +111,15 @@ test("textReferenceSource leaves link destinations and finds every brace", () =>
   ]);
 });
 
+test("closableIssueSource finds the forms GitHub closes alone", () => {
+  const text = "#1 a/b#2, https://github.com/a/b/issues/3 toolkit.4 5 #{toolkit.6}";
+
+  expect(text.match(new RegExp(closableIssueSource, "g"))).toEqual([
+    "#1",
+    "a/b#2",
+  ]);
+});
+
 test("parseGhReference takes gh's forms alone, whatever follows a URL's number", () => {
   const url = "https://github.com/a/b/issues/3";
 
@@ -167,6 +180,7 @@ test("parseRepository reads full names, URLs and remotes, never short names", ()
     expect(parseRepository(value)).toBe("AUAUST/toolkit");
   }
 
+  expect(parseRepository("jane_acme/toolkit")).toBe("jane_acme/toolkit");
   expect(parseRepository("toolkit")).toBeUndefined();
 });
 

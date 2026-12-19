@@ -1,56 +1,60 @@
-import { listIssueCommits, type IssueCommit } from "#tools/git";
-import { findClosingCommits } from "#tools/github/issues/contract/utils/findClosingCommits.ts";
+import { renderReference } from "#foundation/references";
+import { listIssueCommits } from "#tools/git";
 import type {
   IssueCheckout,
   IssueLocation,
+  LocalCommit,
   LocalCommits,
 } from "#tools/github/issues/contract/types";
 
+function toKey({ repository, number }: IssueLocation) {
+  return renderReference({ repository: repository.toLowerCase(), number });
+}
+
+/**
+ * The commits of `checkouts` by the issues they close or advance, an issue
+ * counted wherever its repository's or another checkout's commit names it.
+ */
 export async function listLocalCommits(
   checkouts: readonly IssueCheckout[],
 ): Promise<LocalCommits> {
-  const commits = new Map(
-    await Promise.all(
-      checkouts.map(async ({ repository, root, ref }) => {
-        return [
-          repository.toLowerCase(),
-          await listIssueCommits(root, ref),
-        ] as const;
-      }),
-    ),
-  );
+  const listed = await Promise.all(
+    checkouts.map(async ({ repository, root, ref }) => {
+      const commits = await listIssueCommits(root, ref);
 
-  const closing = new Map(
-    [...commits].map(([repository, list]) => {
-      return [repository, findClosingCommits(list)] as const;
+      return commits.map((commit): LocalCommit => {
+        return { ...commit, repository };
+      });
     }),
   );
 
-  function relate(
-    { repository, number }: IssueLocation,
-    relation: (commit: IssueCommit) => readonly number[],
-  ) {
-    return (commits.get(repository.toLowerCase()) ?? []).filter((commit) => {
-      return relation(commit).includes(number);
-    });
+  function group(relation: "closes" | "towards") {
+    const commits = new Map<string, Set<LocalCommit>>();
+
+    for (const commit of listed.flat()) {
+      for (const issue of commit[relation]) {
+        const key = toKey({
+          repository: issue.repository ?? commit.repository,
+          number: issue.number,
+        });
+
+        commits.set(key, (commits.get(key) ?? new Set()).add(commit));
+      }
+    }
+
+    return (issue: IssueLocation): readonly LocalCommit[] => {
+      return [...(commits.get(toKey(issue)) ?? [])];
+    };
   }
 
-  function closedBy({ repository, number }: IssueLocation) {
-    return closing.get(repository.toLowerCase())?.get(number);
-  }
-
-  function towards(issue: IssueLocation) {
-    return relate(issue, (commit) => commit.towards);
-  }
-
-  function closes(issue: IssueLocation) {
-    return relate(issue, (commit) => commit.closes);
-  }
+  const closes = group("closes");
 
   return {
     checkouts,
-    closedBy,
-    towards,
+    closedBy(issue) {
+      return closes(issue).find(({ pushed }) => !pushed);
+    },
+    towards: group("towards"),
     closes,
   };
 }

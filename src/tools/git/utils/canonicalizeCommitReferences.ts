@@ -1,40 +1,105 @@
 import { assemble } from "@auaust/toolkit/array";
 
+import { parseRepository, type ReferenceContext } from "#foundation/references";
 import { commitScissors } from "#tools/git/constants";
+import { parseCommitReferenceLine } from "#tools/git/utils/parseCommitReferenceLine.ts";
 import { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
-
-// @debt the canonical `Closes #<n>` and `Towards #<n>` form is restated by the patterns of `runMessageGate` and `listIssueCommits` instead of owned once by this domain
-const referencePattern = /^\s*(close[sd]?|towards?)\b[\s,]*(#?\d+(?:[\s,]+#?\d+)*)[\s,]*$/iu;
-
-const numberPattern = /\d+/gu;
+import { renderCommitReference } from "#tools/git/utils/renderCommitReference.ts";
+import type { CommitReference } from "#tools/git/types";
 
 const trailerPattern = /^[\w-]+:\s/u;
 
-interface Body {
-  readonly rest: readonly string[];
-  readonly prose: readonly string[];
-  readonly references: readonly string[];
-  readonly trailers: readonly string[];
+interface BodyLine {
+  readonly text: string;
+  readonly references: readonly CommitReference[];
 }
 
 function isComment(line: string) {
   return line.startsWith("#");
 }
 
-function splitTrailers(body: readonly string[]) {
-  const start = body.lastIndexOf("") + 1;
-
-  const trailers = body.slice(start);
-
-  if (start === 0 || !trailers.every((line) => trailerPattern.test(line))) {
-    return { rest: body, trailers: [] };
+async function resolveReference(
+  { relation, issue }: CommitReference,
+  context: ReferenceContext,
+): Promise<CommitReference | undefined> {
+  if (issue.repository === undefined) {
+    return { relation, issue };
   }
 
-  const end = body.findLastIndex((line, index) => {
-    return index < start && line !== "";
-  });
+  let repository = parseRepository(issue.repository);
 
-  return { rest: body.slice(0, end + 1), trailers };
+  if (repository === undefined) {
+    const registry = await context.registry();
+
+    repository = registry.get(issue.repository);
+  }
+
+  if (repository === undefined) {
+    return;
+  }
+
+  const current = await context.repository();
+
+  return {
+    relation,
+    issue: {
+      ...issue,
+      repository: repository.toLowerCase() === current?.toLowerCase()
+        ? undefined
+        : repository,
+    },
+  };
+}
+
+async function readLine(
+  text: string,
+  context: ReferenceContext,
+): Promise<BodyLine> {
+  const references = await Promise.all(
+    (parseCommitReferenceLine(text) ?? []).map((reference) => {
+      return resolveReference(reference, context);
+    }),
+  );
+
+  const resolved = references.filter((reference) => reference !== undefined);
+
+  return {
+    text,
+    references: resolved.length === references.length ? resolved : [],
+  };
+}
+
+function isReference({ references }: BodyLine) {
+  return references.length > 0;
+}
+
+function splitTrailers(body: readonly BodyLine[]) {
+  const start = body.findLastIndex(({ text }) => text === "") + 1;
+
+  const last = body.slice(start);
+
+  const trailers = last.filter((line) => !isReference(line));
+
+  if (
+    trailers.length === 0 ||
+    !trailers.every(({ text }) => trailerPattern.test(text))
+  ) {
+    return {
+      rest: body,
+      trailers: [],
+      mixed: false,
+    };
+  }
+
+  const before = body.slice(0, start);
+
+  const end = before.findLastIndex(({ text }) => text !== "");
+
+  return {
+    rest: [...before.slice(0, end + 1), ...last.filter(isReference)],
+    trailers: trailers.map(({ text }) => text),
+    mixed: trailers.length < last.length,
+  };
 }
 
 function collapseBlankLines(lines: readonly string[]): string[] {
@@ -53,78 +118,60 @@ function collapseBlankLines(lines: readonly string[]): string[] {
   return collapsed;
 }
 
-function readBody(body: readonly string[]): Body | undefined {
-  const { rest, trailers } = splitTrailers(body);
+function listReferences(rest: readonly BodyLine[]): readonly string[] {
+  const references = rest.flatMap((line) => line.references);
 
-  const closes = new Set<string>();
-  const towards = new Set<string>();
-  const others: string[] = [];
+  const closes = references.filter(({ relation }) => relation === "closes");
 
-  for (const line of rest) {
-    const match = referencePattern.exec(line);
+  const closed = new Set(
+    closes.map(({ issue }) => {
+      return renderCommitReference({ relation: "towards", issue });
+    }),
+  );
 
-    if (match === null) {
-      others.push(line);
+  const towards = references
+    .filter(({ relation }) => relation === "towards")
+    .map(renderCommitReference)
+    .filter((line) => !closed.has(line));
 
-      continue;
-    }
-
-    const target = match[1].toLowerCase().startsWith("close")
-      ? closes
-      : towards;
-
-    for (const [issue] of match[2].matchAll(numberPattern)) {
-      target.add(issue);
-    }
-  }
-
-  if (closes.size + towards.size === 0) {
-    return;
-  }
-
-  return {
-    rest,
-    prose: collapseBlankLines(others),
-    references: [
-      ...[...closes].map((issue) => `Closes #${issue}`),
-      ...[...towards]
-        .filter((issue) => !closes.has(issue))
-        .map((issue) => `Towards #${issue}`),
-    ],
-    trailers,
-  };
+  return [...new Set([...closes.map(renderCommitReference), ...towards])];
 }
 
-function isCanonical(rest: readonly string[], references: readonly string[]) {
+function isCanonical(rest: readonly BodyLine[], references: readonly string[]) {
   const start = rest.length - references.length;
 
   return (
-    (start === 0 || rest[start - 1] === "") &&
-    references.every((line, index) => line === rest[start + index]) &&
-    rest.slice(0, start).every((line) => !referencePattern.test(line))
+    (start === 0 || rest[start - 1]?.text === "") &&
+    references.every((line, index) => line === rest[start + index]?.text) &&
+    !rest.slice(0, start).some(isReference)
   );
 }
 
 /**
- * Gathers the body lines holding only `Closes` or `Towards` references, however
- * written, into one paragraph of `Closes #<n>` then `Towards #<n>` lines ending
- * the body, before its trailers.
+ * Gathers the body lines holding only references into one paragraph of canonical
+ * lines before the trailers; a line naming an unregistered short name stays prose.
  *
- * @returns The rewritten message, or `undefined` when the body holds no reference
- * or already holds them in that form.
+ * @returns The rewritten message, or `undefined` when nothing changes.
  */
-export function canonicalizeCommitReferences(
+export async function canonicalizeCommitReferences(
   message: string,
-): string | undefined {
-  const { body } = readCommitMessage(message);
+  context: ReferenceContext,
+): Promise<string | undefined> {
+  const body = await Promise.all(
+    readCommitMessage(message).body.map((line) => readLine(line, context)),
+  );
 
-  const parts = readBody(body);
+  const { rest, trailers, mixed } = splitTrailers(body);
 
-  if (parts === undefined || isCanonical(parts.rest, parts.references)) {
+  const references = listReferences(rest);
+
+  if (references.length === 0 || (!mixed && isCanonical(rest, references))) {
     return;
   }
 
-  const { prose, references, trailers } = parts;
+  const prose = collapseBlankLines(
+    rest.filter((line) => !isReference(line)).map(({ text }) => text),
+  );
 
   const all = message.split("\n");
 
