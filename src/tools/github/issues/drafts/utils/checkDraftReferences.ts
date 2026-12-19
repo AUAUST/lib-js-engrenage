@@ -94,7 +94,8 @@ function checkOwner(
 
   return resolved === undefined ||
     "error" in resolved ||
-    splitRepository(resolved.repository).owner === owner
+    splitRepository(resolved.repository).owner.toLowerCase() ===
+      owner.toLowerCase()
     ? []
     : [
         {

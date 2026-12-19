@@ -409,6 +409,28 @@ describe("a draft citing a report file as a source", () => {
 });
 
 describe("checkIssues", () => {
+  test("takes a sub-issue whose owner is spelled in another case", async () => {
+    const config = await createProject({
+      "engrenage.config.ts": `export default ${JSON.stringify({
+        github: {
+          repositories: { kit: "auaust/kit", other: "acme/other" },
+        },
+      })};`,
+      ".ai/issues/new-x.draft.md": first.replace(
+        "type: Task",
+        "type: Task\nsubIssues: [kit.1, other.2]",
+      ),
+    });
+
+    const {
+      lines,
+    } = await checkIssues(config, citeAnything, ["new-x"], "worker");
+
+    const refused = lines.filter((line) => line.includes("another owner's"));
+
+    expect(refused).toEqual([expect.stringContaining("`other.2`")]);
+  });
+
   test("reports the quoting hint for an unquoted reference in a block list", async () => {
     const config = await createProject({
       ".ai/issues/new-x.draft.md": first.replace(

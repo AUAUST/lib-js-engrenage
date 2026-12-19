@@ -22,8 +22,8 @@ export const issueUrlSource = String.raw`https?://(?:www\.)?github\.com/(${repos
 
 /**
  * Matches each reference in running text, which takes only the forms with a
- * marker: `#<n>`, `<owner>/<repo>#<n>`, the GitHub URL and `#{<stem>}`, a URL
- * that is a link's destination aside, braces matching malformed stems too. Parse
- * each whole match, whose captures belong to the sources above.
+ * marker: `#<n>`, `<owner>/<repo>#<n>`, the GitHub URL and `#{<stem>}`, malformed
+ * stems included; a URL whose rewriting would break a link is left. Parse each
+ * whole match, whose captures belong to the sources above.
  */
-export const textReferenceSource = String.raw`(?<![\w/.&-]|\]\(<?|<|\]:[ \t]*)(?:${issueUrlSource}|${qualifiedIssueSource})(?![\w#/-])|(?<![\w/&])#${numberSource}\b|#\{[^{}\s]*\}`;
+export const textReferenceSource = String.raw`(?<![\w/.&-]|=["']?|\]\(<?|<|\]:[ \t]*)(?:${issueUrlSource}|${qualifiedIssueSource})(?![\w#/-]|\?\w)|(?<![\w/&])#${numberSource}\b|#\{[^{}\s]*\}`;

@@ -237,3 +237,18 @@ entries:
     leads:
       - A search of the issue contract and drafts source on 2026-12-19 found no check of Prerequisites lines; not run on a draft
     created: 2026-12-19T20:45:55Z
+  - id: BL-9e0934
+    title: Reference resolution and issue keys are repeated across reference sites
+    sites:
+      - src/foundation/references/utils/locateIssue.ts
+      - src/tools/github/issues/api/operations/resolveRepository.ts
+      - src/metalbrain/records/operations/resolveRecordSite.ts
+      - src/tools/github/issues/contract/operations/listLocalCommits.ts
+      - src/tools/github/issues/contract/operations/checkIssueTree.ts
+      - src/tools/metalbrain/operations/checkAgentDispatch.ts
+    want: One helper per lookup, reused at each site
+    facts:
+      - "`resolveRepository` and `resolveIssue` of `resolveRecordSite.ts` repeat the full-name-or-registry lookup of `locateIssue`"
+      - "`listLocalCommits` and `checkIssueTree` each define `toKey`, the same case-insensitive issue key"
+      - "`explainReadFailure` of `checkAgentDispatch.ts` repeats the registry search of `findShortName`"
+    created: 2026-12-19T20:55:03Z

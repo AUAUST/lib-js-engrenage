@@ -111,6 +111,16 @@ test("textReferenceSource leaves link destinations and finds every brace", () =>
   ]);
 });
 
+test("textReferenceSource leaves a URL whose rewriting would break a link", () => {
+  const url = "https://github.com/a/b/issues/3";
+
+  const text = `${url}?plain=1 <a href="${url}">x</a> https://x.dev/?to=${url}`;
+
+  expect(text.match(new RegExp(textReferenceSource, "g"))).toBeNull();
+
+  expect(`${url}?`.match(new RegExp(textReferenceSource, "g"))).toEqual([url]);
+});
+
 test("closableIssueSource finds the forms GitHub closes alone", () => {
   const text = "#1 a/b#2, https://github.com/a/b/issues/3 toolkit.4 5 #{toolkit.6}";
 

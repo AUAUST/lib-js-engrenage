@@ -10,6 +10,7 @@
 - Change the `Issue:` lines of agent briefs to take every issue reference form, and their `Draft:` lines to take draft references beside the absolute path
 - Change backlog `--sites` to take every issue reference form, a bare `123` included when no file has that name
 - Fix the check of direct `gh` issue writes reading an issue URL's number in the current repository instead of the URL's
+- Fix the draft check refusing a sub-issue whose repository owner is spelled in another case than its parent's
 - Change options naming a registered repository to take its short or full name
 - Change the commit gate to take every closing keyword of GitHub and every issue reference form: `Fixes: #12` is committed as `Closes #12`, and `closes toolkit.12` as `Closes <owner>/<repo>#12`
 - Fix `planning issue check` and `walk check` missing commits that close an issue by any keyword form GitHub reads, another repository's issue included

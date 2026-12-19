@@ -489,3 +489,8 @@ entries:
     happened: Ran planning issue view, a command that does not exist, instead of reading the parent help first.
     expected: Command names come from --help.
     created: 2026-12-19T20:45:23Z
+  - id: IL-d97168
+    subject: redirected a running agent unasked
+    happened: The user said to record non-bug findings once the merger comes back; I messaged the running merger to stop its reductions, cutting its review short.
+    expected: An instruction on what to do with an agent's results applies after its report; the running agent is left to finish its brief.
+    created: 2026-12-19T20:53:55Z
