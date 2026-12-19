@@ -10,7 +10,7 @@ import {
   validateHookPayload,
   type HookContext,
 } from "#metalbrain/runtimes";
-import { findBriefedIssue } from "#tools/github";
+import { parseBriefedIssue } from "#tools/github";
 
 const payloadSchema = object({
   session_id: string(),
@@ -49,13 +49,13 @@ export async function recordClaudeStop(
     },
     agentTranscript,
     {
-      findIssue: findBriefedIssue,
+      parseIssue: parseBriefedIssue,
     },
   );
 
   if (agent === mainAgent) {
     await reconcileClaudeRuns(directory, [session], {
-      findIssue: findBriefedIssue,
+      parseIssue: parseBriefedIssue,
     });
   }
 }

@@ -11,7 +11,7 @@ import {
 } from "#metalbrain/runtimes";
 import { claudeSessionVariable } from "#metalbrain/runtimes/constants";
 import { getRunContext } from "#nexus/cli";
-import { findBriefedIssue } from "#tools/github";
+import { parseBriefedIssue } from "#tools/github";
 import { loadValidatedConfig } from "#workflows/config";
 
 function selectSince(
@@ -78,7 +78,7 @@ export default async function (
   const directory = resources.path("agents.stats");
 
   await reconcileClaudeRuns(directory, await listAgentSessions(directory), {
-    findIssue: findBriefedIssue,
+    parseIssue: parseBriefedIssue,
     warn(message) {
       reporter.warn(message);
     },

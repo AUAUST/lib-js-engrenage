@@ -11,7 +11,7 @@ import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaude
 import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
-import type { IssueFinder } from "#metalbrain/runtimes/ports";
+import type { IssueParser } from "#metalbrain/runtimes/ports";
 import type {
   AgentRun,
   AgentRunThoroughness,
@@ -67,11 +67,11 @@ export async function recordClaudeRun(
   run: Pick<AgentRun, "runtime" | "session" | "agent" | "role">,
   transcript: File,
   {
-    findIssue,
+    parseIssue,
     warn,
     ...options
   }: {
-    findIssue: IssueFinder;
+    parseIssue: IssueParser;
     warn?: ((message: string) => void) | undefined;
     stopped?: boolean;
   },
@@ -94,7 +94,7 @@ export async function recordClaudeRun(
         {
           ...run,
           ...summarizeAgentCalls(read),
-          ...summarizeAgentTask(run, read, findIssue),
+          ...summarizeAgentTask(run, read, parseIssue),
           ...(await readRunThoroughness(directory, run, warn)),
         },
         options,

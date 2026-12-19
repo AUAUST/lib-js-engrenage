@@ -36,3 +36,6 @@ export const contextEvents: readonly string[] = [
   "PostToolUse",
   "SubagentStart",
 ];
+
+// @debt restates the directory `#metalbrain/instructions/constants` owns, as importing it would load `@auaust/toolkit` into the hook
+export const reportsDirectory = ".ai/reports/" satisfies Directory;

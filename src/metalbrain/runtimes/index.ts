@@ -83,6 +83,7 @@ export { hasPreferredAgents } from "#metalbrain/runtimes/utils/hasPreferredAgent
 export { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
 export { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";
 export { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
+export { readBriefLines } from "#metalbrain/runtimes/utils/readBriefLines.ts";
 export { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
 export { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
 export { resolveClaudeAgentTranscript } from "#metalbrain/runtimes/utils/resolveClaudeAgentTranscript.ts";

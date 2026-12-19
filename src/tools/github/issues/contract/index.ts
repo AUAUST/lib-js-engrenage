@@ -32,7 +32,6 @@ export { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIs
 export { checkIssueSpec } from "#tools/github/issues/contract/utils/checkIssueSpec.ts";
 export { checkNesting } from "#tools/github/issues/contract/utils/checkNesting.ts";
 export { explainIssueBypass } from "#tools/github/issues/contract/utils/explainIssueBypass.ts";
-export { findBriefedIssue } from "#tools/github/issues/contract/utils/findBriefedIssue.ts";
 export { findClosingCommits } from "#tools/github/issues/contract/utils/findClosingCommits.ts";
 export { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
 export { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
@@ -46,6 +45,7 @@ export { isModelSection } from "#tools/github/issues/contract/utils/isModelSecti
 export { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
 export { listLogLines } from "#tools/github/issues/contract/utils/listLogLines.ts";
 export { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
+export { parseBriefedIssue } from "#tools/github/issues/contract/utils/parseBriefedIssue.ts";
 export { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 export { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
 export { parseProvides } from "#tools/github/issues/contract/utils/parseProvides.ts";

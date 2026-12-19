@@ -64,8 +64,6 @@ taps:
   - {id: FR-98ed18, at: 2026-12-04T17:10:24Z, note: zsh glob in grep --include}
   - {id: FR-7db798, at: 2026-12-04T17:40:58Z, note: barrel export of a new util before sync}
   - {id: FR-cbbaf3, at: 2026-12-04T19:35:20Z, note: main checkout after a merge moved HEAD; pnpm engrenage vitest}
-  - {id: FR-e54971, at: 2026-12-04T19:35:42Z, note: "Write tool refused report write in main checkout with Edit(/**/.ai/reports/**) synced mid-session; came back as tool_use_error, not a classifier denial; wrote via Bash instead"}
-  - {id: FR-e54971, at: 2026-12-04T19:36:41Z, note: "Probe 2026-12-04: subagent Write of 4 short files under .ai/ (names with and without report) all succeeded; refusals are tool_use_error, not permission denials, and one hit after an Edit allow rule was synced"}
   - {id: FR-fe8a70, at: 2026-12-04T20:42:31Z, note: ugrep regex complexity limit}
   - {id: FR-a8c97b, at: 2026-12-04T20:42:39Z, note: zsh hook on bare = word}
   - {id: FR-fdcc37, at: 2026-12-04T21:08:02Z, note: unquoted = word in echo separator}
@@ -129,6 +127,7 @@ taps:
   - {id: FR-2bbbbc, at: 2026-12-19T16:45:08Z, note: worktree isolation refuses main-checkout report path}
   - {id: FR-a8c97b, at: 2026-12-19T17:16:14Z, note: zsh equals-word hook}
   - {id: FR-a8c97b, at: 2026-12-19T17:30:20Z}
+  - {id: FR-a8c97b, at: 2026-12-19T17:51:32Z, note: zsh = expansion in echo separator}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1095,11 +1094,6 @@ entries:
     tried: syncing a Shopify app fixture whose workspace resolves a build tool
     stopped: build.outDir parsed the root tsconfig extending an uninstalled engrenage base; set typescript.tsconfig.extends false
     created: 2026-11-29T12:05:05Z
-  - id: FR-306d5f
-    subject: snap commit refused on word caps
-    tried: holding a writer diff on a hold branch as snap
-    stopped: commit gate fails on word-caps overrun; work left uncommitted in main
-    created: 2026-11-29T21:05:42Z
   - id: FR-6fe7ad
     subject: dropping a closed child from subIssues
     tried: publish parent alone
@@ -1170,11 +1164,6 @@ entries:
     tried: scripted string replace after gate
     stopped: replace missed rewrapped text; edited directly
     created: 2026-11-30T20:05:00Z
-  - id: FR-e54971
-    subject: report file write refused
-    tried: Write tool to briefed Report path
-    stopped: harness refuses subagent report files; report sent as final message
-    created: 2026-11-30T20:18:13Z
   - id: FR-3b577e
     subject: planning issue tool broken by in-flight worker edits
     tried: planning issue check in the main checkout while a worker edits reads
@@ -1490,11 +1479,6 @@ entries:
     tried: commit gate vitest on git tool tests
     stopped: hashTrees, listChangedLines, listLocalFiles hit 5s timeout under load; pass alone in 4s; retried commit
     created: 2026-12-06T11:31:24Z
-  - id: FR-07dee5
-    subject: npx run by slip
-    tried: npx prettier --check on rule sources
-    stopped: npm refused on devEngines; left formatting to the gate
-    created: 2026-12-06T12:21:41Z
   - id: FR-4480fa
     subject: worktree guard reads grep pattern "source" as shell source
     tried: grep -rn "source" over src files
@@ -1745,8 +1729,13 @@ entries:
     tried: temporary project with src.dirs listing main and an env main placed on main
     stopped: "src env silently kept main/: loadConfig in tests surfaces no placement-conflict diagnostic; found by probing placements, fixed by giving src env dirs"
     created: 2026-12-17T12:21:48Z
-  - id: FR-1266af
-    subject: word caps omit always-read files
-    tried: sizing the cut by sync's role counts
-    stopped: checkWordCaps counts no supporting file a role reads every run; counted request-analysis by hand
-    created: 2026-12-19T17:05:06Z
+  - id: FR-b46ccb
+    subject: live agent hooks while editing their source
+    tried: moved and added hook modules across one shell command
+    stopped: hooks loaded half-edited modules and switched off until sync rebuilt the barrels
+    created: 2026-12-19T18:12:19Z
+  - id: FR-5af6a6
+    subject: agent definitions cached per session
+    tried: dispatched an analyser after syncing its new tools
+    stopped: the session kept the old definition; only a new session loads it
+    created: 2026-12-19T18:12:22Z

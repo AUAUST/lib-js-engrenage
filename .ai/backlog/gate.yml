@@ -149,3 +149,8 @@ entries:
     leads:
       - "No timing measured for the discovery this listing adds; seen in the #1213 walk, 2026-12-09"
     created: 2026-12-10T22:14:42Z
+  - id: BL-e62fbf
+    title: A comment emptied by shell interpolation passes the commit gate
+    why: A consumer merger wrote @debt markers through a double-quoted perl string, leaving comments opening with two spaces (lead from another project, 2026-12-19)
+    want: The commit gate flags a comment opening with two spaces, whatever tool wrote it
+    created: 2026-12-19T17:51:16Z

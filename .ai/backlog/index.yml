@@ -57,6 +57,7 @@ agent-instructions:
     - BL-713166
     - BL-9f6e9b
     - BL-29b167
+    - BL-597b20
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -104,7 +105,6 @@ agents:
     - BL-ceea23
     - BL-094cd4
     - BL-ac74f7
-    - BL-37dfc5
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -135,6 +135,7 @@ cli:
     - BL-207e60
     - BL-009837
     - BL-737c2b
+    - BL-ea4fbf
 codegen:
   purpose: "The @auaust/codegen library: composable helpers generating syntax and writing it to paths a caller gives, never discovering or owning locations."
   entries:
@@ -291,6 +292,7 @@ gate:
     - BL-16ab61
     - BL-7d65f9
     - BL-e894f4
+    - BL-e62fbf
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -349,7 +351,6 @@ issues:
     - BL-74c83b
     - BL-b67b2b
     - BL-92b142
-    - BL-15f168
     - BL-297a57
 jscpd:
   purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."

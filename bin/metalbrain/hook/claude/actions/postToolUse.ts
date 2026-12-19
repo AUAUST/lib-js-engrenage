@@ -4,6 +4,7 @@ import {
   logToolCall,
   parseToolPayload,
   resolveMainWorktree,
+  shareReport,
 } from "#metalbrain/runtimes/hooks";
 
 export default async function (
@@ -21,8 +22,12 @@ export default async function (
 
   const payload = parseToolPayload(JSON.parse(await text(process.stdin)));
 
-  await logToolCall(payload, {
-    root: await resolveMainWorktree(process.cwd()),
-    time,
-  });
+  const project = process.cwd();
+
+  const root = await resolveMainWorktree(project);
+
+  await Promise.all([
+    logToolCall(payload, { root, time }),
+    shareReport(payload, project),
+  ]);
 }

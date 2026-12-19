@@ -1,12 +1,16 @@
 import { describeThrown } from "#foundation/thrown";
-import { findBriefLevel, thoroughnessLevels } from "#metalbrain/runtimes";
+import {
+  findBriefLevel,
+  readBriefLines,
+  thoroughnessLevels,
+} from "#metalbrain/runtimes";
 import {
   checkDraftFile,
   checkIssue,
   createGithubClient,
-  findBriefedIssue,
   isBlockingFinding,
   isMissingResource,
+  parseBriefedIssue,
   resolveIssueCheckouts,
   type IssueAudience,
 } from "#tools/github";
@@ -14,16 +18,14 @@ import { readLinkedCheckouts } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
 
-const firstLinePattern = /^(Issue|Draft):[ \t]*(.*?)[ \t]*\r?(?:\n|$)/;
-
-const laterLinePattern = /\n[ \t]*((?:Issue|Draft):)/;
+const workLinePattern = /^[ \t]*(Issue|Draft):/gm;
 
 function formatFindings(
   subject: string,
   role: string,
   messages: readonly string[],
 ) {
-  return `${subject} is not ready for a ${role}:\n${messages
+  return `${subject} is not ready for a ${role}; settle each point, or leave it out of the brief:\n${messages
     .map((message) => `- ${message}`)
     .join("\n")}`;
 }
@@ -52,18 +54,11 @@ async function explainReadFailure(
     : `${reason}; \`${repository}\` is not a registered repository: ${registered.join(", ") || "none"}`;
 }
 
-async function checkBriefedIssue(
+async function createIssueChecker(
   config: LoadedConfig,
   role: IssueAudience,
-  brief: string,
   root: Directory,
 ) {
-  const issue = findBriefedIssue(brief);
-
-  if (issue === undefined) {
-    return "write the first line as `Issue: <owner>/<repo>#<n>`";
-  }
-
   const {
     contract: contractNames,
     repositories,
@@ -80,45 +75,71 @@ async function checkBriefedIssue(
     [],
   );
 
-  try {
-    const { findings: found } = await checkIssue(
-      {
-        repository: issue.repository,
-        client: await createGithubClient(),
-        contractNames,
-      },
-      issue.number,
-      role,
-      {
-        dispatch: true,
-        checkouts,
-      },
-    );
+  return async (value: string): Promise<string | undefined> => {
+    const issue = parseBriefedIssue(value);
 
-    const findings = found.filter(isBlockingFinding);
+    if (issue === undefined) {
+      return `write the line \`Issue: ${value}\` as \`Issue: <owner>/<repo>#<n>\``;
+    }
 
-    return findings.length === 0
-      ? undefined
-      : formatFindings(
-          `#${issue.number}`,
-          role,
-          findings.map(({ message }) => message),
-        );
-  } catch (error) {
-    const reason = await explainReadFailure(
-      error,
-      issue.repository,
-      repositories,
-    );
+    const subject = `${issue.repository}#${issue.number}`;
 
-    return `${issue.repository}#${issue.number} could not be checked for a ${role}: ${reason}`;
-  }
+    try {
+      const { findings: found } = await checkIssue(
+        {
+          repository: issue.repository,
+          client: await createGithubClient(),
+          contractNames,
+        },
+        issue.number,
+        role,
+        {
+          dispatch: true,
+          checkouts,
+        },
+      );
+
+      const findings = found.filter(isBlockingFinding);
+
+      return findings.length === 0
+        ? undefined
+        : formatFindings(
+            subject,
+            role,
+            findings.map(({ message }) => message),
+          );
+    } catch (error) {
+      const reason = await explainReadFailure(
+        error,
+        issue.repository,
+        repositories,
+      );
+
+      return `${subject} could not be checked for a ${role}: ${reason}`;
+    }
+  };
+}
+
+async function checkBriefedDraft(
+  config: LoadedConfig,
+  role: IssueAudience,
+  value: string,
+): Promise<string | undefined> {
+  const findings = await checkDraftFile(config, value, role);
+
+  return findings.length === 0
+    ? undefined
+    : formatFindings(
+        `\`${value}\``,
+        role,
+        findings.map(({ message }) => message),
+      );
 }
 
 /**
- * Denies a brief naming no thoroughness level, then checks a worker or debugger
- * brief whose first line names an issue or a local draft, and denies one naming
- * either on a later line.
+ * Denies a brief naming no thoroughness level, then checks each issue and local
+ * draft a worker or debugger brief names on its opening lines, the first being
+ * the agent's own and the others carried, and denies one naming either elsewhere.
  */
 export async function checkAgentDispatch(
   config: LoadedConfig,
@@ -134,29 +155,40 @@ export async function checkAgentDispatch(
     return;
   }
 
-  const first = firstLinePattern.exec(brief);
+  const named = Array.from(brief.matchAll(workLinePattern), ([, kind]) => kind);
 
-  if (first === null) {
-    const later = laterLinePattern.exec(brief);
+  const [first] = named;
 
-    return later === null
-      ? undefined
-      : `move the \`${later[1]}\` line to the first line of the brief`;
+  if (first === undefined) {
+    return;
   }
 
-  const [, kind, value = ""] = first;
-
-  if (kind === "Issue") {
-    return checkBriefedIssue(config, role, brief, root);
+  if (!/^(?:Issue|Draft):/.test(brief)) {
+    return `move the \`${first}:\` line to the first line of the brief`;
   }
 
-  const findings = await checkDraftFile(config, value, role);
+  const issues = readBriefLines(brief, "Issue");
 
-  return findings.length === 0
+  const drafts = readBriefLines(brief, "Draft");
+
+  const misplaced = named[issues.length + drafts.length];
+
+  if (misplaced !== undefined) {
+    return `move each \`${misplaced}:\` line among the opening \`<Name>:\` lines of the brief, which alone are checked, or reword it when it names no work of the agent`;
+  }
+
+  const checkBriefedIssue = issues.length === 0
     ? undefined
-    : formatFindings(
-        `\`${value}\``,
-        role,
-        findings.map(({ message }) => message),
-      );
+    : await createIssueChecker(config, role, root);
+
+  const reasons = await Promise.all([
+    ...issues.map((value) => {
+      return checkBriefedIssue?.(value);
+    }),
+    ...drafts.map((value) => checkBriefedDraft(config, role, value)),
+  ]);
+
+  const denials = reasons.filter((reason) => reason !== undefined);
+
+  return denials.length === 0 ? undefined : denials.join("\n\n");
 }

@@ -15,7 +15,7 @@ import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { findBriefedIssue } from "#tools/github";
+import { parseBriefedIssue } from "#tools/github";
 
 const usage = {
   input_tokens: 2,
@@ -107,7 +107,7 @@ test("summarizes a transcript once per message, skipping synthetic ones and torn
   const read = await readClaudeTranscript(project.resolve("agent.jsonl"));
 
   expect(
-    summarizeAgentTask({ agent: "agent" }, read, findBriefedIssue),
+    summarizeAgentTask({ agent: "agent" }, read, parseBriefedIssue),
   ).toEqual({
     issue: "AUAUST/lib-js-toolkit#204",
     outcome: "completion",
@@ -349,7 +349,7 @@ async function createRecordedProject() {
     run: {
       ...identity,
       ...summarizeAgentCalls(read),
-      ...summarizeAgentTask(identity, read, findBriefedIssue),
+      ...summarizeAgentTask(identity, read, parseBriefedIssue),
     },
   };
 }
@@ -416,7 +416,7 @@ test("records the thoroughness warnings a run received", async () => {
   );
 
   await recordClaudeRun(directory, run, project.resolve("agent.jsonl"), {
-    findIssue: findBriefedIssue,
+    parseIssue: parseBriefedIssue,
   });
 
   const runs = await readAgentRuns(directory);
@@ -456,7 +456,7 @@ test("records a run without the thoroughness state it cannot read, naming its fi
   const warnings: string[] = [];
 
   await recordClaudeRun(directory, run, project.resolve("agent.jsonl"), {
-    findIssue: findBriefedIssue,
+    parseIssue: parseBriefedIssue,
     warn(message) {
       warnings.push(message);
     },
@@ -526,7 +526,7 @@ test("aggregates runs of several sessions by role, model and day", async () => {
 });
 
 test("attributes a run to its brief lines and hand-back outcome", async () => {
-  const brief = "Issue: AUAUST/lib-js-engrenage#809\nBacklog: BL-3fa9c1\nBacklog: agents.24\nBacklog: FR-00be01\nBacklog: BL-00be01\nThoroughness: standard\n\nconsultant for plan #800; Backlog: BL-aaaaaa is quoted.";
+  const brief = "Issue: AUAUST/lib-js-engrenage#809\nIssue: AUAUST/lib-js-toolkit#12\nBacklog: BL-3fa9c1\nBacklog: agents.24\nBacklog: FR-00be01\nBacklog: BL-00be01\nThoroughness: standard\n\nconsultant for plan #800; Backlog: BL-aaaaaa is quoted.";
 
   const handback = [
     {
@@ -562,9 +562,10 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
   const read = await readClaudeTranscript(project.resolve("agent.jsonl"));
 
   expect(
-    summarizeAgentTask({ agent: "agent" }, read, findBriefedIssue),
+    summarizeAgentTask({ agent: "agent" }, read, parseBriefedIssue),
   ).toEqual({
     issue: "AUAUST/lib-js-engrenage#809",
+    carried: ["AUAUST/lib-js-toolkit#12"],
     backlog: ["BL-3fa9c1", "BL-00be01"],
     outcome: "thoroughness",
   });
@@ -578,7 +579,7 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
         brief: "Draft: /x/.ai/issues/a.md\n\ninner parts",
         report: "Scope stop: two issues",
       },
-      findBriefedIssue,
+      parseBriefedIssue,
     ),
   ).toEqual({ draft: "/x/.ai/issues/a.md", outcome: "scope" });
 
@@ -586,7 +587,7 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
     summarizeAgentTask(
       { agent: "agent" },
       { brief: "Thoroughness: scoped", report: "Blocked: which owner?" },
-      findBriefedIssue,
+      parseBriefedIssue,
     ),
   ).toEqual({ outcome: "blocked" });
 
@@ -594,7 +595,7 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
     summarizeAgentTask(
       { agent: "main" },
       { report: "Done." },
-      findBriefedIssue,
+      parseBriefedIssue,
     ),
   ).toEqual({});
 });
@@ -631,7 +632,7 @@ test("records no report for a transcript ending on a tool call", async () => {
   expect(read.report).toBeUndefined();
 
   expect(
-    summarizeAgentTask({ agent: "agent" }, read, findBriefedIssue),
+    summarizeAgentTask({ agent: "agent" }, read, parseBriefedIssue),
   ).toEqual({
     outcome: "unreported",
   });

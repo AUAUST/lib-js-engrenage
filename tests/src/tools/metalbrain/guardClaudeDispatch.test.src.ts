@@ -5,19 +5,11 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue.ts";
-import { findBriefedIssue } from "#tools/github/issues/contract/utils/findBriefedIssue.ts";
 import { guardClaudeDispatch } from "#tools/metalbrain/operations/guardClaudeDispatch.ts";
 
 vi.mock("#tools/github/issues/contract/operations/checkIssue.ts", () => {
   return {
-    checkIssue: vi.fn(() => {
-      return Promise.resolve({
-        findings: [],
-        subIssues: [],
-        blockedBy: [],
-        towards: [],
-      });
-    }),
+    checkIssue: vi.fn(),
   };
 });
 
@@ -27,10 +19,22 @@ vi.mock("#tools/github/issues/api/operations/resolveGithubToken.ts", () => {
   };
 });
 
-function guard(cwd: string, agent: string, prompt: string) {
+const ready = {
+  repository: "o/r",
+  findings: [],
+  subIssues: [],
+  blockedBy: [],
+  towards: [],
+};
+
+function guard(cwd: string, agent: string, prompt: string, isolation?: string) {
   return guardClaudeDispatch({
     cwd,
-    tool_input: { subagent_type: agent, prompt },
+    tool_input: {
+      subagent_type: agent,
+      prompt,
+      isolation,
+    },
   });
 }
 
@@ -42,7 +46,7 @@ function denial(reason: string | RegExp) {
 }
 
 beforeEach(() => {
-  vi.mocked(checkIssue).mockClear();
+  vi.mocked(checkIssue).mockReset().mockResolvedValue(ready);
 });
 
 test.each([
@@ -79,13 +83,6 @@ test.each([
 );
 
 test("accepts a first-line CRLF brief and bare requests", async () => {
-  expect(
-    findBriefedIssue("Issue: o/r#1\r\nThoroughness: scoped\r\nContext"),
-  ).toEqual({
-    repository: "o/r",
-    number: 1,
-  });
-
   for (const [agent, prompt] of [
     ["worker", "Issue: o/r#1\r\nThoroughness: scoped\r\nContext"],
     ["debugger", "A direct user failure. Thoroughness: standard."],
@@ -115,6 +112,78 @@ test("accepts a first-line CRLF brief and bare requests", async () => {
       ],
     },
   );
+});
+
+test("checks each issue the opening lines name, denying with every one not ready", async () => {
+  const brief = "Issue: o/r#1\nIssue: o/other#2\nIssue: o/r#3\nThoroughness: scoped\nContext";
+
+  await expect(
+    guard(process.cwd(), "debugger", brief),
+  ).resolves.toBeUndefined();
+
+  expect(
+    vi.mocked(checkIssue).mock.calls.map(([access, number, role]) => {
+      return [access.repository, number, role];
+    }),
+  ).toEqual([
+    ["o/r", 1, "debugger"],
+    ["o/other", 2, "debugger"],
+    ["o/r", 3, "debugger"],
+  ]);
+
+  vi.mocked(checkIssue).mockImplementation((_, number) => {
+    return Promise.resolve({
+      ...ready,
+      findings: number === 1
+        ? []
+        : [{ rule: "open-section", message: `finding ${number}` }],
+    });
+  });
+
+  const verdict = await guard(process.cwd(), "worker", brief);
+
+  expect(verdict).toEqual(
+    denial(
+      /^o\/other#2 is not ready for a worker; .*\n- finding 2\n\no\/r#3 is not ready for a worker; .*\n- finding 3$/,
+    ),
+  );
+});
+
+test.each([
+  [
+    "Issue: o/r#1\nThoroughness: scoped\n\nContext\nIssue: o/r#2",
+    "move each `Issue:` line among the opening",
+  ],
+  [
+    "Issue: o/r#1\nIssue: #2\nThoroughness: scoped",
+    "write the line `Issue: #2` as `Issue: <owner>/<repo>#<n>`",
+  ],
+])("denies a brief naming an issue unchecked: %s", async (prompt, reason) => {
+  await expect(guard(process.cwd(), "worker", prompt)).resolves.toEqual(
+    denial(reason),
+  );
+});
+
+test("denies an isolated agent a report path its worktree cannot share", async () => {
+  const brief = (path: string) => {
+    return `Report: ${path}\nThoroughness: scoped\n\nContext`;
+  };
+
+  const absolute = `${process.cwd()}/.ai/reports/x.md`;
+
+  for (const path of [absolute, ".ai/reports/../x.md"]) {
+    await expect(
+      guard(process.cwd(), "analyser", brief(path), "worktree"),
+    ).resolves.toEqual(denial("as `Report: .ai/reports/<name>.md`"));
+  }
+
+  await expect(
+    guard(process.cwd(), "analyser", brief(".ai/reports/x.md"), "worktree"),
+  ).resolves.toBeUndefined();
+
+  await expect(
+    guard(process.cwd(), "analyser", brief(absolute)),
+  ).resolves.toBeUndefined();
 });
 
 test("denies a brief whose issue cannot be read, naming the registered repositories on a 404", async () => {

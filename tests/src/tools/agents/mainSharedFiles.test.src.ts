@@ -45,6 +45,7 @@ describe("main session shared files", () => {
     const filesystem = await sync({
       [analysisSkill]: `<!-- @reference ${metalbrain}/skills/analysis.md -->\n<!-- @end -->\n`,
       ".claude/rules/issues.md": "",
+      ".claude/rules/structure.md": "",
     });
 
     expect(await filesystem.read(requestAnalysis)).toContain(

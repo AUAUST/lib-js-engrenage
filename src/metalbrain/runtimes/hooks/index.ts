@@ -17,6 +17,7 @@ export { readThoroughnessLimits } from "#metalbrain/runtimes/hooks/operations/re
 export { recordCallStart } from "#metalbrain/runtimes/hooks/operations/recordCallStart.ts";
 export { resolveMainWorktree } from "#metalbrain/runtimes/hooks/operations/resolveMainWorktree.ts";
 export { scanTranscriptTail } from "#metalbrain/runtimes/hooks/operations/scanTranscriptTail.ts";
+export { shareReport } from "#metalbrain/runtimes/hooks/operations/shareReport.ts";
 export { toFailOpenOutput } from "#metalbrain/runtimes/hooks/operations/toFailOpenOutput.ts";
 // @end
 

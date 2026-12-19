@@ -50,6 +50,7 @@ const runEntries = {
   role: string(),
   stops: count,
   issue: exactOptional(string()),
+  carried: exactOptional(array(string())),
   draft: exactOptional(string()),
   backlog: exactOptional(array(string())),
   outcome: exactOptional(picklist(agentOutcomes)),

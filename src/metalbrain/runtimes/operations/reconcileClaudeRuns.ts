@@ -5,7 +5,7 @@ import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeA
 import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
 import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";
 import { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
-import type { IssueFinder } from "#metalbrain/runtimes/ports";
+import type { IssueParser } from "#metalbrain/runtimes/ports";
 import type { Directory } from "#types";
 
 /**
@@ -17,9 +17,12 @@ export async function reconcileClaudeRuns(
   directory: Directory,
   sessions: readonly string[],
   {
-    findIssue,
+    parseIssue,
     warn,
-  }: { findIssue: IssueFinder; warn?: ((message: string) => void) | undefined },
+  }: {
+    parseIssue: IssueParser;
+    warn?: ((message: string) => void) | undefined;
+  },
 ): Promise<void> {
   for (const session of sessions) {
     const markers = await readRunningAgents(resolveWithin(directory, session));
@@ -41,7 +44,7 @@ export async function reconcileClaudeRuns(
         },
         transcript,
         {
-          findIssue,
+          parseIssue,
           warn,
           stopped: false,
         },

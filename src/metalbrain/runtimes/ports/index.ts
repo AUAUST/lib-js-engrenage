@@ -4,4 +4,4 @@ export type * from "#metalbrain/runtimes/ports/AgentDispatcher.ts";
 export type * from "#metalbrain/runtimes/ports/AgentRuntime.ts";
 export type * from "#metalbrain/runtimes/ports/HostCheck.ts";
 export type * from "#metalbrain/runtimes/ports/HostChecks.ts";
-export type * from "#metalbrain/runtimes/ports/IssueFinder.ts";
+export type * from "#metalbrain/runtimes/ports/IssueParser.ts";
