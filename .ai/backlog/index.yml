@@ -307,6 +307,8 @@ github:
   entries:
     - BL-6b9297
     - BL-059932
+    - BL-c3a33a
+    - BL-7166af
 init:
   purpose: Init steps and their step context.
   entries:
@@ -347,7 +349,6 @@ issues:
     - BL-74c83b
     - BL-b67b2b
     - BL-92b142
-    - BL-297a57
 jscpd:
   purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."
   entries:

@@ -1392,6 +1392,21 @@ describe("parseGithubCommand", () => {
     ]);
   });
 
+  test("reads the issue and repository gh reads", () => {
+    const url = "https://github.com/x/y/issues/7";
+
+    for (const [args, repository, number] of [
+      [`${url} --repo o/r`, "x/y", 7],
+      [`${url}#issuecomment-1`, "x/y", 7],
+      ["'#7' -R github.com/o/r", "o/r", 7],
+      ["toolkit.7", undefined, undefined],
+    ] as const) {
+      expect(parseGithubCommand(`gh issue edit ${args} --body x`)).toEqual([
+        expect.objectContaining({ repository, number }),
+      ]);
+    }
+  });
+
   test("never takes text inside a heredoc for a write", () => {
     expect(
       parseGithubCommand(
@@ -1620,6 +1635,27 @@ describe("checkGithubWrite", () => {
         citeAnything,
       ),
     ).resolves.toBeUndefined();
+  });
+
+  test("checks a write to an issue's URL against that issue", async () => {
+    mockProblem();
+
+    const project = createTemporaryProject({
+      "package.json": '{"repository":"github:o/r"}',
+      [draft]: task,
+    });
+
+    await checkGithubWrite(
+      `gh issue edit https://github.com/x/y/issues/5 --body-file ${draft}`,
+      project.root,
+      registry,
+      contractNames,
+      citeAnything,
+    );
+
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toContainEqual(
+      expect.stringContaining("/repos/x/y/issues/5"),
+    );
   });
 
   test("reads a body file relative to a literal `cd`", async () => {

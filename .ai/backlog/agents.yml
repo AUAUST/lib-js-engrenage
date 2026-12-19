@@ -3,6 +3,7 @@ taps:
   - {id: BL-aab2db, at: 2026-11-27T20:52:16Z, note: "met again on #1017; fitted the cap by cutting instead"}
   - {id: BL-93956a, at: 2026-11-30T14:25:27Z, note: Also hits `@skill-file` markers (#1102)}
   - {id: BL-aab2db, at: 2026-12-17T10:34:25Z, note: "Met scaffolding admin-invoice: the user approved the raise and the file was edited by script, no command doing it"}
+  - {id: BL-5882b5, at: 2026-12-19T20:12:45Z, note: "#1273: barrels listing removed modules kept the PreToolUse hook off until edited by hand"}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing

@@ -10,7 +10,9 @@ import {
   validateHookPayload,
   type HookContext,
 } from "#metalbrain/runtimes";
-import { parseBriefedIssue } from "#tools/github";
+import { loadValidatedConfig } from "#project/config";
+import { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
+import { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";
 
 const payloadSchema = object({
   session_id: string(),
@@ -38,7 +40,11 @@ export async function recordClaudeStop(
 
   const directory = join(root, statsDirectory);
 
-  // @debt a thoroughness state file the run record leaves out goes unreported here, the Stop hook passing `recordClaudeRun` no `warn`
+  const parseIssue = createIssueParser(
+    createReferenceContext(root, () => loadValidatedConfig(root)),
+  );
+
+  // @debt a thoroughness state file or issue the run record leaves out goes unreported here, the Stop hook passing `recordClaudeRun` no `warn`
   await recordClaudeRun(
     directory,
     {
@@ -49,13 +55,13 @@ export async function recordClaudeStop(
     },
     agentTranscript,
     {
-      parseIssue: parseBriefedIssue,
+      parseIssue,
     },
   );
 
   if (agent === mainAgent) {
     await reconcileClaudeRuns(directory, [session], {
-      parseIssue: parseBriefedIssue,
+      parseIssue,
     });
   }
 }

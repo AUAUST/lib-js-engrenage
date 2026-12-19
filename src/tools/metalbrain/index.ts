@@ -28,7 +28,7 @@ export { createProjectCommentLister } from "#tools/metalbrain/adapters/createPro
 
 // @barrel operations
 export { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch.ts";
-export { createRecordSiteContext } from "#tools/metalbrain/operations/createRecordSiteContext.ts";
+export { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
 export { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
 export { fillCompass } from "#tools/metalbrain/operations/fillCompass.ts";
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
@@ -73,6 +73,7 @@ export type * from "#tools/metalbrain/types";
 // @end
 
 // @barrel utils
+export { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";
 export { filterAgents } from "#tools/metalbrain/utils/filterAgents.ts";
 export { listCitations } from "#tools/metalbrain/utils/listCitations.ts";
 // @end

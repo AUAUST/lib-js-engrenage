@@ -1,7 +1,7 @@
 import { repositorySource } from "#foundation/references/constants";
 
 const repositoryPattern = new RegExp(
-  String.raw`^(?:(?:git\+)?(?:https?|ssh|git)://(?:[^@/]+@)?(?:www\.)?github\.com/|git@github\.com:|github:)?(${repositorySource})/?$`,
+  String.raw`^(?:(?:(?:git\+)?(?:https?|ssh|git)://(?:[^@/]+@)?)?(?:www\.)?github\.com/|git@github\.com:|github:)?(${repositorySource})/?$`,
 );
 
 /**

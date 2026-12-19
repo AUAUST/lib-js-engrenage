@@ -45,6 +45,8 @@ taps:
   - {id: IL-8393fd, at: 2026-12-19T16:31:29Z, note: briefed report file skipped by read-only gatherer}
   - {id: IL-28d903, at: 2026-12-19T16:47:06Z, note: "all four writers of the instruction cut (W2a, W2b, W3, W4) stopped at the standard ceiling; the main session briefed each with ~10 sources plus lapse reports"}
   - {id: IL-9ec1ee, at: 2026-12-19T19:43:48Z, note: three commands}
+  - {id: IL-0eb5f0, at: 2026-12-19T20:07:41Z, note: "gh issue view 1194, refused by the hook"}
+  - {id: IL-0eb5f0, at: 2026-12-19T20:14:33Z, note: issue read through gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

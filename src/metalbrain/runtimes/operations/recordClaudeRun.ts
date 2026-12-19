@@ -60,7 +60,8 @@ async function readRunThoroughness(
 
 /**
  * Records the run of `run`'s agent from its transcript, with its thoroughness
- * state when its file is valid; `warn` receives why an invalid one was left out.
+ * state when its file is valid and the issues it can locate; `warn` receives
+ * why any was left out.
  */
 export async function recordClaudeRun(
   directory: Directory,
@@ -87,6 +88,16 @@ export async function recordClaudeRun(
     },
   );
 
+  async function parseKnownIssue(value: string) {
+    try {
+      return await parseIssue(value);
+    } catch (error) {
+      warn?.(
+        `${transcript}: recorded the run without its issue \`${value}\`: ${describeThrown(error)}`,
+      );
+    }
+  }
+
   return read === undefined
     ? undefined
     : writeAgentRun(
@@ -94,7 +105,7 @@ export async function recordClaudeRun(
         {
           ...run,
           ...summarizeAgentCalls(read),
-          ...summarizeAgentTask(run, read, parseIssue),
+          ...(await summarizeAgentTask(run, read, parseKnownIssue)),
           ...(await readRunThoroughness(directory, run, warn)),
         },
         options,

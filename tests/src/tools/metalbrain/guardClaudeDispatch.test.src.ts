@@ -155,8 +155,8 @@ test.each([
     "move each `Issue:` line among the opening",
   ],
   [
-    "Issue: o/r#1\nIssue: #2\nThoroughness: scoped",
-    "write the line `Issue: #2` as `Issue: <owner>/<repo>#<n>`",
+    "Issue: o/r#1\nIssue: two\nThoroughness: scoped",
+    "write the line `Issue: two` as a reference to an issue",
   ],
 ])("denies a brief naming an issue unchecked: %s", async (prompt, reason) => {
   await expect(guard(process.cwd(), "worker", prompt)).resolves.toEqual(
@@ -274,6 +274,36 @@ test("passes the checkouts the project links with the local one", async () => {
   });
 });
 
+test("checks each form of an issue the brief names", async () => {
+  const {
+    project,
+    filesystem,
+  } = await installed('{ repositories: { tool: "acme/tool" } }');
+
+  await filesystem.flush();
+
+  await expect(
+    guard(
+      project.root,
+      "worker",
+      "Issue: 1\nIssue: #2\nIssue: tool.3\nIssue: https://github.com/o/r/issues/4\nThoroughness: scoped",
+    ),
+  ).resolves.toBeUndefined();
+
+  expect(
+    vi
+      .mocked(checkIssue)
+      .mock.calls.map(([access, number]) => `${access.repository}#${number}`)
+      .toSorted(),
+  ).toEqual(["acme/consumer#1", "acme/consumer#2", "acme/tool#3", "o/r#4"]);
+
+  await expect(
+    guard(project.root, "worker", "Issue: gone.3\nThoroughness: scoped"),
+  ).resolves.toEqual(
+    denial("`Issue: gone.3` could not be resolved: Unknown repository `gone`"),
+  );
+});
+
 test("checks a first-line draft of the checkout, denying its findings or another path", async () => {
   const { project, filesystem } = await installed("{}", {
     ".engrenage/github.json": '{"repositories":{},"organizations":{}}',
@@ -282,13 +312,30 @@ test("checks a first-line draft of the checkout, denying its findings or another
 
   await filesystem.flush();
 
-  await expect(
-    guard(
-      project.root,
-      "worker",
-      `Draft: ${project.resolve(".ai/issues/new-x.draft.md")}\nThoroughness: scoped\nContext`,
-    ),
-  ).resolves.toEqual(denial("The draft has no manifest"));
+  for (const draft of [
+    project.resolve(".ai/issues/new-x.draft.md"),
+    "new-x",
+    "x",
+    "#{new-x}",
+  ]) {
+    await expect(
+      guard(
+        project.root,
+        "worker",
+        `Draft: ${draft}\nThoroughness: scoped\nContext`,
+      ),
+    ).resolves.toEqual(denial("The draft has no manifest"));
+  }
+
+  for (const [draft, reason] of [
+    ["y", "No draft at `.*new-y.draft.md`"],
+    ["gone.x", "Unknown repository `gone`"],
+    [".ai/issues/new-x.draft.md", "is not a draft of this checkout"],
+  ] as const) {
+    await expect(
+      guard(project.root, "worker", `Draft: ${draft}\nThoroughness: scoped`),
+    ).resolves.toEqual(denial(reason));
+  }
 
   await expect(
     guard(

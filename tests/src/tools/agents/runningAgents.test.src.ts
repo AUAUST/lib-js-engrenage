@@ -7,7 +7,7 @@ import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAg
 import { reconcileClaudeRuns } from "#metalbrain/runtimes/operations/reconcileClaudeRuns.ts";
 import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { parseBriefedIssue } from "#tools/github";
+import { parseIssue } from "#tests/helpers/parseIssue.ts";
 
 test("reads running agents from their markers", async () => {
   const project = createTemporaryProject();
@@ -78,7 +78,7 @@ test("records finished runs left without a stop event and keeps unfinished ones 
   }
 
   await reconcileClaudeRuns(directory, ["session"], {
-    parseIssue: parseBriefedIssue,
+    parseIssue,
   });
 
   const running = await readRunningAgents(project.resolve(".ai/stats/session"));

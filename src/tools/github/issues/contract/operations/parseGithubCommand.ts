@@ -10,8 +10,8 @@ import {
 } from "#foundation/shell";
 import { findGhCommand } from "#tools/github/issues/contract/utils/findGhCommand.ts";
 import { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest.ts";
+import { readIssueArgument } from "#tools/github/issues/contract/utils/readIssueArgument.ts";
 import { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint.ts";
-import { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber.ts";
 import { readRepositoryFlag } from "#tools/github/issues/contract/utils/readRepositoryFlag.ts";
 import { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag.ts";
 import type {
@@ -199,15 +199,17 @@ function readIssueWrite(
 
   const args = words.slice(1);
 
-  const number = action === "create"
+  const issue = action === "create"
     ? undefined
-    : readIssueNumber(args, valueFlags);
+    : readIssueArgument(args, valueFlags);
+
+  const number = issue?.number;
 
   return {
     action,
     label: `gh issue ${action}${number === undefined ? "" : ` ${number}`}`,
     number,
-    repository: readRepositoryFlag(args, valueFlags),
+    repository: issue?.repository ?? readRepositoryFlag(args, valueFlags),
     title: readShellLiteral(readShellFlag(args, ["--title", "-t"], valueFlags)),
     body: readBody(command, args, directory),
   };

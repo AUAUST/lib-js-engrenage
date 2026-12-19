@@ -13,3 +13,19 @@ entries:
     why: "`metalbrain github labels sync --check` reports `differs Agents` and `differs Planning` at 75dc54fe; unknown whether the config or the remote is stale, and the check names no differing property."
     want: the remote labels match the config, with `labels sync --check` naming what differs.
     created: 2026-11-22T00:00:00Z
+  - id: BL-c3a33a
+    title: The `github.repositories` config checks repository names with a pattern of its own
+    sites:
+      - src/tools/github/config/schemas/githubSchema.ts
+    want: "the config takes every full repository form `parseRepository` reads, under #1194"
+    facts:
+      - githubSchema.ts matches `owner/repo` with its own regex while `parseRepository` also reads URLs and refuses owners holding dots or underscores (ef164d559)
+    created: 2026-12-19T20:12:50Z
+  - id: BL-7166af
+    title: The guard of direct gh issue writes ignores gh api calls given a full API URL
+    sites:
+      - src/tools/github/issues/contract/utils/readIssueEndpoint.ts
+    why: "`readIssueEndpoint` matches only paths starting with `repos/`, so a write through `https://api.github.com/repos/…` passes unchecked"
+    leads:
+      - "found reading the code in #1273, not run: gh api is believed to accept a full URL as its endpoint"
+    created: 2026-12-19T20:12:53Z

@@ -9,7 +9,7 @@ import { getRunContext } from "#nexus/cli";
 import { settleChanges } from "#project/sync";
 import {
   createCitationPolicy,
-  createRecordSiteContext,
+  createReferenceContext,
   resolveRecordWriteOptions,
 } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
@@ -41,7 +41,7 @@ export default async function (
         filesystem,
         createCitationPolicy(config),
         sites,
-        createRecordSiteContext(config),
+        createReferenceContext(config.context.root, () => config),
       ),
       ...values,
     },

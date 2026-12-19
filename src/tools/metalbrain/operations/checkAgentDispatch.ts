@@ -10,10 +10,11 @@ import {
   createGithubClient,
   isBlockingFinding,
   isMissingResource,
-  parseBriefedIssue,
   resolveIssueCheckouts,
   type IssueAudience,
 } from "#tools/github";
+import { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
+import { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";
 import { readLinkedCheckouts } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
@@ -75,11 +76,22 @@ async function createIssueChecker(
     [],
   );
 
+  // @debt short names resolve against the caller's registry, while the stop hook of an agent dispatched to another checkout reads that checkout's
+  const parseIssue = createIssueParser(
+    createReferenceContext(root, () => config),
+  );
+
   return async (value: string): Promise<string | undefined> => {
-    const issue = parseBriefedIssue(value);
+    let issue;
+
+    try {
+      issue = await parseIssue(value);
+    } catch (error) {
+      return `\`Issue: ${value}\` could not be resolved: ${describeThrown(error)}`;
+    }
 
     if (issue === undefined) {
-      return `write the line \`Issue: ${value}\` as \`Issue: <owner>/<repo>#<n>\``;
+      return `write the line \`Issue: ${value}\` as a reference to an issue, such as \`Issue: 123\`, \`Issue: <repo>.123\` or \`Issue: <owner>/<repo>#123\``;
     }
 
     const subject = `${issue.repository}#${issue.number}`;

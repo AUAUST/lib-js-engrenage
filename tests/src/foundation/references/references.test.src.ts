@@ -2,6 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import {
   findRegisteredRepository,
+  locateIssue,
+  parseGhReference,
   parseIssueReference,
   parseRepository,
   parseStem,
@@ -105,10 +107,60 @@ test("textReferenceSource leaves link destinations and finds every brace", () =>
   ]);
 });
 
+test("parseGhReference takes gh's forms alone, whatever follows a URL's number", () => {
+  const url = "https://github.com/a/b/issues/3";
+
+  for (const [text, repository] of [
+    ["3", undefined],
+    ["#3", undefined],
+    [url, "a/b"],
+    [`${url}#issuecomment-9`, "a/b"],
+  ] as const) {
+    expect(parseGhReference(text)).toEqual({
+      kind: "issue",
+      repository,
+      number: 3,
+    });
+  }
+
+  for (const text of ["toolkit.3", "a/b#3", "3x"]) {
+    expect(parseGhReference(text)).toBeUndefined();
+  }
+});
+
+test("locateIssue reads the context a reference needs, full names as written", async () => {
+  const context = {
+    repository: () => Promise.resolve("a/b"),
+    registry: () => Promise.resolve(new Map([["toolkit", "a/toolkit"]])),
+  };
+
+  const locate = (repository?: string) => {
+    return locateIssue(
+      {
+        kind: "issue",
+        repository,
+        number: 3,
+      },
+      context,
+    );
+  };
+
+  await expect(locate()).resolves.toEqual({ repository: "a/b", number: 3 });
+
+  await expect(locate("toolkit")).resolves.toMatchObject({
+    repository: "a/toolkit",
+  });
+
+  await expect(locate("x/y")).resolves.toMatchObject({ repository: "x/y" });
+
+  await expect(locate("y")).rejects.toThrow("Unknown repository `y`");
+});
+
 test("parseRepository reads full names, URLs and remotes, never short names", () => {
   for (const value of [
     "AUAUST/toolkit",
     "https://github.com/AUAUST/toolkit",
+    "github.com/AUAUST/toolkit",
     "git@github.com:AUAUST/toolkit.git",
     "git+https://github.com/AUAUST/toolkit.git",
   ]) {

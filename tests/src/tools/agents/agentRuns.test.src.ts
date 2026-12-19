@@ -15,7 +15,8 @@ import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { parseBriefedIssue } from "#tools/github";
+import { parseIssue } from "#tests/helpers/parseIssue.ts";
+import { recordClaudeStop } from "#tools/metalbrain";
 
 const usage = {
   input_tokens: 2,
@@ -106,9 +107,9 @@ test("summarizes a transcript once per message, skipping synthetic ones and torn
 
   const read = await readClaudeTranscript(project.resolve("agent.jsonl"));
 
-  expect(
-    summarizeAgentTask({ agent: "agent" }, read, parseBriefedIssue),
-  ).toEqual({
+  await expect(
+    summarizeAgentTask({ agent: "agent" }, read, parseIssue),
+  ).resolves.toEqual({
     issue: "AUAUST/lib-js-toolkit#204",
     outcome: "completion",
   });
@@ -349,7 +350,7 @@ async function createRecordedProject() {
     run: {
       ...identity,
       ...summarizeAgentCalls(read),
-      ...summarizeAgentTask(identity, read, parseBriefedIssue),
+      ...(await summarizeAgentTask(identity, read, parseIssue)),
     },
   };
 }
@@ -416,7 +417,7 @@ test("records the thoroughness warnings a run received", async () => {
   );
 
   await recordClaudeRun(directory, run, project.resolve("agent.jsonl"), {
-    parseIssue: parseBriefedIssue,
+    parseIssue,
   });
 
   const runs = await readAgentRuns(directory);
@@ -456,7 +457,7 @@ test("records a run without the thoroughness state it cannot read, naming its fi
   const warnings: string[] = [];
 
   await recordClaudeRun(directory, run, project.resolve("agent.jsonl"), {
-    parseIssue: parseBriefedIssue,
+    parseIssue,
     warn(message) {
       warnings.push(message);
     },
@@ -469,6 +470,53 @@ test("records a run without the thoroughness state it cannot read, naming its fi
   expect(warnings).toEqual([
     `${state}: recorded the run without its thoroughness: Thoroughness state: limit must be a number`,
   ]);
+});
+
+test("a stop records the same issue whichever form its brief used", async () => {
+  const forms = ["12", "#12", "tool.12", "acme/tool#12", "gone.12"];
+
+  const project = createTemporaryProject({
+    "package.json": '{"type":"module","repository":"github:acme/tool"}',
+    "engrenage.config.ts": 'export default { github: { repositories: { tool: "acme/tool" } } };',
+    ...Object.fromEntries(
+      forms.map((form, index) => {
+        const brief = {
+          type: "user",
+          message: { content: `Issue: ${form}` },
+        };
+
+        return [`agent-${index}.jsonl`, `${JSON.stringify(brief)}\n`];
+      }),
+    ),
+  });
+
+  for (const index of forms.keys()) {
+    await recordClaudeStop(
+      {
+        session_id: "session",
+        transcript_path: project.resolve("main.jsonl"),
+        agent_id: `a${index}`,
+        agent_type: "worker",
+        agent_transcript_path: project.resolve(`agent-${index}.jsonl`),
+      },
+      {
+        root: project.root,
+        time: 0,
+      },
+    );
+  }
+
+  const runs = await readAgentRuns(project.resolve(".ai/stats"));
+
+  expect(
+    Object.fromEntries(runs.map(({ agent, issue }) => [agent, issue])),
+  ).toEqual({
+    a0: "acme/tool#12",
+    a1: "acme/tool#12",
+    a2: "acme/tool#12",
+    a3: "acme/tool#12",
+    a4: undefined,
+  });
 });
 
 test("aggregates runs of several sessions by role, model and day", async () => {
@@ -561,16 +609,16 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
 
   const read = await readClaudeTranscript(project.resolve("agent.jsonl"));
 
-  expect(
-    summarizeAgentTask({ agent: "agent" }, read, parseBriefedIssue),
-  ).toEqual({
+  await expect(
+    summarizeAgentTask({ agent: "agent" }, read, parseIssue),
+  ).resolves.toEqual({
     issue: "AUAUST/lib-js-engrenage#809",
     carried: ["AUAUST/lib-js-toolkit#12"],
     backlog: ["BL-3fa9c1", "BL-00be01"],
     outcome: "thoroughness",
   });
 
-  expect(
+  await expect(
     summarizeAgentTask(
       {
         agent: "agent",
@@ -579,25 +627,21 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
         brief: "Draft: /x/.ai/issues/a.md\n\ninner parts",
         report: "Scope stop: two issues",
       },
-      parseBriefedIssue,
+      parseIssue,
     ),
-  ).toEqual({ draft: "/x/.ai/issues/a.md", outcome: "scope" });
+  ).resolves.toEqual({ draft: "/x/.ai/issues/a.md", outcome: "scope" });
 
-  expect(
+  await expect(
     summarizeAgentTask(
       { agent: "agent" },
       { brief: "Thoroughness: scoped", report: "Blocked: which owner?" },
-      parseBriefedIssue,
+      parseIssue,
     ),
-  ).toEqual({ outcome: "blocked" });
+  ).resolves.toEqual({ outcome: "blocked" });
 
-  expect(
-    summarizeAgentTask(
-      { agent: "main" },
-      { report: "Done." },
-      parseBriefedIssue,
-    ),
-  ).toEqual({});
+  await expect(
+    summarizeAgentTask({ agent: "main" }, { report: "Done." }, parseIssue),
+  ).resolves.toEqual({});
 });
 
 test("records no report for a transcript ending on a tool call", async () => {
@@ -631,9 +675,9 @@ test("records no report for a transcript ending on a tool call", async () => {
 
   expect(read.report).toBeUndefined();
 
-  expect(
-    summarizeAgentTask({ agent: "agent" }, read, parseBriefedIssue),
-  ).toEqual({
+  await expect(
+    summarizeAgentTask({ agent: "agent" }, read, parseIssue),
+  ).resolves.toEqual({
     outcome: "unreported",
   });
 });

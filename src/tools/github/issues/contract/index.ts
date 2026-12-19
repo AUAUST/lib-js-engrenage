@@ -46,15 +46,14 @@ export { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts"
 export { listLogLines } from "#tools/github/issues/contract/utils/listLogLines.ts";
 export { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
 export { listOwnReferences } from "#tools/github/issues/contract/utils/listOwnReferences.ts";
-export { parseBriefedIssue } from "#tools/github/issues/contract/utils/parseBriefedIssue.ts";
 export { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 export { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
 export { parseProvides } from "#tools/github/issues/contract/utils/parseProvides.ts";
 export { readApiRequest } from "#tools/github/issues/contract/utils/readApiRequest.ts";
 export { readAttachedValue } from "#tools/github/issues/contract/utils/readAttachedValue.ts";
 export { readFieldValues } from "#tools/github/issues/contract/utils/readFieldValues.ts";
+export { readIssueArgument } from "#tools/github/issues/contract/utils/readIssueArgument.ts";
 export { readIssueEndpoint } from "#tools/github/issues/contract/utils/readIssueEndpoint.ts";
-export { readIssueNumber } from "#tools/github/issues/contract/utils/readIssueNumber.ts";
 export { readPlanningLog } from "#tools/github/issues/contract/utils/readPlanningLog.ts";
 export { readRepositoryFlag } from "#tools/github/issues/contract/utils/readRepositoryFlag.ts";
 export { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag.ts";

@@ -225,14 +225,3 @@ entries:
       - "Closed blockers, survey 2026-12-09: #854 #808 #901 #714 #716 #385 #339 #218 #213 #284 #375"
       - "Outdated blocker, survey 2026-12-09: #105 #104 #80 #79 #22"
     created: 2026-12-10T22:16:34Z
-  - id: BL-297a57
-    title: planning issue commands accept different issue reference forms
-    sites:
-      - src/tools/github/issues
-    want: "every planning issue command accepts each form the others and the brief Issue: line use"
-    facts:
-      - "planning issue check and publish take #123 or a draft stem; read and claim take 123 or toolkit.124 (--help at 0601499a5)"
-      - "briefs write Issue: <owner>/<repo>#<n> (shared/dispatching.md › Brief content)"
-    leads:
-      - "shopify FR-ebc3e0 (8 taps): check rejected owner/repo#n, agents reran with #n"
-    created: 2026-12-19T16:41:52Z

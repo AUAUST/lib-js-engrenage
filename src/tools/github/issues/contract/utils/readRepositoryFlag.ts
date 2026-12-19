@@ -1,7 +1,6 @@
+import { parseRepository } from "#foundation/references";
 import { readShellLiteral, type ShellWord } from "#foundation/shell";
 import { readShellFlag } from "#tools/github/issues/contract/utils/readShellFlag.ts";
-
-const repositoryPattern = /([\w.-]+\/[\w.-]+)$/;
 
 export function readRepositoryFlag(
   words: readonly ShellWord[],
@@ -11,7 +10,5 @@ export function readRepositoryFlag(
     readShellFlag(words, ["--repo", "-R"], valueFlags),
   );
 
-  return repository === undefined
-    ? undefined
-    : repositoryPattern.exec(repository)?.[1];
+  return repository === undefined ? undefined : parseRepository(repository);
 }

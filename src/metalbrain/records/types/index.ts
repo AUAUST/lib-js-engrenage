@@ -15,7 +15,6 @@ export type * from "#metalbrain/records/types/RecordLocation.ts";
 export type * from "#metalbrain/records/types/RecordPeriod.ts";
 export type * from "#metalbrain/records/types/RecordQuery.ts";
 export type * from "#metalbrain/records/types/RecordSearch.ts";
-export type * from "#metalbrain/records/types/RecordSiteContext.ts";
 export type * from "#metalbrain/records/types/RecordSiteRelocation.ts";
 export type * from "#metalbrain/records/types/RecordTap.ts";
 export type * from "#metalbrain/records/types/RecordValues.ts";

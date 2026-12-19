@@ -7,7 +7,7 @@ import {
 import { settleChanges } from "#project/sync";
 import {
   createCitationPolicy,
-  createRecordSiteContext,
+  createReferenceContext,
   resolveRecordWriteOptions,
 } from "#tools/metalbrain";
 import { loadRunConfig } from "#tools/nexus";
@@ -35,7 +35,7 @@ export default async function (
           config.context.filesystem,
           createCitationPolicy(config),
           sites,
-          createRecordSiteContext(config),
+          createReferenceContext(config.context.root, () => config),
         ),
       },
       unset,

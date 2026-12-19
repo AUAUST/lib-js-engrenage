@@ -2,5 +2,6 @@
 
 export type * from "#foundation/references/types/DraftReference.ts";
 export type * from "#foundation/references/types/IssueReference.ts";
+export type * from "#foundation/references/types/ReferenceContext.ts";
 export type * from "#foundation/references/types/RegisteredRepository.ts";
 export type * from "#foundation/references/types/WorkReference.ts";

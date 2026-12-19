@@ -1,28 +1,17 @@
+import {
+  locateIssue,
+  parseIssueReference,
+  parseRepository,
+  renderReference,
+  type ReferenceContext,
+} from "#foundation/references";
+import { describeThrown } from "#foundation/thrown";
 import { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { CitationPolicy } from "#metalbrain/records/ports";
-import type { RecordSiteContext } from "#metalbrain/records/types";
 
-const owner = String.raw`[A-Za-z\d](?:[A-Za-z\d-]*[A-Za-z\d])?`;
-
-const name = String.raw`[\w.-]+`;
-
-const repositoryPattern = new RegExp(`^(${owner}/${name})$`, "u");
-
-const issuePattern = new RegExp(
-  String.raw`^(${owner}/${name})?#([1-9]\d*)$`,
-  "u",
-);
-
-const shortIssuePattern = /^([a-z\d][a-z\d-]*)\.([1-9]\d*)$/u;
-
-const urlPattern = new RegExp(
-  String.raw`^https://github\.com/(${owner}/${name})(?:/issues/([1-9]\d*))?/?$`,
-  "u",
-);
-
-const forms = "`<path>`, `<path>:<line>`, `<path>:<start>-<end>`, `#<n>`, `<repo>.<n>`, `<owner>/<repo>#<n>`, `<owner>/<repo>` or a GitHub issue or repository URL";
+const forms = "`<path>`, `<path>:<line>`, `<path>:<start>-<end>`, any issue reference, such as `<n>`, `<repo>.<n>` or `<owner>/<repo>#<n>`, or `<owner>/<repo>` or its GitHub URL";
 
 async function resolvePath(
   filesystem: Filesystem,
@@ -59,31 +48,23 @@ async function resolvePath(
 
 async function resolveIssue(
   site: string,
-  context: RecordSiteContext | undefined,
+  context: ReferenceContext | undefined,
 ) {
-  const issue = issuePattern.exec(site);
+  const reference = parseIssueReference(site);
 
-  if (issue !== null) {
-    const [, qualified, number] = issue;
-
-    const repository = qualified ?? (await context?.repository());
-
-    if (repository === undefined) {
-      throw new Error(
-        `site \`${site}\` names an issue of no known current repository: write it as \`<owner>/<repo>${site}\``,
-      );
-    }
-
-    return `${repository}#${number}`;
-  }
-
-  const short = shortIssuePattern.exec(site);
-
-  if (short === null) {
+  if (reference === undefined) {
     return;
   }
 
-  const [, alias = "", number] = short;
+  const { repository, number } = reference;
+
+  const full = repository === undefined
+    ? undefined
+    : parseRepository(repository);
+
+  if (full !== undefined) {
+    return renderReference({ repository: full, number });
+  }
 
   if (context === undefined) {
     throw new Error(
@@ -91,29 +72,18 @@ async function resolveIssue(
     );
   }
 
-  const registry = await context.registry();
-
-  const repository = registry.get(alias);
-
-  if (repository === undefined) {
+  try {
+    return renderReference(await locateIssue(reference, context));
+  } catch (error) {
     throw new Error(
-      `site \`${site}\` names the unregistered repository \`${alias}\`: write it as \`<owner>/<repo>#${number}\`; registered: ${[...registry.keys()].join(", ") || "none"}`,
+      `site \`${site}\`, written in full as \`<owner>/<repo>#${number}\`: ${describeThrown(error)}`,
+      { cause: error },
     );
   }
-
-  return `${repository}#${number}`;
 }
 
 async function resolveRepository(filesystem: Filesystem, site: string) {
-  const url = urlPattern.exec(site);
-
-  if (url !== null) {
-    const [, repository, number] = url;
-
-    return number === undefined ? repository : `${repository}#${number}`;
-  }
-
-  const [, repository] = repositoryPattern.exec(site) ?? [];
+  const repository = parseRepository(site);
 
   const [first = ""] = site.split("/");
 
@@ -126,7 +96,7 @@ async function resolveRepository(filesystem: Filesystem, site: string) {
  * The canonical form of a record site: a path as given; an issue as
  * `<owner>/<repo>#<n>`; a repository as `<owner>/<repo>`. An existing path wins;
  * `<owner>/<repo>` names a repository only when no root entry is named `<owner>`.
- * Short issue forms need `context`.
+ * Issue forms without a full repository need `context`.
  *
  * @throws {Error} When the site fits no form or names nothing that resolves.
  */
@@ -134,7 +104,7 @@ export async function resolveRecordSite(
   filesystem: Filesystem,
   citations: Pick<CitationPolicy, "isLasting">,
   site: string,
-  context?: RecordSiteContext,
+  context?: ReferenceContext,
 ): Promise<string> {
   const resolved = (
     (await resolvePath(filesystem, citations, site)) ??

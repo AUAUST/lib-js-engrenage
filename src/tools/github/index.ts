@@ -17,7 +17,6 @@ export {
   formatIssueCheck,
   formatIssueTreeCheck,
   isBlockingFinding,
-  parseBriefedIssue,
   parseGithubCommand,
   parseIssueBody,
   readGithubBody,

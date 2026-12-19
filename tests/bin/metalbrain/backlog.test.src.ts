@@ -142,6 +142,8 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       }),
     );
 
+    project.write("7", "");
+
     const { messages } = await runCommand(
       "backlog",
       backlog,
@@ -149,7 +151,7 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       "tools",
       "Sited claim",
       "--sites",
-      "src,src/a.ts:2-4,#12,project.13,acme/other#14,https://github.com/acme/other/issues/15,https://github.com/acme/other",
+      "src,src/a.ts:2-4,7,12,#12,project.13,acme/other#14,https://github.com/acme/other/issues/15,https://github.com/acme/other",
     );
 
     const id = messages.at(-1)?.text ?? "";
@@ -161,6 +163,8 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       sites: [
         "src",
         "src/a.ts:2-4",
+        "7",
+        "acme/project#12",
         "acme/project#12",
         "acme/project#13",
         "acme/other#14",
@@ -208,7 +212,7 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
         "unknown.3",
       ),
     ).rejects.toThrow(
-      "site `unknown.3` names the unregistered repository `unknown`",
+      "site `unknown.3`, written in full as `<owner>/<repo>#3`: Unknown repository `unknown`",
     );
 
     await expect(
