@@ -1,31 +1,31 @@
 import { splitSections, stripCode, stripComments } from "#foundation/markdown";
+import { parseIssueReference } from "#foundation/references";
+import { textReferenceSource } from "#foundation/references/constants";
 import {
   partSeparator,
-  qualifiedReferenceSource,
   roadmapSection,
 } from "#tools/github/issues/contract/constants";
 import { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
 import { stripExternalWriteMarker } from "#tools/github/issues/contract/utils/stripExternalWriteMarker.ts";
 import type { ParsedIssueBody } from "#tools/github/issues/contract/types";
 
-const headerPattern = new RegExp(`^${qualifiedReferenceSource}`);
-const chainPattern = new RegExp(qualifiedReferenceSource, "g");
-
-const roadmapReferencePattern = new RegExp(
-  String.raw`(?<![\w/&])${qualifiedReferenceSource}\b`,
-  "g",
-);
-
-const referencePattern = /(?<![\w/&])#(\d+)\b/g;
+const headerPattern = new RegExp(`^(?:${textReferenceSource})`);
+const referencePattern = new RegExp(textReferenceSource, "g");
 
 const roadmapLinePattern = new RegExp(
-  String.raw`^${qualifiedReferenceSource}(?::\s*(.*))?$`,
+  String.raw`^(?:${textReferenceSource})(?::\s*(?<rest>.*))?$`,
 );
 
 const sectionLinkPattern = /^\[(.*)\]\(#[^)]*\)$/;
 
-function toLocation([, repository, number]: RegExpMatchArray) {
-  return { repository, number: Number(number) };
+function findReferences(text: string) {
+  return [...text.matchAll(referencePattern)]
+    .filter(([match]) => !match.startsWith("#{"))
+    .map(([match]) => parseIssueReference(match))
+    .filter((parsed) => parsed !== undefined)
+    .map(({ repository, number }) => {
+      return { repository, number };
+    });
 }
 
 function parseSectionNames(text: string) {
@@ -49,7 +49,7 @@ function parseHeader(line: string): ParsedIssueBody["header"] {
   const gist = text.slice(colon + 1).trim();
 
   return {
-    ancestors: [...ancestors.matchAll(chainPattern)].map(toLocation),
+    ancestors: findReferences(ancestors),
     sections: colon === -1 ? [] : parseSectionNames(text.slice(0, colon)),
     gist: gist === "" ? undefined : gist,
   };
@@ -67,20 +67,12 @@ function readSections(body: string) {
   });
 }
 
-function findReferences(text: string) {
-  return [
-    ...new Set(
-      [...stripCode(text).matchAll(referencePattern)].map(([, number]) => {
-        return Number(number);
-      }),
-    ),
-  ];
-}
-
 function parseRoadmapLine(text: string) {
   const [first = ""] = text.split("\n");
 
-  const rest = roadmapLinePattern.exec(first.trim())?.[3]?.trim() ?? "";
+  const rest = (
+    roadmapLinePattern.exec(first.trim())?.groups?.rest?.trim() ?? ""
+  );
 
   const separator = rest.lastIndexOf(partSeparator);
 
@@ -111,15 +103,12 @@ export function parseIssueBody(body: string): ParsedIssueBody {
     roadmap: roadmap === undefined
       ? []
       : parseIssueList(roadmap.content).items.flatMap((text) => {
-          return [...stripCode(text).matchAll(roadmapReferencePattern)]
+          return findReferences(stripCode(text))
             .slice(0, 1)
-            .map((match) => {
-              return {
-                ...toLocation(match),
-                ...parseRoadmapLine(text),
-              };
+            .map((reference) => {
+              return { ...reference, ...parseRoadmapLine(text) };
             });
         }),
-    references: findReferences(body),
+    references: findReferences(stripCode(body)),
   };
 }

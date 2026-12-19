@@ -6,6 +6,7 @@ import type {
   PublishedDraft,
 } from "#tools/github/issues/drafts/types";
 
+// @debt a text field holding `#{…}` publishes it as written, unchecked, where titles, bodies, gists and `resplit` reasons render theirs
 function readFieldValue(value: unknown): FieldValue {
   if (isString(value) || isNumber(value)) {
     return value;

@@ -1516,6 +1516,171 @@ Follows #{app.7}.
     );
   });
 
+  test("reads every reference form in manifests and texts, links and renders each canonically", async () => {
+    const root = createProject({
+      ".ai/issues/new-tree.draft.md": `---
+title: Tree after https://github.com/AUAUST/app/issues/12
+type: Plan
+subIssues:
+  - ref: leaf
+    gist: "After #{toolkit.45}"
+    sections: []
+  - ref: toolkit.45
+    gist: "The port"
+    sections: []
+---
+
+## Compass
+
+See AUAUST/toolkit#45, other/lib#3 and [this](https://github.com/AUAUST/app/issues/12).
+
+## Decisions
+
+- d
+
+## Done when
+
+- d
+`,
+      ".ai/issues/new-leaf.draft.md": `---
+title: Leaf
+type: Task
+Nature: Feature
+blockedBy: [12, "https://github.com/AUAUST/app/issues/13"]
+---
+
+Compass: the leaf
+
+## Context
+
+c
+
+## Done when
+
+- Done.
+
+## Tests
+
+- t → passes
+`,
+    });
+
+    const port = findIssue(45, "toolkit");
+
+    port.body = port.body.replace(foreignTests, "");
+
+    await claimIssues(await loadConfig(root), ["AUAUST/toolkit#45"]);
+
+    const config = await loadConfig(root);
+
+    await expect(
+      checkIssues(config, citeAnything, ["tree", "leaf"], "worker"),
+    ).resolves.toMatchObject({ passed: true });
+
+    await expect(
+      publishIssues(config, citeAnything, ["tree", "leaf", "toolkit.45"]),
+    ).resolves.toMatchObject({ passed: true });
+
+    const tree = findIssue(14);
+
+    expect(tree).toMatchObject({
+      title: "Tree after #12",
+      subIssues: [15],
+      toolkitSubIssues: [45],
+    });
+
+    expect(tree.body).toContain(
+      "See AUAUST/toolkit#45, other/lib#3 and [this](https://github.com/AUAUST/app/issues/12).",
+    );
+
+    expect(tree.body).toContain("1. #15: After AUAUST/toolkit#45");
+    expect(tree.body).toContain("2. AUAUST/toolkit#45: The port");
+
+    expect(
+      requests.filter((request) => {
+        return (
+          request === "POST /repos/AUAUST/app/issues/15/dependencies/blocked_by"
+        );
+      }),
+    ).toHaveLength(2);
+  });
+
+  test("reads a claimed child respelled as its URL as unchanged", async () => {
+    const root = createProject({});
+
+    await claimIssues(await loadConfig(root), ["10"]);
+
+    const config = await loadConfig(root);
+
+    await config.context.filesystem.write(
+      ".ai/issues/10.draft.md",
+      read(root, "10.draft.md").replace(
+        '"#12"',
+        "https://github.com/AUAUST/app/issues/12",
+      ),
+    );
+
+    await config.context.filesystem.flush();
+
+    findIssue(10).body = planBody.replace("the task", "the edited task");
+
+    await expect(
+      publishIssues(await loadConfig(root), citeAnything, ["10"]),
+    ).resolves.toMatchObject({ passed: true });
+
+    expect(findIssue(10).body).toContain("2. #12: the edited task");
+  });
+
+  test("refuses an unregistered name in a gist and notes a reference in a code span", async () => {
+    const root = createProject({
+      ".ai/issues/new-tree.draft.md": `---
+title: Tree
+type: Plan
+subIssues:
+  - ref: 12
+    gist: "After #{unknown.1}"
+    sections: []
+  - ref: other/lib#3
+    gist: "Outside"
+    sections: []
+---
+
+## Compass
+
+See \`#{unknown.2}\`.
+
+## Decisions
+
+- d
+
+## Done when
+
+- d
+`,
+    });
+
+    const config = await loadConfig(root);
+
+    const {
+      lines,
+      passed,
+    } = await checkIssues(config, citeAnything, ["tree"], "worker");
+
+    expect(passed).toBe(false);
+
+    for (const part of [
+      "`#{unknown.1}`: Unknown repository `unknown`; registered: app (",
+      "`other/lib#3`: Unknown repository `other/lib`",
+      "info: `#{unknown.2}` is in a code span",
+    ]) {
+      expect(lines).toContainEqual(expect.stringContaining(part));
+    }
+
+    await expect(
+      publishIssues(config, citeAnything, ["tree"]),
+    ).resolves.toMatchObject({ passed: false });
+  });
+
   test("lists the registered names for an unknown repository", async () => {
     const root = createProject({
       ".ai/issues/new-lost.draft.md": `---

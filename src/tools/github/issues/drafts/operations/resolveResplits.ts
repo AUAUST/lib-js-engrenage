@@ -4,7 +4,7 @@ import { toDraftReference } from "#foundation/references";
 import { resplitLog } from "#tools/github/issues/contract/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
-import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
+import { resolveReferenceStem } from "#tools/github/issues/drafts/utils/resolveReferenceStem.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type {
@@ -15,11 +15,11 @@ import type {
 
 function createChangeFinder({ drafts, context }: Publication) {
   function normalize(reference: string) {
-    return toDraftReference(resolveIssueStem(reference, context));
+    return toDraftReference(resolveReferenceStem(reference, context));
   }
 
   function toReference(location: IssueLocation) {
-    return toDraftReference(toLocalStem(location, context.repository, context));
+    return toDraftReference(toLocalStem(location, context));
   }
 
   const listings = drafts

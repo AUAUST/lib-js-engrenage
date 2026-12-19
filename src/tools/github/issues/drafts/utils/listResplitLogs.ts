@@ -2,6 +2,7 @@ import { renderReference } from "#foundation/references";
 import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import { resplitLog } from "#tools/github/issues/contract/constants";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+import { renderDraftReferences } from "#tools/github/issues/drafts/utils/renderDraftReferences.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import type {
   DraftsContext,
@@ -28,7 +29,12 @@ export function listResplitLogs(
       plans.push(entry);
     }
 
-    const text = reason.trim().replaceAll(/\s+/g, " ");
+    const text = renderDraftReferences(
+      reason.trim().replaceAll(/\s+/g, " "),
+      location.repository,
+      context,
+      numbers,
+    );
 
     const references = entry.reasons.get(text) ?? [];
 

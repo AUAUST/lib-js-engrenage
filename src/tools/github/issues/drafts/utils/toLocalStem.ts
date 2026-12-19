@@ -1,29 +1,18 @@
-import { findShortName } from "#foundation/references";
+import { findIssueStem } from "#tools/github/issues/reads";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 export function toLocalStem(
-  { repository, number }: IssueLocation,
-  source: string | undefined,
+  location: IssueLocation,
   context: Pick<DraftsContext, "repository" | "registry">,
 ): string {
-  const current = context.repository?.toLowerCase();
+  const stem = findIssueStem(location, context);
 
-  if (
-    current !== undefined &&
-    repository.toLowerCase() === current &&
-    source?.toLowerCase() === current
-  ) {
-    return String(number);
-  }
-
-  const short = findShortName(repository, context.registry);
-
-  if (short === undefined) {
+  if (stem === undefined) {
     throw new Error(
-      `${repository}#${number} is in a repository that is not registered: add it to \`github.repositories\``,
+      `${location.repository}#${location.number} is in a repository that is not registered: add it to \`github.repositories\``,
     );
   }
 
-  return `${short}.${number}`;
+  return stem;
 }

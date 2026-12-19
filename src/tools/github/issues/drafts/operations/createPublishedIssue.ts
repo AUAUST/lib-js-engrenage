@@ -5,14 +5,15 @@ import { isString } from "@auaust/toolkit";
 
 import { replaceOutsideCode } from "#foundation/markdown";
 import { validate } from "#foundation/options";
-import { toDraftReference } from "#foundation/references";
+import { parseWorkReference } from "#foundation/references";
+import { textReferenceSource } from "#foundation/references/constants";
 import { splitRepository } from "#tools/github/issues/api";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";
 import { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetchedIssue.ts";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest.ts";
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
+import { toLocalReference } from "#tools/github/issues/drafts/utils/toLocalReference.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import { locateDraft, resolveStem } from "#tools/github/issues/reads";
 import type { FetchedIssue } from "#tools/github/issues/contract";
@@ -37,7 +38,7 @@ function rewriteReference(
   to: string,
 ) {
   function names(reference: string) {
-    const parsed = parseReference(reference);
+    const parsed = parseWorkReference(reference);
 
     return (
       parsed?.kind === "draft" && resolveStem(parsed, context).stem === stem
@@ -45,9 +46,13 @@ function rewriteReference(
   }
 
   function rewrite(text: string) {
-    return replaceOutsideCode(text, /#\{[^{}\s]+\}/g, (match) => {
-      return names(match) ? to : match;
-    });
+    return replaceOutsideCode(
+      text,
+      new RegExp(textReferenceSource, "g"),
+      (match) => {
+        return names(match) ? to : match;
+      },
+    );
   }
 
   visit(draft.draft.manifest, {
@@ -94,7 +99,7 @@ export async function createPublishedIssue(
     number: data.number,
   };
 
-  const stem = toLocalStem(location, context.repository, context);
+  const stem = toLocalStem(location, context);
 
   numbers.set(draft.stem, location);
 
@@ -104,7 +109,12 @@ export async function createPublishedIssue(
   });
 
   for (const other of drafts) {
-    rewriteReference(other, context, draft.stem, toDraftReference(stem));
+    rewriteReference(
+      other,
+      context,
+      draft.stem,
+      toLocalReference(location, other.access.repository, context),
+    );
   }
 
   await filesystem.remove(locateDraft(draft.stem));

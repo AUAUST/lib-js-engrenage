@@ -121,7 +121,34 @@ describe("parseIssueBody", () => {
       "Tests",
     ]);
 
-    expect(parsed.references).toEqual([10, 11]);
+    expect(parsed.references).toEqual([
+      { repository: undefined, number: 10 },
+      { repository: undefined, number: 11 },
+    ]);
+  });
+
+  test("reads URLs in the header chain and the Roadmap", () => {
+    const url = "https://github.com/o/app/issues";
+    const body = `${url}/1 › o/lib#2 · Compass: gist\n\n## Roadmap\n\n1. ${url}/3: the step · Compass`;
+
+    expect(parseIssueBody(body)).toMatchObject({
+      header: {
+        ancestors: [
+          { repository: "o/app", number: 1 },
+          { repository: "o/lib", number: 2 },
+        ],
+      },
+      roadmap: [
+        {
+          repository: "o/app",
+          number: 3,
+          gist: "the step",
+          sections: ["Compass"],
+        },
+      ],
+    });
+
+    expect(stripHeaderChain(body)).toMatch(/^Compass: gist/u);
   });
 
   test("reads the header past an external write marker", () => {

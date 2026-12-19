@@ -93,6 +93,18 @@ test("textReferenceSource finds the marked forms, each read by the parser", () =
   );
 });
 
+test("textReferenceSource leaves link destinations and finds every brace", () => {
+  const url = "https://github.com/a/b/issues/3";
+
+  const text = `[x](${url}) <${url}>\n[y]: ${url}\nx#{new-foo} #{new-} #{}`;
+
+  expect(text.match(new RegExp(textReferenceSource, "g"))).toEqual([
+    "#{new-foo}",
+    "#{new-}",
+    "#{}",
+  ]);
+});
+
 test("parseRepository reads full names, URLs and remotes, never short names", () => {
   for (const value of [
     "AUAUST/toolkit",

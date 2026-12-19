@@ -1,4 +1,4 @@
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
+import { parseWorkReference } from "#foundation/references";
 import { resolveStem } from "#tools/github/issues/reads";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
@@ -8,7 +8,7 @@ export function resolveIssueLocation(
   context: Pick<DraftsContext, "repository" | "registry">,
   numbers: ReadonlyMap<string, IssueLocation>,
 ): IssueLocation {
-  const parsed = parseReference(reference);
+  const parsed = parseWorkReference(reference);
 
   if (parsed === undefined) {
     throw new Error(`${reference} is not a reference`);

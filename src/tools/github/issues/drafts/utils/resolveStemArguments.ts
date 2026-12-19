@@ -1,9 +1,9 @@
 import { describeThrown } from "#foundation/thrown";
-import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument.ts";
+import { resolveReferenceStem } from "#tools/github/issues/drafts/utils/resolveReferenceStem.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
 /**
- * The stem each of a command's arguments names, as `resolveStemArgument` reads
+ * The stem each of a command's arguments names, as `resolveReferenceStem` reads
  * it, each named once, and one line per argument naming none.
  */
 export function resolveStemArguments(
@@ -15,7 +15,7 @@ export function resolveStemArguments(
 
   for (const value of values) {
     try {
-      stems.add(resolveStemArgument(value, context));
+      stems.add(resolveReferenceStem(value, context));
     } catch (error) {
       lines.push(`${value}: ${describeThrown(error)}`);
     }

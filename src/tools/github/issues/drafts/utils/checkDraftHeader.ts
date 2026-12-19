@@ -1,3 +1,4 @@
+import { textReferenceSource } from "#foundation/references/constants";
 import {
   renderHeader,
   type IssueContract,
@@ -6,6 +7,8 @@ import {
 import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
 import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
 
+const leadingReference = new RegExp(`^(?:${textReferenceSource})`);
+
 export function checkDraftHeader(
   body: string,
   contract: IssueContract | undefined,
@@ -13,7 +16,7 @@ export function checkDraftHeader(
 ): IssueFinding[] {
   const header = readDraftHeader(body);
 
-  if (header !== undefined && /^#(?:\d|\{)/.test(header)) {
+  if (header !== undefined && leadingReference.test(header)) {
     return [
       {
         rule: "header",

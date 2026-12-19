@@ -1,4 +1,8 @@
-import { renderReference, toDraftReference } from "#foundation/references";
+import {
+  parseWorkReference,
+  renderReference,
+  toDraftReference,
+} from "#foundation/references";
 import { readApiRepository, splitRepository } from "#tools/github/issues/api";
 import {
   fetchIssueParent,
@@ -7,10 +11,9 @@ import {
 } from "#tools/github/issues/contract";
 import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
-import { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
+import { resolveReferenceStem } from "#tools/github/issues/drafts/utils/resolveReferenceStem.ts";
 import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 import { resolveStem } from "#tools/github/issues/reads";
 import type {
@@ -28,7 +31,7 @@ async function listDescendants(
   const found = new Map<string, IssueLocation>();
 
   const pending = [...references].flatMap((reference): IssueLocation[] => {
-    const parsed = parseReference(reference);
+    const parsed = parseWorkReference(reference);
 
     return parsed?.kind === "issue"
       ? [
@@ -45,7 +48,7 @@ async function listDescendants(
     location !== undefined;
     location = pending.pop()
   ) {
-    const stem = toLocalStem(location, context.repository, context);
+    const stem = toLocalStem(location, context);
 
     if (found.has(stem)) {
       continue;
@@ -121,7 +124,7 @@ async function checkPlanParent(
     return [];
   }
 
-  const stem = toLocalStem(parent, context.repository, context);
+  const stem = toLocalStem(parent, context);
 
   const { type } = await lookup.find(parent);
 
@@ -139,7 +142,7 @@ export async function resolvePublishedAncestors(
   const { drafts, context } = publication;
 
   function normalize(reference: string) {
-    return toDraftReference(resolveIssueStem(reference, context));
+    return toDraftReference(resolveReferenceStem(reference, context));
   }
 
   const byReference = new Map(
@@ -175,9 +178,7 @@ export async function resolvePublishedAncestors(
     remoteChains.set(
       draft,
       chain.map((ancestor) => {
-        return toDraftReference(
-          toLocalStem(ancestor, context.repository, context),
-        );
+        return toDraftReference(toLocalStem(ancestor, context));
       }),
     );
   }
@@ -249,9 +250,7 @@ export async function resolvePublishedAncestors(
 
     const allAttached = new Set(
       (draft.remote?.subIssues ?? []).map((child) => {
-        return toDraftReference(
-          toLocalStem(child, context.repository, context),
-        );
+        return toDraftReference(toLocalStem(child, context));
       }),
     );
 

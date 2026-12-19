@@ -14,6 +14,7 @@ import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueSha
 import { hasSection } from "#tools/github/issues/contract/utils/hasSection.ts";
 import { isModelSection } from "#tools/github/issues/contract/utils/isModelSection.ts";
 import { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
+import { listOwnReferences } from "#tools/github/issues/contract/utils/listOwnReferences.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 import { parseProvides } from "#tools/github/issues/contract/utils/parseProvides.ts";
 import type {
@@ -142,7 +143,7 @@ async function findMissing(
   const unknown = new Map<string, Set<number>>();
 
   for (const { location, parsed } of placed) {
-    for (const number of parsed.references) {
+    for (const number of listOwnReferences(parsed, location.repository)) {
       const reference = { repository: location.repository, number };
 
       if (known.has(toKey(reference))) {
@@ -280,7 +281,10 @@ export async function checkIssueTree(
                   contractNames: access.contractNames,
                   parsed,
                   ancestors: chain,
-                  missingReferences: listMissing(location, parsed.references),
+                  missingReferences: listMissing(
+                    location,
+                    listOwnReferences(parsed, location.repository),
+                  ),
                   commits,
                   // @debt `checkIssueReadiness` skips prerequisites, the header chain and missing references for a debugger outside dispatch, so the walk passes `dispatch` for a debugger leaf to match the hook; readiness could take the checks it runs apart from the audience.
                   dispatch: audience === "debugger",
@@ -296,7 +300,10 @@ export async function checkIssueTree(
                   missingReferences(ancestor) {
                     return listMissing(
                       ancestor,
-                      parseIssueBody(ancestor.body).references,
+                      listOwnReferences(
+                        parseIssueBody(ancestor.body),
+                        ancestor.repository,
+                      ),
                     );
                   },
                 },

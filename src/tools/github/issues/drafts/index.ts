@@ -28,22 +28,27 @@ export { createIssueLookup } from "#tools/github/issues/drafts/factories/createI
 // @end
 
 // @barrel utils
+export { canonicalizeManifest } from "#tools/github/issues/drafts/utils/canonicalizeManifest.ts";
 export { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody.ts";
 export { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader.ts";
+export { checkDraftReferences } from "#tools/github/issues/drafts/utils/checkDraftReferences.ts";
 export { checkDrafts } from "#tools/github/issues/drafts/utils/checkDrafts.ts";
 export { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft.ts";
 export { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
 export { findBlockersField } from "#tools/github/issues/drafts/utils/findBlockersField.ts";
 export { findCycles } from "#tools/github/issues/drafts/utils/findCycles.ts";
 export { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
+export { findReferenceStem } from "#tools/github/issues/drafts/utils/findReferenceStem.ts";
 export { findTypeNodeId } from "#tools/github/issues/drafts/utils/findTypeNodeId.ts";
 export { insertSection } from "#tools/github/issues/drafts/utils/insertSection.ts";
 export { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem.ts";
 export { isExternalWrite } from "#tools/github/issues/drafts/utils/isExternalWrite.ts";
+export { isForeignReference } from "#tools/github/issues/drafts/utils/isForeignReference.ts";
 export { listBodyLogs } from "#tools/github/issues/drafts/utils/listBodyLogs.ts";
 export { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 export { listExternalWriteLogs } from "#tools/github/issues/drafts/utils/listExternalWriteLogs.ts";
 export { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions.ts";
+export { listManifestTexts } from "#tools/github/issues/drafts/utils/listManifestTexts.ts";
 export { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues.ts";
 export { listResplitLogs } from "#tools/github/issues/drafts/utils/listResplitLogs.ts";
 export { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
@@ -51,18 +56,17 @@ export { locateFetchedIssue } from "#tools/github/issues/drafts/utils/locateFetc
 export { mergeDraftBody } from "#tools/github/issues/drafts/utils/mergeDraftBody.ts";
 export { mergeDraftManifest } from "#tools/github/issues/drafts/utils/mergeDraftManifest.ts";
 export { noteUncheckedProvides } from "#tools/github/issues/drafts/utils/noteUncheckedProvides.ts";
-export { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 export { readDraftHeader } from "#tools/github/issues/drafts/utils/readDraftHeader.ts";
 export { readIssueManifest } from "#tools/github/issues/drafts/utils/readIssueManifest.ts";
 export { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
 export { renderDraftReferences } from "#tools/github/issues/drafts/utils/renderDraftReferences.ts";
 export { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
-export { resolveIssueStem } from "#tools/github/issues/drafts/utils/resolveIssueStem.ts";
 export { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
-export { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument.ts";
+export { resolveReferenceStem } from "#tools/github/issues/drafts/utils/resolveReferenceStem.ts";
 export { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
 export { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
 export { toDraftBody } from "#tools/github/issues/drafts/utils/toDraftBody.ts";
+export { toLocalReference } from "#tools/github/issues/drafts/utils/toLocalReference.ts";
 export { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
 // @end
 

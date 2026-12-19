@@ -20,5 +20,8 @@ export interface ParsedIssueBody {
     readonly gist: string;
     readonly sections: readonly string[];
   }[];
-  readonly references: readonly number[];
+  readonly references: readonly {
+    readonly repository: string | undefined;
+    readonly number: number;
+  }[];
 }

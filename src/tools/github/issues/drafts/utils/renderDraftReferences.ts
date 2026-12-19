@@ -1,5 +1,7 @@
 import { replaceOutsideCode } from "#foundation/markdown";
-import { renderReference } from "#foundation/references";
+import { parseWorkReference, renderReference } from "#foundation/references";
+import { textReferenceSource } from "#foundation/references/constants";
+import { isForeignReference } from "#tools/github/issues/drafts/utils/isForeignReference.ts";
 import { resolveIssueLocation } from "#tools/github/issues/drafts/utils/resolveIssueLocation.ts";
 import type { IssueLocation } from "#tools/github/issues/contract";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
@@ -12,12 +14,16 @@ export function renderDraftReferences(
 ): string {
   return replaceOutsideCode(
     text,
-    /(?<![\w/&])#\d+\b|#\{[^{}\s]+\}/g,
+    new RegExp(textReferenceSource, "g"),
     (match) => {
-      return renderReference(
-        resolveIssueLocation(match, context, numbers),
-        target,
-      );
+      const parsed = parseWorkReference(match);
+
+      return parsed !== undefined && isForeignReference(parsed, context)
+        ? match
+        : renderReference(
+            resolveIssueLocation(match, context, numbers),
+            target,
+          );
     },
   );
 }

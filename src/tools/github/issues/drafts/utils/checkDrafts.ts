@@ -1,12 +1,8 @@
 import { getDotPath, safeParse } from "valibot";
 
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
-import { assemble } from "@auaust/toolkit/array";
 
-import { stripCode } from "#foundation/markdown";
 import { parseStem } from "#foundation/references";
-import { describeThrown } from "#foundation/thrown";
-import { splitRepository } from "#tools/github/issues/api";
 import {
   checkIssueSpec,
   checkNesting,
@@ -21,13 +17,14 @@ import {
 import { issueContracts } from "#tools/github/issues/contract/constants";
 import { checkDraftBody } from "#tools/github/issues/drafts/utils/checkDraftBody.ts";
 import { checkDraftHeader } from "#tools/github/issues/drafts/utils/checkDraftHeader.ts";
+import { checkDraftReferences } from "#tools/github/issues/drafts/utils/checkDraftReferences.ts";
 import { checkExternalDraft } from "#tools/github/issues/drafts/utils/checkExternalDraft.ts";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
 import { findCycles } from "#tools/github/issues/drafts/utils/findCycles.ts";
+import { findReferenceStem } from "#tools/github/issues/drafts/utils/findReferenceStem.ts";
 import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem.ts";
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { noteUncheckedProvides } from "#tools/github/issues/drafts/utils/noteUncheckedProvides.ts";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { resolveStem, resolveStemRepository } from "#tools/github/issues/reads";
 import type {
   Draft,
@@ -42,97 +39,6 @@ function listRelations({ subIssues = [], blockedBy = [] }: DraftManifest) {
     }),
     ...blockedBy,
   ];
-}
-
-function resolveReference(reference: string, context: DraftsContext) {
-  const parsed = parseReference(reference);
-
-  if (parsed === undefined) {
-    return;
-  }
-
-  try {
-    return { parsed, ...resolveStem(parsed, context) };
-  } catch (error) {
-    return {
-      parsed,
-      error: describeThrown(error),
-    };
-  }
-}
-
-function findTarget(reference: string, context: DraftsContext) {
-  const resolved = resolveReference(reference, context);
-
-  return resolved === undefined || "error" in resolved
-    ? undefined
-    : resolved.stem;
-}
-
-function checkReference(
-  reference: string,
-  stems: ReadonlySet<string>,
-  repository: string,
-  context: DraftsContext,
-): IssueFinding | undefined {
-  const resolved = resolveReference(reference, context);
-
-  if (resolved === undefined) {
-    return {
-      rule: "reference",
-      message: `\`${reference}\` is not a reference: write \`#123\`, \`#{new-<slug>}\`, \`#{<repo>.123}\` or \`#{<repo>.new-<slug>}\`.`,
-    };
-  }
-
-  if ("error" in resolved) {
-    return {
-      rule: "reference",
-      message: `\`${reference}\`: ${resolved.error}.`,
-    };
-  }
-
-  if (repository !== context.repository && /^#\d+$/.test(reference)) {
-    return {
-      rule: "bare-reference",
-      message: `\`${reference}\` is bare in a draft of ${repository}: write \`#{<repo>.${reference.slice(1)}}\` with the registered name of the issue's repository, ${repository}'s included.`,
-    };
-  }
-
-  if (resolved.parsed.kind === "draft" && !stems.has(resolved.stem)) {
-    return {
-      rule: "outside-draft",
-      message: `\`${reference}\` names the draft \`${resolved.stem}\`, outside the drafts it can resolve against: create it, or publish it with them.`,
-    };
-  }
-}
-
-function checkOwners(
-  manifest: DraftManifest,
-  repository: string,
-  context: DraftsContext,
-): IssueFinding[] {
-  const { owner } = splitRepository(repository);
-
-  return listDraftReferences(manifest.subIssues)
-    .map((reference) => {
-      return {
-        reference,
-        resolved: resolveReference(reference, context),
-      };
-    })
-    .filter(({ resolved }) => {
-      return (
-        resolved !== undefined &&
-        !("error" in resolved) &&
-        splitRepository(resolved.repository).owner !== owner
-      );
-    })
-    .map(({ reference }) => {
-      return {
-        rule: "sub-issue-owner",
-        message: `\`${reference}\` is in another owner's repository: GitHub links a sub-issue only within its parent's owner, ${owner}.`,
-      };
-    });
 }
 
 function findDraftRepository(stem: string, context: DraftsContext) {
@@ -191,7 +97,7 @@ function checkManifest(
 
   return {
     meaning,
-    findings: checkOwners(result.output, repository, context),
+    findings: [],
     manifest: result.output,
   };
 }
@@ -252,7 +158,10 @@ export function checkDrafts(
   const parents = new Map(
     [...described].flatMap(([stem, { manifest }]) => {
       return listDraftReferences(manifest?.subIssues).map((reference) => {
-        return [findTarget(reference, context) ?? reference, stem] as const;
+        return [
+          findReferenceStem(reference, context) ?? reference,
+          stem,
+        ] as const;
       });
     }),
   );
@@ -263,7 +172,7 @@ export function checkDrafts(
       manifest === undefined
         ? []
         : listRelations(manifest)
-            .map((reference) => findTarget(reference, context))
+            .map((reference) => findReferenceStem(reference, context))
             .filter((target): target is string => {
               return target !== undefined && stems.has(target);
             }),
@@ -314,17 +223,6 @@ export function checkDrafts(
 
     const repository = findDraftRepository(stem, context);
 
-    const references = assemble(
-      manifest !== undefined && listRelations(manifest),
-      [
-        ...stripCode(`${manifest?.title ?? ""}\n${draft.body}`).matchAll(
-          /#\{[^{}\s]*\}|(?<![\w/&])#\d+\b/g,
-        ),
-      ].map(([match]) => match),
-    );
-
-    const messages = new Set<string>();
-
     const parsed = parseIssueBody(draft.body);
 
     const { plan, above } = findPlan(stem);
@@ -363,19 +261,7 @@ export function checkDrafts(
         meaning === undefined ? undefined : issueContracts[meaning],
         parents.get(stem),
       ),
-      ...references
-        .map((reference) => {
-          return checkReference(reference, named, repository, context);
-        })
-        .filter((finding): finding is IssueFinding => {
-          if (finding === undefined || messages.has(finding.message)) {
-            return false;
-          }
-
-          messages.add(finding.message);
-
-          return true;
-        }),
+      ...checkDraftReferences(draft.body, manifest, named, repository, context),
     ]);
   }
 

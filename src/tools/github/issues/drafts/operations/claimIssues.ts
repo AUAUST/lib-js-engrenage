@@ -39,7 +39,7 @@ export async function claimIssues(
 
     return {
       ...location,
-      stem: toLocalStem(location, context.repository, context),
+      stem: toLocalStem(location, context),
     };
   });
 

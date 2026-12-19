@@ -7,6 +7,7 @@ import { checkIssueContract } from "#tools/github/issues/contract/utils/checkIss
 import { checkIssueReadiness } from "#tools/github/issues/contract/utils/checkIssueReadiness.ts";
 import { checkIssueSpec } from "#tools/github/issues/contract/utils/checkIssueSpec.ts";
 import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
+import { listOwnReferences } from "#tools/github/issues/contract/utils/listOwnReferences.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 import type {
   GithubIssue,
@@ -65,7 +66,10 @@ export async function checkIssue(
     chain.map((ancestor) => {
       return findMissingReferences(
         { ...access, repository: ancestor.repository },
-        parseIssueBody(ancestor.body).references.filter((reference) => {
+        listOwnReferences(
+          parseIssueBody(ancestor.body),
+          ancestor.repository,
+        ).filter((reference) => {
           return reference !== ancestor.number;
         }),
       );
@@ -111,7 +115,9 @@ export async function checkIssue(
 
   const missingReferences = await findMissingReferences(
     access,
-    parsed.references.filter((reference) => reference !== number),
+    listOwnReferences(parsed, repository).filter((reference) => {
+      return reference !== number;
+    }),
   );
 
   findings.push(

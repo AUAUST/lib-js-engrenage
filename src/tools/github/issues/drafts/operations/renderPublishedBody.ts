@@ -138,6 +138,12 @@ export async function renderPublishedBody(
     return {
       ...entry,
       ref: renderReference(location, access.repository),
+      gist: renderDraftReferences(
+        entry.gist,
+        access.repository,
+        context,
+        numbers,
+      ),
     };
   });
 

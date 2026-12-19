@@ -128,6 +128,7 @@ taps:
   - {id: FR-a8c97b, at: 2026-12-19T17:16:14Z, note: zsh equals-word hook}
   - {id: FR-a8c97b, at: 2026-12-19T17:30:20Z}
   - {id: FR-a8c97b, at: 2026-12-19T17:51:32Z, note: zsh = expansion in echo separator}
+  - {id: FR-10397a, at: 2026-12-19T19:43:46Z, note: src/foundation/references}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1759,3 +1760,13 @@ entries:
     tried: echo =====1258 between file excerpts
     stopped: the shell hook refused the whole command
     created: 2026-12-19T19:25:44Z
+  - id: FR-be39f6
+    subject: planning issue check default audience
+    tried: check on drafts of Problem issues without Fix
+    stopped: exit 1 as worker work; read the lines as ready for a debugger
+    created: 2026-12-19T19:43:37Z
+  - id: FR-4c3f4a
+    subject: renamed module barrel exports
+    tried: renaming a util and replacing its name across the domain, index included
+    stopped: duplicate export lines in the index made sync and lint refuse to run; removed them by hand
+    created: 2026-12-19T19:53:09Z

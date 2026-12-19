@@ -45,6 +45,7 @@ export { isModelSection } from "#tools/github/issues/contract/utils/isModelSecti
 export { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
 export { listLogLines } from "#tools/github/issues/contract/utils/listLogLines.ts";
 export { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
+export { listOwnReferences } from "#tools/github/issues/contract/utils/listOwnReferences.ts";
 export { parseBriefedIssue } from "#tools/github/issues/contract/utils/parseBriefedIssue.ts";
 export { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 export { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";

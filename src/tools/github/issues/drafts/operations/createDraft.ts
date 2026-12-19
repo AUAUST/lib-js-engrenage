@@ -18,10 +18,11 @@ import {
 import { headerPlaceholder } from "#tools/github/issues/drafts/constants";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/resolveDraftsContext.ts";
+import { findReferenceStem } from "#tools/github/issues/drafts/utils/findReferenceStem.ts";
 import { listManifestOptions } from "#tools/github/issues/drafts/utils/listManifestOptions.ts";
 import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
-import { resolveStemArgument } from "#tools/github/issues/drafts/utils/resolveStemArgument.ts";
+import { resolveReferenceStem } from "#tools/github/issues/drafts/utils/resolveReferenceStem.ts";
 import { locateDraft, resolveStemRepository } from "#tools/github/issues/reads";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
@@ -113,15 +114,17 @@ function findInsertion(
     return items.length;
   }
 
-  const reference = toDraftReference(resolveStemArgument(after, context));
+  const stem = resolveReferenceStem(after, context);
 
   const index = items.findIndex((item) => {
-    return readEntryReference(item) === reference;
+    return (
+      findReferenceStem(String(readEntryReference(item)), context) === stem
+    );
   });
 
   if (index === -1) {
     throw new Error(
-      `--after ${after}: ${reference} is not in \`subIssues\` of ${file}`,
+      `--after ${after}: ${toDraftReference(stem)} is not in \`subIssues\` of ${file}`,
     );
   }
 
@@ -144,7 +147,7 @@ async function listInParent(
     return;
   }
 
-  const file = locateDraft(resolveStemArgument(parent, context));
+  const file = locateDraft(resolveReferenceStem(parent, context));
 
   const draft = await readDraft(filesystem, file);
 

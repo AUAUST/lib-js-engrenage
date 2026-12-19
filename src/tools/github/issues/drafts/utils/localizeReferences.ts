@@ -1,53 +1,42 @@
 import { replaceOutsideCode } from "#foundation/markdown";
-import { findShortName, toDraftReference } from "#foundation/references";
-import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
+import { parseIssueReference } from "#foundation/references";
+import { textReferenceSource } from "#foundation/references/constants";
+import { isForeignReference } from "#tools/github/issues/drafts/utils/isForeignReference.ts";
+import { toLocalReference } from "#tools/github/issues/drafts/utils/toLocalReference.ts";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
 
-const referencePattern = /(?<![\w/.&-])(?:https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/(?:issues|pull)\/(\d+)(?![\w#/-])|([\w.-]+\/[\w.-]+)#(\d+)(?![\w#/-])|#(\d+)\b)/gi;
-
+/**
+ * `text` published in `source`, each reference to an issue of the current or a
+ * registered repository in its canonical form for a draft of `source`.
+ */
 export function localizeReferences(
   text: string,
   source: string | undefined,
   context: Pick<DraftsContext, "repository" | "registry">,
-) {
+): string {
   return replaceOutsideCode(
     text,
-    referencePattern,
-    (
-      match,
-      url = "",
-      urlNumber = "",
-      full = "",
-      fullNumber = "",
-      plain = "",
-    ) => {
-      const repository = url || full || source;
+    new RegExp(textReferenceSource, "g"),
+    (match) => {
+      const parsed = match.startsWith("#{")
+        ? undefined
+        : parseIssueReference(match);
 
-      if (repository === undefined) {
+      const repository = parsed?.repository ?? source;
+
+      if (
+        parsed === undefined ||
+        repository === undefined ||
+        isForeignReference({ ...parsed, repository }, context)
+      ) {
         return match;
       }
 
-      const current = context.repository?.toLowerCase();
-
-      const known = (
-        (current !== undefined &&
-          repository.toLowerCase() === current &&
-          source?.toLowerCase() === current) ||
-        findShortName(repository, context.registry) !== undefined
+      return toLocalReference(
+        { repository, number: parsed.number },
+        source,
+        context,
       );
-
-      return known
-        ? toDraftReference(
-            toLocalStem(
-              {
-                repository,
-                number: Number(urlNumber || fullNumber || plain),
-              },
-              source,
-              context,
-            ),
-          )
-        : match;
     },
   );
 }

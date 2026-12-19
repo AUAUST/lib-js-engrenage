@@ -44,6 +44,7 @@ taps:
   - {id: IL-4b2d0e, at: 2026-12-11T09:57:22Z, note: lossy cuts in reduction pass}
   - {id: IL-8393fd, at: 2026-12-19T16:31:29Z, note: briefed report file skipped by read-only gatherer}
   - {id: IL-28d903, at: 2026-12-19T16:47:06Z, note: "all four writers of the instruction cut (W2a, W2b, W3, W4) stopped at the standard ceiling; the main session briefed each with ~10 sources plus lapse reports"}
+  - {id: IL-9ec1ee, at: 2026-12-19T19:43:48Z, note: three commands}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -475,3 +476,8 @@ entries:
     happened: printed whole source files and test output past the 10k limit six times
     expected: output bounded to the relevant excerpts
     created: 2026-12-19T19:25:50Z
+  - id: IL-123131
+    subject: unverified claim in a written issue
+    happened: "#1272 Context, Decisions and Tests rely on a parent manifest key the draft schema never had"
+    expected: the key checked in the schema before the issue stated it
+    created: 2026-12-19T19:53:18Z

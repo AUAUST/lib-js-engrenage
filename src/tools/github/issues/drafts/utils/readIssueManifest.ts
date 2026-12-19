@@ -1,6 +1,5 @@
 import { entries, record } from "@auaust/toolkit/object";
 
-import { toDraftReference } from "#foundation/references";
 import {
   findContractMeaning,
   isSameIssue,
@@ -14,7 +13,7 @@ import {
   issueContracts,
 } from "#tools/github/issues/contract/constants";
 import { localizeReferences } from "#tools/github/issues/drafts/utils/localizeReferences.ts";
-import { toLocalStem } from "#tools/github/issues/drafts/utils/toLocalStem.ts";
+import { toLocalReference } from "#tools/github/issues/drafts/utils/toLocalReference.ts";
 import type {
   DraftsContext,
   ManifestTarget,
@@ -41,7 +40,7 @@ function listSubIssues(
   const roadmap = parseIssueBody(issue.body).roadmap;
 
   return issue.subIssues.map((child): RoadmapEntry | string => {
-    const reference = toDraftReference(toLocalStem(child, repository, context));
+    const reference = toLocalReference(child, repository, context);
 
     if (contract?.subIssues !== "roadmap") {
       return reference;
@@ -59,7 +58,7 @@ function listSubIssues(
 
     return {
       ref: reference,
-      gist: line?.gist ?? "",
+      gist: localizeReferences(line?.gist ?? "", repository, context),
       sections: line?.sections ?? [],
     };
   });
@@ -98,7 +97,7 @@ export function readIssueManifest(
     ),
     subIssues: listSubIssues(issue, contract, target.repository, context),
     blockedBy: issue.blockedBy.map((blocker) => {
-      return toDraftReference(toLocalStem(blocker, target.repository, context));
+      return toLocalReference(blocker, target.repository, context);
     }),
     state: readState(issue),
     ...(issue.blockers.includes(contractNames.options.drafting)

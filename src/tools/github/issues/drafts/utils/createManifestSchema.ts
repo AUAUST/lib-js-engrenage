@@ -11,12 +11,15 @@ import {
   pipe,
   strictObject,
   string,
+  transform,
+  union,
   variant,
   type GenericSchema,
 } from "valibot";
 
 import { record } from "@auaust/toolkit/object";
 
+import { parseWorkReference } from "#foundation/references";
 import {
   findContractMeaning,
   findTypeMeaning,
@@ -29,7 +32,6 @@ import {
   draftStates,
   quoteReferenceHint,
 } from "#tools/github/issues/drafts/constants";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import type { GithubSnapshot } from "#tools/github/issues/api";
 import type {
@@ -71,10 +73,11 @@ function filled(message: string) {
 }
 
 const referenceSchema = pipe(
-  string(quoteReferenceHint),
+  union([string(), number()], quoteReferenceHint),
+  transform(String),
   check((text) => {
-    return parseReference(text) !== undefined;
-  }, "write a reference as `#123`, `#{new-<slug>}`, `#{<repo>.123}` or `#{<repo>.new-<slug>}`"),
+    return parseWorkReference(text) !== undefined;
+  }, "write a reference to an issue, such as `123`, `<repo>.123` or `<owner>/<repo>#123`, or to a draft, such as `new-<slug>`"),
 );
 
 const roadmapEntrySchema = strictObject({

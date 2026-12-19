@@ -3,7 +3,7 @@ import { parse } from "valibot";
 
 import { isString } from "@auaust/toolkit";
 
-import { parseStem } from "#foundation/references";
+import { parseStem, parseWorkReference } from "#foundation/references";
 import {
   createGithubClient,
   type GithubClient,
@@ -30,6 +30,7 @@ import { resolvePublishedAncestors } from "#tools/github/issues/drafts/operation
 import { resolveResplits } from "#tools/github/issues/drafts/operations/resolveResplits.ts";
 import { updatePublishedIssue } from "#tools/github/issues/drafts/operations/updatePublishedIssue.ts";
 import { writePlanningLogs } from "#tools/github/issues/drafts/operations/writePlanningLogs.ts";
+import { canonicalizeManifest } from "#tools/github/issues/drafts/utils/canonicalizeManifest.ts";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { isClaimedStem } from "#tools/github/issues/drafts/utils/isClaimedStem.ts";
@@ -37,7 +38,6 @@ import { listBodyLogs } from "#tools/github/issues/drafts/utils/listBodyLogs.ts"
 import { listDraftReferences } from "#tools/github/issues/drafts/utils/listDraftReferences.ts";
 import { listExternalWriteLogs } from "#tools/github/issues/drafts/utils/listExternalWriteLogs.ts";
 import { listResplitLogs } from "#tools/github/issues/drafts/utils/listResplitLogs.ts";
-import { parseReference } from "#tools/github/issues/drafts/utils/parseReference.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
 import {
@@ -97,6 +97,9 @@ function toPublished(
   }
 
   const { repository } = resolveStem(parsed, context);
+
+  canonicalizeManifest(draft.manifest, repository, context);
+
   const value: unknown = draft.manifest.toJS();
 
   const type = draft.manifest.get("type");
@@ -162,7 +165,7 @@ async function checkNestedSegments({ drafts, context, lookup }: Publication) {
       .map(async ({ stem, manifest }) => {
         const types = await Promise.all(
           listDraftReferences(manifest.subIssues)
-            .map((reference) => parseReference(reference))
+            .map((reference) => parseWorkReference(reference))
             .filter((parsed) => parsed?.kind === "issue")
             .map((parsed) => {
               return {
