@@ -36,6 +36,7 @@
     "#bin/batiment/executable",
     "#bin/engrenage",
     "#bin/engrenage/executable",
+    "#bin/engrenage/gate",
     "#bin/engrenage/pnpm",
     "#bin/metalbrain",
     "#bin/metalbrain/agents",

@@ -497,7 +497,7 @@ describe("engrenage init", () => {
         "pre-commit": {
           commands: {
             "engrenage-local": {
-              run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --everyone",
+              run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer --everyone",
             },
           },
         },

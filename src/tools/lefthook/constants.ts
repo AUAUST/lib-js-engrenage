@@ -15,8 +15,8 @@ const gateRun = "pnpm --silent --config.verify-deps-before-run=false engrenage g
 
 export const gateHooks = freeze({
   "pre-commit": freeze({
-    agents: `${gateRun} --staged`,
-    everyone: `${gateRun} --staged --everyone`,
+    agents: `${gateRun} --staged --defer`,
+    everyone: `${gateRun} --staged --defer --everyone`,
   }),
   "commit-msg": freeze({
     agents: `${gateRun} --message "{1}"`,

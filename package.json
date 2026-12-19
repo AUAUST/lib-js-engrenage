@@ -77,6 +77,7 @@
     "#bin/batiment/executable": "./bin/batiment/executable.ts",
     "#bin/engrenage": "./bin/engrenage/index.ts",
     "#bin/engrenage/executable": "./bin/engrenage/executable.ts",
+    "#bin/engrenage/gate": "./bin/engrenage/gate/index.ts",
     "#bin/engrenage/pnpm": "./bin/engrenage/pnpm/index.ts",
     "#bin/metalbrain": "./bin/metalbrain/index.ts",
     "#bin/metalbrain/agents": "./bin/metalbrain/agents/index.ts",

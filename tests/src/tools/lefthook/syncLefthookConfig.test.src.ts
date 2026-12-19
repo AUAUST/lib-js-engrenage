@@ -38,7 +38,7 @@ describe("syncLefthookConfig", () => {
         "pre-commit": {
           commands: {
             "engrenage-local": {
-              run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --everyone",
+              run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer --everyone",
             },
           },
         },
@@ -70,11 +70,11 @@ describe("syncLefthookConfig", () => {
         commands: {
           "engrenage": {
             only: [{ run: 'test -n "$CLAUDECODE"' }],
-            run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged",
+            run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer",
           },
           "engrenage-local": {
             skip: [{ run: 'test -n "$CLAUDECODE"' }],
-            run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --everyone",
+            run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer --everyone",
           },
         },
       },
@@ -115,11 +115,11 @@ describe("syncLefthookConfig", () => {
         commands: {
           "engrenage": {
             only: [{ run: 'test -n "$CLAUDECODE"' }],
-            run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged",
+            run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer",
           },
           "engrenage-local": {
             skip: [{ run: 'test -n "$CLAUDECODE"' }],
-            run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --everyone",
+            run: "pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer --everyone",
           },
         },
       },
@@ -184,7 +184,7 @@ describe("syncLefthookConfig", () => {
 
   test("rewrites an equal command holding an anchor", async () => {
     const project = createProject(
-      'pre-commit:\n  commands:\n    engrenage:\n      only:\n        - &a1\n          run: test -n "$CLAUDECODE"\n      run: pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged\n',
+      'pre-commit:\n  commands:\n    engrenage:\n      only:\n        - &a1\n          run: test -n "$CLAUDECODE"\n      run: pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer\n',
     );
 
     const before = parse(project.read("lefthook.yml"));
@@ -217,7 +217,7 @@ describe("syncLefthookConfig", () => {
         "      only:",
         "        - &agent",
         '          run: test -n "$OTHER"',
-        "      run: pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged",
+        "      run: pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer",
         "    lint:",
         "      only:",
         "        - *agent",

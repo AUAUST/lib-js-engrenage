@@ -1,6 +1,7 @@
 import { getRunContext } from "#nexus/cli";
 import { loadRunConfig } from "#tools/nexus";
 import {
+  deferGateFailures,
   formatGateCoverage,
   formatGateEntry,
   formatGateSummary,
@@ -15,11 +16,11 @@ async function checkMessage(
   message: string,
   audience: "everyone" | "agents",
 ): Promise<MessageGateReport> {
-  if (audience === "everyone") {
-    return runMessageGate(message, { audience });
-  }
-
   const config = await loadRunConfig();
+
+  if (audience === "everyone") {
+    return runMessageGate(message, { audience, config });
+  }
 
   const { attribution } = await config.resolve("agents");
 
@@ -54,12 +55,14 @@ function printReport({ failures, warnings }: GateReport): boolean {
 
 export default async function ({
   all,
+  defer,
   worktree,
   everyone,
   message,
   skip = [],
 }: {
   all?: true | undefined;
+  defer?: true | undefined;
   skip?: string[] | undefined;
   worktree?: true | undefined;
   everyone?: true | undefined;
@@ -81,13 +84,17 @@ export default async function ({
     return;
   }
 
-  const report = await runGate(await loadRunConfig(), {
+  const config = await loadRunConfig();
+
+  const run = await runGate(config, {
     mode: all === true ? "all" : worktree === true ? "worktree" : "staged",
     audience,
     skip,
   });
 
-  if (printReport(report)) {
+  const report = defer === true ? await deferGateFailures(config, run) : run;
+
+  if (printReport(report) && run.failures.length === 0) {
     reporter.complete(formatGateCoverage(report.checked, report.timings));
   }
 

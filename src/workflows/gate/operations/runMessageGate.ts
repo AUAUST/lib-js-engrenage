@@ -8,12 +8,17 @@ import {
   type CommitMessage,
 } from "#tools/git";
 import { commitSubjectLimit, commitTypes } from "#tools/git/constants";
+import { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import type { ResolvedAgents } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
 import type { GateStepEntry } from "#project/gate";
 import type { File } from "#types";
-import type { GateEntry, MessageGateReport } from "#workflows/gate/types";
+import type {
+  GateEntry,
+  GateReport,
+  MessageGateReport,
+} from "#workflows/gate/types";
 
 const step = "commit message";
 
@@ -106,8 +111,9 @@ interface MessageGateOptions {
    */
   readonly attribution?: ResolvedAgents["attribution"];
   /**
-   * The loaded config, to warn about the backlog entries the commit may relate
-   * to; no warning without it.
+   * The loaded config, to decide on the failures the staged gate deferred and the
+   * handovers the commit brings, and to warn agents about the backlog entries it
+   * may relate to; none of it without the config.
    */
   readonly config?: LoadedConfig;
 }
@@ -158,11 +164,24 @@ export async function runMessageGate(
 
   const commit = readCommitMessage(canonical ?? message);
 
+  const { audience, config } = options;
+
+  const handover: GateReport = config === undefined
+    ? { failures: [], warnings: [] }
+    : await checkHandover(config, commit);
+
+  const related = audience === "agents"
+    ? await listWarnings(commit, config)
+    : [];
+
   return {
-    failures: listFailures(commit, options).map((output): GateEntry => {
-      return { step, output };
-    }),
-    warnings: await listWarnings(commit, options.config),
+    failures: [
+      ...listFailures(commit, options).map((output): GateEntry => {
+        return { step, output };
+      }),
+      ...handover.failures,
+    ],
+    warnings: [...handover.warnings, ...related],
     rewritten: canonical !== undefined,
   };
 }

@@ -10,9 +10,15 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import type { PackageName } from "#types";
+import type { File, PackageName } from "#types";
 
 export const gateCache = "gate" satisfies PackageName;
+
+/**
+ * File of the gate cache holding the failures a staged gate deferred to
+ * the commit's message.
+ */
+export const deferredFailuresFile = "deferred.json" satisfies File;
 
 export const gateBookkeepingGroups = freeze({
   stamp: "stamp",

@@ -194,6 +194,12 @@ export const commitTypes = freeze([
   "meta",
 ] as const);
 
+/**
+ * Commit type handing over unfinished work, which the commit gate lets fail its
+ * checks off the main branch until a later commit completes it.
+ */
+export const handoverType = "snap" satisfies (typeof commitTypes)[number];
+
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `ignore.files` slot: a named loader

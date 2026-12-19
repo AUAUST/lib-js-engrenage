@@ -10,13 +10,13 @@ import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.
 import {
   listChangedFiles,
   listPartiallyStagedFiles,
-  listRemovedFiles,
   runGit,
   type ChangeMode,
 } from "#tools/git";
 import { gateBookkeepingGroups } from "#workflows/gate/constants";
 import { checkProject } from "#workflows/gate/operations/checkProject.ts";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
+import { listGateChanges } from "#workflows/gate/operations/listGateChanges.ts";
 import { listLocalSteps } from "#workflows/gate/operations/listLocalSteps.ts";
 import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
@@ -85,10 +85,7 @@ async function verify(
 ): Promise<Omit<GateRunReport, "timings">> {
   const { root } = config.context;
 
-  const [edited, removed] = await Promise.all([
-    listChangedFiles(root, mode),
-    listRemovedFiles(root, mode),
-  ]);
+  const { files: edited, removed } = await listGateChanges(root, mode);
 
   const scope = edited.length + removed.length;
 
@@ -105,12 +102,13 @@ async function verify(
   if (local.failures.length > 0) {
     return {
       ...local,
+      binding: true,
       checked: { scope, reused: false },
     };
   }
 
   if (mode === "staged") {
-    const partial = await listPartiallyStagedFiles(root);
+    const partial = await listPartiallyStagedFiles(root, edited);
 
     if (partial.length > 0) {
       return {
@@ -121,6 +119,7 @@ async function verify(
           },
         ],
         warnings: [],
+        binding: true,
         checked: {
           scope,
           reused: false,
@@ -195,9 +194,9 @@ async function verify(
     };
   }
 
-  const files = generate.length === 0
-    ? edited
-    : await listChangedFiles(root, mode);
+  const { files } = generate.length === 0
+    ? { files: edited }
+    : await listGateChanges(root, mode);
 
   if (files.length === 0) {
     return {
@@ -384,6 +383,7 @@ export async function runGate(
         },
       ],
       warnings: [],
+      binding: true,
       checked: {
         scope: 0,
         reused: false,

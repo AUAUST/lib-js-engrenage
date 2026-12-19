@@ -1,9 +1,12 @@
 // @barrel operations
 export { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
+export { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 export { checkProject } from "#workflows/gate/operations/checkProject.ts";
 export { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
+export { deferGateFailures } from "#workflows/gate/operations/deferGateFailures.ts";
 export { gateClaudeStop } from "#workflows/gate/operations/gateClaudeStop.ts";
 export { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
+export { listGateChanges } from "#workflows/gate/operations/listGateChanges.ts";
 export { listLocalSteps } from "#workflows/gate/operations/listLocalSteps.ts";
 export { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 export { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";

@@ -17,10 +17,13 @@ export { createGitignorePresets } from "#tools/git/operations/createGitignorePre
 export { fillAttributesBlock } from "#tools/git/operations/fillAttributesBlock.ts";
 export { fillIgnoreBlock } from "#tools/git/operations/fillIgnoreBlock.ts";
 export { findHookBypass } from "#tools/git/operations/findHookBypass.ts";
+export { findMainBranch } from "#tools/git/operations/findMainBranch.ts";
 export { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot.ts";
 export { hashTrees } from "#tools/git/operations/hashTrees.ts";
+export { isOnMainBranch } from "#tools/git/operations/isOnMainBranch.ts";
 export { listChangedFiles } from "#tools/git/operations/listChangedFiles.ts";
 export { listChangedLines } from "#tools/git/operations/listChangedLines.ts";
+export { listCommitFiles } from "#tools/git/operations/listCommitFiles.ts";
 export { listExcludeFiles } from "#tools/git/operations/listExcludeFiles.ts";
 export { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs.ts";
 export { listIgnoreFiles } from "#tools/git/operations/listIgnoreFiles.ts";
@@ -29,6 +32,7 @@ export { listLocalFiles } from "#tools/git/operations/listLocalFiles.ts";
 export { listNestedIgnoreFiles } from "#tools/git/operations/listNestedIgnoreFiles.ts";
 export { listPartiallyStagedFiles } from "#tools/git/operations/listPartiallyStagedFiles.ts";
 export { listRemovedFiles } from "#tools/git/operations/listRemovedFiles.ts";
+export { listUncompletedHandovers } from "#tools/git/operations/listUncompletedHandovers.ts";
 export { listUnignoredFiles } from "#tools/git/operations/listUnignoredFiles.ts";
 export { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles.ts";
 export { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
@@ -41,6 +45,7 @@ export { readRenamedFiles } from "#tools/git/operations/readRenamedFiles.ts";
 export { readStagedChanges } from "#tools/git/operations/readStagedChanges.ts";
 export { runGit } from "#tools/git/operations/runGit.ts";
 export { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
+export { writeIndexTree } from "#tools/git/operations/writeIndexTree.ts";
 // @end
 
 // @barrel config/schemas

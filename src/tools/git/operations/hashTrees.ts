@@ -3,17 +3,9 @@ import { intersection } from "@auaust/toolkit/array";
 import { readHead } from "#tools/git/operations/readHead.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
+import { writeIndexTree } from "#tools/git/operations/writeIndexTree.ts";
 import type { ChangeMode, TreeHashes } from "#tools/git/types";
 import type { Directory, Files } from "#types";
-
-async function hashIndex(
-  root: Directory,
-  env?: Record<string, string>,
-): Promise<string> {
-  const output = await runGit(root, ["write-tree"], env);
-
-  return output.trim();
-}
 
 async function hashStaged(
   root: Directory,
@@ -22,7 +14,7 @@ async function hashStaged(
 ): Promise<string> {
   await stage(root, include, env);
 
-  return hashIndex(root, env);
+  return writeIndexTree(root, env);
 }
 
 async function isBorn(root: Directory): Promise<boolean> {
@@ -75,7 +67,7 @@ export async function hashTrees(
 
     const [staged, born] = await Promise.all([
       mode === "staged" && include.length === 0
-        ? hashIndex(root)
+        ? writeIndexTree(root)
         : stagedWithInclude,
       exclude.length === 0 ? false : isBorn(root),
       runGit(root, ["add", "-A"], env),
@@ -83,7 +75,7 @@ export async function hashTrees(
 
     await stage(root, include, env);
 
-    const worktree = await hashIndex(root, env);
+    const worktree = await writeIndexTree(root, env);
 
     const selected = staged ?? worktree;
 
@@ -95,6 +87,6 @@ export async function hashTrees(
 
     await stage(root, intersection(include, exclude), env);
 
-    return { selected, worktree: await hashIndex(root, env) };
+    return { selected, worktree: await writeIndexTree(root, env) };
   });
 }
