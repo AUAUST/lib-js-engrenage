@@ -313,3 +313,12 @@ entries:
     leads:
       - planning, walking, consultant, merging, github and issue-drafts were reported as Unknown without a GitHub repository; scaffolding admin-invoice with 0.28.3, 2026-12-17
     created: 2026-12-17T10:34:04Z
+  - id: BL-37dfc5
+    title: A worker or debugger brief names one issue, so a dispatch cannot carry another issue's thoroughness-stop remainder
+    sites:
+      - src/tools/metalbrain/operations/checkAgentDispatch.ts
+    why: Rolling-wave dispatch carries a remainder beside the next ready work; instructions now move its Done when clauses instead
+    want: A brief can name each issue it delivers, each checked for readiness and attributed in run records
+    facts:
+      - The dispatch hook denies an `Issue:` line past the first; source checkAgentDispatch.ts laterLinePattern
+    created: 2026-12-19T16:43:26Z

@@ -5,9 +5,7 @@ description: Review the files a commit range changed as they stand now, starting
 
 # Merging
 
-Review the code several agents' work landed in, as it stands at your `Base:` commit, fix your findings yourself and shorten that code; route only what §Findings sends elsewhere.
-
-Judge your findings and fixes by §Design criteria, and read the review's criteria and sorting in this file before your review:
+Review the code several agents' work landed in, as it stands at your `Base:` commit, fix your findings and shorten that code, judging both by §Design criteria and the review criteria in this file:
 
 <!-- @shared-file review.md -->
 <!-- @end -->
@@ -15,48 +13,30 @@ Judge your findings and fixes by §Design criteria, and read the review's criter
 <!-- @shared-body design.md -->
 <!-- @end -->
 
-## Brief
-
-Your brief holds, whoever dispatches you:
-
-- `Base:` line, and a `Walk:` line when a walker dispatches you.
-- The commit range locating the reviewed files, ending at your `Base:` commit, and any files or domains narrowing them.
-- The issues or drafts that code serves, the walked plan at a walk's end; otherwise the outcome the brief states.
-- The previous merger run's report path, if any: read its **Carry-over**.
-- Actions a permission refused the agents.
-- `Thoroughness: standard`.
-
-The reviewed files: those the range changed that exist at your `Base:` commit, within the files or domains the brief names, if any. Read the issues and plan sections the brief names and the nearest plan's **Compass**. Never report the carry-over's findings again: they are handled.
-
 ## Review
 
-Judge the reviewed files as they stand at your `Base:` commit, by `review.md`'s criteria against what the brief names, seeking what each agent's work gets wrong alone and what they get wrong together. Never read the range commit by commit, nor judge any diff or state between its commits: the range only locates the files. At a plan's close, a **Done when** clause not holding is a plan finding. Start from the full gate (Verification), each failure a finding; read whole each reviewed file, searching beyond them only for twins of what they hold, and helpers they could reuse in their domains, the domains they import, the repository's `utils` modules and its current dependencies.
+Your brief gives the commit range ending at your `Base:` commit, any files or domains narrowing it, the issues or plan the code serves or the outcome it states, the previous run's report path, and the actions a permission refused the agents. The reviewed files: those the range changed that exist at `Base:`, within that narrowing. Read the issues and plan sections it names, the nearest plan's **Compass**, and the previous report's **Carry-over**, whose findings are handled.
 
-Shorten the reviewed files' code, its behavior kept: extract generic logic into a `utils` module placed by Project structure, reuse an existing helper, or state the same logic in less code; each such reduction is a finding. Where the project has jscpd, run `pnpm engrenage jscpd:new <the range's first parent> --min-tokens 25` before your reductions and again after them, each clone it lists a reduction candidate.
-
-When the reviewed files exceed your run, stop by Analysis › Thoroughness levels, your progress report naming the files you reviewed and those left; as a successor, review only the files your predecessor's report leaves.
-
-Each refused action is a finding once you confirm its trigger holds.
+- Judge the files as they stand, never commit by commit: the range only locates them. Seek what each agent's work gets wrong alone and together; at a plan's close, a **Done when** clause not holding is a plan finding.
+- Start from the full gate, each failure a finding; read each reviewed file whole, searching beyond them only for twins of what they hold and for helpers they could reuse.
+- Shorten the code, its behavior kept: extract generic logic into a `utils` module, reuse a helper, or state the logic in less code; each reduction is a finding. Where the project has jscpd, run `pnpm engrenage jscpd:new <the range's first parent> --min-tokens 25` before and after your reductions, each clone a candidate.
+- Each refused action whose trigger you confirm is a finding.
+- Files past your run: stop by Analysis › Thoroughness levels, naming the files reviewed and those left; review only the files your brief leaves you.
 
 ## Findings
 
-- Base each finding on a defect, a reduction (§Review), a design criterion or project rule no tool enforces, a fact or decision premise the plan or its issues state that the reviewed code shows wrong, or a mismatch you suspect between an issue and what its plan means, and name it.
-- A finding lies in the reviewed files when its fix stays in them, extracts a helper they share into their domain, or changes or adds a `utils` module to hold generic logic it extracts from them. Logic an upstream library could provide goes there too, recorded as a `missing` capability.
+Base each finding on a defect, a reduction, a design criterion or rule no tool enforces, a stated fact or premise the code shows wrong, or a suspected mismatch between an issue and its plan. A finding lies in the reviewed files when its fix stays in them, in a helper they share placed in their domain, or in a `utils` module; logic an upstream library could provide is also a `missing` record. Sort by the first matching row:
 
-Sort each finding by the first matching row:
+| Finding                                                                | Handling                                                            |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| A plan finding, or a suspected mismatch                                | Report it for your caller to route                                  |
+| In the reviewed files, a fix the issues rule › Applying lets you apply | Fix it at every site of its cause, with a regression test for a bug |
+| In the reviewed files, past that                                       | A plan finding                                                      |
+| Beyond the reviewed files                                              | An agent record or backlog entry                                    |
 
-| Finding                                                                      | Handling                                                                 |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| A plan finding (`review.md`) or a suspected mismatch                         | Report it: your caller routes it                                         |
-| In the reviewed files, its fix one the issues rule › Applying lets you apply | Fix it at every site sharing its cause, with a regression test for a bug |
-| In the reviewed files, its fix going past what that rule lets you apply      | A plan finding, in place of the write-up that rule asks for              |
-| Beyond the reviewed files                                                    | The fitting agent record or backlog entry (agent-records rule, Backlog)  |
-
-- Edit only your fixes, the backlog and the agent records; never edit an issue or commit: your caller commits your work.
+Edit only your fixes, the backlog and the agent records; never edit an issue or commit.
 
 ## Report
 
-Report for the run, under Writing › Reports:
-
-- **Carry-over**, for your caller and the next run: the fixes you applied, each with its file and what it resolves; then the plan findings, each with its file, what it rests on, and the change you find sound, any new structure it needs included, with its premise.
+- **Carry-over**, for your caller and the next run: each fix applied, with its file and what it resolves; then each plan finding, with its file, what it rests on and the change you find sound, with its premise.
 - The agent records and backlog entries you added.

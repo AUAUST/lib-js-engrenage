@@ -5,7 +5,7 @@ description: What the project does, from `agents.compass`, and how every piece o
 
 ## Compass
 
-The project's Compass is below. A piece of work's Compass merges it with its plan's **Compass** and the `purpose` of each member the work touches; a `purpose` hard to state or overlapping another reveals a design problem. Pause on work outside its Compass, judging each part of work across members by its own; record a Compass or `purpose` the user confirms where its owner states it. Loosen the ties of a member marked `[debt: …]` to other members wherever your change touches them, and never take it as precedent.
+The project's Compass is below. A piece of work's Compass merges it with its plan's **Compass** and the `purpose` of each member it touches, each part of the work judged by its own member's; a `purpose` hard to state or overlapping another reveals a design problem. Pause on work outside its Compass. Record a Compass or `purpose` the user confirms where its owner states it. Loosen the ties of a member marked `[debt: …]` wherever your change touches them; never take it as precedent.
 
 <!-- @compass -->
 <!-- @end -->

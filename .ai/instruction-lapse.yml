@@ -42,6 +42,8 @@ taps:
   - {id: IL-6d6694, at: 2026-12-06T10:51:45Z, note: "instruction audit, echo of ======= labels"}
   - {id: IL-6d6694, at: 2026-12-06T10:57:38Z, note: "shape session, sed separator line"}
   - {id: IL-4b2d0e, at: 2026-12-11T09:57:22Z, note: lossy cuts in reduction pass}
+  - {id: IL-8393fd, at: 2026-12-19T16:31:29Z, note: briefed report file skipped by read-only gatherer}
+  - {id: IL-28d903, at: 2026-12-19T16:47:06Z, note: "all four writers of the instruction cut (W2a, W2b, W3, W4) stopped at the standard ceiling; the main session briefed each with ~10 sources plus lapse reports"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -453,3 +455,13 @@ entries:
     happened: listed issues with gh issue list and gh api, hook denied twice
     expected: reach issues through metalbrain planning issue commands
     created: 2026-12-17T11:33:48Z
+  - id: IL-28d903
+    subject: writer brief past one agent's worth
+    happened: brief asked to halve 7347 words over 10 sources plus four lapse groups; standard ceiling reached at a 9% cut
+    expected: brief sized to one agent's worth, the cut split by source
+    created: 2026-12-19T16:46:54Z
+  - id: IL-37a9f3
+    subject: halving cut by rephrasing
+    happened: writer W1 rewrote sections twice, keeping each rule; main fell 6667 to 5624 only
+    expected: decide which rules leave start-loaded context before rewording
+    created: 2026-12-19T16:47:45Z

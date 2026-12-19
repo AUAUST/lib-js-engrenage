@@ -1,7 +1,8 @@
-# Walk stops and restarts
+# Holds, stops and restarts
 
 `§…` names the walking skill's sections.
 
-- Stopping with leaves not committed: stop by `worktree-dispatch.md` › Stopping, on the hold branches §Holding a leaf names.
-- Starting a walk, before the first dispatch: list the `worker/issue-*`, `debugger/issue-*` and `merger/review-*` branches, the git worktrees other than the main checkout, and a leaf's work in the main checkout: commits and uncommitted changes a stop record ties to a leaf. Hold such main-checkout work by `worktree-dispatch.md` › Holding work, steps 1–2, on the hold branches §Holding a leaf names. Handle a branch for an issue `walk check` reports ready, a review branch, and the work just held as held leaves: report each by `worktree-dispatch.md` › Holding work, step 3, and wait as §Holding a leaf states. Report each worktree holding commits or changes beyond the walked branch with its path, as held work, and leave it in place.
-- Linked checkouts: `cross-repository.md` › Walk start extends the walk-start step, and › Holding and dropping covers holding a foreign leaf.
+- **Holding.** Hold a leaf agent's or boundary merger's work by `worktree-dispatch.md` › Holding work on `<agent>/issue-<n>`, or `merger/review-<walked issue>` for a merger. Until the user says how to proceed, dispatch neither the held leaf nor what is ordered after it, or after a held merger's boundary.
+- **Stopping with leaves uncommitted.** `worktree-dispatch.md` › Stopping, on those hold branches.
+- **Starting a walk.** List the `worker/issue-*`, `debugger/issue-*` and `merger/review-*` branches, the git worktrees beside the main checkout, and the main checkout's commits and changes a stop record ties to a leaf, which you hold by `worktree-dispatch.md` › Holding work, steps 1–2. Report each branch and held work as a held leaf, and each worktree holding work beyond the walked branch with its path, left in place.
+- **Linked checkouts.** `cross-repository.md` › Walk start and › Holding and dropping.

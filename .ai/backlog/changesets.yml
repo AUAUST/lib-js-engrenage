@@ -19,3 +19,13 @@ entries:
     leads:
       - checkChangeset tied `!` only to the bump level (src/tools/changesets/utils/checkChangeset.ts, before 2026-12-06)
     created: 2026-12-06T05:55:08Z
+  - id: BL-c738b6
+    title: Changesets rule's generated format block alone exceeds half the rule's word cap
+    sites:
+      - src/tools/changesets/extension.ts
+      - data/metalbrain/rules/changesets.md
+    want: The rendered block states only what agents need before the gate's messages, so the rule fits half its former cap
+    facts:
+      - The @changesets block renders the verb and bump tables and Migrate caps, about 180 words (.claude/rules/changesets.md)
+      - rule:changesets measured 259 words after the instruction cut, its halved target 144 (.engrenage/word-caps.json)
+    created: 2026-12-19T16:45:27Z

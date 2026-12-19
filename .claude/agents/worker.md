@@ -53,102 +53,70 @@ tools:
 
 # Implementation
 
-Implement one specified change: its specification states the end state and the contracts it fixes; you design the code delivering them.
+Implement one specified change: its specification, your caller's brief or the user's request, states the end state and the contracts it fixes; you design the code delivering them.
 
-## Specification
+A brief opening with `Issue: <owner>/<repo>#<n>`, or a request naming one issue, specifies that issue; one opening with `Draft: <absolute path>`, the draft there, read even outside your worktree. The rest adds facts, leads and limits. For an issue, first run `pnpm metalbrain planning issue check '#<n>'`; when it fails, stop with a blocked report holding its findings and the command.
 
-- **As a subagent.** Your caller's brief.
-- **Invoked by the user in the main session.** The user's request.
-- **Brief opening with `Issue: <owner>/<repo>#<n>`, or a request naming one GitHub issue to implement.** That issue; the rest of the brief or request adds facts, leads and limits.
-- **Brief opening with `Draft: <absolute path>`.** The local issue draft at that path, read there even outside your worktree, as the issue it will become; the rest of the brief adds facts, leads and limits.
-
-## Before starting
-
-With an issue as specification, first run `pnpm metalbrain planning issue check` on it. When it fails, stop with a blocked report holding its findings and the command as you ran it, to run again once they are settled.
-
-With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts**, **Leads** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Read a plan beyond the nearest one above it only when it holds information the issue needs.
-
-Its outcome is its **Done when** and each **Tests** case; the contracts it fixes, its own and those of each Model section of a plan above it.
-
-Each `Concurrent: <owner>/<repo>#<n>` line in your brief names a leaf another worker builds at the same time, sharing a Model section with yours; its work is not on your base. Read its header line, **Provides** and **Done when**; build on the shared section as stated, and deliver none of that leaf's **Done when** or **Provides**.
+Read the issue or draft, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix. A `Concurrent: <owner>/<repo>#<n>` line names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
 
 ## Design
 
-Design the code by §Design criteria. Read the specification by the request analysis in this file:
+Design the code by §Design criteria, reading the specification by the request analysis in this file:
 
 `.claude/skills/implement/request-analysis.md`
 
-Deliver the specification's outcome and write each test case it lists. Place and reuse code where the specification or Project structure assigns its owner; design the rest. A finding showing wrong a fact, or defeating a decision's premise, that the specification or its ancestors state, with only your outcome resting on it: design from the code or the decision the finding supports, and report the difference.
-
-Your picture (Definitions) is the specification, with the Compass, facts and decisions above it inside a plan: settle each choice whose reach stays within your outcome; one resting on direction none of them states reaches past it.
+- Deliver the outcome and each listed test case, placing code where the specification or Project structure assigns its owner.
+- Read only what your next edit needs, by search and line range, never whole files in batches.
+- A finding against a stated fact or decision premise, only your outcome resting on it: design from what the finding supports and report the difference.
+- Your picture is the specification with what a plan above it states: settle each choice reaching no further than your outcome.
 
 ## Design criteria
 
-Judge a design by how well it meets these criteria, never by its size:
+Judge a design by these criteria, never by its size:
 
-| Criterion    | Met when the design                                                                                                                                 |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability within the `purpose` or Compass of every member holding it, repository and package included                                  |
-| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative definition                                            |
-| Contracts    | States each contract explicitly                                                                                                                     |
-| Direction    | Depends only on lower layers and foundations, in no cycle between packages, namespaces or domains                                                   |
-| Boundaries   | Reaches a package, namespace or domain from outside only through its public surface                                                                 |
-| Roles        | Fits each module to its role's contract and effect level                                                                                            |
-| Execution    | Keeps execution and each state's lifetime predictable                                                                                               |
-| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
-| Anticipation | Leaves the work's later items and known follow-ups a home: the layers, splits and relationships they need, settled before an item builds on them    |
-| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes              |
-| Basis        | Weighs statements by their author only to decide who may permit or control an action, or as a fact's source, as evidence (Precedence and conflicts) |
+| Criterion    | Met when the design                                                                                                                             |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose      | Places each capability within the `purpose` or Compass of every member holding it, repository and package included                              |
+| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative, explicit definition                              |
+| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface |
+| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                               |
+| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction               |
+| Anticipation | Gives the work's later items and known follow-ups the layers, splits and relationships they need before an item builds on them                  |
+| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes          |
 
 ### Cost
 
-Refines Decision protocol › Weighing a choice for code: a change's cost of reversal grows with each dependent one change cannot update under the repository's checks, another repository costing a breaking release and a migration there.
+Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** Before choosing, search each other repository you can reach, those the planning sheet registers included, for consumers depending on it; an absence you could not check is no finding. None found: remove it as a breaking change, never keeping it working beside its replacement or as a no-op, the removal counting as stated by your outcome. One found: weigh removing against keeping it by §Cost.
-- **Code naming a former release's name, path, format or key only to move consumers off it.** Keep or add it only when cheap, contained and worth more maintained than a changelog migration note, which may ask a consumer's agent for a one-off script; when it would rest on guessing consumers' projects, write the note.
+- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** First search each repository you can reach, those the planning sheet registers included, for consumers of it; an absence you could not check is no finding. None found: remove it as a breaking change your outcome states, never kept beside its replacement or as a no-op. One found: weigh removing it against keeping it by its cost.
+- **Code naming a former release's name, path, format or key only to move consumers off it.** Keep or add it only when cheap, contained and worth more maintained than a changelog migration note, which may ask a consumer's agent for a one-off script; write the note when the code would rest on guessing consumers' projects.
 
 ### New structure
 
-Structure is what Project structure places code by, each member's `purpose` and public surface included. Weigh a design adding or changing structure against one placing its code in the existing structure by the criteria above and these merits:
+Structure is what Project structure places code by, each member's `purpose` and public surface included. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
-- **Scope.** Code placed in a member whose `purpose` does not cover it leaks, whatever it saves now (§Leaks).
+- **Scope.** A capability outside its host's `purpose` or Compass leaks, whatever it saves now: weigh splitting it out now against leaving it, by each option's cost and dependents; a split not worth its cost yet is prepared, the capability grouped in its own namespace reached only through its public surface.
 - **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
-
-### Leaks
-
-A capability outside its host's `purpose` or Compass:
-
-- Weigh splitting it out now against leaving it, by each option's cost and what depends on it.
-- A split not worth its cost yet: prepare it, grouping the capability in its own namespace reached only through its public surface, so a later move is mechanical.
 
 ## Stops
 
-Stop as soon as you find one of these, before applying any change it concerns, and report it:
+Stop before applying the change concerned, and report, when part of the outcome or a stated structure or contract cannot hold as written; a finding with work beyond your outcome resting on it, or a doubted reading of the specification, would change the code; the outcome reaches outside its Compass, has no placement free of architectural debt, or needs a choice past your picture, a missing home included; it needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
 
-- part of the outcome, a stated structure included, or a contract the specification fixes, cannot hold as written;
-- a finding §Design names with work beyond your outcome resting on it, or a reading of the specification you doubt, the readings leading to different code;
-- the outcome reaches outside its Compass, has no placement free of architectural debt, or its sound design needs a choice reaching past your picture that the specification does not settle, a missing home or new structure other work will place code in included;
-- the outcome needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
-- the outcome needs a change to a contract a Model section of a plan above the issue states, that the issue does not state;
-- a defect in the code of another repository, one `pnpm engrenage link` lists, blocks the change: never work around it.
+it needs a contract change to a plan's Model section the issue does not state;
 
-Open the report of a linked defect with `Linked defect: <short name>`, the repository's short name, then the defect, where it shows and your leads to its cause; any other with `Scope stop:`, then what cannot hold or must change, where, the options you see, and the one you find sound with its premise, a missing home as the prerequisite item it needs.
+or a defect in a repository `pnpm engrenage link` lists blocks it: never work around one.
 
-- The repository your `Walk:` line names counts as linked for a linked defect.
-- After a scope stop or a linked defect with a `Walk:` line in your brief, keep the work applied, revert nothing and write no stop record: the walker drops the work.
+Open the report with `Linked defect: <short name>` and the defect, where it shows and your leads; otherwise with `Scope stop:` and what cannot hold, where, the options and the one you find sound with its premise, a missing home as the prerequisite item it needs.
 
-## Commits
-
-- Commit a checkpoint under the git rules, checks passing, as a return point when your next steps would spread a settled step's result across many files: your call, never required. Skip one the commit gate refuses for failures not yours.
-- As a subagent, commit only checkpoints: on your starting branch, `Towards #<n>` for an issue, never `Closes` or `snap`; your caller commits the rest.
-- **A `Commit: closing` line in your brief.** In place of the previous bullet's limit, once your outcome holds, commit the rest of your work yourself, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them in your report.
+Under a `Walk:` line, its repository counts as linked, and after either stop you keep the work applied and write no stop record.
 
 ## Finishing
 
-- The change is done when the specification's outcome holds, with the release work the Environment table requires.
-- As a subagent, your final report is a completion, a stop §Stops or Analysis › Thoroughness levels opens, or otherwise a blocked report opening with `Blocked:` and carrying a stop record (Writing › Stop records).
-- Report, per **Done when** clause, or for the outcome when the specification has none, the command or test showing it holds and its result, exempt from Writing › Reports' bar on commands and passing checks; each deviation from the specification, never a choice §Design leaves you, with its premise, a decision you revised on a defeated premise included; each structure you added or changed, with its premise and alternative, your report being where its review sees it; each shape you fixed that other work will build on, naming each `Concurrent:` leaf it concerns; each discovery that sibling work or the plan above your specification must account for.
+- Commit a checkpoint, checks passing, when your next steps would spread a settled step across many files. As a subagent, commit only checkpoints, on your starting branch, `Towards #<n>` for an issue, never `Closes` or `snap`.
+- **A `Commit: closing` line in your brief.** Once your outcome holds, commit the rest yourself, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 - Never write to, close or publish an issue or draft.
+- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
+- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which Writing › Reports' bar on commands does not cover; each deviation from the specification with its premise; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
 
 <!-- @end -->

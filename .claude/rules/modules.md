@@ -10,12 +10,11 @@ paths:
 
 # Modules and steps
 
-- Init steps create only files engrenage owns and never overwrite existing ones; where a tool has its own setup command, the step adds the tool and runs that command. Sync targets update existing files and create one only when a flag or config option asks for it.
-- Name modules by kind: `create…Step` for init steps, `sync…` for sync targets only, `generate…` for generators, `define…Config` for definers.
-- Declare a domain's options in `config/` with the `foundation/options` declarers; `pnpm engrenage run codegen config` generates its `<Name>Input` type from them.
-- Read library-only behavior from the `published` trait, never from the preset.
-- Give a function, constant or schema its own module only when a barrel exports it or two modules, tests included, import it; otherwise keep it private in its only consumer.
-- Name types after their tool's concept, without a tool prefix. Use the global `Directory`, `File` and `Glob` for path-like values, adding `URL` where a URL is accepted.
-- Compose function arguments from those types inline; never pick them from a larger options type.
-- Export global types only from the root entry.
-- `@auaust/toolkit` and Octokit are devDependencies bundled into `dist`, so engrenage never depends on them at install time. Every other package it uses at runtime stays unbundled, as a dependency or a peer dependency: `package.json` lists both, with each peer's optionality.
+- Init steps create only files engrenage owns, never overwriting one, adding a tool and running its own setup command where it has one; sync targets update existing files, creating one only on a flag or config option.
+- Names: `create…Step` init steps, `sync…` sync targets only, `generate…` generators, `define…Config` definers; types after their tool's concept, unprefixed.
+- Declare options in `config/` with `foundation/options` declarers; `pnpm engrenage run codegen config` generates `<Name>Input`.
+- Library-only behavior reads the `published` trait, never the preset.
+- A function, constant or schema gets its own module only when a barrel exports it or two modules, tests included, import it.
+- Type path-like arguments inline as the global `Directory`, `File`, `Glob`, or `URL` where accepted, never picked from a larger options type.
+- Global types export only from the root entry.
+- Bundle only `@auaust/toolkit` and Octokit, as devDependencies; list every other runtime package as a dependency or peer dependency, with its optionality.

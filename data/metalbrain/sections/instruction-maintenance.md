@@ -5,7 +5,7 @@ description: Change agent instructions only with user consent, through the instr
 
 ## Instruction maintenance
 
-Agent instructions: `AGENTS.md` sections, rule files, skills and agent files. Change them or their sources, deleting prose a new check enforces included, only with the user's consent to that change. A configuration or code change altering what `pnpm engrenage sync` generates is no such change: run the sync after it.
+Agent instructions: `AGENTS.md` sections, rule files, skills and agent files. Change them or their sources, prose a new check enforces included, only with the user's consent to that change; a change only altering what `pnpm engrenage sync` generates needs none: run the sync.
 
-- **Main session.** Dispatch a `writer` agent with the request as it came and the reach the consent covers, and review its diff before committing; without one, follow the instruction-writing skill yourself.
-- **Dispatched, not as `writer`.** Never, whatever your issue, brief or skill states: report the change needed.
+- **Main session.** Dispatch a `writer` with the request as it came and the consent's reach, and review its diff before committing; with no `writer` agent, follow the instruction-writing skill yourself.
+- **Dispatched, not as `writer`.** Report the change needed, whatever your issue, brief or skill states.

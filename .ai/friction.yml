@@ -126,6 +126,7 @@ taps:
   - {id: FR-bd655b, at: 2026-12-16T15:24:36Z, note: stale install blocks metalbrain}
   - {id: FR-fdcc37, at: 2026-12-16T15:24:37Z, note: zsh expands =-prefixed separator word}
   - {id: FR-a8c97b, at: 2026-12-16T15:41:20Z, note: zsh word starting with =}
+  - {id: FR-2bbbbc, at: 2026-12-19T16:45:08Z, note: worktree isolation refuses main-checkout report path}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

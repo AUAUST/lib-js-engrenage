@@ -1,6 +1,6 @@
 # Debugging as the main session
 
-Dispatch gatherers for searches and mapping you need only the findings of, and read-only analysers to connect them; read the execution path and the code you diagnose yourself. Dispatch by this file:
+Dispatch gatherers for wide reading, searches and record sweeps whose findings alone you need, and analysers or debuggers for independent investigations and sites, on your own judgment, wherever that costs less than doing the work in your context; read the execution path and the code you diagnose yourself. Dispatch by this file:
 
 <!-- @shared-file dispatching.md -->
 <!-- @end -->

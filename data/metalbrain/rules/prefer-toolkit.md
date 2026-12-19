@@ -5,7 +5,4 @@ description: Reuse toolkit helpers.
 
 # Toolkit
 
-## Not checked by tools
-
-- Reuse `@auaust/toolkit` helpers instead of reimplementing them, and prefer them over native methods with an equivalent.
-- Runtime type checks other than a comparison with one specific value use toolkit's `is<Type>` helpers.
+- Prefer `@auaust/toolkit` helpers, its `is<Type>` guards included, over reimplementations and native equivalents.

@@ -13,22 +13,20 @@ environment          own directories and import rights
       └─ sub-domain  same rules
 ```
 
-- The generated project maps (`.claude/rules/project-map.md`, `project-map/<environment>.md`) carry what lint enforces on structure: read the map of each environment you edit or design for, and never restate it.
-
-A namespace builds on the layers below it and the foundations, never on one above. Place code by these concepts too, which no code enforces and no directory name fixes:
+The generated project maps (`.claude/rules/project-map.md`, `project-map/<environment>.md`) carry what lint enforces on structure: read the map of each environment you edit or design for; never restate it. A namespace builds on the layers below it and the foundations, never on one above. These concepts, which no code enforces, also place code:
 
 - **Foundations.** Primitives every namespace builds on; they build on no namespace.
 - **Support.** `utils`, `types` and constants: generic pure or confined logic deduplicating code, owning no business logic; usable at any level.
-- **Binding.** The effectful glue injecting one domain into another: `extension.ts`, ports typing what fills a slot. Never support, even when small.
+- **Binding.** The effectful glue injecting one domain into another: `extension.ts`, ports typing what fills a slot; never support, however small.
 - **Ambient declarations** (`*.d.ts`). Between support and the environment.
 
 Place:
 
-- **Code.** The domain owning its concern, in the role whose contract fits it.
-- **A concern several domains share.** Its own domain, in the lowest layer holding everything it needs.
-- **Order between sub-domains.** A namespace with layers inserted above them; a domain never orders its children.
-- **A concern with two engines, or whose intent a consumer needs without one.** A contract domain. Its `ports/` state intents and conventions, never one engine's options; tool domains implement them in `adapters/`; the composing layer injects them.
-- **A generated module.** Where a handwritten one would go, with a header naming its generator.
-- **A `bin` command's logic.** The domain owning it; the command stays thin.
-- **A structure change.** Its one-line `purpose`, the config, and the `.namespace.json` and `.domain.json` beside the directories. Weigh it under the decision protocol by its reach: all the code it will place.
-- **A test of public behavior.** Through its public specifier; `.src` only to reach internals.
+- **Code** in the domain owning its concern, in the role whose contract fits it.
+- **A concern several domains share** in its own domain, in the lowest layer holding all it needs.
+- **Order between sub-domains** in a namespace with layers inserted above them; a domain never orders its children.
+- **A concern with two engines, or whose intent a consumer needs without one,** in a contract domain: its `ports/` state intents and conventions, never one engine's options; tool domains implement them in `adapters/`; the composing layer injects them.
+- **A generated module** where a handwritten one would go, with a header naming its generator.
+- **A `bin` command's logic** in the domain owning it; the command stays thin.
+- **A structure change** in its one-line `purpose`, the config, and the `.namespace.json` and `.domain.json` beside the directories; weigh it under the decision protocol by all the code it will place.
+- **A test of public behavior** through its public specifier; `.src` only to reach internals.

@@ -5,93 +5,58 @@ description: Investigate a problem, fix it at its root when the fix is contained
 
 # Debugging
 
-Understand a problem, decide its fix, then apply it or write it up. A fix is done when it is sound, not when the reported symptom disappears.
+Understand a problem, decide its fix, then apply it or write it up; a fix is done when it is sound, not when the symptom disappears. Examine it by the analysis method in these files, refined by §Diagnosis, and design the fix by §Design criteria:
 
-Read `.claude/rules/issues.md` before deciding what to apply or writing anything up.
-
-Examine the problem and the sources it touches by §Analysis method, which §Diagnosis refines for a fault, and design its fix by §Design criteria. The request analysis the method takes is in this file:
+<!-- @shared-file analysis.md -->
+<!-- @end -->
 
 <!-- @shared-file request-analysis.md -->
+<!-- @end -->
+
+As the main session, read this file before diagnosing:
+
+<!-- @skill-file main-session.md -->
 <!-- @end -->
 
 <!-- @shared-body design.md -->
 <!-- @end -->
 
-## Input
-
-| Given                                                  | Read first                                                                                                                          |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| A GitHub issue                                         | Its body, comments, linked issues and ancestors up to the nearest plan; each **Leads** entry as a lead to verify, never a diagnosis |
-| A backlog entry                                        | The entry and the entries closely related to it                                                                                     |
-| A `@debt` marker                                       | The marked code and its callers                                                                                                     |
-| A direct report: an error, a failing check, a behavior | The reported output, then reproduce it yourself                                                                                     |
-
-Your task, also your request or input in the issues rule › Applying: what you are given, every site §Diagnosis › Sites finds, and §Finishing's full-gate run and fixes, at any thoroughness level.
-
-As the main session, read this file before diagnosing: it lets you dispatch helpers.
-
-<!-- @skill-file main-session.md -->
-<!-- @end -->
-
 ## Diagnosis
 
-1. **Reproduce.** Show the behavior with a failing test, command or minimal case. When it cannot be shown, report what you tried instead of fixing on a guess.
-2. **Cause.** Follow the execution path to where behavior first departs from its contract. The site of the symptom is not the cause.
-3. **Sites.** Find every other site holding the same faulty assumption or pattern, or fed by the same faulty caller.
-4. **Contract.** Take the expected behavior from the sources stating it, a recorded decision only while its premise holds (Precedence and conflicts). When it is undecided, a finding defeats the premise of the decision stating it, or a decision whose premise holds causes the bug, settle or raise it under the decision protocol by its reach, weighing that decision by its premise and the bug as a candidate finding against it, never working around it.
+Your task, also your input under the issues rule › Applying, covers what you are given, every site you find and §Finishing's full gate, at any thoroughness level. Read first what it connects to: an issue's comments, linked issues and ancestors up to its plan, its **Leads** as leads to verify; a backlog entry's related entries; a debt marker's callers.
 
-## A sound fix
+1. **Reproduce.** Show the behavior with a failing test, command or minimal case, on the whole output or as it runs or renders; when you cannot, report what you tried, never fixing on a guess.
+2. **Cause.** Follow the execution path to where behavior first departs from its contract.
+3. **Sites.** Find every other site holding the same faulty assumption or fed by the same faulty caller.
+4. **Contract.** Take the expected behavior from its sources, a decision only while its premise holds; settle or raise an undecided one, or a decision causing the bug, under the decision protocol, never working around it.
 
-- Corrects the cause at its owner, at every site §Diagnosis › Sites finds, with no special case for the reported input.
-- Makes the violated invariant explicit, so the same class of bug cannot return silently.
-- Adds, as the tests Verification asks for, a regression test that fails before the fix and passes after it, and the edge case the cause suggests.
-- Weakens no check and adds no assumption on code outside it. Mark whatever still falls short with debt markers.
+A sound fix corrects the cause at its owner and every site, with no special case for the reported input; makes the violated invariant explicit; in code the tree keeps, adds a regression test failing before it and the edge case the cause suggests; holds on the behavior as it runs or renders; weakens no check and assumes nothing of code outside it, marking as debt what still falls short.
 
 ## Applying
 
-Decide what to apply by the issues rule › Applying, and record any write-up under that rule.
+Before deciding what to apply, read `.claude/rules/issues.md`; apply or write up by its Applying.
 
 <!-- @extension tools/github/issues/planning -->
 
-With a `Walk:` line in your brief:
+With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, never fixing it. Under a `Walk:` line, create each issue by the first matching case:
 
-- With a `Leaf:` line too, write up the reported defect, never fix it: the walker routes it before the leaf.
-- Create each new issue by the first matching case:
-  - **A `Leaf:` line in your brief, the defect owned by the current repository or a registered one.** A `problem` in the repository owning the defect, `--parent <the Leaf: issue>`, adding `--repo <short name>` when it is not the current repository.
-  - **The current repository.** In the walked tree, `--parent <its parent> --after <it>`, right after your input issue; without one, last under the walked issue.
-  - **Another repository with a linked checkout, one `pnpm engrenage link` lists.** A `problem`, `--repo <short name> --parent <your input issue>`; never fix it in that checkout: the walker routes the `problem` there.
-  - **Any other.** Under `.claude/rules/issue-drafts.md` › Repository.
+- **A `Leaf:` line, the defect in the current or a registered repository.** A `problem` there, `--parent <the Leaf: issue>`, `--repo <short name>` outside the current one.
+- **The current repository.** `--parent <its parent> --after <it>`, right after your input issue; without one, last under the walked issue.
+- **A repository `pnpm engrenage link` lists.** A `problem`, `--repo <short name> --parent <your input issue>`, never fixed in that checkout.
+- **Any other.** By `.claude/rules/issue-drafts.md` › Repository.
 
 <!-- @end -->
-
-## Questions and answers
-
-- Ask under the project's decision protocol, batched, with the diagnosis so far.
-- Weigh each answer against your diagnosis as well as under the decision protocol, and report its consequences.
 
 ## Finishing
 
-- Before your report, run the full gate (Verification) once. Fix each failure your changes caused, and each other one whose fix takes no design or planning: no choice of structure, contract or decision, nor several ordered changes. Record each remaining failure under Backlog, investigating it only until you know its fix needs design or planning.
-- After a fix, remove the backlog entries and debt markers it resolves.
-- Report by result:
-
-  | Result     | Report                                                                                     |
-  | ---------- | ------------------------------------------------------------------------------------------ |
-  | Fixed      | The cause, the sites the fix covers, the invariant now enforced, and the debt markers left |
-  | Written up | The issue URL or backlog entry ID, ready to implement or needing planning                  |
-  | Blocked    | `Blocked:`, then a stop record (Writing › Stop records) and the batched questions          |
-
-- In every result, also report, apart from it, each full-gate failure you recorded, each finding against a fact or premise your input or its ancestors state, and each reading of your input you doubt, beside yours.
-
-## Commits
-
-- As a subagent, commit nothing: your caller commits your work.
+- Raise questions batched, with your diagnosis so far.
+- Run the full gate once before your report. Fix each failure your changes caused, and each other whose fix needs no choice of structure, contract or decision nor several ordered changes; record the rest under Backlog, investigating each only until you know it needs design.
+- Remove the backlog entries and debt markers your fix resolves.
+- Report **Fixed** with the cause, sites, invariant enforced and debt markers left; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded and each finding against a fact or premise your input or its ancestors state.
+- As a subagent, commit nothing.
 
 <!-- @extension tools/github/issues/planning -->
 
-- **A `Commit: closing` line in your brief.** In place of that limit, once Fixed, commit your work before reporting, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+- **A `Commit: closing` line in your brief.** Once Fixed, commit your work, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 
-<!-- @end -->
-
-<!-- @shared-body analysis.md -->
 <!-- @end -->

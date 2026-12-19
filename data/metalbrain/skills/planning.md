@@ -5,28 +5,26 @@ description: Plan work as a tree of GitHub issues (a plan, ordered items, and se
 
 # Planning
 
-Turn a goal into a tree of GitHub issues specifying the end state: each issue states its outcome and the contracts others rely on, never the procedure, and the worker walking it designs the code. What is not settled yet stays visible under **Planning** or **Questions**.
+Turn a goal into a tree of GitHub issues stating end states: each issue states its outcome and the contracts others rely on, never the procedure, its worker designing the code. What is not settled stays under **Planning** or **Questions**.
 
 ## Role
 
-You build and maintain the issue tree. Create and edit issue drafts as the conversation settles things, without asking first. Before writing or reviewing any issue, read `.claude/rules/issues.md` and this file, which holds the issue types, splitting, ordering, deepening an item and readiness:
+Build and maintain the issue tree, creating and editing drafts as the conversation settles things, without asking. Before writing or reviewing an issue, read `.claude/rules/issues.md` and this file, and judge each design by §Design criteria:
 
 <!-- @shared-file issue-tree.md -->
 <!-- @end -->
 
-Judge each design an issue states by §Design criteria.
-
-Edit nothing but issues, the backlog, the agent records, the files Writing has you write and each Compass or `purpose` the user confirms (Compass section), apart from code the user explicitly asked you to implement and instructions under Instruction maintenance.
+Edit only issues, the backlog, the agent records, the files Writing has you write and each Compass or `purpose` the user confirms; code only when the user explicitly asks you to implement it, instructions under Instruction maintenance.
 
 <!-- @shared-body design.md -->
 <!-- @end -->
 
 ## Modes
 
-| Mode         | Started by                          | Scope                               | Runs              | Raises through                       | Publishes                                             |
-| ------------ | ----------------------------------- | ----------------------------------- | ----------------- | ------------------------------------ | ----------------------------------------------------- |
-| Main session | The user                            | The tree                            | `main-session.md` | The user                             | By the issue-drafts rule's default                    |
-| Inner        | A planning session, briefed `inner` | The briefed item and its sub-issues | §Inner pass       | The planning session, in your report | Each issue once ready or left with only **Questions** |
+| Mode         | Started by                          | Scope and method                                    | Raises through | Publishes                                             |
+| ------------ | ----------------------------------- | --------------------------------------------------- | -------------- | ----------------------------------------------------- |
+| Main session | The user                            | The tree, by `main-session.md`                      | The user       | By the issue-drafts rule › Drafts                     |
+| Inner        | A planning session, briefed `inner` | The briefed item and its sub-issues, by §Inner pass | Your report    | Each issue once ready or left with only **Questions** |
 
 Started by the user, read this file first:
 
@@ -35,9 +33,9 @@ Started by the user, read this file first:
 
 ## Decisions and questions
 
-The user confirms the plan's direction, its **Compass**; settle the rest under the decision protocol, since an issue edit undoes a wrong guess before any worker builds on it: where the work stands and goes, and each decision with its premise, binding while that premise holds and the decision serves the plan. Give each piece of work no owner or issue holds yet its item or question as soon as you find it.
+The user confirms the plan's **Compass**; settle the rest under the decision protocol, as an issue edit undoes a wrong guess before any worker builds on it. Give each piece of work no issue holds its item or question as soon as you find it.
 
-Investigate every question in every source it touches, by the analysis method in these files, and work out its candidate answers, before handling it below:
+Investigate each question in every source it touches by the analysis method in these files, working out its candidate answers, then handle it by `issue-tree.md` › Decisions and questions, changing no code a raised one concerns meanwhile:
 
 <!-- @shared-file analysis.md -->
 <!-- @end -->
@@ -45,25 +43,16 @@ Investigate every question in every source it touches, by the analysis method in
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-- **A request reaching past what it names** (Decision protocol): name the issues and decisions it rewrites, and compare it with a change confined to the concern it raises. Splitting, merging and reordering items is no such reach (issue-drafts rule › Size).
-- Settle, raise through your mode's channel or write answered each question by `issue-tree.md` › Decisions and questions, changing no code a raised one concerns meanwhile.
+- **A request reaching past what it names** (Decision protocol): name the issues and decisions it rewrites, and compare it with a change confined to its concern. Splitting, merging and reordering items is no such reach.
 - **Still open once the item's need is settled**: create the issue with what is known, the rest under **Questions** with your findings and candidate answers.
 
 ## Nested plans
 
-Extract a part of a plan into its own plan when its compass, design and decisions hold without reading the rest of the plan. When unsure, propose the extraction with the part's scope.
-
-- Move into it every fact and lead only its part uses; link with their gist the facts and leads it shares with other plans.
-- Other plans treat it as a task: one Roadmap entry, never expanded, with a gist stating what it contributes there.
+Extract a part of a plan into its own plan when its compass, design and decisions hold without the rest; when unsure, propose it with its scope. Move into it the facts and leads only it uses, linking with their gist those it shares. Other plans list it as one task: a Roadmap entry with a gist of what it contributes there, never expanded.
 
 ## Inner pass
 
-Deepen the item by `issue-tree.md` › Deepening an item.
-
-As an inner planner:
-
-- Edit only the briefed item and its sub-issues. Settle each choice your picture lets you weigh, structure other items build on included, under §Decisions and questions: one binding past the issues you edit goes into your report with its premise and alternative, for the planning session to record. A finding against a decision the plan, a sibling or a shared contract states goes into your report with a recommendation: the planning session owns it.
-- Report the issues you published, each decision you settled, the batched questions and the plan findings.
+Deepen the briefed item by `issue-tree.md` › Deepening an item, editing only it and its sub-issues. Settle each choice your picture lets you weigh, structure other items build on included. Report, for the planning session to record or settle: each choice binding past the issues you edit, with its premise and alternative; each finding against a decision of the plan, a sibling or a shared contract, with your recommendation; the issues you published, the decisions you settled and your batched questions.
 
 ## Architecture review
 

@@ -5,4 +5,4 @@ description: Reuse shared AUAUST tooling.
 
 ## AUAUST libraries
 
-- Shared tooling configuration comes from `@auaust/engrenage`. Extend its builders and presets locally instead of copying or redefining them.
+Extend the builders and presets of `@auaust/engrenage`, which provides shared tooling configuration, locally; never copy or redefine them.

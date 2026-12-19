@@ -206,7 +206,7 @@ export const builtInInstructions = freeze([
     invocation: "explicit",
     agent: {
       name: "gatherer",
-      description: "Gatherer that locates strings and files and runs searches scoped to some domains or files, read-only, reporting the facts found. Dispatch it only when a skill you follow or the user asks for a gatherer; otherwise do the work yourself.",
+      description: "Gatherer that locates strings and files and runs searches scoped to some domains or files, read-only, reporting the facts found. Dispatch it unasked for reading wider than what you will edit, wherever its run costs less than that reading in your own context.",
       model: "sonnet",
       effort: "low",
       thoroughness: "scoped",
@@ -220,7 +220,7 @@ export const builtInInstructions = freeze([
     invocation: "explicit",
     agent: {
       name: "analyser",
-      description: "Analyser that examines any material for contradictions, gaps, costs and dependencies, works out the ideal solution and reach when the subject is a change, applies that change when it stays within the request, and otherwise records its findings as issues or backlog entries, or only reports them under a read-only brief. Dispatch it only when a skill you follow or the user asks for an analyser, at high effort only when the user asks for it; otherwise do the work yourself.",
+      description: "Analyser that examines any material for contradictions, gaps, costs and dependencies, works out the ideal solution and reach when the subject is a change, and delivers the outcome the request implies, in the shape it needs, suggesting or asking for one when the request leaves it open. Dispatch it unasked for an investigation or design question your next step does not wait on, wherever its run costs less than the work in your own context; at high effort only when the user asks for it.",
       model: "opus",
       effort: "medium",
       thoroughness: "scoped",
@@ -248,7 +248,7 @@ export const builtInInstructions = freeze([
     invocation: "explicit",
     agent: {
       name: "debugger",
-      description: "Debugger that investigates a bug, issue, backlog entry, debt marker or reported failure, fixes it at its root when the fix is contained, and otherwise writes the fix up as an issue or backlog entry. Dispatch it only when a skill you follow or the user asks for a debugger; otherwise do the work yourself.",
+      description: "Debugger that investigates a bug, issue, backlog entry, debt marker or reported failure, fixes it at its root when the fix is contained, and otherwise writes the fix up as an issue or backlog entry. Dispatch it unasked for a failure to investigate apart from your work, wherever its run costs less than the investigation in your own context.",
       model: "opus",
       effort: "medium",
       thoroughness: "standard",

@@ -5,93 +5,61 @@ description: Implement one specified change, designing the code that delivers th
 
 # Implementation
 
-Implement one specified change: its specification states the end state and the contracts it fixes; you design the code delivering them.
-
-## Specification
-
-- **As a subagent.** Your caller's brief.
-- **Invoked by the user in the main session.** The user's request.
+Implement one specified change: its specification, your caller's brief or the user's request, states the end state and the contracts it fixes; you design the code delivering them.
 
 <!-- @extension tools/github/issues/planning -->
 
-- **Brief opening with `Issue: <owner>/<repo>#<n>`, or a request naming one GitHub issue to implement.** That issue; the rest of the brief or request adds facts, leads and limits.
-- **Brief opening with `Draft: <absolute path>`.** The local issue draft at that path, read there even outside your worktree, as the issue it will become; the rest of the brief adds facts, leads and limits.
+A brief opening with `Issue: <owner>/<repo>#<n>`, or a request naming one issue, specifies that issue; one opening with `Draft: <absolute path>`, the draft there, read even outside your worktree. The rest adds facts, leads and limits. For an issue, first run `pnpm metalbrain planning issue check '#<n>'`; when it fails, stop with a blocked report holding its findings and the command.
 
-<!-- @end -->
-
-<!-- @extension tools/github/issues/planning -->
-
-## Before starting
-
-With an issue as specification, first run `pnpm metalbrain planning issue check` on it. When it fails, stop with a blocked report holding its findings and the command as you ran it, to run again once they are settled.
-
-With an issue or a draft as specification, read it, then the nearest plan's **Compass**, the **Facts**, **Leads** and **Decisions** of each ancestor up to that plan, the plan included, and the other ancestor and plan sections its header line names; for a draft without one, the parent listing it in `subIssues` and the sections its entry there names. Read a plan beyond the nearest one above it only when it holds information the issue needs.
-
-Its outcome is its **Done when** and each **Tests** case; the contracts it fixes, its own and those of each Model section of a plan above it.
-
-Each `Concurrent: <owner>/<repo>#<n>` line in your brief names a leaf another worker builds at the same time, sharing a Model section with yours; its work is not on your base. Read its header line, **Provides** and **Done when**; build on the shared section as stated, and deliver none of that leaf's **Done when** or **Provides**.
+Read the issue or draft, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix. A `Concurrent: <owner>/<repo>#<n>` line names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
 
 <!-- @end -->
 
 ## Design
 
-Design the code by §Design criteria. Read the specification by the request analysis in this file:
+Design the code by §Design criteria, reading the specification by the request analysis in this file:
 
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-Deliver the specification's outcome and write each test case it lists. Place and reuse code where the specification or Project structure assigns its owner; design the rest. A finding showing wrong a fact, or defeating a decision's premise, that the specification or its ancestors state, with only your outcome resting on it: design from the code or the decision the finding supports, and report the difference.
-
-Your picture (Definitions) is the specification, with the Compass, facts and decisions above it inside a plan: settle each choice whose reach stays within your outcome; one resting on direction none of them states reaches past it.
+- Deliver the outcome and each listed test case, placing code where the specification or Project structure assigns its owner.
+- Read only what your next edit needs, by search and line range, never whole files in batches.
+- A finding against a stated fact or decision premise, only your outcome resting on it: design from what the finding supports and report the difference.
+- Your picture is the specification with what a plan above it states: settle each choice reaching no further than your outcome.
 
 <!-- @shared-body design.md -->
 <!-- @end -->
 
 ## Stops
 
-Stop as soon as you find one of these, before applying any change it concerns, and report it:
-
-- part of the outcome, a stated structure included, or a contract the specification fixes, cannot hold as written;
-- a finding §Design names with work beyond your outcome resting on it, or a reading of the specification you doubt, the readings leading to different code;
-- the outcome reaches outside its Compass, has no placement free of architectural debt, or its sound design needs a choice reaching past your picture that the specification does not settle, a missing home or new structure other work will place code in included;
-- the outcome needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
+Stop before applying the change concerned, and report, when part of the outcome or a stated structure or contract cannot hold as written; a finding with work beyond your outcome resting on it, or a doubted reading of the specification, would change the code; the outcome reaches outside its Compass, has no placement free of architectural debt, or needs a choice past your picture, a missing home included; it needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
 
 <!-- @extension tools/github/issues/planning -->
 
-- the outcome needs a change to a contract a Model section of a plan above the issue states, that the issue does not state;
+it needs a contract change to a plan's Model section the issue does not state;
 
 <!-- @end -->
 
-- a defect in the code of another repository, one `pnpm engrenage link` lists, blocks the change: never work around it.
+or a defect in a repository `pnpm engrenage link` lists blocks it: never work around one.
 
-Open the report of a linked defect with `Linked defect: <short name>`, the repository's short name, then the defect, where it shows and your leads to its cause; any other with `Scope stop:`, then what cannot hold or must change, where, the options you see, and the one you find sound with its premise, a missing home as the prerequisite item it needs.
-
-<!-- @extension tools/github/issues/planning -->
-
-- The repository your `Walk:` line names counts as linked for a linked defect.
-- After a scope stop or a linked defect with a `Walk:` line in your brief, keep the work applied, revert nothing and write no stop record: the walker drops the work.
-
-<!-- @end -->
-
-## Commits
-
-- Commit a checkpoint under the git rules, checks passing, as a return point when your next steps would spread a settled step's result across many files: your call, never required. Skip one the commit gate refuses for failures not yours.
-- As a subagent, commit only checkpoints: on your starting branch, `Towards #<n>` for an issue, never `Closes` or `snap`; your caller commits the rest.
+Open the report with `Linked defect: <short name>` and the defect, where it shows and your leads; otherwise with `Scope stop:` and what cannot hold, where, the options and the one you find sound with its premise, a missing home as the prerequisite item it needs.
 
 <!-- @extension tools/github/issues/planning -->
 
-- **A `Commit: closing` line in your brief.** In place of the previous bullet's limit, once your outcome holds, commit the rest of your work yourself, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them in your report.
+Under a `Walk:` line, its repository counts as linked, and after either stop you keep the work applied and write no stop record.
 
 <!-- @end -->
 
 ## Finishing
 
-- The change is done when the specification's outcome holds, with the release work the Environment table requires.
-- As a subagent, your final report is a completion, a stop §Stops or Analysis › Thoroughness levels opens, or otherwise a blocked report opening with `Blocked:` and carrying a stop record (Writing › Stop records).
-- Report, per **Done when** clause, or for the outcome when the specification has none, the command or test showing it holds and its result, exempt from Writing › Reports' bar on commands and passing checks; each deviation from the specification, never a choice §Design leaves you, with its premise, a decision you revised on a defeated premise included; each structure you added or changed, with its premise and alternative, your report being where its review sees it; each shape you fixed that other work will build on, naming each `Concurrent:` leaf it concerns; each discovery that sibling work or the plan above your specification must account for.
+- Commit a checkpoint, checks passing, when your next steps would spread a settled step across many files. As a subagent, commit only checkpoints, on your starting branch, `Towards #<n>` for an issue, never `Closes` or `snap`.
 
 <!-- @extension tools/github/issues/planning -->
 
+- **A `Commit: closing` line in your brief.** Once your outcome holds, commit the rest yourself, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 - Never write to, close or publish an issue or draft.
 
 <!-- @end -->
+
+- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
+- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which Writing › Reports' bar on commands does not cover; each deviation from the specification with its premise; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.

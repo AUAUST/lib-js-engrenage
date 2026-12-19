@@ -2,39 +2,28 @@
 
 # Linked checkouts
 
-Working from your session in the checkout of another registered repository. Applies on top of `worktree-dispatch.md`: where a rule here covers one of its steps, it replaces that step; `§…` names this file's sections.
-
-A repository's linked checkout is the directory `pnpm engrenage link` lists for it. An agent there works under that repository's instructions and gates.
+Working from your session in another registered repository's linked checkout, the directory `pnpm engrenage link` lists for it, where an agent works under that repository's instructions and gates. Each rule here replaces the `worktree-dispatch.md` step it covers; `§…` names this file's sections.
 
 ## Linking
 
-Create or remove a link with `pnpm engrenage link` only on the user's request, or once they confirm one you propose; list the links, or repoint them after an install, whenever needed.
+Create or remove a link only on the user's request or confirmation; list or repoint links whenever needed.
 
 ## Starting
 
-Before the first dispatch into a linked checkout:
-
-1. Report its branch and uncommitted files, and list its hold branches of the kinds your skill names, handled as your skill handles them in the main checkout.
-2. On its default branch, ask the user for the branch to work on, and switch the checkout to it, creating it from the current commit when absent.
-
-Leave the checkout on that branch, never its default branch.
+Before the first dispatch there, report its branch and uncommitted files and list its hold branches of the kinds your skill names, handled as in the main checkout. On its default branch, ask the user for the branch to work on, then switch to it, creating it when absent.
 
 ## Dispatch
 
-- **Pool.** At most one agent in flight per linked checkout, whatever its role: `agents dispatch` has no worktree isolation. Each changing files counts towards your skill's K.
-- **Dispatch base.** The linked checkout's `HEAD` commit when you dispatch, recorded per agent and briefed on the `Base:` line.
-- **Start.** Write the brief your skill sets to a file outside both checkouts, then run `pnpm metalbrain agents dispatch` on the checkout in the background with that file, adding `--effort` when your skill gives an effort. Its output holds a `Session:` line, a `Denied:` line when tools were denied, and the agent's final message.
-- **Resume.** Write the message to a file, then resume the session through `agents dispatch` with that file.
-- **Denied tools.** Treat each tool on the `Denied:` line as an action a permission refused the agent.
+- **Pool.** At most one agent in flight per linked checkout, counted towards K: `agents dispatch` has no worktree isolation.
+- **Base.** The checkout's `HEAD` at dispatch, recorded per agent.
+- **Start and resume.** Write the brief or message to a file outside both checkouts, then run `pnpm metalbrain agents dispatch` on the checkout in the background with it, `--effort` when your skill gives one. Treat each tool its `Denied:` line names as refused the agent.
 
 ## Review and commit
 
-- **Review.** Read the diff with `git -C <checkout> diff` against the dispatch base.
-- **Commit.** `worktree-dispatch.md` › Committing work without its steps for an agent in a worktree: no record stash, cherry-pick, apply, log copy or worktree removal. Run every git command with `git -C <checkout>`, staging by path; close only that repository's issues from it.
+Review with `git -C <checkout> diff` from the base. Commit by `worktree-dispatch.md` › Committing work, step 2, each git command as `git -C <checkout>`, closing only that repository's issues.
 
 ## Holding and dropping
 
-- **Holding.** `worktree-dispatch.md` › Holding work, step 1 runs in the linked checkout.
-- **Dropping.** `worktree-dispatch.md` › Dropping work, with step 2's main-checkout case run in the linked checkout, on the branch §Starting set. Step 3 appends to that checkout's logs, left uncommitted for its next commit.
+`worktree-dispatch.md` › Holding work and Dropping work, their main-checkout case run in the linked checkout on the branch §Starting set, its logs' entries left uncommitted for its next commit.
 
 <!-- @end -->
