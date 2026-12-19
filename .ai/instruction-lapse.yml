@@ -465,3 +465,8 @@ entries:
     happened: writer W1 rewrote sections twice, keeping each rule; main fell 6667 to 5624 only
     expected: decide which rules leave start-loaded context before rewording
     created: 2026-12-19T16:47:45Z
+  - id: IL-84f7ae
+    subject: rule cut before its tool exists
+    happened: brief led a writer to drop commit types the gate shows only on refusal
+    expected: keep a rule until a tool surfaces it before the action
+    created: 2026-12-19T17:34:56Z
