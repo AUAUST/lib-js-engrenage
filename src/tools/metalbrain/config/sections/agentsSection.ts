@@ -10,7 +10,11 @@ import type { ConfigResolver } from "#project/config";
 export const agentsSection = declareSection({
   declaration: agentsSchema,
   async resolve(input, config: ConfigResolver): Promise<ResolvedAgents> {
-    const agents = agentsSchema.resolve(input, undefined, "agents");
+    const agents = agentsSchema.resolve(
+      input,
+      { reporter: config.context.reporter },
+      "agents",
+    );
 
     const runtimes = await config.context.registry.contributions(
       "agents.runtimes",

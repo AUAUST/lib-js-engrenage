@@ -60,3 +60,7 @@ export { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 export { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
 export { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";
 // @end
+
+// @barrel ports
+export type * from "#metalbrain/records/ports";
+// @end

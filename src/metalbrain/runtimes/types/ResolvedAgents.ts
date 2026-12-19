@@ -17,6 +17,14 @@ export interface ResolvedAgents {
   readonly attribution: boolean | undefined;
   readonly subagentCacheTtl: SubagentCacheTtl;
   readonly outputLimit: number;
+  /**
+   * The paths agents may cite in lasting texts, beside those git holds for every
+   * checkout, each list in .gitignore syntax from the project root.
+   */
+  readonly citations: {
+    readonly transient: Globs;
+    readonly lasting: Globs;
+  };
   readonly wordCaps: WordCaps;
   readonly gate: Gate;
 }

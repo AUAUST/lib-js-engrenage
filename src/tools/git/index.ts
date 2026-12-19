@@ -1,5 +1,7 @@
 // @barrel utils
 export { canonicalizeCommitReferences } from "#tools/git/utils/canonicalizeCommitReferences.ts";
+export { createIgnoreMatcher } from "#tools/git/utils/createIgnoreMatcher.ts";
+export { normalizeInnerPath } from "#tools/git/utils/normalizeInnerPath.ts";
 export { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
 // @end
 
@@ -34,6 +36,7 @@ export { listPartiallyStagedFiles } from "#tools/git/operations/listPartiallySta
 export { listRemovedFiles } from "#tools/git/operations/listRemovedFiles.ts";
 export { listUncompletedHandovers } from "#tools/git/operations/listUncompletedHandovers.ts";
 export { listUnignoredFiles } from "#tools/git/operations/listUnignoredFiles.ts";
+export { listUnsharedPaths } from "#tools/git/operations/listUnsharedPaths.ts";
 export { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles.ts";
 export { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
 export { locateRepositoryRoot } from "#tools/git/operations/locateRepositoryRoot.ts";

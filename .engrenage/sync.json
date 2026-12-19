@@ -108,6 +108,7 @@
     "#metalbrain/logs/lookup",
     "#metalbrain/records",
     "#metalbrain/records/constants",
+    "#metalbrain/records/ports",
     "#metalbrain/records/types",
     "#metalbrain/runtimes",
     "#metalbrain/runtimes/constants",
