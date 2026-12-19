@@ -153,3 +153,8 @@ entries:
     need: validate jscpd:new --min-tokens count
     instead: parseTokenCount in bin/engrenage/actions/jscpdNewOptions.ts, copy of parseCount in bin/metalbrain/actions/searchOptions.ts
     created: 2026-12-10T18:47:41Z
+  - id: MI-891804
+    subject: matching a path against .gitignore patterns in process
+    need: judging absent paths against configured pattern lists
+    instead: wrapped the ignore package in src/tools/git/utils/createIgnoreMatcher.ts
+    created: 2026-12-19T19:03:21Z

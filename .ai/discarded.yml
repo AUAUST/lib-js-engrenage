@@ -1189,3 +1189,10 @@ entries:
     need: anchor cli.commands augmentation from project/commands
     reason: auaust/readonly-constants and exactOptionalPropertyTypes reject StandardSchemaV1<unknown, CommandContribution>
     created: 2026-12-09T09:50:35Z
+  - id: DS-b34e00
+    subject: config option adding steps to a synced package script
+    need: running a project command before or after a synced script
+    reason: pnpm already runs pre and post scripts around it, and sync keeps them
+    facts:
+      - pnpm runs pre<name> and post<name> around a script, also when another script calls it (run with pnpm 11.22.0)
+    created: 2026-12-19T19:03:23Z

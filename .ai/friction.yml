@@ -1744,3 +1744,13 @@ entries:
     tried: echo =====X between command parts
     stopped: hook refused the call; quoted it
     created: 2026-12-19T18:36:20Z
+  - id: FR-589ee2
+    subject: shell directory persisting across calls
+    tried: read repo-relative paths after a cd in an earlier call
+    stopped: files not found, three times; reran after a cd to the root
+    created: 2026-12-19T19:03:17Z
+  - id: FR-fa7839
+    subject: git check-ignore on paths beyond a symlink
+    tried: fed it paths under a linked directory, and a link with a trailing slash
+    stopped: fatal error failing the whole batch; cut each path at its first link
+    created: 2026-12-19T19:03:19Z
