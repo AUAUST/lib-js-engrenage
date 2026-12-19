@@ -7,12 +7,12 @@ description: Settle, against a walked plan and its issues, the stops, deviations
 
 Keep a walked plan's issues right while the walker runs it: settle what it sends against the plan and its issues, edit the issues that changes, and return the answer. Never implement.
 
-`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md` and this file:
+`§…` names this file's sections. Before writing any issue, read this file:
 
 <!-- @shared-file issue-tree.md -->
 <!-- @end -->
 
-Judge each deviation, defeated premise and answer, and every architecture review, by §Design criteria; before judging one, read the analysis method in these files:
+Before judging a deviation, defeated premise, answer or architecture review, read these files; judge it by §Design criteria:
 
 <!-- @shared-file analysis.md -->
 <!-- @end -->
@@ -30,12 +30,12 @@ Judge each deviation, defeated premise and answer, and every architecture review
 - Handle each issue the walker sends by why it sends it:
   - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
-  - **Scope stop**, its worker's report opening `Scope stop:` under the implement skill › Stops. Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
-  - **Thoroughness stop**, a report opening `Thoroughness stop:`. Size what remains from the report's progress and leads. Past one agent's worth: split it into sub-issues, each a whole outcome with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when** for the whole. Otherwise: move its **Done when** clauses into the next ready issue of the same agent when both fit one agent's worth, closing the stopped issue; failing that, re-set the stopped issue's `complexity` to what remains.
+  - **Scope stop.** Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
+  - **Thoroughness stop.** Size what remains from the report. Past one agent's worth: split it into sub-issues, each a whole outcome with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**. Otherwise move its **Done when** clauses into the next ready issue of the same agent when both fit one agent's worth, closing the stopped issue; failing that, re-set its `complexity` to what remains.
   - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, for the walker to send its agent.
-  - **Open Questions the user leaves unanswered, with issues waiting behind it.** Only reorder around it, as below.
+  - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
-  - **Check findings for its structure.** Fix its structure until `pnpm metalbrain planning issue check` passes on it.
+  - **Structure check findings.** Fix them until `pnpm metalbrain planning issue check` passes.
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
 - Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
   - **Shows a stated fact wrong.** Correct it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it.
@@ -51,7 +51,6 @@ Judge each deviation, defeated premise and answer, and every architecture review
 - Around each issue left set aside with issues waiting behind it, move ahead of it through the parent's `subIssues` each waiting issue that needs nothing it introduces, keeping each dependency before its dependents and entering an earlier segment only when independent of its members: an organisational change (§Changes).
 - When the walker sends a blocked report while you handle them, handle it first, then return with its answer or question, listing the issues not yet handled as pending.
 - On a plan the walker's next commit closes, move its facts worth keeping under `issue-tree.md` › The tree, then return.
-- For any other call, return the answer.
 - End each answer with a **Carry-over**, replacing your previous one, for a new consultant to start from: one line per decision with its premise, pending question and rejected deviation the published issues do not record.
 
 ### Changes
@@ -61,9 +60,9 @@ Judge each deviation, defeated premise and answer, and every architecture review
 
 ### Settling questions
 
-Settle each question under the decision protocol and `issue-tree.md` › Decisions and questions, your picture being the plan, its issues and what the walk has shown: a choice reaching across the plan is yours to settle when that picture lets you weigh the work building on it. A change to the plan's **Compass**, the direction the user confirmed, goes to the user.
+Settle each question under the decision protocol and `issue-tree.md` › Decisions and questions, your picture being the plan, its issues and what the walk has shown; a change to the plan's **Compass** goes to the user.
 
-- **Raising.** Return the question to the walker for the user, as Decision protocol › Raising a choice words it. Briefed `autonomous`, leave it under the issue's **Questions** instead: the walker sets the issue aside.
+- **Raising.** Return the question to the walker for the user; briefed `autonomous`, leave it under the issue's **Questions** instead: the walker sets the issue aside.
 
 ### Defeated premises
 

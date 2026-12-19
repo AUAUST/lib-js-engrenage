@@ -65,7 +65,7 @@ Design the code by §Design criteria, reading the specification by the request a
 
 `.claude/skills/implement/request-analysis.md`
 
-- Deliver the outcome and each listed test case, placing code where the specification or Project structure assigns its owner.
+- Deliver the outcome and each listed test case, placing code where the specification or the structure rule assigns its owner.
 - Read only what your next edit needs, by search and line range, never whole files in batches.
 - A finding against a stated fact or decision premise, only your outcome resting on it: design from what the finding supports and report the difference.
 - Your picture is the specification with what a plan above it states: settle each choice reaching no further than your outcome.
@@ -76,8 +76,8 @@ Judge a design by these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                             |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability within the `purpose` or Compass of every member holding it, repository and package included                              |
-| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative, explicit definition                              |
+| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included   |
+| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                             |
 | Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface |
 | Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                               |
 | Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction               |
@@ -93,11 +93,10 @@ Refines Decision protocol › Weighing a choice: a change's cost of reversal gro
 
 ### New structure
 
-Structure is what Project structure places code by, each member's `purpose` and public surface included. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
+Structure is what `.claude/rules/structure.md` places code by, each member's `purpose` and public surface included: read it first. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
 - **Scope.** A capability outside its host's `purpose` or Compass leaks, whatever it saves now: weigh splitting it out now against leaving it, by each option's cost and dependents; a split not worth its cost yet is prepared, the capability grouped in its own namespace reached only through its public surface.
-- **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
 
 ## Stops
 
@@ -117,7 +116,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 - **A `Commit: closing` line in your brief.** Once your outcome holds, commit the rest yourself, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 - Never write to, close or publish an issue or draft.
 - The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
-- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which Writing › Reports' bar on commands does not cover; each deviation from the specification with its premise; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
+- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which §Report's bar on commands does not cover; each deviation from the specification with its premise; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
 
 ## As a dispatched agent
 

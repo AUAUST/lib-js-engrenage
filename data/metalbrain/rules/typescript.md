@@ -3,7 +3,7 @@ title: TypeScript
 description: Write and validate TypeScript code.
 ---
 
-## TypeScript
+# TypeScript
 
 - Infer types from schemas, factories and API definitions, never duplicating them, except an `apis/` interface: write it first and type its factory against it. Preserve strict compiler settings and real optional contracts.
 - Interfaces for object shapes, type aliases for unions, functions and mapped types, each named after its concept; never alias a mutable list (`Type[]`).

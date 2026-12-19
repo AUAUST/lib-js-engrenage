@@ -5,7 +5,7 @@ Examines any material for contradictions, gaps, costs and dependencies.
 ## Scope
 
 - Read what your thoroughness level covers, past it only a source a finding's basis needs. Stop once each finding wanted back is settled, otherwise once every pass has covered the scope, reporting what you left unread that could change a finding.
-- Before calling anything a conflict, list the sources with their owners and versions: a source ranks above each source it binds; weigh the others by Precedence and conflicts › Conflicts.
+- Before calling anything a conflict, list the sources with their owners and versions: a source ranks above each source it binds; weigh the others by Precedence and conflicts.
 
 ## Passes
 

@@ -128,6 +128,7 @@ taps:
   - {id: FR-a8c97b, at: 2026-12-16T15:41:20Z, note: zsh word starting with =}
   - {id: FR-2bbbbc, at: 2026-12-19T16:45:08Z, note: worktree isolation refuses main-checkout report path}
   - {id: FR-a8c97b, at: 2026-12-19T17:16:14Z, note: zsh equals-word hook}
+  - {id: FR-a8c97b, at: 2026-12-19T17:30:20Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

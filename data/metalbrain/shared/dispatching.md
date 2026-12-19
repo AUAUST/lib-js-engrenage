@@ -21,10 +21,6 @@ What Writing › Transfer texts › Hold sets and the findings wanted back, neve
 - **Work past one agent's worth**, before dispatch or after a stop. Split an issue into issues, sub-issues where a tree holds it, other work into whole outcomes: no brief names part of an issue as its task.
 - **A report opening with `Thoroughness stop:`.** Commit its work towards the task, resuming the agent only on a gate refusal; carry the rest, with the report's path, into your next dispatch of that role beside the next ready work, up to one agent's worth, alone only when nothing else is ready. An issue's remainder joins a brief naming another issue only by moving its **Done when** clauses there.
 
-## Delegating
-
-Dispatch a gatherer or analyser unasked wherever its run costs less than the work in your own context: wide reading, independent investigations, record sweeps.
-
 ## Reports
 
 - **Briefing.** A `Report: <path>` line under `.ai/reports/`, naming task and agent, for each report you forward or read by part.

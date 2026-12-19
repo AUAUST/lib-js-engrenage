@@ -7,9 +7,9 @@ description: Type, write and file GitHub issues through local drafts, within the
 
 ## Filing
 
-- Before creating an issue, search the target repository's open and closed issues on its concern with `pnpm metalbrain planning issue search`, and extend the one you find.
+- Before creating an issue, search the target repository's open and closed issues on its concern, and extend the one you find.
 - An input issue whose fix the current repository owns: write the fix into it, its original report condensed into **Context**.
-- The open-issue index, under a skill loading one: the output of `planning issue search`, written to a temporary file outside the repository.
+- The open-issue index, under a skill loading one: the output of `pnpm metalbrain planning issue search`, written to a temporary file outside the repository.
 
 | Finding                                                               | Type                                                                                                                                                             |
 | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -47,7 +47,7 @@ Items are `task` and `problem` issues. Write each issue complete, read with its 
 
 An item states its outcome and boundaries, never the procedure: its end state's owners, patterns and structure are outcome; steps, helpers, reuse and internal shapes are procedure. Uncertainty lives only under **Planning**, **Questions** and **Leads**, never in a vague **Done when**, **Fix** or **Housekeeping**: a suspicion taking work to confirm under **Leads**, marked; a question the work needs settled first under **Questions** or **Planning**. Code state the work is about or acts on goes under **Context**; code beside it or supporting it, an implementation direction included, under **Leads**.
 
-Write **Facts**, **Leads** and **Decisions** as numbered entries, or a table where Writing › Structure calls for one, each in its Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. An agreement is no entry: record the decision it bears on. A decision settling a question takes the premise its findings give it, or for an option you did not recommend the user's, never framed as overriding another option. Place each entry and open point in the lowest issue whose tree holds all the work resting on it; an ancestor's hold below it. Cite as a source only what outlives the session, never a report, handoff or scratchpad file: state what it holds.
+Write **Facts**, **Leads** and **Decisions** as numbered entries, or a table where Writing calls for one, each in its Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. An agreement is no entry: record the decision it bears on. A decision settling a question takes the premise its findings give it, or for an option you did not recommend the user's, never framed as overriding another option. Place each entry and open point in the lowest issue whose tree holds all the work resting on it; an ancestor's hold below it. Cite as a source only what outlives the session, never a report, handoff or scratchpad file: state what it holds.
 
 | Section                    | Holds                                                                                                                                           |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -82,7 +82,7 @@ Write **Facts**, **Leads** and **Decisions** as numbered entries, or a table whe
 
 ## Owners
 
-Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the root project map and each touched environment's. A capability no `purpose` covers, or needing new structure: unless the plan's **Decisions** place it, record the structure settled (Project structure › A structure change) with its premise in the plan's **Decisions**, when there is one, and in the **Done when** of the issue building it. Work other items build on, new structure included, is its own item before the first one building on it, listed as their prerequisite.
+Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the root project map and each touched environment's. A capability no `purpose` covers, or needing new structure: unless the plan's **Decisions** place it, record the structure settled (structure rule › A structure change) with its premise in the plan's **Decisions**, when there is one, and in the **Done when** of the issue building it. Work other items build on, new structure included, is its own item before the first one building on it, listed as their prerequisite.
 
 ## Size
 
@@ -96,26 +96,11 @@ An item is one agent's worth (Definitions) for its agent, no part left unused un
 
 ## Drafts
 
-Write and edit issues as local drafts in `.ai/issues/`; every rule on issues applies to them until published.
+Write and edit issues as local drafts in `.ai/issues/`, every rule on issues applying to them until published, never editing a claimed `<ref>.md`: `publish` merges against it. Read `.claude/rules/planning-sheet.md` before your first draft, unless reading a draft loaded it.
 
-| File             | Holds                                                                            |
-| ---------------- | -------------------------------------------------------------------------------- |
-| `<ref>.md`       | The issue as `claim` fetched it, never edited: the base `publish` merges against |
-| `<ref>.draft.md` | The manifest as frontmatter, then the body                                       |
-
-| Manifest key   | Holds                                                                                                                             |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `type`         | A type's GitHub name                                                                                                              |
-| `labels`       | Label names of the target repository                                                                                              |
-| `<field name>` | For each field pinned to the type, under its GitHub name: an option name, or a list for a multi-select field                      |
-| `subIssues`    | The children in order; in a `plan`, `{ ref, gist, sections }` entries: what the child delivers and the plan sections it builds on |
-| `blockedBy`    | Prerequisites, as references                                                                                                      |
-| `state`        | `open`, `completed`, `not planned` or `duplicate`                                                                                 |
-
-- Use only the types, fields, options and labels `.claude/rules/planning-sheet.md` lists, by their GitHub names, reading it before your first draft unless reading a draft loaded it.
 - Start by reading `.ai/issues/`, where other sessions draft too: resume only your task's drafts, those the user names and those of the issues you were given; edit, check and publish only those you created, claimed or resumed.
-- Read a published issue with `pnpm metalbrain planning issue read`, never from its `<ref>.md`; create one with `planning issue create`, with its parent when it has one; claim one on its first edit with `planning issue claim`, and when its manifest records `claim: existing`, another maintainer is drafting it: report it and keep working.
+- Read a published issue with `pnpm metalbrain planning issue read`, never from its `<ref>.md`, and claim it before its first edit; a manifest recording `claim: existing` means another maintainer is drafting it: report it and keep working.
 - Bring an issue whose body predates its type's sections to them when you edit it, migrating no other; fill or remove every section `create` writes, to the §Bodies shape you mean.
-- Order children only through their parent's `subIssues`, which `publish` turns into sub-issues, a plan's **Roadmap** and header chains.
+- Order children only through their parent's `subIssues`.
 - End each round with the drafts it changed and the changes waiting on each question you asked, each such question written under its draft's **Questions**.
 - Publish when your skill says, otherwise once work needs the issue on GitHub: before dispatching it, unless the user asked to dispatch it from its draft, and before a handoff; never after each settled point. Run `pnpm metalbrain planning issue check` on the drafts first, then `publish` on every draft due in one call, and put the diffs it prints in your next message or report. Dispatched and refused publishing: name the checked drafts in your report for your dispatcher to publish.

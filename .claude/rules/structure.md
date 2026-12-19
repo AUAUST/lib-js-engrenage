@@ -1,9 +1,15 @@
 ---
-title: Project structure
-description: Place code in the domains, layers and roles of the project structure.
+paths:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.py"
+  - "**/*.liquid"
 ---
 
-## Project structure
+<!-- @reference @auaust/engrenage/metalbrain/rules/structure.md -->
+
+# Project structure
 
 ```
 environment          own directories and import rights
@@ -28,3 +34,5 @@ Place:
 - **A generated module** where a handwritten one would go, with a header naming its generator; **a `bin` command's logic** in the domain owning it, the command staying thin.
 - **A structure change** in its one-line `purpose`, the config, and the `.namespace.json` and `.domain.json` beside the directories; weigh it by all the code it will place.
 - **A test of public behavior** through its public specifier; `.src` only to reach internals.
+
+<!-- @end -->

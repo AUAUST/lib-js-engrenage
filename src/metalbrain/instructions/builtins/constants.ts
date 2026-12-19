@@ -83,20 +83,8 @@ export const builtInInstructions = freeze([
   },
   {
     kind: "section",
-    name: "structure",
-    category: "coding-style",
-    default: true,
-  },
-  {
-    kind: "section",
     name: "backlog",
     category: "workflow",
-  },
-  {
-    kind: "section",
-    name: "typescript",
-    category: "coding-style",
-    default: true,
   },
   {
     kind: "section",
@@ -156,6 +144,21 @@ export const builtInInstructions = freeze([
     name: "backlog",
     category: "workflow",
     paths: [".ai/backlog/*.yml"],
+  },
+  {
+    kind: "rule",
+    name: "structure",
+    category: "coding-style",
+    default: true,
+    // @debt fixed globs name the languages engrenage tools serve, missing code in another and loading on files outside every environment; the project map's environment paths would select it exactly, which needs facts-based rule paths
+    paths: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.py", "**/*.liquid"],
+  },
+  {
+    kind: "rule",
+    name: "typescript",
+    category: "coding-style",
+    default: true,
+    paths: ["**/*.ts", "**/*.tsx"],
   },
   {
     kind: "rule",

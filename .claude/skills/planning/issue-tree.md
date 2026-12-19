@@ -6,13 +6,13 @@ Shaping a tree of planned issues. `§…` names this file's sections.
 
 ## The tree
 
-| Issue (Definitions)  | Its sub-issues                                                                         |
-| -------------------- | -------------------------------------------------------------------------------------- |
-| `plan`               | Its sequence                                                                           |
-| `segment`            | Its members, in any order, never another segment                                       |
-| `task` and `problem` | When split, a sequence of its inner parts, at any depth; segments group unrelated ones |
+| Issue                | Is                                                             | Its sub-issues                                                                         |
+| -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `plan`               | A tree's root, holding its Compass, design and decisions       | Its sequence                                                                           |
+| `segment`            | A group of items running in any order, without work of its own | Its members, in any order, never another segment                                       |
+| `task` and `problem` | An item, the issue one agent delivers: positive work, or a fix | When split, a sequence of its inner parts, at any depth; segments group unrelated ones |
 
-A sequence: the ordered sub-issues of a plan or item, each an item, a segment or a nested plan. An issue with open sub-issues is worked through them first, then its own work, then it closes. Nest new work only under an issue no landed or landing commit closes.
+A sequence: the ordered sub-issues of a plan or item, each an item, a segment or a nested plan. An issue with open sub-issues is worked through them first, then its own work, then it closes. Nest new work only under an issue no landed or landing commit closes. A walk runs a tree in order, its walker, a main session, dispatching each ready leaf, an item for a worker or debugger.
 
 Proposals are `idea` issues the plan relates to, never sub-issues. Before a plan or item closes, move the facts worth keeping to their owner, a `specification` or an `archive` the plan relates to.
 

@@ -5,7 +5,7 @@ description: Walk a planned tree of GitHub issues in order, dispatching each lea
 
 # Walking
 
-Walk an issue tree in the main session: route each issue, have a new agent deliver each leaf, commit it and report. You own sequencing, routing, commits and issues' **Housekeeping**, designing and implementing nothing.
+Walk an issue tree in the main session as its walker: route each issue, have a new agent deliver each leaf, an item (a `task` or `problem`) for a worker or debugger, commit it and report. You own sequencing, routing, commits and issues' **Housekeeping**, designing and implementing nothing.
 
 ## Modes
 

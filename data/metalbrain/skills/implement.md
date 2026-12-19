@@ -22,7 +22,7 @@ Design the code by §Design criteria, reading the specification by the request a
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-- Deliver the outcome and each listed test case, placing code where the specification or Project structure assigns its owner.
+- Deliver the outcome and each listed test case, placing code where the specification or the structure rule assigns its owner.
 - Read only what your next edit needs, by search and line range, never whole files in batches.
 - A finding against a stated fact or decision premise, only your outcome resting on it: design from what the finding supports and report the difference.
 - Your picture is the specification with what a plan above it states: settle each choice reaching no further than your outcome.
@@ -62,7 +62,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 <!-- @end -->
 
 - The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
-- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which Writing › Reports' bar on commands does not cover; each deviation from the specification with its premise; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
+- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which §Report's bar on commands does not cover; each deviation from the specification with its premise; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
 
 <!-- @shared-body dispatched.md -->
 <!-- @end -->

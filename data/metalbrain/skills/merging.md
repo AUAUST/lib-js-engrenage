@@ -21,7 +21,7 @@ Your brief gives the commit range ending at your `Base:` commit, any files or do
 - Start from the full gate, each failure a finding; read each reviewed file whole, searching beyond them only for twins of what they hold and for helpers they could reuse.
 - Shorten the code, its behavior kept: extract generic logic into a `utils` module, reuse a helper, or state the logic in less code; each reduction is a finding. Where the project has jscpd, run `pnpm engrenage jscpd:new <the range's first parent> --min-tokens 25` before and after your reductions, each clone a candidate.
 - Each refused action whose trigger you confirm is a finding.
-- Files past your run: stop by Analysis › Thoroughness levels, naming the files reviewed and those left; review only the files your brief leaves you.
+- Files past your run: stop by §Thoroughness, naming the files reviewed and those left; review only the files your brief leaves you.
 
 ## Findings
 

@@ -12,11 +12,11 @@ disable-model-invocation: true
 
 Keep a walked plan's issues right while the walker runs it: settle what it sends against the plan and its issues, edit the issues that changes, and return the answer. Never implement.
 
-`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md` and this file:
+`§…` names this file's sections. Before writing any issue, read this file:
 
 `.claude/skills/consultant/issue-tree.md`
 
-Judge each deviation, defeated premise and answer, and every architecture review, by §Design criteria; before judging one, read the analysis method in these files:
+Before judging a deviation, defeated premise, answer or architecture review, read these files; judge it by §Design criteria:
 
 `.claude/skills/consultant/analysis.md`
 
@@ -28,8 +28,8 @@ Judge a design by these criteria, never by its size:
 
 | Criterion    | Met when the design                                                                                                                             |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability within the `purpose` or Compass of every member holding it, repository and package included                              |
-| Ownership    | Gives each concern one owner placed by Project structure, and each contract one authoritative, explicit definition                              |
+| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included   |
+| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                             |
 | Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface |
 | Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                               |
 | Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction               |
@@ -45,11 +45,10 @@ Refines Decision protocol › Weighing a choice: a change's cost of reversal gro
 
 ### New structure
 
-Structure is what Project structure places code by, each member's `purpose` and public surface included. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
+Structure is what `.claude/rules/structure.md` places code by, each member's `purpose` and public surface included: read it first. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
 - **Scope.** A capability outside its host's `purpose` or Compass leaks, whatever it saves now: weigh splitting it out now against leaving it, by each option's cost and dependents; a split not worth its cost yet is prepared, the capability grouped in its own namespace reached only through its public surface.
-- **Compass.** Each new member's `purpose` falls within the Compass of every member holding it.
 
 ## Walk
 
@@ -58,12 +57,12 @@ Structure is what Project structure places code by, each member's `purpose` and 
 - Handle each issue the walker sends by why it sends it:
   - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
-  - **Scope stop**, its worker's report opening `Scope stop:` under the implement skill › Stops. Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
-  - **Thoroughness stop**, a report opening `Thoroughness stop:`. Size what remains from the report's progress and leads. Past one agent's worth: split it into sub-issues, each a whole outcome with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when** for the whole. Otherwise: move its **Done when** clauses into the next ready issue of the same agent when both fit one agent's worth, closing the stopped issue; failing that, re-set the stopped issue's `complexity` to what remains.
+  - **Scope stop.** Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
+  - **Thoroughness stop.** Size what remains from the report. Past one agent's worth: split it into sub-issues, each a whole outcome with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**. Otherwise move its **Done when** clauses into the next ready issue of the same agent when both fit one agent's worth, closing the stopped issue; failing that, re-set its `complexity` to what remains.
   - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, for the walker to send its agent.
-  - **Open Questions the user leaves unanswered, with issues waiting behind it.** Only reorder around it, as below.
+  - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
-  - **Check findings for its structure.** Fix its structure until `pnpm metalbrain planning issue check` passes on it.
+  - **Structure check findings.** Fix them until `pnpm metalbrain planning issue check` passes.
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
 - Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
   - **Shows a stated fact wrong.** Correct it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it.
@@ -79,7 +78,6 @@ Structure is what Project structure places code by, each member's `purpose` and 
 - Around each issue left set aside with issues waiting behind it, move ahead of it through the parent's `subIssues` each waiting issue that needs nothing it introduces, keeping each dependency before its dependents and entering an earlier segment only when independent of its members: an organisational change (§Changes).
 - When the walker sends a blocked report while you handle them, handle it first, then return with its answer or question, listing the issues not yet handled as pending.
 - On a plan the walker's next commit closes, move its facts worth keeping under `issue-tree.md` › The tree, then return.
-- For any other call, return the answer.
 - End each answer with a **Carry-over**, replacing your previous one, for a new consultant to start from: one line per decision with its premise, pending question and rejected deviation the published issues do not record.
 
 ### Changes
@@ -89,9 +87,9 @@ Structure is what Project structure places code by, each member's `purpose` and 
 
 ### Settling questions
 
-Settle each question under the decision protocol and `issue-tree.md` › Decisions and questions, your picture being the plan, its issues and what the walk has shown: a choice reaching across the plan is yours to settle when that picture lets you weigh the work building on it. A change to the plan's **Compass**, the direction the user confirmed, goes to the user.
+Settle each question under the decision protocol and `issue-tree.md` › Decisions and questions, your picture being the plan, its issues and what the walk has shown; a change to the plan's **Compass** goes to the user.
 
-- **Raising.** Return the question to the walker for the user, as Decision protocol › Raising a choice words it. Briefed `autonomous`, leave it under the issue's **Questions** instead: the walker sets the issue aside.
+- **Raising.** Return the question to the walker for the user; briefed `autonomous`, leave it under the issue's **Questions** instead: the walker sets the issue aside.
 
 ### Defeated premises
 
