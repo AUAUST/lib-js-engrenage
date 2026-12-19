@@ -123,7 +123,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 ### Start
 
 - **Briefed a `Base: <sha>` line under worktree isolation.** First check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
-- **Worktree isolation.** Claude Code refuses compound commands, heredocs and text naming git: run each git command alone; write files with the edit tools.
+- **Worktree isolation.** Claude Code refuses compound commands, heredocs and text naming git: run each git command alone.
 
 ### Thoroughness
 

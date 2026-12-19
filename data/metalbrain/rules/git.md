@@ -20,7 +20,9 @@ Records: uncommitted changes to the agent log files (agent-records rule), and fi
 
 <!-- @end -->
 
-Enforced by tooling: the commit gate checks the message form, `<type>: <summary>` then `Closes #<n>` per issue resolved and `Towards #<n>` per issue advanced, and lists the types. The summary is the label a reader would recall the main change by: lowercase start, no trailing period, no verb the type carries, no parts, reasons or mechanics; for several changes, what they share, never a list joined by "and". Types whose name leaves their purpose open: `imp` improvement to something existing; `cq` code change keeping behavior; `docs` documentation for human readers; `brain` what steers agents and what they record; `content` content a CMS stores in git; `assets` files the code uses, content aside; `files` adding, renaming or moving files; `snap` unfinished work set aside; `config` configuration and environment files, agents' aside; `debug` a temporary experiment, to revert; `meta` repository matters other than code.
+A message is `<type>: <summary>`, then `Closes #<n>` per issue resolved and `Towards #<n>` per issue advanced; the commit gate checks this form. The summary is the label a reader would recall the main change by: lowercase start, no trailing period, no verb the type carries, no parts, reasons or mechanics; for several changes, what they share, never a list joined by "and".
+
+Types, by main purpose: `feat` new feature; `fix` bug fix; `imp` improvement to something existing; `cq` code change keeping behavior; `docs` comments and documentation for human readers; `brain` what steers agents and what they record; `css` styling and layout; `tests`; `update` dependency updates; `content` content a CMS stores in git; `assets` files the code uses, content aside; `files` adding, renaming or moving files; `snap` unfinished work set aside; `config` configuration and environment files, agents' aside; `debug` a temporary experiment, to revert; `meta` repository matters other than code.
 
 ## GitHub
 
