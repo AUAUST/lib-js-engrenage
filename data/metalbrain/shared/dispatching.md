@@ -17,10 +17,9 @@ What Writing › Transfer texts › Hold sets and the findings wanted back, neve
 ## Thoroughness levels
 
 - **Level.** Your skill's; otherwise `standard` for work of unknown cause; otherwise `scoped` for a `trivial` issue, `standard` for another `complexity`; otherwise the agent's default. Resuming, add one only with a task of its own.
-- **Brief size.** One agent's worth (Definitions), related work batched; split larger work into whole outcomes before dispatch. Work arising while an agent runs goes to your next dispatch.
-- **A report opening with `Thoroughness stop:`.** Commit its work towards the task, resuming the agent only on a gate refusal; then, for what remains:
-  - **Past one agent's worth.** Split it into whole outcomes, sub-issues where an issue tree holds the task, never parts briefed from the report.
-  - **Otherwise.** Carry it, with the stop report's path, into your next dispatch of that role beside the next ready work, up to one agent's worth; alone only when nothing else is ready. An issue's remainder joins a brief naming another issue only by moving its **Done when** clauses there.
+- **Brief size.** One agent's worth, related work batched. Work arising while an agent runs goes to your next dispatch.
+- **Work past one agent's worth**, before dispatch or after a stop. Split an issue into issues, sub-issues where a tree holds it, other work into whole outcomes: no brief names part of an issue as its task.
+- **A report opening with `Thoroughness stop:`.** Commit its work towards the task, resuming the agent only on a gate refusal; carry the rest, with the report's path, into your next dispatch of that role beside the next ready work, up to one agent's worth, alone only when nothing else is ready. An issue's remainder joins a brief naming another issue only by moving its **Done when** clauses there.
 
 ## Delegating
 

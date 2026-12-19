@@ -78,3 +78,6 @@ Review the plan's structure by this file:
 
 <!-- @shared-file architecture-review.md -->
 <!-- @end -->
+
+<!-- @shared-body dispatched.md -->
+<!-- @end -->

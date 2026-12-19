@@ -64,3 +64,6 @@ Review the plan's structure by this file:
 ## How workers read issues
 
 Read the implement and walking skills only when an issue's wording depends on how a worker or the walker handles it, never while a plan's design is open.
+
+<!-- @shared-body dispatched.md -->
+<!-- @end -->

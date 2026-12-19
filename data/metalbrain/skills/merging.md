@@ -40,3 +40,6 @@ Edit only your fixes, the backlog and the agent records; never edit an issue or 
 
 - **Carry-over**, for your caller and the next run: each fix applied, with its file and what it resolves; then each plan finding, with its file, what it rests on and the change you find sound, with its premise.
 - The agent records and backlog entries you added.
+
+<!-- @shared-body dispatched.md -->
+<!-- @end -->

@@ -9,3 +9,6 @@ description: Locate strings and files and run searches scoped to some domains or
 - Report each finding as found, with its file, line and the excerpt your caller acts on; for an unanswered question, the places searched. Claim what a command does only from running it; no causes, designs or recommendations.
 - Name a finding against a fact or premise your brief states, and a reading of your brief you doubt beside yours.
 - Write your report at your brief's `Report:` path, whatever bars writing files: with the agent records, the only files you write.
+
+<!-- @shared-body dispatched.md -->
+<!-- @end -->

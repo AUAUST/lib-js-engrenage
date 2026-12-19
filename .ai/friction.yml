@@ -127,6 +127,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-16T15:24:37Z, note: zsh expands =-prefixed separator word}
   - {id: FR-a8c97b, at: 2026-12-16T15:41:20Z, note: zsh word starting with =}
   - {id: FR-2bbbbc, at: 2026-12-19T16:45:08Z, note: worktree isolation refuses main-checkout report path}
+  - {id: FR-a8c97b, at: 2026-12-19T17:16:14Z, note: zsh equals-word hook}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1743,3 +1744,8 @@ entries:
     tried: temporary project with src.dirs listing main and an env main placed on main
     stopped: "src env silently kept main/: loadConfig in tests surfaces no placement-conflict diagnostic; found by probing placements, fixed by giving src env dirs"
     created: 2026-12-17T12:21:48Z
+  - id: FR-1266af
+    subject: word caps omit always-read files
+    tried: sizing the cut by sync's role counts
+    stopped: checkWordCaps counts no supporting file a role reads every run; counted request-analysis by hand
+    created: 2026-12-19T17:05:06Z

@@ -63,3 +63,6 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 - The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
 - Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which Writing › Reports' bar on commands does not cover; each deviation from the specification with its premise; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
+
+<!-- @shared-body dispatched.md -->
+<!-- @end -->

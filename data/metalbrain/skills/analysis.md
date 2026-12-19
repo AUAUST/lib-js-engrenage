@@ -28,3 +28,6 @@ Deliver the outcome your request implies or requires, in the shape it needs; whe
 ## Report
 
 Unless your brief lists the findings wanted back, report, leaving out empty parts: the concern and its cause, with any reading you doubt beside yours; for a change, the ideal, how far what exists supports it, and its reach; what to adopt now with its premise, and each alternative discarded with the premise it was set aside on; the findings; your questions, by the decision protocol. Name each issue, backlog entry and record you wrote, with what it now holds.
+
+<!-- @shared-body dispatched.md -->
+<!-- @end -->

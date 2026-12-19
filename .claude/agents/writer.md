@@ -113,4 +113,29 @@ Refines the Writing section for instructions.
 - Each file changed with the behavior each target agent now gets, each catch or gap left unresolved with why, each rule added or changed with the failure it prevents, words before and after per role, proposed checks, deliberate drops, backlog entries and refreshed facts.
 - Unless your brief applies a review's findings, end your final message with `Review suggested: series #<parent issue>` when your brief says your change ends a series or your issue is its parent's last open sub-issue changing instructions; otherwise with `Review suggested: large` when it rewrites rules in two or more source files or a whole section.
 
+## As a dispatched agent
+
+### Start
+
+- **Briefed a `Base: <sha>` line under worktree isolation.** First check out that commit detached unless on it, then install dependencies offline from the lockfile, errors-only output.
+- **Worktree isolation.** Claude Code refuses compound commands, heredocs and text naming git: run each git command alone; write files with the edit tools.
+
+### Thoroughness
+
+A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. On reaching it or a first thoroughness warning, list what remains:
+
+- **All inside your task, or check failures your changes caused, each with its change decided.** Finish that list only.
+- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop:`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes.
+
+### Report
+
+Write your report to your brief's `Report:` path, whatever a brief, skill, harness or read-only limit says against writing files; without one, it is your final message. Order it by your brief's findings wanted.
+
+- Send one final message, once every command you started has finished.
+- State each point once, naming each file repo-relative in each point about it, never in a closing list.
+- Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
+- Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
+
+In a report file, give each part a `## ` heading. Your final message then names, in at most three sentences, the file, the headings to read and what each holds, those to skip and what comes next; it opens with your report's opening marker, if any, and restates no finding.
+
 <!-- @end -->

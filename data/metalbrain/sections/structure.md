@@ -22,11 +22,9 @@ The generated project maps (`.claude/rules/project-map.md`, `project-map/<enviro
 
 Place:
 
-- **Code** in the domain owning its concern, in the role whose contract fits it.
-- **A concern several domains share** in its own domain, in the lowest layer holding all it needs.
+- **Code** in the domain owning its concern, in the role whose contract fits it; a concern several domains share in its own domain, in the lowest layer holding all it needs.
 - **Order between sub-domains** in a namespace with layers inserted above them; a domain never orders its children.
-- **A concern with two engines, or whose intent a consumer needs without one,** in a contract domain: its `ports/` state intents and conventions, never one engine's options; tool domains implement them in `adapters/`; the composing layer injects them.
-- **A generated module** where a handwritten one would go, with a header naming its generator.
-- **A `bin` command's logic** in the domain owning it; the command stays thin.
-- **A structure change** in its one-line `purpose`, the config, and the `.namespace.json` and `.domain.json` beside the directories; weigh it under the decision protocol by all the code it will place.
+- **A concern with two engines, or whose intent a consumer needs without one,** in a contract domain whose `ports/` state intents and conventions, never one engine's options; tool domains implement them in `adapters/`, the composing layer injects them.
+- **A generated module** where a handwritten one would go, with a header naming its generator; **a `bin` command's logic** in the domain owning it, the command staying thin.
+- **A structure change** in its one-line `purpose`, the config, and the `.namespace.json` and `.domain.json` beside the directories; weigh it by all the code it will place.
 - **A test of public behavior** through its public specifier; `.src` only to reach internals.
