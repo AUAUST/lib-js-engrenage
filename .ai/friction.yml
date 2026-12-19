@@ -1754,3 +1754,8 @@ entries:
     tried: fed it paths under a linked directory, and a link with a trailing slash
     stopped: fatal error failing the whole batch; cut each path at its first link
     created: 2026-12-19T19:03:19Z
+  - id: FR-7c38b3
+    subject: echo separator starting with = in zsh
+    tried: echo =====1258 between file excerpts
+    stopped: the shell hook refused the whole command
+    created: 2026-12-19T19:25:44Z

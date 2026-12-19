@@ -470,3 +470,8 @@ entries:
     happened: brief led a writer to drop commit types the gate shows only on refusal
     expected: keep a rule until a tool surfaces it before the action
     created: 2026-12-19T17:34:56Z
+  - id: IL-8c3e47
+    subject: unbounded command output
+    happened: printed whole source files and test output past the 10k limit six times
+    expected: output bounded to the relevant excerpts
+    created: 2026-12-19T19:25:50Z
