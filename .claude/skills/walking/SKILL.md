@@ -52,7 +52,7 @@ Before the first `walk check` and after each compaction, read these files, the w
 - Commit a completion unreviewed: the boundary merger reviews it.
 - Send the consultant, never acting on an issue yourself, each point of a report at odds with an issue or the plan or calling for work they do not hold: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
 - **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit the leaves it reports closed (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work) from that commit.
-- **`Thoroughness stop: remainder`.** Make the handover commit (§Commit) of what `dispatching.md` › Thoroughness levels commits; the consultant readies the leaf joining it, on the code as it stands.
+- **`Thoroughness stop: remainder`.** Make the handover commit (§Commit), send the consultant, unless ready, the leaf joining the remainder, naming both, then brief, all by `dispatching.md` › Thoroughness levels.
 - **`Thoroughness stop: split`.** Make the handover commit, then send the report's path to the consultant, which splits the leaf; one listing a single outcome, brief again by `dispatching.md`.
 - **Light gap**, an action the instructions already decide. Resume the agent once with it; refused again, name it in the commit line and brief it to the next boundary merger, never asking the user.
 

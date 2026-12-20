@@ -50,9 +50,9 @@ Dispatch gatherers to locate every source on a subject and analysers to find ove
 3. **Models.** When the model facts miss a model the agents run or were checked over 90 days ago, refresh them from its vendor's current prompting guidance, or report what you found where you cannot edit them. Write only what they show produces the behavior.
 4. **Generalise.** A list of situations marks a missing definition: find the criterion deciding its members, with the rules beside it that the same criterion decides. Define it once, where every agent using it loads it, then delete each rule it decides, keeping only what a role adds.
 5. **Draft, deleting first.** Replace each text whose concern your change takes over, and delete or shrink each rule tooling enforces (`drafting.md` › Form); add only what the behavior still lacks, by `drafting.md` and §Wording. Never cut a trigger, condition, exception, scope or decided point some agent acts on: diff against the previous version and account for each removed rule as merged, moved or dropped on purpose. Resolve each conflict in the same change, proposing a check where it can recur.
-6. **Growth.** Strike each clause you wrote, restoring only what a target goes wrong without in a case your sources show. Run `pnpm engrenage sync`. Bring each rule you changed and each role to at most its words before your change. Either grows, a role's cap rising, only when you can name the case every shorter draft gets wrong and why no rule the role loads can be generalised or cut instead. A changeset for shared instructions growing roles says so.
+6. **Growth.** Strike each clause you wrote, restoring only what a case from the request or a lapse shows is no **Excess**. Run `pnpm engrenage sync`. Bring each rule you changed and each role to at most its words before your change or the first one it corrects. Either grows, a role's cap rising, only when you can name the case every shorter draft gets wrong and why no rule the role loads can be generalised or cut instead. A changeset growing roles says so.
 7. **Hints.** Run `pnpm metalbrain agents hints`, with `--base <sha>` when briefed one, and rewrite each line you wrote whose hint holds a form §Wording bars.
-8. **Cold read.** For each target agent, read only what it has loaded when the rule should fire, its brief included. Rewrite until a cold read finds no catch.
+8. **Cold read.** For each target agent, read only what it has loaded when the rule should fire, its brief included. Rewrite by step 6 until it finds no catch.
 
 ## Catches
 
@@ -62,7 +62,7 @@ Dispatch gatherers to locate every source on a subject and analysers to find ove
 - **Overreach.** Fires beyond the situations meant, is worded so strongly the model overapplies it, or carries one role's premise, limit or mode where it does not hold.
 - **Unbounded.** Fan-out, batching, waiting or retries without a stop where time or cost can grow.
 - **Lossy.** A cut §Process, step 5, bars.
-- **Excess.** Text without which a target holding the rule's purpose and criterion still acts right, a procedure's steps included.
+- **Excess.** Text without which a target holding the rule's purpose and criterion still acts right.
 - **Wording.** Text §Wording bars, or a fact or check value restated from its owner.
 
 ## Wording
@@ -79,7 +79,7 @@ Refines the Writing section for instructions.
 
 ## Report
 
-- Words before and after per role, and for each rule or role that grew, the two names §Process › Growth asks for.
+- Words before and after per role, and for each rule or role that grew, the two names Growth asks for.
 - Each file changed with the behavior each target agent now gets; each rule added with the failure it prevents; deliberate drops; each catch or gap left unresolved with why; proposed checks, backlog entries and refreshed facts.
 - Unless your brief applies a review's findings, end your final message with `Review suggested: series <parent issue>` when your brief says your change ends a series or your issue is its parent's last open sub-issue changing instructions; otherwise with `Review suggested: large` when it rewrites rules in two or more source files or a whole section.
 

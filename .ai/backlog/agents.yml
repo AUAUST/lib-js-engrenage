@@ -332,10 +332,12 @@ entries:
       - src/tools/metalbrain/operations/checkAgentDispatch.ts
       - src/tools/github/issues/contract/utils/checkIssueReadiness.ts
       - src/tools/github/issues/contract/utils/listFollowers.ts
+      - data/metalbrain/skills/implement.md
     why: walk check lists such issues as followers to brief together, and a stopped remainder is to be briefed with the next issue
-    want: An open blocker briefed earlier in the same brief does not refuse the dispatch
+    want: An open blocker briefed earlier in the same brief refuses neither the dispatch nor the worker
     facts:
       - checkAgentDispatch checks each briefed issue alone, and checkIssueReadiness reports any open blocked-by issue without a closing local commit
+      - The implement skill has a worker run planning issue check on each briefed issue and stop when it fails (data/metalbrain/skills/implement.md)
     created: 2026-12-20T18:35:20Z
   - id: BL-2815e8
     title: Nothing flags a dispatch carrying only a stopped remainder

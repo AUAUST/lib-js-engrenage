@@ -51,7 +51,7 @@ Deepen an item until it is ready for its agent (§Readiness):
 
 1. **Read** the item, its ancestors, the nearest plan's **Compass**, the plan sections its header names, its prerequisites and its siblings' gists.
 2. **Ground** each contract it fixes or relies on against the code and each owner against the project maps; write under **Assumptions** what else its direction rests on unverified, the rest being its worker's.
-3. **Write** its **Facts**, **Leads**, **Decisions**, **Done when**, the **Tests** cases it needs and its **Provides** (issue-drafts rule › Bodies); **Fix** for a `problem` whose cause is identified and fix decided; **Housekeeping** for an item whose own work after its sub-issues is only that; split it under §Splitting a task. Remove **Planning** once settled, keeping under it only design resting on code another open item writes beyond Model-section contracts.
+3. **Write** its **Facts**, **Leads**, **Decisions**, **Done when**, the **Tests** cases it needs and its **Provides** (issue-drafts rule › Bodies); **Fix** for a `problem` whose cause is identified and fix decided; **Housekeeping** for an item whose own work after its sub-issues is only that; split it under §Splitting a task. Remove **Planning** once settled, keeping under it only design resting on code another open item writes beyond Model-section contracts and the code, as it stands, of a stopped item whose remainder it joins.
 4. **Review** the item and each sub-issue you wrote under §Readiness.
 
 ## Readiness

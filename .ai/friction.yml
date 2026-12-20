@@ -141,6 +141,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-20T16:07:54Z, note: unquoted grep include glob in zsh}
   - {id: FR-fdcc37, at: 2026-12-20T16:24:50Z, note: zsh equals expansion in echo separator}
   - {id: FR-98ed18, at: 2026-12-20T18:46:05Z}
+  - {id: FR-98ed18, at: 2026-12-20T18:50:40Z, note: audit grep over data}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1797,3 +1798,8 @@ entries:
     tried: pnpm metalbrain instruction-lapse list
     stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran pnpm install offline
     created: 2026-12-20T18:35:57Z
+  - id: FR-407a82
+    subject: word caps refusing instruction sync
+    tried: syncing drafts applying review findings
+    stopped: twice over the caps by 8 to 26 words; cut clauses and synced again
+    created: 2026-12-20T19:01:23Z

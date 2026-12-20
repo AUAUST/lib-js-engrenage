@@ -432,3 +432,12 @@ entries:
     want: agents commit settled checkpoints, leaving the latest changes uncommitted; Closes and snap stay with the dispatcher; message form without an issue open
     done: user consents to the end state; IL-3b3d97 shows dispatchers adding commit orders
     created: 2026-12-20T16:25:16Z
+  - id: BL-a855b3
+    title: A restarted walk or shape session holds a stopped remainder for the user, though its rule has it taken up without waiting
+    sites:
+      - data/metalbrain/skills/walking/stops.md
+      - data/metalbrain/skills/shape.md
+      - data/metalbrain/shared/dispatching.md
+    why: Both skills report every hold branch found at start as held work and build on none until the user answers
+    want: A session start tells a remainder awaiting its next agent from work held on a decision, and takes up the former
+    created: 2026-12-20T19:02:05Z
