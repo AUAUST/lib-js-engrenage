@@ -1815,3 +1815,13 @@ entries:
     tried: separator of equals signs, unquoted glob in a git pathspec and in grep --include, unsplit variable as a command path
     stopped: hook refusal, no matches found, unknown command; quoted or rewritten as a function
     created: 2026-12-20T20:20:06Z
+  - id: FR-80a4e1
+    subject: plain eslint run fails in engrenage
+    tried: pnpm exec eslint on bin, scripts, tooling, tests
+    stopped: config load crashed in listTypescriptExtensions; used pnpm engrenage eslint
+    created: 2026-12-20T21:21:13Z
+  - id: FR-2ff10d
+    subject: barrel export before sync
+    tried: engrenage sync after re-exporting a new contract util
+    stopped: sync refused until the barrel line was added by hand
+    created: 2026-12-20T21:21:16Z

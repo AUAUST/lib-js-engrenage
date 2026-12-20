@@ -43,6 +43,8 @@ const declarationSelector = [
   AST_NODE_TYPES.VariableDeclaration,
 ].join(", ");
 
+const defaultExpressionSelector = `${AST_NODE_TYPES.ExportDefaultDeclaration} > :expression`;
+
 const memberSelector = [
   AST_NODE_TYPES.TSPropertySignature,
   AST_NODE_TYPES.TSMethodSignature,
@@ -166,6 +168,12 @@ export function defineDocCapRule({
             : node;
 
           measure(holder, declarationName(node), "declaration");
+        },
+        [defaultExpressionSelector](rawNode: Rule.Node) {
+          // @debt ESLint types its AST as ESTree, without the TypeScript nodes the parser produces
+          const node = rawNode as unknown as TSESTree.Expression;
+
+          measure(node.parent, "default", "declaration");
         },
         [memberSelector](rawNode: Rule.Node) {
           // @debt ESLint types its AST as ESTree, without the TypeScript nodes the parser produces

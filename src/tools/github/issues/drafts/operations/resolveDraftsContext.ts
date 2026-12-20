@@ -11,9 +11,11 @@ export async function resolveDraftsContext(
 ): Promise<DraftsContext> {
   const [
     { contract: contractNames, repositories },
+    { wordCaps },
     snapshot,
   ] = await Promise.all([
     config.resolve("github"),
+    config.resolve("agents"),
     ensureGithubSnapshot(config),
   ]);
 
@@ -25,6 +27,7 @@ export async function resolveDraftsContext(
   return {
     snapshot,
     contractNames,
+    wordCaps,
     repository,
     registry,
     unresolvedHint: backlogFallbackHint,

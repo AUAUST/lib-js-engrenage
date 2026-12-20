@@ -353,6 +353,7 @@ describe("commentIssue", () => {
       location: { repository: "AUAUST/app", number: 11 },
       id: 5,
       edited: true,
+      warnings: [],
     });
 
     requests = [];
@@ -378,5 +379,20 @@ describe("commentIssue", () => {
     expect(listWrites()).toEqual([]);
 
     expect(findIssue(12).comments).toEqual([{ id: 9, body: "elsewhere" }]);
+  });
+
+  test("posts a comment over the comment word cap with its notice", async () => {
+    const config = await createProject();
+
+    await readIssue(config, "11");
+
+    const { warnings } = await commentIssue(config, citeAnything, "11", {
+      body: "w ".repeat(151),
+      edit: 5,
+    });
+
+    expect(warnings).toEqual([
+      "11: 151 words, over the comment word cap of 150. Link to where the detail lives or split it; never truncate decisions.",
+    ]);
   });
 });

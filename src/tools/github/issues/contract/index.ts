@@ -46,6 +46,7 @@ export { listFollowers } from "#tools/github/issues/contract/utils/listFollowers
 export { listLogLines } from "#tools/github/issues/contract/utils/listLogLines.ts";
 export { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
 export { listOwnReferences } from "#tools/github/issues/contract/utils/listOwnReferences.ts";
+export { measureIssueWrite } from "#tools/github/issues/contract/utils/measureIssueWrite.ts";
 export { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 export { parseIssueList } from "#tools/github/issues/contract/utils/parseIssueList.ts";
 export { parseProvides } from "#tools/github/issues/contract/utils/parseProvides.ts";

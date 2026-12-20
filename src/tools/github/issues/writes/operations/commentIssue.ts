@@ -14,10 +14,11 @@ import {
   resolveIssueReference,
 } from "#tools/github/issues/reads";
 import { checkCommentCitations } from "#tools/github/issues/writes/operations/checkCommentCitations.ts";
+import { checkCommentWordCap } from "#tools/github/issues/writes/operations/checkCommentWordCap.ts";
 import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";
 import type { CitationPolicy } from "#metalbrain/records";
 import type { LoadedConfig } from "#project/config";
-import type { CommentWrite } from "#tools/github/issues/writes/types";
+import type { CommentPost } from "#tools/github/issues/writes/types";
 
 const commentSchema = object({ id: number(), issue_url: string() });
 
@@ -56,14 +57,15 @@ async function checkCommentIssue(
 
 /**
  * Posts `body` as a comment on the issue `reference` names, or replaces comment
- * `edit` of that issue with it, then refreshes the issue's cached copy.
+ * `edit` of that issue with it, then refreshes the issue's cached copy, returning
+ * the word-cap notices on `body`.
  */
 export async function commentIssue(
   config: LoadedConfig,
   citations: CitationPolicy,
   reference: string,
   { body, edit }: { body: string; edit: number | undefined },
-): Promise<CommentWrite> {
+): Promise<CommentPost> {
   const context = await resolveIssueReadContext(config);
 
   const location = resolveIssueReference(reference, "comment", context);
@@ -76,15 +78,19 @@ export async function commentIssue(
 
   await checkCommentCitations(citations, reference, body);
 
+  const warnings = await checkCommentWordCap(config, reference, body);
+
   const client = await context.client();
 
   if (edit !== undefined) {
     await checkCommentIssue(client, location, edit);
   }
 
-  return refreshAfterWrites(config, (wrote) => {
+  const written = await refreshAfterWrites(config, (wrote) => {
     wrote(location);
 
     return writeIssueComment(client, location, { body, edit });
   });
+
+  return { ...written, warnings };
 }

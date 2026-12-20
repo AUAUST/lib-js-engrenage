@@ -23,35 +23,36 @@ function over(
 
 describe("docs.docLength and docs.docOverrun", () => {
   test(
-    "report a doc up to the overrun at info and past it at warn, by position",
+    "report a doc up to the overrun at info and past it at warn, by position, in every enforced environment",
     async () => {
       const project = createTemporaryProject({
         "package.json": JSON.stringify({
           name: "library",
           type: "module",
-          devDependencies: { eslint: "*" },
+          devDependencies: { eslint: "*", vitest: "*" },
           imports: { "#project/*": "./src/project/*.ts" },
         }),
         "engrenage.config.ts": 'export default { preset: "library", docs: { budgets: { helper: { declaration: 4, member: 2 } } }, src: { structure: { layers: ["project"] } } };\n',
         "tsconfig.json": JSON.stringify({
           extends: sourcePath("data/tsconfig/base.json"),
-          include: ["src"],
+          include: ["src", "tests"],
         }),
         "eslint.config.ts": `import { defineEslintConfig } from ${JSON.stringify(sourcePath("src/tools/eslint/index.ts"))};\n\nexport default defineEslintConfig();\n`,
-        "src/project/feature/utils/measured.ts": "/**\n * word word word word word word word word\n */\nfunction atOverrun(): void {}\n\n/**\n * word word word word word word word word word\n */\nfunction pastOverrun(): void {}\n\n/**\n * word word word word\n */\ninterface Within {\n  /**\n   * word word word\n   */\n  value: number;\n}\n",
+        "src/project/feature/utils/measured.ts": "/**\n * word word word word word word word word\n */\nfunction atOverrun(): void {}\n\n/**\n * word word word word word word word word word\n */\nfunction pastOverrun(): void {}\n\n/**\n * word word word word\n */\ninterface Within {\n  /**\n   * word word word\n   */\n  value: number;\n}\n\n/**\n * word word word word word word\n */\nexport default atOverrun;\n",
+        "tests/helpers/measured.ts": "/**\n * word word word word word word word word word\n */\nexport function measured(): void {}\n",
       });
 
       mockCwd(project.root);
 
       const config = await loadConfig(project.root);
 
-      const messages = await listAdvisoryMessages(
-        config,
-        project.resolve("src/project/feature/utils/measured.ts"),
-      );
+      async function listCapMessages(file: string) {
+        const messages = await listAdvisoryMessages(
+          config,
+          project.resolve(file),
+        );
 
-      expect(
-        messages
+        return messages
           .filter(({ ruleId }) => {
             return (
               ruleId === "auaust/doc-length" || ruleId === "auaust/doc-overrun"
@@ -63,7 +64,11 @@ describe("docs.docLength and docs.docOverrun", () => {
               line,
               message,
             };
-          }),
+          });
+      }
+
+      expect(
+        await listCapMessages("src/project/feature/utils/measured.ts"),
       ).toEqual([
         {
           ruleId: "auaust/doc-length",
@@ -79,6 +84,19 @@ describe("docs.docLength and docs.docOverrun", () => {
           ruleId: "auaust/doc-length",
           line: 15,
           message: over("value", 3, "member", 2),
+        },
+        {
+          ruleId: "auaust/doc-length",
+          line: 21,
+          message: over("default", 6, "declaration", 4),
+        },
+      ]);
+
+      expect(await listCapMessages("tests/helpers/measured.ts")).toEqual([
+        {
+          ruleId: "auaust/doc-overrun",
+          line: 1,
+          message: over("measured", 9, "declaration", 4),
         },
       ]);
     },

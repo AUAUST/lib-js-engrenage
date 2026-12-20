@@ -234,6 +234,7 @@ export function checkDrafts(
         meaning,
         readBlockers(manifest, context.contractNames),
         context.contractNames,
+        context.wordCaps,
         {
           subIssues: listDraftReferences(manifest?.subIssues).length,
           complete,

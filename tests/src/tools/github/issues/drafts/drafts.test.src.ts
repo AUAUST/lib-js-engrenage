@@ -641,6 +641,25 @@ Compass: the segment
     });
   });
 
+  test("warns on a section over its word cap without failing the draft", async () => {
+    const config = await createProject({
+      ".ai/issues/new-x.draft.md": first.replace(
+        "## Context\n\nc",
+        () => `## Context\n\n${"w ".repeat(121)}`,
+      ),
+    });
+
+    await expect(
+      checkIssues(config, citeAnything, ["new-x"], "worker"),
+    ).resolves.toEqual({
+      lines: [
+        "new-x: ready",
+        "new-x: warning: This issue, Context: 121 words, over the context word cap of 120. Link to where the detail lives or split it; never truncate decisions.",
+      ],
+      passed: true,
+    });
+  });
+
   test("writes a fresh Problem with both Leads and Fix, each under its comment, which check reads as empty and accepts together", async () => {
     const config = await createProject({});
 
