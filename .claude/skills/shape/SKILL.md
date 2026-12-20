@@ -66,7 +66,7 @@ K = 1: one worker, debugger or writer in flight, gatherers and read-only analyse
 | Connect findings                                                      | Analyser briefed read-only, at low or medium effort                 |
 | A probe or a specified change                                         | Worker                                                              |
 | Wrong behavior within the session's Compass                           | Debugger, as soon as it is found                                    |
-| Agent instructions                                                    | Writer, under Instruction maintenance                               |
+| Agent instructions                                                    | Writer, at work's end                                               |
 | A finding outside the session's Compass, or a change taking no choice | Yourself, under the agent-records rule and Backlog                  |
 
 - Choose the cheapest agent, effort and thoroughness level fitting each need; a gatherer or analyser at high effort only on the user's request.

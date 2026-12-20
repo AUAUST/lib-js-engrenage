@@ -326,3 +326,23 @@ entries:
       - "Session 32962db7: every agent shows started 14:43:37Z; gatherer aaf2f46a ran 0.8 min, stats report 48.9."
       - Sessions before 2.1.353 (Dec 14 and earlier) open subagent transcripts with the brief.
     created: 2026-12-20T15:40:21Z
+  - id: BL-65a246
+    title: The dispatch hook refuses a brief whose later issue is blocked only by an earlier issue of that brief
+    sites:
+      - src/tools/metalbrain/operations/checkAgentDispatch.ts
+      - src/tools/github/issues/contract/utils/checkIssueReadiness.ts
+      - src/tools/github/issues/contract/utils/listFollowers.ts
+    why: walk check lists such issues as followers to brief together, and a stopped remainder is to be briefed with the next issue
+    want: An open blocker briefed earlier in the same brief does not refuse the dispatch
+    facts:
+      - checkAgentDispatch checks each briefed issue alone, and checkIssueReadiness reports any open blocked-by issue without a closing local commit
+    created: 2026-12-20T18:35:20Z
+  - id: BL-2815e8
+    title: Nothing flags a dispatch carrying only a stopped remainder
+    sites:
+      - src/tools/metalbrain/operations/checkAgentDispatch.ts
+    why: The dispatching rule is read once at session start and can be forgotten by the time an agent stops
+    want: Briefing a partly delivered issue alone recalls that the next issue of that role joins it, unless none can
+    leads:
+      - "Interscript session, 2026-12-20, lapse IL-0f0fd4: a worker was dispatched for the remainder of #732 alone, #733 never weighed"
+    created: 2026-12-20T18:35:22Z

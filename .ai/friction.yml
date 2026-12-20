@@ -1791,3 +1791,8 @@ entries:
     tried: stash --keep-index to test HEAD alone
     stopped: stashed .ai/scratchpad.md; popped at once, restored
     created: 2026-12-20T15:23:57Z
+  - id: FR-c25fa3
+    subject: pnpm refuses scripts after workspace structure change
+    tried: pnpm metalbrain instruction-lapse list
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran pnpm install offline
+    created: 2026-12-20T18:35:57Z
