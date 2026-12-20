@@ -60,5 +60,5 @@ export async function checkAgentResume(
     return;
   }
 
-  return `This ${run.role} reached ${formatCount(run.peakContext)} context, past its ${formatCount(ceiling)} ceiling: resuming it re-reads more history than a fresh start costs. Start a new ${run.role} instead, briefed as walking §Resumed agents states.`;
+  return `This ${run.role} reached ${formatCount(run.peakContext)} context, past its ${formatCount(ceiling)} ceiling: resuming it re-reads more history than a fresh start costs. Start a new ${run.role} instead, briefed as the first was, plus its last report's path.`;
 }

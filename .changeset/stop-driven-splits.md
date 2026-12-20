@@ -14,4 +14,4 @@
 - Change consent for agent instructions to cover an end state of agents' behavior, the writer choosing what to edit, and gather a session's, plan's or walk's instruction changes into one writer pass at its end
 - Change instruction writers to replace lists and examples by the criterion deciding them, to show formats by samples, to dispatch gatherers and analysers, and to grow a role only when nothing it loads can be cut instead
 - Change reviews to check the code against the issue's and plan's decisions, and analysers to change code only when their request asks for or implies it
-- Change the walking, writer, gatherer and debugger roles to load up to about 60 more words at start, and the planning, merger, consultant, shape and analyser roles about 60 to 160 fewer
+- Change every role to load 25 to 240 fewer words at start, the planning, merging and consultant roles losing the most

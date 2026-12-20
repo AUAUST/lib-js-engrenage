@@ -20,11 +20,9 @@ When you wonder whether something is a lapse or a missing capability, record it.
 
 ## Debt
 
-Debt: code breaking an instruction on what code must be, however sound its pattern, or short of what complete knowledge without limits of time, scope or instructions would write, code holding only while something outside it stays true and any change making a tool accept code instead of making it right included. Mark it with a `@debt <statement>` comment at the code, opening its own comment, one per comment, stating what could be better, a fix only when you know one; it never fails a check.
+Debt lets work land short of its ideal: a known flaw, doubt or tradeoff in code is accepted when its root fix costs more than it is worth now, provided it is stated and visible where it lives. Marked, it is a choice that later work can weigh and fails no check; unmarked, it is a defect. Its limit: the code delivers its outcome and deepens no architectural violation (Implementation).
 
-- When you wonder, it is debt, whoever dictated the code.
-- Doubt on the fit of sound code's approach makes a provisional choice, and a settled approach whose export contract may change takes `@experimental` where the project declares it: neither doubt alone makes debt.
-- A likely or proven bug outside your task is a backlog entry, not debt; code that may or may not be a bug is debt.
-- Mark debt wherever you notice it, whatever the code's age or your task's scope, as a backlog entry where it has no site in code: a vague marker beats a dropped concern. Never open code only to look for it. Remove a marker only when your change resolves it.
+- Mark debt wherever you notice it, whatever the code's age or your task's scope, and whenever you wonder: a vague marker beats a dropped concern. Never open code only to look for it.
+- At the code, a `@debt` comment, reading `.claude/rules/debt.md` first unless loaded; with no site in code, a backlog entry.
 
 <!-- @end -->

@@ -8,6 +8,15 @@ function isPlanning({ fragments }: MetalbrainFacts): boolean {
   return fragments.extensions.has("tools/github/issues/planning");
 }
 
+// @debt fixed globs name the languages engrenage tools serve, missing code in another and loading on files outside every environment; the project map's environment paths would select it exactly, which needs facts-based rule paths
+const codePaths = freeze([
+  "**/*.ts",
+  "**/*.tsx",
+  "**/*.js",
+  "**/*.py",
+  "**/*.liquid",
+] as const);
+
 const agentTools = freeze([
   "Bash",
   "Read",
@@ -152,8 +161,7 @@ export const builtInInstructions = freeze([
     name: "structure",
     category: "coding-style",
     default: true,
-    // @debt fixed globs name the languages engrenage tools serve, missing code in another and loading on files outside every environment; the project map's environment paths would select it exactly, which needs facts-based rule paths
-    paths: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.py", "**/*.liquid"],
+    paths: codePaths,
   },
   {
     kind: "rule",
@@ -173,6 +181,13 @@ export const builtInInstructions = freeze([
     name: "agent-records",
     category: "workflow",
     default: true,
+  },
+  {
+    kind: "rule",
+    name: "debt",
+    category: "workflow",
+    default: true,
+    paths: codePaths,
   },
   {
     kind: "rule",
