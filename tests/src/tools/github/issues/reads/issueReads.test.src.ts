@@ -283,17 +283,57 @@ describe("readIssue", () => {
     expect(requests).toEqual([]);
   });
 
-  test("fails on an unknown section, listing the issue's sections", async () => {
+  test("prints the named sections it holds, a deeper heading by its name, and names those it lacks, failing only when it lacks them all", async () => {
     const { config } = await createProject();
+
+    issueBody = `${issueBody}\n## Model\n\n### Vocabulary\n\n- v\n\n### Flow\n\n- f\n`;
 
     const read = await readIssue(config, "10");
 
-    expect(selectIssueSections(read, ["Done when"])).toBe(
-      "## Done when\n\n- d",
+    expect(selectIssueSections(read, ["Done when", "Vocabulary"])).toBe(
+      "## Done when\n\n- d\n\n### Vocabulary\n\n- v",
+    );
+
+    expect(selectIssueSections(read, ["Done when", "Tests"])).toBe(
+      "## Done when\n\n- d\n\nAUAUST/app#10 has no section `Tests`; its sections: Context, Done when, Model; its logs: none",
     );
 
     expect(() => selectIssueSections(read, ["Tests"])).toThrow(
-      "AUAUST/app#10 has no section `Tests`; its sections: Context, Done when; its logs: none",
+      "AUAUST/app#10 has no section `Tests`; its sections: Context, Done when, Model; its logs: none",
+    );
+  });
+
+  test("prints the gist and the body, leaving out each section past the output limit by name", async () => {
+    const { config } = await createProject();
+
+    issueBody = `${issueBody}\n## Model\n\n${"m".repeat(200)}\n`;
+
+    const read = await readIssue(config, "10");
+
+    const gist = renderIssueGist(read);
+
+    expect(gist).not.toContain(copy);
+
+    expect(gist).toContain("\nsections:\n- Context (3 lines)\n");
+
+    const body = "#1 · Compass: the plan\n\n## Context\n\nc\n\n## Done when\n\n- d";
+
+    expect(
+      renderIssueRead(read, {
+        sections: [],
+        comments: false,
+        limit: 10_000,
+      }),
+    ).toBe(`${gist}\n\n${body}\n\n## Model\n\n${"m".repeat(200)}`);
+
+    expect(
+      renderIssueRead(read, {
+        sections: [],
+        comments: false,
+        limit: gist.length + 100,
+      }),
+    ).toBe(
+      `${gist}\n\n${body}\n\nNot printed, to keep the output within the agents' output limit: Model (3 lines); name the sections to print them.`,
     );
   });
 
@@ -313,12 +353,10 @@ describe("readIssue", () => {
       `## Re-split log\n\n- 2026-12-01 · #11: old\n\n${copyDirectory}/10/comments/2.md\n\nRe-split log\n\n- 2026-12-02 · #12: new`,
     );
 
-    expect(renderIssueGist(read)).toContain(
-      `\nlogs:\n- Re-split log: ${copyDirectory}/10/comments/2.md\n`,
-    );
+    expect(renderIssueGist(read)).toContain("\nlogs:\n- Re-split log\n");
   });
 
-  test("prints the comments after the gist, or after the named sections", async () => {
+  test("prints the comments after the gist and body, or after the named sections", async () => {
     const { config } = await createProject();
 
     comments = [{ id: 1, body: "first" }];
@@ -327,12 +365,22 @@ describe("readIssue", () => {
 
     const comment = `### 1, ana, 2026-12-02T10:00:00Z\n\n${copyDirectory}/10/comments/1.md\n\nfirst`;
 
-    expect(renderIssueRead(read, { sections: [], comments: true })).toBe(
-      `${renderIssueGist(read)}\n\n${comment}`,
+    expect(
+      renderIssueRead(read, {
+        sections: [],
+        comments: true,
+        limit: 10_000,
+      }),
+    ).toBe(
+      `${renderIssueGist(read)}\n\n#1 · Compass: the plan\n\n## Context\n\nc\n\n## Done when\n\n- d\n\n${comment}`,
     );
 
     expect(
-      renderIssueRead(read, { sections: ["Done when"], comments: true }),
+      renderIssueRead(read, {
+        sections: ["Done when"],
+        comments: true,
+        limit: 10_000,
+      }),
     ).toBe(`## Done when\n\n- d\n\n${comment}`);
   });
 

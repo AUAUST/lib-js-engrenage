@@ -17,6 +17,7 @@ export { findIssueStem } from "#tools/github/issues/reads/utils/findIssueStem.ts
 export { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs.ts";
 export { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections.ts";
 export { locateDraft } from "#tools/github/issues/reads/utils/locateDraft.ts";
+export { renderIssueBody } from "#tools/github/issues/reads/utils/renderIssueBody.ts";
 export { renderIssueComments } from "#tools/github/issues/reads/utils/renderIssueComments.ts";
 export { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist.ts";
 export { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead.ts";

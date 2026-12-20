@@ -21,7 +21,7 @@ function describeRefusal({
 }: Pick<DirectIssueCall, "kind" | "option">): string {
   switch (kind) {
     case "read": {
-      return `read issues with \`${tool} read <ref> [sections]\`, which serves a shared local copy${option === undefined ? "" : readOptions[option]}`;
+      return `read issues with \`${tool} read <ref> [sections]\`, which prints its gist and body, or the named sections${option === undefined ? "" : readOptions[option]}`;
     }
     case "search": {
       return `search and list issues with \`${tool} search [query] [--state open|closed|all] [--repo <repo>]\``;

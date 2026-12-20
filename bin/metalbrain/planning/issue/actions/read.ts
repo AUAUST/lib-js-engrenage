@@ -16,6 +16,8 @@ export default async function (
 
   const config = await loadRunConfig();
 
+  const { outputLimit } = await config.resolve("agents");
+
   reporter.log(
     tree
       ? renderIssueTree(await readIssueTree(config, reference), {
@@ -25,6 +27,7 @@ export default async function (
       : renderIssueRead(await readIssue(config, reference), {
           sections,
           comments,
+          limit: outputLimit,
         }),
   );
 }

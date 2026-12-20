@@ -1,7 +1,10 @@
+import { assemble } from "@auaust/toolkit/array";
+
 import { listIssueLogs } from "#tools/github/issues/reads/utils/listIssueLogs.ts";
 import { listIssueSections } from "#tools/github/issues/reads/utils/listIssueSections.ts";
 import { renderIssueComments } from "#tools/github/issues/reads/utils/renderIssueComments.ts";
-import { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead.ts";
+import { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGist.ts";
+import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections.ts";
 import type {
   IssueRead,
   IssueTreeEntry,
@@ -23,8 +26,8 @@ function listSectionNames(read: IssueRead): ReadonlySet<string> {
 }
 
 /**
- * One block per issue in tree order, under its path from the root: each read
- * issue as `renderIssueRead` prints the named sections it holds, each closed
+ * One block per issue in tree order, under its path from the root: each
+ * read issue's gist or named sections, then any asked comments; each closed
  * sub-issue as one line.
  *
  * @throws {Error} When no issue of the tree holds a named section.
@@ -56,11 +59,21 @@ export function renderIssueTree(
     read: IssueRead,
     selected: readonly string[],
   ): readonly string[] {
-    if (sections.length > 0 && selected.length === 0) {
+    if (sections.length === 0) {
+      return assemble(
+        [renderIssueGist(read)],
+        comments && [renderIssueComments(read)],
+      );
+    }
+
+    if (selected.length === 0) {
       return comments ? [renderIssueComments(read)] : [];
     }
 
-    return [renderIssueRead(read, { sections: selected, comments })];
+    return assemble(
+      [selectIssueSections(read, selected)],
+      comments && [renderIssueComments(read)],
+    );
   }
 
   function renderEntry(

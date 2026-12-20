@@ -16,17 +16,17 @@ function renderList(name: string, lines: readonly string[]): readonly string[] {
 }
 
 /**
- * The copy's path and the issue's gist, one fact per line.
+ * The issue's gist, one fact per line, naming its planning logs and its sections
+ * with their line counts.
  */
 export function renderIssueGist(read: IssueRead): string {
-  const { file, issue, draft = "none" } = read;
+  const { issue, draft = "none" } = read;
 
   function renderRelation(relation: CachedRelation) {
     return `${renderReference(relation, issue.repository)} ${relation.state}: ${relation.title}`;
   }
 
   return [
-    file,
     `${issue.repository}#${issue.number}: ${issue.title}`,
     `state: ${issue.state}${issue.stateReason === undefined ? "" : ` (${issue.stateReason})`}`,
     `type: ${issue.type ?? "none"}`,
@@ -43,14 +43,12 @@ export function renderIssueGist(read: IssueRead): string {
     `comments: ${read.comments.length}`,
     ...renderList(
       "logs",
-      listIssueLogs(read).map(({ name, comment }) => {
-        return `${name}: ${comment.file}`;
-      }),
+      listIssueLogs(read).map(({ name }) => name),
     ),
     ...renderList(
       "sections",
       listIssueSections(read).map(({ name, start, end }) => {
-        return `${name}: ${start}-${end}`;
+        return `${name} (${end - start + 1} lines)`;
       }),
     ),
     `draft: ${draft}`,

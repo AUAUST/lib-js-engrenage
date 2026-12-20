@@ -352,14 +352,14 @@ describe("checkIssueBody", () => {
     ],
     [
       "segment",
-      "## Facts\n\n- f\n\n## Decisions\n\n- d\n\n## Done when\n\n- d\n",
+      "## Facts\n\n- f\n\n## Assumptions\n\n- a\n\n## Decisions\n\n- d\n\n## Done when\n\n- d\n",
     ],
     [
       "plan",
-      "## Compass\n\nx\n\n## Facts\n\n- f\n\n## Roadmap\n\n1. #11\n\n## Decisions\n\n- d\n\n## Done when\n\n- d\n",
+      "## Compass\n\nx\n\n## Facts\n\n- f\n\n## Assumptions\n\n- a\n\n## Roadmap\n\n1. #11\n\n## Decisions\n\n- d\n\n## Done when\n\n- d\n",
     ],
   ] as const)(
-    "accepts Facts and Decisions on a %s, in contract order",
+    "accepts Facts and Decisions on a %s, and Assumptions on a segment or plan, in contract order",
     (meaning, body) => {
       expect(checkIssueBody(body, meaning, contractNames, 1)).toEqual([]);
     },

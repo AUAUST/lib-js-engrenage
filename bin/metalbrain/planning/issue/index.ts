@@ -6,7 +6,8 @@ export default command({
   subcommands: [
     command({
       name: "read",
-      description: "Print the path of the issue's cached copy and its gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, planning logs with their comment files, sections with their lines in the copy, and any local draft; with section or planning log names, print those sections only, a planning log's name printing its comment with its file after any body section of that name; with --comments, print after the gist or sections each comment with its id and the path of its cached file; with --tree, do so for the issue and each open sub-issue at any depth, in tree order, each under its path from the root, printing each closed sub-issue as one line from its parent's copy, unread with everything below it, and each issue's named sections it holds. Serves a copy younger than 5 minutes as is, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
+      aliases: ["view"],
+      description: "Print the issue's gist: title, state, type, labels, fields, parent, sub-issues, blocked-by, comment count, planning log names, section names with their line counts, and any local draft; then its body, each `##` section that fits in the agents' output limit with those before it, naming each one left out; with section or planning log names, print those sections only, a planning log's name printing its comment with its file after any body section of that name, a name no `##` section or log has printing the deeper heading of that name, and a name the issue lacks listed after the others, failing only when it lacks them all; with --comments, print after the gist and body or the sections each comment with its id and the path of its cached file; with --tree, print the issue and each open sub-issue at any depth, in tree order, each under its path from the root, with its gist or the named sections it holds, printing each closed sub-issue as one line from its parent's copy, unread with everything below it. Serves the cached copy when younger than 5 minutes, otherwise refreshes it with conditional requests; never touches `Drafting` or `.ai/issues/`.",
       arguments: [
         argument({
           name: "ref",
@@ -129,7 +130,7 @@ export default command({
       arguments: [
         argument({
           name: "refs",
-          description: "drafts or issues, each as any reference to an issue (`123`, `<owner>/<repo>#123`) or a new draft (`new-plan`, `plan`)",
+          description: "drafts or issues, each as any issue reference (`123`, `#123`, `toolkit.123`, `<owner>/<repo>#123` or its URL) or a new draft (`new-plan`, `plan`)",
           variadic: true,
           separator: ",",
         }),

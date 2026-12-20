@@ -262,3 +262,21 @@ entries:
     leads:
       - Interscript trial workers read the gist, then cat the cache file, 3-4 calls each (.ai/reports/1275-analyser-trial.md, 2026-12)
     created: 2026-12-20T15:32:46Z
+  - id: BL-9f6b7b
+    title: Transient GitHub API failures fail planning issue commands with no retry
+    sites:
+      - src/tools/github/issues/api/factories/createGithubClient.ts
+    want: the GitHub client retries idempotent requests on network errors and 5xx answers, through @octokit/plugin-retry
+    facts:
+      - createGithubClient plugs only paginateRest; @octokit/plugin-retry is absent from the lockfile (pnpm-lock.yaml, 2026-12-20)
+    leads:
+      - Interscript FR-fcef47 ECONNRESET and FR-5e6bbb TLS 500 on read and check passed on retry (2026-12-14 to 12-17)
+    created: 2026-12-20T16:07:25Z
+  - id: BL-8be029
+    title: planning issue read takes one issue per call, so agents loop over refs in the shell
+    sites:
+      - bin/metalbrain/planning/issue/index.ts
+    want: read takes several issue references in one call, its output bounded per call
+    leads:
+      - "Interscript FR-26fc48, FR-8ca6bf, FR-8764be: shell loops and substitutions over refs refused by the shell hook (2026-12-05 to 12-19)"
+    created: 2026-12-20T16:07:28Z

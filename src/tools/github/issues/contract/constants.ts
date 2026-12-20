@@ -368,6 +368,7 @@ export const issueContracts = freeze({
       "Context",
       factsSection,
       leadsSection,
+      assumptionsSection,
       decisionsSection,
       "Prerequisites",
       "Done when",
@@ -388,6 +389,7 @@ export const issueContracts = freeze({
     hints: freeze({
       [factsSection]: "Facts only for inputs its sub-issues' work rests on that hold without a commit, date or session and whatever any decision says, beyond its ancestors' facts, each holding for every issue below; delete it otherwise.",
       [leadsSection]: createLeadsHint("its sub-issues' work"),
+      [assumptionsSection]: "Assumptions only for what its sub-issues' work rests on unverified, each with what was read and what it bears on, for their workers to check; delete it otherwise.",
       [decisionsSection]: "Decisions only for choices binding every sub-issue that the plan does not settle; delete it otherwise.",
     } as const),
     externalSections: freeze(["Context", "Done when"] as const),
@@ -399,6 +401,7 @@ export const issueContracts = freeze({
       "Compass",
       factsSection,
       leadsSection,
+      assumptionsSection,
       roadmapSection,
       decisionsSection,
       "Done when",
@@ -423,6 +426,7 @@ export const issueContracts = freeze({
     hints: freeze({
       [factsSection]: "Facts only for inputs this tree's work rests on that hold without a commit, date or session and whatever any decision says, each holding for every issue below; delete it otherwise.",
       [leadsSection]: createLeadsHint("this tree's work"),
+      [assumptionsSection]: "Assumptions only for what this tree's work rests on unverified, each with what was read and what it bears on, for its workers to check; delete it otherwise.",
     } as const),
     modelsAfter: roadmapSection,
     hasHeader: false,
