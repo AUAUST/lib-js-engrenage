@@ -4,7 +4,7 @@
 
 ## Placement
 
-Put each rule with its owner, at the narrowest location every agent acting on it loads before it must act: an `AGENTS.md` section for every agent; a surface's `paths` rule for agents editing it; the skill for its agent in every run; a supporting file reached from those steps for some modes or steps only; a shared file for several skills' agents. A narrower location states only what changes for its scope.
+Put each rule with its owner, at the narrowest location every agent acting on it loads before it must act: an `AGENTS.md` section for every agent; a surface's `paths` rule for agents editing it; the skill for its agent in every run; a supporting file reached from those steps for some modes or steps only, never for a rule every run needs to act right, whatever a word cap leaves; a shared file for several skills' agents. A narrower location states only what changes for its scope.
 
 - Claude Code loads a `paths` rule only when its Read tool opens a matching file, never on a Bash read or write.
 - Keep feature documentation, file inventories, API details and records of changes out of `AGENTS.md` and rule files.

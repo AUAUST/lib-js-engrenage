@@ -68,15 +68,15 @@ As the main session, read this file before diagnosing:
 
 Judge a design by these criteria, never by its size:
 
-| Criterion    | Met when the design                                                                                                                             |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included   |
-| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                             |
-| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface |
-| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                               |
-| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction               |
-| Anticipation | Gives the work's later items and known follow-ups the layers, splits and relationships they need before an item builds on them                  |
-| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes          |
+| Criterion    | Met when the design                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included       |
+| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                                 |
+| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface     |
+| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                                   |
+| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
+| Anticipation | Builds only what a current outcome gains from, locking the work's later items and known follow-ups out of no layer, split or relationship they need |
+| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes              |
 
 ### Cost
 
@@ -94,7 +94,7 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
 
 ## Diagnosis
 
-Your task, also your input under the issues rule › Applying, covers what you are given, every site you find and §Finishing's full gate, at any thoroughness level. Read first what it connects to: an issue's comments, linked issues and ancestors up to its plan, its **Leads** as leads to verify; a backlog entry's related entries; a debt marker's callers.
+Your task, also your input under the issues rule › Applying, covers what you are given, every site you find and §Finishing's full gate, at any thoroughness level. Read first what it connects to: an issue's comments, linked issues and ancestors up to its plan, its **Leads** and **Assumptions** as leads to verify; a backlog entry's related entries; a debt marker's callers.
 
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case, on the whole output or as it runs or renders; when you cannot, report what you tried, never fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract.
@@ -119,9 +119,9 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 - Raise questions batched, with your diagnosis so far.
 - Run the full gate once before your report. Fix each failure your changes caused, and each other whose fix needs no choice of structure, contract or decision nor several ordered changes; record the rest under Backlog, investigating each only until you know it needs design.
 - Remove the backlog entries and debt markers your fix resolves.
-- Report **Fixed** with the cause, sites, invariant enforced and debt markers left; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded and each finding against a fact or premise your input or its ancestors state.
-- As a subagent, commit nothing.
-- **A `Commit: closing` line in your brief.** Once Fixed, commit your work, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+- Report **Fixed** with the cause, sites, invariant enforced and debt markers left; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong. Briefed several issues: report each so or untouched, your ceiling ending the batch, the issue in progress being your task.
+- As a subagent, commit nothing but, briefed several issues, a checkpoint `Towards` each Fixed one but the last, checks passing.
+- **A `Commit: closing` line in your brief.** Once each issue is Fixed, commit its work, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 
 ## As a dispatched agent
 
@@ -135,7 +135,7 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. On reaching it or a first thoroughness warning, list what remains:
 
 - **All inside your task, or check failures your changes caused, each with its change decided.** Finish that list only.
-- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop:`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes.
+- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop: remainder` when your settled changes deliver an outcome what remains continues, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
 
 ### Report
 

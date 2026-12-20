@@ -63,10 +63,9 @@ Before the first dispatch of an agent changing files, and after each compaction,
 <!-- @end -->
 
 - Dispatch every agent in the background and keep the discussion going; an agent building on another's work once that work is committed. Run gatherers and read-only analysers in the main checkout, outside that lifecycle.
-- Brief a file-changing agent with its `Issue:` or `Draft:` line and `Backlog:` lines when it has them, then `Base: <dispatch base>`; for an issue with a `complexity`, at the effort §Agent limits gives it, passed as `--effort` in a linked checkout.
+- Brief a file-changing agent with its `Issue:` lines or `Draft:` line and `Backlog:` lines when it has them, then `Base: <dispatch base>`; for an issue with a `complexity`, at the effort §Agent limits gives it, passed as `--effort` in a linked checkout.
 - Each tool on a `Denied:` line, and each action an agent reports refused, is undone: do it yourself when the last row of §Agents covers it; otherwise tell the user what it blocked.
 - A report opening with `Scope stop:` or `Linked defect:`: hold its work (§Holding) and bring its findings into the discussion.
-- A stop showing a task past one agent's worth: handle what remains by §Growing scope, never briefing its parts from the report.
 
 For work in another registered repository, once the user confirmed the location under Environment, read this file too:
 
@@ -115,7 +114,7 @@ Read this file once a request's scope is clear:
 
 ## Growing scope
 
-Work needing several ordered tasks, a design several tasks share, or more than one agent's worth: keep clarifying it with the user and dispatching the groundwork and fixes found on the way, then leave a backlog entry needing planning, holding what was settled and found.
+Work needing several ordered tasks or a design several tasks share: keep clarifying it with the user and dispatching the groundwork and fixes found on the way, then leave a backlog entry needing planning, holding what was settled and found.
 
 <!-- @extension tools/github/issues/planning -->
 

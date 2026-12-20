@@ -13,15 +13,16 @@ Your skill's K, when set, caps the agents it counts in flight. Run agents side b
 What Writing › Transfer texts › Hold sets and the findings wanted back, never what the agent works out cheaply:
 
 - A fact only once verified at HEAD, with IDs and paths that exist; anything else as a lead.
+- No correction a report makes to an issue's assumption or decision before the issue records it, by its owner's rule.
 - Each decision the work rests on, with its premise, unless the briefed issue or draft holds it.
 - No commit order your skill does not set, and no limit barring the agent records or report file.
 
 ## Thoroughness levels
 
-- **Level.** Your skill's; otherwise `standard` for work of unknown cause; otherwise `scoped` for a `trivial` issue, `standard` for another `complexity`; otherwise the agent's default. Resuming, add one only with a task of its own.
-- **Brief size.** One agent's worth, related work batched. Work arising while an agent runs goes to your next dispatch.
-- **Work past one agent's worth**, before dispatch or after a stop. Split an issue into issues, sub-issues where a tree holds it, other work into whole outcomes: no brief names part of an issue as its task.
-- **A report opening with `Thoroughness stop:`.** Commit its work towards the task, resuming the agent only on a gate refusal; carry the rest, with the report's path, into your next dispatch of that role beside the next ready work, up to one agent's worth, alone only when nothing else is ready. An issue's remainder joins a brief naming another issue only by moving its **Done when** clauses there.
+- **Level.** Your skill's; otherwise `standard` for work of unknown cause; otherwise `scoped` for a `trivial` issue, `standard` for another `complexity`, a brief's issues taking their highest, for effort too; otherwise the agent's default. Resuming, add one only with a task of its own.
+- **Briefs.** Dispatch each issue whose **Planning** and **Questions** are settled, never estimating its size: only an agent's stop splits an issue, into issues, and no brief names part of one. One brief names several issues, an `Issue:` line each in tree order, only when they route to one agent, are consecutive in tree order within one review boundary and one repository, are each ready alone, share an owner domain or build one on another, and provide no contract a leaf in flight outside the brief relies on; never withhold its agent's commits to review inside it. Work arising while an agent runs goes to your next dispatch.
+- **`Thoroughness stop: remainder`.** Commit its work as an ordinary `Towards` commit, holding it as `snap` on a branch only where it leaves code broken or meaningless; resume the agent only on a gate refusal. Your next dispatch of that role opens with that issue, the report's path and any `snap` branch holding its work, then the related ready issues Briefs admits.
+- **`Thoroughness stop: split`.** Commit its work as for a remainder, then write the outcomes it lists as sub-issues of the stopped issue, from its findings (issue-drafts rule › Splits); work no issue holds, as whole outcomes for later briefs.
 
 ## Reports
 

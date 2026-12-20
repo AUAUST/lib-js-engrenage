@@ -5,7 +5,7 @@ description: Walk a planned tree of GitHub issues in order, dispatching each lea
 
 # Walking
 
-Walk an issue tree in the main session as its walker: route each issue, have a new agent deliver each leaf, an item (a `task` or `problem`) for a worker or debugger, commit it and report. You own sequencing, routing, commits and issues' **Housekeeping**, designing and implementing nothing.
+Walk an issue tree in the main session as its walker: route each issue, have new agents deliver the leaves, items (`task` and `problem`) for a worker or debugger, commit each and report. You own sequencing, routing, commits and issues' **Housekeeping**, designing and implementing nothing.
 
 ## Modes
 
@@ -46,17 +46,18 @@ Before the first `walk check` and after each compaction, read these files, the w
 <!-- @shared-file dispatching.md -->
 <!-- @end -->
 
-- Keep up to K leaves in flight, each on a new agent briefed, in order, with `Issue: <leaf>`, `Walk: <walked issue>`, `Base: <dispatch base>`, one `Concurrent: <leaf>` per leaf in flight whose `walk check` `Model:` line shares a section with its own, `Report:` and `Thoroughness:`; never issue or plan content.
+- Keep up to K briefs in flight, each on a new agent briefed, in order, with an `Issue: <leaf>` line per ready leaf of its batch (`dispatching.md` › Briefs), `Walk: <walked issue>`, `Base: <dispatch base>`, one `Concurrent: <leaf>` per leaf in flight whose `walk check` `Model:` line shares a section with one of its own, `Report:` and `Thoroughness:`; never issue or plan content.
 - Commit a completion unreviewed: the boundary merger reviews it.
 - Send the consultant, never acting on an issue yourself, each discovery for other work, finding against a fact or premise the plan or its issues state, suspected mismatch between an issue and its plan, and deviation past its issue's **Done when**, a stated contract or a **Decision**: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
-- **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, drop the leaf's work (`worktree-dispatch.md` › Dropping work).
-- **Thoroughness stop.** Make the handover commit (§Commit), then send the report's path to the consultant, which carries or splits what remains; `walk check` then routes it with the next ready work.
+- **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit the leaves it reports closed (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work) from that commit.
+- **`Thoroughness stop: remainder`.** Make the handover commit (§Commit); `walk check` then offers the leaf again, briefed first with the report's path.
+- **`Thoroughness stop: split`.** Make the handover commit, then send the report's path to the consultant, which splits the leaf.
 - **Light gap**, an action the instructions already decide, however worded. Resume the agent once with it; refused again, name it in the commit line and brief it to the next boundary merger, never asking the user.
 
 ## Commit
 
 1. When the closing commit will close a nested plan, first have the consultant move that plan's facts worth keeping.
-2. Commit the leaf by `worktree-dispatch.md` › Committing work: the closing commit, under the git rules, closing the issue and each segment or parent it completes but the walked issue. Run no checks before it: the commit gate runs them.
+2. Commit the leaf by `worktree-dispatch.md` › Committing work: the closing commit, under the git rules, closing each leaf the report gives as closed and each segment or parent it completes but the walked issue. Run no checks before it: the commit gate runs them.
 3. Run `walk check` and refill the pool, unless the commit closes a boundary: §Boundary reviews first.
 4. Send the user one commit line: issue · consequences · decisions and deviations; never re-send one.
 

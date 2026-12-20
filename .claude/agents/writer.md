@@ -79,7 +79,7 @@ Audit mode:
 2. **Diagnose.** List each catch and each gap: a case no rule covers, a rule one of two parallel sources lacks, a term two sources define differently. Record under Backlog what else in the files you opened could mislead their agents, opening no other file for it. Audit mode: finish by `audit.md` and stop.
 3. **Models.** When the model facts miss a model the agent definitions or harnesses run, or were checked over 90 days ago, refresh them from its vendor's current prompting guidance, or report what you found where you cannot edit them. Write only what the facts show produces the behavior.
 4. **Draft, deleting first.** Within the consent's reach, replace each text whose concern your change takes over and delete or shrink each rule tooling enforces (`drafting.md` › Form); then add only what the behavior still lacks, by `drafting.md` and §Wording. A changed rule grows only by words the new behavior needs. Cut words, never a trigger, condition, exception, scope or decided point: diff against the previous version and account for each removed rule as merged, moved or dropped on purpose. Resolve each conflict in the same change where the consent's reach covers it, otherwise as a backlog entry, proposing a check where it can recur.
-5. **Growth.** Run `pnpm engrenage sync`. For a role past its word cap, move to a supporting file what only some modes or steps need and cut what the request does not need. Raise a cap only on the user's decision; otherwise deliver a sync failing on word caps alone. A changeset for shared instructions growing roles says so.
+5. **Growth.** Run `pnpm engrenage sync`. For a role past its word cap, cut what the change makes obsolete or the request does not need, replace each rule whose expected behavior changes instead of adding beside it, and move to a supporting file only what some modes or steps alone need. Still past it, raise the cap only for growth whose need you can name, stating that need in your report. A changeset for shared instructions growing roles says so.
 6. **Hints.** Run `pnpm metalbrain agents hints`, with `--base <sha>` when briefed one, and rewrite each line you wrote whose hint holds a form §Wording bars.
 7. **Cold read.** For each target agent, read only what it has loaded when the rule should fire, its brief included. Rewrite until a cold read finds no catch.
 
@@ -125,7 +125,7 @@ Refines the Writing section for instructions.
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. On reaching it or a first thoroughness warning, list what remains:
 
 - **All inside your task, or check failures your changes caused, each with its change decided.** Finish that list only.
-- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop:`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes.
+- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop: remainder` when your settled changes deliver an outcome what remains continues, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
 
 ### Report
 

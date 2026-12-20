@@ -29,15 +29,15 @@ Weigh requests, leads, options and findings by these files and §Design criteria
 
 Judge a design by these criteria, never by its size:
 
-| Criterion    | Met when the design                                                                                                                             |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included   |
-| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                             |
-| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface |
-| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                               |
-| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction               |
-| Anticipation | Gives the work's later items and known follow-ups the layers, splits and relationships they need before an item builds on them                  |
-| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes          |
+| Criterion    | Met when the design                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included       |
+| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                                 |
+| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface     |
+| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                                   |
+| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
+| Anticipation | Builds only what a current outcome gains from, locking the work's later items and known follow-ups out of no layer, split or relationship they need |
+| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes              |
 
 ### Cost
 
@@ -85,10 +85,9 @@ Before the first dispatch of an agent changing files, and after each compaction,
 `.claude/skills/shape/worktree-dispatch.md`
 
 - Dispatch every agent in the background and keep the discussion going; an agent building on another's work once that work is committed. Run gatherers and read-only analysers in the main checkout, outside that lifecycle.
-- Brief a file-changing agent with its `Issue:` or `Draft:` line and `Backlog:` lines when it has them, then `Base: <dispatch base>`; for an issue with a `complexity`, at the effort §Agent limits gives it, passed as `--effort` in a linked checkout.
+- Brief a file-changing agent with its `Issue:` lines or `Draft:` line and `Backlog:` lines when it has them, then `Base: <dispatch base>`; for an issue with a `complexity`, at the effort §Agent limits gives it, passed as `--effort` in a linked checkout.
 - Each tool on a `Denied:` line, and each action an agent reports refused, is undone: do it yourself when the last row of §Agents covers it; otherwise tell the user what it blocked.
 - A report opening with `Scope stop:` or `Linked defect:`: hold its work (§Holding) and bring its findings into the discussion.
-- A stop showing a task past one agent's worth: handle what remains by §Growing scope, never briefing its parts from the report.
 
 For work in another registered repository, once the user confirmed the location under Environment, read this file too:
 
@@ -129,7 +128,7 @@ Read this file once a request's scope is clear:
 
 ## Growing scope
 
-Work needing several ordered tasks, a design several tasks share, or more than one agent's worth: keep clarifying it with the user and dispatching the groundwork and fixes found on the way, then leave a backlog entry needing planning, holding what was settled and found.
+Work needing several ordered tasks or a design several tasks share: keep clarifying it with the user and dispatching the groundwork and fixes found on the way, then leave a backlog entry needing planning, holding what was settled and found.
 
 Then read this file, which replaces that backlog entry with a plan draft:
 

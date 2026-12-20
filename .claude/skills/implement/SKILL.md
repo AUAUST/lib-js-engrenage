@@ -12,9 +12,9 @@ disable-model-invocation: true
 
 Implement one specified change: its specification, your caller's brief or the user's request, states the end state and the contracts it fixes; you design the code delivering them.
 
-An `Issue:` line opening your brief, or a request naming one issue, specifies that issue; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. For an issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
+Each `Issue:` line opening your brief, or each issue a request names, specifies an issue you deliver whole, in their order; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. For each issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
 
-Read the issue or draft, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix. A `Concurrent:` line names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
+Read each issue or draft, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads**, **Assumptions** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix. A `Concurrent:` line names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
 
 ## Design
 
@@ -31,15 +31,15 @@ Design the code by §Design criteria, reading the specification by the request a
 
 Judge a design by these criteria, never by its size:
 
-| Criterion    | Met when the design                                                                                                                             |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included   |
-| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                             |
-| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface |
-| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                               |
-| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction               |
-| Anticipation | Gives the work's later items and known follow-ups the layers, splits and relationships they need before an item builds on them                  |
-| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes          |
+| Criterion    | Met when the design                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included       |
+| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                                 |
+| Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface     |
+| Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                                   |
+| Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
+| Anticipation | Builds only what a current outcome gains from, locking the work's later items and known follow-ups out of no layer, split or relationship they need |
+| Tooling      | Keeps the project's lint, type and test coverage, extends configuration from its shared source, and leaves no code the work supersedes              |
 
 ### Cost
 
@@ -57,7 +57,7 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
 
 ## Stops
 
-Stop before applying the change concerned, and report, when part of the outcome or a stated structure or contract cannot hold as written; a finding with work beyond your outcome resting on it, or a doubted reading of the specification, would change the code; the outcome reaches outside its Compass, has no placement free of architectural debt, or needs a choice past your picture, a missing home included; it needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
+Stop before applying the change concerned, and report, when part of the outcome or a stated structure or contract cannot hold as written; a finding with work beyond your outcome resting on it, or a doubted reading of the specification, would change the code; the work reaches past what its specification states or assumes, its direction misses its end state, or a sounder way meets it with less reach; the outcome reaches outside its Compass, has no placement free of architectural debt, or needs a choice past your picture, a missing home included; it needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
 
 it needs a contract change to a plan's Model section the issue does not state;
 
@@ -69,11 +69,11 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 ## Finishing
 
-- Commit a checkpoint, checks passing, when your next steps would spread a settled step across many files. As a subagent, commit only checkpoints, on your starting branch, `Towards` your issue, never `Closes` or `snap`.
-- **A `Commit: closing` line in your brief.** Once your outcome holds, commit the rest yourself, closing your issue; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+- Commit a checkpoint, checks passing, when your next steps would spread a settled step across many files, and once each briefed issue but the last holds. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
+- **A `Commit: closing` line in your brief.** Once each issue's outcome holds, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 - Never write to, close or publish an issue or draft.
-- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
-- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which §Report's bar on commands does not cover; each deviation from the specification with its premise; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
+- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each closed, advanced with its remainder, or untouched, your ceiling ending the batch, the issue in progress being your task.
+- Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which §Report's bar on commands does not cover; each deviation from the specification with its premise; each assumption your issue states and lead your brief gives: held, partly held or wrong, and whether it changed the code; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
 
 ## As a dispatched agent
 
@@ -87,7 +87,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. On reaching it or a first thoroughness warning, list what remains:
 
 - **All inside your task, or check failures your changes caused, each with its change decided.** Finish that list only.
-- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop:`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes.
+- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop: remainder` when your settled changes deliver an outcome what remains continues, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
 
 ### Report
 

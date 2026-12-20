@@ -220,11 +220,14 @@ export const factsSection = "Facts";
 
 export const leadsSection = "Leads";
 
+export const assumptionsSection = "Assumptions";
+
 export const decisionsSection = "Decisions";
 
 export const entrySections = freeze({
   [factsSection]: "one fact with its source",
   [leadsSection]: "one observation or marked suspicion, with where and when it was observed or what raised it, and what it bears on",
+  [assumptionsSection]: "one assumption, with what was read and what it bears on",
   [decisionsSection]: "one decision with its premise",
 } as const);
 
@@ -250,6 +253,7 @@ const decisionsHint = "Decisions only for choices binding this issue's work and 
 const itemEntryHints = freeze({
   [factsSection]: factsHint,
   [leadsSection]: createLeadsHint("this issue's work"),
+  [assumptionsSection]: "Assumptions only for what this issue's direction, its reach, home and design, rests on unverified, each with what was read and what it bears on, for its worker to check; delete it otherwise.",
   [decisionsSection]: decisionsHint,
 } as const);
 
@@ -288,6 +292,7 @@ export const issueContracts = freeze({
       "Context",
       factsSection,
       leadsSection,
+      assumptionsSection,
       decisionsSection,
       "Prerequisites",
       "Provides",
@@ -320,6 +325,7 @@ export const issueContracts = freeze({
       "Context",
       factsSection,
       leadsSection,
+      assumptionsSection,
       decisionsSection,
       "Prerequisites",
       "Fix",

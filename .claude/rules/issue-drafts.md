@@ -24,7 +24,7 @@ paths:
 
 | Field or part | Set                                                                                                                       |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `complexity`  | On `task` and `problem`, by the planning sheet's option descriptions: it sets dispatch effort, never size (§Size)         |
+| `complexity`  | On `task` and `problem`, by the planning sheet's option descriptions: it sets dispatch effort and level, never size       |
 | `priority`    | Only for work due before or after normal work                                                                             |
 | Labels        | The target repository's labels whose description fits                                                                     |
 | Title         | Its subject, without prefix, in sentence case without trailing punctuation; a `task` or `problem` title states its result |
@@ -47,18 +47,19 @@ Items are `task` and `problem` issues. Write each issue complete, read with its 
 | `problem` without **Fix**                 | Debugger: finds the cause and the fix                                     |
 | `plan` or `segment`                       | None: its orchestrator checks its **Done when** once its sub-issues close |
 
-An item states its outcome and boundaries, never the procedure: its end state's owners, patterns and structure are outcome; steps, helpers, reuse and internal shapes are procedure. Uncertainty lives only under **Planning**, **Questions** and **Leads**, never in a vague **Done when**, **Fix** or **Housekeeping**: a suspicion taking work to confirm under **Leads**, marked; a question the work needs settled first under **Questions** or **Planning**. Code state the work is about or acts on goes under **Context**; code beside it or supporting it, an implementation direction included, under **Leads**.
+An item states its outcome and boundaries, never the procedure: its end state's owners, patterns and structure are outcome; steps, helpers, reuse and internal shapes are procedure. Uncertainty lives only under **Planning**, **Questions**, **Assumptions** and **Leads**, never in a vague **Done when**, **Fix** or **Housekeeping**: a suspicion taking work to confirm under **Leads**, marked; a question the work needs settled first under **Questions** or **Planning**. Code state the work is about or acts on goes under **Context**; code beside it or supporting it, an implementation direction included, under **Leads**.
 
-Write **Facts**, **Leads** and **Decisions** as numbered entries, or a table where Writing calls for one, each in its Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. An agreement is no entry: record the decision it bears on. A decision settling a question takes the premise its findings give it, or for an option you did not recommend the user's, never framed as overriding another option. Place each entry and open point in the lowest issue whose tree holds all the work resting on it; an ancestor's hold below it. Cite as a source only what outlives the session, never a report, handoff or scratchpad file: state what it holds.
+Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entries, or a table where Writing calls for one, each in its Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. An agreement is no entry: record the decision it bears on. A decision settling a question takes the premise its findings give it, or for an option you did not recommend the user's, never framed as overriding another option. Place each entry and open point in the lowest issue whose tree holds all the work resting on it; an ancestor's hold below it. Cite as a source only what outlives the session, never a report, handoff or scratchpad file: state what it holds.
 
 | Section                    | Holds                                                                                                                                           |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Header line                | Inside a tree only: `<plan sections it builds on>: <gist>`                                                                                      |
 | **Compass**                | What the work seeks, why, and what it involves, in sentences; technical features only when a structure is the outcome                           |
 | **Facts**, **Leads**       | What the work and its sub-issues' rest on or start from, beyond the ancestors'                                                                  |
+| **Assumptions**            | What the direction, its reach, home and design, rests on unverified, each with what was read and what it bears on                               |
 | **Decisions**              | The choices and constraints binding the work and its sub-issues' that no ancestor settles; file names or layout only when they are the decision |
 | Model sections             | A plan's exact contracts, only for surfaces items share while built concurrently and for user-facing APIs; as tables, trees and diagrams        |
-| **Context**                | A segment: what it adds. An item: the problem, its cause, every site sharing it, rabbit holes and no-gos, naming exact paths                    |
+| **Context**                | A segment: what it adds. An item: the problem, its cause, its reach by domains and patterns, rabbit holes and no-gos                            |
 | **Prerequisites**          | Only issues tree order does not imply, each `<GitHub reference>: <what this issue needs from it>`, also in `blockedBy`                          |
 | **Provides**               | Only what a Model section of the nearest plan expects from the task, one line each: `<Model heading>: <what it provides>`                       |
 | **Fix**                    | Exactly when the cause is identified and its fix decided: that fix                                                                              |
@@ -84,15 +85,13 @@ Write **Facts**, **Leads** and **Decisions** as numbered entries, or a table whe
 
 Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the root project map and each touched environment's. A capability no `purpose` covers, or needing new structure: unless the plan's **Decisions** place it, record the structure settled (structure rule › A structure change) with its premise in the plan's **Decisions**, when there is one, and in the **Done when** of the issue building it. Work other items build on, new structure included, is its own item before the first one building on it, listed as their prerequisite.
 
-## Size
+## Splits
 
-An item is one agent's worth (Definitions) for its agent, no part left unused until another issue lands, each whole outcome observed by its **Done when**: judge it by outcomes, never by files or words. An item past it is never ready, dispatched or handed off as ready, whatever its `complexity` or thoroughness level.
+Split an item only along a seam, never by its size or estimated effort: a contract or structure other work builds on (§Owners); work resting on an open decision, apart from work that does not; design resting on code another open item writes; work for different agents or repositories; a review or release boundary. After a `Thoroughness stop: split`, split along the outcomes its report lists.
 
-- **Past one agent's worth**, a thoroughness stop on it showing so included: split what remains into the fewest items, each holding whole outcomes, ordered by dependency, as sub-issues where a tree holds it; never into parts a brief names.
 - **One outcome.** Parts delivering it only together stay one item: never split by layer or activity.
-- **A broad pass**, one change applied across several domains: split it by reach, namespace or domain, unless the change is atomic, recording why under **Decisions**.
 - **Nested split**, into sub-issues: the parent keeps its **Done when**, each sub-issue adding a narrower one. **Parallel split**, into a new sibling: it takes its part from the original, none in both; a part both need is a dependency, ordered as such.
-- **Any split.** Each **Tests** case of the original lands in exactly one item, each entry where §Bodies places it; never drop, shorten or defer a part to make an item fit: a part whose design is unsettled goes under **Planning**. A split, merge or reorder keeps the plan's **Compass**, **Decisions** and **Done when**: changing one is a plan decision of its own.
+- **Any split.** Each **Tests** case of the original lands in exactly one item, each entry where §Bodies places it; never drop, shorten or defer a part: one whose design is unsettled goes under **Planning**. A split, merge or reorder keeps the plan's **Compass**, **Decisions** and **Done when**: changing one is a plan decision of its own.
 
 ## Drafts
 

@@ -31,14 +31,14 @@ Before judging a deviation, defeated premise, answer or architecture review, rea
   - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
   - **Scope stop.** Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
-  - **Thoroughness stop.** Size what remains from the report. Past one agent's worth: split it into sub-issues, each a whole outcome with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**. Otherwise move its **Done when** clauses into the next ready issue of the same agent when both fit one agent's worth, closing the stopped issue; failing that, re-set its `complexity` to what remains.
+  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the stopped issue, each with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**.
   - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, for the walker to send its agent.
   - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
   - **Structure check findings.** Fix them until `pnpm metalbrain planning issue check` passes.
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
 - Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
-  - **Shows a stated fact wrong.** Correct it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it.
+  - **Shows a stated fact or assumption wrong.** Correct it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it.
   - **Shows a stated lead stale.** Correct or drop it where written, citing the finding.
   - **Defeats a stated decision's premise.** §Defeated premises.
   - **Suspects an issue mismatching its plan.** Settle it when the plan's text decides one reading; otherwise under §Settling questions, with both readings.

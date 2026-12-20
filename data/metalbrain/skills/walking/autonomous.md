@@ -6,6 +6,6 @@ Applies on top of the walking skill when the walk request holds `autonomous`, ea
 - **A `drafting` claim to clear.** Set the issue aside.
 - **Messages to the user.** None; held work and refused light gaps go in your final report.
 - **Briefing a worker's or debugger's leaf** (walking §Dispatching). Add `Commit: closing` before its `Thoroughness:` line.
-- **Committing a leaf's completion** (walking §Commit, step 2). Its own commit is the closing commit: bring it in by `worktree-dispatch.md` › Committing work, making that file's step 2 commit only on a rest its report names as uncommitted.
+- **Committing a leaf's completion** (walking §Commit, step 2). Its agent's commits are the closing commits: bring them in by `worktree-dispatch.md` › Committing work, making that file's step 2 commit only on a rest its report names as uncommitted.
 - **What a completion sends the consultant.** Until it returns, bring none of that agent's work in from a worktree and dispatch nothing ordered after the leaf; on a rejected deviation, resume the agent to amend its commit.
 - **A `plan` or `segment` a leaf's commit leaves with no open sub-issue.** That commit is its boundary: the boundary commit closes it, made even when the merger changed nothing, after walking §Commit, step 1, for a nested plan.

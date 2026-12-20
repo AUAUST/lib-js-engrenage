@@ -401,11 +401,15 @@ describe("checkIssueBody", () => {
     ]);
   });
 
-  test("accepts a Problem with Leads, with Fix and Done when, and with both", () => {
+  test("accepts a Problem with Leads, with Fix and Done when, with both, and with Assumptions after Leads", () => {
     for (const body of [
       problem,
       fixProblem,
       fixProblem.replace("## Fix", "## Leads\n\n- x\n\n## Fix"),
+      fixProblem.replace(
+        "## Fix",
+        "## Leads\n\n1. x\n\n## Assumptions\n\n1. y, read in a\n\n## Fix",
+      ),
     ]) {
       expect(
         checkIssueContract(body, "problem", contractNames, {
