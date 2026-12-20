@@ -28,13 +28,9 @@ export function formatAgentLimits(
 
     const units = weighAgentUsage(members.flatMap(([run]) => run.models));
 
-    const closed = members.reduce((sum, [, { closes }]) => {
-      return sum + closes.length;
-    }, 0);
+    const closed = members.flatMap(([, { closes }]) => closes).length;
 
-    const advanced = members.reduce((sum, [, { towards }]) => {
-      return sum + towards.length;
-    }, 0);
+    const advanced = members.flatMap(([, { towards }]) => towards).length;
 
     return [
       group,

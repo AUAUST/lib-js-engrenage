@@ -59,19 +59,9 @@ export function renderIssueTree(
     read: IssueRead,
     selected: readonly string[],
   ): readonly string[] {
-    if (sections.length === 0) {
-      return assemble(
-        [renderIssueGist(read)],
-        comments && [renderIssueComments(read)],
-      );
-    }
-
-    if (selected.length === 0) {
-      return comments ? [renderIssueComments(read)] : [];
-    }
-
     return assemble(
-      [selectIssueSections(read, selected)],
+      sections.length === 0 && [renderIssueGist(read)],
+      selected.length > 0 && [selectIssueSections(read, selected)],
       comments && [renderIssueComments(read)],
     );
   }
