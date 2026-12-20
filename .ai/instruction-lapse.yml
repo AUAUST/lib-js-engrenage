@@ -427,3 +427,8 @@ entries:
     happened: main session dispatched a gatherer survey and waited for it before writing a resume prompt, which opened with prose, not the slash command
     expected: resume prompt written from context alone, opening with the skill slash command, verb and gist
     created: 2026-12-20T16:13:46Z
+  - id: IL-3b3d97
+    subject: commit orders in briefs
+    happened: main session briefed worker, writer and merger to leave work uncommitted
+    expected: no commit order the skill does not set in a brief
+    created: 2026-12-20T16:21:44Z

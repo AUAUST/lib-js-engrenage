@@ -244,6 +244,10 @@ blockedBy: []
 
 <!-- Leads only for statements steering this issue's work that need a commit, date or session to hold, and suspicions marked as such, to check or weigh, never binding: code beside the work or supporting it, never the code it acts on, which **Context** holds; each naming where and when it was observed or what raised it, and what it bears on; delete it otherwise. -->
 
+## Assumptions
+
+<!-- Assumptions only for what this issue's direction, its reach, home and design, rests on unverified, each with what was read and what it bears on, for its worker to check; delete it otherwise. -->
+
 ## Decisions
 
 <!-- Decisions only for choices binding this issue's work and every issue below it that no ancestor settles; delete it otherwise. -->
@@ -566,6 +570,7 @@ Compass: the segment
         "Context",
         "Facts",
         "Leads",
+        "Assumptions",
         "Decisions",
         "Prerequisites",
         "Provides",
@@ -600,6 +605,7 @@ Compass: the segment
         )
         .replace(/## Decisions\n[^#]*/, "## Decisions\n\n- x, because p.\n\n")
         .replace("## Prerequisites\n", "## Prerequisites\n\n- #12: x.\n")
+        .replace(/## Assumptions\n[^#]*/, "")
         .replace(/## Provides\n[^#]*/, "")
         .replace(/## Housekeeping\n[^#]*/, "")
         .replace("## Tests\n", "## Tests\n\n- t → passes\n")
@@ -643,7 +649,7 @@ Compass: the segment
     const content = await config.context.filesystem.read(file);
 
     expect(content).toMatch(
-      /## Leads\n\n<!-- Leads only for statements steering[^\n]*-->\n\n## Decisions\n[\s\S]*## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
+      /## Leads\n\n<!-- Leads only for statements steering[^\n]*-->\n\n## Assumptions\n\n<!-- Assumptions only[^\n]*-->\n\n## Decisions\n[\s\S]*## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
     );
 
     const {

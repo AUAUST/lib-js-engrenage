@@ -426,3 +426,9 @@ entries:
     facts:
       - The Analysis section names only the shape skill copy of dispatching.md, where that file exists (data/metalbrain/sections/analysis.md)
     created: 2026-12-20T14:39:20Z
+  - id: BL-1c47fc
+    title: A dispatched agent with no briefed issue cannot commit checkpoints
+    why: checkpoints must be Towards a briefed issue; rolling-wave agents self-size batches
+    want: agents commit settled checkpoints, leaving the latest changes uncommitted; Closes and snap stay with the dispatcher; message form without an issue open
+    done: user consents to the end state; IL-3b3d97 shows dispatchers adding commit orders
+    created: 2026-12-20T16:25:16Z
