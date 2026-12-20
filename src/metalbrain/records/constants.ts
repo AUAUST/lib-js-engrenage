@@ -21,7 +21,7 @@ export const facts = freeze({
  */
 export const leads = freeze({
   type: "statements",
-  description: `an observation steering the entry, to check or weigh, naming where and when it was observed, on one line of at most ${statementWordCap} words`,
+  description: `an observation steering the entry, to check or weigh, naming where and when it was observed, never the user, on one line of at most ${statementWordCap} words`,
 } as const);
 
 /**
