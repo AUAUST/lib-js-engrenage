@@ -109,6 +109,7 @@ describe("agents rules", () => {
           "structure",
           "typescript",
           "agent-records",
+          "debt",
           "tests",
         ],
         options: [
@@ -132,6 +133,9 @@ describe("agents rules", () => {
           }),
           expect.objectContaining({
             value: "agent-records",
+          }),
+          expect.objectContaining({
+            value: "debt",
           }),
           expect.objectContaining({
             value: "prefer-toolkit",
