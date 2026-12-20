@@ -150,8 +150,8 @@ async function checkBriefedDraft(
 
 /**
  * Denies a brief naming no thoroughness level, then checks each issue and local
- * draft a worker or debugger brief names on its opening lines, the first being
- * the agent's own and the others carried, and denies one naming either elsewhere.
+ * draft a worker or debugger brief names on its opening lines, and denies one
+ * naming either elsewhere.
  */
 export async function checkAgentDispatch(
   config: LoadedConfig,

@@ -412,3 +412,8 @@ entries:
     happened: Ran planning issue view, a command that does not exist, instead of reading the parent help first.
     expected: Command names come from --help.
     created: 2026-12-19T20:45:23Z
+  - id: IL-feda62
+    subject: issue reading through gh
+    happened: main session ran gh issue view on four issues; the hook refused it
+    expected: read through planning issue commands from the first call
+    created: 2026-12-20T14:43:27Z

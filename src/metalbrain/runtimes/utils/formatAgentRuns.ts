@@ -131,7 +131,7 @@ export function formatAgentRuns(
       return [
         formatAgent(run),
         run.role,
-        [run.issue, ...(run.carried ?? [])].filter(Boolean).join(", "),
+        (run.issues ?? []).join(", "),
         [...new Set(run.models.map(({ model }) => model))].join(", "),
         String(run.turns),
         formatCount(run.startContext),
@@ -199,7 +199,7 @@ export function formatAgentRuns(
       [
         "Agent",
         "Role",
-        "Issue",
+        "Issues",
         "Model",
         "Turns",
         "Start context",

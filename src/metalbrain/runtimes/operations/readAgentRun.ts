@@ -10,6 +10,7 @@ import {
   pipe,
   record,
   string,
+  transform,
   type GenericSchema,
 } from "valibot";
 
@@ -49,8 +50,7 @@ const runEntries = {
   agent: string(),
   role: string(),
   stops: count,
-  issue: exactOptional(string()),
-  carried: exactOptional(array(string())),
+  issues: exactOptional(array(string())),
   draft: exactOptional(string()),
   backlog: exactOptional(array(string())),
   outcome: exactOptional(picklist(agentOutcomes)),
@@ -109,17 +109,33 @@ const runEntries = {
   ),
 };
 
-const runSchema: GenericSchema<unknown, AgentRun> = object({
-  ...runEntries,
-  models: array(
-    object({
-      model: string(),
-      tier: string(),
-      calls: optional(count, 0),
-      tokens: tokensSchema,
-    }),
-  ),
-});
+/**
+ * Entries of run files recorded before `issues`, which holds both since.
+ */
+const formerEntries = {
+  issue: exactOptional(string()),
+  carried: exactOptional(array(string())),
+};
+
+const runSchema: GenericSchema<unknown, AgentRun> = pipe(
+  object({
+    ...runEntries,
+    ...formerEntries,
+    models: array(
+      object({
+        model: string(),
+        tier: string(),
+        calls: optional(count, 0),
+        tokens: tokensSchema,
+      }),
+    ),
+  }),
+  transform(({ issue, carried = [], ...run }) => {
+    const former = issue === undefined ? carried : [issue, ...carried];
+
+    return former.length === 0 ? run : { ...run, issues: former };
+  }),
+);
 
 export async function readAgentRun(path: File): Promise<AgentRun | undefined> {
   const content = await readTextFile(path);

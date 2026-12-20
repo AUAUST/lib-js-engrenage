@@ -137,7 +137,9 @@ test("a gain reaching the token limit, then each further half of it, warns once 
     `${limit} tokens gained past the standard token limit`,
   );
 
-  expect(warning).toContain("list what remains");
+  expect(warning).toContain("List what remains");
+  expect(warning).toContain("`Thoroughness stop: remainder`");
+  expect(warning).toContain("`Thoroughness stop: split`");
   expect(await runCheck(project)).toBeUndefined();
 
   project.write(
@@ -149,6 +151,8 @@ test("a gain reaching the token limit, then each further half of it, warns once 
 
   expect(repeated).toContain(`${1.5 * limit} tokens gained`);
   expect(repeated).toContain("Warned again");
+  expect(repeated).toContain("`Thoroughness stop: remainder`");
+  expect(repeated).toContain("`Thoroughness stop: split`");
 
   expect(JSON.parse(project.read(stateFile))).toMatchObject({
     warnings: [
@@ -242,6 +246,29 @@ test("a first prompt's Thoroughness: line sets the level over the default", asyn
     scanned: Buffer.byteLength(
       createTranscript("Issue: x#1\nThoroughness: scoped\n\nGo.", 5000),
     ),
+  });
+});
+
+test("a brief's level applies past the entries preceding it", async () => {
+  const project = createTemporaryProject({
+    [transcriptFile]: (
+      createLines([
+        {
+          type: "attachment",
+          attachment: {
+            type: "queued_command",
+            prompt: "Thoroughness: standard",
+          },
+        },
+        createMetaPrompt("<system-reminder>Hand back.</system-reminder>"),
+      ]) + createTranscript("Thoroughness: scoped\n\nGo.", 5000)
+    ),
+  });
+
+  await runCheck(project);
+
+  expect(JSON.parse(project.read(stateFile))).toMatchObject({
+    level: "scoped",
   });
 });
 

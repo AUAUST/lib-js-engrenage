@@ -110,7 +110,7 @@ test("summarizes a transcript once per message, skipping synthetic ones and torn
   await expect(
     summarizeAgentTask({ agent: "agent" }, read, parseIssue),
   ).resolves.toEqual({
-    issue: "AUAUST/lib-js-toolkit#204",
+    issues: ["AUAUST/lib-js-toolkit#204"],
     outcome: "completion",
   });
 
@@ -509,12 +509,12 @@ test("a stop records the same issue whichever form its brief used", async () => 
   const runs = await readAgentRuns(project.resolve(".ai/stats"));
 
   expect(
-    Object.fromEntries(runs.map(({ agent, issue }) => [agent, issue])),
+    Object.fromEntries(runs.map(({ agent, issues }) => [agent, issues])),
   ).toEqual({
-    a0: "acme/tool#12",
-    a1: "acme/tool#12",
-    a2: "acme/tool#12",
-    a3: "acme/tool#12",
+    a0: ["acme/tool#12"],
+    a1: ["acme/tool#12"],
+    a2: ["acme/tool#12"],
+    a3: ["acme/tool#12"],
     a4: undefined,
   });
 });
@@ -612,8 +612,7 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
   await expect(
     summarizeAgentTask({ agent: "agent" }, read, parseIssue),
   ).resolves.toEqual({
-    issue: "AUAUST/lib-js-engrenage#809",
-    carried: ["AUAUST/lib-js-toolkit#12"],
+    issues: ["AUAUST/lib-js-engrenage#809", "AUAUST/lib-js-toolkit#12"],
     backlog: ["BL-3fa9c1", "BL-00be01"],
     outcome: "thoroughness",
   });
@@ -642,6 +641,48 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
   await expect(
     summarizeAgentTask({ agent: "main" }, { report: "Done." }, parseIssue),
   ).resolves.toEqual({});
+});
+
+test.each([
+  ["Thoroughness stop: remainder\n\nHalf.", "thoroughness-remainder"],
+  ["## Thoroughness stop: split", "thoroughness-split"],
+  ["Thoroughness stop: half the sites moved.", "thoroughness"],
+])("records the outcome of a report opening %j", async (report, outcome) => {
+  await expect(
+    summarizeAgentTask({ agent: "agent" }, { report }, parseIssue),
+  ).resolves.toEqual({ outcome });
+});
+
+test("reads a former run file's issues into one list, its own first", async () => {
+  const former = {
+    runtime: "claude",
+    session: "session",
+    agent: "agent",
+    role: "worker",
+    stops: 1,
+    issue: "acme/tool#2",
+    carried: ["acme/tool#1"],
+    outcome: "thoroughness",
+    turns: 1,
+    tools: {},
+    models: [],
+    startContext: 0,
+    peakContext: 0,
+  };
+
+  const project = createTemporaryProject({
+    ".ai/stats/session/agent.json": JSON.stringify(former),
+  });
+
+  const { issue, carried, ...run } = former;
+
+  const runs = await readAgentRuns(project.resolve(".ai/stats"));
+
+  expect(runs).toEqual([{ ...run, issues: [issue, ...carried] }]);
+
+  expect(formatAgentRuns(runs, await readModelFacts())).toContain(
+    "| acme/tool#2, acme/tool#1 |",
+  );
 });
 
 test("records no report for a transcript ending on a tool call", async () => {

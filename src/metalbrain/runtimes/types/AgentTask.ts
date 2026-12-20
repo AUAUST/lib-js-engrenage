@@ -6,14 +6,9 @@ import type { AgentOutcome } from "#metalbrain/runtimes/types/AgentOutcome.ts";
  */
 export interface AgentTask {
   /**
-   * The issue of the brief's first `Issue:` line, as `<owner>/<repo>#<n>`.
+   * The issue of each of the brief's `Issue:` lines, as `<owner>/<repo>#<n>`.
    */
-  readonly issue?: string;
-  /**
-   * The issue of each further `Issue:` line, as `<owner>/<repo>#<n>`, whose
-   * remainder the run carried.
-   */
-  readonly carried?: readonly string[];
+  readonly issues?: readonly string[];
   /**
    * The value of the brief's `Draft:` line.
    */

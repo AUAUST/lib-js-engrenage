@@ -30,8 +30,7 @@ function findOutcome(report: string | undefined): AgentOutcome {
 }
 
 /**
- * Reads a run's task from its brief's opening lines, its first `Issue:` line
- * naming its own issue and the others those whose remainders it carries.
+ * Reads a run's task from its brief's opening lines and its final report.
  */
 export async function summarizeAgentTask(
   { agent }: Pick<AgentRun, "agent">,
@@ -42,11 +41,9 @@ export async function summarizeAgentTask(
     readBriefLines(brief, "Issue").map(parseIssue),
   );
 
-  const [issue, ...others] = locations.map((location) => {
-    return location === undefined ? undefined : renderReference(location);
-  });
-
-  const carried = others.filter((reference) => reference !== undefined);
+  const issues = locations
+    .filter((location) => location !== undefined)
+    .map((location) => renderReference(location));
 
   const draft = readBriefLines(brief, "Draft").find((value) => value !== "");
 
@@ -55,8 +52,8 @@ export async function summarizeAgentTask(
   });
 
   return {
-    ...defined({ issue, draft }),
-    ...(carried.length === 0 ? {} : { carried }),
+    ...defined({ draft }),
+    ...(issues.length === 0 ? {} : { issues }),
     ...(entries.length === 0 ? {} : { backlog: entries }),
     ...(agent === mainAgent ? {} : { outcome: findOutcome(report) }),
   };

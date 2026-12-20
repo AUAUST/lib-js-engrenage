@@ -132,10 +132,11 @@ taps:
   - {id: FR-a8c97b, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
   - {id: FR-98ed18, at: 2026-12-19T20:45:20Z, note: same abort on a data/*.md argument and an --include glob}
   - {id: FR-98ed18, at: 2026-12-20T12:26:59Z, note: zsh glob in grep --include}
-  - {id: FR-422ce4, at: 2026-12-20T12:28:26Z, note: thoroughness hook level misread}
   - {id: FR-589ee2, at: 2026-12-20T13:45:29Z, note: shell working directory after cd}
   - {id: FR-98ed18, at: 2026-12-20T14:13:10Z, note: unquoted --include glob}
   - {id: FR-589ee2, at: 2026-12-20T14:13:12Z, note: cd in a read call moved later relative paths}
+  - {id: FR-7ef002, at: 2026-12-20T14:48:44Z, note: agents stats former file formats}
+  - {id: FR-98ed18, at: 2026-12-20T14:48:47Z, note: unquoted glob in zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1782,11 +1783,6 @@ entries:
     tried: splitting a file list with a zsh parameter flag at the end of a long edit command
     stopped: the hook refused the whole command; resent it through xargs
     created: 2026-12-19T20:26:11Z
-  - id: FR-422ce4
-    subject: thoroughness hook level mismatch
-    tried: "analyser briefed Thoroughness: standard on its first line"
-    stopped: hook warned at the scoped 80000 limit; treated as first warning, finished the report only
-    created: 2026-12-20T12:27:20Z
   - id: FR-af1b0a
     subject: grep regex complexity limit
     tried: grep -E with bounded .{0,200} context around an alternation on JSONL

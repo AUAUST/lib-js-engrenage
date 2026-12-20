@@ -76,9 +76,12 @@ export const agentRunExtensions = {
 } as const;
 
 /**
- * Openings marking a subagent report as a stop, by the outcome each records.
+ * Openings marking a subagent report as a stop, by the outcome each records, the
+ * first one matching deciding.
  */
 export const reportMarkers = [
+  { outcome: "thoroughness-remainder", marker: "Thoroughness stop: remainder" },
+  { outcome: "thoroughness-split", marker: "Thoroughness stop: split" },
   { outcome: "thoroughness", marker: "Thoroughness stop:" },
   { outcome: "scope", marker: "Scope stop:" },
   { outcome: "linked", marker: "Linked defect:" },
@@ -86,10 +89,13 @@ export const reportMarkers = [
 ] as const;
 
 /**
- * How an agent run can end, `unreported` when it sent no report.
+ * How an agent run can end, `unreported` when it sent no report and `thoroughness`
+ * when its thoroughness stop names neither form.
  */
 export const agentOutcomes = [
   "completion",
+  "thoroughness-remainder",
+  "thoroughness-split",
   "thoroughness",
   "scope",
   "linked",

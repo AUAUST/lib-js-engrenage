@@ -23,6 +23,8 @@ import type {
 } from "#metalbrain/runtimes/types";
 import type { File } from "#types";
 
+const stopForms = "To stop, open your report with `Thoroughness stop: remainder` when what remains continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise with `Thoroughness stop: split`; then give the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes.";
+
 async function readState(file: File): Promise<ThoroughnessState | undefined> {
   try {
     return parseThoroughnessState(JSON.parse(await readFile(file, "utf-8")));
@@ -169,7 +171,7 @@ export function checkThoroughness(fallback: ThoroughnessLevel): HookAction {
     const past = `Thoroughness warning: ${gain} tokens gained past the ${level} token limit of ${limit}.`;
 
     return last === undefined
-      ? `${past} Finish the step under way, then list what remains: finish it only as Analysis › Thoroughness levels allows, otherwise stop and report as a thoroughness stop.`
-      : `${past} Warned again: finish the step under way, then stop and report as a thoroughness stop.`;
+      ? `${past} List what remains. When all of it is inside your task, or check failures your changes caused, each with its change decided, finish that list only, stopping at work off it or a fix its check rejects twice. Otherwise stop now. ${stopForms}`
+      : `${past} Warned again: stop now. ${stopForms}`;
   };
 }
