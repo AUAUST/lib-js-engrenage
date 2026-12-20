@@ -417,3 +417,8 @@ entries:
     happened: main session ran gh issue view on four issues; the hook refused it
     expected: read through planning issue commands from the first call
     created: 2026-12-20T14:43:27Z
+  - id: IL-b6cf8f
+    subject: git stash over others files
+    happened: stashed the whole worktree, others edits included, to compare test runs against the base
+    expected: compare against the base without touching files the brief reserved to others
+    created: 2026-12-20T15:54:03Z

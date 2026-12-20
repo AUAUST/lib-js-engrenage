@@ -52,6 +52,8 @@ const warningsSchema = array(
 const thoroughnessSchema = object({
   level: picklist(thoroughnessLevels),
   limit: number(),
+  notice: exactOptional(number()),
+  notices: optional(warningsSchema, []),
   warnings: warningsSchema,
 });
 
@@ -143,7 +145,11 @@ const formerThoroughnessEntries = {
         warnings: warningsSchema,
       }),
       transform(({ budget, ...thoroughness }) => {
-        return { ...thoroughness, limit: budget };
+        return {
+          ...thoroughness,
+          limit: budget,
+          notices: [],
+        };
       }),
     ),
   ),

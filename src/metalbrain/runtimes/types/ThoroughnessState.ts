@@ -8,6 +8,15 @@ import type { ThoroughnessWarning } from "#metalbrain/runtimes/types/Thoroughnes
 export interface ThoroughnessState {
   readonly level: ThoroughnessLevel;
   readonly limit: number;
+  /**
+   * The share of the limit at which each contact is notified, unless it
+   * is warned first.
+   */
+  readonly notice?: number;
+  /**
+   * The notices given, apart from the warnings past the limit.
+   */
+  readonly notices: readonly ThoroughnessWarning[];
   readonly warnings: readonly ThoroughnessWarning[];
   /**
    * The context at the contact's first call.
@@ -17,6 +26,10 @@ export interface ThoroughnessState {
    * The index of the contact's first warning.
    */
   readonly opened: number;
+  /**
+   * Whether the contact was notified.
+   */
+  readonly noticed: boolean;
   /**
    * The transcript bytes already scanned for caller messages.
    */

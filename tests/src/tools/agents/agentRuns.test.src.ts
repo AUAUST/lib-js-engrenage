@@ -394,12 +394,14 @@ test("reads only run records, never an agent's other stats files", async () => {
   ).rejects.toThrow('Invalid agent id "agent.thoroughness"');
 });
 
-test("records the thoroughness warnings a run received", async () => {
+test("records the thoroughness notice and warnings a run received", async () => {
   const { project, directory, run } = await createRecordedProject();
 
   const thoroughness = {
     level: "standard",
     limit: 1000,
+    notice: 0.55,
+    notices: [{ time: "2026-11-12T22:01:00.000Z", gain: 600 }],
     warnings: [
       { time: "2026-11-12T22:05:00.000Z", gain: 1200 },
       { time: "2026-11-12T22:08:00.000Z", gain: 1600 },
@@ -414,6 +416,7 @@ test("records the thoroughness warnings a run received", async () => {
       ...thoroughness,
       start: 500,
       opened: 0,
+      noticed: true,
       scanned: 0,
     }),
   );
@@ -433,7 +436,7 @@ test("records the thoroughness warnings a run received", async () => {
   ]);
 
   expect(formatAgentRuns(runs, await readModelFacts(), new Map())).toMatch(
-    /\| agent \|.*\| standard \| 1k \| 2 \| [\d.?]+ \|/u,
+    /\| agent \|.*\| standard \| 1k \| 1 \| 2 \| [\d.?]+ \|/u,
   );
 });
 
@@ -732,6 +735,7 @@ test("reads a run file recorded before models without pricing its usage", async 
       thoroughness: {
         level: "standard",
         limit: 120_000,
+        notices: [],
         warnings: [],
       },
       models: [
@@ -868,6 +872,7 @@ test("attributes each issue a commit names to the latest run briefed on it befor
   const warned = {
     level: "standard",
     limit: 120_000,
+    notices: [],
     warnings: [{ time: "2026-12-01T10:30:00.000Z", gain: 130_000 }],
   } as const;
 

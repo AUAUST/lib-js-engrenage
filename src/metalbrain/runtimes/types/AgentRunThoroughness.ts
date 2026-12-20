@@ -5,5 +5,5 @@ import type { ThoroughnessState } from "#metalbrain/runtimes/types/ThoroughnessS
  */
 export type AgentRunThoroughness = Pick<
   ThoroughnessState,
-  "level" | "limit" | "warnings"
+  "level" | "limit" | "notice" | "notices" | "warnings"
 >;

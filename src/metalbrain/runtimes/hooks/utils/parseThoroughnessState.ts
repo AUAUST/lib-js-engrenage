@@ -15,9 +15,18 @@ function readNumber(value: unknown, path: string): number {
   return isFiniteNumber(value) ? value : fail(path, "a number");
 }
 
-function readWarning(value: unknown, index: number): ThoroughnessWarning {
-  const path = `warnings[${index}]`;
+/**
+ * A flag a former release's file lacks, read as unset.
+ */
+function readFlag(value: unknown, path: string): boolean {
+  if (value === undefined || value === false) {
+    return false;
+  }
 
+  return value === true || fail(path, "a boolean");
+}
+
+function readWarning(value: unknown, path: string): ThoroughnessWarning {
   if (!isRecord(value)) {
     fail(path, "an object");
   }
@@ -28,29 +37,51 @@ function readWarning(value: unknown, index: number): ThoroughnessWarning {
   };
 }
 
+function readWarnings(
+  value: unknown,
+  path: string,
+): readonly ThoroughnessWarning[] {
+  if (!Array.isArray(value)) {
+    fail(path, "an array");
+  }
+
+  return value.map((warning: unknown, index) => {
+    return readWarning(warning, `${path}[${index}]`);
+  });
+}
+
 /**
- * Reads a subagent's thoroughness state file, failing when it does not
- * match its schema.
+ * Reads a subagent's thoroughness state file, failing when it does not match its
+ * schema; a file of a former release, without notices, reads as notified of none.
  */
 export function parseThoroughnessState(value: unknown): ThoroughnessState {
   if (!isRecord(value)) {
     fail("the file", "an object");
   }
 
-  const { level, limit, warnings, start, opened, scanned } = value;
-
-  if (!Array.isArray(warnings)) {
-    fail("warnings", "an array");
-  }
+  const {
+    level,
+    limit,
+    notice,
+    notices,
+    warnings,
+    start,
+    opened,
+    noticed,
+    scanned,
+  } = value;
 
   return {
     level: isThoroughnessLevel(level)
       ? level
       : fail("level", "a thoroughness level"),
     limit: readNumber(limit, "limit"),
-    warnings: warnings.map(readWarning),
+    ...(notice === undefined ? {} : { notice: readNumber(notice, "notice") }),
+    notices: notices === undefined ? [] : readWarnings(notices, "notices"),
+    warnings: readWarnings(warnings, "warnings"),
     start: readNumber(start, "start"),
     opened: readNumber(opened, "opened"),
+    noticed: readFlag(noticed, "noticed"),
     scanned: readNumber(scanned, "scanned"),
   };
 }

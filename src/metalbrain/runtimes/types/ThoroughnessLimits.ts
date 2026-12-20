@@ -6,4 +6,8 @@ import type { ThoroughnessLevel } from "#metalbrain/runtimes/types/ThoroughnessL
  */
 export interface ThoroughnessLimits {
   readonly levels: Readonly<Record<ThoroughnessLevel, number>>;
+  /**
+   * The share of the limit notifying an agent to settle its remaining scope.
+   */
+  readonly notice?: number;
 }

@@ -39,6 +39,8 @@ async function readRunThoroughness(
     const {
       level,
       limit,
+      notice,
+      notices,
       warnings,
     } = parseThoroughnessState(parseJson(content, path));
 
@@ -46,6 +48,8 @@ async function readRunThoroughness(
       thoroughness: {
         level,
         limit,
+        ...(notice === undefined ? {} : { notice }),
+        notices,
         warnings,
       },
     };

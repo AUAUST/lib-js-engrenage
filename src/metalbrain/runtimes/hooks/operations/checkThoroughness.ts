@@ -77,15 +77,31 @@ function hasCallerMessage(text: string): boolean {
   });
 }
 
+/**
+ * The notice's share of the limit once a contact neither notified nor
+ * warned has gained it.
+ */
+function findDueNotice(
+  { notice, limit, warnings, opened, noticed }: ThoroughnessState,
+  gain: number,
+): number | undefined {
+  return notice !== undefined &&
+    !noticed &&
+    warnings.length === opened &&
+    gain >= notice * limit
+    ? notice
+    : undefined;
+}
+
 async function writeState(file: File, state: ThoroughnessState): Promise<void> {
   await writeFile(file, `${JSON.stringify(state)}\n`);
 }
 
 /**
- * PreToolUse, for a subagent: measures the context gained since its current
- * contact opened, at its brief or its caller's latest message, against its
- * `Thoroughness:` level's token limit, else `fallback`'s, and warns each time the
- * gain crosses the limit or each further half: first to finish, then to stop.
+ * PreToolUse, for a subagent: measures the context gained since its contact
+ * opened, at its brief or its caller's latest message, against its `Thoroughness:`
+ * level's token limit, else `fallback`'s; notifies it at the notice share, then
+ * warns at the limit and each further half: first to finish, then to stop.
  */
 // @debt runs synchronously on every subagent tool call, and a metalbrain hook takes ~167 ms per call; its share of agent wall time is unmeasured
 export function checkThoroughness(fallback: ThoroughnessLevel): HookAction {
@@ -118,7 +134,7 @@ export function checkThoroughness(fallback: ThoroughnessLevel): HookAction {
     }
 
     if (stored === undefined) {
-      const { levels } = await readThoroughnessLimits();
+      const { levels, notice } = await readThoroughnessLimits();
 
       const level = await readLevel(transcript, fallback);
 
@@ -127,22 +143,26 @@ export function checkThoroughness(fallback: ThoroughnessLevel): HookAction {
       await writeState(file, {
         level,
         limit: levels[level],
+        ...(notice === undefined ? {} : { notice }),
+        notices: [],
         warnings: [],
         start: context,
         opened: 0,
+        noticed: false,
         scanned: appended.end,
       });
 
       return;
     }
 
-    const { level, limit, warnings, start, opened, scanned } = stored;
+    const { level, limit, notices, warnings, start, opened, scanned } = stored;
 
     if (hasCallerMessage(appended.text)) {
       return void (await writeState(file, {
         ...stored,
         start: context,
         opened: warnings.length,
+        noticed: false,
         scanned: appended.end,
       }));
     }
@@ -151,10 +171,25 @@ export function checkThoroughness(fallback: ThoroughnessLevel): HookAction {
 
     const last = warnings.slice(opened).at(-1);
 
+    const given = { time: new Date(time).toISOString(), gain };
+
     if (
       countThresholds(gain, limit) <=
       (last === undefined ? 0 : countThresholds(last.gain, limit))
     ) {
+      const share = findDueNotice(stored, gain);
+
+      if (share !== undefined) {
+        await writeState(file, {
+          ...stored,
+          notices: [...notices, given],
+          noticed: true,
+          scanned: appended.end,
+        });
+
+        return `Thoroughness notice: ${gain} tokens gained, past ${Math.round(share * 100)}% of the ${level} token limit of ${limit}. Based on what you've gathered, settle now on the scope of the remaining work.`;
+      }
+
       if (appended.end !== scanned) {
         await writeState(file, { ...stored, scanned: appended.end });
       }
@@ -164,7 +199,7 @@ export function checkThoroughness(fallback: ThoroughnessLevel): HookAction {
 
     await writeState(file, {
       ...stored,
-      warnings: [...warnings, { time: new Date(time).toISOString(), gain }],
+      warnings: [...warnings, given],
       scanned: appended.end,
     });
 

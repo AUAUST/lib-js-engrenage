@@ -156,6 +156,7 @@ export function formatAgentRuns(
         run.thoroughness === undefined
           ? ""
           : formatCount(run.thoroughness.limit),
+        String(run.thoroughness?.notices.length ?? 0),
         String(run.thoroughness?.warnings.length ?? 0),
         formatMinutes(run),
       ];
@@ -220,6 +221,7 @@ export function formatAgentRuns(
         "Cost",
         "Thoroughness",
         "Token limit",
+        "Notices",
         "Warnings",
         "Minutes",
       ],

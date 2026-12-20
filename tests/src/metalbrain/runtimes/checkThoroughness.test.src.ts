@@ -162,6 +162,69 @@ test("a gain reaching the token limit, then each further half of it, warns once 
   });
 });
 
+test("a gain reaching the notice's share of the limit notifies each contact once, apart from its warnings", async () => {
+  const limit = 1000;
+
+  const share = 500;
+
+  let transcript = createTranscript("Do it.", 5000);
+
+  const project = createTemporaryProject({
+    [transcriptFile]: transcript,
+    [stateFile]: JSON.stringify({
+      level: "standard",
+      limit,
+      notice: 0.5,
+      notices: [],
+      warnings: [],
+      start: 5000,
+      opened: 0,
+      noticed: false,
+      scanned: Buffer.byteLength(transcript),
+    }),
+  });
+
+  transcript += createLines(createMessage(2, 5000 + share));
+
+  project.write(transcriptFile, transcript);
+
+  const notified = await runCheck(project);
+
+  expect(notified).toContain(
+    `Thoroughness notice: ${share} tokens gained, past 50% of the standard token limit of ${limit}.`,
+  );
+
+  expect(notified).toContain("settle now on the scope of the remaining work");
+
+  transcript += createLines(createMessage(3, 5000 + limit));
+
+  project.write(transcriptFile, transcript);
+
+  expect(await runCheck(project)).toContain("List what remains");
+
+  transcript += createLines([
+    createMetaPrompt("The coordinator sent a message: go on.", "coordinator"),
+    ...createMessage(4, 6000 + limit),
+  ]);
+
+  project.write(transcriptFile, transcript);
+
+  await runCheck(project);
+
+  project.write(
+    transcriptFile,
+    transcript + createLines(createMessage(5, 6000 + limit + share)),
+  );
+
+  expect(await runCheck(project)).toContain("Thoroughness notice");
+  expect(await runCheck(project)).toBeUndefined();
+
+  expect(JSON.parse(project.read(stateFile))).toMatchObject({
+    notices: [{ gain: share }, { gain: share }],
+    warnings: [{ gain: limit }],
+  });
+});
+
 test("a caller's message opens a new contact, measured from its first call", async () => {
   const { levels } = await readThoroughnessLimits();
 
@@ -226,7 +289,7 @@ test("a harness reminder keeps the contact open", async () => {
 });
 
 test("a first prompt's Thoroughness: line sets the level over the default", async () => {
-  const { levels } = await readThoroughnessLimits();
+  const { levels, notice } = await readThoroughnessLimits();
 
   const project = createTemporaryProject({
     [transcriptFile]: createTranscript(
@@ -240,9 +303,12 @@ test("a first prompt's Thoroughness: line sets the level over the default", asyn
   expect(JSON.parse(project.read(stateFile))).toEqual({
     level: "scoped",
     limit: levels.scoped,
+    notice,
+    notices: [],
     warnings: [],
     start: 5000,
     opened: 0,
+    noticed: false,
     scanned: Buffer.byteLength(
       createTranscript("Issue: x#1\nThoroughness: scoped\n\nGo.", 5000),
     ),

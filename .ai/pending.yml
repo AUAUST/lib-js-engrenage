@@ -1,0 +1,7 @@
+entries:
+  - id: PD-4ef083
+    subject: resume prompt form
+    what: "writer: resume prompts open as /<skill> <verb> <gist>, then decisions and what must not be lost; no research for the prompt itself, only context-held leads carried"
+    why: user consented 2026-12-20; writer runs at session end
+    owner: rolling-wave tooling session
+    created: 2026-12-20T15:50:28Z
