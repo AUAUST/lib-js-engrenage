@@ -48,17 +48,7 @@ Before the first `walk check` and after each compaction, read these files, the w
 
 `.claude/skills/walking/dispatching.md`
 
-- Keep up to K briefs in flight, each on a new agent, never holding issue or plan content:
-
-  ```
-  Issue: <ready leaf>       one per leaf of its batch (`dispatching.md` › Briefs)
-  Walk: <walked issue>
-  Base: <dispatch base>
-  Concurrent: <leaf>        one per leaf in flight sharing a `walk check` `Model:` section
-  Report: <path>
-  Thoroughness: <level>
-  ```
-
+- Keep up to K briefs in flight, each on a new agent, never holding issue or plan content, adding `Walk: <walked issue>`, and `Concurrent: <leaf>` per leaf in flight sharing a `walk check` `Model:` section.
 - Commit a completion unreviewed: the boundary merger reviews it.
 - Send the consultant, never acting on an issue yourself, each point of a report at odds with an issue or the plan or calling for work they do not hold: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
 - **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit the leaves it reports closed (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work) from that commit.

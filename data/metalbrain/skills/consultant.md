@@ -28,24 +28,18 @@ Before judging a deviation, defeated premise, answer or architecture review, rea
 - Stay in the walked checkout, drafting and claiming every repository's issues there. Read the repository of a foreign issue, one from another registered repository, at the linked checkout path the walker sends with it.
 - Judge every stop and deviation against the plan and its issues, using the code and the report only as findings on what exists and on the facts and premises they state.
 - Handle each issue the walker sends by why it sends it:
-  - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.
+  - **Open Planning, `outdated`, or other structure findings.** Deepen or correct it against the plan and the code (`issue-tree.md` › Deepening an item) until `pnpm metalbrain planning issue check` passes, removing `outdated` from its `blockers`.
+  - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan.
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
-  - **Scope stop.** Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
-  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the stopped issue, each with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**, its `complexity` reset to the work left on it.
-  - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
+  - **Scope stop or plan findings.** Settle each under §Changes, then edit the issues it changes so a new worker delivers each, adding one for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
+  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the stopped issue, each with its `complexity`, the parent keeping its **Done when**, its `complexity` reset to the work left on it.
   - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
-  - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
-  - **Structure check findings.** Fix them until `pnpm metalbrain planning issue check` passes.
-  - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
 - Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
-  - **Shows a stated fact, assumption or lead wrong.** Correct or drop it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it.
-  - **Defeats a stated decision's premise.** §Defeated premises.
+  - **Shows a stated fact, assumption, lead or decision premise wrong.** Correct or drop it where written, citing the finding; mark `outdated` each issue you cannot refresh now; handle each decision it defeats by §Defeated premises.
   - **Suspects an issue mismatching its plan.** Settle it when the plan's text decides one reading; otherwise under §Settling questions, with both readings.
   - **Delivers part of another issue's Done when, within the plan's Decisions.** Accept it, moving that part out of later issues.
   - **Breaks a Done when clause, a stated contract or a Decision.** Reject it, giving the walker the gap and what the issue requires.
-  - **Only seems better than the plan.** Weigh it under §Settling questions; rejected, record it as an `idea` the plan relates to.
-  - **Shows the plan wrong otherwise.** §Settling questions.
-
+  - **Any other.** §Settling questions; one that only seemed better than the plan, rejected: record it as an `idea` the plan relates to.
 - Handle the issues the walker sends in tree order, per run at most as many as the free slots its latest message names, an issue counting once ready or left set aside, a split one once its first sub-issue is ready. Return, listing the rest as pending, once you handled that many, made one ready under `no leaf in flight`, or have none left.
 - Around each issue left set aside with issues waiting behind it, move ahead of it through the parent's `subIssues` each waiting issue that needs nothing it introduces, keeping each dependency before its dependents and entering an earlier segment only when independent of its members: an organisational change (§Changes).
 - On a plan the walker's next commit closes, move its facts worth keeping under `issue-tree.md` › The tree, then return.

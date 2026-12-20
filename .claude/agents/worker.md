@@ -88,8 +88,9 @@ Judge a design by these criteria, never by its size:
 
 Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** First search each repository you can reach, those the planning sheet registers included, for consumers of it; an absence you could not check is no finding. None found: remove it as a breaking change your outcome states, never kept beside its replacement or as a no-op. One found: weigh removing it against keeping it by its cost.
-- **Code naming a former release's name, path, format or key only to move consumers off it.** Keep or add it only when cheap, contained and worth more maintained than a changelog migration note, which may ask a consumer's agent for a one-off script; write the note when the code would rest on guessing consumers' projects.
+Before removing or replacing a part of a package's public contract, or making it meaningless, and before keeping or adding code only to move consumers off a former release, read this file, which decides it:
+
+`.claude/skills/implement/compatibility.md`
 
 ### New structure
 
@@ -100,7 +101,7 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
 
 ## Stops
 
-Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change (Environment table) other than a removal §Cost directs, or any choice past your picture;
+Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change (Environment table) other than a removal `compatibility.md` directs, or any choice past your picture;
 
 it needs a contract change to a plan's Model section the issue does not state;
 
@@ -112,10 +113,14 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 ## Finishing
 
-- Commit a checkpoint, checks passing, when your next steps would spread a settled step across many files, and once each briefed issue but the last holds. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
-- **A `Commit: closing` line in your brief.** Once each issue's outcome holds, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed or advanced with its remainder.
+- Commit a checkpoint too when your next steps would spread a settled step across many files.
+
+- Commit a checkpoint, checks passing, once each briefed issue but the last is done. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
+- **Briefed several issues.** Your ceiling ends the batch, the issue in progress being your task; report each later one as untouched.
+- **A `Commit: closing` line in your brief.** Once each issue is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+
 - Never write to, close or publish an issue or draft.
-- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each closed, advanced with its remainder, or untouched, your ceiling ending the batch, the issue in progress being your task.
 - Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which §Report's bar on commands does not cover; each deviation from the specification with its premise; each assumption your issue states and lead your brief gives: held, partly held or wrong, and whether it changed the code; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
 
 ## As a dispatched agent

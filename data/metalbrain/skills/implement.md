@@ -32,7 +32,7 @@ Design the code by §Design criteria, reading the specification by the request a
 
 ## Stops
 
-Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change (Environment table) other than a removal §Cost directs, or any choice past your picture;
+Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change (Environment table) other than a removal `compatibility.md` directs, or any choice past your picture;
 
 <!-- @extension tools/github/issues/planning -->
 
@@ -52,16 +52,18 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 ## Finishing
 
-- Commit a checkpoint, checks passing, when your next steps would spread a settled step across many files, and once each briefed issue but the last holds. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
+- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed or advanced with its remainder.
+- Commit a checkpoint too when your next steps would spread a settled step across many files.
+
+<!-- @shared-body delivery.md -->
+<!-- @end -->
 
 <!-- @extension tools/github/issues/planning -->
 
-- **A `Commit: closing` line in your brief.** Once each issue's outcome holds, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 - Never write to, close or publish an issue or draft.
 
 <!-- @end -->
 
-- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each closed, advanced with its remainder, or untouched, your ceiling ending the batch, the issue in progress being your task.
 - Report per **Done when** clause, or for the outcome, the command or test showing it holds and its result, which §Report's bar on commands does not cover; each deviation from the specification with its premise; each assumption your issue states and lead your brief gives: held, partly held or wrong, and whether it changed the code; each structure added or changed, with its premise and alternative; each shape other work will build on, naming the `Concurrent:` leaves concerned; each discovery sibling work or the plan must account for.
 
 <!-- @shared-body dispatched.md -->

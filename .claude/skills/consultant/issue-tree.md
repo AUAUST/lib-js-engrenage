@@ -22,17 +22,9 @@ Proposals are `idea` issues the plan relates to, never sub-issues. Before a plan
 - **Past it.** Raise it through your role's channel with your findings, changing no issue it concerns meanwhile.
 - **Answered.** Write the decision it settles into the **Decisions** of the issue it binds, and remove the question.
 
-Write each open point under **Planning** or **Questions** of the lowest issue whose work rests on it: open sections on an item or its parent fail its dispatch check, so a plan holds only those every item rests on.
-
 ## Splitting a task
 
-A task covers its option or contract, implementation, tests and whatever releasing it requires: closing it leaves the codebase coherent and tested, nothing half-wired. Split a task only along a seam (issue-drafts rule › Splits), and extract each part it needs beyond its own result:
-
-| Extracted part                                                | Becomes                                                                       |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Other work builds on it, or it is meaningful beyond this task | Its own task earlier in the tree, a prerequisite (issue-drafts rule › Owners) |
-| Meaningful only as a part of this task's result               | A sub-issue, split and grouped by the same rules                              |
-| Unverifiable without another candidate task                   | Merged with it                                                                |
+A task covers its option or contract, implementation, tests and whatever releasing it requires: closing it leaves the codebase coherent and tested, nothing half-wired. Split a task by the issue-drafts rule › Splits: a part meaningful beyond this task becomes a task of its own earlier in the tree, one meaningful only in its result a sub-issue, and one unverifiable without another candidate task is merged with it.
 
 - Design the final shape before migrating the sites its **Done when** needs moved, so each moves once; move no other (§Reach).
 - Split one level at a time, a deeper split's design staying under **Planning** until the walk reaches it.
@@ -46,19 +38,11 @@ Weigh each direction's reach by the domains and patterns it changes, never readi
 
 ## Ordering
 
-The walker runs a segment's members at once and a sequence's one at a time: order an item after another only for a dependency you can name, never for importance.
+The walker runs a segment's members at once and a sequence's one at a time. Order an item after another only for a dependency you can name, never for importance; items needing none of each other's output share one segment, though they touch the same files, and a segment independent of the one before it is merged into it. An item nothing can run alongside stands alone in the sequence, never in a segment of its own.
 
-| Situation                                                        | Placement                                                                                                                   |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| B depends on A                                                   | B after all of its dependencies                                                                                             |
-| B needs from A only a piece A does not use itself                | The piece moved into B, both in one segment                                                                                 |
-| Later work depends on a task nothing can run alongside           | Alone in the sequence, never a single-item segment                                                                          |
-| Tasks that can run at the same point                             | One segment: touching the same files is fine, needing each other's output is not                                            |
-| A segment member needs another member's result                   | Its piece moved as above; otherwise after the segment, or merged with it if they are one feature                            |
-| Housekeeping (issue-drafts rule › Bodies) needs other work first | That work as sub-issues of an issue holding it under **Housekeeping**, applied after them without a dispatch, never an item |
-| Adjacent segments, the later independent of the earlier          | Merged                                                                                                                      |
-
-- Move a piece between tasks only when each stays one feature, verifiable without the other.
+- **An item needs of another only a piece the other does not use itself.** Move the piece into it, both then in one segment, when each stays one feature, verifiable without the other.
+- **It needs more.** Order it after all its dependencies, after their segment when they are in one, or merge it with the one it forms one feature with.
+- **Housekeeping (issue-drafts rule › Bodies) needs other work first.** That work becomes sub-issues of an issue holding it under **Housekeeping**, applied after them without a dispatch, never an item.
 - Never add or split an item only to run work concurrently: each item adds a dispatch, a merge and a review.
 
 ## Deepening an item

@@ -25,20 +25,17 @@ Your brief gives the commit range ending at your `Base:` commit, any files or do
 
 ## Findings
 
-Base each finding on a defect, a reduction, a design criterion or rule no tool enforces, a stated fact or premise the code shows wrong, or a suspected mismatch between an issue and its plan. A finding lies in the reviewed files when its fix stays in them, in a helper they share placed in their domain, or in a `utils` module; logic an upstream library could provide is also a `missing` record. Sort by the first matching row:
+Base each finding on a defect, a reduction, a design criterion or rule no tool enforces, a stated fact or premise the code shows wrong, or a suspected mismatch between an issue and its plan. A finding lies in the reviewed files when its fix stays in them, in a helper they share placed in their domain, or in a `utils` module; logic an upstream library could provide is also a `missing` record.
 
-| Finding                                                                | Handling                                                            |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| A plan finding, or a suspected mismatch                                | Report it for your caller to route                                  |
-| In the reviewed files, a fix the issues rule › Applying lets you apply | Fix it at every site of its cause, with a regression test for a bug |
-| In the reviewed files, past that                                       | A plan finding                                                      |
-| Beyond the reviewed files                                              | An agent record or backlog entry                                    |
+- **A plan finding, a suspected mismatch, or one in the reviewed files whose fix the issues rule › Applying does not let you apply.** Report it for your caller to route.
+- **Any other in the reviewed files.** Fix it at every site of its cause, with a regression test for a bug.
+- **Any other beyond them.** An agent record or backlog entry.
 
 Edit only your fixes, the backlog and the agent records; never edit an issue or commit.
 
 ## Report
 
-- **Carry-over**, for your caller and the next run: each fix applied, with its file and what it resolves; then each plan finding, with its file, what it rests on and the change you find sound, with its premise.
+- **Carry-over**, for your caller and the next run: each fix applied, with its file and what it resolves; then each finding left to route, with its file, what it rests on and the change you find sound, with its premise.
 - The agent records and backlog entries you added.
 
 <!-- @shared-body dispatched.md -->

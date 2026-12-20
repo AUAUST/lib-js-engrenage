@@ -43,8 +43,9 @@ Judge a design by these criteria, never by its size:
 
 Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** First search each repository you can reach, those the planning sheet registers included, for consumers of it; an absence you could not check is no finding. None found: remove it as a breaking change your outcome states, never kept beside its replacement or as a no-op. One found: weigh removing it against keeping it by its cost.
-- **Code naming a former release's name, path, format or key only to move consumers off it.** Keep or add it only when cheap, contained and worth more maintained than a changelog migration note, which may ask a consumer's agent for a one-off script; write the note when the code would rest on guessing consumers' projects.
+Before removing or replacing a part of a package's public contract, or making it meaningless, and before keeping or adding code only to move consumers off a former release, read this file, which decides it:
+
+`.claude/skills/shape/compatibility.md`
 
 ### New structure
 
@@ -85,7 +86,7 @@ Before the first dispatch of an agent changing files, and after each compaction,
 `.claude/skills/shape/worktree-dispatch.md`
 
 - Dispatch every agent in the background and keep the discussion going; an agent building on another's work once that work is committed. Run gatherers and read-only analysers in the main checkout, outside that lifecycle.
-- Brief a file-changing agent with its `Issue:` lines or `Draft:` line and `Backlog:` lines when it has them, then `Base: <dispatch base>`; for an issue with a `complexity`, at the effort §Agent limits gives it, any other at its default, passed as `--effort` in a linked checkout.
+- Dispatch an issue with a `complexity` at the effort §Agent limits gives it, any other work at its agent's default, passed as `--effort` in a linked checkout.
 - Each tool on a `Denied:` line, and each action an agent reports refused, is undone: do it yourself when the last row of §Agents covers it; otherwise tell the user what it blocked.
 - A report opening with `Scope stop:` or `Linked defect:`: hold its work (§Holding) and bring its findings into the discussion.
 

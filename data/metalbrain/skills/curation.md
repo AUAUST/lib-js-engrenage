@@ -26,13 +26,11 @@ Brief each with the paths it reads and commands it runs, never their content, to
 
 - **Records**, stage 0, unless no note or log entry exists. Reads the scratchpad, the `friction`, `instruction-lapse` and `missing` logs and the `discarded` stats. Back: per note, what it touches, the entries covering or overlapping it, and any conflict or missing fact as a question; per log subject, one name for its variants, its IDs, count and tracking entry.
 - **Debt**, stage 0, unless no marker or clone exists: one per batch of markers grouped by directory, a clone joining its first file's batch. Back: groups by matter across wording and files, with their sites, other sites a fix would benefit, the covering entry and any obvious fix; what is not debt, with why; groups reaching past the batch.
-- **Triage**, stage 4, unless the run touched no entry: a `Backlog:` line per touched entry and `Thoroughness: standard`, against the default branch. Back: per entry, related entries and what the request and current state add, with sites; per question, its answer with evidence or candidate answers; entries that are one matter or hold several.
+- **Triage**, stage 4, unless the run touched no entry: `Thoroughness: standard`, on every touched entry, against the default branch. Back: per entry, related entries and what the request and current state add, with sites; per question, its answer with evidence or candidate answers; entries that are one matter or hold several.
 
 Read beyond the stage-0 files only what a report points to, and check each finding against the entries this run wrote. Resume an analyser whose report misses what its brief asked once, then keep the gap as a question.
 
 ## Stages
-
-Run every stage in order.
 
 0. **Load.** Run `pnpm metalbrain backlog categories` and the logs' `stats`; read the scratchpad. Write `pnpm metalbrain debt --output json` and `pnpm engrenage jscpd` output to temporary files outside the repository, keeping in context only the marker count per directory. Dispatch the records and debt analysers together.
 1. **Notes.** Record each note as an entry or apply its edit; keep one conflicting with entries or lacking facts, with its question. Remove only the notes recorded, covered or applied, never the file; the sentence after `<!-- scratchpad-placeholder -->` is no note. When none remains, add after the placeholder an exact, thought-provoking quote with its author or, for a fictional one, its work: in French or English as written, otherwise in its canonical English translation.

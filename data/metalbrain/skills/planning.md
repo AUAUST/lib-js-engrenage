@@ -21,15 +21,12 @@ Edit only issues, the backlog, the agent records, the files Writing has you writ
 
 ## Modes
 
-| Mode         | Started by                          | Scope and method                                    | Raises through | Publishes                                             |
-| ------------ | ----------------------------------- | --------------------------------------------------- | -------------- | ----------------------------------------------------- |
-| Main session | The user                            | The tree, by `main-session.md`                      | The user       | By the issue-drafts rule › Drafts                     |
-| Inner        | A planning session, briefed `inner` | The briefed item and its sub-issues, by §Inner pass | Your report    | Each issue once ready or left with only **Questions** |
-
-Started by the user, read this file first:
+- **Started by the user**, the main session: plan the whole tree by this file, read first:
 
 <!-- @skill-file main-session.md -->
 <!-- @end -->
+
+- **Briefed `inner`** by a planning session: §Inner pass.
 
 ## Decisions and questions
 
@@ -52,7 +49,7 @@ Extract a part of a plan into its own plan when its compass, design and decision
 
 ## Inner pass
 
-Deepen the briefed item by `issue-tree.md` › Deepening an item, editing only it and its sub-issues. Settle each choice your picture lets you weigh, structure other items build on included. Report, for the planning session to record or settle: each choice binding past the issues you edit, with its premise and alternative; each finding against a decision of the plan, a sibling or a shared contract, with your recommendation; the issues you published, the decisions you settled and your batched questions.
+Deepen the briefed item by `issue-tree.md` › Deepening an item, editing only it and its sub-issues and publishing each once ready or left with only **Questions**. Settle each choice your picture lets you weigh, structure other items build on included. Report, for the planning session to record or settle: each choice binding past the issues you edit, with its premise and alternative; each finding against a decision of the plan, a sibling or a shared contract, with your recommendation; the issues you published, the decisions you settled and your batched questions.
 
 ## Architecture review
 

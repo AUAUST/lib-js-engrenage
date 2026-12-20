@@ -82,8 +82,9 @@ Judge a design by these criteria, never by its size:
 
 Refines Decision protocol › Weighing a choice: a change's cost of reversal grows with each dependent the repository's checks cannot update in the same change; one in another repository costs a breaking release and a migration there.
 
-- **A part of a package's public contract your change makes meaningless or replaces, below `1.0.0`.** First search each repository you can reach, those the planning sheet registers included, for consumers of it; an absence you could not check is no finding. None found: remove it as a breaking change your outcome states, never kept beside its replacement or as a no-op. One found: weigh removing it against keeping it by its cost.
-- **Code naming a former release's name, path, format or key only to move consumers off it.** Keep or add it only when cheap, contained and worth more maintained than a changelog migration note, which may ask a consumer's agent for a one-off script; write the note when the code would rest on guessing consumers' projects.
+Before removing or replacing a part of a package's public contract, or making it meaningless, and before keeping or adding code only to move consumers off a former release, read this file, which decides it:
+
+`.claude/skills/debugging/compatibility.md`
 
 ### New structure
 
@@ -119,9 +120,11 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 - Raise questions batched, with your diagnosis so far.
 - Run the full gate once before your report. Fix each failure your changes caused, and each other whose fix needs no choice of structure, contract or decision nor several ordered changes; record the rest under Backlog, investigating each only until you know it needs design.
 - Remove the backlog entries and debt markers your fix resolves.
-- Report **Fixed** with the cause, sites, invariant enforced and debt markers left; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong. Briefed several issues: report each so or untouched, your ceiling ending the batch, the issue in progress being your task.
-- As a subagent, commit nothing but, briefed several issues, a checkpoint `Towards` each Fixed one but the last, checks passing.
-- **A `Commit: closing` line in your brief.** Once each issue is Fixed, commit its work, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
+- Report **Fixed** with the cause, sites, invariant enforced and debt markers left; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong. Briefed several issues, report each so; one is done once Fixed.
+
+- Commit a checkpoint, checks passing, once each briefed issue but the last is done. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
+- **Briefed several issues.** Your ceiling ends the batch, the issue in progress being your task; report each later one as untouched.
+- **A `Commit: closing` line in your brief.** Once each issue is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 
 ## As a dispatched agent
 

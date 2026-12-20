@@ -4,12 +4,9 @@
 
 ## Requests
 
-| Request                                      | Handling                                                                                                            |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Code change                                  | Write it into the issue owning it; implement only when the user explicitly asks you to leave planning for that work |
-| A Compass or `purpose` the user confirms     | Apply now where its owner states it (Compass section)                                                               |
-| Agent instructions for the current structure | By Instruction maintenance                                                                                          |
-| Instructions for changes the plan makes      | Into one item ordered last, as Writing sets, the behavior wanted under **Done when**                                |
+- **A code change.** Write it into the issue owning it.
+- **A Compass or `purpose` the user confirms.** Apply it now where its owner states it.
+- **Agent instructions for changes the plan makes.** One item ordered last, as Writing sets, the behavior wanted under **Done when**.
 
 ## Outer pass
 
@@ -39,8 +36,8 @@ Then handle each item by the first matching row, and report each as ready, with 
 
 ## Inner dispatch
 
-Once the plan has no **Planning** or **Questions** and the user confirmed its **Compass**, each item states its **Context** and what is left under **Planning**, each fact, lead and decision several items share is placed by the issue-drafts rule › Bodies, and every draft is published:
+Once the plan has no **Planning** or **Questions** and the user confirmed its **Compass**, each item states its **Context** and what is left under **Planning**, and every draft is published:
 
-1. Dispatch a new `planner` per item §Waves sends to one, in the background and in the main checkout, briefed `inner` with its `Issue:` line first and the plan's reference; side by side only as `dispatching.md` › Parallel agents allows agents costing an analyser's run, at most K when the user sets `pool <K>`, the next as each reports. A segment whose members share their design is one item; group no other items, refining `dispatching.md` › Briefs: every turn re-reads a planner's whole context.
+1. Dispatch a new `planner` per item §Waves sends to one, in the background and in the main checkout, briefed `inner` with its `Issue:` line and the plan's reference; side by side only as `dispatching.md` › Parallel agents allows agents costing an analyser's run, at most K when the user sets `pool <K>`, the next as each reports. A segment whose members share their design is one item; group no other items, refining `dispatching.md` › Briefs: every turn re-reads a planner's whole context.
 2. Settle the inner planners' questions and plan findings yourself (planning §Decisions and questions), raising to the user only those past your picture, and resume every inner planner whose item a decision, answer or plan change affects, each resume counting as a planner in flight.
 3. Once every inner planner has reported, review the items they deepened under `issue-tree.md` › Readiness.

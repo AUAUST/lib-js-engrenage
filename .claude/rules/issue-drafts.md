@@ -88,7 +88,7 @@ Name in an item's **Context** the domain and role owning each capability it adds
 
 ## Splits
 
-Split an item only along a seam, never by its size or estimated effort: a contract or structure other work builds on (§Owners); work resting on an open decision, apart from work that does not; design resting on code another open item writes; work for different agents or repositories; a review or release boundary. After a `Thoroughness stop: split`, split along the outcomes its report lists.
+Split an item only along a seam, never by its size or effort: where an open decision or another open item's code holds up only some parts, they go to different agents or repositories or are reviewed or released apart, or other work builds on one of them (§Owners); after a `Thoroughness stop: split`, along the outcomes its report lists.
 
 - **One outcome.** Parts delivering it only together stay one item: never split by layer or activity.
 - **Nested split**, into sub-issues: the parent keeps its **Done when**, each sub-issue adding a narrower one. **Parallel split**, into a new sibling: it takes its part from the original, none in both; a part both need is a dependency, ordered as such.

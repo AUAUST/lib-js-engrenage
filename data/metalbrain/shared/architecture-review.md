@@ -1,6 +1,6 @@
 # Architecture review
 
-Reviews the structure a work sets by the design criteria, where each capability it adds or moves lands included, never the design inside its owner: run it on each design you settle that the criteria's Purpose to Roles rows or Tooling row judge, as the question the analysis method in `analysis.md`, beside this file, asks of the material.
+Reviews, by the design criteria and the analysis method in `analysis.md`, beside this file, the structure a work sets, where each capability it adds or moves lands included, never the design inside its owner. Run it on each design you settle that the criteria's Purpose to Roles rows or Tooling row judge.
 
 - **Reviewed.** The plan's or draft's **Compass**, **Done when**, Model sections and **Decisions**, and the owners its items' **Context** names; without one, the work as discussed.
 - **Judged against**, in order: the work's Compass and each member's `purpose` in the project maps; its decisions whose premises hold; the structure rule's placement rules, each checked against the facts the work rests on.
