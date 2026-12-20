@@ -1,5 +1,46 @@
 # @auaust/engrenage
 
+## 0.30.0
+
+### Minor Changes
+
+- Change! agent runs to list every issue their brief names in `issues`, replacing `issue` and `carried` in the `AgentRun` and `AgentTask` types and in recorded run files, earlier files staying readable (dc0bd797c)
+- Change agent stats to tell `Thoroughness stop: remainder` from `Thoroughness stop: split`, as the outcomes `thoroughness-remainder` and `thoroughness-split` (dc0bd797c)
+- Change thoroughness warnings to state by themselves what to finish, when to stop and how to open the report (dc0bd797c)
+- Fix the thoroughness level of an agent whose brief follows other transcript entries, which fell back to its role's default (dc0bd797c)
+- Change! the debt marking details into a `debt` rule, loaded once an agent reads a code file, the agent-records rule keeping for every agent what debt allows, on which condition and up to which limit (409bf1a28)
+  - Migrate: run `pnpm metalbrain agents rules add debt`.
+- Fix the refusal to resume an agent, which named an instruction section that does not exist (409bf1a28)
+- Change the word-cap failure to allow raising a cap once the added words and the lack of anything to cut are justified (409bf1a28)
+- Add! a sync check failing on a citation in the project's own agent instructions whose file, skill, rule or section does not exist, naming its site and the target it missed (288d0a5f9)
+  - Migrate: run `pnpm engrenage sync citations` and reword each citation it lists.
+- Fix citations in the shared instructions that did not name their target (288d0a5f9)
+
+### Patch Changes
+
+- Fix `metalbrain agents stats` failing on a run file or running marker it cannot read: run files of releases before 0.18.0 are read again, their usage unpriced under the model `unknown`, and any other unreadable file is skipped with one warning (249394f02)
+- Add to `metalbrain agents stats` the issues each run's briefed issues local commits close or advance, a flag on runs that passed their first thoroughness warning with none, and with `--all` or `--since` the issues closed per million units within and past the thoroughness limit (249394f02)
+- Change `planning issue read` without section names to print the issue's body after its gist, leaving out by name each section past the agents' output limit, and to print neither the cached copy's path nor section line ranges (3dc50adef)
+- Change `planning issue read` with section names to print a subsection by its heading, and to print the sections an issue holds with a line naming those it lacks, failing only when it lacks them all (3dc50adef)
+- Add `planning issue view` as an alias of `planning issue read` (3dc50adef)
+- Add an Assumptions section to segment and plan issues (3dc50adef)
+- Change resume prompts to open with `/<skill> <verb> <gist>`, the skill asked for or the session's, and to be written from the session's context alone, with no reading, search or dispatch for them, each unverified point carried over as a lead (5c76537cc)
+- Change dispatchers to dispatch every issue whose Planning and Questions are settled without estimating its size, and to brief several consecutive ready issues of one agent, boundary and repository together when they share an owner domain or build on one another (c9991f019)
+- Change workers and debuggers briefed several issues to deliver and commit each whole in order and report each as closed, advanced or untouched, their thoroughness ceiling ending the batch (c9991f019)
+- Change thoroughness stops to open with `Thoroughness stop: remainder`, also for an outcome begun but unfinished, whose coherent part takes an ordinary `Towards` commit and whose rest the next dispatch continues uncommitted, or `Thoroughness stop: split`, whose listed outcomes become sub-issues (c9991f019)
+- Change workers to stop with `Scope stop:` when the work reaches past what its issue states or assumes, or a sounder way meets its Done when with less reach (c9991f019)
+- Change planners to split items only along seams, never by size, to weigh reach by domains and patterns without listing files, and to leave out changes whose present gain they cannot name (c9991f019)
+- Add an Assumptions issue section holding what an item's direction rests on unverified, which workers and debuggers report as held, partly held or wrong (c9991f019)
+- Change dispatchers to leave running agents alone, messaging one only when they can name what of its work would go to waste otherwise, and to change an issue before briefing anything it does not state (c9991f019)
+- Change every agent to follow strict instructions, whose breach no result shows, as written, and to depart from loose ones only for a gain it can name with the same result (c9991f019)
+- Change every agent to carry work on by default, interrupting, holding, splitting or deferring only for a loss it can name (c9991f019)
+- Change consent for agent instructions to cover an end state of agents' behavior, the writer choosing what to edit, and gather a session's, plan's or walk's instruction changes into one writer pass at its end (c9991f019)
+- Change instruction writers to replace lists and examples by the criterion deciding them, to show formats by samples, to dispatch gatherers and analysers, and to grow a role only when nothing it loads can be cut instead (c9991f019)
+- Change reviews to check the code against the issue's and plan's decisions, and analysers to change code only when their request asks for or implies it (c9991f019)
+- Change every role to load 25 to 240 fewer words at start, the planning, merging and consultant roles losing the most (c9991f019)
+- Add a thoroughness notice at 55 % of the token limit, asking a subagent to settle the scope of its remaining work before its first warning, recorded in a run's `notices` apart from its `warnings` and counted per run in `metalbrain agents stats` (d5f181959)
+- Add to `metalbrain planning walk check` the open ordered siblings each ready issue's brief may also name, as `Followers of` lines, and a `remainder` mark on ready issues that `Towards` commits already advance (6d90b7992)
+
 ## 0.29.0
 
 ### Minor Changes
