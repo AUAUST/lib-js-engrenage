@@ -1,5 +1,22 @@
 # @auaust/engrenage
 
+## 0.30.1
+
+### Patch Changes
+
+- Change the doc word caps to apply in every enforced environment, scripts and tests included, and to the doc of an `export default` expression (62d85a508)
+- Change issue checks to refuse a Facts, Leads, Assumptions or Decisions entry over 40 words, a section over 15 entries and a section over 500 words (62d85a508)
+- Fix the Compass, Context and Done when word caps going unchecked on drafts, and the comment word cap on `planning issue comment` (62d85a508)
+- Change when instruction changes are raised: a main session logs each one as `pending` without asking, then asks for every missing consent once and dispatches one writer at its work's end, a plan's being its last issue's (e95923d5b)
+- Change what agents record of the user's words: a decision's premise is the reason it was actually taken, uncredited even when the user gave it; only as a last resort, for a decision, fact or consent resting on the user's words alone, a binding chat statement included, may a record credit them, in the form `<statement>. <Decided|Stated|Consented> by the user: "<exact words>"[, answering "<question>"]`, written only from words the agent read itself that explicitly settle that point, or as a verbatim copy of a whole such record, any other reading or reach raised for the user (fbb32dea3)
+  - Migrate: remove from the instructions you own outside `@reference` blocks every requirement or invitation to credit the user, such as a source or premise format accepting `owner, <date>`.
+- Change records crediting the user otherwise, `(user, <date>)` labels included, to carry no weight: their statement is weighed by its other premise, or as a lead (fbb32dea3)
+- Change consent to instruction changes and exceptions to hold only in the chat where it was given, in a record quoting it as above, and in briefs asking for the change, itself or through an issue they name, which a dispatcher writes only holding that consent; a writer stops on a brief showing it missing (fbb32dea3)
+- Change two records disagreeing on what the product does, whom it serves or where it sells to be raised for the user, whether or not either credits them (fbb32dea3)
+- Change resume prompts to refer to the user, if at all, in the third person (fbb32dea3)
+- Change the handling of a `Thoroughness stop: remainder`: to save a dispatch, the dispatcher's next agent of that role finishes the remainder before its own issue, made ready first if needed on the stopped issue's code as it stands; the remainder goes alone only when nothing else is due for that role or joining them would cause a harm the dispatcher can name; its uncommitted part is committed as `snap` on a hold branch when another agent changes files there first; the dispatching and issue-tree files grow by 8 and 14 words in every role loading them (e95923d5b)
+- Change the instruction-writing skill to strike its own additions by default, keep no exception the request does not give, and justify growth per rule by a case every shorter draft gets wrong, measured from before the first change it corrects (91d66917b)
+
 ## 0.30.0
 
 ### Minor Changes
