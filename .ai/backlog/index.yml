@@ -60,9 +60,6 @@ agents:
     - BL-14f06a
     - BL-203f27
     - BL-dc36ed
-    - BL-03242c
-    - BL-9cfc6b
-    - BL-995865
     - BL-d4fcea
     - BL-c36fbb
     - BL-f4dee6
@@ -102,6 +99,7 @@ agents:
     - BL-094cd4
     - BL-ac74f7
     - BL-ba34e3
+    - BL-813959
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:

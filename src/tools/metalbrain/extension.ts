@@ -187,6 +187,18 @@ export default {
           return checkFragmentFiles;
         },
       },
+      {
+        name: "citations",
+        stage: "check",
+        reads: ["agents.instructions"],
+        async load() {
+          const {
+            checkCitations,
+          } = await import("#tools/metalbrain/setup/checkCitations.ts");
+
+          return checkCitations;
+        },
+      },
     ],
     "sync.done": [
       {

@@ -1788,3 +1788,13 @@ entries:
     tried: grep -E with bounded .{0,200} context around an alternation on JSONL
     stopped: grep aborts with regex_error; used jq match() instead
     created: 2026-12-20T13:07:27Z
+  - id: FR-8ba9a7
+    subject: toolkit cache keys on first argument
+    tried: cache() around a two-argument function
+    stopped: it keys on the first argument only; found by reading its source, dropped the cache
+    created: 2026-12-20T15:01:48Z
+  - id: FR-bd0680
+    subject: agentNames test failing at HEAD
+    tried: pnpm engrenage gate --worktree after instruction edits
+    stopped: the test reads `complexity` in shape.md:66 as an agent name; left, filed in the backlog
+    created: 2026-12-20T15:01:50Z

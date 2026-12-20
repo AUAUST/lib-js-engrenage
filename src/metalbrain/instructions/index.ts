@@ -1,6 +1,7 @@
 // @barrel operations
 export { addAgentRules } from "#metalbrain/instructions/operations/addAgentRules.ts";
 export { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
+export { findBrokenCitations } from "#metalbrain/instructions/operations/findBrokenCitations.ts";
 export { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates.ts";
 export { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
 export { getRuleReferences } from "#metalbrain/instructions/operations/getRuleReferences.ts";
@@ -36,5 +37,6 @@ export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstr
 export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";
 export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
+export { maskUncitingText } from "#metalbrain/instructions/utils/maskUncitingText.ts";
 export { renderFragment } from "#metalbrain/instructions/utils/renderFragment.ts";
 // @end

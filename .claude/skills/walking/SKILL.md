@@ -89,7 +89,7 @@ Once nothing else is ready or in flight, dispatch one writer on every issue left
 
 A boundary: a commit closing a segment, a nested plan, or the top `task` or `problem` of a task tree; and the walk's end, the walked plan's close.
 
-1. Dispatch a new merger under the merging skill in the main checkout, briefed as its §Review states with the whole range since the previous review or the walk's start, unless no leaf's work landed in it.
+1. Dispatch a new merger under the merging skill in the main checkout, briefed as merging §Review states with the whole range since the previous review or the walk's start, unless no leaf's work landed in it.
 2. Send its plan findings to the consultant.
 3. Commit its work by §Commit, steps 2 to 4, closing nothing but, at the walk's end, the walked issue: unless the consultant added an issue under it, after §Commit, step 1, even when empty.
 4. Dispatch nothing ordered after the boundary, and commit no other leaf, until that commit lands.

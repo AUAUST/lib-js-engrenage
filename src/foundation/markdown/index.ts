@@ -4,6 +4,7 @@ export { formatMarkdownTable } from "#foundation/markdown/utils/formatMarkdownTa
 export { listBlocks } from "#foundation/markdown/utils/listBlocks.ts";
 export { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges.ts";
 export { listInlineCode } from "#foundation/markdown/utils/listInlineCode.ts";
+export { listNamedSections } from "#foundation/markdown/utils/listNamedSections.ts";
 export { listProseLines } from "#foundation/markdown/utils/listProseLines.ts";
 export { listTableCells } from "#foundation/markdown/utils/listTableCells.ts";
 export { replaceOutsideCode } from "#foundation/markdown/utils/replaceOutsideCode.ts";

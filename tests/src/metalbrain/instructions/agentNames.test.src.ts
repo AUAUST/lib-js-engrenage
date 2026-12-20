@@ -11,7 +11,7 @@ const agentMentions = [
   /`(?<name>[a-z-]+)` (?:sub)?agents?\b/gu,
   /\b(?:sub)?agents? `(?<name>[a-z-]+)`/gu,
   /\bDelegate to `(?<name>[a-z-]+)`/gu,
-  /\b[Dd]ispatch\w*(?: [a-z]+){0,4} `(?<name>[a-z-]+)`/gu,
+  /\b[Dd]ispatch\w*(?: (?!with\b)[a-z]+){0,4} `(?<name>[a-z-]+)`/gu,
   /^\| `[a-z_]+` \| `(?<name>[a-z-]+)` \|/gu,
 ];
 

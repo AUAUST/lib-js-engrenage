@@ -158,3 +158,8 @@ entries:
     need: judging absent paths against configured pattern lists
     instead: wrapped the ignore package in src/tools/git/utils/createIgnoreMatcher.ts
     created: 2026-12-19T19:03:21Z
+  - id: MI-1c8265
+    subject: Markdown named sections with ranges
+    need: resolving section citations by heading or bold list lead
+    instead: wrote listNamedSections in src/foundation/markdown/utils
+    created: 2026-12-20T15:01:45Z

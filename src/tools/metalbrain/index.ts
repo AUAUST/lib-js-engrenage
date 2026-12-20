@@ -4,6 +4,7 @@ export {
 } from "#tools/metalbrain/claude";
 
 // @barrel setup
+export { checkCitations } from "#tools/metalbrain/setup/checkCitations.ts";
 export { checkFragmentFiles } from "#tools/metalbrain/setup/checkFragmentFiles.ts";
 export { checkRecords } from "#tools/metalbrain/setup/checkRecords.ts";
 export { checkTableCells } from "#tools/metalbrain/setup/checkTableCells.ts";

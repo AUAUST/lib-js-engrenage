@@ -27,21 +27,6 @@ entries:
     why: a bare `consultant.md` outside a `<!-- @skill-file -->` block escapes the path sync renders and validates; `data/metalbrain/skills/planning.md` Modes table still does.
     want: sync fails on a supporting file's name outside a `@skill-file` block of its skill.
     created: 2026-11-22T00:00:00Z
-  - id: BL-03242c
-    title: Nothing flags a bare `§Name` in a supporting file pointing to its main skill
-    why: supporting files name the main skill's sections as `<skill> §Name`; a bare one reads as a missing section of the file.
-    want: a check flags a bare `§Name` in a supporting file that names no section of that file.
-    created: 2026-11-22T00:00:00Z
-  - id: BL-9cfc6b
-    title: Nothing checks that fragments name existing skills
-    why: renaming `issue-implementation` to `implement` left references in `walking.md` and `planning.md` that only a grep caught.
-    want: sync fails on a fragment naming a skill that does not exist.
-    created: 2026-11-22T00:00:00Z
-  - id: BL-995865
-    title: Nothing checks references between shared skill files
-    why: "`linked-checkouts.md` relies on `worktree-dispatch.md`, and `.claude/rules/agent-fragments.md` asks every skill referencing the first to reference the second; `<file>.md › <Section>` references are unchecked too."
-    want: sync fails on a shared file naming one its referencing skill lacks, and on a section reference to a missing section.
-    created: 2026-11-22T00:00:00Z
   - id: BL-d4fcea
     title: The resume hook names the walking skill
     sites:
@@ -326,3 +311,10 @@ entries:
     leads:
       - "`agents stats --outcome` stopped on a `.running` file holding plain `planner` instead of JSON, seen 2026-12-20"
     created: 2026-12-20T14:47:16Z
+  - id: BL-813959
+    title: Some instruction citation forms stay unchecked
+    sites:
+      - src/metalbrain/instructions/operations/findBrokenCitations.ts
+    why: A second name without its own `›` ("Holding work and Dropping work"), an unsectioned one-word rule name ("the structure rule") and skill descriptions are not read.
+    want: A renamed target strands none of these forms.
+    created: 2026-12-20T15:01:42Z

@@ -31,7 +31,7 @@ paths:
 
 ## Repository
 
-- File each issue in the repository owning the code it changes, a `resource` in the one acting on it; a registered repository (planning sheet › Repositories) needs no confirmation under Environment. Filed outside your repository: the new issue names where you found the finding, and the issue or draft leading to it links to it.
+- File each issue in the repository owning the code it changes, a `resource` in the one acting on it; a registered repository (planning-sheet rule › Repositories) needs no confirmation under Environment. Filed outside your repository: the new issue names where you found the finding, and the issue or draft leading to it links to it.
 - Owner not registered, or the current repository without a GitHub remote: a backlog entry naming the owner instead.
 - **Drafting for another repository**, an external write: the symptoms you see, their reproduction and the outcome you need (Precedence and conflicts › External material).
 
