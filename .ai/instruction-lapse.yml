@@ -422,3 +422,8 @@ entries:
     happened: stashed the whole worktree, others edits included, to compare test runs against the base
     expected: compare against the base without touching files the brief reserved to others
     created: 2026-12-20T15:54:03Z
+  - id: IL-caa155
+    subject: resume prompt research
+    happened: main session dispatched a gatherer survey and waited for it before writing a resume prompt, which opened with prose, not the slash command
+    expected: resume prompt written from context alone, opening with the skill slash command, verb and gist
+    created: 2026-12-20T16:13:46Z

@@ -118,7 +118,6 @@ taps:
   - {id: FR-990e2d, at: 2026-12-14T11:39:06Z, note: sync loads barrel before regenerating}
   - {id: FR-ebc3e0, at: 2026-12-14T11:55:47Z, note: issue check refuses owner/repo#n refs}
   - {id: FR-ebc3e0, at: 2026-12-14T12:16:20Z, note: issue check reference form}
-  - {id: FR-c2b9e6, at: 2026-12-14T12:40:25Z, note: issue check reference form}
   - {id: FR-990e2d, at: 2026-12-14T12:40:26Z, note: sync refuses new barrel export}
   - {id: FR-98ed18, at: 2026-12-14T13:54:14Z, note: unquoted grep --include glob in zsh}
   - {id: FR-bd655b, at: 2026-12-16T15:24:36Z, note: stale install blocks metalbrain}
@@ -781,11 +780,6 @@ entries:
     tried: runCommand sync tsconfig
     stopped: base.json unresolvable; set typescript.tsconfig.extends false
     created: 2026-11-24T00:00:00Z
-  - id: FR-48bc5a
-    subject: gh issue view hook
-    tried: gh issue view of a sibling issue
-    stopped: hook points to the .ai/issues copy; read it instead
-    created: 2026-11-24T00:00:00Z
   - id: FR-5c7e1d
     subject: extension-imports lint rule
     tried: dynamic import of a peer domain index in extension load
@@ -796,20 +790,10 @@ entries:
     tried: local search under Developer
     stopped: read files through gh api contents
     created: 2026-11-24T00:00:00Z
-  - id: FR-232635
-    subject: gh issue view of locally cached issue
-    tried: batched gh issue view including a claimed issue
-    stopped: hook refused whole command; read .ai/issues copy instead
-    created: 2026-11-24T00:00:00Z
   - id: FR-98cf1c
     subject: planning check audience
     tried: check on a debugger-routed Problem draft
     stopped: fails with no audience option; publish skips it, so published anyway
-    created: 2026-11-24T00:00:00Z
-  - id: FR-fec53a
-    subject: hook blocks gh issue view
-    tried: fetching issue states with gh
-    stopped: copy in .ai/issues; read drafts instead
     created: 2026-11-24T00:00:00Z
   - id: FR-d63d57
     subject: publish reparent closed children
@@ -1661,11 +1645,6 @@ entries:
     tried: backlog add piped to tail, then rm with &&
     stopped: tail masked the failure, rm deleted the report; re-added from context
     created: 2026-12-10T22:16:36Z
-  - id: FR-c2b9e6
-    subject: planning issue reference forms
-    tried: planning issue check with AUAUST/lib-js-engrenage#1241
-    stopped: "check takes #1241, read takes only 1241; used those"
-    created: 2026-12-10T22:21:20Z
   - id: FR-f98947
     subject: sync adds no barrel section for a new role directory
     tried: engrenage sync after moving modules into factories/ and apis/
