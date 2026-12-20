@@ -57,6 +57,7 @@ agent-instructions:
     - BL-1c47fc
     - BL-a855b3
     - BL-a8da00
+    - BL-9fcc03
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -354,6 +355,7 @@ issues:
     - BL-9e0934
     - BL-9f6b7b
     - BL-8be029
+    - BL-d98182
 jscpd:
   purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."
   entries:

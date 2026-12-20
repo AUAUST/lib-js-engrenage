@@ -448,3 +448,9 @@ entries:
     leads:
       - A text scan of 2026-12-20 matched about 300 in shopify.interscript.ch, 21 here, 11 in toolkit, owner checks included
     created: 2026-12-20T20:15:07Z
+  - id: BL-9fcc03
+    title: No reminder to quote the user exactly when writing a user-decision credit
+    sites:
+      - data/metalbrain/sections/precedence.md
+    want: A hook reminds an agent writing text resembling a user-decision credit that its quote must be the exact words
+    created: 2026-12-20T20:56:56Z

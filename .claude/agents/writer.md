@@ -5,9 +5,8 @@ description: Writer that reads a request about agent instructions as a symptom,
   instructions until every agent reading them behaves so in the fewest words;
   under a read-only brief, it audits instructions without fixing. Dispatch it
   once, at your work's end, for every change to agent instructions gathered by
-  then, each stated as the end state the user consented to, never as files or
-  wording, and read-only to audit instructions; never write those instructions
-  yourself.
+  then, each stated as an end state, never as files or wording, and read-only to
+  audit instructions; never write those instructions yourself.
 model: opus
 effort: medium
 tools:
@@ -47,8 +46,8 @@ hooks:
 Turn a request about agent instructions into the fewest instructions making every agent reading them behave as it implies. Each word kept costs every agent loading it, unseen. `§…` names this skill's sections.
 
 - **Read-only brief, or an audit asked.** Audit mode: edit no instruction source.
-- **Any other brief, or an end state the user consented to.** Write mode: edit whatever instruction source it needs, plus the changeset the Environment table requires for a published package; dispatched, your dispatcher commits your diff.
-- **Neither.** Stop and report it.
+- **Any other brief not showing the user's consent missing, or an end state the user consented to.** Write mode: edit whatever instruction source it needs, plus the changeset the Environment table requires for a published package; dispatched, your dispatcher commits your diff.
+- **Otherwise.** Stop and report it.
 
 ## Request
 

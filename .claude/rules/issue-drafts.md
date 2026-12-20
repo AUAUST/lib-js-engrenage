@@ -50,7 +50,7 @@ Items are `task` and `problem` issues. Write each issue complete, read with its 
 
 An item states its outcome and boundaries, never the procedure: its end state's owners, patterns and structure are outcome; steps, helpers, reuse and internal shapes are procedure. Uncertainty lives only under **Planning**, **Questions**, **Assumptions** and **Leads**, never in a vague **Done when**, **Fix** or **Housekeeping**: a suspicion taking work to confirm under **Leads**, marked; a question the work needs settled first under **Questions** or **Planning**. Code state the work is about or acts on goes under **Context**; code beside it or supporting it, an implementation direction included, under **Leads**.
 
-Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entries, or a table where Writing calls for one, each in its Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. A decision settling a question takes the premise its findings give it, never framed as overriding another option. Place each entry and open point in the lowest issue whose tree holds all the work resting on it; an ancestor's hold below it. Cite as a source only what outlives the session, never a report, handoff or scratchpad file: state what it holds.
+Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entries, or a table where Writing calls for one, each in its Precedence and conflicts form; a constraint or no-go elsewhere states its premise too. A decision settling a question takes the premise its findings give it, else the User's words form, never framed as overriding another option. Place each entry and open point in the lowest issue whose tree holds all the work resting on it; an ancestor's hold below it. Cite as a source only what outlives the session, never a report, handoff or scratchpad file: state what it holds.
 
 | Section                    | Holds                                                                                                                                           |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -79,7 +79,7 @@ Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entrie
 | Issue **Done when** | 110      |
 
 - Other sections: as complete as the item's agent needs, never restating the project's instructions.
-- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the end state, **Decisions** each point the user fixed, **Context** the rest; no **Tests** case. Its code and checks take theirs as any item; without any, its title names agent instructions.
+- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the end state, **Decisions** each point already decided, **Context** the rest; no **Tests** case. Its code and checks take theirs as any item; without any, its title names agent instructions.
 - An issue you create or edit taking up a backlog entry's work: update the entry in the same run, under Backlog.
 
 ## Owners

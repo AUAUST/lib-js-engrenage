@@ -46,6 +46,7 @@ taps:
   - {id: IL-0eb5f0, at: 2026-12-19T20:16:22Z, note: "main session, shape start on 1194"}
   - {id: IL-6d6694, at: 2026-12-20T13:42:28Z, note: "instruction state review, echo separator"}
   - {id: IL-9ec1ee, at: 2026-12-20T14:24:26Z, note: "writer: grep --include=*.ts unquoted, reran quoted"}
+  - {id: IL-feda62, at: 2026-12-20T20:32:57Z, note: issue read through gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -427,3 +428,13 @@ entries:
     happened: drafted instruction edits directly although a writer agent exists
     expected: one writer dispatched with the consented changes
     created: 2026-12-20T20:09:51Z
+  - id: IL-e40497
+    subject: unquoted equals-led shell word
+    happened: Echoed ==== unquoted; hook denied it
+    expected: Quote literal arguments per the shell rule
+    created: 2026-12-20T20:32:49Z
+  - id: IL-40c0e3
+    subject: proposal described as the user choices
+    happened: called recommendations the user had not answered their other choices in the go-ahead question
+    expected: unanswered recommendations named as proposals until approved
+    created: 2026-12-20T20:51:54Z

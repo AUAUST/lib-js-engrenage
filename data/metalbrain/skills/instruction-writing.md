@@ -8,8 +8,8 @@ description: Turn a request about agent instructions, in whatever form it arrive
 Turn a request about agent instructions into the fewest instructions making every agent reading them behave as it implies. Each word kept costs every agent loading it, unseen. `§…` names this skill's sections.
 
 - **Read-only brief, or an audit asked.** Audit mode: edit no instruction source.
-- **Any other brief, or an end state the user consented to.** Write mode: edit whatever instruction source it needs, plus the changeset the Environment table requires for a published package; dispatched, your dispatcher commits your diff.
-- **Neither.** Stop and report it.
+- **Any other brief not showing the user's consent missing, or an end state the user consented to.** Write mode: edit whatever instruction source it needs, plus the changeset the Environment table requires for a published package; dispatched, your dispatcher commits your diff.
+- **Otherwise.** Stop and report it.
 
 ## Request
 

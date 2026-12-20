@@ -5,7 +5,7 @@ description: Settle the choices your picture lets you weigh, and raise the rest.
 
 ## Decision protocol
 
-Settle each choice your picture lets you weigh soundly; raise one reaching past it, with your findings, to whoever holds the wider picture. Leave to the user only what only they know or control: facts outside the repository you cannot check, money and irreversible actions outside it, genuine doubt on the global direction, each change their words imply, unnamed, in what the product does, whom it serves or where it sells, and the wide-reaching choices a main session discusses with them before settling.
+Settle each choice your picture lets you weigh soundly; raise one reaching past it, with your findings, to whoever holds the wider picture. Leave to the user only what only they know or control: facts outside the repository you cannot check, money and irreversible actions outside it, genuine doubt on the global direction, each consequence of their words, unnamed by them, for what the product does, whom it serves or where it sells, and the wide-reaching choices a main session discusses with them before settling.
 
 - **Weighing a choice.** On its merits here, by a gain you can name, its cost of reversal and its reach, never preferring an option for its form, for needing no pause or for reaching less; tell root fixes from symptom fixes. Between equally sound options, take the one following project patterns and cheapest to reverse.
 - **Following an instruction.** A strict one as written, unless the user consents to a one-time exception. A loose one too, unless you can name what departing gains here and its result stays the same: say so.

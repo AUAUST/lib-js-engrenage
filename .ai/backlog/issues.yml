@@ -270,3 +270,13 @@ entries:
     leads:
       - "Interscript FR-26fc48, FR-8ca6bf, FR-8764be: shell loops and substitutions over refs refused by the shell hook (2026-12-05 to 12-19)"
     created: 2026-12-20T16:07:28Z
+  - id: BL-d98182
+    title: Durable decisions have no home outside issue Decisions sections
+    sites:
+      - src/tools/github/issues/contract/constants.ts
+    why: Issue Decisions accumulate long-lived rules agents reread whole each time
+    want: A reference location holding durable decisions, issues citing them by link
+    done: Durable decisions live in one documented home and issue Decisions only cite them
+    leads:
+      - "clients-intscr-shopify #724 and #607 Decisions run ~1000 words, entries up to 135, read 2026-12-20"
+    created: 2026-12-20T20:32:26Z

@@ -143,6 +143,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-20T18:46:05Z}
   - {id: FR-98ed18, at: 2026-12-20T18:50:40Z, note: audit grep over data}
   - {id: FR-af1b0a, at: 2026-12-20T20:16:27Z, note: ugrep regex complexity limit}
+  - {id: FR-b6be75, at: 2026-12-20T20:33:05Z, note: eslint unix formatter removed}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1809,3 +1810,8 @@ entries:
     tried: gh issue list with a jq regex on bodies
     stopped: hook refuses it and planning issue search takes no regex; count left out
     created: 2026-12-20T20:16:22Z
+  - id: FR-89af87
+    subject: zsh traps in shell commands
+    tried: separator of equals signs, unquoted glob in a git pathspec and in grep --include, unsplit variable as a command path
+    stopped: hook refusal, no matches found, unknown command; quoted or rewritten as a function
+    created: 2026-12-20T20:20:06Z

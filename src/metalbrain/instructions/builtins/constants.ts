@@ -343,7 +343,7 @@ export const builtInInstructions = freeze([
     category: "workflow",
     agent: {
       name: "writer",
-      description: "Writer that reads a request about agent instructions as a symptom, derives the behavior it implies, and generalises, merges and cuts the instructions until every agent reading them behaves so in the fewest words; under a read-only brief, it audits instructions without fixing. Dispatch it once, at your work's end, for every change to agent instructions gathered by then, each stated as the end state the user consented to, never as files or wording, and read-only to audit instructions; never write those instructions yourself.",
+      description: "Writer that reads a request about agent instructions as a symptom, derives the behavior it implies, and generalises, merges and cuts the instructions until every agent reading them behaves so in the fewest words; under a read-only brief, it audits instructions without fixing. Dispatch it once, at your work's end, for every change to agent instructions gathered by then, each stated as an end state, never as files or wording, and read-only to audit instructions; never write those instructions yourself.",
       model: "opus",
       effort: "medium",
       thoroughness: "standard",
