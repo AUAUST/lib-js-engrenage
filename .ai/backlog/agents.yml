@@ -300,17 +300,6 @@ entries:
     leads:
       - planning, walking, consultant, merging, github and issue-drafts were reported as Unknown without a GitHub repository; scaffolding admin-invoice with 0.28.3, 2026-12-17
     created: 2026-12-17T10:34:04Z
-  - id: BL-ba34e3
-    title: One stats file in a former format fails every `agents stats` command
-    sites:
-      - src/metalbrain/runtimes/operations/readAgentRun.ts
-      - src/metalbrain/runtimes/operations/reconcileClaudeRuns.ts
-    want: Former files are read or skipped with a warning
-    facts:
-      - In .ai/stats on 2026-12-20, readAgentRun refused 501 run files without `models` and 8 with the outcome `budget`
-    leads:
-      - "`agents stats --outcome` stopped on a `.running` file holding plain `planner` instead of JSON, seen 2026-12-20"
-    created: 2026-12-20T14:47:16Z
   - id: BL-813959
     title: Some instruction citation forms stay unchecked
     sites:

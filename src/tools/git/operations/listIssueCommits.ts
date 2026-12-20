@@ -14,6 +14,7 @@ function parseCommit(
     fullHash = "",
     hash = "",
     subject = "",
+    authored = "",
     message = "",
   ] = record.split("\x1f");
 
@@ -28,6 +29,7 @@ function parseCommit(
   return {
     hash,
     subject,
+    authored,
     closes: listIssues("closes"),
     towards: listIssues("towards"),
     pushed: !unpushed.has(fullHash),
@@ -49,7 +51,7 @@ export async function listIssueCommits(
       "log",
       "-z",
       numberGrep,
-      "--format=%H%x1f%h%x1f%s%x1f%B",
+      "--format=%H%x1f%h%x1f%s%x1f%aI%x1f%B",
       commit,
     ]),
     runGit(root, ["rev-list", numberGrep, commit, "--not", "--remotes"]),

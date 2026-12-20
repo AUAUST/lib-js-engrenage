@@ -23,6 +23,7 @@ export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.t
 
 // @barrel adapters
 export { claudeHostChecks } from "#tools/metalbrain/adapters/claudeHostChecks.ts";
+export { createAgentCommitLister } from "#tools/metalbrain/adapters/createAgentCommitLister.ts";
 export { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 // @end

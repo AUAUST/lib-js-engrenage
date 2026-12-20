@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { expect, test } from "vitest";
 
 import { findModelFact, readModelFacts } from "#metalbrain/runtimes";
+import { readAgentProgress } from "#metalbrain/runtimes/operations/readAgentProgress.ts";
 import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
 import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript.ts";
 import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";
@@ -305,6 +306,7 @@ test("prices runs per model, naming the models it cannot price", async () => {
   const output = formatAgentRuns(
     [run("sonnet00", "claude-sonnet-5-5"), run("mystery0", "claude-mystery-1")],
     facts,
+    new Map(),
   );
 
   expect(output).toContain(
@@ -314,7 +316,7 @@ test("prices runs per model, naming the models it cannot price", async () => {
   expect(output).toMatch(/\| mystery0 \|.*\| \? \|/u);
 
   expect(output).toContain(
-    `| sonnet00 | worker |  | claude-sonnet-5-5 | 1 | 0 | 0 | 1 | 0% | 0 | 0 (0) | ${formatCount(6_000_000)} | $${((prices?.input ?? 0) + (prices?.output ?? 0)).toFixed(2)} |`,
+    `| sonnet00 | worker |  |  | claude-sonnet-5-5 | 1 | 0 | 0 | 1 | 0% | 0 | 0 (0) | ${formatCount(6_000_000)} | $${((prices?.input ?? 0) + (prices?.output ?? 0)).toFixed(2)} |`,
   );
 });
 
@@ -430,7 +432,7 @@ test("records the thoroughness warnings a run received", async () => {
     },
   ]);
 
-  expect(formatAgentRuns(runs, await readModelFacts())).toMatch(
+  expect(formatAgentRuns(runs, await readModelFacts(), new Map())).toMatch(
     /\| agent \|.*\| standard \| 1k \| 2 \| [\d.?]+ \|/u,
   );
 });
@@ -558,6 +560,7 @@ test("aggregates runs of several sessions by role, model and day", async () => {
       run("second", "worker", "claude-sonnet-5-5", "2026-11-19T09:00:00.000Z"),
     ],
     await readModelFacts(),
+    new Map(),
   );
 
   expect(output).toMatch(/\| worker \| 2 \| 4 \|/u);
@@ -680,9 +683,94 @@ test("reads a former run file's issues into one list, its own first", async () =
 
   expect(runs).toEqual([{ ...run, issues: [issue, ...carried] }]);
 
-  expect(formatAgentRuns(runs, await readModelFacts())).toContain(
+  expect(formatAgentRuns(runs, await readModelFacts(), new Map())).toContain(
     "| acme/tool#2, acme/tool#1 |",
   );
+});
+
+test("reads a run file recorded before models without pricing its usage", async () => {
+  const tokens = {
+    input: 1,
+    cacheRead: 2,
+    cacheWrite5m: 3,
+    cacheWrite1h: 4,
+    output: 5,
+  };
+
+  const former = {
+    runtime: "claude",
+    session: "session",
+    agent: "agent",
+    role: "worker",
+    stops: 1,
+    outcome: "budget",
+    budget: {
+      level: "standard",
+      budget: 120_000,
+      warnings: [],
+    },
+    turns: 7,
+    tools: {},
+    model: "claude-opus-5-5",
+    tokens,
+    startContext: 0,
+    peakContext: 0,
+  };
+
+  const project = createTemporaryProject({
+    ".ai/stats/session/agent.json": JSON.stringify(former),
+  });
+
+  const { model, tokens: _, budget, ...run } = former;
+
+  const runs = await readAgentRuns(project.resolve(".ai/stats"));
+
+  expect(runs).toEqual([
+    {
+      ...run,
+      outcome: "thoroughness",
+      thoroughness: {
+        level: "standard",
+        limit: 120_000,
+        warnings: [],
+      },
+      models: [
+        {
+          model: "unknown",
+          tier: "standard",
+          calls: 7,
+          tokens,
+        },
+      ],
+    },
+  ]);
+
+  expect(
+    formatAgentAggregate(runs, await readModelFacts(), new Map()),
+  ).toContain("| unknown | 1 | 7 | 37.95 | ? |");
+});
+
+test("skips the files that are no run file, with one warning for all", async () => {
+  const project = createTemporaryProject({
+    ".ai/stats/a/one.json": "{",
+    ".ai/stats/b/two.json": JSON.stringify({ role: "worker" }),
+  });
+
+  const warnings: string[] = [];
+
+  await expect(
+    readAgentRuns(project.resolve(".ai/stats"), {
+      warn(message) {
+        warnings.push(message);
+      },
+    }),
+  ).resolves.toEqual([]);
+
+  expect(warnings).toEqual([
+    expect.stringMatching(
+      /^Skipped 2 unreadable agent run files; the first: /u,
+    ),
+  ]);
 });
 
 test("records no report for a transcript ending on a tool call", async () => {
@@ -757,4 +845,91 @@ test("aggregates runs by outcome and by role", async () => {
   expect(output).toMatch(/\| consultant: completion \| 1 \|/u);
 
   expect(output).toMatch(/\| worker: thoroughness \| 1 \|/u);
+});
+
+test("attributes each issue a commit names to the latest run briefed on it before the commit", async () => {
+  function run(agent: string, started: string, task: object) {
+    return {
+      runtime: "claude",
+      session: "session",
+      agent,
+      role: "worker",
+      stops: 1,
+      started,
+      turns: 1,
+      tools: {},
+      models: [],
+      startContext: 0,
+      peakContext: 0,
+      ...task,
+    };
+  }
+
+  const warned = {
+    level: "standard",
+    limit: 120_000,
+    warnings: [{ time: "2026-12-01T10:30:00.000Z", gain: 130_000 }],
+  } as const;
+
+  const first = run("first", "2026-12-01T10:00:00.000Z", {
+    issues: ["acme/tool#1"],
+    thoroughness: warned,
+  });
+
+  const second = run("second", "2026-12-01T11:00:00.000Z", {
+    issues: ["acme/tool#1", "acme/tool#2"],
+    thoroughness: { ...warned, warnings: [] },
+  });
+
+  const unbriefed = run("unbriefed", "2026-12-01T09:00:00.000Z", {});
+
+  const progress = await readAgentProgress([first, second, unbriefed], () => {
+    return Promise.resolve([
+      {
+        hash: "before",
+        authored: "2026-12-01T08:00:00.000Z",
+        closes: ["acme/tool#2"],
+        towards: [],
+      },
+      {
+        hash: "after",
+        authored: "2026-12-01T12:00:00.000Z",
+        closes: ["ACME/tool#1"],
+        towards: ["acme/tool#2", "acme/tool#3"],
+      },
+    ]);
+  });
+
+  expect([...progress]).toEqual([
+    [
+      first,
+      {
+        closes: [],
+        towards: [],
+        stalled: true,
+      },
+    ],
+    [
+      second,
+      {
+        closes: ["acme/tool#1"],
+        towards: ["acme/tool#2"],
+        stalled: false,
+      },
+    ],
+  ]);
+
+  const facts = await readModelFacts();
+
+  expect(formatAgentRuns([first, second], facts, progress)).toMatch(
+    /\| first \|.*\| stalled \|[\s\S]*\| second \|.*\| closes acme\/tool#1; towards acme\/tool#2 \|/u,
+  );
+
+  const aggregate = formatAgentAggregate([first, second], facts, progress);
+
+  expect(aggregate).toMatch(
+    /\| within limit \| 1 \| 1 \| 1 \| 0 \| 0 \| - \|/u,
+  );
+
+  expect(aggregate).toMatch(/\| past limit \| 1 \| 0 \| 0 \| 1 \| 0 \| - \|/u);
 });

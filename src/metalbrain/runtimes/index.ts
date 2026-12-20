@@ -49,6 +49,7 @@ export { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDef
 export { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
 export { listAgentSessions } from "#metalbrain/runtimes/operations/listAgentSessions.ts";
 export { placeSkillFiles } from "#metalbrain/runtimes/operations/placeSkillFiles.ts";
+export { readAgentProgress } from "#metalbrain/runtimes/operations/readAgentProgress.ts";
 export { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun.ts";
 export { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
 export { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeAgentMeta.ts";
@@ -67,6 +68,7 @@ export type * from "#metalbrain/runtimes/types";
 // @end
 
 // @barrel utils
+export { attributeAgentCommits } from "#metalbrain/runtimes/utils/attributeAgentCommits.ts";
 export { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
 export { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 export { findCommandFamily } from "#metalbrain/runtimes/utils/findCommandFamily.ts";
@@ -76,11 +78,15 @@ export { formatAgentAggregate } from "#metalbrain/runtimes/utils/formatAgentAggr
 export { formatAgentCheck } from "#metalbrain/runtimes/utils/formatAgentCheck.ts";
 export { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost.ts";
 export { formatAgentGroups } from "#metalbrain/runtimes/utils/formatAgentGroups.ts";
+export { formatAgentLimits } from "#metalbrain/runtimes/utils/formatAgentLimits.ts";
 export { formatAgentOutcomes } from "#metalbrain/runtimes/utils/formatAgentOutcomes.ts";
+export { formatAgentProgress } from "#metalbrain/runtimes/utils/formatAgentProgress.ts";
 export { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns.ts";
 export { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
+export { formatSkippedFiles } from "#metalbrain/runtimes/utils/formatSkippedFiles.ts";
 export { hasPreferredAgents } from "#metalbrain/runtimes/utils/hasPreferredAgents.ts";
 export { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
+export { parseAgentRun } from "#metalbrain/runtimes/utils/parseAgentRun.ts";
 export { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";
 export { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
 export { readBriefLines } from "#metalbrain/runtimes/utils/readBriefLines.ts";

@@ -104,7 +104,8 @@ export const agentOutcomes = [
 ] as const;
 
 /**
- * Model recorded for a run or call whose transcript names none.
+ * Model recorded for a run or call whose transcript names none, and for the usage
+ * of a run file recorded before models were told apart.
  */
 export const unknownModel = "unknown";
 
@@ -330,3 +331,9 @@ export const defaultSubagentCacheTtl = "5m" as const;
  * Word cap role of the main session, beside each agent's `agent:<name>`.
  */
 export const mainRole = "main";
+
+/**
+ * How `agents stats` attributes commits to runs, stated beside its
+ * progress figures.
+ */
+export const agentProgressNote = "Progress: each issue a local commit closes (`Closes`) or advances (`Towards`) goes to the latest run briefed on it that started before the commit's author date, a commit its dispatcher made after it included; a stalled run passed its first thoroughness warning with none.";

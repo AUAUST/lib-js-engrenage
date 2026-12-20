@@ -1,14 +1,19 @@
 import { round } from "@auaust/toolkit/math";
 
 import { formatMarkdownTable } from "#foundation/markdown";
-import { tokenWeights } from "#metalbrain/runtimes/constants";
+import {
+  agentProgressNote,
+  tokenWeights,
+} from "#metalbrain/runtimes/constants";
 import { mainAgent } from "#metalbrain/runtimes/hooks";
 import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost.ts";
+import { formatAgentProgress } from "#metalbrain/runtimes/utils/formatAgentProgress.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
 import { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage.ts";
 import type {
   AgentModelUsage,
+  AgentProgress,
   AgentResultTotals,
   AgentRun,
   AgentTokens,
@@ -92,6 +97,7 @@ function formatLargestResults(runs: readonly AgentRun[]): string {
 export function formatAgentRuns(
   runs: readonly AgentRun[],
   facts: ModelFacts,
+  progress: ReadonlyMap<AgentRun, AgentProgress>,
 ): string {
   const entries = runs.flatMap((run) => run.models);
 
@@ -132,6 +138,7 @@ export function formatAgentRuns(
         formatAgent(run),
         run.role,
         (run.issues ?? []).join(", "),
+        formatAgentProgress(progress.get(run)),
         [...new Set(run.models.map(({ model }) => model))].join(", "),
         String(run.turns),
         formatCount(run.startContext),
@@ -200,6 +207,7 @@ export function formatAgentRuns(
         "Agent",
         "Role",
         "Issues",
+        "Progress",
         "Model",
         "Turns",
         "Start context",
@@ -217,6 +225,7 @@ export function formatAgentRuns(
       ],
       byAgent,
     ),
+    agentProgressNote,
     formatMarkdownTable(
       ["Model", "Runs", "Calls", "Units", "Cost", "Share of cost"],
       byModel,

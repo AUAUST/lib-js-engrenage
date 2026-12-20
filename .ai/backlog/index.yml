@@ -98,7 +98,6 @@ agents:
     - BL-ceea23
     - BL-094cd4
     - BL-ac74f7
-    - BL-ba34e3
     - BL-813959
 c12:
   purpose: Upstream c12 configuration loader issues.

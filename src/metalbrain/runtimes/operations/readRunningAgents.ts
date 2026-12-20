@@ -41,26 +41,35 @@ async function listMarkers(
     });
 }
 
-async function readMarker(
-  path: File,
-): Promise<{ role: string; transcript: File } | undefined> {
-  const content = await readTextFile(path);
-
-  return content === undefined
-    ? undefined
-    : validate(markerSchema, parseJson(content, path), path);
-}
-
+/**
+ * The agents running in the session whose stats `directory` holds, skipping
+ * each marker that is not one, such as a former release's bare role; `skip`
+ * receives each of those.
+ */
 export async function readRunningAgents(
   directory: Directory,
+  { skip }: { skip?: ((path: File, error: unknown) => void) | undefined } = {},
 ): Promise<readonly { agent: string; role: string; transcript: File }[]> {
   const files = await listMarkers(directory);
 
   const markers = await Promise.all(
     files.map(async ({ file, agent }) => {
-      const marker = await readMarker(resolveWithin(directory, file));
+      const path = resolveWithin(directory, file);
 
-      return marker === undefined ? undefined : { agent, ...marker };
+      const content = await readTextFile(path);
+
+      if (content === undefined) {
+        return;
+      }
+
+      try {
+        return {
+          agent,
+          ...validate(markerSchema, parseJson(content, path), path),
+        };
+      } catch (error) {
+        skip?.(path, error);
+      }
     }),
   );
 

@@ -1,9 +1,16 @@
+import { agentProgressNote } from "#metalbrain/runtimes/constants";
 import { formatAgentGroups } from "#metalbrain/runtimes/utils/formatAgentGroups.ts";
-import type { AgentRun, ModelFacts } from "#metalbrain/runtimes/types";
+import { formatAgentLimits } from "#metalbrain/runtimes/utils/formatAgentLimits.ts";
+import type {
+  AgentProgress,
+  AgentRun,
+  ModelFacts,
+} from "#metalbrain/runtimes/types";
 
 export function formatAgentAggregate(
   runs: readonly AgentRun[],
   facts: ModelFacts,
+  progress: ReadonlyMap<AgentRun, AgentProgress>,
 ): string {
   const byRole = runs.map((run) => {
     return {
@@ -35,5 +42,7 @@ export function formatAgentAggregate(
     formatAgentGroups("Role", byRole, facts),
     formatAgentGroups("Model", byModel, facts),
     formatAgentGroups("Day", byDay, facts),
+    agentProgressNote,
+    formatAgentLimits(progress),
   ].join("\n\n");
 }

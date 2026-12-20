@@ -64,6 +64,8 @@ test("records finished runs left without a stop event and keeps unfinished ones 
     }),
     "subagents/agent-live.jsonl": `${line}\n`,
     "subagents/agent-live.meta.json": JSON.stringify({ agentType: "worker" }),
+    ".ai/stats/session/bare.running": "planner\n",
+    ".ai/stats/other/bare.running": "worker\n",
   });
 
   const directory = project.resolve(".ai/stats");
@@ -77,9 +79,20 @@ test("records finished runs left without a stop event and keeps unfinished ones 
     });
   }
 
-  await reconcileClaudeRuns(directory, ["session"], {
+  const warnings: string[] = [];
+
+  await reconcileClaudeRuns(directory, ["session", "other"], {
     parseIssue,
+    warn(message) {
+      warnings.push(message);
+    },
   });
+
+  expect(warnings).toEqual([
+    expect.stringMatching(
+      /^Skipped 2 unreadable running agent files; the first: Invalid JSON in .*bare\.running$/u,
+    ),
+  ]);
 
   const running = await readRunningAgents(project.resolve(".ai/stats/session"));
 

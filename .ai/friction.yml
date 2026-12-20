@@ -1798,3 +1798,13 @@ entries:
     tried: pnpm engrenage gate --worktree after instruction edits
     stopped: the test reads `complexity` in shape.md:66 as an agent name; left, filed in the backlog
     created: 2026-12-20T15:01:50Z
+  - id: FR-750614
+    subject: commit gate on unrelated test failure
+    tried: checkpoint commit of agent stats fix
+    stopped: rules.test.src.ts expects no debt rule; left the work staged
+    created: 2026-12-20T15:23:55Z
+  - id: FR-fb72f8
+    subject: git stash moved others uncommitted file
+    tried: stash --keep-index to test HEAD alone
+    stopped: stashed .ai/scratchpad.md; popped at once, restored
+    created: 2026-12-20T15:23:57Z

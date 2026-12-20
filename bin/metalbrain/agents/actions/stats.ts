@@ -3,6 +3,7 @@ import {
   formatAgentOutcomes,
   formatAgentRuns,
   listAgentSessions,
+  readAgentProgress,
   readAgentRuns,
   readModelFacts,
   reconcileClaudeRuns,
@@ -11,7 +12,11 @@ import {
 } from "#metalbrain/runtimes";
 import { claudeSessionVariable } from "#metalbrain/runtimes/constants";
 import { getRunContext } from "#nexus/cli";
-import { createIssueParser, createReferenceContext } from "#tools/metalbrain";
+import {
+  createAgentCommitLister,
+  createIssueParser,
+  createReferenceContext,
+} from "#tools/metalbrain";
 import { loadValidatedConfig } from "#workflows/config";
 
 function selectSince(
@@ -86,9 +91,19 @@ export default async function (
     },
   });
 
-  const runs = await readAgentRuns(directory);
+  const runs = await readAgentRuns(directory, {
+    warn(message) {
+      reporter.warn(message);
+    },
+  });
 
-  const facts = await readModelFacts();
+  const [facts, progress] = await Promise.all([
+    readModelFacts(),
+    readAgentProgress(
+      runs,
+      createAgentCommitLister(config.context.root, config),
+    ),
+  ]);
 
   if (all || outcome || since !== undefined) {
     const selected = selectSince(runs, since);
@@ -97,10 +112,12 @@ export default async function (
       throw new Error("No agent run recorded");
     }
 
-    const format = outcome ? formatAgentOutcomes : formatAgentAggregate;
+    const report = outcome
+      ? formatAgentOutcomes(selected, facts)
+      : formatAgentAggregate(selected, facts, progress);
 
     reporter.log(
-      `${since === undefined ? "Every session" : `Since ${since}`}\n\n${format(selected, facts)}`,
+      `${since === undefined ? "Every session" : `Since ${since}`}\n\n${report}`,
     );
 
     return;
@@ -108,5 +125,7 @@ export default async function (
 
   const { session, selected } = selectSession(runs, requested);
 
-  reporter.log(`Session ${session}\n\n${formatAgentRuns(selected, facts)}`);
+  reporter.log(
+    `Session ${session}\n\n${formatAgentRuns(selected, facts, progress)}`,
+  );
 }
