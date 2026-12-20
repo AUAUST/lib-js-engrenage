@@ -133,6 +133,9 @@ taps:
   - {id: FR-98ed18, at: 2026-12-19T20:45:20Z, note: same abort on a data/*.md argument and an --include glob}
   - {id: FR-98ed18, at: 2026-12-20T12:26:59Z, note: zsh glob in grep --include}
   - {id: FR-422ce4, at: 2026-12-20T12:28:26Z, note: thoroughness hook level misread}
+  - {id: FR-589ee2, at: 2026-12-20T13:45:29Z, note: shell working directory after cd}
+  - {id: FR-98ed18, at: 2026-12-20T14:13:10Z, note: unquoted --include glob}
+  - {id: FR-589ee2, at: 2026-12-20T14:13:12Z, note: cd in a read call moved later relative paths}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1789,8 +1792,3 @@ entries:
     tried: grep -E with bounded .{0,200} context around an alternation on JSONL
     stopped: grep aborts with regex_error; used jq match() instead
     created: 2026-12-20T13:07:27Z
-  - id: FR-ba7138
-    subject: shell working directory after cd
-    tried: edit script with repository-relative paths after an earlier call had moved into data/metalbrain
-    stopped: paths not found; reran from the repository root
-    created: 2026-12-20T13:45:01Z

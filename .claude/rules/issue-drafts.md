@@ -43,6 +43,7 @@ Items are `task` and `problem` issues. Write each issue complete, read with its 
 | ----------------------------------------- | ------------------------------------------------------------------------- |
 | Item with sub-issues and **Housekeeping** | None: the session dispatching its sub-issues applies it once they land    |
 | Other item with sub-issues                | Worker, once every sub-issue is closed                                    |
+| Item changing only agent instructions     | Writer                                                                    |
 | `task`, or `problem` with **Fix**         | Worker                                                                    |
 | `problem` without **Fix**                 | Debugger: finds the cause and the fix                                     |
 | `plan` or `segment`                       | None: its orchestrator checks its **Done when** once its sub-issues close |
@@ -78,7 +79,7 @@ Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entrie
 | Issue **Done when** | 110      |
 
 - Other sections: as complete as the item's agent needs, never restating the project's instructions.
-- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the result, **Decisions** each point the user's consent to the change fixes, **Context** the rest; no **Tests** case, no-go or end state naming wording or a location the consent does not fix. Its code and the checks it adds take **Tests** as any item.
+- An item changing agent instructions holds, for that change, only what Writing sets: **Done when** the end state, **Decisions** each point the user fixed, **Context** the rest; no **Tests** case. Its code and checks take theirs as any item; without any, its title names agent instructions.
 - An issue you create or edit taking up a backlog entry's work: update the entry in the same run, under Backlog.
 
 ## Owners

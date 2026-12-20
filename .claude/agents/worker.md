@@ -100,7 +100,7 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
 
 ## Stops
 
-Stop before applying the change concerned, and report, when part of the outcome or a stated structure or contract cannot hold as written; a finding with work beyond your outcome resting on it, or a doubted reading of the specification, would change the code; the work reaches past what its specification states or assumes, its direction misses its end state, or a sounder way meets it with less reach; the outcome reaches outside its Compass, has no placement free of architectural debt, or needs a choice past your picture, a missing home included; it needs a user-facing change (Environment table) the specification does not state, other than a removal §Cost directs;
+Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change (Environment table) other than a removal §Cost directs, or any choice past your picture;
 
 it needs a contract change to a plan's Model section the issue does not state;
 

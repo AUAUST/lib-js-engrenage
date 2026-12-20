@@ -17,16 +17,11 @@ agent-instructions:
     - BL-d80841
     - BL-54d505
     - BL-914217
-    - BL-b8b1d3
     - BL-296afd
     - BL-77e41f
-    - BL-214def
     - BL-f2991b
-    - BL-0ac63b
     - BL-359cd9
-    - BL-5b35ff
     - BL-6b22ea
-    - BL-0f17e0
     - BL-9d6bf2
     - BL-d0f942
     - BL-a33d47
@@ -34,7 +29,6 @@ agent-instructions:
     - BL-c5e806
     - BL-2799d1
     - BL-0a7c43
-    - BL-127979
     - BL-89dddf
     - BL-df9230
     - BL-12290b
@@ -58,6 +52,7 @@ agent-instructions:
     - BL-9f6e9b
     - BL-29b167
     - BL-597b20
+    - BL-ec4742
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:

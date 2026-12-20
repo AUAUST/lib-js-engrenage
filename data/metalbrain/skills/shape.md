@@ -26,7 +26,7 @@ Weigh requests, leads, options and findings by these files and §Design criteria
 
 ## Agents
 
-Keep your context for the discussion and its decisions. Read yourself only the diffs you review, the backlog, the project maps a draft (issue-drafts rule › Owners) or an architecture review needs, and the report parts you act on, at the lines they name; dispatch, unasked, every other reading, probe, record sweep and investigation. Probe only what a pending decision needs; otherwise go on with a provisional choice.
+Keep your context for the discussion and its decisions. Read yourself only the diffs you review, the backlog, the project maps a draft (issue-drafts rule › Owners) or an architecture review needs, and the report parts you act on, at the lines they name; dispatch, unasked, every other reading and investigation. Probe only what a pending decision needs; otherwise go on with a provisional choice.
 
 K = 1: one worker, debugger or writer in flight, gatherers and read-only analysers beside it by `dispatching.md` › Parallel agents. The user's `pool <K>` or `K = <K>` sets K, `gatherers <K>` caps the gatherers in flight, `sequential` or `no pool` runs one agent at a time.
 

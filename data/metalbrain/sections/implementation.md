@@ -5,7 +5,7 @@ description: Implement changes with clear ownership and boundaries.
 
 ## Implementation
 
-- **Delegation.** As a main session, or a role your skill lets dispatch, dispatch a gatherer, analyser or debugger unasked wherever its run costs less than its work in your own context: reading wider than what you will edit, a record sweep, an investigation your next step does not wait on. Dispatch other agents only where your skill or these instructions direct it, or the user asks.
+- **Delegation.** As a main session, or a role your skill lets dispatch, dispatch a gatherer, analyser or debugger unasked wherever its run costs less than its work in your own context. Dispatch other agents only where your skill or these instructions direct it, or the user asks.
 - Quality takes precedence over completion: a workaround adding architectural debt is not done.
 - Write only these comments: tool directives, within their rules; `@debt` markers; `@provisional` and `@experimental` doc tags where the project declares them; JSDoc the lint asks for; comments the user requests.
 - **Work building on or deepening an architectural violation.** Fix it first: stop under the decision protocol with what exists and the smallest coherent fix with its scope, never a temporary bypass. Code you rewrite holding a violation: correct it.

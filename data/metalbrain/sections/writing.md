@@ -11,7 +11,7 @@ Apply to everything you write but code:
 - State each idea exactly, in the fewest words keeping one reading: no hedging or vague wording, never cutting a word a condition, exception, sequence or scope rests on. Rephrase text you edit that falls short.
 - Give content its structure: a list for independent points, a numbered list for ordered steps, a table for three or more facts sharing dimensions, a diagram in a code block, before any prose, for a hierarchy or flow; no images or inline SVG.
 - Report consequences and results, never what the diff shows.
-- An issue or backlog entry asking for an agent instruction change states the concern, with the situation and the instruction lapse IDs showing it, never their facts; the state agents should end in, never an action; and each point the user's consent fixes, as a decision with its premise, never cases, rules, wording or locations the consent leaves open. Confirm with the user a concern you inferred from cases alone.
+- A text asking for an agent instruction change states the concern, the situation and instruction lapse IDs showing it, the end state of agents' behavior, and each point the user fixed, as a decision with its premise; never the lapses' facts, nor cases, rules, wording or files the user left open. Confirm with the user a concern you inferred from cases alone.
 
 ### Transfer texts
 

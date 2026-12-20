@@ -9,7 +9,7 @@ The working branch: the main checkout's branch your skill commits to. An agent's
 ## Dispatch
 
 - Dispatch from the working branch's `HEAD`, its dispatch base, briefed as `Base: <dispatch base>`: at K = 1 in the main checkout, whatever else uses it; past it, each in the background with `isolation: "worktree"`.
-- Resume the same agent with an answer, its review's gaps, a gate's failing output or a conflict (§Committing work, step 3), at most twice per cause; instead of a third, hold its work (§Holding work).
+- Resume the same agent with an answer, its review's gaps, a gate's failing output or a conflict (§Committing work, step 3), at most twice per cause; instead of a third, dispatch a new agent to continue its work as a remainder (`dispatching.md`), or hold it (§Holding work) while it waits on a decision.
 - Complete an agent's work on its final report. Between agent events, end your turn or wait with the longest timeout; never poll.
 
 ## Committing work

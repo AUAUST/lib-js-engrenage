@@ -38,8 +38,7 @@ Before judging a deviation, defeated premise, answer or architecture review, rea
   - **Structure check findings.** Fix them until `pnpm metalbrain planning issue check` passes.
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan (`issue-tree.md` › The tree).
 - Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
-  - **Shows a stated fact or assumption wrong.** Correct it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it.
-  - **Shows a stated lead stale.** Correct or drop it where written, citing the finding.
+  - **Shows a stated fact, assumption or lead wrong.** Correct or drop it where written, citing the finding; mark `outdated` each issue you cannot refresh now; test the decisions resting on it.
   - **Defeats a stated decision's premise.** §Defeated premises.
   - **Suspects an issue mismatching its plan.** Settle it when the plan's text decides one reading; otherwise under §Settling questions, with both readings.
   - **Delivers part of another issue's Done when, within the plan's Decisions.** Accept it, moving that part out of later issues.

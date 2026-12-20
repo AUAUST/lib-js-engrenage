@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 # Walking
 
-Walk an issue tree in the main session as its walker: route each issue, have new agents deliver the leaves, items (`task` and `problem`) for a worker or debugger, commit each and report. You own sequencing, routing, commits and issues' **Housekeeping**, designing and implementing nothing.
+Walk an issue tree in the main session as its walker: route each issue, have new agents deliver the leaves, items (`task` and `problem`) for a worker, debugger or writer, commit each and report. You own sequencing, routing, commits and issues' **Housekeeping**, designing and implementing nothing.
 
 ## Modes
 
@@ -33,6 +33,7 @@ On a leaf of another registered repository, a foreign leaf, or a report opening 
 Handle each issue by the first matching case; every issue ordered after a set-aside one waits:
 
 - **Ready, beside `orchestrator`.** Apply its **Housekeeping** (§Housekeeping).
+- **Ready, its title naming agent instructions.** Leave it for §Instruction pass, whatever agent is named.
 - **Ready.** Dispatch the agent named beside it, at the effort §Agent limits gives for its `complexity`, otherwise none.
 - **`blockers` `drafting`.** Drafted in `.ai/issues/`, set aside; otherwise ask the user whether to clear the claim, and on yes run `pnpm metalbrain planning issue release` on it.
 - **`blockers` `awaitingOthers` or `delayed`, an open blocked-by issue, or foreign and unlinked.** Set aside and report.
@@ -47,13 +48,23 @@ Before the first `walk check` and after each compaction, read these files, the w
 
 `.claude/skills/walking/dispatching.md`
 
-- Keep up to K briefs in flight, each on a new agent briefed, in order, with an `Issue: <leaf>` line per ready leaf of its batch (`dispatching.md` › Briefs), `Walk: <walked issue>`, `Base: <dispatch base>`, one `Concurrent: <leaf>` per leaf in flight whose `walk check` `Model:` line shares a section with one of its own, `Report:` and `Thoroughness:`; never issue or plan content.
+- Keep up to K briefs in flight, each on a new agent, never holding issue or plan content:
+
+  ```
+  Issue: <ready leaf>       one per leaf of its batch (`dispatching.md` › Briefs)
+  Walk: <walked issue>
+  Base: <dispatch base>
+  Concurrent: <leaf>        one per leaf in flight sharing a `walk check` `Model:` section
+  Report: <path>
+  Thoroughness: <level>
+  ```
+
 - Commit a completion unreviewed: the boundary merger reviews it.
-- Send the consultant, never acting on an issue yourself, each discovery for other work, finding against a fact or premise the plan or its issues state, suspected mismatch between an issue and its plan, and deviation past its issue's **Done when**, a stated contract or a **Decision**: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
+- Send the consultant, never acting on an issue yourself, each point of a report at odds with an issue or the plan or calling for work they do not hold: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
 - **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit the leaves it reports closed (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work) from that commit.
 - **`Thoroughness stop: remainder`.** Make the handover commit (§Commit) of what `dispatching.md` › Thoroughness levels commits; `walk check` then offers the leaf again, briefed first as that file states.
 - **`Thoroughness stop: split`.** Make the handover commit, then send the report's path to the consultant, which splits the leaf; one listing a single outcome, brief again by `dispatching.md`.
-- **Light gap**, an action the instructions already decide, however worded. Resume the agent once with it; refused again, name it in the commit line and brief it to the next boundary merger, never asking the user.
+- **Light gap**, an action the instructions already decide. Resume the agent once with it; refused again, name it in the commit line and brief it to the next boundary merger, never asking the user.
 
 ## Commit
 
@@ -66,7 +77,7 @@ A handover commit: steps 2 to 4 with `Towards`, closing nothing.
 
 ## Walk record
 
-Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review, adding as they arise each decision the consultant settled or revised, with premise, alternative and defeated premise; each finding and suspected mismatch, with where it went; each accepted deviation; each fact the walk revealed worth knowing.
+Keep `.ai/handoffs/walk-<walked issue>.md` for the user's review, adding as they arise each decision the consultant settled or revised, with premise, alternative and defeated premise; each other point sent to it, with where it went; each accepted deviation; each fact the walk revealed worth knowing.
 
 ## Housekeeping
 
@@ -79,6 +90,10 @@ Apply an issue's **Housekeeping** in the walked checkout by this file, its commi
 - **Fixed.** Commit it as any leaf.
 - **Written up.** Its diff, if any, as a handover commit; `walk check` routes each issue it wrote.
 - **Blocked.** Its questions to the consultant when the plan may settle them, else to the user.
+
+## Instruction pass
+
+Once nothing else is ready or in flight, dispatch one writer on every issue left for it and every instruction change the walk's reports ask for that the user consented to, asking the user about the others; commit its work as a leaf's, closing those issues.
 
 ## Boundary reviews
 
@@ -102,6 +117,7 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 | ------------ | -------------- | ------------------------------- | ------------ |
 | `worker`     | medium         | none                            | no limit     |
 | `debugger`   | medium         | `trivial`: low, `complex`: high | no limit     |
+| `writer`     | medium         | `trivial`: low, `complex`: high | no limit     |
 | `merger`     | medium         | none                            | 100k context |
 | `consultant` | medium         | none                            | 100k context |
 

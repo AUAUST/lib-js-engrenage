@@ -107,12 +107,6 @@ entries:
       - eslint-comments description, `consistent-type-definitions` undecided
       - "mutable-list aliases; allowed comment kinds: custom lint rules"
     created: 2026-11-22T00:00:00Z
-  - id: BL-b8b1d3
-    title: Instruction changes a plan needs are written one by one, or not at all
-    why: only a writer edits instructions (87328dd4); a walk whose leaves need instruction edits sets them aside or stalls on each, and separate writer passes over one subject drift
-    want: workers append each needed instruction change as a pending record (#825); at a boundary (segment end, walk end) the orchestrator dispatches one writer over the lot
-    done: walking and shape define the flush boundary and the writer brief it sends
-    created: 2026-11-22T00:00:00Z
   - id: BL-296afd
     title: Instruction composition lives in Markdown markers and fillers reading the whole config
     why: about 110 markers (@shared, @file, @extension, @skill-file, @agent-limits) compose 33k words; agents and skills share one source; fillers take LoadedConfig instead of facts; command usage in prose drifts from registration
@@ -126,24 +120,11 @@ entries:
     why: Over-compressed rules hide conditions and scope; a heuristic sync warning would catch them before review
     want: Decide whether a warning-only sync check is worth its false positives
     created: 2026-11-22T00:00:00Z
-  - id: BL-214def
-    title: instruction-writing lets a change end with more start-loaded words than it began with
-    sites:
-      - data/metalbrain/skills/instruction-writing.md:62
-    why: Step 7 ends by raising caps; three commits grew every role by up to 355 words
-    want: Finishing requires each role's start-loaded words at or below their count before the change, unless the user decided the growth
-    created: 2026-11-22T00:00:00Z
   - id: BL-f2991b
     title: Sync can write and grow word caps without a user decision
     sites:
       - src/tools/metalbrain/claude/setup/checkWordCaps.ts:170
     want: Only a step the user takes raises a cap; sync only lowers caps
-    created: 2026-11-22T00:00:00Z
-  - id: BL-0ac63b
-    title: instruction-writing's Draft step does not count rewordings, so a rule reworded longer passes as unchanged
-    sites:
-      - data/metalbrain/skills/instruction-writing.md:61
-    want: Each changed passage counted before and after, any growth naming the failure it prevents
     created: 2026-11-22T00:00:00Z
   - id: BL-359cd9
     title: No warning flags illustrative markers in changed instruction lines
@@ -151,23 +132,11 @@ entries:
       - data/metalbrain/skills/instruction-writing.md:63
     want: A mechanical warning on changed instruction lines holding parenthesized lists or illustrative markers, catching what the cold read misses
     created: 2026-11-22T00:00:00Z
-  - id: BL-5b35ff
-    title: instruction-writing's request step can be read as writing the cases a request names into the rule
-    sites:
-      - data/metalbrain/skills/instruction-writing.md:43
-    want: Named cases, site lists included, are tests the general rule must pass without naming them
-    created: 2026-11-22T00:00:00Z
   - id: BL-6b22ea
     title: The model fact to name specific behaviors justifies lists of cases
     sites:
       - data/metalbrain/skills/instruction-writing.md:137
     want: Model facts define when naming a behavior is the rule itself and when it only illustrates one
-    created: 2026-11-22T00:00:00Z
-  - id: BL-0f17e0
-    title: instruction-writing's Write report treats raised caps as a normal result
-    sites:
-      - data/metalbrain/skills/instruction-writing.md:144
-    want: The report gives net words per role and the reason for any growth
     created: 2026-11-22T00:00:00Z
   - id: BL-9d6bf2
     title: Agents keep echoing = runs as separators, which the shell-trap hook refuses as zsh =word expansion
@@ -219,13 +188,6 @@ entries:
     why: "The #1043 walk-end merger read Pick from a port as breaking the rule; the consultant settled it as composing from the concept type, forbidding only picks from another function's parameters"
     want: The user decides both readings, and whether createResolver may take createInputReader's source, defaults and reporter without restating their docs
     created: 2026-11-29T00:22:57Z
-  - id: BL-127979
-    title: The dispatch lifecycle holds work after two resumes for one cause, while the user wants work continued
-    sites:
-      - data/metalbrain/shared/worktree-dispatch.md:11
-    why: "User: commits must pass, no held branches; the plan advances by working"
-    want: A strained diff returns to a writer or a fresh agent until it holds or a decision is needed
-    created: 2026-11-29T21:24:57Z
   - id: BL-89dddf
     title: Decisions recorded without a premise have no stated reading
     sites:
@@ -449,3 +411,9 @@ entries:
       - Reports written under .ai/reports/ in a worktree are copied to the dispatching project (shareReport.ts)
       - The analyser and debugger skills name their dispatch file only for the main session (skills/debugging.md, skills/analysis.md)
     created: 2026-12-19T18:12:10Z
+  - id: BL-ec4742
+    title: walk check names a worker for items changing only agent instructions
+    sites:
+      - data/metalbrain/skills/walking.md
+    want: walk check and the planning check name a writer for such an item, so walks need no title convention
+    created: 2026-12-20T14:13:02Z

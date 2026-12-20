@@ -6,11 +6,12 @@
 
 ## Requests
 
-| Request                                                                                   | Handling                                                                                                            |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Code change                                                                               | Write it into the issue owning it; implement only when the user explicitly asks you to leave planning for that work |
-| Agent instructions for the current structure, or a Compass or `purpose` the user confirms | Apply now, under Instruction maintenance or where its owner states it (Compass section)                             |
-| Instructions for a change not yet made                                                    | Into the task making that change, in the form Writing sets for issues, the behavior wanted under **Done when**      |
+| Request                                      | Handling                                                                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Code change                                  | Write it into the issue owning it; implement only when the user explicitly asks you to leave planning for that work |
+| A Compass or `purpose` the user confirms     | Apply now where its owner states it (Compass section)                                                               |
+| Agent instructions for the current structure | By Instruction maintenance                                                                                          |
+| Instructions for changes the plan makes      | Into one item ordered last, as Writing sets, the behavior wanted under **Done when**                                |
 
 ## Outer pass
 
