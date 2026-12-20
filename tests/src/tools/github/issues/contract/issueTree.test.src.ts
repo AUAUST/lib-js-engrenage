@@ -10,6 +10,7 @@ import { createGithubClient } from "#tools/github/issues/api/factories/createGit
 import { checkIssueTree } from "#tools/github/issues/contract/operations/checkIssueTree.ts";
 import { resolveIssueCheckouts } from "#tools/github/issues/contract/operations/resolveIssueCheckouts.ts";
 import { formatIssueTreeCheck } from "#tools/github/issues/contract/utils/formatIssueTreeCheck.ts";
+import type { IssueShapeAudience } from "#tools/github/issues/contract/types";
 
 vi.stubEnv("GH_TOKEN", "t");
 
@@ -28,6 +29,24 @@ interface MockIssue {
   readonly body: string;
   readonly state?: "OPEN" | "CLOSED";
   readonly subIssues?: readonly number[];
+  readonly blockedBy?: readonly number[];
+}
+
+function readyIssue(
+  number: number,
+  audience: IssueShapeAudience = "worker",
+  repository = "o/r",
+  followers: readonly number[] = [],
+) {
+  return {
+    repository,
+    number,
+    audience,
+    remainder: false,
+    followers: followers.map((follower) => {
+      return { repository, number: follower };
+    }),
+  };
 }
 
 const task = (number: number, header = "#10 › #11 · Roadmap") => {
@@ -166,6 +185,35 @@ const tree: Record<number, MockIssue> = {
     subIssues: [91],
   },
   91: task(91, "#90 · Roadmap"),
+  100: {
+    type: "Plan",
+    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #101\n2. #102\n3. #105\n4. #103\n5. #104\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
+    subIssues: [101, 102, 105, 103, 104],
+  },
+  101: task(101, "#100 · Roadmap"),
+  102: {
+    ...task(102, "#100 · Roadmap"),
+    blockedBy: [101],
+  },
+  103: {
+    type: "Problem",
+    body: "#100 · Roadmap\n\n## Context\n\nx\n\n## Leads\n\n- fails\n",
+  },
+  104: task(104, "#100 · Roadmap"),
+  105: {
+    ...task(105, "#100 · Roadmap"),
+    state: "CLOSED",
+  },
+  110: {
+    type: "Plan",
+    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #111\n2. #112\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
+    subIssues: [111, 112],
+  },
+  111: task(111, "#110 · Roadmap"),
+  112: {
+    ...task(112, "#110 · Roadmap"),
+    blockedBy: [104],
+  },
 };
 
 function connection(nodes: readonly unknown[]) {
@@ -197,7 +245,15 @@ function renderIssue(number: number, levels: number): Record<string, unknown> {
     state: issue.state ?? "OPEN",
     issueType: { name: issue.type },
     issueFieldValues: connection([]),
-    blockedBy: connection([]),
+    blockedBy: connection(
+      (issue.blockedBy ?? []).map((blocker) => {
+        return {
+          number: blocker,
+          state: tree[blocker]?.state ?? "OPEN",
+          repository: { nameWithOwner: "o/r" },
+        };
+      }),
+    ),
     subIssuesSummary: { total: subIssues.length },
     ...(levels > 0
       ? {
@@ -287,21 +343,9 @@ describe("checkIssueTree", () => {
     });
 
     expect(check.ready).toEqual([
-      {
-        repository: "o/r",
-        number: 12,
-        audience: "worker",
-      },
-      {
-        repository: "o/r",
-        number: 13,
-        audience: "worker",
-      },
-      {
-        repository: "o/r",
-        number: 14,
-        audience: "worker",
-      },
+      readyIssue(12),
+      readyIssue(13),
+      readyIssue(14),
     ]);
   });
 
@@ -313,21 +357,9 @@ describe("checkIssueTree", () => {
     });
 
     expect(check.ready).toEqual([
-      {
-        repository: "o/r",
-        number: 42,
-        audience: "debugger",
-      },
-      {
-        repository: "o/r",
-        number: 43,
-        audience: "worker",
-      },
-      {
-        repository: "o/r",
-        number: 44,
-        audience: "worker",
-      },
+      readyIssue(42, "debugger"),
+      readyIssue(43),
+      readyIssue(44),
     ]);
 
     expect(formatIssueTreeCheck(check)).toContain(
@@ -353,20 +385,14 @@ describe("checkIssueTree", () => {
     expect(formatIssueTreeCheck(plain)).toContain("Ready: #61 worker");
   });
 
-  test("lists only the first open task of a plan as ready until a local commit closes it", async () => {
+  test("lists only the first open task of a plan as ready, the next as its follower, until a local commit closes it", async () => {
     mockGraphql();
 
     const open = await checkIssueTree(access, 20, {
       checkouts: checkoutAt(createWorkingCopy()),
     });
 
-    expect(open.ready).toEqual([
-      {
-        repository: "o/r",
-        number: 21,
-        audience: "worker",
-      },
-    ]);
+    expect(open.ready).toEqual([readyIssue(21, "worker", "o/r", [22])]);
 
     const closed = await checkIssueTree(access, 20, {
       checkouts: checkoutAt(
@@ -374,13 +400,46 @@ describe("checkIssueTree", () => {
       ),
     });
 
-    expect(closed.ready).toEqual([
-      {
-        repository: "o/r",
-        number: 22,
-        audience: "worker",
-      },
+    expect(closed.ready).toEqual([readyIssue(22)]);
+  });
+
+  test("offers as followers the open ordered siblings routed to the same agent, each blocked only within the batch", async () => {
+    mockGraphql();
+
+    const [skipping, blocked] = await Promise.all([
+      checkIssueTree(access, 100, {
+        checkouts: checkoutAt(createWorkingCopy()),
+      }),
+      checkIssueTree(access, 110, {
+        checkouts: checkoutAt(createWorkingCopy()),
+      }),
     ]);
+
+    expect(skipping.ready).toEqual([readyIssue(101, "worker", "o/r", [102])]);
+
+    expect(formatIssueTreeCheck(skipping)).toContain(
+      "Followers of #101: #102 (owner domain and contracts in flight unchecked)",
+    );
+
+    expect(blocked.ready).toEqual([readyIssue(111)]);
+  });
+
+  test("marks a ready issue a Towards commit advances as a remainder", async () => {
+    mockGraphql();
+
+    const check = await checkIssueTree(access, 100, {
+      checkouts: checkoutAt(
+        createWorkingCopy("feat: one hundred one\n\nTowards #101"),
+      ),
+    });
+
+    expect(check.ready).toEqual([
+      { ...readyIssue(101, "worker", "o/r", [102]), remainder: true },
+    ]);
+
+    expect(formatIssueTreeCheck(check)).toContain(
+      "Ready: #101 worker remainder",
+    );
   });
 
   test("walks a nested plan only within the plan depth", async () => {
@@ -395,13 +454,7 @@ describe("checkIssueTree", () => {
 
     expect(shallow.ready).toEqual([]);
 
-    expect(nested.ready).toEqual([
-      {
-        repository: "o/r",
-        number: 32,
-        audience: "worker",
-      },
-    ]);
+    expect(nested.ready).toEqual([readyIssue(32)]);
   });
 
   test("reports a walk with an open issue and no ready one as stuck, and one whose issue a local commit closes as finished", async () => {
@@ -534,18 +587,7 @@ describe("checkIssueTree", () => {
       "    #13 Task: open",
     ]);
 
-    expect(check.ready).toEqual([
-      {
-        repository: "o/r",
-        number: 13,
-        audience: "worker",
-      },
-      {
-        repository: "o/r",
-        number: 14,
-        audience: "worker",
-      },
-    ]);
+    expect(check.ready).toEqual([readyIssue(13), readyIssue(14)]);
   });
 
   test.each([
@@ -614,11 +656,7 @@ describe("checkIssueTree", () => {
 
     expect(formatIssueTreeCheck(check)[3]).toBe("    #12 Task: open");
 
-    expect(check.ready).toContainEqual({
-      repository: "o/r",
-      number: 12,
-      audience: "worker",
-    });
+    expect(check.ready).toContainEqual(readyIssue(12));
   });
 });
 
@@ -656,13 +694,7 @@ describe("formatIssueTreeCheck", () => {
           walked(14, 1, "Task", "open"),
           walked(10, 0, "Plan", "open"),
         ],
-        ready: [
-          {
-            repository: "o/r",
-            number: 14,
-            audience: "worker",
-          },
-        ],
+        ready: [readyIssue(14)],
         planningDue: [],
         finished: false,
       }),
@@ -689,13 +721,7 @@ describe("formatIssueTreeCheck", () => {
           walked(11, 1, "Segment", "closed"),
           walked(10, 0, "Plan", "open"),
         ],
-        ready: [
-          {
-            repository: "o/r",
-            number: 13,
-            audience: "worker",
-          },
-        ],
+        ready: [readyIssue(13)],
         planningDue: [],
         finished: false,
       }),
@@ -942,13 +968,7 @@ describe("checkIssueTree with another repository's checkout", () => {
       hash: git(checkout, ["log", "--format=%h", "-1"]),
     });
 
-    expect(check.ready).toEqual([
-      {
-        repository: engrenage,
-        number: 12,
-        audience: "worker",
-      },
-    ]);
+    expect(check.ready).toEqual([readyIssue(12, "worker", engrenage)]);
 
     expect(formatIssueTreeCheck(check).slice(0, 2)).toEqual([
       `Checkout: ${engrenage} at HEAD`,
@@ -978,17 +998,9 @@ describe("checkIssueTree with another repository's checkout", () => {
       checkWith([`toolkit=${checkout}@plan`]),
     ]);
 
-    expect(head.ready).toContainEqual({
-      repository: toolkit,
-      number: 45,
-      audience: "worker",
-    });
+    expect(head.ready).toContainEqual(readyIssue(45, "worker", toolkit));
 
-    expect(branch.ready).not.toContainEqual({
-      repository: toolkit,
-      number: 45,
-      audience: "worker",
-    });
+    expect(branch.ready).not.toContainEqual(readyIssue(45, "worker", toolkit));
 
     expect(formatIssueTreeCheck(branch)[1]).toBe(
       `Checkout: ${toolkit} at plan`,
@@ -1024,13 +1036,7 @@ describe("checkIssueTree with another repository's checkout", () => {
       toolkit: { directory: createClosingCheckout() },
     });
 
-    expect(check.ready).toEqual([
-      {
-        repository: engrenage,
-        number: 12,
-        audience: "worker",
-      },
-    ]);
+    expect(check.ready).toEqual([readyIssue(12, "worker", engrenage)]);
   });
 
   test("prefers an explicit checkout over the linked one of the same repository", async () => {
@@ -1040,10 +1046,6 @@ describe("checkIssueTree with another repository's checkout", () => {
       toolkit: { directory: createClosingCheckout() },
     });
 
-    expect(check.ready).toContainEqual({
-      repository: toolkit,
-      number: 45,
-      audience: "worker",
-    });
+    expect(check.ready).toContainEqual(readyIssue(45, "worker", toolkit));
   });
 });

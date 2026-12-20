@@ -1,6 +1,9 @@
 import { assemble } from "@auaust/toolkit/array";
 
-import { planningSection } from "#tools/github/issues/contract/constants";
+import {
+  blockedByRule,
+  planningSection,
+} from "#tools/github/issues/contract/constants";
 import { fetchIssueTree } from "#tools/github/issues/contract/operations/fetchIssueTree.ts";
 import { findAncestors } from "#tools/github/issues/contract/operations/findAncestors.ts";
 import { findMissingReferences } from "#tools/github/issues/contract/operations/findMissingReferences.ts";
@@ -13,11 +16,13 @@ import { findContractMeaning } from "#tools/github/issues/contract/utils/findCon
 import { findIssueShape } from "#tools/github/issues/contract/utils/findIssueShape.ts";
 import { hasSection } from "#tools/github/issues/contract/utils/hasSection.ts";
 import { isModelSection } from "#tools/github/issues/contract/utils/isModelSection.ts";
+import { listFollowers } from "#tools/github/issues/contract/utils/listFollowers.ts";
 import { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
 import { listOwnReferences } from "#tools/github/issues/contract/utils/listOwnReferences.ts";
 import { parseIssueBody } from "#tools/github/issues/contract/utils/parseIssueBody.ts";
 import { parseProvides } from "#tools/github/issues/contract/utils/parseProvides.ts";
 import type {
+  BatchCandidate,
   ContractMeaning,
   ContractNames,
   IssueAccess,
@@ -39,6 +44,7 @@ interface PlacedIssue {
   readonly depth: number;
   readonly inTurn: boolean;
   readonly parentType?: string | undefined;
+  readonly later: readonly IssueTree[];
 }
 
 function listModelSections(
@@ -79,6 +85,7 @@ function placeInWalkOrder(
   depth = 0,
   parentType?: string,
   nestedPlans = 0,
+  later: readonly IssueTree[] = [],
 ): PlacedIssue[] {
   const location = {
     repository: tree.repository,
@@ -121,6 +128,9 @@ function placeInWalkOrder(
         depth + 1,
         tree.issue.type,
         plans,
+        tree.issue.type === types.segment
+          ? []
+          : tree.subIssues.slice(index + 1),
       );
     }),
     {
@@ -131,6 +141,7 @@ function placeInWalkOrder(
       depth,
       inTurn: walked,
       parentType,
+      later,
     },
   ];
 }
@@ -239,6 +250,7 @@ export async function checkIssueTree(
       depth,
       inTurn,
       parentType,
+      later,
     }) => {
       const closed = isClosed({ ...location, state: issue.state });
 
@@ -317,15 +329,24 @@ export async function checkIssueTree(
         closes: commits.closes(location),
       };
 
-      const ready: ReadyIssue | undefined = (
-        inTurn &&
-        !closed &&
-        issue.subIssues.every(isClosed) &&
-        report.findings.length === 0 &&
-        shapeAudience !== undefined
-      )
-        ? { ...location, audience: shapeAudience }
-        : undefined;
+      const candidate: BatchCandidate = {
+        location,
+        closed,
+        audience: shapeAudience,
+        readyOnceUnblocked: (
+          !closed &&
+          issue.subIssues.every(isClosed) &&
+          report.findings.every(({ rule }) => rule === blockedByRule) &&
+          shapeAudience !== undefined
+        ),
+        remainder: report.towards.length > 0,
+        openBlockers: issue.blockedBy.filter((blocker) => !isClosed(blocker)),
+        later,
+      };
+
+      const ready = (
+        inTurn && candidate.readyOnceUnblocked && report.findings.length === 0
+      );
 
       const planningDue = (
         inTurn && !closed && hasSection(parsed, planningSection)
@@ -335,19 +356,31 @@ export async function checkIssueTree(
 
       return {
         report,
+        candidate,
         ready,
         planningDue,
       };
     },
   );
 
+  const candidates = walked.map(({ candidate }) => candidate);
+
   return {
     repository,
     checkouts,
     issues: walked.map(({ report }) => report),
-    ready: walked
-      .map(({ ready }) => ready)
-      .filter((issue): issue is ReadyIssue => issue !== undefined),
+    ready: walked.flatMap(({ ready, candidate }): ReadyIssue[] => {
+      return ready && candidate.audience !== undefined
+        ? [
+            {
+              ...candidate.location,
+              audience: candidate.audience,
+              remainder: candidate.remainder,
+              followers: listFollowers(candidate, candidates),
+            },
+          ]
+        : [];
+    }),
     planningDue: walked
       .map(({ planningDue }) => planningDue)
       .filter((issue): issue is IssueLocation => issue !== undefined),

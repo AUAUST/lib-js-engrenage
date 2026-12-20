@@ -307,3 +307,22 @@ entries:
     why: A second name without its own `›` ("Holding work and Dropping work"), an unsectioned one-word rule name ("the structure rule") and skill descriptions are not read.
     want: A renamed target strands none of these forms.
     created: 2026-12-20T15:01:42Z
+  - id: BL-83c0a7
+    title: The thoroughness hook reads a denied tool call as a caller message
+    sites:
+      - src/metalbrain/runtimes/hooks/operations/checkThoroughness.ts:62-79
+    why: A denied call writes a non-meta user prompt `[Request interrupted by user for tool use]`, which resets the window start.
+    want: Only a brief, resume or coordinator message opens a window.
+    facts:
+      - "Session 32962db7 worker a2535f08: denial at 15:07:12Z reset start 29k→97k; peaked 173k, 144k gain, no warning."
+    created: 2026-12-20T15:40:17Z
+  - id: BL-b3a601
+    title: Agent run start times read replayed queued-command entries, inflating run minutes
+    sites:
+      - src/metalbrain/runtimes/operations/readClaudeTranscript.ts:198-202
+    why: Since Claude Code 2.1.353, subagent transcripts open with the main session's queued_command attachments at their original timestamps.
+    want: A run starts at its brief.
+    facts:
+      - "Session 32962db7: every agent shows started 14:43:37Z; gatherer aaf2f46a ran 0.8 min, stats report 48.9."
+      - Sessions before 2.1.353 (Dec 14 and earlier) open subagent transcripts with the brief.
+    created: 2026-12-20T15:40:21Z

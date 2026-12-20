@@ -162,9 +162,18 @@ export function formatIssueTreeCheck({
       : [
           `Ready: ${ready
             .map((issue) => {
-              return `${renderReference(issue, repository)} ${issue.audience}`;
+              const reference = `${renderReference(issue, repository)} ${issue.audience}`;
+
+              return issue.remainder ? `${reference} remainder` : reference;
             })
             .join(", ")}`,
+          ...ready
+            .filter(({ followers }) => followers.length > 0)
+            .map((issue) => {
+              return `Followers of ${renderReference(issue, repository)}: ${issue.followers
+                .map((follower) => renderReference(follower, repository))
+                .join(", ")} (owner domain and contracts in flight unchecked)`;
+            }),
           `Next: ${renderReference(next, repository)}`,
         ],
   );

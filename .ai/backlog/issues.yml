@@ -252,3 +252,13 @@ entries:
       - "`listLocalCommits` and `checkIssueTree` each define `toKey`, the same case-insensitive issue key"
       - "`explainReadFailure` of `checkAgentDispatch.ts` repeats the registry search of `findShortName`"
     created: 2026-12-19T20:55:03Z
+  - id: BL-0585b4
+    title: Reading a briefed issue whole takes several calls
+    sites:
+      - src/tools/github/issues
+    want: one planning issue read call prints every body section a worker needs
+    facts:
+      - issue read without section names prints only the gist and section line ranges (planning issue read --help)
+    leads:
+      - Interscript trial workers read the gist, then cat the cache file, 3-4 calls each (.ai/reports/1275-analyser-trial.md, 2026-12)
+    created: 2026-12-20T15:32:46Z

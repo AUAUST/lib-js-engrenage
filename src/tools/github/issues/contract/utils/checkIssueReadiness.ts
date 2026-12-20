@@ -2,6 +2,7 @@ import { keys } from "@auaust/toolkit/object";
 
 import { renderReference } from "#foundation/references";
 import {
+  blockedByRule,
   chainSeparator,
   debuggerBlockingOptions,
   issueContracts,
@@ -221,7 +222,7 @@ export function checkIssueReadiness(
     for (const blocker of issue.blockedBy) {
       if (blocker.state === "open" && commits.closedBy(blocker) === undefined) {
         findings.push({
-          rule: "blocked-by",
+          rule: blockedByRule,
           message: `Blocked by the open ${renderReference(blocker, currentRepository)}: settle it first.`,
         });
       }

@@ -42,6 +42,7 @@ export { hasSection } from "#tools/github/issues/contract/utils/hasSection.ts";
 export { isBlockingFinding } from "#tools/github/issues/contract/utils/isBlockingFinding.ts";
 export { isModelSection } from "#tools/github/issues/contract/utils/isModelSection.ts";
 export { isSameIssue } from "#tools/github/issues/contract/utils/isSameIssue.ts";
+export { listFollowers } from "#tools/github/issues/contract/utils/listFollowers.ts";
 export { listLogLines } from "#tools/github/issues/contract/utils/listLogLines.ts";
 export { listOpenSections } from "#tools/github/issues/contract/utils/listOpenSections.ts";
 export { listOwnReferences } from "#tools/github/issues/contract/utils/listOwnReferences.ts";

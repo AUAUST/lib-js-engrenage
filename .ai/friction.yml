@@ -137,6 +137,8 @@ taps:
   - {id: FR-589ee2, at: 2026-12-20T14:13:12Z, note: cd in a read call moved later relative paths}
   - {id: FR-7ef002, at: 2026-12-20T14:48:44Z, note: agents stats former file formats}
   - {id: FR-98ed18, at: 2026-12-20T14:48:47Z, note: unquoted glob in zsh}
+  - {id: FR-7ef002, at: 2026-12-20T15:40:45Z, note: agents stats aborts on one invalid run file}
+  - {id: FR-2bbbbc, at: 2026-12-20T15:44:17Z, note: worktree gate on a shared checkout}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

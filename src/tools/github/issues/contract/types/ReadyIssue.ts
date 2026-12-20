@@ -3,4 +3,6 @@ import type { IssueShapeAudience } from "#tools/github/issues/contract/types/Iss
 
 export interface ReadyIssue extends IssueLocation {
   readonly audience: IssueShapeAudience;
+  readonly remainder: boolean;
+  readonly followers: readonly IssueLocation[];
 }

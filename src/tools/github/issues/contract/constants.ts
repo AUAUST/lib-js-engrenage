@@ -200,6 +200,8 @@ export const debuggerBlockingOptions = freeze([
 
 export const planningSection = "Planning";
 
+export const blockedByRule = "blocked-by";
+
 export const questionsSection = "Questions";
 
 export const housekeepingSection = "Housekeeping";
