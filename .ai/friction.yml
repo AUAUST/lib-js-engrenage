@@ -142,6 +142,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-20T16:24:50Z, note: zsh equals expansion in echo separator}
   - {id: FR-98ed18, at: 2026-12-20T18:46:05Z}
   - {id: FR-98ed18, at: 2026-12-20T18:50:40Z, note: audit grep over data}
+  - {id: FR-af1b0a, at: 2026-12-20T20:16:27Z, note: ugrep regex complexity limit}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1803,3 +1804,8 @@ entries:
     tried: syncing drafts applying review findings
     stopped: twice over the caps by 8 to 26 words; cut clauses and synced again
     created: 2026-12-20T19:01:23Z
+  - id: FR-5299f8
+    subject: issue bodies cannot be searched by pattern
+    tried: gh issue list with a jq regex on bodies
+    stopped: hook refuses it and planning issue search takes no regex; count left out
+    created: 2026-12-20T20:16:22Z

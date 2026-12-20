@@ -60,3 +60,11 @@ entries:
     leads:
       - friction add for a dispatch-hook refusal suggested merge into FR-f8b6a2, about issue publish (before 2026-12-06)
     created: 2026-12-04T10:48:19Z
+  - id: BL-c0c419
+    title: No check refuses a record, issue or handoff crediting a statement to the user
+    why: prose alone did not stop such credits, and later sessions obey them as settled
+    want: record and issue checks refuse a user or owner label joined to a date, alone in parentheses or opening a value, naming the Transfer texts rule
+    done: verb forms such as "user decision" pass, as open questions use them
+    leads:
+      - A text scan of 2026-12-20 matched 21 such labels in .ai here, every sampled one a credit
+    created: 2026-12-20T20:15:04Z

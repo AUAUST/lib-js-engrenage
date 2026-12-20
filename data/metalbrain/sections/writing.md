@@ -15,7 +15,7 @@ Apply to everything you write but code:
 
 ### Transfer texts
 
-A text another agent or a later session acts on, pauses and blocked reports included, holds what is wrong or wanted, the target state, decisions with their premises, open questions, and the facts, IDs and paths cited included, and leads costly to re-derive, each in its Precedence form; references over excerpts. It never holds, whatever a harness asks, method or rules the receiver's instructions own, unless a decision you forward sets them, recommendations no finding supports, or how you found the facts, unless your skill asks. Resume prompts and handoffs: `.claude/shared/handoffs.md`.
+A text another agent or a later session acts on, pauses and blocked reports included, holds what is wrong or wanted, the target state, decisions with their premises, open questions, and the facts, IDs and paths cited included, and leads costly to re-derive, each in its Precedence form; references over excerpts. It never holds, whatever a harness asks, method or rules the receiver's instructions own, unless a decision you forward sets them, recommendations no finding supports, or how you found the facts, unless your skill asks. It never credits the user, under any label, with a decision, premise, preference, approval or fact: state your conclusion from their words on its own premise, a fact only they can tell as a lead naming what would verify it. Resume prompts and handoffs: `.claude/shared/handoffs.md`.
 
 ### Stop records
 

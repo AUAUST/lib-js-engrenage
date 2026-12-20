@@ -441,3 +441,10 @@ entries:
     why: Both skills report every hold branch found at start as held work and build on none until the user answers
     want: A session start tells a remainder awaiting its next agent from work held on a decision, and takes up the former
     created: 2026-12-20T19:02:05Z
+  - id: BL-a8da00
+    title: Records written before the credit ban still hold user and owner labels
+    why: later sessions still read them as settled
+    want: each label removed, its statement kept as a decision on its own premise or a lead, once the check lists them
+    leads:
+      - A text scan of 2026-12-20 matched about 300 in shopify.interscript.ch, 21 here, 11 in toolkit, owner checks included
+    created: 2026-12-20T20:15:07Z

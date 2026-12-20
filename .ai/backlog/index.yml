@@ -56,6 +56,7 @@ agent-instructions:
     - BL-edb9fb
     - BL-1c47fc
     - BL-a855b3
+    - BL-a8da00
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -435,6 +436,7 @@ records:
     - BL-bb0f35
     - BL-60b8f0
     - BL-cc5744
+    - BL-c0c419
 spec-migration:
   purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is expected to break and what must be handled before walks resume."
   entries:

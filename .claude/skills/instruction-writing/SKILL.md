@@ -15,12 +15,12 @@ description: Turn a request about agent instructions, in whatever form it
 Turn a request about agent instructions into the fewest instructions making every agent reading them behave as it implies. Each word kept costs every agent loading it, unseen. `§…` names this skill's sections.
 
 - **Read-only brief, or an audit asked.** Audit mode: edit no instruction source.
-- **An end state the user consented to.** Write mode: edit whatever instruction source it needs, plus the changeset the Environment table requires for a published package; dispatched, your dispatcher commits your diff.
-- **Neither.** Stop and report it, never inferring consent.
+- **Any other brief, or an end state the user consented to.** Write mode: edit whatever instruction source it needs, plus the changeset the Environment table requires for a published package; dispatched, your dispatcher commits your diff.
+- **Neither.** Stop and report it.
 
 ## Request
 
-- Read it as a bug report: its cases, examples, proposed wording and files show its concern, never the rule, its reach or its text. Apply each point the user fixed as decided, at the strength they gave it.
+- Read it as a bug report: its cases, examples, proposed wording and files show its concern, never the rule, its reach or its text. Apply each point it fixes as decided, at the strength it gives.
 - Name the concern, the behavior wanted, and the agents and situations it reaches; derive the most general rule deciding them all, from which each case given follows without being named.
 - In scope unasked, in every source you read: each example, enumeration, duplicate and special case a general rule could replace, and each concept several rules share without a name.
 - Readings leading to different behavior, or a cleanup changing behavior the end state does not settle: finish the work neither affects, then ask whoever sent the request.

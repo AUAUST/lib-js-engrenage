@@ -422,3 +422,8 @@ entries:
     happened: main session briefed worker, writer and merger to leave work uncommitted
     expected: no commit order the skill does not set in a brief
     created: 2026-12-20T16:21:44Z
+  - id: IL-e3742d
+    subject: instructions drafted in the main session
+    happened: drafted instruction edits directly although a writer agent exists
+    expected: one writer dispatched with the consented changes
+    created: 2026-12-20T20:09:51Z
