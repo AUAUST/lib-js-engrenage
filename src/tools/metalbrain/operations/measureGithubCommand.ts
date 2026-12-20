@@ -1,61 +1,13 @@
-import { countWords } from "#foundation/markdown";
 import { ShellSyntaxError } from "#foundation/shell";
 import {
+  measureIssueWrite,
   parseGithubCommand,
-  parseIssueBody,
   readGithubBody,
   type GithubWrite,
 } from "#tools/github";
-import type { WordCapKind, WordCaps } from "#metalbrain/facts";
+import type { WordCaps } from "#metalbrain/facts";
 import type { WordCapFinding } from "#metalbrain/records";
 import type { Directory } from "#types";
-
-const sectionKinds: Readonly<Partial<Record<string, WordCapKind>>> = {
-  "Compass": "compass",
-  "Context": "context",
-  "Done when": "doneWhen",
-};
-
-function measureWrite(
-  write: GithubWrite,
-  body: string,
-  wordCaps: WordCaps,
-): WordCapFinding[] {
-  const subject = write.label;
-
-  if (write.action === "comment") {
-    const words = countWords(body);
-
-    return words > wordCaps.comment
-      ? [
-          {
-            subject,
-            kind: "comment",
-            words,
-            cap: wordCaps.comment,
-          },
-        ]
-      : [];
-  }
-
-  const findings: WordCapFinding[] = [];
-
-  for (const { name, content } of parseIssueBody(body).sections) {
-    const kind = sectionKinds[name];
-    const words = countWords(content);
-
-    if (kind !== undefined && words > wordCaps[kind]) {
-      findings.push({
-        subject: `${subject}, ${name}`,
-        kind,
-        words,
-        cap: wordCaps[kind],
-      });
-    }
-  }
-
-  return findings;
-}
 
 async function readMeasuredBody(
   write: GithubWrite,
@@ -95,7 +47,12 @@ export async function measureGithubCommand(
     writes.map(async (write) => {
       const body = await readMeasuredBody(write, command, cwd);
 
-      return measureWrite(write, body, wordCaps);
+      return measureIssueWrite(
+        write.label,
+        write.action === "comment" ? "comment" : "body",
+        body,
+        wordCaps,
+      );
     }),
   );
 

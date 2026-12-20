@@ -1,11 +1,20 @@
+import { assemble } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
-import { listBlocks, type MarkdownBlock } from "#foundation/markdown";
+import {
+  countWords,
+  listBlocks,
+  type MarkdownBlock,
+  type MarkdownItem,
+} from "#foundation/markdown";
 import {
   chainSeparator,
   entrySectionLeadLimit,
   entrySections,
   entrySubsectionLeadLimit,
+  entryWordLimit,
+  sectionEntryLimit,
+  sectionWordLimit,
 } from "#tools/github/issues/contract/constants";
 import type {
   IssueFinding,
@@ -24,7 +33,7 @@ interface EntryGroup {
   readonly blocks: MarkdownBlock[];
 }
 
-function splitGroups(content: string) {
+function splitGroups(blocks: readonly MarkdownBlock[]) {
   const groups: EntryGroup[] = [
     {
       heading: undefined,
@@ -33,7 +42,7 @@ function splitGroups(content: string) {
     },
   ];
 
-  for (const block of listBlocks(content)) {
+  for (const block of blocks) {
     if (block.kind === "heading" && block.depth >= subsectionDepth) {
       groups.push({
         heading: block.name,
@@ -105,6 +114,67 @@ function checkGroup(content: string, group: EntryGroup, entry: string) {
   return messages;
 }
 
+const entryMarkerPattern = /^(?:[-*+]|\d+[.)])\s+/;
+
+function countEntryWords(content: string, { start, end, items }: MarkdownItem) {
+  let text = "";
+  let from = start;
+
+  for (const nested of items) {
+    text += content.slice(from, nested.start);
+    from = nested.end;
+  }
+
+  text += content.slice(from, end);
+
+  return countWords(text.replace(entryMarkerPattern, "").replaceAll("|", " "));
+}
+
+function checkEntryWords(
+  content: string,
+  items: readonly MarkdownItem[],
+  entry: string,
+  path = "",
+): string[] {
+  return items.flatMap((item, index) => {
+    const label = `${path}${index + 1}`;
+    const words = countEntryWords(content, item);
+
+    const own = words > entryWordLimit
+      ? [
+          `entry ${label} runs ${words} words, over ${entryWordLimit}: trim its verbosity first, then split what remains into separate entries, each ${entry}.`,
+        ]
+      : [];
+
+    return [
+      ...own,
+      ...checkEntryWords(content, item.items, entry, `${label}.`),
+    ];
+  });
+}
+
+function checkSize(
+  content: string,
+  blocks: readonly MarkdownBlock[],
+  entry: string,
+) {
+  const items = blocks.flatMap((block) => {
+    return "items" in block ? block.items : [];
+  });
+
+  const words = countWords(content);
+
+  return assemble(
+    checkEntryWords(content, items, entry),
+    items.length > sectionEntryLimit && [
+      `holds ${items.length} entries, over ${sectionEntryLimit}: move each entry only some sub-issues need into the leaves needing it.`,
+    ],
+    words > sectionWordLimit && [
+      `runs ${words} words, over ${sectionWordLimit}: trim its entries' verbosity first, then move each entry only some sub-issues need into the leaves needing it.`,
+    ],
+  );
+}
+
 export function checkEntrySections({
   sections,
 }: Pick<ParsedIssueBody, "sections">): IssueFinding[] {
@@ -115,9 +185,14 @@ export function checkEntrySections({
       return [];
     }
 
-    const groups = splitGroups(content);
+    const blocks = listBlocks(content);
+    const groups = splitGroups(blocks);
 
-    return groups.flatMap((group, index) => {
+    const sized = checkSize(content, blocks, entry).map((message) => {
+      return { rule: "entry-size", message: `**${name}** ${message}` };
+    });
+
+    const formatted = groups.flatMap((group, index) => {
       const where = group.heading === undefined
         ? `**${name}**`
         : `**${name}**${chainSeparator}${group.heading}`;
@@ -138,5 +213,7 @@ export function checkEntrySections({
         return { rule: "entry-format", message: `${where} ${message}` };
       });
     });
+
+    return [...formatted, ...sized];
   });
 }

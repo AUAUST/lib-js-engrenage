@@ -67,6 +67,10 @@ export default async function (
     },
   );
 
+  for (const warning of written.warnings) {
+    reporter.warn(warning);
+  }
+
   reporter.log(
     `${reference}: comment ${written.id} ${written.edited ? "edited" : "posted"}`,
   );

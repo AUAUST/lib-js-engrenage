@@ -266,6 +266,27 @@ f
     ]);
   });
 
+  test("refuses an entry over 40 words, its marker, table pipes and nested entries aside", () => {
+    expect(
+      check(
+        `- ${"w ".repeat(40)}\n1. ${"w ".repeat(30)}\n   - ${"w ".repeat(41)}`,
+      ),
+    ).toEqual([
+      "**Decisions** entry 2.1 runs 41 words, over 40: trim its verbosity first, then split what remains into separate entries, each one decision with its premise.",
+    ]);
+
+    expect(check(`| D |\n| - |\n| ${"w ".repeat(40)}|`)).toEqual([]);
+  });
+
+  test("refuses a section over 15 entries or 500 words", () => {
+    expect(check(`- ${"w ".repeat(32)}\n`.repeat(15))).toEqual([]);
+
+    expect(check(`- ${"w ".repeat(32)}\n`.repeat(16))).toEqual([
+      "**Decisions** holds 16 entries, over 15: move each entry only some sub-issues need into the leaves needing it.",
+      "**Decisions** runs 528 words, over 500: trim its entries' verbosity first, then move each entry only some sub-issues need into the leaves needing it.",
+    ]);
+  });
+
   test("refuses a section holding no entry", () => {
     expect(check("x, because p.")).toEqual([
       "**Decisions** holds no entry: rewrite it as a list, each item one decision with its premise.",

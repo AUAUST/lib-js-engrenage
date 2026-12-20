@@ -237,6 +237,12 @@ export const entrySectionLeadLimit = 300;
 
 export const entrySubsectionLeadLimit = 150;
 
+export const entryWordLimit = 40;
+
+export const sectionEntryLimit = 15;
+
+export const sectionWordLimit = 500;
+
 export const pendingPlanningSections = freeze([
   "Fix",
   housekeepingSection,

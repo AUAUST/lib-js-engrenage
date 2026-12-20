@@ -1,12 +1,14 @@
 import { assemble } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
+import { formatWordCapFinding } from "#metalbrain/records";
 import {
   checkBlockersField,
   checkEntrySections,
   checkIssueAudience,
   checkIssueContract,
   listOpenSections,
+  measureIssueWrite,
   parseIssueBody,
   type ContractMeaning,
   type ContractNames,
@@ -15,12 +17,14 @@ import {
   type IssueFinding,
 } from "#tools/github/issues/contract";
 import { issueContracts } from "#tools/github/issues/contract/constants";
+import type { WordCaps } from "#metalbrain/facts";
 
 export function checkDraftBody(
   body: string,
   meaning: ContractMeaning | undefined,
   blockers: readonly string[],
   contractNames: ContractNames,
+  wordCaps: WordCaps,
   {
     subIssues,
     complete,
@@ -51,6 +55,15 @@ export function checkDraftBody(
       checkIssueAudience(meaning, parsed, subIssues, audience, contractNames),
     checkBlockersField(listOpenSections(parsed), blockers, contractNames),
     meaning !== undefined && checkEntrySections(parsed),
+    measureIssueWrite("This issue", "body", body, wordCaps).map(
+      (finding): IssueFinding => {
+        return {
+          rule: "word-cap",
+          message: formatWordCapFinding(finding),
+          severity: wordCaps.mode === "warn" ? "warning" : undefined,
+        };
+      },
+    ),
     sections
       .filter(({ content }) => content === "")
       .map(({ name }) => {

@@ -2,7 +2,6 @@ import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { defineDocCapRule } from "#tools/eslint/utils/defineDocCapRule.ts";
 
 export default defineConvention({
-  files: ["files.src"],
   severity: "warn",
   sections: {
     entities: "entities",
