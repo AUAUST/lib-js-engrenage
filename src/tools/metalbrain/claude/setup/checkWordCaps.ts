@@ -195,7 +195,7 @@ export async function checkWordCaps(config: LoadedConfig): Promise<void> {
 
     if (words > cap) {
       violations.push(
-        `${role}: ${words} words, ${words - cap} over its word cap of ${cap}; cut as many, or raise the cap once you can name what the added words change and why nothing it loads can be generalised or cut instead`,
+        `${role}: ${words} words, ${words - cap} over its word cap of ${cap}; cut as many, or raise the cap once you can name the case every shorter draft gets wrong and why nothing it loads can be generalised or cut instead`,
       );
     }
 

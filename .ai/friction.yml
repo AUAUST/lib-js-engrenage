@@ -140,6 +140,7 @@ taps:
   - {id: FR-2bbbbc, at: 2026-12-20T15:44:17Z, note: worktree gate on a shared checkout}
   - {id: FR-98ed18, at: 2026-12-20T16:07:54Z, note: unquoted grep include glob in zsh}
   - {id: FR-fdcc37, at: 2026-12-20T16:24:50Z, note: zsh equals expansion in echo separator}
+  - {id: FR-98ed18, at: 2026-12-20T18:46:05Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

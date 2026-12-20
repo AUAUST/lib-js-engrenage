@@ -6,7 +6,7 @@
   "agent:merger": 5435,
   "agent:planner": 5454,
   "agent:worker": 5690,
-  "agent:writer": 5698,
+  "agent:writer": 5697,
   "main": 4206,
   "rule:agent-fragments": 170,
   "rule:backlog": 17,
@@ -27,9 +27,9 @@
   "skill:debugging": 5609,
   "skill:gathering": 4662,
   "skill:implement": 5690,
-  "skill:instruction-writing": 5698,
+  "skill:instruction-writing": 5697,
   "skill:merging": 5435,
   "skill:planning": 5454,
   "skill:shape": 5768,
-  "skill:walking": 5624
+  "skill:walking": 5616
 }

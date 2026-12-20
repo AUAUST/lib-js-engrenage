@@ -346,3 +346,10 @@ entries:
     leads:
       - "Interscript session, 2026-12-20, lapse IL-0f0fd4: a worker was dispatched for the remainder of #732 alone, #733 never weighed"
     created: 2026-12-20T18:35:22Z
+  - id: BL-9c57f5
+    title: Word caps miss growth in the files a skill has its role read
+    sites:
+      - src/tools/metalbrain/claude/setup/checkWordCaps.ts
+    why: the shared dispatching file grew 64 words in e95923d5b while every cap passed
+    want: A check reports per-role growth including the supporting and shared files its skill references
+    created: 2026-12-20T18:46:58Z
