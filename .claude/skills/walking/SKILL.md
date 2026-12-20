@@ -51,7 +51,7 @@ Before the first `walk check` and after each compaction, read these files, the w
 - Commit a completion unreviewed: the boundary merger reviews it.
 - Send the consultant, never acting on an issue yourself, each discovery for other work, finding against a fact or premise the plan or its issues state, suspected mismatch between an issue and its plan, and deviation past its issue's **Done when**, a stated contract or a **Decision**: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
 - **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit the leaves it reports closed (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work) from that commit.
-- **`Thoroughness stop: remainder`.** Make the handover commit (§Commit); `walk check` then offers the leaf again, briefed first with the report's path.
+- **`Thoroughness stop: remainder`.** Make the handover commit (§Commit) of what `dispatching.md` › Thoroughness levels commits; `walk check` then offers the leaf again, briefed first as that file states.
 - **`Thoroughness stop: split`.** Make the handover commit, then send the report's path to the consultant, which splits the leaf.
 - **Light gap**, an action the instructions already decide, however worded. Resume the agent once with it; refused again, name it in the commit line and brief it to the next boundary merger, never asking the user.
 
@@ -94,7 +94,7 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 - Start the `consultant` on first need, briefed with the plan's reference. Call it only where this skill sends it work, for a blocked report the issue does not answer, an issue no case fits or whose **Questions** stay open with issues waiting, or an architecture review the user asks for, in their words.
 - Send it the issues routed to it in tree order, a foreign one with its linked checkout path, naming the pool's free slots, at least one, and `no leaf in flight` when none is. When it returns, dispatch what it made ready, then resume it for the pending ones and those routed since.
 - Resume a blocked agent with what it settles, answering nothing from code yourself; batch what it returns for the user with its findings and recommendations.
-- Resume the same consultant, sending a blocked report at once where the client delivers messages to a running agent. Start a new one only when a segment closes or the hook refuses the resume, never on your estimate of its context, briefed as the first plus its last report's path.
+- Resume the same consultant, once it returns. Start a new one only when a segment closes or the hook refuses the resume, never on your estimate of its context, briefed as the first plus its last report's path.
 
 ## Agent limits
 

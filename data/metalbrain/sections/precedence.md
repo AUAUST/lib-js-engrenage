@@ -9,7 +9,7 @@ Weigh each statement by its basis, never by who made it: every view, the user's 
 
 - **Fact**: a statement holding were every decision reversed, with the source you checked it in; otherwise a lead. It binds within its scope; a finding disproving one: correct it where it is written, citing the finding, or report it to that text's owner.
 - **Lead**: an observation or marked suspicion naming where and when it was seen or what raised it, and what it bears on. Leads and other chat statements never bind: weigh them by what they cost and contribute, doubting one in proportion to what would build on it.
-- **Instruction**: binds within its scope, even against a finding on its premise, which you report as an instruction defect.
+- **Instruction**: binds within its scope, even against a finding on its premise, which you report as an instruction defect, a departure the Decision protocol admits aside.
 - **Decision**: a choice, contract or claimed fact with the checkable premise it rests on; act on it while that premise holds, without recomputing it. It names the user as its basis only when they asked for it, or approved your proposal when their preference was its only premise found; a fact the user supplied names them as its source only.
 - **Binding statement**: a chat statement framed as binding. Once its intent and scope are clear, confirmed when either is ambiguous, record it as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change; the framing alone never consents to one.
 - **Agreement**: covers only what its giver examined; silence is none.

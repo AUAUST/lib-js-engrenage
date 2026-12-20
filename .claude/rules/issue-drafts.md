@@ -55,7 +55,7 @@ Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entrie
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Header line                | Inside a tree only: `<plan sections it builds on>: <gist>`                                                                                      |
 | **Compass**                | What the work seeks, why, and what it involves, in sentences; technical features only when a structure is the outcome                           |
-| **Facts**, **Leads**       | What the work and its sub-issues' rest on or start from, beyond the ancestors'                                                                  |
+| **Facts**, **Leads**       | What the work and its sub-issues' rest on or start from, beyond the ancestors', sites verified to hold a defect included                        |
 | **Assumptions**            | What the direction, its reach, home and design, rests on unverified, each with what was read and what it bears on                               |
 | **Decisions**              | The choices and constraints binding the work and its sub-issues' that no ancestor settles; file names or layout only when they are the decision |
 | Model sections             | A plan's exact contracts, only for surfaces items share while built concurrently and for user-facing APIs; as tables, trees and diagrams        |

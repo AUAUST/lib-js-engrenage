@@ -11,16 +11,23 @@ Your skill's K, when set, caps the agents it counts in flight. Run agents side b
 What Writing › Transfer texts › Hold sets and the findings wanted back, never what the agent works out cheaply:
 
 - A fact only once verified at HEAD, with IDs and paths that exist; anything else as a lead.
-- No correction a report makes to an issue's assumption or decision before the issue records it, by its owner's rule.
+- No change to what its issue states, narrowing, extending or rewording it, a report's correction included: the issue records it first, by its owner's rule. None to what the agent's skill sets.
 - Each decision the work rests on, with its premise, unless the briefed issue or draft holds it.
 - No commit order your skill does not set, and no limit barring the agent records or report file.
 
 ## Thoroughness levels
 
 - **Level.** Your skill's; otherwise `standard` for work of unknown cause; otherwise `scoped` for a `trivial` issue, `standard` for another `complexity`, a brief's issues taking their highest, for effort too; otherwise the agent's default. Resuming, add one only with a task of its own.
-- **Briefs.** Dispatch each issue whose **Planning** and **Questions** are settled, never estimating its size: only an agent's stop splits an issue, into issues, and no brief names part of one. One brief names several issues, an `Issue:` line each in tree order, only when they route to one agent, are consecutive in tree order within one review boundary and one repository, are each ready alone, share an owner domain or build one on another, and provide no contract a leaf in flight outside the brief relies on; never withhold its agent's commits to review inside it. Work arising while an agent runs goes to your next dispatch.
-- **`Thoroughness stop: remainder`.** Commit its work as an ordinary `Towards` commit, holding it as `snap` on a branch only where it leaves code broken or meaningless; resume the agent only on a gate refusal. Your next dispatch of that role opens with that issue, the report's path and any `snap` branch holding its work, then the related ready issues Briefs admits.
+- **Briefs.** Dispatch each issue whose **Planning** and **Questions** are settled, never estimating its size: only an agent's stop splits an issue, into issues, and no brief names part of one. One brief names several issues, an `Issue:` line each in tree order, only when they route to one agent, are consecutive in tree order within one review boundary and one repository, are each ready alone, share an owner domain or build one on another, and provide no contract a leaf in flight outside the brief relies on; never withhold its agent's commits to review inside it.
+- **`Thoroughness stop: remainder`.** Never resume the agent. Commit what is coherent and passes the commit gate as an ordinary `Towards` commit. Leave the rest uncommitted, failing checks included, for your next dispatch to continue in the same checkout; commit it as `snap` on a branch only when that checkout must be clear first, as when your dispatches end or the next agent works in another, or when the partial work is meaningful and the commit helps understand what was done. Your next dispatch of that role opens with that issue, the report's path, the gaps your review found and where the rest is, then the related ready issues Briefs admits.
 - **`Thoroughness stop: split`.** Commit its work as for a remainder, then write the outcomes it lists as sub-issues of the stopped issue, from its findings (issue-drafts rule › Splits); work no issue holds, as whole outcomes for later briefs.
+
+## Running agents
+
+Let an agent you dispatched finish its brief, neither messaging nor stopping it: what arises meanwhile waits for its report, then goes to a resume or your next dispatch.
+
+- **You can name what of its work goes to waste unless it knows now.** Message it when you have no doubt of it; finding the message only probably right, propose it to the user and send nothing without their yes.
+- **The user limits dispatches or says what to do with an agent's results.** Apply it from the next dispatch or the report on, never to a running agent it does not name.
 
 ## Reports
 

@@ -32,7 +32,7 @@ Before judging a deviation, defeated premise, answer or architecture review, rea
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
   - **Scope stop.** Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
   - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the stopped issue, each with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**.
-  - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, for the walker to send its agent.
+  - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
   - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
   - **Structure check findings.** Fix them until `pnpm metalbrain planning issue check` passes.

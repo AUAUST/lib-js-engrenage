@@ -85,7 +85,7 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
   - **Scope stop.** Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
   - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the stopped issue, each with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**.
-  - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, for the walker to send its agent.
+  - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
   - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
   - **Structure check findings.** Fix them until `pnpm metalbrain planning issue check` passes.
@@ -142,7 +142,7 @@ Review the plan's structure by this file:
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. On reaching it or a first thoroughness warning, list what remains:
 
 - **All inside your task, or check failures your changes caused, each with its change decided.** Finish that list only.
-- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop: remainder` when your settled changes deliver an outcome what remains continues, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
+- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop: remainder` when what remains continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
 
 ### Report
 

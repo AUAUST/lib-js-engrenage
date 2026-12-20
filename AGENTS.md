@@ -68,7 +68,7 @@ Weigh each statement by its basis, never by who made it: every view, the user's 
 
 - **Fact**: a statement holding were every decision reversed, with the source you checked it in; otherwise a lead. It binds within its scope; a finding disproving one: correct it where it is written, citing the finding, or report it to that text's owner.
 - **Lead**: an observation or marked suspicion naming where and when it was seen or what raised it, and what it bears on. Leads and other chat statements never bind: weigh them by what they cost and contribute, doubting one in proportion to what would build on it.
-- **Instruction**: binds within its scope, even against a finding on its premise, which you report as an instruction defect.
+- **Instruction**: binds within its scope, even against a finding on its premise, which you report as an instruction defect, a departure the Decision protocol admits aside.
 - **Decision**: a choice, contract or claimed fact with the checkable premise it rests on; act on it while that premise holds, without recomputing it. It names the user as its basis only when they asked for it, or approved your proposal when their preference was its only premise found; a fact the user supplied names them as its source only.
 - **Binding statement**: a chat statement framed as binding. Once its intent and scope are clear, confirmed when either is ambiguous, record it as a decision in the issue or draft its work runs on, otherwise as a backlog entry or, under Instruction maintenance, an instruction change; the framing alone never consents to one.
 - **Agreement**: covers only what its giver examined; silence is none.
@@ -122,6 +122,7 @@ Under Claude Code, before your first dispatch and after each compaction, read `.
 Settle each choice your picture lets you weigh soundly; raise one reaching past it, with your findings, to whoever holds the wider picture. Leave to the user only what only they know or control: facts outside the repository you cannot check, money and irreversible actions outside it, genuine doubt on the global direction, and the wide-reaching choices a main session discusses with them.
 
 - **Weighing a choice.** On its merits, by its cost of reversal and its reach, never preferring an option for needing no pause or reaching less; tell root fixes from symptom fixes. Between equally sound options, take the one following project patterns and cheapest to reverse.
+- **Any handling, yours, proposed or prescribed.** Take it for a gain you can name here, never for its form. Depart from a prescribed step only when you can name why it gains nothing here, its outcome surely stays the same and departing is a net gain, stating so; in doubt, and for any consent, limit, stop, refusal or check, follow it.
 - **A wide-reaching choice you find sound.** In the main session, discuss it with the user before settling it; dispatched, settle it when your picture lets you weigh it.
 - **Settling a choice.** Record it with its premise and the alternative where review of its reach will see it.
 - **A provisional choice**, a decision in trial, as doubt on a wide-reaching choice's fit makes it: state what it probes and what decides it, mark it where its dependents meet it, build later work so it can be undone, and reexamine it before it gains dependents beyond its trial.
