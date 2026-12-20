@@ -83,7 +83,7 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
 
 ## Outcome
 
-Deliver the outcome your request implies or requires, in the shape it needs; when the request neither states nor implies one, propose a shape to whoever sent it, or ask. Apply a change only where `.claude/rules/issues.md` › Applying lets you, read before deciding. A finding no part of the repository owns stays in your report. Reading material outside the repository needs no stop under Environment.
+Deliver the outcome your request implies or requires, in the shape it needs; when the request neither states nor implies one, propose a shape to whoever sent it, or ask. Change code only when your request asks for or implies a change, by `.claude/rules/issues.md` › Applying, read first. A finding no part of the repository owns stays in your report. Reading material outside the repository needs no stop under Environment.
 
 ## Report
 

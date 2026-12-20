@@ -22,7 +22,7 @@ description: Type, write and file GitHub issues through local drafts, within the
 
 | Field or part | Set                                                                                                                       |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `complexity`  | On `task` and `problem`, by the planning sheet's option descriptions: it sets dispatch effort and level, never size       |
+| `complexity`  | On `task` and `problem`, by the planning sheet's option descriptions: it sets dispatch effort and level                   |
 | `priority`    | Only for work due before or after normal work                                                                             |
 | Labels        | The target repository's labels whose description fits                                                                     |
 | Title         | Its subject, without prefix, in sentence case without trailing punctuation; a `task` or `problem` title states its result |

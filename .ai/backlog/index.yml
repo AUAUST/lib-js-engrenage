@@ -122,7 +122,6 @@ claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
     - BL-4583ea
-    - BL-9cf930
 cli:
   purpose: Command definitions, registration and program runs.
   entries:

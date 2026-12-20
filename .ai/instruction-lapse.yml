@@ -36,19 +36,15 @@ taps:
   - {id: IL-5b2d38, at: 2026-11-30T14:54:14Z, note: "recurred as FR-dc4512: basic-regex alternation matched nothing"}
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-c53453: GNU 0,/re/ address no-op"}
   - {id: IL-5b2d38, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e77c57: sed -E with \\b matched nothing"}
-  - {id: IL-5c5a40, at: 2026-11-30T14:54:15Z, note: "recurred as FR-e3ec6b: leaf over standard, warning before first edit"}
   - {id: IL-da143d, at: 2026-11-30T18:53:51Z, note: "third writer round: Basis cell at 26 words, no friction recorded"}
-  - {id: IL-b68581, at: 2026-12-04T13:17:00Z, note: thoroughness-stop work left uncommitted}
   - {id: IL-6d6694, at: 2026-12-06T10:51:45Z, note: "instruction audit, echo of ======= labels"}
   - {id: IL-6d6694, at: 2026-12-06T10:57:38Z, note: "shape session, sed separator line"}
   - {id: IL-4b2d0e, at: 2026-12-11T09:57:22Z, note: lossy cuts in reduction pass}
-  - {id: IL-8393fd, at: 2026-12-19T16:31:29Z, note: briefed report file skipped by read-only gatherer}
-  - {id: IL-28d903, at: 2026-12-19T16:47:06Z, note: "all four writers of the instruction cut (W2a, W2b, W3, W4) stopped at the standard ceiling; the main session briefed each with ~10 sources plus lapse reports"}
   - {id: IL-9ec1ee, at: 2026-12-19T19:43:48Z, note: three commands}
   - {id: IL-0eb5f0, at: 2026-12-19T20:07:41Z, note: "gh issue view 1194, refused by the hook"}
   - {id: IL-0eb5f0, at: 2026-12-19T20:14:33Z, note: issue read through gh}
   - {id: IL-0eb5f0, at: 2026-12-19T20:16:22Z, note: "main session, shape start on 1194"}
-  - {id: IL-8393fd, at: 2026-12-20T12:25:54Z, note: report file skipped under read-only brief}
+  - {id: IL-6d6694, at: 2026-12-20T13:42:28Z, note: "instruction state review, echo separator"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -120,11 +116,6 @@ entries:
     happened: Dispatched a published leaf while its parent plan was claimed with open Questions; the hook refused on the ancestor Questions and Drafting blocker.
     expected: A leaf is dispatched only after its plan Questions are settled.
     created: 2026-11-30T14:53:37Z
-  - id: IL-9dc834
-    subject: ancestor sections the dispatch hook checks
-    happened: Shaped a tree so a leaf dispatches while its plan has open Questions; no instruction named which ancestor sections and blockers the hook checks, found by reading checkIssueReadiness.ts.
-    expected: The planning instructions state which ancestor sections gate a dispatch.
-    created: 2026-11-30T14:53:37Z
   - id: IL-dfa6d8
     subject: dispatch under plan with open Planning
     happened: Dispatched a ready item under a plan whose Planning section was open or held finished batches; the dispatch hook refused on the ancestor Planning.
@@ -134,16 +125,6 @@ entries:
     subject: dispatch right after claim
     happened: Claimed freshly published issues then dispatched a worker; the hook refused on the Drafting blocker and the issues were republished.
     expected: Issues are published, not left claimed, before a worker is dispatched.
-    created: 2026-11-30T14:53:38Z
-  - id: IL-bdf025
-    subject: walker stopped near done
-    happened: A worker stopped at its budget ceiling with only checks, changeset and a dependency removal left, the second near-done stop in one walk; the user had the walker finish it.
-    expected: A stop leaves work finishable within its budget, or the near-done remainder is finished.
-    created: 2026-11-30T14:53:38Z
-  - id: IL-a7b965
-    subject: parallel dispatch beyond K=1
-    happened: Ran a writer and a second worker beside a worker at K=1; the shared checkout broke config load and hooks for all and the user restored K=1.
-    expected: Parallel dispatch stays within the concurrency the user set.
     created: 2026-11-30T14:53:38Z
   - id: IL-6bf754
     subject: skill example rejected by GitHub
@@ -195,16 +176,6 @@ entries:
     happened: Claimed a tree from gh sub_issues numbers; a number was claimed for another repository sharing it.
     expected: Claims use the repository-qualified issue.
     created: 2026-11-30T14:53:42Z
-  - id: IL-5c5a40
-    subject: brief exceeding its thoroughness ceiling
-    happened: Briefed standard work too large for it (about 14 items in one brief, a leaf over standard); the agent hit a budget stop or warning and a second dispatch finished it.
-    expected: A brief holds work that fits its thoroughness level.
-    created: 2026-11-30T14:53:42Z
-  - id: IL-7bbf16
-    subject: handover commit refused while resume forbidden
-    happened: After a budget stop, the handover commit was refused by the gate while the skill forbids resuming the stopped agent; the user was asked.
-    expected: Instructions leave a stopped agent a committable handover.
-    created: 2026-11-30T14:53:43Z
   - id: IL-04e0cf
     subject: configuration changed as briefed
     happened: Edited .engrenage/word-caps.json to measured counts as briefed because sync only lowers caps, without reporting the configuration change apart.
@@ -260,16 +231,6 @@ entries:
     happened: writer stated in its report that dropping a decided clause was wrong, and recorded no instruction lapse
     expected: lapse recorded before the report
     created: 2026-11-30T18:43:53Z
-  - id: IL-4139f2
-    subject: word caps raised without decision
-    happened: "writer raised 18 word caps for #1107 though its issue records no user decision on caps"
-    expected: caps raised only where the user decided; otherwise sync failing on caps delivered
-    created: 2026-11-30T18:45:03Z
-  - id: IL-14e99a
-    subject: binding statement not recorded
-    happened: shape forwarded the user word-cap decision to the writer without recording it in the issue, so the reviewer could not see it
-    expected: decision recorded in the issue before forwarding
-    created: 2026-11-30T18:45:53Z
   - id: IL-c283cf
     subject: reported finding left unweighed
     happened: shape resumed the writer with the issue party test without weighing the writer finding that only would flag fact sources; review raised it again
@@ -350,21 +311,6 @@ entries:
     happened: worker killed processes by command-line pattern machine-wide
     expected: end only its own process, by PID or the tool timeout
     created: 2026-12-02T19:16:40Z
-  - id: IL-d37cef
-    subject: accept-only deviation sent to consultant
-    happened: "walk #1113: consultants 4, 5b, 7, 8b only accepted worker deviations, no issue or decision changed"
-    expected: walker accepts a deviation within the leaf Done when without a consultant run
-    created: 2026-12-02T19:56:17Z
-  - id: IL-ebd59f
-    subject: plan size estimate without basis
-    happened: 'shaper (session "Generalizing issue planning tool") sized plan #1113: domain ~150-250 lines, guard ~20 lines; read alone landed +1120 source, guard ~+1230'
-    expected: size estimate derived from a measured basis, or none
-    created: 2026-12-02T19:56:18Z
-  - id: IL-6a95ee
-    subject: deviation from a settled decision accepted
-    happened: "shape session committed #1136 work whose config-per-run placement departed from Decision 2 without revising or applying it"
-    expected: review checks landed work against the issue Decisions and resumes or raises the gap before commit
-    created: 2026-12-03T17:59:01Z
   - id: IL-a1916b
     subject: merged a suggested duplicate unchecked
     happened: ran the merge friction add printed; FR-f8b6a2 recorded another subject
@@ -375,31 +321,16 @@ entries:
     happened: "dispatched a worker for #1142, a Problem without Fix"
     expected: debugger for wrong behavior within the Compass
     created: 2026-12-04T10:48:36Z
-  - id: IL-b68581
-    subject: thoroughness stop leaves failing tree
-    happened: "#1141 stop left an uncommitted tree failing tests; the commit gate refuses it, so the successor continues it uncommitted"
-    expected: a stated path for a stopped agent whose work cannot pass the commit gate
-    created: 2026-12-04T11:37:55Z
   - id: IL-29ebd4
     subject: hint request read as a feature
     happened: "asked for a codemod hint for interscript #180; proposed an engrenage command, then wrote and trialled a script"
     expected: a short throwaway-script hint on the issue, nothing built or tested
     created: 2026-12-04T12:26:25Z
-  - id: IL-2b6386
-    subject: mid-run brief extension
-    happened: main session forwarded a new requirement to a running worker
-    expected: worker finishes its brief; new requirement committed and dispatched after
-    created: 2026-12-04T13:53:01Z
   - id: IL-b2ba39
     subject: unverified gatherer premise relayed
     happened: relayed that no effect level means import side effects, missing the evaluation dimension
     expected: check the effect model definitions before concluding and filing
     created: 2026-12-04T20:53:33Z
-  - id: IL-8393fd
-    subject: gatherer report file
-    happened: gatherer returned its report as final message, skipping the briefed Report path
-    expected: report written at the briefed path
-    created: 2026-12-05T20:58:16Z
   - id: IL-dd31d9
     subject: issue left open past its Done when
     happened: "debugger session committed a fix meeting #1169 Done when as Towards, kept it open for causes it then filed as follow-ups #1170 #1171"
@@ -460,11 +391,6 @@ entries:
     happened: listed issues with gh issue list and gh api, hook denied twice
     expected: reach issues through metalbrain planning issue commands
     created: 2026-12-17T11:33:48Z
-  - id: IL-28d903
-    subject: writer brief past one agent's worth
-    happened: brief asked to halve 7347 words over 10 sources plus four lapse groups; standard ceiling reached at a 9% cut
-    expected: brief sized to one agent's worth, the cut split by source
-    created: 2026-12-19T16:46:54Z
   - id: IL-37a9f3
     subject: halving cut by rephrasing
     happened: writer W1 rewrote sections twice, keeping each rule; main fell 6667 to 5624 only
@@ -490,18 +416,3 @@ entries:
     happened: Ran planning issue view, a command that does not exist, instead of reading the parent help first.
     expected: Command names come from --help.
     created: 2026-12-19T20:45:23Z
-  - id: IL-d97168
-    subject: redirected a running agent unasked
-    happened: The user said to record non-bug findings once the merger comes back; I messaged the running merger to stop its reductions, cutting its review short.
-    expected: An instruction on what to do with an agent's results applies after its report; the running agent is left to finish its brief.
-    created: 2026-12-19T20:53:55Z
-  - id: IL-6a462e
-    subject: always-loaded rules moved to uncapped files
-    happened: main session proposed placing new start-needed prose in uncapped include files to keep word caps
-    expected: cut and replace first, then raise a cap with its named reason
-    created: 2026-12-20T12:53:31Z
-  - id: IL-782fef
-    subject: item reach stated as file lists
-    happened: analyser proposed each item Context list its sites and files
-    expected: reach weighed at domain and pattern level, never by reading down to files
-    created: 2026-12-20T12:53:32Z

@@ -1789,3 +1789,8 @@ entries:
     tried: grep -E with bounded .{0,200} context around an alternation on JSONL
     stopped: grep aborts with regex_error; used jq match() instead
     created: 2026-12-20T13:07:27Z
+  - id: FR-ba7138
+    subject: shell working directory after cd
+    tried: edit script with repository-relative paths after an earlier call had moved into data/metalbrain
+    stopped: paths not found; reran from the repository root
+    created: 2026-12-20T13:45:01Z

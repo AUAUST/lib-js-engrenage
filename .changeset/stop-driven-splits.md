@@ -11,4 +11,5 @@
 - Change instruction writers to cut and replace before raising a word cap, raising one only for growth whose need they name, never moving rules every run needs into supporting files
 - Change dispatchers to leave running agents alone, messaging one only when they can name what of its work would go to waste otherwise, and to change an issue before briefing anything it does not state
 - Change every agent to weigh any handling by a gain it can name, departing from a prescribed step only when its outcome stays the same
+- Change reviews to check the code against the issue's and plan's decisions, and analysers to change code only when their request asks for or implies it
 - Change the worker, debugger, walking, planning, writer, merger, analyser and gatherer roles to load up to about 200 more words at start, and main sessions about 60

@@ -10,14 +10,14 @@ A foreign leaf runs, is reviewed and is committed in its linked checkout (walkin
 
 ## Walk start
 
-Before the first foreign dispatch, extending walking §Stops and restarts:
+Before the first foreign dispatch, extending walking §Holds, stops and restarts:
 
 1. Start each linked checkout holding a leaf of the tree by `linked-checkouts.md` › Starting, with the walk's hold branches; autonomous, set its leaves aside instead of asking for its branch.
 2. Its `HEAD` starts its first review range.
 
 ## Dispatch
 
-- **Start and resume.** By `linked-checkouts.md` › Dispatch, with the brief walking §Dispatching or the merging skill's §Brief sets, `--agent` `worker`, `debugger` or `merger`, and the effort walking §Handling table gives.
+- **Start and resume.** By `linked-checkouts.md` › Dispatch, with the brief walking §Dispatching or the merging skill's §Review sets, `--agent` `worker`, `debugger` or `merger`, and the effort walking §Handling table gives.
 - **Denied tools.** Each a light gap a permission refused: name it in the commit line.
 
 ## Commit

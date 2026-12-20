@@ -20,7 +20,7 @@ Before the first dispatch there, report its branch and uncommitted files and lis
 
 ## Review and commit
 
-Review with `git -C <checkout> diff` from the base. Commit by `worktree-dispatch.md` › Committing work, step 2, each git command as `git -C <checkout>`, closing only that repository's issues.
+Review with `git -C <checkout> diff` from the base. Commit by `worktree-dispatch.md` › Committing work, steps 2 and 3, each git command as `git -C <checkout>`, closing only that repository's issues.
 
 ## Holding and dropping
 

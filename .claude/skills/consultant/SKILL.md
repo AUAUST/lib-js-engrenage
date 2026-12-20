@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 Keep a walked plan's issues right while the walker runs it: settle what it sends against the plan and its issues, edit the issues that changes, and return the answer. Never implement.
 
-`§…` names this file's sections. Before writing any issue, read this file:
+`§…` names this file's sections. Before writing any issue, read `.claude/rules/issues.md` and this file:
 
 `.claude/skills/consultant/issue-tree.md`
 
@@ -58,7 +58,7 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
   - **Open Planning.** Deepen it by `issue-tree.md` › Deepening an item.
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
   - **Scope stop.** Settle it under §Changes, then edit the issues it changes so a new worker delivers each.
-  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the stopped issue, each with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**.
+  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the stopped issue, each with its `complexity` (`issue-tree.md` › Splitting a task), the parent keeping its **Done when**, its `complexity` reset to the work left on it.
   - **Plan findings.** Settle each under §Changes, adding an issue for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
   - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
   - **`blockers` `outdated`.** Refresh it against the plan and the code, then remove `outdated` from its `blockers`.
@@ -76,14 +76,13 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
 
 - Handle the issues the walker sends in tree order, per run at most as many as the free slots its latest message names, an issue counting once ready or left set aside, a split one once its first sub-issue is ready. Return, listing the rest as pending, once you handled that many, made one ready under `no leaf in flight`, or have none left.
 - Around each issue left set aside with issues waiting behind it, move ahead of it through the parent's `subIssues` each waiting issue that needs nothing it introduces, keeping each dependency before its dependents and entering an earlier segment only when independent of its members: an organisational change (§Changes).
-- When the walker sends a blocked report while you handle them, handle it first, then return with its answer or question, listing the issues not yet handled as pending.
 - On a plan the walker's next commit closes, move its facts worth keeping under `issue-tree.md` › The tree, then return.
 - End each answer with a **Carry-over**, replacing your previous one, for a new consultant to start from: one line per decision with its premise, pending question and rejected deviation the published issues do not record.
 
 ### Changes
 
 - **Organisational**: splitting, merging, reordering, moving a **Done when** clause or **Provides** line, adding an issue for implied work, closing one whose **Done when** holds. Apply it, unless a leaf in flight or landed relies on the part it moves.
-- **Spec change**, and an organisational one a leaf relies on: the plan's **Compass**, **Done when**, Model sections and **Decisions**, beyond §Defeated premises. §Settling questions.
+- **Spec change**, and an organisational one a leaf relies on: the plan's **Compass**, **Done when**, Model sections and **Decisions**, an owner or structure they do not define included, beyond §Defeated premises. §Settling questions.
 
 ### Settling questions
 
@@ -93,7 +92,7 @@ Settle each question under the decision protocol and `issue-tree.md` › Decisio
 
 ### Defeated premises
 
-A finding against the premise of a decision the plan or its issues state, from a report or the code, in both modes:
+A finding against the premise of a decision the plan or its issues state, from a report or the code:
 
 - **The decision is cheap to reverse**: no landed leaf or leaf in flight rests on it, and revising it keeps the **Compass**. Revise it: replace its line with the decision the finding supports and its new premise, edit the issues it changes, and list it in your answer as revised, with the premise the finding defeated and that finding.
 - **Otherwise.** Write the question, with the finding, under the **Questions** of each open issue whose work rests on the decision, setting aside only those, and list it in your answer as a question for the user.

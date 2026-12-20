@@ -27,7 +27,9 @@ The working branch: the main checkout's branch your skill commits to. An agent's
 
 ## Dropping work
 
-1. Run `pnpm metalbrain <log> list` for each agent log in the agent's checkout, on its hold branch when held, and keep the output.
+Hold work continuing a remainder first (§Holding work), so its predecessor's part is kept.
+
+1. Run `pnpm metalbrain <log> list` for each agent log and the backlog in the agent's checkout, on its hold branch when held, and keep the output.
 2. Return the main checkout to the working branch as it stood before the agent:
    - **Main checkout.** Held, switch back; otherwise discard the agent's uncommitted files but its reports, and `git revert --no-edit <dispatch base>..HEAD` its commits: auto mode denies a reset past commits no other branch holds. Held, `git reset --keep <dispatch base>` instead.
    - **Worktree.** Discard the applied rest by path, `git reset --keep` before its cherry-picks, move its unconsumed reports into `.ai/reports/`, then remove the worktree with `--force`.
