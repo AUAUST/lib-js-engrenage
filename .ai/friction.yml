@@ -131,6 +131,8 @@ taps:
   - {id: FR-10397a, at: 2026-12-19T19:43:46Z, note: src/foundation/references}
   - {id: FR-a8c97b, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
   - {id: FR-98ed18, at: 2026-12-19T20:45:20Z, note: same abort on a data/*.md argument and an --include glob}
+  - {id: FR-98ed18, at: 2026-12-20T12:26:59Z, note: zsh glob in grep --include}
+  - {id: FR-422ce4, at: 2026-12-20T12:28:26Z, note: thoroughness hook level misread}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1777,3 +1779,8 @@ entries:
     tried: splitting a file list with a zsh parameter flag at the end of a long edit command
     stopped: the hook refused the whole command; resent it through xargs
     created: 2026-12-19T20:26:11Z
+  - id: FR-422ce4
+    subject: thoroughness hook level mismatch
+    tried: "analyser briefed Thoroughness: standard on its first line"
+    stopped: hook warned at the scoped 80000 limit; treated as first warning, finished the report only
+    created: 2026-12-20T12:27:20Z
