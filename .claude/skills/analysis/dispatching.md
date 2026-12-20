@@ -20,7 +20,7 @@ Report: <path>
 Thoroughness: <level>
 ```
 
-Then what Writing › Transfer texts › Hold sets and the findings wanted back, never what the agent works out cheaply:
+Then what Writing › Transfer texts sets and the findings wanted back, never what the agent works out cheaply:
 
 - A fact only once verified at HEAD, with IDs and paths that exist; anything else as a lead.
 - No change to what its issue states, narrowing, extending or rewording it, a report's correction included: the issue records it first, by its owner's rule. None to what the agent's skill sets.

@@ -403,3 +403,26 @@ entries:
       - data/metalbrain/skills/walking.md
     want: walk check and the planning check name a writer for such an item, so walks need no title convention
     created: 2026-12-20T14:13:02Z
+  - id: BL-a65adb
+    title: Which rule groups to drop to reach half the word caps of 0601499a5
+    sites:
+      - data/metalbrain/rules/agent-records.md
+      - data/metalbrain/sections
+      - data/metalbrain/shared/design.md
+    why: Rewording alone left every role about 900 to 1650 words over the target on 2026-12-20
+    want: The user keeps the target and picks groups, or retires it
+    leads:
+      - "Reduction writer, 2026-12-20: Prior art and formats saves about 95 words per role, with no recorded lapse against dropping it"
+      - "Reduction writer, 2026-12-20: Cost and New structure in design.md save about 180 words in seven roles, with no recorded lapse"
+      - "Reduction writer, 2026-12-20: Shell saves about 140 words per role once hooks refuse every trap; unquoted globs still reach zsh (IL-9ec1ee)"
+      - "Reduction writer, 2026-12-20: target needs agent-records and Precedence cut to about 120 words each, against IL-2fa194, IL-da143d, IL-c283cf, IL-8cc30e"
+    created: 2026-12-20T14:39:17Z
+  - id: BL-edb9fb
+    title: Main-session files of the analysis and debugging skills mostly repeat Implementation › Delegation
+    sites:
+      - data/metalbrain/skills/analysis/main-session.md
+      - data/metalbrain/skills/debugging/main-session.md
+    want: Both files gone, every project still reaching dispatching.md
+    facts:
+      - The Analysis section names only the shape skill copy of dispatching.md, where that file exists (data/metalbrain/sections/analysis.md)
+    created: 2026-12-20T14:39:20Z
