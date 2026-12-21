@@ -1,6 +1,6 @@
 import { relative } from "node:path";
 
-import { listPrograms } from "#nexus/cli";
+import { listPrograms } from "#nexus/discovery";
 import { resolveScriptsLayout } from "#tools/nexus/operations/resolveScriptsLayout.ts";
 import type { LoadedConfig } from "#project/config";
 import type { SetScript } from "#project/package/ports";

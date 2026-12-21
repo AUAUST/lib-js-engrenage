@@ -6,7 +6,7 @@ import {
   tableEntry,
   type TableEntry,
   type TableRow,
-} from "#nexus/reports";
+} from "#nexus/entries";
 
 function findParent(
   entry: PerformanceEntry,

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { launch } from "#nexus/cli/launch";
+import { launch } from "#nexus/defaults/launch";
 
 // @debt a hook whose program fails to load exits 1 instead of failing open with a message, since the failure handler runs only once the program loads
 await launch(async () => {

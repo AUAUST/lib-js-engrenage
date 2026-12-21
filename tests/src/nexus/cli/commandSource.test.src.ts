@@ -6,7 +6,6 @@ import {
   commandMount,
   commandSource,
   program as declareProgram,
-  directorySource,
   option,
   type CommandDeclaration,
   type CommandEntry,
@@ -14,6 +13,7 @@ import {
   type Source,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { directorySource } from "#nexus/discovery";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 
@@ -37,10 +37,10 @@ function createLoader(...commands: CommandDeclaration[]) {
 }
 
 function runRoot(root: CommandDeclaration, ...args: string[]) {
-  return runProgram(
-    declareProgram({ root, scenarios: getReporter().scenarios }),
-    ["node", "program", ...args],
-  );
+  return runProgram(declareProgram({ root }), {
+    output: getReporter().output,
+    argv: ["node", "program", ...args],
+  });
 }
 
 function run(
@@ -568,9 +568,8 @@ describe("directory sources", () => {
             mounted,
           ],
         }),
-        scenarios: getReporter().scenarios,
       }),
-      ["node", "program", "x"],
+      { output: getReporter().output, argv: ["node", "program", "x"] },
     );
 
     expect(loads).toBe(0);

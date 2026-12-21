@@ -2,8 +2,9 @@ import { join } from "@auaust/toolkit/array";
 import { isError } from "@auaust/toolkit/error";
 
 import { describeError } from "#nexus/cli/utils/describeError.ts";
-import { stackEntry, type Reporter } from "#nexus/reports";
+import { stackEntry } from "#nexus/entries";
 import type { FailureDescriber } from "#nexus/cli/types";
+import type { Reporter } from "#nexus/reports";
 
 /**
  * Reports a failed run's error with its causes, led by `explanation` when one is

@@ -23,14 +23,14 @@ export async function runDefinition(
   await withRunContext(
     createRunScope(reporter, controller.signal),
     async () => {
-      const resolution = await resolveRun(declared, args);
+      const resolution = await resolveRun(declared, args, reporter);
 
       const invocations = resolution.kind === "chain"
         ? resolution.invocations
         : [resolution];
 
       for (const invocation of invocations) {
-        await executeProgram(declared, invocation);
+        await executeProgram(declared, invocation, reporter);
       }
     },
   );

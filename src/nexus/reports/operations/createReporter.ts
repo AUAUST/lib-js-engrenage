@@ -1,7 +1,11 @@
-import { completionEntry } from "#nexus/reports/utils/completionEntry.ts";
-import { toReportEntry } from "#nexus/reports/utils/toReportEntry.ts";
+import {
+  completionEntry,
+  toReportEntry,
+  type Report,
+  type ReportData,
+  type ReportText,
+} from "#nexus/entries";
 import type { Printer, Reporter } from "#nexus/reports/ports";
-import type { Report, ReportData, ReportText } from "#nexus/reports/types";
 
 /**
  * Creates a reporter handing each report to `printer` as an entry.

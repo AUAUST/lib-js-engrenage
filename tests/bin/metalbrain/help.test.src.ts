@@ -1,6 +1,7 @@
 import { expect, test, vi } from "vitest";
 
 import { CommandUsageError, program, runProgram } from "#nexus/cli";
+import { scenarioOutput } from "#nexus/scenarios";
 
 import metalbrain from "#bin/metalbrain";
 
@@ -9,11 +10,11 @@ test("help of an unknown command in a group names it and the group", async () =>
 
   const onError = vi.fn();
 
-  await runProgram(
-    program({ root: metalbrain }),
-    ["node", "metalbrain", "help", "backlog", "nope"],
-    { onError },
-  );
+  await runProgram(program({ root: metalbrain }), {
+    output: scenarioOutput(),
+    argv: ["node", "metalbrain", "help", "backlog", "nope"],
+    onError,
+  });
 
   expect(onError).toHaveBeenCalledWith(
     new CommandUsageError("unknown command 'nope' in 'metalbrain backlog'"),

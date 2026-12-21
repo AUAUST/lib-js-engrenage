@@ -1,4 +1,5 @@
-import { commandSource, directorySource, type CommandSource } from "#nexus/cli";
+import { commandSource, type CommandSource } from "#nexus/cli";
+import { directorySource } from "#nexus/discovery";
 import { loadRunConfig } from "#tools/nexus/operations/loadRunConfig.ts";
 import { resolveScriptsLayout } from "#tools/nexus/operations/resolveScriptsLayout.ts";
 

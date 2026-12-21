@@ -29,10 +29,10 @@ function createProject() {
 async function run(...args: string[]) {
   const reporter = createTestReporter();
 
-  await runProgram(
-    program({ root: metalbrain, scenarios: reporter.scenarios }),
-    ["node", "metalbrain", ...args],
-  );
+  await runProgram(program({ root: metalbrain }), {
+    output: reporter.output,
+    argv: ["node", "metalbrain", ...args],
+  });
 
   return reporter.messages.map(({ text }) => text).join("\n");
 }

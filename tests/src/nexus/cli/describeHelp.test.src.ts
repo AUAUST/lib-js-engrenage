@@ -21,7 +21,7 @@ import { createRunScope } from "#tests/helpers/createRunScope.ts";
 
 import metalbrain from "#bin/metalbrain";
 
-const scenarios = { agent: vi.fn(), json: vi.fn() };
+const output = { scenarios: ["agent", "json"] };
 
 function createLogs(load: () => Promise<() => void>) {
   const add = command({
@@ -63,7 +63,7 @@ function createLogs(load: () => Promise<() => void>) {
 }
 
 async function readContract(declared: ProgramDeclaration, ...args: string[]) {
-  const resolution = await resolveInvocation(declared, args);
+  const resolution = await resolveInvocation(declared, args, { output });
 
   if (resolution.kind !== "help") {
     throw new Error(`${args.join(" ")} requests no help`);
@@ -73,6 +73,7 @@ async function readContract(declared: ProgramDeclaration, ...args: string[]) {
     createRunScope(createReporter({ print() {} })),
     () => {
       return describeHelp(declared, resolution, {
+        output,
         listPlumbing: resolution.runOptions.plumbing === true,
       });
     },
@@ -117,17 +118,14 @@ async function printHumanHelp(
 }
 
 function resolve(root: CommandDeclaration, ...args: string[]) {
-  return resolveInvocation(program({ root, scenarios }), args);
+  return resolveInvocation(program({ root }), args, { output });
 }
 
 describe("describeHelp", () => {
   test("lists each declaration once with every path mounting it, sibling groups folded and loaded options under their paths, loading no action", async () => {
     const load = vi.fn<() => Promise<() => void>>();
 
-    const help = await printHelp(
-      program({ root: createLogs(load), scenarios }),
-      "help",
-    );
+    const help = await printHelp(program({ root: createLogs(load) }), "help");
 
     expect(help).toContain("{friction,missing,pending} <command>");
     expect(help).toContain("{friction,missing} tap (aliases: t)");
@@ -145,7 +143,7 @@ describe("describeHelp", () => {
   });
 
   test("renders the help of a path as its --help does, through aliases", async () => {
-    const declared = program({ root: createLogs(vi.fn()), scenarios });
+    const declared = program({ root: createLogs(vi.fn()) });
 
     const help = await printHelp(declared, "help", "friction", "t");
 
@@ -178,7 +176,7 @@ describe("describeHelp", () => {
 
   test("prints a person a tree per command, its arguments and options as fields and its run options folded", async () => {
     const help = await printHumanHelp(
-      program({ root: createLogs(vi.fn()), scenarios }),
+      program({ root: createLogs(vi.fn()) }),
       "friction",
       "add",
       "--help",
@@ -205,7 +203,7 @@ describe("describeHelp", () => {
 
   test("lists the run options in full with the usage legend at the program's root", async () => {
     const help = await printHumanHelp(
-      program({ root: createLogs(vi.fn()), scenarios }),
+      program({ root: createLogs(vi.fn()) }),
       "--help",
     );
 
@@ -250,7 +248,6 @@ describe("describeHelp", () => {
           }),
         ],
       }),
-      scenarios,
     });
 
     expect(await printHelp(declared, "build", "--help")).toMatch(
@@ -320,10 +317,16 @@ describe("resolveInvocation", () => {
       ],
     });
 
-    const { contract, failures } = await describeHelp(program({ root }), {
-      path: [],
-      declaration: root,
-    });
+    const { contract, failures } = await describeHelp(
+      program({ root }),
+      {
+        path: [],
+        declaration: root,
+      },
+      {
+        output,
+      },
+    );
 
     expect(renderDenseEntry(helpEntry(contract)).join("\n")).toMatch(
       /^x \[options\]\n {2}--kept$/mu,

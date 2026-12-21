@@ -4,6 +4,7 @@ export { detectScenario } from "#nexus/scenarios/operations/detectScenario.ts";
 export { loadScenarioPrinter } from "#nexus/scenarios/operations/loadScenarioPrinter.ts";
 export { nexusDetectors } from "#nexus/scenarios/operations/nexusDetectors.ts";
 export { nexusScenarios } from "#nexus/scenarios/operations/nexusScenarios.ts";
+export { scenarioOutput } from "#nexus/scenarios/operations/scenarioOutput.ts";
 // @end
 
 // @barrel types

@@ -1,6 +1,6 @@
 import { join } from "@auaust/toolkit/array";
 
-import { dataEntry, tableEntry, type DataEntry } from "#nexus/reports";
+import { dataEntry, tableEntry, type DataEntry } from "#nexus/entries";
 import type { HelpUnavailable } from "#nexus/cli/types";
 
 /**

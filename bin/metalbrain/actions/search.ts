@@ -9,12 +9,8 @@ import {
   type RecordPeriod,
   type RecordQuery,
 } from "#metalbrain/records";
-import {
-  CommandUsageError,
-  getRunContext,
-  lineEntry,
-  type ReportContent,
-} from "#nexus/cli";
+import { CommandUsageError, getRunContext } from "#nexus/cli";
+import { lineEntry, type ReportContent } from "#nexus/reports";
 import { loadRunConfig } from "#tools/nexus";
 import type { Filesystem } from "#foundation/filesystem";
 

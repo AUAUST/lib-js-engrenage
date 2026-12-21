@@ -1,5 +1,5 @@
 import { join } from "@auaust/toolkit/array";
-import { defined, freeze, keys } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
@@ -17,6 +17,7 @@ import type {
   RunOptionValues,
   RunResolution,
 } from "#nexus/cli/types";
+import type { Output } from "#nexus/scenarios";
 
 /**
  * Records in `given` the run options `values` sets, adding to `errors` each one
@@ -65,13 +66,14 @@ function agreeRunOptions(
 async function measureInvocation(
   program: ProgramDeclaration,
   args: readonly string[],
+  output: Pick<Output, "scenarios">,
   position: number,
 ): Promise<Resolution> {
   const scope = `invocation ${position}`;
   const start = performance.now();
 
   try {
-    return await resolveInvocation(program, args, { scope });
+    return await resolveInvocation(program, args, { output, scope });
   } finally {
     performance.measure(scope, { start, end: performance.now() });
   }
@@ -137,14 +139,15 @@ function checkChainable(
 export async function resolveRun(
   program: ProgramDeclaration,
   args: readonly string[],
+  { output }: { output: Pick<Output, "scenarios"> },
 ): Promise<RunResolution> {
   const split = splitInvocations(args);
 
   const resolutions = await Promise.all(
     split.map((invocation, index) => {
       return split.length === 1
-        ? resolveInvocation(program, invocation)
-        : measureInvocation(program, invocation, index + 1);
+        ? resolveInvocation(program, invocation, { output })
+        : measureInvocation(program, invocation, output, index + 1);
     }),
   );
 
@@ -158,7 +161,7 @@ export async function resolveRun(
     return first;
   }
 
-  const runOptions = createRunOptions(keys(program.scenarios));
+  const runOptions = createRunOptions(output.scenarios);
   const given = new Map<OptionDeclaration, unknown>();
   const errors: CommandUsageError[] = [];
   const invocations: Extract<Resolution, { kind: "invocation" }>[] = [];

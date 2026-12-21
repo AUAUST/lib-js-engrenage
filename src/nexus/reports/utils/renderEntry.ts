@@ -1,15 +1,15 @@
 import { assemble } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 
-import { formatDuration } from "#nexus/reports/utils/formatDuration.ts";
+import {
+  formatDuration,
+  type ReportEntry,
+  type TableEntry,
+  type TreeNode,
+} from "#nexus/entries";
 import { listChildNodes } from "#nexus/reports/utils/listChildNodes.ts";
 import { readReportText } from "#nexus/reports/utils/readReportText.ts";
-import type {
-  EntryPainter,
-  ReportEntry,
-  TableEntry,
-  TreeNode,
-} from "#nexus/reports/types";
+import type { EntryPainter } from "#nexus/reports/types";
 
 const indent = "  ";
 

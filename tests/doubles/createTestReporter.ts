@@ -3,6 +3,8 @@ import {
   nexusScenarios,
   readReportText,
   renderDenseEntry,
+  scenarioOutput,
+  type Output,
   type Printer,
   type ReportData,
   type ReportEntry,
@@ -37,6 +39,7 @@ function readData(entry: ReportEntry): ReportData | undefined {
 
 export function createTestReporter(): Reporter & {
   readonly printer: Printer;
+  readonly output: Output;
   readonly scenarios: ScenarioPrinters;
   readonly entries: readonly ReportEntry[];
   readonly messages: readonly ReportedMessage[];
@@ -68,12 +71,15 @@ export function createTestReporter(): Reporter & {
     },
   };
 
+  const scenarios = mapValues(nexusScenarios, () => {
+    return () => printer;
+  });
+
   return {
     ...createReporter(printer),
     printer,
-    scenarios: mapValues(nexusScenarios, () => {
-      return () => printer;
-    }),
+    output: scenarioOutput({ scenarios }),
+    scenarios,
     entries,
     messages,
     warnings,

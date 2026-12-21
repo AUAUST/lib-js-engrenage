@@ -3,12 +3,10 @@ export { command } from "#nexus/cli/operations/command.ts";
 export { commandMount } from "#nexus/cli/operations/commandMount.ts";
 export { commandSource } from "#nexus/cli/operations/commandSource.ts";
 export { describeHelp } from "#nexus/cli/operations/describeHelp.ts";
-export { directorySource } from "#nexus/cli/operations/directorySource.ts";
 export { findRunContext } from "#nexus/cli/operations/findRunContext.ts";
 export { forwardingCommand } from "#nexus/cli/operations/forwardingCommand.ts";
 export { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
 export { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment.ts";
-export { listPrograms } from "#nexus/cli/operations/listPrograms.ts";
 export { option } from "#nexus/cli/operations/option.ts";
 export { program } from "#nexus/cli/operations/program.ts";
 export { reportCommandError } from "#nexus/cli/operations/reportCommandError.ts";
@@ -55,64 +53,10 @@ export { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
 export type * from "#nexus/cli/types";
 // @end
 
-export { launch, type ProgramLaunch } from "#nexus/cli/launch";
-
-export {
-  completionEntry,
-  createReporter,
-  dataEntry,
-  densePrinter,
-  lineEntry,
-  listEntry,
-  readReportText,
-  renderDenseEntry,
-  stackEntry,
-  styled,
-  tableEntry,
-  titleEntry,
-  treeEntry,
-} from "#nexus/reports";
-
-export {
-  detectPrinter,
-  nexusDetectors,
-  nexusScenarios,
-} from "#nexus/scenarios";
-
-export type {
-  CompletionEntry,
-  DataEntry,
-  LineEntry,
-  ListEntry,
-  Printer,
-  Report,
-  ReportContent,
-  ReportData,
-  ReportEntry,
-  Reporter,
-  ReportKind,
-  ReportSpan,
-  ReportText,
-  SpanStyle,
-  StackEntry,
-  StyledSpan,
-  TableColumn,
-  TableEntry,
-  TableRow,
-  TitleEntry,
-  TreeEntry,
-  TreeNode,
-} from "#nexus/reports";
-
-export type {
-  PrinterLoader,
-  ScenarioDetector,
-  ScenarioPrinters,
-} from "#nexus/scenarios";
-
 // @barrel factories
 export { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts";
 export { createCommandMemory } from "#nexus/cli/factories/createCommandMemory.ts";
+export { createPendingReporter } from "#nexus/cli/factories/createPendingReporter.ts";
 export { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
 export { createSourceReader } from "#nexus/cli/factories/createSourceReader.ts";
 export { createStepReader } from "#nexus/cli/factories/createStepReader.ts";

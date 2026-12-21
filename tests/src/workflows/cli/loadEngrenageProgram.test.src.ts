@@ -15,7 +15,7 @@ const execute = promisify(execFile);
 
 const surfaces = {
   nexus: import.meta.resolve("#nexus/cli"),
-  launch: import.meta.resolve("#nexus/cli/launch"),
+  launch: import.meta.resolve("#nexus/defaults/launch"),
   workflows: import.meta.resolve("#workflows/cli"),
 };
 

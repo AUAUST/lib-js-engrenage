@@ -14,23 +14,27 @@ export { filterReports } from "#nexus/reports/operations/filterReports.ts";
 // @end
 
 // @barrel utils
-export { completionEntry } from "#nexus/reports/utils/completionEntry.ts";
-export { dataEntry } from "#nexus/reports/utils/dataEntry.ts";
-export { formatDuration } from "#nexus/reports/utils/formatDuration.ts";
 export { formatReportTime } from "#nexus/reports/utils/formatReportTime.ts";
 export { isReportShown } from "#nexus/reports/utils/isReportShown.ts";
-export { lineEntry } from "#nexus/reports/utils/lineEntry.ts";
 export { listChildNodes } from "#nexus/reports/utils/listChildNodes.ts";
-export { listEntry } from "#nexus/reports/utils/listEntry.ts";
 export { readReportText } from "#nexus/reports/utils/readReportText.ts";
 export { renderDenseEntry } from "#nexus/reports/utils/renderDenseEntry.ts";
 export { renderEntry } from "#nexus/reports/utils/renderEntry.ts";
 export { splitCodeSpans } from "#nexus/reports/utils/splitCodeSpans.ts";
-export { stackEntry } from "#nexus/reports/utils/stackEntry.ts";
-export { styled } from "#nexus/reports/utils/styled.ts";
-export { tableEntry } from "#nexus/reports/utils/tableEntry.ts";
-export { titleEntry } from "#nexus/reports/utils/titleEntry.ts";
-export { toReportEntry } from "#nexus/reports/utils/toReportEntry.ts";
-export { treeEntry } from "#nexus/reports/utils/treeEntry.ts";
 export { wrapReportText } from "#nexus/reports/utils/wrapReportText.ts";
 // @end
+
+export {
+  completionEntry,
+  dataEntry,
+  formatDuration,
+  lineEntry,
+  listEntry,
+  stackEntry,
+  styled,
+  tableEntry,
+  titleEntry,
+  treeEntry,
+} from "#nexus/entries";
+
+export type * from "#nexus/entries";

@@ -4,6 +4,7 @@ import { defined } from "@auaust/toolkit/object";
 
 import { program } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { scenarioOutput } from "#nexus/scenarios";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -165,11 +166,11 @@ describe("defineToolCommand", () => {
 
     const controller = new AbortController();
 
-    const running = runProgram(
-      program({ root: commands.fake }),
-      ["node", "fake"],
-      { signal: controller.signal },
-    );
+    const running = runProgram(program({ root: commands.fake }), {
+      output: scenarioOutput(),
+      argv: ["node", "fake"],
+      signal: controller.signal,
+    });
 
     await vi.waitFor(() => project.read("node_modules/fake-tool/pid"));
 

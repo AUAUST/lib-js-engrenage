@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { launch } from "#nexus/cli/launch";
+import { launch } from "#nexus/defaults/launch";
 
 await launch(async () => {
   const { loadEngrenageProgram } = await import("#workflows/cli");

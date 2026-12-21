@@ -1,6 +1,7 @@
 import { readReportText } from "#nexus/reports/utils/readReportText.ts";
 import { renderEntry } from "#nexus/reports/utils/renderEntry.ts";
-import type { EntryPainter, ReportEntry } from "#nexus/reports/types";
+import type { ReportEntry } from "#nexus/entries";
+import type { EntryPainter } from "#nexus/reports/types";
 
 const plain: EntryPainter = {
   text: readReportText,

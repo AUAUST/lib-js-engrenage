@@ -10,13 +10,12 @@ import {
   type CommandDeclaration,
   type CommandPath,
   type ProgramDeclaration,
-  type ProgramLaunch,
   type RunFailure,
 } from "#nexus/cli";
-import { createReporter, filterReports } from "#nexus/reports";
-import { detectPrinter } from "#nexus/scenarios";
+import { scenarioOutput, type Output } from "#nexus/scenarios";
 import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
+import type { ProgramLaunch } from "#nexus/defaults";
 
 /**
  * Reports `error`, which keeps the program from running, led by `explanation`
@@ -24,6 +23,7 @@ import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts"
  * on, and fails the run.
  */
 async function reportLoadFailure(
+  output: Output,
   name: string,
   error: unknown,
   explanation?: string,
@@ -32,18 +32,21 @@ async function reportLoadFailure(
 
   const debug = isDebugEnvironment(debugVariable);
 
-  const printer = await detectPrinter();
+  const { reporter, finish } = await output.open({
+    verbosity: () => {
+      return debug ? "debug" : "default";
+    },
+    readStart: () => 0,
+  });
 
   reportCommandError(error, {
-    reporter: createReporter(
-      filterReports(printer, () => {
-        return debug ? "debug" : "default";
-      }),
-    ),
+    reporter,
     debug,
     debugVariable,
     explanation,
   });
+
+  finish();
 
   process.exitCode = 1;
 }
@@ -58,10 +61,11 @@ async function reportLoadFailure(
 async function invokesOnly(
   declaration: ProgramDeclaration,
   paths: readonly CommandPath[],
+  output: Output,
 ): Promise<boolean> {
   const resolutions = await Promise.allSettled(
     splitInvocations(process.argv.slice(2)).map((args) => {
-      return resolveInvocation(declaration, args);
+      return resolveInvocation(declaration, args, { output });
     }),
   );
 
@@ -100,6 +104,8 @@ export async function loadEngrenageProgram(
     onError?(error: unknown, failure: RunFailure): Promise<void> | void;
   }>,
 ): Promise<ProgramLaunch | undefined> {
+  const output = scenarioOutput();
+
   try {
     const linked = await prepareLinkedRun(executableUrl);
 
@@ -113,14 +119,15 @@ export async function loadEngrenageProgram(
 
     if (
       linked.kind === "blocked" &&
-      !(await invokesOnly(declaration, linkManagement))
+      !(await invokesOnly(declaration, linkManagement, output))
     ) {
-      return void (await reportLoadFailure(name, linked.error));
+      return void (await reportLoadFailure(output, name, linked.error));
     }
 
     return {
       ...settings,
       program: declaration,
+      output,
       resolveDebug: resolveRunDebug,
       explain: explainStaleBarrel,
     };
@@ -131,6 +138,6 @@ export async function loadEngrenageProgram(
       throw error;
     }
 
-    await reportLoadFailure(name, error, explanation);
+    await reportLoadFailure(output, name, error, explanation);
   }
 }

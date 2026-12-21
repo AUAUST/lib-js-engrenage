@@ -12,7 +12,7 @@ import {
   type ReportSpan,
   type TreeEntry,
   type TreeNode,
-} from "#nexus/reports";
+} from "#nexus/entries";
 import type {
   HelpArgument,
   HelpContract,

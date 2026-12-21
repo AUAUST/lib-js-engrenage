@@ -1,5 +1,5 @@
 import { assemble } from "@auaust/toolkit/array";
-import { freeze, keys } from "@auaust/toolkit/object";
+import { freeze } from "@auaust/toolkit/object";
 
 import {
   helpCommandFacts,
@@ -22,6 +22,7 @@ import type {
   HelpUnavailable,
   ProgramDeclaration,
 } from "#nexus/cli/types";
+import type { Output } from "#nexus/scenarios";
 
 interface Mounted {
   readonly declaration: CommandDeclaration;
@@ -264,7 +265,16 @@ export async function describeHelp(
      */
     plumbing?: boolean;
   },
-  { listPlumbing = false }: { listPlumbing?: boolean } = {},
+  {
+    output,
+    listPlumbing = false,
+  }: {
+    /**
+     * Its scenarios are the ones `--output` lists.
+     */
+    output: Pick<Output, "scenarios">;
+    listPlumbing?: boolean;
+  },
 ): Promise<HelpDescription> {
   const isRoot = path.length === 0 && isFoldable(declaration);
   const groups = new Map<CommandDeclaration, readonly CommandDeclaration[]>();
@@ -350,7 +360,7 @@ export async function describeHelp(
     program: program.root.name,
     runOptions: freeze(
       assemble(
-        await describeHelpOptions(createRunOptions(keys(program.scenarios)), {
+        await describeHelpOptions(createRunOptions(output.scenarios), {
           ...context,
           path,
         }),

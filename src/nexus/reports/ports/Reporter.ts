@@ -1,4 +1,4 @@
-import type { Report, ReportData, ReportText } from "#nexus/reports/types";
+import type { Report, ReportData, ReportText } from "#nexus/entries";
 
 /**
  * Reports a run's output: text as a line its `data` details, or an entry.

@@ -37,7 +37,6 @@ export function useFailingProgram() {
   function createProgram() {
     return program({
       root: command({ name: "program", subcommands: [failing] }),
-      scenarios: reporter.scenarios,
     });
   }
 

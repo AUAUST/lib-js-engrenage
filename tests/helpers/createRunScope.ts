@@ -1,5 +1,6 @@
 import { createRun } from "#nexus/cli/utils/createRun.ts";
-import type { Reporter, RunContext } from "#nexus/cli";
+import type { RunContext } from "#nexus/cli";
+import type { Reporter } from "#nexus/reports";
 
 export function createRunScope(
   reporter: Reporter,

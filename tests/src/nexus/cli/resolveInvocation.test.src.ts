@@ -39,13 +39,15 @@ function createLeaf(
   });
 }
 
+const output = { scenarios: ["agent", "json"] };
+
 function resolve(root: CommandDeclaration, ...args: string[]) {
   return resolveInvocation(
     program({
       root,
-      scenarios: { agent: vi.fn(), json: vi.fn() },
     }),
     args,
+    { output },
   );
 }
 
@@ -173,12 +175,11 @@ describe("resolveInvocation", () => {
 
   test("hands a forwarding command every token after its name raw", async () => {
     await expect(
-      resolveInvocation(program({ root: engrenage }), [
-        "--verbose",
-        "vitest",
-        "--quiet",
-        "--next",
-      ]),
+      resolveInvocation(
+        program({ root: engrenage }),
+        ["--verbose", "vitest", "--quiet", "--next"],
+        { output },
+      ),
     ).resolves.toMatchObject({
       kind: "invocation",
       path: ["vitest"],
@@ -189,7 +190,7 @@ describe("resolveInvocation", () => {
 
   test("binds an option to the command it follows, failing on a group's own before its subcommand", async () => {
     const resolveCodegen = (...args: string[]) => {
-      return resolveInvocation(codegen, args);
+      return resolveInvocation(codegen, args, { output });
     };
 
     await expect(resolveCodegen("rules", "--check")).resolves.toMatchObject({

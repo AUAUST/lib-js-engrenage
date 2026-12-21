@@ -6,6 +6,10 @@ import type { RunFailure } from "#nexus/cli/types/RunFailure.ts";
  */
 export interface RunSettings {
   /**
+   * The arguments to run on, as `process.argv` holds them.
+   */
+  readonly argv?: readonly string[];
+  /**
    * Aborts the run, as SIGHUP, SIGINT and SIGTERM do.
    */
   readonly signal?: AbortSignal;

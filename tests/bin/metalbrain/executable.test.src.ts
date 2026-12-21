@@ -23,6 +23,7 @@ const allowedPrefixes = [
   "node:",
   "#workflows/cli",
   "#nexus/cli",
+  "#nexus/defaults/launch",
   "#nexus/reports",
   "#tools/nexus",
 ];

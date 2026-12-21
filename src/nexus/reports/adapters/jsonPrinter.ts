@@ -1,7 +1,7 @@
 import { listChildNodes } from "#nexus/reports/utils/listChildNodes.ts";
 import { readReportText } from "#nexus/reports/utils/readReportText.ts";
+import type { ReportEntry, TreeNode } from "#nexus/entries";
 import type { Printer } from "#nexus/reports/ports";
-import type { ReportEntry, TreeNode } from "#nexus/reports/types";
 
 interface JsonNode {
   readonly label: string;

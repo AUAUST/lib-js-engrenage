@@ -2215,10 +2215,10 @@ describe("metalbrain planning issue publish", () => {
 
     const reporter = createTestReporter();
 
-    await runProgram(
-      program({ root: metalbrain, scenarios: reporter.scenarios }),
-      ["node", "metalbrain", "planning", "issue", "publish", "#10,extra"],
-    );
+    await runProgram(program({ root: metalbrain }), {
+      output: reporter.output,
+      argv: ["node", "metalbrain", "planning", "issue", "publish", "#10,extra"],
+    });
 
     const code = process.exitCode;
 

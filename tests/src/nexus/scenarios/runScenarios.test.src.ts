@@ -2,13 +2,15 @@ import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 import { defined } from "@auaust/toolkit/object";
 
-import { command, getRunContext, program, runProgram } from "#nexus/cli";
 import {
-  nexusDetectors,
-  type ScenarioDetector,
-  type ScenarioPrinters,
-} from "#nexus/scenarios";
-import type { Printer } from "#nexus/reports";
+  command,
+  getRunContext,
+  option,
+  program,
+  runProgram,
+} from "#nexus/cli";
+import { renderDenseEntry, type Printer } from "#nexus/reports";
+import { scenarioOutput, type ScenarioPrinters } from "#nexus/scenarios";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -41,16 +43,7 @@ function createScenarios(recordAs: (scenario: string) => () => Printer) {
   } satisfies ScenarioPrinters;
 }
 
-function createReportingProgram(
-  scenarios: ScenarioPrinters,
-  {
-    printers,
-    detectors = nexusDetectors,
-  }: {
-    printers?: ScenarioPrinters;
-    detectors?: readonly ScenarioDetector[];
-  } = {},
-) {
+function createReportingProgram(printers?: ScenarioPrinters) {
   return program({
     root: command({
       name: "program",
@@ -66,8 +59,6 @@ function createReportingProgram(
         }),
       ],
     }),
-    scenarios,
-    detectors,
   });
 }
 
@@ -90,12 +81,10 @@ describe("runProgram scenarios", () => {
 
       const { printed, recordAs } = createRecorder();
 
-      await runProgram(createReportingProgram(createScenarios(recordAs)), [
-        "node",
-        "program",
-        "report",
-        ...flags,
-      ]);
+      await runProgram(createReportingProgram(), {
+        output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+        argv: ["node", "program", "report", ...flags],
+      });
 
       expect(printed).toStrictEqual([scenario]);
     },
@@ -106,12 +95,10 @@ describe("runProgram scenarios", () => {
 
     const unused = vi.fn(recordAs("bound human"));
 
-    await runProgram(
-      createReportingProgram(createScenarios(recordAs), {
-        printers: { human: unused },
-      }),
-      ["node", "program", "report", "--output", "json"],
-    );
+    await runProgram(createReportingProgram({ human: unused }), {
+      output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+      argv: ["node", "program", "report", "--output", "json"],
+    });
 
     expect(printed).toStrictEqual(["json"]);
     expect(unused).not.toHaveBeenCalled();
@@ -120,12 +107,10 @@ describe("runProgram scenarios", () => {
   test("prints through the printer its command binds to the scenario", async () => {
     const { printed, recordAs } = createRecorder();
 
-    await runProgram(
-      createReportingProgram(createScenarios(recordAs), {
-        printers: { json: recordAs("bound json") },
-      }),
-      ["node", "program", "report", "--output", "json"],
-    );
+    await runProgram(createReportingProgram({ json: recordAs("bound json") }), {
+      output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+      argv: ["node", "program", "report", "--output", "json"],
+    });
 
     expect(printed).toStrictEqual(["bound json"]);
   });
@@ -161,11 +146,15 @@ describe("runProgram scenarios", () => {
             }),
           ],
         }),
-        scenarios: createScenarios(recordAs),
-        detectors: [detect],
       });
 
-      await runProgram(declared, ["node", "program", "group", ...args]);
+      await runProgram(declared, {
+        output: scenarioOutput({
+          scenarios: createScenarios(recordAs),
+          detectors: [detect],
+        }),
+        argv: ["node", "program", "group", ...args],
+      });
 
       expect(printed[0]).toBe(scenario);
       expect(detect).not.toHaveBeenCalled();
@@ -175,13 +164,130 @@ describe("runProgram scenarios", () => {
   test("fails an undeclared scenario as a usage error", async () => {
     const { printed, recordAs } = createRecorder();
 
-    const declared = createReportingProgram(createScenarios(recordAs), {
-      detectors: [() => "agent"],
+    await runProgram(createReportingProgram(), {
+      output: scenarioOutput({
+        scenarios: createScenarios(recordAs),
+        detectors: [() => "agent"],
+      }),
+      argv: ["node", "program", "report", "--output", "x"],
     });
-
-    await runProgram(declared, ["node", "program", "report", "--output", "x"]);
 
     expect(printed).toStrictEqual(["agent"]);
     expect(process.exitCode).toBe(1);
+  });
+
+  test("prints the reports made before the scenario resolves first, in order, in that scenario", async () => {
+    const printed: string[] = [];
+
+    function recordAs(scenario: string): () => Printer {
+      return () => {
+        return {
+          print(entry) {
+            printed.push(`${scenario} ${renderDenseEntry(entry).join("")}`);
+          },
+        };
+      };
+    }
+
+    const early = command({
+      name: "early",
+      scenario: "json",
+      options: [
+        () => {
+          const { reporter } = getRunContext();
+
+          reporter.log("first");
+          reporter.warn("second");
+
+          return Promise.resolve([option({ name: "loaded", type: "boolean" })]);
+        },
+      ],
+      action() {
+        return Promise.resolve(() => {
+          getRunContext().reporter.log("third");
+        });
+      },
+    });
+
+    await runProgram(
+      program({ root: command({ name: "program", subcommands: [early] }) }),
+      {
+        output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+        argv: ["node", "program", "early"],
+      },
+    );
+
+    expect(printed).toStrictEqual(["json first", "json second", "json third"]);
+  });
+
+  test("prints a chained command alone through the printer it binds, each completion stating its own duration", async () => {
+    vi.spyOn(performance, "now").mockImplementation(() => now);
+
+    let now = 1000;
+
+    const printed: [string, number | undefined][] = [];
+
+    function recordAs(scenario: string): () => Printer {
+      return () => {
+        return {
+          print(entry) {
+            if (entry.kind === "completion") {
+              printed.push([scenario, entry.duration]);
+            }
+          },
+        };
+      };
+    }
+
+    function createTimed(
+      name: string,
+      duration: number,
+      printers?: ScenarioPrinters,
+    ) {
+      return command({
+        name,
+        action() {
+          return Promise.resolve(() => {
+            now += duration;
+            getRunContext().reporter.complete(name);
+          });
+        },
+        ...defined({ printers }),
+      });
+    }
+
+    await runProgram(
+      program({
+        root: command({
+          name: "program",
+          subcommands: [
+            createTimed("first", 10),
+            createTimed("second", 20, { json: recordAs("bound json") }),
+            createTimed("third", 30),
+          ],
+        }),
+      }),
+      {
+        output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+        argv: [
+          "node",
+          "program",
+          "--output",
+          "json",
+          "first",
+          "--next",
+          "second",
+          "--next",
+          "third",
+        ],
+      },
+    );
+
+    expect(printed).toStrictEqual([
+      ["json", 10],
+      ["bound json", 20],
+      ["json", 30],
+      ["json", 1060],
+    ]);
   });
 });

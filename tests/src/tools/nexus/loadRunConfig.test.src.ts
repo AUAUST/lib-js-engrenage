@@ -7,7 +7,6 @@ import {
   runProgram,
   type ProgramDeclaration,
 } from "#nexus/cli";
-import { nexusScenarios } from "#nexus/scenarios";
 import { loadConfig, type LoadedConfig } from "#project/config";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -77,19 +76,19 @@ const { getReporter, createProgram, printed } = useFailingProgram();
 function createLoadingProgram() {
   return program({
     root: command({ name: "program", subcommands: [loading] }),
-    scenarios: getReporter().scenarios,
   });
 }
 
-function createSyncProgram(scenarios = nexusScenarios) {
+function createSyncProgram() {
   return program({
     root: engrenage,
-    scenarios,
   });
 }
 
 function run(declared: ProgramDeclaration, ...args: string[]) {
-  return runProgram(declared, ["node", "program", ...args], {
+  return runProgram(declared, {
+    output: getReporter().output,
+    argv: ["node", "program", ...args],
     resolveDebug: resolveRunDebug,
   });
 }
@@ -107,7 +106,9 @@ async function loadFreshRun() {
   ] = await Promise.all([import("#nexus/cli"), import("#tools/nexus")]);
 
   return (declared: ProgramDeclaration, ...args: string[]) => {
-    return runFresh(declared, ["node", "program", ...args], {
+    return runFresh(declared, {
+      output: getReporter().output,
+      argv: ["node", "program", ...args],
       resolveDebug: resolveFresh,
     });
   };
@@ -187,7 +188,7 @@ describe("resolveRunDebug", () => {
       }).root,
     );
 
-    await run(createSyncProgram(getReporter().scenarios), "sync");
+    await run(createSyncProgram(), "sync");
 
     expect(printed()).toContain("Invalid");
     expect(printed()).not.toContain("    at ");
@@ -200,7 +201,6 @@ describe("resolveRunDebug", () => {
     await runFresh(
       program({
         root: command({ name: "program", subcommands: [succeeding] }),
-        scenarios: getReporter().scenarios,
       }),
       "succeeding",
     );

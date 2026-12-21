@@ -4,23 +4,22 @@ import { isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 
+import {
+  styled,
+  type ReportEntry,
+  type ReportField,
+  type ReportSpan,
+  type ReportText,
+  type SpanStyle,
+  type TreeNode,
+} from "#nexus/entries";
 import { formatReportTime } from "#nexus/reports/utils/formatReportTime.ts";
 import { readReportText } from "#nexus/reports/utils/readReportText.ts";
 import { renderEntry } from "#nexus/reports/utils/renderEntry.ts";
 import { splitCodeSpans } from "#nexus/reports/utils/splitCodeSpans.ts";
-import { styled } from "#nexus/reports/utils/styled.ts";
 import { wrapReportText } from "#nexus/reports/utils/wrapReportText.ts";
 import type { Printer } from "#nexus/reports/ports";
-import type {
-  EntryPainter,
-  ReportEntry,
-  ReportField,
-  ReportKind,
-  ReportSpan,
-  ReportText,
-  SpanStyle,
-  TreeNode,
-} from "#nexus/reports/types";
+import type { EntryPainter, ReportKind } from "#nexus/reports/types";
 
 type TextFormat = Parameters<typeof styleText>[0];
 

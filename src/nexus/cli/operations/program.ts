@@ -2,12 +2,6 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { helpCommandName } from "#nexus/cli/constants";
 import { findSubcommand } from "#nexus/cli/utils/findSubcommand.ts";
-import {
-  nexusDetectors,
-  nexusScenarios,
-  type ScenarioDetector,
-  type ScenarioPrinters,
-} from "#nexus/scenarios";
 import type { CommandDeclaration, ProgramDeclaration } from "#nexus/cli/types";
 
 /**
@@ -19,22 +13,11 @@ import type { CommandDeclaration, ProgramDeclaration } from "#nexus/cli/types";
  */
 export function program({
   root,
-  scenarios = nexusScenarios,
-  detectors = nexusDetectors,
 }: {
   /**
    * The command or group the program's name runs.
    */
   root: CommandDeclaration;
-  /**
-   * The output scenarios a run may print for, nexus's by default.
-   */
-  scenarios?: ScenarioPrinters;
-  /**
-   * Tried in order when `--output` names no scenario, the first naming
-   * one winning.
-   */
-  detectors?: readonly ScenarioDetector[];
 }): ProgramDeclaration {
   if (findSubcommand(root, helpCommandName) !== undefined) {
     throw new TypeError(
@@ -42,10 +25,5 @@ export function program({
     );
   }
 
-  return freeze({
-    kind: "program",
-    root,
-    scenarios,
-    detectors: freeze([...detectors]),
-  });
+  return freeze({ kind: "program", root });
 }

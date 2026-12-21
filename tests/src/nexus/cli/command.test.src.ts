@@ -223,10 +223,12 @@ describe("command", () => {
     await runProgram(
       program({
         root: command({ name: "program", subcommands: [leaf] }),
-        scenarios: createTestReporter().scenarios,
       }),
-      ["node", "program", "leaf"],
-      { signal: controller.signal },
+      {
+        output: createTestReporter().output,
+        argv: ["node", "program", "leaf"],
+        signal: controller.signal,
+      },
     );
 
     expect(action).not.toHaveBeenCalled();

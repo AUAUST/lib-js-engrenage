@@ -14,7 +14,7 @@ import {
   type ReportContent,
   type ReportSpan,
   type TableRow,
-} from "#nexus/reports";
+} from "#nexus/entries";
 import type {
   HelpArgument,
   HelpContract,

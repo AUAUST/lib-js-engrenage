@@ -1,6 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
-import type { ReportText } from "#nexus/reports/types";
+import type { ReportText } from "#nexus/entries";
 
 /**
  * The plain text `text` reads, its styles dropped.

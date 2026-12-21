@@ -1,5 +1,4 @@
-import type { ReportText } from "#nexus/reports/types/ReportText.ts";
-import type { TreeNode } from "#nexus/reports/types/TreeNode.ts";
+import type { ReportText, TreeNode } from "#nexus/entries";
 
 /**
  * How a printer paints the parts of an entry it lays out.

@@ -23,18 +23,18 @@ entries:
   - id: BL-730a4a
     title: Program discovery takes no conventions the caller passes
     sites:
-      - src/nexus/cli/operations/directorySource.ts
+      - src/nexus/discovery/operations/directorySource.ts
     why: Which directory holds programs, and their layout, are conventions only engrenage and batiment enforce; BL-9cac51 moves discovery out of the core
     want: An extendo discovery entry finding programs in a directory the caller names, optionally by conventions the caller passes; never a fixed directory such as scripts/
     facts:
-      - directorySource takes its directory from the caller (src/nexus/cli/operations/directorySource.ts)
+      - directorySource takes its directory from the caller (src/nexus/discovery/operations/directorySource.ts)
       - Engrenage resolves the scripts directories through its scripts environment (src/tools/nexus/operations/scriptsSource.ts:21)
     created: 2026-12-09T16:09:47Z
   - id: BL-f9b533
     title: Program-load failures are reported by engrenage loader instead of nexus launch
     sites:
       - src/workflows/cli/operations/loadEngrenageProgram.ts:20
-      - src/nexus/cli/launch/operations/launch.ts
+      - src/nexus/defaults/launch/operations/launch.ts
     want: launch reports a failing load with the program debug variable and an explain hook
     leads:
       - loadEngrenageProgram failure handling used only nexus and foundation APIs (analyser read, 2026-12-04)

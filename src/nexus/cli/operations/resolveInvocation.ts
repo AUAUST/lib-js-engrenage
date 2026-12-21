@@ -1,5 +1,5 @@
 import { assemble } from "@auaust/toolkit/array";
-import { defined, freeze, keys, record } from "@auaust/toolkit/object";
+import { defined, freeze, record } from "@auaust/toolkit/object";
 
 import { helpCommandName, runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
@@ -27,6 +27,7 @@ import type {
   ProgramDeclaration,
   Resolution,
 } from "#nexus/cli/types";
+import type { Output } from "#nexus/scenarios";
 
 type GivenValues = ReadonlyMap<OptionDeclaration, unknown>;
 
@@ -94,11 +95,12 @@ function createParameters(
 }
 
 async function resolvePath(
-  { root, scenarios }: ProgramDeclaration,
+  { root }: ProgramDeclaration,
   args: readonly string[],
+  scenarios: readonly string[],
   timer: PhaseTimer,
 ): Promise<Resolution> {
-  const runOptions = createRunOptions(keys(scenarios));
+  const runOptions = createRunOptions(scenarios);
   const runValues = new Map<OptionDeclaration, unknown>();
   const errors: CommandUsageError[] = [];
   const names: string[] = [];
@@ -383,12 +385,21 @@ async function resolvePath(
 export async function resolveInvocation(
   program: ProgramDeclaration,
   args: readonly string[],
-  { scope }: { scope?: string } = {},
+  {
+    output,
+    scope,
+  }: {
+    /**
+     * Its scenarios are the ones `--output` accepts.
+     */
+    output: Pick<Output, "scenarios">;
+    scope?: string;
+  },
 ): Promise<Resolution> {
   const timer = createPhaseTimer(scope);
 
   try {
-    return await resolvePath(program, args, timer);
+    return await resolvePath(program, args, output.scenarios, timer);
   } finally {
     timer.measure();
   }

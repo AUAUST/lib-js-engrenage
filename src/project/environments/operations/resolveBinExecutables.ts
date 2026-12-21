@@ -61,7 +61,7 @@ export async function resolveBinExecutables({
     );
   }
 
-  // @debt restates the program-directory convention `listPrograms` in `nexus/cli` owns, listing through the staged filesystem's glob where `listPrograms` reads the disk
+  // @debt restates the program-directory convention `listPrograms` in `nexus/discovery` owns, listing through the staged filesystem's glob where `listPrograms` reads the disk
   const files = await filesystem.glob(
     filesIn(
       bin.dirs,

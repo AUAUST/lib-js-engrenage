@@ -54,7 +54,9 @@ describe("declarations from another module instance", () => {
       }),
     });
 
-    await runProgram(declared, ["node", "program", "group", "leaf", "--debug"]);
+    await runProgram(declared, {
+      argv: ["node", "program", "group", "leaf", "--debug"],
+    });
 
     expect(action).toHaveBeenCalledOnce();
   });
@@ -79,7 +81,7 @@ describe("declarations from another module instance", () => {
       }),
     });
 
-    await runProgram(declared, ["node", "program"]);
+    await runProgram(declared, { argv: ["node", "program"] });
 
     expect(contexts[0]).toMatchObject({
       signal: expect.any(AbortSignal),
@@ -110,7 +112,7 @@ describe("declarations from another module instance", () => {
       }),
     });
 
-    await runProgram(declared, ["node", "program", "--count", "x"]);
+    await runProgram(declared, { argv: ["node", "program", "--count", "x"] });
 
     expect(readStderr()).toContain("expected a number");
     expect(readStderr()).not.toContain("--debug");

@@ -23,7 +23,6 @@ export type * from "#nexus/cli/types/HelpOption.ts";
 export type * from "#nexus/cli/types/HelpReading.ts";
 export type * from "#nexus/cli/types/HelpUnavailable.ts";
 export type * from "#nexus/cli/types/Lazy.ts";
-export type * from "#nexus/cli/types/ListedProgram.ts";
 export type * from "#nexus/cli/types/LoadedChoices.ts";
 export type * from "#nexus/cli/types/OpenedSource.ts";
 export type * from "#nexus/cli/types/OptionDeclaration.ts";

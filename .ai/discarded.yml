@@ -1196,3 +1196,10 @@ entries:
     facts:
       - pnpm runs pre<name> and post<name> around a script, also when another script calls it (run with pnpm 11.22.0)
     created: 2026-12-19T19:03:23Z
+  - id: DS-feb1e1
+    subject: entry vocabulary as a sub-domain of nexus/reports
+    need: the program core builds report entries without loading reporters
+    reason: lint keeps a sub-domain private to its parent within a namespace, so cli could not import it
+    facts:
+      - reachSurface in src/batiment/structure/utils/checkBoundary.ts refuses a target whose exposing domain is not its owner
+    created: 2026-12-21T23:34:04Z

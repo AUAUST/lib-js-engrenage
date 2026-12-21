@@ -1,6 +1,7 @@
 import { keys } from "@auaust/toolkit/object";
 
 import { runPhases, verbosityFlags } from "#nexus/cli/constants";
+import { createPendingReporter } from "#nexus/cli/factories/createPendingReporter.ts";
 import { dropClosedOutput } from "#nexus/cli/operations/dropClosedOutput.ts";
 import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
 import { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment.ts";
@@ -11,20 +12,6 @@ import { createRun } from "#nexus/cli/utils/createRun.ts";
 import { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
 import { timingsEntry } from "#nexus/cli/utils/timingsEntry.ts";
 import { toDebugVariable } from "#nexus/cli/utils/toDebugVariable.ts";
-import {
-  createReporter,
-  filterReports,
-  type Printer,
-  type ReportEntry,
-  type Reporter,
-  type ReportKind,
-  type Verbosity,
-} from "#nexus/reports";
-import {
-  detectScenario,
-  loadScenarioPrinter,
-  type ScenarioPrinters,
-} from "#nexus/scenarios";
 import type {
   CommandPath,
   FailureDescriber,
@@ -36,22 +23,10 @@ import type {
   RunSettings,
   VerbosityFlag,
 } from "#nexus/cli/types";
+import type { Reporter, Verbosity } from "#nexus/reports";
+import type { OpenOutput, Output, ScenarioPrinters } from "#nexus/scenarios";
 
 const abortingSignals = ["SIGHUP", "SIGINT", "SIGTERM"] as const;
-
-// @debt a run's total time reads the clock since process start until the run's own timings measure it
-function timeCompletions(printer: Printer, readStart: () => number): Printer {
-  function print(...[entry, kind]: Parameters<Printer["print"]>) {
-    printer.print(
-      entry.kind === "completion" && entry.duration === undefined
-        ? { ...entry, duration: performance.now() - readStart() }
-        : entry,
-      kind,
-    );
-  }
-
-  return { print };
-}
 
 function readProcessStart(): number {
   return 0;
@@ -67,39 +42,6 @@ function readRunTimings(
   ];
 
   return [startup, ...entries.filter(({ startTime }) => startTime >= started)];
-}
-
-function createPendingPrinter(): Printer & {
-  readonly settled: boolean;
-  settle(printer: Printer): void;
-} {
-  const pending: (readonly [ReportEntry, ReportKind])[] = [];
-
-  let target: Printer | undefined;
-
-  function print(entry: ReportEntry, kind: ReportKind) {
-    if (target === undefined) {
-      pending.push([entry, kind]);
-    } else {
-      target.print(entry, kind);
-    }
-  }
-
-  function settle(printer: Printer) {
-    target = printer;
-
-    for (const [entry, kind] of pending.splice(0)) {
-      printer.print(entry, kind);
-    }
-  }
-
-  return {
-    get settled() {
-      return target !== undefined;
-    },
-    print,
-    settle,
-  };
 }
 
 function readScenario(resolution: RunResolution): string | undefined {
@@ -196,14 +138,25 @@ function reportFailure(
 
 /**
  * Runs `program` on `argv`, the process's by default, within its run context,
- * printing for the run's output scenario at the verbosity its run options set,
- * else `debug` when `<ROOT>_DEBUG` is `1` or `true` or once a consumer calls the
- * run's `enableDebug`. A failure sets exit code 1.
+ * printing through `output` for the run's scenario at the verbosity its run
+ * options set, else `debug` when `<ROOT>_DEBUG` is `1` or `true` or once a
+ * consumer calls the run's `enableDebug`. A failure sets exit code 1.
  */
 export async function runProgram(
   program: ProgramDeclaration,
-  argv?: readonly string[],
-  { signal, onError, resolveDebug, explain }: RunSettings = {},
+  {
+    output,
+    argv = process.argv,
+    signal,
+    onError,
+    resolveDebug,
+    explain,
+  }: RunSettings & {
+    /**
+     * Where the run prints, opened once its scenario resolves.
+     */
+    readonly output: Output;
+  },
 ): Promise<void> {
   const startup = performance.measure(runPhases.startup);
   const started = performance.now();
@@ -211,9 +164,7 @@ export async function runProgram(
   dropClosedOutput(process.stdout);
   dropClosedOutput(process.stderr);
 
-  const { root, scenarios, detectors } = program;
-
-  const debugVariable = toDebugVariable(root.name);
+  const debugVariable = toDebugVariable(program.root.name);
 
   let flag: VerbosityFlag | undefined;
 
@@ -225,81 +176,62 @@ export async function runProgram(
     return flag === undefined ? unflagged : verbosityFlags[flag];
   }
 
-  const args = (argv ?? process.argv).slice(2);
+  const args = argv.slice(2);
 
-  const output = createPendingPrinter();
+  const { reporter: runReporter, settle } = createPendingReporter();
 
   let path: CommandPath | undefined;
 
-  let printer: Printer | undefined;
-
-  let scenario: string | undefined;
+  let opened: OpenOutput | undefined;
 
   let timed = false;
 
   let describe: FailureDescriber | undefined;
 
-  async function settle(
-    runOptions: RunOptionValues | undefined,
-    {
-      declared,
-      bindings,
-    }: {
-      declared?: string | undefined;
-      bindings?: ScenarioPrinters | undefined;
+  async function open(
+    request: {
+      scenario?: string | undefined;
+      printers?: ScenarioPrinters | undefined;
     } = {},
-  ): Promise<void> {
+  ): Promise<OpenOutput> {
+    opened = await output.open({
+      ...request,
+      verbosity: getVerbosity,
+      readStart: readProcessStart,
+    });
+
+    settle(opened.reporter);
+
+    return opened;
+  }
+
+  function setRunOptions(runOptions: RunOptionValues) {
     flag = keys(verbosityFlags)
       .filter((name) => {
-        return runOptions?.[name] === true;
+        return runOptions[name] === true;
       })
       .at(-1);
 
-    timed = runOptions?.timings === true;
-
-    scenario = (
-      runOptions?.output ?? declared ?? detectScenario(detectors, scenarios)
-    );
-
-    printer = await loadScenarioPrinter(scenario, { scenarios, bindings });
-
-    output.settle(
-      timeCompletions(filterReports(printer, getVerbosity), readProcessStart),
-    );
+    timed = runOptions.timings === true;
   }
 
-  async function createSegmentReporter(
+  async function createSegment(
+    session: OpenOutput,
     invocation: Resolution,
   ): Promise<{ reporter: Reporter; start(): void }> {
-    if (printer === undefined || scenario === undefined) {
-      throw new Error("A chain runs before its run settles its printer");
-    }
-
-    const bindings = readPrinters(invocation);
-
-    const segmentPrinter = bindings === undefined
-      ? printer
-      : await loadScenarioPrinter(scenario, { scenarios, bindings });
-
-    let segmentStarted = performance.now();
+    let started = performance.now();
 
     function start() {
-      segmentStarted = performance.now();
+      started = performance.now();
     }
 
-    const reporter = createReporter(
-      timeCompletions(filterReports(segmentPrinter, getVerbosity), () => {
-        return segmentStarted;
-      }),
-    );
+    const reporter = await session.fork({
+      printers: readPrinters(invocation),
+      readStart: () => started,
+    });
 
-    return {
-      reporter,
-      start,
-    };
+    return { reporter, start };
   }
-
-  const runReporter = createReporter(output);
 
   function enableDebug() {
     unflagged = "debug";
@@ -308,8 +240,8 @@ export async function runProgram(
   function reportTimings() {
     const entry = timingsEntry(readRunTimings(startup, started));
 
-    if (timed && printer !== undefined && getVerbosity() !== "silent") {
-      printer.print(entry, "debug");
+    if (timed && opened !== undefined && getVerbosity() !== "silent") {
+      opened.print(entry);
     } else {
       runReporter.debug(entry);
     }
@@ -324,13 +256,14 @@ export async function runProgram(
   };
 
   async function runChain(
+    session: OpenOutput,
     invocations: Extract<RunResolution, { kind: "chain" }>["invocations"],
   ): Promise<void> {
     const segments = await Promise.all(
       invocations.map(async (invocation) => {
         return {
           invocation,
-          ...(await createSegmentReporter(invocation)),
+          ...(await createSegment(session, invocation)),
         };
       }),
     );
@@ -345,6 +278,7 @@ export async function runProgram(
       try {
         await withRunContext({ ...runScope, reporter }, () => {
           return executeProgram(program, invocation, {
+            output,
             scope: `invocation ${position}`,
           });
         });
@@ -368,13 +302,15 @@ export async function runProgram(
 
   try {
     await withRunContext(runScope, async () => {
-      const resolution = await resolveRun(program, args);
+      const resolution = await resolveRun(program, args, { output });
 
       path = resolution.path;
 
-      await settle(resolution.runOptions, {
-        declared: readScenario(resolution),
-        bindings: readPrinters(resolution),
+      setRunOptions(resolution.runOptions);
+
+      const session = await open({
+        scenario: resolution.runOptions.output ?? readScenario(resolution),
+        printers: readPrinters(resolution),
       });
 
       if (resolution.kind === "invocation") {
@@ -382,16 +318,16 @@ export async function runProgram(
       }
 
       await (resolution.kind === "chain"
-        ? runChain(resolution.invocations)
-        : executeProgram(program, resolution));
+        ? runChain(session, resolution.invocations)
+        : executeProgram(program, resolution, { output }));
     });
   } catch (error) {
     if (runSignal.aborted) {
-      return void printer?.finish?.();
+      return void opened?.finish();
     }
 
-    if (!output.settled) {
-      await settle(undefined);
+    if (opened === undefined) {
+      await open();
     }
 
     async function report(): Promise<void> {
@@ -428,5 +364,5 @@ export async function runProgram(
     reportTimings();
   }
 
-  printer?.finish?.();
+  opened?.finish();
 }

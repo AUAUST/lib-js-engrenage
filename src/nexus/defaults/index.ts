@@ -1,0 +1,108 @@
+// @barrel operations
+export { runProgram } from "#nexus/defaults/operations/runProgram.ts";
+// @end
+
+export {
+  argument,
+  command,
+  commandMount,
+  commandSource,
+  CommandUsageError,
+  findRunContext,
+  forwardingCommand,
+  getRunContext,
+  isDebugEnvironment,
+  option,
+  program,
+  reportCommandError,
+  resolveInvocation,
+  splitInvocations,
+  toDebugVariable,
+  toOptionKey,
+} from "#nexus/cli";
+
+export { launch, type ProgramLaunch } from "#nexus/defaults/launch";
+export { directorySource, listPrograms } from "#nexus/discovery";
+export {
+  completionEntry,
+  createConsoleReporter,
+  createReporter,
+  dataEntry,
+  densePrinter,
+  filterReports,
+  formatDuration,
+  lineEntry,
+  listEntry,
+  readReportText,
+  renderDenseEntry,
+  stackEntry,
+  styled,
+  tableEntry,
+  titleEntry,
+  treeEntry,
+} from "#nexus/reports";
+export {
+  detectPrinter,
+  nexusDetectors,
+  nexusScenarios,
+  scenarioOutput,
+} from "#nexus/scenarios";
+export type {
+  ArgumentDeclaration,
+  CommandAction,
+  CommandDeclaration,
+  CommandEntry,
+  CommandInvocation,
+  CommandMount,
+  CommandPath,
+  CommandSource,
+  DeclaredParameters,
+  ForwardingCommandDeclaration,
+  Lazy,
+  OptionDeclaration,
+  ParsingCommandDeclaration,
+  ProgramDeclaration,
+  Resolution,
+  Run,
+  RunContext,
+  RunFailure,
+  RunSettings,
+  RunSlot,
+  Source,
+} from "#nexus/cli";
+export type { ListedProgram } from "#nexus/discovery";
+export type {
+  CompletionEntry,
+  DataEntry,
+  FieldItems,
+  LineEntry,
+  ListEntry,
+  Printer,
+  Report,
+  ReportContent,
+  ReportData,
+  ReportEntry,
+  Reporter,
+  ReportField,
+  ReportingContext,
+  ReportKind,
+  ReportSpan,
+  ReportText,
+  SpanStyle,
+  StackEntry,
+  StyledSpan,
+  TableColumn,
+  TableEntry,
+  TableRow,
+  TitleEntry,
+  TreeEntry,
+  TreeNode,
+  Verbosity,
+} from "#nexus/reports";
+export type {
+  OpenOutput,
+  Output,
+  PrinterLoader,
+  ScenarioDetector,
+  ScenarioPrinters,
+} from "#nexus/scenarios";

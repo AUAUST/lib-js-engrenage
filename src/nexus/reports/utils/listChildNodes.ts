@@ -6,7 +6,7 @@ import type {
   ReportSpan,
   ReportText,
   TreeNode,
-} from "#nexus/reports/types";
+} from "#nexus/entries";
 
 function toSpans(text: ReportText): readonly ReportSpan[] {
   return isString(text) ? [text] : text;

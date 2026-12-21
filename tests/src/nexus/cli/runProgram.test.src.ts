@@ -11,6 +11,7 @@ import {
   type RunSlot,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { scenarioOutput } from "#nexus/scenarios";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import type { ReportEntry } from "#nexus/reports";
 
@@ -22,7 +23,6 @@ function createGroupProgram(name: string, action: () => void) {
       name: "program",
       subcommands: [command({ name, action: () => Promise.resolve(action) })],
     }),
-    scenarios: getReporter().scenarios,
   });
 }
 
@@ -33,7 +33,6 @@ function createStepProgram(action: (step: string) => void) {
       arguments: [argument({ name: "step" })],
       action: () => Promise.resolve(action),
     }),
-    scenarios: getReporter().scenarios,
   });
 }
 
@@ -46,7 +45,10 @@ function readDuration(entry: ReportEntry | undefined): number {
 }
 
 function run(program: ProgramDeclaration, ...args: string[]) {
-  return runProgram(program, ["node", "program", ...args]);
+  return runProgram(program, {
+    output: getReporter().output,
+    argv: ["node", "program", ...args],
+  });
 }
 
 describe("runProgram", () => {
@@ -85,8 +87,12 @@ describe("runProgram", () => {
   });
 
   test("leads its error with the explanation it is given", async () => {
-    await runProgram(createProgram(), ["node", "program", "failing"], {
-      explain: () => "the fix",
+    await runProgram(createProgram(), {
+      output: getReporter().output,
+      argv: ["node", "program", "failing"],
+      explain: () => {
+        return "the fix";
+      },
     });
 
     expect(printed()).toContain("the fix\nCaused by: outer");
@@ -94,7 +100,7 @@ describe("runProgram", () => {
 
   describe("with a command describing its failures", () => {
     function createDescribedProgram() {
-      const { root, scenarios } = createProgram();
+      const { root } = createProgram();
 
       return declareProgram({
         root: command({
@@ -112,16 +118,17 @@ describe("runProgram", () => {
             }),
           ],
         }),
-        scenarios,
       });
     }
 
     test("describes the failure and its causes by the deepest describer, after the run's explanation", async () => {
-      await runProgram(
-        createDescribedProgram(),
-        ["node", "described", "group", "program", "failing"],
-        { explain: () => "the fix" },
-      );
+      await runProgram(createDescribedProgram(), {
+        output: getReporter().output,
+        argv: ["node", "described", "group", "program", "failing"],
+        explain: () => {
+          return "the fix";
+        },
+      });
 
       expect(printed()).toContain(
         "the fix\nCaused by: outer\nCaused by: translated inner",
@@ -131,14 +138,10 @@ describe("runProgram", () => {
     });
 
     test("still prints the original messages with --debug", async () => {
-      await runProgram(createDescribedProgram(), [
-        "node",
-        "described",
-        "--debug",
-        "group",
-        "program",
-        "failing",
-      ]);
+      await runProgram(createDescribedProgram(), {
+        output: getReporter().output,
+        argv: ["node", "described", "--debug", "group", "program", "failing"],
+      });
 
       expect(printed()).toContain("outer\nCaused by: translated inner");
       expect(printed()).toContain("outer\nCaused by: inner");
@@ -153,7 +156,6 @@ describe("runProgram", () => {
         name: "program",
         subcommands: [command({ name: "loaded", action })],
       }),
-      scenarios: getReporter().scenarios,
     });
 
     await run(program, "loaded", "--nope");
@@ -166,7 +168,9 @@ describe("runProgram", () => {
   test("hands a usage error to onError, setting no exit code", async () => {
     const onError = vi.fn();
 
-    await runProgram(createProgram(), ["node", "program", "nope"], {
+    await runProgram(createProgram(), {
+      output: getReporter().output,
+      argv: ["node", "program", "nope"],
       onError,
     });
 
@@ -186,7 +190,9 @@ describe("runProgram", () => {
   test("hands onError the resolved command path and the default report", async () => {
     let path: unknown;
 
-    await runProgram(createProgram(), ["node", "program", "failing"], {
+    await runProgram(createProgram(), {
+      output: getReporter().output,
+      argv: ["node", "program", "failing"],
       onError(_error, failure) {
         ({ path } = failure);
 
@@ -277,11 +283,17 @@ describe("runProgram", () => {
       });
     };
 
-    await runProgram(program(), ["node", "program", "progress"]);
+    await runProgram(program(), {
+      output: scenarioOutput(),
+      argv: ["node", "program", "progress"],
+    });
 
     expect(stderr.mock.calls.map(String).join("")).not.toContain("progressing");
 
-    await runProgram(program(), ["node", "program", "progress", "--verbose"]);
+    await runProgram(program(), {
+      output: scenarioOutput(),
+      argv: ["node", "program", "progress", "--verbose"],
+    });
 
     expect(stderr.mock.calls.map(String).join("")).toContain("progressing");
   });
@@ -310,7 +322,19 @@ describe("runProgram", () => {
       }),
     });
 
-    await run(program, "progress", "a", "--verbose", "--next", "progress", "b");
+    await runProgram(program, {
+      output: scenarioOutput(),
+      argv: [
+        "node",
+        "program",
+        "progress",
+        "a",
+        "--verbose",
+        "--next",
+        "progress",
+        "b",
+      ],
+    });
 
     expect(stderr.mock.calls.map(String).join("")).toMatch(
       /progressing a\n.*progressing b/su,
@@ -447,7 +471,6 @@ describe("runProgram", () => {
             }),
           ],
         }),
-        scenarios: getReporter().scenarios,
       });
 
       return {
@@ -647,7 +670,11 @@ describe("runProgram", () => {
 
       const onError = vi.fn();
 
-      await runProgram(declared, ["node", "program"], { onError });
+      await runProgram(declared, {
+        output: getReporter().output,
+        argv: ["node", "program"],
+        onError,
+      });
 
       expect(onError).toHaveBeenCalledWith(
         new TypeError(

@@ -9,6 +9,7 @@ import { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
 import { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
 import type { PhaseTimer } from "#nexus/cli/apis";
 import type { ProgramDeclaration, Resolution } from "#nexus/cli/types";
+import type { Output } from "#nexus/scenarios";
 
 function joinErrors(errors: readonly CommandUsageError[]): CommandUsageError {
   const [first, ...others] = errors;
@@ -31,6 +32,7 @@ function joinErrors(errors: readonly CommandUsageError[]): CommandUsageError {
 async function execute(
   program: ProgramDeclaration,
   resolution: Resolution,
+  output: Pick<Output, "scenarios">,
   timer: PhaseTimer,
 ): Promise<void> {
   const { reporter } = getRunContext();
@@ -39,6 +41,7 @@ async function execute(
     case "failure": {
       if (resolution.help !== undefined) {
         const { contract } = await describeHelp(program, resolution.help, {
+          output,
           listPlumbing: resolution.runOptions.plumbing === true,
         });
 
@@ -55,6 +58,7 @@ async function execute(
           unavailable,
           failures,
         } = await describeHelp(program, resolution, {
+          output,
           listPlumbing: resolution.runOptions.plumbing === true,
         });
 
@@ -92,18 +96,23 @@ export async function executeProgram(
   program: ProgramDeclaration,
   resolution: Resolution,
   {
+    output,
     scope,
   }: {
+    /**
+     * Its scenarios are the ones help lists.
+     */
+    output: Pick<Output, "scenarios">;
     /**
      * Prefixes the names of the action loading and execution measures.
      */
     scope?: string;
-  } = {},
+  },
 ): Promise<void> {
   const timer = createPhaseTimer(scope);
 
   try {
-    await execute(program, resolution, timer);
+    await execute(program, resolution, output, timer);
   } finally {
     timer.measure();
   }

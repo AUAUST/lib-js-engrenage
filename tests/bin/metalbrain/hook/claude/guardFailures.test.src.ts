@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { program, runProgram } from "#nexus/cli";
+import { scenarioOutput } from "#nexus/scenarios";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
@@ -104,15 +105,20 @@ test("a dispatch guard failing to load reaches the fail-open handler", async () 
 
   let failure: unknown;
 
-  await runProgram(
-    program({ root: metalbrain }),
-    ["node", "metalbrain", "hook", "claude", "PreToolUse", "guardToolUse"],
-    {
-      onError(error) {
-        failure = error;
-      },
+  await runProgram(program({ root: metalbrain }), {
+    output: scenarioOutput(),
+    argv: [
+      "node",
+      "metalbrain",
+      "hook",
+      "claude",
+      "PreToolUse",
+      "guardToolUse",
+    ],
+    onError(error) {
+      failure = error;
     },
-  );
+  });
 
   expect(process.exitCode).toBeUndefined();
   expect(failure).toHaveProperty(["cause", "message"], "guard failed to load");
