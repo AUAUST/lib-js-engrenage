@@ -237,20 +237,15 @@ eslint:
 extendo:
   purpose: "The planned @auaust/extendo library: CLI programs, a lean lazy command router at its core and, under entries the core never loads, reporters, printers, scenarios, process and cross-language invocation and program discovery."
   entries:
-    - BL-12ed49
-    - BL-9cac51
     - BL-ec2d64
     - BL-c1684b
     - BL-730a4a
-    - BL-39f2f2
     - BL-f9b533
     - BL-88613a
-    - BL-b46a5f
     - BL-d71eff
     - BL-ae617b
     - BL-97905e
     - BL-4b05bb
-    - BL-dc1887
 extensions:
   purpose: The extension registry and extension declarations.
   entries:

@@ -48,6 +48,10 @@ taps:
   - {id: IL-9ec1ee, at: 2026-12-20T14:24:26Z, note: "writer: grep --include=*.ts unquoted, reran quoted"}
   - {id: IL-feda62, at: 2026-12-20T20:32:57Z, note: issue read through gh}
   - {id: IL-0eb5f0, at: 2026-12-21T21:08:41Z, note: issues listed through gh}
+  - {id: IL-6d6694, at: 2026-12-21T21:22:59Z, note: "Same slip in a planning session, 2026-12-21; reran in the hook-given form"}
+  - {id: IL-0eb5f0, at: 2026-12-21T21:22:59Z, note: "Same slip in a planning session, 2026-12-21; reran in the hook-given form"}
+  - {id: IL-f6c729, at: 2026-12-21T21:22:59Z, note: "Same slip in a planning session, 2026-12-21; reran in the hook-given form"}
+  - {id: IL-9ec1ee, at: 2026-12-21T21:22:59Z, note: "Same slip in a planning session, 2026-12-21; reran in the hook-given form"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

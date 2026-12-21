@@ -15,7 +15,9 @@ Skills and checks name issue types, fields, options and close reasons by their m
 | --- | --- |
 | `engrenage` | `AUAUST/lib-js-engrenage` |
 | `toolkit` | `AUAUST/lib-js-toolkit` |
+| `extendo` | `AUAUST/lib-js-extendo` |
 | `interscript` | `AUAUST/clients-intscr-shopify` |
+| `admin-bureau` | `AUAUST/tools-admin-bureau` |
 
 ## Labels
 
@@ -73,19 +75,39 @@ Labels are each repository's own: pick them by their description.
 | Tests | Test suites, their layout and fixtures. |
 | Typing | Type-level contracts and compiler settings: inference, precision, overloads, src/types and tsconfig. |
 
+### `extendo`
+
+| Label | Description |
+| --- | --- |
+| ⏳️ — Awaiting others | Waiting for approval, information or feedback from non-developers |
+| ⏳️ — Delayed | Waiting for a better time to work on this. |
+| ⏳️ — High priority | The sooner the better! |
+| ⏳️ — On Hold | Blocked by something out of our reach, such as a dependency's issue. |
+| 🐛 – Bug: Medium | Something isn't working. The sooner the fix the better. |
+| 🐛 — Bug: Critical | Something isn't working, and it's really bad. |
+| 🐛 — Bug: Soft | Something isn't working but has little consequences. |
+| 🔁 — Duplicate | This will not be worked on. |
+| 🔍 — Discussion | Let's think about it twice, with twice as much brains |
+| 🔍 — Information required | Further information is requested |
+| 🗓️ — Low priority | Consider working on it when you get bored. |
+| 🚀 — Feature | An entirely new feature that should be implemented. |
+| 🚀 — Improvement | Enhancement, feature request or suggestion. |
+| 🧠 — Documentation | Improvements or additions to the documentation or wiki. |
+| 🧪 — Tests | Related to test suites, code security and quality. |
+
 ### `interscript`
 
 | Label | Description |
 | --- | --- |
-| Admin | The admin UI framework the extensions build on: routing, loaders, operations and their hooks. |
+| Admin | The admin UI framework the extensions build on: routing and the hooks adapting intents. |
 | Build | Vite and Shopify CLI builds, bundles and their outputs. |
 | Content | Store records moved between stores: export, transfer and seeding of genuine content. |
 | Definitions | Metaobject and metafield definitions, namespaces, their repair and the parsers reading them. |
 | Delivery | CI workflows, app deploys and releases, theme pushes. |
 | Dependencies | Dependencies and their upgrades, @auaust libraries and @auaust/engrenage included. |
 | Extensions | Admin UI extensions: App Home and collection actions, their pages, components and manifests. |
-| Frontend | The theme's client code: Vue applications, custom elements, composables, services and Turbo. |
-| Functions | Shopify Functions, today the cart transform: input queries, Wasm limits and generated types. |
+| Frontend | The theme's client code: Preact custom elements, their components, the storefront runtime and Turbo. |
+| Functions | Shopify Functions: input queries, Wasm limits and generated types. |
 | GraphQL | GraphQL documents, fragments, clients, schemas and codegen for every Shopify API. |
 | Licensing | License tiers, the license configurator and how licenses reach the cart and its pricing. |
 | Linting | Lint and formatting rules and conventions, other than structure boundaries. |
@@ -98,7 +120,18 @@ Labels are each repository's own: pick them by their description.
 | Tests | Test suites, their layout, fixtures and runner configuration. |
 | Theme | Liquid layouts, templates, sections, blocks, snippets, theme settings and theme CLI workflow. |
 | Typefaces | Typefaces, families, superfamilies, contributors and the collections and products holding them. |
-| Typing | tsconfig composition, type checking of TypeScript and Vue, and declarations. |
+| Typing | tsconfig composition, type checking and declarations. |
+
+### `admin-bureau`
+
+| Label | Description |
+| --- | --- |
+| Clients | Client records and their facts. |
+| Desktop | The Electron shell: main and preload processes, packaging. |
+| Directory | Reading and writing the admin directory. |
+| Invoices | Invoices and quotes: amounts, numbering, layout and PDF output. |
+| Tooling | Engrenage configuration, scripts, tests and agent setup. |
+| UI | The Preact interface and its pages. |
 
 ## Types: AUAUST
 

@@ -1,27 +1,5 @@
 purpose: "The planned @auaust/extendo library: CLI programs, a lean lazy command router at its core and, under entries the core never loads, reporters, printers, scenarios, process and cross-language invocation and program discovery."
 entries:
-  - id: BL-12ed49
-    title: Create @auaust/extendo from nexus's program-building domains
-    sites:
-      - src/nexus/cli
-      - src/nexus/reports
-      - src/nexus/scenarios
-    why: A CLI is a self-contained project; extendo would build on nexus contracts and standardise what programs share
-    want: Extendo owns command definition, program runs, reporting and output scenarios; nexus keeps none of them
-    facts:
-      - src/nexus/.namespace.json marks the program-building tooling debt pending a split
-    leads:
-      - BL-c4f9e2 rescopes nexus; BL-efac74 records what split CLIs still need from engrenage
-    created: 2026-12-09T16:09:26Z
-  - id: BL-9cac51
-    title: Extendo's core entry bundles reporters, printers, scenarios and discovery with the router
-    sites:
-      - src/nexus/cli/entry.ts
-    why: Every program pays for features it may not use; the core should stay a lean, composable, fast and lazy router
-    want: The core entry exports the router alone; reporters, printers, scenarios and discovery each ship under an entry the core never loads
-    facts:
-      - future/nexus/cli's entry exports directorySource, createReporter, printers and nexusScenarios beside program and runProgram (src/nexus/cli/entry.ts)
-    created: 2026-12-09T16:09:39Z
   - id: BL-ec2d64
     title: Scripts hand-roll invocation, spawning and output capture over Node built-ins
     sites:
@@ -52,14 +30,6 @@ entries:
       - directorySource takes its directory from the caller (src/nexus/cli/operations/directorySource.ts)
       - Engrenage resolves the scripts directories through its scripts environment (src/tools/nexus/operations/scriptsSource.ts:21)
     created: 2026-12-09T16:09:47Z
-  - id: BL-39f2f2
-    title: Extendo split needs five foundation functions and three path types
-    sites:
-      - src/nexus/cli/operations/directorySource.ts:9
-    want: nexus imports no foundation module its split package cannot carry
-    facts:
-      - cli imports loadLazy, describeThrown, isMissingError, pathExists and runNodeFile, plus types Loadable, File, Directory and Directories; extensions also imports Lazy (import scan, 2026-12-21)
-    created: 2026-12-04T10:14:40Z
   - id: BL-f9b533
     title: Program-load failures are reported by engrenage loader instead of nexus launch
     sites:
@@ -77,17 +47,6 @@ entries:
     leads:
       - pickForm and requireForm implemented it in bin for the backlog commands only (MI-8a21ab, before 2026-12-06)
     created: 2026-12-03T17:59:55Z
-  - id: BL-b46a5f
-    title: A command defined through another nexus/cli module instance cannot read the run context
-    sites:
-      - src/nexus/cli/operations/runContext.ts:1
-    why:
-      - Registration symbols are shared by key, but each module instance holds its own AsyncLocalStorage, so getRunContext from the second instance throws and its abort check is skipped
-      - Once extendo is its own package, a project resolving another version than engrenage loads two instances under engrenage run
-    want: The run context reachable from every module instance of the entry
-    facts:
-      - A built copy of the entry loaded beside dist threw Commands run only within runProgram (run 2026-12-21)
-    created: 2026-11-26T14:40:01Z
   - id: BL-d71eff
     title: "The engine's usage errors suggest less than Commander did: no suggestion for a transposed command name or an inline value on a boolean flag"
     sites:
@@ -120,15 +79,3 @@ entries:
     leads:
       - "`backlog list coding-style --output json` printed nodes holding only label and children; the human tree showed each ID as a tag (run 2026-12-03)"
     created: 2026-12-03T18:39:56Z
-  - id: BL-dc1887
-    title: Engrenage and its tests use nexus/cli parts its published entry lacks
-    sites:
-      - src/nexus/cli/entry.ts
-      - tests/helpers/runDefinition.ts
-    want: The published surface holds what engrenage calls, and a testing entry runs a program or command and captures its output
-    facts:
-      - Source code uses 13 names absent from the entry, such as listPrograms, resolveInvocation, filterReports and createConsoleReporter (import scan, 2026-12-21)
-      - Tests reach runContext, createRun, executeProgram, resolveRun and createRichPrinter through internal aliases (import scan, 2026-12-21)
-    leads:
-      - interscript hand-rolls runCapturedProgram and runCapturedAction in tests/helpers (read 2026-12-21)
-    created: 2026-12-21T21:08:14Z

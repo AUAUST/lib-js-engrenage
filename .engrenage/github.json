@@ -1,5 +1,48 @@
 {
   "repositories": {
+    "admin-bureau": {
+      "repository": "AUAUST/tools-admin-bureau",
+      "id": 1406907674,
+      "nodeId": "R_kgDOU9u1Gg",
+      "labels": [
+        {
+          "id": 13515391801,
+          "nodeId": "LA_kwDOU9u1Gs8AAAADJZSDOQ",
+          "name": "Clients",
+          "description": "Client records and their facts."
+        },
+        {
+          "id": 13515392265,
+          "nodeId": "LA_kwDOU9u1Gs8AAAADJZSFCQ",
+          "name": "Desktop",
+          "description": "The Electron shell: main and preload processes, packaging."
+        },
+        {
+          "id": 13515392179,
+          "nodeId": "LA_kwDOU9u1Gs8AAAADJZSEsw",
+          "name": "Directory",
+          "description": "Reading and writing the admin directory."
+        },
+        {
+          "id": 13515392060,
+          "nodeId": "LA_kwDOU9u1Gs8AAAADJZSEPA",
+          "name": "Invoices",
+          "description": "Invoices and quotes: amounts, numbering, layout and PDF output."
+        },
+        {
+          "id": 13515392393,
+          "nodeId": "LA_kwDOU9u1Gs8AAAADJZSFiQ",
+          "name": "Tooling",
+          "description": "Engrenage configuration, scripts, tests and agent setup."
+        },
+        {
+          "id": 13515392326,
+          "nodeId": "LA_kwDOU9u1Gs8AAAADJZSFRg",
+          "name": "UI",
+          "description": "The Preact interface and its pages."
+        }
+      ]
+    },
     "engrenage": {
       "repository": "AUAUST/lib-js-engrenage",
       "id": 1432155732,
@@ -133,6 +176,103 @@
         }
       ]
     },
+    "extendo": {
+      "repository": "AUAUST/lib-js-extendo",
+      "id": 1474675185,
+      "nodeId": "R_kgDOV-XB8Q",
+      "labels": [
+        {
+          "id": 13251514192,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoPUA",
+          "name": "⏳️ — Awaiting others",
+          "description": "Waiting for approval, information or feedback from non-developers"
+        },
+        {
+          "id": 13251514222,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoPbg",
+          "name": "⏳️ — Delayed",
+          "description": "Waiting for a better time to work on this."
+        },
+        {
+          "id": 13251514249,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoPiQ",
+          "name": "⏳️ — High priority",
+          "description": "The sooner the better!"
+        },
+        {
+          "id": 13251514275,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoPow",
+          "name": "⏳️ — On Hold",
+          "description": "Blocked by something out of our reach, such as a dependency's issue."
+        },
+        {
+          "id": 13251514300,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoPvA",
+          "name": "🐛 – Bug: Medium",
+          "description": "Something isn't working. The sooner the fix the better."
+        },
+        {
+          "id": 13251514327,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoP1w",
+          "name": "🐛 — Bug: Critical",
+          "description": "Something isn't working, and it's really bad."
+        },
+        {
+          "id": 13251514348,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoP7A",
+          "name": "🐛 — Bug: Soft",
+          "description": "Something isn't working but has little consequences."
+        },
+        {
+          "id": 13251514380,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoQDA",
+          "name": "🔁 — Duplicate",
+          "description": "This will not be worked on."
+        },
+        {
+          "id": 13251514406,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoQJg",
+          "name": "🔍 — Discussion",
+          "description": "Let's think about it twice, with twice as much brains"
+        },
+        {
+          "id": 13251514439,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoQRw",
+          "name": "🔍 — Information required",
+          "description": "Further information is requested"
+        },
+        {
+          "id": 13251514464,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoQYA",
+          "name": "🗓️ — Low priority",
+          "description": "Consider working on it when you get bored."
+        },
+        {
+          "id": 13251514489,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoQeQ",
+          "name": "🚀 — Feature",
+          "description": "An entirely new feature that should be implemented."
+        },
+        {
+          "id": 13251514519,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoQlw",
+          "name": "🚀 — Improvement",
+          "description": "Enhancement, feature request or suggestion."
+        },
+        {
+          "id": 13251514550,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoQtg",
+          "name": "🧠 — Documentation",
+          "description": "Improvements or additions to the documentation or wiki."
+        },
+        {
+          "id": 13251514584,
+          "nodeId": "LA_kwDOV-XB8c8AAAADFdoQ2A",
+          "name": "🧪 — Tests",
+          "description": "Related to test suites, code security and quality."
+        }
+      ]
+    },
     "interscript": {
       "repository": "AUAUST/clients-intscr-shopify",
       "id": 1258476939,
@@ -142,7 +282,7 @@
           "id": 13109349711,
           "nodeId": "LA_kwDOSwLVi88AAAADDWDNTw",
           "name": "Admin",
-          "description": "The admin UI framework the extensions build on: routing, loaders, operations and their hooks."
+          "description": "The admin UI framework the extensions build on: routing and the hooks adapting intents."
         },
         {
           "id": 13109350509,
@@ -184,13 +324,13 @@
           "id": 13109349483,
           "nodeId": "LA_kwDOSwLVi88AAAADDWDMaw",
           "name": "Frontend",
-          "description": "The theme's client code: Vue applications, custom elements, composables, services and Turbo."
+          "description": "The theme's client code: Preact custom elements, their components, the storefront runtime and Turbo."
         },
         {
           "id": 13109349758,
           "nodeId": "LA_kwDOSwLVi88AAAADDWDNfg",
           "name": "Functions",
-          "description": "Shopify Functions, today the cart transform: input queries, Wasm limits and generated types."
+          "description": "Shopify Functions: input queries, Wasm limits and generated types."
         },
         {
           "id": 13109351345,
@@ -268,7 +408,7 @@
           "id": 13109350328,
           "nodeId": "LA_kwDOSwLVi88AAAADDWDPuA",
           "name": "Typing",
-          "description": "tsconfig composition, type checking of TypeScript and Vue, and declarations."
+          "description": "tsconfig composition, type checking and declarations."
         }
       ]
     },
@@ -525,7 +665,7 @@
           "nodeId": "IFSS_kgDOAW1DTA",
           "name": "Complexity",
           "description": "Relative level of effort required for completing this issue.",
-          "visibility": "organization_members_only",
+          "visibility": "all",
           "dataType": "single_select",
           "options": [
             {
@@ -630,7 +770,7 @@
           "nodeId": "IFSS_kgDOAW1DSQ",
           "name": "Priority",
           "description": "Current importance level assigned to this issue",
-          "visibility": "organization_members_only",
+          "visibility": "all",
           "dataType": "single_select",
           "options": [
             {

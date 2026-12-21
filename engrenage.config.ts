@@ -92,7 +92,9 @@ export default defineConfig({
   github: {
     testShards: 4,
     repositories: {
-      interscript: "AUAUST/clients-intscr-shopify",
+      "extendo": "AUAUST/lib-js-extendo",
+      "interscript": "AUAUST/clients-intscr-shopify",
+      "admin-bureau": "AUAUST/tools-admin-bureau",
     },
     labels: {
       Agents: "Agent runtimes: Claude settings, hooks, gates, dispatch, models, efforts.",

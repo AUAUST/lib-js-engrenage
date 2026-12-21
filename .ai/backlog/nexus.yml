@@ -1,12 +1,11 @@
 purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
 entries:
   - id: BL-c4f9e2
-    title: Nexus hosts program-building domains outside an interop layer's scope
+    title: "Nexus has no interop layer: the contracts AUAUST tools share have no home"
     sites:
       - src/nexus/.namespace.json
-      - src/nexus
-    why: Its purpose groups command definition, program runs, reporting and helpers, the scope leak engrenage had
-    want: Nexus purpose limited to the interop contracts AUAUST tools share; program-building domains leave for extendo
+    why: "#1287 leaves nexus the extension registry alone, its purpose confirmed for that; the wider interop layer has no code yet"
+    want: Nexus holds the interop contracts AUAUST tools share, once their scope is decided
     facts:
       - src/nexus holds cli, extensions, reports and scenarios domains (src/nexus, 2026-12-09)
       - "src/nexus/.namespace.json marks it debt: hosted outside engrenage's Compass pending a split"

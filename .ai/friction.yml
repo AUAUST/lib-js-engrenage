@@ -145,6 +145,7 @@ taps:
   - {id: FR-af1b0a, at: 2026-12-20T20:16:27Z, note: ugrep regex complexity limit}
   - {id: FR-b6be75, at: 2026-12-20T20:33:05Z, note: eslint unix formatter removed}
   - {id: FR-4fb676, at: 2026-12-21T21:08:33Z, note: pnpm verifyDepsBeforeRun refusing metalbrain}
+  - {id: FR-760dde, at: 2026-12-21T21:23:02Z, note: "cd src/nexus in one of several parallel calls moved the cwd; the next four calls failed, 2026-12-21"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
