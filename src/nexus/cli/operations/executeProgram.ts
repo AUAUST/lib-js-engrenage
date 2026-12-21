@@ -3,16 +3,12 @@ import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
 import { describeHelp } from "#nexus/cli/operations/describeHelp.ts";
 import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
-import { loadCommandFunction } from "#nexus/cli/operations/loadCommandFunction.ts";
+import { runAction } from "#nexus/cli/operations/runAction.ts";
 import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
 import { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
 import { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
 import type { PhaseTimer } from "#nexus/cli/apis";
-import type {
-  CommandDeclaration,
-  ProgramDeclaration,
-  Resolution,
-} from "#nexus/cli/types";
+import type { ProgramDeclaration, Resolution } from "#nexus/cli/types";
 
 function joinErrors(errors: readonly CommandUsageError[]): CommandUsageError {
   const [first, ...others] = errors;
@@ -30,24 +26,6 @@ function joinErrors(errors: readonly CommandUsageError[]): CommandUsageError {
           })
           .join("\n"),
       );
-}
-
-async function loadAction(
-  declaration: CommandDeclaration,
-): Promise<(...parameters: unknown[]) => unknown> {
-  const { action } = declaration;
-
-  if (action === undefined) {
-    throw new Error(
-      `The ${declaration.name} command resolved without an action`,
-    );
-  }
-
-  const run = await loadCommandFunction(action, declaration.name, "action");
-
-  getRunContext().signal.throwIfAborted();
-
-  return run;
 }
 
 async function execute(
@@ -97,13 +75,7 @@ async function execute(
     }
 
     case "invocation": {
-      const run = await timer.timeAsync(runPhases.action, () => {
-        return loadAction(resolution.declaration);
-      });
-
-      return timer.timeAsync(runPhases.execution, async () => {
-        await run(...resolution.parameters);
-      });
+      return runAction(resolution, timer);
     }
   }
 }

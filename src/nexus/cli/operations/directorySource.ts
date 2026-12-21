@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
 
 import { isFunction } from "@auaust/toolkit";
-import { get } from "@auaust/toolkit/object";
+import { defined, get } from "@auaust/toolkit/object";
 import type { MaybePromise } from "@auaust/toolkit/types";
 
 import { commandMount } from "#nexus/cli/operations/commandMount.ts";
@@ -11,8 +11,8 @@ import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
 import { listPrograms } from "#nexus/cli/operations/listPrograms.ts";
 import type {
   CommandDeclaration,
-  CommandLoader,
   CommandMount,
+  CommandSource,
   ListedProgram,
   ProgramDeclaration,
 } from "#nexus/cli/types";
@@ -75,7 +75,7 @@ function mountProgram(
  * `directories`; two programs sharing a name fail as a configuration error where
  * the whole group loads.
  *
- * @pure
+ * @confined
  */
 export function directorySource({
   directories,
@@ -83,10 +83,11 @@ export function directorySource({
   executable,
   shadowable = false,
   plumbing = false,
+  label,
 }: {
   /**
-   * Relative to the working directory, listed when the loader runs; a missing
-   * one holds no command.
+   * Relative to the working directory, read once routing reaches the source; a
+   * missing one holds no command.
    */
   directories: Directories | (() => MaybePromise<Directories>);
   /**
@@ -100,7 +101,7 @@ export function directorySource({
    */
   executable?: File | undefined;
   /**
-   * Whether its names that an earlier subcommand or loader provides yield,
+   * Whether its names that an earlier subcommand or source provides yield,
    * instead of failing as a configuration error.
    */
   shadowable?: boolean;
@@ -109,21 +110,36 @@ export function directorySource({
    * `--plumbing` or under their own path.
    */
   plumbing?: boolean;
-}): CommandLoader {
-  return async () => {
-    const listed = isFunction(directories) ? await directories() : directories;
-
-    const programs = await listPrograms({
-      directories: listed,
+  /**
+   * Names the source in errors, as in `the <label> loader`.
+   */
+  label?: string;
+}): CommandSource {
+  /** @effectful */
+  async function readSelection() {
+    return {
+      directories: isFunction(directories) ? await directories() : directories,
       entry,
       executable,
-    });
+    };
+  }
 
-    return commandSource({
-      commands: programs.map((program) => {
-        return mountProgram(program, plumbing);
-      }),
-      shadowable,
-    });
-  };
+  return commandSource({
+    /** @effectful */
+    async commands() {
+      const programs = await listPrograms(await readSelection());
+
+      return programs.map((listed) => {
+        return mountProgram(listed, plumbing);
+      });
+    },
+    /** @effectful */
+    async find(name) {
+      const [found] = await listPrograms({ ...(await readSelection()), name });
+
+      return found === undefined ? undefined : mountProgram(found, plumbing);
+    },
+    shadowable,
+    ...defined({ label }),
+  });
 }

@@ -1,141 +1,36 @@
-import { isArray, isFunction, isObject } from "@auaust/toolkit";
+import { isFunction } from "@auaust/toolkit";
 import { join } from "@auaust/toolkit/array";
-import { freeze, get } from "@auaust/toolkit/object";
-import { capitalize } from "@auaust/toolkit/string";
+import { freeze } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
+import { createStepReader } from "#nexus/cli/factories/createStepReader.ts";
+import { isCommand } from "#nexus/cli/utils/isCommand.ts";
+import { listNames } from "#nexus/cli/utils/listNames.ts";
 import { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
 import { splitSettled } from "#nexus/cli/utils/splitSettled.ts";
 import type { CommandLookup } from "#nexus/cli/apis";
 import type {
   CommandDeclaration,
   CommandEntry,
-  CommandLoader,
+  CommandMemory,
   CommandMount,
   CommandPath,
+  Origin,
   ParsingCommandDeclaration,
+  ProvidedEntry,
   ProvidedSource,
+  Step,
   SubcommandListing,
   SubcommandMatch,
   UnavailableCommand,
 } from "#nexus/cli/types";
 
-type GroupSource =
-  | {
-      readonly kind: "declared";
-      readonly entries: readonly CommandEntry[];
-    }
-  | {
-      readonly kind: "loader";
-      readonly load: CommandLoader;
-      /**
-       * Names it in errors: its label, else its position among the group's
-       * subcommands.
-       */
-      readonly described: string;
-    };
-
-interface LoadedEntries {
-  readonly entries: readonly CommandEntry[];
-  readonly shadowable: boolean;
-}
-
 type DeclaredEntry =
   | { readonly kind: "available"; readonly command: CommandDeclaration }
   | { readonly kind: "unavailable"; readonly command: UnavailableCommand };
 
-function readSources({
-  subcommands,
-}: ParsingCommandDeclaration): readonly GroupSource[] {
-  const sources: GroupSource[] = [];
-
-  let declared: CommandEntry[] | undefined;
-
-  for (const [index, entry] of subcommands.entries()) {
-    if (isFunction(entry)) {
-      declared = undefined;
-
-      sources.push({
-        kind: "loader",
-        load: entry,
-        described: entry.label === undefined
-          ? `the loader at position ${index + 1}`
-          : `the ${entry.label} loader`,
-      });
-    } else if (declared === undefined) {
-      declared = [entry];
-      sources.push({ kind: "declared", entries: declared });
-    } else {
-      declared.push(entry);
-    }
-  }
-
-  return sources;
-}
-
-function isCommand(value: unknown): value is CommandDeclaration {
-  return (
-    isObject(value) &&
-    "kind" in value &&
-    (value.kind === "parsing" || value.kind === "forwarding")
-  );
-}
-
-function isEntry(value: unknown): value is CommandEntry {
-  return isCommand(value) || get(value, "kind") === "mount";
-}
-
-function isSource(value: unknown): value is { readonly kind: "source" } {
-  return get(value, "kind") === "source";
-}
-
 function describeEntry({ name }: CommandEntry, path: CommandPath) {
   return `The '${name}' command of '${join(path, " ")}'`;
-}
-
-/**
- * Loads the entries a loader of the group at `path` provides.
- *
- * @throws {Error} When the loader fails, its error as the cause.
- * @throws {TypeError} When it loads neither a command, a list of commands
- * nor a command source.
- */
-async function loadEntries(
-  load: CommandLoader,
-  described: string,
-  path: CommandPath,
-): Promise<LoadedEntries> {
-  let loaded: unknown;
-
-  try {
-    loaded = await loadLazy<unknown>({ load });
-  } catch (error) {
-    throw new Error(
-      `${capitalize(described)} of '${join(path, " ")}' failed to load`,
-      {
-        cause: error,
-      },
-    );
-  }
-
-  const source = isSource(loaded) && "commands" in loaded ? loaded : undefined;
-  const listed = source === undefined ? loaded : source.commands;
-  const entries: readonly unknown[] = isArray(listed) ? listed : [listed];
-
-  if (!entries.every(isEntry)) {
-    throw new TypeError(
-      `${capitalize(described)} of '${join(path, " ")}' loads neither a command, a list of commands nor a command source`,
-    );
-  }
-
-  return {
-    entries,
-    shadowable: (
-      source !== undefined &&
-      "shadowable" in source &&
-      source.shadowable === true
-    ),
-  };
 }
 
 /**
@@ -154,7 +49,11 @@ async function loadMount(
   let loaded: unknown;
 
   try {
-    loaded = await loadLazy<unknown>({ load: mount.load });
+    loaded = await loadLazy<unknown>({
+      load() {
+        return isFunction(mount.load) ? mount.load() : mount.load;
+      },
+    });
   } catch (error) {
     throw new Error(`${described} failed to load from ${mount.origin}`, {
       cause: error,
@@ -173,62 +72,61 @@ async function loadMount(
   });
 }
 
-function names({ name, aliases }: Pick<CommandEntry, "name" | "aliases">) {
-  return [name, ...aliases];
-}
+/**
+ * Groups consecutive `steps` of one origin into the sources to merge.
+ *
+ * @pure
+ */
+function provideSteps(steps: readonly Step[]): ProvidedSource[] {
+  const sources: {
+    readonly origin: Origin;
+    readonly shadowable: boolean;
+    readonly entries: ProvidedEntry[];
+  }[] = [];
 
-function provideEntries(
-  { entries, shadowable }: LoadedEntries,
-  label: string,
-): ProvidedSource {
-  return {
-    shadowable,
-    entries: entries.map((entry) => {
-      return {
-        entry,
-        name: entry.name,
-        names: names(entry),
-        label: entry.kind === "mount" ? entry.origin : label,
-      };
-    }),
-  };
+  for (const step of steps) {
+    if (step.kind === "failure") {
+      continue;
+    }
+
+    const { entry, origin } = step;
+    const last = sources.at(-1);
+
+    const provided: ProvidedEntry = {
+      entry,
+      name: entry.name,
+      names: listNames(entry),
+      label: entry.kind === "mount" ? entry.origin : origin.label,
+    };
+
+    if (last?.origin === origin) {
+      last.entries.push(provided);
+    } else {
+      sources.push({
+        origin,
+        shadowable: origin.shadowable,
+        entries: [provided],
+      });
+    }
+  }
+
+  return sources;
 }
 
 /**
- * Creates a lookup of the subcommands groups provide, calling each loader and
- * loading each mount once, through `track` when given.
+ * Creates a lookup of the subcommands groups provide, reading each source
+ * and loading each mount once for as long as `memory` lives, through
+ * `track` when given.
  *
  * @pure
  */
 export function createCommandLookup(
+  { reader, checked, mounted, found }: CommandMemory,
   track: <Loaded>(load: () => Promise<Loaded>) => Promise<Loaded> = (load) => {
     return load();
   },
 ): CommandLookup {
-  const loaded = new Map<CommandLoader, Promise<LoadedEntries>>();
-  const checked = new Map<CommandMount, Promise<string | undefined>>();
-  const mounted = new Map<CommandMount, Promise<CommandDeclaration>>();
-
-  /** @effectful */
-  function provide(
-    source: GroupSource,
-    path: CommandPath,
-  ): Promise<LoadedEntries> {
-    if (source.kind === "declared") {
-      return Promise.resolve({ entries: source.entries, shadowable: false });
-    }
-
-    const pending = (
-      loaded.get(source.load) ??
-      track(() => {
-        return loadEntries(source.load, source.described, path);
-      })
-    );
-
-    loaded.set(source.load, pending);
-
-    return pending;
-  }
+  const { locate, listSteps } = createStepReader({ reader, found }, track);
 
   /**
    * The reason `mount` is unavailable, or `undefined` when it is available.
@@ -328,47 +226,17 @@ export function createCommandLookup(
     path: CommandPath,
     name: string,
   ): Promise<SubcommandMatch> {
-    const earlier = new Set<string>();
+    const { step, failure } = await locate(group, path, name);
 
-    let failure: { readonly error: unknown } | undefined;
-
-    for (const source of readSources(group)) {
-      let provided: LoadedEntries;
-
-      try {
-        provided = await provide(source, path);
-      } catch (error) {
-        failure ??= { error };
-
-        continue;
-      }
-
-      const kept = provided.shadowable
-        ? provided.entries.filter((entry) => {
-            return !earlier.has(entry.name);
-          })
-        : provided.entries;
-
-      const found = kept.find((entry) => {
-        return names(entry).includes(name);
-      });
-
-      if (found !== undefined) {
-        if (failure !== undefined) {
-          throw failure.error;
-        }
-
-        return { kind: "found", command: await declare(found, path) };
-      }
-
-      for (const entry of kept) {
-        for (const each of names(entry)) {
-          earlier.add(each);
-        }
-      }
+    if (step === undefined) {
+      return { kind: failure === undefined ? "missing" : "unresolved" };
     }
 
-    return { kind: failure === undefined ? "missing" : "unresolved" };
+    if (failure !== undefined) {
+      throw failure.error;
+    }
+
+    return { kind: "found", command: await declare(step.entry, path) };
   }
 
   /**
@@ -385,20 +253,7 @@ export function createCommandLookup(
     path: CommandPath,
     reserved: readonly string[] = [],
   ): Promise<SubcommandListing> {
-    const sources = readSources(group);
-
-    const loaded = splitSettled(
-      await Promise.allSettled(
-        sources.map(async (source) => {
-          return provideEntries(
-            await provide(source, path),
-            source.kind === "declared"
-              ? "the declared commands"
-              : source.described,
-          );
-        }),
-      ),
-    );
+    const steps = await listSteps(group, path);
 
     const merged = mergeCommandSources(
       [
@@ -413,7 +268,7 @@ export function createCommandLookup(
             };
           }),
         },
-        ...loaded.values,
+        ...provideSteps(steps),
       ],
       path,
     );
@@ -440,7 +295,12 @@ export function createCommandLookup(
     return {
       commands,
       unavailable,
-      failures: [...loaded.failures, ...declared.failures],
+      failures: [
+        ...steps.flatMap((step) => {
+          return step.kind === "failure" ? [step.error] : [];
+        }),
+        ...declared.failures,
+      ],
     };
   }
 

@@ -1,3 +1,5 @@
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { Lazy } from "#nexus/cli/types/Lazy.ts";
 import type { OptionKey } from "#nexus/cli/types/OptionKey.ts";
 
 /**
@@ -18,7 +20,7 @@ export interface OptionDeclaration<
    */
   readonly key: OptionKey<Name>;
   readonly type: "boolean" | "string";
-  readonly description?: string;
+  readonly description?: Lazy<string, [path: CommandPath]>;
   readonly short?: string;
   readonly placeholder?: string;
   readonly default?: Value;
@@ -32,7 +34,7 @@ export interface OptionDeclaration<
    * Whether its value lists its items: it is `multiple` or has a separator.
    */
   readonly list: boolean;
-  readonly choices?: readonly string[];
+  readonly choices?: Lazy<readonly string[], [path: CommandPath]>;
   /**
    * The names of the options it cannot be used with.
    */

@@ -5,6 +5,7 @@ import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue.ts";
 import type {
   ArgumentDeclaration,
   CommandPath,
+  LoadedChoices,
   ParsingCommandDeclaration,
 } from "#nexus/cli/types";
 
@@ -58,16 +59,20 @@ function readArgument(
 export function readCommandArguments(
   declaration: ParsingCommandDeclaration,
   path: CommandPath,
-  choices: readonly (readonly string[] | undefined)[],
+  {
+    arguments: declared,
+    choices,
+  }: {
+    readonly arguments: readonly ArgumentDeclaration[];
+    readonly choices: LoadedChoices;
+  },
   positionals: readonly string[],
   errors: CommandUsageError[],
 ): unknown[] {
-  const declared = declaration.arguments;
-
   const values = declared.map((argument, index) => {
     return readArgument(
       argument,
-      choices[index],
+      choices.get(argument),
       argument.variadic
         ? positionals.slice(index)
         : positionals.slice(index, index + 1),

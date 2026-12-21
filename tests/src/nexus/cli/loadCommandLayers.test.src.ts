@@ -1,6 +1,7 @@
 import { expect, test, vi } from "vitest";
 
 import { argument, command, option } from "#nexus/cli";
+import { createSourceReader } from "#nexus/cli/factories/createSourceReader.ts";
 import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers.ts";
 
 test("keeps every layer that loads beside the first failing one", async () => {
@@ -13,9 +14,7 @@ test("keeps every layer that loads beside the first failing one", async () => {
       argument({
         name: "first",
         choices: () => {
-          return Promise.resolve(() => {
-            return ["a", "b"];
-          });
+          return Promise.resolve(["a", "b"]);
         },
       }),
       argument({
@@ -31,9 +30,7 @@ test("keeps every layer that loads beside the first failing one", async () => {
         return Promise.reject(new Error("unreadable options"));
       },
       () => {
-        return Promise.resolve(() => {
-          return [loaded];
-        });
+        return Promise.resolve([loaded]);
       },
     ],
     action: vi.fn(),
@@ -43,9 +40,16 @@ test("keeps every layer that loads beside the first failing one", async () => {
     throw new TypeError("Expected a parsing command");
   }
 
-  await expect(loadCommandLayers(declaration, [])).resolves.toEqual({
+  await expect(
+    loadCommandLayers(declaration, [], createSourceReader()),
+  ).resolves.toEqual({
     options: [declared, loaded],
-    choices: [["a", "b"], undefined],
+    arguments: declaration.arguments,
+    choices: new Map<unknown, unknown>([
+      [declared, undefined],
+      [loaded, undefined],
+      [declaration.arguments[0], ["a", "b"]],
+    ]),
     failure: { error: new Error("unreadable options") },
   });
 });

@@ -1,15 +1,16 @@
 import { isArray } from "@auaust/toolkit";
 import { defined, freeze } from "@auaust/toolkit/object";
 
-import type { ArgumentDeclaration, LayerLoader } from "#nexus/cli/types";
+import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
+import type { ArgumentDeclaration, CommandPath, Lazy } from "#nexus/cli/types";
 
 interface ArgumentInput {
   readonly name: string;
-  readonly description?: string;
+  readonly description?: Lazy<string, [path: CommandPath]>;
   readonly optional?: boolean;
   readonly variadic?: boolean;
   readonly separator?: string;
-  readonly choices?: readonly string[] | LayerLoader<readonly string[]>;
+  readonly choices?: Lazy<readonly string[], [path: CommandPath]>;
   parse?(item: string): unknown;
 }
 
@@ -36,7 +37,7 @@ type IsOptional<Input> = Input extends { readonly optional: true }
  * the `separator` into trimmed items, empty ones dropped, each item in `choices`
  * when it has them and mapped by `parse`.
  *
- * @pure
+ * @confined
  */
 export function argument<const Input extends ArgumentInput>(
   input: Input &
@@ -47,7 +48,7 @@ export function argument(input: ArgumentInput): ArgumentDeclaration {
 
   return freeze({
     name: input.name,
-    ...defined({ description: input.description }),
+    ...defined({ description: deferRejections(input.description) }),
     optional: input.optional === true,
     variadic,
     ...defined({ separator: input.separator }),
@@ -55,7 +56,7 @@ export function argument(input: ArgumentInput): ArgumentDeclaration {
     ...(input.choices !== undefined && {
       choices: isArray(input.choices)
         ? freeze([...input.choices])
-        : input.choices,
+        : deferRejections(input.choices),
     }),
     ...defined({ parse: input.parse }),
   });

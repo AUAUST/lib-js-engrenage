@@ -12,8 +12,10 @@ import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue.ts";
 import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
 import { suggestName } from "#nexus/cli/utils/suggestName.ts";
 import type {
+  ArgumentDeclaration,
   CommandPath,
   CommandTokens,
+  LoadedChoices,
   OptionDeclaration,
   ParsingCommandDeclaration,
 } from "#nexus/cli/types";
@@ -120,18 +122,23 @@ function describeUnknownOption(
   raw: string,
   declaration: ParsingCommandDeclaration,
   {
+    declared,
     known,
     path,
-  }: { known: ReadonlyMap<string, OptionDeclaration>; path: CommandPath },
+  }: {
+    declared: readonly ArgumentDeclaration[];
+    known: ReadonlyMap<string, OptionDeclaration>;
+    path: CommandPath;
+  },
 ): string {
   const named = token.rawName.startsWith("--")
-    ? declaration.arguments.find((argument) => {
+    ? declared.find((argument) => {
         return argument.name === token.name;
       })
     : undefined;
 
   if (named !== undefined) {
-    return `unknown option '${token.rawName}': '${named.name}' is a positional argument; usage: ${[...path, describeCommandUsage(declaration)].join(" ")}`;
+    return `unknown option '${token.rawName}': '${named.name}' is a positional argument; usage: ${[...path, describeCommandUsage(declaration, declared)].join(" ")}`;
   }
 
   return token.inlineValue === true
@@ -142,9 +149,8 @@ function describeUnknownOption(
 /**
  * Parses one command's tokens in `args`, `--help` and its `--version` included,
  * after which it reads only run options, wherever the request stands; an unknown
- * option, or a missing or invalid value, adds a usage error to `errors`, that
- * of an unknown option named after one of the command's positional arguments
- * printing the command's usage line.
+ * option, or a missing or invalid value, adds a usage error to `errors`, one
+ * named after a positional argument printing the command's usage line.
  *
  * @throws {TypeError} When two options, run and reserved ones included, share a
  * name, or one is named after the `--next` separator.
@@ -154,6 +160,8 @@ export function parseCommandTokens(
   declaration: ParsingCommandDeclaration,
   {
     options,
+    arguments: declared,
+    choices,
     runOptions,
     runValues,
     routing,
@@ -163,6 +171,11 @@ export function parseCommandTokens(
      * The command's own options, layers' included.
      */
     options: readonly OptionDeclaration[];
+    /**
+     * The command's positional arguments, layers' included.
+     */
+    arguments: readonly ArgumentDeclaration[];
+    choices: LoadedChoices;
     /**
      * The options every command of the path accepts.
      */
@@ -274,7 +287,11 @@ export function parseCommandTokens(
 
       errors.push(
         new CommandUsageError(
-          describeUnknownOption(token, raw, declaration, { known, path }),
+          describeUnknownOption(token, raw, declaration, {
+            declared,
+            known,
+            path,
+          }),
         ),
       );
 
@@ -306,7 +323,10 @@ export function parseCommandTokens(
           return `option '${flags}' argument '${item}' is invalid.`;
         },
         separator: option.separator,
-        choices: option.choices,
+        choices: (
+          choices.get(option) ??
+          (isArray(option.choices) ? option.choices : undefined)
+        ),
         parse: option.parse,
       },
       token.value,

@@ -1,29 +1,45 @@
-import { freeze } from "@auaust/toolkit/object";
+import { isArray } from "@auaust/toolkit";
+import { defined, freeze } from "@auaust/toolkit/object";
+import type { MaybePromise } from "@auaust/toolkit/types";
 
-import type { CommandEntry, CommandSource } from "#nexus/cli/types";
+import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
+import type { CommandEntry, CommandSource, Source } from "#nexus/cli/types";
 
 /**
- * Declares commands for a command loader to provide together.
+ * Declares commands a group takes together, read only once routing reaches them.
  *
- * @pure
+ * @confined
  */
 export function commandSource({
   commands,
   shadowable = false,
+  label,
+  find,
 }: {
   /**
-   * The commands and mounts provided.
+   * The commands, mounts and further sources provided.
    */
-  commands: readonly CommandEntry[];
+  commands: Source<CommandEntry | CommandSource>;
   /**
-   * Whether its names that an earlier subcommand or loader of the group provides
+   * Whether its names that an earlier subcommand or source of the group provides
    * yield, instead of failing as a configuration error.
    */
   shadowable?: boolean;
+  /**
+   * Names the source in errors, as in `the <label> loader`.
+   */
+  label?: string;
+  /**
+   * Answers for the command a name or alias names without listing the others.
+   */
+  find?(name: string): MaybePromise<CommandEntry | undefined>;
 }): CommandSource {
   return freeze({
     kind: "source",
-    commands: freeze([...commands]),
+    commands: deferRejections(
+      isArray(commands) ? freeze([...commands]) : commands,
+    ),
     shadowable,
+    ...defined({ label, find }),
   });
 }

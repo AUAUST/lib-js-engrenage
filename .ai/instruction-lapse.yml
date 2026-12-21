@@ -452,3 +452,8 @@ entries:
     happened: read the CLI contracts and ran startup benchmarks in the main context
     expected: dispatch a gatherer and a worker
     created: 2026-12-21T22:05:01Z
+  - id: IL-2f6b74
+    subject: large refactor made just before the final checks
+    happened: "worker on #1289 split modules for the line limit at its thoroughness limit, leaving the tree untested"
+    expected: checks run on the final tree before stopping
+    created: 2026-12-21T22:56:58Z

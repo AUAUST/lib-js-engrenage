@@ -1,15 +1,18 @@
 import { assemble } from "@auaust/toolkit/array";
 
 import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";
-import type { CommandDeclaration } from "#nexus/cli/types";
+import type { ArgumentDeclaration, CommandDeclaration } from "#nexus/cli/types";
 
 /**
  * Describes what a command takes after its name as usage text, such as
- * `<count> [options]`.
+ * `<count> [options]`, `declared` being its loaded arguments.
  *
  * @pure
  */
-export function describeCommandUsage(declaration: CommandDeclaration): string {
+export function describeCommandUsage(
+  declaration: CommandDeclaration,
+  declared: readonly ArgumentDeclaration[],
+): string {
   if (declaration.kind === "forwarding") {
     return "[arguments...]";
   }
@@ -18,7 +21,7 @@ export function describeCommandUsage(declaration: CommandDeclaration): string {
     declaration.subcommands.length !== 0 && [
       declaration.action === undefined ? "<command>" : "[command]",
     ],
-    declaration.arguments.map(describeArgumentUsage),
+    declared.map(describeArgumentUsage),
     declaration.options.length > 0 && ["[options]"],
   );
 

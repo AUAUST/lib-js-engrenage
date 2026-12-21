@@ -68,6 +68,7 @@ export function createPhaseTimer(scope?: string): PhaseTimer {
   }
 
   return {
+    add,
     time,
     timeAsync,
     measure,

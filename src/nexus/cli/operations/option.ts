@@ -1,13 +1,15 @@
+import { isArray } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze } from "@auaust/toolkit/object";
 
+import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
 import { toOptionKey } from "#nexus/cli/utils/toOptionKey.ts";
-import type { OptionDeclaration } from "#nexus/cli/types";
+import type { CommandPath, Lazy, OptionDeclaration } from "#nexus/cli/types";
 
 interface BooleanOptionInput {
   readonly name: string;
   readonly type: "boolean";
-  readonly description?: string;
+  readonly description?: Lazy<string, [path: CommandPath]>;
   readonly short?: string;
   readonly default?: boolean;
   readonly conflicts?: readonly string[];
@@ -16,7 +18,7 @@ interface BooleanOptionInput {
 interface StringOptionInput {
   readonly name: string;
   readonly type: "string";
-  readonly description?: string;
+  readonly description?: Lazy<string, [path: CommandPath]>;
   readonly short?: string;
   readonly placeholder?: string;
   readonly default?: unknown;
@@ -32,7 +34,7 @@ interface StringOptionInput {
   /**
    * The only items the option accepts.
    */
-  readonly choices?: readonly string[];
+  readonly choices?: Lazy<readonly string[], [path: CommandPath]>;
   readonly conflicts?: readonly string[];
   /**
    * Maps each item given, after the `choices` check.
@@ -76,7 +78,7 @@ type OptionValue<Input> =
  * given, unless it has a `default` or is `required`. Its value is keyed by its
  * name in camelCase, as `OptionKey` states.
  *
- * @pure
+ * @confined
  */
 export function option<const Input extends OptionInput>(
   input: Input & Readonly<Record<Exclude<keyof Input, OptionField>, never>>,
@@ -92,7 +94,10 @@ export function option(input: OptionInput): OptionDeclaration {
     name: input.name,
     key: toOptionKey(input.name),
     type: input.type,
-    ...defined({ description: input.description, short: input.short }),
+    ...defined({
+      description: deferRejections(input.description),
+      short: input.short,
+    }),
     ...(input.type === "string" &&
       input.placeholder !== undefined && {
         placeholder: input.placeholder,
@@ -104,7 +109,9 @@ export function option(input: OptionInput): OptionDeclaration {
     list: multiple || separator !== undefined,
     ...(input.type === "string" &&
       input.choices !== undefined && {
-        choices: freeze([...input.choices]),
+        choices: isArray(input.choices)
+          ? freeze([...input.choices])
+          : deferRejections(input.choices),
       }),
     conflicts: freeze(assemble(input.conflicts)),
     ...(input.type === "string" &&

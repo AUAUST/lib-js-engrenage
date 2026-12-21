@@ -1,8 +1,7 @@
-import { describe, expect, test, vi } from "vitest";
-
-import { assign } from "@auaust/toolkit/object";
+import { beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 import {
+  argument,
   command,
   commandMount,
   commandSource,
@@ -10,7 +9,9 @@ import {
   directorySource,
   option,
   type CommandDeclaration,
-  type CommandLoader,
+  type CommandEntry,
+  type CommandSource,
+  type Source,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
@@ -28,25 +29,104 @@ function createCommand(name: string, action = vi.fn()) {
 }
 
 function createLoader(...commands: CommandDeclaration[]) {
-  return vi.fn<CommandLoader>(() => {
-    return Promise.resolve(commands);
-  });
+  return vi.fn<() => Promise<readonly CommandDeclaration[] | CommandSource>>(
+    () => {
+      return Promise.resolve(commands);
+    },
+  );
 }
 
-function run(
-  subcommands: readonly (CommandDeclaration | CommandLoader)[],
-  ...args: string[]
-) {
+function runRoot(root: CommandDeclaration, ...args: string[]) {
   return runProgram(
-    declareProgram({
-      root: command({ name: "program", subcommands }),
-      scenarios: getReporter().scenarios,
-    }),
+    declareProgram({ root, scenarios: getReporter().scenarios }),
     ["node", "program", ...args],
   );
 }
 
+function run(
+  subcommands: readonly Source<CommandEntry | CommandSource>[],
+  ...args: string[]
+) {
+  return runRoot(command({ name: "program", subcommands }), ...args);
+}
+
 describe("command loaders", () => {
+  test("reads no other form of a group once an inline command matches", async () => {
+    const load = vi.fn(() => Promise.resolve(createCommand("y")));
+    const loader = createLoader(createCommand("z"));
+    const generated = vi.fn();
+
+    async function* generate() {
+      generated();
+
+      await Promise.resolve();
+
+      yield createCommand("w");
+    }
+
+    const action = vi.fn();
+
+    const subcommands = [
+      commandMount({
+        name: "y",
+        origin: "y.ts",
+        load,
+      }),
+      loader,
+      generate(),
+      createCommand("x", action),
+    ];
+
+    await run(subcommands.toReversed(), "x");
+
+    expect(action).toHaveBeenCalledOnce();
+    expect(load).not.toHaveBeenCalled();
+    expect(loader).not.toHaveBeenCalled();
+    expect(generated).not.toHaveBeenCalled();
+
+    await run(subcommands, "--help");
+
+    expect(printed()).toContain("commands  y, z, w, x, help");
+  });
+
+  test("reads a generator once to route through it, then to suggest from it", async () => {
+    const generated = vi.fn();
+
+    function* generate() {
+      generated();
+
+      yield createCommand("greet");
+
+      yield createLoader(createCommand("wave"));
+    }
+
+    await run([generate()], "gret");
+
+    expect(generated).toHaveBeenCalledOnce();
+    expect(printed()).toContain("unknown command 'gret'");
+    expect(printed()).toContain("greet");
+  });
+
+  test("loads one declaration of a hundred mounts", async () => {
+    const load = vi.fn((name: string) => Promise.resolve(createCommand(name)));
+
+    await run(
+      Array.from({ length: 100 }, (_, index) => {
+        const name = `command-${index}`;
+
+        return commandMount({
+          name,
+          origin: name,
+          load: () => load(name),
+        });
+      }),
+      "command-99",
+    );
+
+    expect(load.mock.calls).toEqual([["command-99"]]);
+    expect(process.exitCode).toBeUndefined();
+  });
+
   test("calls no later loader once an earlier one provides the name", async () => {
     const action = vi.fn();
     const later = createLoader(createCommand("y"));
@@ -98,7 +178,9 @@ describe("command loaders", () => {
   });
 
   test("lists a name a shadowable source provides once, from the earlier subcommand", async () => {
-    const shadowable = vi.fn<CommandLoader>(() => {
+    const shadowable = vi.fn<
+      () => Promise<readonly CommandDeclaration[] | CommandSource>
+    >(() => {
       return Promise.resolve(
         commandSource({
           commands: [createCommand("x"), createCommand("z")],
@@ -116,7 +198,9 @@ describe("command loaders", () => {
   test("yields a shadowed command's aliases with its name", async () => {
     const shadowed = vi.fn();
 
-    const shadowable = vi.fn<CommandLoader>(() => {
+    const shadowable = vi.fn<
+      () => Promise<readonly CommandDeclaration[] | CommandSource>
+    >(() => {
       return Promise.resolve(
         commandSource({
           commands: [
@@ -182,12 +266,7 @@ describe("command loaders", () => {
           return Promise.resolve(() => {});
         },
       }),
-      assign(
-        () => {
-          return fail();
-        },
-        { label: "extensions" },
-      ),
+      commandSource({ label: "extensions", commands: fail }),
     ];
 
     test("naming each failing loader and layer", async () => {
@@ -218,6 +297,110 @@ describe("command loaders", () => {
 
       expect(printed()).toContain("invalid config");
       expect(process.exitCode).toBe(1);
+    });
+  });
+
+  describe("fails a rejected promise only where it is read", () => {
+    const unhandled = vi.fn();
+
+    beforeEach(() => {
+      process.on("unhandledRejection", unhandled);
+
+      onTestFinished(() => {
+        process.off("unhandledRejection", unhandled);
+      });
+    });
+
+    function reject() {
+      return Promise.reject(new Error("unreadable"));
+    }
+
+    async function settle() {
+      await new Promise((resolve) => {
+        setImmediate(resolve);
+      });
+    }
+
+    function createRoot(action: () => void) {
+      return command({
+        name: "program",
+        subcommands: [
+          command({
+            name: "x",
+            description: reject(),
+            consider: reject(),
+            help: { after: reject() },
+            options: [
+              option({
+                name: "note",
+                type: "string",
+                description: reject(),
+              }),
+            ],
+            action,
+          }),
+          command({
+            name: "y",
+            arguments: [
+              argument({ name: "size", choices: reject() }),
+              reject(),
+            ],
+            options: [
+              option({
+                name: "color",
+                type: "string",
+                choices: reject(),
+              }),
+              reject(),
+            ],
+            action: reject(),
+          }),
+          commandMount({
+            name: "z",
+            origin: "z.ts",
+            load: reject(),
+          }),
+          commandSource({ label: "extensions", commands: reject() }),
+          () => {
+            return [createCommand("w"), [reject()]];
+          },
+          reject(),
+          [reject()],
+        ],
+      });
+    }
+
+    test("leaving a run that reads none untouched", async () => {
+      const action = vi.fn();
+      const root = createRoot(action);
+
+      await settle();
+
+      await runRoot(root, "x");
+
+      await settle();
+
+      expect(action).toHaveBeenCalledOnce();
+      expect(process.exitCode).toBeUndefined();
+      expect(unhandled).not.toHaveBeenCalled();
+    });
+
+    test("reporting it once read", async () => {
+      const root = createRoot(vi.fn());
+
+      await settle();
+
+      await runRoot(root, "nope");
+
+      await settle();
+
+      expect(printed()).toContain(
+        "The extensions loader of 'program' failed to load",
+      );
+
+      expect(printed()).toContain("Caused by: unreadable");
+      expect(process.exitCode).toBe(1);
+      expect(unhandled).not.toHaveBeenCalled();
     });
   });
 

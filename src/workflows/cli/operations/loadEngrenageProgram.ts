@@ -48,6 +48,7 @@ async function reportLoadFailure(
   process.exitCode = 1;
 }
 
+// @debt when a linked build is blocked, resolves outside the run, whose memory of the sources read it cannot share: a generator object among a program's commands would be consumed before the run reads it
 // @debt resolves the process's arguments a second time, beside the run's own resolution, and reads `process.argv` apart from the argv the run takes
 /**
  * Whether every invocation of the process's arguments resolves, in `declaration`,

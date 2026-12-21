@@ -3,6 +3,8 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
+import { get } from "@auaust/toolkit/object";
+
 import { defineLogGroup, search } from "#bin/metalbrain/logs";
 import { logKinds } from "#metalbrain/logs/constants";
 import { CommandUsageError } from "#nexus/cli";
@@ -364,7 +366,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
       const group = builtins.find(({ name }) => name === kind.name);
 
       const names = group?.kind === "parsing"
-        ? group.subcommands.map(({ name }) => name)
+        ? group.subcommands.map((subcommand) => get(subcommand, "name"))
         : [];
 
       expect(names).toEqual(expect.arrayContaining(["close", "tap", "merge"]));

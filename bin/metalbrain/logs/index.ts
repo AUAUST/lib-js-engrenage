@@ -7,6 +7,7 @@ import {
   CommandUsageError,
   option,
   type CommandDeclaration,
+  type CommandPath,
 } from "#nexus/cli";
 
 export const full = option({
@@ -58,8 +59,12 @@ export const search = command({
   options: [
     since,
     until,
-    () => {
-      return import("#bin/metalbrain/actions/searchOptions.ts");
+    async () => {
+      const {
+        default: listOptions,
+      } = await import("#bin/metalbrain/actions/searchOptions.ts");
+
+      return listOptions();
     },
   ],
   action() {
@@ -133,8 +138,12 @@ const add = command({
       multiple: true,
       separator: ",",
     }),
-    () => {
-      return import("#bin/metalbrain/logs/actions/fieldOptions.ts");
+    async (path: CommandPath) => {
+      const {
+        default: listFieldOptions,
+      } = await import("#bin/metalbrain/logs/actions/fieldOptions.ts");
+
+      return listFieldOptions(path);
     },
   ],
   action() {
@@ -152,8 +161,12 @@ const list = command({
     full,
     since,
     until,
-    () => {
-      return import("#bin/metalbrain/logs/actions/filterOptions.ts");
+    async (path: CommandPath) => {
+      const {
+        default: listFilterOptions,
+      } = await import("#bin/metalbrain/logs/actions/filterOptions.ts");
+
+      return listFilterOptions(path);
     },
   ],
   action() {
@@ -189,8 +202,12 @@ const update = command({
   consider: "After a merge, which keeps of the removed entry only its title or subject, as the tap's note.",
   arguments: [argument({ name: "id", description: "the entry's ID" })],
   options: [
-    () => {
-      return import("#bin/metalbrain/logs/actions/fieldOptions.ts");
+    async (path: CommandPath) => {
+      const {
+        default: listFieldOptions,
+      } = await import("#bin/metalbrain/logs/actions/fieldOptions.ts");
+
+      return listFieldOptions(path);
     },
   ],
   action() {

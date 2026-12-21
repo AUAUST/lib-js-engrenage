@@ -1,0 +1,13 @@
+entries:
+  - id: PD-c841f4
+    subject: "plan #1282 Copy protocol gaps"
+    what: "State: context record and symbol keys fixed across versions; whether a usage error of another protocol version is recognised or prints as a crash; whether run slots cross copies; protocolVersion and keys absent from Package entries"
+    why: "plan corrections batched after #1290"
+    owner: "#1282"
+    created: 2026-12-21T22:38:42Z
+  - id: PD-e6ae15
+    subject: "plan #1282 Lazy inputs corrections"
+    what: "State: option, argument, choice and text functions receive the command path; an action returning a function counts as its loader; #1290 help engine needs the run command memory to avoid rereading sources"
+    why: "found by #1289, batched after #1290"
+    owner: "#1282"
+    created: 2026-12-21T22:56:48Z

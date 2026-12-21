@@ -1,9 +1,11 @@
 import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
 import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
-import type { CommandLoader } from "#nexus/cli/types/CommandLoader.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { CommandSource } from "#nexus/cli/types/CommandSource.ts";
 import type { FailureDescriber } from "#nexus/cli/types/FailureDescriber.ts";
-import type { LayerLoader } from "#nexus/cli/types/LayerLoader.ts";
+import type { Lazy } from "#nexus/cli/types/Lazy.ts";
 import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
+import type { Source } from "#nexus/cli/types/Source.ts";
 import type { ScenarioPrinters } from "#nexus/scenarios";
 
 /**
@@ -13,29 +15,29 @@ export interface ParsingCommandDeclaration {
   readonly kind: "parsing";
   readonly name: string;
   readonly aliases: readonly string[];
-  readonly description?: string;
+  readonly description?: Lazy<string, [path: CommandPath]>;
   /**
    * When to consider the command, which help prints beside its purpose.
    */
-  readonly consider?: string;
+  readonly consider?: Lazy<string, [path: CommandPath]>;
   /**
    * Whether the command serves other programs, like git's plumbing, and so
    * do those below it.
    */
   readonly plumbing: boolean;
   readonly version?: string;
-  readonly arguments: readonly ArgumentDeclaration[];
-  readonly options: readonly (
-    OptionDeclaration | LayerLoader<readonly OptionDeclaration[]>
-  )[];
+  readonly arguments: readonly Source<
+    ArgumentDeclaration,
+    [path: CommandPath]
+  >[];
+  readonly options: readonly Source<OptionDeclaration, [path: CommandPath]>[];
   readonly help: {
-    readonly after?: string | LayerLoader<string>;
+    readonly after?: Lazy<string, [path: CommandPath]>;
   };
   /**
-   * The group's subcommands, and loaders of those known only once loaded, in the
-   * order routing tries them.
+   * The group's subcommands, and sources of them, in the order routing tries them.
    */
-  readonly subcommands: readonly (CommandEntry | CommandLoader)[];
+  readonly subcommands: readonly Source<CommandEntry | CommandSource>[];
   readonly printers?: ScenarioPrinters;
   /**
    * The output scenario a run invoking the command or one below prints for,
@@ -52,6 +54,6 @@ export interface ParsingCommandDeclaration {
    * every command below the group.
    */
   readonly chainable: boolean;
-  action?(): Promise<unknown>;
+  readonly action?: unknown;
   parse?(...parameters: unknown[]): readonly unknown[];
 }

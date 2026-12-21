@@ -35,8 +35,12 @@ const builtins: readonly CommandDeclaration[] = [
         description: "targets to sync, plus every fill target (all by default)",
         optional: true,
         variadic: true,
-        choices() {
-          return import("#bin/engrenage/actions/syncTargets.ts");
+        async choices() {
+          const {
+            default: readSyncTargets,
+          } = await import("#bin/engrenage/actions/syncTargets.ts");
+
+          return readSyncTargets();
         },
       }),
     ],
@@ -47,8 +51,12 @@ const builtins: readonly CommandDeclaration[] = [
         description: "report outdated files without writing them",
         default: false,
       }),
-      () => {
-        return import("#bin/engrenage/actions/syncOptions.ts");
+      async () => {
+        const {
+          default: readSyncOptions,
+        } = await import("#bin/engrenage/actions/syncOptions.ts");
+
+        return readSyncOptions();
       },
     ],
     action() {
@@ -260,15 +268,16 @@ const builtins: readonly CommandDeclaration[] = [
       }),
     ],
     options: [
-      () => {
-        return import("#bin/engrenage/actions/jscpdNewOptions.ts");
+      async () => {
+        const {
+          default: listOptions,
+        } = await import("#bin/engrenage/actions/jscpdNewOptions.ts");
+
+        return listOptions();
       },
     ],
     action() {
       return import("#bin/engrenage/actions/jscpdNew.ts");
-    },
-    parse(reference, _declared, { options }) {
-      return [reference, options];
     },
   }),
   defineToolCommand({

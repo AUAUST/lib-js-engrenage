@@ -13,6 +13,7 @@ import { findHelpTarget } from "#nexus/cli/operations/findHelpTarget.ts";
 import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers.ts";
 import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens.ts";
 import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments.ts";
+import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
 import { readRunOptions } from "#nexus/cli/operations/readRunOptions.ts";
 import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
 import { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
@@ -69,12 +70,7 @@ function createParameters(
 ): readonly unknown[] {
   const values = assemble(
     argumentValues,
-    declaration.options.length > 0 && [
-      recordValues(
-        options.filter((option) => declaration.options.includes(option)),
-        given,
-      ),
-    ],
+    declaration.options.length > 0 && [recordValues(options, given)],
   );
 
   if (declaration.parse === undefined) {
@@ -112,7 +108,9 @@ async function resolvePath(
   let chainable = true;
   let plumbing = false;
 
-  const lookup = createCommandLookup((load) => {
+  const memory = readCommandMemory();
+
+  const lookup = createCommandLookup(memory, (load) => {
     return timer.timeAsync(runPhases.sources, load);
   });
 
@@ -173,7 +171,7 @@ async function resolvePath(
     plumbing ||= current.plumbing;
 
     const layers = await timer.timeAsync(runPhases.layers, () => {
-      return loadCommandLayers(current, path);
+      return loadCommandLayers(current, path, memory.reader);
     });
 
     function parse(
@@ -187,6 +185,8 @@ async function resolvePath(
           current,
           {
             options: layers.options,
+            arguments: layers.arguments,
+            choices: layers.choices,
             runOptions,
             runValues: values,
             routing,
@@ -333,7 +333,7 @@ async function resolvePath(
       const argumentValues = readCommandArguments(
         current,
         path,
-        layers.choices,
+        layers,
         level.positionals,
         errors,
       );

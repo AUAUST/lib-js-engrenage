@@ -59,6 +59,7 @@ export async function listPrograms({
   directories,
   entry,
   executable,
+  name,
 }: {
   /**
    * Relative to the working directory; a missing one holds no program.
@@ -73,14 +74,23 @@ export async function listPrograms({
    * process of its own.
    */
   executable?: File | undefined;
+  /**
+   * The only name to list, looking into no other subdirectory; every
+   * one by default.
+   */
+  name?: string;
 }): Promise<readonly ListedProgram[]> {
   const listed = await Promise.all(
     directories.map(async (directory) => {
-      const names = await listNames(directory);
+      const listedNames = await listNames(directory);
+
+      const names = name === undefined
+        ? listedNames
+        : listedNames.filter((each) => each === name);
 
       return Promise.all(
-        names.map((name) => {
-          return findProgram(directory, name, { entry, executable });
+        names.map((each) => {
+          return findProgram(directory, each, { entry, executable });
         }),
       );
     }),

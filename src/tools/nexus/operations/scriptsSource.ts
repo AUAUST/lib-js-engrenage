@@ -1,10 +1,8 @@
-import { assign } from "@auaust/toolkit/object";
-
-import { directorySource, type CommandLoader } from "#nexus/cli";
+import { commandSource, directorySource, type CommandSource } from "#nexus/cli";
 import { loadRunConfig } from "#tools/nexus/operations/loadRunConfig.ts";
 import { resolveScriptsLayout } from "#tools/nexus/operations/resolveScriptsLayout.ts";
 
-async function loadScripts(): ReturnType<CommandLoader> {
+async function loadScripts(): Promise<readonly CommandSource[]> {
   const layout = await resolveScriptsLayout(
     await loadRunConfig({ validated: false }),
   );
@@ -13,28 +11,23 @@ async function loadScripts(): ReturnType<CommandLoader> {
     return [];
   }
 
-  const load = directorySource({
-    ...layout,
-    shadowable: true,
-    plumbing: true,
-  });
-
-  return load();
+  return [
+    directorySource({
+      ...layout,
+      shadowable: true,
+      plumbing: true,
+    }),
+  ];
 }
 
 /**
- * Declares the loader of the project's scripts: a command per program of the
- * scripts layout, loading the config once called; shadowable, so a command
- * engrenage provides keeps its name; plumbing, which help lists on `--plumbing`.
- * None without a `program` role.
+ * Declares the source of the project's scripts: a command per program of the
+ * scripts layout, loading the config once read; shadowable, so a command engrenage
+ * provides keeps its name; plumbing, which help lists on `--plumbing`. None
+ * without a `program` role.
  *
- * @pure
+ * @confined
  */
-export function scriptsSource(): CommandLoader {
-  return assign(
-    () => {
-      return loadScripts();
-    },
-    { label: "scripts" },
-  );
+export function scriptsSource(): CommandSource {
+  return commandSource({ label: "scripts", commands: loadScripts });
 }

@@ -1,4 +1,5 @@
-import type { LayerLoader } from "#nexus/cli/types/LayerLoader.ts";
+import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { Lazy } from "#nexus/cli/types/Lazy.ts";
 
 /**
  * A positional argument of a command, its value an `Item`, a list of them when
@@ -10,7 +11,7 @@ export interface ArgumentDeclaration<
   Optional extends boolean = boolean,
 > {
   readonly name: string;
-  readonly description?: string;
+  readonly description?: Lazy<string, [path: CommandPath]>;
   readonly optional: Optional;
   readonly variadic: boolean;
   /**
@@ -21,7 +22,7 @@ export interface ArgumentDeclaration<
    * Whether its value lists its items: it is variadic or has a separator.
    */
   readonly list: List;
-  readonly choices?: readonly string[] | LayerLoader<readonly string[]>;
+  readonly choices?: Lazy<readonly string[], [path: CommandPath]>;
   /**
    * Maps each item given.
    */

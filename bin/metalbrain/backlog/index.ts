@@ -214,8 +214,12 @@ export default command({
         }),
       ],
       help: {
-        after() {
-          return import("#bin/metalbrain/backlog/actions/wordCapHelp.ts");
+        async after() {
+          const {
+            default: describeWordCaps,
+          } = await import("#bin/metalbrain/backlog/actions/wordCapHelp.ts");
+
+          return describeWordCaps();
         },
       },
       action() {

@@ -1,9 +1,8 @@
-import { assign } from "@auaust/toolkit/object";
-
 import {
   commandMount,
-  type CommandLoader,
+  commandSource,
   type CommandMount,
+  type CommandSource,
 } from "#nexus/cli";
 import { loadRunConfig } from "#tools/nexus";
 
@@ -31,26 +30,21 @@ async function mountContributions(): Promise<readonly CommandMount[]> {
           : `the ${extension.name} extension is inactive, ${explanation} to activate it`;
       },
       load() {
-        return Promise.resolve(entry.load());
+        return entry.load();
       },
     });
   });
 }
 
 /**
- * Declares the loader of the commands registered extensions contribute to
- * the `cli.commands` slot, loading the project's config only once called:
- * each mounts under its name and aliases, loading its declaration only on a
- * match, and is unavailable while its extension is inactive, its reason naming
+ * Declares the source of the commands registered extensions contribute to
+ * the `cli.commands` slot, loading the project's config only once read: each
+ * mounts under its name and aliases, loading its declaration only on a match,
+ * and is unavailable while its extension is inactive, its reason naming
  * how to activate it.
  *
- * @pure
+ * @confined
  */
-export function extensionsSource(): CommandLoader {
-  return assign(
-    () => {
-      return mountContributions();
-    },
-    { label: "extensions" },
-  );
+export function extensionsSource(): CommandSource {
+  return commandSource({ label: "extensions", commands: mountContributions });
 }

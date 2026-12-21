@@ -1,34 +1,68 @@
+import { isArray } from "@auaust/toolkit";
 import { defined, freeze } from "@auaust/toolkit/object";
 
-import type { Loadable } from "#foundation/modules";
+import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
 import type {
   ArgumentDeclaration,
+  CommandAction,
   CommandEntry,
   CommandInvocation,
-  CommandLoader,
+  CommandPath,
+  CommandSource,
   DeclaredParameters,
   FailureDescriber,
-  LayerLoader,
+  Lazy,
   OptionDeclaration,
   ParsingCommandDeclaration,
+  Source,
 } from "#nexus/cli/types";
 import type { ScenarioPrinters } from "#nexus/scenarios";
 
-type OptionEntry =
-  | OptionDeclaration
-  | LayerLoader<readonly OptionDeclaration[]>;
+type PathParameters = [path: CommandPath];
+
+type Text = Lazy<string, PathParameters>;
+
+type ArgumentSource = Source<ArgumentDeclaration, PathParameters>;
+
+type OptionSource = Source<OptionDeclaration, PathParameters>;
+
+type SourceInput<T> = T | readonly T[];
+
+type LoadedParameters<Action> = Awaited<
+  Action extends (...parameters: never) => infer Returned ? Returned : Action
+> extends infer Loaded
+  ? Loaded extends (...parameters: infer Parameters) => unknown
+    ? Parameters
+    : Loaded extends { default(...parameters: infer Parameters): unknown }
+      ? Parameters
+      : never
+  : never;
+
+/**
+ * The parameters of the action `Action` loads, or its own when it loads none.
+ */
+type ActionParameters<Action> = [LoadedParameters<Action>] extends [never]
+  ? Action extends (...parameters: infer Parameters) => unknown
+    ? Parameters
+    : []
+  : LoadedParameters<Action>;
+
+function toSources<T>(input: SourceInput<T>): readonly T[];
+function toSources(input: unknown): readonly unknown[] {
+  return deferRejections(freeze(isArray(input) ? [...input] : [input]));
+}
 
 interface CommandInput<
-  Arguments extends readonly ArgumentDeclaration[],
-  Options extends readonly OptionEntry[],
+  Arguments extends SourceInput<ArgumentSource>,
+  Options extends SourceInput<OptionSource>,
 > {
   readonly name: string;
   readonly aliases?: readonly string[];
-  readonly description?: string;
+  readonly description?: Text;
   /**
    * When to consider the command, which help prints beside its purpose.
    */
-  readonly consider?: string;
+  readonly consider?: Text;
   /**
    * With `true`, the command and those below it serve other programs, like git's
    * plumbing: help lists them only on `--plumbing`.
@@ -37,21 +71,20 @@ interface CommandInput<
   readonly version?: string;
   readonly arguments?: Arguments;
   /**
-   * Options, or loaders of those known only at run time; every loader runs before
-   * the command parses or shows its help.
+   * Options, those given lazily loading before the command parses or
+   * shows its help.
    */
   readonly options?: Options;
   readonly help?: {
     /**
      * Text help prints after the command's contract.
      */
-    readonly after?: string | LayerLoader<string>;
+    readonly after?: Text;
   };
   /**
-   * Commands, mounts and loaders of commands known only once loaded, which
-   * routing tries in order.
+   * Commands, mounts and sources of them, which routing tries in order.
    */
-  readonly subcommands?: readonly (CommandEntry | CommandLoader)[];
+  readonly subcommands?: SourceInput<Source<CommandEntry | CommandSource>>;
   readonly printers?: ScenarioPrinters;
   /**
    * The output scenario a run invoking the command or one below prints for, usage
@@ -74,19 +107,19 @@ interface CommandInput<
  * Declares a command, or a group of `subcommands` running its action when no
  * subcommand is named.
  *
- * @pure
+ * @confined
  */
 // @debt a `parse` must name every parameter, the invocation included, since `NoInfer` around its whole parameter tuple keeps TypeScript from accepting a shorter list
 export function command<
-  const Arguments extends readonly ArgumentDeclaration[] = [],
-  const Options extends readonly OptionEntry[] = [],
-  ActionParameters extends unknown[] | [] = [],
+  const Arguments extends SourceInput<ArgumentSource> = [],
+  const Options extends SourceInput<OptionSource> = [],
+  const Action extends CommandAction<never> = CommandAction<never>,
 >(
   input: CommandInput<Arguments, Options> & {
     /**
-     * Loads the action, which receives what `parse` returns.
+     * The action or what loads it, receiving what `parse` returns.
      */
-    action(): Promise<Loadable<(...parameters: ActionParameters) => unknown>>;
+    readonly action: Action;
     /**
      * Maps each argument's value, the options' keyed by name when any is declared,
      * and the invocation to the action's parameters.
@@ -95,24 +128,20 @@ export function command<
       ...parameters: NoInfer<
         [...DeclaredParameters<Arguments, Options>, CommandInvocation]
       >
-    ): NoInfer<ActionParameters>;
+    ): NoInfer<[...ActionParameters<Action>]>;
   },
 ): ParsingCommandDeclaration;
 export function command<
-  const Arguments extends readonly ArgumentDeclaration[] = [],
-  const Options extends readonly OptionEntry[] = [],
+  const Arguments extends SourceInput<ArgumentSource> = [],
+  const Options extends SourceInput<OptionSource> = [],
 >(
   input: CommandInput<Arguments, Options> & {
     /**
-     * Loads the action, which receives each argument's value, then the options'
-     * keyed by name when any is declared.
+     * The action or what loads it, receiving each argument's value, then the
+     * options' keyed by name when any is declared.
      */
-    action?(): Promise<
-      Loadable<
-        (
-          ...parameters: NoInfer<DeclaredParameters<Arguments, Options>>
-        ) => unknown
-      >
+    readonly action?: CommandAction<
+      NoInfer<DeclaredParameters<Arguments, Options>>
     >;
   },
 ): ParsingCommandDeclaration;
@@ -133,11 +162,15 @@ export function command({
   chainable = true,
   action,
   parse,
-}: CommandInput<readonly ArgumentDeclaration[], readonly OptionEntry[]> & {
-  action?(): Promise<unknown>;
+}: CommandInput<SourceInput<ArgumentSource>, SourceInput<OptionSource>> & {
+  readonly action?: unknown;
   parse?(...parameters: unknown[]): readonly unknown[];
 }): ParsingCommandDeclaration {
-  if (action === undefined && subcommands.length === 0) {
+  if (
+    action === undefined &&
+    isArray(subcommands) &&
+    subcommands.length === 0
+  ) {
     throw new TypeError(
       `The ${name} command declares neither an action nor subcommands`,
     );
@@ -147,19 +180,22 @@ export function command({
     kind: "parsing",
     name,
     aliases: freeze([...aliases]),
-    ...defined({ description, consider }),
+    ...defined({
+      description: deferRejections(description),
+      consider: deferRejections(consider),
+    }),
     plumbing,
     ...defined({ version }),
-    arguments: freeze([...declared]),
-    options: freeze([...options]),
-    help: freeze({ ...help }),
-    subcommands: freeze([...subcommands]),
+    arguments: toSources(declared),
+    options: toSources(options),
+    help: freeze(defined({ after: deferRejections(help.after) })),
+    subcommands: toSources(subcommands),
     ...defined({
       printers,
       scenario,
       describe,
     }),
     chainable,
-    ...defined({ action, parse }),
+    ...defined({ action: deferRejections(action), parse }),
   });
 }

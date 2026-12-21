@@ -148,6 +148,7 @@ taps:
   - {id: FR-760dde, at: 2026-12-21T21:23:02Z, note: "cd src/nexus in one of several parallel calls moved the cwd; the next four calls failed, 2026-12-21"}
   - {id: FR-589ee2, at: 2026-12-21T22:05:08Z, note: shell working directory persisting between calls}
   - {id: FR-fdcc37, at: 2026-12-21T22:33:38Z, note: zsh expands a word starting with =}
+  - {id: FR-bf2694, at: 2026-12-21T22:38:50Z, note: log entry word cap found only on refusal}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1849,3 +1850,13 @@ entries:
     tried: "subagent stop gate for #1284"
     stopped: first case of eslint.test.src.ts hit 5s; passed alone twice in 1.9s
     created: 2026-12-21T22:35:57Z
+  - id: FR-d6a4c8
+    subject: actions role allows only one default export
+    tried: named exports in a bin actions module (#1289)
+    stopped: lint refused them after they were written; switched to default exports
+    created: 2026-12-21T22:56:44Z
+  - id: FR-a679ac
+    subject: rejected promise test fixture
+    tried: rejecting promises listed in a plain array, then awaiting a tick
+    stopped: the test held them undeclared, so its own fixture was unhandled; declared the root first
+    created: 2026-12-21T23:08:21Z

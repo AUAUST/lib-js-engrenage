@@ -28,10 +28,8 @@ function createLeaf(
         type: "string",
         required: true,
       }),
-      async () => {
-        return () => {
-          return [option({ name: "loaded", type: "boolean" })];
-        };
+      () => {
+        return Promise.resolve([option({ name: "loaded", type: "boolean" })]);
       },
     ],
     action: load,

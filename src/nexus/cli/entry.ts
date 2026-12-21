@@ -33,16 +33,16 @@ export {
 } from "#nexus/cli";
 export type {
   ArgumentDeclaration,
+  CommandAction,
   CommandDeclaration,
   CommandEntry,
   CommandInvocation,
-  CommandLoader,
   CommandMount,
   CommandPath,
   CommandSource,
   DeclaredParameters,
   ForwardingCommandDeclaration,
-  LayerLoader,
+  Lazy,
   OptionDeclaration,
   ParsingCommandDeclaration,
   PrinterLoader,
@@ -55,6 +55,7 @@ export type {
   RunSlot,
   ScenarioDetector,
   ScenarioPrinters,
+  Source,
 } from "#nexus/cli";
 export type {
   CompletionEntry,

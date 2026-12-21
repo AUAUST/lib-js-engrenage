@@ -1,13 +1,13 @@
 import { defined, freeze } from "@auaust/toolkit/object";
 
-import type { Loadable } from "#foundation/modules";
-import type { CommandDeclaration, CommandMount } from "#nexus/cli/types";
+import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
+import type { CommandDeclaration, CommandMount, Lazy } from "#nexus/cli/types";
 
 /**
  * Declares a subcommand loading its declaration only once routing matches its
  * names or its whole group loads, mounted under those names.
  *
- * @pure
+ * @confined
  */
 export function commandMount({
   name,
@@ -42,7 +42,7 @@ export function commandMount({
   /**
    * Loads the declaration once routing needs it.
    */
-  load(): Promise<Loadable<CommandDeclaration>>;
+  load: Lazy<CommandDeclaration>;
 }): CommandMount {
   return freeze({
     kind: "mount",
@@ -51,6 +51,6 @@ export function commandMount({
     origin,
     plumbing,
     ...defined({ check }),
-    load,
+    load: deferRejections(load),
   });
 }

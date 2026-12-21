@@ -81,15 +81,6 @@ entries:
     leads:
       - "Consider-line worker, 2026-12-06: the group also holds issue reads, drafts and comments for any issue"
     created: 2026-12-06T13:13:37Z
-  - id: BL-737c2b
-    title: Options a command loads reach its action only through its parse
-    sites:
-      - src/nexus/cli/operations/resolveInvocation.ts:61-97
-    want: A command's loaded options reach its action like declared ones, or declaring a loader without parse fails
-    facts:
-      - createParameters keeps only declared options in the action's record; loaded ones reach only parse's invocation (src/nexus/cli/operations/resolveInvocation.ts)
-      - "jscpd:new --min-tokens (#1240) never reached its action until #1241 added a parse"
-    created: 2026-12-10T22:20:26Z
   - id: BL-ea4fbf
     title: Commands do not state the procedure that applies at the moment they run, so instructions restate it
     want: Each command help or output states the step it owns when it applies, such as backlog category choice at backlog add

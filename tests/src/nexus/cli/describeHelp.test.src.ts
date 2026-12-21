@@ -32,17 +32,15 @@ function createLogs(load: () => Promise<() => void>) {
         type: "string",
         placeholder: "terms",
       }),
-      async () => {
-        return (path: CommandPath) => {
-          return [
-            option({
-              name: path.at(-2) === "friction" ? "tried" : "need",
-              type: "string",
-              placeholder: "text",
-              required: true,
-            }),
-          ];
-        };
+      (path: CommandPath) => {
+        return [
+          option({
+            name: path.at(-2) === "friction" ? "tried" : "need",
+            type: "string",
+            placeholder: "text",
+            required: true,
+          }),
+        ];
       },
     ],
     action: load,

@@ -8,19 +8,18 @@ type ArgumentValue<Item, List, Optional> = List extends true
     ? Item | undefined
     : Item;
 
-type ArgumentValues<Arguments extends readonly ArgumentDeclaration[]> = {
-  -readonly [
-    Index in keyof Arguments
-  ]: Arguments[Index] extends ArgumentDeclaration<
-    infer Item,
-    infer List,
-    infer Optional
-  >
-    ? ArgumentValue<Item, List, Optional>
-    : never;
-};
+type ArgumentValues<Arguments> = Arguments extends readonly [
+  infer First,
+  ...infer Others,
+]
+  ? First extends ArgumentDeclaration<infer Item, infer List, infer Optional>
+    ? [ArgumentValue<Item, List, Optional>, ...ArgumentValues<Others>]
+    : unknown[]
+  : Arguments extends readonly []
+    ? []
+    : unknown[];
 
-type OptionValues<Options extends readonly unknown[]> = {
+type InlineOptionValues<Options extends readonly unknown[]> = {
   readonly [
     Option in Extract<Options[number], OptionDeclaration> as OptionKey<
       Option["name"]
@@ -28,15 +27,18 @@ type OptionValues<Options extends readonly unknown[]> = {
   ]: Option extends OptionDeclaration<string, infer Value> ? Value : never;
 };
 
+type OptionValues<Options> = Options extends readonly unknown[]
+  ? [Exclude<Options[number], OptionDeclaration>] extends [never]
+    ? InlineOptionValues<Options>
+    : InlineOptionValues<Options> & Readonly<Record<string, unknown>>
+  : Readonly<Record<string, unknown>>;
+
 /**
  * The parameters a command's action receives from its declarations: each
- * argument's value, then its options' values keyed by `OptionKey` of their
- * names when it declares any.
+ * argument's value, then its options' values keyed by `OptionKey` of their names
+ * when it declares any. Loaded ones are `unknown`.
  */
-export type DeclaredParameters<
-  Arguments extends readonly ArgumentDeclaration[],
-  Options extends readonly unknown[],
-> = [
+export type DeclaredParameters<Arguments, Options> = [
   ...ArgumentValues<Arguments>,
   ...(Options extends readonly [] ? [] : [OptionValues<Options>]),
 ];

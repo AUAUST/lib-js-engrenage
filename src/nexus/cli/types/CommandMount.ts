@@ -1,5 +1,5 @@
-import type { Loadable } from "#foundation/modules";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
+import type { Lazy } from "#nexus/cli/types/Lazy.ts";
 
 /**
  * A subcommand named up front, its declaration loaded only once matched or its
@@ -23,5 +23,5 @@ export interface CommandMount {
    * @returns The reason it is unavailable, or `undefined` when it is available.
    */
   check?(): Promise<string | undefined>;
-  load(): Promise<Loadable<CommandDeclaration>>;
+  readonly load: Lazy<CommandDeclaration>;
 }

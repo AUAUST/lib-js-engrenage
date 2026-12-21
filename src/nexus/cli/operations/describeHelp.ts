@@ -1,6 +1,5 @@
-import { isArray, isFunction } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
-import { defined, freeze, keys } from "@auaust/toolkit/object";
+import { freeze, keys } from "@auaust/toolkit/object";
 
 import {
   helpCommandFacts,
@@ -10,18 +9,15 @@ import {
 } from "#nexus/cli/constants";
 import { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
-import { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";
-import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
-import { describeHelpOption } from "#nexus/cli/operations/describeHelpOption.ts";
-import { loadHelpLayer } from "#nexus/cli/operations/loadHelpLayer.ts";
+import { describeHelpOptions } from "#nexus/cli/operations/describeHelpOptions.ts";
+import { loadHelpFacts } from "#nexus/cli/operations/loadHelpFacts.ts";
+import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
 import { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts.ts";
 import type { CommandLookup } from "#nexus/cli/apis";
 import type {
   CommandDeclaration,
   CommandPath,
-  HelpArgument,
   HelpDescription,
-  HelpFacts,
   HelpListing,
   HelpUnavailable,
   ProgramDeclaration,
@@ -219,83 +215,6 @@ async function loadGroups(
   );
 }
 
-async function loadFacts(
-  { declaration, path }: Mounted,
-  isRoot: boolean,
-  provided: Provided,
-  { program, failures }: { program: string; failures: unknown[] },
-): Promise<HelpFacts> {
-  const { name, description, consider, aliases } = declaration;
-
-  if (declaration.kind === "forwarding") {
-    return freeze({
-      ...defined({ description, consider }),
-      aliases,
-      arguments: freeze([]),
-      options: freeze([]),
-      subcommands: freeze([]),
-    });
-  }
-
-  const layer = {
-    path,
-    program,
-    name,
-  };
-
-  const [options, choices, after] = await Promise.all([
-    Promise.all(
-      declaration.options.map(async (entry) => {
-        return isFunction(entry)
-          ? ((await loadHelpLayer(entry, layer, "options", failures)) ?? [])
-          : [entry];
-      }),
-    ),
-    Promise.all(
-      declaration.arguments.map((argument) => {
-        return isFunction(argument.choices)
-          ? loadHelpLayer(argument.choices, layer, "choices", failures)
-          : argument.choices;
-      }),
-    ),
-    isFunction(declaration.help.after)
-      ? loadHelpLayer(declaration.help.after, layer, "help", failures)
-      : declaration.help.after,
-  ]);
-
-  return freeze(
-    defined({
-      description,
-      consider,
-      aliases,
-      arguments: freeze(
-        declaration.arguments.map((argument, index): HelpArgument => {
-          const listed = choices[index];
-
-          return freeze({
-            usage: describeArgumentUsage(argument),
-            ...defined({ description: argument.description }),
-            optional: argument.optional,
-            variadic: argument.variadic,
-            ...defined({ separator: argument.separator }),
-            ...(isArray(listed) && { choices: listed }),
-          });
-        }),
-      ),
-      options: freeze(options.flat().map(describeHelpOption)),
-      subcommands: freeze(
-        assemble(
-          (provided.get(declaration) ?? []).map((subcommand) => {
-            return subcommand.name;
-          }),
-          isRoot && [helpCommandName],
-        ),
-      ),
-      after,
-    }),
-  );
-}
-
 function readKind({ declaration }: Mounted): HelpListing["kind"] {
   if (declaration.kind === "forwarding") {
     return "forwarding";
@@ -348,19 +267,26 @@ export async function describeHelp(
   { listPlumbing = false }: { listPlumbing?: boolean } = {},
 ): Promise<HelpDescription> {
   const isRoot = path.length === 0 && isFoldable(declaration);
-  const loaded = new Map<CommandDeclaration, readonly CommandDeclaration[]>();
+  const groups = new Map<CommandDeclaration, readonly CommandDeclaration[]>();
   const unavailable: HelpUnavailable[] = [];
   const failures: unknown[] = [];
+  const memory = readCommandMemory();
+
+  const context = {
+    reader: memory.reader,
+    program: program.root.name,
+    failures,
+  };
 
   await loadGroups(
-    createCommandLookup(),
+    createCommandLookup(memory),
     { declaration, path },
     program,
-    loaded,
+    groups,
     { unavailable, failures },
   );
 
-  const provided = listPlumbing || plumbing ? loaded : dropPlumbing(loaded);
+  const provided = listPlumbing || plumbing ? groups : dropPlumbing(groups);
 
   const listings = await Promise.all(
     collectListings(
@@ -379,14 +305,22 @@ export async function describeHelp(
 
       const all = await Promise.all(
         members.map((member) => {
-          return loadFacts(
+          return loadHelpFacts(
             member,
-            isRoot && member.path.length === 0,
-            provided,
-            { program: program.root.name, failures },
+            {
+              isRoot: isRoot && member.path.length === 0,
+              subcommands: provided.get(member.declaration) ?? [],
+            },
+            context,
           );
         }),
       );
+
+      const [loaded] = all;
+
+      if (loaded === undefined) {
+        throw new Error("A help listing describes no command");
+      }
 
       const paths = freeze(
         members.map((member) => {
@@ -397,12 +331,17 @@ export async function describeHelp(
       return freeze({
         paths,
         kind: readKind(first),
-        usage: describeCommandUsage(first.declaration),
+        usage: loaded.usage,
         chainable: (
           first.declaration.kind === "parsing" && first.declaration.chainable
         ),
         plumbing: first.plumbing,
-        ...splitHelpFacts(paths, all),
+        ...splitHelpFacts(
+          paths,
+          all.map(({ facts }) => {
+            return facts;
+          }),
+        ),
       });
     }),
   );
@@ -411,7 +350,10 @@ export async function describeHelp(
     program: program.root.name,
     runOptions: freeze(
       assemble(
-        createRunOptions(keys(program.scenarios)).map(describeHelpOption),
+        await describeHelpOptions(createRunOptions(keys(program.scenarios)), {
+          ...context,
+          path,
+        }),
         reservedHelpOptions,
         program.root.kind === "parsing" &&
           program.root.version !== undefined && [versionHelpOption],

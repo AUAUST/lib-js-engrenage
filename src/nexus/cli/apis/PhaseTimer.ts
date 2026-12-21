@@ -3,6 +3,10 @@
  */
 export interface PhaseTimer {
   /**
+   * Adds the time since `start`, read from `performance.now()`, to `phase`.
+   */
+  add(phase: string, start: number): void;
+  /**
    * Runs `task`, adding its duration to `phase`.
    */
   time<Result>(phase: string, task: () => Result): Result;

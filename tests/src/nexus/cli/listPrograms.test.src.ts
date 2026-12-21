@@ -1,7 +1,19 @@
-import { expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 
-import { listPrograms } from "#nexus/cli";
+import { pathExists } from "#foundation/filesystem";
+import { directorySource, listPrograms } from "#nexus/cli";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { getFixture } from "#tests/helpers/getFixture.ts";
+
+vi.mock(import("#foundation/filesystem"), async (load) => {
+  const filesystem = await load();
+
+  return { ...filesystem, pathExists: vi.fn(filesystem.pathExists) };
+});
+
+beforeEach(() => {
+  vi.mocked(pathExists).mockClear();
+});
 
 test("lists only subdirectories holding a program, without loading it", async () => {
   const project = createTemporaryProject({
@@ -21,5 +33,23 @@ test("lists only subdirectories holding a program, without loading it", async ()
       file: project.resolve("scripts/foo/program.ts"),
       kind: "entry",
     },
+  ]);
+});
+
+test("looks into no other subdirectory when asked for one name", async () => {
+  const source = directorySource({
+    directories: [getFixture("nexus/scripts")],
+    entry: "index.ts",
+    executable: "executable.ts",
+  });
+
+  await expect(source.find?.("greet")).resolves.toMatchObject({
+    name: "greet",
+  });
+
+  await expect(source.find?.("../scripts/greet")).resolves.toBeUndefined();
+
+  expect(vi.mocked(pathExists).mock.calls).toEqual([
+    [getFixture("nexus/scripts/greet/index.ts")],
   ]);
 });

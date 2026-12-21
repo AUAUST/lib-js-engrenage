@@ -68,19 +68,138 @@ describe("command", () => {
     expect(action.mock.calls).toEqual([[]]);
   });
 
+  test("calls an action written inline once with the command's values, loaded arguments and options included", async () => {
+    const received: unknown[] = [];
+
+    await run(
+      command({
+        name: "leaf",
+        arguments: [
+          argument({ name: "first" }),
+          async function* () {
+            await Promise.resolve();
+
+            yield argument({ name: "second" });
+          },
+        ],
+        options: () => {
+          return [option({ name: "extra", type: "boolean" })];
+        },
+        action(...values) {
+          received.push(values);
+        },
+      }),
+      "leaf",
+      "a",
+      "b",
+      "--extra",
+    );
+
+    expect(received).toEqual([["a", "b", { extra: true }]]);
+  });
+
+  test("takes promises and module namespaces in every slot", async () => {
+    const received: unknown[] = [];
+
+    function createModule<T>(value: T) {
+      const namespace = { default: value };
+
+      Object.defineProperty(namespace, "__esModule", { value: true });
+
+      return namespace;
+    }
+
+    const root = command({
+      name: "program",
+      subcommands: [
+        Promise.resolve(
+          createModule([
+            command({
+              name: "leaf",
+              description: createModule("a module's description"),
+              consider: Promise.resolve("a promised consideration"),
+              arguments: [
+                Promise.resolve([
+                  argument({
+                    name: "size",
+                    choices: createModule(["small", "large"]),
+                  }),
+                ]),
+              ],
+              options: createModule([
+                option({
+                  name: "color",
+                  type: "string",
+                  choices: () => Promise.resolve(["red", "blue"]),
+                }),
+              ]),
+              action: createModule((...values: unknown[]) => {
+                received.push(values);
+              }),
+            }),
+          ]),
+        ),
+      ],
+    });
+
+    await runDefinition(root, "leaf", "small", "--color", "red");
+
+    expect(received).toEqual([["small", { color: "red" }]]);
+
+    await expect(
+      runDefinition(root, "leaf", "small", "--color", "green"),
+    ).rejects.toThrow("Allowed choices are red, blue.");
+
+    await expect(runDefinition(root, "leaf", "medium")).rejects.toThrow(
+      "Allowed choices are small, large.",
+    );
+
+    const help = printed(await runDefinition(root, "leaf", "--help"));
+
+    expect(help).toContain("a module's description");
+    expect(help).toContain("a promised consideration");
+    expect(help).toContain("red, blue");
+  });
+
+  test("loads its texts for help alone", async () => {
+    const describeLeaf = vi.fn(() => Promise.resolve("a loaded description"));
+
+    const leaf = command({
+      name: "leaf",
+      description: describeLeaf,
+      options: [
+        option({
+          name: "extra",
+          type: "boolean",
+          description: describeLeaf,
+        }),
+      ],
+      help: { after: describeLeaf },
+      action() {},
+    });
+
+    await run(leaf, "leaf");
+
+    expect(describeLeaf).not.toHaveBeenCalled();
+
+    expect(printed(await run(leaf, "leaf", "--help"))).toContain(
+      "a loaded description",
+    );
+  });
+
   test("requires parse when the declared values do not fit the action", () => {
+    // @ts-expect-error the action takes a number, the argument declares a string
     command({
       name: "leaf",
       arguments: [argument({ name: "count" })],
-      // @ts-expect-error the action takes a number, the argument declares a string
       action() {
         return Promise.resolve((count: number) => count);
       },
     });
 
+    // @ts-expect-error a command declaring nothing passes no options
     command({
       name: "leaf",
-      // @ts-expect-error a command declaring nothing passes no options
       action() {
         return Promise.resolve((options: { loud: boolean }) => options);
       },
@@ -170,7 +289,7 @@ describe("command", () => {
           name: "targets",
           optional: true,
           variadic: true,
-          choices: () => Promise.resolve(() => ["a", "b"]),
+          choices: () => Promise.resolve(["a", "b"]),
         }),
       ],
       options: [
@@ -179,12 +298,10 @@ describe("command", () => {
           type: "boolean",
           default: false,
         }),
-        () => {
-          return Promise.resolve((path: CommandPath) => {
-            paths.push(path);
+        (path: CommandPath) => {
+          paths.push(path);
 
-            return [option({ name: "extra-flag", type: "boolean" })];
-          });
+          return [option({ name: "extra-flag", type: "boolean" })];
         },
       ],
       action: () => Promise.resolve(action),
@@ -202,6 +319,7 @@ describe("command", () => {
       ["a"],
       {
         dryRun: true,
+        extraFlag: true,
       },
       {
         path: ["leaf"],
@@ -222,15 +340,13 @@ describe("command subcommands", () => {
     const action = vi.fn();
 
     const load = vi.fn(() => {
-      return Promise.resolve(() => {
-        return [
-          option({
-            name: "extra",
-            type: "boolean",
-            description: "an extra option",
-          }),
-        ];
-      });
+      return Promise.resolve([
+        option({
+          name: "extra",
+          type: "boolean",
+          description: "an extra option",
+        }),
+      ]);
     });
 
     const root = command({
@@ -331,15 +447,13 @@ describe("command subcommands", () => {
               name: "leaf",
               options: [
                 () => {
-                  return Promise.resolve(() => {
-                    return [
-                      option({
-                        name: "extra",
-                        type: "boolean",
-                        description: "an extra option",
-                      }),
-                    ];
-                  });
+                  return Promise.resolve([
+                    option({
+                      name: "extra",
+                      type: "boolean",
+                      description: "an extra option",
+                    }),
+                  ]);
                 },
               ],
               action: () => Promise.resolve(() => {}),
@@ -367,7 +481,7 @@ describe("command subcommands", () => {
 
     await expect(run(leaf, "leaf")).rejects.toThrow(
       new TypeError(
-        "The options of the leaf command loads neither a function nor a module whose default or only export is one",
+        "The options of the leaf command load a value that is no option",
       ),
     );
   });
