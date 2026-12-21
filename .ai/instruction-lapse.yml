@@ -47,6 +47,7 @@ taps:
   - {id: IL-6d6694, at: 2026-12-20T13:42:28Z, note: "instruction state review, echo separator"}
   - {id: IL-9ec1ee, at: 2026-12-20T14:24:26Z, note: "writer: grep --include=*.ts unquoted, reran quoted"}
   - {id: IL-feda62, at: 2026-12-20T20:32:57Z, note: issue read through gh}
+  - {id: IL-0eb5f0, at: 2026-12-21T21:08:41Z, note: issues listed through gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

@@ -144,6 +144,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-20T18:50:40Z, note: audit grep over data}
   - {id: FR-af1b0a, at: 2026-12-20T20:16:27Z, note: ugrep regex complexity limit}
   - {id: FR-b6be75, at: 2026-12-20T20:33:05Z, note: eslint unix formatter removed}
+  - {id: FR-4fb676, at: 2026-12-21T21:08:33Z, note: pnpm verifyDepsBeforeRun refusing metalbrain}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

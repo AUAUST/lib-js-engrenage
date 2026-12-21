@@ -250,6 +250,7 @@ extendo:
     - BL-ae617b
     - BL-97905e
     - BL-4b05bb
+    - BL-dc1887
 extensions:
   purpose: The extension registry and extension declarations.
   entries:
