@@ -27,6 +27,7 @@ export type * from "#nexus/cli/types/OptionKey.ts";
 export type * from "#nexus/cli/types/ParsingCommandDeclaration.ts";
 export type * from "#nexus/cli/types/ProgramDeclaration.ts";
 export type * from "#nexus/cli/types/ProvidedEntry.ts";
+export type * from "#nexus/cli/types/ProvidedRunContexts.ts";
 export type * from "#nexus/cli/types/ProvidedSource.ts";
 export type * from "#nexus/cli/types/Resolution.ts";
 export type * from "#nexus/cli/types/RunContext.ts";

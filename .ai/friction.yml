@@ -146,6 +146,8 @@ taps:
   - {id: FR-b6be75, at: 2026-12-20T20:33:05Z, note: eslint unix formatter removed}
   - {id: FR-4fb676, at: 2026-12-21T21:08:33Z, note: pnpm verifyDepsBeforeRun refusing metalbrain}
   - {id: FR-760dde, at: 2026-12-21T21:23:02Z, note: "cd src/nexus in one of several parallel calls moved the cwd; the next four calls failed, 2026-12-21"}
+  - {id: FR-589ee2, at: 2026-12-21T22:05:08Z, note: shell working directory persisting between calls}
+  - {id: FR-fdcc37, at: 2026-12-21T22:33:38Z, note: zsh expands a word starting with =}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1827,3 +1829,23 @@ entries:
     tried: engrenage sync after re-exporting a new contract util
     stopped: sync refused until the barrel line was added by hand
     created: 2026-12-20T21:21:16Z
+  - id: FR-9494ec
+    subject: git grep -E word boundary
+    tried: git grep -E with \b on macOS
+    stopped: it matched nothing, silently; git grep -w found the sites
+    created: 2026-12-21T21:38:13Z
+  - id: FR-d18c7f
+    subject: inline command action must return a loader
+    tried: declared action() { console.log() } on a program
+    stopped: ran, then failed as loading no function; returned the function instead
+    created: 2026-12-21T22:04:52Z
+  - id: FR-117305
+    subject: shell working directory persists after cd
+    tried: cd into a skill directory to cat its files
+    stopped: later relative paths failed; returned to the repository root
+    created: 2026-12-21T22:26:10Z
+  - id: FR-9d2135
+    subject: eslint binary test timeout under gate load
+    tried: "subagent stop gate for #1284"
+    stopped: first case of eslint.test.src.ts hit 5s; passed alone twice in 1.9s
+    created: 2026-12-21T22:35:57Z

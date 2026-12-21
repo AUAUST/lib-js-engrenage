@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createRunScope } from "#tests/helpers/createRunScope.ts";
@@ -44,7 +44,7 @@ describe("pnpm", () => {
 
       const reporter = createTestReporter();
 
-      await runContext.run(createRunScope(reporter), () => {
+      await withRunContext(createRunScope(reporter), () => {
         return checkPnpm({ check: true });
       });
 

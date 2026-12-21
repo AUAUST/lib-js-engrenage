@@ -12,7 +12,7 @@ import { dirname } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -336,7 +336,7 @@ describe("links", () => {
 
     mockCwd(consumer.resolve("theme"));
 
-    await runContext.run(createRunScope(createTestReporter()), () => {
+    await withRunContext(createRunScope(createTestReporter()), () => {
       return link(undefined, undefined, { restore: true });
     });
 

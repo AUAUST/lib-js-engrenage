@@ -1,14 +1,14 @@
 import { keys } from "@auaust/toolkit/object";
 
 import { runPhases, verbosityFlags } from "#nexus/cli/constants";
-import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { dropClosedOutput } from "#nexus/cli/operations/dropClosedOutput.ts";
 import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
 import { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment.ts";
 import { reportCommandError } from "#nexus/cli/operations/reportCommandError.ts";
 import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
-import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import { createRun } from "#nexus/cli/utils/createRun.ts";
+import { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
 import { timingsEntry } from "#nexus/cli/utils/timingsEntry.ts";
 import { toDebugVariable } from "#nexus/cli/utils/toDebugVariable.ts";
 import {
@@ -187,7 +187,7 @@ function reportFailure(
 ): void {
   process.exitCode = 1;
 
-  if (error instanceof CommandUsageError) {
+  if (isCommandUsageError(error)) {
     return void settings.reporter.error(error.message);
   }
 
@@ -343,7 +343,7 @@ export async function runProgram(
       describe = invocation.describe;
 
       try {
-        await runContext.run({ ...runScope, reporter }, () => {
+        await withRunContext({ ...runScope, reporter }, () => {
           return executeProgram(program, invocation, {
             scope: `invocation ${position}`,
           });
@@ -367,7 +367,7 @@ export async function runProgram(
   }
 
   try {
-    await runContext.run(runScope, async () => {
+    await withRunContext(runScope, async () => {
       const resolution = await resolveRun(program, args);
 
       path = resolution.path;
@@ -398,7 +398,7 @@ export async function runProgram(
       if (
         flag === undefined &&
         unflagged !== "debug" &&
-        !(error instanceof CommandUsageError)
+        !isCommandUsageError(error)
       ) {
         await settleFailureDebug(resolveDebug, runScope);
       }

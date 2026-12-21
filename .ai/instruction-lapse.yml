@@ -52,6 +52,10 @@ taps:
   - {id: IL-0eb5f0, at: 2026-12-21T21:22:59Z, note: "Same slip in a planning session, 2026-12-21; reran in the hook-given form"}
   - {id: IL-f6c729, at: 2026-12-21T21:22:59Z, note: "Same slip in a planning session, 2026-12-21; reran in the hook-given form"}
   - {id: IL-9ec1ee, at: 2026-12-21T21:22:59Z, note: "Same slip in a planning session, 2026-12-21; reran in the hook-given form"}
+  - {id: IL-0eb5f0, at: 2026-12-21T21:38:20Z, note: issue read through gh}
+  - {id: IL-feda62, at: 2026-12-21T22:05:10Z, note: issue read through gh instead of metalbrain}
+  - {id: IL-9ec1ee, at: 2026-12-21T22:30:08Z, note: unquoted glob argument in zsh}
+  - {id: IL-0eb5f0, at: 2026-12-21T22:33:41Z, note: gh issue view instead of the planning command}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -443,3 +447,8 @@ entries:
     happened: called recommendations the user had not answered their other choices in the go-ahead question
     expected: unanswered recommendations named as proposals until approved
     created: 2026-12-20T20:51:54Z
+  - id: IL-d0d6bc
+    subject: shape session reading and probing itself
+    happened: read the CLI contracts and ran startup benchmarks in the main context
+    expected: dispatch a gatherer and a worker
+    created: 2026-12-21T22:05:01Z

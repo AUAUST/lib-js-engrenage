@@ -15,6 +15,7 @@ import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens.ts"
 import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments.ts";
 import { readRunOptions } from "#nexus/cli/operations/readRunOptions.ts";
 import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
+import { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
 import type { PhaseTimer } from "#nexus/cli/apis";
 import type {
   CommandPath,
@@ -86,7 +87,7 @@ function createParameters(
       options: recordValues(options, given),
     });
   } catch (error) {
-    if (error instanceof CommandUsageError) {
+    if (isCommandUsageError(error)) {
       errors.push(error);
 
       return values;

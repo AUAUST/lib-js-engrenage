@@ -14,7 +14,7 @@ import {
   type CommandPath,
   type ProgramDeclaration,
 } from "#nexus/cli";
-import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import { createReporter, renderDenseEntry } from "#nexus/reports";
 import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";
 import { createRunScope } from "#tests/helpers/createRunScope.ts";
@@ -71,7 +71,7 @@ async function readContract(declared: ProgramDeclaration, ...args: string[]) {
     throw new Error(`${args.join(" ")} requests no help`);
   }
 
-  const { contract } = await runContext.run(
+  const { contract } = await withRunContext(
     createRunScope(createReporter({ print() {} })),
     () => {
       return describeHelp(declared, resolution, {

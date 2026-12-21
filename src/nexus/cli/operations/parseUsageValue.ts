@@ -2,6 +2,7 @@ import { join } from "@auaust/toolkit/array";
 import { split, trim } from "@auaust/toolkit/string";
 
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
+import { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
 
 function splitValue(value: string, separator: string | undefined): string[] {
   if (separator === undefined) {
@@ -67,7 +68,7 @@ export function parseUsageValue(
     try {
       items.push(parse === undefined ? item : parse(item));
     } catch (error) {
-      if (!(error instanceof CommandUsageError)) {
+      if (!isCommandUsageError(error)) {
         throw error;
       }
 

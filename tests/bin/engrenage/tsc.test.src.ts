@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
@@ -171,7 +171,7 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
     const project = createSolution("export {};\n");
 
     expect(
-      await runContext.run(createRunScope(createTestReporter()), () => {
+      await withRunContext(createRunScope(createTestReporter()), () => {
         return tsc(["--pretty"]);
       }),
     ).toEqual({

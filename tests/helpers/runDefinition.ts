@@ -3,7 +3,7 @@ import { onTestFinished } from "vitest";
 import { program, type CommandDeclaration } from "#nexus/cli";
 import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
 import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
-import { runContext } from "#nexus/cli/operations/runContext.ts";
+import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createRunScope } from "#tests/helpers/createRunScope.ts";
 
@@ -20,7 +20,7 @@ export async function runDefinition(
 
   const declared = program({ root: declaration });
 
-  await runContext.run(
+  await withRunContext(
     createRunScope(reporter, controller.signal),
     async () => {
       const resolution = await resolveRun(declared, args);

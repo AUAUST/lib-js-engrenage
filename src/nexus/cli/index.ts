@@ -33,6 +33,7 @@ export { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
 export { findSubcommand } from "#nexus/cli/utils/findSubcommand.ts";
 export { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
 export { helpTree } from "#nexus/cli/utils/helpTree.ts";
+export { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
 export { listHelpRules } from "#nexus/cli/utils/listHelpRules.ts";
 export { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
 export { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts.ts";
