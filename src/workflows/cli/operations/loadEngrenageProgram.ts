@@ -45,7 +45,6 @@ async function reportLoadFailure(
     reporter,
     debug,
     debugVariable,
-    debugOption: "debug",
     explanation,
   });
 

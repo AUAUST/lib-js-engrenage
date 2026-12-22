@@ -79,3 +79,12 @@ entries:
     leads:
       - "`backlog list coding-style --output json` printed nodes holding only label and children; the human tree showed each ID as a tag (run 2026-12-03)"
     created: 2026-12-03T18:39:56Z
+  - id: BL-af1b24
+    title: A command option silently hides the extension short flag it repeats, such as -h
+    sites:
+      - src/nexus/cli/operations/parseCommandTokens.ts:24
+    want: Two options sharing a short flag fail as two sharing a name do, naming both declarers
+    facts:
+      - node:util parseArgs gives a repeated short flag to the first option declaring it (run on Node, 2026-12-22)
+      - indexOptions compares option names alone, command options before extension ones (parseCommandTokens.ts, ba5c69e72)
+    created: 2026-12-22T01:41:35Z

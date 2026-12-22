@@ -1,4 +1,5 @@
 import { isFunction } from "@auaust/toolkit";
+import { assemble } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { commandSource } from "#nexus/cli/operations/commandSource.ts";
@@ -62,6 +63,30 @@ function claimNames(
   }
 }
 
+/**
+ * @throws {TypeError} When `extension` acts on an option it does not declare.
+ */
+function checkTriggers(
+  { name, split, set, takeOver, wrap }: ExtensionDeclaration,
+  options: readonly OptionDeclaration[],
+): void {
+  const triggers = assemble(
+    split !== undefined && [split.option],
+    set?.options,
+    set?.debugOption !== undefined && [set.debugOption],
+    takeOver?.options,
+    wrap?.options,
+  );
+
+  for (const trigger of triggers) {
+    if (!options.some((option) => option.name === trigger)) {
+      throw new TypeError(
+        `The ${name} extension acts on the --${trigger} option, which it does not declare`,
+      );
+    }
+  }
+}
+
 async function compose(
   program: ProgramDeclaration,
   { output, extensions = [] }: ResolutionSettings,
@@ -86,6 +111,8 @@ async function compose(
     if (loaded.failures.options.length > 0) {
       throw loaded.failures.options[0];
     }
+
+    checkTriggers(extension, loaded.options);
 
     for (const option of loaded.options) {
       options.set(option, extension);
@@ -130,8 +157,8 @@ async function compose(
  * Adds to `program` what the extensions of its run declare, once for as long
  * as `memory` lives.
  *
- * @throws {TypeError} When two extensions, or one and the program's root,
- * declare one command.
+ * @throws {TypeError} When two extensions, or one and the program's root, declare
+ * one command; when one acts on an option it does not declare.
  * @throws {unknown} What an extension's options fail to load with.
  */
 export function composeProgram(

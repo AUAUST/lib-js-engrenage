@@ -216,7 +216,9 @@ describe("loadEngrenageProgram", () => {
       expect(process.exitCode).toBe(1);
       expect(String(error.mock.calls[0]?.[0])).toContain(message);
 
-      expect(String(error.mock.calls[0]?.[0])).toContain("set PROGRAM_DEBUG=1");
+      expect(String(error.mock.calls[0]?.[0])).toContain(
+        "\nSet PROGRAM_DEBUG=1",
+      );
     },
   );
 

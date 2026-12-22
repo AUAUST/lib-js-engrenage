@@ -44,6 +44,7 @@ export { splitSettled } from "#nexus/cli/utils/splitSettled.ts";
 export { suggestName } from "#nexus/cli/utils/suggestName.ts";
 export { toDebugVariable } from "#nexus/cli/utils/toDebugVariable.ts";
 export { toOptionKey } from "#nexus/cli/utils/toOptionKey.ts";
+export { toSources } from "#nexus/cli/utils/toSources.ts";
 // @end
 
 // @barrel types

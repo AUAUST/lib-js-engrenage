@@ -197,9 +197,11 @@ export async function runProgram(
   }: RunResolution): Promise<string | undefined> {
     let scenario: string | undefined;
 
-    for (const { set: declared } of extensions) {
+    for (const extension of extensions) {
+      const { set: declared } = extension;
+
       if (declared !== undefined && isTriggered(declared)) {
-        await runEngine(declared.engine, {
+        await runEngine(extension, declared.engine, {
           values,
           setVerbosity(verbosity) {
             set = verbosity;
@@ -219,10 +221,12 @@ export async function runProgram(
   }
 
   async function applyWraps(): Promise<void> {
-    const wraps = extensions.flatMap(({ wrap }) => {
+    const wraps = extensions.flatMap((extension) => {
+      const { wrap } = extension;
+
       return wrap !== undefined &&
         (isTriggered(wrap) || wrap.verbosity === getVerbosity())
-        ? wrap
+        ? { extension, engine: wrap.engine }
         : [];
     });
 
@@ -240,8 +244,8 @@ export async function runProgram(
       },
     };
 
-    for (const { engine } of wraps) {
-      await runEngine(engine, request);
+    for (const { extension, engine } of wraps) {
+      await runEngine(extension, engine, request);
     }
   }
 

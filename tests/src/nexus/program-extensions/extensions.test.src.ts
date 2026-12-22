@@ -320,6 +320,60 @@ describe("program extensions", () => {
     );
   });
 
+  test("fails naming the extension acting on an option it does not declare", async () => {
+    const engine = vi.fn();
+
+    for (const point of [
+      {
+        split: {
+          option: "absent",
+          engine: {
+            default: { split: vi.fn() },
+          },
+        },
+      },
+      {
+        set: { options: ["absent"], engine },
+      },
+      {
+        set: {
+          options: [],
+          debugOption: "absent",
+          engine,
+        },
+      },
+      {
+        takeOver: { options: ["absent"], engine },
+      },
+      {
+        wrap: { options: ["absent"], engine },
+      },
+    ]) {
+      expect(
+        await print(leaf, [extension({ name: "tint", ...point })]),
+      ).toContain(
+        "The tint extension acts on the --absent option, which it does not declare",
+      );
+    }
+  });
+
+  test("fails naming the extension whose engine loads no function", async () => {
+    const tint = extension({
+      name: "tint",
+      options: option({ name: "tint", type: "boolean" }),
+      wrap: {
+        options: ["tint"],
+        engine: (): Promise<{ default(): void }> => {
+          return Promise.resolve(JSON.parse('{ "default": 1 }'));
+        },
+      },
+    });
+
+    expect(await print(leaf, [tint], "--tint")).toContain(
+      "An engine of the tint extension loads neither a function",
+    );
+  });
+
   test("fails naming the program and the extension declaring one command", async () => {
     const root = command({
       name: "cli",

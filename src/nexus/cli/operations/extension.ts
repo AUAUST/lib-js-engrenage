@@ -1,7 +1,7 @@
-import { isArray } from "@auaust/toolkit";
 import { defined, freeze } from "@auaust/toolkit/object";
 
 import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
+import { toSources } from "#nexus/cli/utils/toSources.ts";
 import type {
   CommandDeclaration,
   CommandEntry,
@@ -17,11 +17,6 @@ import type {
 } from "#nexus/cli/types";
 
 type Input<T> = T | readonly T[];
-
-function toSources<T>(input: Input<T>): readonly T[];
-function toSources(input: unknown): readonly unknown[] {
-  return deferRejections(freeze(isArray(input) ? [...input] : [input]));
-}
 
 /** @confined */
 function toPoint<Point extends { readonly engine: unknown }>(

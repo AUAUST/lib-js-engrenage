@@ -2,6 +2,7 @@ import { isArray } from "@auaust/toolkit";
 import { defined, freeze } from "@auaust/toolkit/object";
 
 import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
+import { toSources } from "#nexus/cli/utils/toSources.ts";
 import type {
   Annotation,
   ArgumentDeclaration,
@@ -47,11 +48,6 @@ type ActionParameters<Action> = [LoadedParameters<Action>] extends [never]
     ? Parameters
     : []
   : LoadedParameters<Action>;
-
-function toSources<T>(input: SourceInput<T>): readonly T[];
-function toSources(input: unknown): readonly unknown[] {
-  return deferRejections(freeze(isArray(input) ? [...input] : [input]));
-}
 
 interface CommandInput<
   Arguments extends SourceInput<ArgumentSource>,

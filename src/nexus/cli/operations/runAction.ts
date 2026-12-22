@@ -1,8 +1,5 @@
-import { isFunction } from "@auaust/toolkit";
-import { get } from "@auaust/toolkit/object";
-
-import { loadLazy } from "#foundation/modules";
 import { runPhases } from "#nexus/cli/constants";
+import { callLazy } from "#nexus/cli/operations/callLazy.ts";
 import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
 import type { PhaseTimer } from "#nexus/cli/apis";
 import type { Resolution } from "#nexus/cli/types";
@@ -29,34 +26,18 @@ export async function runAction(
   const start = performance.now();
 
   let phase: string = runPhases.action;
-  let run: (...parameters: unknown[]) => unknown;
+  let run: Awaited<ReturnType<typeof callLazy>>;
 
   try {
-    const returned: unknown = await (isFunction(action)
-      ? action(...parameters)
-      : action);
+    run = await callLazy(
+      action,
+      parameters,
+      `The action of the ${name} command`,
+    );
 
-    const loaded = await loadLazy<unknown>({
-      load() {
-        return returned;
-      },
-    });
-
-    if (!isFunction(loaded)) {
-      if (
-        isFunction(action) &&
-        loaded === returned &&
-        get(loaded, "default") === undefined
-      ) {
-        return void (phase = runPhases.execution);
-      }
-
-      throw new TypeError(
-        `The action of the ${name} command loads neither a function nor a module whose default or only export is one`,
-      );
+    if (run === undefined) {
+      return void (phase = runPhases.execution);
     }
-
-    run = loaded;
   } finally {
     timer.add(phase, start);
   }
@@ -64,6 +45,6 @@ export async function runAction(
   getRunContext().signal.throwIfAborted();
 
   await timer.timeAsync(runPhases.execution, async () => {
-    await run(...parameters);
+    await run?.(...parameters);
   });
 }

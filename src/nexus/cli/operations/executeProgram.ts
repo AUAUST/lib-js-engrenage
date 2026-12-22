@@ -43,9 +43,11 @@ async function execute(
     case "failure": {
       const { request } = resolution;
 
-      for (const { takeOver: declared } of extensions) {
+      for (const extension of extensions) {
+        const { takeOver: declared } = extension;
+
         if (declared?.answersFailure?.(request) === true) {
-          await runEngine(declared.engine, request);
+          await runEngine(extension, declared.engine, request);
         }
       }
 
@@ -61,7 +63,7 @@ async function execute(
       }
 
       return timer.timeAsync(runPhases.execution, () => {
-        return runEngine(declared.engine, request);
+        return runEngine(extension, declared.engine, request);
       });
     }
 
