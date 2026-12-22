@@ -2012,3 +2012,13 @@ entries:
     tried: perl -e substitution writing @auaust/extendo
     stopped: wrote /extendo; redone in Python
     created: 2026-12-22T15:13:12Z
+  - id: FR-74fefb
+    subject: agents dispatch with an expired Claude CLI login
+    tried: dispatch a debugger in admin-bureau
+    stopped: headless client login expired while the desktop session stays signed in; asked the user to sign in
+    created: 2026-12-22T16:43:32Z
+  - id: FR-e300e3
+    subject: fragment-files check on a path in another checkout
+    tried: name .engrenage/migrations.json, a file of the consumer checkout, in a shared fragment
+    stopped: the check resolves every cited path in the current project; reworded without the path
+    created: 2026-12-22T17:45:59Z

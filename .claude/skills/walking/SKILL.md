@@ -36,7 +36,7 @@ Handle each issue by the first matching case; every issue ordered after a set-as
 - **Ready, its title naming agent instructions.** Leave it for §Instruction pass, whatever agent is named.
 - **Ready.** Dispatch the agent named beside it, at the effort §Agent limits gives for its `complexity`, otherwise none.
 - **`blockers` `drafting`.** Drafted in `.ai/issues/`, set aside; otherwise ask the user whether to clear the claim, and on yes run `pnpm metalbrain planning issue release` on it.
-- **`blockers` `awaitingOthers` or `delayed`, an open blocked-by issue, or foreign and unlinked.** Set aside and report.
+- **`blockers` `awaitingOthers` or `delayed`, an open blocked-by issue, or foreign with its checkout unknown.** Set aside and report.
 - **Open Planning under `Planning due:`, `outdated`, other structure findings, or a `resource` or `idea` in the tree.** Set aside; send it to the consultant.
 - **Open Questions.** Set aside; batch them to the user.
 
@@ -97,7 +97,7 @@ A boundary: a commit closing a segment, a nested plan, or the top `task` or `pro
 ## Consultant
 
 - Start the `consultant` on first need, briefed with the plan's reference. Call it only where this skill sends it work, for a blocked report the issue does not answer, an issue no case fits or whose **Questions** stay open with issues waiting, or an architecture review the user asks for, in their words.
-- Send it the issues routed to it in tree order, a foreign one with its linked checkout path, naming the pool's free slots, at least one, and `no leaf in flight` when none is. When it returns, dispatch what it made ready, then resume it for the pending ones and those routed since.
+- Send it the issues routed to it in tree order, a foreign one with its checkout path, naming the pool's free slots, at least one, and `no leaf in flight` when none is. When it returns, dispatch what it made ready, then resume it for the pending ones and those routed since.
 - Resume a blocked agent with what it settles, answering nothing from code yourself; batch what it returns for the user with its findings and recommendations.
 - Resume the same consultant, once it returns. Start a new one only when a segment closes or the hook refuses the resume, never on your estimate of its context, briefed as the first plus its last report's path.
 

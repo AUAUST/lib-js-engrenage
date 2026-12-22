@@ -349,7 +349,7 @@ entries:
     sites:
       - data/metalbrain/sections
       - data/metalbrain/shared/worktree-dispatch.md
-      - data/metalbrain/shared/linked-checkouts.md
+      - data/metalbrain/shared/foreign-checkouts.md
       - data/metalbrain/skills/shape
       - data/metalbrain/skills/walking
     want: Each listed file reduced or judged at its floor, caps lowered

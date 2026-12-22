@@ -5,7 +5,7 @@ description: Check the session's location and run its tools.
 
 ## Environment
 
-- On a session's first request, and on any later one naming what may belong to another repository, check where it belongs; when elsewhere and the request does not explicitly work across repositories, ask the user to confirm the location before any change, or, as a subagent, stop and report the mismatch.
+- On a session's first request, and any later one that may belong to another repository, check where it belongs; when elsewhere, unless it explicitly works across repositories, ask the user to confirm the location before any change, or, as a subagent, stop and report it.
 - Run tools through pnpm, never `npx` or `npm`: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`, taking a command's arguments from `--help` after its command path, never from memory.
 - After changing entries, exports or bundling: `pnpm build`, then test the output.
 - After adding, renaming or removing a module, or changing what engrenage syncs: `pnpm engrenage sync`.

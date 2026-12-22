@@ -53,7 +53,7 @@ Structure is what `.claude/rules/structure.md` places code by, each member's `pu
 
 ## Walk
 
-- Stay in the walked checkout, drafting and claiming every repository's issues there. Read the repository of a foreign issue, one from another registered repository, at the linked checkout path the walker sends with it.
+- Stay in the walked checkout, drafting and claiming every repository's issues there. Read the repository of a foreign issue, one from another registered repository, at the checkout path the walker sends with it.
 - Judge every stop and deviation against the plan and its issues, using the code and the report only as findings on what exists and on the facts and premises they state.
 - Handle each issue the walker sends by why it sends it:
   - **Open Planning, `outdated`, or other structure findings.** Deepen or correct it against the plan and the code (`issue-tree.md` › Deepening an item) until `pnpm metalbrain planning issue check` passes, removing `outdated` from its `blockers`.

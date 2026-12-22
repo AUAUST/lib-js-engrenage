@@ -63,13 +63,13 @@ Before the first dispatch of an agent changing files, and after each compaction,
 <!-- @end -->
 
 - Dispatch every agent in the background and keep the discussion going; an agent building on another's work once that work is committed. Run gatherers and read-only analysers in the main checkout, outside that lifecycle.
-- Dispatch an issue with a `complexity` at the effort §Agent limits gives it, any other work at its agent's default, passed as `--effort` in a linked checkout.
+- Dispatch an issue with a `complexity` at the effort §Agent limits gives it, any other work at its agent's default, passed as `--effort` in a foreign checkout.
 - Each tool on a `Denied:` line, and each action an agent reports refused, is undone: do it yourself when the last row of §Agents covers it; otherwise tell the user what it blocked.
 - A report opening with `Scope stop:` or `Linked defect:`: hold its work (§Holding) and bring its findings into the discussion.
 
 For work in another registered repository, once the user confirmed the location under Environment, read this file too:
 
-<!-- @shared-file linked-checkouts.md -->
+<!-- @shared-file foreign-checkouts.md -->
 <!-- @end -->
 
 ## Review

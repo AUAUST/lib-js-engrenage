@@ -424,11 +424,6 @@ entries:
     happened: stashed the whole worktree, others edits included, to compare test runs against the base
     expected: compare against the base without touching files the brief reserved to others
     created: 2026-12-20T15:54:03Z
-  - id: IL-caa155
-    subject: resume prompt research
-    happened: main session dispatched a gatherer survey and waited for it before writing a resume prompt, which opened with prose, not the slash command
-    expected: resume prompt written from context alone, opening with the skill slash command, verb and gist
-    created: 2026-12-20T16:13:46Z
   - id: IL-3b3d97
     subject: commit orders in briefs
     happened: main session briefed worker, writer and merger to leave work uncommitted
@@ -489,3 +484,8 @@ entries:
     happened: one worker got a move of 134 files plus the removal of the old code, running 40 minutes; the user corrected it
     expected: "split before dispatch: transition committed first, removal second"
     created: 2026-12-22T15:34:06Z
+  - id: IL-68f32f
+    subject: section reference left stale after a draft edit
+    happened: "#1288 published citing #9 Decisions, a section removed before publishing; republished"
+    expected: references rechecked when a cited section moves, before publishing
+    created: 2026-12-22T16:43:17Z
