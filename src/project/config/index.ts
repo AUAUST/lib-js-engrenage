@@ -7,15 +7,16 @@ export type * from "#project/config/types";
 // @end
 
 // @barrel operations
+export { checkCompatibility } from "#project/config/operations/checkCompatibility.ts";
 export { createDefiner } from "#project/config/operations/createDefiner.ts";
 export { loadValidatedConfig } from "#project/config/operations/loadValidatedConfig.ts";
-export { readRawConfig } from "#project/config/operations/readRawConfig.ts";
 export { selectEntry } from "#project/config/operations/selectEntry.ts";
 export { validateConfig } from "#project/config/operations/validateConfig.ts";
 // @end
 
 // @barrel factories
 export { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
+export { createRawConfigLoader } from "#project/config/factories/createRawConfigLoader.ts";
 // @end
 
 // @barrel services
@@ -24,7 +25,6 @@ export { loadConfig } from "#project/config/services/loadConfig.ts";
 
 // @barrel utils
 export { assertSerializable } from "#project/config/utils/assertSerializable.ts";
-export { checkCompatibility } from "#project/config/utils/checkCompatibility.ts";
 export { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
 export { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 export { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
@@ -44,6 +44,7 @@ export { listLocationGlobs } from "#project/config/utils/listLocationGlobs.ts";
 export { locateFile } from "#project/config/utils/locateFile.ts";
 export { memoizeByContext } from "#project/config/utils/memoizeByContext.ts";
 export { readConfigPath } from "#project/config/utils/readConfigPath.ts";
+export { readExtensions } from "#project/config/utils/readExtensions.ts";
 export { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
 export { relativeToScope } from "#project/config/utils/relativeToScope.ts";
 export { resolveGlobal } from "#project/config/utils/resolveGlobal.ts";

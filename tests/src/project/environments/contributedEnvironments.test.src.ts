@@ -578,7 +578,7 @@ describe("registered environments", () => {
       name: "tooling",
       preset: "tooling",
       dirs: ["tooling"],
-      files: ["*.config.ts", ".*.ts"],
+      files: ["*.config.ts", ".*.ts", ".config/*.ts"],
     });
   });
 

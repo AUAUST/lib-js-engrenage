@@ -25,7 +25,7 @@ export default defineConvention({
       ignoreReport: isLiteralFromReference,
     }),
   ],
-  files: ["files.code.published", "files.code.private"],
+  files: ["files.code.published", "files.code.private", "files.tooling"],
   typeAware: true,
   severity: "info",
 });

@@ -92,7 +92,7 @@ entries:
   - id: BL-8130cc
     title: Codegen reruns on any src change, costing every gate about 7 s
     sites:
-      - engrenage.config.ts:129-138
+      - .config/engrenage.ts:129-138
     want: Codegen inputs name only the sources its outputs derive from
     facts:
       - The codegen generator's inputs include src/**; generate took 7.1-7.6 s in each gate run, 2026-12-09

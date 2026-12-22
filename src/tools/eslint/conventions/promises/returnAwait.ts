@@ -9,6 +9,6 @@ export default defineConvention({
       { ignoredMessages: ["nonPromiseAwait"] },
     ),
   ],
-  files: ["files.code.published", "files.code.private"],
+  files: ["files.code.published", "files.code.private", "files.tooling"],
   typeAware: true,
 });

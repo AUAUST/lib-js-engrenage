@@ -163,9 +163,9 @@ export const packages = freeze({
 });
 
 /**
- * Stem of the project's engrenage config, looked up with each supported extension.
+ * The project's engrenage config, as `init` creates it.
  */
-export const engrenageConfigFile = `${project}.config` satisfies File;
+export const engrenageConfigFile = `.config/${project}.ts` satisfies File;
 
 /**
  * Git's ignore file, at a directory's root.

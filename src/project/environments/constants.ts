@@ -47,6 +47,7 @@ export const defaultToolingDirectories = freeze([
 export const defaultToolingFiles = freeze([
   "*.config.ts",
   ".*.ts",
+  ".config/*.ts",
 ] as const) satisfies Globs;
 
 export const defaultTestsLocation = "**/*" satisfies Glob;

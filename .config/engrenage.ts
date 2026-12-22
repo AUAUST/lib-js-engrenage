@@ -134,7 +134,7 @@ export default defineConfig({
       inputs: [
         "src/**",
         "scripts/codegen/**",
-        "engrenage.config.ts",
+        ".config/engrenage.ts",
         "package.json",
         "pnpm-lock.yaml",
       ],

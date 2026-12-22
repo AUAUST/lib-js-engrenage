@@ -510,11 +510,11 @@ describe("engrenage init", () => {
         },
       });
 
-      expect(project.read("engrenage.config.ts")).toContain(
+      expect(project.read(".config/engrenage.ts")).toContain(
         'preset: "library"',
       );
 
-      expect(project.read("engrenage.config.ts")).toContain(
+      expect(project.read(".config/engrenage.ts")).toContain(
         "attribution: false",
       );
 
@@ -544,7 +544,7 @@ describe("engrenage init", () => {
         "ci:test",
       ]);
 
-      expect(project.read("engrenage.config.ts")).toContain(
+      expect(project.read(".config/engrenage.ts")).toContain(
         'visibility: "public"',
       );
 
@@ -632,7 +632,7 @@ describe("engrenage init", () => {
       "private",
     );
 
-    expect(project.read("engrenage.config.ts")).toContain(
+    expect(project.read(".config/engrenage.ts")).toContain(
       'visibility: "public"',
     );
 
@@ -673,7 +673,7 @@ describe("engrenage init", () => {
       "public",
     );
 
-    expect(project.read("engrenage.config.ts")).toContain(
+    expect(project.read(".config/engrenage.ts")).toContain(
       'visibility: "private"',
     );
 
@@ -704,7 +704,7 @@ describe("engrenage init", () => {
       expect.anything(),
     );
 
-    expect(project.read("engrenage.config.ts")).not.toContain("visibility");
+    expect(project.read(".config/engrenage.ts")).not.toContain("visibility");
 
     expect(JSON.parse(project.read("package.json"))).toMatchObject({
       private: true,
@@ -735,7 +735,7 @@ test("defaults an app's build tool to vite and its source host to the browser", 
     "vite",
   );
 
-  expect(project.read("engrenage.config.ts")).toContain('preset: "app"');
+  expect(project.read(".config/engrenage.ts")).toContain('preset: "app"');
 
   const config = await loadConfig(project.root);
 
@@ -753,7 +753,7 @@ test("writes an empty library's config without role lists", async () => {
 
   await run("init", "--yes");
 
-  expect(project.read("engrenage.config.ts"))
+  expect(project.read(".config/engrenage.ts"))
     .toBe(`import { defineConfig } from "@auaust/engrenage/config";
 
 export default defineConfig({

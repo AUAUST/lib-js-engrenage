@@ -24,16 +24,20 @@ async function importNatively(id: string): Promise<unknown> {
 }
 
 /**
- * Loads the config file through c12 without rc files, `package.json`, dotenv or
- * `extends`, importing it afresh on each call so edits take effect.
+ * Imports a config file through c12 without rc files, `package.json`, dotenv
+ * or `extends`, afresh on each call so edits take effect; an exported function
+ * gives what it returns.
  *
  * @throws When the file fails to import, explaining what Node's type
  * stripping accepts.
  */
-export async function importConfigFile(directory: Directory, configFile: File) {
-  return loadConfig({
-    cwd: directory,
-    configFile,
+export async function importConfigFile(
+  root: Directory,
+  file: File,
+): Promise<unknown> {
+  const { layers = [] } = await loadConfig({
+    cwd: root,
+    configFile: file,
     rcFile: false,
     globalRc: false,
     packageJson: false,
@@ -43,4 +47,6 @@ export async function importConfigFile(directory: Directory, configFile: File) {
     giget: false,
     import: importNatively,
   });
+
+  return layers.find(({ configFile }) => configFile !== undefined)?.config;
 }

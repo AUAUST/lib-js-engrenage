@@ -12,6 +12,6 @@ export default defineConvention({
       },
     ]),
   ],
-  files: ["files.code.published", "files.code.private"],
+  files: ["files.code.published", "files.code.private", "files.tooling"],
   typeAware: true,
 });

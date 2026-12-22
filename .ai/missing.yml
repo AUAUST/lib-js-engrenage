@@ -168,3 +168,8 @@ entries:
     need: nexus and machinery purposes state a superseded scope; only create takes a purpose
     instead: left both outdated and stated the scope in their entries
     created: 2026-12-22T19:10:55Z
+  - id: MI-0d57ac
+    subject: bounded least-recently-used map
+    need: cache loaded configs without growing for the process's lifetime
+    instead: createRecencyMap in src/foundation/config/utils/createRecencyMap.ts
+    created: 2026-12-22T21:47:38Z

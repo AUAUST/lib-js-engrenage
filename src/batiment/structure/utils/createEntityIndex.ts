@@ -352,8 +352,7 @@ export function createEntityIndex({
 
   const describe = memoize((file: File): Entity | undefined => {
     const path = toProjectPath(file);
-    const directory = posix.dirname(path);
-    const located = locateRootFile(path) ?? locate(directory);
+    const located = locateRootFile(path) ?? locate(posix.dirname(path));
 
     if (located === undefined) {
       return;
@@ -367,7 +366,7 @@ export function createEntityIndex({
       fileRole,
       contract,
       effects,
-    } = classifyEntityFile(posix.basename(path), directory, located, variant);
+    } = classifyEntityFile(path, located, variant);
 
     return freeze({
       ...entity,

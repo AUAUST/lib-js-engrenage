@@ -273,7 +273,8 @@ describe("createEslintConfig", () => {
     ["bin/example.ts", true],
     ["scripts/example.ts", true],
     ["tests/example.test.ts", true],
-    ["tool.config.ts", false],
+    ["tool.config.ts", true],
+    [".config/engrenage.ts", true],
     ["package.json", false],
   ])("scopes typed recommended rules in %s", async (filePath, enabled) => {
     const eslint = await getLinter();

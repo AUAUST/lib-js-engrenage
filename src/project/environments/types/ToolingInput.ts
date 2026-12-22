@@ -46,8 +46,8 @@ export interface ToolingInput {
    */
   dirs?: (ListOption<string> | undefined)
   /**
-   * Globs, matched at the project root only, of the root files of the tooling environment, such as configuration files. They apply when `dirs` includes `.`.
-   * @default `*.config.ts`, `.*.ts`
+   * Globs, matched from the project root, of the files outside `dirs` of the tooling environment, such as configuration files. They apply when `dirs` includes `.`.
+   * @default `*.config.ts`, `.*.ts`, `.config/*.ts`
    */
   files?: (ListOption<string> | undefined)
   /**

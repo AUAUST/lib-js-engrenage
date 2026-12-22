@@ -6,6 +6,6 @@ export default defineConvention({
     delegateRule("@typescript-eslint/prefer-optional-chain"),
     delegateRule("@typescript-eslint/prefer-readonly"),
   ],
-  files: ["files.code.published", "files.code.private"],
+  files: ["files.code.published", "files.code.private", "files.tooling"],
   typeAware: true,
 });

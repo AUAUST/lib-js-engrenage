@@ -58,8 +58,8 @@ describe("environments", () => {
     expect(await config.resolve("tooling")).toMatchObject({
       active: true,
       dirs: ["tooling"],
-      rootFiles: ["*.config.ts", ".*.ts"],
-      globs: ["*.config.ts", ".*.ts", "tooling/**/*.ts"],
+      rootFiles: ["*.config.ts", ".*.ts", ".config/*.ts"],
+      globs: ["*.config.ts", ".*.ts", ".config/*.ts", "tooling/**/*.ts"],
     });
 
     expect((await config.resolve("files")).fixtures).toEqual([
@@ -247,6 +247,7 @@ describe("environments", () => {
     expect((await config.resolve("tooling")).rootFiles).toEqual([
       "a.ts",
       "*.config.ts",
+      ".config/*.ts",
     ]);
 
     expect((await config.resolve("src")).globs).toEqual(["src/**/*{.ts,.tsx}"]);

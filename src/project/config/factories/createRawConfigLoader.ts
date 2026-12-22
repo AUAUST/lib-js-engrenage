@@ -5,57 +5,18 @@ import { parse } from "yaml";
 
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 
-import { files } from "#constants";
+import { files, project } from "#constants";
+import { createConfigLoader } from "#foundation/config";
 import {
-  importConfigFile,
   isWithin,
   pathExists,
   readTextFile,
   relativeWithin,
   resolve,
 } from "#foundation/filesystem";
+import type { ConfigLoader } from "#foundation/config/apis";
 import type { RawConfig } from "#project/config/types";
 import type { Directory, File, Glob } from "#types";
-
-interface FoundConfig {
-  root: Directory;
-  configFile: File | undefined;
-  input: unknown;
-}
-
-async function findConfigFile(
-  directory: Directory,
-): Promise<FoundConfig | undefined> {
-  const {
-    layers,
-    cwd,
-    _configFile,
-  } = await importConfigFile(directory, files.engrenageConfig);
-
-  if (_configFile === undefined) {
-    return;
-  }
-
-  if (cwd === undefined) {
-    throw new Error(`c12 resolved ${_configFile} without its directory`);
-  }
-
-  return {
-    root: cwd,
-    configFile: _configFile,
-    input: layers?.find(({ configFile }) => configFile !== undefined)?.config,
-  };
-}
-
-async function findConfigIn(root: Directory): Promise<FoundConfig> {
-  return (
-    (await findConfigFile(root)) ?? {
-      root,
-      configFile: undefined,
-      input: {},
-    }
-  );
-}
 
 interface Workspace {
   root: Directory;
@@ -143,59 +104,32 @@ async function isProjectRoot(
   return workspace === undefined || !isWorkspacePackage(directory, workspace);
 }
 
-async function findConfig(
+function createRootCheck(
   start: Directory,
-  workspace: Workspace | undefined,
-  directory: Directory = start,
-): Promise<FoundConfig> {
-  const found = await findConfigFile(directory);
+): (directory: Directory) => Promise<boolean> {
+  let workspace: Promise<Workspace | undefined> | undefined;
 
-  if (found !== undefined) {
-    return found;
-  }
+  return async function endsClimb(directory) {
+    workspace ??= findWorkspace(start);
 
-  if (await isProjectRoot(directory, workspace)) {
-    return {
-      root: directory,
-      configFile: undefined,
-      input: {},
-    };
-  }
-
-  const parent = dirname(directory);
-
-  if (parent === directory) {
-    return {
-      root: start,
-      configFile: undefined,
-      input: {},
-    };
-  }
-
-  return findConfig(start, workspace, parent);
+    return isProjectRoot(directory, await workspace);
+  };
 }
 
-export async function readRawConfig(
-  start: Directory,
-  { searchParents = true }: { searchParents?: boolean } = {},
-): Promise<{
-  root: Directory;
-  configFile: File | undefined;
-  raw: RawConfig;
-}> {
-  const { root, configFile, input } = searchParents
-    ? await findConfig(start, await findWorkspace(start))
-    : await findConfigIn(start);
-
-  if (!isPlainObject(input)) {
-    throw new TypeError(
-      `${configFile ?? root} must export a config object or a function returning one`,
-    );
-  }
-
-  return {
-    root,
-    configFile,
-    raw: input,
-  };
+/**
+ * Creates the loader of engrenage's config as the project states it, an empty
+ * one standing for a missing file. Its climb ends at the pnpm workspace's root,
+ * or at a package the workspace does not list.
+ *
+ * @confined
+ */
+export function createRawConfigLoader(): ConfigLoader<RawConfig> {
+  return createConfigLoader({
+    name: project,
+    forms: ["root", "directory"],
+    createRootCheck,
+    missing: () => {
+      return {};
+    },
+  });
 }

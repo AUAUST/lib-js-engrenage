@@ -182,6 +182,7 @@ taps:
   - {id: FR-0a8012, at: 2026-12-22T20:37:51Z, note: cd persisting between Bash calls}
   - {id: FR-da01ad, at: 2026-12-22T20:48:29Z, note: gh issue view refused by hook}
   - {id: FR-f9f656, at: 2026-12-22T20:57:58Z, note: "planning issue close through a shell function passing positional parameters: refused too; wrote each call out"}
+  - {id: FR-7db798, at: 2026-12-22T21:47:48Z, note: engrenage sync cannot regenerate barrels it loads}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

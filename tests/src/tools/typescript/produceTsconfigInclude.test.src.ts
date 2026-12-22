@@ -160,6 +160,7 @@ describe("produceTsconfigInclude", () => {
     expect(read("tooling/tsconfig.json").include).toEqual([
       "../*.config.ts",
       "../.*.ts",
+      "../.config/*.ts",
       "**/*.ts",
     ]);
 

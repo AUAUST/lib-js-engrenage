@@ -23,8 +23,8 @@ entries:
   - id: BL-621764
     title: The `conventions` role in `engrenage.config.ts` is unscoped and misnamed
     sites:
-      - engrenage.config.ts:123
-      - engrenage.config.ts:129
+      - .config/engrenage.ts:123
+      - .config/engrenage.ts:129
     why: namespace `roles.enable` only accepts catalogue roles; it imports section values only the creator resolves; `conventions` names ESLint rule conventions and collides with `project/format`'s `Conventions`.
     want: scope the role to its namespace (or state why not); a decision on the name (planning).
     created: 2026-11-22T00:00:00Z
@@ -93,8 +93,8 @@ entries:
   - id: BL-d605f2
     title: Structure declaration in `engrenage.config.ts` mixes concerns
     sites:
-      - engrenage.config.ts:108
-      - engrenage.config.ts:135
+      - .config/engrenage.ts:108
+      - .config/engrenage.ts:135
     why: the `config` role holds the identity definer `defineConfig` beside I/O, while lint ranks roles by imports only; scripts and tooling list roles none of their modules use.
     want: a decision on the role split (planning).
     created: 2026-11-22T00:00:00Z

@@ -42,7 +42,7 @@ entries:
   - id: BL-58a0bd
     title: The lint rule loader in `engrenage.config.ts` is lazy only to skip ESLint tools
     sites:
-      - engrenage.config.ts:36
+      - .config/engrenage.ts:36
     why: "a config load would otherwise import `tools/eslint`. Related: #616."
     done: "#331 injects the tools a run needs; then drop the loader."
     created: 2026-11-22T00:00:00Z

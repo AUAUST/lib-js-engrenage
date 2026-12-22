@@ -42,7 +42,7 @@ export async function getSkillTemplates({
   const preferred = agents.preferred ?? [];
 
   if (preferred.length === 0) {
-    throw new Error("Skills need agents.preferred in engrenage.config.ts");
+    throw new Error("Skills need agents.preferred in the project's config");
   }
 
   const renderings: {

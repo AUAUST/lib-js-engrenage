@@ -17,8 +17,6 @@ import type {
 
 import * as builtins from "#workflows/builtins/entry.ts";
 
-import manifest from "#package.json" with { type: "json" };
-
 const fixture = { name: "external-fixture" };
 
 const gatedSchema = declare(boolean(), {
@@ -145,21 +143,6 @@ describe("createProjectConfig", () => {
     }).context.registry.extensions.slice(-3);
 
     expect(listed).toEqual([a, b, c]);
-  });
-
-  test("rejects an extension incompatible with the running engrenage, naming both versions", () => {
-    expect(() => {
-      return createConfig({
-        extensions: [
-          {
-            name: "future",
-            compatibility: { engrenage: "^99" },
-          },
-        ],
-      });
-    }).toThrow(
-      `future requires engrenage ^99, but ${manifest.version} is installed`,
-    );
   });
 
   test("rejects an extension listed twice", () => {

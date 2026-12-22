@@ -59,6 +59,7 @@ export function createRecommendedRules({
           files: resolveScope(scopes, [
             "files.code.published",
             "files.code.private",
+            "files.tooling",
           ]),
           extends: [typescriptConfigs.recommendedTypeCheckedOnly],
           languageOptions: createTypeAwareLanguageOptions(root),

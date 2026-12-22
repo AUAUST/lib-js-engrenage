@@ -53,7 +53,7 @@ function renderOptions(
 }
 
 export function createConfigFileStep(): Step {
-  const file = `${engrenageConfigFile}.ts`;
+  const file = engrenageConfigFile;
 
   return {
     name: file,

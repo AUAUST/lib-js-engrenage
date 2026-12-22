@@ -6,7 +6,7 @@ paths:
 # Project map: src
 
 ```
-src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  The published library: ESM-only Node tooling modules the package entries expose to the projects installing it, never browser runtime code.  (global roles: types constants.ts *.d.ts *.config.ts extension.ts)
+src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  The published library: ESM-only Node tooling modules the package entries expose to the projects installing it, never browser runtime code.  (global roles: types constants.ts *.d.ts *.config.ts .config/*.ts extension.ts)
 ├─ batiment/  #batiment/…  report < languages < effects < roles < scopes < environments < structure < context  The language- and tool-agnostic architectural model: walks the project, reads its metafiles and builds scopes, environments, namespaces, domains, roles and their boundaries from the facts it receives.  [debt: An architectural model standing apart from the tools engrenage orchestrates, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ context  The context port a host answers with root and scope facts, and the driver running discovery and each scope's walk over its answers.
 │  ├─ effects  The effect model: the level scale and its purposes, ranks of units and their members, and the charges a use costs against a ceiling.
@@ -18,6 +18,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  └─ structure  The structure model a walk yields: its nodes, roles and boundaries, its metafiles merged over declarations, and the checks and renderings of its report.
 ├─ foundation/  #foundation/…  Primitives without project knowledge.
 │  ├─ blocks  Composable content blocks for generated files.
+│  ├─ config  Find, import and cache the config file of a tool named by its caller.
 │  ├─ data  Resolve files shipped with the package.
 │  ├─ filesystem  Read, stage and write project files.
 │  ├─ jsdoc  Parse, print and measure JSDoc blocks.

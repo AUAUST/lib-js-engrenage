@@ -20,24 +20,21 @@ import {
 import { loadLazy } from "#foundation/modules";
 import {
   createResolver,
-  validate,
   type InputLayer,
   type KeyedSection,
 } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { collectExtensions } from "#nexus/extensions";
-import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
 import { unpresettable } from "#project/config/constants";
-import { checkCompatibility } from "#project/config/utils/checkCompatibility.ts";
 import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
 import { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 import { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
 import { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
 import { explainInactive } from "#project/config/utils/explainInactive.ts";
-import { flattenExtensions } from "#project/config/utils/flattenExtensions.ts";
 import { flattenInput } from "#project/config/utils/flattenInput.ts";
 import { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";
 import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
+import { readExtensions } from "#project/config/utils/readExtensions.ts";
 import { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
 import type { MatchedWorkspace } from "#batiment/context";
 import type {
@@ -68,19 +65,7 @@ export function createProjectConfig({
 }): LoadedConfig {
   const source = configFile ?? root;
 
-  const listed = extensionsSchema.resolve(
-    validate(
-      extensionsSchema.schema,
-      raw.extensions,
-      `extensions config in ${source}`,
-    ),
-    undefined,
-    "extensions",
-  );
-
-  const extensions = flattenExtensions(listed);
-
-  checkCompatibility(extensions);
+  const extensions = readExtensions(raw, source);
 
   const builtinExtensions = toSorted(values(builtins), (left, right) => {
     return left.name < right.name ? -1 : 1;

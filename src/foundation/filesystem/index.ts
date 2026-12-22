@@ -23,7 +23,6 @@ export type * from "#foundation/filesystem/types";
 
 // @barrel operations
 export { findDirectories } from "#foundation/filesystem/operations/findDirectories.ts";
-export { importConfigFile } from "#foundation/filesystem/operations/importConfigFile.ts";
 export { pathExists } from "#foundation/filesystem/operations/pathExists.ts";
 export { readJsonFile } from "#foundation/filesystem/operations/readJsonFile.ts";
 export { readTextFile } from "#foundation/filesystem/operations/readTextFile.ts";

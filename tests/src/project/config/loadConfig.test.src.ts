@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
-import { readRawConfig } from "#project/config/operations/readRawConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -11,6 +10,8 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { getFixture } from "#tests/helpers/getFixture.ts";
 import type { Resolver } from "#foundation/options";
 import type { ConfigContext } from "#project/config/types";
+
+import manifest from "#package.json" with { type: "json" };
 
 describe("loadConfig", () => {
   test("caches a config per reporter and reports through the load's reporter", async () => {
@@ -54,6 +55,59 @@ describe("loadConfig", () => {
     expect(inner.context.root).toBe(project.resolve("packages/inner"));
 
     expect(await inner.resolve("preset")).toBe(false);
+  });
+
+  test.each([".config/engrenage.ts", "engrenage.config.ts"])(
+    "loads %s with the project root from any directory below it",
+    async (file) => {
+      const project = createTemporaryProject({
+        "package.json": '{ "type": "module" }',
+        [file]: 'export default { preset: "library" };\n',
+        ".config/.gitkeep": "",
+        "src/nested/.gitkeep": "",
+      });
+
+      const config = await loadConfig(project.root);
+
+      expect(config.context.root).toBe(project.root);
+      expect(config.context.configFile).toBe(project.resolve(file));
+
+      for (const directory of [".config", "src", "src/nested"]) {
+        expect(await loadConfig(project.resolve(directory))).toBe(config);
+      }
+    },
+  );
+
+  test("rejects a project holding both config forms, naming the two files", async () => {
+    const project = createTemporaryProject({
+      ".config/engrenage.ts": "export default {};\n",
+      "engrenage.config.ts": "export default {};\n",
+    });
+
+    await expect(loadConfig(project.root)).rejects.toThrow(
+      `${project.resolve("engrenage.config.ts")} and ${project.resolve(".config/engrenage.ts")}`,
+    );
+  });
+
+  test("reads no workspace file from a directory holding a config", async () => {
+    const project = createTemporaryProject({
+      "engrenage.config.ts": "export default {};\n",
+      "pnpm-workspace.yaml": "packages: invalid\n",
+    });
+
+    await expect(loadConfig(project.root)).resolves.toMatchObject({
+      context: { root: project.root },
+    });
+  });
+
+  test("rejects an extension incompatible with the running engrenage, naming both versions", async () => {
+    const project = createTemporaryProject({
+      "engrenage.config.ts": 'export default { extensions: [{ name: "future", compatibility: { engrenage: "^99" } }] };\n',
+    });
+
+    await expect(loadConfig(project.root)).rejects.toThrow(
+      `future requires engrenage ^99, but ${manifest.version} is installed`,
+    );
   });
 
   test("finds the workspace root's config from a workspace package", async () => {
@@ -138,7 +192,7 @@ describe("loadConfig", () => {
     ).toBe(false);
 
     expect((await config.resolve("tsconfig")).outDir).toBe("dist");
-    expect(loadConfig(root)).toBe(loadConfig(root));
+    expect(await loadConfig(root)).toBe(config);
   });
 
   test("reads the configured tsconfig, rejects a missing configured file when read, even under the default name, and follows pending writes", async () => {
@@ -370,14 +424,14 @@ describe("loadConfig", () => {
 
     await expect(validateConfig(config)).resolves.toBe(config);
 
-    const { root, raw } = await readRawConfig(fixture, {
-      searchParents: false,
-    });
+    const { extensions } = config.context.registry;
 
     const invalid = createProjectConfig({
-      root,
+      root: fixture,
       raw: {
-        ...raw,
+        extensions: extensions.filter(({ name }) => {
+          return name === "external-fixture";
+        }),
         externalFixture: { label: 1 },
       },
       configFile: undefined,

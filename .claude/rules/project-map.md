@@ -7,6 +7,7 @@ paths:
   - tooling/**
   - "*.config.ts"
   - .*.ts
+  - .config/*.ts
 ---
 
 # Project map
@@ -91,7 +92,7 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `factories` | Effectful instance factories implementing `apis/` interfaces, each call returning a new instance whose methods share state; port implementations and tool plugins stay in their roles. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests`, `scripts`, `tooling` |
 | `services` | Instances living as long as their runtime, one per module, each holding shared state of the domain and the operations acting on it. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful, stateful |  | `src`, `tests`, `scripts`, `tooling` |
 | `entrypoint` | The package entry of a public domain, re-exporting the public subset of its surface. | `entry.ts` |  |  | evaluation confined |  | `src` |
-| `evaluated` | A module whose evaluation is its behavior. | `*.config.ts` |  |  | effectful |  | `src`, `tooling` |
+| `evaluated` | A module whose evaluation is its behavior. | `*.config.ts`, `.config/*.ts` |  |  | effectful |  | `src`, `tooling` |
 | `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `src`, `tests`, `scripts`, `tooling` |
 | `extension` | The domain's extension: data and lazy loaders, read without loading the domain. | `extension.ts` |  | values `default`, types `none` | evaluation pure, invocation effectful | public, collected | `src` |
 | `utils` | Confined functions, one per module. |  |  | values `named-match`, types `none` | confined |  | `src`, `scripts`, `tooling` |

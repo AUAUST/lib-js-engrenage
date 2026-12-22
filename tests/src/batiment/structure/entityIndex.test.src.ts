@@ -336,6 +336,11 @@ describe("createEntityIndex", () => {
       effects: { evaluation: "effectful", invocation: "effectful" },
     });
 
+    expect(index.entityOf(".config/engrenage.ts")).toMatchObject({
+      namespace: "tooling",
+      role: "evaluated",
+    });
+
     expect(index.entityOf("root.ts")).toBeUndefined();
   });
 });

@@ -34,7 +34,7 @@ entries:
     title: Help listing project scripts still pays ~110 ms outside discovery
     sites:
       - src/tools/extendo/operations/scriptsSource.ts:8
-      - src/project/config/operations/readRawConfig.ts:4
+      - src/project/config/factories/createRawConfigLoader.ts:4
     why: "engrenage --help is ~375 ms against a 165 ms pre-nexus baseline; measured after config load: #project/environments/index barrel import ~73 ms, git ignored listing ~34 ms plus repository root ~13 ms, yaml import ~12 ms on every config load"
     want: the scripts directories read without loading the environments barrel, and the activity check asking git only about those directories
     created: 2026-11-28T01:58:02Z
