@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import { findLast, map } from "@auaust/toolkit/array";
+import { map } from "@auaust/toolkit/array";
 import { sum } from "@auaust/toolkit/math";
 
 import { resolveWithin } from "#foundation/filesystem";
@@ -16,6 +16,7 @@ import {
 import { gateBookkeepingGroups } from "#workflows/gate/constants";
 import { checkProject } from "#workflows/gate/operations/checkProject.ts";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
+import { findPassedRun } from "#workflows/gate/operations/findPassedRun.ts";
 import { listGateChanges } from "#workflows/gate/operations/listGateChanges.ts";
 import { listLocalSteps } from "#workflows/gate/operations/listLocalSteps.ts";
 import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
@@ -25,7 +26,7 @@ import { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity.ts
 import { runGenerateStage } from "#workflows/gate/operations/runGenerateStage.ts";
 import { runPhase } from "#workflows/gate/operations/runPhase.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
-import { isReusableStamp } from "#workflows/gate/utils/isReusableStamp.ts";
+import { mergeWarnings } from "#workflows/gate/utils/mergeWarnings.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
 import type { Directory } from "#types";
@@ -38,6 +39,7 @@ import type {
   GateRunReport,
   GateStamp,
   GateStepTiming,
+  PendingChanges,
 } from "#workflows/gate/types";
 
 const stampFile = "passed.json";
@@ -144,12 +146,14 @@ async function verify(
 
   const stamps = agents ? await readGateStamps(stamp) : [];
 
+  let pending: PendingChanges | undefined;
+
   if (stamps.length > 0) {
     const {
-      result: initial,
+      result: passed,
       duration,
     } = await measureGateTask([gateBookkeepingGroups.stamp, "lookup"], () => {
-      return readTreeIdentity(config, mode);
+      return findPassedRun(config, mode, stamps, { files: edited, removed });
     });
 
     groups.push({
@@ -158,17 +162,15 @@ async function verify(
       steps: [{ name: "lookup", duration }],
     });
 
-    const reusable = findLast(stamps, (candidate) => {
-      return isReusableStamp(candidate, mode, initial);
-    });
-
-    if (reusable !== undefined) {
+    if (passed.reusable !== undefined) {
       return {
         failures: [],
-        warnings: reusable.warnings,
+        warnings: passed.reusable.warnings,
         checked: { scope, reused: true },
       };
     }
+
+    pending = passed.pending;
   }
 
   const {
@@ -180,8 +182,8 @@ async function verify(
   } = await listStageSteps(config, audience);
 
   const generateOutcome = await runGenerateStage(root, mode, generate, {
-    files: edited,
-    removed,
+    files: pending?.files ?? edited,
+    removed: pending?.removed ?? removed,
   });
 
   groups.push(generateOutcome.timing);
@@ -194,9 +196,17 @@ async function verify(
     };
   }
 
-  const { files } = generate.length === 0
-    ? { files: edited }
-    : await listGateChanges(root, mode);
+  let files = pending?.files ?? edited;
+
+  if (generate.length > 0) {
+    const current = await listGateChanges(root, mode);
+
+    if (pending !== undefined) {
+      ({ pending } = await findPassedRun(config, mode, stamps, current));
+    }
+
+    files = pending?.files ?? current.files;
+  }
 
   if (files.length === 0) {
     return {
@@ -205,7 +215,10 @@ async function verify(
     };
   }
 
-  const changes: GateChanges = { files, removed };
+  const changes: GateChanges = {
+    files,
+    removed: pending?.removed ?? removed,
+  };
 
   const fixOutcome = await runSteps(fixes, changes, {
     group: "fixes",
@@ -293,7 +306,10 @@ async function verify(
     failures.push(changed);
   }
 
-  const reported = [...duplicates, ...stepWarnings];
+  const reported = mergeWarnings(pending?.warnings ?? [], [
+    ...duplicates,
+    ...stepWarnings,
+  ]);
 
   if (agents && failures.length === 0) {
     await timeTree("stamp", async () => {

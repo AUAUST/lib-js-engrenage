@@ -5,6 +5,9 @@ taps:
   - {id: BL-aab2db, at: 2026-12-17T10:34:25Z, note: "Met scaffolding admin-invoice: the user approved the raise and the file was edited by script, no command doing it"}
   - {id: BL-5882b5, at: 2026-12-19T20:12:45Z, note: "#1273: barrels listing removed modules kept the PreToolUse hook off until edited by hand"}
   - {id: BL-22f523, at: 2026-12-20T14:48:55Z, note: Thoroughness hook ignores a `Thoroughness:` line in a later caller message}
+  - {id: BL-b3a601, at: 2026-12-22T00:39:52Z, note: "Inflated Opus 5.6 workers to 30-39 min on 2026-12-21; from their briefs, 10 to 25 min"}
+  - {id: BL-e3a05c, at: 2026-12-22T00:39:55Z, note: "Met live 2026-12-21: three workers thoroughness-stopped, the stop gate refused each once, then accepted the hand-back"}
+  - {id: BL-e3a05c, at: 2026-12-22T00:40:29Z, note: "Corrects the 2026-12-22 note: two workers, not three, thoroughness-stopped and were refused once before the hand-back passed"}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing
@@ -355,3 +358,23 @@ entries:
     why: the shared dispatching file grew 64 words in e95923d5b while every cap passed
     want: A check reports per-role growth including the supporting and shared files its skill references
     created: 2026-12-20T18:46:58Z
+  - id: BL-000513
+    title: Subagents get no notice that a shell command was slow
+    sites:
+      - src/tools/metalbrain/operations/limitClaudeOutput.ts
+    why: Opus 5.6 spends longer in tests, builds and scripts, which token-based thoroughness limits never see.
+    want: A PostToolUse notice after a slow Bash command, at most once a minute, compatible with the gate lock.
+    facts:
+      - Anthropic measured about 15% less time from a reminder after commands over 15 s (Prompting Claude Opus 5.6, Speed up slow commands).
+      - "Bash calls over 15 s per agent run: 2.6 on Opus 5.5, 6.3 on Opus 5.6 (transcripts, 2026-12-08 to 12-22)."
+      - Claude Code 2.1.354 sent that reminder to an Opus 5.6 main session, and to none of 18 Opus 5.6 subagents (transcripts, 2026-12-21 to 12-22).
+    created: 2026-12-22T00:39:47Z
+  - id: BL-47e6cb
+    title: The model facts lack the 5.6 models, so their runs have no cost
+    sites:
+      - data/metalbrain/models.json
+      - data/metalbrain/skills/instruction-writing/model-facts.md
+    want: Facts, prices and prompting guidance cover Opus 5.6 and Sonnet 5.6.
+    facts:
+      - Opus 5.6 is the default Opus on most plans since Claude Code 2.1.354, at $4/$20 per Mtok (Claude Code changelog).
+    created: 2026-12-22T00:39:49Z

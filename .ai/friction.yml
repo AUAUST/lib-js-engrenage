@@ -1876,3 +1876,23 @@ entries:
     tried: running a base build from this checkout to compare its --help output
     stopped: the base loaded the uncommitted project scripts, whose commands lack its fields, and crashed; read as an artifact
     created: 2026-12-22T00:24:29Z
+  - id: FR-da01ad
+    subject: gh issue view refused by hook
+    tried: gh issue view for issue states in a compound command
+    stopped: hook refused the whole command; reran without it
+    created: 2026-12-22T00:30:47Z
+  - id: FR-04dbb1
+    subject: docs MCP get_doc argument
+    tried: get_doc with url
+    stopped: expects path; resent
+    created: 2026-12-22T00:39:58Z
+  - id: FR-58fe21
+    subject: transcript entries without timestamp
+    tried: script reading timestamp on every entry
+    stopped: KeyError; skipped those entries
+    created: 2026-12-22T00:40:01Z
+  - id: FR-5233fd
+    subject: Git test timeout beside a typecheck
+    tried: vitest on tests/src/tools/git while typecheck ran
+    stopped: listChangedLines hit its 5 s timeout; passed rerun apart
+    created: 2026-12-22T00:51:12Z

@@ -4,10 +4,12 @@ export { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 export { checkProject } from "#workflows/gate/operations/checkProject.ts";
 export { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 export { deferGateFailures } from "#workflows/gate/operations/deferGateFailures.ts";
+export { findPassedRun } from "#workflows/gate/operations/findPassedRun.ts";
 export { gateClaudeStop } from "#workflows/gate/operations/gateClaudeStop.ts";
 export { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
 export { listGateChanges } from "#workflows/gate/operations/listGateChanges.ts";
 export { listLocalSteps } from "#workflows/gate/operations/listLocalSteps.ts";
+export { listPendingChanges } from "#workflows/gate/operations/listPendingChanges.ts";
 export { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 export { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
 export { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
@@ -35,4 +37,5 @@ export { formatGateSummary } from "#workflows/gate/utils/formatGateSummary.ts";
 export { formatGateTimings } from "#workflows/gate/utils/formatGateTimings.ts";
 export { isReusableStamp } from "#workflows/gate/utils/isReusableStamp.ts";
 export { listStageGroups } from "#workflows/gate/utils/listStageGroups.ts";
+export { mergeWarnings } from "#workflows/gate/utils/mergeWarnings.ts";
 // @end
