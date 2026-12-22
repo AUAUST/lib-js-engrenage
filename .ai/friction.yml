@@ -65,7 +65,6 @@ taps:
   - {id: FR-7db798, at: 2026-12-04T17:40:58Z, note: barrel export of a new util before sync}
   - {id: FR-cbbaf3, at: 2026-12-04T19:35:20Z, note: main checkout after a merge moved HEAD; pnpm engrenage vitest}
   - {id: FR-fe8a70, at: 2026-12-04T20:42:31Z, note: ugrep regex complexity limit}
-  - {id: FR-a8c97b, at: 2026-12-04T20:42:39Z, note: zsh hook on bare = word}
   - {id: FR-fdcc37, at: 2026-12-04T21:08:02Z, note: unquoted = word in echo separator}
   - {id: FR-98ed18, at: 2026-12-04T21:08:18Z, note: again with --include=*.ts in an analyser run}
   - {id: FR-2388d0, at: 2026-12-04T21:10:59Z, note: metalbrain chain output filtered}
@@ -122,13 +121,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-14T13:54:14Z, note: unquoted grep --include glob in zsh}
   - {id: FR-bd655b, at: 2026-12-16T15:24:36Z, note: stale install blocks metalbrain}
   - {id: FR-fdcc37, at: 2026-12-16T15:24:37Z, note: zsh expands =-prefixed separator word}
-  - {id: FR-a8c97b, at: 2026-12-16T15:41:20Z, note: zsh word starting with =}
   - {id: FR-2bbbbc, at: 2026-12-19T16:45:08Z, note: worktree isolation refuses main-checkout report path}
-  - {id: FR-a8c97b, at: 2026-12-19T17:16:14Z, note: zsh equals-word hook}
-  - {id: FR-a8c97b, at: 2026-12-19T17:30:20Z}
-  - {id: FR-a8c97b, at: 2026-12-19T17:51:32Z, note: zsh = expansion in echo separator}
   - {id: FR-10397a, at: 2026-12-19T19:43:46Z, note: src/foundation/references}
-  - {id: FR-a8c97b, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
   - {id: FR-98ed18, at: 2026-12-19T20:45:20Z, note: same abort on a data/*.md argument and an --include glob}
   - {id: FR-98ed18, at: 2026-12-20T12:26:59Z, note: zsh glob in grep --include}
   - {id: FR-589ee2, at: 2026-12-20T13:45:29Z, note: shell working directory after cd}
@@ -152,6 +146,15 @@ taps:
   - {id: FR-10397a, at: 2026-12-21T23:38:49Z, note: engrenage sync after adding a domain its own CLI loads}
   - {id: FR-89af87, at: 2026-12-22T01:30:45Z, note: grep --include=*.ts unquoted again}
   - {id: FR-7db798, at: 2026-12-22T01:55:45Z, note: renaming a barrelled module}
+  - {id: FR-b551a3, at: 2026-12-04T20:42:39Z, note: zsh hook on bare = word}
+  - {id: FR-b551a3, at: 2026-12-16T15:41:20Z, note: zsh word starting with =}
+  - {id: FR-b551a3, at: 2026-12-19T17:16:14Z, note: zsh equals-word hook}
+  - {id: FR-b551a3, at: 2026-12-19T17:30:20Z}
+  - {id: FR-b551a3, at: 2026-12-19T17:51:32Z, note: zsh = expansion in echo separator}
+  - {id: FR-b551a3, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
+  - {id: FR-b551a3, at: 2026-12-22T01:58:12Z, note: zsh equals-word expansion}
+  - {id: FR-da01ad, at: 2026-12-22T01:58:15Z, note: reading an issue with gh}
+  - {id: FR-7c38b3, at: 2026-12-22T02:19:17Z, note: zsh = expansion}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1268,11 +1271,6 @@ entries:
     tried: metalbrain chain after a release merge landed
     stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; offline frozen install
     created: 2026-12-04T10:14:45Z
-  - id: FR-a8c97b
-    subject: zsh equals-word expansion
-    tried: echo ======1139 as a separator
-    stopped: hook refused it; quoted the separator
-    created: 2026-12-04T10:40:39Z
   - id: FR-534657
     subject: esbuild binary not in node_modules/.bin
     tried: running node_modules/.bin/esbuild for a JSX check
@@ -1933,8 +1931,23 @@ entries:
     tried: "`npm view`"
     stopped: a hook refuses npm; `pnpm view` works
     created: 2026-12-22T01:57:05Z
-  - id: FR-17e4e0
-    subject: reading an issue with gh
-    tried: "`gh issue view`"
-    stopped: a hook refused it; `pnpm metalbrain planning issue read`
-    created: 2026-12-22T01:57:08Z
+  - id: FR-d1d7be
+    subject: engrenage init on a new library
+    tried: init --yes on 0.30.1, then sync, gate and build
+    stopped: writes src/index.ts where the build reads src/entry.ts, leaves sideEffects unset and three files unformatted; fixed by hand
+    created: 2026-12-22T02:06:37Z
+  - id: FR-3ebdee
+    subject: changeset init in a non-interactive shell
+    tried: pnpm changeset init, as engrenage init asks
+    stopped: "@changesets/cli 3.2.0 prompts and exits without writing; config written by hand"
+    created: 2026-12-22T02:06:40Z
+  - id: FR-491542
+    subject: word caps after installing shared skills
+    tried: agents skills add for nine skills, then sync
+    stopped: sync fails on the missing and exceeded caps; deleted word-caps.json so sync seeds it again
+    created: 2026-12-22T02:06:43Z
+  - id: FR-b351da
+    subject: vitest:dist without a tests environment
+    tried: the generated build script on a library without tests
+    stopped: fails as the tests environment has no dist variant; added a first test
+    created: 2026-12-22T02:06:46Z

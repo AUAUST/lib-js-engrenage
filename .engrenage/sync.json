@@ -150,6 +150,8 @@
     "#nexus/reports/types",
     "#nexus/scenarios",
     "#nexus/scenarios/types",
+    "#nexus/testing",
+    "#nexus/testing/types",
     "#package.json",
     "#project/*",
     "#project/baseline",

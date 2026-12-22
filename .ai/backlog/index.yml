@@ -121,6 +121,7 @@ changesets:
     - BL-63cc2f
     - BL-84c924
     - BL-c738b6
+    - BL-7aec83
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -292,6 +293,7 @@ gate:
     - BL-7d65f9
     - BL-e894f4
     - BL-e62fbf
+    - BL-05af17
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -318,6 +320,9 @@ init:
     - BL-f3428c
     - BL-440f94
     - BL-684372
+    - BL-68a001
+    - BL-f38e89
+    - BL-71bec0
 issues:
   purpose: GitHub issue drafts, checks and planning commands.
   entries:

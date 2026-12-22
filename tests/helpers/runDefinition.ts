@@ -1,12 +1,10 @@
 import { onTestFinished } from "vitest";
 
+import { isError } from "@auaust/toolkit/error";
+
 import { program, type CommandDeclaration } from "#nexus/cli";
-import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
-import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
-import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
-import { defaultExtensions } from "#nexus/program-extensions";
+import { captureProgram } from "#nexus/testing";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { createRunScope } from "#tests/helpers/createRunScope.ts";
 
 export async function runDefinition(
   declaration: CommandDeclaration,
@@ -19,27 +17,28 @@ export async function runDefinition(
     controller.abort();
   });
 
-  const declared = program({ root: declaration });
+  const {
+    reports,
+    exitCode,
+    failure,
+  } = await captureProgram(program({ root: declaration }), args, {
+    signal: controller.signal,
+    verbosity: "debug",
+  });
 
-  const settings = {
-    output: reporter.output,
-    extensions: defaultExtensions,
-  };
+  if (failure !== undefined) {
+    throw isError(failure)
+      ? failure
+      : new Error("The run threw no error object", { cause: failure });
+  }
 
-  await withRunContext(
-    createRunScope(reporter, controller.signal),
-    async () => {
-      const resolution = await resolveRun(declared, args, settings);
+  for (const { entry, kind } of reports) {
+    reporter.printer.print(entry, kind);
+  }
 
-      const invocations = resolution.kind === "chain"
-        ? resolution.invocations
-        : [resolution];
-
-      for (const invocation of invocations) {
-        await executeProgram(declared, invocation, settings);
-      }
-    },
-  );
+  if (exitCode !== 0) {
+    process.exitCode = exitCode;
+  }
 
   return reporter;
 }

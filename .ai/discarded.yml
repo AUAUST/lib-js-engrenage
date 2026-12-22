@@ -1203,3 +1203,10 @@ entries:
     facts:
       - reachSurface in src/batiment/structure/utils/checkBoundary.ts refuses a target whose exposing domain is not its owner
     created: 2026-12-21T23:34:04Z
+  - id: DS-52dcd6
+    subject: run-owned exit code
+    need: attribute exit codes to overlapping captured runs (#1286)
+    reason: a public run context member and a rewrite of every action setting process.exitCode, past the issue
+    facts:
+      - Node 24.22.2 defines process.exitCode as a non-configurable accessor (Object.getOwnPropertyDescriptor).
+    created: 2026-12-22T02:18:48Z

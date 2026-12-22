@@ -29,3 +29,10 @@ entries:
       - The @changesets block renders the verb and bump tables and Migrate caps, about 180 words (.claude/rules/changesets.md)
       - rule:changesets measured 259 words after the instruction cut, its halved target 144 (.engrenage/word-caps.json)
     created: 2026-12-19T16:45:27Z
+  - id: BL-7aec83
+    title: No supported way to hold a published package back from release
+    why: 'A new library publishes its first version on its first push; "private": true is refused, leaving an exclusion of the ci:publish script'
+    want: One setting holds publishing until the project enables it
+    leads:
+      - extendo excludes ci:publish in packageScripts, 0.30.1, 2026-12-22
+    created: 2026-12-22T02:08:20Z

@@ -12,13 +12,12 @@ import { dirname } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
+import { captureAction } from "#nexus/testing";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
-import { createRunScope } from "#tests/helpers/createRunScope.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkCheckout } from "#tools/pnpm/operations/linkCheckout.ts";
 import { listLinks } from "#tools/pnpm/operations/listLinks.ts";
@@ -336,10 +335,11 @@ describe("links", () => {
 
     mockCwd(consumer.resolve("theme"));
 
-    await withRunContext(createRunScope(createTestReporter()), () => {
+    const { failure } = await captureAction(() => {
       return link(undefined, undefined, { restore: true });
     });
 
+    expect(failure).toBeUndefined();
     expect(readTarget(consumer.root)).toBe(checkout.root);
   });
 });

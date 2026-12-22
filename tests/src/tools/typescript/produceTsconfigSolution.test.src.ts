@@ -202,7 +202,7 @@ describe(
         'import { value } from "../src/index.ts";\n\nexport const number: number = value;\n',
       );
 
-      expect(process.exitCode).toBe(0);
+      expect(process.exitCode ?? 0).toBe(0);
     });
 
     test("fails on a type error in a test", async () => {

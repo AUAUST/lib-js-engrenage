@@ -8,6 +8,7 @@ taps:
   - {id: BL-b3a601, at: 2026-12-22T00:39:52Z, note: "Inflated Opus 5.6 workers to 30-39 min on 2026-12-21; from their briefs, 10 to 25 min"}
   - {id: BL-e3a05c, at: 2026-12-22T00:39:55Z, note: "Met live 2026-12-21: three workers thoroughness-stopped, the stop gate refused each once, then accepted the hand-back"}
   - {id: BL-e3a05c, at: 2026-12-22T00:40:29Z, note: "Corrects the 2026-12-22 note: two workers, not three, thoroughness-stopped and were refused once before the hand-back passed"}
+  - {id: BL-ceea23, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing

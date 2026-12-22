@@ -3,12 +3,10 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { captureAction } from "#nexus/testing";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { captureBinaryOutput } from "#tests/helpers/captureBinaryOutput.ts";
-import { createRunScope } from "#tests/helpers/createRunScope.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import { checkTypes } from "#tools/typescript/tsc";
@@ -96,7 +94,7 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
 
     await runDefinition(engrenage, "typecheck");
 
-    expect(process.exitCode).toBe(0);
+    expect(process.exitCode ?? 0).toBe(0);
   });
 
   test("reports a type error introduced after a passing incremental run", async () => {
@@ -108,7 +106,7 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
 
     await runDefinition(engrenage, "typecheck");
 
-    expect(process.exitCode).toBe(0);
+    expect(process.exitCode ?? 0).toBe(0);
 
     project.write(
       "tests/index.ts",
@@ -130,7 +128,7 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
 
     await runDefinition(engrenage, "typecheck");
 
-    expect(process.exitCode).toBe(0);
+    expect(process.exitCode ?? 0).toBe(0);
 
     project.write("src/index.ts", 'export const value: string = "1";\n');
 
@@ -163,18 +161,20 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
 
     await runDefinition(engrenage, "typecheck");
 
-    expect(process.exitCode).toBe(0);
+    expect(process.exitCode ?? 0).toBe(0);
     expect(readBuildInfoTimes()).toEqual(buildInfoTimes);
   });
 
   test("runs each referenced project without emitting", async () => {
     const project = createSolution("export {};\n");
 
-    expect(
-      await withRunContext(createRunScope(createTestReporter()), () => {
-        return tsc(["--pretty"]);
-      }),
-    ).toEqual({
+    let produced: unknown;
+
+    await captureAction(async () => {
+      produced = await tsc(["--pretty"]);
+    });
+
+    expect(produced).toEqual({
       runs: [
         [
           "--project",
@@ -216,7 +216,7 @@ describe("engrenage typecheck environments", { timeout: binaryTimeout }, () => {
 
     const reporter = await runDefinition(engrenage, "typecheck");
 
-    expect(process.exitCode).toBe(0);
+    expect(process.exitCode ?? 0).toBe(0);
 
     expect(reporter.messages).toContainEqual(
       expect.objectContaining({
@@ -238,7 +238,7 @@ describe("engrenage typecheck environments", { timeout: binaryTimeout }, () => {
 
     const reporter = await runDefinition(engrenage, "typecheck");
 
-    expect(process.exitCode).toBe(0);
+    expect(process.exitCode ?? 0).toBe(0);
 
     expect(reporter.messages).toContainEqual(
       expect.objectContaining({
@@ -266,7 +266,7 @@ describe("engrenage typecheck environments", { timeout: binaryTimeout }, () => {
 
     const reporter = await runDefinition(engrenage, "typecheck");
 
-    expect(process.exitCode).toBe(0);
+    expect(process.exitCode ?? 0).toBe(0);
 
     expect(reporter.messages).toContainEqual(
       expect.objectContaining({

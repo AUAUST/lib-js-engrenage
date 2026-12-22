@@ -18,7 +18,6 @@ import {
 import { createProgramInspector } from "#nexus/cli/factories/createProgramInspector.ts";
 import { composeProgram } from "#nexus/cli/operations/composeProgram.ts";
 import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
-import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import {
   chainNotes,
   defaultExtensions,
@@ -27,9 +26,9 @@ import {
 import { describeHelp } from "#nexus/program-extensions/help/operations/describeHelp.ts";
 import { findHelpTarget } from "#nexus/program-extensions/help/operations/findHelpTarget.ts";
 import { helpEntry } from "#nexus/program-extensions/help/utils/helpEntry.ts";
-import { createReporter, renderDenseEntry } from "#nexus/reports";
+import { renderDenseEntry } from "#nexus/reports";
 import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";
-import { createRunScope } from "#tests/helpers/createRunScope.ts";
+import { captureAction } from "#nexus/testing";
 
 const output = { scenarios: ["agent", "json"] };
 
@@ -91,37 +90,47 @@ function createLogs(load: () => Promise<() => void>) {
   });
 }
 
+async function describeRequest(
+  declared: ProgramDeclaration,
+  args: readonly string[],
+) {
+  const resolution = await resolveInvocation(declared, args, settings);
+
+  const inspector = await inspect(declared, resolution.values);
+
+  switch (resolution.kind) {
+    case "takeOver": {
+      return describeHelp(inspector, resolution.request);
+    }
+
+    case "invocation": {
+      return describeHelp(
+        inspector,
+        await findHelpTarget(
+          inspector,
+          resolution.parameters.flat().map(String),
+        ),
+      );
+    }
+
+    case "failure": {
+      throw new Error(`${args.join(" ")} requests no help`);
+    }
+  }
+}
+
 async function readContract(declared: ProgramDeclaration, ...args: string[]) {
-  const { contract } = await withRunContext(
-    createRunScope(createReporter({ print() {} })),
-    async () => {
-      const resolution = await resolveInvocation(declared, args, settings);
+  let described: Awaited<ReturnType<typeof describeRequest>> | undefined;
 
-      const inspector = await inspect(declared, resolution.values);
+  const { output } = await captureAction(async () => {
+    described = await describeRequest(declared, args);
+  });
 
-      switch (resolution.kind) {
-        case "takeOver": {
-          return describeHelp(inspector, resolution.request);
-        }
+  if (described === undefined) {
+    throw new Error(`The help request failed: ${output}`);
+  }
 
-        case "invocation": {
-          return describeHelp(
-            inspector,
-            await findHelpTarget(
-              inspector,
-              resolution.parameters.flat().map(String),
-            ),
-          );
-        }
-
-        case "failure": {
-          throw new Error(`${args.join(" ")} requests no help`);
-        }
-      }
-    },
-  );
-
-  return contract;
+  return described.contract;
 }
 
 async function printHelp(

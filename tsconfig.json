@@ -44,6 +44,9 @@
         "./src/metalbrain/runtimes/constants.ts"
       ],
       "@auaust/engrenage/future/nexus/cli": ["./src/nexus/defaults/entry.ts"],
+      "@auaust/engrenage/future/nexus/testing": [
+        "./src/nexus/testing/entry.ts"
+      ],
       "@auaust/engrenage/baseline": ["./src/project/baseline/entry.ts"],
       "@auaust/engrenage/baseline/constants": [
         "./src/project/baseline/constants.ts"

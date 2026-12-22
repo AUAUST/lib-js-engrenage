@@ -1,9 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
+import { captureAction } from "#nexus/testing";
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { createRunScope } from "#tests/helpers/createRunScope.ts";
 import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
 
 import checkPnpm from "#scripts/pnpm/actions/pnpm.ts";
@@ -12,7 +10,6 @@ vi.mock("#tools/pnpm/operations/resolveLatestPnpm.ts");
 
 afterEach(() => {
   vi.restoreAllMocks();
-  process.exitCode = undefined;
 });
 
 function bump(part: "major" | "minor" | "patch", by = 1): string {
@@ -42,16 +39,16 @@ describe("pnpm", () => {
     async (_gap, newest, level, fails) => {
       vi.mocked(resolveLatestPnpm).mockResolvedValue(newest);
 
-      const reporter = createTestReporter();
+      const { reports, exitCode } = await captureAction(
+        () => {
+          return checkPnpm({ check: true });
+        },
+        [],
+        { verbosity: "info" },
+      );
 
-      await withRunContext(createRunScope(reporter), () => {
-        return checkPnpm({ check: true });
-      });
-
-      const { messages } = reporter;
-
-      expect(messages.map((message) => message.level)).toStrictEqual([level]);
-      expect(process.exitCode === 1).toBe(fails);
+      expect(reports.map(({ kind }) => kind)).toStrictEqual([level]);
+      expect(exitCode).toBe(fails ? 1 : 0);
     },
   );
 });

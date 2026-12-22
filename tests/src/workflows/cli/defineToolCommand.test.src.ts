@@ -2,8 +2,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { defined } from "@auaust/toolkit/object";
 
-import { program } from "#nexus/cli";
-import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { program, runProgram } from "#nexus/cli";
 import { scenarioOutput } from "#nexus/scenarios";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

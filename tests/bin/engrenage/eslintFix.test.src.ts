@@ -82,6 +82,6 @@ test(
       project.read("a.ts"),
     ]).toEqual([fixed, fixed, fixable]);
 
-    expect(process.exitCode).toBe(0);
+    expect(process.exitCode ?? 0).toBe(0);
   },
 );

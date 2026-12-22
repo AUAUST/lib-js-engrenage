@@ -5,3 +5,9 @@ entries:
     why: The first release holding 279ddb8f5 fixes copy protocol version 1; the user has not answered
     owner: "#1282"
     created: 2026-12-22T01:02:23Z
+  - id: PD-d72c81
+    subject: "#1231 refiled in extendo"
+    what: "Refile #1231 in AUAUST/lib-js-extendo after 0.0.1 and close it here"
+    why: Needs its own design; adding to the reporter stays compatible
+    owner: "#1282"
+    created: 2026-12-22T01:59:54Z

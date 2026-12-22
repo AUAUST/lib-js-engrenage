@@ -1,4 +1,8 @@
 purpose: Init steps and their step context.
+taps:
+  - {id: BL-440f94, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
+  - {id: BL-684372, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
+  - {id: BL-f3428c, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
 entries:
   - id: BL-0185e8
     title: Step context overrides desync and cannot clear keys
@@ -51,3 +55,29 @@ entries:
     leads:
       - prettier warned on .vscode/extensions.json, .vscode/settings.json and lefthook.yml right after init; scaffolding admin-invoice with 0.28.3, 2026-12-17
     created: 2026-12-17T10:34:17Z
+  - id: BL-68a001
+    title: init leaves a new library failing its own build and lint
+    sites:
+      - src/workflows/init
+    why: It writes src/index.ts where the build reads src/entry.ts, no sideEffects, and a build script needing a tests environment
+    want: A freshly initialized library builds and passes gate --all
+    leads:
+      - Seen setting up extendo with 0.30.1, 2026-12-22
+    created: 2026-12-22T02:08:11Z
+  - id: BL-f38e89
+    title: init --yes sets up no agent
+    sites:
+      - src/workflows/init
+    why: Without agents.preferred it installs no agent setup; run again with it, 2 of the 11 shared skills
+    want: init --yes installs the agent setup the other libraries have
+    leads:
+      - Seen setting up extendo with 0.30.1, 2026-12-22
+    created: 2026-12-22T02:08:14Z
+  - id: BL-71bec0
+    title: init relies on a changesets command that writes nothing without a terminal
+    sites:
+      - src/workflows/init
+    want: init writes .changeset/ itself
+    leads:
+      - "`pnpm changeset init` 3.2.0 prompts and writes nothing in a non-interactive shell; setting up extendo, 2026-12-22"
+    created: 2026-12-22T02:08:17Z

@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { backlog } from "#metalbrain/backlog/constants";
 import { formatRecordDetailTree } from "#metalbrain/kinds";
 import { renderDenseEntry } from "#nexus/reports";
-import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";
+import { nexusScenarios } from "#nexus/scenarios";
 
 const tree = formatRecordDetailTree([
   {
@@ -37,7 +37,7 @@ afterEach(() => {
 });
 
 describe("formatRecordDetailTree", () => {
-  test("prints content fields, then the joined sites and one dated line over the tap notes, for a person", () => {
+  test("prints content fields, then the joined sites and one dated line over the tap notes, for a person", async () => {
     vi.stubEnv("NO_COLOR", "1");
     vi.stubEnv("FORCE_COLOR", undefined);
     vi.stubEnv("TZ", "UTC");
@@ -51,7 +51,9 @@ describe("formatRecordDetailTree", () => {
       .spyOn(process.stdout, "write")
       .mockImplementation(() => true);
 
-    createRichPrinter().print(tree, "log");
+    const printer = await nexusScenarios.human?.();
+
+    printer?.print(tree, "log");
 
     expect(stdout.mock.calls.map(([chunk]) => String(chunk)).join("")).toBe(
       [
