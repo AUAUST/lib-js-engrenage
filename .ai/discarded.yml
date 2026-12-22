@@ -1210,3 +1210,20 @@ entries:
     facts:
       - Node 24.22.2 defines process.exitCode as a non-configurable accessor (Object.getOwnPropertyDescriptor).
     created: 2026-12-22T02:18:48Z
+  - id: DS-c020f6
+    subject: tinyexec
+    need: extendo entry running other programs
+    reason: saves about 6 lines, loads 3.5 ms more, loses the abort reason
+    facts:
+      - tinyexec 1.6.0 resolves with exit code 0 when an aborted child traps SIGTERM and exits 0 (probe, Node 24.22.2, 2026-12-22)
+      - tinyexec 1.6.0 reports a caller abort as a SIGTERM kill, without the abort reason (probe, Node 24.22.2, 2026-12-22)
+    leads:
+      - Its Windows command resolution fits once a project runs there; no Windows site found on 2026-12-22
+    created: 2026-12-22T19:15:09Z
+  - id: DS-3bafaa
+    subject: nano-spawn
+    need: extendo entry running other programs
+    reason: cuts the last newline of captured output, always merges the environment
+    facts:
+      - nano-spawn 3.0.0 strips one trailing newline from stdout and stderr, without an option (source/result.js, getOutput)
+    created: 2026-12-22T19:15:12Z

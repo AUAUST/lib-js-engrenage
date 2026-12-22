@@ -52,3 +52,11 @@ entries:
     leads:
       - Extendo's `/core` omitted `FailureDescriber` and `OptionKey`, both in its exported types (audit at 2f8cd1a, 2026-12-22)
     created: 2026-12-22T03:13:52Z
+  - id: BL-47c5dc
+    title: Range ^0.0.1 on extendo accepts no patch in engrenage and consumers
+    sites:
+      - package.json
+    want: Extendo at 0.1.0 or later, so patches reach consumers
+    facts:
+      - A caret range on 0.0.x admits only that exact patch (semver)
+    created: 2026-12-22T18:51:18Z

@@ -1,4 +1,6 @@
 purpose: Spawned processes, binary and module resolution.
+taps:
+  - {id: BL-c763c2, at: 2026-12-09T16:10:29Z, note: BL-ec2d64 wants script-facing process wrappers in extendo; boundary with this port to decide}
 entries:
   - id: BL-41f6f8
     title: Synchronous resolution and parsing calls
@@ -19,3 +21,13 @@ entries:
     why: the process error drops the stderr a caller captured; `readCommit` repeats `runGit`'s failure handling to accept a revision naming no commit.
     want: the error keeps the captured stderr; `runGit` taking the accepted exit statuses.
     created: 2026-11-22T00:00:00Z
+  - id: BL-c763c2
+    title: Binary and module resolution run synchronously or by hand
+    sites:
+      - src/foundation/processes/operations/resolveBinary.ts:23
+      - src/foundation/modules/utils/resolveSubpathImport.ts:6
+    why: Binary lookup blocks and subpath imports are resolved by a local reading of the manifest
+    want: Binary lookup and module resolution async where Node allows; running processes belongs to extendo
+    facts:
+      - BL-41f6f8 and BL-39f2f2 record the need; resolveSubpathImport debt marker
+    created: 2026-12-05T21:39:33Z

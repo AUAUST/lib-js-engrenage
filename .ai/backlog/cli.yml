@@ -86,3 +86,15 @@ entries:
     want: Each command help or output states the step it owns when it applies, such as backlog category choice at backlog add
     done: AGENTS.md Backlog and similar sections drop what a command then states
     created: 2026-12-19T17:51:10Z
+  - id: BL-f9b533
+    title: loadEngrenageProgram reports load failures that extendo should report at launch
+    sites:
+      - src/workflows/cli/operations/loadEngrenageProgram.ts
+      - bin/metalbrain/executable.ts
+    want: Extendo launch reports a failing load, and the loader keeps no failure handling of its own
+    created: 2026-12-04T10:14:40Z
+  - id: BL-97905e
+    title: Prompts, config loads and writes ignore the abort signal of their run
+    why: past the check before an action loads, prompts, config loads and writes ignore the abort signal
+    want: the signal honoured by prompts, loads and writes
+    created: 2026-11-22T00:00:00Z

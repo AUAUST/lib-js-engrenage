@@ -163,3 +163,8 @@ entries:
     need: resolving section citations by heading or bold list lead
     instead: wrote listNamedSections in src/foundation/markdown/utils
     created: 2026-12-20T15:01:45Z
+  - id: MI-77256c
+    subject: changing a backlog category purpose
+    need: nexus and machinery purposes state a superseded scope; only create takes a purpose
+    instead: left both outdated and stated the scope in their entries
+    created: 2026-12-22T19:10:55Z

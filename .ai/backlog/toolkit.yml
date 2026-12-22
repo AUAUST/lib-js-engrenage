@@ -3,7 +3,6 @@ taps:
   - {id: BL-f91446, at: 2026-12-05T21:39:33Z, note: "Missing log MI-c9c378: inline error-to-text conversion at 20 sites, e.g. src/metalbrain/records/operations/locateRecords.ts"}
   - {id: BL-747462, at: 2026-12-05T21:39:33Z, note: Semver toolkit requested again 2026-12-05; machinery was named as a possible home}
   - {id: BL-2fdd18, at: 2026-12-05T21:39:46Z, note: Debt marker at src/project/config/utils/flattenExtensions.ts:6 restates the guard locally}
-  - {id: BL-461e90, at: 2026-12-06T17:42:05Z, note: toolkit 0.9 partition splits but does not unwrap settled values and reasons; splitSettled kept}
 entries:
   - id: BL-102287
     title: Pending toolkit decisions may need engrenage support.
@@ -72,15 +71,6 @@ entries:
     want: A toolkit helper appending to a Map entry holding a list.
     facts:
       - Missing log MI-32b0eb
-    created: 2026-12-05T21:39:36Z
-  - id: BL-461e90
-    title: Toolkit could offer a settled-results partition helper
-    sites:
-      - AUAUST/lib-js-extendo
-    why: Loader and mount results split into values and failures with a local splitSettled.
-    want: A helper partitioning settled promise results.
-    facts:
-      - Missing log MI-6d327a (1 tap)
     created: 2026-12-05T21:39:36Z
   - id: BL-583fd8
     title: Toolkit could offer point-in-time parsing of durations and ISO dates

@@ -111,7 +111,6 @@ agents:
     - BL-9c57f5
     - BL-000513
     - BL-47e6cb
-    - BL-aaf8e5
     - BL-279ef3
     - BL-552da1
 c12:
@@ -144,10 +143,8 @@ cli:
     - BL-207e60
     - BL-009837
     - BL-ea4fbf
-codegen:
-  purpose: "The @auaust/codegen library: composable helpers generating syntax and writing it to paths a caller gives, never discovering or owning locations."
-  entries:
-    - BL-6f3fed
+    - BL-f9b533
+    - BL-97905e
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
@@ -166,7 +163,6 @@ configuration:
     - BL-5748d2
     - BL-38066b
     - BL-20f117
-    - BL-73c8d3
     - BL-099e43
     - BL-c3460d
     - BL-c489b9
@@ -186,12 +182,10 @@ configuration:
     - BL-c84fe4
     - BL-d8c551
     - BL-f66d9b
-    - BL-750c11
     - BL-9303dc
     - BL-eaff24
     - BL-781fa6
     - BL-df8c19
-    - BL-58b992
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:
@@ -245,20 +239,6 @@ eslint:
   purpose: Upstream ESLint API limitations.
   entries:
     - BL-21a8d8
-extendo:
-  purpose: "The planned @auaust/extendo library: CLI programs, a lean lazy command router at its core and, under entries the core never loads, reporters, printers, scenarios, process and cross-language invocation and program discovery."
-  entries:
-    - BL-ec2d64
-    - BL-c1684b
-    - BL-730a4a
-    - BL-f9b533
-    - BL-88613a
-    - BL-d71eff
-    - BL-ae617b
-    - BL-97905e
-    - BL-4b05bb
-    - BL-af1b24
-    - BL-47c5dc
 extensions:
   purpose: The extension registry and extension declarations.
   entries:
@@ -269,7 +249,6 @@ extensions:
     - BL-e81759
     - BL-58a0bd
     - BL-0bf1db
-    - BL-fa7ca6
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:
@@ -324,6 +303,12 @@ github:
     - BL-caff36
     - BL-93f3e7
     - BL-a85fe3
+grammaire:
+  purpose: "The planned @auaust/grammaire library: parses and composes text formats by their own grammar (Markdown, JSON, TOML, shell words and commands, comments), text in and text out, never paths, files, syntax trees or generated source code."
+  entries:
+    - BL-6f3fed
+    - BL-d14deb
+    - BL-0c1548
 init:
   purpose: Init steps and their step context.
   entries:
@@ -391,20 +376,16 @@ machinery:
     - BL-9d2089
     - BL-97ef29
     - BL-30de07
-    - BL-3805e9
     - BL-baf77b
     - BL-3f0de6
     - BL-bbdc40
-    - BL-d14deb
-    - BL-c763c2
     - BL-315ef9
-    - BL-0c1548
 nexus:
   purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
   entries:
     - BL-c4f9e2
     - BL-09fde2
-    - BL-618962
+    - BL-46acdf
 package-json:
   purpose: Published package contents and the `package.json` fields derived by the sync `package` target.
   entries:
@@ -414,6 +395,7 @@ package-json:
     - BL-4aefd0
     - BL-008270
     - BL-bc6242
+    - BL-47c5dc
 pnpm:
   purpose: pnpm integration and package-manager scripts.
   entries:
@@ -440,6 +422,7 @@ processes:
   entries:
     - BL-41f6f8
     - BL-77fd05
+    - BL-c763c2
 readme:
   purpose: Project README content, deferred until the API stops breaking at every release.
   entries:
@@ -585,7 +568,6 @@ toolkit:
     - BL-2fdd18
     - BL-41f7f9
     - BL-a132ac
-    - BL-461e90
     - BL-583fd8
     - BL-cda57a
     - BL-166885

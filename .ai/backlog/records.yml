@@ -50,9 +50,7 @@ entries:
     sites:
       - src/metalbrain/kinds/utils/formatRecordTree.ts
       - src/metalbrain/kinds/utils/formatRecordDetailTree.ts
-    want: item titles show code spans like content fields, agent text unchanged
-    leads:
-      - tree labels carried no prose role, so the rich printer could not tell a title is record text (src/nexus/reports/types/TreeNode.ts, before 2026-12-06)
+    want: Record titles use the prose label extendo offers, once it does, agent text unchanged
     created: 2026-12-03T20:13:34Z
   - id: BL-cc5744
     title: add suggests merging into an entry with an unrelated subject

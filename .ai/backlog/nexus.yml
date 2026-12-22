@@ -1,39 +1,31 @@
 purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
 entries:
   - id: BL-c4f9e2
-    title: "Nexus has no interop layer: the contracts AUAUST tools share have no home"
+    title: Nexus holds the extension registry alone, options and config loading living elsewhere
     sites:
       - src/nexus/.namespace.json
-    why: "#1287 leaves nexus the extension registry alone, its purpose confirmed for that; the wider interop layer has no code yet"
-    want: Nexus holds the interop contracts AUAUST tools share, once their scope is decided
+    why: Every configurable tool uses options, config loading, extensions and contributions together
+    want: Nexus makes a tool configurable and extensible, and holds nothing about files, languages or lint
     facts:
       - src/nexus holds cli, extensions, reports and scenarios domains (src/nexus, 2026-12-09)
       - "src/nexus/.namespace.json marks it debt: hosted outside engrenage's Compass pending a split"
-    leads:
-      - "User, 2026-12-09: nexus binds tools together; exact scope to decide, languages a first candidate"
     created: 2026-12-09T16:08:58Z
   - id: BL-09fde2
-    title: The language contract is split between batiment and engrenage
+    title: Comment syntax is owned beside toolchains, out of reach of tools needing it alone
     sites:
       - src/batiment/languages
       - src/project/languages
-    why: Each tool needing a language's identity, extensions or comment syntax reaches into batiment or engrenage for it
-    want: "Nexus defines languages once: identity, file extensions, comment syntax; batiment and engrenage build on it"
+    why: Reading comments needs only delimiters, yet a tool must reach into project/languages for it
+    want: Comment reading and its syntax table in a text domain; language identity in batiment; toolchains in engrenage
     facts:
       - batiment/languages owns language identity and registry (src/batiment/languages/.domain.json)
       - project/languages owns comment syntax and toolchain commands per batiment name (src/project/languages/.domain.json)
-    leads:
-      - BL-61882c and BL-57cf45 record comment-syntax gaps a single owner would take up
-      - "Toolchain commands are orchestration: they likely stay in engrenage (user, 2026-12-09)"
     created: 2026-12-09T16:09:08Z
-  - id: BL-618962
-    title: No shared toolkit creates lint and format conventions, so each library would ship rules its own way
-    sites:
-      - src/tools/eslint/conventions
-      - src/tools/prettier/conventions
-    why: Engrenage, toolkit, machinery and extendo should each provide lint rules alike
-    want: Nexus provides the generic concepts of linting and formatting and a convention-creation toolkit; it never lints or formats
-    leads:
-      - "User, 2026-12-09: nexus owns the concept and contract, the tools run them"
-      - BL-9702f1 needs extensions to attach lint rules, a consumer of this contract
-    created: 2026-12-09T16:09:11Z
+  - id: BL-46acdf
+    title: No library owns named actions with a validated input, which two projects build apart
+    want: "One contract: name, input and output schemas, context, progress, cancellation; transports and interfaces adapt it"
+    done: A second project adopts Interscript's contract, which triggers the library, or the bridge stays apart by decision
+    facts:
+      - Interscript runs intents through src/foundation/intent in Node scripts, Shopify admin and the storefront (its imports, 2026-12-22)
+      - admin-bureau validates operations by name over IPC in src/bridge, listing each by hand in its client (createBridgeClient, 2026-12-22)
+    created: 2026-12-22T19:11:02Z

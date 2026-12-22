@@ -108,10 +108,10 @@ entries:
       - "mutable-list aliases; allowed comment kinds: custom lint rules"
     created: 2026-11-22T00:00:00Z
   - id: BL-296afd
-    title: Instruction composition lives in Markdown markers and fillers reading the whole config
+    title: Instruction text is Markdown markers and fillers, not typed sections
     why: about 110 markers (@shared, @file, @extension, @skill-file, @agent-limits) compose 33k words; agents and skills share one source; fillers take LoadedConfig instead of facts; command usage in prose drifts from registration
-    want: "the 2026-11-22 atomic-design review's stages #811 leaves out: a brief command over source adapters, commands owning their usage fragment; no own Document AST, no class inheritance of content. Record core, facts and the instruction registry: #823, #826, #827."
-    done: a planner settles these stages once #823 lands, or the user drops them
+    want: "After #1305: sections typed and shared as values, commands owning their usage; no paragraph-level syntax tree, no class inheritance of content"
+    done: "Taken up by the work following #1305"
     created: 2026-11-22T00:00:00Z
   - id: BL-77e41f
     title: No check warns on instruction sentences whose condition or scope hangs on a participle or absolute phrase
