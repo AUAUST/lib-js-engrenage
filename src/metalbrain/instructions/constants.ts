@@ -106,6 +106,11 @@ export const handoffsDirectory = ".ai/handoffs/" satisfies Directory;
 export const reportsDirectory = ".ai/reports/" satisfies Directory;
 
 /**
+ * Directory of the state files metalbrain keeps in a project.
+ */
+export const metalbrainStateDirectory = ".config/metalbrain" satisfies Directory;
+
+/**
  * Frontmatter keys sync writes into installed rule files.
  */
 export const ruleFrontmatterKeys = freeze(["paths"] as const);

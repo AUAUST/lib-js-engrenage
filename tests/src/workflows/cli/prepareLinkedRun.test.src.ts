@@ -41,7 +41,7 @@ async function createFixture(linked: boolean) {
     [`${store}/dist/bin/cli.mjs`]: "export {};\n",
     ...(linked
       ? {
-          ".engrenage/links.json": JSON.stringify({
+          ".config/engrenage/links.json": JSON.stringify({
             fixture: {
               package: "fixture",
               directory: checkout.root,
@@ -130,7 +130,7 @@ describe("prepareLinkedRun", () => {
       }),
     });
 
-    rmSync(checkout.resolve(".engrenage/build-sources.json"));
+    rmSync(checkout.resolve(".config/engrenage/build-sources.json"));
 
     expect(await prepareLinkedRun(executable)).toEqual({
       kind: "blocked",

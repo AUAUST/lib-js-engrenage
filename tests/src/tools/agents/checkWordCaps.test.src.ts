@@ -5,7 +5,7 @@ import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
-const capsFile = ".engrenage/word-caps.json";
+const capsFile = ".config/metalbrain/word-caps.json";
 
 async function check(files: Record<string, string>) {
   const project = createTemporaryProject({

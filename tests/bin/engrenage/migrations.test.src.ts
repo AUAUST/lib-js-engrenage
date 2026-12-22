@@ -242,7 +242,7 @@ describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
     );
 
     expect(
-      JSON.parse(project.read(".engrenage/migrations.json")),
+      JSON.parse(project.read(".config/engrenage/migrations.json")),
     ).toStrictEqual({
       "@auaust/engrenage": { installed: "0.4.0" },
     });
@@ -266,7 +266,7 @@ describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
       expect(messages.map(({ text }) => text)).toContain(notesFrom020);
 
       expect(
-        JSON.parse(project.read(".engrenage/migrations.json")),
+        JSON.parse(project.read(".config/engrenage/migrations.json")),
       ).toStrictEqual({
         "@auaust/engrenage": { installed: "0.4.0", from: "0.2.0" },
       });
@@ -288,7 +288,7 @@ describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
     );
 
     expect(
-      JSON.parse(project.read(".engrenage/migrations.json")),
+      JSON.parse(project.read(".config/engrenage/migrations.json")),
     ).toStrictEqual({
       "@auaust/engrenage": { installed: "0.4.0" },
     });
@@ -297,7 +297,7 @@ describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
   test("prints the notes of an upgrade once without changesets, then rereads them", async () => {
     const project = createProject({
       [changelogPath]: changelog,
-      ".engrenage/migrations.json": JSON.stringify({
+      ".config/engrenage/migrations.json": JSON.stringify({
         "@auaust/engrenage": { installed: "0.2.0" },
       }),
     });
@@ -307,7 +307,7 @@ describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
     expect(upgrade.messages.map(({ text }) => text)).toContain(notesFrom020);
 
     expect(
-      JSON.parse(project.read(".engrenage/migrations.json")),
+      JSON.parse(project.read(".config/engrenage/migrations.json")),
     ).toStrictEqual({
       "@auaust/engrenage": { installed: "0.4.0", from: "0.2.0" },
     });

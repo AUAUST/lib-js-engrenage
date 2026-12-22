@@ -379,7 +379,7 @@ describe("state resources", () => {
         "/.ai/stats",
         "",
         "# Linked checkouts",
-        "/.engrenage/links.json",
+        "/.config/engrenage/links.json",
         "",
         "# state-fixture",
         `/${stateDirectory}/manifest.json`,

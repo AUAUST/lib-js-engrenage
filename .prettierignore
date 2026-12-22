@@ -15,19 +15,19 @@ bun.lockb
 /coverage
 
 # Sync record
-/.engrenage/sync.json
+/.config/engrenage/sync.json
 
 # Changelog
 /**/CHANGELOG.md
 
 # Migration record
-/.engrenage/migrations.json
+/.config/engrenage/migrations.json
 
 # ESLint
 /eslint-suppressions.json
 
 # GitHub snapshot
-/.engrenage/github.json
+/.config/metalbrain/github.json
 
 # Agent stats
 /.ai/stats
@@ -50,10 +50,10 @@ bun.lockb
 /pnpm-lock.yaml
 
 # Linked checkouts
-/.engrenage/links.json
+/.config/engrenage/links.json
 
 # Build sources
-/.engrenage/build-sources.json
+/.config/engrenage/build-sources.json
 
 # Codegen
 /src/project/baseline/editions/constants.ts

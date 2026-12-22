@@ -3,7 +3,10 @@ import { freeze } from "@auaust/toolkit/object";
 import type { GlobalScope, KeyScope } from "#project/config/types";
 import type { Directory } from "#types";
 
-export const stateDirectory = ".engrenage" satisfies Directory;
+/**
+ * Directory of the state files engrenage keeps in a project.
+ */
+export const stateDirectory = ".config/engrenage" satisfies Directory;
 
 export const defaultDefineTypes = true;
 

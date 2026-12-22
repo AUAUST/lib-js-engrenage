@@ -133,7 +133,7 @@ describe("fetchGithubSnapshot", () => {
 
     await settleChanges(config, { check: false });
 
-    const written = project.read(".engrenage/github.json");
+    const written = project.read(".config/metalbrain/github.json");
 
     expect(await readGithubSnapshot(config)).toEqual({
       repositories: {
@@ -220,7 +220,7 @@ describe("fetchGithubSnapshot", () => {
 
     expect(config.context.filesystem.changes()).toEqual([]);
 
-    expect(project.read(".engrenage/github.json")).toBe(written);
+    expect(project.read(".config/metalbrain/github.json")).toBe(written);
   });
 
   test("writes the snapshot while github.planning is false", async () => {
@@ -235,7 +235,7 @@ describe("fetchGithubSnapshot", () => {
 
     await settleChanges(config, { check: false });
 
-    expect(project.read(".engrenage/github.json")).toContain('"o/a"');
+    expect(project.read(".config/metalbrain/github.json")).toContain('"o/a"');
   });
 
   test("fails before any metadata read when a classic token lacks read:org", async () => {
@@ -275,6 +275,8 @@ describe("fetchGithubSnapshot", () => {
 
     expect(fetch).not.toHaveBeenCalled();
 
-    expect(existsSync(project.resolve(".engrenage/github.json"))).toBe(false);
+    expect(existsSync(project.resolve(".config/metalbrain/github.json"))).toBe(
+      false,
+    );
   });
 });

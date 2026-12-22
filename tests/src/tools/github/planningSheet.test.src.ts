@@ -97,7 +97,7 @@ async function createProject({
       },
     })};`,
     ...(withSnapshot
-      ? { ".engrenage/github.json": JSON.stringify(snapshot) }
+      ? { ".config/metalbrain/github.json": JSON.stringify(snapshot) }
       : {}),
   });
 
@@ -140,7 +140,7 @@ describe("planning sheet", () => {
 
     expect(content).toContain("| `notPlanned` | not planned |");
     expect(content).toContain('- Field "Estimate": Estimate field.');
-    expect(content).toContain("`.engrenage/github.json`");
+    expect(content).toContain("`.config/metalbrain/github.json`");
     expect(content).not.toMatch(/"id"|nodeId/u);
   });
 

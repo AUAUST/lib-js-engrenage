@@ -31,7 +31,7 @@ export default {
       },
     },
     files: {
-      // @debt each `state.<artefact>` locates itself from `stateDirectory` since `locate` cannot read `resources`; the resolver could locate a dotted resource inside its parent's directory instead
+      // @debt each `state.<artefact>` locates itself from `stateDirectory` since `locate` cannot read `resources`; the resolver could locate a dotted resource inside its parent's directory instead, once metalbrain's artefacts have a parent of their own
       state: {
         title: "Engrenage state",
         locate(): FileLocation {

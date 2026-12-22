@@ -219,7 +219,7 @@ describe("syncTsconfigFiles", () => {
         .discard()
         .map(({ file }) => file)
         .sort(),
-    ).toEqual([".engrenage/sync.json", "src/tsconfig.json"]);
+    ).toEqual([".config/engrenage/sync.json", "src/tsconfig.json"]);
 
     await (await resync(configured({ jsx: "preserve" }))).flush();
 
@@ -243,7 +243,7 @@ describe("syncTsconfigFiles", () => {
       },
       {
         ...files,
-        ".engrenage/sync.json": JSON.stringify({
+        ".config/engrenage/sync.json": JSON.stringify({
           "tsconfig.src.json#compilerOptions": ["jsx"],
         }),
       },
@@ -251,7 +251,7 @@ describe("syncTsconfigFiles", () => {
 
     await config.context.filesystem.flush();
 
-    expect(JSON.parse(project.read(".engrenage/sync.json"))).toEqual({
+    expect(JSON.parse(project.read(".config/engrenage/sync.json"))).toEqual({
       "src/tsconfig.json#compilerOptions": ["jsx"],
     });
   });

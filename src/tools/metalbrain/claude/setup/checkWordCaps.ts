@@ -141,8 +141,8 @@ function sortRoles(roles: WordCaps): WordCaps {
 }
 
 /**
- * Caps in `.engrenage/word-caps.json` each Claude role's words loaded
- * at start, and each rule with `paths` sync does not generate, as
+ * Caps in `.config/metalbrain/word-caps.json` each Claude role's words
+ * loaded at start, and each rule with `paths` sync does not generate, as
  * `rule:<path under the rules directory>`: seeds the file and each missing rule
  * cap, lowers caps and drops gone keys. Does nothing unless `claude` is preferred.
  *

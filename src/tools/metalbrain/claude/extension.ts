@@ -7,8 +7,9 @@ import {
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns `CLAUDE.md`, `.claude/settings.json` and `.engrenage/word-caps.json`,
- * syncs Claude's settings and checks each role's word cap.
+ * Owns `CLAUDE.md`, `.claude/settings.json` and
+ * `.config/metalbrain/word-caps.json`, syncs Claude's settings and checks
+ * each role's word cap.
  */
 export default {
   name: "tools/metalbrain/claude",

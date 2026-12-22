@@ -10,9 +10,14 @@ import {
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { stateDirectory } from "#project/config/constants";
-import type { File } from "#types";
+import type { Directory, File } from "#types";
 
 export const syncRecordFile = `${stateDirectory}/sync.json` satisfies File;
+
+/**
+ * Directory that held every state file before each owner's own in `.config/`.
+ */
+export const formerStateDirectory = ".engrenage" satisfies Directory;
 
 export const syncStages = ["generate", "write", "fill", "check"] as const;
 

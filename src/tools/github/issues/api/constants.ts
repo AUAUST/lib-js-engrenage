@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { stateDirectory } from "#project/config/constants";
+import { metalbrainStateDirectory } from "#metalbrain/instructions/constants";
 import type { File } from "#types";
 
 export const githubApiVersion = "2026-03-10";
@@ -12,4 +12,4 @@ export const requiredScopes = freeze({
   "read:org": freeze(["read:org", "write:org", "admin:org"] as const),
 } as const);
 
-export const githubSnapshotFile = `${stateDirectory}/github.json` satisfies File;
+export const githubSnapshotFile = `${metalbrainStateDirectory}/github.json` satisfies File;

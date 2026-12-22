@@ -70,13 +70,13 @@ describe("build sources", () => {
     const { checkout, check } = await createBuild();
 
     checkout.write(
-      ".engrenage/build-sources.json",
+      ".config/engrenage/build-sources.json",
       JSON.stringify({ sources: ["src/a.ts"], digest: "0" }),
     );
 
     expect(await check()).toEqual({ kind: "unrecorded" });
 
-    rmSync(checkout.resolve(".engrenage/build-sources.json"));
+    rmSync(checkout.resolve(".config/engrenage/build-sources.json"));
 
     expect(await check()).toEqual({ kind: "unrecorded" });
   });

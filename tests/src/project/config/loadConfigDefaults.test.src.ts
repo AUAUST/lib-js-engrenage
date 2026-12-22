@@ -27,8 +27,8 @@ describe("loadConfig", () => {
     expect(config.context.root).toBe(first);
 
     expect((await config.resolve("files")).generated).toEqual([
-      ".engrenage/sync.json",
-      ".engrenage/migrations.json",
+      ".config/engrenage/sync.json",
+      ".config/engrenage/migrations.json",
       "pnpm-lock.yaml",
     ]);
 

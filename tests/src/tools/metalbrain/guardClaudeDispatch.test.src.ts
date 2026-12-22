@@ -245,7 +245,7 @@ test("passes the checkouts the project links with the local one", async () => {
     project,
     filesystem,
   } = await installed('{ repositories: { tool: "acme/tool" } }', {
-    ".engrenage/links.json": JSON.stringify({
+    ".config/engrenage/links.json": JSON.stringify({
       tool: {
         package: "tool",
         directory: checkout.root,
@@ -306,7 +306,7 @@ test("checks each form of an issue the brief names", async () => {
 
 test("checks a first-line draft of the checkout, denying its findings or another path", async () => {
   const { project, filesystem } = await installed("{}", {
-    ".engrenage/github.json": '{"repositories":{},"organizations":{}}',
+    ".config/metalbrain/github.json": '{"repositories":{},"organizations":{}}',
     ".ai/issues/new-x.draft.md": "## Compass\n\ng\n",
   });
 

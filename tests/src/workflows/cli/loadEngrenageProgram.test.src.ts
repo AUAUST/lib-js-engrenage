@@ -136,7 +136,7 @@ async function runInstalled(
     [`${store}/dist/bin/cli.mjs`]: createExecutable("installed build"),
     ...(linked
       ? {
-          ".engrenage/links.json": JSON.stringify({
+          ".config/engrenage/links.json": JSON.stringify({
             fixture: {
               package: "fixture",
               directory: checkout.root,

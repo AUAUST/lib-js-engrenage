@@ -313,7 +313,7 @@ describe("aliases", () => {
       "#constants": "./src/constants.ts",
     });
 
-    const record = JSON.parse(project.read(".engrenage/sync.json"));
+    const record = JSON.parse(project.read(".config/engrenage/sync.json"));
 
     expect(record["package.json#imports"]).toContain("#constants");
     expect(record["package.json#imports"]).not.toContain("#config/*");
@@ -354,7 +354,7 @@ describe("aliases", () => {
           },
         },
       }),
-      ".engrenage/sync.json": JSON.stringify({
+      ".config/engrenage/sync.json": JSON.stringify({
         "tsconfig#paths": ["#constants"],
       }),
       "engrenage.config.ts": `export default ${bundled({})};\n`,
@@ -394,7 +394,7 @@ describe("aliases", () => {
           },
         },
       }),
-      ".engrenage/sync.json": JSON.stringify({
+      ".config/engrenage/sync.json": JSON.stringify({
         "package.json#imports": ["#config/*"],
       }),
       "tsconfig.json": "{}",

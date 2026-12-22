@@ -3,6 +3,7 @@ export type * from "#project/sync/ports";
 // @end
 
 // @barrel operations
+export { assertStateMoved } from "#project/sync/operations/assertStateMoved.ts";
 export { collectChanges } from "#project/sync/operations/collectChanges.ts";
 export { formatChanges } from "#project/sync/operations/formatChanges.ts";
 export { listGeneratedParts } from "#project/sync/operations/listGeneratedParts.ts";

@@ -1,6 +1,7 @@
 import { includes, map } from "@auaust/toolkit/array";
 
 import { loadLazy } from "#foundation/modules";
+import { assertStateMoved } from "#project/sync/operations/assertStateMoved.ts";
 import { formatChanges } from "#project/sync/operations/formatChanges.ts";
 import type { LoadedConfig } from "#project/config";
 import type { SyncFailure, SyncTargetFlags } from "#project/sync/types";
@@ -15,6 +16,8 @@ export async function runSync(
     flags?: SyncTargetFlags;
   } = {},
 ): Promise<readonly SyncFailure[]> {
+  await assertStateMoved(config);
+
   const { registry } = config.context;
 
   const contributions = await registry.contributions("sync.targets", config);

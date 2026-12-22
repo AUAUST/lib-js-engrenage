@@ -543,7 +543,7 @@ function createProject(files: Record<string, string> = {}) {
       name: "@auaust/toolkit",
       repository: "github:AUAUST/toolkit",
     }),
-    ".engrenage/github.json": JSON.stringify(snapshot),
+    ".config/metalbrain/github.json": JSON.stringify(snapshot),
     ...files,
   }).root;
 }

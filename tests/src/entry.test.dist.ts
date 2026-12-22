@@ -57,7 +57,7 @@ test("the root entry imports with no optional peer installed", async () => {
 test("the bin restores and runs a link to this checkout with no optional peer installed", async () => {
   const consumer = createTemporaryProject({
     "package.json": JSON.stringify({ name: "consumer", type: "module" }),
-    ".engrenage/links.json": JSON.stringify({
+    ".config/engrenage/links.json": JSON.stringify({
       engrenage: {
         package: manifest.name,
         directory: packageRoot,

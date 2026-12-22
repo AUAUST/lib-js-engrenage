@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -96,6 +97,49 @@ describe("engrenage sync", { timeout: workflowTimeout }, () => {
     ]);
 
     expect(project.read("AGENTS.md")).toBe(emptyBlock);
+  });
+
+  test("fails while a state file sits in the former directory, passing once moved", async () => {
+    const project = createProject();
+
+    await runDefinition(engrenage, "sync");
+
+    const agents = project.read("AGENTS.md");
+    const record = project.read(".config/engrenage/sync.json");
+
+    execSync("mv .config/engrenage .engrenage", {
+      cwd: project.root,
+      stdio: "pipe",
+    });
+
+    project.write("AGENTS.md", emptyBlock);
+
+    for (const args of [["sync"], ["sync", "--check"]]) {
+      await expect(runDefinition(engrenage, ...args)).rejects.toThrow(
+        "- .engrenage/sync.json to .config/engrenage/sync.json",
+      );
+    }
+
+    expect(project.read("AGENTS.md")).toBe(emptyBlock);
+    expect(project.read(".engrenage/sync.json")).toBe(record);
+    expect(existsSync(project.resolve(".config/engrenage"))).toBe(false);
+
+    project.write("AGENTS.md", agents);
+
+    execSync(
+      [
+        "mkdir -p .config/engrenage .config/metalbrain",
+        "find .engrenage -name github.json -exec mv {} .config/metalbrain/ ';'",
+        "find .engrenage -name word-caps.json -exec mv {} .config/metalbrain/ ';'",
+        "find .engrenage -name '*.json' -exec mv {} .config/engrenage/ ';'",
+        "rm -r .engrenage",
+      ].join("\n"),
+      { cwd: project.root, stdio: "pipe" },
+    );
+
+    const { messages } = await runDefinition(engrenage, "sync", "--check");
+
+    expect(messages.at(-1)?.text).toBe("All good!");
   });
 
   test("creates a missing VS Code file only when its flag is passed", async () => {

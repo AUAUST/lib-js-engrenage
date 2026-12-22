@@ -135,7 +135,7 @@ vi.mock(
     return {
       fetchGithubSnapshot: vi.fn(async (config) => {
         await config.context.filesystem.write(
-          ".engrenage/github.json",
+          ".config/metalbrain/github.json",
           JSON.stringify(snapshot),
         );
       }),
@@ -153,7 +153,9 @@ async function createProject(
       type: "module",
       repository: "github:AUAUST/app",
     }),
-    ...(withSnapshot && { ".engrenage/github.json": JSON.stringify(snapshot) }),
+    ...(withSnapshot && {
+      ".config/metalbrain/github.json": JSON.stringify(snapshot),
+    }),
     ...drafts,
   });
 
@@ -348,7 +350,7 @@ blockedBy: []
           },
         },
       })};`,
-      ".engrenage/github.json": JSON.stringify({
+      ".config/metalbrain/github.json": JSON.stringify({
         ...snapshot,
         organizations: {
           AUAUST: {
@@ -928,7 +930,7 @@ describe("without a current repository", () => {
           repositories: { toolkit: "AUAUST/toolkit" },
         },
       })};`,
-      ".engrenage/github.json": JSON.stringify({
+      ".config/metalbrain/github.json": JSON.stringify({
         ...snapshot,
         repositories: {
           toolkit: {
