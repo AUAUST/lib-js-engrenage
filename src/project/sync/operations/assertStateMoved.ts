@@ -10,7 +10,7 @@ import type { LoadedConfig } from "#project/config";
  * @throws {Error} One has, naming where each file moves.
  */
 export async function assertStateMoved(config: LoadedConfig): Promise<void> {
-  const { filesystem, registry } = config.context;
+  const { filesystem } = config.context;
 
   if (!(await filesystem.isDirectory(formerStateDirectory))) {
     return;
@@ -20,12 +20,8 @@ export async function assertStateMoved(config: LoadedConfig): Promise<void> {
 
   const moves: string[] = [];
 
-  for (const { key } of registry.list("files")) {
-    const location = key.startsWith("state.")
-      ? resources.get(key)?.location
-      : undefined;
-
-    if (location === undefined || !("file" in location)) {
+  for (const { name, location } of resources.list()) {
+    if (!name.startsWith("state.") || !("file" in location)) {
       continue;
     }
 

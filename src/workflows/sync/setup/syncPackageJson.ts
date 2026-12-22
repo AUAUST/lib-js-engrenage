@@ -210,54 +210,46 @@ export async function syncPackageJson(config: LoadedConfig) {
 
   const fields = await createFields(config, traits);
 
-  await syncFiles(
+  await syncFiles(context, [
     {
-      filesystem: context.filesystem,
-      resolve: context.path,
-    },
-    [
-      {
-        file: packageJsonFile,
-        update(content, path) {
-          const packageJson = createPackageJson({
-            root,
-            path,
-            content,
-          });
+      file: packageJsonFile,
+      update(content, path) {
+        const packageJson = createPackageJson({
+          root,
+          path,
+          content,
+        });
 
-          for (const warning of listPnpmWarnings(packageJson)) {
-            context.reporter.warn(warning, { source: packageJsonFile });
-          }
+        for (const warning of listPnpmWarnings(packageJson)) {
+          context.reporter.warn(warning, { source: packageJsonFile });
+        }
 
-          if (!traits.published) {
-            const written = new Set(
-              fields.map(({ location: [field] }) => field),
-            );
+        if (!traits.published) {
+          const written = new Set(fields.map(({ location: [field] }) => field));
 
-            for (const field of privateFields) {
-              if (
-                !written.has(field) &&
-                packageJson.optional[field] !== undefined
-              ) {
-                context.reporter.warn(
-                  `package.json: ${field} is set, but the config resolves without the \`published\` trait, so sync treats the package as private; set a preset carrying that trait`,
-                  { source: packageJsonFile },
-                );
-              }
+          for (const field of privateFields) {
+            if (
+              !written.has(field) &&
+              packageJson.optional[field] !== undefined
+            ) {
+              context.reporter.warn(
+                `package.json: ${field} is set, but the config resolves without the \`published\` trait, so sync treats the package as private; set a preset carrying that trait`,
+                { source: packageJsonFile },
+              );
             }
           }
+        }
 
-          return fields.reduce((current, { location, value }) => {
-            return writePackageJsonValue(
-              current,
-              path,
-              location,
-              value,
-              jsonIndentation,
-            );
-          }, content);
-        },
+        return fields.reduce((current, { location, value }) => {
+          return writePackageJsonValue(
+            current,
+            path,
+            location,
+            value,
+            jsonIndentation,
+          );
+        }, content);
       },
-    ],
-  );
+    },
+  ]);
 }

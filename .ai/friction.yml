@@ -189,6 +189,7 @@ taps:
   - {id: FR-da01ad, at: 2026-12-22T22:32:45Z, note: merger reading plan issues}
   - {id: FR-98ed18, at: 2026-12-22T22:42:03Z, note: zsh unmatched glob}
   - {id: FR-7c38b3, at: 2026-12-22T22:53:54Z, note: zsh expands a leading =}
+  - {id: FR-7c38b3, at: 2026-12-22T23:05:30Z, note: zsh `=` separator in echo}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

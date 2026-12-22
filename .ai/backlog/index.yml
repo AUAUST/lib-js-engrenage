@@ -384,7 +384,6 @@ nexus:
   purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
   entries:
     - BL-c4f9e2
-    - BL-09fde2
     - BL-46acdf
 package-json:
   purpose: Published package contents and the `package.json` fields derived by the sync `package` target.

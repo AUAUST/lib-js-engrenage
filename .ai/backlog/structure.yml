@@ -76,7 +76,7 @@ entries:
       - src/constants.ts:5
       - src/constants.ts:84
       - src/entry.ts:1
-    why: global constants carry tool knowledge (package names, config file names, the agents' hook program); the global types role holds block types, sync results, `IgnorePresets` and `GlobGroup`.
+    why: global constants carry tool knowledge (package names, config file names, the agents' hook program); the global types role holds sync results, `IgnorePresets` and `GlobGroup`.
     want: each value and type moved to its owning domain.
     created: 2026-11-22T00:00:00Z
   - id: BL-825eaa

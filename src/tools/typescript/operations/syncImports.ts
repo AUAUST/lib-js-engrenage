@@ -47,42 +47,36 @@ export async function syncImports(
 
   const recorded = await readGeneratedKeys(config, part);
 
-  await syncFiles(
+  await syncFiles(config.context, [
     {
-      filesystem: config.context.filesystem,
-      resolve: config.context.path,
-    },
-    [
-      {
-        file,
-        update(content, path) {
-          const current = validate(
-            importsSchema,
-            readJsonValue(content, path, ["imports"]),
-            `${path} imports`,
-          );
+      file,
+      update(content, path) {
+        const current = validate(
+          importsSchema,
+          readJsonValue(content, path, ["imports"]),
+          `${path} imports`,
+        );
 
-          if (keys(imports).length === 0 && current === undefined) {
-            return content;
-          }
+        if (keys(imports).length === 0 && current === undefined) {
+          return content;
+        }
 
-          return writePackageJsonValue(
-            content,
+        return writePackageJsonValue(
+          content,
+          path,
+          ["imports"],
+          mergeGenerated<ImportTarget>(
             path,
-            ["imports"],
-            mergeGenerated<ImportTarget>(
-              path,
-              current ?? {},
-              imports,
-              recorded,
-              isDeepStrictEqual,
-            ),
-            jsonIndentation,
-          );
-        },
+            current ?? {},
+            imports,
+            recorded,
+            isDeepStrictEqual,
+          ),
+          jsonIndentation,
+        );
       },
-    ],
-  );
+    },
+  ]);
 
   await writeGeneratedKeys(config, part, keys(imports));
 }

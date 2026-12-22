@@ -168,7 +168,6 @@ export async function syncAgentFiles(loaded: LoadedConfig) {
   const config = {
     ...(await loadAgentInputs(loaded)),
     reporter: context.reporter,
-    resolve: context.path,
   };
 
   if (!hasPreferredAgents(config.agents)) {
@@ -240,5 +239,5 @@ export async function syncAgentFiles(loaded: LoadedConfig) {
     generate(file, reference, frontmatter);
   }
 
-  await syncFiles(config, generated);
+  await syncFiles(context, generated);
 }

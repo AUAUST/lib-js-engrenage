@@ -102,27 +102,21 @@ export async function syncChangesetConfig(config: LoadedConfig) {
     }),
   });
 
-  await syncFiles(
+  await syncFiles(config.context, [
     {
-      filesystem,
-      resolve: config.context.path,
-    },
-    [
-      {
-        file: configFile,
-        update(content, path) {
-          const formatter = keepsFormatter(content, path)
-            ? []
-            : flattenJsonObject({ [changelogKey]: changelogFormatter });
+      file: configFile,
+      update(content, path) {
+        const formatter = keepsFormatter(content, path)
+          ? []
+          : flattenJsonObject({ [changelogKey]: changelogFormatter });
 
-          return applyJsonEdits(
-            content,
-            path,
-            [...options, ...formatter],
-            jsonIndentation,
-          );
-        },
+        return applyJsonEdits(
+          content,
+          path,
+          [...options, ...formatter],
+          jsonIndentation,
+        );
       },
-    ],
-  );
+    },
+  ]);
 }

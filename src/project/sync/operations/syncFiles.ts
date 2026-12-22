@@ -7,7 +7,7 @@ import type { FileSync } from "#project/sync/types";
 export async function syncFiles(
   {
     filesystem,
-    resolve,
+    path,
   }: {
     /**
      * Reads the files and stages their new content.
@@ -16,7 +16,7 @@ export async function syncFiles(
     /**
      * Turns a file into the absolute path its update receives.
      */
-    resolve(...paths: string[]): string;
+    path(...paths: string[]): string;
   },
   files: readonly FileSync[],
 ) {
@@ -25,7 +25,7 @@ export async function syncFiles(
       const current = await filesystem.read(file);
 
       if (current !== undefined) {
-        await filesystem.write(file, await update(current, resolve(file)));
+        await filesystem.write(file, await update(current, path(file)));
       }
     }),
   );

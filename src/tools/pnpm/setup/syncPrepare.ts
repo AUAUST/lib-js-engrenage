@@ -40,39 +40,33 @@ function isRestore({ words }: ShellCommand) {
  */
 // @debt a project installed with `--prod` lacks the `engrenage` executable, so its prepare fails the install, as lefthook's `lefthook install` does
 export async function syncPrepare(config: LoadedConfig) {
-  await syncFiles(
+  await syncFiles(config.context, [
     {
-      filesystem: config.context.filesystem,
-      resolve: config.context.path,
-    },
-    [
-      {
-        file: packageJsonFile,
-        update(content, path) {
-          const prepare = readJsonValue(content, path, prepareLocation);
+      file: packageJsonFile,
+      update(content, path) {
+        const prepare = readJsonValue(content, path, prepareLocation);
 
-          if (prepare !== undefined && !isString(prepare)) {
-            throw new Error(`${path} scripts.prepare is no string`);
-          }
+        if (prepare !== undefined && !isString(prepare)) {
+          throw new Error(`${path} scripts.prepare is no string`);
+        }
 
-          if (
-            prepare?.includes(restoreLinksCommand) === true &&
-            parseShell(prepare).some(isRestore)
-          ) {
-            return content;
-          }
+        if (
+          prepare?.includes(restoreLinksCommand) === true &&
+          parseShell(prepare).some(isRestore)
+        ) {
+          return content;
+        }
 
-          return writePackageJsonValue(
-            content,
-            path,
-            prepareLocation,
-            prepare === undefined
-              ? restoreScript
-              : `${prepare} && ${restoreScript}`,
-            jsonIndentation,
-          );
-        },
+        return writePackageJsonValue(
+          content,
+          path,
+          prepareLocation,
+          prepare === undefined
+            ? restoreScript
+            : `${prepare} && ${restoreScript}`,
+          jsonIndentation,
+        );
       },
-    ],
-  );
+    },
+  ]);
 }

@@ -10,17 +10,6 @@ entries:
       - src/nexus holds cli, extensions, reports and scenarios domains (src/nexus, 2026-12-09)
       - "src/nexus/.namespace.json marks it debt: hosted outside engrenage's Compass pending a split"
     created: 2026-12-09T16:08:58Z
-  - id: BL-09fde2
-    title: Comment syntax is owned beside toolchains, out of reach of tools needing it alone
-    sites:
-      - src/batiment/languages
-      - src/project/languages
-    why: Reading comments needs only delimiters, yet a tool must reach into project/languages for it
-    want: Comment reading and its syntax table in a text domain; language identity in batiment; toolchains in engrenage
-    facts:
-      - batiment/languages owns language identity and registry (src/batiment/languages/.domain.json)
-      - project/languages owns comment syntax and toolchain commands per batiment name (src/project/languages/.domain.json)
-    created: 2026-12-09T16:09:08Z
   - id: BL-46acdf
     title: No library owns named actions with a validated input, which two projects build apart
     want: "One contract: name, input and output schemas, context, progress, cancellation; transports and interfaces adapt it"

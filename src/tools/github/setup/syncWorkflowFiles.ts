@@ -69,7 +69,7 @@ export async function syncWorkflowFiles(config: LoadedConfig) {
   await syncFiles(
     {
       filesystem,
-      resolve: (...paths) => resolveWithin(root, ...paths),
+      path: (...paths) => resolveWithin(root, ...paths),
     },
     syncs,
   );

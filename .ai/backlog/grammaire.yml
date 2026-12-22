@@ -7,11 +7,13 @@ entries:
     title: "Create @auaust/grammaire: text formats parsed and composed, returning text"
     sites:
       - src/foundation/blocks
+      - src/foundation/comments
     why: Engrenage, metalbrain and issue tooling read and write the same formats through local helpers
     want: One library reading what a text shows by its format, its callers owning paths and writes
     done: Published with the metalbrain split, its trigger, or obsolete if metalbrain stays
     facts:
-      - foundation/blocks holds composable content blocks for generated files (src/foundation/blocks/.domain.json)
+      - foundation/blocks marks blocks in a text and fills their content (src/foundation/blocks/.domain.json)
+      - foundation/comments reads comments from given delimiters (src/foundation/comments/.domain.json)
     created: 2026-12-09T16:10:00Z
   - id: BL-d14deb
     title: Markdown module parses once and renders frontmatter documents

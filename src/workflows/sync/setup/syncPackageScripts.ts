@@ -118,61 +118,55 @@ export async function syncPackageScripts(config: LoadedConfig) {
     }),
   );
 
-  await syncFiles(
+  await syncFiles(context, [
     {
-      filesystem: context.filesystem,
-      resolve: context.path,
-    },
-    [
-      {
-        file: packageJsonFile,
-        update(content, path) {
-          const current = readScripts(content, path);
+      file: packageJsonFile,
+      update(content, path) {
+        const current = readScripts(content, path);
 
-          let written = content;
+        let written = content;
 
-          for (const [name, command] of managed) {
-            const value = current[name];
+        for (const [name, command] of managed) {
+          const value = current[name];
 
-            if (value === command) {
-              continue;
-            }
+          if (value === command) {
+            continue;
+          }
 
-            if (value !== undefined) {
-              context.reporter.warn(
-                `scripts.${name} overwritten with \`${command}\`; run a step of your own around it as \`pre${name}\` or \`post${name}\`, or exclude it from \`packageScripts\` to keep a value of its own`,
-                { source: packageJsonFile },
-              );
-            }
-
-            written = writePackageJsonValue(
-              written,
-              path,
-              [...scriptsLocation, name],
-              command,
-              jsonIndentation,
+          if (value !== undefined) {
+            context.reporter.warn(
+              `scripts.${name} overwritten with \`${command}\`; run a step of your own around it as \`pre${name}\` or \`post${name}\`, or exclude it from \`packageScripts\` to keep a value of its own`,
+              { source: packageJsonFile },
             );
           }
 
-          for (const name of keys(current)) {
-            if (
-              !managed.has(name) &&
-              !includes(excluded, name) &&
-              isStale(name, current[name], commands, catalogue)
-            ) {
-              written = writeJsonValue(
-                written,
-                path,
-                [...scriptsLocation, name],
-                undefined,
-                jsonIndentation,
-              );
-            }
-          }
+          written = writePackageJsonValue(
+            written,
+            path,
+            [...scriptsLocation, name],
+            command,
+            jsonIndentation,
+          );
+        }
 
-          return written;
-        },
+        for (const name of keys(current)) {
+          if (
+            !managed.has(name) &&
+            !includes(excluded, name) &&
+            isStale(name, current[name], commands, catalogue)
+          ) {
+            written = writeJsonValue(
+              written,
+              path,
+              [...scriptsLocation, name],
+              undefined,
+              jsonIndentation,
+            );
+          }
+        }
+
+        return written;
       },
-    ],
-  );
+    },
+  ]);
 }
