@@ -63,6 +63,8 @@ taps:
   - {id: IL-0eb5f0, at: 2026-12-22T18:14:12Z, note: reading issues through gh}
   - {id: IL-feda62, at: 2026-12-22T18:48:59Z, note: issues read through gh}
   - {id: IL-feda62, at: 2026-12-22T18:50:32Z, note: "an analyser, three issues in one loop"}
+  - {id: IL-feda62, at: 2026-12-22T20:09:37Z, note: gh issue view used}
+  - {id: IL-feda62, at: 2026-12-22T20:30:27Z, note: issue read through gh instead of metalbrain}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -494,3 +496,8 @@ entries:
     happened: "#1288 published citing #9 Decisions, a section removed before publishing; republished"
     expected: references rechecked when a cited section moves, before publishing
     created: 2026-12-22T16:43:17Z
+  - id: IL-4b60a4
+    subject: main session investigating work it delegates
+    happened: read extendo issues, code and reports before sending an agent the user asked for
+    expected: dispatch at once, leaving the reading to the agent
+    created: 2026-12-22T20:30:11Z

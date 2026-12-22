@@ -478,15 +478,14 @@ entries:
       - "Specifier kinds alias/self/scope/package, public-entries/dist-artefacts categories and node_modules skips are hardcoded in batiment; source: those sites"
     created: 2026-12-08T21:59:55Z
   - id: BL-bd05f0
-    title: Batiment enforces architecture for every registered language through a per-language adapter, needing planning
+    title: Languages beyond TypeScript need more than import links from batiment
     sites:
       - AUAUST/lib-js-engrenage#1213
       - AUAUST/lib-js-engrenage#684
       - AUAUST/lib-js-engrenage#732
       - src/batiment
-    want:
-      - "Adapter contract in batiment: a file's module identity, symbols and kinds, imports and resolution, effect charges"
-      - TypeScript adapter with ESLint as engine absorbs engrenage's resolver and cycle parsing; batiment's report enforces over adapter facts, then a Python adapter
+    want: "What #1310 and the Python trial of #1313 leave: symbols, kinds or placement checks for a language that needs them"
+    done: "#1313 decided and no language needs more"
     facts:
       - "#1213 Decisions 2-4 and its Layering section settle the layers this work fills; its Done when leaves the adapter optional"
     leads:

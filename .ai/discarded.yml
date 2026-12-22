@@ -1227,3 +1227,17 @@ entries:
     facts:
       - nano-spawn 3.0.0 strips one trailing newline from stdout and stderr, without an option (source/result.js, getOutput)
     created: 2026-12-22T19:15:12Z
+  - id: DS-95b7ab
+    subject: import-linter as engine for Python boundaries
+    need: enforce batiment boundaries on Python imports
+    reason: restates layers and grants in its own contracts, a second engine deciding
+    facts:
+      - "import-linter 2.18 needs Python 3.11, click, grimp and rich; source: PyPI, 2026-12-22"
+    created: 2026-12-22T20:48:15Z
+  - id: DS-344be3
+    subject: tach as engine for Python boundaries
+    need: enforce batiment boundaries on Python imports
+    reason: holds its own module and interface model, a second engine deciding
+    facts:
+      - "tach map prints a JSON file dependency map; its documented check options hold no JSON output; source: docs.gauge.sh/usage/commands, 2026-12-22"
+    created: 2026-12-22T20:48:17Z

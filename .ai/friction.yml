@@ -173,6 +173,15 @@ taps:
   - {id: FR-98ed18, at: 2026-12-22T19:12:27Z, note: unquoted glob in zsh}
   - {id: FR-9494ec, at: 2026-12-22T19:15:27Z, note: commands absent or different on macOS}
   - {id: FR-4c68c6, at: 2026-12-22T19:15:30Z, note: gh issue list refused by a hook}
+  - {id: FR-7c38b3, at: 2026-12-22T20:09:35Z, note: zsh = expansion}
+  - {id: FR-4c68c6, at: 2026-12-22T20:14:08Z}
+  - {id: FR-fdcc37, at: 2026-12-22T20:14:08Z}
+  - {id: FR-f9f656, at: 2026-12-22T20:30:08Z, note: "metalbrain agents dispatch --brief with a variable path: refused with the whole command; literal path"}
+  - {id: FR-fdcc37, at: 2026-12-22T20:30:20Z, note: zsh expands words starting with =}
+  - {id: FR-98ed18, at: 2026-12-22T20:31:45Z, note: zsh glob in grep include option}
+  - {id: FR-0a8012, at: 2026-12-22T20:37:51Z, note: cd persisting between Bash calls}
+  - {id: FR-da01ad, at: 2026-12-22T20:48:29Z, note: gh issue view refused by hook}
+  - {id: FR-f9f656, at: 2026-12-22T20:57:58Z, note: "planning issue close through a shell function passing positional parameters: refused too; wrote each call out"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2054,3 +2063,8 @@ entries:
     tried: Ran a command held in a shell variable, then the same with a function
     stopped: zsh does not split an unquoted variable; a function worked
     created: 2026-12-22T19:15:54Z
+  - id: FR-22db33
+    subject: Claude Code loads no instructions from a scratchpad
+    tried: probe project with CLAUDE.md and rules under the session scratchpad
+    stopped: control agent saw none; --debug-file names the refusal; ran in the checkout with --add-dir for the probe agents
+    created: 2026-12-22T20:30:09Z

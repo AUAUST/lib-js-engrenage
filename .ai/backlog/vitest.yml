@@ -45,3 +45,11 @@ entries:
       - "Interscript 2026-12-10: 5 tests vi.mock node:process (conventions-gatherer-interscript)"
       - engrenage tests/doubles/mockCwd.ts and stubUv.ts register their own onTestFinished cleanup
     created: 2026-12-10T15:32:04Z
+  - id: BL-eeb625
+    title: Vitest projects ignore tests instances and their environment
+    why: One project covers a whole workspace, and its Vitest environment ignores the globals the tests execution declares
+    want: One project per tests environment instance, its Vitest environment chosen from those globals
+    done: A project needs a DOM tests runtime engrenage picks
+    leads:
+      - "Left from #858, the rest landed with #1068 (2026-12-22)"
+    created: 2026-12-22T20:47:02Z
