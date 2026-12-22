@@ -1,17 +1,19 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts";
-import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
-import { createSeparatorOption } from "#nexus/cli/operations/createSeparatorOption.ts";
 import { loadChoices } from "#nexus/cli/operations/loadChoices.ts";
 import { loadDeclarations } from "#nexus/cli/operations/loadDeclarations.ts";
 import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
 import type { ProgramInspector } from "#nexus/cli/apis";
-import type { CommandMemory, ComposedProgram } from "#nexus/cli/types";
+import type {
+  CommandMemory,
+  ComposedProgram,
+  ExtensionDeclaration,
+} from "#nexus/cli/types";
 
 /**
- * Creates the inspector of `program`, run with `values` given to its extensions'
- * options, reading through `memory`.
+ * Creates the inspector of `program`, run with `values` given to the options of
+ * `extensions`, reading through `memory`.
  *
  * @confined
  */
@@ -19,11 +21,11 @@ export function createProgramInspector(
   { root, options }: ComposedProgram,
   {
     memory,
-    scenarios,
+    extensions,
     values,
   }: {
     memory: CommandMemory;
-    scenarios: readonly string[];
+    extensions: readonly ExtensionDeclaration[];
     values: Readonly<Record<string, unknown>>;
   },
 ): ProgramInspector {
@@ -33,9 +35,13 @@ export function createProgramInspector(
   return freeze({
     ...lookup,
     root,
-    options: freeze([...createRunOptions(scenarios), ...options.keys()]),
-    separator: createSeparatorOption(),
+    options: freeze([...options.keys()]),
     values,
+    remark(command) {
+      return extensions.flatMap((extension) => {
+        return extension.remark?.(command) ?? [];
+      });
+    },
     /** @effectful */
     reject(declaration, name, location) {
       return rejectCommand(lookup, declaration, name, location);

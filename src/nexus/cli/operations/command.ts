@@ -77,19 +77,15 @@ interface CommandInput<
   readonly printers?: ScenarioPrinters;
   /**
    * The output scenario a run invoking the command or one below prints for, usage
-   * failures included, unless `--output` names another.
+   * failures included, unless an extension sets another, as `--output` does.
    */
   readonly scenario?: string;
   /**
-   * Describes each failure of a run invoking the command or one below, causes
-   * included, unless one below declares its own; `--debug` adds the originals.
+   * Describes each failure of a run invoking the command or one below,
+   * causes included, unless one below declares its own; debug verbosity
+   * adds the originals.
    */
   readonly describe?: FailureDescriber;
-  /**
-   * With `false`, a run never chains the command or one below through `--next`,
-   * such as one reading stdin.
-   */
-  readonly chainable?: boolean;
 }
 
 /**
@@ -145,7 +141,6 @@ export function command({
   printers,
   scenario,
   describe,
-  chainable = true,
   action,
   parse,
 }: CommandInput<SourceInput<ArgumentSource>, SourceInput<OptionSource>> & {
@@ -176,7 +171,6 @@ export function command({
       scenario,
       describe,
     }),
-    chainable,
     ...defined({ action: deferRejections(action), parse }),
   });
 }

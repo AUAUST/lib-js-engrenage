@@ -1,4 +1,4 @@
-import { invocationSeparator } from "#nexus/cli/constants";
+import { invocationSeparator } from "#nexus/program-extensions/chain/constants";
 
 /**
  * Splits `args` into invocations on each bare `--next` token; a `--` ends the

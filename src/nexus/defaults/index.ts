@@ -18,7 +18,6 @@ export {
   program,
   reportCommandError,
   resolveInvocation,
-  splitInvocations,
   toDebugVariable,
   toOptionKey,
 } from "#nexus/cli";
@@ -26,10 +25,17 @@ export {
 export { launch, type ProgramLaunch } from "#nexus/defaults/launch";
 export { directorySource, listPrograms } from "#nexus/discovery";
 export {
+  chain,
+  chainNotes,
   defaultExtensions,
   help,
   helpNotes,
+  output,
+  splitInvocations,
+  timings,
+  verbosity,
   version,
+  type ChainNotes,
   type HelpNotes,
 } from "#nexus/program-extensions";
 export {
@@ -65,10 +71,15 @@ export type {
   CommandInvocation,
   CommandMount,
   CommandPath,
+  CommandRemark,
   CommandSource,
   DeclaredParameters,
   ExtensionDeclaration,
+  ExtensionOptions,
+  ExtensionSet,
+  ExtensionSplit,
   ExtensionTakeOver,
+  ExtensionWrap,
   ForwardingCommandDeclaration,
   Lazy,
   LoadedDeclarations,
@@ -83,11 +94,14 @@ export type {
   RunFailure,
   RunSettings,
   RunSlot,
+  SetRequest,
   Source,
+  SplitEngine,
   SubcommandListing,
   SubcommandMatch,
   TakeOverRequest,
   UnavailableCommand,
+  WrapRequest,
 } from "#nexus/cli";
 export type { ListedProgram } from "#nexus/discovery";
 export type {

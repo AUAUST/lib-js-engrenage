@@ -6,7 +6,7 @@ import type { Output } from "#nexus/scenarios";
  */
 export interface ResolutionSettings {
   /**
-   * Its scenarios are the ones `--output` accepts.
+   * Its scenarios are those extensions may offer, as `--output` does.
    */
   readonly output: Pick<Output, "scenarios">;
   readonly extensions?: readonly ExtensionDeclaration[] | undefined;

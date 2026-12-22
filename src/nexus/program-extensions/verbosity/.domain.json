@@ -1,0 +1,3 @@
+{
+  "purpose": "Set a run's verbosity, on --silent, --quiet, --verbose and --debug."
+}

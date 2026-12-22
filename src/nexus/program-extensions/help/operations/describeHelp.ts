@@ -7,7 +7,6 @@ import { splitHelpFacts } from "#nexus/program-extensions/help/utils/splitHelpFa
 import type {
   CommandDeclaration,
   CommandPath,
-  OptionDeclaration,
   ProgramInspector,
   TakeOverRequest,
 } from "#nexus/cli";
@@ -236,23 +235,6 @@ function dropPlumbing(provided: Provided): Provided {
   );
 }
 
-// @debt places the separator after help's own options, where the chaining extension's option lists once #1291 declares one
-/**
- * The options every command accepts, the separator following help's own.
- *
- * @pure
- */
-function listRunOptions({
-  options,
-  separator,
-}: ProgramInspector): readonly OptionDeclaration[] {
-  const after = 1 + options.findIndex(({ name }) => name === "help");
-
-  return after === 0
-    ? [...options, separator]
-    : [...options.slice(0, after), separator, ...options.slice(after)];
-}
-
 /**
  * Describes the contract of every command under `declaration` at `path`, loading
  * their sources and layers but no action; plumbing commands below a target that
@@ -331,13 +313,14 @@ export async function describeHelp(
         }),
       );
 
+      const remarks = inspector.remark(first.declaration);
+
       return freeze({
+        ...Object.assign({}, ...remarks.map(({ data }) => data)),
         paths,
         kind: readKind(first),
         usage: loaded.usage,
-        chainable: (
-          first.declaration.kind === "parsing" && first.declaration.chainable
-        ),
+        remarks: freeze(remarks.flatMap(({ text = [] }) => text)),
         plumbing: first.plumbing,
         ...splitHelpFacts(
           paths,
@@ -352,7 +335,7 @@ export async function describeHelp(
   const contract = freeze({
     program: inspector.root.name,
     runOptions: freeze(
-      await describeHelpOptions(listRunOptions(inspector), {
+      await describeHelpOptions(inspector.options, {
         ...context,
         path,
       }),

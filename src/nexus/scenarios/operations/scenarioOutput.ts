@@ -70,8 +70,8 @@ export function scenarioOutput({
 
       return {
         reporter: report(printer, readStart),
-        print(entry) {
-          printer.print(entry, "debug");
+        print(entry, kind) {
+          printer.print(entry, kind);
         },
         async fork(request) {
           if (

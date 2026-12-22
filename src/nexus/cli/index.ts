@@ -34,12 +34,13 @@ export { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
 export { isCommand } from "#nexus/cli/utils/isCommand.ts";
 export { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
 export { isEntry } from "#nexus/cli/utils/isEntry.ts";
+export { isFailingExitCode } from "#nexus/cli/utils/isFailingExitCode.ts";
 export { listNames } from "#nexus/cli/utils/listNames.ts";
 export { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
-export { splitInvocations } from "#nexus/cli/utils/splitInvocations.ts";
+export { readPrinters } from "#nexus/cli/utils/readPrinters.ts";
+export { recordValues } from "#nexus/cli/utils/recordValues.ts";
 export { splitSettled } from "#nexus/cli/utils/splitSettled.ts";
 export { suggestName } from "#nexus/cli/utils/suggestName.ts";
-export { timingsEntry } from "#nexus/cli/utils/timingsEntry.ts";
 export { toDebugVariable } from "#nexus/cli/utils/toDebugVariable.ts";
 export { toOptionKey } from "#nexus/cli/utils/toOptionKey.ts";
 // @end

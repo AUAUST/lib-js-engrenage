@@ -1,5 +1,5 @@
 import { assemble } from "@auaust/toolkit/array";
-import { defined, freeze, record } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 
 import { runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
@@ -7,16 +7,15 @@ import { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts
 import { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
 import { checkOptionValues } from "#nexus/cli/operations/checkOptionValues.ts";
 import { composeProgram } from "#nexus/cli/operations/composeProgram.ts";
-import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
 import { describeSpilledValues } from "#nexus/cli/operations/describeSpilledValues.ts";
 import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers.ts";
 import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens.ts";
 import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments.ts";
 import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
-import { readRunOptions } from "#nexus/cli/operations/readRunOptions.ts";
 import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
 import { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
+import { recordValues } from "#nexus/cli/utils/recordValues.ts";
 import type { PhaseTimer } from "#nexus/cli/apis";
 import type {
   CommandDeclaration,
@@ -32,10 +31,6 @@ import type {
 
 type GivenValues = ReadonlyMap<OptionDeclaration, unknown>;
 
-function readOptionValue(option: OptionDeclaration, given: GivenValues) {
-  return given.has(option) ? given.get(option) : option.default;
-}
-
 function describeSkipped(
   given: GivenValues,
   path: readonly string[],
@@ -46,19 +41,6 @@ function describeSkipped(
       `option '${describeOptionFlags(option)}' applies to '${path.join(" ")}', which does not run when '${subcommand}' is given: give it after '${subcommand}'`,
     );
   });
-}
-
-function recordValues(
-  options: readonly OptionDeclaration[],
-  given: GivenValues,
-): Readonly<Record<string, unknown>> {
-  return freeze(
-    record(
-      options.map((option) => {
-        return [option.key, readOptionValue(option, given)];
-      }),
-    ),
-  );
 }
 
 /** @confined */
@@ -98,24 +80,21 @@ function createParameters(
 async function resolvePath(
   program: ProgramDeclaration,
   args: readonly string[],
-  { output: { scenarios }, extensions = [] }: ResolutionSettings,
+  settings: ResolutionSettings,
   timer: PhaseTimer,
 ): Promise<Resolution> {
   const memory = readCommandMemory();
 
-  const composed = await composeProgram(program, extensions, memory);
+  const composed = await composeProgram(program, settings, memory);
 
   const { root } = composed;
-  const coreOptions = createRunOptions(scenarios);
-  const extensionOptions = [...composed.options.keys()];
-  const runOptions = [...coreOptions, ...extensionOptions];
+  const runOptions = [...composed.options.keys()];
   const runValues = new Map<OptionDeclaration, unknown>();
   const errors: CommandUsageError[] = [];
   const names: string[] = [];
 
   let scenario: string | undefined;
   let describe: FailureDescriber | undefined;
-  let chainable = true;
 
   const commands: [CommandDeclaration, ...CommandDeclaration[]] = [root];
 
@@ -123,10 +102,10 @@ async function resolvePath(
     return timer.timeAsync(runPhases.sources, load);
   });
 
-  function readValues(): Pick<Resolution, "runOptions" | "values"> {
+  function readValues(): Pick<Resolution, "given" | "values"> {
     return {
-      runOptions: readRunOptions(coreOptions, runValues),
-      values: recordValues(extensionOptions, runValues),
+      given: runValues,
+      values: recordValues(runOptions, runValues),
     };
   }
 
@@ -134,7 +113,7 @@ async function resolvePath(
     invocation:
       | Omit<
           Extract<Resolution, { kind: "invocation" }>,
-          "kind" | "runOptions" | "values"
+          "kind" | "commands" | "given" | "values"
         >
       | undefined,
     unnamed = false,
@@ -162,6 +141,7 @@ async function resolvePath(
     return {
       kind: "invocation",
       ...invocation,
+      commands,
       ...defined({ scenario, describe }),
       ...readValues(),
     };
@@ -179,7 +159,6 @@ async function resolvePath(
         path,
         declaration,
         parameters: freeze([freeze([...rest])]),
-        chainable: false,
       });
     }
 
@@ -188,8 +167,6 @@ async function resolvePath(
     scenario = current.scenario ?? scenario;
 
     describe = current.describe ?? describe;
-
-    chainable &&= current.chainable;
 
     const layers = await timer.timeAsync(runPhases.layers, () => {
       return loadCommandLayers(current, path, memory.reader);
@@ -350,7 +327,6 @@ async function resolvePath(
       path,
       declaration,
       parameters: freeze([...parameters]),
-      chainable,
     });
   }
 }

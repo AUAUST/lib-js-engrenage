@@ -33,7 +33,7 @@ export interface ParsingCommandDeclaration {
   readonly printers?: ScenarioPrinters;
   /**
    * The output scenario a run invoking the command or one below prints for,
-   * unless `--output` names one.
+   * unless an extension sets one.
    */
   readonly scenario?: string;
   /**
@@ -41,11 +41,6 @@ export interface ParsingCommandDeclaration {
    * command below declares its own.
    */
   readonly describe?: FailureDescriber;
-  /**
-   * Whether a run may chain the command through `--next`; `false` also covers
-   * every command below the group.
-   */
-  readonly chainable: boolean;
   readonly action?: unknown;
   parse?(...parameters: unknown[]): readonly unknown[];
 }

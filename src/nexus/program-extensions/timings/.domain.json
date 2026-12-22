@@ -1,0 +1,3 @@
+{
+  "purpose": "Print how long a run's phases took, on --timings and at debug verbosity."
+}

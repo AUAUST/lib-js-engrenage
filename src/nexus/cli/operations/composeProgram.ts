@@ -1,3 +1,4 @@
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { commandSource } from "#nexus/cli/operations/commandSource.ts";
@@ -9,25 +10,30 @@ import type {
   CommandSource,
   ComposedProgram,
   ExtensionDeclaration,
+  ExtensionSplit,
   OptionDeclaration,
   ParsingCommandDeclaration,
   ProgramDeclaration,
+  ResolutionSettings,
 } from "#nexus/cli/types";
+import type { Output } from "#nexus/scenarios";
 
-function toGroup({
-  name,
-  options,
-  commands,
-}: ExtensionDeclaration): ParsingCommandDeclaration {
+function toGroup(
+  { name, options, commands }: ExtensionDeclaration,
+  output: Pick<Output, "scenarios">,
+): ParsingCommandDeclaration {
   return freeze({
     kind: "parsing",
     name: `${name} extension`,
     aliases: freeze([]),
     annotations: freeze([]),
     arguments: freeze([]),
-    options,
+    options: freeze(
+      options.map((source) => {
+        return isFunction(source) ? () => source(output) : source;
+      }),
+    ),
     subcommands: commands,
-    chainable: true,
   });
 }
 
@@ -58,12 +64,13 @@ function claimNames(
 
 async function compose(
   program: ProgramDeclaration,
-  extensions: readonly ExtensionDeclaration[],
+  { output, extensions = [] }: ResolutionSettings,
   { reader }: CommandMemory,
 ): Promise<ComposedProgram> {
   const { root } = program;
   const options = new Map<OptionDeclaration, ExtensionDeclaration>();
   const triggers = new Set<OptionDeclaration>();
+  const separators = new Map<OptionDeclaration, ExtensionSplit>();
   const sources: CommandSource[] = [];
   const owners = new Map<string, string>();
 
@@ -72,7 +79,7 @@ async function compose(
   }
 
   for (const extension of extensions) {
-    const group = toGroup(extension);
+    const group = toGroup(extension, output);
 
     const loaded = await loadDeclarations(reader, group, freeze([]));
 
@@ -85,6 +92,10 @@ async function compose(
 
       if (extension.takeOver?.options.includes(option.name)) {
         triggers.add(option);
+      }
+
+      if (extension.split?.option === option.name) {
+        separators.set(option, extension.split);
       }
     }
 
@@ -111,11 +122,13 @@ async function compose(
       : root,
     options,
     triggers,
+    separators,
   };
 }
 
 /**
- * Adds to `program` what `extensions` declare, once for as long as `memory` lives.
+ * Adds to `program` what the extensions of its run declare, once for as long
+ * as `memory` lives.
  *
  * @throws {TypeError} When two extensions, or one and the program's root,
  * declare one command.
@@ -123,11 +136,11 @@ async function compose(
  */
 export function composeProgram(
   program: ProgramDeclaration,
-  extensions: readonly ExtensionDeclaration[],
+  settings: ResolutionSettings,
   memory: CommandMemory,
 ): Promise<ComposedProgram> {
   const composed = (
-    memory.composed.get(program) ?? compose(program, extensions, memory)
+    memory.composed.get(program) ?? compose(program, settings, memory)
   );
 
   memory.composed.set(program, composed);

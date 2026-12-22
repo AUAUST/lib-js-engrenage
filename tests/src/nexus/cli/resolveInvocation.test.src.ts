@@ -76,7 +76,7 @@ describe("resolveInvocation", () => {
       kind: "invocation",
       path: ["leaf"],
       parameters: [3, "hi", true],
-      runOptions: {
+      values: {
         quiet: true,
         output: "json",
         verbose: undefined,
@@ -119,7 +119,7 @@ describe("resolveInvocation", () => {
       kind: "takeOver",
       path: ["leaf"],
       extension: { name: "help" },
-      runOptions: { output: "json" },
+      values: { output: "json" },
     });
   });
 
@@ -180,13 +180,13 @@ describe("resolveInvocation", () => {
       resolveInvocation(
         program({ root: engrenage }),
         ["--verbose", "vitest", "--quiet", "--next"],
-        { output },
+        { output, extensions: defaultExtensions },
       ),
     ).resolves.toMatchObject({
       kind: "invocation",
       path: ["vitest"],
       parameters: [["--quiet", "--next"]],
-      runOptions: { verbose: true, quiet: undefined },
+      values: { verbose: true, quiet: undefined },
     });
   });
 

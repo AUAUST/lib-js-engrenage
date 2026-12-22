@@ -37,10 +37,10 @@ async function inspect(
   const memory = readCommandMemory();
 
   return createProgramInspector(
-    await composeProgram(declared, defaultExtensions, memory),
+    await composeProgram(declared, settings, memory),
     {
       memory,
-      scenarios: output.scenarios,
+      extensions: defaultExtensions,
       values,
     },
   );

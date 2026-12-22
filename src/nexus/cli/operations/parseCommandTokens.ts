@@ -4,7 +4,6 @@ import { isArray } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 import { defined, keys, record } from "@auaust/toolkit/object";
 
-import { invocationSeparator } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
@@ -32,12 +31,6 @@ function indexOptions(
   const known = new Map<string, OptionDeclaration>();
 
   for (const option of options) {
-    if (`--${option.name}` === invocationSeparator) {
-      throw new TypeError(
-        `The ${declaration.name} command declares the ${invocationSeparator} option, which nexus reserves to separate invocations`,
-      );
-    }
-
     const earlier = known.get(option.name);
 
     if (earlier !== undefined) {
@@ -55,7 +48,7 @@ function indexOptions(
       }
 
       throw new TypeError(
-        `The ${declaration.name} command declares the --${option.name} option twice, run options included`,
+        `The ${declaration.name} command declares the --${option.name} option twice`,
       );
     }
 
@@ -156,8 +149,7 @@ function describeUnknownOption(
  * or invalid value, adds a usage error to `errors`, one named after a positional
  * argument printing the command's usage line.
  *
- * @throws {TypeError} When two options, run ones included, share a name, or one
- * is named after the `--next` separator.
+ * @throws {TypeError} When two options, run ones included, share a name.
  * @observing
  */
 export function parseCommandTokens(
@@ -167,7 +159,7 @@ export function parseCommandTokens(
     arguments: declared,
     choices,
     runOptions,
-    composed: { options: owners, triggers },
+    composed: { options: owners, triggers, separators },
     runValues,
     routing,
     path,
@@ -188,7 +180,7 @@ export function parseCommandTokens(
     /**
      * The options of extensions among `runOptions`.
      */
-    composed: Pick<ComposedProgram, "options" | "triggers">;
+    composed: Pick<ComposedProgram, "options" | "triggers" | "separators">;
     /**
      * Collects the run options' values across the command path.
      */
@@ -275,6 +267,18 @@ export function parseCommandTokens(
         lastNumber = token.index;
         positionals.push(args[token.index] ?? token.rawName);
       }
+
+      continue;
+    }
+
+    if (option !== undefined && separators.has(option)) {
+      errors.push(
+        new CommandUsageError(
+          `option '${token.rawName}' separates invocations, which resolve apart`,
+        ),
+      );
+
+      blocked = isGroup;
 
       continue;
     }

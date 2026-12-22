@@ -18,12 +18,17 @@ export function reportCommandError(
     reporter,
     debug,
     debugVariable,
+    debugOption,
     explanation,
     describe,
   }: {
     reporter: Reporter;
     debug: boolean;
     debugVariable: string;
+    /**
+     * The option also turning debug on, when the run has one.
+     */
+    debugOption?: string | undefined;
     explanation?: string | undefined;
     describe?: FailureDescriber | undefined;
   },
@@ -36,7 +41,9 @@ export function reportCommandError(
 
   if (!debug) {
     lines.push(
-      `Run with --debug or set ${debugVariable}=1 to print the stack trace`,
+      debugOption === undefined
+        ? `Set ${debugVariable}=1 to print the stack trace`
+        : `Run with --${debugOption} or set ${debugVariable}=1 to print the stack trace`,
     );
   }
 

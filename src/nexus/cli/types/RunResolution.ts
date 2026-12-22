@@ -1,6 +1,6 @@
 import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
 import type { Resolution } from "#nexus/cli/types/Resolution.ts";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
 
 interface ResolvedChain {
   readonly kind: "chain";
@@ -11,19 +11,23 @@ interface ResolvedChain {
   /**
    * Each invocation of the chain, in the order it runs.
    */
-  readonly invocations: readonly Extract<Resolution, { kind: "invocation" }>[];
+  readonly invocations: readonly Exclude<Resolution, { kind: "failure" }>[];
   /**
    * The scenario the first invocation's command or a group above it declares.
    */
   readonly scenario?: string;
   /**
-   * The run options every invocation sets, applying to the whole run.
+   * The options of extensions any invocation gives, applying to the whole run.
    */
-  readonly runOptions: RunOptionValues;
+  readonly given: ReadonlyMap<OptionDeclaration, unknown>;
+  /**
+   * The values of the options of extensions, by option key.
+   */
+  readonly values: Readonly<Record<string, unknown>>;
 }
 
 /**
  * What a run's argv resolves to: a single invocation's resolution, or the chain
- * of several, `--next` separating them.
+ * of several an extension split it into.
  */
 export type RunResolution = Resolution | ResolvedChain;

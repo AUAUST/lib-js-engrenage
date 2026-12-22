@@ -1,4 +1,4 @@
-import type { ReportEntry, Reporter } from "#nexus/reports";
+import type { ReportEntry, Reporter, ReportKind } from "#nexus/reports";
 import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.ts";
 
 /**
@@ -7,9 +7,9 @@ import type { ScenarioPrinters } from "#nexus/scenarios/types/ScenarioPrinters.t
 export interface OpenOutput {
   readonly reporter: Reporter;
   /**
-   * Prints `entry` whatever the verbosity.
+   * Prints `entry` as a report of `kind`, whatever the verbosity.
    */
-  print(entry: ReportEntry): void;
+  print(entry: ReportEntry, kind: ReportKind): void;
   /**
    * A chained invocation's reporter, on this printer unless `printers`
    * binds the scenario.

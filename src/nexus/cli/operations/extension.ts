@@ -3,24 +3,39 @@ import { defined, freeze } from "@auaust/toolkit/object";
 
 import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
 import type {
+  CommandDeclaration,
   CommandEntry,
+  CommandRemark,
   CommandSource,
   ExtensionDeclaration,
+  ExtensionOptions,
+  ExtensionSet,
+  ExtensionSplit,
   ExtensionTakeOver,
-  OptionDeclaration,
+  ExtensionWrap,
   Source,
 } from "#nexus/cli/types";
 
-type Input<T> = Source<T> | readonly Source<T>[];
+type Input<T> = T | readonly T[];
 
-function toSources<T>(input: Input<T>): readonly Source<T>[];
+function toSources<T>(input: Input<T>): readonly T[];
 function toSources(input: unknown): readonly unknown[] {
   return deferRejections(freeze(isArray(input) ? [...input] : [input]));
 }
 
+/** @confined */
+function toPoint<Point extends { readonly engine: unknown }>(
+  point: Point,
+): Readonly<Point> {
+  deferRejections(point.engine);
+
+  return freeze({ ...point });
+}
+
 /**
  * Declares an extension of a run: options every command accepts, commands its
- * root group holds, and an engine taking the run over once triggered.
+ * root group holds, and engines splitting, setting, taking over or reporting on
+ * the run once triggered.
  *
  * @confined
  */
@@ -28,34 +43,55 @@ export function extension({
   name,
   options = [],
   commands = [],
+  split,
+  set,
   takeOver,
+  wrap,
+  remark,
 }: {
   /**
    * Names it in configuration errors and in the annotations it reads.
    */
   name: string;
   /**
-   * Accepted by every command but a forwarding one.
+   * Accepted by every command but a forwarding one; a function receives the
+   * scenarios the run may print for.
    */
-  options?: Input<OptionDeclaration>;
+  options?: Input<ExtensionOptions>;
   /**
    * Held by the program's root when it is a group, before a shadowable source's.
    */
-  commands?: Input<CommandEntry | CommandSource>;
+  commands?: Input<Source<CommandEntry | CommandSource>>;
+  /**
+   * What splits a run into several invocations, and on which option.
+   */
+  split?: ExtensionSplit;
+  /**
+   * What sets a run's verbosity or scenario before its output opens, and when.
+   */
+  set?: ExtensionSet;
   /**
    * What answers a run instead of its command, and when.
    */
   takeOver?: ExtensionTakeOver;
+  /**
+   * What reports on a run once it ends, and when.
+   */
+  wrap?: ExtensionWrap;
+  /**
+   * What it states of a command to whatever describes commands.
+   */
+  remark?(command: CommandDeclaration): CommandRemark;
 }): ExtensionDeclaration {
   return freeze({
     kind: "extension",
     name,
     options: toSources(options),
     commands: toSources(commands),
-    ...(takeOver !== undefined && {
-      takeOver: freeze(
-        defined({ ...takeOver, engine: deferRejections(takeOver.engine) }),
-      ),
-    }),
+    ...(split !== undefined && { split: toPoint(split) }),
+    ...(set !== undefined && { set: toPoint(set) }),
+    ...(takeOver !== undefined && { takeOver: toPoint(takeOver) }),
+    ...(wrap !== undefined && { wrap: toPoint(wrap) }),
+    ...defined({ remark }),
   });
 }

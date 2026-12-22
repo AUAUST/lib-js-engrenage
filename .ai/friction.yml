@@ -1896,3 +1896,18 @@ entries:
     tried: vitest on tests/src/tools/git while typecheck ran
     stopped: listChangedLines hit its 5 s timeout; passed rerun apart
     created: 2026-12-22T00:51:12Z
+  - id: FR-42e599
+    subject: metalbrain --help output size
+    tried: Reading the help of a log or issue command
+    stopped: Run options and every subcommand print each time, past the output limit; bounded with tail
+    created: 2026-12-22T01:02:26Z
+  - id: FR-261b1c
+    subject: sync on a new sub-domain
+    tried: pnpm engrenage sync after adding sub-domains imported by their parent index
+    stopped: the CLI crashes on the missing package.json imports entry; added the entries by hand first
+    created: 2026-12-22T01:17:56Z
+  - id: FR-4650cb
+    subject: typecheck error output
+    tried: pnpm engrenage typecheck piped to head
+    stopped: one assignability error repeated per project fills the output; grepped its first lines
+    created: 2026-12-22T01:17:59Z

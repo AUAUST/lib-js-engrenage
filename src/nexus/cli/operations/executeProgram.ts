@@ -6,7 +6,7 @@ import { composeProgram } from "#nexus/cli/operations/composeProgram.ts";
 import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
 import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
 import { runAction } from "#nexus/cli/operations/runAction.ts";
-import { takeOver } from "#nexus/cli/operations/takeOver.ts";
+import { runEngine } from "#nexus/cli/operations/runEngine.ts";
 import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import type { PhaseTimer } from "#nexus/cli/apis";
 import type {
@@ -45,7 +45,7 @@ async function execute(
 
       for (const { takeOver: declared } of extensions) {
         if (declared?.answersFailure?.(request) === true) {
-          await takeOver(declared, request);
+          await runEngine(declared.engine, request);
         }
       }
 
@@ -61,7 +61,7 @@ async function execute(
       }
 
       return timer.timeAsync(runPhases.execution, () => {
-        return takeOver(declared, request);
+        return runEngine(declared.engine, request);
       });
     }
 
@@ -100,10 +100,10 @@ export async function executeProgram(
     const memory = readCommandMemory();
 
     const inspector = createProgramInspector(
-      await composeProgram(program, extensions, memory),
+      await composeProgram(program, { output, extensions }, memory),
       {
         memory,
-        scenarios: output.scenarios,
+        extensions,
         values: resolution.values,
       },
     );

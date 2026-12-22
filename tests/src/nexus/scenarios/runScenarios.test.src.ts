@@ -9,6 +9,7 @@ import {
   program,
   runProgram,
 } from "#nexus/cli";
+import { defaultExtensions } from "#nexus/program-extensions";
 import { renderDenseEntry, type Printer } from "#nexus/reports";
 import { scenarioOutput, type ScenarioPrinters } from "#nexus/scenarios";
 
@@ -83,6 +84,7 @@ describe("runProgram scenarios", () => {
 
       await runProgram(createReportingProgram(), {
         output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+        extensions: defaultExtensions,
         argv: ["node", "program", "report", ...flags],
       });
 
@@ -97,6 +99,7 @@ describe("runProgram scenarios", () => {
 
     await runProgram(createReportingProgram({ human: unused }), {
       output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+      extensions: defaultExtensions,
       argv: ["node", "program", "report", "--output", "json"],
     });
 
@@ -109,6 +112,7 @@ describe("runProgram scenarios", () => {
 
     await runProgram(createReportingProgram({ json: recordAs("bound json") }), {
       output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+      extensions: defaultExtensions,
       argv: ["node", "program", "report", "--output", "json"],
     });
 
@@ -153,6 +157,7 @@ describe("runProgram scenarios", () => {
           scenarios: createScenarios(recordAs),
           detectors: [detect],
         }),
+        extensions: defaultExtensions,
         argv: ["node", "program", "group", ...args],
       });
 
@@ -169,6 +174,7 @@ describe("runProgram scenarios", () => {
         scenarios: createScenarios(recordAs),
         detectors: [() => "agent"],
       }),
+      extensions: defaultExtensions,
       argv: ["node", "program", "report", "--output", "x"],
     });
 
@@ -213,6 +219,7 @@ describe("runProgram scenarios", () => {
       program({ root: command({ name: "program", subcommands: [early] }) }),
       {
         output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+        extensions: defaultExtensions,
         argv: ["node", "program", "early"],
       },
     );
@@ -269,6 +276,7 @@ describe("runProgram scenarios", () => {
       }),
       {
         output: scenarioOutput({ scenarios: createScenarios(recordAs) }),
+        extensions: defaultExtensions,
         argv: [
           "node",
           "program",

@@ -3,13 +3,28 @@ import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts"
 import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
 import type { ExtensionDeclaration } from "#nexus/cli/types/ExtensionDeclaration.ts";
 import type { FailureDescriber } from "#nexus/cli/types/FailureDescriber.ts";
-import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
+import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
 import type { TakeOverRequest } from "#nexus/cli/types/TakeOverRequest.ts";
 
-interface ResolvedInvocation {
+interface ResolvedOptions {
+  /**
+   * The options of extensions given at any level of the path, with their values.
+   */
+  readonly given: ReadonlyMap<OptionDeclaration, unknown>;
+  /**
+   * The values of the options of extensions, by option key.
+   */
+  readonly values: Readonly<Record<string, unknown>>;
+}
+
+interface ResolvedInvocation extends ResolvedOptions {
   readonly kind: "invocation";
   readonly path: CommandPath;
   readonly declaration: CommandDeclaration;
+  /**
+   * The program's root, then each command of `path`.
+   */
+  readonly commands: readonly [CommandDeclaration, ...CommandDeclaration[]];
   /**
    * The parameters the command's action receives.
    */
@@ -23,19 +38,9 @@ interface ResolvedInvocation {
    * declaring one.
    */
   readonly describe?: FailureDescriber;
-  /**
-   * Whether a run may chain the invocation with others: neither a forwarding
-   * command nor below a command declaring itself unchainable.
-   */
-  readonly chainable: boolean;
-  readonly runOptions: RunOptionValues;
-  /**
-   * The values given to the options of extensions, by option key.
-   */
-  readonly values: Readonly<Record<string, unknown>>;
 }
 
-interface ResolvedTakeOver {
+interface ResolvedTakeOver extends ResolvedOptions {
   readonly kind: "takeOver";
   readonly path: CommandPath;
   /**
@@ -43,14 +48,9 @@ interface ResolvedTakeOver {
    */
   readonly extension: ExtensionDeclaration;
   readonly request: TakeOverRequest;
-  readonly runOptions: RunOptionValues;
-  /**
-   * The values given to the options of extensions, by option key.
-   */
-  readonly values: Readonly<Record<string, unknown>>;
 }
 
-interface ResolutionFailure {
+interface ResolutionFailure extends ResolvedOptions {
   readonly kind: "failure";
   /**
    * The path as far as it resolved.
@@ -66,11 +66,6 @@ interface ResolutionFailure {
    * declaring one prints for.
    */
   readonly scenario?: string;
-  readonly runOptions: RunOptionValues;
-  /**
-   * The values given to the options of extensions, by option key.
-   */
-  readonly values: Readonly<Record<string, unknown>>;
 }
 
 /**

@@ -11,7 +11,7 @@ import {
   type RunSlot,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
-import { defaultExtensions } from "#nexus/program-extensions";
+import { chainNotes, defaultExtensions } from "#nexus/program-extensions";
 import { scenarioOutput } from "#nexus/scenarios";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import type { ReportEntry } from "#nexus/reports";
@@ -91,6 +91,7 @@ describe("runProgram", () => {
   test("leads its error with the explanation it is given", async () => {
     await runProgram(createProgram(), {
       output: getReporter().output,
+      extensions: defaultExtensions,
       argv: ["node", "program", "failing"],
       explain: () => {
         return "the fix";
@@ -142,6 +143,7 @@ describe("runProgram", () => {
     test("still prints the original messages with --debug", async () => {
       await runProgram(createDescribedProgram(), {
         output: getReporter().output,
+        extensions: defaultExtensions,
         argv: ["node", "described", "--debug", "group", "program", "failing"],
       });
 
@@ -172,6 +174,7 @@ describe("runProgram", () => {
 
     await runProgram(createProgram(), {
       output: getReporter().output,
+      extensions: defaultExtensions,
       argv: ["node", "program", "nope"],
       onError,
     });
@@ -194,6 +197,7 @@ describe("runProgram", () => {
 
     await runProgram(createProgram(), {
       output: getReporter().output,
+      extensions: defaultExtensions,
       argv: ["node", "program", "failing"],
       onError(_error, failure) {
         ({ path } = failure);
@@ -287,6 +291,7 @@ describe("runProgram", () => {
 
     await runProgram(program(), {
       output: scenarioOutput(),
+      extensions: defaultExtensions,
       argv: ["node", "program", "progress"],
     });
 
@@ -294,6 +299,7 @@ describe("runProgram", () => {
 
     await runProgram(program(), {
       output: scenarioOutput(),
+      extensions: defaultExtensions,
       argv: ["node", "program", "progress", "--verbose"],
     });
 
@@ -326,6 +332,7 @@ describe("runProgram", () => {
 
     await runProgram(program, {
       output: scenarioOutput(),
+      extensions: defaultExtensions,
       argv: [
         "node",
         "program",
@@ -460,7 +467,7 @@ describe("runProgram", () => {
             }),
             command({
               name: "hook",
-              chainable: false,
+              annotations: [chainNotes({ chainable: false })],
               subcommands: [command({ name: "event", action: event })],
             }),
             command({
@@ -649,7 +656,11 @@ describe("runProgram", () => {
         "--next",
         "hook",
         "event",
+        "--next",
+        "--help",
       );
+
+      expect(printed()).toContain("invocation 4: help cannot be chained");
 
       expect(printed()).toContain("invocation 2: unknown option '--text'");
 
@@ -674,13 +685,14 @@ describe("runProgram", () => {
 
       await runProgram(declared, {
         output: getReporter().output,
+        extensions: defaultExtensions,
         argv: ["node", "program"],
         onError,
       });
 
       expect(onError).toHaveBeenCalledWith(
         new TypeError(
-          "The program command declares the --next option, which nexus reserves to separate invocations",
+          "The program command and the chain extension both declare the --next option",
         ),
         {
           args: [],

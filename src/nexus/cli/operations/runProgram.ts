@@ -1,27 +1,25 @@
-import { keys } from "@auaust/toolkit/object";
-
-import { runPhases, verbosityFlags } from "#nexus/cli/constants";
+import { runPhases } from "#nexus/cli/constants";
 import { createPendingReporter } from "#nexus/cli/factories/createPendingReporter.ts";
 import { dropClosedOutput } from "#nexus/cli/operations/dropClosedOutput.ts";
 import { executeProgram } from "#nexus/cli/operations/executeProgram.ts";
 import { isDebugEnvironment } from "#nexus/cli/operations/isDebugEnvironment.ts";
 import { reportCommandError } from "#nexus/cli/operations/reportCommandError.ts";
 import { resolveRun } from "#nexus/cli/operations/resolveRun.ts";
+import { runEngine } from "#nexus/cli/operations/runEngine.ts";
 import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import { createRun } from "#nexus/cli/utils/createRun.ts";
 import { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
-import { timingsEntry } from "#nexus/cli/utils/timingsEntry.ts";
+import { isFailingExitCode } from "#nexus/cli/utils/isFailingExitCode.ts";
+import { readPrinters } from "#nexus/cli/utils/readPrinters.ts";
 import { toDebugVariable } from "#nexus/cli/utils/toDebugVariable.ts";
 import type {
   CommandPath,
   FailureDescriber,
   ProgramDeclaration,
-  Resolution,
   RunContext,
-  RunOptionValues,
   RunResolution,
   RunSettings,
-  VerbosityFlag,
+  WrapRequest,
 } from "#nexus/cli/types";
 import type { Reporter, Verbosity } from "#nexus/reports";
 import type { OpenOutput, Output, ScenarioPrinters } from "#nexus/scenarios";
@@ -32,7 +30,7 @@ function readProcessStart(): number {
   return 0;
 }
 
-function readRunTimings(
+function readRunPhases(
   startup: PerformanceMeasure,
   started: number,
 ): PerformanceEntry[] {
@@ -46,27 +44,6 @@ function readRunTimings(
 
 function readScenario(resolution: RunResolution): string | undefined {
   return resolution.kind === "takeOver" ? undefined : resolution.scenario;
-}
-
-function readPrinters(resolution: RunResolution): ScenarioPrinters | undefined {
-  return resolution.kind === "invocation" &&
-    resolution.declaration.kind === "parsing"
-    ? resolution.declaration.printers
-    : undefined;
-}
-
-function isFailingExitCode(code: typeof process.exitCode): boolean {
-  return code != null && Number(code) !== 0;
-}
-
-function describeStop(position: number, total: number): string {
-  const skipped = position + 1 === total
-    ? `invocation ${total}`
-    : `invocations ${position + 1} to ${total}`;
-
-  return position === total
-    ? `invocation ${position} failed`
-    : `invocation ${position} failed; ${skipped} did not run`;
 }
 
 async function settleFailureDebug(
@@ -121,6 +98,7 @@ function reportFailure(
     reporter: Reporter;
     debug: boolean;
     debugVariable: string;
+    debugOption: string | undefined;
     explain: ((error: unknown) => string | undefined) | undefined;
     describe: FailureDescriber | undefined;
   },
@@ -136,9 +114,9 @@ function reportFailure(
 
 /**
  * Runs `program` on `argv`, the process's by default, within its run context,
- * printing through `output` for the run's scenario at the verbosity its run
- * options set, else `debug` when `<ROOT>_DEBUG` is `1` or `true` or once a
- * consumer calls the run's `enableDebug`. A failure sets exit code 1.
+ * printing through `output` for the run's scenario at the verbosity its extensions
+ * set, else `debug` when `<ROOT>_DEBUG` is `1` or `true` or once a consumer calls
+ * the run's `enableDebug`. A failure sets exit code 1.
  */
 export async function runProgram(
   program: ProgramDeclaration,
@@ -165,14 +143,18 @@ export async function runProgram(
 
   const debugVariable = toDebugVariable(program.root.name);
 
-  let flag: VerbosityFlag | undefined;
+  const debugOption = extensions.find(({ set }) => {
+    return set?.debugOption !== undefined;
+  })?.set?.debugOption;
 
-  let unflagged: Verbosity = isDebugEnvironment(debugVariable)
+  let set: Verbosity | undefined;
+
+  let unset: Verbosity = isDebugEnvironment(debugVariable)
     ? "debug"
     : "default";
 
   function getVerbosity(): Verbosity {
-    return flag === undefined ? unflagged : verbosityFlags[flag];
+    return set ?? unset;
   }
 
   const args = argv.slice(2);
@@ -183,7 +165,9 @@ export async function runProgram(
 
   let opened: OpenOutput | undefined;
 
-  let timed = false;
+  let given: ReadonlySet<string> = new Set();
+
+  let failed = false;
 
   let describe: FailureDescriber | undefined;
 
@@ -204,45 +188,60 @@ export async function runProgram(
     return opened;
   }
 
-  function setRunOptions(runOptions: RunOptionValues) {
-    flag = keys(verbosityFlags)
-      .filter((name) => {
-        return runOptions[name] === true;
-      })
-      .at(-1);
-
-    timed = runOptions.timings === true;
+  function isTriggered({ options }: { readonly options: readonly string[] }) {
+    return options.some((name) => given.has(name));
   }
 
-  async function createSegment(
-    session: OpenOutput,
-    invocation: Resolution,
-  ): Promise<{ reporter: Reporter; start(): void }> {
-    let started = performance.now();
+  async function applySets({
+    values,
+  }: RunResolution): Promise<string | undefined> {
+    let scenario: string | undefined;
 
-    function start() {
-      started = performance.now();
+    for (const { set: declared } of extensions) {
+      if (declared !== undefined && isTriggered(declared)) {
+        await runEngine(declared.engine, {
+          values,
+          setVerbosity(verbosity) {
+            set = verbosity;
+          },
+          setScenario(name) {
+            scenario = name;
+          },
+        });
+      }
     }
 
-    const reporter = await session.fork({
-      printers: readPrinters(invocation),
-      readStart: () => started,
-    });
-
-    return { reporter, start };
+    return scenario;
   }
 
   function enableDebug() {
-    unflagged = "debug";
+    unset = "debug";
   }
 
-  function reportTimings() {
-    const entry = timingsEntry(readRunTimings(startup, started));
+  async function applyWraps(): Promise<void> {
+    const wraps = extensions.flatMap(({ wrap }) => {
+      return wrap !== undefined &&
+        (isTriggered(wrap) || wrap.verbosity === getVerbosity())
+        ? wrap
+        : [];
+    });
 
-    if (timed && opened !== undefined && getVerbosity() !== "silent") {
-      opened.print(entry);
-    } else {
-      runReporter.debug(entry);
+    if (wraps.length === 0) {
+      return;
+    }
+
+    const request: WrapRequest = {
+      phases: readRunPhases(startup, started),
+      failed: failed || isFailingExitCode(process.exitCode),
+      print(entry, kind) {
+        if (getVerbosity() !== "silent") {
+          opened?.print(entry, kind);
+        }
+      },
+    };
+
+    for (const { engine } of wraps) {
+      await runEngine(engine, request);
     }
   }
 
@@ -254,52 +253,6 @@ export async function runProgram(
     run: createRun({ reporter: runReporter, enableDebug }),
   };
 
-  async function runChain(
-    session: OpenOutput,
-    invocations: Extract<RunResolution, { kind: "chain" }>["invocations"],
-  ): Promise<void> {
-    const segments = await Promise.all(
-      invocations.map(async (invocation) => {
-        return {
-          invocation,
-          ...(await createSegment(session, invocation)),
-        };
-      }),
-    );
-
-    for (const [index, { invocation, reporter, start }] of segments.entries()) {
-      const position = index + 1;
-
-      start();
-
-      describe = invocation.describe;
-
-      try {
-        await withRunContext({ ...runScope, reporter }, () => {
-          return executeProgram(program, invocation, {
-            output,
-            extensions,
-            scope: `invocation ${position}`,
-          });
-        });
-      } catch (error) {
-        if (!runSignal.aborted) {
-          runReporter.warn(describeStop(position, invocations.length));
-        }
-
-        throw error;
-      }
-
-      if (isFailingExitCode(process.exitCode)) {
-        return void runReporter.warn(
-          describeStop(position, invocations.length),
-        );
-      }
-    }
-
-    runReporter.complete(`${invocations.length} invocations completed`);
-  }
-
   try {
     await withRunContext(runScope, async () => {
       const resolution = await resolveRun(program, args, {
@@ -309,10 +262,16 @@ export async function runProgram(
 
       path = resolution.path;
 
-      setRunOptions(resolution.runOptions);
+      given = new Set(
+        [...resolution.given.keys()].map(({ name }) => {
+          return name;
+        }),
+      );
+
+      const scenario = await applySets(resolution);
 
       const session = await open({
-        scenario: resolution.runOptions.output ?? readScenario(resolution),
+        scenario: scenario ?? readScenario(resolution),
         printers: readPrinters(resolution),
       });
 
@@ -320,11 +279,26 @@ export async function runProgram(
         describe = resolution.describe;
       }
 
-      await (resolution.kind === "chain"
-        ? runChain(session, resolution.invocations)
-        : executeProgram(program, resolution, { output, extensions }));
+      if (resolution.kind !== "chain") {
+        return executeProgram(program, resolution, { output, extensions });
+      }
+
+      const { runChain } = await import("#nexus/cli/operations/runChain.ts");
+
+      await runChain(program, resolution.invocations, {
+        session,
+        context: runScope,
+        settings: { output, extensions },
+        enter(invocation) {
+          describe = invocation.kind === "invocation"
+            ? invocation.describe
+            : undefined;
+        },
+      });
     });
   } catch (error) {
+    failed = true;
+
     if (runSignal.aborted) {
       return void opened?.finish();
     }
@@ -335,8 +309,8 @@ export async function runProgram(
 
     async function report(): Promise<void> {
       if (
-        flag === undefined &&
-        unflagged !== "debug" &&
+        set === undefined &&
+        unset !== "debug" &&
         !isCommandUsageError(error)
       ) {
         await settleFailureDebug(resolveDebug, runScope);
@@ -346,6 +320,7 @@ export async function runProgram(
         reporter: runReporter,
         debug: getVerbosity() === "debug",
         debugVariable,
+        debugOption,
         explain,
         describe,
       });
@@ -364,7 +339,7 @@ export async function runProgram(
   }
 
   if (!runSignal.aborted) {
-    reportTimings();
+    await applyWraps();
   }
 
   opened?.finish();

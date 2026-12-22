@@ -7,6 +7,7 @@ import {
   runProgram,
   type ProgramDeclaration,
 } from "#nexus/cli";
+import { defaultExtensions } from "#nexus/program-extensions";
 import { loadConfig, type LoadedConfig } from "#project/config";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -88,6 +89,7 @@ function createSyncProgram() {
 function run(declared: ProgramDeclaration, ...args: string[]) {
   return runProgram(declared, {
     output: getReporter().output,
+    extensions: defaultExtensions,
     argv: ["node", "program", ...args],
     resolveDebug: resolveRunDebug,
   });
@@ -108,6 +110,7 @@ async function loadFreshRun() {
   return (declared: ProgramDeclaration, ...args: string[]) => {
     return runFresh(declared, {
       output: getReporter().output,
+      extensions: defaultExtensions,
       argv: ["node", "program", ...args],
       resolveDebug: resolveFresh,
     });

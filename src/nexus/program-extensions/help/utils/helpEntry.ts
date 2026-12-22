@@ -74,7 +74,7 @@ function afterRows({ after }: HelpFacts, depth: number): TableRow[] {
 }
 
 function describeTitle(
-  { paths, usage, description, kind, chainable }: HelpListing,
+  { paths, usage, description, kind, remarks }: HelpListing,
   program: string,
 ): ReportSpan[] {
   const named = paths.map((path) => {
@@ -93,12 +93,9 @@ function describeTitle(
             "(passes every argument after its name as given, --help included; takes no run options and never chains)",
           ),
         ]
-      : chainable
-        ? []
-        : [
-            "  ",
-            styled("muted", "(never chains, nor does any command below it)"),
-          ],
+      : remarks.flatMap((remark) => {
+          return ["  ", styled("muted", `(${remark})`)];
+        }),
   );
 }
 

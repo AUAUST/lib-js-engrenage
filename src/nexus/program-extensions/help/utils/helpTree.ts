@@ -169,7 +169,7 @@ function mountNode({ paths, description = "", ...facts }: HelpMount): TreeNode {
   };
 }
 
-function describeChaining({ kind, chainable }: HelpListing): ReportSpan[][] {
+function describeRemarks({ kind, remarks }: HelpListing): ReportSpan[][] {
   if (kind === "forwarding") {
     return [
       [
@@ -181,9 +181,9 @@ function describeChaining({ kind, chainable }: HelpListing): ReportSpan[][] {
     ];
   }
 
-  return chainable
-    ? []
-    : [[styled("muted", "never chains, nor does any command below it")]];
+  return remarks.map((remark) => {
+    return [styled("muted", remark)];
+  });
 }
 
 function runOptionsNode(
@@ -247,7 +247,7 @@ function listingNode(
         [usage],
         describeConsider(listing.consider),
         describeAliases(listing.aliases),
-        describeChaining(listing),
+        describeRemarks(listing),
         note !== undefined && [[note]],
       ),
     ),

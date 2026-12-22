@@ -1,4 +1,5 @@
 import { argument, command, extension, option } from "#nexus/cli";
+import { chainNotes } from "#nexus/program-extensions/chain";
 
 /**
  * The extension printing the contract of commands: on `--help`, through the
@@ -30,7 +31,7 @@ export const help = extension({
         variadic: true,
       }),
     ],
-    chainable: false,
+    annotations: [chainNotes({ chainable: false })],
     action() {
       return import("#nexus/program-extensions/help/operations/printPathHelp.ts");
     },

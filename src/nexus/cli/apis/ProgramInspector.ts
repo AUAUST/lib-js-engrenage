@@ -4,6 +4,7 @@ import type {
   ArgumentDeclaration,
   CommandDeclaration,
   CommandPath,
+  CommandRemark,
   LoadedDeclarations,
   OptionDeclaration,
   ParsingCommandDeclaration,
@@ -19,18 +20,18 @@ export interface ProgramInspector extends CommandLookup {
    */
   readonly root: CommandDeclaration;
   /**
-   * The options every command but a forwarding one accepts, each extension's
-   * after the core's.
+   * The options every command but a forwarding one accepts, separators included,
+   * in the order of the extensions declaring them.
    */
   readonly options: readonly OptionDeclaration[];
-  /**
-   * The bare argument chaining invocations, described as an option.
-   */
-  readonly separator: OptionDeclaration;
   /**
    * The values given to the extensions' options, by option key.
    */
   readonly values: Readonly<Record<string, unknown>>;
+  /**
+   * What each extension stating something of `command` states.
+   */
+  remark(command: CommandDeclaration): readonly CommandRemark[];
   /**
    * The usage error for `name`, which `declaration` at `path` from the
    * program's name does not provide, suggesting the closest name, named in

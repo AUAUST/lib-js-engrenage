@@ -1,5 +1,6 @@
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 import type { ExtensionDeclaration } from "#nexus/cli/types/ExtensionDeclaration.ts";
+import type { ExtensionSplit } from "#nexus/cli/types/ExtensionSplit.ts";
 import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
 
 /**
@@ -19,4 +20,8 @@ export interface ComposedProgram {
    * The options triggering a take over.
    */
   readonly triggers: ReadonlySet<OptionDeclaration>;
+  /**
+   * The options whose bare flag separates invocations, with what splits on it.
+   */
+  readonly separators: ReadonlyMap<OptionDeclaration, ExtensionSplit>;
 }

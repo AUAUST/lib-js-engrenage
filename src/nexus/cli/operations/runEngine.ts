@@ -1,7 +1,7 @@
 import { isFunction } from "@auaust/toolkit";
 
 import { loadLazy } from "#foundation/modules";
-import type { ExtensionTakeOver, TakeOverRequest } from "#nexus/cli/types";
+import type { Lazy } from "#nexus/cli/types";
 
 /**
  * Calls `engine` with `request`; when it returns a function, or a module exporting
@@ -9,9 +9,9 @@ import type { ExtensionTakeOver, TakeOverRequest } from "#nexus/cli/types";
  *
  * @throws {unknown} What the engine throws.
  */
-export async function takeOver(
-  { engine }: ExtensionTakeOver,
-  request: TakeOverRequest,
+export async function runEngine<Request>(
+  engine: Lazy<(request: Request) => unknown, [request: Request]>,
+  request: Request,
 ): Promise<void> {
   const returned: unknown = await (isFunction(engine)
     ? engine(request)

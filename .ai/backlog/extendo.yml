@@ -79,3 +79,12 @@ entries:
     leads:
       - "`backlog list coding-style --output json` printed nodes holding only label and children; the human tree showed each ID as a tag (run 2026-12-03)"
     created: 2026-12-03T18:39:56Z
+  - id: BL-faa82f
+    title: An extension's repeatable option given twice in one invocation fails as disagreeing
+    sites:
+      - src/nexus/cli/operations/parseCommandTokens.ts
+    why: the parser compares run option values by identity, and a repeatable one gathers a new list
+    done: an extension option declared multiple gathers its values
+    facts:
+      - No extension engrenage ships declares a repeatable option commands parse (src/nexus/program-extensions).
+    created: 2026-12-22T01:18:02Z

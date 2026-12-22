@@ -5,7 +5,6 @@ import {
   program,
   reportCommandError,
   resolveInvocation,
-  splitInvocations,
   toDebugVariable,
   type CommandDeclaration,
   type CommandPath,
@@ -14,7 +13,7 @@ import {
   type ResolutionSettings,
   type RunFailure,
 } from "#nexus/cli";
-import { defaultExtensions } from "#nexus/program-extensions";
+import { defaultExtensions, splitInvocations } from "#nexus/program-extensions";
 import { scenarioOutput, type Output } from "#nexus/scenarios";
 import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
@@ -46,6 +45,7 @@ async function reportLoadFailure(
     reporter,
     debug,
     debugVariable,
+    debugOption: "debug",
     explanation,
   });
 

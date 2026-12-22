@@ -14,10 +14,10 @@ export interface HelpListing extends HelpFacts {
    */
   readonly usage: string;
   /**
-   * Whether a run may chain the command through `--next`: not when forwarding or
-   * below a command declaring itself unchainable.
+   * What the run's extensions state of the command, their data beside
+   * these fields.
    */
-  readonly chainable: boolean;
+  readonly remarks: readonly string[];
   /**
    * Whether the command is plumbing, declared so or below a plumbing command.
    */

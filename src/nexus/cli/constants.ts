@@ -1,5 +1,3 @@
-import type { Verbosity } from "#nexus/reports";
-
 /**
  * The version of what copies of the library running in one process share: only
  * a change adding optional members keeps it.
@@ -17,21 +15,6 @@ export const runContextsKey = Symbol.for("@auaust/extendo/run-contexts");
  * every protocol version.
  */
 export const usageErrorKey = Symbol.for("@auaust/extendo/usage-error");
-
-/**
- * The bare argument splitting a run into chained invocations.
- */
-export const invocationSeparator = "--next";
-
-/**
- * The verbosity each run option flag sets, by flag name.
- */
-export const verbosityFlags = {
-  silent: "silent",
-  quiet: "important",
-  verbose: "info",
-  debug: "debug",
-} as const satisfies Record<string, Verbosity>;
 
 /**
  * The names a run measures its phases under in the performance timeline.
