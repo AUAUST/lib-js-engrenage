@@ -5,7 +5,7 @@ import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues
 import { formatUncitableCitations } from "#metalbrain/records/utils/formatUncitableCitations.ts";
 import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 import { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordDocument,
   RecordKind,

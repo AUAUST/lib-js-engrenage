@@ -1,6 +1,6 @@
 import { readdir } from "node:fs/promises";
 
-import { isMissingError } from "#foundation/filesystem";
+import { isMissingError } from "#metalbrain/files";
 import type { Directory } from "#types";
 
 export async function listAgentSessions(

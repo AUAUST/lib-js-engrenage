@@ -15,8 +15,8 @@ import {
 } from "#metalbrain/runtimes/constants";
 import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks.ts";
 import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
-import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
+import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type {
   Agent,

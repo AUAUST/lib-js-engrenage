@@ -2,7 +2,7 @@ import { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
 import { formatUncitableCitations } from "#metalbrain/records/utils/formatUncitableCitations.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
 import { toRecordItems } from "#metalbrain/records/utils/toRecordItems.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { CitationPolicy } from "#metalbrain/records/ports";
 import type { RecordKind } from "#metalbrain/records/types";
 

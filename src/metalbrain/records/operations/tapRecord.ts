@@ -3,7 +3,7 @@ import { defined } from "@auaust/toolkit/object";
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
 import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind, RecordWriteOptions } from "#metalbrain/records/types";
 
 /**

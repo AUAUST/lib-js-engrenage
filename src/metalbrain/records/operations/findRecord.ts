@@ -4,7 +4,7 @@ import { isMap } from "yaml";
 import { readRecordDocument } from "#metalbrain/records/operations/readRecordDocument.ts";
 import { readRecordIndex } from "#metalbrain/records/operations/readRecordIndex.ts";
 import { parseRecordId } from "#metalbrain/records/utils/parseRecordId.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind } from "#metalbrain/records/types";
 
 const entrySchema = record(string(), unknown());

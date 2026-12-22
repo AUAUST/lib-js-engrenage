@@ -1,6 +1,6 @@
 import { resolveModulePath } from "exsolve";
 
-import { pathExists } from "#foundation/filesystem";
+import { pathExists } from "#metalbrain/files";
 import type { Directory, File } from "#types";
 
 function isRelative(reference: string): boolean {

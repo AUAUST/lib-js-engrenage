@@ -8,7 +8,7 @@ import { appendRecordTaps } from "#metalbrain/records/utils/appendRecordTaps.ts"
 import { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind, RecordWriteOptions } from "#metalbrain/records/types";
 
 /**

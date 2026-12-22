@@ -3,7 +3,7 @@ import { values } from "@auaust/toolkit/object";
 import { attributionRules } from "#metalbrain/instructions/constants";
 import { getRuleReferences } from "#metalbrain/instructions/operations/getRuleReferences.ts";
 import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { FragmentRenderer } from "#metalbrain/instructions/ports";
 import type { InstructionRegistry } from "#metalbrain/instructions/types";
 

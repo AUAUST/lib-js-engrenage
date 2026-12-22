@@ -10,8 +10,8 @@ import {
 import { metalbrain } from "#metalbrain/instructions/constants";
 import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
-import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
+import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type {
   ResolvedAgents,

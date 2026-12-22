@@ -2,7 +2,7 @@ import { isString } from "@auaust/toolkit";
 
 import { recurringEntryCount } from "#metalbrain/records/constants";
 import { listRecords } from "#metalbrain/records/operations/listRecords.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind } from "#metalbrain/records/types";
 
 /**

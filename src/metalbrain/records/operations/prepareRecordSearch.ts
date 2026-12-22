@@ -6,7 +6,7 @@ import {
   type PreparedDocuments,
 } from "#foundation/matching";
 import { listRecords } from "#metalbrain/records/operations/listRecords.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordKind,
   RecordPeriod,

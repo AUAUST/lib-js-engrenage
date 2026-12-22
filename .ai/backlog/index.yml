@@ -395,7 +395,6 @@ package-json:
     - BL-4aefd0
     - BL-008270
     - BL-bc6242
-    - BL-47c5dc
 pnpm:
   purpose: pnpm integration and package-manager scripts.
   entries:
@@ -421,7 +420,6 @@ processes:
   purpose: Spawned processes, binary and module resolution.
   entries:
     - BL-41f6f8
-    - BL-77fd05
     - BL-c763c2
 readme:
   purpose: Project README content, deferred until the API stops breaking at every release.

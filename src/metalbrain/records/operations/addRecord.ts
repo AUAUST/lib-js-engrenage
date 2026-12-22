@@ -6,7 +6,7 @@ import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordInde
 import { appendRecordEntry } from "#metalbrain/records/utils/appendRecordEntry.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
 import { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordKind,
   RecordValues,

@@ -1,7 +1,7 @@
 import { findRecord } from "#metalbrain/records/operations/findRecord.ts";
 import { removeRecordEntry } from "#metalbrain/records/operations/removeRecordEntry.ts";
 import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind } from "#metalbrain/records/types";
 
 /**

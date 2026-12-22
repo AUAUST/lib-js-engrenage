@@ -7,7 +7,7 @@ import {
   recordIndexName,
 } from "#metalbrain/records/constants";
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { GroupedRecordKind } from "#metalbrain/records/types";
 import type { File } from "#types";
 

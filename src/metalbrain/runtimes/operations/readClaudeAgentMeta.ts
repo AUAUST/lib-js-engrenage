@@ -10,9 +10,9 @@ import {
   type InferOutput,
 } from "valibot";
 
-import { readTextFile } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
+import { readTextFile } from "#metalbrain/files";
 import type { File } from "#types";
 
 const transcriptExtension = ".jsonl";

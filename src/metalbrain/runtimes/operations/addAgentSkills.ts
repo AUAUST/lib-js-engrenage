@@ -1,6 +1,6 @@
 import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
-import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   FragmentRenderer,
   InstructionRegistry,

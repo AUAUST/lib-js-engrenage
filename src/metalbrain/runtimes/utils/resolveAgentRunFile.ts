@@ -1,4 +1,4 @@
-import { resolveWithin } from "#foundation/filesystem";
+import { resolveWithin } from "#metalbrain/files";
 import { agentRunExtensions } from "#metalbrain/runtimes/constants";
 import type { AgentRunState } from "#metalbrain/runtimes/types";
 import type { Directory, File } from "#types";

@@ -3,7 +3,7 @@ import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordD
 import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
 import { sortRecordEntryNode } from "#metalbrain/records/utils/sortRecordEntryNode.ts";
 import { toRecordValue } from "#metalbrain/records/utils/toRecordValue.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordChanges,
   RecordKind,

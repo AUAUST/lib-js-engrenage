@@ -1,6 +1,6 @@
 import { rm } from "node:fs/promises";
 
-import { resolveWithin } from "#foundation/filesystem";
+import { resolveWithin } from "#metalbrain/files";
 import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeAgentMeta.ts";
 import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
 import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";

@@ -145,6 +145,8 @@
     "#metalbrain/facts": "./src/metalbrain/facts/index.ts",
     "#metalbrain/facts/constants": "./src/metalbrain/facts/constants.ts",
     "#metalbrain/facts/types": "./src/metalbrain/facts/types/index.ts",
+    "#metalbrain/files": "./src/metalbrain/files/index.ts",
+    "#metalbrain/files/ports": "./src/metalbrain/files/ports/index.ts",
     "#metalbrain/instructions": "./src/metalbrain/instructions/index.ts",
     "#metalbrain/instructions/builtins": "./src/metalbrain/instructions/builtins/index.ts",
     "#metalbrain/instructions/builtins/constants": "./src/metalbrain/instructions/builtins/constants.ts",

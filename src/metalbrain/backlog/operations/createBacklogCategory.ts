@@ -1,6 +1,6 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import { createRecordGroup } from "#metalbrain/records";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { File } from "#types";
 
 /**

@@ -10,7 +10,7 @@ import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordInde
 import { formatSchemaIssues } from "#metalbrain/records/utils/formatSchemaIssues.ts";
 import { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";
 import { throwViolations } from "#metalbrain/records/utils/throwViolations.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { GroupedRecordKind } from "#metalbrain/records/types";
 import type { File } from "#types";
 

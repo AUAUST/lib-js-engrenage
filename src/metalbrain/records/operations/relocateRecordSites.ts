@@ -7,7 +7,7 @@ import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroup
 import { writeRecordDocument } from "#metalbrain/records/operations/writeRecordDocument.ts";
 import { writeRecordIndex } from "#metalbrain/records/operations/writeRecordIndex.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordKind,
   RecordSiteRelocation,

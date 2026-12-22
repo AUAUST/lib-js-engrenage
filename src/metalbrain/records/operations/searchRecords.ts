@@ -5,7 +5,7 @@ import {
   type QueryNode,
 } from "#foundation/matching";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordKind,
   RecordPeriod,

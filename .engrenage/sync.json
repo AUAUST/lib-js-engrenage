@@ -103,6 +103,8 @@
     "#metalbrain/facts",
     "#metalbrain/facts/constants",
     "#metalbrain/facts/types",
+    "#metalbrain/files",
+    "#metalbrain/files/ports",
     "#metalbrain/instructions",
     "#metalbrain/instructions/builtins",
     "#metalbrain/instructions/builtins/constants",

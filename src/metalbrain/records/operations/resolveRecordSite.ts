@@ -8,7 +8,7 @@ import {
 import { describeThrown } from "#foundation/thrown";
 import { namesEntry } from "#metalbrain/records/operations/namesEntry.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { CitationPolicy } from "#metalbrain/records/ports";
 
 const forms = "`<path>`, `<path>:<line>`, `<path>:<start>-<end>`, any issue reference, such as `<n>`, `<repo>.<n>` or `<owner>/<repo>#<n>`, or `<owner>/<repo>` or its GitHub URL";

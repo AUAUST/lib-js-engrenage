@@ -6,7 +6,7 @@ import {
   findSimilarRecords,
   type RecordKind,
 } from "#metalbrain/records";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 
 /**
  * The lines listing the entries of `kind` similar to its entry `id`, as

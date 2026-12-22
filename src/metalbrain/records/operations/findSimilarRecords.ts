@@ -9,7 +9,7 @@ import {
 } from "#metalbrain/records/constants";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
 import { splitRecordSite } from "#metalbrain/records/utils/splitRecordSite.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   RecordKind,
   SearchedRecord,

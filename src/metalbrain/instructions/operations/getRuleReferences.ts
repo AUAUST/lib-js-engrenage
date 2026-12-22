@@ -2,7 +2,7 @@ import { assemble } from "@auaust/toolkit/array";
 
 import { rulesDirectory } from "#metalbrain/instructions/constants";
 import { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { File } from "#types";
 
 /**

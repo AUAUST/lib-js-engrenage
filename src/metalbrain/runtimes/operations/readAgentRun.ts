@@ -1,4 +1,4 @@
-import { readTextFile } from "#foundation/filesystem";
+import { readTextFile } from "#metalbrain/files";
 import { parseAgentRun } from "#metalbrain/runtimes/utils/parseAgentRun.ts";
 import type { AgentRun } from "#metalbrain/runtimes/types";
 import type { File } from "#types";

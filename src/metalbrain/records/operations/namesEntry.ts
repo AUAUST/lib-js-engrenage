@@ -1,4 +1,4 @@
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 
 /**
  * Whether `path` names an existing file or directory; one the filesystem

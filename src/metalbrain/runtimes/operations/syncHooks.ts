@@ -12,7 +12,7 @@ import { emptyObjectFile } from "#foundation/json/constants";
 import { validate } from "#foundation/options";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { HookDefinition, HookRoots } from "#metalbrain/runtimes/types";
 import type { File } from "#types";
 

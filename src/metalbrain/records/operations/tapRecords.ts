@@ -4,7 +4,7 @@ import { findRecords } from "#metalbrain/records/operations/findRecords.ts";
 import { tapRecord } from "#metalbrain/records/operations/tapRecord.ts";
 import { checkTapNote } from "#metalbrain/records/utils/checkTapNote.ts";
 import { formatRecordTime } from "#metalbrain/records/utils/formatRecordTime.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type {
   LocatedRecord,
   RecordKind,

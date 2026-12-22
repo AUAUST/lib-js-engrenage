@@ -2,7 +2,7 @@ import { readRecordGroup } from "#metalbrain/records/operations/readRecordGroup.
 import { readRecordGroups } from "#metalbrain/records/operations/readRecordGroups.ts";
 import { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
 import { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { RecordKind, RecordPeriod } from "#metalbrain/records/types";
 
 /**

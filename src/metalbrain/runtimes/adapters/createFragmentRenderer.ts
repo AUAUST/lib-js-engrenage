@@ -10,8 +10,8 @@ import {
 } from "#metalbrain/instructions";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
-import type { Filesystem } from "#foundation/filesystem";
 import type { MetalbrainFacts } from "#metalbrain/facts";
+import type { Filesystem } from "#metalbrain/files";
 import type { BlockFillers, File } from "#types";
 
 function createAgentLimitsFiller(
