@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { looseObject, string } from "valibot";
@@ -5,7 +6,8 @@ import { looseObject, string } from "valibot";
 import { entries, keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { isMissingError, readJsonFile } from "#foundation/filesystem";
+import { isMissingError } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { checkBuildSources } from "#project/build";
 import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
@@ -22,7 +24,9 @@ async function readInstalledVersion(root: Directory, name: string) {
   const path = join(root, modulesDirectory, name, packageJsonFile);
 
   try {
-    return validate(versionSchema, await readJsonFile(path), path).version;
+    const content = await readFile(path, "utf-8");
+
+    return validate(versionSchema, parseJson(content, path), path).version;
   } catch (error) {
     if (isMissingError(error)) {
       return;

@@ -1,10 +1,11 @@
-import { realpath } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import { join } from "node:path";
 
 import { looseObject, optional, record, string } from "valibot";
 
 import { packageJsonFile } from "#constants";
-import { pathExists, readJsonFile, resolve } from "#foundation/filesystem";
+import { pathExists, resolve } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { findRegisteredRepository } from "#foundation/references";
 import { readOriginRepository } from "#tools/github";
@@ -26,10 +27,12 @@ const consumerSchema = looseObject({
 async function isDependency(root: Directory, name: string) {
   const path = join(root, packageJsonFile);
 
+  const content = await readFile(path, "utf-8");
+
   const {
     dependencies,
     devDependencies,
-  } = validate(consumerSchema, await readJsonFile(path), path);
+  } = validate(consumerSchema, parseJson(content, path), path);
 
   return (
     dependencies?.[name] !== undefined || devDependencies?.[name] !== undefined

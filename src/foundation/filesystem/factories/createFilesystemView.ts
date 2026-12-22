@@ -6,14 +6,13 @@ import { freeze } from "@auaust/toolkit/object";
 import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
 import { resolveWithin } from "#foundation/filesystem/utils/resolveWithin.ts";
 import type { Filesystem } from "#foundation/filesystem/apis";
-import type { FileFormatter } from "#foundation/filesystem/types";
 import type { Directory, File, Files, Glob, Globs, SyncResults } from "#types";
 
 // @debt the caller must pass `filesystem`'s own root as `root`: `Filesystem` exposes no root to derive it from
 /**
  * A `Filesystem` resolving paths against `directory` and staging into
- * `filesystem`, whose paths resolve against `root`. Its `format`, `changes`,
- * `discard` and `flush` are `filesystem`'s, covering every change staged there.
+ * `filesystem`, whose paths resolve against `root`. Its `changes`, `discard` and
+ * `flush` are `filesystem`'s, covering every change staged there.
  */
 export function createFilesystemView(
   filesystem: Filesystem,
@@ -98,10 +97,6 @@ export function createFilesystemView(
     return unscope(found);
   }
 
-  function format(formatter: FileFormatter): Promise<void> {
-    return filesystem.format(formatter);
-  }
-
   function changes(): SyncResults {
     return filesystem.changes();
   }
@@ -123,7 +118,6 @@ export function createFilesystemView(
     glob,
     hasFile,
     list,
-    format,
     changes,
     discard,
     flush,

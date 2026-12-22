@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import { array, parse, record, strictObject, string } from "valibot";
 
 import { freeze, getOwn, mapValues, values } from "@auaust/toolkit/object";
@@ -5,7 +7,7 @@ import { freeze, getOwn, mapValues, values } from "@auaust/toolkit/object";
 import { effectGlobalsSchema } from "#batiment/effects";
 import { engrenage } from "#constants";
 import { resolveDataFile } from "#foundation/data";
-import { readJsonFile } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
 import type { EnvironmentGlobals } from "#project/environments/types";
@@ -24,17 +26,23 @@ const shippedGlobalsSchema = strictObject({
   }),
 });
 
+async function readShippedGlobals() {
+  const file = resolveDataFile(`${engrenage}/effects/globals.json`);
+
+  const content = await readFile(file, "utf-8");
+
+  return parse(shippedGlobalsSchema, parseJson(content, file));
+}
+
 export const environmentGlobalsSection = declareSection({
   async resolve(
     _input,
     config: ConfigResolver,
   ): Promise<Readonly<Record<string, EnvironmentGlobals>>> {
-    const [execution, shipped] = await Promise.all([
+    const [execution, { apis, hosts }] = await Promise.all([
       config.resolve("environments.execution"),
-      readJsonFile(resolveDataFile(`${engrenage}/effects/globals.json`)),
+      readShippedGlobals(),
     ]);
-
-    const { apis, hosts } = parse(shippedGlobalsSchema, shipped);
 
     return freeze(
       mapValues(execution, ({ globals: host, apis: groups }) => {

@@ -1,7 +1,8 @@
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { packageJsonFile } from "#constants";
-import { readJsonFile } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { packageManifestSchema } from "#tools/pnpm/config/schemas/packageManifestSchema.ts";
 import type { PackageManifest } from "#tools/pnpm/types";
@@ -16,5 +17,7 @@ export async function readPackageManifest(
 ): Promise<PackageManifest> {
   const path = join(directory, packageJsonFile);
 
-  return validate(packageManifestSchema, await readJsonFile(path), path);
+  const content = await readFile(path, "utf-8");
+
+  return validate(packageManifestSchema, parseJson(content, path), path);
 }

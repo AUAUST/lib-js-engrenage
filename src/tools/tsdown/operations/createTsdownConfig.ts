@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import type { TsdownPlugin } from "tsdown";
@@ -9,7 +10,8 @@ import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants";
 import { arethetypeswrongCore, packageJsonFile, publint } from "#constants";
-import { readJsonFile, resolveWithin } from "#foundation/filesystem";
+import { resolveWithin } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { resolveBuildTarget } from "#project/baseline";
 import { emittedManifestFile } from "#project/build/constants";
@@ -61,7 +63,9 @@ const pluginFactories = {
 } satisfies Record<(typeof pluginNames)[number], (name: string, context: PluginContext) => TsdownPlugin[]>;
 
 async function readPackageSnapshot(path: File): Promise<string> {
-  return JSON.stringify(await readJsonFile(path));
+  const content = await readFile(path, "utf-8");
+
+  return JSON.stringify(parseJson(content, path));
 }
 
 // @debt the build owns the `exports` it writes into package.json, so a hand edit drifting from `data.exports` passes `sync --check` and fails only a CI build; sync should write them

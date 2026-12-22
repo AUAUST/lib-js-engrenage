@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 
 import { object, string } from "valibot";
@@ -6,10 +7,10 @@ import { isArray, isString } from "@auaust/toolkit";
 import { includes } from "@auaust/toolkit/array";
 
 import { changesetsCli, changesetsConfig, packageJsonFile } from "#constants";
-import { readJsonFile } from "#foundation/filesystem";
 import {
   applyJsonEdits,
   flattenJsonObject,
+  parseJson,
   readJsonValue,
 } from "#foundation/json";
 import { validate } from "#foundation/options";
@@ -51,11 +52,13 @@ async function resolveConfigVersion(packageJsonPath: File): Promise<string> {
       `${changesetsConfig}/${packageJsonFile}`,
     );
 
+    const content = await readFile(configManifest, "utf-8");
+
     return validate(
       object({
         version: string(),
       }),
-      await readJsonFile(configManifest),
+      parseJson(content, configManifest),
       configManifest,
     ).version;
   } catch (error) {

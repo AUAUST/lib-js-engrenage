@@ -1,4 +1,3 @@
-import type { FileFormatter } from "#foundation/filesystem/types";
 import type { Directory, File, Files, Glob, Globs, SyncResults } from "#types";
 
 /**
@@ -55,11 +54,6 @@ export interface Filesystem {
     directory: Directory,
     options?: { skip?: Globs; recursive?: boolean },
   ): Promise<Files>;
-  /**
-   * Passes each changed file still present to `formatter` with its absolute path,
-   * and stages the content it returns; `undefined` keeps the file as it is.
-   */
-  format(formatter: FileFormatter): Promise<void>;
   /**
    * One result per staged change, in staging order, compared with the content
    * first read: `created`, `synced` or `deleted`.

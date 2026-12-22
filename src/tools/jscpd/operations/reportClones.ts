@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { relative } from "node:path";
 
 import { array, boolean, number, object, optional, string } from "valibot";
@@ -7,7 +7,8 @@ import { includes } from "@auaust/toolkit/array";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { packages } from "#constants";
-import { readJsonFile, resolveWithin } from "#foundation/filesystem";
+import { resolveWithin } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { resolveBinary, spawnProcess } from "#foundation/processes";
 import { baselineFile, type cloneDetection } from "#tools/jscpd/constants";
@@ -101,9 +102,11 @@ export async function reportClones(
 
   const reportPath = resolveWithin(directory, reportFile);
 
+  const content = await readFile(reportPath, "utf-8");
+
   const {
     duplicates,
-  } = validate(reportSchema, await readJsonFile(reportPath), reportPath);
+  } = validate(reportSchema, parseJson(content, reportPath), reportPath);
 
   const lines = duplicates
     .filter(({ isNew }) => isNew)

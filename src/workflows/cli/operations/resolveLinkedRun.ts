@@ -1,4 +1,4 @@
-import { realpath } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import { findPackageJSON } from "node:module";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -10,7 +10,8 @@ import { detectPrinter } from "@auaust/extendo/scenarios";
 import { entries } from "@auaust/toolkit/object";
 import { isString } from "@auaust/toolkit/string";
 
-import { pathExists, readJsonFile } from "#foundation/filesystem";
+import { pathExists } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { checkBuildSources } from "#project/build";
 // @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
@@ -96,9 +97,11 @@ async function checkFreshBuild(
 }
 
 async function findLinkedPackage(manifest: string, links: Links) {
+  const content = await readFile(manifest, "utf-8");
+
   const {
     name,
-  } = validate(manifestSchema, await readJsonFile(manifest), manifest);
+  } = validate(manifestSchema, parseJson(content, manifest), manifest);
 
   return entries(links).find(([, { package: linked }]) => {
     return linked === name;

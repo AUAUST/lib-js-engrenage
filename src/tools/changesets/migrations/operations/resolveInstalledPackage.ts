@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { findPackageJSON } from "node:module";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -8,7 +9,8 @@ import { isError } from "@auaust/toolkit/error";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { readJsonFile, resolve } from "#foundation/filesystem";
+import { resolve } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { changelogFile } from "#tools/changesets/constants";
 import type { InstalledPackage } from "#tools/changesets/migrations/types";
@@ -49,9 +51,11 @@ export async function resolveInstalledPackage(
     return;
   }
 
+  const content = await readFile(manifest, "utf-8");
+
   const {
     version,
-  } = validate(versionSchema, await readJsonFile(manifest), manifest);
+  } = validate(versionSchema, parseJson(content, manifest), manifest);
 
   return {
     name,

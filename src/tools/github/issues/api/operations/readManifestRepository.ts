@@ -1,8 +1,9 @@
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { object, optional, string, union } from "valibot";
 
-import { readJsonFile } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { parseManifestRepository } from "#tools/github/utils/parseManifestRepository.ts";
 import type { Directory } from "#types";
@@ -19,7 +20,7 @@ export async function readManifestRepository(
   let manifest: unknown;
 
   try {
-    manifest = await readJsonFile(path);
+    manifest = parseJson(await readFile(path, "utf-8"), path);
   } catch {
     // @debt treats any read failure as a missing manifest instead of telling a missing file from an unreadable one
     return;

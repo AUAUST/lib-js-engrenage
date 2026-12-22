@@ -1,10 +1,9 @@
+import { readFile } from "node:fs/promises";
+
 import { array, boolean, looseObject, optional, string } from "valibot";
 
-import {
-  isMissingError,
-  readJsonFile,
-  resolveWithin,
-} from "#foundation/filesystem";
+import { isMissingError, resolveWithin } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { buildSourcesFile } from "#project/build/constants";
 import type { SourceHistory } from "#project/build/ports";
@@ -24,7 +23,9 @@ async function readRecord(
   path: string,
 ): Promise<BuildSourcesRecord | undefined> {
   try {
-    return validate(recordSchema, await readJsonFile(path), path);
+    const content = await readFile(path, "utf-8");
+
+    return validate(recordSchema, parseJson(content, path), path);
   } catch (error) {
     if (isMissingError(error)) {
       return;

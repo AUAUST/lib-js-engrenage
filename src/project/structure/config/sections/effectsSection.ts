@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import { parse } from "valibot";
 
 import { object } from "@auaust/toolkit";
@@ -10,7 +12,7 @@ import {
 } from "#batiment/effects";
 import { engrenage } from "#constants";
 import { resolveDataFile } from "#foundation/data";
-import { readJsonFile } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
 
@@ -28,7 +30,9 @@ function withBareTwins(ranks: EffectRanks): EffectRanks {
 async function readShippedRanks() {
   const file = resolveDataFile(`${engrenage}/effects/modules.json`);
 
-  return withBareTwins(parse(effectRanksSchema, await readJsonFile(file)));
+  const content = await readFile(file, "utf-8");
+
+  return withBareTwins(parse(effectRanksSchema, parseJson(content, file)));
 }
 
 export const effectsSection = declareSection({

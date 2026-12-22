@@ -22,7 +22,6 @@ import { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";
 import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
 import { resolveWithin } from "#foundation/filesystem/utils/resolveWithin.ts";
 import type { Filesystem } from "#foundation/filesystem/apis";
-import type { FileFormatter } from "#foundation/filesystem/types";
 import type {
   Directory,
   File,
@@ -334,22 +333,6 @@ export function createFilesystem(root: Directory): Filesystem {
     return sort(toArray(unique(concat(found, staged)))).filter(isPresent);
   }
 
-  async function format(formatter: FileFormatter) {
-    for (const file of originals.keys()) {
-      const content = await readLocated(file);
-
-      if (content === undefined) {
-        continue;
-      }
-
-      const formatted = await formatter(resolveWithin(root, file), content);
-
-      if (formatted !== undefined) {
-        await stage(file, formatted);
-      }
-    }
-  }
-
   function changes(): SyncResults {
     return toArray(
       map(originals, ([file, original]): SyncResult => {
@@ -432,7 +415,6 @@ export function createFilesystem(root: Directory): Filesystem {
     glob,
     hasFile,
     list,
-    format,
     changes,
     discard,
     flush,

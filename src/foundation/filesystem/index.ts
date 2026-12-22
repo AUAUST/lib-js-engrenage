@@ -17,14 +17,9 @@ export { withExtensions } from "#foundation/filesystem/utils/withExtensions.ts";
 export type * from "#foundation/filesystem/apis";
 // @end
 
-// @barrel types
-export type * from "#foundation/filesystem/types";
-// @end
-
 // @barrel operations
 export { findDirectories } from "#foundation/filesystem/operations/findDirectories.ts";
 export { pathExists } from "#foundation/filesystem/operations/pathExists.ts";
-export { readJsonFile } from "#foundation/filesystem/operations/readJsonFile.ts";
 export { readTextFile } from "#foundation/filesystem/operations/readTextFile.ts";
 export { writeFileAtomically } from "#foundation/filesystem/operations/writeFileAtomically.ts";
 // @end

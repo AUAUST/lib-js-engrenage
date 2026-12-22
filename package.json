@@ -110,7 +110,6 @@
     "#foundation/filesystem": "./src/foundation/filesystem/index.ts",
     "#foundation/filesystem/apis": "./src/foundation/filesystem/apis/index.ts",
     "#foundation/filesystem/constants": "./src/foundation/filesystem/constants.ts",
-    "#foundation/filesystem/types": "./src/foundation/filesystem/types/index.ts",
     "#foundation/jsdoc": "./src/foundation/jsdoc/index.ts",
     "#foundation/jsdoc/types": "./src/foundation/jsdoc/types/index.ts",
     "#foundation/json": "./src/foundation/json/index.ts",

@@ -68,7 +68,6 @@
     "#foundation/filesystem",
     "#foundation/filesystem/apis",
     "#foundation/filesystem/constants",
-    "#foundation/filesystem/types",
     "#foundation/jsdoc",
     "#foundation/jsdoc/types",
     "#foundation/json",

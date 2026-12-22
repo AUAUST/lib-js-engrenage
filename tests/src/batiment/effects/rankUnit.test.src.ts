@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import { parse } from "valibot";
 import { describe, expect, test } from "vitest";
 
@@ -11,7 +13,15 @@ import {
 } from "#batiment/effects";
 import { defaultEffectLevels } from "#batiment/effects/constants";
 import { resolveDataFile } from "#foundation/data";
-import { readJsonFile } from "#foundation/filesystem";
+import { parseJson } from "#foundation/json";
+
+async function readShippedRanks() {
+  const file = resolveDataFile("@auaust/engrenage/effects/modules.json");
+
+  const content = await readFile(file, "utf-8");
+
+  return parse(effectRanksSchema, parseJson(content, file));
+}
 
 describe("effect levels", () => {
   test("requires the default levels in order", () => {
@@ -130,12 +140,7 @@ describe("effect levels", () => {
 
 describe("unit ranks", () => {
   test("ranks the shipped table's units and members", async () => {
-    const defaults = parse(
-      effectRanksSchema,
-      await readJsonFile(
-        resolveDataFile("@auaust/engrenage/effects/modules.json"),
-      ),
-    );
+    const defaults = await readShippedRanks();
 
     const effects = resolveEffects({ defaults });
 
@@ -229,12 +234,7 @@ describe("unit ranks", () => {
   });
 
   test("ranks a global by the longest key starting its path, a member path read included", async () => {
-    const defaults = parse(
-      effectRanksSchema,
-      await readJsonFile(
-        resolveDataFile("@auaust/engrenage/effects/modules.json"),
-      ),
-    );
+    const defaults = await readShippedRanks();
 
     const effects = resolveEffects({ defaults });
 
