@@ -1,4 +1,4 @@
-import type { Reporter, ReportingContext } from "@auaust/extendo/reports";
+import type { Reporter } from "@auaust/extendo/reports";
 
 import type { MatchedWorkspace } from "#batiment/context";
 import type { LanguageRegistry } from "#batiment/languages";
@@ -9,7 +9,8 @@ import type { Extension } from "#project/config/types/Extension.ts";
 import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
 import type { Directory, File } from "#types";
 
-export interface ConfigContext extends ReportingContext {
+export interface ConfigContext {
+  readonly reporter: Reporter;
   readonly root: Directory;
   /**
    * The root-relative directory of the scope the config resolves, `.` for
