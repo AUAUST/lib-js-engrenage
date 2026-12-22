@@ -1,6 +1,6 @@
+import { styled, type ReportText } from "@auaust/extendo/reports";
 import { flatMap } from "@auaust/toolkit/array";
 
-import { styled, type ReportText } from "#nexus/reports";
 import { listStageGroups } from "#workflows/gate/utils/listStageGroups.ts";
 import type { GateCoverage, GateTimings } from "#workflows/gate/types";
 

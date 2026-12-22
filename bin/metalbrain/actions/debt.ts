@@ -1,8 +1,9 @@
+import { getRunContext } from "@auaust/extendo";
+import { dataEntry, lineEntry } from "@auaust/extendo/reports";
+
 import { listDebtMarkers } from "#metalbrain/debt";
-import { getRunContext } from "#nexus/cli";
-import { dataEntry, lineEntry } from "#nexus/reports";
+import { loadRunConfig } from "#tools/extendo";
 import { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();

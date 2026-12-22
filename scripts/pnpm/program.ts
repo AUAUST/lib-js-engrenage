@@ -1,4 +1,4 @@
-import { command, option, program } from "#nexus/cli";
+import { command, option, program } from "@auaust/extendo";
 
 export default program({
   root: command({

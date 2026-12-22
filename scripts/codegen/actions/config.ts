@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { settleChanges } from "#project/sync";
 import { generateConfigTypes } from "#scripts/codegen/operations/generateConfigTypes.ts";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 import type { File } from "#types";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {

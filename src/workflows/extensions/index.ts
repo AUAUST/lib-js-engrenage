@@ -49,7 +49,6 @@ export type {
 export type { Filesystem } from "#foundation/filesystem";
 export type { Section } from "#foundation/options";
 export type { HookEntry } from "#nexus/extensions";
-export type { ReportData, Reporter, ReportingContext } from "#nexus/reports";
 export type { CommandContribution } from "#project/commands";
 export type {
   Extension,

@@ -22,11 +22,8 @@ const followedLoads = ["#bin/metalbrain/hook"];
 const allowedPrefixes = [
   "node:",
   "#workflows/cli",
-  "#nexus/cli",
-  "#nexus/defaults/launch",
-  "#nexus/program-extensions",
-  "#nexus/reports",
-  "#tools/nexus",
+  "@auaust/extendo",
+  "#tools/extendo",
 ];
 
 const runtimeImport = /^(?:import|export)\s+(?!type\b)[^;]*?\bfrom\s+"(?<specifier>[^"]+)"|\bimport\("(?<loaded>[^"]+)"\)/gmv;
@@ -117,7 +114,7 @@ function listOutsideImports(
 }
 
 // @debt asserts which modules load, an implementation detail, instead of behaviour (BL-9f2b2c)
-test("the hook's module graph loads only its domain, the cli domains and Node builtins", () => {
+test("the hook's module graph loads only its domain, the program tooling and Node builtins", () => {
   const { visited, outside } = listOutsideImports(
     [
       fileURLToPath(
@@ -139,7 +136,7 @@ test("the call-log and budget actions load only the hook core, the run's reporti
       return resolveSource(`#bin/metalbrain/hook/claude/actions/${action}.ts`);
     }),
     ["#bin/metalbrain/hook", hookCore],
-    ["node:", "#nexus/cli", "#nexus/reports"],
+    ["node:", "@auaust/extendo"],
   );
 
   expect(outside).toEqual([]);

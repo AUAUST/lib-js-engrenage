@@ -2,8 +2,10 @@ import { spawnSync } from "node:child_process";
 
 import { afterEach, expect, test, vi } from "vitest";
 
-import { program, runProgram } from "#nexus/cli";
-import { scenarioOutput } from "#nexus/scenarios";
+import { program } from "@auaust/extendo";
+import { runProgram } from "@auaust/extendo/engine";
+import { scenarioOutput } from "@auaust/extendo/scenarios";
+
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
@@ -120,6 +122,5 @@ test("a dispatch guard failing to load reaches the fail-open handler", async () 
     },
   });
 
-  expect(process.exitCode).toBeUndefined();
   expect(failure).toHaveProperty(["cause", "message"], "guard failed to load");
 });

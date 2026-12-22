@@ -1,9 +1,13 @@
+import {
+  treeEntry,
+  type TreeEntry,
+  type TreeNode,
+} from "@auaust/extendo/reports";
 import { assemble } from "@auaust/toolkit/array";
 
 import { findStructureAliases } from "#batiment/structure/utils/findStructureAliases.ts";
 import { listNodeViolations } from "#batiment/structure/utils/listNodeViolations.ts";
 import { renderStructureLabel } from "#batiment/structure/utils/renderStructureLabel.ts";
-import { treeEntry, type TreeEntry, type TreeNode } from "#nexus/reports";
 import type {
   Alias,
   NamespaceStructure,

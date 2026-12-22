@@ -1,12 +1,12 @@
 import { cancel, isCancel, multiselect } from "@clack/prompts";
 
+import { getRunContext } from "@auaust/extendo";
 import { empty } from "@auaust/toolkit";
 
 import { addAgentSkills, getSkillTemplates } from "#metalbrain/runtimes";
-import { getRunContext } from "#nexus/cli";
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import { loadAgentInputs } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 type AgentInputs = Awaited<ReturnType<typeof loadAgentInputs>>;
 

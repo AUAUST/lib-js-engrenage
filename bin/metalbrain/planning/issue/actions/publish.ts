@@ -1,7 +1,8 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
+import { loadRunConfig } from "#tools/extendo";
 import { publishIssues } from "#tools/github";
 import { createCitationPolicy } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (stems: readonly string[]): Promise<void> {
   const config = await loadRunConfig();

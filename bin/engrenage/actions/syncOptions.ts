@@ -1,6 +1,7 @@
-import { option, type OptionDeclaration } from "#nexus/cli";
+import { option, type OptionDeclaration } from "@auaust/extendo";
+
 import { listSyncOptions } from "#project/sync";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (): Promise<readonly OptionDeclaration[]> {
   const {

@@ -1,6 +1,6 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import { statementWordCap } from "#metalbrain/records/constants";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (): Promise<string> {
   const config = await loadRunConfig({ validated: false });

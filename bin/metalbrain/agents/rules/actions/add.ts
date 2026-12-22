@@ -1,13 +1,14 @@
 import { cancel, isCancel, multiselect } from "@clack/prompts";
 
+import { getRunContext } from "@auaust/extendo";
+
 import {
   addAgentRules,
   getMissingRuleTemplates,
 } from "#metalbrain/instructions";
-import { getRunContext } from "#nexus/cli";
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import { loadAgentInputs } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (name?: string): Promise<void> {
   const config = await loadRunConfig();

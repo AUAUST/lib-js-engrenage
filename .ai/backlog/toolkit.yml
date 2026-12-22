@@ -76,7 +76,7 @@ entries:
   - id: BL-461e90
     title: Toolkit could offer a settled-results partition helper
     sites:
-      - src/nexus/cli/factories/createCommandLookup.ts
+      - AUAUST/lib-js-extendo
     why: Loader and mount results split into values and failures with a local splitSettled.
     want: A helper partitioning settled promise results.
     facts:

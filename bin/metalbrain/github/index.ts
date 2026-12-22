@@ -1,5 +1,5 @@
-import { command } from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
+import { command } from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
 
 import labels from "#bin/metalbrain/github/labels";
 

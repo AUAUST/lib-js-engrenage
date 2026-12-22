@@ -1,6 +1,6 @@
 import { createBacklogCategory } from "#metalbrain/backlog";
 import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (
   category: string,

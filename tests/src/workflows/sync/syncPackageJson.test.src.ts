@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { lineEntry, renderDenseEntry } from "#nexus/reports";
+import { lineEntry, renderDenseEntry } from "@auaust/extendo/reports";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package/operations/writePackageJsonValue.ts";

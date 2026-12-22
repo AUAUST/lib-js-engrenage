@@ -1,9 +1,9 @@
+import { renderDenseEntry } from "@auaust/extendo/reports";
 import { assemble, flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
 import { renderStructureDiagnostic } from "#batiment/structure/utils/renderStructureDiagnostic.ts";
-import { renderDenseEntry } from "#nexus/reports";
 import type { Alias, ResolvedStructure } from "#batiment/structure/types";
 
 export function renderStructure(

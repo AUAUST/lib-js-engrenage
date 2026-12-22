@@ -165,7 +165,7 @@ describe("syncPackageScripts", () => {
       await expect(
         sync("{}", {}, createTestReporter(), withProgram("lint")),
       ).rejects.toThrow(
-        /scripts\.lint is given by tools\/eslint and program scripts\/lint\/program\.ts \(tools\/nexus\)/u,
+        /scripts\.lint is given by tools\/eslint and program scripts\/lint\/program\.ts \(tools\/extendo\)/u,
       );
     });
 

@@ -33,7 +33,7 @@ entries:
   - id: BL-a84f98
     title: Help listing project scripts still pays ~110 ms outside discovery
     sites:
-      - src/tools/nexus/operations/scriptsSource.ts:8
+      - src/tools/extendo/operations/scriptsSource.ts:8
       - src/project/config/operations/readRawConfig.ts:4
     why: "engrenage --help is ~375 ms against a 165 ms pre-nexus baseline; measured after config load: #project/environments/index barrel import ~73 ms, git ignored listing ~34 ms plus repository root ~13 ms, yaml import ~12 ms on every config load"
     want: the scripts directories read without loading the environments barrel, and the activity check asking git only about those directories
@@ -43,7 +43,7 @@ entries:
     sites:
       - bin/metalbrain/backlog/actions/wordCapHelp.ts:1
       - bin/engrenage/actions/syncTargets.ts:1
-      - src/tools/nexus/operations/scriptsSource.ts:1
+      - src/tools/extendo/operations/scriptsSource.ts:1
     why: "root help prints every command contract, so word caps, sync targets, scripts and extension commands cost a config load: engrenage --help ~375 ms, metalbrain --help ~270 ms against ~165-180 ms before nexus"
     want: a user decision on deferring config-derived layers to each command own help, or a cheaper config load
     created: 2026-11-28T02:30:33Z

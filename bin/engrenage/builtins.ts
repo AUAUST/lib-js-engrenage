@@ -1,8 +1,14 @@
+import {
+  argument,
+  command,
+  option,
+  type CommandDeclaration,
+} from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
+
 import { packages } from "#constants";
-import { argument, command, option, type CommandDeclaration } from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
 import { defaultMigrationsPackage } from "#tools/changesets/migrations/constants";
-import { scriptsSource } from "#tools/nexus";
+import { scriptsSource } from "#tools/extendo";
 import { linkCommand } from "#tools/pnpm/constants";
 import { defineToolCommand } from "#workflows/cli";
 
@@ -67,8 +73,8 @@ const builtins: readonly CommandDeclaration[] = [
     action() {
       return import("#bin/engrenage/actions/sync.ts");
     },
-    parse(targets, { check }, { options }) {
-      return [targets, { check, values: options }];
+    parse(targets, options, _invocation) {
+      return [targets, { check: options.check, values: options }];
     },
   }),
   gate,

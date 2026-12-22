@@ -1,4 +1,5 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
 import { resolveInvocationDirectory } from "#tools/pnpm";
 import { spawnUv } from "#tools/uv/operations/spawnUv.ts";
 

@@ -1,5 +1,6 @@
-import { command } from "#nexus/cli";
-import { scriptsSource } from "#tools/nexus";
+import { command } from "@auaust/extendo";
+
+import { scriptsSource } from "#tools/extendo";
 import { extensionsSource } from "#workflows/cli";
 
 import packageJson from "#package.json" with { type: "json" };

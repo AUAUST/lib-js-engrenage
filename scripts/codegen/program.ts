@@ -1,4 +1,5 @@
-import { argument, command, option, program } from "#nexus/cli";
+import { argument, command, option, program } from "@auaust/extendo";
+
 import { apiSourceLibrary } from "#project/baseline/constants";
 
 export default program({

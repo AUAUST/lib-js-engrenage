@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { text } from "node:stream/consumers";
 
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
+import { loadRunConfig } from "#tools/extendo";
 import { commentIssue } from "#tools/github";
 import { createCitationPolicy } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 async function readBody(
   body: string | undefined,

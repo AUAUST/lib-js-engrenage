@@ -1,6 +1,6 @@
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import { createGithubClient, fetchGithubSnapshot } from "#tools/github";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<void> {
   const config = await loadRunConfig();

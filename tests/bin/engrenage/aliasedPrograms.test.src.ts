@@ -4,7 +4,7 @@ import { promisify } from "node:util";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { nexusModule } from "#tests/constants.ts";
+import { extendoModule } from "#tests/constants.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
@@ -20,7 +20,7 @@ async function createAliasedProject() {
     "tsconfig.json": "{}",
     "engrenage.config.ts": `export default ${bundledConfig};\n`,
     "src/core/index.ts": 'export const greeting: string = "aliased";\n',
-    "scripts/greet/program.ts": `import { command, program } from "${nexusModule}";
+    "scripts/greet/program.ts": `import { command, program } from "${extendoModule}";
 import { greeting } from "#core";
 
 export default program({

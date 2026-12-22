@@ -1,5 +1,8 @@
 import { text } from "node:stream/consumers";
 
+import { getRunContext } from "@auaust/extendo";
+import { dataEntry, lineEntry } from "@auaust/extendo/reports";
+
 import {
   checkThoroughness,
   isThoroughnessLevel,
@@ -7,8 +10,6 @@ import {
   resolveMainWorktree,
   toHookOutput,
 } from "#metalbrain/runtimes/hooks";
-import { getRunContext } from "#nexus/cli";
-import { dataEntry, lineEntry } from "#nexus/reports";
 
 export default async function ({ level }: { level: string }): Promise<void> {
   if (!isThoroughnessLevel(level)) {

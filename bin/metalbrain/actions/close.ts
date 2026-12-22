@@ -1,7 +1,7 @@
 import { createRecordKindResolver } from "#metalbrain/kinds";
 import { closeRecords } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (
   ids: readonly string[],

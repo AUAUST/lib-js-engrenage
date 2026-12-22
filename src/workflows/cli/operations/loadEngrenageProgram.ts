@@ -1,23 +1,26 @@
-import { equals } from "@auaust/toolkit/array";
-
 import {
-  isDebugEnvironment,
   program,
-  reportCommandError,
-  resolveInvocation,
-  toDebugVariable,
   type CommandDeclaration,
   type CommandPath,
   type ExtensionDeclaration,
   type ProgramDeclaration,
-  type ResolutionSettings,
   type RunFailure,
-} from "#nexus/cli";
-import { defaultExtensions, splitInvocations } from "#nexus/program-extensions";
-import { scenarioOutput, type Output } from "#nexus/scenarios";
-import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus";
+} from "@auaust/extendo";
+import { splitInvocations } from "@auaust/extendo/chain";
+import {
+  isDebugEnvironment,
+  reportCommandError,
+  resolveInvocation,
+  toDebugVariable,
+  type ResolutionSettings,
+} from "@auaust/extendo/engine";
+import { defaultExtensions } from "@auaust/extendo/extensions";
+import { scenarioOutput, type Output } from "@auaust/extendo/scenarios";
+import { equals } from "@auaust/toolkit/array";
+import type { ProgramLaunch } from "@auaust/extendo/launch";
+
+import { explainStaleBarrel, resolveRunDebug } from "#tools/extendo";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
-import type { ProgramLaunch } from "#nexus/defaults";
 
 /**
  * Reports `error`, which keeps the program from running, led by `explanation`
@@ -84,7 +87,7 @@ async function invokesOnly(
 
 // @debt takes the program's name apart from its root declaration's, since a stale barrel can keep that declaration from loading
 /**
- * Loads the engrenage program named `name` for nexus's `launch`: the linked
+ * Loads the engrenage program named `name` for extendo's `launch`: the linked
  * checkout's executable when the working project links another copy, else
  * the program `load` declares. A linked build that cannot run lets only
  * link management run, here; other runs report its fix, as a stale barrel

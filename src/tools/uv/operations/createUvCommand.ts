@@ -1,8 +1,9 @@
 import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
-} from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
+} from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
+
 import { uv } from "#tools/uv/constants";
 
 /**

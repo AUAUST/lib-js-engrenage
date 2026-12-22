@@ -1,7 +1,8 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
+import { loadRunConfig } from "#tools/extendo";
 import { checkIssues } from "#tools/github";
 import { createCitationPolicy } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 import { readLinkedCheckouts } from "#tools/pnpm";
 
 export default async function (

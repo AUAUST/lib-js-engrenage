@@ -1,7 +1,8 @@
+import { getRunContext } from "@auaust/extendo";
+
 import { findLogKind } from "#metalbrain/logs/lookup";
 import { countRecords } from "#metalbrain/records";
-import { getRunContext } from "#nexus/cli";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (name: string): Promise<void> {
   const { reporter } = getRunContext();

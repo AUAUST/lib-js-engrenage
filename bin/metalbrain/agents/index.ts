@@ -1,6 +1,7 @@
+import { argument, command, option } from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
+
 import { efforts } from "#metalbrain/runtimes/constants";
-import { argument, command, option } from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
 
 import rules from "#bin/metalbrain/agents/rules";
 import skills from "#bin/metalbrain/agents/skills";

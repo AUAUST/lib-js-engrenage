@@ -1,8 +1,8 @@
 import { cache } from "@auaust/toolkit/function";
+import type { Reporter } from "@auaust/extendo/reports";
 
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import type { Reporter } from "#nexus/reports";
 import type { LoadedConfig } from "#project/config/types";
 import type { Directory } from "#types";
 

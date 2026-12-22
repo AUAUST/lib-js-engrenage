@@ -1,4 +1,8 @@
-import { CommandUsageError, option, type OptionDeclaration } from "#nexus/cli";
+import {
+  CommandUsageError,
+  option,
+  type OptionDeclaration,
+} from "@auaust/extendo";
 
 function parseCount(minimum: number) {
   return (value: string) => {

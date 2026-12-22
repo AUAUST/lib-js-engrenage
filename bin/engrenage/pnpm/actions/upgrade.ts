@@ -1,8 +1,9 @@
+import { getRunContext } from "@auaust/extendo";
+
 import { packageJsonFile } from "#constants";
-import { getRunContext } from "#nexus/cli";
 import { readProjectPnpmVersion, readSharedPnpmRange } from "#project/package";
 import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 import {
   installDependencies,
   resolveLatestPnpm,

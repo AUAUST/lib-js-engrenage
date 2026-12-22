@@ -1,5 +1,6 @@
-import { getRunContext } from "#nexus/cli";
-import { loadRunConfig } from "#tools/nexus";
+import { getRunContext } from "@auaust/extendo";
+
+import { loadRunConfig } from "#tools/extendo";
 import {
   describeUncheckedInstances,
   describeUncheckedTests,

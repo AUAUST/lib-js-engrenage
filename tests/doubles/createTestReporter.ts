@@ -1,17 +1,19 @@
 import {
   createReporter,
-  nexusScenarios,
   readReportText,
   renderDenseEntry,
-  scenarioOutput,
-  type Output,
   type Printer,
   type ReportData,
   type ReportEntry,
   type Reporter,
   type ReportKind,
+} from "@auaust/extendo/reports";
+import {
+  defaultScenarios,
+  scenarioOutput,
+  type Output,
   type ScenarioPrinters,
-} from "@auaust/engrenage/future/nexus/cli";
+} from "@auaust/extendo/scenarios";
 import { defined, mapValues } from "@auaust/toolkit/object";
 
 interface ReportedMessage {
@@ -71,7 +73,7 @@ export function createTestReporter(): Reporter & {
     },
   };
 
-  const scenarios = mapValues(nexusScenarios, () => {
+  const scenarios = mapValues(defaultScenarios, () => {
     return () => printer;
   });
 

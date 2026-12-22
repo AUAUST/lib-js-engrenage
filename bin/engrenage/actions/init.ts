@@ -1,3 +1,4 @@
+import { getRunContext } from "@auaust/extendo";
 import { flat } from "@auaust/toolkit/array";
 
 import {
@@ -6,7 +7,6 @@ import {
 } from "#batiment/structure";
 import { packageJsonFile } from "#constants";
 import { runProcess } from "#foundation/processes";
-import { getRunContext } from "#nexus/cli";
 import { loadConfig, type LoadedConfig } from "#project/config";
 import {
   formatChanges,

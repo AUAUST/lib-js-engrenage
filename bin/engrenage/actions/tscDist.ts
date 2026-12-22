@@ -1,4 +1,4 @@
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 import { resolveTscDistArguments } from "#tools/typescript";
 import type { ToolRuns } from "#workflows/cli";
 

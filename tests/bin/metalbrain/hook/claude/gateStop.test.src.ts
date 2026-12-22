@@ -5,8 +5,10 @@ import { text } from "node:stream/consumers";
 import { literal, object, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { program, runProgram } from "#nexus/cli";
-import { scenarioOutput } from "#nexus/scenarios";
+import { program } from "@auaust/extendo";
+import { runProgram } from "@auaust/extendo/engine";
+import { scenarioOutput } from "@auaust/extendo/scenarios";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";

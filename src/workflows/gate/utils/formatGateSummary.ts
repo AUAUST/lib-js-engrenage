@@ -1,4 +1,5 @@
-import { styled, type ReportText } from "#nexus/reports";
+import { styled, type ReportText } from "@auaust/extendo/reports";
+
 import type { GateEntry } from "#workflows/gate/types";
 
 export function formatGateSummary(failures: readonly GateEntry[]): ReportText {

@@ -1,14 +1,14 @@
+import {
+  createReporter,
+  renderDenseEntry,
+  type Reporter,
+} from "@auaust/extendo/reports";
 import { map } from "@auaust/toolkit/iterable";
 
 import {
   listBlockingDiagnostics,
   renderStructureDiagnostic,
 } from "#batiment/structure";
-import {
-  createReporter,
-  renderDenseEntry,
-  type Reporter,
-} from "#nexus/reports";
 import {
   collectChanges,
   formatSyncFailure,

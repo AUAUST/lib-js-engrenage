@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { launch } from "#nexus/defaults/launch";
+import { launch } from "@auaust/extendo/launch";
 
 import packageJson from "#package.json" with { type: "json" };
 
@@ -11,11 +11,13 @@ await launch(async () => {
     const [
       { default: root },
       { linkCommand },
-      { defaultExtensions, version },
+      { defaultExtensions },
+      { version },
     ] = await Promise.all([
       import("#bin/engrenage"),
       import("#tools/pnpm/constants"),
-      import("#nexus/program-extensions"),
+      import("@auaust/extendo/extensions"),
+      import("@auaust/extendo/version"),
     ]);
 
     return {

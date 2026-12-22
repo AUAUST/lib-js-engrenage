@@ -5,10 +5,11 @@ import { fileURLToPath } from "node:url";
 import { format } from "prettier";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { program } from "@auaust/extendo";
+import { runProgram } from "@auaust/extendo/engine";
 import { isString } from "@auaust/toolkit";
 import { max } from "@auaust/toolkit/math";
 
-import { program, runProgram } from "#nexus/cli";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";

@@ -1,7 +1,8 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
+import { loadRunConfig } from "#tools/extendo";
 import { closeIssue, type CloseReason } from "#tools/github";
 import { createCitationPolicy } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   reference: string,

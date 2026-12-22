@@ -1,3 +1,4 @@
+import { getRunContext } from "@auaust/extendo";
 import { isString } from "@auaust/toolkit";
 
 import {
@@ -9,8 +10,7 @@ import {
   locateRecords,
   orderRecordEntry,
 } from "#metalbrain/records";
-import { getRunContext } from "#nexus/cli";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (
   ids: readonly string[],

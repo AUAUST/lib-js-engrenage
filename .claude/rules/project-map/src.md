@@ -44,23 +44,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ records*  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, and the generated index.
 │  └─ runtimes*{hooks}  Agent runtimes: the Claude runtime's constants and transcripts, agent runs and their stats, hook settings sync and checks, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
 │     └─ hooks  The cheap hook core: log each tool call with its duration, output size and dollar cost, share the reports agents write in worktrees, warn subagents past their thoroughness limit and write hook outputs, loading only Node builtins and the model facts so hooks fire cheaply.
-├─ nexus/  #nexus/…  entries < reports < scenarios < cli < program-extensions < discovery < defaults < testing  Shared program-building tooling: command definition and grouping, program runs, reporting and interop helpers that know nothing of the project engrenage orchestrates.  [debt: A tooling area of its own, shared by engrenage, metalbrain and outside consumers, hosted here outside engrenage's Compass pending a split.]
-│  ├─ cli  Define commands and command groups, create programs from them and run those programs with their run context, run options and error output.
-│  ├─ defaults*{launch}  Run programs with default output and extensions.
-│  │  └─ launch  Launch a program from its executable: enable Node's module compile cache, then load the program and nexus's run engine, so the cache covers them.
-│  ├─ discovery  Find the programs in directories the caller names and mount them as commands.
-│  ├─ entries  The entries a report is made of: their types, the constructors building them and the styled text and durations they hold.
-│  ├─ extensions  The extension registry each host instantiates with its own extension shape, slot map and activation: collect its extensions, check their ownership and order their contributions.
-│  ├─ program-extensions{chain help output timings verbosity version}  Provide the extensions a program's runs may use, each replaceable.
-│  │  ├─ chain  Run several invocations in one process, --next separating them.
-│  │  ├─ help  Print the contract of a program's commands, on --help, through the help command and at a group given no command.
-│  │  ├─ output  Choose the scenario a run prints for, on --output.
-│  │  ├─ timings  Print how long a run's phases took, on --timings and at debug verbosity.
-│  │  ├─ verbosity  Set a run's verbosity, on --silent, --quiet, --verbose and --debug.
-│  │  └─ version  Print a program's version on --version.
-│  ├─ reports  Report typed messages to the handler the running program chooses, showing only those the run's verbosity allows.
-│  ├─ scenarios  Resolve the output scenario a run prints for, from a flag or the program's ordered detectors, and load the printer bound to it.
-│  └─ testing*  Run a program or one command in a test and hand back its reports and outcome.
+├─ nexus/  #nexus/…  The extension registry each host instantiates with its own slots.
+│  └─ extensions  The extension registry each host instantiates with its own extension shape, slot map and activation: collect its extensions, check their ownership and order their contributions.
 ├─ project/  #project/…  config < commands < languages < docs < baseline < format < presets < roles < steps < sync < gate < cache < tsconfig < package < environments < build < workspaces < generators < structure  Tool-agnostic project models and contract domains.
 │  ├─ baseline*{editions}  Resolve browser support targets from Baseline editions.
 │  │  └─ editions  Browser targets for each Baseline edition.
@@ -91,6 +76,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ eslint*{effects roles*}  Configure lint rules and project-aware checks.
 │  │  ├─ effects  The ECMAScript application of the effects model: turning syntax into effect charges.
 │  │  └─ roles*  Role presets with their own lint rules, and those rules' loaders by role name, loadable without ESLint.
+│  ├─ extendo  Engrenage's wrapper around `@auaust/extendo`: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
 │  ├─ git*  Configure Git conventions and repository files.
 │  ├─ github*{issues/{api contract drafts planning reads writes}}  Generate GitHub repository workflows; holds the GitHub issue namespace.
 │  │  └─ issues/  api < contract < reads < writes < drafts < planning  GitHub issues: API access, the issue contract, issue reads, direct writes and local drafts.
@@ -104,7 +90,6 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ lefthook  Configure local Git hooks.
 │  ├─ metalbrain*{claude*}  Engrenage's wrapper around metalbrain: the agents config section, init steps, sync targets and the host checks agent hooks call.  [debt: Wraps metalbrain beyond the agent setup engrenage syncs, such as the host checks agent hooks call, only because metalbrain lives here by an earlier decision outside engrenage's Compass.]
 │  │  └─ claude*  Engrenage's Claude glue: Claude's init steps, settings sync and word-cap check.
-│  ├─ nexus  Engrenage's wrapper around nexus: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
 │  ├─ pnpm*  Configure package management and dependency policies.
 │  ├─ prettier*  Configure code formatting.
 │  ├─ pytest  Test Python code with pytest: the `pytest` command, its toolchain entry, gate step, synced `pytest.toml`, cache, and the Ruff rules its idioms break on the files it collects.

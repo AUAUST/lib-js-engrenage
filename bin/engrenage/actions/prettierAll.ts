@@ -1,4 +1,4 @@
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 import { resolvePrettierAllArguments } from "#tools/prettier";
 
 export default async function (args: string[]): Promise<readonly string[]> {

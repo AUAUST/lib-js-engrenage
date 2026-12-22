@@ -1,0 +1,3 @@
+{
+  "purpose": "Engrenage's wrapper around `@auaust/extendo`: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with."
+}

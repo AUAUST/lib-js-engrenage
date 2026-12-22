@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { renderDenseEntry } from "@auaust/extendo/reports";
+import { defaultScenarios } from "@auaust/extendo/scenarios";
+
 import { backlog } from "#metalbrain/backlog/constants";
 import { formatRecordDetailTree } from "#metalbrain/kinds";
-import { renderDenseEntry } from "#nexus/reports";
-import { nexusScenarios } from "#nexus/scenarios";
 
 const tree = formatRecordDetailTree([
   {
@@ -51,7 +52,7 @@ describe("formatRecordDetailTree", () => {
       .spyOn(process.stdout, "write")
       .mockImplementation(() => true);
 
-    const printer = await nexusScenarios.human?.();
+    const printer = await defaultScenarios.human?.();
 
     printer?.print(tree, "log");
 

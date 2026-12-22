@@ -1,6 +1,6 @@
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import { createDraft } from "#tools/github";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   type: string,

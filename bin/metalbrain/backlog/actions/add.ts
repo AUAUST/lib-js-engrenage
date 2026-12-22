@@ -1,3 +1,5 @@
+import { getRunContext } from "@auaust/extendo";
+
 import { backlog } from "#metalbrain/backlog/constants";
 import { listMergeHints } from "#metalbrain/kinds";
 import {
@@ -5,14 +7,13 @@ import {
   resolveRecordSites,
   type RecordChanges,
 } from "#metalbrain/records";
-import { getRunContext } from "#nexus/cli";
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import {
   createCitationPolicy,
   createReferenceContext,
   resolveRecordWriteOptions,
 } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   category: string,

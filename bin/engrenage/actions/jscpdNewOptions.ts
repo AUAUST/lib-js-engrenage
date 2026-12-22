@@ -1,4 +1,8 @@
-import { CommandUsageError, option, type OptionDeclaration } from "#nexus/cli";
+import {
+  CommandUsageError,
+  option,
+  type OptionDeclaration,
+} from "@auaust/extendo";
 
 function parseTokenCount(value: string): number {
   const count = Number(value);

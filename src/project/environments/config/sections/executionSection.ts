@@ -12,6 +12,7 @@ import {
 import { composer, isNumber, isString } from "@auaust/toolkit";
 import { once } from "@auaust/toolkit/function";
 import { freeze, record } from "@auaust/toolkit/object";
+import type { Reporter } from "@auaust/extendo/reports";
 
 import { resolveRegisteredEnvironments } from "#batiment/environments";
 import { declareSection } from "#foundation/options";
@@ -26,7 +27,6 @@ import {
   moduleFormats,
 } from "#project/environments/constants";
 import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
-import type { Reporter } from "#nexus/reports";
 import type { ConfigResolver } from "#project/config";
 import type { Execution, ResolvedExecution } from "#project/environments/types";
 

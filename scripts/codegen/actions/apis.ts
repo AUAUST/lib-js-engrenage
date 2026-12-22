@@ -1,6 +1,6 @@
 import { settleChanges } from "#project/sync";
 import { generateApiDeclarations } from "#scripts/codegen/operations/generateApiDeclarations.ts";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (
   groups: string[],

@@ -5,12 +5,12 @@ import {
   type RecordChanges,
 } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import {
   createCitationPolicy,
   createReferenceContext,
   resolveRecordWriteOptions,
 } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   id: string,

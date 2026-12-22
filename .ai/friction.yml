@@ -160,6 +160,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-22T03:11:50Z, note: zsh unmatched globs in grep options}
   - {id: FR-da01ad, at: 2026-12-22T14:45:32Z, note: gh issue view}
   - {id: FR-da01ad, at: 2026-12-22T14:52:17Z, note: met again reading an issue before the first dispatch}
+  - {id: FR-06f3f9, at: 2026-12-22T15:13:26Z, note: build fails on publishConfig exports of a removed package entry}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2001,3 +2002,13 @@ entries:
     tried: cd into a skill folder to read its files, then root-relative paths
     stopped: listing failed from the skill folder; went back to the root by absolute path
     created: 2026-12-22T14:52:20Z
+  - id: FR-087721
+    subject: backlog relocate keeps the line number of a site moved to a repository
+    tried: relocate src/nexus files to AUAUST/lib-js-extendo
+    stopped: refused where the site had a line; replaced each with backlog update --sites
+    created: 2026-12-22T15:13:03Z
+  - id: FR-10ff60
+    subject: perl replacement expanding @ in a package name
+    tried: perl -e substitution writing @auaust/extendo
+    stopped: wrote /extendo; redone in Python
+    created: 2026-12-22T15:13:12Z

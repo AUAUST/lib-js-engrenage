@@ -1,5 +1,6 @@
-import { command } from "#nexus/cli";
-import { chainNotes, helpNotes } from "#nexus/program-extensions";
+import { command } from "@auaust/extendo";
+import { chainNotes } from "@auaust/extendo/chain";
+import { helpNotes } from "@auaust/extendo/help";
 
 import claude from "#bin/metalbrain/hook/claude";
 

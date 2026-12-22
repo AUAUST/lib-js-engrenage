@@ -1,6 +1,6 @@
+import { formatDuration } from "@auaust/extendo/reports";
 import { map } from "@auaust/toolkit/array";
 
-import { formatDuration } from "#nexus/reports";
 import { listStageGroups } from "#workflows/gate/utils/listStageGroups.ts";
 import type { GateTimings } from "#workflows/gate/types";
 

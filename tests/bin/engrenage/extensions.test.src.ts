@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { nexusModule } from "#tests/constants.ts";
+import { extendoModule } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
@@ -10,7 +10,7 @@ const { run, printed } = useEngrenageProgram();
 function useExtension(name: string, activation = "") {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ name: "project", type: "module" }),
-    "engrenage.config.ts": `import { command } from "${nexusModule}";
+    "engrenage.config.ts": `import { command } from "${extendoModule}";
 
 export default {
   extensions: [

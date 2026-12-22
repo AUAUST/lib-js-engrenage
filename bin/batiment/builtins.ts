@@ -1,4 +1,4 @@
-import { command, option, type CommandDeclaration } from "#nexus/cli";
+import { command, option, type CommandDeclaration } from "@auaust/extendo";
 
 const builtins: readonly CommandDeclaration[] = [
   command({

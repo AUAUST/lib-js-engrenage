@@ -1,9 +1,9 @@
 import { onTestFinished } from "vitest";
 
+import { program, type CommandDeclaration } from "@auaust/extendo";
+import { captureProgram } from "@auaust/extendo/testing";
 import { isError } from "@auaust/toolkit/error";
 
-import { program, type CommandDeclaration } from "#nexus/cli";
-import { captureProgram } from "#nexus/testing";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 
 export async function runDefinition(

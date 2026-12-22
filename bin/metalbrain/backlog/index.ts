@@ -1,7 +1,8 @@
+import { argument, command, CommandUsageError, option } from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
+
 import { full, merge, search, since, tap, until } from "#bin/metalbrain/logs";
 import { facts, leads } from "#metalbrain/records/constants";
-import { argument, command, CommandUsageError, option } from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
 
 function pickForm(
   name: string,

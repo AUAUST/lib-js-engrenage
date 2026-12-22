@@ -1,8 +1,8 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import { moveRecord } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import { resolveRecordWriteOptions } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (id: string, category: string): Promise<void> {
   const config = await loadRunConfig();

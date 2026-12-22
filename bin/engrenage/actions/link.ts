@@ -1,4 +1,5 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
 import {
   describeLinkedBuild,
   findLinksRoot,

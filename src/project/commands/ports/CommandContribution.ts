@@ -1,5 +1,6 @@
+import type { CommandDeclaration } from "@auaust/extendo";
+
 import type { Lazy } from "#foundation/modules";
-import type { CommandDeclaration } from "#nexus/cli";
 import type { EntryShape } from "#nexus/extensions";
 
 /**

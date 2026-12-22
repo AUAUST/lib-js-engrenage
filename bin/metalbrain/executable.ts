@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { launch } from "#nexus/defaults/launch";
+import { launch } from "@auaust/extendo/launch";
 
 // @debt a hook whose program fails to load exits 1 instead of failing open with a message, since the failure handler runs only once the program loads
 await launch(async () => {
@@ -14,7 +14,7 @@ await launch(async () => {
     ] = await Promise.all([
       import("#bin/metalbrain"),
       import("#bin/metalbrain/hook"),
-      import("#nexus/reports"),
+      import("@auaust/extendo/reports"),
     ]);
 
     return {
@@ -49,6 +49,8 @@ await launch(async () => {
         const output = toFailOpenOutput([metalbrain.name, ...args], error);
 
         reporter.log(dataEntry(output, [lineEntry(output.systemMessage)]));
+
+        process.exitCode = undefined;
       },
     };
   });

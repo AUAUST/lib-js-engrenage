@@ -1,12 +1,12 @@
 import { stat } from "node:fs/promises";
 import { resolve } from "node:path";
 
+import { getRunContext } from "@auaust/extendo";
 import { assemble } from "@auaust/toolkit/array";
 
 import { readTextFile } from "#foundation/filesystem";
-import { getRunContext } from "#nexus/cli";
+import { loadRunConfig } from "#tools/extendo";
 import { dispatchAgent } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 import type { Effort } from "#metalbrain/runtimes";
 
 export default async function (

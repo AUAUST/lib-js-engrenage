@@ -7,8 +7,8 @@ import {
   type RecordKind,
 } from "#metalbrain/records";
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import { resolveRecordWriteOptions } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   name: string,

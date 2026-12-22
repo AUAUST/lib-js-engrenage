@@ -1,8 +1,9 @@
 import type { JSONPath } from "jsonc-parser";
 
+import type { Reporter } from "@auaust/extendo/reports";
+
 import type { Filesystem } from "#foundation/filesystem";
 import type { JsonValue } from "#foundation/json";
-import type { Reporter } from "#nexus/reports";
 import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
 import type { ResolvedTraits } from "#project/presets";
 import type { Prompter } from "#project/steps/ports/Prompter.ts";

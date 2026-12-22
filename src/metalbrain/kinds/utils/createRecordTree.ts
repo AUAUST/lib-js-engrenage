@@ -1,4 +1,9 @@
-import { treeEntry, type TreeEntry, type TreeNode } from "#nexus/reports";
+import {
+  treeEntry,
+  type TreeEntry,
+  type TreeNode,
+} from "@auaust/extendo/reports";
+
 import type { RecordKind, SearchedRecord } from "#metalbrain/records";
 
 function groupNodes(

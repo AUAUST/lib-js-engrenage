@@ -1,4 +1,6 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
+import { loadRunConfig } from "#tools/extendo";
 import {
   checkIssueTree,
   createGithubClient,
@@ -7,7 +9,6 @@ import {
   resolveIssueCheckouts,
   resolveIssueReference,
 } from "#tools/github";
-import { loadRunConfig } from "#tools/nexus";
 import { readLinkedCheckouts } from "#tools/pnpm";
 
 export default async function (

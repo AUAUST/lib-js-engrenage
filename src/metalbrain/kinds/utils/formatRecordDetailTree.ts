@@ -1,3 +1,12 @@
+import {
+  styled,
+  type FieldItems,
+  type ReportField,
+  type ReportSpan,
+  type ReportText,
+  type TreeEntry,
+  type TreeNode,
+} from "@auaust/extendo/reports";
 import { isArray, isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
@@ -10,15 +19,6 @@ import {
   type RecordTap,
   type SearchedRecord,
 } from "#metalbrain/records";
-import {
-  styled,
-  type FieldItems,
-  type ReportField,
-  type ReportSpan,
-  type ReportText,
-  type TreeEntry,
-  type TreeNode,
-} from "#nexus/reports";
 
 const fieldRoles = {
   text: "content",

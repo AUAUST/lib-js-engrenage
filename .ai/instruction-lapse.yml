@@ -484,3 +484,8 @@ entries:
     happened: tried commits with core.hooksPath=/dev/null in a scratch clone; the hook refused
     expected: no hook bypass anywhere; reproduce on the working tree without commits
     created: 2026-12-22T14:45:22Z
+  - id: IL-7b556d
+    subject: dispatching an issue holding several outcomes whole
+    happened: one worker got a move of 134 files plus the removal of the old code, running 40 minutes; the user corrected it
+    expected: "split before dispatch: transition committed first, removal second"
+    created: 2026-12-22T15:34:06Z

@@ -5,13 +5,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { looseObject, string } from "valibot";
 
+import { createReporter } from "@auaust/extendo/reports";
+import { detectPrinter } from "@auaust/extendo/scenarios";
 import { entries } from "@auaust/toolkit/object";
 import { isString } from "@auaust/toolkit/string";
 
 import { pathExists, readJsonFile } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
-import { createReporter } from "#nexus/reports";
-import { detectPrinter } from "#nexus/scenarios";
 import { checkBuildSources } from "#project/build";
 // @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
 import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";

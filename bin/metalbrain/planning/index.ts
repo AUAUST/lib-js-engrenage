@@ -1,5 +1,5 @@
-import { command } from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
+import { command } from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
 
 import issue from "#bin/metalbrain/planning/issue";
 import walk from "#bin/metalbrain/planning/walk";

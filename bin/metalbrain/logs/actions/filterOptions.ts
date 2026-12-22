@@ -1,5 +1,10 @@
+import {
+  option,
+  type CommandPath,
+  type OptionDeclaration,
+} from "@auaust/extendo";
+
 import { findLogKind } from "#metalbrain/logs/lookup";
-import { option, type CommandPath, type OptionDeclaration } from "#nexus/cli";
 
 export default function (path: CommandPath): readonly OptionDeclaration[] {
   const kind = findLogKind(path.at(-2) ?? "");

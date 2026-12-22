@@ -3,12 +3,13 @@ import { join } from "node:path";
 import { mergeConfig, resolveConfig } from "vite";
 import { describe, expect, test } from "vitest";
 
+import type { Reporter } from "@auaust/extendo/reports";
+
 import { resolveBuildTarget, type Runtime } from "#project/baseline";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
-import type { Reporter } from "#nexus/reports";
 
 const viteManifest = JSON.stringify({
   type: "module",

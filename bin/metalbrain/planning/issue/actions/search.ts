@@ -1,10 +1,11 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
+import { loadRunConfig } from "#tools/extendo";
 import {
   renderIssueSearch,
   searchIssues,
   type IssueSearchState,
 } from "#tools/github";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   query: string | undefined,

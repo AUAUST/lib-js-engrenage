@@ -1,6 +1,3 @@
-import { assemble } from "@auaust/toolkit/array";
-
-import { parsePointInTime } from "#foundation/time";
 import {
   argument,
   command,
@@ -8,8 +5,11 @@ import {
   option,
   type CommandDeclaration,
   type CommandPath,
-} from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
+} from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
+import { assemble } from "@auaust/toolkit/array";
+
+import { parsePointInTime } from "#foundation/time";
 
 export const full = option({
   name: "full",
@@ -71,8 +71,8 @@ export const search = command({
   action() {
     return import("#bin/metalbrain/actions/search.ts");
   },
-  parse(words, period, { path, options }) {
-    return [words, options, path.at(-2), period];
+  parse(words, options, { path }) {
+    return [words, options, path.at(-2), options];
   },
 });
 
@@ -154,8 +154,8 @@ const add = command({
   action() {
     return import("#bin/metalbrain/logs/actions/add.ts");
   },
-  parse({ keywords = [] }, { path, options }) {
-    return [path.at(-2) ?? "", options, keywords];
+  parse(options, { path }) {
+    return [path.at(-2) ?? "", options, options.keywords ?? []];
   },
 });
 
@@ -177,7 +177,9 @@ const list = command({
   action() {
     return import("#bin/metalbrain/logs/actions/list.ts");
   },
-  parse({ full: printsFull, ...period }, { path, options }) {
+  parse(options, { path }) {
+    const { full: printsFull, ...period } = options;
+
     return [path.at(-2) ?? "", options, printsFull, period];
   },
 });
@@ -222,7 +224,7 @@ const update = command({
   action() {
     return import("#bin/metalbrain/logs/actions/update.ts");
   },
-  parse(id, _options, { path, options }) {
+  parse(id, options, { path }) {
     return [path.at(-2) ?? "", id, options];
   },
 });

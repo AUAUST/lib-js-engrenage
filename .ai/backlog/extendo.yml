@@ -23,7 +23,7 @@ entries:
   - id: BL-730a4a
     title: Program discovery takes no conventions the caller passes
     sites:
-      - src/nexus/discovery/operations/directorySource.ts
+      - AUAUST/lib-js-extendo
     why: Which directory holds programs, and their layout, are conventions only engrenage and batiment enforce; BL-9cac51 moves discovery out of the core
     want: An extendo discovery entry finding programs in a directory the caller names, optionally by conventions the caller passes; never a fixed directory such as scripts/
     facts:
@@ -34,7 +34,7 @@ entries:
     title: Program-load failures are reported by engrenage loader instead of nexus launch
     sites:
       - src/workflows/cli/operations/loadEngrenageProgram.ts:20
-      - src/nexus/defaults/launch/operations/launch.ts
+      - AUAUST/lib-js-extendo
     want: launch reports a failing load with the program debug variable and an explain hook
     leads:
       - loadEngrenageProgram failure handling used only nexus and foundation APIs (analyser read, 2026-12-04)
@@ -50,14 +50,14 @@ entries:
   - id: BL-d71eff
     title: "The engine's usage errors suggest less than Commander did: no suggestion for a transposed command name or an inline value on a boolean flag"
     sites:
-      - src/nexus/cli/utils/suggestName.ts:1
+      - AUAUST/lib-js-extendo
     why: batiment mpa suggested map on Commander, prints none now; map --check=x suggested --check, now only unknown option '--check=x'
     want: Suggestions catching transpositions and a boolean flag given an inline value
     created: 2026-11-27T17:01:18Z
   - id: BL-ae617b
     title: "Help has no overview mode: every argument of every command is listed"
     sites:
-      - src/nexus/cli
+      - AUAUST/lib-js-extendo
     why: Help is the command list agents choose from (#1195 Decision 2)
     want: An overview mode listing only the description and consider line of a chosen set of commands, likely every root command; depth to decide
     leads:
@@ -66,14 +66,14 @@ entries:
   - id: BL-97905e
     title: The abort signal stops a run only where its action checks it
     sites:
-      - src/nexus/cli/operations/executeProgram.ts:45
+      - AUAUST/lib-js-extendo
     why: past the check before an action loads, prompts, config loads and writes ignore the abort signal
     want: the signal honoured by prompts, loads and writes
     created: 2026-11-22T00:00:00Z
   - id: BL-4b05bb
     title: JSON output of a tree drops its node tags, so `backlog list --output json` prints titles without entry IDs
     sites:
-      - src/nexus/reports/adapters/jsonPrinter.ts
+      - AUAUST/lib-js-extendo
       - bin/metalbrain/backlog/actions/list.ts
     want: JSON tree nodes carry their tag, so a consumer can address each listed entry
     leads:
@@ -82,7 +82,7 @@ entries:
   - id: BL-af1b24
     title: A command option silently hides the extension short flag it repeats, such as -h
     sites:
-      - src/nexus/cli/operations/parseCommandTokens.ts:24
+      - AUAUST/lib-js-extendo
     want: Two options sharing a short flag fail as two sharing a name do, naming both declarers
     facts:
       - node:util parseArgs gives a repeated short flag to the first option declaring it (run on Node, 2026-12-22)

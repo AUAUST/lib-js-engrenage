@@ -166,6 +166,9 @@ importers:
 
   .:
     dependencies:
+      '@auaust/extendo':
+        specifier: ^0.0.1
+        version: 0.0.1
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -208,9 +211,6 @@ importers:
       ignore:
         specifier: ^7.0.13
         version: 7.0.13
-      leven:
-        specifier: 4.1.0
-        version: 4.1.0
       magic-string:
         specifier: ^1.4.3
         version: 1.4.3
@@ -244,9 +244,6 @@ importers:
       sort-package-json:
         specifier: ^4.1.0
         version: 4.1.0
-      std-env:
-        specifier: ^4.3.0
-        version: 4.3.0
       ts-api-utils:
         specifier: ^2.5.0
         version: 2.5.0(typescript@6.0.3)
@@ -433,6 +430,10 @@ packages:
   '@ast-grep/napi@0.43.0':
     resolution: {integrity: sha512-dPugC04xwgk3gJl17jJvTjVjx1IXtWI9EcEQ0szlh0jg1UfvGDdZJo9/S9Pk7gzGBNd2bW8hIL3dG6K4T8PEJA==}
     engines: {node: '>= 10'}
+
+  '@auaust/extendo@0.0.1':
+    resolution: {integrity: sha512-FVa919YfuBYJyGpGWh7gaue3fIlVj1KqTdjf1uwpEG/ND00NULyluM2l5l/1CuGq/yOTYmCz2FDdQeywoOtgxA==}
+    engines: {node: '>=24'}
 
   '@auaust/toolkit@0.10.1':
     resolution: {integrity: sha512-c/aVQHOcxeYxEZsd3OakcrEObkMKSW0HXz01euRDIiP0Or4h9Mx2lqZHlNDjjwituA0msytJ+ge7Ex0XB/fuTA==}
@@ -3259,6 +3260,11 @@ snapshots:
       '@ast-grep/napi-win32-arm64-msvc': 0.43.0
       '@ast-grep/napi-win32-ia32-msvc': 0.43.0
       '@ast-grep/napi-win32-x64-msvc': 0.43.0
+
+  '@auaust/extendo@0.0.1':
+    dependencies:
+      leven: 4.1.0
+      std-env: 4.3.0
 
   '@auaust/toolkit@0.10.1': {}
 

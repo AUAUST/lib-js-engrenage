@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { captureAction } from "#nexus/testing";
+import { captureAction } from "@auaust/extendo/testing";
+
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
 import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
 

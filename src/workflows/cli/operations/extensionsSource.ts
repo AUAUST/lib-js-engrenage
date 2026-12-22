@@ -3,8 +3,10 @@ import {
   commandSource,
   type CommandMount,
   type CommandSource,
-} from "#nexus/cli";
-import { loadRunConfig } from "#tools/nexus";
+} from "@auaust/extendo";
+
+import { loadLazy } from "#foundation/modules";
+import { loadRunConfig } from "#tools/extendo";
 
 async function mountContributions(): Promise<readonly CommandMount[]> {
   const { explainInactive } = await import("#project/config");
@@ -30,7 +32,7 @@ async function mountContributions(): Promise<readonly CommandMount[]> {
           : `the ${extension.name} extension is inactive, ${explanation} to activate it`;
       },
       load() {
-        return entry.load();
+        return loadLazy(entry);
       },
     });
   });

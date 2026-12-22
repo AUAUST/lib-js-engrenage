@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { CommandUsageError } from "@auaust/extendo";
+
 import { defineLogGroup, search } from "#bin/metalbrain/logs";
-import { CommandUsageError } from "#nexus/cli";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

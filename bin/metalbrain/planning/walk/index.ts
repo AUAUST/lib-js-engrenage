@@ -1,4 +1,4 @@
-import { argument, command, CommandUsageError, option } from "#nexus/cli";
+import { argument, command, CommandUsageError, option } from "@auaust/extendo";
 
 function parsePlanDepth(value: string) {
   if (value === "all") {

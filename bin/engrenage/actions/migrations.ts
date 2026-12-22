@@ -1,6 +1,7 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
 import { reportMigrations } from "#tools/changesets/migrations";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (
   name: string | undefined,

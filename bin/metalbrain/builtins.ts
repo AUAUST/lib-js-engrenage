@@ -1,6 +1,7 @@
+import { argument, command, type CommandDeclaration } from "@auaust/extendo";
+
 import { defineLogGroup, search } from "#bin/metalbrain/logs";
 import { logKinds } from "#metalbrain/logs/constants";
-import { argument, command, type CommandDeclaration } from "#nexus/cli";
 
 import agents from "#bin/metalbrain/agents";
 import backlog from "#bin/metalbrain/backlog";

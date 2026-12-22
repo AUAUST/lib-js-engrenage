@@ -12,7 +12,8 @@ import { dirname } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { captureAction } from "#nexus/testing";
+import { captureAction } from "@auaust/extendo/testing";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";

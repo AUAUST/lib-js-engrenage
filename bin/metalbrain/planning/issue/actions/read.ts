@@ -1,11 +1,12 @@
-import { getRunContext } from "#nexus/cli";
+import { getRunContext } from "@auaust/extendo";
+
+import { loadRunConfig } from "#tools/extendo";
 import {
   readIssue,
   readIssueTree,
   renderIssueRead,
   renderIssueTree,
 } from "#tools/github";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   reference: string,

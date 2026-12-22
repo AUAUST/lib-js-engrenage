@@ -1,4 +1,5 @@
-import { argument, command, option } from "#nexus/cli";
+import { argument, command, option } from "@auaust/extendo";
+
 import type { HookEvent, HostChecks } from "#metalbrain/runtimes";
 
 export default command({

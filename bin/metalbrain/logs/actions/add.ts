@@ -1,3 +1,5 @@
+import { getRunContext } from "@auaust/extendo";
+
 import { listMergeHints } from "#metalbrain/kinds";
 import { findLogKind } from "#metalbrain/logs/lookup";
 import {
@@ -5,10 +7,9 @@ import {
   pickRecordValues,
   type RecordKind,
 } from "#metalbrain/records";
-import { getRunContext } from "#nexus/cli";
 import { settleChanges } from "#project/sync";
+import { loadRunConfig } from "#tools/extendo";
 import { resolveRecordWriteOptions } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   name: string,

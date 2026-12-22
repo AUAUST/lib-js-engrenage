@@ -1,4 +1,4 @@
-import { argument, command } from "#nexus/cli";
+import { argument, command } from "@auaust/extendo";
 
 export default command({
   name: "rules",

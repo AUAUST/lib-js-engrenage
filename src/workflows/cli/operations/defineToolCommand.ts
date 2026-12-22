@@ -1,11 +1,11 @@
-import { defined } from "@auaust/toolkit/object";
-
-import { loadLazy, type Loadable } from "#foundation/modules";
 import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
-} from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
+} from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
+import { defined } from "@auaust/toolkit/object";
+
+import { loadLazy, type Loadable } from "#foundation/modules";
 import type { KnownPackageName } from "#types";
 import type { ToolAction } from "#workflows/cli/types";
 
@@ -41,7 +41,7 @@ export function defineToolCommand({
         import("#workflows/cli/operations/runTool.ts"),
       ]);
 
-      return async (args: string[]) => {
+      return async (args: readonly string[]) => {
         await runTool(
           {
             packageName,
@@ -50,7 +50,7 @@ export function defineToolCommand({
             root,
             action: loaded,
           },
-          args,
+          [...args],
         );
       };
     },

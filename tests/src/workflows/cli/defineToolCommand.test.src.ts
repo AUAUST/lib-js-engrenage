@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { program } from "@auaust/extendo";
+import { runProgram } from "@auaust/extendo/engine";
+import { scenarioOutput } from "@auaust/extendo/scenarios";
 import { defined } from "@auaust/toolkit/object";
 
-import { program, runProgram } from "#nexus/cli";
-import { scenarioOutput } from "#nexus/scenarios";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -160,7 +161,7 @@ describe("defineToolCommand", () => {
     );
   });
 
-  test("kills the binary when the run aborts, leaving the exit code unset", async () => {
+  test("kills the binary when the run aborts, exiting 130", async () => {
     const project = createProject(hangingTool);
 
     const controller = new AbortController();
@@ -180,6 +181,6 @@ describe("defineToolCommand", () => {
     await running;
 
     expect(isRunning(pid)).toBe(false);
-    expect(process.exitCode).toBeUndefined();
+    expect(process.exitCode).toBe(130);
   });
 });

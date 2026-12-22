@@ -1,9 +1,9 @@
+import { getRunContext } from "@auaust/extendo";
 import { isNumber } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
-import { getRunContext } from "#nexus/cli";
+import { loadRunConfig } from "#tools/extendo";
 import { reportClones } from "#tools/jscpd";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (
   reference: string,

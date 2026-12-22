@@ -1,3 +1,5 @@
+import { getRunContext } from "@auaust/extendo";
+
 import { formatRecordDetailTree, formatRecordTree } from "#metalbrain/kinds";
 import { findLogKind } from "#metalbrain/logs/lookup";
 import {
@@ -5,8 +7,7 @@ import {
   pickRecordValues,
   type RecordPeriod,
 } from "#metalbrain/records";
-import { getRunContext } from "#nexus/cli";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 export default async function (
   name: string,

@@ -1,4 +1,5 @@
-import { command, type CommandDeclaration } from "#nexus/cli";
+import { command, type CommandDeclaration } from "@auaust/extendo";
+
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 export function runCommand(

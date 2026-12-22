@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 
-import { readReportText } from "#nexus/reports";
+import { readReportText } from "@auaust/extendo/reports";
+
 import { formatGateCoverage } from "#workflows/gate";
 
 test("names the steps that ran, leaving out the gate's bookkeeping", () => {

@@ -5,10 +5,11 @@ import {
   renderStructureDiagnostic,
 } from "#batiment/structure";
 // @debt reports through engrenage's `project/structure` binding until a split CLI finds its host (BL-efac74)
-import { getRunContext } from "#nexus/cli";
-import { dataEntry, lineEntry } from "#nexus/reports";
+import { getRunContext } from "@auaust/extendo";
+import { dataEntry, lineEntry } from "@auaust/extendo/reports";
+
 import { reportStructure } from "#project/structure";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 
 // @debt loads engrenage's config until a split CLI finds its host (BL-efac74)
 

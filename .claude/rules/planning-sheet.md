@@ -14,8 +14,8 @@ Skills and checks name issue types, fields, options and close reasons by their m
 | Short name | Repository |
 | --- | --- |
 | `engrenage` | `AUAUST/lib-js-engrenage` |
-| `toolkit` | `AUAUST/lib-js-toolkit` |
 | `extendo` | `AUAUST/lib-js-extendo` |
+| `toolkit` | `AUAUST/lib-js-toolkit` |
 | `interscript` | `AUAUST/clients-intscr-shopify` |
 | `admin-bureau` | `AUAUST/tools-admin-bureau` |
 
@@ -49,6 +49,29 @@ Labels are each repository's own: pick them by their description.
 | Tests | The test runner, test selection and the test suites. |
 | TypeScript | tsconfig composition, type checking and declarations. |
 
+### `extendo`
+
+| Label | Description |
+| --- | --- |
+| Commands | Declaring commands, arguments, options and programs, eagerly or lazily, and mounting them. |
+| Delivery | CI workflows, changesets, versions, changelogs and publishing. |
+| Dependencies | Dependencies and their upgrades, `@auaust/engrenage` included. |
+| Discovery | Finding programs in directories and mounting them as commands. |
+| Documentation | Public documentation: README, JSDoc and contract docs. |
+| Extensions | The extension contract and the extensions shipped: help, version, chaining, verbosity and others. |
+| Linting | Lint rules and conventions, other than structure boundaries. |
+| Metalbrain | Instruction content and agent records: AGENTS.md sections, rule files, skills, backlog and logs. |
+| Packaging | Build outputs, entries and exports, the emitted manifest and bundling. |
+| Protocol | What crosses copies of the package: declaration kinds, shared run context and protocol version. |
+| Reports | What a run reports: the reporter, report entries, styled text and the printers rendering them. |
+| Runs | Running a program: routing, parsing, launch, run context, usage errors and failures. |
+| Scenarios | Output scenarios: their detection, the choice of one and the printer bound to each. |
+| Startup | What a program loads and when: start time, lazy loading and each entry's load limits. |
+| Structure | Namespaces, domains, roles, aliases, barrels, project maps and import boundaries. |
+| Testing | The public testing entry: captured runs for the tests of programs built on the package. |
+| Tests | The package's own test suites, their layout, helpers and fixtures. |
+| Typing | Type-level contracts and compiler settings: inference, precision, overloads and tsconfig. |
+
 ### `toolkit`
 
 | Label | Description |
@@ -74,29 +97,6 @@ Labels are each repository's own: pick them by their description.
 | Structure | Namespaces, domains, roles, aliases, barrels, project maps and import boundaries. |
 | Tests | Test suites, their layout and fixtures. |
 | Typing | Type-level contracts and compiler settings: inference, precision, overloads, src/types and tsconfig. |
-
-### `extendo`
-
-| Label | Description |
-| --- | --- |
-| Commands | Declaring commands, arguments, options and programs, eagerly or lazily, and mounting them. |
-| Delivery | CI workflows, changesets, versions, changelogs and publishing. |
-| Dependencies | Dependencies and their upgrades, `@auaust/engrenage` included. |
-| Discovery | Finding programs in directories and mounting them as commands. |
-| Documentation | Public documentation: README, JSDoc and contract docs. |
-| Extensions | The extension contract and the extensions shipped: help, version, chaining, verbosity and others. |
-| Linting | Lint rules and conventions, other than structure boundaries. |
-| Metalbrain | Instruction content and agent records: AGENTS.md sections, rule files, skills, backlog and logs. |
-| Packaging | Build outputs, entries and exports, the emitted manifest and bundling. |
-| Protocol | What crosses copies of the package: declaration kinds, shared run context and protocol version. |
-| Reports | What a run reports: the reporter, report entries, styled text and the printers rendering them. |
-| Runs | Running a program: routing, parsing, launch, run context, usage errors and failures. |
-| Scenarios | Output scenarios: their detection, the choice of one and the printer bound to each. |
-| Startup | What a program loads and when: start time, lazy loading and each entry's load limits. |
-| Structure | Namespaces, domains, roles, aliases, barrels, project maps and import boundaries. |
-| Testing | The public testing entry: captured runs for the tests of programs built on the package. |
-| Tests | The package's own test suites, their layout, helpers and fixtures. |
-| Typing | Type-level contracts and compiler settings: inference, precision, overloads and tsconfig. |
 
 ### `interscript`
 

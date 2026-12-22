@@ -3,11 +3,11 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
+import { CommandUsageError } from "@auaust/extendo";
 import { get } from "@auaust/toolkit/object";
 
 import { defineLogGroup, search } from "#bin/metalbrain/logs";
 import { logKinds } from "#metalbrain/logs/constants";
-import { CommandUsageError } from "#nexus/cli";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

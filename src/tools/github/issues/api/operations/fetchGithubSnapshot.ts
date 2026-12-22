@@ -12,6 +12,7 @@ import {
 
 import { map, sort } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
+import type { Reporter } from "@auaust/extendo/reports";
 
 import { resolveWithin } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
@@ -23,7 +24,6 @@ import {
 import { fetchRepositoryLabels } from "#tools/github/issues/api/operations/fetchRepositoryLabels.ts";
 import { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScopes.ts";
 import { splitRepository } from "#tools/github/issues/api/utils/splitRepository.ts";
-import type { Reporter } from "#nexus/reports";
 import type { ConfigResolver } from "#project/config";
 import type {
   GithubClient,

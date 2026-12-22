@@ -1,11 +1,11 @@
 import { freeze } from "@auaust/toolkit/object";
+import type { Reporter } from "@auaust/extendo/reports";
 
 import { assertBaselineSnapshot } from "#project/baseline/utils/assertBaselineSnapshot.ts";
 import { findCurrentMonth } from "#project/baseline/utils/findCurrentMonth.ts";
 import { listEsSelections } from "#project/baseline/utils/listEsSelections.ts";
 import { resolveBaselineMinimums } from "#project/baseline/utils/resolveBaselineMinimums.ts";
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
-import type { Reporter } from "#nexus/reports";
 import type { Runtime } from "#project/baseline/types";
 
 /**

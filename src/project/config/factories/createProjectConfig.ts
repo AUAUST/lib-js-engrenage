@@ -1,3 +1,4 @@
+import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
 import {
   assemble,
   flatMap,
@@ -25,7 +26,6 @@ import {
 } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { collectExtensions } from "#nexus/extensions";
-import { createConsoleReporter, type Reporter } from "#nexus/reports";
 import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
 import { unpresettable } from "#project/config/constants";
 import { checkCompatibility } from "#project/config/utils/checkCompatibility.ts";

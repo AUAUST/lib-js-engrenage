@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { afterEach, describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { program } from "#nexus/cli";
-import { runProgram } from "#nexus/defaults";
+import { program, runProgram } from "@auaust/extendo";
+
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";

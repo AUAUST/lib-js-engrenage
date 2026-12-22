@@ -1,3 +1,5 @@
+import { getRunContext } from "@auaust/extendo";
+
 import {
   formatAgentAggregate,
   formatAgentOutcomes,
@@ -11,7 +13,6 @@ import {
   type AgentRun,
 } from "#metalbrain/runtimes";
 import { claudeSessionVariable } from "#metalbrain/runtimes/constants";
-import { getRunContext } from "#nexus/cli";
 import {
   createAgentCommitLister,
   createIssueParser,

@@ -13,6 +13,7 @@ taps:
   - {id: BL-adfd1d, at: 2026-12-21T22:35:55Z, note: "eslint.test.src.ts first case hit 5s at stop gate, load 28; 1.8s alone"}
   - {id: BL-adfd1d, at: 2026-12-22T02:19:19Z, note: "lazyLoading.test.src.ts, eslint definer: 5 s timeout in the worktree gate of #1286"}
   - {id: BL-adfd1d, at: 2026-12-22T14:50:34Z, note: "Two full gates on 2026-12-22 timed out 3 then 4 other tests at 5000ms, load average up to 50; all pass alone"}
+  - {id: BL-adfd1d, at: 2026-12-22T15:21:43Z, note: "gate --worktree on 2026-12-22 for #1287: 7 then 1 tests timed out at 5000 ms, all passing alone"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps

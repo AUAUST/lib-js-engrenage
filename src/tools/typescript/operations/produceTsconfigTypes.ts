@@ -1,5 +1,6 @@
 import { isArray, isString, iterable } from "@auaust/toolkit";
 import { filter, toArray } from "@auaust/toolkit/array";
+import type { Reporter } from "@auaust/extendo/reports";
 
 import { engrenage } from "#constants";
 import { resolveListOption } from "#foundation/options";
@@ -10,7 +11,6 @@ import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTs
 import { resolveTsconfigLibrary } from "#tools/typescript/operations/resolveTsconfigLibrary.ts";
 import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
 import type { JsonEdit } from "#foundation/json";
-import type { Reporter } from "#nexus/reports";
 import type { LoadedConfig } from "#project/config";
 import type { ResolvedExecution } from "#project/environments";
 import type { Directory } from "#types";

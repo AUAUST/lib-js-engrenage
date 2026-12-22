@@ -1,4 +1,0 @@
-{
-  "specifier": "future/nexus/testing",
-  "purpose": "Run a program or one command in a test and hand back its reports and outcome."
-}

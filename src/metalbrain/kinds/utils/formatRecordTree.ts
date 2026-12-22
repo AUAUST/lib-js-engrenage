@@ -1,8 +1,9 @@
+import type { TreeEntry } from "@auaust/extendo/reports";
+
 import { createRecordTree } from "#metalbrain/kinds/utils/createRecordTree.ts";
 import { formatRecordText } from "#metalbrain/kinds/utils/formatRecordText.ts";
 import { readRecordId } from "#metalbrain/kinds/utils/readRecordId.ts";
 import type { SearchedRecord } from "#metalbrain/records";
-import type { TreeEntry } from "#nexus/reports";
 
 /**
  * The tree of `records` as `createRecordTree` makes it, every entry tagged by

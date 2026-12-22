@@ -1,3 +1,5 @@
+import { CommandUsageError, getRunContext } from "@auaust/extendo";
+import { lineEntry, type ReportContent } from "@auaust/extendo/reports";
 import { isNumber, isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
@@ -9,9 +11,7 @@ import {
   type RecordPeriod,
   type RecordQuery,
 } from "#metalbrain/records";
-import { CommandUsageError, getRunContext } from "#nexus/cli";
-import { lineEntry, type ReportContent } from "#nexus/reports";
-import { loadRunConfig } from "#tools/nexus";
+import { loadRunConfig } from "#tools/extendo";
 import type { Filesystem } from "#foundation/filesystem";
 
 function readQuery(words: readonly string[], text: unknown): RecordQuery {

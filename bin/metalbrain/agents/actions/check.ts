@@ -1,7 +1,8 @@
+import { getRunContext } from "@auaust/extendo";
+
 import { checkAgents, formatAgentCheck } from "#metalbrain/runtimes";
-import { getRunContext } from "#nexus/cli";
+import { loadRunConfig } from "#tools/extendo";
 import { loadAgentInputs, loadInstructionFormatter } from "#tools/metalbrain";
-import { loadRunConfig } from "#tools/nexus";
 
 export default async function (): Promise<void> {
   const { reporter } = getRunContext();

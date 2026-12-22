@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, vi } from "vitest";
 
-import { command, program } from "#nexus/cli";
+import { command, program } from "@auaust/extendo";
+
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

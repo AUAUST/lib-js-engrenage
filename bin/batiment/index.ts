@@ -1,4 +1,4 @@
-import { command } from "#nexus/cli";
+import { command } from "@auaust/extendo";
 
 export default command({
   name: "batiment",

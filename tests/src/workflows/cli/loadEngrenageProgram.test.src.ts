@@ -14,8 +14,8 @@ import { loadEngrenageProgram } from "#workflows/cli";
 const execute = promisify(execFile);
 
 const surfaces = {
-  nexus: import.meta.resolve("#nexus/cli"),
-  launch: import.meta.resolve("#nexus/defaults/launch"),
+  extendo: import.meta.resolve("@auaust/extendo"),
+  launch: import.meta.resolve("@auaust/extendo/launch"),
   workflows: import.meta.resolve("#workflows/cli"),
 };
 
@@ -83,7 +83,7 @@ function run(): Promise<never> {
 }
 
 function createExecutable(copy: string) {
-  return `import { command, getRunContext } from ${JSON.stringify(surfaces.nexus)};
+  return `import { command, getRunContext } from ${JSON.stringify(surfaces.extendo)};
 import { launch } from ${JSON.stringify(surfaces.launch)};
 import { loadEngrenageProgram } from ${JSON.stringify(surfaces.workflows)};
 

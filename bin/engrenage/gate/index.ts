@@ -1,5 +1,5 @@
-import { command, option } from "#nexus/cli";
-import { helpNotes } from "#nexus/program-extensions";
+import { command, option } from "@auaust/extendo";
+import { helpNotes } from "@auaust/extendo/help";
 
 export default command({
   name: "gate",

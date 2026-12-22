@@ -1,10 +1,10 @@
 import { isPlainObject } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
+import type { Reporter } from "@auaust/extendo/reports";
 
 import { applyInputDefaults, type InputLayer } from "#foundation/options";
 import { flattenInput } from "#project/config/utils/flattenInput.ts";
-import type { Reporter } from "#nexus/reports";
 import type { InputScope, RawConfig } from "#project/config/types";
 import type { Glob } from "#types";
 

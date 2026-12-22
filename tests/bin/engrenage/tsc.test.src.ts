@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { captureAction } from "#nexus/testing";
+import { captureAction } from "@auaust/extendo/testing";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { captureBinaryOutput } from "#tests/helpers/captureBinaryOutput.ts";
