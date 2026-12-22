@@ -7,11 +7,11 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
+import type { ReadableFilesystem } from "#batiment/files";
 import type {
   StructureDiagnostic,
   StructureDiagnosticCode,
 } from "#batiment/report";
-import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types";
 
 function createDiagnostic(
@@ -33,7 +33,7 @@ function createDiagnostic(
  * it cannot be read, parsed or validated.
  */
 export async function readMetafile<Schema extends GenericSchema>(
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
   file: File,
   schema: Schema,
 ): Promise<

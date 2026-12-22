@@ -5,11 +5,11 @@ import { values } from "@auaust/toolkit/object";
 import { listStructureFiles } from "#batiment/context/operations/listStructureFiles.ts";
 import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
 import { matchFileRole } from "#batiment/structure";
-import type { Filesystem } from "#foundation/filesystem";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { Directory, File } from "#types";
 
 export async function assignRoleFiles(
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
   path: Directory,
   roles: ResolvedRoles,
 ): Promise<(readonly [File, string | undefined])[]> {

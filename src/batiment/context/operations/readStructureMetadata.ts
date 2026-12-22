@@ -6,6 +6,7 @@ import { sort } from "@auaust/toolkit/array";
 import { isError } from "@auaust/toolkit/error";
 import { freeze } from "@auaust/toolkit/object";
 
+import { filesIn, toPosixPath, type ReadableFilesystem } from "#batiment/files";
 import {
   domainMetadataSchema,
   namespaceMetadataSchema,
@@ -14,7 +15,6 @@ import {
   domainMetadataFile,
   namespaceMetadataFile,
 } from "#batiment/scopes/constants";
-import { filesIn, toPosixPath, type Filesystem } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import type { StructureDiagnostic } from "#batiment/report";
@@ -126,7 +126,7 @@ function parseFileMetadata(
 }
 
 async function readFileMetadata(
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
   directory: Directory,
   file: File,
 ): Promise<StructureMetadata | Finding> {
@@ -190,7 +190,7 @@ export async function readStructureMetadata({
   dirs,
 }: {
   namespace: string;
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   dirs: Directories;
 }): Promise<{
   readonly metadata: readonly StructureMetadata[];

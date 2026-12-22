@@ -6,8 +6,8 @@ import type {
   ContextDiscovery,
   ScopeDeclarations,
 } from "#batiment/context/types";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { DeclaredNamespace, ResolvedStructure } from "#batiment/structure";
-import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types";
 
 export async function walkScope({
@@ -19,7 +19,7 @@ export async function walkScope({
   dir: Directory;
   declarations: ScopeDeclarations;
   discovery: ContextDiscovery;
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
 }): Promise<ResolvedStructure> {
   const instances = getOwn(discovery.tree.scopes, dir)?.namespaces ?? [];
 

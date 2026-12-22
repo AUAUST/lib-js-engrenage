@@ -1,10 +1,10 @@
 import { posix } from "node:path";
 
-import type { Filesystem } from "#foundation/filesystem";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { Directory } from "#types";
 
 export async function listStructureFiles(
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
   directory: Directory,
 ): Promise<string[]> {
   const files = await filesystem.list(directory, {

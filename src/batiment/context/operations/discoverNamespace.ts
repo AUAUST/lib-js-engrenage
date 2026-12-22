@@ -9,7 +9,7 @@ import {
   type EnvironmentClaim,
 } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
-import type { Filesystem } from "#foundation/filesystem";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { Directories, Directory, Globs } from "#types";
 
 /**
@@ -32,7 +32,7 @@ export async function discoverNamespace({
   files: Globs;
   claims: Readonly<Record<string, EnvironmentClaim>>;
   ignored: Globs;
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
 }): Promise<{
   readonly dirs: Directories;
   readonly rootFiles: Globs;

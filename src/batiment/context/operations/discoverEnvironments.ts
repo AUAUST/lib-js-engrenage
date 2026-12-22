@@ -18,8 +18,8 @@ import type {
   DiscoveredScope,
   EnvironmentDiscovery,
 } from "#batiment/context/types";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { Filesystem } from "#foundation/filesystem";
 import type { Globs } from "#types";
 
 function assertOwnPlacements(
@@ -66,7 +66,7 @@ export async function discoverEnvironments({
   scopes: readonly DiscoveredScope[];
   workspaces: readonly DiscoveredWorkspace[];
   metafiles: readonly DiscoveredEnvironment[];
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
 }): Promise<{
   readonly discovery: EnvironmentDiscovery;
   readonly diagnostics: readonly StructureDiagnostic[];

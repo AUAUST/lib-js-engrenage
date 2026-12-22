@@ -1,6 +1,6 @@
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
-import type { Filesystem } from "#foundation/filesystem";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { Directories, Globs } from "#types";
 
 export async function hasUnignoredFile({
@@ -9,7 +9,7 @@ export async function hasUnignoredFile({
   dirs,
   files,
 }: {
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   ignored: Globs;
   dirs: Directories;
   files: Globs;

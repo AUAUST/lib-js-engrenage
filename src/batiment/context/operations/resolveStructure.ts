@@ -20,8 +20,8 @@ import {
   type TestsContext,
 } from "#batiment/structure";
 import type { EnvironmentPlacements } from "#batiment/environments";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types";
 
 const namespaceRoot = ".";
@@ -35,7 +35,7 @@ async function resolveNamespace({
   namespace,
   tests,
 }: {
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   scope: Directory;
   placements: EnvironmentPlacements;
   internals: boolean;
@@ -284,7 +284,7 @@ export async function resolveStructure({
   internals,
   namespaces,
 }: {
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   scope: Directory;
   placements: EnvironmentPlacements;
   internals: boolean;

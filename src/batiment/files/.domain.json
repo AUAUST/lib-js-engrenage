@@ -1,0 +1,3 @@
+{
+  "purpose": "The port through which batiment reads the project's files, and the path helpers its walk needs."
+}

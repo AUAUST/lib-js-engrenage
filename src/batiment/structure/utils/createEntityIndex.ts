@@ -1,4 +1,4 @@
-import { extname, matchesGlob, posix, relative } from "node:path";
+import { extname, matchesGlob, posix, relative, resolve } from "node:path";
 
 import { assemble, toSorted } from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
@@ -8,6 +8,7 @@ import {
   getFileEnvironment,
   type EnvironmentPlacements,
 } from "#batiment/environments";
+import { toPosixPath } from "#batiment/files";
 import {
   entryRoleName,
   indexRoleName,
@@ -31,7 +32,6 @@ import { isPublicRole } from "#batiment/structure/utils/isPublicRole.ts";
 import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
 import { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles.ts";
 import { qualifyPath } from "#batiment/structure/utils/qualifyPath.ts";
-import { resolve, toPosixPath } from "#foundation/filesystem";
 import type { ResolvedRoles } from "#batiment/roles";
 import type { EntityIndex } from "#batiment/structure/apis";
 import type {

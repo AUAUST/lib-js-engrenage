@@ -3,17 +3,17 @@ import { posix } from "node:path";
 import { defined, freeze } from "@auaust/toolkit/object";
 
 import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
+import { filesIn, type ReadableFilesystem } from "#batiment/files";
 import {
   namespaceMetadataSchema,
   type DiscoveredNamespace,
 } from "#batiment/scopes";
 import { namespaceMetadataFile } from "#batiment/scopes/constants";
-import { filesIn, type Filesystem } from "#foundation/filesystem";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { Directories, File, Globs } from "#types";
 
 async function readNamespace(
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
   file: File,
 ): Promise<DiscoveredNamespace | StructureDiagnostic> {
   const read = await readMetafile(filesystem, file, namespaceMetadataSchema);
@@ -42,7 +42,7 @@ export async function discoverNamespaceMetafiles({
   ignored,
   dirs,
 }: {
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   ignored: Globs;
   dirs: Directories;
 }): Promise<{

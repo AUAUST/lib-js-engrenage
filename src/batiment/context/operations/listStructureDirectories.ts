@@ -6,14 +6,14 @@ import { flatMap, unique } from "@auaust/toolkit/iterable";
 import {
   escapeGlob,
   toPosixPath,
-  type Filesystem,
-} from "#foundation/filesystem";
+  type ReadableFilesystem,
+} from "#batiment/files";
 import type { Directories, Directory } from "#types";
 
 const ignoredDirectories = ["**/node_modules"];
 
 export async function listStructureDirectories(
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
   directory: Directory,
   stops: Directories,
 ): Promise<string[]> {

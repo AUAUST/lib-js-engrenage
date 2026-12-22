@@ -6,6 +6,7 @@ import { discoverNamespace } from "#batiment/context/operations/discoverNamespac
 import { discoverNamespaceMetafiles } from "#batiment/context/operations/discoverNamespaceMetafiles.ts";
 import { discoverWorkspaces } from "#batiment/context/operations/discoverWorkspaces.ts";
 import { resolveNamespaceImports } from "#batiment/context/operations/resolveNamespaceImports.ts";
+import { findDirectories, type ReadableFilesystem } from "#batiment/files";
 import {
   createScopeTree,
   findMetafileField,
@@ -16,7 +17,6 @@ import {
   type NamespaceKind,
 } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
-import { findDirectories, type Filesystem } from "#foundation/filesystem";
 import type { ContextPort } from "#batiment/context/ports";
 import type {
   ContextDiscovery,
@@ -29,7 +29,7 @@ import type { StructureDiagnostic } from "#batiment/report";
 import type { Directory, Glob, Globs } from "#types";
 
 async function matchWorkspaces(
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
   { workspaces }: RootFacts,
   discovered: readonly DiscoveredWorkspace[],
 ): Promise<readonly ExpectedWorkspaces[]> {
@@ -93,7 +93,7 @@ async function placeNamespaces({
   scope: DiscoveredScope;
   kinds: ReadonlyMap<string, NamespaceKind>;
   ignored: Globs;
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
 }) {
   return Promise.all(
     registry.namespaces.map(async (placement) => {
@@ -129,7 +129,7 @@ async function placeNamespaces({
  */
 export async function discoverContext(
   port: ContextPort,
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
 ): Promise<ContextDiscovery> {
   const root = await port.root();
 

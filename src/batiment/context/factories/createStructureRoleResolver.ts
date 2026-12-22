@@ -26,7 +26,7 @@ import {
   type StructureParent,
 } from "#batiment/structure";
 import type { StructureRoleResolver } from "#batiment/context/apis";
-import type { Filesystem } from "#foundation/filesystem";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { Directory, Glob } from "#types";
 
 const anyFile: Glob = "**";
@@ -38,7 +38,7 @@ export function createStructureRoleResolver({
   defined,
 }: {
   name: string;
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   roles: NamespaceRoles | undefined;
   defined: RoleRegistry | undefined;
 }): StructureRoleResolver {

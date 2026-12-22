@@ -12,6 +12,8 @@
     "#batiment/environments/constants",
     "#batiment/environments/ports",
     "#batiment/environments/types",
+    "#batiment/files",
+    "#batiment/files/ports",
     "#batiment/languages",
     "#batiment/languages/apis",
     "#batiment/languages/constants",

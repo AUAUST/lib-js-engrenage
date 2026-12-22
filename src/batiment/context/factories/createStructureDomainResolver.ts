@@ -16,11 +16,11 @@ import {
 } from "#batiment/structure";
 import { defaultReexport } from "#batiment/structure/constants";
 import type { StructureDomainResolver } from "#batiment/context/apis";
+import type { ReadableFilesystem } from "#batiment/files";
 import type {
   StructureDiagnostic,
   StructureDiagnosticCode,
 } from "#batiment/report";
-import type { Filesystem } from "#foundation/filesystem";
 import type { Directory, File } from "#types";
 
 type DomainDeclaration = StructureOptions["domains"][string];
@@ -38,7 +38,7 @@ export function createStructureDomainResolver({
   report,
 }: {
   name: string;
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   options: StructureOptions;
   group: boolean;
   entryFile: File | undefined;

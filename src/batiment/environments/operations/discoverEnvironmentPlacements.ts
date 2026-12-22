@@ -2,8 +2,8 @@ import { Minimatch } from "minimatch";
 
 import { freeze, record } from "@auaust/toolkit/object";
 
+import { findDirectories, type ReadableFilesystem } from "#batiment/files";
 import { createScopeFinder } from "#batiment/scopes";
-import { findDirectories, type Filesystem } from "#foundation/filesystem";
 import type {
   DiscoveredEnvironment,
   EnvironmentPlacements,
@@ -15,7 +15,7 @@ import type { Directories, Directory, File, Globs } from "#types";
 async function expandDirectories(
   dirs: Directories,
   ignored: Globs,
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
 ): Promise<Directories> {
   const expanded = await Promise.all(
     dirs.map(async (dir) => {
@@ -121,7 +121,7 @@ export async function discoverEnvironmentPlacements({
   scopes: Directories;
   metafiles: readonly DiscoveredEnvironment[];
   ignored: Globs;
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
 }): Promise<{
   readonly placements: EnvironmentPlacements;
   readonly diagnostics: readonly StructureDiagnostic[];

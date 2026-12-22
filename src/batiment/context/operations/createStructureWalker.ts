@@ -18,8 +18,8 @@ import type {
   StructureDomainResolver,
   StructureRoleResolver,
 } from "#batiment/context/apis";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { ResolvedRoles, RoleLocation } from "#batiment/roles";
-import type { Filesystem } from "#foundation/filesystem";
 import type { Directories, Directory, File } from "#types";
 
 const namespaceRoot = ".";
@@ -36,7 +36,7 @@ export function createStructureWalker({
   classifyMirror,
   stops,
 }: {
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   options: StructureOptions;
   group: boolean;
   layoutEntries: StaticLayout["entries"] | undefined;

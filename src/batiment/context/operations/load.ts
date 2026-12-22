@@ -2,13 +2,13 @@ import { once } from "@auaust/toolkit/function";
 
 import type { LoadedContext } from "#batiment/context/apis";
 import type { ContextPort } from "#batiment/context/ports";
+import type { ReadableFilesystem } from "#batiment/files";
 import type { ResolvedStructure } from "#batiment/structure";
-import type { Filesystem } from "#foundation/filesystem";
 import type { Directory } from "#types";
 
 export function load(
   context: ContextPort,
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
 ): LoadedContext {
   const discover = once(async () => {
     const {
