@@ -253,6 +253,46 @@ export async function runProgram(
     run: createRun({ reporter: runReporter, enableDebug }),
   };
 
+  async function fail(error: unknown): Promise<void> {
+    failed = true;
+
+    if (runSignal.aborted) {
+      return;
+    }
+
+    if (opened === undefined) {
+      await open();
+    }
+
+    async function report(): Promise<void> {
+      if (
+        set === undefined &&
+        unset !== "debug" &&
+        !isCommandUsageError(error)
+      ) {
+        await settleFailureDebug(resolveDebug, runScope);
+      }
+
+      reportFailure(error, {
+        reporter: runReporter,
+        debug: getVerbosity() === "debug",
+        debugVariable,
+        debugOption,
+        explain,
+        describe,
+      });
+    }
+
+    await (onError === undefined
+      ? report()
+      : onError(error, {
+          args,
+          path,
+          reporter: runReporter,
+          report,
+        }));
+  }
+
   try {
     await withRunContext(runScope, async () => {
       const resolution = await resolveRun(program, args, {
@@ -297,49 +337,19 @@ export async function runProgram(
       });
     });
   } catch (error) {
-    failed = true;
-
-    if (runSignal.aborted) {
-      return void opened?.finish();
-    }
-
-    if (opened === undefined) {
-      await open();
-    }
-
-    async function report(): Promise<void> {
-      if (
-        set === undefined &&
-        unset !== "debug" &&
-        !isCommandUsageError(error)
-      ) {
-        await settleFailureDebug(resolveDebug, runScope);
-      }
-
-      reportFailure(error, {
-        reporter: runReporter,
-        debug: getVerbosity() === "debug",
-        debugVariable,
-        debugOption,
-        explain,
-        describe,
-      });
-    }
-
-    await (onError === undefined
-      ? report()
-      : onError(error, {
-          args,
-          path,
-          reporter: runReporter,
-          report,
-        }));
+    await fail(error);
   } finally {
     stopListening();
   }
 
   if (!runSignal.aborted) {
-    await applyWraps();
+    describe = undefined;
+
+    try {
+      await applyWraps();
+    } catch (error) {
+      await fail(error);
+    }
   }
 
   opened?.finish();

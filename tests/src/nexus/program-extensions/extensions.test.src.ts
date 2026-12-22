@@ -194,6 +194,107 @@ describe("program extensions", () => {
     expect(wrap.mock.calls[1]?.[0]).toMatchObject({ failed: true });
   });
 
+  test("gathers a repeatable option's values along the command path, a list given again agreeing", async () => {
+    const read = vi.fn();
+
+    const extensions = [
+      extension({
+        name: "labels",
+        options: [
+          option({
+            name: "tag",
+            type: "string",
+            multiple: true,
+          }),
+          option({
+            name: "only",
+            type: "string",
+            separator: ",",
+          }),
+        ],
+      }),
+    ];
+
+    const root = command({
+      name: "cli",
+      subcommands: [
+        command({
+          name: "say",
+          arguments: [argument({ name: "text", optional: true })],
+          action() {
+            read(getRunContext().run.program?.values);
+          },
+        }),
+      ],
+    });
+
+    const args = ["--tag", "a", "--only=x,y", "say", "--tag", "b", "--tag=c"];
+
+    await print(root, extensions, ...args, "--only=x,y");
+
+    expect(read).toHaveBeenCalledExactlyOnceWith({
+      tag: ["a", "b", "c"],
+      only: ["x", "y"],
+    });
+
+    expect(await print(root, extensions, ...args, "--only=z")).toContain(
+      "argument 'z' disagrees with 'x,y' given earlier in the run",
+    );
+  });
+
+  test.for([
+    {
+      failure: "throws",
+      engine() {
+        throw new Error("no summary");
+      },
+    },
+    {
+      failure: "fails to load",
+      engine: () => Promise.reject(new Error("no summary")),
+    },
+  ])(
+    "fails the run, its output finished, when a wrap engine $failure",
+    async ({ engine }) => {
+      const reporter = createTestReporter();
+      const finish = vi.fn();
+
+      await runProgram(
+        program({
+          root: command({
+            name: "cli",
+            describe: () => "the command failed",
+            action: vi.fn(),
+          }),
+        }),
+        {
+          argv: ["node", "cli", "--report"],
+          output: {
+            ...reporter.output,
+            async open(request) {
+              return { ...(await reporter.output.open(request)), finish };
+            },
+          },
+          extensions: [
+            extension({
+              name: "summary",
+              options: option({ name: "report", type: "boolean" }),
+              wrap: { options: ["report"], engine },
+            }),
+          ],
+        },
+      );
+
+      expect(reporter.messages[0]).toMatchObject({
+        level: "error",
+        text: expect.stringContaining("no summary"),
+      });
+
+      expect(process.exitCode).toBe(1);
+      expect(finish).toHaveBeenCalledOnce();
+    },
+  );
+
   test("fails naming the extension and the command declaring one option", async () => {
     const root = command({
       name: "cli",

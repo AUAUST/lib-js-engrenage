@@ -150,6 +150,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-21T22:33:38Z, note: zsh expands a word starting with =}
   - {id: FR-bf2694, at: 2026-12-21T22:38:50Z, note: log entry word cap found only on refusal}
   - {id: FR-10397a, at: 2026-12-21T23:38:49Z, note: engrenage sync after adding a domain its own CLI loads}
+  - {id: FR-89af87, at: 2026-12-22T01:30:45Z, note: grep --include=*.ts unquoted again}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1911,3 +1912,13 @@ entries:
     tried: pnpm engrenage typecheck piped to head
     stopped: one assignability error repeated per project fills the output; grepped its first lines
     created: 2026-12-22T01:17:59Z
+  - id: FR-cdba5d
+    subject: gatherer reporting false absences
+    tried: A gatherer searched two consumers for future/nexus/cli imports
+    stopped: It reported none where git grep lists over 20 files; repeated the search myself
+    created: 2026-12-22T01:23:10Z
+  - id: FR-e22bab
+    subject: comparing two builds of engrenage
+    tried: Copied the new dist beside the baseline one in the same package to compare the modules loaded
+    stopped: The build imports @auaust/engrenage by name, so the new build loaded part of the old one; gave each build its own package copy
+    created: 2026-12-22T01:30:33Z

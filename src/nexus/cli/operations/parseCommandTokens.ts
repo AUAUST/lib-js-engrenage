@@ -8,6 +8,7 @@ import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
 import { parseUsageValue } from "#nexus/cli/operations/parseUsageValue.ts";
+import { agreesInRun } from "#nexus/cli/utils/agreesInRun.ts";
 import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
 import { suggestName } from "#nexus/cli/utils/suggestName.ts";
 import type {
@@ -355,7 +356,12 @@ export function parseCommandTokens(
       ? assemble(option.multiple && isArray(previous) && previous, items)
       : items[0];
 
-    if (target === runValues && target.has(option) && previous !== value) {
+    if (
+      target === runValues &&
+      !option.multiple &&
+      target.has(option) &&
+      !agreesInRun(value, previous)
+    ) {
       errors.push(disagreeingRunOption(flags, value, previous));
 
       continue;

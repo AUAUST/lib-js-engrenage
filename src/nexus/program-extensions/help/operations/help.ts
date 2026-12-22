@@ -1,5 +1,5 @@
-import { argument, command, extension, option } from "#nexus/cli";
-import { chainNotes } from "#nexus/program-extensions/chain";
+import { annotation, argument, command, extension, option } from "#nexus/cli";
+import type { ChainNotes } from "#nexus/program-extensions/chain";
 
 /**
  * The extension printing the contract of commands: on `--help`, through the
@@ -31,7 +31,7 @@ export const help = extension({
         variadic: true,
       }),
     ],
-    annotations: [chainNotes({ chainable: false })],
+    annotations: [annotation<ChainNotes>("chain").write({ chainable: false })],
     action() {
       return import("#nexus/program-extensions/help/operations/printPathHelp.ts");
     },

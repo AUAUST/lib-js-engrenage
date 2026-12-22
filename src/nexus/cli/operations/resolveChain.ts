@@ -1,5 +1,4 @@
-import { isArray, isFunction } from "@auaust/toolkit";
-import { equals } from "@auaust/toolkit/array";
+import { isFunction } from "@auaust/toolkit";
 import { defined, freeze } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
@@ -8,6 +7,7 @@ import { composeProgram } from "#nexus/cli/operations/composeProgram.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
 import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
 import { resolveInvocation } from "#nexus/cli/operations/resolveInvocation.ts";
+import { agreesInRun } from "#nexus/cli/utils/agreesInRun.ts";
 import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
 import { recordValues } from "#nexus/cli/utils/recordValues.ts";
 import type {
@@ -19,12 +19,6 @@ import type {
   RunResolution,
   SplitEngine,
 } from "#nexus/cli/types";
-
-function agrees(value: unknown, previous: unknown): boolean {
-  return isArray(value) && isArray(previous)
-    ? equals(value, previous)
-    : value === previous;
-}
 
 /**
  * Records in `given` the options `values` holds, adding to `errors` each one
@@ -55,7 +49,7 @@ function agreeOptions(
           `option '${describeOptionFlags(option)}' cannot be used with option '${describeOptionFlags(conflicting)}'`,
         ),
       );
-    } else if (earlier.has(option) && !agrees(value, previous)) {
+    } else if (earlier.has(option) && !agreesInRun(value, previous)) {
       errors.push(
         disagreeingRunOption(describeOptionFlags(option), value, previous),
       );

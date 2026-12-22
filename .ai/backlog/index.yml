@@ -247,7 +247,6 @@ extendo:
     - BL-ae617b
     - BL-97905e
     - BL-4b05bb
-    - BL-faa82f
 extensions:
   purpose: The extension registry and extension declarations.
   entries:
