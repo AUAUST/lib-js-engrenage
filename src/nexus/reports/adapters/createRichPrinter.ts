@@ -14,8 +14,10 @@ import {
   type TreeNode,
 } from "#nexus/entries";
 import { formatReportTime } from "#nexus/reports/utils/formatReportTime.ts";
+import { listSpans } from "#nexus/reports/utils/listSpans.ts";
 import { readReportText } from "#nexus/reports/utils/readReportText.ts";
 import { renderEntry } from "#nexus/reports/utils/renderEntry.ts";
+import { selectStream } from "#nexus/reports/utils/selectStream.ts";
 import { splitCodeSpans } from "#nexus/reports/utils/splitCodeSpans.ts";
 import { wrapReportText } from "#nexus/reports/utils/wrapReportText.ts";
 import type { Printer } from "#nexus/reports/ports";
@@ -102,12 +104,8 @@ function createPainter(
     return span.style === "time" ? formatReportTime(span.text, now) : span.text;
   }
 
-  function spansOf(reported: ReportText): readonly ReportSpan[] {
-    return isString(reported) ? [reported] : reported;
-  }
-
   function text(reported: ReportText): string {
-    const spans = spansOf(reported);
+    const spans = listSpans(reported);
 
     if (dimmed) {
       return style("dim", spans.map(show).join(""));
@@ -123,7 +121,7 @@ function createPainter(
   }
 
   function measure(reported: ReportText): number {
-    return spansOf(reported).map(show).join("").length;
+    return listSpans(reported).map(show).join("").length;
   }
 
   function badge(format: TextFormat, plain: string): string {
@@ -147,7 +145,7 @@ function createPainter(
   }
 
   function mute(reported: ReportText): ReportSpan[] {
-    return spansOf(reported).map((span) => {
+    return listSpans(reported).map((span) => {
       return isString(span) ? styled("muted", span) : span;
     });
   }
@@ -346,9 +344,7 @@ export function createRichPrinter(): Required<Printer> {
 
   /** @observing */
   function print(entry: ReportEntry, kind: ReportKind) {
-    const stream = kind === "log" || kind === "complete"
-      ? process.stdout
-      : process.stderr;
+    const stream = process[selectStream(kind)];
 
     const painter = createPainter(stream, kind === "debug");
 

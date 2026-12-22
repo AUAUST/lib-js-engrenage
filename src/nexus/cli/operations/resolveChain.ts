@@ -8,6 +8,7 @@ import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.t
 import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
 import { resolveInvocation } from "#nexus/cli/operations/resolveInvocation.ts";
 import { agreesInRun } from "#nexus/cli/utils/agreesInRun.ts";
+import { conflictingOptions } from "#nexus/cli/utils/conflictingOptions.ts";
 import { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
 import { recordValues } from "#nexus/cli/utils/recordValues.ts";
 import type {
@@ -45,8 +46,9 @@ function agreeOptions(
 
     if (conflicting !== undefined) {
       errors.push(
-        new CommandUsageError(
-          `option '${describeOptionFlags(option)}' cannot be used with option '${describeOptionFlags(conflicting)}'`,
+        conflictingOptions(
+          describeOptionFlags(option),
+          describeOptionFlags(conflicting),
         ),
       );
     } else if (earlier.has(option) && !agreesInRun(value, previous)) {

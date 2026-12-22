@@ -1,4 +1,5 @@
-import { defined, freeze } from "@auaust/toolkit/object";
+import { isArray } from "@auaust/toolkit";
+import { defined, freeze, values } from "@auaust/toolkit/object";
 
 import type { CommandPath } from "#nexus/cli";
 import type {
@@ -74,64 +75,42 @@ export function splitHelpFacts(
     subcommands: keepShared(all.map((facts) => facts.subcommands)),
   };
 
-  const mounts: HelpMount[] = [];
+  const mounts = all.flatMap((facts, index) => {
+    const path = paths[index];
 
-  for (const [index, facts] of all.entries()) {
     const own: HelpFacts = {
-      ...(description === undefined &&
-        facts.description !== undefined && {
-          description: facts.description,
-        }),
-      ...(consider === undefined &&
-        facts.consider !== undefined && { consider: facts.consider }),
+      ...defined({
+        description: description === undefined ? facts.description : undefined,
+        consider: consider === undefined ? facts.consider : undefined,
+      }),
       aliases: keepOwn(facts.aliases, shared.aliases),
       arguments: keepOwn(facts.arguments, shared.arguments),
       options: keepOwn(facts.options, shared.options),
       subcommands: keepOwn(facts.subcommands, shared.subcommands),
-      ...(after === undefined &&
-        facts.after !== undefined && { after: facts.after }),
+      ...defined({ after: after === undefined ? facts.after : undefined }),
     };
 
-    const isEmpty = (
-      own.description === undefined &&
-      own.consider === undefined &&
-      own.after === undefined &&
-      own.aliases.length +
-        own.arguments.length +
-        own.options.length +
-        own.subcommands.length ===
-        0
-    );
-
-    const path = paths[index];
-
-    if (isEmpty || path === undefined) {
-      continue;
-    }
-
-    const mount = mounts.find((candidate) => {
-      const { paths: _paths, ...rest } = candidate;
-
-      return isSame(rest, own);
+    const isEmpty = values(own).every((value) => {
+      return isArray(value) && value.length === 0;
     });
 
-    if (mount === undefined) {
-      mounts.push({ ...own, paths: [path] });
-    } else {
-      mounts[mounts.indexOf(mount)] = {
-        ...mount,
-        paths: [...mount.paths, path],
-      };
-    }
-  }
+    return isEmpty || path === undefined ? [] : { own, path };
+  });
+
+  const grouped = Map.groupBy(mounts, ({ own }) => JSON.stringify(own));
 
   return freeze({
     ...defined({ description, consider }),
     ...shared,
     ...defined({ after }),
     mounts: freeze(
-      mounts.map((mount) => {
-        return freeze(mount);
+      [...grouped.values()].flatMap((group): HelpMount[] => {
+        return group.slice(0, 1).map(({ own }) => {
+          return freeze({
+            ...own,
+            paths: freeze(group.map(({ path }) => path)),
+          });
+        });
       }),
     ),
   });

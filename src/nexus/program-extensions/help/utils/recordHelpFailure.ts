@@ -8,13 +8,13 @@ import type { HelpReading } from "#nexus/program-extensions/help/types";
  * @confined
  */
 export function recordHelpFailure(
-  { path, program, failures }: HelpReading,
+  { inspector, path, failures }: HelpReading,
   kind: string,
   error: unknown,
 ): void {
   failures.push(
     new Error(
-      `The ${kind} of '${join([program, ...path], " ")}' failed to load`,
+      `The ${kind} of '${join([inspector.root.name, ...path], " ")}' failed to load`,
       { cause: error },
     ),
   );

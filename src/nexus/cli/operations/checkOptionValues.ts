@@ -1,5 +1,6 @@
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
+import { conflictingOptions } from "#nexus/cli/utils/conflictingOptions.ts";
 import type { OptionDeclaration } from "#nexus/cli/types";
 
 /**
@@ -43,8 +44,9 @@ export function checkOptionValues(
       reported.push([option, other]);
 
       errors.push(
-        new CommandUsageError(
-          `option '${describeOptionFlags(option)}' cannot be used with option '${describeOptionFlags(other)}'`,
+        conflictingOptions(
+          describeOptionFlags(option),
+          describeOptionFlags(other),
         ),
       );
     }

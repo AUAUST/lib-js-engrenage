@@ -27,5 +27,5 @@ export async function describeDeclared(
       }),
   ]);
 
-  return { description, choices: choices ?? undefined };
+  return { description, choices };
 }

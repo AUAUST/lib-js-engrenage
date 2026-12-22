@@ -14,6 +14,7 @@ import {
 import { describeHelpPaths } from "#nexus/program-extensions/help/utils/describeHelpPaths.ts";
 import { describeHelpUsage } from "#nexus/program-extensions/help/utils/describeHelpUsage.ts";
 import { helpTree } from "#nexus/program-extensions/help/utils/helpTree.ts";
+import { listHelpRemarks } from "#nexus/program-extensions/help/utils/listHelpRemarks.ts";
 import { listHelpRules } from "#nexus/program-extensions/help/utils/listHelpRules.ts";
 import type {
   HelpArgument,
@@ -29,21 +30,15 @@ function describeRules(rules: readonly string[]): string {
   return rules.length === 0 ? "" : ` (${join(rules, "; ")})`;
 }
 
-function optionRow(option: HelpOption, depth: number): TableRow {
+function valueRow(
+  name: string,
+  item: HelpOption | HelpArgument,
+  depth: number,
+): TableRow {
   return {
     cells: [
-      option.flags,
-      `${option.description ?? ""}${describeRules(listHelpRules(option))}`.trim(),
-    ],
-    depth,
-  };
-}
-
-function argumentRow(argument: HelpArgument, depth: number): TableRow {
-  return {
-    cells: [
-      argument.usage,
-      `${argument.description ?? ""}${describeRules(listHelpRules(argument))}`.trim(),
+      name,
+      `${item.description ?? ""}${describeRules(listHelpRules(item))}`.trim(),
     ],
     depth,
   };
@@ -58,10 +53,10 @@ function factRows(facts: HelpFacts, depth: number): TableRow[] {
       { cells: ["aliases", join(facts.aliases, ", ")], depth },
     ],
     facts.arguments.map((argument) => {
-      return argumentRow(argument, depth);
+      return valueRow(argument.usage, argument, depth);
     }),
     facts.options.map((option) => {
-      return optionRow(option, depth);
+      return valueRow(option.flags, option, depth);
     }),
     facts.subcommands.length > 0 && [
       { cells: ["commands", join(facts.subcommands, ", ")], depth },
@@ -73,10 +68,9 @@ function afterRows({ after }: HelpFacts, depth: number): TableRow[] {
   return after === undefined ? [] : [{ cells: ["", after], depth }];
 }
 
-function describeTitle(
-  { paths, usage, description, kind, remarks }: HelpListing,
-  program: string,
-): ReportSpan[] {
+function describeTitle(listing: HelpListing, program: string): ReportSpan[] {
+  const { paths, usage, description } = listing;
+
   const named = paths.map((path) => {
     return path.length === 0 ? [program] : path;
   });
@@ -85,17 +79,9 @@ function describeTitle(
     [styled("command", describeHelpPaths(named))],
     usage !== "" && [` ${usage}`],
     description !== undefined && ["  ", styled("muted", description)],
-    kind === "forwarding"
-      ? [
-          "  ",
-          styled(
-            "muted",
-            "(passes every argument after its name as given, --help included; takes no run options and never chains)",
-          ),
-        ]
-      : remarks.flatMap((remark) => {
-          return ["  ", styled("muted", `(${remark})`)];
-        }),
+    listHelpRemarks(listing).flatMap((remark) => {
+      return ["  ", styled("muted", `(${remark})`)];
+    }),
   );
 }
 
@@ -143,7 +129,7 @@ export function helpEntry(contract: HelpContract): DataEntry {
       tableEntry({
         title: "Run options",
         columns,
-        rows: runOptions.map((option) => optionRow(option, 0)),
+        rows: runOptions.map((option) => valueRow(option.flags, option, 0)),
       }),
       ...listings.map((listing) => listingEntry(listing, program)),
     ],

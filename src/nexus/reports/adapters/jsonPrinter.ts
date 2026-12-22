@@ -1,5 +1,6 @@
 import { listChildNodes } from "#nexus/reports/utils/listChildNodes.ts";
 import { readReportText } from "#nexus/reports/utils/readReportText.ts";
+import { selectStream } from "#nexus/reports/utils/selectStream.ts";
 import type { ReportEntry, TreeNode } from "#nexus/entries";
 import type { Printer } from "#nexus/reports/ports";
 
@@ -87,9 +88,7 @@ export const jsonPrinter: Printer = {
           ...readFields(entry),
         });
 
-    const stream = kind === "log" || kind === "complete"
-      ? process.stdout
-      : process.stderr;
+    const stream = process[selectStream(kind)];
 
     stream.write(`${json}\n`);
   },

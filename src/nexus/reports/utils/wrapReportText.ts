@@ -1,5 +1,6 @@
 import { isString } from "@auaust/toolkit";
 
+import { listSpans } from "#nexus/reports/utils/listSpans.ts";
 import { readReportText } from "#nexus/reports/utils/readReportText.ts";
 import type { ReportSpan, ReportText } from "#nexus/entries";
 
@@ -20,7 +21,7 @@ function splitParts(span: ReportSpan, width: number | undefined): string[] {
 }
 
 function splitPieces(text: ReportText, width: number | undefined): Piece[] {
-  return (isString(text) ? [text] : text).flatMap((span) => {
+  return listSpans(text).flatMap((span) => {
     return splitParts(span, width).flatMap((part): Piece[] => {
       if (part === " ") {
         return ["space"];

@@ -1,4 +1,5 @@
 import { renderDenseEntry } from "#nexus/reports/utils/renderDenseEntry.ts";
+import { selectStream } from "#nexus/reports/utils/selectStream.ts";
 import type { Printer } from "#nexus/reports/ports";
 
 /**
@@ -14,9 +15,7 @@ export const densePrinter: Printer = {
       return;
     }
 
-    const stream = kind === "log" || kind === "complete"
-      ? process.stdout
-      : process.stderr;
+    const stream = process[selectStream(kind)];
 
     stream.write(`${lines.join("\n")}\n`);
   },

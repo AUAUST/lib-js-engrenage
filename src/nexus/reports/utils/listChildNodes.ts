@@ -1,23 +1,17 @@
 import { isString } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
-import type {
-  ReportField,
-  ReportSpan,
-  ReportText,
-  TreeNode,
-} from "#nexus/entries";
-
-function toSpans(text: ReportText): readonly ReportSpan[] {
-  return isString(text) ? [text] : text;
-}
+import { listSpans } from "#nexus/reports/utils/listSpans.ts";
+import type { ReportField, TreeNode } from "#nexus/entries";
 
 function toFieldNode({ name, value, trailer }: ReportField): TreeNode {
-  const closing = trailer === undefined ? [] : [" (", ...toSpans(trailer), ")"];
+  const closing = trailer === undefined
+    ? []
+    : [" (", ...listSpans(trailer), ")"];
 
   if (!isString(value) && "items" in value) {
     return {
-      label: [...toSpans(name), ":", ...closing],
+      label: [...listSpans(name), ":", ...closing],
       children: value.items.map((item) => {
         return { label: item, children: [] };
       }),
@@ -25,7 +19,7 @@ function toFieldNode({ name, value, trailer }: ReportField): TreeNode {
   }
 
   return {
-    label: [...toSpans(name), ": ", ...toSpans(value), ...closing],
+    label: [...listSpans(name), ": ", ...listSpans(value), ...closing],
     children: [],
   };
 }

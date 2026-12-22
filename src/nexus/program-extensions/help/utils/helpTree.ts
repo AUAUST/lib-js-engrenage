@@ -12,6 +12,7 @@ import {
 } from "#nexus/entries";
 import { describeHelpPaths } from "#nexus/program-extensions/help/utils/describeHelpPaths.ts";
 import { describeHelpUsage } from "#nexus/program-extensions/help/utils/describeHelpUsage.ts";
+import { listHelpRemarks } from "#nexus/program-extensions/help/utils/listHelpRemarks.ts";
 import { listHelpRules } from "#nexus/program-extensions/help/utils/listHelpRules.ts";
 import type {
   HelpArgument,
@@ -169,23 +170,6 @@ function mountNode({ paths, description = "", ...facts }: HelpMount): TreeNode {
   };
 }
 
-function describeRemarks({ kind, remarks }: HelpListing): ReportSpan[][] {
-  if (kind === "forwarding") {
-    return [
-      [
-        styled(
-          "muted",
-          "passes every argument after its name as given, --help included; takes no run options and never chains",
-        ),
-      ],
-    ];
-  }
-
-  return remarks.map((remark) => {
-    return [styled("muted", remark)];
-  });
-}
-
 function runOptionsNode(
   { program, runOptions }: HelpContract,
   isRoot: boolean,
@@ -247,7 +231,9 @@ function listingNode(
         [usage],
         describeConsider(listing.consider),
         describeAliases(listing.aliases),
-        describeRemarks(listing),
+        listHelpRemarks(listing).map((remark) => {
+          return [styled("muted", remark)];
+        }),
         note !== undefined && [[note]],
       ),
     ),

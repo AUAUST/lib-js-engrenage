@@ -4,15 +4,13 @@ import {
   argument,
   command,
   CommandUsageError,
+  forwardingCommand,
   option,
   program,
   resolveInvocation,
   type CommandDeclaration,
 } from "#nexus/cli";
 import { defaultExtensions } from "#nexus/program-extensions";
-
-import engrenage from "#bin/engrenage";
-import codegen from "#scripts/codegen/program";
 
 function createLeaf(
   load = vi.fn<
@@ -178,7 +176,17 @@ describe("resolveInvocation", () => {
   test("hands a forwarding command every token after its name raw", async () => {
     await expect(
       resolveInvocation(
-        program({ root: engrenage }),
+        program({
+          root: command({
+            name: "program",
+            subcommands: [
+              forwardingCommand({
+                name: "vitest",
+                action: vi.fn<() => void>(),
+              }),
+            ],
+          }),
+        }),
         ["--verbose", "vitest", "--quiet", "--next"],
         { output, extensions: defaultExtensions },
       ),
@@ -191,6 +199,26 @@ describe("resolveInvocation", () => {
   });
 
   test("binds an option to the command it follows, failing on a group's own before its subcommand", async () => {
+    const check = option({
+      name: "check",
+      type: "boolean",
+    });
+
+    const codegen = program({
+      root: command({
+        name: "codegen",
+        options: [check],
+        subcommands: [
+          command({
+            name: "rules",
+            options: [check],
+            action: vi.fn(),
+          }),
+        ],
+        action: vi.fn(),
+      }),
+    });
+
     const resolveCodegen = (...args: string[]) => {
       return resolveInvocation(codegen, args, {
         output,

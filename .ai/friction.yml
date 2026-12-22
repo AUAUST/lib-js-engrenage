@@ -151,6 +151,7 @@ taps:
   - {id: FR-bf2694, at: 2026-12-21T22:38:50Z, note: log entry word cap found only on refusal}
   - {id: FR-10397a, at: 2026-12-21T23:38:49Z, note: engrenage sync after adding a domain its own CLI loads}
   - {id: FR-89af87, at: 2026-12-22T01:30:45Z, note: grep --include=*.ts unquoted again}
+  - {id: FR-7db798, at: 2026-12-22T01:55:45Z, note: renaming a barrelled module}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1922,3 +1923,18 @@ entries:
     tried: Copied the new dist beside the baseline one in the same package to compare the modules loaded
     stopped: The build imports @auaust/engrenage by name, so the new build loaded part of the old one; gave each build its own package copy
     created: 2026-12-22T01:30:33Z
+  - id: FR-b551a3
+    subject: shell refuses a bare word of equals signs
+    tried: printing a separator of equals signs between outputs
+    stopped: a hook refused it; quoted the word
+    created: 2026-12-22T01:57:03Z
+  - id: FR-e3e1a3
+    subject: reading a published package version
+    tried: "`npm view`"
+    stopped: a hook refuses npm; `pnpm view` works
+    created: 2026-12-22T01:57:05Z
+  - id: FR-17e4e0
+    subject: reading an issue with gh
+    tried: "`gh issue view`"
+    stopped: a hook refused it; `pnpm metalbrain planning issue read`
+    created: 2026-12-22T01:57:08Z

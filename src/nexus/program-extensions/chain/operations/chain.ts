@@ -29,10 +29,11 @@ export const chain = extension({
 
     return {
       data: { chainable },
-      ...(!chainable &&
-        command.kind !== "forwarding" && {
-          text: "never chains, nor does any command below it",
-        }),
+      ...(!chainable && {
+        text: command.kind === "forwarding"
+          ? "never chains"
+          : "never chains, nor does any command below it",
+      }),
     };
   },
 });

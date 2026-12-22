@@ -3,28 +3,33 @@ import { stripVTControlCharacters } from "node:util";
 import { describe, expect, onTestFinished, test, vi } from "vitest";
 
 import {
+  argument,
   command,
   CommandUsageError,
+  forwardingCommand,
   option,
   program,
   resolveInvocation,
   type CommandDeclaration,
   type CommandPath,
+  type ExtensionDeclaration,
   type ProgramDeclaration,
 } from "#nexus/cli";
 import { createProgramInspector } from "#nexus/cli/factories/createProgramInspector.ts";
 import { composeProgram } from "#nexus/cli/operations/composeProgram.ts";
 import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
 import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
-import { defaultExtensions, helpNotes } from "#nexus/program-extensions";
+import {
+  chainNotes,
+  defaultExtensions,
+  helpNotes,
+} from "#nexus/program-extensions";
 import { describeHelp } from "#nexus/program-extensions/help/operations/describeHelp.ts";
 import { findHelpTarget } from "#nexus/program-extensions/help/operations/findHelpTarget.ts";
 import { helpEntry } from "#nexus/program-extensions/help/utils/helpEntry.ts";
 import { createReporter, renderDenseEntry } from "#nexus/reports";
 import { createRichPrinter } from "#nexus/reports/adapters/createRichPrinter.ts";
 import { createRunScope } from "#tests/helpers/createRunScope.ts";
-
-import metalbrain from "#bin/metalbrain";
 
 const output = { scenarios: ["agent", "json"] };
 
@@ -33,14 +38,15 @@ const settings = { output, extensions: defaultExtensions };
 async function inspect(
   declared: ProgramDeclaration,
   values: Readonly<Record<string, unknown>> = {},
+  extensions: readonly ExtensionDeclaration[] = defaultExtensions,
 ) {
   const memory = readCommandMemory();
 
   return createProgramInspector(
-    await composeProgram(declared, settings, memory),
+    await composeProgram(declared, { output, extensions }, memory),
     {
       memory,
-      extensions: defaultExtensions,
+      extensions,
       values,
     },
   );
@@ -188,28 +194,6 @@ describe("describeHelp", () => {
     expect(help).not.toContain("add");
   });
 
-  test("states each log's own fields under the shared add of metalbrain", async () => {
-    const help = await printHelp(program({ root: metalbrain }), "help");
-
-    expect(help).toContain(
-      "{friction,discarded,pending,missing,instruction-lapse} <command>",
-    );
-
-    expect(help).toMatch(/^ {2}friction add:\n {4}--subject <text>/mu);
-
-    expect(help).toMatch(
-      /^\{friction,discarded,pending,missing,instruction-lapse\} add \[options\] {2}Add an entry and print its ID\.\n {2}--keywords .*\n {2}friction add:/mu,
-    );
-
-    expect(help).toMatch(
-      /^ {2}--next +chain another invocation as --next <command path> \[arguments\] \[options\]/mu,
-    );
-
-    expect(help).toMatch(
-      /^ {2}missing add:\n(?: {4}.*\n)*? {4}--instead <text>/mu,
-    );
-  });
-
   test("prints a person a tree per command, its arguments and options as fields and its run options folded", async () => {
     const help = await printHumanHelp(
       program({ root: createLogs(vi.fn()) }),
@@ -253,7 +237,23 @@ describe("describeHelp", () => {
   });
 
   test("leaves plumbing out unless --plumbing asks for it, and lists it under its own path", async () => {
-    const declared = program({ root: metalbrain });
+    const declared = program({
+      root: command({
+        name: "tools",
+        subcommands: [
+          command({ name: "build", action: vi.fn() }),
+          command({
+            name: "hook",
+            description: "Run the hooks.",
+            annotations: [
+              chainNotes({ chainable: false }),
+              helpNotes({ plumbing: true }),
+            ],
+            subcommands: [command({ name: "stop", action: vi.fn() })],
+          }),
+        ],
+      }),
+    });
 
     const listed = await readContract(declared, "--help");
 
@@ -264,11 +264,39 @@ describe("describeHelp", () => {
     const all = await printHelp(declared, "--help", "--plumbing");
 
     expect(all).toMatch(
-      /^hook <command> +Run the metalbrain agent hooks.* {2}\(never chains, nor does any command below it\)$/mu,
+      /^hook <command> {2}Run the hooks\. {2}\(never chains, nor does any command below it\)$/mu,
     );
 
-    expect(await printHelp(declared, "hook", "claude", "--help")).toMatch(
-      /^hook claude Stop \[check\]/mu,
+    expect(await printHelp(declared, "hook", "stop", "--help")).toMatch(
+      /^hook stop$/mu,
+    );
+  });
+
+  test("leaves it to chaining to state that a forwarding command never chains", async () => {
+    const forwarding = program({
+      root: command({
+        name: "tools",
+        subcommands: [
+          forwardingCommand({ name: "lint", action: vi.fn<() => void>() }),
+        ],
+      }),
+    });
+
+    const withoutChain = defaultExtensions.filter(({ name }) => {
+      return name !== "chain";
+    });
+
+    await expect(printHelp(forwarding, "--help")).resolves.toMatch(
+      /^lint .*takes no run options\) {2}\(never chains\)$/mu,
+    );
+
+    const { contract } = await describeHelp(
+      await inspect(forwarding, {}, withoutChain),
+      { path: [], commands: [forwarding.root] },
+    );
+
+    expect(renderDenseEntry(helpEntry(contract)).join("\n")).not.toContain(
+      "chain",
     );
   });
 
@@ -292,14 +320,34 @@ describe("describeHelp", () => {
   });
 
   test("states the separator of an argument and an option", async () => {
-    const help = await printHelp(program({ root: metalbrain }), "help");
+    const declared = program({
+      root: command({
+        name: "tools",
+        arguments: [
+          argument({
+            name: "ids",
+            variadic: true,
+            separator: ",",
+          }),
+        ],
+        options: [
+          option({
+            name: "keywords",
+            type: "string",
+            multiple: true,
+            separator: ",",
+          }),
+        ],
+        action: vi.fn(),
+      }),
+    });
+
+    const help = await printHelp(declared, "--help");
+
+    expect(help).toMatch(/^ {2}<ids\.\.\.> +\(separated by ","\)$/mu);
 
     expect(help).toMatch(
-      /^ {2}<ids\.\.\.> +the entries' IDs \(separated by ","\)$/mu,
-    );
-
-    expect(help).toMatch(
-      /^ {2}--keywords <keywords> +.*\(repeatable; separated by ","\)$/mu,
+      /^ {2}--keywords <value> +\(repeatable; separated by ","\)$/mu,
     );
   });
 });

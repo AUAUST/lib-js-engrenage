@@ -1,6 +1,7 @@
 import { isString } from "@auaust/toolkit";
 
 import { styled, type ReportSpan, type ReportText } from "#nexus/entries";
+import { listSpans } from "#nexus/reports/utils/listSpans.ts";
 
 /**
  * The spans of `text`, each backtick span of its plain spans turned into a
@@ -9,7 +10,7 @@ import { styled, type ReportSpan, type ReportText } from "#nexus/entries";
  * @pure
  */
 export function splitCodeSpans(text: ReportText): ReportSpan[] {
-  return (isString(text) ? [text] : text).flatMap((span) => {
+  return listSpans(text).flatMap((span) => {
     if (!isString(span)) {
       return [span];
     }

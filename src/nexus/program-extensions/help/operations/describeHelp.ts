@@ -253,11 +253,7 @@ export async function describeHelp(
   const unavailable: HelpUnavailable[] = [];
   const failures: unknown[] = [];
 
-  const context = {
-    inspector,
-    program: inspector.root.name,
-    failures,
-  };
+  const context = { inspector, failures };
 
   await loadGroups(
     inspector,

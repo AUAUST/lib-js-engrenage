@@ -6,6 +6,7 @@ import {
   type ReportText,
 } from "#nexus/entries";
 import type { Printer, Reporter } from "#nexus/reports/ports";
+import type { ReportKind } from "#nexus/reports/types";
 
 /**
  * Creates a reporter handing each report to `printer` as an entry.
@@ -13,24 +14,10 @@ import type { Printer, Reporter } from "#nexus/reports/ports";
  * @pure
  */
 export function createReporter(printer: Printer): Reporter {
-  function error(report: Report, data?: ReportData) {
-    printer.print(toReportEntry(report, data), "error");
-  }
-
-  function warn(report: Report, data?: ReportData) {
-    printer.print(toReportEntry(report, data), "warn");
-  }
-
-  function info(report: Report, data?: ReportData) {
-    printer.print(toReportEntry(report, data), "info");
-  }
-
-  function log(report: Report, data?: ReportData) {
-    printer.print(toReportEntry(report, data), "log");
-  }
-
-  function debug(report: Report, data?: ReportData) {
-    printer.print(toReportEntry(report, data), "debug");
+  function reportAs(kind: Exclude<ReportKind, "complete">) {
+    return (report: Report, data?: ReportData) => {
+      printer.print(toReportEntry(report, data), kind);
+    };
   }
 
   function complete(text: ReportText) {
@@ -38,11 +25,11 @@ export function createReporter(printer: Printer): Reporter {
   }
 
   return {
-    error,
-    warn,
-    info,
-    log,
-    debug,
+    error: reportAs("error"),
+    warn: reportAs("warn"),
+    info: reportAs("info"),
+    log: reportAs("log"),
+    debug: reportAs("debug"),
     complete,
   };
 }

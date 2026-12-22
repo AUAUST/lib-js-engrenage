@@ -27,6 +27,7 @@ export { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 
 // @barrel utils
 export { agreesInRun } from "#nexus/cli/utils/agreesInRun.ts";
+export { conflictingOptions } from "#nexus/cli/utils/conflictingOptions.ts";
 export { createRun } from "#nexus/cli/utils/createRun.ts";
 export { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
 export { describeError } from "#nexus/cli/utils/describeError.ts";
