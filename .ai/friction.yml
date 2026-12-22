@@ -185,6 +185,8 @@ taps:
   - {id: FR-7db798, at: 2026-12-22T21:47:48Z, note: engrenage sync cannot regenerate barrels it loads}
   - {id: FR-98ed18, at: 2026-12-22T22:05:40Z, note: "unquoted --include glob in grep, batiment import search"}
   - {id: FR-10397a, at: 2026-12-22T22:21:34Z, note: "metalbrain/files: sync wrote the aliases but no domain index.ts and said nothing; a second sync filled one holding empty barrel blocks"}
+  - {id: FR-98ed18, at: 2026-12-22T22:30:26Z, note: merger search over extendo call sites}
+  - {id: FR-da01ad, at: 2026-12-22T22:32:45Z, note: merger reading plan issues}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

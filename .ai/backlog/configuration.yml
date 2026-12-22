@@ -126,7 +126,7 @@ entries:
     sites:
       - src/project/config/operations/createDefiner.ts:30
       - src/project/config/factories/createRawConfigLoader.ts:107
-    why: an unbound definer, and Prettier's `package.json` reference, load the config of `process.cwd()`, not of the project owning the tool config file; `readRawConfig` repeats `tools/pnpm`'s workspace reading, which sits above it.
+    why: an unbound definer, and Prettier's `package.json` reference, load the config of `process.cwd()`, not of the project owning the tool config file; `createRawConfigLoader` repeats `tools/pnpm`'s workspace reading, which sits above it.
     want: definers bound to their config file's project; one `pnpm-workspace.yaml` reader in a shared lower domain.
     created: 2026-11-22T00:00:00Z
   - id: BL-9419ba

@@ -10,3 +10,4 @@
 - Change type-aware lint rules to cover the tooling environment too, root config files included, each needing a tsconfig that includes it
 - Fix a config read while it is refreshed being cached with its former content, and bound the configs kept in memory
 - Fix the lint commands reading a `.config/eslint.config.*` ESLint itself ignores
+- Fix a config held as `.config/engrenage.config.*` taking `.config/` as the project root when loaded from that directory

@@ -3,14 +3,13 @@ import { matchesGlob } from "node:path";
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
+import { projectRoot } from "#batiment/structure/constants";
 import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
 import type { ResolvedRoles } from "#batiment/roles";
 import type {
   LocatedEntity,
   RootFilesPlacement,
 } from "#batiment/structure/types";
-
-const projectRoot = ".";
 
 /**
  * Locates a file outside every walked directory in the active top-level

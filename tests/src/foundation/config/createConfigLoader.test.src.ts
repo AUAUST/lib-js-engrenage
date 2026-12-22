@@ -35,6 +35,16 @@ test("loads the config of any tool, a project without one keeping the start dire
   });
 });
 
+test("keeps the root above `.config/` when loading from it", async () => {
+  const project = createTemporaryProject({
+    ".config/other.config.ts": "export default {};\n",
+  });
+
+  expect(await createLoader().load(project.resolve(".config"))).toMatchObject({
+    root: project.root,
+  });
+});
+
 test("never restores the config a refresh dropped while it was read", async () => {
   const project = createTemporaryProject({
     "other.config.ts": "globalThis.otherReading?.();\nawait globalThis.otherReleased;\n\nexport default { value: 1 };\n",

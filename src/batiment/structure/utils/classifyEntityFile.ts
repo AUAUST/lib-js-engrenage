@@ -4,12 +4,11 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { getIndexFile } from "#batiment/roles";
 import { indexRoleName } from "#batiment/roles/constants";
+import { projectRoot } from "#batiment/structure/constants";
 import { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 import { matchFileRole } from "#batiment/structure/utils/matchFileRole.ts";
 import type { Entity, LocatedEntity } from "#batiment/structure/types";
-import type { Directory, File } from "#types";
-
-const projectRoot = "." satisfies Directory;
+import type { File } from "#types";
 
 const roleless = freeze({
   role: undefined,

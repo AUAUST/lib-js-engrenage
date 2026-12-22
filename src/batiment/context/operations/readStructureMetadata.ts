@@ -15,6 +15,7 @@ import {
   domainMetadataFile,
   namespaceMetadataFile,
 } from "#batiment/scopes/constants";
+import { projectRoot } from "#batiment/structure/constants";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import type { StructureDiagnostic } from "#batiment/report";
@@ -22,7 +23,6 @@ import type { MetadataField, StructureMetadata } from "#batiment/structure";
 import type { Directories, Directory, File } from "#types";
 
 const namespaceRoot = ".";
-const projectRoot = ".";
 
 type Finding = Pick<StructureDiagnostic, "code" | "message" | "files">;
 

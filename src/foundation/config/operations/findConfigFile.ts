@@ -1,9 +1,9 @@
 import { readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 import { SUPPORTED_EXTENSIONS } from "c12";
 
-import { isError } from "@auaust/toolkit";
+import { get } from "@auaust/toolkit/object";
 
 import type { ConfigForm, ConfigLookup } from "#foundation/config/types";
 import type { Directory, File } from "#types";
@@ -21,7 +21,7 @@ async function listNames(directory: Directory): Promise<ReadonlySet<string>> {
   try {
     return new Set(await readdir(directory));
   } catch (error) {
-    if (isError(error) && "code" in error && absentCodes.has(error.code)) {
+    if (absentCodes.has(get(error, "code"))) {
       return new Set();
     }
 
@@ -49,7 +49,8 @@ async function findForm(
 }
 
 /**
- * Finds the tool's config file `directory` holds, in any form of the lookup.
+ * Finds the tool's config file `directory` holds, in any form of the lookup;
+ * none in `.config/` itself when the lookup reads it from the directory above.
  *
  * @throws When several forms are present, naming their files.
  */
@@ -57,6 +58,13 @@ export async function findConfigFile(
   directory: Directory,
   lookup: ConfigLookup,
 ): Promise<File | undefined> {
+  if (
+    basename(directory) === configDirectory &&
+    lookup.forms.includes("directory")
+  ) {
+    return;
+  }
+
   const found = await Promise.all(
     lookup.forms.map(async (form) => findForm(directory, form, lookup)),
   );

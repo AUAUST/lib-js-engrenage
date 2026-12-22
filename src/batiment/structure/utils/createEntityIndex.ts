@@ -20,6 +20,7 @@ import {
   type TestVariant,
 } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
+import { projectRoot } from "#batiment/structure/constants";
 import { classifyEntityFile } from "#batiment/structure/utils/classifyEntityFile.ts";
 import { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
 import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
@@ -50,7 +51,6 @@ interface CodeNamespace extends RootFilesPlacement {
   readonly dirs: Directories;
 }
 
-const projectRoot = ".";
 const selfSubpath = ".";
 const noNamedFileRoles: readonly NamedFileRole[] = freeze([]);
 

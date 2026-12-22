@@ -19,13 +19,13 @@ import {
   type StructureOptions,
   type TestsContext,
 } from "#batiment/structure";
+import { projectRoot } from "#batiment/structure/constants";
 import type { EnvironmentPlacements } from "#batiment/environments";
 import type { ReadableFilesystem } from "#batiment/files";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { Directory } from "#types";
 
 const namespaceRoot = ".";
-const projectRoot = ".";
 
 async function resolveNamespace({
   filesystem,

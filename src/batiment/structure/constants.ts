@@ -2,10 +2,16 @@ import { freeze } from "@auaust/toolkit/object";
 
 import type { ReexportMode } from "#batiment/roles";
 import type { ImportCategory, ImportRelation } from "#batiment/structure/types";
+import type { Directory } from "#types";
 
 export const defaultReexport = "namespace" satisfies ReexportMode;
 
 export const fallbackLayer = "*";
+
+/**
+ * The project root, as a root-relative directory.
+ */
+export const projectRoot = "." satisfies Directory;
 
 export const importRelations = freeze({
   "own-roles": "its own roles and files, excluding its index and entry",

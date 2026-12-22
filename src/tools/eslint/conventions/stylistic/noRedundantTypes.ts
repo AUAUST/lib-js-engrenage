@@ -1,5 +1,6 @@
 import { includes } from "@auaust/toolkit/array";
 
+import { typeAwareFiles } from "#tools/eslint/constants";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
 import type { ReportDescriptor } from "#tools/eslint/types";
@@ -25,7 +26,7 @@ export default defineConvention({
       ignoreReport: isLiteralFromReference,
     }),
   ],
-  files: ["files.code.published", "files.code.private", "files.tooling"],
+  files: typeAwareFiles,
   typeAware: true,
   severity: "info",
 });

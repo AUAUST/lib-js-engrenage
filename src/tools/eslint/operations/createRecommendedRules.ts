@@ -6,6 +6,7 @@ import {
   coreRules,
   pluginName,
   testRules,
+  typeAwareFiles,
   typescriptRules,
   typescriptTypeAwareRules,
   unicornRules,
@@ -56,11 +57,7 @@ export function createRecommendedRules({
     typeAware
       ? resolveInfoRules({
           name: `${pluginName}/recommended/type-aware`,
-          files: resolveScope(scopes, [
-            "files.code.published",
-            "files.code.private",
-            "files.tooling",
-          ]),
+          files: resolveScope(scopes, typeAwareFiles),
           extends: [typescriptConfigs.recommendedTypeCheckedOnly],
           languageOptions: createTypeAwareLanguageOptions(root),
           rules: typescriptTypeAwareRules,

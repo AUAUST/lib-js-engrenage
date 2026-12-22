@@ -24,6 +24,15 @@ export const anyFile = "**" satisfies Glob;
 export const pluginName = "auaust";
 
 /**
+ * The files type-aware rules check: those a tsconfig includes.
+ */
+export const typeAwareFiles = freeze([
+  "files.code.published",
+  "files.code.private",
+  "files.tooling",
+] as const);
+
+/**
  * Prefix of the rules roles load, as `roles/<rule>`.
  */
 export const rolesPluginName = "roles";
