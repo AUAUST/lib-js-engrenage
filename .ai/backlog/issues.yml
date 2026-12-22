@@ -280,3 +280,10 @@ entries:
     leads:
       - "clients-intscr-shopify #724 and #607 Decisions run ~1000 words, entries up to 135, read 2026-12-20"
     created: 2026-12-20T20:32:26Z
+  - id: BL-1bb720
+    title: Relabelling an issue filed from another repository drops its external-write banner
+    why: Publishing from the owning repository strips it
+    want: The banner outlives an edit of labels alone
+    leads:
+      - "AUAUST/lib-js-extendo#1 and #2 lost it when relabelled from extendo, 2026-12-22"
+    created: 2026-12-22T02:32:34Z

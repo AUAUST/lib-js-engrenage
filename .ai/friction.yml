@@ -155,6 +155,7 @@ taps:
   - {id: FR-b551a3, at: 2026-12-22T01:58:12Z, note: zsh equals-word expansion}
   - {id: FR-da01ad, at: 2026-12-22T01:58:15Z, note: reading an issue with gh}
   - {id: FR-7c38b3, at: 2026-12-22T02:19:17Z, note: zsh = expansion}
+  - {id: FR-fdcc37, at: 2026-12-22T02:32:43Z, note: "extendo prep agent, twice"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1951,3 +1952,13 @@ entries:
     tried: the generated build script on a library without tests
     stopped: fails as the tests environment has no dist variant; added a first test
     created: 2026-12-22T02:06:46Z
+  - id: FR-c58c77
+    subject: gh api repository output holds a temporary clone token
+    tried: gh api repos/<repo> on a private repository
+    stopped: temp_clone_token lands in the session output; select fields with --jq
+    created: 2026-12-22T02:32:45Z
+  - id: FR-1c72f4
+    subject: working directory kept from an earlier command
+    tried: cd ../extendo in one call, engrenage commands in the next
+    stopped: they ran in extendo; reran with an absolute cd
+    created: 2026-12-22T02:32:48Z

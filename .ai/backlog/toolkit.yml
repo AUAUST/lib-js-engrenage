@@ -139,3 +139,10 @@ entries:
     facts:
       - toolkit 0.10.1 toError renders a plain object's message as [object Object] via toStringOrTag (toolkit src/modules/error/utils/toError.ts)
     created: 2026-12-10T15:31:02Z
+  - id: BL-d47c1b
+    title: Toolkit's entries slow the start of every program importing them unbundled
+    why: Its root loads 148 modules
+    want: Importing a few helpers costs a start little
+    leads:
+      - Root and three subpaths 34 ms over an empty file, /guard and two subpaths 15 ms, bundled under 1 ms; toolkit 0.10.1, Node 24.22.2, 2026-12-22
+    created: 2026-12-22T02:32:40Z
