@@ -9,6 +9,7 @@ import {
   type CommandDeclaration,
   type CommandPath,
 } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 export const full = option({
   name: "full",
@@ -78,7 +79,11 @@ export const search = command({
 export const merge = command({
   name: "merge",
   description: "Remove a new entry recording what another does, and tap the kept one.",
-  consider: "When `add` lists a similar entry recording the same thing; `add` prints this command for each one it lists.",
+  annotations: [
+    helpNotes({
+      consider: "When `add` lists a similar entry recording the same thing; `add` prints this command for each one it lists.",
+    }),
+  ],
   arguments: [
     argument({ name: "new-id", description: "the entry to remove" }),
     argument({ name: "kept-id", description: "the entry to keep and tap" }),
@@ -199,7 +204,11 @@ const show = command({
 const update = command({
   name: "update",
   description: "Replace or remove fields of an entry.",
-  consider: "After a merge, which keeps of the removed entry only its title or subject, as the tap's note.",
+  annotations: [
+    helpNotes({
+      consider: "After a merge, which keeps of the removed entry only its title or subject, as the tap's note.",
+    }),
+  ],
   arguments: [argument({ name: "id", description: "the entry's ID" })],
   options: [
     async (path: CommandPath) => {

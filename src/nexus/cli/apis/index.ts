@@ -3,6 +3,7 @@
 export type * from "#nexus/cli/apis/CommandLookup.ts";
 export type * from "#nexus/cli/apis/PendingReporter.ts";
 export type * from "#nexus/cli/apis/PhaseTimer.ts";
+export type * from "#nexus/cli/apis/ProgramInspector.ts";
 export type * from "#nexus/cli/apis/Run.ts";
 export type * from "#nexus/cli/apis/SourceList.ts";
 export type * from "#nexus/cli/apis/SourceReader.ts";

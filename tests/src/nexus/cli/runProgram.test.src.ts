@@ -11,6 +11,7 @@ import {
   type RunSlot,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { defaultExtensions } from "#nexus/program-extensions";
 import { scenarioOutput } from "#nexus/scenarios";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import type { ReportEntry } from "#nexus/reports";
@@ -47,6 +48,7 @@ function readDuration(entry: ReportEntry | undefined): number {
 function run(program: ProgramDeclaration, ...args: string[]) {
   return runProgram(program, {
     output: getReporter().output,
+    extensions: defaultExtensions,
     argv: ["node", "program", ...args],
   });
 }

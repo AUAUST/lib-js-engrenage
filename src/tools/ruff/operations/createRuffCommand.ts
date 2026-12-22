@@ -2,6 +2,7 @@ import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
 } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 import { ruff } from "#tools/ruff/constants";
 
 /**
@@ -11,7 +12,11 @@ export function createRuffCommand(): ForwardingCommandDeclaration {
   return forwardingCommand({
     name: ruff,
     description: "Run Ruff, the Python formatter and linter, through uv with the arguments as given.",
-    consider: "To format or lint Python code, from the Python project's directory.",
+    annotations: [
+      helpNotes({
+        consider: "To format or lint Python code, from the Python project's directory.",
+      }),
+    ],
     async action() {
       const { runPythonTool } = await import("#tools/uv");
 

@@ -9,9 +9,12 @@ import {
   toDebugVariable,
   type CommandDeclaration,
   type CommandPath,
+  type ExtensionDeclaration,
   type ProgramDeclaration,
+  type ResolutionSettings,
   type RunFailure,
 } from "#nexus/cli";
+import { defaultExtensions } from "#nexus/program-extensions";
 import { scenarioOutput, type Output } from "#nexus/scenarios";
 import { explainStaleBarrel, resolveRunDebug } from "#tools/nexus";
 import { prepareLinkedRun } from "#workflows/cli/operations/prepareLinkedRun.ts";
@@ -61,11 +64,11 @@ async function reportLoadFailure(
 async function invokesOnly(
   declaration: ProgramDeclaration,
   paths: readonly CommandPath[],
-  output: Output,
+  settings: ResolutionSettings,
 ): Promise<boolean> {
   const resolutions = await Promise.allSettled(
     splitInvocations(process.argv.slice(2)).map((args) => {
-      return resolveInvocation(declaration, args, { output });
+      return resolveInvocation(declaration, args, settings);
     }),
   );
 
@@ -97,6 +100,10 @@ export async function loadEngrenageProgram(
   load: () => Promise<{
     root: CommandDeclaration;
     /**
+     * The default ones when absent.
+     */
+    extensions?: readonly ExtensionDeclaration[];
+    /**
      * The command paths managing links, which run whatever the linked
      * checkout's build state.
      */
@@ -113,13 +120,21 @@ export async function loadEngrenageProgram(
       return void (await import(linked.url));
     }
 
-    const { root, linkManagement = [], ...settings } = await load();
+    const {
+      root,
+      extensions = defaultExtensions,
+      linkManagement = [],
+      ...settings
+    } = await load();
 
     const declaration = program({ root });
 
     if (
       linked.kind === "blocked" &&
-      !(await invokesOnly(declaration, linkManagement, output))
+      !(await invokesOnly(declaration, linkManagement, {
+        output,
+        extensions,
+      }))
     ) {
       return void (await reportLoadFailure(output, name, linked.error));
     }
@@ -128,6 +143,7 @@ export async function loadEngrenageProgram(
       ...settings,
       program: declaration,
       output,
+      extensions,
       resolveDebug: resolveRunDebug,
       explain: explainStaleBarrel,
     };

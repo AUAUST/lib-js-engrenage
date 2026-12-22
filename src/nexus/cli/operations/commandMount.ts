@@ -1,7 +1,12 @@
 import { defined, freeze } from "@auaust/toolkit/object";
 
 import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
-import type { CommandDeclaration, CommandMount, Lazy } from "#nexus/cli/types";
+import type {
+  Annotation,
+  CommandDeclaration,
+  CommandMount,
+  Lazy,
+} from "#nexus/cli/types";
 
 /**
  * Declares a subcommand loading its declaration only once routing matches its
@@ -13,7 +18,7 @@ export function commandMount({
   name,
   aliases = [],
   origin,
-  plumbing = false,
+  annotations = [],
   check,
   load,
 }: {
@@ -30,10 +35,9 @@ export function commandMount({
    */
   origin: string;
   /**
-   * With `true`, the command it loads is plumbing, whatever its
-   * declaration states.
+   * What it states for extensions, over what the command it loads states.
    */
-  plumbing?: boolean;
+  annotations?: readonly Annotation[];
   /**
    * Resolves, before any load, to the reason the command is unavailable, or
    * `undefined` when it is available.
@@ -49,7 +53,7 @@ export function commandMount({
     name,
     aliases: freeze([...aliases]),
     origin,
-    plumbing,
+    annotations: freeze([...annotations]),
     ...defined({ check }),
     load: deferRejections(load),
   });

@@ -3,11 +3,13 @@ export { runProgram } from "#nexus/defaults/operations/runProgram.ts";
 // @end
 
 export {
+  annotation,
   argument,
   command,
   commandMount,
   commandSource,
   CommandUsageError,
+  extension,
   findRunContext,
   forwardingCommand,
   getRunContext,
@@ -23,6 +25,13 @@ export {
 
 export { launch, type ProgramLaunch } from "#nexus/defaults/launch";
 export { directorySource, listPrograms } from "#nexus/discovery";
+export {
+  defaultExtensions,
+  help,
+  helpNotes,
+  version,
+  type HelpNotes,
+} from "#nexus/program-extensions";
 export {
   completionEntry,
   createConsoleReporter,
@@ -48,6 +57,7 @@ export {
   scenarioOutput,
 } from "#nexus/scenarios";
 export type {
+  Annotation,
   ArgumentDeclaration,
   CommandAction,
   CommandDeclaration,
@@ -57,18 +67,27 @@ export type {
   CommandPath,
   CommandSource,
   DeclaredParameters,
+  ExtensionDeclaration,
+  ExtensionTakeOver,
   ForwardingCommandDeclaration,
   Lazy,
+  LoadedDeclarations,
   OptionDeclaration,
   ParsingCommandDeclaration,
   ProgramDeclaration,
+  ProgramInspector,
   Resolution,
+  ResolutionSettings,
   Run,
   RunContext,
   RunFailure,
   RunSettings,
   RunSlot,
   Source,
+  SubcommandListing,
+  SubcommandMatch,
+  TakeOverRequest,
+  UnavailableCommand,
 } from "#nexus/cli";
 export type { ListedProgram } from "#nexus/discovery";
 export type {

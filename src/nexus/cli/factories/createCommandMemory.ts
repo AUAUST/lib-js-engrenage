@@ -9,6 +9,7 @@ import type { CommandMemory } from "#nexus/cli/types";
 export function createCommandMemory(): CommandMemory {
   return {
     reader: createSourceReader(),
+    composed: new Map(),
     checked: new Map(),
     mounted: new Map(),
     found: new Map(),

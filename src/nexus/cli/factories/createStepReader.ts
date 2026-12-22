@@ -1,4 +1,5 @@
-import { join } from "@auaust/toolkit/array";
+import { isArray } from "@auaust/toolkit";
+import { join, partition } from "@auaust/toolkit/array";
 import { defined, get } from "@auaust/toolkit/object";
 import { capitalize } from "@auaust/toolkit/string";
 
@@ -31,6 +32,7 @@ type Expansion =
 const declaredOrigin: Origin = {
   label: "the declared commands",
   shadowable: false,
+  reserved: false,
   key: undefined,
 };
 
@@ -38,6 +40,10 @@ function isSource(value: unknown): value is CommandSource {
   return (
     get(value, "kind") === "source" && get(value, "commands") !== undefined
   );
+}
+
+function isReserved(source: unknown): boolean {
+  return isSource(source) && source.reserved === true;
 }
 
 /**
@@ -109,6 +115,7 @@ export function createStepReader(
             ? origin.label
             : `the ${source.label} loader`,
           shadowable: origin.shadowable || source.shadowable,
+          reserved: origin.reserved || source.reserved === true,
           key: source,
         },
         list: {
@@ -121,9 +128,11 @@ export function createStepReader(
     }
 
     try {
-      const opened = await track(() => {
-        return reader.open(source);
-      });
+      const opened = await (isArray(source)
+        ? reader.open(source)
+        : track(() => {
+            return reader.open(source);
+          }));
 
       if (opened.kind === "list") {
         return {
@@ -240,13 +249,15 @@ export function createStepReader(
       : {
           label: `the loader at position ${index + 1}`,
           shadowable: false,
+          reserved: false,
           key: source,
         };
   }
 
   /**
-   * The first entry of `group` at `path` named `name`, a shadowed command yielding
-   * with its aliases, and the first failure met before it.
+   * The first entry of `group` at `path` named `name`, a shadowed command
+   * yielding with its aliases, and the first failure met before it, reserved
+   * sources read first.
    *
    * @effectful
    */
@@ -260,7 +271,12 @@ export function createStepReader(
   }> {
     let failure: { readonly error: unknown } | undefined;
 
-    for (const [index, source] of group.subcommands.entries()) {
+    const [reserved, others] = partition(
+      [...group.subcommands.entries()],
+      ([, source]) => isReserved(source),
+    );
+
+    for (const [index, source] of [...reserved, ...others]) {
       if (isEntry(source)) {
         if (listNames(source).includes(name)) {
           return {

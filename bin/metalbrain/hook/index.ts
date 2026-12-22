@@ -1,4 +1,5 @@
 import { command } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 import claude from "#bin/metalbrain/hook/claude";
 
@@ -7,6 +8,6 @@ export default command({
   description: "Run the metalbrain agent hooks, reading each runtime's hook payload from stdin.",
   scenario: "json",
   chainable: false,
-  plumbing: true,
+  annotations: [helpNotes({ plumbing: true })],
   subcommands: [claude],
 });

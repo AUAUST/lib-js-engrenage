@@ -1,9 +1,14 @@
 import { command, option } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 export default command({
   name: "gate",
   description: "Fix and check the changed files: ESLint, Prettier, types, structure, sync, related tests and the configured commands; with --all, check the whole project without fixing anything.",
-  consider: "The commit hook runs it on the staged files, so --worktree finds beforehand what a commit of the changes would fail.",
+  annotations: [
+    helpNotes({
+      consider: "The commit hook runs it on the staged files, so --worktree finds beforehand what a commit of the changes would fail.",
+    }),
+  ],
   options: [
     option({
       name: "staged",

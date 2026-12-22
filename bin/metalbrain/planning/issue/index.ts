@@ -1,4 +1,5 @@
 import { argument, command, option } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 export default command({
   name: "issue",
@@ -41,7 +42,11 @@ export default command({
     command({
       name: "search",
       description: "Print one line per issue of the current or a registered repository matching a query in GitHub's issue search syntax, or per issue in the state without one: number, state, type, title, labels, parent and header gist. Searches GitHub on each call, never the cache.",
-      consider: "Before filing an issue, to find those already on its subject.",
+      annotations: [
+        helpNotes({
+          consider: "Before filing an issue, to find those already on its subject.",
+        }),
+      ],
       arguments: [
         argument({
           name: "query",
@@ -111,7 +116,11 @@ export default command({
     command({
       name: "claim",
       description: "For each published issue, write `.ai/issues/<ref>.md` with the manifest and body as fetched and `.ai/issues/<ref>.draft.md` with its manifest and body, then add `Drafting` to its Blockers when it belongs to the current repository; fails when a draft exists already.",
-      consider: "Before editing a published issue, to draft it locally.",
+      annotations: [
+        helpNotes({
+          consider: "Before editing a published issue, to draft it locally.",
+        }),
+      ],
       arguments: [
         argument({
           name: "refs",
@@ -175,7 +184,11 @@ export default command({
     command({
       name: "comment",
       description: "Post a comment on a published issue, or with --edit replace one of its comments, by the id `read --comments` prints; then refresh the cached copy of the issue and of each cached issue listing it.",
-      consider: "When a finding or decision belongs on a published issue.",
+      annotations: [
+        helpNotes({
+          consider: "When a finding or decision belongs on a published issue.",
+        }),
+      ],
       arguments: [
         argument({
           name: "ref",
@@ -209,7 +222,11 @@ export default command({
     command({
       name: "close",
       description: "Close a published issue as completed, not planned or duplicate, after posting --comment on it when given; then refresh the cached copy of the issue and of each cached issue listing it. Fails before any request when the issue has a local draft: close it through the draft's `state` instead.",
-      consider: "A commit's `Closes` line closes its issue once on the default branch; this closes one without waiting for such a commit.",
+      annotations: [
+        helpNotes({
+          consider: "A commit's `Closes` line closes its issue once on the default branch; this closes one without waiting for such a commit.",
+        }),
+      ],
       arguments: [
         argument({
           name: "ref",
@@ -245,7 +262,11 @@ export default command({
     command({
       name: "release",
       description: "For each issue of the current repository, remove `Drafting` from its Blockers, keeping its other options; fails when `.ai/issues/<n>.draft.md` exists.",
-      consider: "When an issue keeps `Drafting` after its claim's draft was deleted, which leaves it blocked.",
+      annotations: [
+        helpNotes({
+          consider: "When an issue keeps `Drafting` after its claim's draft was deleted, which leaves it blocked.",
+        }),
+      ],
       arguments: [
         argument({
           name: "refs",

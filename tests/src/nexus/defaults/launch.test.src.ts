@@ -8,14 +8,14 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 
 const run = promisify(execFile);
 
-const surface = import.meta.resolve("#nexus/cli");
+const surface = import.meta.resolve("#nexus/defaults");
 
 const launchSurface = import.meta.resolve("#nexus/defaults/launch");
 
 function createExecutable(options: string) {
   return `import { getCompileCacheDir } from "node:module";
 
-import { command, program } from ${JSON.stringify(surface)};
+import { command, program, version } from ${JSON.stringify(surface)};
 import { launch } from ${JSON.stringify(launchSurface)};
 
 process.on("exit", () => {
@@ -23,7 +23,7 @@ process.on("exit", () => {
 });
 
 await launch(async () => {
-  return { program: program({ root: command({ name: "cli", version: "1.2.3", action: () => Promise.resolve(() => {}) }) }) };
+  return { program: program({ root: command({ name: "cli", action: () => Promise.resolve(() => {}) }) }), extensions: [version("1.2.3")] };
 }, ${options});
 `;
 }

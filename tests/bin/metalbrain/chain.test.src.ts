@@ -4,7 +4,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
 import { program } from "#nexus/cli";
-import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { runProgram } from "#nexus/defaults";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";

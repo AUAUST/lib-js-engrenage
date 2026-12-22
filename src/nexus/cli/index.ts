@@ -1,8 +1,12 @@
+export { annotation } from "#nexus/cli/operations/annotation.ts";
 export { argument } from "#nexus/cli/operations/argument.ts";
 export { command } from "#nexus/cli/operations/command.ts";
 export { commandMount } from "#nexus/cli/operations/commandMount.ts";
 export { commandSource } from "#nexus/cli/operations/commandSource.ts";
-export { describeHelp } from "#nexus/cli/operations/describeHelp.ts";
+export { describeArgumentUsage } from "#nexus/cli/operations/describeArgumentUsage.ts";
+export { describeCommandUsage } from "#nexus/cli/operations/describeCommandUsage.ts";
+export { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
+export { extension } from "#nexus/cli/operations/extension.ts";
 export { findRunContext } from "#nexus/cli/operations/findRunContext.ts";
 export { forwardingCommand } from "#nexus/cli/operations/forwardingCommand.ts";
 export { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
@@ -26,27 +30,18 @@ export { createRun } from "#nexus/cli/utils/createRun.ts";
 export { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
 export { describeError } from "#nexus/cli/utils/describeError.ts";
 export { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
-export { describeHelpPaths } from "#nexus/cli/utils/describeHelpPaths.ts";
-export { describeHelpUsage } from "#nexus/cli/utils/describeHelpUsage.ts";
 export { disagreeingRunOption } from "#nexus/cli/utils/disagreeingRunOption.ts";
-export { findSubcommand } from "#nexus/cli/utils/findSubcommand.ts";
-export { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
-export { helpTree } from "#nexus/cli/utils/helpTree.ts";
 export { isCommand } from "#nexus/cli/utils/isCommand.ts";
 export { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
 export { isEntry } from "#nexus/cli/utils/isEntry.ts";
-export { listHelpRules } from "#nexus/cli/utils/listHelpRules.ts";
 export { listNames } from "#nexus/cli/utils/listNames.ts";
 export { mergeCommandSources } from "#nexus/cli/utils/mergeCommandSources.ts";
-export { recordHelpFailure } from "#nexus/cli/utils/recordHelpFailure.ts";
-export { splitHelpFacts } from "#nexus/cli/utils/splitHelpFacts.ts";
 export { splitInvocations } from "#nexus/cli/utils/splitInvocations.ts";
 export { splitSettled } from "#nexus/cli/utils/splitSettled.ts";
 export { suggestName } from "#nexus/cli/utils/suggestName.ts";
 export { timingsEntry } from "#nexus/cli/utils/timingsEntry.ts";
 export { toDebugVariable } from "#nexus/cli/utils/toDebugVariable.ts";
 export { toOptionKey } from "#nexus/cli/utils/toOptionKey.ts";
-export { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
 // @end
 
 // @barrel types
@@ -58,6 +53,7 @@ export { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts
 export { createCommandMemory } from "#nexus/cli/factories/createCommandMemory.ts";
 export { createPendingReporter } from "#nexus/cli/factories/createPendingReporter.ts";
 export { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
+export { createProgramInspector } from "#nexus/cli/factories/createProgramInspector.ts";
 export { createSourceReader } from "#nexus/cli/factories/createSourceReader.ts";
 export { createStepReader } from "#nexus/cli/factories/createStepReader.ts";
 // @end

@@ -47,7 +47,7 @@ describe("module loading", { timeout: binaryTimeout }, () => {
     expect(loaded).toContain("/nexus/entries/index.ts");
 
     expect(loaded).not.toMatch(
-      /std-env|\/nexus\/(?:reports|scenarios|discovery|defaults)\//,
+      /std-env|\/nexus\/(?:reports|scenarios|discovery|program-extensions|defaults)\//,
     );
   });
 
@@ -62,5 +62,20 @@ await runProgram(
 
     expect(loaded).toContain("/nexus/reports/operations/densePrinter.ts");
     expect(loaded).not.toMatch(/createRichPrinter|jsonPrinter/);
+  });
+
+  test("running a command loads neither extension's engine", async () => {
+    const loaded = await listLoaded(`const { command, defaultExtensions, program, runProgram, version } = ${importOf("#nexus/defaults")};
+
+await runProgram(
+  program({ root: command({ name: "cli", subcommands: [command({ name: "leaf", action: () => Promise.resolve(() => {}) })] }) }),
+  { argv: ["node", "cli", "leaf"], extensions: [...defaultExtensions, version("1.2.3")] },
+);`);
+
+    expect(loaded).toContain("/program-extensions/help/operations/help.ts");
+
+    expect(loaded).not.toMatch(
+      /print(?:Path|Reached)?Help|describeHelp|helpEntry|loadHelpFacts/,
+    );
   });
 });

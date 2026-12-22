@@ -1,15 +1,15 @@
 import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze, record } from "@auaust/toolkit/object";
 
-import { helpCommandName, runPhases } from "#nexus/cli/constants";
+import { runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { createCommandLookup } from "#nexus/cli/factories/createCommandLookup.ts";
 import { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
 import { checkOptionValues } from "#nexus/cli/operations/checkOptionValues.ts";
+import { composeProgram } from "#nexus/cli/operations/composeProgram.ts";
 import { createRunOptions } from "#nexus/cli/operations/createRunOptions.ts";
 import { describeOptionFlags } from "#nexus/cli/operations/describeOptionFlags.ts";
 import { describeSpilledValues } from "#nexus/cli/operations/describeSpilledValues.ts";
-import { findHelpTarget } from "#nexus/cli/operations/findHelpTarget.ts";
 import { loadCommandLayers } from "#nexus/cli/operations/loadCommandLayers.ts";
 import { parseCommandTokens } from "#nexus/cli/operations/parseCommandTokens.ts";
 import { readCommandArguments } from "#nexus/cli/operations/readCommandArguments.ts";
@@ -19,6 +19,7 @@ import { rejectCommand } from "#nexus/cli/operations/rejectCommand.ts";
 import { isCommandUsageError } from "#nexus/cli/utils/isCommandUsageError.ts";
 import type { PhaseTimer } from "#nexus/cli/apis";
 import type {
+  CommandDeclaration,
   CommandPath,
   CommandTokens,
   FailureDescriber,
@@ -26,8 +27,8 @@ import type {
   ParsingCommandDeclaration,
   ProgramDeclaration,
   Resolution,
+  ResolutionSettings,
 } from "#nexus/cli/types";
-import type { Output } from "#nexus/scenarios";
 
 type GivenValues = ReadonlyMap<OptionDeclaration, unknown>;
 
@@ -95,12 +96,19 @@ function createParameters(
 }
 
 async function resolvePath(
-  { root }: ProgramDeclaration,
+  program: ProgramDeclaration,
   args: readonly string[],
-  scenarios: readonly string[],
+  { output: { scenarios }, extensions = [] }: ResolutionSettings,
   timer: PhaseTimer,
 ): Promise<Resolution> {
-  const runOptions = createRunOptions(scenarios);
+  const memory = readCommandMemory();
+
+  const composed = await composeProgram(program, extensions, memory);
+
+  const { root } = composed;
+  const coreOptions = createRunOptions(scenarios);
+  const extensionOptions = [...composed.options.keys()];
+  const runOptions = [...coreOptions, ...extensionOptions];
   const runValues = new Map<OptionDeclaration, unknown>();
   const errors: CommandUsageError[] = [];
   const names: string[] = [];
@@ -108,33 +116,46 @@ async function resolvePath(
   let scenario: string | undefined;
   let describe: FailureDescriber | undefined;
   let chainable = true;
-  let plumbing = false;
 
-  const memory = readCommandMemory();
+  const commands: [CommandDeclaration, ...CommandDeclaration[]] = [root];
 
   const lookup = createCommandLookup(memory, (load) => {
     return timer.timeAsync(runPhases.sources, load);
   });
 
+  function readValues(): Pick<Resolution, "runOptions" | "values"> {
+    return {
+      runOptions: readRunOptions(coreOptions, runValues),
+      values: recordValues(extensionOptions, runValues),
+    };
+  }
+
   function finish(
     invocation:
-      | Omit<Extract<Resolution, { kind: "invocation" }>, "kind" | "runOptions">
+      | Omit<
+          Extract<Resolution, { kind: "invocation" }>,
+          "kind" | "runOptions" | "values"
+        >
       | undefined,
-    help?: Extract<Resolution, { kind: "failure" }>["help"],
+    unnamed = false,
   ): Resolution {
     timer.time(runPhases.validation, () => {
       checkOptionValues(runOptions, runValues, errors);
     });
-
-    const values = readRunOptions(runOptions, runValues);
 
     if (invocation === undefined || errors.length > 0) {
       return {
         kind: "failure",
         path: freeze([...names]),
         errors: freeze(errors),
-        ...defined({ help, scenario }),
-        runOptions: values,
+        ...defined({ scenario }),
+        request: freeze({
+          path: freeze([...names]),
+          commands,
+          errors,
+          unnamed,
+        }),
+        ...readValues(),
       };
     }
 
@@ -142,11 +163,11 @@ async function resolvePath(
       kind: "invocation",
       ...invocation,
       ...defined({ scenario, describe }),
-      runOptions: values,
+      ...readValues(),
     };
   }
 
-  let declaration = root;
+  let declaration: CommandDeclaration = root;
   let rest = args;
 
   for (;;) {
@@ -170,8 +191,6 @@ async function resolvePath(
 
     chainable &&= current.chainable;
 
-    plumbing ||= current.plumbing;
-
     const layers = await timer.timeAsync(runPhases.layers, () => {
       return loadCommandLayers(current, path, memory.reader);
     });
@@ -190,6 +209,7 @@ async function resolvePath(
             arguments: layers.arguments,
             choices: layers.choices,
             runOptions,
+            composed,
             runValues: values,
             routing,
             path: programPath,
@@ -212,10 +232,7 @@ async function resolvePath(
 
     const { candidate } = routed;
 
-    const match = (
-      candidate === undefined ||
-      (names.length === 0 && candidate.name === helpCommandName)
-    )
+    const match = candidate === undefined
       ? undefined
       : await lookup.find(current, programPath, candidate.name);
 
@@ -234,9 +251,7 @@ async function resolvePath(
         errors.push(...describeSkipped(routed.given, programPath, route.name));
       }
     } else {
-      const unrouted = (
-        declaration.action === undefined && candidate.name !== helpCommandName
-      );
+      const unrouted = declaration.action === undefined;
 
       level = parse(
         false,
@@ -246,47 +261,20 @@ async function resolvePath(
       );
     }
 
-    if (level.request === "help") {
+    const extension = level.request && composed.options.get(level.request);
+
+    if (extension !== undefined) {
       return {
-        kind: "help",
+        kind: "takeOver",
         path,
-        declaration,
-        plumbing,
-        runOptions: readRunOptions(runOptions, runValues),
-      };
-    }
-
-    if (level.request === "version" && declaration.version !== undefined) {
-      return {
-        kind: "version",
-        path,
-        version: declaration.version,
-        runOptions: readRunOptions(runOptions, runValues),
-      };
-    }
-
-    if (
-      names.length === 0 &&
-      route === undefined &&
-      !level.blocked &&
-      declaration.subcommands.length > 0 &&
-      level.positionals[0] === helpCommandName
-    ) {
-      const target = await findHelpTarget(
-        lookup,
-        current,
-        level.positionals.slice(1),
-        errors,
-      );
-
-      if (target === undefined || errors.length > 0) {
-        return finish(undefined);
-      }
-
-      return {
-        kind: "help",
-        ...target,
-        runOptions: readRunOptions(runOptions, runValues),
+        extension,
+        request: freeze({
+          path,
+          commands,
+          errors: freeze([]),
+          unnamed: false,
+        }),
+        ...readValues(),
       };
     }
 
@@ -300,6 +288,8 @@ async function resolvePath(
 
     if (route !== undefined && candidate !== undefined) {
       names.push(route.name);
+
+      commands.push(route);
 
       declaration = route;
       rest = candidate.args;
@@ -317,11 +307,7 @@ async function resolvePath(
       if (name === undefined) {
         errors.push(new CommandUsageError("no command given"));
 
-        return finish(undefined, {
-          path,
-          declaration,
-          plumbing,
-        });
+        return finish(undefined, true);
       }
 
       errors.push(
@@ -380,26 +366,25 @@ async function resolvePath(
  * @throws {Error} When a source provides a name after a loader fails, that
  * loader's error; when the mount a name matches fails to load.
  * @throws {unknown} What a failing layer of a command on the path throws, unless
- * the arguments request that command's help or version.
+ * an extension takes that command over.
  */
 export async function resolveInvocation(
   program: ProgramDeclaration,
   args: readonly string[],
   {
-    output,
     scope,
-  }: {
+    ...settings
+  }: ResolutionSettings & {
     /**
-     * Its scenarios are the ones `--output` accepts.
+     * Names the invocation in the measures of its phases.
      */
-    output: Pick<Output, "scenarios">;
-    scope?: string;
+    readonly scope?: string;
   },
 ): Promise<Resolution> {
   const timer = createPhaseTimer(scope);
 
   try {
-    return await resolvePath(program, args, output.scenarios, timer);
+    return await resolvePath(program, args, settings, timer);
   } finally {
     timer.measure();
   }

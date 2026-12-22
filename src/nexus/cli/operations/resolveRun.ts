@@ -14,10 +14,10 @@ import type {
   OptionDeclaration,
   ProgramDeclaration,
   Resolution,
+  ResolutionSettings,
   RunOptionValues,
   RunResolution,
 } from "#nexus/cli/types";
-import type { Output } from "#nexus/scenarios";
 
 /**
  * Records in `given` the run options `values` sets, adding to `errors` each one
@@ -66,14 +66,14 @@ function agreeRunOptions(
 async function measureInvocation(
   program: ProgramDeclaration,
   args: readonly string[],
-  output: Pick<Output, "scenarios">,
+  settings: ResolutionSettings,
   position: number,
 ): Promise<Resolution> {
   const scope = `invocation ${position}`;
   const start = performance.now();
 
   try {
-    return await resolveInvocation(program, args, { output, scope });
+    return await resolveInvocation(program, args, { ...settings, scope });
   } finally {
     performance.measure(scope, { start, end: performance.now() });
   }
@@ -107,14 +107,10 @@ function checkChainable(
       break;
     }
 
-    case "help": {
-      errors.push(new CommandUsageError("help cannot be chained"));
-
-      break;
-    }
-
-    case "version": {
-      errors.push(new CommandUsageError("--version cannot be chained"));
+    case "takeOver": {
+      errors.push(
+        new CommandUsageError(`${resolution.extension.name} cannot be chained`),
+      );
 
       break;
     }
@@ -139,15 +135,15 @@ function checkChainable(
 export async function resolveRun(
   program: ProgramDeclaration,
   args: readonly string[],
-  { output }: { output: Pick<Output, "scenarios"> },
+  settings: ResolutionSettings,
 ): Promise<RunResolution> {
   const split = splitInvocations(args);
 
   const resolutions = await Promise.all(
     split.map((invocation, index) => {
       return split.length === 1
-        ? resolveInvocation(program, invocation, { output })
-        : measureInvocation(program, invocation, output, index + 1);
+        ? resolveInvocation(program, invocation, settings)
+        : measureInvocation(program, invocation, settings, index + 1);
     }),
   );
 
@@ -161,7 +157,7 @@ export async function resolveRun(
     return first;
   }
 
-  const runOptions = createRunOptions(output.scenarios);
+  const runOptions = createRunOptions(settings.output.scenarios);
   const given = new Map<OptionDeclaration, unknown>();
   const errors: CommandUsageError[] = [];
   const invocations: Extract<Resolution, { kind: "invocation" }>[] = [];
@@ -194,7 +190,14 @@ export async function resolveRun(
       path: first.path,
       errors: freeze(errors),
       ...defined({ scenario }),
+      request: freeze({
+        path: first.path,
+        commands: [program.root] as const,
+        errors,
+        unnamed: false,
+      }),
       runOptions: values,
+      values: first.values,
     };
   }
 

@@ -9,6 +9,7 @@ import {
   resolveInvocation,
   type CommandDeclaration,
 } from "#nexus/cli";
+import { defaultExtensions } from "#nexus/program-extensions";
 
 import engrenage from "#bin/engrenage";
 import codegen from "#scripts/codegen/program";
@@ -47,7 +48,7 @@ function resolve(root: CommandDeclaration, ...args: string[]) {
       root,
     }),
     args,
-    { output },
+    { output, extensions: defaultExtensions },
   );
 }
 
@@ -115,8 +116,9 @@ describe("resolveInvocation", () => {
     await expect(
       resolve(group, "leaf", "--help", "--bogus", "3", "--output", "json"),
     ).resolves.toMatchObject({
-      kind: "help",
+      kind: "takeOver",
       path: ["leaf"],
+      extension: { name: "help" },
       runOptions: { output: "json" },
     });
   });
@@ -190,7 +192,10 @@ describe("resolveInvocation", () => {
 
   test("binds an option to the command it follows, failing on a group's own before its subcommand", async () => {
     const resolveCodegen = (...args: string[]) => {
-      return resolveInvocation(codegen, args, { output });
+      return resolveInvocation(codegen, args, {
+        output,
+        extensions: defaultExtensions,
+      });
     };
 
     await expect(resolveCodegen("rules", "--check")).resolves.toMatchObject({

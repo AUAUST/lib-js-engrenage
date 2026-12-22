@@ -1,3 +1,4 @@
+import type { ExtensionDeclaration } from "#nexus/cli/types/ExtensionDeclaration.ts";
 import type { RunContext } from "#nexus/cli/types/RunContext.ts";
 import type { RunFailure } from "#nexus/cli/types/RunFailure.ts";
 
@@ -5,6 +6,10 @@ import type { RunFailure } from "#nexus/cli/types/RunFailure.ts";
  * How a program run reacts to its environment and failures.
  */
 export interface RunSettings {
+  /**
+   * What the run adds to every command, mounted programs' included.
+   */
+  readonly extensions?: readonly ExtensionDeclaration[];
   /**
    * The arguments to run on, as `process.argv` holds them.
    */

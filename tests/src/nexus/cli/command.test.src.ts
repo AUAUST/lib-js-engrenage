@@ -10,6 +10,7 @@ import {
   type CommandPath,
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
+import { helpNotes } from "#nexus/program-extensions";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -117,7 +118,11 @@ describe("command", () => {
             command({
               name: "leaf",
               description: createModule("a module's description"),
-              consider: Promise.resolve("a promised consideration"),
+              annotations: [
+                helpNotes({
+                  consider: Promise.resolve("a promised consideration"),
+                }),
+              ],
               arguments: [
                 Promise.resolve([
                   argument({
@@ -174,7 +179,7 @@ describe("command", () => {
           description: describeLeaf,
         }),
       ],
-      help: { after: describeLeaf },
+      annotations: [helpNotes({ after: describeLeaf })],
       action() {},
     });
 

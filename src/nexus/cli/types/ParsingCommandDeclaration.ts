@@ -1,3 +1,4 @@
+import type { Annotation } from "#nexus/cli/types/Annotation.ts";
 import type { ArgumentDeclaration } from "#nexus/cli/types/ArgumentDeclaration.ts";
 import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
 import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
@@ -17,23 +18,14 @@ export interface ParsingCommandDeclaration {
   readonly aliases: readonly string[];
   readonly description?: Lazy<string, [path: CommandPath]>;
   /**
-   * When to consider the command, which help prints beside its purpose.
+   * What the command states for extensions, each reading its own.
    */
-  readonly consider?: Lazy<string, [path: CommandPath]>;
-  /**
-   * Whether the command serves other programs, like git's plumbing, and so
-   * do those below it.
-   */
-  readonly plumbing: boolean;
-  readonly version?: string;
+  readonly annotations: readonly Annotation[];
   readonly arguments: readonly Source<
     ArgumentDeclaration,
     [path: CommandPath]
   >[];
   readonly options: readonly Source<OptionDeclaration, [path: CommandPath]>[];
-  readonly help: {
-    readonly after?: Lazy<string, [path: CommandPath]>;
-  };
   /**
    * The group's subcommands, and sources of them, in the order routing tries them.
    */

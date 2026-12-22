@@ -15,15 +15,11 @@ import type {
   ArgumentDeclaration,
   CommandPath,
   CommandTokens,
+  ComposedProgram,
   LoadedChoices,
   OptionDeclaration,
   ParsingCommandDeclaration,
 } from "#nexus/cli/types";
-
-const reservedOptions = {
-  help: { type: "boolean", short: "h" },
-  version: { type: "boolean", short: "V" },
-} as const satisfies ParseArgsOptionsConfig;
 
 const negativeNumber = /^-(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/u;
 
@@ -31,6 +27,7 @@ const negativeNumber = /^-(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/u;
 function indexOptions(
   declaration: ParsingCommandDeclaration,
   options: readonly OptionDeclaration[],
+  owners: ComposedProgram["options"],
 ): ReadonlyMap<string, OptionDeclaration> {
   const known = new Map<string, OptionDeclaration>();
 
@@ -41,9 +38,24 @@ function indexOptions(
       );
     }
 
-    if (known.has(option.name) || option.name in reservedOptions) {
+    const earlier = known.get(option.name);
+
+    if (earlier !== undefined) {
+      const owner = owners.get(option);
+      const other = owners.get(earlier);
+
+      if (owner !== undefined) {
+        const declarer = other === undefined
+          ? `${declaration.name} command`
+          : `${other.name} extension`;
+
+        throw new TypeError(
+          `The ${declarer} and the ${owner.name} extension both declare the --${option.name} option`,
+        );
+      }
+
       throw new TypeError(
-        `The ${declaration.name} command declares the --${option.name} option twice, run and reserved options included`,
+        `The ${declaration.name} command declares the --${option.name} option twice, run options included`,
       );
     }
 
@@ -86,31 +98,23 @@ function isDeclaredFlag(
 }
 
 function createParseConfig(
-  declaration: ParsingCommandDeclaration,
   known: ReadonlyMap<string, OptionDeclaration>,
 ): ParseArgsOptionsConfig {
-  return {
-    help: reservedOptions.help,
-    ...(declaration.version !== undefined && {
-      version: reservedOptions.version,
+  return record(
+    [...known.values()].map(({ name, type, short }) => {
+      return [name, defined({ type, short })];
     }),
-    ...record(
-      [...known.values()].map(({ name, type, short }) => {
-        return [name, defined({ type, short })];
-      }),
-    ),
-  };
+  );
 }
 
 function suggestOption(
   flag: string,
-  declaration: ParsingCommandDeclaration,
   known: ReadonlyMap<string, OptionDeclaration>,
 ): string {
   return flag.startsWith("--")
     ? suggestName(
         flag,
-        keys(createParseConfig(declaration, known)).map((name) => {
+        keys(createParseConfig(known)).map((name) => {
           return `--${name}`;
         }),
       )
@@ -143,17 +147,17 @@ function describeUnknownOption(
 
   return token.inlineValue === true
     ? `unknown option '${raw}'`
-    : `unknown option '${token.rawName}'${suggestOption(token.rawName, declaration, known)}`;
+    : `unknown option '${token.rawName}'${suggestOption(token.rawName, known)}`;
 }
 
 /**
- * Parses one command's tokens in `args`, `--help` and its `--version` included,
- * after which it reads only run options, wherever the request stands; an unknown
- * option, or a missing or invalid value, adds a usage error to `errors`, one
- * named after a positional argument printing the command's usage line.
+ * Parses one command's tokens in `args`, reading only run options once one asks
+ * an extension to take over, wherever it stands; an unknown option, or a missing
+ * or invalid value, adds a usage error to `errors`, one named after a positional
+ * argument printing the command's usage line.
  *
- * @throws {TypeError} When two options, run and reserved ones included, share a
- * name, or one is named after the `--next` separator.
+ * @throws {TypeError} When two options, run ones included, share a name, or one
+ * is named after the `--next` separator.
  * @observing
  */
 export function parseCommandTokens(
@@ -163,6 +167,7 @@ export function parseCommandTokens(
     arguments: declared,
     choices,
     runOptions,
+    composed: { options: owners, triggers },
     runValues,
     routing,
     path,
@@ -180,6 +185,10 @@ export function parseCommandTokens(
      * The options every command of the path accepts.
      */
     runOptions: readonly OptionDeclaration[];
+    /**
+     * The options of extensions among `runOptions`.
+     */
+    composed: Pick<ComposedProgram, "options" | "triggers">;
     /**
      * Collects the run options' values across the command path.
      */
@@ -199,7 +208,7 @@ export function parseCommandTokens(
   errors: CommandUsageError[],
 ): CommandTokens {
   const runs = new Set(runOptions);
-  const known = indexOptions(declaration, [...options, ...runOptions]);
+  const known = indexOptions(declaration, [...options, ...runOptions], owners);
   const isGroup = declaration.subcommands.length > 0;
   const given = new Map<OptionDeclaration, unknown>();
   const positionals: string[] = [];
@@ -211,7 +220,7 @@ export function parseCommandTokens(
 
   const { tokens } = parseArgs({
     args: [...args],
-    options: createParseConfig(declaration, known),
+    options: createParseConfig(known),
     strict: false,
     allowPositionals: true,
     tokens: true,
@@ -270,14 +279,9 @@ export function parseCommandTokens(
       continue;
     }
 
-    if (token.name === "help") {
-      request = "help";
-
-      continue;
-    }
-
-    if (token.name === "version" && declaration.version !== undefined) {
-      request = "version";
+    if (option?.type === "boolean" && triggers.has(option)) {
+      request ??= option;
+      runValues.set(option, true);
 
       continue;
     }
@@ -354,6 +358,10 @@ export function parseCommandTokens(
     }
 
     target.set(option, value);
+
+    if (triggers.has(option)) {
+      request ??= option;
+    }
   }
 
   return defined({

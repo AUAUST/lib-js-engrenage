@@ -11,9 +11,9 @@ function listOthers(flag: VerbosityFlag): VerbosityFlag[] {
 /**
  * Declares the run options every command of a program but a forwarding one
  * accepts: the verbosity flags, each conflicting with the others, `--output`
- * naming one of `scenarios`, `--timings` and `--plumbing`.
+ * naming one of `scenarios` and `--timings`.
  *
- * @pure
+ * @confined
  */
 export function createRunOptions(scenarios: readonly string[]) {
   return [
@@ -52,11 +52,6 @@ export function createRunOptions(scenarios: readonly string[]) {
       name: "timings",
       type: "boolean",
       description: "print how long the run's phases took, at any verbosity but --silent",
-    }),
-    option({
-      name: "plumbing",
-      type: "boolean",
-      description: "with --help, also list the plumbing commands, which serve other programs",
     }),
   ] as const;
 }

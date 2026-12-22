@@ -1,3 +1,4 @@
+import type { ProgramInspector } from "#nexus/cli/apis/ProgramInspector.ts";
 import type { RunSlot } from "#nexus/cli/types";
 import type { Reporter } from "#nexus/reports";
 
@@ -10,6 +11,10 @@ export interface Run {
    * The run's own reporter, outside any invocation of a chain.
    */
   readonly reporter: Reporter;
+  /**
+   * The program's commands, once the arguments resolved.
+   */
+  readonly program?: ProgramInspector;
   /**
    * Sets the run's verbosity to `debug` for the reports that follow, unless a
    * verbosity flag sets it.

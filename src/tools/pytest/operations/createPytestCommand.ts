@@ -2,6 +2,7 @@ import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
 } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 import { pytest, pytestVersion } from "#tools/pytest/constants";
 
 /**
@@ -11,7 +12,11 @@ export function createPytestCommand(): ForwardingCommandDeclaration {
   return forwardingCommand({
     name: pytest,
     description: "Run pytest, the Python test runner, through uv with the arguments as given.",
-    consider: "To run Python tests, from the Python project's directory.",
+    annotations: [
+      helpNotes({
+        consider: "To run Python tests, from the Python project's directory.",
+      }),
+    ],
     async action() {
       const { runPythonTool } = await import("#tools/uv");
 

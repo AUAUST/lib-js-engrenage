@@ -1,5 +1,5 @@
 import { isFunction } from "@auaust/toolkit";
-import { join } from "@auaust/toolkit/array";
+import { join, partition } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
@@ -68,7 +68,7 @@ async function loadMount(
     ...loaded,
     name: mount.name,
     aliases: mount.aliases,
-    plumbing: mount.plumbing || loaded.plumbing,
+    annotations: freeze([...loaded.annotations, ...mount.annotations]),
   });
 }
 
@@ -241,8 +241,8 @@ export function createCommandLookup(
 
   /**
    * Every subcommand of `group` at `path`, each name from the first source
-   * providing it after the `reserved` names, with unavailable mounts and failures
-   * apart, so one failing source hides no other.
+   * providing it, reserved ones first yet listed last, with unavailable mounts
+   * and failures apart, so one failing source hides no other.
    *
    * @throws {TypeError} When two sources that load provide one name, the later
    * not shadowable, or one source provides a name twice.
@@ -251,32 +251,28 @@ export function createCommandLookup(
   async function list(
     group: ParsingCommandDeclaration,
     path: CommandPath,
-    reserved: readonly string[] = [],
   ): Promise<SubcommandListing> {
     const steps = await listSteps(group, path);
 
+    const [reserved, others] = partition(steps, (step) => {
+      return step.kind === "entry" && step.origin.reserved;
+    });
+
     const merged = mergeCommandSources(
-      [
-        {
-          shadowable: false,
-          entries: reserved.map((name) => {
-            return {
-              entry: undefined,
-              name,
-              names: [name],
-              label: "the program's own commands",
-            };
-          }),
-        },
-        ...provideSteps(steps),
-      ],
+      provideSteps([...reserved, ...others]),
       path,
     );
 
+    const [last, first] = partition(merged, ({ entry }) => {
+      return reserved.some((step) => {
+        return step.kind === "entry" && step.entry === entry;
+      });
+    });
+
     const declared = splitSettled(
       await Promise.allSettled(
-        merged.flatMap(({ entry }) => {
-          return entry === undefined ? [] : [inspect(entry, path)];
+        [...first, ...last].map(({ entry }) => {
+          return inspect(entry, path);
         }),
       ),
     );

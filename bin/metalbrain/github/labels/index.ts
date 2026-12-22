@@ -1,4 +1,5 @@
 import { command, option } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 export default command({
   name: "labels",
@@ -22,7 +23,11 @@ export default command({
     command({
       name: "prune",
       description: "Delete the current repository's labels absent from `github.labels`.",
-      consider: "Irreversible: deleting a label removes it from every issue.",
+      annotations: [
+        helpNotes({
+          consider: "Irreversible: deleting a label removes it from every issue.",
+        }),
+      ],
       action() {
         return import("#bin/metalbrain/github/labels/actions/prune.ts");
       },

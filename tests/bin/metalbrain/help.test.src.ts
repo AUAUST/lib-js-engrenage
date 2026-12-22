@@ -1,6 +1,7 @@
 import { expect, test, vi } from "vitest";
 
-import { CommandUsageError, program, runProgram } from "#nexus/cli";
+import { CommandUsageError, program } from "#nexus/cli";
+import { runProgram } from "#nexus/defaults";
 import { scenarioOutput } from "#nexus/scenarios";
 
 import metalbrain from "#bin/metalbrain";

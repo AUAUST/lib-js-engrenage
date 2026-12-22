@@ -24,7 +24,7 @@ export interface CommandLookup {
   ): Promise<SubcommandMatch>;
   /**
    * Every subcommand of `group` at `path`, each name from the first source
-   * providing it after the `reserved` names.
+   * providing it.
    *
    * @throws {TypeError} When two loading sources provide one name, the later not
    * shadowable, or one source provides a name twice.
@@ -32,6 +32,5 @@ export interface CommandLookup {
   list(
     group: ParsingCommandDeclaration,
     path: CommandPath,
-    reserved?: readonly string[],
   ): Promise<SubcommandListing>;
 }

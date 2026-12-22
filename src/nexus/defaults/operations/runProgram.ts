@@ -1,18 +1,33 @@
 import {
   runProgram as runCoreProgram,
+  type ExtensionDeclaration,
   type ProgramDeclaration,
   type RunSettings,
 } from "#nexus/cli";
 import type { Output } from "#nexus/scenarios";
 
+async function loadOutput(): Promise<Output> {
+  const { scenarioOutput } = await import("#nexus/scenarios");
+
+  return scenarioOutput();
+}
+
+async function loadExtensions(): Promise<readonly ExtensionDeclaration[]> {
+  const { defaultExtensions } = await import("#nexus/program-extensions");
+
+  return defaultExtensions;
+}
+
 /**
- * Runs `program` as nexus's core does, printing through `output`, or for nexus's
- * scenarios without one, which load only then.
+ * Runs `program` as nexus's core does, printing through `output` and with
+ * `extensions`, or nexus's scenarios and default extensions, each loaded
+ * only when absent.
  */
 export async function runProgram(
   program: ProgramDeclaration,
   {
     output,
+    extensions,
     ...settings
   }: RunSettings & {
     /**
@@ -21,11 +36,14 @@ export async function runProgram(
     readonly output?: Output | undefined;
   } = {},
 ): Promise<void> {
-  if (output !== undefined) {
-    return runCoreProgram(program, { ...settings, output });
-  }
+  const [defaultOutput, defaultExtensions] = await Promise.all([
+    output === undefined ? loadOutput() : output,
+    extensions === undefined ? loadExtensions() : extensions,
+  ]);
 
-  const { scenarioOutput } = await import("#nexus/scenarios");
-
-  await runCoreProgram(program, { ...settings, output: scenarioOutput() });
+  await runCoreProgram(program, {
+    ...settings,
+    output: defaultOutput,
+    extensions: defaultExtensions,
+  });
 }

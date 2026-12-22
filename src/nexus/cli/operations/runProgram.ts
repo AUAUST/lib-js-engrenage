@@ -45,9 +45,7 @@ function readRunTimings(
 }
 
 function readScenario(resolution: RunResolution): string | undefined {
-  return resolution.kind === "help" || resolution.kind === "version"
-    ? undefined
-    : resolution.scenario;
+  return resolution.kind === "takeOver" ? undefined : resolution.scenario;
 }
 
 function readPrinters(resolution: RunResolution): ScenarioPrinters | undefined {
@@ -146,6 +144,7 @@ export async function runProgram(
   program: ProgramDeclaration,
   {
     output,
+    extensions = [],
     argv = process.argv,
     signal,
     onError,
@@ -279,6 +278,7 @@ export async function runProgram(
         await withRunContext({ ...runScope, reporter }, () => {
           return executeProgram(program, invocation, {
             output,
+            extensions,
             scope: `invocation ${position}`,
           });
         });
@@ -302,7 +302,10 @@ export async function runProgram(
 
   try {
     await withRunContext(runScope, async () => {
-      const resolution = await resolveRun(program, args, { output });
+      const resolution = await resolveRun(program, args, {
+        output,
+        extensions,
+      });
 
       path = resolution.path;
 
@@ -319,7 +322,7 @@ export async function runProgram(
 
       await (resolution.kind === "chain"
         ? runChain(session, resolution.invocations)
-        : executeProgram(program, resolution, { output }));
+        : executeProgram(program, resolution, { output, extensions }));
     });
   } catch (error) {
     if (runSignal.aborted) {

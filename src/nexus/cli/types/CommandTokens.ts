@@ -4,7 +4,10 @@ import type { OptionDeclaration } from "#nexus/cli/types/OptionDeclaration.ts";
  * What one command's tokens yield.
  */
 export interface CommandTokens {
-  readonly request?: "help" | "version";
+  /**
+   * The option asking an extension to take over.
+   */
+  readonly request?: OptionDeclaration;
   /**
    * The subcommand name the tokens may route to, with the tokens after it.
    */

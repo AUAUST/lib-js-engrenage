@@ -1,3 +1,4 @@
+import type { Annotation } from "#nexus/cli/types/Annotation.ts";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 import type { Lazy } from "#nexus/cli/types/Lazy.ts";
 
@@ -14,9 +15,9 @@ export interface CommandMount {
    */
   readonly origin: string;
   /**
-   * Whether the command it loads is plumbing, whatever its declaration states.
+   * What it states for extensions, over what the command it loads states.
    */
-  readonly plumbing: boolean;
+  readonly annotations: readonly Annotation[];
   /**
    * Checks whether the command is available, without loading its declaration.
    *

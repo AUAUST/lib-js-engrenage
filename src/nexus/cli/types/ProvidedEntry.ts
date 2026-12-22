@@ -5,10 +5,7 @@ import type { CommandEntry } from "#nexus/cli/types/CommandEntry.ts";
  * naming the source in configuration errors.
  */
 export interface ProvidedEntry {
-  /**
-   * The entry, or `undefined` for a name the program's own commands reserve.
-   */
-  readonly entry: CommandEntry | undefined;
+  readonly entry: CommandEntry;
   readonly name: string;
   readonly names: readonly string[];
   readonly label: string;

@@ -1,15 +1,20 @@
 import { runPhases } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { createPhaseTimer } from "#nexus/cli/factories/createPhaseTimer.ts";
-import { describeHelp } from "#nexus/cli/operations/describeHelp.ts";
+import { createProgramInspector } from "#nexus/cli/factories/createProgramInspector.ts";
+import { composeProgram } from "#nexus/cli/operations/composeProgram.ts";
 import { getRunContext } from "#nexus/cli/operations/getRunContext.ts";
+import { readCommandMemory } from "#nexus/cli/operations/readCommandMemory.ts";
 import { runAction } from "#nexus/cli/operations/runAction.ts";
-import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
-import { helpEntry } from "#nexus/cli/utils/helpEntry.ts";
-import { unavailableEntry } from "#nexus/cli/utils/unavailableEntry.ts";
+import { takeOver } from "#nexus/cli/operations/takeOver.ts";
+import { withRunContext } from "#nexus/cli/operations/withRunContext.ts";
 import type { PhaseTimer } from "#nexus/cli/apis";
-import type { ProgramDeclaration, Resolution } from "#nexus/cli/types";
-import type { Output } from "#nexus/scenarios";
+import type {
+  ExtensionDeclaration,
+  ProgramDeclaration,
+  Resolution,
+  ResolutionSettings,
+} from "#nexus/cli/types";
 
 function joinErrors(errors: readonly CommandUsageError[]): CommandUsageError {
   const [first, ...others] = errors;
@@ -30,52 +35,34 @@ function joinErrors(errors: readonly CommandUsageError[]): CommandUsageError {
 }
 
 async function execute(
-  program: ProgramDeclaration,
   resolution: Resolution,
-  output: Pick<Output, "scenarios">,
+  extensions: readonly ExtensionDeclaration[],
   timer: PhaseTimer,
 ): Promise<void> {
-  const { reporter } = getRunContext();
-
   switch (resolution.kind) {
     case "failure": {
-      if (resolution.help !== undefined) {
-        const { contract } = await describeHelp(program, resolution.help, {
-          output,
-          listPlumbing: resolution.runOptions.plumbing === true,
-        });
+      const { request } = resolution;
 
-        reporter.error(helpEntry(contract));
+      for (const { takeOver: declared } of extensions) {
+        if (declared?.answersFailure?.(request) === true) {
+          await takeOver(declared, request);
+        }
       }
 
       throw joinErrors(resolution.errors);
     }
 
-    case "help": {
-      return timer.timeAsync(runPhases.execution, async () => {
-        const {
-          contract,
-          unavailable,
-          failures,
-        } = await describeHelp(program, resolution, {
-          output,
-          listPlumbing: resolution.runOptions.plumbing === true,
-        });
+    case "takeOver": {
+      const { extension, request } = resolution;
+      const { takeOver: declared } = extension;
 
-        reporter.log(helpEntry(contract));
+      if (declared === undefined) {
+        throw new Error(`The ${extension.name} extension takes over nothing`);
+      }
 
-        if (unavailable.length > 0) {
-          reporter.info(unavailableEntry(unavailable));
-        }
-
-        for (const description of describeFailures(failures)) {
-          reporter.warn(description);
-        }
+      return timer.timeAsync(runPhases.execution, () => {
+        return takeOver(declared, request);
       });
-    }
-
-    case "version": {
-      return void reporter.log(resolution.version);
     }
 
     case "invocation": {
@@ -85,11 +72,11 @@ async function execute(
 }
 
 /**
- * Prints the help or version `resolution` requests, or loads and runs its
- * command's action, within the caller's run context, never exiting the process.
+ * Lets the extension `resolution` triggers answer, or loads and runs its command's
+ * action, within the caller's run context, never exiting the process.
  *
  * @throws {CommandUsageError} Every usage error the resolution holds, joined in
- * one when several, after the help of a group it names no command of.
+ * one when several, after each extension answering the failure.
  * @throws {unknown} What the action throws.
  */
 export async function executeProgram(
@@ -97,22 +84,39 @@ export async function executeProgram(
   resolution: Resolution,
   {
     output,
+    extensions = [],
     scope,
-  }: {
-    /**
-     * Its scenarios are the ones help lists.
-     */
-    output: Pick<Output, "scenarios">;
+  }: ResolutionSettings & {
     /**
      * Prefixes the names of the action loading and execution measures.
      */
-    scope?: string;
+    readonly scope?: string;
   },
 ): Promise<void> {
   const timer = createPhaseTimer(scope);
 
   try {
-    await execute(program, resolution, output, timer);
+    const context = getRunContext();
+    const memory = readCommandMemory();
+
+    const inspector = createProgramInspector(
+      await composeProgram(program, extensions, memory),
+      {
+        memory,
+        scenarios: output.scenarios,
+        values: resolution.values,
+      },
+    );
+
+    await withRunContext(
+      {
+        ...context,
+        run: { ...context.run, program: inspector },
+      },
+      () => {
+        return execute(resolution, extensions, timer);
+      },
+    );
   } finally {
     timer.measure();
   }

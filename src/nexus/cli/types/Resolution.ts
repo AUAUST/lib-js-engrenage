@@ -1,8 +1,10 @@
 import type { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import type { CommandDeclaration } from "#nexus/cli/types/CommandDeclaration.ts";
 import type { CommandPath } from "#nexus/cli/types/CommandPath.ts";
+import type { ExtensionDeclaration } from "#nexus/cli/types/ExtensionDeclaration.ts";
 import type { FailureDescriber } from "#nexus/cli/types/FailureDescriber.ts";
 import type { RunOptionValues } from "#nexus/cli/types/RunOptionValues.ts";
+import type { TakeOverRequest } from "#nexus/cli/types/TakeOverRequest.ts";
 
 interface ResolvedInvocation {
   readonly kind: "invocation";
@@ -27,27 +29,25 @@ interface ResolvedInvocation {
    */
   readonly chainable: boolean;
   readonly runOptions: RunOptionValues;
+  /**
+   * The values given to the options of extensions, by option key.
+   */
+  readonly values: Readonly<Record<string, unknown>>;
 }
 
-interface ResolvedHelp {
-  readonly kind: "help";
+interface ResolvedTakeOver {
+  readonly kind: "takeOver";
   readonly path: CommandPath;
-  readonly declaration: CommandDeclaration;
   /**
-   * Whether the command is plumbing, declared so or below a plumbing command.
+   * The extension answering instead of the command.
    */
-  readonly plumbing: boolean;
+  readonly extension: ExtensionDeclaration;
+  readonly request: TakeOverRequest;
   readonly runOptions: RunOptionValues;
-}
-
-interface ResolvedVersion {
-  readonly kind: "version";
   /**
-   * The path of the command giving the version.
+   * The values given to the options of extensions, by option key.
    */
-  readonly path: CommandPath;
-  readonly version: string;
-  readonly runOptions: RunOptionValues;
+  readonly values: Readonly<Record<string, unknown>>;
 }
 
 interface ResolutionFailure {
@@ -58,24 +58,26 @@ interface ResolutionFailure {
   readonly path: CommandPath;
   readonly errors: readonly CommandUsageError[];
   /**
-   * The help to print with the errors: a group's own, when the path stops at it
-   * without naming a command.
+   * What an extension answering the failure receives.
    */
-  readonly help?: Pick<ResolvedHelp, "path" | "declaration" | "plumbing">;
+  readonly request: TakeOverRequest;
   /**
    * The scenario the deepest command of the path as far as it resolved
    * declaring one prints for.
    */
   readonly scenario?: string;
   readonly runOptions: RunOptionValues;
+  /**
+   * The values given to the options of extensions, by option key.
+   */
+  readonly values: Readonly<Record<string, unknown>>;
 }
 
 /**
- * What an argv resolves to against a program: the invocation to run, a request
- * for a command's help or the program's version, or every usage error found.
+ * What an argv resolves to against a program: the invocation to run, an extension
+ * taking over, or every usage error found.
  */
 export type Resolution =
   | ResolvedInvocation
-  | ResolvedHelp
-  | ResolvedVersion
+  | ResolvedTakeOver
   | ResolutionFailure;

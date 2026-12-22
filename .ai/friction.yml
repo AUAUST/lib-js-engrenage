@@ -1866,3 +1866,13 @@ entries:
     tried: pnpm build after the domain lost its specifier
     stopped: publint failed on the stale package.json export, which nothing removed; deleted both lines by hand
     created: 2026-12-21T23:34:34Z
+  - id: FR-3ccb3b
+    subject: multi-file edit script piped to an interpreter
+    tried: a Python heredoc applying regex edits to about 20 files
+    stopped: a bad escape aborted it midway; rewrote the rest as a saved script and reran it
+    created: 2026-12-21T23:55:17Z
+  - id: FR-2e167a
+    subject: comparing two builds of engrenage in one checkout
+    tried: running a base build from this checkout to compare its --help output
+    stopped: the base loaded the uncommitted project scripts, whose commands lack its fields, and crashed; read as an artifact
+    created: 2026-12-22T00:24:29Z

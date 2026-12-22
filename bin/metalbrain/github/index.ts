@@ -1,4 +1,5 @@
 import { command } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 import labels from "#bin/metalbrain/github/labels";
 
@@ -9,7 +10,11 @@ export default command({
     command({
       name: "fetch",
       description: "Write the labels of every registered repository and the issue types and fields of their organizations to the committed GitHub snapshot.",
-      consider: "After labels, issue types or fields change on GitHub, to refresh the committed snapshot.",
+      annotations: [
+        helpNotes({
+          consider: "After labels, issue types or fields change on GitHub, to refresh the committed snapshot.",
+        }),
+      ],
       action() {
         return import("#bin/metalbrain/github/actions/fetch.ts");
       },

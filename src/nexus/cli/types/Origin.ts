@@ -9,6 +9,10 @@ export interface Origin {
   readonly label: string;
   readonly shadowable: boolean;
   /**
+   * Whether an extension provides it.
+   */
+  readonly reserved: boolean;
+  /**
    * What declares it, telling apart origins of one label.
    */
   readonly key: unknown;

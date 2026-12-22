@@ -2,6 +2,7 @@ import { defined, freeze } from "@auaust/toolkit/object";
 
 import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
 import type {
+  Annotation,
   CommandAction,
   CommandPath,
   ForwardingCommandDeclaration,
@@ -9,9 +10,9 @@ import type {
 } from "#nexus/cli/types";
 
 /**
- * Declares a command passing every argument after its name, options and `--help`
- * included, to `action`, as they come, such as one forwarding them to another
- * program; it takes no run options of its own.
+ * Declares a command passing every argument after its name, options included,
+ * to `action`, as they come, such as one forwarding them to another program; it
+ * takes no run options of its own.
  *
  * @confined
  */
@@ -19,8 +20,7 @@ export function forwardingCommand({
   name,
   aliases = [],
   description,
-  consider,
-  plumbing = false,
+  annotations = [],
   action,
 }: {
   /**
@@ -36,14 +36,9 @@ export function forwardingCommand({
    */
   description?: Lazy<string, [path: CommandPath]>;
   /**
-   * When to consider the command, which help prints beside its purpose.
+   * What the command states for extensions, as their annotations write it.
    */
-  consider?: Lazy<string, [path: CommandPath]>;
-  /**
-   * With `true`, the command serves other programs, like git's plumbing: help
-   * lists it only on `--plumbing`.
-   */
-  plumbing?: boolean;
+  annotations?: readonly Annotation[];
   /**
    * The action or what loads it, receiving every argument after the
    * command's name.
@@ -54,11 +49,8 @@ export function forwardingCommand({
     kind: "forwarding",
     name,
     aliases: freeze([...aliases]),
-    ...defined({
-      description: deferRejections(description),
-      consider: deferRejections(consider),
-    }),
-    plumbing,
+    ...defined({ description: deferRejections(description) }),
+    annotations: freeze([...annotations]),
     action: deferRejections(action),
   });
 }

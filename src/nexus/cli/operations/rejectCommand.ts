@@ -1,6 +1,5 @@
 import { join } from "@auaust/toolkit/array";
 
-import { helpCommandName } from "#nexus/cli/constants";
 import { CommandUsageError } from "#nexus/cli/errors/CommandUsageError.ts";
 import { describeFailures } from "#nexus/cli/utils/describeFailures.ts";
 import { suggestName } from "#nexus/cli/utils/suggestName.ts";
@@ -22,10 +21,8 @@ export async function rejectCommand(
   name: string,
   { path, group }: { path: CommandPath; group?: CommandPath },
 ): Promise<CommandUsageError> {
-  const isRoot = path.length === 1;
-
   const { commands, unavailable, failures } = declaration.kind === "parsing"
-    ? await lookup.list(declaration, path, isRoot ? [helpCommandName] : [])
+    ? await lookup.list(declaration, path)
     : {
         commands: [],
         unavailable: [],
@@ -39,7 +36,7 @@ export async function rejectCommand(
   return new CommandUsageError(
     join(
       [
-        `unknown command '${name}'${group === undefined ? "" : ` in '${group.join(" ")}'`}${suggestName(name, isRoot ? [...known, helpCommandName] : known)}`,
+        `unknown command '${name}'${group === undefined ? "" : ` in '${group.join(" ")}'`}${suggestName(name, known)}`,
         ...describeFailures(failures),
       ],
       "\n",

@@ -1,5 +1,6 @@
 import { commandSource, type CommandSource } from "#nexus/cli";
 import { directorySource } from "#nexus/discovery";
+import { helpNotes } from "#nexus/program-extensions";
 import { loadRunConfig } from "#tools/nexus/operations/loadRunConfig.ts";
 import { resolveScriptsLayout } from "#tools/nexus/operations/resolveScriptsLayout.ts";
 
@@ -16,7 +17,7 @@ async function loadScripts(): Promise<readonly CommandSource[]> {
     directorySource({
       ...layout,
       shadowable: true,
-      plumbing: true,
+      annotations: [helpNotes({ plumbing: true })],
     }),
   ];
 }

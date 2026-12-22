@@ -1,5 +1,6 @@
 import { packages } from "#constants";
 import { argument, command, option, type CommandDeclaration } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 import { defaultMigrationsPackage } from "#tools/changesets/migrations/constants";
 import { scriptsSource } from "#tools/nexus";
 import { linkCommand } from "#tools/pnpm/constants";
@@ -28,7 +29,11 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "sync",
     description: "Update the existing project files that engrenage derives from the config. `engrenage init` creates missing ones.",
-    consider: "After changing the config, or adding, renaming or removing a module: either leaves derived files outdated.",
+    annotations: [
+      helpNotes({
+        consider: "After changing the config, or adding, renaming or removing a module: either leaves derived files outdated.",
+      }),
+    ],
     arguments: [
       argument({
         name: "targets",
@@ -71,13 +76,21 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "run",
     description: "Run a project script: a program a directory of the scripts environment holds, whatever engrenage's own commands are named.",
-    consider: "When a task needs a project script: help leaves them out of its listing, and `run --help --plumbing` lists them.",
+    annotations: [
+      helpNotes({
+        consider: "When a task needs a project script: help leaves them out of its listing, and `run --help --plumbing` lists them.",
+      }),
+    ],
     subcommands: [scriptsSource()],
   }),
   command({
     name: linkCommand,
     description: "Link a registered repository's installed package to its local checkout without changing tracked files, or list the links with their state.",
-    consider: "To run the project against a registered repository's unreleased local changes; an install undoes the links, which --restore repoints.",
+    annotations: [
+      helpNotes({
+        consider: "To run the project against a registered repository's unreleased local changes; an install undoes the links, which --restore repoints.",
+      }),
+    ],
     arguments: [
       argument({
         name: "repository",
@@ -111,7 +124,11 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "migrations",
     description: "Print each breaking change and migration note of a package's changelog between two of its versions, newest first.",
-    consider: "After upgrading a package whose changelog follows engrenage's format: its notes state the changes the upgrade asks of the project.",
+    annotations: [
+      helpNotes({
+        consider: "After upgrading a package whose changelog follows engrenage's format: its notes state the changes the upgrade asks of the project.",
+      }),
+    ],
     arguments: [
       argument({
         name: "package",
@@ -260,7 +277,11 @@ const builtins: readonly CommandDeclaration[] = [
   command({
     name: "jscpd:new",
     description: "List by name and kind the clones added since a git ref.",
-    consider: "To check that a change added no clone, against the ref it started from.",
+    annotations: [
+      helpNotes({
+        consider: "To check that a change added no clone, against the ref it started from.",
+      }),
+    ],
     arguments: [
       argument({
         name: "ref",

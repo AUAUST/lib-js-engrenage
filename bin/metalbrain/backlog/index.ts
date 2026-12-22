@@ -1,6 +1,7 @@
 import { full, merge, search, since, tap, until } from "#bin/metalbrain/logs";
 import { facts, leads } from "#metalbrain/records/constants";
 import { argument, command, CommandUsageError, option } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 function pickForm(
   name: string,
@@ -85,12 +86,20 @@ const fieldOptions = [
 export default command({
   name: "backlog",
   description: "Manage the backlog's categories and entries.",
-  consider: "To keep findings and deferred work no issue tracks, for later sessions to take up.",
+  annotations: [
+    helpNotes({
+      consider: "To keep findings and deferred work no issue tracks, for later sessions to take up.",
+    }),
+  ],
   subcommands: [
     command({
       name: "categories",
       description: "List the backlog categories with their purposes.",
-      consider: "Before adding an entry, which `add` files under an existing category.",
+      annotations: [
+        helpNotes({
+          consider: "Before adding an entry, which `add` files under an existing category.",
+        }),
+      ],
       action() {
         return import("#bin/metalbrain/backlog/actions/categories.ts");
       },
@@ -151,7 +160,9 @@ export default command({
     command({
       name: "create",
       description: "Create an empty backlog category.",
-      consider: "When no backlog category owns a finding.",
+      annotations: [
+        helpNotes({ consider: "When no backlog category owns a finding." }),
+      ],
       options: [
         option({
           name: "category",
@@ -213,15 +224,17 @@ export default command({
           separator: ",",
         }),
       ],
-      help: {
-        async after() {
-          const {
-            default: describeWordCaps,
-          } = await import("#bin/metalbrain/backlog/actions/wordCapHelp.ts");
+      annotations: [
+        helpNotes({
+          async after() {
+            const {
+              default: describeWordCaps,
+            } = await import("#bin/metalbrain/backlog/actions/wordCapHelp.ts");
 
-          return describeWordCaps();
-        },
-      },
+            return describeWordCaps();
+          },
+        }),
+      ],
       action() {
         return import("#bin/metalbrain/backlog/actions/add.ts");
       },

@@ -1,4 +1,5 @@
 import { command, option } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 export default command({
   name: "pnpm",
@@ -7,7 +8,11 @@ export default command({
     command({
       name: "upgrade",
       description: "Move the project to the latest pnpm within engrenage's pnpm range.",
-      consider: "After upgrading engrenage, whose pnpm range may then allow a newer pnpm.",
+      annotations: [
+        helpNotes({
+          consider: "After upgrading engrenage, whose pnpm range may then allow a newer pnpm.",
+        }),
+      ],
       options: [
         option({
           name: "yes",

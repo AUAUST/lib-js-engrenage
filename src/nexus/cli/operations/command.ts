@@ -3,6 +3,7 @@ import { defined, freeze } from "@auaust/toolkit/object";
 
 import { deferRejections } from "#nexus/cli/utils/deferRejections.ts";
 import type {
+  Annotation,
   ArgumentDeclaration,
   CommandAction,
   CommandEntry,
@@ -60,27 +61,15 @@ interface CommandInput<
   readonly aliases?: readonly string[];
   readonly description?: Text;
   /**
-   * When to consider the command, which help prints beside its purpose.
+   * What the command states for extensions, as their annotations write it.
    */
-  readonly consider?: Text;
-  /**
-   * With `true`, the command and those below it serve other programs, like git's
-   * plumbing: help lists them only on `--plumbing`.
-   */
-  readonly plumbing?: boolean;
-  readonly version?: string;
+  readonly annotations?: readonly Annotation[];
   readonly arguments?: Arguments;
   /**
    * Options, those given lazily loading before the command parses or
    * shows its help.
    */
   readonly options?: Options;
-  readonly help?: {
-    /**
-     * Text help prints after the command's contract.
-     */
-    readonly after?: Text;
-  };
   /**
    * Commands, mounts and sources of them, which routing tries in order.
    */
@@ -149,12 +138,9 @@ export function command({
   name,
   aliases = [],
   description,
-  consider,
-  plumbing = false,
-  version,
+  annotations = [],
   arguments: declared = [],
   options = [],
-  help = {},
   subcommands = [],
   printers,
   scenario,
@@ -180,15 +166,10 @@ export function command({
     kind: "parsing",
     name,
     aliases: freeze([...aliases]),
-    ...defined({
-      description: deferRejections(description),
-      consider: deferRejections(consider),
-    }),
-    plumbing,
-    ...defined({ version }),
+    ...defined({ description: deferRejections(description) }),
+    annotations: freeze([...annotations]),
     arguments: toSources(declared),
     options: toSources(options),
-    help: freeze(defined({ after: deferRejections(help.after) })),
     subcommands: toSources(subcommands),
     ...defined({
       printers,

@@ -9,6 +9,7 @@ import {
   commandSource,
   forwardingCommand,
   getRunContext,
+  type Annotation,
   type CommandDeclaration,
   type CommandMount,
   type CommandSource,
@@ -56,12 +57,12 @@ function forwardExecutable(name: string, file: File): CommandDeclaration {
 
 function mountProgram(
   { name, file, kind }: ListedProgram,
-  plumbing: boolean,
+  annotations: readonly Annotation[],
 ): CommandMount {
   return commandMount({
     name,
     origin: file,
-    plumbing,
+    annotations,
     load() {
       return kind === "entry"
         ? loadProgramRoot(file)
@@ -82,7 +83,7 @@ export function directorySource({
   entry,
   executable,
   shadowable = false,
-  plumbing = false,
+  annotations = [],
   label,
 }: {
   /**
@@ -106,10 +107,9 @@ export function directorySource({
    */
   shadowable?: boolean;
   /**
-   * Whether its commands are plumbing, like git's: help lists them only on
-   * `--plumbing` or under their own path.
+   * What its commands state for extensions, over what each declares.
    */
-  plumbing?: boolean;
+  annotations?: readonly Annotation[];
   /**
    * Names the source in errors, as in `the <label> loader`.
    */
@@ -130,14 +130,14 @@ export function directorySource({
       const programs = await listPrograms(await readSelection());
 
       return programs.map((listed) => {
-        return mountProgram(listed, plumbing);
+        return mountProgram(listed, annotations);
       });
     },
     /** @effectful */
     async find(name) {
       const [found] = await listPrograms({ ...(await readSelection()), name });
 
-      return found === undefined ? undefined : mountProgram(found, plumbing);
+      return found === undefined ? undefined : mountProgram(found, annotations);
     },
     shadowable,
     ...defined({ label }),

@@ -2,6 +2,7 @@ import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
 } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 import { uv } from "#tools/uv/constants";
 
 /**
@@ -11,7 +12,11 @@ export function createUvCommand(): ForwardingCommandDeclaration {
   return forwardingCommand({
     name: uv,
     description: "Run uv, the runner of Python projects, with the arguments as given.",
-    consider: "To run a Python project or its tools, from the project's directory.",
+    annotations: [
+      helpNotes({
+        consider: "To run a Python project or its tools, from the project's directory.",
+      }),
+    ],
     async action() {
       const { runUv } = await import("#tools/uv/operations/runUv.ts");
 

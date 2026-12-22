@@ -5,6 +5,7 @@ import {
   forwardingCommand,
   type ForwardingCommandDeclaration,
 } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 import type { KnownPackageName } from "#types";
 import type { ToolAction } from "#workflows/cli/types";
 
@@ -32,7 +33,8 @@ export function defineToolCommand({
   return forwardingCommand({
     name,
     aliases,
-    ...defined({ description, consider }),
+    ...defined({ description }),
+    annotations: consider === undefined ? [] : [helpNotes({ consider })],
     async action() {
       const [loaded, { runTool }] = await Promise.all([
         action === undefined ? undefined : loadLazy({ load: action }),

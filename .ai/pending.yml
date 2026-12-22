@@ -11,3 +11,9 @@ entries:
     why: "found by #1289, batched after #1290"
     owner: "#1282"
     created: 2026-12-21T22:56:48Z
+  - id: PD-11ace4
+    subject: "plan #1282 corrections found by #1285"
+    what: entries is its own nexus domain; launch and the published entry live in defaults, since lint confines sub-domains and upward imports; Assumptions 1 confirmed for runs without extensions; constants entry unpublished
+    why: "batched after #1290"
+    owner: "#1282"
+    created: 2026-12-21T23:43:11Z

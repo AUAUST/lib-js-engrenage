@@ -14,6 +14,7 @@ import {
 } from "#nexus/cli";
 import { runProgram } from "#nexus/cli/operations/runProgram.ts";
 import { directorySource } from "#nexus/discovery";
+import { defaultExtensions, helpNotes } from "#nexus/program-extensions";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 
@@ -38,6 +39,7 @@ function createLoader(...commands: CommandDeclaration[]) {
 
 function runRoot(root: CommandDeclaration, ...args: string[]) {
   return runProgram(declareProgram({ root }), {
+    extensions: defaultExtensions,
     output: getReporter().output,
     argv: ["node", "program", ...args],
   });
@@ -328,8 +330,7 @@ describe("command loaders", () => {
           command({
             name: "x",
             description: reject(),
-            consider: reject(),
-            help: { after: reject() },
+            annotations: [helpNotes({ consider: reject(), after: reject() })],
             options: [
               option({
                 name: "note",

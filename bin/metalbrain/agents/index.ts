@@ -1,5 +1,6 @@
 import { efforts } from "#metalbrain/runtimes/constants";
 import { argument, command, option } from "#nexus/cli";
+import { helpNotes } from "#nexus/program-extensions";
 
 import rules from "#bin/metalbrain/agents/rules";
 import skills from "#bin/metalbrain/agents/skills";
@@ -11,7 +12,11 @@ export default command({
     command({
       name: "check",
       description: "Check local agent integration without changing settings.",
-      consider: "When hooks, settings or instructions seem not to reach agents.",
+      annotations: [
+        helpNotes({
+          consider: "When hooks, settings or instructions seem not to reach agents.",
+        }),
+      ],
       action() {
         return import("#bin/metalbrain/agents/actions/check.ts");
       },
@@ -69,7 +74,11 @@ export default command({
     command({
       name: "hints",
       description: "Render the agent instructions, then list per generated file and line each candidate example marker, parenthetical holding a list or definition, rationale clause and hedge word in their prose, with the pattern it matched: on the text the working tree changed against a base, or across every instruction with --all. Hints are for weighing, so it never fails on them.",
-      consider: "After editing agent instructions, to weigh mechanical prose defects before review.",
+      annotations: [
+        helpNotes({
+          consider: "After editing agent instructions, to weigh mechanical prose defects before review.",
+        }),
+      ],
       options: [
         option({
           name: "base",

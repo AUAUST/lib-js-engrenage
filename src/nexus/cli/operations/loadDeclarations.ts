@@ -4,6 +4,7 @@ import type { SourceReader } from "#nexus/cli/apis";
 import type {
   ArgumentDeclaration,
   CommandPath,
+  LoadedDeclarations,
   OptionDeclaration,
   ParsingCommandDeclaration,
 } from "#nexus/cli/types";
@@ -56,14 +57,7 @@ export async function loadDeclarations(
   reader: SourceReader,
   declaration: ParsingCommandDeclaration,
   path: CommandPath,
-): Promise<{
-  readonly options: readonly OptionDeclaration[];
-  readonly arguments: readonly ArgumentDeclaration[];
-  readonly failures: {
-    readonly options: readonly unknown[];
-    readonly arguments: readonly unknown[];
-  };
-}> {
+): Promise<LoadedDeclarations> {
   const [options, declared] = await Promise.all([
     gather(reader, declaration, declaration.options, path, isOption, "option"),
     gather(
