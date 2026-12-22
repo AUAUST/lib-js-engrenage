@@ -17,3 +17,27 @@ entries:
     why: waits on the engrenage release adopting extendo
     owner: AUAUST/lib-js-engrenage#1288
     created: 2026-12-22T15:39:06Z
+  - id: PD-2ae208
+    subject: review fixes to resume and foreign checkout instructions
+    what: "Brief one writer on the review of a8eb84bf3: unreleased linked engrenage, walk upgrade routing, reading triggers, walk record deletion, dispatch ban, vague wording"
+    why: waits on when a fact file is deleted, asked 2026-12-22
+    owner: a8eb84bf3
+    created: 2026-12-22T17:49:24Z
+  - id: PD-04eddd
+    subject: "#1199 and #1271 premises against omitClaudeMd"
+    what: "Verify omitClaudeMd by a run, then correct #1199 Fact 2 and Decision 2 and #1271 in drafts"
+    why: No issue is written before the user settles the library split
+    owner: library split shaping
+    created: 2026-12-22T18:13:56Z
+  - id: PD-3a39e4
+    subject: "library split: record corrections after the contract is settled"
+    what: "Correct BL-fa7ca6, BL-c4f9e2, BL-618962, BL-09fde2, BL-3805e9, BL-296afd, machinery parser entries, #684, #853 and #1165 from .ai/reports/library-split-*.md"
+    why: Each correction depends on the contract the user has not settled
+    owner: library split shaping
+    created: 2026-12-22T18:14:57Z
+  - id: PD-12ef15
+    subject: "library split: second round of contract corrections"
+    what: "With PD-3a39e4: comment syntax to codegen against #1213 Decision 5; structure lint and effects to batiment; contributions also computed by the project, not only static JSON"
+    why: Follows the core plus self-extensions shape for metalbrain and batiment, user message of 2026-12-22; nexus boundary not settled
+    owner: library split shaping
+    created: 2026-12-22T18:29:17Z

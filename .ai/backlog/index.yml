@@ -58,6 +58,7 @@ agent-instructions:
     - BL-a855b3
     - BL-a8da00
     - BL-9fcc03
+    - BL-c6706e
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -110,6 +111,9 @@ agents:
     - BL-9c57f5
     - BL-000513
     - BL-47e6cb
+    - BL-aaf8e5
+    - BL-279ef3
+    - BL-552da1
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -187,6 +191,7 @@ configuration:
     - BL-eaff24
     - BL-781fa6
     - BL-df8c19
+    - BL-58b992
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:
@@ -253,6 +258,7 @@ extendo:
     - BL-97905e
     - BL-4b05bb
     - BL-af1b24
+    - BL-47c5dc
 extensions:
   purpose: The extension registry and extension declarations.
   entries:
@@ -317,6 +323,7 @@ github:
     - BL-1b3d98
     - BL-caff36
     - BL-93f3e7
+    - BL-a85fe3
 init:
   purpose: Init steps and their step context.
   entries:
@@ -535,6 +542,7 @@ structure:
     - BL-6b6524
     - BL-0c5b07
     - BL-74cba0
+    - BL-8bc52b
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

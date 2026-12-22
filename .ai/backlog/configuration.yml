@@ -238,3 +238,12 @@ entries:
     leads:
       - "Seen 2026-12-17 sizing admin-bureau: whether custom environments plus electron-vite suffice without an extension is untested"
     created: 2026-12-17T10:52:13Z
+  - id: BL-58b992
+    title: .config/engrenage.ts loads but leaves the tsconfig and typed lint
+    sites:
+      - src/project/environments/constants.ts
+      - src/project/roles/presets/evaluated.ts
+    want: A config file there is type-checked and linted, and two config files are an error
+    facts:
+      - The loader resolves .config/engrenage.ts with the project root intact; tooling patterns match only root *.config.ts (config location analysis, 2026-12-22)
+    created: 2026-12-22T18:15:00Z

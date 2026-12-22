@@ -379,3 +379,22 @@ entries:
     facts:
       - Opus 5.6 is the default Opus on most plans since Claude Code 2.1.354, at $4/$20 per Mtok (Claude Code changelog).
     created: 2026-12-22T00:39:49Z
+  - id: BL-aaf8e5
+    title: Word caps skip path rules sync generates, the largest instruction load of a code edit
+    sites:
+      - src/tools/metalbrain/claude/setup/checkWordCaps.ts:60
+    want: Generated rules counted in what a role or path loads
+    facts:
+      - Editing one file under src/metalbrain loads 4761 words of path rules, 3859 of them project maps (library-split-metalbrain-model analysis, 2026-12-22)
+    created: 2026-12-22T18:13:51Z
+  - id: BL-279ef3
+    title: No metalbrain command writes agent files alone
+    why: Only engrenage sync writes them
+    want: Agent files synced through the metalbrain binary
+    created: 2026-12-22T18:50:13Z
+  - id: BL-552da1
+    title: Consumer hooks stop working silently if engrenage drops its metalbrain command
+    sites:
+      - src/metalbrain/runtimes/utils/createHookCommand.ts
+    want: A metalbrain split keeps hooks running until each consumer installs the package
+    created: 2026-12-22T18:50:16Z

@@ -1,4 +1,6 @@
 purpose: Upstream c12 configuration loader issues.
+taps:
+  - {id: BL-8adabe, at: 2026-12-22T18:12:18Z, note: "the engrenage config loads through native import since importNatively (foundation/filesystem importConfigFile), never jiti: check whether the entry still holds"}
 entries:
   - id: BL-cf88c3
     title: c12 type-imports its optional peer giget.

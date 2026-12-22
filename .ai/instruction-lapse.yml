@@ -58,6 +58,11 @@ taps:
   - {id: IL-0eb5f0, at: 2026-12-21T22:33:41Z, note: gh issue view instead of the planning command}
   - {id: IL-8c3e47, at: 2026-12-22T00:40:16Z, note: command output left unbounded}
   - {id: IL-80ad80, at: 2026-12-22T03:15:35Z, note: reading an issue through gh}
+  - {id: IL-0eb5f0, at: 2026-12-22T18:08:42Z, note: "shape main session, first turn"}
+  - {id: IL-8c3e47, at: 2026-12-22T18:08:48Z, note: "shape first turn: backlog, structure and handoff reads unbounded"}
+  - {id: IL-0eb5f0, at: 2026-12-22T18:14:12Z, note: reading issues through gh}
+  - {id: IL-feda62, at: 2026-12-22T18:48:59Z, note: issues read through gh}
+  - {id: IL-feda62, at: 2026-12-22T18:50:32Z, note: "an analyser, three issues in one loop"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

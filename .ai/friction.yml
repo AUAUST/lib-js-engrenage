@@ -161,6 +161,14 @@ taps:
   - {id: FR-da01ad, at: 2026-12-22T14:45:32Z, note: gh issue view}
   - {id: FR-da01ad, at: 2026-12-22T14:52:17Z, note: met again reading an issue before the first dispatch}
   - {id: FR-06f3f9, at: 2026-12-22T15:13:26Z, note: build fails on publishConfig exports of a removed package entry}
+  - {id: FR-da01ad, at: 2026-12-22T18:13:18Z, note: reading GitHub issues with gh}
+  - {id: FR-98ed18, at: 2026-12-22T18:13:43Z, note: unquoted glob in a grep option}
+  - {id: FR-98ed18, at: 2026-12-22T18:48:14Z, note: zsh glob and equals expansion}
+  - {id: FR-7c38b3, at: 2026-12-22T18:48:56Z, note: zsh expands echo separators starting with =}
+  - {id: FR-98ed18, at: 2026-12-22T18:49:47Z, note: zsh word splitting and unmatched globs in ad hoc scans}
+  - {id: FR-7c38b3, at: 2026-12-22T18:50:00Z, note: zsh expanding a separator word starting with =}
+  - {id: FR-7c38b3, at: 2026-12-22T18:50:14Z, note: quoted-less separator in an analyser run}
+  - {id: FR-4c68c6, at: 2026-12-22T18:50:17Z, note: analyser reading three issues in a loop}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2022,3 +2030,18 @@ entries:
     tried: name .engrenage/migrations.json, a file of the consumer checkout, in a shared fragment
     stopped: the check resolves every cited path in the current project; reworded without the path
     created: 2026-12-22T17:45:59Z
+  - id: FR-fdc8ce
+    subject: zsh expansion in shell commands
+    tried: echo of a bare ===== separator; grep with unquoted --include=*.md inside a function
+    stopped: zsh expanded both; quoted the separator, counted with a Python script instead
+    created: 2026-12-22T18:13:12Z
+  - id: FR-4c68c6
+    subject: gh issue view refused by hook
+    tried: reading issues with gh issue view
+    stopped: "own slip: the hook requires pnpm metalbrain planning issue read; reran with it"
+    created: 2026-12-22T18:13:22Z
+  - id: FR-8eca4d
+    subject: issue read output limit
+    tried: reading whole resource and plan issues in one call
+    stopped: sections past the output limit were left out; read again by section name
+    created: 2026-12-22T18:14:06Z

@@ -454,3 +454,9 @@ entries:
       - data/metalbrain/sections/precedence.md
     want: A hook reminds an agent writing text resembling a user-decision credit that its quote must be the exact words
     created: 2026-12-20T20:56:56Z
+  - id: BL-c6706e
+    title: Main sessions running a skill load the words written for its dispatched agent
+    want: Each reader loads only the sections written for it
+    facts:
+      - Eight skills each load 361 dispatched-only words in a main session (library-split-metalbrain-model analysis, 2026-12-22)
+    created: 2026-12-22T18:13:53Z

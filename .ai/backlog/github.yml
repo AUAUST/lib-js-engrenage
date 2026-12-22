@@ -47,3 +47,9 @@ entries:
     leads:
       - "A GitHub App token given to changesets/action may let the runs start unapproved; it needs a secret in each repository (unverified, #1293 diagnosis, 2026-12-22)"
     created: 2026-12-22T14:45:15Z
+  - id: BL-a85fe3
+    title: The github config section has two owners, CI and planning
+    sites:
+      - src/tools/github/config/schemas/githubSchema.ts
+    want: Repository, label and planning settings apart from CI settings
+    created: 2026-12-22T18:50:11Z
