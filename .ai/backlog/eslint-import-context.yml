@@ -6,3 +6,8 @@ entries:
     want: eslint-import-context declares `type-fest` (or import-x stops exposing those types).
     done: the `type-fest` module is deleted from `global.d.ts`.
     created: 2026-11-22T00:00:00Z
+  - id: BL-1afb46
+    title: "`auaust/import-effect-hints` warns when a declarer passes on an effectful function its lazy loader selects by name, twice per function"
+    why: A declarer only hands the function to the run; extendo's help declarer keeps four warnings with no code to fix
+    want: A function selected from an import() and returned uncalled raises no hint
+    created: 2026-12-22T03:49:58Z

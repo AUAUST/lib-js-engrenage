@@ -46,3 +46,9 @@ entries:
       - Roles declared an evaluation level apart from invocation; evaluation effectful meant loading changes state later code reads (src/batiment/effects/constants.ts:18-24)
       - interscript declared its entry, collector and composer roles evaluation confined, yet listed them in its hand-written sideEffects (interscript project-map/src.md:132-147)
     created: 2026-12-04T20:48:57Z
+  - id: BL-bc6242
+    title: An entry may export types naming others it does not export
+    want: A check names each type missing from the entry
+    leads:
+      - Extendo's `/core` omitted `FailureDescriber` and `OptionKey`, both in its exported types (audit at 2f8cd1a, 2026-12-22)
+    created: 2026-12-22T03:13:52Z

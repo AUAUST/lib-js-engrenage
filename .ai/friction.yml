@@ -156,6 +156,8 @@ taps:
   - {id: FR-da01ad, at: 2026-12-22T01:58:15Z, note: reading an issue with gh}
   - {id: FR-7c38b3, at: 2026-12-22T02:19:17Z, note: zsh = expansion}
   - {id: FR-fdcc37, at: 2026-12-22T02:32:43Z, note: "extendo prep agent, twice"}
+  - {id: FR-589ee2, at: 2026-12-22T03:04:05Z, note: working directory kept between shell calls}
+  - {id: FR-98ed18, at: 2026-12-22T03:11:50Z, note: zsh unmatched globs in grep options}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1962,3 +1964,28 @@ entries:
     tried: cd ../extendo in one call, engrenage commands in the next
     stopped: they ran in extendo; reran with an absolute cd
     created: 2026-12-22T02:32:48Z
+  - id: FR-08e067
+    subject: inlinedDependencies undocumented for bundled packages
+    tried: bundling a dev dependency in a library build
+    stopped: tsdown refused it; engrenage source showed the package.json field
+    created: 2026-12-22T02:43:29Z
+  - id: FR-ce7c34
+    subject: ineffective chunk optimization build error
+    tried: dynamically importing a domain index that is also an entry
+    stopped: chunk cycle failed the build; imported an own module instead
+    created: 2026-12-22T02:43:32Z
+  - id: FR-7734d3
+    subject: constants role publishes package subpaths by default
+    tried: making a domain holding constants.ts public
+    stopped: unwanted constants subpaths; overrode the role with subpath false
+    created: 2026-12-22T02:43:35Z
+  - id: FR-9151d1
+    subject: gate --all accepts suppressions the worktree gate refuses
+    tried: suppressing lint violations of moved code
+    stopped: gate --all passed, gate --worktree then refused the new suppressions; removed them
+    created: 2026-12-22T02:46:48Z
+  - id: FR-b12d1d
+    subject: zsh passes an unquoted variable as one argument
+    tried: grep options held in one variable
+    stopped: The search matched nothing and read as no use; reran through `git grep` with literal arguments
+    created: 2026-12-22T03:13:58Z

@@ -68,3 +68,7 @@ entries:
     leads:
       - A text scan of 2026-12-20 matched 21 such labels in .ai here, every sampled one a credit
     created: 2026-12-20T20:15:04Z
+  - id: BL-ec0e5d
+    title: "`backlog relocate` refuses an entry with two moved sites, whichever goes first"
+    want: Relocating one site succeeds, or takes several at once
+    created: 2026-12-22T03:44:57Z

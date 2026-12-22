@@ -133,3 +133,9 @@ entries:
     facts:
       - tests/helpers/runGit.ts runs git with the test identity and returns its output (tests/helpers/runGit.ts)
     created: 2026-12-14T13:23:46Z
+  - id: BL-b75584
+    title: No check flags unused members of what a test helper returns
+    want: Lint reports the unused member
+    leads:
+      - Extendo's `createTestReporter` and `createTemporaryProject` returned five unused members (audit at 2f8cd1a, 2026-12-22)
+    created: 2026-12-22T03:15:56Z

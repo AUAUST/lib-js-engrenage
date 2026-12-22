@@ -224,10 +224,14 @@ eslint-conventions:
     - BL-8237ee
     - BL-7b52f2
     - BL-cbb7bf
+    - BL-cf6042
+    - BL-a5ea52
+    - BL-8ca551
 eslint-import-context:
   purpose: Upstream eslint-import-context dependency and type issues.
   entries:
     - BL-362590
+    - BL-1afb46
 eslint-plugin-perfectionist:
   purpose: Upstream eslint-plugin-perfectionist sorting rules and their tsconfig handling.
   entries:
@@ -401,6 +405,7 @@ package-json:
     - BL-8bc97b
     - BL-4aefd0
     - BL-008270
+    - BL-bc6242
 pnpm:
   purpose: pnpm integration and package-manager scripts.
   entries:
@@ -444,6 +449,7 @@ records:
     - BL-60b8f0
     - BL-cc5744
     - BL-c0c419
+    - BL-ec0e5d
 spec-migration:
   purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is expected to break and what must be handled before walks resume."
   entries:
@@ -525,6 +531,9 @@ structure:
     - BL-d9f0d4
     - BL-7811a1
     - BL-7dd9a8
+    - BL-6b6524
+    - BL-0c5b07
+    - BL-74cba0
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:
@@ -552,6 +561,7 @@ tests:
     - BL-c2ca61
     - BL-9f2b2c
     - BL-4b97dc
+    - BL-b75584
 toolkit:
   purpose: Upstream @auaust/toolkit decisions that may affect engrenage.
   entries:

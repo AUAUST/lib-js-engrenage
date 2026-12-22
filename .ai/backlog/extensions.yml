@@ -1,4 +1,6 @@
 purpose: The extension registry and extension declarations.
+taps:
+  - {id: BL-e81759, at: 2026-12-22T03:13:55Z}
 entries:
   - id: BL-abc925
     title: Extension registry erases declaration types

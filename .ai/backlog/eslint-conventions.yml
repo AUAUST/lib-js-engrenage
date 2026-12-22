@@ -226,3 +226,22 @@ entries:
       - '`pnpm exec eslint src/constants.ts` threw "Cannot read properties of undefined (reading typescriptOptionsSchema)" in listTypescriptExtensions, at d2bf597fb and with #1171 work (run 2026-12-05)'
       - "`pnpm engrenage eslint` loaded the same config without error (#1171 worker report, 2026-12-05)"
     created: 2026-12-05T22:19:00Z
+  - id: BL-cf6042
+    title: "`eslint:fix` can wrap an `if` condition in doubled parentheses"
+    want: The fix leaves one pair
+    leads:
+      - Seen on `src/core/operations/parseCommandTokens.ts` in extendo while splitting d182cdc, 2026-12-22; the rule was not identified, and lint accepted the hand-made fix
+    created: 2026-12-22T03:06:51Z
+  - id: BL-a5ea52
+    title: No lint rule prefers toolkit helpers over native calls or hand-written equivalents
+    want: Lint reports `.join()` and get-or-create on maps where toolkit has a helper
+    leads:
+      - Extendo mixes `.join()` with toolkit's `join` in one file and hand-writes get-or-create at seven sites (audit at 2f8cd1a, 2026-12-22)
+    created: 2026-12-22T03:13:43Z
+  - id: BL-8ca551
+    title: No lint rule merges several `defined()` spreads in one object
+    why: BL-d82d62 is why literal fields stay outside it
+    want: Lint reports the second spread
+    leads:
+      - Seven extendo files held three or four (audit at 2f8cd1a, 2026-12-22)
+    created: 2026-12-22T03:13:46Z
