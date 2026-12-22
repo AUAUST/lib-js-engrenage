@@ -1,5 +1,58 @@
 # @auaust/engrenage
 
+## 0.31.0
+
+### Minor Changes
+
+- Remove! the declarers, run context, `CommandUsageError`, `runProgram` and command types of `future/nexus/cli`, now in `@auaust/extendo` (6e3122659)
+  - Migrate:
+    1. Run `pnpm add @auaust/extendo`.
+    2. Import them from `@auaust/extendo`.
+    3. Import `RunSettings` from `@auaust/extendo/engine`.
+- Remove! `launch`, `ProgramLaunch` and `directorySource` from `future/nexus/cli` (6e3122659)
+  - Migrate: Import `launch` and `ProgramLaunch` from `@auaust/extendo/launch`, `directorySource` from `@auaust/extendo/discovery`; pass the result of `directorySource` among `subcommands` without calling it.
+- Remove! the report entry constructors, `styled`, `createReporter`, `densePrinter`, `renderDenseEntry`, `readReportText` and the report types from `future/nexus/cli` (6e3122659)
+  - Migrate: Import them from `@auaust/extendo/reports`.
+- Remove! `detectPrinter`, `nexusScenarios`, `nexusDetectors` and their types from `future/nexus/cli` (6e3122659)
+  - Migrate: Import them from `@auaust/extendo/scenarios`, `nexusScenarios` as `defaultScenarios` and `nexusDetectors` as `defaultDetectors`.
+- Remove! the `CommandLoader` and `LayerLoader` types from `future/nexus/cli` (6e3122659)
+  - Migrate: Type a source of commands `Source<CommandEntry | CommandSource>` and a lazy value `Lazy<T, [path: CommandPath]>`, from `@auaust/extendo`; replace a loader's `label` property with `commandSource({ label, commands })`.
+- Remove! the `future/nexus/cli/constants` entry (6e3122659)
+  - Migrate: Import `phaseSeparator` from `@auaust/extendo/engine`; the other constants have no replacement.
+- Remove! the `Reporter`, `ReportingContext` and `ReportData` types from `extensions` (6e3122659)
+  - Migrate: Import them from `@auaust/extendo/reports`.
+- Change! the loaders of options, choices and help texts to return the value instead of a function returning it (6e3122659)
+  - Migrate: Replace `() => import("./options.ts")`, whose export is a function, with `async (path) => { const { list } = await import("./options.ts"); return list(path); }`.
+- Change! a lazily loaded module to be read by its default export alone (6e3122659)
+  - Migrate: Give the module a default export, or select the export by name in the loader: `const { greet } = await import("./greet.ts"); return greet;`.
+- Change! the options a command loads to reach its action or `parse` in the options record, which replaces the `options` of the invocation `parse` receives last (6e3122659)
+  - Migrate: Read them from the options record; where `parse` spreads its remaining keys, name the ones to keep.
+- Change! `consider`, `plumbing` and `help.after` on commands, mounts and `directorySource` to annotations (6e3122659)
+  - Migrate: Replace the fields with `annotations: [helpNotes({ consider, plumbing, after })]`, importing `helpNotes` from `@auaust/extendo/help` and keeping the fields given.
+- Change! `chainable: false` on `command` to an annotation (6e3122659)
+  - Migrate: Replace it with `annotations: [chainNotes({ chainable: false })]`, importing `chainNotes` from `@auaust/extendo/chain`.
+- Change! a program's version from a field of its root command to an extension of its run (6e3122659)
+  - Migrate: Remove `version` from the root `command` and pass `extensions: [...defaultExtensions, version("1.2.3")]` to the run, from `@auaust/extendo/extensions` and `@auaust/extendo/version`.
+- Change! `program` to take its `root` alone, the run taking its scenarios and detectors (6e3122659)
+  - Migrate: Pass the run `output: scenarioOutput({ scenarios, detectors })`, importing `scenarioOutput` from `@auaust/extendo/scenarios`, in `runProgram` or what `launch` loads.
+- Remove! `printers` on commands (6e3122659)
+  - Migrate: Give the run's `scenarioOutput` the printers instead.
+- Change! `runProgram` to take the arguments as its `argv` setting instead of its second parameter (6e3122659)
+  - Migrate: Replace `runProgram(program, argv, settings)` with `runProgram(program, { argv, ...settings })`.
+- Change! a failed run to set exit code 1 before calling `onError` (6e3122659)
+  - Migrate: In an `onError` that lets the run succeed, set `process.exitCode` back to `undefined`.
+- Change! the `toolsNexus` export of `builtins` to `toolsExtendo`, its extension named `tools/extendo` (6e3122659)
+  - Migrate: Rename each reference to either.
+- Change an aborted run to exit with code 130 (6e3122659)
+- Change `--version` to be accepted after any command, and `help --help` to describe the `help` command (6e3122659)
+- Change an unknown option close to `--next` to suggest it (6e3122659)
+- Fix scripts resolving another copy of the program tooling under `engrenage run`: they read the run context and their usage errors print without a stack hint (6e3122659)
+
+### Patch Changes
+
+- Fix a library's first release commit failing `sync --check`: sync lists `CHANGELOG.md` in the `files` of `package.json` before the changelog exists (587a248a0)
+- Fix the worktree gate and the agents' stop gate checking every changed file again when only agent records, reports, handoffs or issue drafts changed since it passed (2ecdf4a7b)
+
 ## 0.30.1
 
 ### Patch Changes
