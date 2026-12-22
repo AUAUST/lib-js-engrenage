@@ -190,6 +190,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-22T22:42:03Z, note: zsh unmatched glob}
   - {id: FR-7c38b3, at: 2026-12-22T22:53:54Z, note: zsh expands a leading =}
   - {id: FR-7c38b3, at: 2026-12-22T23:05:30Z, note: zsh `=` separator in echo}
+  - {id: FR-7db798, at: 2026-12-22T23:14:25Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2086,3 +2087,8 @@ entries:
     tried: moving modules the tool-call hook imports
     stopped: guardToolUse could not load mid-move, its checks off until the barrels were fixed
     created: 2026-12-22T22:50:46Z
+  - id: FR-3d544a
+    subject: wait loop on a background gate output
+    tried: polling for a line starting with `gate <n>`
+    stopped: output without a final newline glued the line to another, so the loop ran 30 minutes after the gate ended; stopped the task
+    created: 2026-12-22T23:22:10Z
