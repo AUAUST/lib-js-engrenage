@@ -1,5 +1,5 @@
+import type { BlockSyntax } from "#foundation/blocks";
 import type { CommentSyntaxEntry } from "#project/languages";
-import type { BlockSyntax } from "#types";
 
 /**
  * The block markers a language's comment syntax writes: its line comment, else

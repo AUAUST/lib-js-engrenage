@@ -1,6 +1,5 @@
 import { posix } from "node:path";
 
-import { syncFiles } from "#foundation/blocks";
 import { backlog, backlogRecordIndex } from "#metalbrain/backlog/constants";
 import {
   createInstructionFile,
@@ -28,11 +27,12 @@ import {
   type ResolvedAgents,
 } from "#metalbrain/runtimes";
 import { skillFileName } from "#metalbrain/runtimes/constants";
+import { syncFiles, type FileSync } from "#project/sync";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { LoadedConfig } from "#project/config";
-import type { File, FileSync } from "#types";
+import type { File } from "#types";
 
 async function syncAttributionRules(config: {
   filesystem: Filesystem;

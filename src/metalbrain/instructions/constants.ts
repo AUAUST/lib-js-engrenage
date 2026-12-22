@@ -2,9 +2,10 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage } from "#constants";
 import { markdownComment } from "#foundation/markdown/constants";
+import type { BlockSyntax } from "#foundation/blocks";
 import type { WordCapKind } from "#metalbrain/facts";
 import type { InstructionKind } from "#metalbrain/instructions/types";
-import type { BlockSyntax, Directory, File, Globs } from "#types";
+import type { Directory, File, Globs } from "#types";
 
 // @debt repeats the marker form `toBlockSyntax` derives from a comment syntax, which this layer below `project` cannot reach
 /**

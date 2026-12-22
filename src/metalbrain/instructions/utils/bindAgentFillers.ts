@@ -1,8 +1,8 @@
 import { loadLazy } from "#foundation/modules";
 import { builtInFillers } from "#metalbrain/instructions/constants";
+import type { BlockFillers } from "#foundation/blocks";
 import type { AgentFiller } from "#metalbrain/instructions/ports";
 import type { Contribution } from "#nexus/extensions";
-import type { BlockFillers } from "#types";
 
 /**
  * The contributed fillers, each bound to the host's input.

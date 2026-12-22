@@ -188,6 +188,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-22T22:30:26Z, note: merger search over extendo call sites}
   - {id: FR-da01ad, at: 2026-12-22T22:32:45Z, note: merger reading plan issues}
   - {id: FR-98ed18, at: 2026-12-22T22:42:03Z, note: zsh unmatched glob}
+  - {id: FR-7c38b3, at: 2026-12-22T22:53:54Z, note: zsh expands a leading =}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2079,3 +2080,8 @@ entries:
     tried: ran shell commands with execSync in a test
     stopped: tests/setup.ts failed on an empty stderr write; stdio pipe fixed it
     created: 2026-12-22T22:41:55Z
+  - id: FR-f805b5
+    subject: engrenage hooks load the source being refactored
+    tried: moving modules the tool-call hook imports
+    stopped: guardToolUse could not load mid-move, its checks off until the barrels were fixed
+    created: 2026-12-22T22:50:46Z

@@ -13,6 +13,7 @@ export { readSyncRecord } from "#project/sync/operations/readSyncRecord.ts";
 export { reportSyncResults } from "#project/sync/operations/reportSyncResults.ts";
 export { runSync } from "#project/sync/operations/runSync.ts";
 export { settleChanges } from "#project/sync/operations/settleChanges.ts";
+export { syncFiles } from "#project/sync/operations/syncFiles.ts";
 export { writeGeneratedKeys } from "#project/sync/operations/writeGeneratedKeys.ts";
 // @end
 

@@ -1,7 +1,6 @@
 import { isString } from "@auaust/toolkit/string";
 
 import { packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks";
 import { readJsonValue } from "#foundation/json";
 import {
   parseShell,
@@ -10,6 +9,7 @@ import {
 } from "#foundation/shell";
 import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package";
+import { syncFiles } from "#project/sync";
 import { restoreLinksCommand } from "#tools/pnpm/constants";
 import type { LoadedConfig } from "#project/config";
 

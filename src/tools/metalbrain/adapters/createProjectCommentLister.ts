@@ -3,9 +3,9 @@ import { matchesGlob } from "node:path";
 import { flatMap, map } from "@auaust/toolkit/array";
 
 import { findFileExtension } from "#batiment/languages";
+import { readComments, type CommentSyntax } from "#foundation/comments";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { readSelectedLanguages } from "#project/environments";
-import { readComments, type CommentSyntaxEntry } from "#project/languages";
 import { listScopeConfigs } from "#project/workspaces";
 import { listUnignoredFiles } from "#tools/git";
 import type { CommentLister, SourceComment } from "#metalbrain/debt";
@@ -13,7 +13,7 @@ import type { File, Globs } from "#types";
 
 async function collectSyntaxes(
   config: LoadedConfig,
-): Promise<ReadonlyMap<string, CommentSyntaxEntry>> {
+): Promise<ReadonlyMap<string, CommentSyntax>> {
   const scopes = await listScopeConfigs(config);
 
   const contributions = await Promise.all(
@@ -22,7 +22,7 @@ async function collectSyntaxes(
     }),
   );
 
-  const syntaxes = new Map<string, CommentSyntaxEntry>();
+  const syntaxes = new Map<string, CommentSyntax>();
 
   for (const { entry } of contributions.flat()) {
     if (!syntaxes.has(entry.name)) {
@@ -35,7 +35,7 @@ async function collectSyntaxes(
 
 async function createSyntaxFinder(
   config: LoadedConfig,
-): Promise<(file: File) => CommentSyntaxEntry | undefined> {
+): Promise<(file: File) => CommentSyntax | undefined> {
   const [selected, syntaxes] = await Promise.all([
     readSelectedLanguages(config),
     collectSyntaxes(config),

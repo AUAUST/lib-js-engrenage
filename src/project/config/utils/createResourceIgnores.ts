@@ -1,6 +1,6 @@
 import { filterMap, flatMap, includes } from "@auaust/toolkit/array";
 
-import { anchorGlobs } from "#foundation/blocks";
+import { anchorGlobs } from "#project/config/utils/anchorGlobs.ts";
 import type { LocatedResource } from "#project/config/types";
 import type { Glob, GlobGroup, Globs } from "#types";
 

@@ -3,7 +3,6 @@ import { includes, toArray } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks";
 import { readJsonValue, writeJsonValue } from "#foundation/json";
 import { listExcludedItems, resolveListOption } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants";
@@ -14,6 +13,7 @@ import {
   type ListedScript,
   type ScriptCatalogue,
 } from "#project/package";
+import { syncFiles } from "#project/sync";
 import { explainReservedScript } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
 

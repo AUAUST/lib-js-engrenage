@@ -1,7 +1,7 @@
 import { wordCapKinds } from "#metalbrain/facts/constants";
 import { wordCapLabels } from "#metalbrain/instructions/constants";
+import type { BlockFillers } from "#foundation/blocks";
 import type { WordCapKind, WordCaps } from "#metalbrain/facts";
-import type { BlockFillers } from "#types";
 
 function isWordCapKind(kind: string): kind is WordCapKind {
   return wordCapKinds.some((known) => known === kind);

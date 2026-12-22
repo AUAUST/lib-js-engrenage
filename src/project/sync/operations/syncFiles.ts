@@ -1,5 +1,5 @@
 import type { Filesystem } from "#foundation/filesystem";
-import type { FileSync } from "#types";
+import type { FileSync } from "#project/sync/types";
 
 /**
  * Stages each update's new content, all at once; a missing file stays missing.

@@ -24,6 +24,7 @@ export { loadConfig } from "#project/config/services/loadConfig.ts";
 // @end
 
 // @barrel utils
+export { anchorGlobs } from "#project/config/utils/anchorGlobs.ts";
 export { assertSerializable } from "#project/config/utils/assertSerializable.ts";
 export { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
 export { checkFileParts } from "#project/config/utils/checkFileParts.ts";
@@ -49,6 +50,7 @@ export { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
 export { relativeToScope } from "#project/config/utils/relativeToScope.ts";
 export { resolveGlobal } from "#project/config/utils/resolveGlobal.ts";
 export { serialize } from "#project/config/utils/serialize.ts";
+export { settlePreset } from "#project/config/utils/settlePreset.ts";
 // @end
 
 // @barrel config/sections

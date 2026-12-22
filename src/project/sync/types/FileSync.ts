@@ -1,6 +1,6 @@
 import type { MaybePromise } from "@auaust/toolkit/types";
 
-import type { File } from "#types/File.ts";
+import type { File } from "#types";
 
 /**
  * An update to an existing file: `update` receives its content and absolute path

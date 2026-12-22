@@ -1,9 +1,10 @@
 import { assemble, flatMap, includes } from "@auaust/toolkit/array";
 
-import { anchorGlobs, settlePreset } from "#foundation/blocks";
 import {
+  anchorGlobs,
   createResourceIgnores,
   listLocationGlobs,
+  settlePreset,
   type LoadedConfig,
 } from "#project/config";
 import {

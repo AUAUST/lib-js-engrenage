@@ -1,7 +1,10 @@
 import { flatMap } from "@auaust/toolkit/array";
 
-import { settlePreset } from "#foundation/blocks";
-import { createResourceIgnores, type LoadedConfig } from "#project/config";
+import {
+  createResourceIgnores,
+  settlePreset,
+  type LoadedConfig,
+} from "#project/config";
 import {
   defaultIgnores,
   editorIgnores,

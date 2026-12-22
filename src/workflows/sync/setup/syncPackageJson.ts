@@ -8,7 +8,6 @@ import { entries, getOwn } from "@auaust/toolkit/object";
 import { noRoles } from "#batiment/roles/constants";
 import { rootScope } from "#batiment/scopes/constants";
 import { packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks";
 import { findDirectories } from "#foundation/filesystem";
 import {
   listNamespaceEnvironments,
@@ -23,6 +22,7 @@ import {
   type PackageField,
 } from "#project/package";
 import { resolveScopeExports } from "#project/structure";
+import { syncFiles } from "#project/sync";
 import { changelogFile } from "#tools/changesets/constants";
 import { listPnpmWarnings } from "#tools/pnpm";
 import { selfLinkSpecifier } from "#tools/pnpm/constants";

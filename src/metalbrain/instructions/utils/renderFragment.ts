@@ -1,10 +1,10 @@
 import { isError } from "@auaust/toolkit/error";
 
-import { syncBlocks } from "#foundation/blocks";
+import { syncBlocks, type BlockFillers } from "#foundation/blocks";
 import { markdownBlocks } from "#metalbrain/instructions/constants";
 import { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
 import type { FragmentConditions } from "#metalbrain/instructions/types";
-import type { BlockFillers, File } from "#types";
+import type { File } from "#types";
 
 /**
  * Renders an instruction fragment: keeps the conditional blocks whose

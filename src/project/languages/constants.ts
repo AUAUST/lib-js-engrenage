@@ -9,9 +9,10 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { freeze, keys } from "@auaust/toolkit/object";
+import { map } from "@auaust/toolkit/array";
+import { entries, freeze, keys } from "@auaust/toolkit/object";
 
-import { markdownComment } from "#foundation/markdown/constants";
+import { genericCommentSyntaxes } from "#foundation/comments/constants";
 import type { LanguageExtension } from "#batiment/languages";
 import type {
   CommentSyntaxEntry,
@@ -95,25 +96,8 @@ export const builtinLanguageExtension = freeze({
 /**
  * The comment syntax of each generic language no tool registers.
  */
-export const builtinCommentSyntaxes = freeze([
-  freeze({
-    name: "css",
-    blockComment: freeze(["/*", "*/"] as const),
-  } as const),
-  freeze({
-    name: "markdown",
-    blockComment: markdownComment,
-  } as const),
-  freeze({
-    name: "yaml",
-    lineComment: "#",
-  } as const),
-  freeze({
-    name: pythonLanguage,
-    lineComment: "#",
-  } as const),
-  freeze({
-    name: "liquid",
-    blockComment: freeze(["{% comment %}", "{% endcomment %}"] as const),
-  } as const),
-] as const) satisfies readonly CommentSyntaxEntry[];
+export const builtinCommentSyntaxes: readonly CommentSyntaxEntry[] = freeze(
+  map(entries(genericCommentSyntaxes), ([name, syntax]) => {
+    return freeze({ name, ...syntax });
+  }),
+);

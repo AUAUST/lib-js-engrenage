@@ -6,7 +6,6 @@ import { isArray, isString } from "@auaust/toolkit";
 import { includes } from "@auaust/toolkit/array";
 
 import { changesetsCli, changesetsConfig, packageJsonFile } from "#constants";
-import { syncFiles } from "#foundation/blocks";
 import { readJsonFile } from "#foundation/filesystem";
 import {
   applyJsonEdits,
@@ -16,6 +15,7 @@ import {
 import { validate } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants";
 import { accessByVisibility } from "#project/package/constants";
+import { syncFiles } from "#project/sync";
 import {
   changelogFormatter,
   configFile,

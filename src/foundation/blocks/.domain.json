@@ -1,4 +1,4 @@
 {
-  "purpose": "Composable content blocks for generated files.",
+  "purpose": "Mark blocks in a text and fill their content.",
   "internals": true
 }

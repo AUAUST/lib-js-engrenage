@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { readComments } from "#project/languages";
+import { readComments } from "#foundation/comments";
 
 describe("readComments", () => {
   test("reads line and block comments with the line and column of their opening delimiter", () => {
@@ -8,7 +8,6 @@ describe("readComments", () => {
 
     expect(
       readComments(content, {
-        name: "typescript",
         lineComment: "//",
         blockComment: ["/*", "*/"],
       }),
@@ -34,7 +33,6 @@ describe("readComments", () => {
   test("reads an unclosed block comment to the end of the content", () => {
     expect(
       readComments("{% comment %} open", {
-        name: "liquid",
         blockComment: ["{% comment %}", "{% endcomment %}"],
       }),
     ).toEqual([

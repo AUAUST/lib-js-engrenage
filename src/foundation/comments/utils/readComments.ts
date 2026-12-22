@@ -1,5 +1,4 @@
-import type { CommentSyntaxEntry } from "#project/languages/ports";
-import type { CodeComment } from "#project/languages/types";
+import type { CodeComment, CommentSyntax } from "#foundation/comments/types";
 
 const whitespace = /\s/u;
 
@@ -12,7 +11,7 @@ const whitespace = /\s/u;
  */
 export function readComments(
   content: string,
-  { lineComment, blockComment }: CommentSyntaxEntry,
+  { lineComment, blockComment }: CommentSyntax,
 ): CodeComment[] {
   const comments: CodeComment[] = [];
 

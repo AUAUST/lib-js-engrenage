@@ -1,10 +1,10 @@
-import { syncBlocks } from "#foundation/blocks";
+import { syncBlocks, type BlockFillers } from "#foundation/blocks";
 import { loadLazy } from "#foundation/modules";
 import { describeThrown } from "#foundation/thrown";
 import { createCommentSyntaxFinder } from "#project/languages";
 import { toBlockSyntax } from "#project/sync/utils/toBlockSyntax.ts";
 import type { DirectiveDeclaration, LoadedConfig } from "#project/config";
-import type { BlockFillers, File } from "#types";
+import type { File } from "#types";
 
 /**
  * Fills the blocks of every directive in the files the directives declare, their

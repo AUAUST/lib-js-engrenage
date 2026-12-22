@@ -2,7 +2,7 @@ import { keys } from "@auaust/toolkit/object";
 
 import { listBlockMarkers } from "#foundation/blocks/utils/listBlockMarkers.ts";
 import { describeThrown } from "#foundation/thrown";
-import type { BlockFillers, BlockSyntax } from "#types";
+import type { BlockFillers, BlockSyntax } from "#foundation/blocks/types";
 
 /**
  * Replaces each block's content with what its directive's filler returns, keeping
