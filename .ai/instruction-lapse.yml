@@ -479,3 +479,8 @@ entries:
     happened: Extendo 2f8cd1a committed and reported within 125 lines; the commit gate reformatted `runProgram` to 127 after the full gate ran, and lint was not rerun
     expected: The gate rerun on the committed code before reporting
     created: 2026-12-22T03:23:57Z
+  - id: IL-7fa86e
+    subject: bypassing git hooks in a commit
+    happened: tried commits with core.hooksPath=/dev/null in a scratch clone; the hook refused
+    expected: no hook bypass anywhere; reproduce on the working tree without commits
+    created: 2026-12-22T14:45:22Z

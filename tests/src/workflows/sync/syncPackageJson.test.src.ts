@@ -93,7 +93,7 @@ describe("syncPackageJson", () => {
       devDependencies: {
         pkg: "link:.",
       },
-      files: ["dist", "data", "src", "!src/tsconfig.json"],
+      files: ["dist", "data", "src", "CHANGELOG.md", "!src/tsconfig.json"],
     });
   });
 
@@ -156,6 +156,7 @@ describe("syncPackageJson", () => {
       "assets",
       "static",
       "src",
+      "CHANGELOG.md",
       "!src/tsconfig.json",
     ]);
   });
@@ -166,19 +167,23 @@ describe("syncPackageJson", () => {
     expect((await manifest()).files).toEqual([
       "dist",
       "src",
+      "CHANGELOG.md",
       "!src/tsconfig.json",
     ]);
   });
 
-  test("lists the changelog in files once it exists", async () => {
-    const { manifest } = await sync(library, {}, { "CHANGELOG.md": "" });
+  test("stays in sync once the first release creates the changelog", async () => {
+    const { resolved } = await sync(library, {});
 
-    expect((await manifest()).files).toEqual([
-      "dist",
-      "src",
-      "CHANGELOG.md",
-      "!src/tsconfig.json",
-    ]);
+    const { filesystem } = resolved.context;
+
+    await filesystem.write("CHANGELOG.md", "");
+
+    await filesystem.flush();
+
+    await syncPackageJson(resolved);
+
+    expect(filesystem.changes()).toEqual([]);
   });
 
   test("keeps the other engines and devEngines keys and leaves bin alone without commands", async () => {

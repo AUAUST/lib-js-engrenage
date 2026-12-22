@@ -133,11 +133,9 @@ async function createPublishedFields(
     toArray(concat(data.dirs, sourcemap ? source.dirs : [])),
   );
 
-  const changelog = (await filesystem.exists(changelogFile))
-    ? [changelogFile]
-    : [];
-
-  const included = toArray(unique(concat([directory], shipped, changelog)));
+  const included = toArray(
+    unique(concat([directory], shipped, [changelogFile])),
+  );
 
   const targets = await listTsconfigTargets(config);
 

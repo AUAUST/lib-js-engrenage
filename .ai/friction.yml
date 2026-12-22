@@ -158,6 +158,8 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-22T02:32:43Z, note: "extendo prep agent, twice"}
   - {id: FR-589ee2, at: 2026-12-22T03:04:05Z, note: working directory kept between shell calls}
   - {id: FR-98ed18, at: 2026-12-22T03:11:50Z, note: zsh unmatched globs in grep options}
+  - {id: FR-da01ad, at: 2026-12-22T14:45:32Z, note: gh issue view}
+  - {id: FR-da01ad, at: 2026-12-22T14:52:17Z, note: met again reading an issue before the first dispatch}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1989,3 +1991,13 @@ entries:
     tried: grep options held in one variable
     stopped: The search matched nothing and read as no use; reran through `git grep` with literal arguments
     created: 2026-12-22T03:13:58Z
+  - id: FR-c2defa
+    subject: gate output piped to tail
+    tried: full gate through a pipe to tail
+    stopped: pipe hid the failing exit code and step list; reran logging to a file
+    created: 2026-12-22T14:50:37Z
+  - id: FR-0a8012
+    subject: cd persisting between shell calls
+    tried: cd into a skill folder to read its files, then root-relative paths
+    stopped: listing failed from the skill folder; went back to the root by absolute path
+    created: 2026-12-22T14:52:20Z

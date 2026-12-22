@@ -34,3 +34,16 @@ entries:
     leads:
       - '"Claude settings" against "Claude and Codex settings", "issue contract" against "issue protocol", 2026-12-22'
     created: 2026-12-22T02:32:37Z
+  - id: BL-93f3e7
+    title: Release pull requests merge without their CI checks having run
+    sites:
+      - data/github/workflows/library/publish.yml
+      - data/github/workflows/library/ci.yml
+      - AUAUST/lib-js-engrenage#1293
+    why: The publish workflow opens them with the default workflow token, whose pull request runs GitHub holds for approval
+    want: A release pull request shows its CI result before it is merged
+    facts:
+      - Pull request runs on changeset-release/main ended action_required in engrenage and lib-js-extendo, 2026-12-20 to 2026-12-22 (gh run list)
+    leads:
+      - "A GitHub App token given to changesets/action may let the runs start unapproved; it needs a secret in each repository (unverified, #1293 diagnosis, 2026-12-22)"
+    created: 2026-12-22T14:45:15Z
