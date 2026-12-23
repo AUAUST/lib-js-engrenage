@@ -581,3 +581,8 @@ entries:
     happened: ran gh issue view on several issues; the hook refused it
     expected: pnpm metalbrain planning issue read, as the git rule states
     created: 2026-12-23T14:14:34Z
+  - id: IL-321ef6
+    subject: breaking change marked as patch in a changeset
+    happened: changeset environment-execution.md called newly refused preset values non-breaking; two cases worked before
+    expected: a `Change!` line on a minor bump, the claim checked against overridden and unused presets
+    created: 2026-12-23T16:13:20Z

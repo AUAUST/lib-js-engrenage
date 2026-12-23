@@ -232,12 +232,6 @@ entries:
     leads:
       - Seen on `src/core/operations/parseCommandTokens.ts` in extendo while splitting d182cdc, 2026-12-22; the rule was not identified, and lint accepted the hand-made fix
     created: 2026-12-22T03:06:51Z
-  - id: BL-a5ea52
-    title: No lint rule prefers toolkit helpers over native calls or hand-written equivalents
-    want: Lint reports `.join()` and get-or-create on maps where toolkit has a helper
-    leads:
-      - Extendo mixes `.join()` with toolkit's `join` in one file and hand-writes get-or-create at seven sites (audit at 2f8cd1a, 2026-12-22)
-    created: 2026-12-22T03:13:43Z
   - id: BL-8ca551
     title: No lint rule merges several `defined()` spreads in one object
     why: BL-d82d62 is why literal fields stay outside it
@@ -245,23 +239,3 @@ entries:
     leads:
       - Seven extendo files held three or four (audit at 2f8cd1a, 2026-12-22)
     created: 2026-12-22T03:13:46Z
-  - id: BL-6f5f90
-    title: Libraries cannot contribute lint rules an engrenage project takes by listing the package
-    why: Needs planning; the user's answers of 2026-12-23 accept the direction with a choice of parts per library.
-    want: A library ships an ordinary ESLint plugin with typed rules and packs; a project lists it and chooses the parts it takes.
-    facts:
-      - Listed packages may contribute plain data only, so a plugin needs a slot opened by path (#1309, Decision 6).
-    leads:
-      - "Interface, owners, alternatives and path: .ai/reports/analyser-library-lint-rules.md (2026-12-23)."
-      - "Choice of parts, owner prefixes, lint switches and ordered outcomes: .ai/reports/analyser-library-selection.md (2026-12-23)."
-      - eslint-typegen 2.3.1's default augmentation failed to compile with ESLint 10 (trial, 2026-12-23).
-    created: 2026-12-23T15:36:13Z
-  - id: BL-6f8dd0
-    title: Lint rules cannot be set on a domain or namespace, only on a role
-    sites:
-      - src/tools/eslint/extension.ts
-    why: An exception for one domain needs a hand-written glob, stale once the domain moves.
-    want: A rules field on domains and namespaces, reaching sub-domains, the innermost winning, over role rules.
-    leads:
-      - "#1344 opens domains to contributed fields and keeps namespaces possible, opening neither to rules (read 2026-12-23)."
-    created: 2026-12-23T15:36:16Z

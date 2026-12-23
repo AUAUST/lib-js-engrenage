@@ -2338,3 +2338,8 @@ entries:
     tried: engrenage sync barrels after deleting the only module of a role directory
     stopped: sync kept the empty section markers in the index; deleted them by hand
     created: 2026-12-23T16:07:15Z
+  - id: FR-b5d015
+    subject: zsh expands a tilde in a parameter pattern
+    tried: stripping a git revision suffix with ${c%~1}
+    stopped: zsh read it as a directory stack entry; ran the script with sh
+    created: 2026-12-23T16:13:22Z
