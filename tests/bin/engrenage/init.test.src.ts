@@ -50,15 +50,18 @@ function answerSelect(question: string, answer: string): Prompter["select"] {
   };
 }
 
+function linkPackages({
+  resolve,
+}: Pick<ReturnType<typeof createTemporaryProject>, "resolve">) {
+  linkSourcePackage(resolve("node_modules/@auaust/engrenage"));
+
+  linkPackage("@changesets/cli", resolve("node_modules/@changesets/cli"));
+}
+
 function createProject(files: Record<string, string>) {
   const project = createTemporaryProject(files);
 
-  linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
-
-  linkPackage(
-    "@changesets/cli",
-    project.resolve("node_modules/@changesets/cli"),
-  );
+  linkPackages(project);
 
   mockCwd(project.root);
 
@@ -460,12 +463,7 @@ describe("engrenage init", () => {
             allowBuilds: { "esbuild": true, "unrs-resolver": true },
           });
 
-          linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
-
-          linkPackage(
-            "@changesets/cli",
-            project.resolve("node_modules/@changesets/cli"),
-          );
+          linkPackages(project);
         }
 
         return {};

@@ -148,7 +148,7 @@ describe("prepareLinkedRun", () => {
     });
   });
 
-  test("runs on with a warning per other linked checkout whose build is stale or unrecorded", async () => {
+  test("runs on with a warning per other linked checkout whose build is stale, unrecorded or unreadable", async () => {
     vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
     const { checkout, consumer, deferred } = await createFixture(true);
@@ -205,6 +205,26 @@ describe("prepareLinkedRun", () => {
       warnings: [
         `The checkout ${library.checkout.root} linked to library has no record of the commit its build ran at, so its build may be stale: ${fixes}`,
       ],
+    });
+
+    library.checkout.write(".config/engrenage/build-sources.json", "{");
+
+    expect(await prepareLinkedRun(deferred)).toEqual({
+      kind: "run",
+      warnings: [
+        expect.stringMatching(
+          /linked to library cannot be checked .*--remove/su,
+        ),
+      ],
+    });
+
+    checkout.write(".config/engrenage/build-sources.json", "{}");
+
+    expect(await prepareLinkedRun(deferred)).toEqual({
+      kind: "blocked",
+      error: expect.objectContaining({
+        message: expect.stringContaining("linked to fixture cannot be checked"),
+      }),
     });
   });
 

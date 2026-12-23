@@ -20,7 +20,6 @@ import { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGl
 import { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";
 import { roleRuleLoaders } from "#tools/eslint/roles";
 import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
-import { readOriginUrl } from "#tools/git";
 import type { LoadedConfig } from "#project/config";
 import type { Config, Options } from "#tools/eslint/types";
 
@@ -107,6 +106,8 @@ export async function createEslintConfig(
   }
 
   if (packageJsonEnabled) {
+    const { readOriginUrl } = await import("#tools/git");
+
     configs.push(
       createPackageJsonRules({
         hasOrigin: (await readOriginUrl(context.root)) !== undefined,

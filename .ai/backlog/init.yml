@@ -73,3 +73,12 @@ entries:
     leads:
       - init --yes on a config stating only preset and visibility failed so in a test, 2026-12-23
     created: 2026-12-23T07:50:20Z
+  - id: BL-1f024f
+    title: Init in a package below the repository root may leave workflow files unformatted
+    sites:
+      - src/tools/github/setup/createWorkflowsStep.ts
+      - bin/engrenage/actions/init.ts
+    want: Files staged at the repository root are formatted after the install too
+    leads:
+      - init reformats after the install only files changed in the project filesystem; read in the code at 78c6684a4, not reproduced
+    created: 2026-12-23T08:12:29Z

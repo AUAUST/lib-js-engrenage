@@ -1,41 +1,8 @@
-import { resolveWithin, type Filesystem } from "#foundation/filesystem";
-import { formatContent, loadFormatter, type Formatter } from "#project/format";
+import { map, toArray } from "@auaust/toolkit/array";
+
+import { formatFiles } from "#project/sync/operations/formatFiles.ts";
+import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
-import type { Directory } from "#types";
-
-async function formatStaged(
-  {
-    root,
-    filesystem,
-  }: {
-    root: Directory;
-    filesystem: Filesystem;
-  },
-  {
-    config,
-    formatter,
-  }: {
-    config: LoadedConfig;
-    formatter: Formatter;
-  },
-) {
-  for (const { file } of filesystem.changes()) {
-    const content = await filesystem.read(file);
-
-    if (content === undefined) {
-      continue;
-    }
-
-    // @debt the git filesystem may sit above the project root, yet its files are formatted with the project's formatter and its ignore file
-    const formatted = await formatContent(content, {
-      path: resolveWithin(root, file),
-      config,
-      formatter,
-    });
-
-    await filesystem.write(file, formatted);
-  }
-}
 
 /**
  * Stages the changed files of the project's and its repository's filesystems as
@@ -53,13 +20,13 @@ export async function formatChanges(
     ? [context]
     : [context, git];
 
-  const formatter = await loadFormatter(config);
+  await Promise.all(
+    roots.map((root) => {
+      const files = map(toArray(root.filesystem.changes()), ({ file }) => file);
 
-  if (formatter !== undefined) {
-    await Promise.all(
-      roots.map((root) => formatStaged(root, { config, formatter })),
-    );
-  }
+      return formatFiles(config, files, root);
+    }),
+  );
 
   return roots.map(({ filesystem }) => filesystem);
 }

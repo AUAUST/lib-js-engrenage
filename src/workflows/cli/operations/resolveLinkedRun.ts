@@ -13,6 +13,7 @@ import { isString } from "@auaust/toolkit/string";
 import { pathExists } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
+import { describeThrown } from "#foundation/thrown";
 import { checkBuildSources } from "#project/build";
 // @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
 import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
@@ -75,20 +76,22 @@ async function findCheckoutExecutable(
 }
 
 // @debt checks every linked build on each run, and the running package's twice when the run defers to the checkout's executable, which checks again
-async function describeStaleBuild(
-  checkout: string,
-  [short, { directory }]: readonly [string, Link],
-) {
-  return describeLinkedBuild(
-    { short, directory },
-    await checkBuildSources(checkout, gitSourceHistory),
-  );
+async function describeStaleBuild([short, { directory }]: readonly [
+  string,
+  Link,
+]) {
+  try {
+    return describeLinkedBuild(
+      { short, directory },
+      await checkBuildSources(directory, gitSourceHistory),
+    );
+  } catch (error) {
+    return `The build of the checkout ${directory} linked to ${short} cannot be checked (${describeThrown(error)}): ${describeFixes(short)}`;
+  }
 }
 
 async function listStaleBuilds(linked: readonly (readonly [string, Link])[]) {
-  const described = await Promise.all(
-    linked.map((entry) => describeStaleBuild(entry[1].directory, entry)),
-  );
+  const described = await Promise.all(linked.map(describeStaleBuild));
 
   return described.filter((stale) => stale !== undefined);
 }
@@ -110,10 +113,11 @@ async function readPackageName(manifest: string) {
  * other linked checkouts never keep the run from going on.
  *
  * @returns `run` to run this copy's program, with a warning per other linked
- * checkout whose build is stale or unrecorded, `defer` with the checkout
- * executable's URL to run instead, or `blocked` with the error naming the fix when
- * the checkout's build is older than its committed sources, ran on uncommitted
- * changes to them, is unrecorded or lacks the running executable's file.
+ * checkout whose build is stale, unrecorded or unreadable, `defer` with the
+ * checkout executable's URL to run instead, or `blocked` with the error naming
+ * the fix when the checkout's build is older than its committed sources, ran
+ * on uncommitted changes to them, is unrecorded, unreadable or lacks the
+ * running executable's file.
  */
 export async function resolveLinkedRun(
   executableUrl: string,
@@ -141,14 +145,14 @@ export async function resolveLinkedRun(
     return { kind: "run", warnings: await listStaleBuilds(others) };
   }
 
-  const checkout = await realpath(linked[1].directory);
-
   // @debt link management on a blocked build runs this copy, which is the stale checkout itself when its executables point at it; running the recorded installed package instead would free it from the checkout's state
-  const stale = await describeStaleBuild(checkout, linked);
+  const stale = await describeStaleBuild(linked);
 
   if (stale !== undefined) {
     return { kind: "blocked", error: new Error(stale) };
   }
+
+  const checkout = await realpath(linked[1].directory);
 
   const running = await realpath(dirname(manifest));
 
