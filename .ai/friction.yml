@@ -256,6 +256,7 @@ taps:
   - {id: FR-10397a, at: 2026-12-23T21:11:00Z, note: sync fails when the lint config imports a new domain}
   - {id: FR-1da0ed, at: 2026-12-23T21:41:03Z, note: backlog relocate with two stale sites}
   - {id: FR-98ed18, at: 2026-12-23T21:54:31Z, note: zsh expands unquoted = and glob arguments}
+  - {id: FR-7c38b3, at: 2026-12-23T22:13:50Z, note: zsh expands words starting with =}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

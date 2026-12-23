@@ -18,7 +18,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ roles  Declare role contracts.
 │  ├─ scopes  Build the scope tree: the root workspace, the workspaces in it and the IDs of their namespaces; declare namespace kinds, their relations and the namespace and domain declarations structuring them.
 │  ├─ structure  The structure model a walk yields: its nodes, roles and boundaries, its metafiles merged over declarations, and the checks and renderings of its report.
-│  └─ typescript{effects lint}  Batiment's TypeScript extension: the TypeScript and JavaScript languages, the options TypeScript is selected with, the export style of roles, how a root entry re-exports a role or a domain, the package subpaths of domains and roles the reader of both languages' imports and what a lint rule reads of them, and the loading of its lint plugin, over batiment's public surface only.
+│  └─ typescript{effects lint}  Batiment's TypeScript extension: the TypeScript and JavaScript languages, the options TypeScript is selected with, the export style of roles, how a root entry re-exports a role or a domain, the package subpaths of domains and roles, the reader of both languages' imports and what a lint rule reads of them, and the loading of its lint plugin, over batiment's public surface only.
 │     ├─ effects  What effects mean for TypeScript and JavaScript modules: ranks of modules by import specifier, over the table a host ships, and the charges a file's syntax and types make.
 │     └─ lint  The ESLint plugin holding files of TypeScript and JavaScript modules to the structure a host resolved: its rules, the packs grouping them and their types.
 ├─ foundation/  #foundation/…  Primitives without project knowledge.

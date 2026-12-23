@@ -1,10 +1,9 @@
-import { relative, resolve } from "node:path";
+import { resolve } from "node:path";
 
 import type { Rule } from "eslint";
 
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
-import { toPosixPath } from "#batiment/files";
 import {
   getLineageDirectory,
   type BoundaryViolation,
@@ -13,6 +12,7 @@ import {
   type ImportGrants,
 } from "#batiment/structure";
 import { boundaryMessages } from "#batiment/typescript/lint/constants";
+import { toProjectPath } from "#batiment/typescript/lint/utils/toProjectPath.ts";
 import { analyzeImports } from "#batiment/typescript/utils/analyzeImports.ts";
 import { visitImportSources } from "#batiment/typescript/utils/visitImportSources.ts";
 import type { LintHost } from "#batiment/typescript/lint/ports";
@@ -61,7 +61,7 @@ export function defineBoundaryRule({
   const { root, grants } = host;
 
   function within(base: Directory, path: string): string {
-    return toPosixPath(relative(resolve(root, base), resolve(root, path)));
+    return toProjectPath(resolve(root, base), resolve(root, path));
   }
 
   function render(
@@ -90,7 +90,7 @@ export function defineBoundaryRule({
 
     const owner = importer?.lineage.at(-1)?.path ?? environment;
     const boundaryPath = boundary?.path ?? environment;
-    const path = within(projectRoot, file);
+    const path = toProjectPath(root, file);
 
     // @debt a boundary in another environment or another directory of the importer's namespace renders relative to the importer's directory, as `../admin/…`
     function nameBoundary(): string {

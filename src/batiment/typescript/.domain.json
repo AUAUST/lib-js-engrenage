@@ -1,3 +1,3 @@
 {
-  "purpose": "Batiment's TypeScript extension: the TypeScript and JavaScript languages, the options TypeScript is selected with, the export style of roles, how a root entry re-exports a role or a domain, the package subpaths of domains and roles the reader of both languages' imports and what a lint rule reads of them, and the loading of its lint plugin, over batiment's public surface only."
+  "purpose": "Batiment's TypeScript extension: the TypeScript and JavaScript languages, the options TypeScript is selected with, the export style of roles, how a root entry re-exports a role or a domain, the package subpaths of domains and roles, the reader of both languages' imports and what a lint rule reads of them, and the loading of its lint plugin, over batiment's public surface only."
 }

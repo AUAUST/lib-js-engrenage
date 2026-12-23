@@ -298,6 +298,46 @@ describe("a refused plugin names its package", () => {
   });
 });
 
+describe("batiment's packs", () => {
+  async function createBatimentConfigs(extensions: string) {
+    return createConfigs(createProject({ extensions }).root, true);
+  }
+
+  async function listBatimentRules(extensions: string): Promise<string[]> {
+    const configs = await createBatimentConfigs(extensions);
+
+    return configs
+      .flatMap((config) => Object.keys(config.rules ?? {}))
+      .filter((rule) => rule.startsWith("batiment/"));
+  }
+
+  test("follow the choices of `extensions`", async () => {
+    const preferences = "batiment/import-type-barrels";
+
+    const rules = await listBatimentRules("[]");
+
+    expect(rules).toContain(preferences);
+
+    expect(
+      await listBatimentRules(
+        '{ "*": { "eslint.packs": { preferences: false } } }',
+      ),
+    ).toEqual(rules.filter((rule) => rule !== preferences));
+
+    expect(
+      await listBatimentRules(
+        '{ "@auaust/batiment": { "eslint.packs": false } }',
+      ),
+    ).toEqual([]);
+  });
+
+  test("report effect hints as `info`", async () => {
+    expect(deriveInfoRules(await createBatimentConfigs("[]"))).toContain(
+      "batiment/import-effect-hints",
+    );
+  });
+});
+
 test("sync declares the rule types of listed packages, until none ships any", async () => {
   const project = createProject();
 

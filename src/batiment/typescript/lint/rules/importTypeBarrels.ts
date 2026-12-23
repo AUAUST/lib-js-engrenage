@@ -6,6 +6,7 @@ import { isString } from "@auaust/toolkit";
 
 import { indexRoleName } from "#batiment/roles/constants";
 import { holdsPath } from "#batiment/typescript/lint/utils/holdsPath.ts";
+import { respellSource } from "#batiment/typescript/lint/utils/respellSource.ts";
 import { toProjectPath } from "#batiment/typescript/lint/utils/toProjectPath.ts";
 import type { EntityIndex, ResolvedSpecifier } from "#batiment/structure";
 import type { LintHost } from "#batiment/typescript/lint/ports";
@@ -101,11 +102,7 @@ export function importTypeBarrels({
             node: source,
             messageId: "barrel",
             data: { specifier, fixed },
-            fix(fixer) {
-              const quote = source.raw?.[0] ?? '"';
-
-              return fixer.replaceText(source, `${quote}${fixed}${quote}`);
-            },
+            fix: respellSource(source, fixed),
           });
         },
       };

@@ -2,9 +2,12 @@ import { extname } from "node:path";
 
 import type { Rule } from "eslint";
 
+import { respellSource } from "#batiment/typescript/lint/utils/respellSource.ts";
 import { visitImportSources } from "#batiment/typescript/utils/visitImportSources.ts";
 import type { ResolvedSpecifier } from "#batiment/structure";
 import type { LintHost } from "#batiment/typescript/lint/ports";
+
+type AliasSpecifier = Extract<ResolvedSpecifier, { kind: "alias" }>;
 
 const description = "A `#` specifier names the module file it imports, extension included, since an `imports` pattern maps it to its target without trying extensions, and names a barrel or a file a role names by its exact `imports` key wherever one exists.";
 
@@ -14,12 +17,8 @@ function isPatternAlias({ key, target }: { key: string; target: string }) {
 
 function spellModuleFile(
   specifier: string,
-  resolved: ResolvedSpecifier | undefined,
+  resolved: AliasSpecifier,
 ): string | undefined {
-  if (resolved?.kind !== "alias" || !isPatternAlias(resolved.alias)) {
-    return;
-  }
-
   const { path, expanded } = resolved;
 
   if (path === expanded) {
@@ -43,13 +42,9 @@ function spellModuleFile(
 
 function spellExactKey(
   specifier: string,
-  resolved: ResolvedSpecifier | undefined,
+  resolved: AliasSpecifier,
   resolveImport: (specifier: string) => ResolvedSpecifier | undefined,
 ): string | undefined {
-  if (resolved?.kind !== "alias" || !isPatternAlias(resolved.alias)) {
-    return;
-  }
-
   const candidates = [
     specifier.slice(0, specifier.lastIndexOf("/")),
     specifier.slice(0, specifier.length - extname(specifier).length),
@@ -89,6 +84,10 @@ export function importExtensions({ resolveImport }: LintHost): Rule.RuleModule {
 
         const resolved = resolveImport(specifier, context.filename);
 
+        if (resolved?.kind !== "alias" || !isPatternAlias(resolved.alias)) {
+          return;
+        }
+
         const extended = spellModuleFile(specifier, resolved);
 
         const exact = extended === undefined
@@ -107,11 +106,7 @@ export function importExtensions({ resolveImport }: LintHost): Rule.RuleModule {
           node: literal,
           messageId: extended === undefined ? "exactKey" : "missingExtension",
           data: { specifier, fixed },
-          fix(fixer) {
-            const quote = literal.raw?.[0] ?? '"';
-
-            return fixer.replaceText(literal, `${quote}${fixed}${quote}`);
-          },
+          fix: respellSource(literal, fixed),
         });
       });
     },
