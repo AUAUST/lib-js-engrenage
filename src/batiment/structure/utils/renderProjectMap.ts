@@ -14,7 +14,7 @@ import {
 import { renderProjectMapRoles } from "#batiment/structure/utils/renderProjectMapRoles.ts";
 import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
 import type { ResolvedEffects } from "#batiment/effects";
-import type { ResolvedRoles } from "#batiment/roles";
+import type { ResolvedRoles, RoleContract } from "#batiment/roles";
 import type {
   ImportCategory,
   ImportGrants,
@@ -99,6 +99,7 @@ export function renderProjectMap({
   grants,
   patterns,
   roles,
+  contracts,
   effects,
   directory,
 }: {
@@ -108,6 +109,7 @@ export function renderProjectMap({
   grants: ImportGrants;
   patterns: Readonly<Partial<Record<string, Globs>>>;
   roles: Readonly<Partial<Record<string, ResolvedRoles>>>;
+  contracts: Readonly<Partial<Record<string, RoleContract>>>;
   effects: ResolvedEffects;
   directory: Directory;
 }): string {
@@ -247,6 +249,6 @@ export function renderProjectMap({
             return `| ${code(scope)} | ${renderPurpose({ purpose, debt })} | ${dependencies.length === 0 ? "none" : list(dependencies)} |`;
           }),
         ]),
-    ...renderProjectMapRoles(structure, roles, effects),
+    ...renderProjectMapRoles(structure, roles, contracts, effects),
   ].join("\n");
 }

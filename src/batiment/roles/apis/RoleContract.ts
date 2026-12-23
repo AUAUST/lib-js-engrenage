@@ -1,7 +1,12 @@
 import type { GenericSchema } from "valibot";
 
+import type { FieldOwner } from "#batiment/languages";
 import type { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
-import type { ResolvedRoleFields, Role } from "#batiment/roles/types";
+import type {
+  ResolvedRoleContract,
+  ResolvedRoleFields,
+  Role,
+} from "#batiment/roles/types";
 import type { OutputOf } from "#foundation/options";
 
 /**
@@ -15,7 +20,7 @@ export interface RoleContract {
   readonly schema: GenericSchema<Role>;
   /**
    * Validates `role`, which errors name `path`, and resolves its own options
-   * apart from the contributed fields.
+   * apart from the contributed fields, which `complete` finishes.
    *
    * @throws {Error} When `role` breaks the contract.
    */
@@ -24,6 +29,21 @@ export interface RoleContract {
     path: string,
   ): {
     readonly declared: OutputOf<typeof roleSchema>;
-    readonly fields: ResolvedRoleFields;
+    readonly fields: Readonly<Record<string, unknown>>;
   };
+  /**
+   * Completes the contributed `fields` of `role`, each from its own value and
+   * the role's options.
+   *
+   * @throws {Error} When a field refuses its value on `role`.
+   */
+  complete(
+    fields: Readonly<Record<string, unknown>>,
+    role: FieldOwner,
+  ): ResolvedRoleFields;
+  /**
+   * The texts stating the contributed fields of `contract` in project maps,
+   * in contribution order.
+   */
+  print(contract: ResolvedRoleContract): readonly string[];
 }

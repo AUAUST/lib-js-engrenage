@@ -30,7 +30,10 @@ export async function listMappedNamespaces(
       key === rootScope ? config : config.context.scope(dir),
     ]);
 
-    const roles = await scoped.resolve("environmentRoles");
+    const [roles, contract] = await Promise.all([
+      scoped.resolve("environmentRoles"),
+      scoped.resolve("roles.contract"),
+    ]);
 
     async function mapNamespace(
       name: string,
@@ -53,6 +56,7 @@ export async function listMappedNamespaces(
         structure,
         paths: freeze([...filesIn(structure.dirs, "**"), ...rootFiles]),
         roles: getOwn(roles, name),
+        contract,
         directoryRoles,
       });
     }

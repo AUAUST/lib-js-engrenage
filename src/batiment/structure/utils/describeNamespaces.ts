@@ -3,7 +3,7 @@ import { entries } from "@auaust/toolkit/object";
 import { renderNamespaceMap } from "#batiment/structure/utils/renderNamespaceMap.ts";
 import { renderProjectMap } from "#batiment/structure/utils/renderProjectMap.ts";
 import type { ResolvedEffects } from "#batiment/effects";
-import type { ResolvedRoles } from "#batiment/roles";
+import type { ResolvedRoles, RoleContract } from "#batiment/roles";
 import type { ScopeTree } from "#batiment/scopes";
 import type {
   Alias,
@@ -28,6 +28,7 @@ export function describeNamespaces({
   grants,
   patterns,
   roles,
+  contracts,
   directoryRoles,
   effects,
   aliases,
@@ -41,6 +42,7 @@ export function describeNamespaces({
   grants: ImportGrants;
   patterns: Readonly<Partial<Record<string, Globs>>>;
   roles: Readonly<Partial<Record<string, ResolvedRoles>>>;
+  contracts: Readonly<Partial<Record<string, RoleContract>>>;
   directoryRoles: Readonly<
     Partial<Record<string, ReadonlyMap<Directory, ResolvedRoles>>>
   >;
@@ -78,6 +80,7 @@ export function describeNamespaces({
         grants,
         patterns,
         roles,
+        contracts,
         effects,
         directory: `${directory}/${name}`,
       }),

@@ -7,7 +7,7 @@ import {
 } from "@auaust/toolkit/object";
 
 import type { LanguageRegistry, MemberFields } from "#batiment/languages/apis";
-import type { FieldEntry } from "#batiment/languages/ports";
+import type { FieldEntry, FieldOwner } from "#batiment/languages/ports";
 import type { WarningContext } from "#foundation/options";
 
 /**
@@ -40,12 +40,25 @@ export async function loadMemberFields({
     }
   }
 
+  const loaded = await Promise.all(
+    contributed.map(async ({ entry }) => {
+      const [declaration, complete, print] = await Promise.all([
+        entry.load(),
+        entry.complete?.(),
+        entry.print?.(),
+      ]);
+
+      return {
+        name: entry.name,
+        declaration,
+        complete,
+        print,
+      };
+    }),
+  );
+
   const declarations: MemberFields["declarations"] = fromEntries(
-    await Promise.all(
-      contributed.map(async ({ entry }) => {
-        return [entry.name, await entry.load()] as const;
-      }),
-    ),
+    loaded.map(({ name, declaration }) => [name, declaration] as const),
   );
 
   function resolveFields(
@@ -79,6 +92,25 @@ export async function loadMemberFields({
     },
     resolveUnset(source: object, path: string) {
       return resolveFields(source, path, false);
+    },
+    complete(values: object, owner: FieldOwner) {
+      return freeze(
+        fromEntries(
+          loaded.map(({ name, complete }) => {
+            const value = getOwn(values, name);
+
+            return [
+              name,
+              complete === undefined ? value : complete(value as never, owner),
+            ] as const;
+          }),
+        ),
+      );
+    },
+    print(source: object) {
+      return loaded.flatMap(({ name, print }) => {
+        return print?.(getOwn(source, name) as never) ?? [];
+      });
     },
   });
 }

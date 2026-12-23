@@ -1,6 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { listReexportModes, reexportSchema } from "#batiment/roles";
+import { reexportSchema } from "#batiment/typescript/config/schemas/reexportSchema.ts";
+import { listReexportModes } from "#batiment/typescript/utils/listReexportModes.ts";
 import { declare } from "#foundation/options";
 
 export const domainReexportSchema = declare(reexportSchema, {

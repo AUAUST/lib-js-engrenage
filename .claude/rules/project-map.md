@@ -83,24 +83,24 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `index` | The domain's public surface. | `index.ts` |  |  | evaluation confined |  | `src`, `tests`, `bin`, `scripts`, `tooling` |
 | `constants` | Deeply read-only constants of the domain. | `constants.ts` |  | `subpath` | pure | public | `src`, `tests`, `scripts`, `tooling` |
 | `declarations` | Ambient type declarations. | `*.d.ts` |  |  |  |  | `src`, `tests`, `scripts`, `tooling` |
-| `types` | Types only, one per module. |  |  | values `none`, types `named-match`, `index` |  | type-only | `src`, `tests`, `scripts`, `tooling` |
+| `types` | Types only, one per module. |  |  | `index`, values `none`, types `named-match` |  | type-only | `src`, `tests`, `scripts`, `tooling` |
 | `errors` | Error classes, importable module by module. |  |  | values `named-match`, types `named-match` | pure | public | `src`, `tests`, `scripts`, `tooling` |
 | `enums` | Enumerations, one per module. |  |  | values `named-match`, types `named-match` | pure |  | `src`, `tests`, `scripts`, `tooling` |
-| `ports` | Interfaces other domains implement, definers' included, importable module by module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `src`, `tests`, `scripts`, `tooling` |
+| `ports` | Interfaces other domains implement, definers' included, importable module by module. |  |  | `index`, values `none`, types `named-match` | pure | type-only, public | `src`, `tests`, `scripts`, `tooling` |
 | `adapters` | Implementations of other domains' ports, importable module by module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful | public | `src`, `tests`, `scripts`, `tooling` |
 | `operations` | Effectful logic of the domain, each call keeping no state afterwards. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests`, `scripts`, `tooling` |
 | `factories` | Effectful instance factories implementing `apis/` interfaces, each call returning a new instance whose methods share state; port implementations and tool plugins stay in their roles. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests`, `scripts`, `tooling` |
 | `services` | Instances living as long as their runtime, one per module, each holding shared state of the domain and the operations acting on it. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful, stateful |  | `src`, `tests`, `scripts`, `tooling` |
 | `entrypoint` | The package entry of a public domain, re-exporting the public subset of its surface. | `entry.ts` |  |  | evaluation confined |  | `src` |
 | `evaluated` | A module whose evaluation is its behavior. | `*.config.ts`, `.config/*.ts` |  |  | effectful |  | `src`, `tooling` |
-| `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `src`, `tests`, `scripts`, `tooling` |
+| `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | `index`, values `none`, types `named-match` | pure | type-only, public | `src`, `tests`, `scripts`, `tooling` |
 | `tsconfig` | TypeScript configuration of the directory's environments. | `tsconfig.json`, `tsconfig.*.json` |  |  |  |  | `src`, `tests`, `bin`, `scripts`, `tooling` |
 | `extension` | The domain's extension: data and lazy loaders, read without loading the domain. | `extension.ts` |  | values `default`, types `none` | evaluation pure, invocation effectful | public, collected | `src` |
 | `utils` | Confined functions, one per module. |  |  | values `named-match`, types `none` | confined |  | `src`, `scripts`, `tooling` |
 | `config` | Everything that configures the domain: its definer, option declarations and sections. |  |  | values `named-match`, types `named-match` |  |  | `src`, `tests` |
 | `setup` | Init steps and sync targets of the domain. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
 | `plugins` | The tool's own plugins, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests` |
-| `conventions` | Formatting conventions, discovered by category. |  |  | values `default`, types `none`, `index` | evaluation confined, invocation effectful |  | `src`, `tests` |
+| `conventions` | Formatting conventions, discovered by category. |  |  | `index`, values `default`, types `none` | evaluation confined, invocation effectful |  | `src`, `tests` |
 | `rules` | ESLint rules lint runs on the files of a role, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tooling` |
 | `presets` | Presets of the domain's declarations, one per module. |  |  | values `named-match`, types `none` | confined |  | `src` |
 | `config/definers` | The domain's `define…Config` definer. | `define<Domain>Config.ts`, `defineConfig.ts` |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |

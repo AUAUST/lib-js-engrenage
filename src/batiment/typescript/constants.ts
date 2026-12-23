@@ -41,3 +41,34 @@ export const jsxFlavours = freeze(["solid", "preact"] as const);
  * The file making a directory of TypeScript or JavaScript modules a domain.
  */
 export const moduleIndexFile = "index.ts";
+
+/**
+ * How a generated root entry may re-export a barrel or a domain.
+ */
+export const reexportModes = freeze(["namespace", "flat"] as const);
+
+/**
+ * Export styles a role may state for values and types at once.
+ */
+export const roleExportStyles = freeze([
+  "named-match",
+  "named",
+  "default",
+] as const);
+
+/**
+ * Export styles of a role's runtime values.
+ */
+export const roleValueExportStyles = freeze([
+  ...roleExportStyles,
+  "none",
+] as const);
+
+/**
+ * Export styles of a role's types.
+ */
+export const roleTypeExportStyles = freeze([
+  "named-match",
+  "named",
+  "none",
+] as const);

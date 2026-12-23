@@ -88,7 +88,7 @@ entries:
   - id: BL-089d92
     title: Readonly lists in schemas stay mutable in their JSON Schema
     sites:
-      - src/batiment/roles/config/schemas/reexportSchema.ts:5
+      - src/batiment/typescript/config/schemas/reexportSchema.ts:5
     why: the JSON Schema codegen cannot convert `readonly()`, so the list lacks it and the types restate it as readonly.
     want: the codegen converts readonly lists.
     created: 2026-11-22T00:00:00Z

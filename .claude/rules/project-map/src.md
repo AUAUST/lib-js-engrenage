@@ -18,7 +18,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ roles  Declare role contracts.
 │  ├─ scopes  Build the scope tree: the root workspace, the workspaces in it and the IDs of their namespaces; declare namespace kinds, their relations and the namespace and domain declarations structuring them.
 │  ├─ structure  The structure model a walk yields: its nodes, roles and boundaries, its metafiles merged over declarations, and the checks and renderings of its report.
-│  └─ typescript  Batiment's TypeScript extension: the TypeScript and JavaScript languages, the options TypeScript is selected with, how a root entry re-exports a domain and the reader of both languages' imports, over batiment's public surface only.
+│  └─ typescript  Batiment's TypeScript extension: the TypeScript and JavaScript languages, the options TypeScript is selected with, the export style of roles, how a root entry re-exports a role or a domain and the reader of both languages' imports, over batiment's public surface only.
 ├─ foundation/  #foundation/…  Primitives without project knowledge.
 │  ├─ accessors  Compute an object's fields once, each on its first read.
 │  ├─ blocks  Mark blocks in a text and fill their content.

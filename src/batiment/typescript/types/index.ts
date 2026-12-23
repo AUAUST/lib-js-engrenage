@@ -2,4 +2,8 @@
 
 export type * from "#batiment/typescript/types/DomainReexport.ts";
 export type * from "#batiment/typescript/types/ModuleSource.ts";
+export type * from "#batiment/typescript/types/ReexportMode.ts";
+export type * from "#batiment/typescript/types/ResolvedRoleExports.ts";
+export type * from "#batiment/typescript/types/RoleExports.ts";
+export type * from "#batiment/typescript/types/RoleReexport.ts";
 export type * from "#batiment/typescript/types/TypescriptOptions.ts";

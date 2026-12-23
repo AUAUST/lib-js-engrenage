@@ -8,7 +8,7 @@ import {
   getRootDirectory,
   type NamespaceStructure,
 } from "#batiment/structure";
-import type { ReexportMode } from "#batiment/roles";
+import type { ReexportMode } from "#batiment/typescript";
 import type { BarrelExport, BarrelPlan } from "#tools/typescript/types";
 import type { File } from "#types";
 

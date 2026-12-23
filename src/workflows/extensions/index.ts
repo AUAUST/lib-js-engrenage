@@ -15,9 +15,7 @@ export type {
   StructureDiagnosticCode,
 } from "#batiment/report";
 export type {
-  ReexportMode,
   ResolvedRoleContract,
-  ResolvedRoleExports,
   RoleLocation,
   RoleLocationMember,
 } from "#batiment/roles";
@@ -43,6 +41,7 @@ export type {
   StructureSource,
   UnclassifiedReason,
 } from "#batiment/structure";
+export type { ReexportMode, ResolvedRoleExports } from "#batiment/typescript";
 export type { Filesystem } from "#foundation/filesystem";
 export type { Section } from "#foundation/options";
 export type { HookEntry } from "#nexus/extensions";

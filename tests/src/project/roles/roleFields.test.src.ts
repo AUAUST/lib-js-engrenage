@@ -6,10 +6,11 @@ import { resolveRoles } from "#batiment/roles";
 import { declare, declareList } from "#foundation/options";
 import { createProjectConfig, type Extension } from "#project/config";
 import { createRolePreset } from "#project/roles";
+import { describeProjectDirectories } from "#project/structure/operations/describeProjectDirectories.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
-import type { FieldEntry } from "#batiment/languages/ports";
+import type { FieldEntry, FieldOwner } from "#batiment/languages/ports";
 
 const audience = {
   name: "audience",
@@ -158,6 +159,102 @@ describe("contributed role fields", () => {
         /src\.roles\[\d+\]\.owners lists ada more than once/v,
       ),
     ]);
+  });
+
+  test("complete their value from the role's batiment options, or refuse it naming the role", async () => {
+    const completed = {
+      ...audience,
+      complete() {
+        return Promise.resolve(
+          (value: string, { name, options }: FieldOwner) => {
+            if (options.public && value === "staff") {
+              throw new Error(
+                `The public role ${name} takes no staff audience`,
+              );
+            }
+
+            return options.public ? "everyone" : value;
+          },
+        );
+      },
+    } satisfies FieldEntry;
+
+    const extensions = [createExtension("fixture", [completed])];
+
+    const { config } = createConfig(extensions, [
+      { name: "forms", public: true },
+      { name: "screens", audience: "staff" },
+    ]);
+
+    const { src } = await config.resolve("environmentRoles");
+
+    expect(src?.roles).toMatchObject({
+      forms: { audience: "everyone" },
+      screens: { audience: "staff" },
+    });
+
+    const refused = createConfig(extensions, [
+      {
+        name: "forms",
+        roles: [
+          {
+            name: "inputs",
+            public: true,
+            audience: "staff",
+          },
+        ],
+      },
+    ]);
+
+    await expect(refused.config.resolve("environmentRoles")).rejects.toThrow(
+      "The public role forms/inputs takes no staff audience",
+    );
+  });
+
+  test("print in project maps after `index`, only where they state how", async () => {
+    const printed = {
+      ...audience,
+      print() {
+        return Promise.resolve((value: string) => `audience \`${value}\``);
+      },
+    } satisfies FieldEntry;
+
+    const { config } = createConfig(
+      [createExtension("fixture", [printed, owners])],
+      [
+        {
+          name: "forms",
+          purpose: "Forms.",
+          index: true,
+          exports: "named",
+          owners: ["ada"],
+        },
+      ],
+    );
+
+    const [
+      overview,
+    ] = await describeProjectDirectories(config, ".claude/rules");
+
+    expect(overview?.text).toContain(
+      "| `forms` | Forms. |  |  | `index`, values `named`, types `named`, audience `public` |",
+    );
+  });
+
+  test("refuse a domain field completing its value", () => {
+    expect(() => {
+      return createConfig([
+        createExtension("fixture", [
+          {
+            ...audience,
+            member: "domain",
+            complete() {
+              return Promise.resolve((value: string) => value);
+            },
+          },
+        ]),
+      ]);
+    }).toThrow("Only a role field takes `complete`");
   });
 
   test("refuse a name batiment declares, naming the field and the extension", async () => {

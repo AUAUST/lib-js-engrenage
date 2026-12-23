@@ -53,15 +53,6 @@ export interface RoleInput extends RoleFieldInputs {
    */
   categories?: (boolean | undefined)
   /**
-   * Export style of its TypeScript and JavaScript modules, for runtime values and types apart: `named-match` exports only the file's name and needs it exported, `named` takes named exports, `default` one default export and no named value, `none` no export of the kind.
-   * A string sets both: `named-match` and `named` each axis, `default` the values with no type export. `typeOnly` sets `values` to `none` and accepts no other.
-   * @default none
-   */
-  exports?: ((("named-match" | "named" | "default") | {
-    values?: (("named-match" | "named" | "default" | "none") | undefined)
-    types?: (("named-match" | "named" | "none") | undefined)
-  }) | undefined)
-  /**
    * Whether a file named like the environment's index file is the role's barrel, re-exporting its modules: in every directory of the role with `true`, only in those the environment root owns with `"root"`; elsewhere that file is an ordinary module of the role.
    * @default false
    */
@@ -77,11 +68,6 @@ export interface RoleInput extends RoleFieldInputs {
    * @default false
    */
   subpath?: ((boolean | "root") | undefined)
-  /**
-   * How the environment's generated root entry re-exports the role's barrel: as a `namespace` named after its directory, `flat`, its names spread among the root's, or both as a list. Only a global role with `index` takes it; unset, the root entry does not re-export the barrel.
-   * @default none
-   */
-  reexport?: ((("namespace" | "flat") | [("namespace" | "flat"), ...(("namespace" | "flat"))[]]) | undefined)
   /**
    * Whether its public modules stay importable inside sub-domains, without going through their parent domains' surfaces, so one module can collect them all.
    * @default false

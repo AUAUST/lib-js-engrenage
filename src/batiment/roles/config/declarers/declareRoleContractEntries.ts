@@ -14,8 +14,6 @@ import {
 
 import { effectCeilingsSchema } from "#batiment/effects";
 import { debtSchema } from "#batiment/members";
-import { reexportSchema } from "#batiment/roles/config/schemas/reexportSchema.ts";
-import { roleExportsSchema } from "#batiment/roles/config/schemas/roleExportsSchema.ts";
 import { roleGlobsSchema } from "#batiment/roles/config/schemas/roleGlobsSchema.ts";
 import { roleNameSchema } from "#batiment/roles/config/schemas/roleNameSchema.ts";
 import { roleContractDefaults, roleSurfaces } from "#batiment/roles/constants";
@@ -30,7 +28,7 @@ function describedDefault(value: unknown) {
   return unset(describeDefault({ value }));
 }
 
-// @debt `exports`, `reexport` and `subpath` describe JavaScript modules and packages, which `batiment/typescript` is to contribute (#1343)
+// @debt `subpath` describes JavaScript packages, which `batiment/typescript` is to contribute (#1346)
 export function declareRoleContractEntries<Nested>(
   nested: () => GenericSchema<Nested>,
 ) {
@@ -69,14 +67,6 @@ export function declareRoleContractEntries<Nested>(
       description: "Semi-structured role: it requires category subdirectories whose names are free.",
       optional: { value: undefined },
     }),
-    exports: declare(roleExportsSchema, {
-      merge: { kind: "tree" },
-      description: [
-        "Export style of its TypeScript and JavaScript modules, for runtime values and types apart: `named-match` exports only the file's name and needs it exported, `named` takes named exports, `default` one default export and no named value, `none` no export of the kind.",
-        "A string sets both: `named-match` and `named` each axis, `default` the values with no type export. `typeOnly` sets `values` to `none` and accepts no other.",
-      ],
-      optional: { value: undefined },
-    }),
     index: declare(union([boolean(), literal("root")]), {
       description: "Whether a file named like the environment's index file is the role's barrel, re-exporting its modules: in every directory of the role with `true`, only in those the environment root owns with `\"root\"`; elsewhere that file is an ordinary module of the role.",
       optional: describedDefault(roleContractDefaults.index),
@@ -91,10 +81,6 @@ export function declareRoleContractEntries<Nested>(
     subpath: declare(union([boolean(), literal("root")]), {
       description: 'Whether the role is a package subpath: each of its files at a domain\'s root as `<domain subpath>/<file name without extension>`, or its barrel with `index` as `<domain subpath>/<role directory>`, from the environment root (`./…`) and every public domain with `true`, from the environment root only with `"root"`. Needs a public role with static `file` names or globs, or `index`.',
       optional: describedDefault(roleContractDefaults.subpath),
-    }),
-    reexport: declare(reexportSchema, {
-      description: "How the environment's generated root entry re-exports the role's barrel: as a `namespace` named after its directory, `flat`, its names spread among the root's, or both as a list. Only a global role with `index` takes it; unset, the root entry does not re-export the barrel.",
-      optional: { value: undefined },
     }),
     collected: declare(boolean(), {
       description: "Whether its public modules stay importable inside sub-domains, without going through their parent domains' surfaces, so one module can collect them all.",

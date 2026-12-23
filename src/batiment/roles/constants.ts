@@ -13,25 +13,6 @@ export const executableRoleName = "executable";
 
 export const programRoleName = "program";
 
-export const reexportModes = freeze(["namespace", "flat"] as const);
-
-export const roleExportStyles = freeze([
-  "named-match",
-  "named",
-  "default",
-] as const);
-
-export const roleValueExportStyles = freeze([
-  ...roleExportStyles,
-  "none",
-] as const);
-
-export const roleTypeExportStyles = freeze([
-  "named-match",
-  "named",
-  "none",
-] as const);
-
 export const roleSurfaces = freeze(["barrel", "modules"] as const);
 
 export const roleContractDefaults = freeze({

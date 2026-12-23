@@ -59,6 +59,7 @@ export async function describeProjectDirectories(
       grants,
       patterns,
       roles: recordById(mapped, ({ roles }) => roles),
+      contracts: recordById(mapped, ({ contract }) => contract),
       directoryRoles: recordById(
         mapped,
         ({ directoryRoles }) => directoryRoles,

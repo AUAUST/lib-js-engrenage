@@ -1,7 +1,5 @@
 // @barrel config/schemas
 export { omitRolesSchema } from "#batiment/roles/config/schemas/omitRolesSchema.ts";
-export { reexportSchema } from "#batiment/roles/config/schemas/reexportSchema.ts";
-export { roleExportsSchema } from "#batiment/roles/config/schemas/roleExportsSchema.ts";
 export { roleGlobsSchema } from "#batiment/roles/config/schemas/roleGlobsSchema.ts";
 export { roleNameSchema } from "#batiment/roles/config/schemas/roleNameSchema.ts";
 export { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
@@ -26,7 +24,6 @@ export { getIndexFile } from "#batiment/roles/utils/getIndexFile.ts";
 export { getProgramFile } from "#batiment/roles/utils/getProgramFile.ts";
 export { isLocatedRoleFile } from "#batiment/roles/utils/isLocatedRoleFile.ts";
 export { listNamespaceRoles } from "#batiment/roles/utils/listNamespaceRoles.ts";
-export { listReexportModes } from "#batiment/roles/utils/listReexportModes.ts";
 export { listRolePlaceholders } from "#batiment/roles/utils/listRolePlaceholders.ts";
 export { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs.ts";
 export { registerRoles } from "#batiment/roles/utils/registerRoles.ts";

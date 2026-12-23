@@ -1,55 +1,24 @@
-import { isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { resolveEffectCeilings } from "#batiment/effects";
 import { roleContractDefaults } from "#batiment/roles/constants";
-import { listReexportModes } from "#batiment/roles/utils/listReexportModes.ts";
 import { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs.ts";
 import type {
-  ResolvedRoleContract,
-  ResolvedRoleExports,
-  ResolvedRoleFields,
+  ResolvedRoleOptions,
   RoleDefinition,
 } from "#batiment/roles/types";
 
-function resolveExports(
-  declared: RoleDefinition["exports"],
-  typeOnly: boolean,
-): ResolvedRoleExports {
-  if (declared === "default") {
-    return { values: "default", types: "none" };
-  }
-
-  if (isString(declared)) {
-    return { values: typeOnly ? "none" : declared, types: declared };
-  }
-
-  return {
-    values: declared?.values ?? (typeOnly ? "none" : undefined),
-    types: declared?.types,
-  };
-}
-
+/**
+ * Completes batiment's own options of the role registered as `name`.
+ *
+ * @throws {Error} When two of them conflict.
+ */
 export function completeRole(
   name: string,
   definition: Partial<RoleDefinition>,
-  {
-    published,
-    fields,
-  }: {
-    published: boolean;
-    fields: ResolvedRoleFields;
-  },
-): ResolvedRoleContract {
+  { published }: { published: boolean },
+): ResolvedRoleOptions {
   const typeOnly = definition.typeOnly ?? roleContractDefaults.typeOnly;
-
-  const resolved = resolveExports(definition.exports, typeOnly);
-
-  if (typeOnly && resolved.values !== "none") {
-    throw new Error(
-      `The type-only role ${name} exports values as "${resolved.values}": a type-only role takes \`exports.values\` "none" or leaves it unset`,
-    );
-  }
 
   const index = definition.index ?? roleContractDefaults.index;
 
@@ -101,21 +70,12 @@ export function completeRole(
 
   const optIn = definition.optIn ?? roleContractDefaults.optIn;
 
-  // @debt a contract cannot see where its directory sits, so a root role never placed at an environment root passes this check
-  if (definition.reexport !== undefined && (index === false || optIn)) {
-    throw new Error(
-      `The role ${name} sets \`reexport\` without being a global role with \`index\`: only such a role's barrel sits at an environment root, where the root entry re-exports it`,
-    );
-  }
-
   return freeze({
-    ...fields,
     file: definition.file,
     companions: definition.companions,
     accepts: definition.accepts,
     roles: definition.roles,
     categories: definition.categories,
-    exports: freeze(resolved),
     purpose: definition.purpose,
     debt: definition.debt,
     effects: resolveEffectCeilings(definition.effects),
@@ -123,9 +83,6 @@ export function completeRole(
     index,
     public: visible,
     subpath,
-    reexport: definition.reexport === undefined
-      ? undefined
-      : listReexportModes(definition.reexport),
     collected: definition.collected ?? roleContractDefaults.collected,
     surface,
     discovered: definition.discovered ?? roleContractDefaults.discovered,

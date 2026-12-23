@@ -108,7 +108,7 @@ export function registerRoles({
           }),
         );
 
-    registry.contracts[registered] = completeRole(
+    const options = completeRole(
       registered,
       {
         ...declared,
@@ -117,9 +117,13 @@ export function registerRoles({
       },
       {
         published,
-        fields,
       },
     );
+
+    registry.contracts[registered] = freeze({
+      ...contract.complete(fields, { name: registered, options }),
+      ...options,
+    });
 
     for (const alias of declared.aliases ?? []) {
       const taken = registry.aliases[alias];

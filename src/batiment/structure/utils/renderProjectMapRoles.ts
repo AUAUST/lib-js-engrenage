@@ -6,12 +6,17 @@ import { entries, getOwn } from "@auaust/toolkit/object";
 import { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeilings.ts";
 import { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
 import type { ResolvedEffects } from "#batiment/effects";
-import type { ResolvedRoleContract, ResolvedRoles } from "#batiment/roles";
+import type {
+  ResolvedRoleContract,
+  ResolvedRoles,
+  RoleContract,
+} from "#batiment/roles";
 import type { ResolvedStructure } from "#batiment/structure/types";
 
 interface RoleRow {
   name: string;
   contract: ResolvedRoleContract;
+  fields: readonly string[];
   namespaces: string[];
 }
 
@@ -19,28 +24,22 @@ function code(value: string): string {
   return `\`${value}\``;
 }
 
-function renderExports({
-  exports: { values, types },
-  index,
-  subpath,
-  reexport,
-}: ResolvedRoleContract): string {
+function renderExports(
+  { index, subpath }: ResolvedRoleContract,
+  fields: readonly string[],
+): string {
   return [
-    values === undefined ? undefined : `values ${code(values)}`,
-    types === undefined ? undefined : `types ${code(types)}`,
     index === "root"
       ? `index ${code(index)}`
       : index
         ? code("index")
         : undefined,
+    ...fields,
     subpath === "root"
       ? `subpath ${code(subpath)}`
       : subpath
         ? code("subpath")
         : undefined,
-    reexport === undefined
-      ? undefined
-      : `reexport ${reexport.map(code).join("/")}`,
   ]
     .filter((value) => value !== undefined)
     .join(", ");
@@ -49,6 +48,7 @@ function renderExports({
 export function renderProjectMapRoles(
   structure: ResolvedStructure,
   roles: Readonly<Partial<Record<string, ResolvedRoles>>>,
+  contracts: Readonly<Partial<Record<string, RoleContract>>>,
   { levels, purposes }: ResolvedEffects,
 ): string[] {
   const rows: RoleRow[] = [];
@@ -74,6 +74,7 @@ export function renderProjectMapRoles(
         rows.push({
           name,
           contract,
+          fields: contracts[namespace]?.print(contract) ?? [],
           namespaces: [namespace],
         });
       } else if (!existing.namespaces.includes(namespace)) {
@@ -100,7 +101,7 @@ export function renderProjectMapRoles(
     "",
     "| Role | Purpose | Files | Companions | Exports | Level | Imports | Namespaces |",
     "| --- | --- | --- | --- | --- | --- | --- | --- |",
-    ...rows.map(({ name, contract, namespaces }) => {
+    ...rows.map(({ name, contract, fields, namespaces }) => {
       const files = toArray(contract.file ?? [])
         .map(code)
         .join(", ");
@@ -129,7 +130,7 @@ export function renderProjectMapRoles(
         })
         .join(", ");
 
-      return `| ${code(name)} | ${purpose} | ${files} | ${companions} | ${renderExports(contract)} | ${level} | ${imports} | ${namespaces.map(code).join(", ")} |`;
+      return `| ${code(name)} | ${purpose} | ${files} | ${companions} | ${renderExports(contract, fields)} | ${level} | ${imports} | ${namespaces.map(code).join(", ")} |`;
     }),
   ];
 }

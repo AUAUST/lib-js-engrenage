@@ -2,7 +2,11 @@ import type { GenericSchema } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { loadMemberFields, type LanguageRegistry } from "#batiment/languages";
+import {
+  loadMemberFields,
+  type FieldOwner,
+  type LanguageRegistry,
+} from "#batiment/languages";
 import { declareRoleContractEntries } from "#batiment/roles/config/declarers/declareRoleContractEntries.ts";
 import { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
 import {
@@ -44,9 +48,16 @@ export async function loadRoleContract(
       fields: {
         ...fields.resolveSet(valid, path),
         ...fields.resolveUnset(valid, path),
-      } as ResolvedRoleFields,
+      },
     };
   }
 
-  return freeze({ schema, resolve });
+  return freeze({
+    schema,
+    resolve,
+    complete(values: Readonly<Record<string, unknown>>, role: FieldOwner) {
+      return fields.complete(values, role) as ResolvedRoleFields;
+    },
+    print: fields.print,
+  });
 }

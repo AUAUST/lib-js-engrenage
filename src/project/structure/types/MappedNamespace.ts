@@ -1,4 +1,4 @@
-import type { ResolvedRoles } from "#batiment/roles";
+import type { ResolvedRoles, RoleContract } from "#batiment/roles";
 import type { NamespaceStructure } from "#batiment/structure";
 import type { Directory, Globs } from "#types";
 
@@ -16,5 +16,9 @@ export interface MappedNamespace {
    */
   readonly paths: Globs;
   readonly roles: ResolvedRoles | undefined;
+  /**
+   * The role contract of its own scope.
+   */
+  readonly contract: RoleContract;
   readonly directoryRoles: ReadonlyMap<Directory, ResolvedRoles>;
 }

@@ -2,12 +2,14 @@ import {
   array,
   boolean,
   function_,
+  literal,
   looseObject,
   minLength,
+  never,
   optional,
-  picklist,
   pipe,
   string,
+  variant,
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
@@ -32,11 +34,22 @@ export const languageEntry: StandardSchemaV1 = looseObject({
 /**
  * Shape of each entry contributed to the `fields` slot.
  */
-export const fieldEntry: StandardSchemaV1 = looseObject({
-  name: string(),
-  member: picklist(["role", "domain"]),
-  load: function_(),
-});
+export const fieldEntry: StandardSchemaV1 = variant("member", [
+  looseObject({
+    name: string(),
+    member: literal("role"),
+    load: function_(),
+    complete: optional(function_()),
+    print: optional(function_()),
+  }),
+  looseObject({
+    name: string(),
+    member: literal("domain"),
+    load: function_(),
+    complete: optional(never("Only a role field takes `complete`")),
+    print: optional(never("Only a role field takes `print`")),
+  }),
+]);
 
 /**
  * The language extension every language registry collects first, owning the

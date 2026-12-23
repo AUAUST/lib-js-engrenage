@@ -4,10 +4,10 @@ import {
   roleExportStyles,
   roleTypeExportStyles,
   roleValueExportStyles,
-} from "#batiment/roles/constants";
+} from "#batiment/typescript/constants";
 import { closedObjectSchema } from "#foundation/options";
 
-export const roleExportsSchema = union([
+export const exportStylesSchema = union([
   picklist(roleExportStyles),
   closedObjectSchema({
     values: optional(picklist(roleValueExportStyles)),

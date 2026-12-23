@@ -117,6 +117,24 @@ describe("resolveRoles", () => {
     ).toMatchObject({ typeOnly: false });
   });
 
+  test.each([true, false])(
+    "exports no value from a nested type-only role stating no style, with type imports %s",
+    (typeImports) => {
+      const shapes = createRolePreset({ name: "shapes", typeOnly: true });
+
+      expect(
+        resolve({
+          roles: [utils({ roles: [shapes()] })],
+          scopes: ["utils/shapes"],
+          typeImports,
+        }).roles["utils/shapes"],
+      ).toMatchObject({
+        typeOnly: typeImports,
+        exports: { values: "none", types: undefined },
+      });
+    },
+  );
+
   test("activates an opt-in role only where a scope enables it", () => {
     expect(resolve({ roles: [hooks()] }).roles).not.toHaveProperty("hooks");
 

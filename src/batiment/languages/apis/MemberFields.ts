@@ -1,3 +1,4 @@
+import type { FieldOwner } from "#batiment/languages/ports";
 import type { Declaration, WarningContext } from "#foundation/options";
 
 /**
@@ -19,4 +20,19 @@ export interface MemberFields {
    * errors name `path`.
    */
   resolveUnset(member: object, path: string): Readonly<Record<string, unknown>>;
+  /**
+   * Completes the resolved `values` of the fields on `owner`, each from
+   * its own value alone.
+   *
+   * @throws {Error} When a field refuses its value on `owner`.
+   */
+  complete(
+    values: object,
+    owner: FieldOwner,
+  ): Readonly<Record<string, unknown>>;
+  /**
+   * The texts stating the fields `member` holds in project maps, in contribution
+   * order, without those printing nothing.
+   */
+  print(member: object): readonly string[];
 }

@@ -1,3 +1,5 @@
+import type { FieldCompleter } from "#batiment/languages/ports/FieldCompleter.ts";
+import type { FieldPrinter } from "#batiment/languages/ports/FieldPrinter.ts";
 import type { Declaration, WarningContext } from "#foundation/options";
 import type { EntryShape } from "#nexus/extensions";
 
@@ -20,6 +22,16 @@ export interface FieldEntry extends EntryShape {
    * resolved with the reporter its warnings go to.
    */
   load(): Promise<Declaration<unknown, unknown, WarningContext>>;
+  /**
+   * Loads the function completing or refusing the field's value on each role;
+   * unset, the declaration's value stands. Only a role field takes it.
+   */
+  complete?(): Promise<FieldCompleter>;
+  /**
+   * Loads the function stating the field's value in project maps; unset, they
+   * leave the field out. Only a role field takes it.
+   */
+  print?(): Promise<FieldPrinter>;
 }
 
 declare global {
@@ -29,6 +41,12 @@ declare global {
      * as `input` and its resolved contract holds as `value`.
      */
     interface RoleFields {}
+
+    /**
+     * Batiment's own resolved options of a role, which a contributed field
+     * completes its value from.
+     */
+    interface RoleOptions {}
 
     /**
      * The fields extensions add to the domain contract, by name: what a domain
