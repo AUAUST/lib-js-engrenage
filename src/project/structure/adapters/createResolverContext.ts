@@ -5,6 +5,7 @@ import {
   listDeclaredOptionPaths,
   listKindConflictPaths,
 } from "#batiment/structure";
+import { createPackageAddressResolver } from "#batiment/typescript";
 import {
   getOptionKey,
   type OptionPath,
@@ -344,7 +345,7 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
     });
 
     return freeze({
-      internals,
+      addresses: createPackageAddressResolver({ internals }),
       domainContract,
       namespaces: freeze(
         await Promise.all(

@@ -32,11 +32,13 @@ const boundaries = [
     imports: [
       "#batiment/files",
       "#batiment/languages",
+      "#batiment/report",
       "#batiment/roles",
       "#batiment/structure",
       "#foundation/options",
       "#types",
       "@auaust/toolkit",
+      "node:path",
       "typescript",
       "valibot",
     ],

@@ -123,11 +123,8 @@ export function flattenStructure({
       optionPaths[child] = domainOption;
 
       domains[child] = freeze({
-        specifier: domain.specifier,
-        exports: domain.exports,
         purpose: domain.purpose,
         debt: domain.debt,
-        internals: domain.internals,
         collects: domain.collects,
         publicRoles: domain.publicRoles,
         public: domain.public,

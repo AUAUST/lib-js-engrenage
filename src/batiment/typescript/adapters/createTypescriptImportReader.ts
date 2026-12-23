@@ -1,13 +1,3 @@
-import {
-  createSourceFile,
-  isExportDeclaration,
-  isImportDeclaration,
-  isStringLiteral,
-  ModuleKind,
-  ScriptTarget,
-  transpileModule,
-} from "typescript";
-
 import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
 
 import type { ReadableFilesystem } from "#batiment/files";
@@ -24,6 +14,16 @@ async function readRuntimeSpecifiers(
   if (content === undefined) {
     throw new Error(`${file} was listed but cannot be read`);
   }
+
+  const {
+    createSourceFile,
+    isExportDeclaration,
+    isImportDeclaration,
+    isStringLiteral,
+    ModuleKind,
+    ScriptTarget,
+    transpileModule,
+  } = await import("typescript");
 
   const { outputText } = transpileModule(content, {
     fileName: file,

@@ -9,8 +9,8 @@ import {
   getStructureCardinality,
   groupRoleFiles,
   listNamedFileRoles,
+  type FieldSources,
   type StrayFile,
-  type StructureNode,
   type StructureOptions,
 } from "#batiment/structure";
 import type { StructureDomainResolver } from "#batiment/context/apis";
@@ -25,15 +25,12 @@ import type { Directory, File } from "#types";
 
 type DomainDeclaration = StructureOptions["domains"][string];
 
-type FieldSources = DomainDeclaration["sources"];
-
 export function createStructureDomainResolver({
   namespace,
   filesystem,
   options,
   group,
   entryFile,
-  internals,
   domainContract,
   rolesFor,
   listStrays,
@@ -44,7 +41,6 @@ export function createStructureDomainResolver({
   options: StructureOptions;
   group: boolean;
   entryFile: File | undefined;
-  internals: boolean;
   domainContract: DomainContract;
   rolesFor(scopes: readonly string[]): ResolvedRoles;
   listStrays(
@@ -80,11 +76,8 @@ export function createStructureDomainResolver({
           return {
             ...merged,
             ...defined({
-              specifier: declared.specifier,
-              exports: declared.exports,
               purpose: declared.purpose,
               debt: declared.debt,
-              internals: declared.internals,
               collects: declared.collects,
               publicRoles: declared.publicRoles,
               public: declared.public,
@@ -132,7 +125,7 @@ export function createStructureDomainResolver({
   function reportDroppedField(
     code: StructureDiagnosticCode,
     message: string,
-    source: FieldSources[keyof FieldSources],
+    source: FieldSources[string],
   ) {
     report(
       freeze({
@@ -145,28 +138,6 @@ export function createStructureDomainResolver({
         ...defined({ config: source?.config }),
       }),
     );
-  }
-
-  function resolveExports(
-    path: Directory,
-    isPublic: boolean,
-    metadata: Partial<DomainDeclaration>,
-  ): Pick<StructureNode, "exports"> {
-    if (metadata.exports === undefined) {
-      return {};
-    }
-
-    if (isPublic) {
-      return { exports: metadata.exports };
-    }
-
-    reportDroppedField(
-      "private-domain-exports",
-      `${path} declares exports, but only a public domain has a specifier to scope them under; dropping them`,
-      metadata.sources?.exports,
-    );
-
-    return {};
   }
 
   async function metadataForDomain(
@@ -220,11 +191,6 @@ export function createStructureDomainResolver({
       ...cardinality,
       ...(keys(roleFiles).length === 0 ? {} : { roleFiles }),
       public: isPublic,
-      ...defined({
-        specifier: metadata.specifier,
-      }),
-      ...resolveExports(path, isPublic, metadata),
-      internals: metadata.internals ?? internals,
       contributed: domainContract.complete(metadata.contributed ?? {}, path),
       ...defined({
         collects: metadata.collects,
@@ -237,15 +203,13 @@ export function createStructureDomainResolver({
     };
   }
 
-  function collectsSourceOf(
-    path: Directory,
-  ): FieldSources["collects"] | undefined {
-    return fieldSources.get(path)?.collects;
+  function sourcesOf(path: Directory): FieldSources | undefined {
+    return fieldSources.get(path);
   }
 
   return {
     describe,
     metadataForDomain,
-    collectsSourceOf,
+    sourcesOf,
   };
 }

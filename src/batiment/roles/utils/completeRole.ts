@@ -2,7 +2,6 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { resolveEffectCeilings } from "#batiment/effects";
 import { roleContractDefaults } from "#batiment/roles/constants";
-import { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs.ts";
 import type {
   ResolvedRoleOptions,
   RoleDefinition,
@@ -46,28 +45,6 @@ export function completeRole(
       : "barrel")
   );
 
-  const subpath = definition.subpath ?? roleContractDefaults.subpath;
-
-  if (subpath !== false && listStaticFileGlobs(definition.file).length === 0) {
-    if (index === false) {
-      throw new Error(
-        `The role ${name} sets \`subpath\` without static \`file\` names or globs or \`index\`: only files at a domain's root or a role's barrel take a subpath`,
-      );
-    }
-
-    if (index === "root" && subpath === true) {
-      throw new Error(
-        `The role ${name} sets \`subpath\` true with \`index\` "root": a domain's role directory has no barrel to expose; set \`subpath\` "root"`,
-      );
-    }
-  }
-
-  if (subpath !== false && !visible) {
-    throw new Error(
-      `The role ${name} sets \`subpath\` but is not public: a package subpath is a public import`,
-    );
-  }
-
   const optIn = definition.optIn ?? roleContractDefaults.optIn;
 
   return freeze({
@@ -82,7 +59,6 @@ export function completeRole(
     nesting: definition.nesting ?? roleContractDefaults.nesting,
     index,
     public: visible,
-    subpath,
     collected: definition.collected ?? roleContractDefaults.collected,
     surface,
     discovered: definition.discovered ?? roleContractDefaults.discovered,

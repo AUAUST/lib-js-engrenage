@@ -37,6 +37,7 @@ import {
   type StructureNode,
   type StructureOptions,
   type TestsContext,
+  type WalkedNamespace,
 } from "#batiment/structure";
 import type { ReadableFilesystem } from "#batiment/files";
 import type { StructureDiagnostic } from "#batiment/report";
@@ -88,7 +89,6 @@ export async function resolveNamespaceStructure({
   defined,
   tests,
   layout,
-  internals = false,
   domainContract,
   classifyStray,
 }: {
@@ -103,7 +103,6 @@ export async function resolveNamespaceStructure({
     readonly options: StructureOptions;
     readonly qualified: boolean;
   }[];
-  internals?: boolean;
   domainContract: DomainContract;
   roles?: NamespaceRoles | undefined;
   directoryRoles: ReadonlyMap<Directory, NamespaceRoles>;
@@ -116,6 +115,7 @@ export async function resolveNamespaceStructure({
     NamespaceStructure,
     "unreached" | "diagnostics" | "entries"
   >;
+  readonly sourcesOf: WalkedNamespace["sourcesOf"];
   readonly diagnostics: readonly StructureDiagnostic[];
 }> {
   const id = getNamespaceId(scope, name);
@@ -191,7 +191,6 @@ export async function resolveNamespaceStructure({
           options: directoryOptions,
           group,
           entryFile,
-          internals,
           domainContract,
           rolesFor: directoryRolesFor,
           listStrays,
@@ -265,6 +264,12 @@ export async function resolveNamespaceStructure({
     ),
   );
 
+  function sourcesOf(path: Directory) {
+    return walked
+      .map(({ domainResolver }) => domainResolver.sourcesOf(path))
+      .find((found) => found !== undefined);
+  }
+
   const children = flat(walked.map((each) => each.children));
 
   if (layout?.nature === "static") {
@@ -329,9 +334,7 @@ export async function resolveNamespaceStructure({
       dropped.set(path, new Set(invalid));
     }
 
-    const source = walked
-      .map(({ domainResolver }) => domainResolver.collectsSourceOf(path))
-      .find((found) => found !== undefined);
+    const source = sourcesOf(path)?.collects;
 
     for (const role of invalid) {
       report(
@@ -378,6 +381,7 @@ export async function resolveNamespaceStructure({
       roles: structureRoles,
       rolesIn: freeze(record([...rolesIn])),
     }),
+    sourcesOf,
     diagnostics: freeze(sorted),
   });
 }

@@ -28,7 +28,6 @@ function describedDefault(value: unknown) {
   return unset(describeDefault({ value }));
 }
 
-// @debt `subpath` describes JavaScript packages, which `batiment/typescript` is to contribute (#1346)
 export function declareRoleContractEntries<Nested>(
   nested: () => GenericSchema<Nested>,
 ) {
@@ -77,10 +76,6 @@ export function declareRoleContractEntries<Nested>(
         "Package exports come only from the domain's visibility.",
       ],
       optional: describedDefault(roleContractDefaults.public),
-    }),
-    subpath: declare(union([boolean(), literal("root")]), {
-      description: 'Whether the role is a package subpath: each of its files at a domain\'s root as `<domain subpath>/<file name without extension>`, or its barrel with `index` as `<domain subpath>/<role directory>`, from the environment root (`./…`) and every public domain with `true`, from the environment root only with `"root"`. Needs a public role with static `file` names or globs, or `index`.',
-      optional: describedDefault(roleContractDefaults.subpath),
     }),
     collected: declare(boolean(), {
       description: "Whether its public modules stay importable inside sub-domains, without going through their parent domains' surfaces, so one module can collect them all.",

@@ -15,9 +15,6 @@ export interface StructureMetadata {
     readonly qualified: MetadataField<boolean> | undefined;
     readonly roles:
       MetadataField<{ readonly enable: readonly string[] }> | undefined;
-    readonly specifier: MetadataField<string> | undefined;
-    readonly exports: MetadataField<Readonly<Record<string, File>>> | undefined;
-    readonly internals: MetadataField<boolean> | undefined;
     readonly collects: MetadataField<readonly string[]> | undefined;
     readonly publicRoles: MetadataField<readonly string[]> | undefined;
     readonly public: MetadataField<boolean> | undefined;

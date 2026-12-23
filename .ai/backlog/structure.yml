@@ -15,6 +15,7 @@ taps:
   - {id: BL-c24c01, at: 2026-12-23T01:03:33Z, note: "import() of a template literal without substitution, and import() type annotations, pass visitImportSources unseen"}
   - {id: BL-130ddf, at: 2026-12-23T02:17:15Z, note: "since #1315 a pure util calling createExecutable of @auaust/extendo/executables passes lint, where importing spawnProcess from an operations module was ranked"}
   - {id: BL-1a580a, at: 2026-12-23T15:41:51Z, note: "#1344 › Decision 4 leaves contributed domain fields unmerged too"}
+  - {id: BL-1a580a, at: 2026-12-23T16:51:16Z, note: "#1346 › Decision 9 stops config layers joining a domain's `exports`, a breaking change this entry may lift"}
 entries:
   - id: BL-8a4f63
     title: Naming rules of the roles are broken by many modules (#141 findings).
@@ -310,7 +311,7 @@ entries:
   - id: BL-7b3433
     title: An entry.ts at the root of a namespace's later directory maps to no subpath yet counts as a root file
     sites:
-      - src/batiment/structure/utils/resolveDomainEntries.ts:130
+      - src/batiment/typescript/adapters/createPackageAddressResolver.ts:130
       - src/batiment/structure/utils/checkNamespaces.ts:14
     why: "since #936 only the first directory entry.ts is the root entry; #942 stopped it reaching higher directories, but it stays silently unexported"
     want: a diagnostic naming it; its root-entry grant toward lower directories dropped

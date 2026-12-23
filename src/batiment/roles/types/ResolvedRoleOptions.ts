@@ -17,7 +17,6 @@ export interface ResolvedRoleOptions {
   readonly categories: boolean | undefined;
   readonly index: boolean | "root";
   readonly public: boolean;
-  readonly subpath: boolean | "root";
   readonly collected: boolean;
   readonly surface: (typeof roleSurfaces)[number];
   readonly discovered: boolean;

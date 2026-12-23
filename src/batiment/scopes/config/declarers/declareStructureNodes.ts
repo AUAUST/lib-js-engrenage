@@ -5,7 +5,6 @@ import { freeze } from "@auaust/toolkit/object";
 import { debtSchema } from "#batiment/members";
 import { roleSchema } from "#batiment/roles";
 import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind.ts";
-import { domainExportsSchema } from "#batiment/scopes/config/schemas/domainExportsSchema.ts";
 import { namespaceImportsSchema } from "#batiment/scopes/config/schemas/namespaceImportsSchema.ts";
 import { schemaReferenceSchema } from "#batiment/scopes/config/schemas/schemaReferenceSchema.ts";
 import { structureKeySchema } from "#batiment/scopes/config/schemas/structureKeySchema.ts";
@@ -75,26 +74,12 @@ const namespaceFields = freeze({
   debt: debtSchema,
 });
 
-// @debt `specifier`, `exports` and `internals` are JavaScript package fields, which `batiment/typescript` is to contribute (#1346)
 const domainFields = freeze({
-  specifier: declare(string(), {
-    description: "Public specifier of the domain, overriding the one derived from its path.",
-    optional: { value: undefined },
-  }),
-  exports: declare(domainExportsSchema, {
-    merge: { kind: "tree" },
-    description: "Extra package exports of a public domain, each subpath under the domain's specifier mapped to its file, relative to the domain's directory.",
-    optional: { value: undefined },
-  }),
   purpose: declare(string(), {
     description: "One line stating the domain's concern.",
     optional: { value: undefined },
   }),
   debt: debtSchema,
-  internals: declare(boolean(), {
-    description: "Overrides `structure.internals` for this domain.",
-    optional: { value: undefined },
-  }),
   collects: declare(array(string()), {
     description: "Roles whose collected modules, from every domain of the environment, the domain's generated entry re-exports besides its own modules. Each must be a public collected role of the environment.",
     optional: { value: undefined },

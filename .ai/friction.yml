@@ -244,6 +244,8 @@ taps:
   - {id: FR-7c38b3, at: 2026-12-23T16:07:25Z, note: "whole call refused, rerun"}
   - {id: FR-98ed18, at: 2026-12-23T16:26:25Z, note: unquoted glob in a grep option}
   - {id: FR-fdcc37, at: 2026-12-23T16:33:56Z, note: unquoted = separators in zsh}
+  - {id: FR-7db798, at: 2026-12-23T16:46:03Z, note: moving a barrelled module}
+  - {id: FR-990e2d, at: 2026-12-23T17:04:28Z, note: engrenage sync bootstrapping a barrel}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2355,11 +2357,6 @@ entries:
     tried: moving all sub-issues out of a segment and closing it through its draft
     stopped: check refuses a segment without sub-issues even when closing, publish refuses dropping it from its parent; closed it by command and kept it listed
     created: 2026-12-23T16:33:42Z
-  - id: FR-c6ff8e
-    subject: moving a barrelled module
-    tried: sync barrels after git mv
-    stopped: the stale barrel broke loading engrenage and its agent hooks; deleted its lines by hand
-    created: 2026-12-23T16:44:00Z
   - id: FR-141dce
     subject: backlog site of a moved file
     tried: sync after moving a module

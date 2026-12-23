@@ -56,9 +56,6 @@ function createNamespaceMetadata(
       children: locate(children, file),
       qualified: locate(qualified, file),
       roles: locate(roles, file),
-      specifier: undefined,
-      exports: undefined,
-      internals: undefined,
       collects: undefined,
       publicRoles: undefined,
       public: undefined,
@@ -92,16 +89,7 @@ function parseFileMetadata(
     contributed,
   } = domainContract.resolveMetadata(content, file);
 
-  const {
-    purpose,
-    debt,
-    specifier,
-    exports,
-    internals,
-    collects,
-    publicRoles,
-    public: isPublic,
-  } = declared;
+  const { purpose, debt, collects, publicRoles, public: isPublic } = declared;
 
   return {
     directory,
@@ -115,9 +103,6 @@ function parseFileMetadata(
       children: undefined,
       qualified: undefined,
       roles: undefined,
-      specifier: locate(specifier, file),
-      exports: locate(exports, file),
-      internals: locate(internals, file),
       collects: locate(collects, file),
       publicRoles: locate(publicRoles, file),
       public: locate(isPublic, file),

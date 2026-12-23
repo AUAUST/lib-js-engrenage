@@ -28,7 +28,7 @@ import type { Directory } from "#types";
 
 const namespaceRoot = ".";
 
-const sourcedFields = freeze(["exports", "collects", "publicRoles"] as const);
+const sourcedFields = freeze(["collects", "publicRoles"] as const);
 
 type Finding = Pick<StructureDiagnostic, "code" | "message" | "files">;
 
@@ -79,20 +79,23 @@ export function mergeStructureMetadata({
           source: "config",
           sources: freeze(
             record(
-              sourcedFields
-                .filter((field) => domain[field] !== undefined)
-                .map((field) => {
-                  return [
-                    field,
-                    freeze({
-                      files: freeze([]),
-                      config: freeze({
-                        key,
-                        path: [...optionPath(path), field],
-                      }),
-                    }),
-                  ] as const;
+              [
+                ...sourcedFields.filter((field) => {
+                  return domain[field] !== undefined;
                 }),
+                ...keys(domain.contributed),
+              ].map((field) => {
+                return [
+                  field,
+                  freeze({
+                    files: freeze([]),
+                    config: freeze({
+                      key,
+                      path: [...optionPath(path), field],
+                    }),
+                  }),
+                ] as const;
+              }),
             ),
           ),
         },
@@ -223,11 +226,8 @@ export function mergeStructureMetadata({
     const existing = domains.get(path);
 
     domains.set(path, {
-      specifier: pick("specifier", existing?.specifier, fields.specifier),
-      exports: pick("exports", existing?.exports, fields.exports),
       purpose: pick("purpose", existing?.purpose, fields.purpose),
       debt: pick("debt", existing?.debt, fields.debt),
-      internals: pick("internals", existing?.internals, fields.internals),
       collects: pick("collects", existing?.collects, fields.collects),
       publicRoles: pick(
         "publicRoles",
@@ -257,6 +257,9 @@ export function mergeStructureMetadata({
               : [[field, freeze({ files: freeze([located.file]) })] as const];
           }),
         ),
+        ...mapValues(contributed, ({ file }) => {
+          return freeze({ files: freeze([file]) });
+        }),
       }),
     });
   }

@@ -32,9 +32,6 @@ export interface StructureNode {
    */
   readonly qualified?: true;
   readonly public?: boolean;
-  readonly specifier?: string;
-  readonly exports?: Readonly<Record<string, File>>;
-  readonly internals?: boolean;
   readonly collects?: readonly string[];
   readonly publicRoles?: readonly string[];
   /**

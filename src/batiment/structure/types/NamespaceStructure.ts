@@ -54,7 +54,7 @@ export interface NamespaceStructure extends NamespaceFileNames {
     readonly files: readonly File[];
   }[];
   /**
-   * The file of each package subpath its domains and roles expose.
+   * The file at each public address, empty when the scope has no address resolver.
    */
   readonly entries: Readonly<Record<string, File>>;
   readonly diagnostics: readonly StructureDiagnostic[];

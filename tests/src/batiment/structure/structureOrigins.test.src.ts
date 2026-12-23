@@ -224,11 +224,8 @@ describe("structure origins", () => {
         namespaces: {},
         domains: {
           feature: {
-            specifier: undefined,
-            exports: undefined,
             purpose: "Feature.",
             debt: undefined,
-            internals: undefined,
             collects: undefined,
             publicRoles: undefined,
             public: undefined,

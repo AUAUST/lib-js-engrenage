@@ -5,22 +5,6 @@
     "$schema": {
       "type": "string"
     },
-    "specifier": {
-      "type": "string",
-      "description": "Public specifier of the domain, overriding the one derived from its path.\n@default none"
-    },
-    "exports": {
-      "type": "object",
-      "propertyNames": {
-        "type": "string",
-        "pattern": "^(?:[^/.][^/]*|\\.[^/.][^/]*|\\.\\.[^/]+)(?:\\/(?:[^/.][^/]*|\\.[^/.][^/]*|\\.\\.[^/]+))*$"
-      },
-      "additionalProperties": {
-        "type": "string",
-        "pattern": "^(?:[^/.][^/]*|\\.[^/.][^/]*|\\.\\.[^/]+)(?:\\/(?:[^/.][^/]*|\\.[^/.][^/]*|\\.\\.[^/]+))*$"
-      },
-      "description": "Extra package exports of a public domain, each subpath under the domain's specifier mapped to its file, relative to the domain's directory.\n@default none"
-    },
     "purpose": {
       "type": "string",
       "description": "One line stating the domain's concern.\n@default none"
@@ -28,10 +12,6 @@
     "debt": {
       "type": "string",
       "description": "Why the member does not fit what the project is for, such as the earlier decision it stands on.\n@default none"
-    },
-    "internals": {
-      "type": "boolean",
-      "description": "Overrides `structure.internals` for this domain.\n@default none"
     },
     "collects": {
       "type": "array",
@@ -50,6 +30,26 @@
     "public": {
       "type": "boolean",
       "description": "Whether the domain is a package entry, so the `entry.ts` of a domain without `index.ts` is generated. Unset, whether its `entry.ts` exists; `false` fails when it does.\n@default none"
+    },
+    "specifier": {
+      "type": "string",
+      "description": "Public specifier of the domain, overriding the one derived from its path.\n@default none"
+    },
+    "exports": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(?:[^/.][^/]*|\\.[^/.][^/]*|\\.\\.[^/]+)(?:\\/(?:[^/.][^/]*|\\.[^/.][^/]*|\\.\\.[^/]+))*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?:[^/.][^/]*|\\.[^/.][^/]*|\\.\\.[^/]+)(?:\\/(?:[^/.][^/]*|\\.[^/.][^/]*|\\.\\.[^/]+))*$"
+      },
+      "description": "Extra package exports of a public domain, each subpath under the domain's specifier mapped to its file, relative to the domain's directory.\n@default none"
+    },
+    "internals": {
+      "type": "boolean",
+      "description": "Overrides `structure.internals` for this domain.\n@default none"
     },
     "reexport": {
       "anyOf": [

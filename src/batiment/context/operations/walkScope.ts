@@ -69,7 +69,7 @@ export async function walkScope({
     filesystem: unignored,
     scope: dir,
     placements: discovery.environments.placements,
-    internals: declarations.internals,
+    addresses: declarations.addresses,
     domainContract: declarations.domainContract,
     namespaces,
     classifyStray: createStrayClassifier({

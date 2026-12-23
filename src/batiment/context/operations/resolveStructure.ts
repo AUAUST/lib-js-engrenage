@@ -10,8 +10,8 @@ import {
   listStructureDiagnostics,
   listUnreachedDeclarations,
   mergeStructureMetadata,
-  resolveDomainEntries,
   selectDirectoryDeclarations,
+  type AddressResolver,
   type createStrayClassifier,
   type DeclaredNamespace,
   type DeclaredStructure,
@@ -34,7 +34,7 @@ async function resolveNamespace({
   filesystem,
   scope,
   placements,
-  internals,
+  addresses,
   domainContract,
   namespace,
   classifyStray,
@@ -43,7 +43,7 @@ async function resolveNamespace({
   filesystem: ReadableFilesystem;
   scope: Directory;
   placements: EnvironmentPlacements;
-  internals: boolean;
+  addresses: AddressResolver | undefined;
   domainContract: DomainContract;
   namespace: DeclaredNamespace;
   classifyStray: ReturnType<typeof createStrayClassifier>;
@@ -218,21 +218,21 @@ async function resolveNamespace({
     roles,
     directoryRoles,
     defined,
-    internals,
     domainContract,
     layout,
     classifyStray,
     ...object.defined({ tests }),
   });
 
-  const {
-    entries: domainEntries,
-    diagnostics: entryDiagnostics,
-  } = resolveDomainEntries(id, walked.structure);
+  const addressed = addresses?.({
+    ...walked.structure,
+    id,
+    sourcesOf: walked.sourcesOf,
+  });
 
   const structure = {
     ...walked.structure,
-    entries: domainEntries,
+    entries: addressed?.entries ?? {},
     unreached: listUnreachedDeclarations(
       single === undefined
         ? perDirectory.map((each) => {
@@ -277,7 +277,7 @@ async function resolveNamespace({
       ...mirrored,
       ...diagnostics,
       ...walked.diagnostics,
-      ...entryDiagnostics,
+      ...(addressed?.diagnostics ?? []),
       ...listStructureDiagnostics(id, structure),
     ],
   };
@@ -295,7 +295,7 @@ export async function resolveStructure({
   filesystem,
   scope,
   placements,
-  internals,
+  addresses,
   domainContract,
   namespaces,
   classifyStray,
@@ -303,7 +303,7 @@ export async function resolveStructure({
   filesystem: ReadableFilesystem;
   scope: Directory;
   placements: EnvironmentPlacements;
-  internals: boolean;
+  addresses: AddressResolver | undefined;
   domainContract: DomainContract;
   namespaces: readonly DeclaredNamespace[];
   classifyStray: ReturnType<typeof createStrayClassifier>;
@@ -321,7 +321,7 @@ export async function resolveStructure({
         filesystem,
         scope,
         placements,
-        internals,
+        addresses,
         domainContract,
         namespace,
         classifyStray,
@@ -345,7 +345,7 @@ export async function resolveStructure({
           filesystem,
           scope,
           placements,
-          internals,
+          addresses,
           domainContract,
           namespace,
           classifyStray,

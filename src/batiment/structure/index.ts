@@ -88,7 +88,6 @@ export { renderPurpose } from "#batiment/structure/utils/renderPurpose.ts";
 export { renderStructure } from "#batiment/structure/utils/renderStructure.ts";
 export { renderStructureDiagnostic } from "#batiment/structure/utils/renderStructureDiagnostic.ts";
 export { renderStructureLabel } from "#batiment/structure/utils/renderStructureLabel.ts";
-export { resolveDomainEntries } from "#batiment/structure/utils/resolveDomainEntries.ts";
 export { resolveNamespaceGrants } from "#batiment/structure/utils/resolveNamespaceGrants.ts";
 export { selectDirectoryDeclarations } from "#batiment/structure/utils/selectDirectoryDeclarations.ts";
 // @end

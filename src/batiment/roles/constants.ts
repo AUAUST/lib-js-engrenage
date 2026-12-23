@@ -27,7 +27,6 @@ export const roleContractDefaults = freeze({
   strict: false,
   unique: false,
   required: false,
-  subpath: false,
 } as const);
 
 export const noRoles = freeze({

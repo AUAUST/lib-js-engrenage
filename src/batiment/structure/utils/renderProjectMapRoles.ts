@@ -25,7 +25,7 @@ function code(value: string): string {
 }
 
 function renderExports(
-  { index, subpath }: ResolvedRoleContract,
+  { index }: ResolvedRoleContract,
   fields: readonly string[],
 ): string {
   return [
@@ -35,11 +35,6 @@ function renderExports(
         ? code("index")
         : undefined,
     ...fields,
-    subpath === "root"
-      ? `subpath ${code(subpath)}`
-      : subpath
-        ? code("subpath")
-        : undefined,
   ]
     .filter((value) => value !== undefined)
     .join(", ");

@@ -5,18 +5,6 @@ import type { NamespaceInput } from "#batiment/scopes/types/NamespaceInput.ts";
 
 export interface DomainInput extends DomainFieldInputs {
   /**
-   * Public specifier of the domain, overriding the one derived from its path.
-   * @default none
-   */
-  specifier?: (string | undefined)
-  /**
-   * Extra package exports of a public domain, each subpath under the domain's specifier mapped to its file, relative to the domain's directory.
-   * @default none
-   */
-  exports?: ({
-    [k: string]: string
-  } | undefined)
-  /**
    * One line stating the domain's concern.
    * @default none
    */
@@ -26,11 +14,6 @@ export interface DomainInput extends DomainFieldInputs {
    * @default none
    */
   debt?: (string | undefined)
-  /**
-   * Overrides `structure.internals` for this domain.
-   * @default none
-   */
-  internals?: (boolean | undefined)
   /**
    * Roles whose collected modules, from every domain of the environment, the domain's generated entry re-exports besides its own modules. Each must be a public collected role of the environment.
    * @default none

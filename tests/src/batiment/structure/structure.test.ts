@@ -257,7 +257,7 @@ describe("structure", () => {
       kind: "domain",
       source: "config",
       purpose: "Its sub-domain.",
-      specifier: "./subfeature",
+      contributed: { specifier: "./subfeature" },
     });
   });
 
@@ -318,8 +318,8 @@ describe("structure", () => {
     );
 
     expect(nodes.get("src/zone/base")).toMatchObject({
-      specifier: "./zoned",
       purpose: "The base.",
+      contributed: { specifier: "./zoned" },
     });
   });
 

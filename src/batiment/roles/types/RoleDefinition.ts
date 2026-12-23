@@ -7,7 +7,6 @@ export interface RoleDefinition extends Omit<
   | "nesting"
   | "index"
   | "public"
-  | "subpath"
   | "collected"
   | "surface"
   | "discovered"
@@ -22,7 +21,6 @@ export interface RoleDefinition extends Omit<
   readonly nesting: ResolvedRoleOptions["nesting"] | undefined;
   readonly index: ResolvedRoleOptions["index"] | undefined;
   readonly public: boolean | undefined;
-  readonly subpath: ResolvedRoleOptions["subpath"] | undefined;
   readonly collected: boolean | undefined;
   readonly surface: ResolvedRoleOptions["surface"] | undefined;
   readonly discovered: boolean | undefined;

@@ -1,4 +1,8 @@
-import type { StructureNode, StructureOptions } from "#batiment/structure";
+import type {
+  FieldSources,
+  StructureNode,
+  StructureOptions,
+} from "#batiment/structure";
 import type { Directory } from "#types";
 
 type DomainDeclaration = StructureOptions["domains"][string];
@@ -21,8 +25,8 @@ export interface StructureDomainResolver {
     metadata: Partial<DomainDeclaration>;
   };
   /**
-   * The node fields of the domain at `path` from its merged `metadata`: its files'
-   * roles, cardinality, visibility and exports, reporting each dropped field.
+   * The node fields of the domain at `path` from its merged `metadata`: its
+   * files' roles, cardinality and visibility, reporting each dropped field.
    */
   metadataForDomain(
     path: Directory,
@@ -30,9 +34,7 @@ export interface StructureDomainResolver {
     metadata: Partial<DomainDeclaration>,
   ): Promise<Partial<StructureNode>>;
   /**
-   * Where the domain at `path` declared its `collects`, `undefined` when unknown.
+   * Where the domain at `path` sets its fields, `undefined` when it sets none.
    */
-  collectsSourceOf(
-    path: Directory,
-  ): DomainDeclaration["sources"]["collects"] | undefined;
+  sourcesOf(path: Directory): FieldSources | undefined;
 }
