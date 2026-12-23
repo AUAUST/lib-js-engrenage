@@ -12,4 +12,9 @@ export interface ContributedInstruction {
    * inactive entry stays registered, installed nowhere.
    */
   readonly active?: boolean;
+  /**
+   * Whether the host registers the entry in every project, as metalbrain its
+   * built-in entries, `false` without it.
+   */
+  readonly standing?: boolean;
 }

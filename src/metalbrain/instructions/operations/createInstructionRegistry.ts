@@ -1,6 +1,7 @@
 import { basename } from "node:path";
 
-import { values } from "@auaust/toolkit/object";
+import { partition } from "@auaust/toolkit/array";
+import { entries as listEntries, values } from "@auaust/toolkit/object";
 
 import { listDataFiles } from "#foundation/data";
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
@@ -12,7 +13,9 @@ import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
   ContributedInstruction,
+  InstructionReadings,
   InstructionRegistry,
+  RegisteredInstruction,
 } from "#metalbrain/instructions/types";
 import type { File } from "#types";
 
@@ -56,11 +59,35 @@ async function listShipped(origins: readonly URL[]) {
   return shipped;
 }
 
+function collectRuleReadings(
+  registered: readonly Omit<RegisteredInstruction, "readings">[],
+): ReadonlyMap<string, InstructionReadings> {
+  const readings = new Map<string, InstructionReadings>();
+
+  const [active, inactive] = partition(registered, (rule) => rule.active);
+
+  for (const { entry } of [...inactive, ...active]) {
+    if (entry.kind !== "rule") {
+      continue;
+    }
+
+    for (const [reader, need] of listEntries(entry.readers ?? {})) {
+      readings.set(reader, {
+        ...readings.get(reader),
+        [getBody(entry)]: need,
+      });
+    }
+  }
+
+  return readings;
+}
+
 /**
- * The instruction registry: the built-in entries, then the contributed ones, each
- * resolved to its Markdown body in the package shipping it and evaluated against
- * the facts, an agent sharing the body of an inactive skill being inactive too.
- * An inactive contribution without a body is left out.
+ * The instruction registry: the built-in entries, then the contributed ones,
+ * each resolved to its Markdown body and evaluated against the facts, an agent
+ * sharing an inactive skill's body being inactive too. An inactive contribution
+ * without a body is left out. Rules join the `readings` of their `readers`,
+ * inactive ones included.
  *
  * @throws {Error} Two entries of a kind share a name, an entry's package ships no
  * body for it, an agent sharing a body declares `readings`, or a package ships
@@ -95,14 +122,16 @@ export async function createInstructionRegistry({
         applied: true,
       };
     }),
-    ...contributions.map(({ entry, origin, active = true }) => {
-      return {
-        entry,
-        origin,
-        contributed: true,
-        applied: active,
-      };
-    }),
+    ...contributions.map(
+      ({ entry, origin, active = true, standing = false }) => {
+        return {
+          entry,
+          origin,
+          contributed: !standing,
+          applied: active,
+        };
+      },
+    ),
   ];
 
   const shipped = await listShipped([
@@ -210,5 +239,17 @@ export async function createInstructionRegistry({
     );
   }
 
-  return registry;
+  const ruleReadings = collectRuleReadings(registry);
+
+  return registry.map((instruction) => {
+    const { entry } = instruction;
+
+    return {
+      ...instruction,
+      readings: {
+        ...ruleReadings.get(getBody(entry)),
+        ...entry.readings,
+      },
+    };
+  });
 }

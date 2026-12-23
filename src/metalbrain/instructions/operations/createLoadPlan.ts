@@ -50,7 +50,7 @@ function toNeed(
 /**
  * What each reader of a harness loads: the files the harness loads by itself,
  * then the documents and rules their texts name and their entries' `readings`
- * value, read from the installed files.
+ * and the rules' `readers` value, read from the installed files.
  */
 export async function createLoadPlan({
   filesystem,
@@ -84,9 +84,9 @@ export async function createLoadPlan({
 
   const entries = new Map<string, InstructionReadings>();
 
-  for (const { entry, reference } of instructions) {
+  for (const { entry, reference, readings } of instructions) {
     if (entry.kind !== "agent" || entry.body === undefined) {
-      entries.set(reference, entry.readings ?? {});
+      entries.set(reference, readings);
     }
   }
 

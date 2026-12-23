@@ -20,6 +20,7 @@ import {
 } from "#metalbrain/instructions/constants";
 import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import { gitDirectory } from "#tools/git/constants";
+import type { InstructionEntry } from "#metalbrain/instructions";
 import type { HookRoots } from "#metalbrain/runtimes";
 import type { PackageSource } from "#nexus/extensions";
 import type { File } from "#types";
@@ -108,7 +109,72 @@ export const instructionEntry: StandardSchemaV1 = looseObject({
   description: optional(string()),
   body: optional(string()),
   readings: optional(record(string(), picklist(readNeeds))),
+  readers: optional(record(string(), picklist(readNeeds))),
 });
+
+/**
+ * The instruction entries on engrenage's tools and AUAUST's code conventions.
+ */
+export const engrenageInstructions = freeze([
+  {
+    kind: "section",
+    name: "environment",
+    category: "workflow",
+    default: true,
+  },
+  {
+    kind: "section",
+    name: "auaust-libraries",
+    category: "tools-dependencies",
+    default: true,
+  },
+  {
+    kind: "section",
+    name: "verification",
+    category: "workflow",
+    default: true,
+  },
+  {
+    kind: "rule",
+    name: "changesets",
+    category: "tools-dependencies",
+    paths: [".changeset/**"],
+  },
+  {
+    kind: "rule",
+    name: "typescript",
+    category: "coding-style",
+    default: true,
+    paths: ["**/*.ts", "**/*.tsx"],
+    readers: {
+      "skills/debugging": "always",
+      "skills/implement": "always",
+      "skills/merging": "always",
+    },
+  },
+  {
+    kind: "rule",
+    name: "code-style",
+    category: "coding-style",
+    paths: ["**/*.ts"],
+    readers: {
+      "skills/debugging": "always",
+      "skills/implement": "always",
+      "skills/merging": "always",
+    },
+  },
+  {
+    kind: "rule",
+    name: "prefer-toolkit",
+    category: "tools-dependencies",
+    paths: ["**/*.ts"],
+    readers: {
+      "skills/debugging": "always",
+      "skills/implement": "always",
+      "skills/merging": "always",
+    },
+  },
+] as const satisfies readonly InstructionEntry[]);
 
 /**
  * Command installing a default agent rule, given its name.

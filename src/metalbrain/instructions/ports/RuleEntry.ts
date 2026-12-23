@@ -1,4 +1,5 @@
 import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata.ts";
+import type { ReadNeed } from "#metalbrain/instructions/types";
 
 /**
  * A rule file of the instruction registry.
@@ -13,4 +14,11 @@ export interface RuleEntry extends InstructionMetadata {
    * to every file without them.
    */
   readonly paths?: readonly string[];
+  /**
+   * Each entry whose readers read the rule, by its path under a metalbrain
+   * directory without `.md`, such as `skills/implement`, with when they read
+   * it: it counts as in that entry's `readings`, which prevail where they
+   * value the rule too.
+   */
+  readonly readers?: Readonly<Record<string, ReadNeed>>;
 }

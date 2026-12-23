@@ -2,23 +2,10 @@ import { freeze } from "@auaust/toolkit/object";
 
 import type { SkillEntry } from "#metalbrain/instructions/ports";
 
-const codeRules = freeze({
-  "rules/structure": "always",
-  "rules/debt": "always",
-  "rules/typescript": "always",
-  "rules/code-style": "always",
-  "rules/prefer-toolkit": "always",
-} as const);
-
 const analysisMethod = freeze({
   "shared/analysis": "always",
   "shared/request-analysis": "always",
   "shared/foreign-checkouts": "condition",
-} as const);
-
-const designCriteria = freeze({
-  "rules/structure": "condition",
-  "shared/compatibility": "condition",
 } as const);
 
 export const builtInSkills = freeze([
@@ -29,7 +16,7 @@ export const builtInSkills = freeze([
     invocation: "explicit",
     readings: {
       ...analysisMethod,
-      ...designCriteria,
+      "shared/compatibility": "condition",
       "rules/issues": "condition",
       "shared/architecture-review": "condition",
       "shared/dispatching": "condition",
@@ -54,7 +41,7 @@ export const builtInSkills = freeze([
     invocation: "explicit",
     readings: {
       ...analysisMethod,
-      ...designCriteria,
+      "shared/compatibility": "condition",
       "skills/analysis/main-session": "sessions",
       "shared/dispatching": "condition",
       "rules/issues": "condition",
@@ -67,8 +54,8 @@ export const builtInSkills = freeze([
     invocation: "explicit",
     readings: {
       ...analysisMethod,
-      ...designCriteria,
-      ...codeRules,
+      "shared/compatibility": "condition",
+      "rules/debt": "always",
       "rules/issues": "always",
       "skills/debugging/main-session": "sessions",
       "shared/dispatching": "condition",
@@ -81,8 +68,8 @@ export const builtInSkills = freeze([
     category: "workflow",
     invocation: "explicit",
     readings: {
-      ...designCriteria,
-      ...codeRules,
+      "shared/compatibility": "condition",
+      "rules/debt": "always",
       "shared/request-analysis": "always",
       "shared/foreign-checkouts": "condition",
     },

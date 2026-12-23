@@ -260,6 +260,9 @@ taps:
   - {id: FR-7c38b3, at: 2026-12-23T22:22:12Z, note: zsh expands unquoted ==== separators}
   - {id: FR-98ed18, at: 2026-12-23T22:27:31Z, note: zsh expands unquoted --include globs}
   - {id: FR-da01ad, at: 2026-12-23T22:39:31Z, note: gh issue view refused}
+  - {id: FR-b551a3, at: 2026-12-23T22:47:06Z, note: zsh expands an unquoted word starting with an equals sign}
+  - {id: FR-98ed18, at: 2026-12-23T23:04:33Z, note: "git and plain grep, twice in one call"}
+  - {id: FR-3723a9, at: 2026-12-23T23:04:36Z, note: a consent quoting its full question takes 32 of the 40 words}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

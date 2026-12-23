@@ -10,8 +10,14 @@ async function check(
   {
     body,
     readings,
+    readers,
     active = true,
-  }: { body: string; readings?: Record<string, string>; active?: boolean },
+  }: {
+    body: string;
+    readings?: Record<string, string>;
+    readers?: Record<string, string>;
+    active?: boolean;
+  },
 ) {
   const entry = {
     kind: "skill",
@@ -20,20 +26,29 @@ async function check(
     ...(readings !== undefined && { readings }),
   };
 
+  const rule = {
+    kind: "rule",
+    name: "terms",
+    category: "fixture",
+    ...(readers !== undefined && { readers }),
+  };
+
   const project = createTemporaryProject({
     "package.json": '{"type":"module"}',
     "engrenage.config.ts": `export default {
       agents: { preferred: ["claude"] },
       ${active ? "" : "github: { planning: false },"}
-      extensions: [{ name: "fixture", ${active ? "" : 'when: { config: "github.planning" },'} root: new URL("./${directory}/", import.meta.url), contributes: { "agents.instructions": [${JSON.stringify(entry)}] } }],
+      extensions: [{ name: "fixture", ${active ? "" : 'when: { config: "github.planning" },'} root: new URL("./${directory}/", import.meta.url), contributes: { "agents.instructions": ${JSON.stringify([entry, rule])} } }],
     };`,
     [`${directory}/package.json`]: JSON.stringify({
       name: "@fixtures/instructions",
       exports: {
         "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
+        "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
       },
     }),
     [`${directory}/metalbrain/skills/guide.md`]: `---\ntitle: Guide\ndescription: Guides.\n---\n\n${body}\n`,
+    [`${directory}/metalbrain/rules/terms.md`]: "---\ntitle: Terms\ndescription: Terms.\n---\n\nTerms.\n",
     [`${directory}/metalbrain/skills/guide/steps.md`]: "Steps.\n",
   });
 
@@ -81,6 +96,33 @@ describe("checkReadings", () => {
       }),
     ).resolves.toBeUndefined();
   });
+
+  test("accepts a link to a rule naming the entry among its readers", async () => {
+    const body = "Read `.claude/rules/terms.md`.";
+
+    await expect(check(owned, { body })).rejects.toThrow(
+      /skills\/guide\.md: rules\/terms: linked/u,
+    );
+
+    await expect(
+      check(owned, {
+        body,
+        readers: { "skills/guide": "condition" },
+      }),
+    ).resolves.toBeUndefined();
+  });
+
+  test.each(["skills/absent", "agents/worker"])(
+    "fails on a rule naming %s, which holds no readings of its own, as a reader",
+    async (reader) => {
+      await expect(
+        check(owned, {
+          body: "Guide.",
+          readers: { [reader]: "always" },
+        }),
+      ).rejects.toThrow(`rules/terms.md: ${reader}: a reader`);
+    },
+  );
 
   test("fails on a declared document nothing links and on an unknown rule", async () => {
     await expect(

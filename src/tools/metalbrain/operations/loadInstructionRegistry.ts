@@ -6,6 +6,7 @@ import {
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { LoadedConfig } from "#project/config";
 
 async function buildRegistry(
@@ -19,6 +20,8 @@ async function buildRegistry(
   ]);
 
   const activeExtensions = new Set(applied.map(({ extension }) => extension));
+
+  const { root: ownRoot } = resolveMetalbrainPackage();
 
   const registered = registry.registered("agents.instructions");
 
@@ -55,6 +58,9 @@ async function buildRegistry(
         entry,
         origin: extension.root,
         active,
+        standing: (
+          extension.when === undefined && extension.root.href === ownRoot.href
+        ),
       },
     ];
   });

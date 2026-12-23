@@ -22,11 +22,6 @@ const analysisMethod = freeze({
   "shared/foreign-checkouts": "condition",
 } as const);
 
-const designCriteria = freeze({
-  "rules/structure": "condition",
-  "shared/compatibility": "condition",
-} as const);
-
 /**
  * The instruction entries of planning, which its host contributes to the
  * instruction registry, inactive while the project does not plan.
@@ -51,7 +46,7 @@ export const planningInstructions = freeze([
     category: "workflow",
     readings: {
       ...analysisMethod,
-      ...designCriteria,
+      "shared/compatibility": "condition",
       "rules/issues": "always",
       "rules/issue-drafts": "always",
       "rules/word-caps": "always",
@@ -83,7 +78,7 @@ export const planningInstructions = freeze([
     invocation: "explicit",
     readings: {
       ...analysisMethod,
-      ...designCriteria,
+      "shared/compatibility": "condition",
       "rules/issues": "condition",
       "shared/issue-tree": "condition",
       "shared/architecture-review": "condition",
@@ -95,12 +90,8 @@ export const planningInstructions = freeze([
     category: "workflow",
     invocation: "explicit",
     readings: {
-      ...designCriteria,
-      "rules/structure": "always",
+      "shared/compatibility": "condition",
       "rules/debt": "always",
-      "rules/typescript": "always",
-      "rules/code-style": "always",
-      "rules/prefer-toolkit": "always",
       "shared/review": "always",
     },
   },

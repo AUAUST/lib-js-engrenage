@@ -25,10 +25,10 @@ const body = reference(
   `# Analysis\n\nRead \`${installedMethod}\` and \`${installedMainSession}\`.\n\n## Method\n\nThree more words.`,
 );
 
-async function plan(files: Record<string, string> = {}) {
+async function plan(files: Record<string, string> = {}, extensions = "[]") {
   const project = createTemporaryProject({
     "package.json": '{"name":"project","type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+    "engrenage.config.ts": `export default { agents: { preferred: ["claude"] }, extensions: ${extensions} };`,
     "AGENTS.md": `Own words here.\n\n${reference(
       `${engrenage}/sections/analysis.md`,
       "## Analysis\n\nFollow `.claude/shared/request-analysis.md`.",
@@ -157,6 +157,37 @@ describe("loadLoadPlans", () => {
         need: "always",
       },
     ]);
+  });
+
+  test("loads a contributed rule with the need it states for a reader of another package", async () => {
+    const terms = "@fixtures/instructions/metalbrain/rules/terms.md";
+
+    async function listNeeds(need: string) {
+      const loads = await plan(
+        {
+          "shared/package.json": JSON.stringify({
+            name: "@fixtures/instructions",
+            exports: { "./metalbrain/rules/*.md": "./*.md" },
+          }),
+          "shared/terms.md": "---\ntitle: Terms\ndescription: Terms.\n---\n\nTerms.\n",
+          ".claude/rules/terms.md": `---\npaths: [legal/**]\n---\n\n${reference(terms, "Terms.")}`,
+          ".claude/skills/analysis/SKILL.md": reference(
+            `${engrenage}/skills/analysis.md`,
+            "Read `.claude/rules/terms.md`.",
+          ),
+        },
+        `[{ name: "fixture", root: new URL("./shared/", import.meta.url), contributes: { "agents.instructions": [{ kind: "rule", name: "terms", category: "fixture", readers: { "skills/analysis": "${need}" } }] } }]`,
+      );
+
+      return loads
+        .filter(({ activation, source }) => {
+          return activation.kind === "skill" && source === terms;
+        })
+        .map((load) => load.need);
+    }
+
+    expect(await listNeeds("always")).toEqual(["always"]);
+    expect(await listNeeds("condition")).toEqual(["condition"]);
   });
 
   test("loads a handwritten agent's preloaded skills at its start, their links on a condition", async () => {

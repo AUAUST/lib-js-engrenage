@@ -68,12 +68,6 @@ export const builtInInstructions = freeze([
   },
   {
     kind: "section",
-    name: "environment",
-    category: "workflow",
-    default: true,
-  },
-  {
-    kind: "section",
     name: "shell",
     category: "workflow",
     default: true,
@@ -88,24 +82,6 @@ export const builtInInstructions = freeze([
     kind: "section",
     name: "backlog",
     category: "workflow",
-  },
-  {
-    kind: "section",
-    name: "auaust-libraries",
-    category: "tools-dependencies",
-    default: true,
-  },
-  {
-    kind: "section",
-    name: "verification",
-    category: "workflow",
-    default: true,
-  },
-  {
-    kind: "rule",
-    name: "changesets",
-    category: "tools-dependencies",
-    paths: [".changeset/**"],
   },
   {
     kind: "rule",
@@ -141,26 +117,6 @@ export const builtInInstructions = freeze([
   },
   {
     kind: "rule",
-    name: "structure",
-    category: "coding-style",
-    default: true,
-    paths: codePaths,
-  },
-  {
-    kind: "rule",
-    name: "typescript",
-    category: "coding-style",
-    default: true,
-    paths: ["**/*.ts", "**/*.tsx"],
-  },
-  {
-    kind: "rule",
-    name: "code-style",
-    category: "coding-style",
-    paths: ["**/*.ts"],
-  },
-  {
-    kind: "rule",
     name: "agent-records",
     category: "workflow",
     default: true,
@@ -184,12 +140,6 @@ export const builtInInstructions = freeze([
     kind: "rule",
     name: "no-attribution",
     category: "workflow",
-  },
-  {
-    kind: "rule",
-    name: "prefer-toolkit",
-    category: "tools-dependencies",
-    paths: ["**/*.ts"],
   },
   {
     kind: "rule",

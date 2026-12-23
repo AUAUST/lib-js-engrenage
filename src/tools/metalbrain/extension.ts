@@ -4,6 +4,7 @@ import {
   agentsPackageSource,
   agentsTarget,
   compassFiller,
+  engrenageInstructions,
   instructionEntry,
   recordFiles,
   rulesDirectory,
@@ -22,7 +23,7 @@ import type { File } from "#types";
  * Owns the `agents` config key and slots, the `debt` line marker, the instruction
  * and record files, the generated rules, the stats directory, the word caps and
  * the `reference` directive filling instruction files. Syncs and checks agent
- * files, and contributes the `@compass` filler.
+ * files, and contributes the `@compass` filler and engrenage's own instructions.
  */
 export default {
   name: "@auaust/metalbrain",
@@ -142,6 +143,7 @@ export default {
     },
   },
   contributes: {
+    "agents.instructions": engrenageInstructions,
     "agents.fillers": [
       {
         name: compassFiller,

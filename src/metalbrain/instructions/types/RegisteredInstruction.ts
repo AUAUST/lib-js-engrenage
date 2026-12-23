@@ -1,4 +1,5 @@
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type { InstructionReadings } from "#metalbrain/instructions/types/InstructionReadings.ts";
 import type { File } from "#types";
 
 /**
@@ -25,7 +26,13 @@ export interface RegisteredInstruction<
    */
   readonly active: boolean;
   /**
-   * Whether a host contributed the entry.
+   * What the entry's readers read beyond its body: its `readings` and the rules
+   * naming it in their `readers`.
+   */
+  readonly readings: InstructionReadings;
+  /**
+   * Whether a host contributed the entry, those it registers in every
+   * project aside.
    */
   readonly contributed: boolean;
 }

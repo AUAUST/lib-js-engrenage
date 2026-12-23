@@ -38,10 +38,10 @@ function toPath(directory: string, file: string): string {
 }
 
 /**
- * Finds where the `readings` of the entries whose body the project holds and what
- * their source texts link disagree: a linked document or rule `readings` lacks,
- * a document nothing links, an unknown rule. Conditional blocks count whether or
- * not the project keeps them.
+ * Finds where the `readings` of the entries whose body the project holds and
+ * what their source texts link disagree: a linked document or rule `readings`
+ * lacks, a document nothing links, an unknown rule; and each unknown reader a
+ * rule names. Conditional blocks always count.
  */
 export async function findReadingViolations({
   instructions,
@@ -64,6 +64,8 @@ export async function findReadingViolations({
 
   const registered = new Set<string>();
 
+  const reading = new Set<string>();
+
   for (const { name, body } of await getSharedFiles(fragments)) {
     documents.set(toPath(sharedFilesKind, name), { body });
   }
@@ -72,6 +74,10 @@ export async function findReadingViolations({
     const path = `${instructionDirectories[entry.kind]}/${entry.name}`;
 
     registered.add(path);
+
+    if (entry.kind !== "agent" || entry.body === undefined) {
+      reading.add(path);
+    }
 
     if (entry.kind !== "skill") {
       continue;
@@ -155,6 +161,7 @@ export async function findReadingViolations({
     source,
     reference,
     active,
+    readings: valued,
   }: RegisteredInstruction): Promise<readonly string[]> {
     if (
       !active ||
@@ -173,7 +180,7 @@ export async function findReadingViolations({
       linked,
     );
 
-    const readings = keys(entry.readings ?? {});
+    const readings = keys(valued);
 
     function describe(paths: readonly string[], problem: string) {
       return paths.map((path) => `${reference}: ${path}: ${problem}`);
@@ -184,7 +191,13 @@ export async function findReadingViolations({
       (path) => path.startsWith(`${instructionDirectories.rule}/`),
     );
 
+    const readers = entry.kind === "rule" ? keys(entry.readers ?? {}) : [];
+
     return [
+      ...describe(
+        readers.filter((path) => !reading.has(path)),
+        "a reader named by its entry's readers, which no entry with readings of its own registers",
+      ),
       ...describe(
         [...linked].filter((path) => !readings.includes(path)),
         "linked by the text, missing from its entry's readings",

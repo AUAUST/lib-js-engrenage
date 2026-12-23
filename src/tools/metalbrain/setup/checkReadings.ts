@@ -10,7 +10,8 @@ import type { LoadedConfig } from "#project/config";
  * against what their source texts link.
  *
  * @throws {Error} A text links a document or rule its entry's `readings` lacks,
- * or `readings` names a document nothing links or an unknown rule.
+ * `readings` names a document nothing links or an unknown rule, or a rule's
+ * `readers` an unknown reader.
  */
 export async function checkReadings(config: LoadedConfig): Promise<void> {
   const {
@@ -26,7 +27,7 @@ export async function checkReadings(config: LoadedConfig): Promise<void> {
   }
 
   throwViolations(
-    "Instruction entries misstate what their readers read; value each document and rule in the entry's readings:",
+    "Instruction entries misstate what their readers read; value each document and rule in the entry's readings, each reader of a rule in its readers:",
     await findReadingViolations({
       instructions,
       fragments,
