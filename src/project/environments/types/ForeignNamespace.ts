@@ -5,6 +5,10 @@ import type { Directories, Globs } from "#types";
  * toolchain's project.
  */
 export interface ForeignNamespace {
+  /**
+   * The namespace ID: its name, prefixed by its scope outside the root.
+   */
+  readonly id: string;
   readonly name: string;
   /**
    * The root-relative directory of the scope placing it, `.` for the root.

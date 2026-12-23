@@ -43,13 +43,13 @@ function listGlobalRoles(
 }
 
 export function renderNamespaceMap({
-  name,
+  id,
   namespace,
   roles,
   directoryRoles,
   aliases,
 }: {
-  name: string;
+  id: string;
   namespace: NamespaceStructure;
   roles: ResolvedRoles | undefined;
   directoryRoles: ReadonlyMap<Directory, ResolvedRoles>;
@@ -72,6 +72,7 @@ export function renderNamespaceMap({
 
   const tree = renderDenseEntry(
     createStructureTree({
+      id,
       namespace,
       aliases,
       globalRoles,
@@ -79,7 +80,7 @@ export function renderNamespaceMap({
   );
 
   return assemble(
-    [`# Project map: ${name}`, ""],
+    [`# Project map: ${id}`, ""],
     namespace.strictness === "loose" && [
       "Strictness: loose, unclassified directories are plain domains.",
       "",

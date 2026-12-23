@@ -18,9 +18,9 @@ export interface AgentRuleGenerator<Host>
       ) => Promise<readonly (DirectoryDescription | GeneratedRule)[]>
     > {
   /**
-   * Rule files the generator owns in the rules directory: `<name>.md` and
-   * `<name>/*.md`. Sync removes those it no longer returns and fails on a
-   * rule outside them.
+   * Rule files the generator owns in the rules directory: `<name>.md` and those
+   * at any depth below `<name>/`. Sync removes those it no longer returns and
+   * fails on a rule outside them.
    */
   readonly name: string;
 }

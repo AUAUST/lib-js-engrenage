@@ -348,35 +348,35 @@ export default {
     "environments": [
       {
         name: "src",
-        title: "the src environment's files",
+        title: "the src namespace's files",
       },
       {
         name: "tests",
-        title: "the tests environment's files",
+        title: "the tests namespace's files",
       },
       {
         name: "bin",
-        title: "the bin environment's files",
+        title: "the bin namespace's files",
       },
       {
         name: "scripts",
-        title: "the scripts environment's files",
+        title: "the scripts namespace's files",
       },
       {
         name: "tooling",
-        title: "the tooling environment's files",
+        title: "the tooling namespace's files",
       },
       {
         name: "data",
-        title: "the data environment's files",
+        title: "the data namespace's files",
       },
       {
         name: "static",
-        title: "the static environment's files",
+        title: "the static namespace's files",
       },
       {
         name: "reference",
-        title: "the reference environment's files",
+        title: "the reference namespace's files",
       },
     ],
   },

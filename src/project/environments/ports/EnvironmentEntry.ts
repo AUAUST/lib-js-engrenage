@@ -20,7 +20,8 @@ export interface EnvironmentEntry extends EntryShape {
    */
   readonly preset?: string;
   /**
-   * Describes the environment's files as an import category in the project map.
+   * Describes the files of the environment's top-level namespace as an import
+   * category in the project map.
    */
   readonly title: string;
   /**

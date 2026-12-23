@@ -45,11 +45,11 @@ The matrix states top-level namespace grants; domain and role boundaries still a
 | --- | --- |
 | `public-entries` | the package name and its subpaths |
 | `internal-aliases` | `#…` aliases into `src` |
-| `tests` | the tests environment's files |
-| `bin` | the bin environment's files |
-| `scripts` | the scripts environment's files |
-| `tooling` | the tooling environment's files |
-| `data` | the data environment's files |
+| `tests` | the tests namespace's files |
+| `bin` | the bin namespace's files |
+| `scripts` | the scripts namespace's files |
+| `tooling` | the tooling namespace's files |
+| `data` | the data namespace's files |
 | `dist-artefacts` | the build output |
 
 | from / to | public-entries | internal-aliases | tests | bin | scripts | tooling | data | dist-artefacts | map |

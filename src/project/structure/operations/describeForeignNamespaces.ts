@@ -1,4 +1,4 @@
-import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
+import { flatMap, map } from "@auaust/toolkit/array";
 
 import { formatMarkdownTable } from "#foundation/markdown";
 import {
@@ -16,40 +16,27 @@ function formatCodeList(values: readonly string[]): string {
 
 async function renderForeignMap(
   config: LoadedConfig,
-  name: string,
-  placed: readonly ForeignNamespace[],
+  { id, scope, dirs, languages }: ForeignNamespace,
 ): Promise<string> {
-  const scoped = await Promise.all(
-    placed.map(async ({ scope, languages }) => {
-      const contributions = await config.context.registry.contributions(
-        "languages.toolchains",
-        await config.context.scope(scope),
-      );
-
-      return flatMap(contributions, ({ entry }) => {
-        return languages.includes(entry.language)
-          ? [
-              [
-                `\`${entry.language}\``,
-                toolchainNeeds[entry.need],
-                `\`pnpm engrenage ${entry.command}\``,
-              ] as const,
-            ]
-          : [];
-      });
-    }),
+  const contributions = await config.context.registry.contributions(
+    "languages.toolchains",
+    await config.context.scope(scope),
   );
 
-  const rows = scoped.flat();
-
-  const languages = toDeduplicated(
-    flatMap(placed, (namespace) => namespace.languages),
-  );
-
-  const dirs = toDeduplicated(flatMap(placed, (namespace) => namespace.dirs));
+  const rows = flatMap(contributions, ({ entry }) => {
+    return languages.includes(entry.language)
+      ? [
+          [
+            `\`${entry.language}\``,
+            toolchainNeeds[entry.need],
+            `\`pnpm engrenage ${entry.command}\``,
+          ] as const,
+        ]
+      : [];
+  });
 
   return [
-    `# Project map: ${name}`,
+    `# Project map: ${id}`,
     "",
     languages.length === 0
       ? "Another toolchain's project, declaring no language."
@@ -66,24 +53,19 @@ async function renderForeignMap(
 }
 
 /**
- * Describes each active foreign namespace, those of one name together:
- * its languages and, when the `languages.toolchains` contributions active
- * in its scope list engrenage commands for them, those commands and the
- * directories they run from.
+ * Describes each active foreign namespace of every scope: its languages and, when
+ * the `languages.toolchains` contributions active in its scope list engrenage
+ * commands for them, those commands and the directories they run from.
  */
 export async function describeForeignNamespaces(
   config: LoadedConfig,
 ): Promise<readonly DirectoryDescription[]> {
-  const named = Map.groupBy(await listForeignNamespaces(config), ({ name }) => {
-    return name;
-  });
-
   return Promise.all(
-    map([...named], async ([name, placed]) => {
+    map(await listForeignNamespaces(config), async (namespace) => {
       return {
-        name: `${projectMapRule}/${name}`,
-        paths: flatMap(placed, ({ globs }) => globs),
-        text: await renderForeignMap(config, name, placed),
+        name: `${projectMapRule}/${namespace.id}`,
+        paths: namespace.globs,
+        text: await renderForeignMap(config, namespace),
       };
     }),
   );

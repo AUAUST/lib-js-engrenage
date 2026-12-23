@@ -574,3 +574,8 @@ entries:
     happened: read some thirty structure files in full before the first edit, reaching the token ceiling
     expected: search and line ranges for what the next edit needs
     created: 2026-12-23T12:44:15Z
+  - id: IL-dd0990
+    subject: reading an issue through gh
+    happened: ran gh issue view, refused by a hook
+    expected: planning issue read from the start
+    created: 2026-12-23T13:53:57Z

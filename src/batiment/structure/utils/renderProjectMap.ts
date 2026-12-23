@@ -6,6 +6,7 @@ import {
   type NamespaceInstance,
   type ScopeTree,
 } from "#batiment/scopes";
+import { rootScope } from "#batiment/scopes/constants";
 import {
   importCategories,
   importRelations,
@@ -33,15 +34,18 @@ function renderCell(
   name: string,
   category: ImportCategory,
   grants: ImportGrants,
-  testNamespaces: readonly string[],
+  { tests, workspaces }: Record<"tests" | "workspaces", readonly string[]>,
 ): string {
-  const forbidden = grants.namespaces[name]?.includes(category) === true;
+  const forbidden = (
+    grants.namespaces[name]?.includes(category) === true ||
+    (category === "dist-artefacts" && workspaces.includes(name))
+  );
 
   if (forbidden) {
     return "never";
   }
 
-  if (testNamespaces.includes(name)) {
+  if (tests.includes(name)) {
     const variants = values(grants.variants).map((categories) => {
       return categories?.includes(category) === true;
     });
@@ -119,6 +123,10 @@ export function renderProjectMap({
 
   const testNamespaces = namespaces
     .filter(({ kind }) => kind.variants !== undefined)
+    .map(({ id }) => id);
+
+  const workspaceNamespaces = namespaces
+    .filter(({ scope }) => scope !== rootScope)
     .map(({ id }) => id);
 
   const variants = new Map(
@@ -204,7 +212,10 @@ export function renderProjectMap({
     `| --- |${columns.map(() => " --- |").join("")} --- |`,
     ...mapped.map((name) => {
       const cells = columns.map((category) => {
-        return renderCell(name, category, grants, testNamespaces);
+        return renderCell(name, category, grants, {
+          tests: testNamespaces,
+          workspaces: workspaceNamespaces,
+        });
       });
 
       return `| ${code(name)} | ${cells.join(" | ")} | ${code(`${directory}/${name}.md`)} |`;

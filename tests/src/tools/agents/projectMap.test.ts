@@ -8,6 +8,7 @@ import { components, createRolePreset, entry } from "@auaust/engrenage/roles";
 
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createWorkspaceProject } from "#tests/helpers/createWorkspaceProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const handlers = createRolePreset({
@@ -314,6 +315,60 @@ describe("project map", () => {
       expect(never).toContain("`tooling`");
     },
   );
+
+  test("maps each workspace's top-level namespaces and their rights", async () => {
+    const project = createWorkspaceProject({
+      "engrenage.config.ts": `export default {
+        preset: "library",
+        agents: { preferred: ["claude"] },
+        workspaces: { globs: { theme: { name: "${workspacePlaceholder}" } } },
+      };`,
+      "theme/src/cart/index.ts": "",
+      "theme/src/cart/.domain.json": '{ "purpose": "The cart." }',
+      "theme/src/ui/button/index.ts": "",
+      "theme/data/.namespace.json": '{ "kind": "foreign", "purpose": "Builds the fonts." }',
+      "theme/data/build.py": "",
+    });
+
+    await syncProject(project);
+
+    const map = project.read(".claude/rules/project-map/theme/src.md");
+
+    expect(map).toMatch(/^---\npaths:\n {2}- theme\/src\/\*\*\n---\n/u);
+    expect(map).toContain("# Project map: theme/src");
+    expect(map).toContain("cart  The cart.");
+    expect(map).toContain("ui/");
+
+    expect(project.read(".claude/rules/project-map/theme/data.md")).toContain(
+      "# Project map: theme/data",
+    );
+
+    const overview = project.read(overviewFile);
+    const lines = overview.split("\n");
+
+    const columns = lines
+      .find((line) => line.startsWith("| from / to |"))
+      ?.split(" | ");
+
+    const cells = lines
+      .find((line) => line.endsWith("project-map/theme/src.md` |"))
+      ?.split(" | ");
+
+    const cell = (category: string) => {
+      return cells?.[columns?.indexOf(category) ?? -1];
+    };
+
+    expect(cell("public-entries")).toBe("yes");
+    expect(cell("theme/src")).toBe("yes");
+    expect(cell("internal-aliases")).toBe("never");
+    expect(cell("dist-artefacts")).toBe("never");
+
+    expect(overview).toContain(
+      "| `theme/src` | the theme/src namespace's files |",
+    );
+
+    expect(overview).toContain("  - theme/src/**");
+  });
 
   test("renders each environment's and workspace's purpose", async () => {
     const project = createTemporaryProject({

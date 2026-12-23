@@ -1,6 +1,7 @@
 import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, freeze, fromEntries } from "@auaust/toolkit/object";
 
+import { getNamespaceId } from "#batiment/scopes";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
 import type { ConfigResolver } from "#project/config";
 import type { ForeignNamespace } from "#project/environments/types";
@@ -49,6 +50,7 @@ export async function listForeignNamespaces(
           : [];
 
         return freeze({
+          id: getNamespaceId(scope, name),
           name,
           scope,
           dirs: namespace.dirs,

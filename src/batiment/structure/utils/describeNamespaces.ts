@@ -14,9 +14,9 @@ import type {
 import type { Directory, Globs } from "#types";
 
 /**
- * Describes the structured namespaces, if any: an overview named `name`,
- * opening with `notice`, then each namespace's map, which the overview links in
- * `directory` by its name with `.md`.
+ * Describes every scope's structured namespaces, if any, inputs keyed by
+ * namespace ID: an overview named `name`, then each one's map, which the overview
+ * links in `directory`.
  */
 export function describeNamespaces({
   name,
@@ -54,7 +54,7 @@ export function describeNamespaces({
           name: `${name}/${id}`,
           paths: paths[id] ?? [],
           text: renderNamespaceMap({
-            name: id,
+            id,
             namespace,
             roles: roles[id],
             directoryRoles: directoryRoles[id] ?? new Map(),
