@@ -1,4 +1,5 @@
 // @barrel setup
+export { createEntryTestStep } from "#tools/vitest/setup/createEntryTestStep.ts";
 export { createVitestConfigStep } from "#tools/vitest/setup/createVitestConfigStep.ts";
 export { createVitestCoverageStep } from "#tools/vitest/setup/createVitestCoverageStep.ts";
 export { createVitestStep } from "#tools/vitest/setup/createVitestStep.ts";

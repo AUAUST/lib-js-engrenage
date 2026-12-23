@@ -2,6 +2,7 @@ purpose: Init steps and their step context.
 taps:
   - {id: BL-440f94, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
   - {id: BL-f3428c, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
+  - {id: BL-f3428c, at: 2026-12-23T05:37:22Z, note: Libraries now get tests with a first test; other declared environments still get nothing}
 entries:
   - id: BL-0185e8
     title: Step context overrides desync and cannot clear keys
@@ -55,3 +56,27 @@ entries:
     leads:
       - Seen setting up extendo with 0.30.1, 2026-12-22
     created: 2026-12-22T02:08:14Z
+  - id: BL-e5fc1b
+    title: init --yes makes an unscoped library public
+    sites:
+      - src/workflows/init/setup/createConfigFileStep.ts
+    why: A private library must be scoped, so the default follows the name
+    want: Libraries start private, or init asks for a scope
+    facts:
+      - "sync fails a private unscoped library: tests/bin/engrenage/init.test.src.ts"
+    created: 2026-12-23T05:37:13Z
+  - id: BL-9a84ce
+    title: No init step queues an interactive command any more
+    sites:
+      - src/project/steps/types/Invocation.ts
+      - bin/engrenage/actions/init.ts
+    why: The changesets step was the only user; extensions may still queue one
+    want: Drop Invocation.interactive or name a user
+    created: 2026-12-23T05:37:16Z
+  - id: BL-b3576a
+    title: A library set up without an origin remote fails lint on repository
+    sites:
+      - src/tools/github/setup/createRepositoryStep.ts
+    why: Nothing names the repository, and package-json/require-repository fails until init reruns with an origin
+    want: Init or the lint rule covers a repository with no remote yet
+    created: 2026-12-23T05:37:19Z

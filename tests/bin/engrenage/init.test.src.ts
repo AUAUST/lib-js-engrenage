@@ -20,6 +20,7 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -54,6 +55,11 @@ function createProject(files: Record<string, string>) {
   const project = createTemporaryProject(files);
 
   linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
+
+  linkPackage(
+    "@changesets/cli",
+    project.resolve("node_modules/@changesets/cli"),
+  );
 
   mockCwd(project.root);
 
@@ -301,7 +307,11 @@ describe("engrenage init", () => {
 
     expect(project.read("lefthook.yml")).toContain("$CLAUDECODE");
 
-    expect(printed()).toContain("Run pnpm changeset init to finish the setup.");
+    expect(JSON.parse(project.read(".changeset/config.json"))).toMatchObject({
+      baseBranch: "main",
+      changelog: "@auaust/engrenage/changesets/changelog",
+      access: "restricted",
+    });
 
     expect(project.read("pnpm-workspace.yaml")).toBe(
       'allowBuilds:\n  "esbuild": true\n  "lefthook": false\n  "unrs-resolver": true\nminimumReleaseAgeExclude:\n  - "@auaust/*"\nverifyDepsBeforeRun: error\n',
@@ -443,7 +453,11 @@ describe("engrenage init", () => {
 
       mockCwd(project.root);
 
-      respond.mockImplementation(({ args }) => {
+      respond.mockImplementation(({ command, args }) => {
+        if (command === "git") {
+          return { stdout: "git@github.com:owner/library.git\n" };
+        }
+
         if (args[0] === "init") {
           project.write("package.json", '{\n  "type": "module"\n}\n');
         }
@@ -458,6 +472,11 @@ describe("engrenage init", () => {
           });
 
           linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
+
+          linkPackage(
+            "@changesets/cli",
+            project.resolve("node_modules/@changesets/cli"),
+          );
         }
 
         return {};
@@ -467,7 +486,9 @@ describe("engrenage init", () => {
 
       const name = basename(project.root);
 
-      expect(respond.mock.calls).toEqual([
+      expect(
+        respond.mock.calls.filter(([{ command }]) => command !== "git"),
+      ).toEqual([
         [
           {
             command: "pnpm",
@@ -528,7 +549,16 @@ describe("engrenage init", () => {
       expect(JSON.parse(project.read("package.json"))).toMatchObject({
         name,
         version: "0.0.0",
-        license: "GPL-3.0-only",
+        description: `The ${name} library.`,
+        repository: {
+          type: "git",
+          url: "git+https://github.com/owner/library.git",
+        },
+        exports: {
+          ".": "./dist/index.mjs",
+        },
+        sideEffects: false,
+        license: "UNLICENSED",
         scripts: {
           "build": "engrenage tsdown && engrenage typecheck:dist && engrenage vitest:dist",
           "ci:build": "pnpm run build",
@@ -536,9 +566,10 @@ describe("engrenage init", () => {
           "ci:publish": "changeset publish",
         },
         devDependencies: {
-          tsdown: manifest.peerDependencies.tsdown,
-          tsx: manifest.peerDependencies.tsx,
-          vitest: manifest.peerDependencies.vitest,
+          "@types/node": "^24.0.0",
+          "tsdown": manifest.peerDependencies.tsdown,
+          "tsx": manifest.peerDependencies.tsx,
+          "vitest": manifest.peerDependencies.vitest,
         },
       });
 
@@ -569,20 +600,35 @@ describe("engrenage init", () => {
         extends: "@auaust/engrenage/tsconfig/library.json",
         files: [],
         references: [
-          { path: "./src/tsconfig.json" },
-          { path: "./tooling/tsconfig.json" },
+          {
+            path: "./src/tsconfig.json",
+          },
+          {
+            path: "./tests/tsconfig.json",
+          },
+          {
+            path: "./tooling/tsconfig.json",
+          },
         ],
-        compilerOptions: { allowImportingTsExtensions: true, noEmit: true },
+        compilerOptions: {
+          allowImportingTsExtensions: true,
+          noEmit: true,
+          paths: { [name]: ["./src/entry.ts"] },
+        },
       });
 
-      expect(project.read("src/index.ts")).toBe("export {};\n");
+      expect(project.read("tests/src/entry.test.ts")).toContain(
+        `import * as library from "${name}";`,
+      );
+
+      expect(project.read("src/entry.ts")).toBe("export {};\n");
 
       expect(JSON.parse(project.read("src/tsconfig.json"))).toMatchObject({
         extends: "../tsconfig.json",
       });
 
       expect(existsSync(project.resolve("tests/tsconfig.dist.json"))).toBe(
-        false,
+        true,
       );
 
       messages = [];
@@ -617,7 +663,7 @@ describe("engrenage init", () => {
     },
   );
 
-  test("writes the public visibility and license of a scoped library answering public", async () => {
+  test("writes the public visibility and no license grant of a scoped library answering public", async () => {
     const project = createProject({
       "package.json": '{\n  "name": "@scope/library",\n  "type": "module"\n}\n',
     });
@@ -645,7 +691,7 @@ describe("engrenage init", () => {
 
     expect(JSON.parse(project.read("package.json"))).toMatchObject({
       name: "@scope/library",
-      license: "GPL-3.0-only",
+      license: "UNLICENSED",
       publishConfig: {
         access: "public",
       },

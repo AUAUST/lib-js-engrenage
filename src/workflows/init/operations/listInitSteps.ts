@@ -3,7 +3,7 @@ import { createPackageStep } from "#project/package";
 import { createChangesetConfigStep } from "#tools/changesets";
 import { createEslintConfigStep } from "#tools/eslint";
 import { createGitattributesStep, createGitignoreStep } from "#tools/git";
-import { createWorkflowsStep } from "#tools/github";
+import { createRepositoryStep, createWorkflowsStep } from "#tools/github";
 import { createJscpdStep } from "#tools/jscpd";
 import { createLefthookStep } from "#tools/lefthook";
 import {
@@ -18,12 +18,14 @@ import { createPnpmStep, createWorkspaceStep } from "#tools/pnpm";
 import { createPrettierignoreStep, createPrettierStep } from "#tools/prettier";
 import { createTsdownConfigStep } from "#tools/tsdown";
 import {
+  createNodeTypesStep,
   createRuntimeDataStep,
   createSourceEntryStep,
   createTypescriptStep,
 } from "#tools/typescript";
 import { createViteConfigStep } from "#tools/vite";
 import {
+  createEntryTestStep,
   createVitestConfigStep,
   createVitestCoverageStep,
   createVitestStep,
@@ -41,6 +43,7 @@ export function listInitSteps(): Step[] {
     createPreferredAgentsStep(),
     createConfigFileStep(),
     createPackageStep(),
+    createRepositoryStep(),
     createDependencyStep(),
     createWorkspaceStep(),
     createPnpmStep(),
@@ -51,8 +54,10 @@ export function listInitSteps(): Step[] {
     createViteConfigStep(),
     createVitestConfigStep(),
     createTypescriptStep(),
+    createNodeTypesStep(),
     createRuntimeDataStep(),
     createSourceEntryStep(),
+    createEntryTestStep(),
     createPrettierStep(),
     createPrettierignoreStep(),
     createGitignoreStep(),

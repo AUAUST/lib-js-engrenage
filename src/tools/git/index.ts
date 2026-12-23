@@ -52,6 +52,7 @@ export { readIgnorePatterns } from "#tools/git/operations/readIgnorePatterns.ts"
 export { readObject } from "#tools/git/operations/readObject.ts";
 export { readRenamedFiles } from "#tools/git/operations/readRenamedFiles.ts";
 export { readStagedChanges } from "#tools/git/operations/readStagedChanges.ts";
+export { resolveDiffBase } from "#tools/git/operations/resolveDiffBase.ts";
 export { runGit } from "#tools/git/operations/runGit.ts";
 export { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
 export { writeIndexTree } from "#tools/git/operations/writeIndexTree.ts";

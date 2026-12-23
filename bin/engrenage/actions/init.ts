@@ -1,6 +1,6 @@
 import { getRunContext } from "@auaust/extendo";
 import { createExecutable } from "@auaust/extendo/executables";
-import { flat } from "@auaust/toolkit/array";
+import { flat, map, toArray } from "@auaust/toolkit/array";
 
 import {
   listBlockingDiagnostics,
@@ -10,6 +10,7 @@ import { packageJsonFile } from "#constants";
 import { loadConfig, type LoadedConfig } from "#project/config";
 import {
   formatChanges,
+  formatFiles,
   reportSyncResults,
   runSync,
   settleChanges,
@@ -91,6 +92,11 @@ export default async function ({ yes }: { yes: boolean }): Promise<void> {
     return;
   }
 
+  const written = map(
+    toArray(config.context.filesystem.changes()),
+    ({ file }) => file,
+  );
+
   const filesystems = await formatChanges(config);
 
   reportSyncResults(
@@ -130,6 +136,8 @@ export default async function ({ yes }: { yes: boolean }): Promise<void> {
 
     return;
   }
+
+  await formatFiles(installed, written);
 
   const failures = await runSync(installed);
 

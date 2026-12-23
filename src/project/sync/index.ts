@@ -6,6 +6,7 @@ export type * from "#project/sync/ports";
 export { assertStateMoved } from "#project/sync/operations/assertStateMoved.ts";
 export { collectChanges } from "#project/sync/operations/collectChanges.ts";
 export { formatChanges } from "#project/sync/operations/formatChanges.ts";
+export { formatFiles } from "#project/sync/operations/formatFiles.ts";
 export { listGeneratedParts } from "#project/sync/operations/listGeneratedParts.ts";
 export { listSyncOptions } from "#project/sync/operations/listSyncOptions.ts";
 export { readGeneratedKeys } from "#project/sync/operations/readGeneratedKeys.ts";

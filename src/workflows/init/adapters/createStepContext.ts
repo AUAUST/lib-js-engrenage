@@ -109,7 +109,7 @@ export async function createStepContext({
 
   async function addDevDependency(
     name: PackageName,
-    { exact = false }: { exact?: boolean } = {},
+    { exact = false, range }: { exact?: boolean; range?: string } = {},
   ) {
     if (await hasDependency(name)) {
       return;
@@ -117,7 +117,9 @@ export async function createStepContext({
 
     await writePackageJson(
       ["devDependencies", name],
-      exact ? resolveExactVersion(name) : resolveDependencyRange(name),
+      exact
+        ? resolveExactVersion(name)
+        : (range ?? resolveDependencyRange(name)),
     );
 
     installs = true;

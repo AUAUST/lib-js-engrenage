@@ -1,6 +1,7 @@
 import { toArray } from "@auaust/toolkit/array";
 import { concat, unique } from "@auaust/toolkit/iterable";
 
+import { resolveDiffBase } from "#tools/git/operations/resolveDiffBase.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { ChangeMode } from "#tools/git/types";
 import type { Directory, Files } from "#types";
@@ -26,8 +27,10 @@ export async function listChangedFiles(
     );
   }
 
+  const base = await resolveDiffBase(root);
+
   const [tracked, untracked] = await Promise.all([
-    runGit(root, ["diff", "HEAD", ...diffArguments]),
+    runGit(root, ["diff", base, ...diffArguments]),
     runGit(root, ["ls-files", "--others", "--exclude-standard", "-z"]),
   ]);
 

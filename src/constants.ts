@@ -109,6 +109,11 @@ export const tsx = "tsx";
 export const typescript = "typescript";
 
 /**
+ * Package of the Node type definitions.
+ */
+export const typesNode = "@types/node";
+
+/**
  * npm package of the schema validation library.
  */
 export const valibot = "valibot";

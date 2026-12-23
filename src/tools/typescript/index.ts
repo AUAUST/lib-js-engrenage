@@ -3,6 +3,7 @@ export type * from "#tools/typescript/apis";
 // @end
 
 // @barrel setup
+export { createNodeTypesStep } from "#tools/typescript/setup/createNodeTypesStep.ts";
 export { createRuntimeDataStep } from "#tools/typescript/setup/createRuntimeDataStep.ts";
 export { createSourceEntryStep } from "#tools/typescript/setup/createSourceEntryStep.ts";
 export { createTypescriptStep } from "#tools/typescript/setup/createTypescriptStep.ts";

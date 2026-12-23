@@ -1,3 +1,4 @@
+import { resolveDiffBase } from "#tools/git/operations/resolveDiffBase.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { ChangeMode } from "#tools/git/types";
 import type { Directory, Files } from "#types";
@@ -14,7 +15,7 @@ export async function listRemovedFiles(
 ): Promise<Files> {
   const output = await runGit(root, [
     "diff",
-    ...(mode === "staged" ? ["--cached"] : ["HEAD"]),
+    ...(mode === "staged" ? ["--cached"] : [await resolveDiffBase(root)]),
     "--name-only",
     "--relative",
     "--no-renames",

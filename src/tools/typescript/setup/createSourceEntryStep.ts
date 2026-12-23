@@ -20,7 +20,7 @@ export function createSourceEntryStep(): Step {
         throw new Error("The src environment has no directory");
       }
 
-      await filesystem.write(`${directory}/index.ts`, "export {};\n");
+      await filesystem.write(`${directory}/entry.ts`, "export {};\n");
     },
   };
 }

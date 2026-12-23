@@ -105,12 +105,7 @@ export const packageJsonPropertyOrder = freeze([
 export const initialVersion = "0.0.0";
 
 /**
- * License init gives a public package.
- */
-export const publicLicense = "GPL-3.0-only";
-
-/**
- * License init gives a private package, granting no rights.
+ * License init gives a package, granting no rights.
  */
 export const privateLicense = "UNLICENSED";
 

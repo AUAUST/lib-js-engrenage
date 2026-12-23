@@ -87,13 +87,13 @@ export interface StepContext
   hasDependency(name: PackageName): Promise<boolean>;
   /**
    * Stages `name` as a dev dependency unless `hasDependency` already holds, at the
-   * exact version engrenage pins with `exact`, otherwise at the range engrenage
-   * supports, and schedules an install ahead of every invocation. Rejects when
-   * engrenage pins or supports no version of `name`.
+   * exact version engrenage pins with `exact`, at `range` when given, otherwise
+   * at the range engrenage supports, and schedules an install ahead of every
+   * invocation. Rejects when engrenage pins or supports no version of `name`.
    */
   addDevDependency(
     name: PackageName,
-    options?: { exact?: boolean },
+    options?: { exact?: boolean; range?: string },
   ): Promise<void>;
   /**
    * Queues a command to run once the staged writes are flushed, after the

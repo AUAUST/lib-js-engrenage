@@ -53,6 +53,7 @@ export {
 } from "#tools/github/issues/writes";
 
 // @barrel setup
+export { createRepositoryStep } from "#tools/github/setup/createRepositoryStep.ts";
 export { createWorkflowsStep } from "#tools/github/setup/createWorkflowsStep.ts";
 export { syncWorkflowFiles } from "#tools/github/setup/syncWorkflowFiles.ts";
 // @end

@@ -13,7 +13,13 @@ export function createTsdownConfigStep(): Step {
         !(await hasConfigFile(filesystem, tsdown))
       );
     },
-    async plan({ filesystem, addDevDependency }) {
+    async plan({
+      filesystem,
+      addDevDependency,
+      getTraits,
+      readPackageJson,
+      writePackageJson,
+    }) {
       await filesystem.write(
         file,
         createConfigModule({
@@ -26,6 +32,12 @@ export function createTsdownConfigStep(): Step {
       await addDevDependency(tsx);
 
       await addDevDependency(typescript);
+
+      const { published } = await getTraits();
+
+      if (published && (await readPackageJson(["exports"])) === undefined) {
+        await writePackageJson(["exports"], { ".": "./dist/index.mjs" });
+      }
     },
   };
 }

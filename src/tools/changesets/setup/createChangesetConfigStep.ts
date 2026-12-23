@@ -1,7 +1,30 @@
 import { changesetsCli } from "#constants";
+import { accessByVisibility } from "#project/package/constants";
 import { configFile } from "#tools/changesets/constants";
-import { createPnpmInvocation } from "#tools/pnpm";
+import {
+  findMainBranch,
+  locateRepositoryRoot,
+  readHead,
+  runGit,
+} from "#tools/git";
 import type { Step } from "#project/steps";
+import type { Directory } from "#types";
+
+const defaultBranch = "main";
+
+async function readBaseBranch(root: Directory): Promise<string> {
+  if ((await locateRepositoryRoot(root)) === undefined) {
+    return defaultBranch;
+  }
+
+  if ((await readHead(root)) === undefined) {
+    const branch = await runGit(root, ["symbolic-ref", "--short", "HEAD"]);
+
+    return branch.trim();
+  }
+
+  return (await findMainBranch(root)) ?? defaultBranch;
+}
 
 export function createChangesetConfigStep(): Step {
   return {
@@ -10,13 +33,18 @@ export function createChangesetConfigStep(): Step {
     async isMissing({ filesystem }) {
       return !(await filesystem.exists(configFile));
     },
-    async plan({ addDevDependency, invoke }) {
+    async plan({ addDevDependency, context, filesystem }) {
       await addDevDependency(changesetsCli);
 
-      invoke(
-        createPnpmInvocation(["changeset", "init"], {
-          interactive: true,
-        }),
+      const settings = {
+        baseBranch: await readBaseBranch(context.root),
+        access: accessByVisibility.private,
+        commit: false,
+      };
+
+      await filesystem.write(
+        configFile,
+        `${JSON.stringify(settings, undefined, 2)}\n`,
       );
     },
   };
