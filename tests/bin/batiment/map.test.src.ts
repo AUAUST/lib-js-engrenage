@@ -1,10 +1,15 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { createBatiment } from "#bin/batiment";
+import { createCommandHost } from "#project/structure";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
+import { loadRunConfig } from "#tools/extendo";
 
-import batiment from "#bin/batiment";
+const batiment = createBatiment(async () => {
+  return createCommandHost(await loadRunConfig());
+});
 
 const files = {
   "package.json": '{ "name": "project", "type": "module" }',

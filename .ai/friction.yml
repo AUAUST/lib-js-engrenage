@@ -258,6 +258,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T21:54:31Z, note: zsh expands unquoted = and glob arguments}
   - {id: FR-7c38b3, at: 2026-12-23T22:13:50Z, note: zsh expands words starting with =}
   - {id: FR-7c38b3, at: 2026-12-23T22:22:12Z, note: zsh expands unquoted ==== separators}
+  - {id: FR-98ed18, at: 2026-12-23T22:27:31Z, note: zsh expands unquoted --include globs}
+  - {id: FR-da01ad, at: 2026-12-23T22:39:31Z, note: gh issue view refused}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2414,3 +2416,13 @@ entries:
     tried: test a listed package changing its instructions between two syncs in one process
     stopped: module and resolution caches served the former payload; wrote the installed files by hand instead
     created: 2026-12-23T22:22:04Z
+  - id: FR-1bb472
+    subject: metalbrain call refused with a whole heredoc command
+    tried: drafted issue bodies in a heredoc, then checked them with refs in a shell variable, in one command
+    stopped: the hook refused the variable, so no part ran and the text was sent again; wrote the script with Write first
+    created: 2026-12-23T22:30:08Z
+  - id: FR-f792b4
+    subject: extendo command parse typing
+    tried: parse({ check }) without the trailing invocation parameter
+    stopped: overload error naming neither the missing parameter nor the fix; called the action module directly
+    created: 2026-12-23T22:39:21Z

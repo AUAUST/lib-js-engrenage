@@ -11,7 +11,7 @@ const tooling = {
 const boundaries = [
   {
     name: "batiment",
-    domains: ["batiment"],
+    directories: ["src/batiment"],
     imports: [
       "#foundation/json",
       "#foundation/options",
@@ -27,8 +27,14 @@ const boundaries = [
     ],
   },
   {
+    name: "bin/batiment",
+    directories: ["bin/batiment"],
+    ignores: ["bin/batiment/executable.ts"],
+    imports: ["#batiment", "@auaust/extendo", "@auaust/toolkit"],
+  },
+  {
     name: "batiment/typescript",
-    domains: ["batiment/typescript"],
+    directories: ["src/batiment/typescript"],
     imports: [
       "#batiment/effects",
       "#batiment/files",
@@ -48,7 +54,7 @@ const boundaries = [
   },
   {
     name: "metalbrain",
-    domains: ["metalbrain"],
+    directories: ["src/metalbrain"],
     imports: [
       "#foundation/blocks",
       "#foundation/data",
@@ -78,7 +84,7 @@ const boundaries = [
   },
   {
     name: "metalbrain/planning",
-    domains: ["metalbrain/planning"],
+    directories: ["src/metalbrain/planning"],
     imports: [
       "#foundation/json",
       "#foundation/markdown",
@@ -106,13 +112,13 @@ const boundaries = [
   },
   {
     name: "grammaire",
-    domains: [
-      "foundation/blocks",
-      "foundation/comments",
-      "foundation/json",
-      "foundation/markdown",
-      "foundation/shell",
-      "foundation/toml",
+    directories: [
+      "src/foundation/blocks",
+      "src/foundation/comments",
+      "src/foundation/json",
+      "src/foundation/markdown",
+      "src/foundation/shell",
+      "src/foundation/toml",
     ],
     imports: [
       "#foundation/thrown",
@@ -133,7 +139,7 @@ const boundaries = [
   },
   {
     name: "foundation/filesystem",
-    domains: ["foundation/filesystem"],
+    directories: ["src/foundation/filesystem"],
     imports: [
       "#types",
       "@auaust/toolkit",
@@ -145,7 +151,11 @@ const boundaries = [
   },
   {
     name: "nexus",
-    domains: ["nexus", "foundation/config", "foundation/options"],
+    directories: [
+      "src/nexus",
+      "src/foundation/config",
+      "src/foundation/options",
+    ],
     imports: [
       "#foundation/modules",
       "#foundation/thrown",
@@ -204,9 +214,14 @@ export default defineEslintConfig.at(import.meta.url)(
       ],
     },
   },
-  boundaries.map(({ name, domains, imports }) => {
+  boundaries.map(({ name, directories, ignores = [], imports }) => {
+    const own = directories.map((directory) => {
+      return `#${directory.replace(/^src\//, "")}`;
+    });
+
     return {
-      files: domains.map((domain) => `src/${domain}/**/*.ts`),
+      files: directories.map((directory) => `${directory}/**/*.ts`),
+      ignores,
       plugins: {
         tooling,
       },
@@ -215,7 +230,7 @@ export default defineEslintConfig.at(import.meta.url)(
           "error",
           {
             boundary: name,
-            imports: [...domains.map((domain) => `#${domain}`), ...imports],
+            imports: [...own, ...imports],
           },
         ],
       },

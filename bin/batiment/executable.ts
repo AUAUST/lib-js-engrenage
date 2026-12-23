@@ -2,13 +2,21 @@
 
 import { launch } from "@auaust/extendo/launch";
 
-// @debt runs through engrenage's program loader, reading engrenage's config, until a split CLI finds its host (BL-efac74)
 await launch(async () => {
   const { loadEngrenageProgram } = await import("#workflows/cli");
 
   return loadEngrenageProgram("batiment", import.meta.url, async () => {
-    const { default: root } = await import("#bin/batiment");
+    const { createBatiment } = await import("#bin/batiment");
 
-    return { root };
+    return {
+      root: createBatiment(async () => {
+        const [{ createCommandHost }, { loadRunConfig }] = await Promise.all([
+          import("#project/structure"),
+          import("#tools/extendo"),
+        ]);
+
+        return createCommandHost(await loadRunConfig());
+      }),
+    };
   });
 });

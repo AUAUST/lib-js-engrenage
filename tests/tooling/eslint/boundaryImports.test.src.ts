@@ -25,20 +25,21 @@ const eslint = new ESLint({
 
 async function lint(directory: string, source: string) {
   const [result] = await eslint.lintText(source, {
-    filePath: join(root, "src", directory, "value.ts"),
+    filePath: join(root, directory, "value.ts"),
   });
 
   return (result?.messages ?? []).map(({ message }) => message);
 }
 
 test.each([
-  ["batiment", "batiment", "#foundation/filesystem"],
-  ["metalbrain/records", "metalbrain", "#project/config"],
-  ["foundation/blocks", "grammaire", "node:fs"],
-  ["foundation/filesystem", "foundation/filesystem", "#foundation/json"],
-  ["nexus/extensions", "nexus", "#foundation/filesystem"],
-  ["foundation/options", "nexus", "node:fs"],
-  ["foundation/config", "nexus", "#foundation/json"],
+  ["src/batiment", "batiment", "#foundation/filesystem"],
+  ["bin/batiment/actions", "bin/batiment", "#project/structure"],
+  ["src/metalbrain/records", "metalbrain", "#project/config"],
+  ["src/foundation/blocks", "grammaire", "node:fs"],
+  ["src/foundation/filesystem", "foundation/filesystem", "#foundation/json"],
+  ["src/nexus/extensions", "nexus", "#foundation/filesystem"],
+  ["src/foundation/options", "nexus", "node:fs"],
+  ["src/foundation/config", "nexus", "#foundation/json"],
 ])(
   "%s stays within the %s boundary's imports",
   async (directory, boundary, specifier) => {
@@ -57,7 +58,7 @@ test.each([
     expect(
       await lint(
         directory,
-        `import type { File } from "#types";\nimport { value } from "#${directory}/value.ts";\n`,
+        `import { values } from "@auaust/toolkit/object";\nimport { value } from "#${directory.replace(/^src\//, "")}/value.ts";\n`,
       ),
     ).toEqual([]);
   },

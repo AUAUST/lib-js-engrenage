@@ -1,3 +1,4 @@
+export { createCommandHost } from "#project/structure/adapters/createCommandHost.ts";
 export { createTestFileMatcher } from "#project/structure/operations/createTestFileMatcher.ts";
 export { listImportableEnvironments } from "#project/structure/operations/listImportableEnvironments.ts";
 export { listImportedScopes } from "#project/structure/operations/listImportedScopes.ts";

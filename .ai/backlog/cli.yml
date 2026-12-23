@@ -19,10 +19,7 @@ entries:
     title: Split CLIs need engrenage's config, sync and tools, so their split is more than a package switch
     sites:
       - bin/metalbrain/index.ts:1
-      - bin/batiment/actions/map.ts:1
-    why: "bin/metalbrain imports #workflows/config 32 times, #project/sync 16, #tools/* 17; batiment map needs #workflows/config and #project/structure reportStructure; only the command interface is settled"
-    want: A decision on how a split CLI finds its host, or which commands stay in engrenage
-    done: "Planning item of #1003, moved from #966"
+    want: "Tracked by #1311; close once #1363 lands"
     created: 2026-11-26T11:19:47Z
   - id: BL-58e88e
     title: Commands still format their own output lines

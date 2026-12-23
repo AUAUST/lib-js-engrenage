@@ -1,19 +1,14 @@
+import { getRunContext } from "@auaust/extendo";
+import { dataEntry, lineEntry } from "@auaust/extendo/reports";
+
 import {
   listAddressCollisions,
   renderImportCycles,
   renderStructure,
   renderStructureDiagnostic,
 } from "#batiment/structure";
-// @debt reports through engrenage's `project/structure` binding until a split CLI finds its host (BL-efac74)
-import { getRunContext } from "@auaust/extendo";
-import { dataEntry, lineEntry } from "@auaust/extendo/reports";
-import { values } from "@auaust/toolkit/object";
-
-import { reportStructure } from "#project/structure";
-import { loadRunConfig } from "#tools/extendo";
+import type { CommandHost } from "#batiment/context";
 import type { StructureDiagnosticCode } from "#batiment/report";
-
-// @debt loads engrenage's config until a split CLI finds its host (BL-efac74)
 
 const printedCodes: ReadonlySet<StructureDiagnosticCode> = new Set([
   "unclassified",
@@ -25,20 +20,22 @@ const printedCodes: ReadonlySet<StructureDiagnosticCode> = new Set([
   "import-cycle",
 ] as const);
 
-export default async function ({ check }: { check: boolean }): Promise<void> {
+export default async function ({
+  check,
+  loadHost,
+}: {
+  check: boolean;
+  loadHost(): Promise<CommandHost>;
+}): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const host = await loadHost();
 
-  const report = await reportStructure(config);
+  const report = await host.report();
 
   const aliases = listAddressCollisions(report.facts.structure).length > 0
     ? []
-    : values(await config.resolve("aliases.scopes")).flatMap(
-        ({ global, src }) => {
-          return [...global, ...src];
-        },
-      );
+    : await host.aliases();
 
   const lines = [
     ...renderStructure(report.facts.structure, aliases),
