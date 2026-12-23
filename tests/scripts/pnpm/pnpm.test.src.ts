@@ -45,7 +45,7 @@ describe("pnpm", () => {
           return checkPnpm({ check: true });
         },
         [],
-        { verbosity: "info" },
+        { verbosity: "verbose" },
       );
 
       expect(reports.map(({ kind }) => kind)).toStrictEqual([level]);

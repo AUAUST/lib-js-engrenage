@@ -98,3 +98,13 @@ entries:
     why: past the check before an action loads, prompts, config loads and writes ignore the abort signal
     want: the signal honoured by prompts, loads and writes
     created: 2026-11-22T00:00:00Z
+  - id: BL-7578a5
+    title: Commands join subjects, positions and progress into plain report text
+    sites:
+      - bin/metalbrain/actions/debt.ts:18
+      - bin/metalbrain/agents/actions/hints.ts:25
+      - bin/metalbrain/github/labels/actions/sync.ts:42
+      - src/workflows/gate/operations/runGate.ts:370
+    why: Extendo 0.2.0 prints a subject and a detail as fields of their own, JSON included, and shows running progress in place
+    want: Commands naming a subject report it as one, and the gate shows its wait and steps as progress
+    created: 2026-12-23T17:43:34Z

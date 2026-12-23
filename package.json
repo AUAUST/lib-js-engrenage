@@ -531,7 +531,7 @@
     "!src/tsconfig.json"
   ],
   "dependencies": {
-    "@auaust/extendo": "^0.1.0",
+    "@auaust/extendo": "^0.2.0",
     "@eslint/js": "^10.0.1",
     "@standard-schema/spec": "^1.1.0",
     "@typescript-eslint/types": "^8.72.0",

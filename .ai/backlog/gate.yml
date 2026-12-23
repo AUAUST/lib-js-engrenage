@@ -7,6 +7,7 @@ taps:
   - {id: BL-06830b, at: 2026-12-23T03:54:38Z, note: gate skipped tests/src/tools/eslint/roleRules.test.ts after a change to roleRulesSchema.ts; the dist run caught it (2026-12-23)}
   - {id: BL-06830b, at: 2026-12-23T08:11:47Z, note: "lazyLoading.test.src.ts failed only under gate --all: #1326 made the ESLint definer load tools/git, and commit gates skipped it"}
   - {id: BL-06830b, at: 2026-12-23T13:05:08Z, note: worktree gate passed with a new default role while tests/src/tools/agents/projectMap.test.ts failed}
+  - {id: BL-0dfc57, at: 2026-12-23T17:43:37Z, note: "extendo 0.2.0 adds defer(cleanup), awaited on a first signal: it could replace the signal listeners of withProcessLock inside a run"}
 entries:
   - id: BL-a5cebb
     title: Gate checks leave unchecked paths

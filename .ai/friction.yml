@@ -248,6 +248,7 @@ taps:
   - {id: FR-990e2d, at: 2026-12-23T17:04:28Z, note: engrenage sync bootstrapping a barrel}
   - {id: FR-4489d1, at: 2026-12-23T17:13:23Z, note: echo ===== separator refused again (2026-12-23)}
   - {id: FR-fdc8ce, at: 2026-12-23T17:13:23Z, note: echo ===== separator refused again (2026-12-23)}
+  - {id: FR-202547, at: 2026-12-23T17:43:21Z, note: "extendo 0.2.0 update: same two traps, both retried quoted"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
