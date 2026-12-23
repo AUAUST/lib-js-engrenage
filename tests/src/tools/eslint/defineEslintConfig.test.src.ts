@@ -37,7 +37,7 @@ describe("defineEslintConfig", () => {
             return `${directory}/restricted.ts`;
           }),
           rules: {
-            "auaust/no-typeof-undefined": "off",
+            "engrenage/no-typeof-undefined": "off",
           },
         };
       }),
@@ -49,7 +49,7 @@ describe("defineEslintConfig", () => {
 
     const ruleIds = map(result?.messages ?? [], (message) => message.ruleId);
 
-    expect(ruleIds).toEqual(["auaust/no-runtime-typeof"]);
+    expect(ruleIds).toEqual(["engrenage/no-runtime-typeof"]);
   });
 
   test("loads the project holding the root it is rooted at", async () => {

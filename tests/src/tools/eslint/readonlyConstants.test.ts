@@ -42,10 +42,10 @@ test("readonly-constants follows the file of the constants role", async () => {
     return (result?.messages ?? []).map(({ ruleId }) => ruleId);
   }
 
-  expect(await lint("src/consts.ts")).toContain("auaust/readonly-constants");
+  expect(await lint("src/consts.ts")).toContain("batiment/readonly-constants");
 
   expect(await lint("src/constants.ts")).not.toContain(
-    "auaust/readonly-constants",
+    "batiment/readonly-constants",
   );
 });
 
@@ -84,18 +84,18 @@ test("readonly-constants accepts frozen values and reports mutable ones", async 
   }
 
   expect(await lint("export const pattern = freeze(/x/);\n")).not.toContain(
-    "auaust/readonly-constants",
+    "batiment/readonly-constants",
   );
 
   expect(await lint("export const pattern = /x/;\n")).toContain(
-    "auaust/readonly-constants",
+    "batiment/readonly-constants",
   );
 
   expect(
     await lint('export const value = freeze({ a: ["x"] } as const);\n'),
-  ).not.toContain("auaust/readonly-constants");
+  ).not.toContain("batiment/readonly-constants");
 
   expect(await lint('export const value = freeze({ a: ["x"] });\n')).toContain(
-    "auaust/readonly-constants",
+    "batiment/readonly-constants",
   );
 });

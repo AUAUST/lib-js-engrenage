@@ -19,9 +19,20 @@ import type { File, Glob } from "#types";
 export const anyFile = "**" satisfies Glob;
 
 /**
- * Prefix of engrenage's own rules and of the names of the configs it builds.
+ * Prefix of engrenage's own rules, of its settings key and of the names of
+ * the configs it builds.
  */
-export const pluginName = "auaust";
+export const pluginName = "engrenage";
+
+/**
+ * Prefix of the rules judging a project's structure, which batiment models.
+ */
+export const batimentPluginName = "batiment";
+
+/**
+ * Prefix of the rules checking metalbrain's formats.
+ */
+export const metalbrainPluginName = "metalbrain";
 
 /**
  * The files type-aware rules check: those a tsconfig includes.
@@ -335,7 +346,7 @@ export const unicornRules = freeze({
   "unicorn/throw-new-error": "error",
 } as const satisfies UnicornRules);
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Validates an entry an extension contributes to the `eslint.conventions` slot.
  */

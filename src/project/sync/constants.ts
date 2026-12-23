@@ -21,7 +21,7 @@ export const formerStateDirectory = ".engrenage" satisfies Directory;
 
 export const syncStages = ["generate", "write", "fill", "check"] as const;
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 export const syncTargetEntry: StandardSchemaV1 = looseObject({
   name: string(),
   stage: picklist(syncStages),
@@ -31,7 +31,7 @@ export const syncTargetEntry: StandardSchemaV1 = looseObject({
   load: function_(),
 });
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 export const syncDoneEntry: StandardSchemaV1 = looseObject({
   name: optional(string()),
   load: function_(),

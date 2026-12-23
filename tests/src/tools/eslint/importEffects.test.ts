@@ -147,7 +147,7 @@ async function createLinter({
   return async (
     filePath: string,
     source: string,
-    rule: string | undefined = "auaust/import-effects",
+    rule: string | undefined = "batiment/import-effects",
   ) => {
     const [result] = await eslint.lintText(source, {
       filePath: project.resolve(filePath),
@@ -340,9 +340,9 @@ describe("import effects", () => {
 
     expect(await lint(utility, escaping)).toEqual([]);
 
-    expect(await lint(utility, escaping, "auaust/import-effect-hints")).toEqual(
-      [expect.stringContaining("passes `act`")],
-    );
+    expect(
+      await lint(utility, escaping, "batiment/import-effect-hints"),
+    ).toEqual([expect.stringContaining("passes `act`")]);
   });
 
   test("charge a barrel's evaluation ceiling and rank a namespace import's members", async () => {
@@ -798,13 +798,13 @@ describe("import effects", () => {
 
     expect(await lint(constants, passed)).toEqual([]);
 
-    expect(await lint(constants, passed, "auaust/import-effect-hints")).toEqual(
-      [
-        expect.stringContaining("passes `Math.random`"),
-        expect.stringContaining("passes `globalThis.Date.now`"),
-        expect.stringContaining("passes `setTimeout`"),
-      ],
-    );
+    expect(
+      await lint(constants, passed, "batiment/import-effect-hints"),
+    ).toEqual([
+      expect.stringContaining("passes `Math.random`"),
+      expect.stringContaining("passes `globalThis.Date.now`"),
+      expect.stringContaining("passes `setTimeout`"),
+    ]);
 
     expect(
       await lint(constants, "export const home = process.env.HOME;\n"),
@@ -992,15 +992,15 @@ describe("import effects", () => {
       expect.stringContaining("`stderr.columns`"),
     ]);
 
-    expect(await lint(constants, stderr, "auaust/import-effect-hints")).toEqual(
-      [expect.stringContaining("passes `stderr.cork`")],
-    );
+    expect(
+      await lint(constants, stderr, "batiment/import-effect-hints"),
+    ).toEqual([expect.stringContaining("passes `stderr.cork`")]);
   });
 
   test("hint at effects lint cannot prove, reporting none as an error", async () => {
     const lint = await createLinter({ roles: [computing()] });
 
-    const hints = "auaust/import-effect-hints";
+    const hints = "batiment/import-effect-hints";
 
     const factory = `${act}/**\n * @pure\n */\nexport function value() {\n  return () => act();\n}\n`;
 
@@ -1040,7 +1040,7 @@ describe("import effects", () => {
   test("refuse module state written once exports are invoked outside a stateful role", async () => {
     const lint = await createLinter();
 
-    const rule = "auaust/module-state";
+    const rule = "batiment/module-state";
 
     const stateful = [
       "let count = 0;\n\nexport function run() {\n  count += 1;\n}\n",

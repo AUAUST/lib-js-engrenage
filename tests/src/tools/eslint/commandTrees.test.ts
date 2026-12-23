@@ -44,9 +44,9 @@ async function createLinter() {
         .map(({ ruleId }) => ruleId)
         .filter((ruleId) => {
           return (
-            ruleId === "auaust/domain-content" ||
-            ruleId === "auaust/index-declarations" ||
-            ruleId === "auaust/role-exports"
+            ruleId === "batiment/domain-content" ||
+            ruleId === "batiment/index-declarations" ||
+            ruleId === "batiment/role-exports"
           );
         });
     },
@@ -87,6 +87,6 @@ describe("command trees", () => {
 
     expect(
       await lint("bin/actions/apis.ts", "export const apis = 1;\n"),
-    ).toEqual(["auaust/role-exports"]);
+    ).toEqual(["batiment/role-exports"]);
   });
 });

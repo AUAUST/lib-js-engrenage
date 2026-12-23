@@ -2,5 +2,6 @@
 
 export type * from "#tools/vscode/types/ResolvedVscode.ts";
 export type * from "#tools/vscode/types/Setting.ts";
+export type * from "#tools/vscode/types/SettingEdit.ts";
 export type * from "#tools/vscode/types/Settings.ts";
 export type * from "#tools/vscode/types/VscodeInput.ts";

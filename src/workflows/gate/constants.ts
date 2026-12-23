@@ -25,7 +25,7 @@ export const gateBookkeepingGroups = freeze({
   tree: "tree",
 } as const);
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 export const gateStepEntry: StandardSchemaV1 = looseObject({
   name: string(),
   stage: string(),

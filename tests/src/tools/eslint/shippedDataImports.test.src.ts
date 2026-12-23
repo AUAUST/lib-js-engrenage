@@ -34,7 +34,7 @@ test("keeps scripts and tests from importing engrenage's shipped data", async ()
     const ruleIds = map(result?.messages ?? [], ({ ruleId }) => ruleId);
 
     expect(
-      filter(ruleIds, (ruleId) => ruleId === "auaust/import-environments"),
-    ).toEqual(["auaust/import-environments"]);
+      filter(ruleIds, (ruleId) => ruleId === "batiment/import-environments"),
+    ).toEqual(["batiment/import-environments"]);
   }
 });

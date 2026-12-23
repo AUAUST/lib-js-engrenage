@@ -206,7 +206,7 @@ export const commitTypes = freeze([
  */
 export const handoverType = "snap" satisfies (typeof commitTypes)[number];
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `ignore.files` slot: a named loader
  * of ignore presets.

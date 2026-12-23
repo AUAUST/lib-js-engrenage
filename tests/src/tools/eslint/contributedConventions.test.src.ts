@@ -48,7 +48,7 @@ export default {
 
 function hasRule(configs: Awaited<ReturnType<typeof createEslintConfig>>) {
   return configs.some((config) => {
-    return config.rules?.["auaust/prefer-foo"] !== undefined;
+    return config.rules?.["engrenage/prefer-foo"] !== undefined;
   });
 }
 
@@ -66,8 +66,8 @@ describe("eslint.conventions", () => {
     const configs = await createConfig(project.root);
 
     const plugin = configs.find((config) => {
-      return config.plugins?.auaust !== undefined;
-    })?.plugins?.auaust;
+      return config.plugins?.engrenage !== undefined;
+    })?.plugins?.engrenage;
 
     expect(plugin?.rules?.["prefer-foo"]).toBeDefined();
 
@@ -81,7 +81,7 @@ describe("eslint.conventions", () => {
       ),
     ).toBe(false);
 
-    expect(await loadInfoRules(project.root)).toContain("auaust/prefer-foo");
+    expect(await loadInfoRules(project.root)).toContain("engrenage/prefer-foo");
   });
 
   test("rejects a contribution to a built-in category", async () => {

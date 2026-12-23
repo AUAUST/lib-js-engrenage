@@ -245,7 +245,7 @@ export type * from "#modules/object/utils/keys.ts";
 
     expect(
       (result?.messages ?? []).filter(({ ruleId }) => {
-        return ruleId === "auaust/sort-exports";
+        return ruleId === "engrenage/sort-exports";
       }),
     ).toEqual([]);
   });

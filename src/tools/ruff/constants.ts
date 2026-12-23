@@ -67,7 +67,7 @@ export const ruffIntegration = freeze({
   extensions: freeze(["charliermarsh.ruff"] as const),
 } as const) satisfies IntegrationEntry;
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `ruff.ignores` slot: a named loader of
  * the files its rules are ignored on.

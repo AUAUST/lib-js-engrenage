@@ -26,7 +26,7 @@ describe("syncVscodeFiles", { timeout: binaryTimeout }, () => {
 export default defineEslintConfig({}, {
   rules: {
     "no-console": "info",
-    "auaust/naming-convention": "error",
+    "engrenage/naming-convention": "error",
   },
 });
 `,
@@ -62,12 +62,12 @@ export default defineEslintConfig({}, {
 
     expect(rules).toContain("no-console");
 
-    expect(rules).toContain("auaust/no-unused-vars");
+    expect(rules).toContain("engrenage/no-unused-vars");
 
-    expect(rules).not.toContain("auaust/naming-convention");
+    expect(rules).not.toContain("engrenage/naming-convention");
   });
 
-  test("keeps the project's own rule customizations beside the synced ones", async () => {
+  test("keeps the project's own rule customizations beside the synced ones, renaming those under the former prefix", async () => {
     const project = createTemporaryProject({
       "engrenage.config.ts": "export default {};\n",
       "eslint.config.ts": `import { defineEslintConfig } from ${JSON.stringify(eslintEntry)};
@@ -82,7 +82,8 @@ export default defineEslintConfig({}, {
       ".vscode/settings.json": `{
   "eslint.rules.customizations": [
     { "rule": "no-console", "severity": "warn" },
-    { "rule": "project/own", "severity": "off" }
+    { "rule": "project/own", "severity": "off" },
+    { "rule": "auaust/no-unused-vars", "severity": "warn" }
   ]
 }
 `,
@@ -111,7 +112,7 @@ export default defineEslintConfig({}, {
 
     const customizations = settings["eslint.rules.customizations"];
 
-    expect(customizations.slice(0, 2)).toEqual([
+    expect(customizations.slice(0, 3)).toEqual([
       {
         rule: "no-console",
         severity: "warn",
@@ -120,10 +121,14 @@ export default defineEslintConfig({}, {
         rule: "project/own",
         severity: "off",
       },
+      {
+        rule: "engrenage/no-unused-vars",
+        severity: "warn",
+      },
     ]);
 
     expect(customizations).toContainEqual({
-      rule: "auaust/no-unused-vars",
+      rule: "engrenage/naming-convention",
       severity: "info",
     });
 

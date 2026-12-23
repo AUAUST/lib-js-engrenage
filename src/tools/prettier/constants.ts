@@ -60,7 +60,7 @@ export const prettierDefaultIgnores = freeze([
   "node_modules",
 ] as const) satisfies Globs;
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `prettier.plugins` slot: a named plugin
  * loader, with the files it formats and its options.

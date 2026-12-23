@@ -60,7 +60,8 @@ export interface Convention {
   ): readonly Delegate[];
   /**
    * The convention's own rule, registered as
-   * `auaust/<kebab-case convention name>`.
+   * `<prefix>/<kebab-case convention name>`, `engrenage` prefixing every
+   * contributed convention.
    */
   rule?(sections: ResolvedSections, context: ConfigContext): RuleModule;
 }

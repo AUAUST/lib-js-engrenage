@@ -254,7 +254,7 @@ describe("workspaces", () => {
       "src/index.ts": 'import "../extensions/action-a/src/index.tsx";\n',
     });
 
-    const messages = await lint("src/index.ts", "auaust/import-workspaces");
+    const messages = await lint("src/index.ts", "batiment/import-workspaces");
 
     expect(messages.map(({ message }) => message)).toEqual([
       "`.` imports `extensions/action-a`, a scope inside it. Move the shared code to `.`.",
@@ -277,7 +277,7 @@ describe("workspaces", () => {
       },
     );
 
-    expect(await lint(file, "auaust/import-effects")).not.toEqual([]);
+    expect(await lint(file, "batiment/import-effects")).not.toEqual([]);
   });
 
   describe("from a workspace into another scope", () => {
@@ -321,8 +321,8 @@ describe("workspaces", () => {
         "extensions/action-a/src/imports.ts",
         (ruleId) => {
           return (
-            ruleId === "auaust/import-workspaces" ||
-            ruleId === "auaust/import-specifiers"
+            ruleId === "batiment/import-workspaces" ||
+            ruleId === "batiment/import-specifiers"
           );
         },
       );
@@ -444,7 +444,7 @@ describe("imports between scopes", () => {
     );
 
     const messages = await lint(file, (ruleId) => {
-      return ruleId.startsWith("auaust/import-");
+      return ruleId.startsWith("batiment/import-");
     });
 
     expect(messages.map(({ message }) => message)).toEqual(expected);

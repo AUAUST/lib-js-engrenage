@@ -10,7 +10,7 @@ const definer = fileURLToPath(
 
 const file = "src/sample.ts";
 
-const ruleId = "auaust/prefer-clock";
+const ruleId = "engrenage/prefer-clock";
 
 function createConfig(properties: readonly string[] | undefined): string {
   return `export default {

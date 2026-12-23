@@ -3,10 +3,9 @@ import { isDeepStrictEqual } from "node:util";
 
 import { array, is, looseObject, optional, string } from "valibot";
 
-import { isArray, isPlainObject, isString, iterable } from "@auaust/toolkit";
+import { isArray, isString, iterable } from "@auaust/toolkit";
 import {
   assemble,
-  every,
   filter,
   flatMap,
   includes,
@@ -23,7 +22,6 @@ import {
   flattenJsonObject,
   readJsonValue,
   writeJsonValue,
-  type JsonEdit,
 } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
 import { loadLazy } from "#foundation/modules";
@@ -35,14 +33,11 @@ import {
   settingsFile,
 } from "#tools/vscode/constants";
 import { listIntegrations } from "#tools/vscode/operations/listIntegrations.ts";
+import { mergeSetting } from "#tools/vscode/utils/mergeSetting.ts";
 import type { LoadedConfig } from "#project/config";
 import type { IntegrationEntry } from "#tools/vscode/ports";
-import type { Settings } from "#tools/vscode/types";
+import type { SettingEdit, Settings } from "#tools/vscode/types";
 import type { Directory, File, Glob } from "#types";
-
-interface SettingEdit extends JsonEdit {
-  identifier?: string;
-}
 
 const schemasLocation = ["json.schemas"];
 
@@ -216,58 +211,6 @@ function addRecommendations(
         path,
         ["recommendations", -1],
         extension,
-        jsonIndentation,
-        { isArrayInsertion: true },
-      );
-    }
-  }
-
-  return synced;
-}
-
-function identify(entry: unknown, identifier: string | undefined): unknown {
-  if (identifier === undefined) {
-    return entry;
-  }
-
-  return isPlainObject(entry) ? entry[identifier] : undefined;
-}
-
-function mergeSetting(
-  content: string,
-  path: File,
-  { path: location, value, identifier }: SettingEdit,
-): string {
-  const existing = readJsonValue(content, path, location);
-
-  if (!isArray(value) || !isArray(existing)) {
-    return applyJsonEdits(
-      content,
-      path,
-      [{ path: location, value }],
-      jsonIndentation,
-    );
-  }
-
-  const identities = map(existing, (entry) => {
-    return identify(entry, identifier);
-  });
-
-  let synced = content;
-
-  for (const entry of value) {
-    const identity = identify(entry, identifier);
-
-    const isMissing = every(identities, (existingIdentity) => {
-      return !isDeepStrictEqual(existingIdentity, identity);
-    });
-
-    if (isMissing) {
-      synced = writeJsonValue(
-        synced,
-        path,
-        [...location, -1],
-        entry,
         jsonIndentation,
         { isArrayInsertion: true },
       );

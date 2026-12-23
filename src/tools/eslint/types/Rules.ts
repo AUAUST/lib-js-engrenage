@@ -6,7 +6,9 @@ import type { PerfectionistRules } from "#tools/eslint/types/rules/Perfectionist
 import type { SonarjsRules } from "#tools/eslint/types/rules/SonarjsRules.ts";
 import type { UnicornRules } from "#tools/eslint/types/rules/UnicornRules.ts";
 import type { UnusedImportsRules } from "#tools/eslint/types/rules/UnusedImportsRules.ts";
-import type { AuaustRules } from "#tools/eslint/types/rules/AuaustRules.ts";
+import type { EngrenageRules } from "#tools/eslint/types/rules/EngrenageRules.ts";
+import type { MetalbrainRules } from "#tools/eslint/types/rules/MetalbrainRules.ts";
+import type { BatimentRules } from "#tools/eslint/types/rules/BatimentRules.ts";
 import type { TypescriptEslintRules } from "#tools/eslint/types/rules/TypescriptEslintRules.ts";
 import type { ImportXRules } from "#tools/eslint/types/rules/ImportXRules.ts";
 import type { Rule } from "#tools/eslint/types/Rule.ts";
@@ -20,6 +22,8 @@ export interface Rules
     SonarjsRules,
     UnicornRules,
     UnusedImportsRules,
-    AuaustRules,
+    EngrenageRules,
+    MetalbrainRules,
+    BatimentRules,
     TypescriptEslintRules,
     ImportXRules {}

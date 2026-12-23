@@ -309,11 +309,11 @@ describe("createEslintConfig", () => {
     const rules = await lintedRules("src/violations.ts");
 
     expect(rules).toEqual(
-      expect.arrayContaining(["auaust/curly", "auaust/no-loose-equal"]),
+      expect.arrayContaining(["engrenage/curly", "engrenage/no-loose-equal"]),
     );
 
     expect(
-      rules.filter((rule) => rule === "auaust/no-loose-equal"),
+      rules.filter((rule) => rule === "engrenage/no-loose-equal"),
     ).toHaveLength(1);
   });
 
@@ -323,10 +323,10 @@ describe("createEslintConfig", () => {
         typeAware: false,
       }),
     ).toEqual([
-      "auaust/sort-named-imports",
-      "auaust/sort-imports",
-      "auaust/sort-imports",
-      "auaust/no-unused-imports",
+      "engrenage/sort-named-imports",
+      "engrenage/sort-imports",
+      "engrenage/sort-imports",
+      "engrenage/no-unused-imports",
     ]);
   });
 
@@ -383,7 +383,7 @@ export { thing as alias } from "#thing";
 
 export const values = [string, thing, things, manifest, other];
 `),
-    ).toEqual(["auaust/sort-exports"]);
+    ).toEqual(["engrenage/sort-exports"]);
 
     expect(
       await lintedProjectRules(`import * as things from "#things";
@@ -392,7 +392,7 @@ import { thing } from "#thing";
 
 export const values = [things, manifest, thing];
 `),
-    ).toEqual(["auaust/sort-imports", "auaust/sort-imports"]);
+    ).toEqual(["engrenage/sort-imports", "engrenage/sort-imports"]);
   });
 
   test("leaves namespace members of TypeScript files to the type checker", async () => {
@@ -439,16 +439,16 @@ export * from "valibot";
 export const values = [path, v, things, alias];
 `),
     ).toEqual([
-      "auaust/no-external-namespace",
-      "auaust/no-external-namespace",
-      "auaust/no-external-namespace",
+      "engrenage/no-external-namespace",
+      "engrenage/no-external-namespace",
+      "engrenage/no-external-namespace",
     ]);
   });
 
   test("reports each restriction under its own rule", async () => {
     expect(await lintedRules("src/restricted.ts")).toEqual([
-      "auaust/no-runtime-typeof",
-      "auaust/no-typeof-undefined",
+      "engrenage/no-runtime-typeof",
+      "engrenage/no-typeof-undefined",
     ]);
   });
 
@@ -459,7 +459,7 @@ export const values = [path, v, things, alias];
           noRuntimeTypeof: false,
         },
       }),
-    ).not.toContain("auaust/no-runtime-typeof");
+    ).not.toContain("engrenage/no-runtime-typeof");
 
     expect(
       await lintedRules("src/restricted.ts", {
@@ -480,9 +480,9 @@ export const values = [path, v, things, alias];
         traits: { published: true },
       }),
     ).toEqual([
-      "auaust/no-zod-classic",
-      "auaust/no-zod-namespace",
-      "auaust/no-zod-namespace",
+      "engrenage/no-zod-classic",
+      "engrenage/no-zod-namespace",
+      "engrenage/no-zod-namespace",
     ]);
   });
 
@@ -509,7 +509,7 @@ export const values = [path, v, things, alias];
           },
         },
       ),
-    ).toEqual(["auaust/no-zod-classic"]);
+    ).toEqual(["engrenage/no-zod-classic"]);
   });
 
   test("enables dependency-gated conventions only for declared packages, unless options force them", async () => {
@@ -525,9 +525,9 @@ export const values = [path, v, things, alias];
         dependencies: zodOnly,
       }),
     ).toEqual([
-      "auaust/no-zod-classic",
-      "auaust/no-zod-namespace",
-      "auaust/no-zod-namespace",
+      "engrenage/no-zod-classic",
+      "engrenage/no-zod-namespace",
+      "engrenage/no-zod-namespace",
     ]);
 
     const noDependencies: Dependencies = {
@@ -555,12 +555,12 @@ export const values = [path, v, things, alias];
           },
         },
       ),
-    ).toEqual(["auaust/no-zod-classic"]);
+    ).toEqual(["engrenage/no-zod-classic"]);
   });
 
   test("reports test files outside the test directories", async () => {
     expect(await lintedRules("src/misplaced.test.ts")).toEqual([
-      "auaust/no-misplaced-tests",
+      "batiment/no-misplaced-tests",
     ]);
 
     expect(await lintedRules("tests/placed.test.ts")).toEqual([]);
@@ -576,7 +576,7 @@ export const values = [path, v, things, alias];
 
       return map(
         result?.messages.filter(
-          ({ ruleId }) => ruleId === "auaust/debt-markers",
+          ({ ruleId }) => ruleId === "metalbrain/debt-markers",
         ) ?? [],
         (message) => message.line,
       );
@@ -757,7 +757,7 @@ export function tail(ready: boolean, log: () => void) {
     );
 
     expect(map(result?.messages ?? [], (message) => message.ruleId)).toEqual([
-      "auaust/prefer-return-void",
+      "engrenage/prefer-return-void",
     ]);
   });
 
@@ -773,7 +773,7 @@ export function tail(ready: boolean, log: () => void) {
     expect(output).toContain("return await (read() as unknown as string);");
 
     expect(map(result?.messages ?? [], (message) => message.ruleId)).toEqual([
-      "auaust/await-thenable",
+      "engrenage/await-thenable",
     ]);
   });
 
@@ -802,7 +802,7 @@ export function tail(ready: boolean, log: () => void) {
       return map(result?.messages ?? [], (message) => message.ruleId);
     }
 
-    expect(await lintedLayoutRules()).toEqual(["auaust/switch-case-braces"]);
+    expect(await lintedLayoutRules()).toEqual(["engrenage/switch-case-braces"]);
 
     expect(
       await lintedLayoutRules({
@@ -868,7 +868,7 @@ export function tail(ready: boolean, log: () => void) {
         })),
         {
           rules: {
-            "auaust/name-replacements": [
+            "engrenage/name-replacements": [
               "error",
               {
                 replacements: {
@@ -892,7 +892,7 @@ export function tail(ready: boolean, log: () => void) {
       map(result?.messages ?? [], (message) => {
         return `${message.line}:${message.ruleId}`;
       }),
-    ).toEqual(["5:auaust/name-replacements"]);
+    ).toEqual(["5:engrenage/name-replacements"]);
   });
 
   test("allows standalone void statements and discarded returned actions", async () => {
@@ -939,7 +939,7 @@ export const discarded = void call();
       map(result?.messages ?? [], (message) => {
         return `${message.line}:${message.ruleId}`;
       }),
-    ).toEqual(["10:auaust/void-placement", "27:auaust/void-placement"]);
+    ).toEqual(["10:engrenage/void-placement", "27:engrenage/void-placement"]);
   });
 
   test("allows concise arrows returning simple arrays or const literals", async () => {
@@ -966,8 +966,8 @@ export const widened = () => "computed" as string;
         return `${message.line}:${message.ruleId}`;
       }),
     ).toEqual([
-      "6:auaust/no-complex-concise-arrows",
-      "7:auaust/no-complex-concise-arrows",
+      "6:engrenage/no-complex-concise-arrows",
+      "7:engrenage/no-complex-concise-arrows",
     ]);
   });
 
@@ -1103,7 +1103,7 @@ export const angled = <{ a: number; b: number }>{
       map(result?.messages ?? [], (message) => {
         return `${message.line}:${message.ruleId}`;
       }),
-    ).toEqual(["12:auaust/consistent-type-assertions"]);
+    ).toEqual(["12:engrenage/consistent-type-assertions"]);
   });
 
   test("allows constant conditions, void arguments and await members in test files", async () => {
@@ -1145,8 +1145,8 @@ export async function run(): Promise<number> {
 
     const relaxedRules = new Set<Maybe<string>>([
       "no-constant-condition",
-      "auaust/no-confusing-void-expression",
-      "auaust/no-await-expression-member",
+      "engrenage/no-confusing-void-expression",
+      "engrenage/no-await-expression-member",
     ]);
 
     expect(
@@ -1161,8 +1161,8 @@ export async function run(): Promise<number> {
     ).toEqual([
       [
         "6:no-constant-condition",
-        "7:auaust/no-confusing-void-expression",
-        "10:auaust/no-await-expression-member",
+        "7:engrenage/no-confusing-void-expression",
+        "10:engrenage/no-await-expression-member",
       ],
       [],
     ]);
@@ -1209,7 +1209,7 @@ export const longform = {
       map(result?.messages ?? [], (message) => {
         return `${message.line}:${message.ruleId}`;
       }),
-    ).toEqual(["24:auaust/object-shorthand"]);
+    ).toEqual(["24:engrenage/object-shorthand"]);
   });
 
   test("leaves layout rules to Prettier", async () => {
@@ -1222,7 +1222,7 @@ export const longform = {
     const rules = flatMap(configs, (config) => keys(config.rules ?? {}));
 
     expect(plugins).not.toContain("@stylistic");
-    expect(rules).not.toContain("auaust/quote-props");
+    expect(rules).not.toContain("engrenage/quote-props");
   });
 
   test("reports literals widened in the union itself, but not through a referenced type", async () => {
@@ -1234,7 +1234,7 @@ export const longform = {
       map(result?.messages ?? [], (message) => {
         return `${message.line}:${message.ruleId}`;
       }),
-    ).toEqual(["3:auaust/no-redundant-types"]);
+    ).toEqual(["3:engrenage/no-redundant-types"]);
   });
 
   test("allows type parameters used only in the return type, but not elsewhere", async () => {
@@ -1243,7 +1243,7 @@ export const longform = {
     const [result] = await eslint.lintFiles(["src/typeParameters.ts"]);
 
     const messages = (result?.messages ?? []).filter((message) => {
-      return message.ruleId === "auaust/no-unnecessary-type-parameters";
+      return message.ruleId === "engrenage/no-unnecessary-type-parameters";
     });
 
     expect(
@@ -1251,8 +1251,8 @@ export const longform = {
         return `${message.line}:${message.ruleId}`;
       }),
     ).toEqual([
-      "7:auaust/no-unnecessary-type-parameters",
-      "11:auaust/no-unnecessary-type-parameters",
+      "7:engrenage/no-unnecessary-type-parameters",
+      "11:engrenage/no-unnecessary-type-parameters",
     ]);
   });
 
@@ -1262,13 +1262,13 @@ export const longform = {
     });
 
     const naming = configs.find((config) => {
-      return config.rules?.["auaust/naming-convention"] !== undefined;
+      return config.rules?.["engrenage/naming-convention"] !== undefined;
     });
 
-    expect(naming?.rules?.["auaust/naming-convention"]).toBe("warn");
+    expect(naming?.rules?.["engrenage/naming-convention"]).toBe("warn");
 
     expect(naming?.settings?.[infoRulesSetting]).toEqual([
-      "auaust/naming-convention",
+      "engrenage/naming-convention",
     ]);
   });
 
@@ -1304,7 +1304,7 @@ export function parse(text: string): unknown {
         return `${message.line}:${message.ruleId}`;
       }),
     ).toEqual([
-      "5:auaust/no-unused-vars",
+      "5:engrenage/no-unused-vars",
       "12:unicorn/prefer-optional-catch-binding",
     ]);
   });
@@ -1331,8 +1331,8 @@ export const decoder = new TextDecoder("UTF8");
         return `${message.line}:${message.ruleId}`;
       }),
     ).toEqual([
-      "1:auaust/prefer-node-protocol",
-      "5:auaust/text-encoding-identifier-case",
+      "1:engrenage/prefer-node-protocol",
+      "5:engrenage/text-encoding-identifier-case",
     ]);
   });
 
@@ -1355,7 +1355,7 @@ export const __dunder__ = true;
       map(result?.messages ?? [], (message) => {
         return `${message.line}:${message.ruleId}`;
       }),
-    ).toEqual(["3:auaust/naming-convention"]);
+    ).toEqual(["3:engrenage/naming-convention"]);
   });
 
   test("renames names to the expected case with their references", async () => {
@@ -1439,7 +1439,7 @@ export const asserted = function asserted(): number {
       map(result?.messages ?? [], (message) => {
         return `${message.line}:${message.ruleId}`;
       }),
-    ).toEqual(["3:auaust/prefer-function-declaration"]);
+    ).toEqual(["3:engrenage/prefer-function-declaration"]);
   });
 
   test("awaits possible promises, voids async callbacks and reports misused promises", async () => {
@@ -1492,9 +1492,9 @@ export async function run(): Promise<unknown> {
         return `${message.line}:${message.ruleId}`;
       }),
     ).toEqual([
-      "12:auaust/await-thenable",
-      "14:auaust/no-misused-promises",
-      "16:auaust/no-misused-promises",
+      "12:engrenage/await-thenable",
+      "14:engrenage/no-misused-promises",
+      "16:engrenage/no-misused-promises",
     ]);
   });
 
@@ -1557,8 +1557,8 @@ export async function run(): Promise<unknown> {
           rules: {
             "@typescript-eslint/no-unsafe-member-access": "error",
             "import-x/no-unresolved": "error",
-            "auaust/import-effects": "off",
-            "auaust/role-exports": "off",
+            "batiment/import-effects": "off",
+            "batiment/role-exports": "off",
           },
         },
       ],
@@ -1727,7 +1727,7 @@ export async function run(): Promise<unknown> {
     expectTypeOf(createEslintConfig).returns.toEqualTypeOf<Promise<Config[]>>();
   });
 
-  describe("auaust/no-return-undefined", () => {
+  describe("engrenage/no-return-undefined", () => {
     test.each([
       [
         "fixes an annotated function",
@@ -1772,13 +1772,13 @@ export async function run(): Promise<unknown> {
 
       expect(
         reported?.messages.filter((message) => {
-          return message.ruleId === "auaust/no-return-undefined";
+          return message.ruleId === "engrenage/no-return-undefined";
         }),
       ).toHaveLength(count);
     });
   });
 
-  describe("auaust/prefer-valued-return", () => {
+  describe("engrenage/prefer-valued-return", () => {
     test("warns on an empty undefined guard before a valued return, and nothing else", async () => {
       const eslint = await getLinter();
 
@@ -1787,7 +1787,7 @@ export async function run(): Promise<unknown> {
       expect(
         map(
           (result?.messages ?? []).filter((message) => {
-            return message.ruleId === "auaust/prefer-valued-return";
+            return message.ruleId === "engrenage/prefer-valued-return";
           }),
           (message) => `${message.line}:${message.severity}`,
         ),
@@ -1868,9 +1868,9 @@ describe("complexity limits", () => {
 `;
 
   const rules = [
-    "auaust/cognitive-complexity",
-    "auaust/max-lines-per-function",
-    "auaust/max-lines",
+    "engrenage/cognitive-complexity",
+    "engrenage/max-lines-per-function",
+    "engrenage/max-lines",
   ];
 
   test("allow code within the default limits", async () => {
@@ -1901,6 +1901,6 @@ describe("complexity limits", () => {
       `export function first(value: number): number ${body}\n\nexport function second(value: number): number ${body}\n`,
     );
 
-    expect(reported).toContain("auaust/no-identical-functions");
+    expect(reported).toContain("engrenage/no-identical-functions");
   });
 });

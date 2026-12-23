@@ -63,7 +63,7 @@ export const jsonIndentation = freeze({
   tabSize: conventions.indentWidth,
 } as const);
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of a `format.formatters` contribution: a named loader of the formatter
  * a package provides.

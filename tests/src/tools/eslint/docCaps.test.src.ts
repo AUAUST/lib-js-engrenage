@@ -55,7 +55,8 @@ describe("docs.docLength and docs.docOverrun", () => {
         return messages
           .filter(({ ruleId }) => {
             return (
-              ruleId === "auaust/doc-length" || ruleId === "auaust/doc-overrun"
+              ruleId === "engrenage/doc-length" ||
+              ruleId === "engrenage/doc-overrun"
             );
           })
           .map(({ ruleId, line, message }) => {
@@ -71,22 +72,22 @@ describe("docs.docLength and docs.docOverrun", () => {
         await listCapMessages("src/project/feature/utils/measured.ts"),
       ).toEqual([
         {
-          ruleId: "auaust/doc-length",
+          ruleId: "engrenage/doc-length",
           line: 1,
           message: over("atOverrun", 8, "declaration", 4),
         },
         {
-          ruleId: "auaust/doc-overrun",
+          ruleId: "engrenage/doc-overrun",
           line: 6,
           message: over("pastOverrun", 9, "declaration", 4),
         },
         {
-          ruleId: "auaust/doc-length",
+          ruleId: "engrenage/doc-length",
           line: 15,
           message: over("value", 3, "member", 2),
         },
         {
-          ruleId: "auaust/doc-length",
+          ruleId: "engrenage/doc-length",
           line: 21,
           message: over("default", 6, "declaration", 4),
         },
@@ -94,7 +95,7 @@ describe("docs.docLength and docs.docOverrun", () => {
 
       expect(await listCapMessages("tests/helpers/measured.ts")).toEqual([
         {
-          ruleId: "auaust/doc-overrun",
+          ruleId: "engrenage/doc-overrun",
           line: 1,
           message: over("measured", 9, "declaration", 4),
         },

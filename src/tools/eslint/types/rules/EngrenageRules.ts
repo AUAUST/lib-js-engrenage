@@ -2,244 +2,147 @@
 
 import type { Rule } from "#tools/eslint/types/Rule.ts";
 
-export interface AuaustRules {
+export interface EngrenageRules {
   /**
    * Require that function overload signatures be consecutive
    *
    * @see https://typescript-eslint.io/rules/adjacent-overload-signatures
    */
-  "auaust/adjacent-overload-signatures"?: Rule<[]>;
+  "engrenage/adjacent-overload-signatures"?: Rule<[]>;
   /**
    * Disallow awaiting a value that is not a Thenable
    *
    * @see https://typescript-eslint.io/rules/await-thenable
    */
-  "auaust/await-thenable"?: Rule<AuaustAwaitThenable>;
+  "engrenage/await-thenable"?: Rule<EngrenageAwaitThenable>;
   /**
    * Cognitive Complexity of functions should not be too high
    *
    * @see https://sonarsource.github.io/rspec/#/rspec/S3776/javascript
    */
-  "auaust/cognitive-complexity"?: Rule<AuaustCognitiveComplexity>;
+  "engrenage/cognitive-complexity"?: Rule<EngrenageCognitiveComplexity>;
   /**
    * Enforce specifying generic type arguments on type annotation or constructor
    * name of a constructor call
    *
    * @see https://typescript-eslint.io/rules/consistent-generic-constructors
    */
-  "auaust/consistent-generic-constructors"?: Rule<AuaustConsistentGenericConstructors>;
+  "engrenage/consistent-generic-constructors"?: Rule<EngrenageConsistentGenericConstructors>;
   /**
    * Enforce consistent usage of type assertions
    *
    * @see https://typescript-eslint.io/rules/consistent-type-assertions
    */
-  "auaust/consistent-type-assertions"?: Rule<AuaustConsistentTypeAssertions>;
+  "engrenage/consistent-type-assertions"?: Rule<EngrenageConsistentTypeAssertions>;
   /**
    * Enforce consistent usage of type imports
    *
    * @see https://typescript-eslint.io/rules/consistent-type-imports
    */
-  "auaust/consistent-type-imports"?: Rule<AuaustConsistentTypeImports>;
+  "engrenage/consistent-type-imports"?: Rule<EngrenageConsistentTypeImports>;
   /**
    * Enforce consistent brace style for all control statements
    *
    * @see https://eslint.org/docs/latest/rules/curly
    */
-  "auaust/curly"?: Rule<AuaustCurly>;
-  /**
-   * Write debt markers as `@debt <statement>` at the start of their own comment.
-   */
-  "auaust/debt-markers"?: Rule<[]>;
+  "engrenage/curly"?: Rule<EngrenageCurly>;
   /**
    * The JSDoc description of a declaration or member runs no more words than
    * its doc tier's cap for that position; reported up to `docs.overrun`
    * times that cap.
    */
-  "auaust/doc-length"?: Rule<[]>;
+  "engrenage/doc-length"?: Rule<[]>;
   /**
    * The JSDoc description of a declaration or member runs no more words than its
    * doc tier's cap for that position; reported past `docs.overrun` times that cap.
    */
-  "auaust/doc-overrun"?: Rule<[]>;
+  "engrenage/doc-overrun"?: Rule<[]>;
   /**
    * In files whose doc tier requires `warn`, each user-facing declaration,
    * member of an exported spec-tier interface and member of an inline options
    * type a user-facing function takes has a JSDoc description or a public `text`
    * doc tag with a body.
    */
-  "auaust/doc-required"?: Rule<[]>;
+  "engrenage/doc-required"?: Rule<[]>;
   /**
    * Doc tags are declared, well formed, used once unless `multiple`, never
    * alongside a tag they exclude, and name the documented declaration's
    * parameters.
    */
-  "auaust/doc-tags"?: Rule<[]>;
+  "engrenage/doc-tags"?: Rule<[]>;
   /**
    * In files whose doc tier requires `info`, each user-facing declaration,
    * member of an exported spec-tier interface and member of an inline options
    * type a user-facing function takes has a JSDoc description or a public `text`
    * doc tag with a body.
    */
-  "auaust/documented"?: Rule<[]>;
-  /**
-   * A domain holds only roles, sub-domains and namespaces, and a namespace only
-   * domains and namespaces; a command group holds any module besides its roles.
-   */
-  "auaust/domain-content"?: Rule<[]>;
-  /**
-   * Hints at effects `auaust/import-effects` cannot prove: code a function or
-   * class created inside a tagged one runs above that tag, a callable binding
-   * passed or stored without being invoked whose invocation costs more than the
-   * ceiling of the code holding it, and a write to a value a call result or a
-   * reassignment hides, which would cost more than its ceiling if the state
-   * were outside its module.
-   */
-  "auaust/import-effect-hints"?: Rule<[]>;
-  /**
-   * Code of a ranked role runs only what its ceilings allow where it runs:
-   * what loading a module does against its evaluation ceiling while the module
-   * evaluates, side-effect imports included, and what invoking a binding does
-   * against the ceiling of the position invoking it, inside a function the level
-   * its effect doc tag declares, else the invocation ceiling. An effect doc tag
-   * stays within the invocation ceiling, and invoking a tagged binding costs
-   * its tag. A global the environment ranks costs its rank once invoked, and
-   * its member's rank once read, as does a ranked member path of an external
-   * binding; reading one holding a callable passes it uninvoked, left to
-   * `auaust/import-effect-hints`. A write costs a fixed level by who owns the
-   * state it changes, and reading a `let` or `var` another function declares
-   * costs `observing`, unless the reader runs only inside that function's
-   * invocations, as a local function it only calls directly, which owns that
-   * state as its declarer does. An external module nothing ranks costs the
-   * configured `packages` fallback, a module nothing resolves and a global the
-   * project declares or nothing declares the `project` fallback, and a module the
-   * environment's bundler erases costs nothing. What lint cannot prove passes,
-   * left to `auaust/import-effect-hints`.
-   */
-  "auaust/import-effects"?: Rule<[]>;
-  /**
-   * A module imports only the environments and categories its environment reaches,
-   * and never the root file of an environment.
-   */
-  "auaust/import-environments"?: Rule<[]>;
-  /**
-   * A `#` specifier names the module file it imports, extension included, since an
-   * `imports` pattern maps it to its target without trying extensions, and names a
-   * barrel or a file a role names by its exact `imports` key wherever one exists.
-   */
-  "auaust/import-extensions"?: Rule<[]>;
-  /**
-   * An element imports only the index.ts of a domain in a lower layer, of a
-   * non-isolated peer or of its own sub-domain.
-   */
-  "auaust/import-layers"?: Rule<[]>;
-  /**
-   * A specifier names a path the structure map knows, through its alias rather
-   * than a relative path, and never the importing file itself.
-   */
-  "auaust/import-specifiers"?: Rule<[]>;
-  /**
-   * An element imports its own, ancestor and global roles, and other domains only
-   * through their public roles; a type-only role imports with `import type`.
-   */
-  "auaust/import-surfaces"?: Rule<[]>;
-  /**
-   * In a published package, a test that runs against source and dist imports the
-   * package name, a source-only test imports internals, and a dist-only test
-   * imports the package name and the build output.
-   */
-  "auaust/import-tests"?: Rule<[]>;
-  /**
-   * An import of a module in a type-only role's directory or its subdirectories
-   * names the role's barrel by its exact `imports` key, so imports from one role
-   * merge into one, unless the importer lies in that directory.
-   */
-  "auaust/import-type-barrels"?: Rule<[]>;
-  /**
-   * A scope never imports a scope inside it, the root never a workspace; it
-   * imports any other only by package name, through a declared dependency, onto
-   * a subpath it exports.
-   */
-  "auaust/import-workspaces"?: Rule<[]>;
-  /**
-   * A domain index or an enabled role barrel only re-exports: it declares no local
-   * value, except a SCREAMING_CASE constant of metadata, and default-exports no
-   * expression; the index.ts of a command group declares its commands.
-   */
-  "auaust/index-declarations"?: Rule<[]>;
+  "engrenage/documented"?: Rule<[]>;
   /**
    * Require or disallow logical assignment operator shorthand
    *
    * @see https://eslint.org/docs/latest/rules/logical-assignment-operators
    */
-  "auaust/logical-assignment-operators"?: Rule<AuaustLogicalAssignmentOperators>;
+  "engrenage/logical-assignment-operators"?: Rule<EngrenageLogicalAssignmentOperators>;
   /**
    * Enforce a maximum number of lines per file
    *
    * @see https://eslint.org/docs/latest/rules/max-lines
    */
-  "auaust/max-lines"?: Rule<AuaustMaxLines>;
+  "engrenage/max-lines"?: Rule<EngrenageMaxLines>;
   /**
    * Enforce a maximum number of lines of code in a function
    *
    * @see https://eslint.org/docs/latest/rules/max-lines-per-function
    */
-  "auaust/max-lines-per-function"?: Rule<AuaustMaxLinesPerFunction>;
+  "engrenage/max-lines-per-function"?: Rule<EngrenageMaxLinesPerFunction>;
   /**
    * Enforce using a particular method signature syntax
    *
    * @see https://typescript-eslint.io/rules/method-signature-style
    */
-  "auaust/method-signature-style"?: Rule<AuaustMethodSignatureStyle>;
-  /**
-   * Only a module of a `stateful` role keeps state across calls of its exports:
-   * once they are invoked, it writes state its module declares, assigning a
-   * module-level binding or a member of the value it holds, or calling a method
-   * changing a built-in collection it holds in place. State a module writes only
-   * while it evaluates, such as a registry it builds, passes in every role.
-   */
-  "auaust/module-state"?: Rule<[]>;
+  "engrenage/method-signature-style"?: Rule<EngrenageMethodSignatureStyle>;
   /**
    * Enforce replacements for variable, property, and filenames.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/name-replacements.md
    */
-  "auaust/name-replacements"?: Rule<AuaustNameReplacements>;
+  "engrenage/name-replacements"?: Rule<EngrenageNameReplacements>;
   /**
    * Enforce naming conventions for everything across a codebase
    *
    * @see https://typescript-eslint.io/rules/naming-convention
    */
-  "auaust/naming-convention"?: Rule<AuaustNamingConvention>;
+  "engrenage/naming-convention"?: Rule<EngrenageNamingConvention>;
   /**
    * Disallow asynchronous callbacks in synchronous iterator helpers.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-async-iterator-callback.md
    */
-  "auaust/no-async-iterator-callback"?: Rule<[]>;
+  "engrenage/no-async-iterator-callback"?: Rule<[]>;
   /**
    * Disallow async functions as `Promise#finally()` callbacks.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-async-promise-finally.md
    */
-  "auaust/no-async-promise-finally"?: Rule<[]>;
+  "engrenage/no-async-promise-finally"?: Rule<[]>;
   /**
    * Disallow member access from await expression.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-await-expression-member.md
    */
-  "auaust/no-await-expression-member"?: Rule<[]>;
+  "engrenage/no-await-expression-member"?: Rule<[]>;
   /**
    * Disallow using `await` in `Promise` method parameters.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-await-in-promise-methods.md
    */
-  "auaust/no-await-in-promise-methods"?: Rule<[]>;
+  "engrenage/no-await-in-promise-methods"?: Rule<[]>;
   /**
    * Forbid CommonJS `require` calls and `module.exports` or `exports.*`.
    *
    * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.17.1/docs/rules/no-commonjs.md
    */
-  "auaust/no-commonjs"?: Rule<AuaustNoCommonjs>;
+  "engrenage/no-commonjs"?: Rule<EngrenageNoCommonjs>;
   /**
    * Use a block body with an explicit return; concise bodies are only for a short
    * identifier, literal, member access, negation, comparison, call, template
@@ -248,395 +151,369 @@ export interface AuaustRules {
    * body stays whole on the line of its `=>`. Use a block body with an explicit
    * return; a concise arrow stays on a line within the line width.
    */
-  "auaust/no-complex-concise-arrows"?: Rule<[]>;
+  "engrenage/no-complex-concise-arrows"?: Rule<[]>;
   /**
    * Require expressions of type void to appear in statement position
    *
    * @see https://typescript-eslint.io/rules/no-confusing-void-expression
    */
-  "auaust/no-confusing-void-expression"?: Rule<AuaustNoConfusingVoidExpression>;
+  "engrenage/no-confusing-void-expression"?: Rule<EngrenageNoConfusingVoidExpression>;
   /**
    * Forbid repeated import of the same module in multiple places.
    *
    * @see https://github.com/un-ts/eslint-plugin-import-x/blob/v4.17.1/docs/rules/no-duplicates.md
    */
-  "auaust/no-duplicates"?: Rule<AuaustNoDuplicates>;
+  "engrenage/no-duplicates"?: Rule<EngrenageNoDuplicates>;
   /**
    * Disallow `else` blocks after `return` statements in `if` statements
    *
    * @see https://eslint.org/docs/latest/rules/no-else-return
    */
-  "auaust/no-else-return"?: Rule<AuaustNoElseReturn>;
+  "engrenage/no-else-return"?: Rule<EngrenageNoElseReturn>;
   /**
    * Namespace imports and exports are reserved for project modules.
    */
-  "auaust/no-external-namespace"?: Rule<[]>;
+  "engrenage/no-external-namespace"?: Rule<[]>;
   /**
    * Disallow classes used as namespaces
    *
    * @see https://typescript-eslint.io/rules/no-extraneous-class
    */
-  "auaust/no-extraneous-class"?: Rule<AuaustNoExtraneousClass>;
+  "engrenage/no-extraneous-class"?: Rule<EngrenageNoExtraneousClass>;
   /**
    * Disallow fallthrough of `case` statements
    *
    * @see https://eslint.org/docs/latest/rules/no-fallthrough
    */
-  "auaust/no-fallthrough"?: Rule<AuaustNoFallthrough>;
+  "engrenage/no-fallthrough"?: Rule<EngrenageNoFallthrough>;
   /**
    * Require Promise-like statements to be handled appropriately
    *
    * @see https://typescript-eslint.io/rules/no-floating-promises
    */
-  "auaust/no-floating-promises"?: Rule<AuaustNoFloatingPromises>;
+  "engrenage/no-floating-promises"?: Rule<EngrenageNoFloatingPromises>;
   /**
    * Functions should not have identical implementations
    *
    * @see https://sonarsource.github.io/rspec/#/rspec/S4144/javascript
    */
-  "auaust/no-identical-functions"?: Rule<AuaustNoIdenticalFunctions>;
+  "engrenage/no-identical-functions"?: Rule<EngrenageNoIdenticalFunctions>;
   /**
    * Enforce the use of top-level import type qualifier when an import only has
    * specifiers with inline type qualifiers
    *
    * @see https://typescript-eslint.io/rules/no-import-type-side-effects
    */
-  "auaust/no-import-type-side-effects"?: Rule<[]>;
+  "engrenage/no-import-type-side-effects"?: Rule<[]>;
   /**
    * Disallow explicit type declarations for variables or parameters initialized
    * to a number, string, or boolean
    *
    * @see https://typescript-eslint.io/rules/no-inferrable-types
    */
-  "auaust/no-inferrable-types"?: Rule<AuaustNoInferrableTypes>;
+  "engrenage/no-inferrable-types"?: Rule<EngrenageNoInferrableTypes>;
   /**
    * Disallow `void` type outside of generic or return types
    *
    * @see https://typescript-eslint.io/rules/no-invalid-void-type
    */
-  "auaust/no-invalid-void-type"?: Rule<AuaustNoInvalidVoidType>;
+  "engrenage/no-invalid-void-type"?: Rule<EngrenageNoInvalidVoidType>;
   /**
    * Boolean checks should not be inverted
    *
    * @see https://sonarsource.github.io/rspec/#/rspec/S1940/javascript
    */
-  "auaust/no-inverted-boolean-check"?: Rule<[]>;
+  "engrenage/no-inverted-boolean-check"?: Rule<[]>;
   /**
    * Require the use of `===` and `!==`
    *
    * @see https://eslint.org/docs/latest/rules/eqeqeq
    */
-  "auaust/no-loose-equal"?: Rule<AuaustNoLooseEqual>;
+  "engrenage/no-loose-equal"?: Rule<EngrenageNoLooseEqual>;
   /**
    * Use `x == null` instead of loose comparisons with `undefined`.
    */
-  "auaust/no-loose-undefined"?: Rule<[]>;
-  /**
-   * Test files belong under the test directories.
-   */
-  "auaust/no-misplaced-tests"?: Rule<[]>;
+  "engrenage/no-loose-undefined"?: Rule<[]>;
   /**
    * Disallow Promises in places not designed to handle them
    *
    * @see https://typescript-eslint.io/rules/no-misused-promises
    */
-  "auaust/no-misused-promises"?: Rule<AuaustNoMisusedPromises>;
+  "engrenage/no-misused-promises"?: Rule<EngrenageNoMisusedPromises>;
   /**
    * Disallow calling Promise executor resolver functions more than once on the
    * same execution path.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-multiple-promise-resolver-calls.md
    */
-  "auaust/no-multiple-promise-resolver-calls"?: Rule<[]>;
+  "engrenage/no-multiple-promise-resolver-calls"?: Rule<[]>;
   /**
    * A dynamic import() never targets a module its file already imports statically.
    */
-  "auaust/no-pointless-dynamic-import"?: Rule<[]>;
+  "engrenage/no-pointless-dynamic-import"?: Rule<[]>;
   /**
    * Disallow returning values from Promise executor functions
    *
    * @see https://eslint.org/docs/latest/rules/no-promise-executor-return
    */
-  "auaust/no-promise-executor-return"?: Rule<AuaustNoPromiseExecutorReturn>;
+  "engrenage/no-promise-executor-return"?: Rule<EngrenageNoPromiseExecutorReturn>;
   /**
    * Disallow members of unions and intersections that do nothing or override
    * type information
    *
    * @see https://typescript-eslint.io/rules/no-redundant-type-constituents
    */
-  "auaust/no-redundant-types"?: Rule<[]>;
+  "engrenage/no-redundant-types"?: Rule<[]>;
   /**
    * Use a bare `return;` instead of `return undefined;` in a function with a
    * return type annotation.
    */
-  "auaust/no-return-undefined"?: Rule<[]>;
+  "engrenage/no-return-undefined"?: Rule<[]>;
   /**
    * Use `is<Type>` helpers instead of runtime `typeof` comparisons (except
    * `typeof x === "undefined"`).
    */
-  "auaust/no-runtime-typeof"?: Rule<[]>;
+  "engrenage/no-runtime-typeof"?: Rule<[]>;
   /**
    * Disallow passing single-element arrays to `Promise` methods.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-single-promise-in-promise-methods.md
    */
-  "auaust/no-single-promise-in-promise-methods"?: Rule<[]>;
+  "engrenage/no-single-promise-in-promise-methods"?: Rule<[]>;
   /**
    * Disallow `then` property.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-thenable.md
    */
-  "auaust/no-thenable"?: Rule<[]>;
+  "engrenage/no-thenable"?: Rule<[]>;
   /**
    * Disallow comparing `undefined` using `typeof`.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-typeof-undefined.md
    */
-  "auaust/no-typeof-undefined"?: Rule<AuaustNoTypeofUndefined>;
+  "engrenage/no-typeof-undefined"?: Rule<EngrenageNoTypeofUndefined>;
   /**
    * Disallow type parameters that aren't used multiple times
    *
    * @see https://typescript-eslint.io/rules/no-unnecessary-type-parameters
    */
-  "auaust/no-unnecessary-type-parameters"?: Rule<[]>;
+  "engrenage/no-unnecessary-type-parameters"?: Rule<[]>;
   /**
    * Disallow ternary operators when simpler alternatives exist
    *
    * @see https://eslint.org/docs/latest/rules/no-unneeded-ternary
    */
-  "auaust/no-unneeded-ternary"?: Rule<AuaustNoUnneededTernary>;
+  "engrenage/no-unneeded-ternary"?: Rule<EngrenageNoUnneededTernary>;
   /**
    * Disallow reading `.value` from `Promise.allSettled()` results without a
    * fulfilled status guard.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-unsafe-promise-all-settled-values.md
    */
-  "auaust/no-unsafe-promise-all-settled-values"?: Rule<[]>;
+  "engrenage/no-unsafe-promise-all-settled-values"?: Rule<[]>;
   /**
    * Disallow unused variables
    *
    * @see https://github.com/sweepline/eslint-plugin-unused-imports/blob/master/docs/rules/no-unused-imports.md
    */
-  "auaust/no-unused-imports"?: Rule<AuaustNoUnusedImports>;
+  "engrenage/no-unused-imports"?: Rule<EngrenageNoUnusedImports>;
   /**
    * Disallow unused variables
    *
    * @see https://github.com/sweepline/eslint-plugin-unused-imports/blob/master/docs/rules/no-unused-vars.md
    */
-  "auaust/no-unused-vars"?: Rule<AuaustNoUnusedVars>;
+  "engrenage/no-unused-vars"?: Rule<EngrenageNoUnusedVars>;
   /**
    * Disallow returning/yielding `Promise.resolve/reject()` in async functions
    * or promise callbacks
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-useless-promise-resolve-reject.md
    */
-  "auaust/no-useless-promise-resolve-reject"?: Rule<[]>;
+  "engrenage/no-useless-promise-resolve-reject"?: Rule<[]>;
   /**
    * Disallow redundant return statements
    *
    * @see https://eslint.org/docs/latest/rules/no-useless-return
    */
-  "auaust/no-useless-return"?: Rule<[]>;
+  "engrenage/no-useless-return"?: Rule<[]>;
   /**
    * Disallow useless `undefined`.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/no-useless-undefined.md
    */
-  "auaust/no-useless-undefined"?: Rule<AuaustNoUselessUndefined>;
+  "engrenage/no-useless-undefined"?: Rule<EngrenageNoUselessUndefined>;
   /**
    * Use `zod/mini` instead of `zod`.
    */
-  "auaust/no-zod-classic"?: Rule<[]>;
+  "engrenage/no-zod-classic"?: Rule<[]>;
   /**
    * Use named imports instead of default imports or `z` from `zod/mini`.
    */
-  "auaust/no-zod-namespace"?: Rule<[]>;
+  "engrenage/no-zod-namespace"?: Rule<[]>;
   /**
    * Enforce the style of numeric separators by correctly grouping digits.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/numeric-separators-style.md
    */
-  "auaust/numeric-separators-style"?: Rule<AuaustNumericSeparatorsStyle>;
+  "engrenage/numeric-separators-style"?: Rule<EngrenageNumericSeparatorsStyle>;
   /**
    * Require or disallow method and property shorthand syntax for object literals
    *
    * @see https://eslint.org/docs/latest/rules/object-shorthand
    */
-  "auaust/object-shorthand"?: Rule<AuaustObjectShorthand>;
+  "engrenage/object-shorthand"?: Rule<EngrenageObjectShorthand>;
   /**
    * Require or disallow assignment operator shorthand where possible
    *
    * @see https://eslint.org/docs/latest/rules/operator-assignment
    */
-  "auaust/operator-assignment"?: Rule<AuaustOperatorAssignment>;
+  "engrenage/operator-assignment"?: Rule<EngrenageOperatorAssignment>;
   /**
    * Require `const` declarations for variables that are never reassigned
    * after declared
    *
    * @see https://eslint.org/docs/latest/rules/prefer-const
    */
-  "auaust/prefer-const"?: Rule<AuaustPreferConst>;
+  "engrenage/prefer-const"?: Rule<EngrenagePreferConst>;
   /**
    * Enforce the consistent use of either `function` declarations or expressions
    * assigned to variables
    *
    * @see https://eslint.org/docs/latest/rules/func-style
    */
-  "auaust/prefer-function-declaration"?: Rule<AuaustPreferFunctionDeclaration>;
+  "engrenage/prefer-function-declaration"?: Rule<EngrenagePreferFunctionDeclaration>;
   /**
    * Enforce using function types instead of interfaces with call signatures
    *
    * @see https://typescript-eslint.io/rules/prefer-function-type
    */
-  "auaust/prefer-function-type"?: Rule<[]>;
+  "engrenage/prefer-function-type"?: Rule<[]>;
   /**
    * Prefer using the `node:` protocol when importing Node.js builtin modules.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/prefer-node-protocol.md
    */
-  "auaust/prefer-node-protocol"?: Rule<[]>;
+  "engrenage/prefer-node-protocol"?: Rule<[]>;
   /**
    * Disallow using `Object.assign` with an object literal as the first argument
    * and prefer the use of object spread instead
    *
    * @see https://eslint.org/docs/latest/rules/prefer-object-spread
    */
-  "auaust/prefer-object-spread"?: Rule<[]>;
+  "engrenage/prefer-object-spread"?: Rule<[]>;
   /**
    * Enforce using concise optional chain expressions instead of chained logical
    * ands, negated logical ors, or empty objects
    *
    * @see https://typescript-eslint.io/rules/prefer-optional-chain
    */
-  "auaust/prefer-optional-chain"?: Rule<AuaustPreferOptionalChain>;
+  "engrenage/prefer-optional-chain"?: Rule<EngrenagePreferOptionalChain>;
   /**
    * Prefer `Promise.resolve()` and `Promise.reject()` over trivial
    * `new Promise()` calls.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/prefer-promise-static-methods.md
    */
-  "auaust/prefer-promise-static-methods"?: Rule<[]>;
+  "engrenage/prefer-promise-static-methods"?: Rule<[]>;
   /**
    * Require private members to be marked as `readonly` if they're never modified
    * outside of the constructor
    *
    * @see https://typescript-eslint.io/rules/prefer-readonly
    */
-  "auaust/prefer-readonly"?: Rule<AuaustPreferReadonly>;
+  "engrenage/prefer-readonly"?: Rule<EngrenagePreferReadonly>;
   /**
    * Return `void` the expression instead of following it with a bare `return`
    * in its own block.
    */
-  "auaust/prefer-return-void"?: Rule<[]>;
+  "engrenage/prefer-return-void"?: Rule<[]>;
   /**
    * Prefer top-level await over top-level promises and async function calls.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/prefer-top-level-await.md
    */
-  "auaust/prefer-top-level-await"?: Rule<[]>;
+  "engrenage/prefer-top-level-await"?: Rule<[]>;
   /**
    * Require type literals to be last in union types.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/prefer-type-literal-last.md
    */
-  "auaust/prefer-type-literal-last"?: Rule<[]>;
+  "engrenage/prefer-type-literal-last"?: Rule<[]>;
   /**
    * Wrap the valued return in the negated check instead of guarding it with
    * an empty `return;`.
    */
-  "auaust/prefer-valued-return"?: Rule<[]>;
-  /**
-   * The constants file exports deeply read-only values.
-   */
-  "auaust/readonly-constants"?: Rule<[]>;
+  "engrenage/prefer-valued-return"?: Rule<[]>;
   /**
    * Enforce consistent awaiting of returned promises
    *
    * @see https://typescript-eslint.io/rules/return-await
    */
-  "auaust/return-await"?: Rule<AuaustReturnAwait>;
-  /**
-   * A module of a role with `companions` has a file matching each of them.
-   */
-  "auaust/role-companions"?: Rule<[]>;
-  /**
-   * A file in a role directory follows the role's nesting, categories and accepted
-   * files; a strict role holds at its root only the files its nested roles name.
-   */
-  "auaust/role-contracts"?: Rule<[]>;
-  /**
-   * A module exports what its role's exports contract states, for values and types
-   * apart: only the file's name, named exports, one default export, or none.
-   */
-  "auaust/role-exports"?: Rule<[]>;
+  "engrenage/return-await"?: Rule<EngrenageReturnAwait>;
   /**
    * Enforce sorted exports.
    *
    * @see https://perfectionist.dev/rules/sort-exports
    */
-  "auaust/sort-exports"?: Rule<AuaustSortExports>;
+  "engrenage/sort-exports"?: Rule<EngrenageSortExports>;
   /**
    * Enforce sorted imports.
    *
    * @see https://perfectionist.dev/rules/sort-imports
    */
-  "auaust/sort-imports"?: Rule<AuaustSortImports>;
+  "engrenage/sort-imports"?: Rule<EngrenageSortImports>;
   /**
    * Enforce sorted named exports.
    *
    * @see https://perfectionist.dev/rules/sort-named-exports
    */
-  "auaust/sort-named-exports"?: Rule<AuaustSortNamedExports>;
+  "engrenage/sort-named-exports"?: Rule<EngrenageSortNamedExports>;
   /**
    * Enforce sorted named imports.
    *
    * @see https://perfectionist.dev/rules/sort-named-imports
    */
-  "auaust/sort-named-imports"?: Rule<AuaustSortNamedImports>;
+  "engrenage/sort-named-imports"?: Rule<EngrenageSortNamedImports>;
   /**
    * Enforce consistent brace style for `case` clauses.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/switch-case-braces.md
    */
-  "auaust/switch-case-braces"?: Rule<AuaustSwitchCaseBraces>;
+  "engrenage/switch-case-braces"?: Rule<EngrenageSwitchCaseBraces>;
   /**
    * Require switch-case statements to be exhaustive
    *
    * @see https://typescript-eslint.io/rules/switch-exhaustiveness-check
    */
-  "auaust/switch-exhaustiveness-check"?: Rule<AuaustSwitchExhaustivenessCheck>;
+  "engrenage/switch-exhaustiveness-check"?: Rule<EngrenageSwitchExhaustivenessCheck>;
   /**
    * Enforce consistent case for text encoding identifiers.
    *
    * @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v79.0.0/docs/rules/text-encoding-identifier-case.md
    */
-  "auaust/text-encoding-identifier-case"?: Rule<AuaustTextEncodingIdentifierCase>;
+  "engrenage/text-encoding-identifier-case"?: Rule<EngrenageTextEncodingIdentifierCase>;
   /**
    * A JSDoc block stating a thrown error documents it in a `@throws` tag.
    */
-  "auaust/thrown-errors"?: Rule<[]>;
-  /**
-   * A module of a type-only role declares types only.
-   */
-  "auaust/type-only-roles"?: Rule<[]>;
+  "engrenage/thrown-errors"?: Rule<[]>;
   /**
    * Disallow two overloads that could be unified into one with a union or an
    * optional/rest parameter
    *
    * @see https://typescript-eslint.io/rules/unified-signatures
    */
-  "auaust/unified-signatures"?: Rule<AuaustUnifiedSignatures>;
+  "engrenage/unified-signatures"?: Rule<EngrenageUnifiedSignatures>;
   /**
    * Use `void` only as a standalone statement or to discard the value
    * of a returned action, as in `void promise`, `return void call()` or
    * `() => void call()`.
    */
-  "auaust/void-placement"?: Rule<[]>;
+  "engrenage/void-placement"?: Rule<[]>;
 }
 
 /* ======= Declarations ======= */
-// ----- auaust/await-thenable -----
-type AuaustAwaitThenable =
+// ----- engrenage/await-thenable -----
+type EngrenageAwaitThenable =
   | []
   | [
       {
@@ -644,19 +521,19 @@ type AuaustAwaitThenable =
       },
     ];
 
-// ----- auaust/cognitive-complexity -----
-type AuaustCognitiveComplexity =
+// ----- engrenage/cognitive-complexity -----
+type EngrenageCognitiveComplexity =
   | []
   | [number | "silence-issues"]
   | [number | "silence-issues", "silence-issues"];
 
-// ----- auaust/consistent-generic-constructors -----
-type AuaustConsistentGenericConstructors =
+// ----- engrenage/consistent-generic-constructors -----
+type EngrenageConsistentGenericConstructors =
   | []
   | ["type-annotation" | "constructor"];
 
-// ----- auaust/consistent-type-assertions -----
-type AuaustConsistentTypeAssertions =
+// ----- engrenage/consistent-type-assertions -----
+type EngrenageConsistentTypeAssertions =
   | []
   | [
       | {
@@ -672,8 +549,8 @@ type AuaustConsistentTypeAssertions =
         },
     ];
 
-// ----- auaust/consistent-type-imports -----
-type AuaustConsistentTypeImports =
+// ----- engrenage/consistent-type-imports -----
+type EngrenageConsistentTypeImports =
   | []
   | [
       {
@@ -685,16 +562,16 @@ type AuaustConsistentTypeImports =
       },
     ];
 
-// ----- auaust/curly -----
-type AuaustCurly =
+// ----- engrenage/curly -----
+type EngrenageCurly =
   | []
   | ["all"]
   | []
   | ["multi" | "multi-line" | "multi-or-nest"]
   | ["multi" | "multi-line" | "multi-or-nest", "consistent"];
 
-// ----- auaust/logical-assignment-operators -----
-type AuaustLogicalAssignmentOperators = (
+// ----- engrenage/logical-assignment-operators -----
+type EngrenageLogicalAssignmentOperators = (
   | []
   | ["always"]
   | [
@@ -707,8 +584,8 @@ type AuaustLogicalAssignmentOperators = (
 ) &
   unknown[];
 
-// ----- auaust/max-lines -----
-type AuaustMaxLines =
+// ----- engrenage/max-lines -----
+type EngrenageMaxLines =
   | []
   | [
       | number
@@ -719,8 +596,8 @@ type AuaustMaxLines =
         },
     ];
 
-// ----- auaust/max-lines-per-function -----
-type AuaustMaxLinesPerFunction =
+// ----- engrenage/max-lines-per-function -----
+type EngrenageMaxLinesPerFunction =
   | []
   | [
       | {
@@ -732,11 +609,11 @@ type AuaustMaxLinesPerFunction =
       | number,
     ];
 
-// ----- auaust/method-signature-style -----
-type AuaustMethodSignatureStyle = [] | ["property" | "method"];
+// ----- engrenage/method-signature-style -----
+type EngrenageMethodSignatureStyle = [] | ["property" | "method"];
 
-// ----- auaust/name-replacements -----
-type AuaustNameReplacements =
+// ----- engrenage/name-replacements -----
+type EngrenageNameReplacements =
   | []
   | [
       {
@@ -753,10 +630,10 @@ type AuaustNameReplacements =
         checkFilenames?: boolean;
 
         extendDefaultReplacements?: boolean;
-        replacements?: _AuaustNameReplacements_NameReplacements;
+        replacements?: _EngrenageNameReplacements_NameReplacements;
 
         extendDefaultAllowList?: boolean;
-        allowList?: _AuaustNameReplacements_BooleanObject;
+        allowList?: _EngrenageNameReplacements_BooleanObject;
 
         ignore?: (
           | string
@@ -767,24 +644,24 @@ type AuaustNameReplacements =
       },
     ];
 
-type _AuaustNameReplacementsReplacements =
-  | (false | _AuaustNameReplacements_BooleanObject)
+type _EngrenageNameReplacementsReplacements =
+  | (false | _EngrenageNameReplacements_BooleanObject)
   | undefined;
 
-interface _AuaustNameReplacements_NameReplacements {
-  [k: string]: _AuaustNameReplacementsReplacements | undefined;
+interface _EngrenageNameReplacements_NameReplacements {
+  [k: string]: _EngrenageNameReplacementsReplacements | undefined;
 }
 
-interface _AuaustNameReplacements_BooleanObject {
+interface _EngrenageNameReplacements_BooleanObject {
   [k: string]: boolean | undefined;
 }
 
-// ----- auaust/naming-convention -----
-type _AuaustNamingConventionFormatOptionsConfig =
-  | _AuaustNamingConventionPredefinedFormats[]
+// ----- engrenage/naming-convention -----
+type _EngrenageNamingConventionFormatOptionsConfig =
+  | _EngrenageNamingConventionPredefinedFormats[]
   | null;
 
-type _AuaustNamingConventionPredefinedFormats =
+type _EngrenageNamingConventionPredefinedFormats =
   | "camelCase"
   | "strictCamelCase"
   | "PascalCase"
@@ -792,7 +669,7 @@ type _AuaustNamingConventionPredefinedFormats =
   | "snake_case"
   | "UPPER_CASE";
 
-type _AuaustNamingConventionUnderscoreOptions =
+type _EngrenageNamingConventionUnderscoreOptions =
   | "forbid"
   | "allow"
   | "require"
@@ -800,25 +677,25 @@ type _AuaustNamingConventionUnderscoreOptions =
   | "allowDouble"
   | "allowSingleOrDouble";
 
-type _AuaustNamingConvention_PrefixSuffixConfig = string[];
+type _EngrenageNamingConvention_PrefixSuffixConfig = string[];
 
-type _AuaustNamingConventionTypeModifiers =
+type _EngrenageNamingConventionTypeModifiers =
   | "boolean"
   | "string"
   | "number"
   | "function"
   | "array";
 
-type AuaustNamingConvention = (
+type EngrenageNamingConvention = (
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       modifiers?: (
         | "const"
         | "readonly"
@@ -866,17 +743,17 @@ type AuaustNamingConvention = (
         | "typeParameter"
         | "import"
       )[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "default";
       modifiers?: (
         | "const"
@@ -899,66 +776,66 @@ type AuaustNamingConvention = (
       )[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "variableLike";
       modifiers?: ("unused" | "async")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "variable";
       modifiers?: (
         "const" | "destructured" | "exported" | "global" | "unused" | "async"
       )[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "function";
       modifiers?: ("exported" | "global" | "unused" | "async")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "parameter";
       modifiers?: ("destructured" | "unused")[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "memberLike";
       modifiers?: (
         | "abstract"
@@ -974,14 +851,14 @@ type AuaustNamingConvention = (
       )[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "classProperty";
       modifiers?: (
         | "abstract"
@@ -994,56 +871,56 @@ type AuaustNamingConvention = (
         | "static"
         | "override"
       )[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "objectLiteralProperty";
       modifiers?: ("public" | "requiresQuotes")[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "typeProperty";
       modifiers?: ("public" | "readonly" | "requiresQuotes")[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "parameterProperty";
       modifiers?: ("private" | "protected" | "public" | "readonly")[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "property";
       modifiers?: (
         | "abstract"
@@ -1057,17 +934,17 @@ type AuaustNamingConvention = (
         | "override"
         | "async"
       )[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "classMethod";
       modifiers?: (
         | "abstract"
@@ -1082,38 +959,38 @@ type AuaustNamingConvention = (
       )[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "objectLiteralMethod";
       modifiers?: ("public" | "requiresQuotes" | "async")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "typeMethod";
       modifiers?: ("public" | "requiresQuotes")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "method";
       modifiers?: (
         | "abstract"
@@ -1128,14 +1005,14 @@ type AuaustNamingConvention = (
       )[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "classicAccessor";
       modifiers?: (
         | "abstract"
@@ -1146,17 +1023,17 @@ type AuaustNamingConvention = (
         | "static"
         | "override"
       )[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "autoAccessor";
       modifiers?: (
         | "abstract"
@@ -1167,17 +1044,17 @@ type AuaustNamingConvention = (
         | "static"
         | "override"
       )[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "accessor";
       modifiers?: (
         | "abstract"
@@ -1188,113 +1065,113 @@ type AuaustNamingConvention = (
         | "static"
         | "override"
       )[];
-      types?: _AuaustNamingConventionTypeModifiers[];
+      types?: _EngrenageNamingConventionTypeModifiers[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "enumMember";
       modifiers?: "requiresQuotes"[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "typeLike";
       modifiers?: ("abstract" | "exported" | "unused")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "class";
       modifiers?: ("abstract" | "exported" | "unused")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "interface";
       modifiers?: ("exported" | "unused")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "typeAlias";
       modifiers?: ("exported" | "unused")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "enum";
       modifiers?: ("exported" | "unused")[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "typeParameter";
       modifiers?: "unused"[];
     }
   | {
-      custom?: _AuaustNamingConvention_MatchRegexConfig;
+      custom?: _EngrenageNamingConvention_MatchRegexConfig;
       failureMessage?: string;
-      format: _AuaustNamingConventionFormatOptionsConfig;
-      leadingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      prefix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      suffix?: _AuaustNamingConvention_PrefixSuffixConfig;
-      trailingUnderscore?: _AuaustNamingConventionUnderscoreOptions;
-      filter?: string | _AuaustNamingConvention_MatchRegexConfig;
+      format: _EngrenageNamingConventionFormatOptionsConfig;
+      leadingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      prefix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      suffix?: _EngrenageNamingConvention_PrefixSuffixConfig;
+      trailingUnderscore?: _EngrenageNamingConventionUnderscoreOptions;
+      filter?: string | _EngrenageNamingConvention_MatchRegexConfig;
       selector: "import";
       modifiers?: ("default" | "namespace")[];
     }
 )[];
 
-interface _AuaustNamingConvention_MatchRegexConfig {
+interface _EngrenageNamingConvention_MatchRegexConfig {
   match: boolean;
   regex: string;
 }
 
-// ----- auaust/no-commonjs -----
-type AuaustNoCommonjs =
+// ----- engrenage/no-commonjs -----
+type EngrenageNoCommonjs =
   | []
   | ["allow-primitive-modules"]
   | []
@@ -1306,8 +1183,8 @@ type AuaustNoCommonjs =
       },
     ];
 
-// ----- auaust/no-confusing-void-expression -----
-type AuaustNoConfusingVoidExpression =
+// ----- engrenage/no-confusing-void-expression -----
+type EngrenageNoConfusingVoidExpression =
   | []
   | [
       {
@@ -1319,8 +1196,8 @@ type AuaustNoConfusingVoidExpression =
       },
     ];
 
-// ----- auaust/no-duplicates -----
-type AuaustNoDuplicates =
+// ----- engrenage/no-duplicates -----
+type EngrenageNoDuplicates =
   | []
   | [
       {
@@ -1329,8 +1206,8 @@ type AuaustNoDuplicates =
       },
     ];
 
-// ----- auaust/no-else-return -----
-type AuaustNoElseReturn =
+// ----- engrenage/no-else-return -----
+type EngrenageNoElseReturn =
   | []
   | [
       {
@@ -1338,8 +1215,8 @@ type AuaustNoElseReturn =
       },
     ];
 
-// ----- auaust/no-extraneous-class -----
-type AuaustNoExtraneousClass =
+// ----- engrenage/no-extraneous-class -----
+type EngrenageNoExtraneousClass =
   | []
   | [
       {
@@ -1353,8 +1230,8 @@ type AuaustNoExtraneousClass =
       },
     ];
 
-// ----- auaust/no-fallthrough -----
-type AuaustNoFallthrough =
+// ----- engrenage/no-fallthrough -----
+type EngrenageNoFallthrough =
   | []
   | [
       {
@@ -1364,8 +1241,8 @@ type AuaustNoFallthrough =
       },
     ];
 
-// ----- auaust/no-floating-promises -----
-type AuaustNoFloatingPromises =
+// ----- engrenage/no-floating-promises -----
+type EngrenageNoFloatingPromises =
   | []
   | [
       {
@@ -1413,11 +1290,11 @@ type AuaustNoFloatingPromises =
       },
     ];
 
-// ----- auaust/no-identical-functions -----
-type AuaustNoIdenticalFunctions = [] | [number];
+// ----- engrenage/no-identical-functions -----
+type EngrenageNoIdenticalFunctions = [] | [number];
 
-// ----- auaust/no-inferrable-types -----
-type AuaustNoInferrableTypes =
+// ----- engrenage/no-inferrable-types -----
+type EngrenageNoInferrableTypes =
   | []
   | [
       {
@@ -1427,8 +1304,8 @@ type AuaustNoInferrableTypes =
       },
     ];
 
-// ----- auaust/no-invalid-void-type -----
-type AuaustNoInvalidVoidType =
+// ----- engrenage/no-invalid-void-type -----
+type EngrenageNoInvalidVoidType =
   | []
   | [
       {
@@ -1438,8 +1315,8 @@ type AuaustNoInvalidVoidType =
       },
     ];
 
-// ----- auaust/no-loose-equal -----
-type AuaustNoLooseEqual =
+// ----- engrenage/no-loose-equal -----
+type EngrenageNoLooseEqual =
   | []
   | ["always"]
   | [
@@ -1451,8 +1328,8 @@ type AuaustNoLooseEqual =
   | []
   | ["smart" | "allow-null"];
 
-// ----- auaust/no-misused-promises -----
-type AuaustNoMisusedPromises =
+// ----- engrenage/no-misused-promises -----
+type EngrenageNoMisusedPromises =
   | []
   | [
       {
@@ -1482,8 +1359,8 @@ type AuaustNoMisusedPromises =
       },
     ];
 
-// ----- auaust/no-promise-executor-return -----
-type AuaustNoPromiseExecutorReturn =
+// ----- engrenage/no-promise-executor-return -----
+type EngrenageNoPromiseExecutorReturn =
   | []
   | [
       {
@@ -1491,8 +1368,8 @@ type AuaustNoPromiseExecutorReturn =
       },
     ];
 
-// ----- auaust/no-typeof-undefined -----
-type AuaustNoTypeofUndefined =
+// ----- engrenage/no-typeof-undefined -----
+type EngrenageNoTypeofUndefined =
   | []
   | [
       {
@@ -1500,8 +1377,8 @@ type AuaustNoTypeofUndefined =
       },
     ];
 
-// ----- auaust/no-unneeded-ternary -----
-type AuaustNoUnneededTernary =
+// ----- engrenage/no-unneeded-ternary -----
+type EngrenageNoUnneededTernary =
   | []
   | [
       {
@@ -1509,8 +1386,8 @@ type AuaustNoUnneededTernary =
       },
     ];
 
-// ----- auaust/no-unused-imports -----
-type AuaustNoUnusedImports =
+// ----- engrenage/no-unused-imports -----
+type EngrenageNoUnusedImports =
   | []
   | [
       | ("all" | "local")
@@ -1543,8 +1420,8 @@ type AuaustNoUnusedImports =
         },
     ];
 
-// ----- auaust/no-unused-vars -----
-type AuaustNoUnusedVars =
+// ----- engrenage/no-unused-vars -----
+type EngrenageNoUnusedVars =
   | []
   | [
       | ("all" | "local")
@@ -1577,8 +1454,8 @@ type AuaustNoUnusedVars =
         },
     ];
 
-// ----- auaust/no-useless-undefined -----
-type AuaustNoUselessUndefined =
+// ----- engrenage/no-useless-undefined -----
+type EngrenageNoUselessUndefined =
   | []
   | [
       {
@@ -1588,8 +1465,8 @@ type AuaustNoUselessUndefined =
       },
     ];
 
-// ----- auaust/numeric-separators-style -----
-type AuaustNumericSeparatorsStyle =
+// ----- engrenage/numeric-separators-style -----
+type EngrenageNumericSeparatorsStyle =
   | []
   | [
       {
@@ -1628,8 +1505,8 @@ type AuaustNumericSeparatorsStyle =
       },
     ];
 
-// ----- auaust/object-shorthand -----
-type AuaustObjectShorthand =
+// ----- engrenage/object-shorthand -----
+type EngrenageObjectShorthand =
   | []
   | [
       | "always"
@@ -1659,11 +1536,11 @@ type AuaustObjectShorthand =
       },
     ];
 
-// ----- auaust/operator-assignment -----
-type AuaustOperatorAssignment = [] | ["always" | "never"];
+// ----- engrenage/operator-assignment -----
+type EngrenageOperatorAssignment = [] | ["always" | "never"];
 
-// ----- auaust/prefer-const -----
-type AuaustPreferConst =
+// ----- engrenage/prefer-const -----
+type EngrenagePreferConst =
   | []
   | [
       {
@@ -1672,8 +1549,8 @@ type AuaustPreferConst =
       },
     ];
 
-// ----- auaust/prefer-function-declaration -----
-type AuaustPreferFunctionDeclaration =
+// ----- engrenage/prefer-function-declaration -----
+type EngrenagePreferFunctionDeclaration =
   | []
   | ["declaration" | "expression"]
   | [
@@ -1687,8 +1564,8 @@ type AuaustPreferFunctionDeclaration =
       },
     ];
 
-// ----- auaust/prefer-optional-chain -----
-type AuaustPreferOptionalChain =
+// ----- engrenage/prefer-optional-chain -----
+type EngrenagePreferOptionalChain =
   | []
   | [
       {
@@ -1710,8 +1587,8 @@ type AuaustPreferOptionalChain =
       },
     ];
 
-// ----- auaust/prefer-readonly -----
-type AuaustPreferReadonly =
+// ----- engrenage/prefer-readonly -----
+type EngrenagePreferReadonly =
   | []
   | [
       {
@@ -1719,8 +1596,8 @@ type AuaustPreferReadonly =
       },
     ];
 
-// ----- auaust/return-await -----
-type AuaustReturnAwait =
+// ----- engrenage/return-await -----
+type EngrenageReturnAwait =
   | []
   | [
       (
@@ -1729,8 +1606,8 @@ type AuaustReturnAwait =
         string,
     ];
 
-// ----- auaust/sort-exports -----
-type AuaustSortExports = {
+// ----- engrenage/sort-exports -----
+type EngrenageSortExports = {
   fallbackSort?: {
     type:
       | "alphabetical"
@@ -2008,8 +1885,8 @@ type AuaustSortExports = {
   partitionByNewLine?: boolean;
 }[];
 
-// ----- auaust/sort-imports -----
-type AuaustSortImports = {
+// ----- engrenage/sort-imports -----
+type EngrenageSortImports = {
   fallbackSort?: {
     type:
       | "alphabetical"
@@ -2390,8 +2267,8 @@ type AuaustSortImports = {
   };
 }[];
 
-// ----- auaust/sort-named-exports -----
-type AuaustSortNamedExports = {
+// ----- engrenage/sort-named-exports -----
+type EngrenageSortNamedExports = {
   fallbackSort?: {
     type:
       | "alphabetical"
@@ -2677,8 +2554,8 @@ type AuaustSortNamedExports = {
   partitionByNewLine?: boolean;
 }[];
 
-// ----- auaust/sort-named-imports -----
-type AuaustSortNamedImports = {
+// ----- engrenage/sort-named-imports -----
+type EngrenageSortNamedImports = {
   fallbackSort?: {
     type:
       | "alphabetical"
@@ -2964,11 +2841,11 @@ type AuaustSortNamedImports = {
   partitionByNewLine?: boolean;
 }[];
 
-// ----- auaust/switch-case-braces -----
-type AuaustSwitchCaseBraces = [] | ["always" | "avoid" | "single-statement"];
+// ----- engrenage/switch-case-braces -----
+type EngrenageSwitchCaseBraces = [] | ["always" | "avoid" | "single-statement"];
 
-// ----- auaust/switch-exhaustiveness-check -----
-type AuaustSwitchExhaustivenessCheck =
+// ----- engrenage/switch-exhaustiveness-check -----
+type EngrenageSwitchExhaustivenessCheck =
   | []
   | [
       {
@@ -2982,8 +2859,8 @@ type AuaustSwitchExhaustivenessCheck =
       },
     ];
 
-// ----- auaust/text-encoding-identifier-case -----
-type AuaustTextEncodingIdentifierCase =
+// ----- engrenage/text-encoding-identifier-case -----
+type EngrenageTextEncodingIdentifierCase =
   | []
   | [
       {
@@ -2991,8 +2868,8 @@ type AuaustTextEncodingIdentifierCase =
       },
     ];
 
-// ----- auaust/unified-signatures -----
-type AuaustUnifiedSignatures =
+// ----- engrenage/unified-signatures -----
+type EngrenageUnifiedSignatures =
   | []
   | [
       {

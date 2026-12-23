@@ -49,7 +49,7 @@ describe("listAdvisoryMessages", () => {
         {
           line: 1,
           column: 7,
-          ruleId: "auaust/no-unused-vars",
+          ruleId: "engrenage/no-unused-vars",
           message: "'leftover' is assigned a value but never used.",
           severity: "info",
         },
@@ -62,7 +62,7 @@ describe("listAdvisoryMessages", () => {
     "labels warn a rule a later config object resets from info, skipping errors",
     async () => {
       const messages = await listEditedMessages(
-        '{}, { rules: { "auaust/no-unused-vars": "warn", "no-debugger": "error" } }',
+        '{}, { rules: { "engrenage/no-unused-vars": "warn", "no-debugger": "error" } }',
         "const leftover = 1;\n\ndebugger;\n\nexport const value = 2;\n",
       );
 
@@ -70,7 +70,7 @@ describe("listAdvisoryMessages", () => {
         {
           line: 1,
           column: 7,
-          ruleId: "auaust/no-unused-vars",
+          ruleId: "engrenage/no-unused-vars",
           message: "'leftover' is assigned a value but never used.",
           severity: "warn",
         },

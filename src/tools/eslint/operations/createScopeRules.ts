@@ -15,7 +15,7 @@ import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
 import { selectConventions } from "#tools/eslint/operations/selectConventions.ts";
 import { createImportPresets } from "#tools/eslint/utils/createImportPresets.ts";
-import { createPlugin } from "#tools/eslint/utils/createPlugin.ts";
+import { createPlugins } from "#tools/eslint/utils/createPlugins.ts";
 import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
 import { typescript } from "#tools/typescript/constants";
@@ -153,7 +153,7 @@ export async function createScopeRules({
       {
         name: `${pluginName}/plugins/${config.context.scopeDir}`,
         plugins: {
-          [pluginName]: createPlugin(categories, sections, context),
+          ...createPlugins(categories, sections, context),
           ...(roleRules.configs.length === 0
             ? {}
             : { [rolesPluginName]: roleRules.plugin }),

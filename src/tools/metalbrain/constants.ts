@@ -61,7 +61,7 @@ export const hookRoots: HookRoots = freeze({
   workspace: pnpmWorkspaceFile,
 });
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `agents.runtimes` slot.
  */
@@ -75,7 +75,7 @@ export const agentRuntimeEntry: StandardSchemaV1 = looseObject({
   files: optional(looseObject({ load: function_() })),
 });
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `agents.fillers` and `agents.rules`
  * slots: a named loader.
@@ -93,7 +93,7 @@ export const agentsPackageSource = freeze({
   key: "instructions",
 } as const) satisfies PackageSource;
 
-// @debt restates the `InstructionEntry` port as a schema, typed as StandardSchemaV1 to pass auaust/readonly-constants
+// @debt restates the `InstructionEntry` port as a schema, typed as StandardSchemaV1 to pass batiment/readonly-constants
 /**
  * Shape of each entry contributed to the `agents.instructions` slot.
  */

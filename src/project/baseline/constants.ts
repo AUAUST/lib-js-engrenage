@@ -59,7 +59,7 @@ export const apiGroups = freeze([
 /**
  * A Node major version, as options and environment presets state it.
  */
-// eslint-disable-next-line auaust/readonly-constants -- the only mutable members are type-only, absent at runtime
+// eslint-disable-next-line batiment/readonly-constants -- the only mutable members are type-only, absent at runtime
 export const nodeMajorSchema = pipe(number(), integer(), minValue(1));
 
 /**

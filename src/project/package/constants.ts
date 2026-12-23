@@ -143,7 +143,7 @@ export const packageTypes = freeze(["module", "commonjs"] as const);
 
 export { packageJsonFile } from "#constants";
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Validates the entries of the `package.scripts` slot: script commands
  * and script sets.

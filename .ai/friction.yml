@@ -246,6 +246,8 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-23T16:33:56Z, note: unquoted = separators in zsh}
   - {id: FR-7db798, at: 2026-12-23T16:46:03Z, note: moving a barrelled module}
   - {id: FR-990e2d, at: 2026-12-23T17:04:28Z, note: engrenage sync bootstrapping a barrel}
+  - {id: FR-4489d1, at: 2026-12-23T17:13:23Z, note: echo ===== separator refused again (2026-12-23)}
+  - {id: FR-fdc8ce, at: 2026-12-23T17:13:23Z, note: echo ===== separator refused again (2026-12-23)}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

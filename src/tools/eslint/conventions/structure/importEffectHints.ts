@@ -13,7 +13,7 @@ const actions = freeze({
 
 export default defineEffectConvention({
   severity: "info",
-  description: "Hints at effects `auaust/import-effects` cannot prove: code a function or class created inside a tagged one runs above that tag, a callable binding passed or stored without being invoked whose invocation costs more than the ceiling of the code holding it, and a write to a value a call result or a reassignment hides, which would cost more than its ceiling if the state were outside its module.",
+  description: "Hints at effects `batiment/import-effects` cannot prove: code a function or class created inside a tagged one runs above that tag, a callable binding passed or stored without being invoked whose invocation costs more than the ceiling of the code holding it, and a write to a value a call result or a reassignment hides, which would cost more than its ceiling if the state were outside its module.",
   messages: {
     escape: "A function or class created inside one tagged {{tag}} {{action}} `{{binding}}` from {{unit}} ({{level}}), above that tag, so its creator's callers may run it expecting {{tag}}; tag the created function {{level}} to state its level, or keep it within {{tag}}.",
     pass: "A module of {{role}} passes `{{binding}}` from {{unit}} without invoking it, and invoking it costs {{level}}, above {{bound}}; if what receives it invokes it, move this code to a role whose invocation ceiling allows {{level}}, else pass {{ceiling}} or purer code.",

@@ -42,7 +42,7 @@ test("tooling imports src internals like scripts do, but never bin", async () =>
 
     return (result?.messages ?? [])
       .map(({ ruleId }) => ruleId)
-      .filter((ruleId) => ruleId?.startsWith("auaust/import-") === true);
+      .filter((ruleId) => ruleId?.startsWith("batiment/import-") === true);
   }
 
   expect(await lint('export { value } from "#project/feature";\n')).toEqual([]);

@@ -257,7 +257,7 @@ function createConsumerProject() {
 }
 
 async function createLinter(
-  prefix = "auaust/import-",
+  prefix = "batiment/import-",
   project = createBoundaryProject(),
 ) {
   const eslint = new ESLint({
@@ -298,7 +298,7 @@ describe("structure boundaries", () => {
         "src/foundation/base/index.ts",
         'export { value } from "#project/feature";\n',
       ),
-    ).toEqual(["auaust/import-layers"]);
+    ).toEqual(["batiment/import-layers"]);
 
     expect(
       await lint(
@@ -312,7 +312,7 @@ describe("structure boundaries", () => {
         "src/project/feature/index.ts",
         'export { value } from "#project/other/utils/priv.ts";\n',
       ),
-    ).toEqual(["auaust/import-surfaces"]);
+    ).toEqual(["batiment/import-surfaces"]);
 
     expect(
       await lint(
@@ -324,7 +324,7 @@ describe("structure boundaries", () => {
 
   test("keeps an app's non-public roles private to their domain", async () => {
     const lint = await createLinter(
-      "auaust/import-",
+      "batiment/import-",
       createBoundaryProject({
         preset: "app",
         files: {
@@ -361,7 +361,7 @@ describe("structure boundaries", () => {
 
   test("makes a role a domain lists in its publicRoles importable in that domain's subtree only", async () => {
     const lint = await createLinter(
-      "auaust/import-",
+      "batiment/import-",
       createBoundaryProject({
         files: {
           "src/project/other/.domain.json": '{ "publicRoles": ["utils"] }',
@@ -381,11 +381,14 @@ describe("structure boundaries", () => {
         "src/project/other/index.ts",
         'export { value } from "#project/feature/utils/own.ts";\n',
       ),
-    ).toEqual(["auaust/import-surfaces"]);
+    ).toEqual(["batiment/import-surfaces"]);
   });
 
   test("reaches a collected role inside a sub-domain past its parent's surface", async () => {
-    const lint = await createLinter("auaust/import-", createCollectedProject());
+    const lint = await createLinter(
+      "batiment/import-",
+      createCollectedProject(),
+    );
 
     expect(
       await lint(
@@ -399,12 +402,12 @@ describe("structure boundaries", () => {
         "src/project/feature/index.ts",
         'export { value } from "#project/other/inner/shared/value.ts";\n',
       ),
-    ).toEqual(["auaust/import-surfaces"]);
+    ).toEqual(["batiment/import-surfaces"]);
   });
 
   test("lets an entry re-export the roles its domain collects from every domain, and only those", async () => {
     const lint = await createLinter(
-      "auaust/import-",
+      "batiment/import-",
       createCollectingEntryProject(),
     );
 
@@ -472,7 +475,7 @@ describe("structure boundaries", () => {
 
   test("decides layers at the container both sides share", async () => {
     const lint = await createLinter(
-      "auaust/import-",
+      "batiment/import-",
       createNestedLayersProject(),
     );
 
@@ -493,21 +496,24 @@ describe("structure boundaries", () => {
   });
 
   test("checks imports between the directories of one namespace as within one directory", async () => {
-    const lint = await createLinter("auaust/import-", createSpanningProject());
+    const lint = await createLinter(
+      "batiment/import-",
+      createSpanningProject(),
+    );
 
     expect(
       await lint(
         "src/core/index.ts",
         'export { value } from "#ui/utils/priv.ts";\n',
       ),
-    ).toEqual(["auaust/import-surfaces"]);
+    ).toEqual(["batiment/import-surfaces"]);
 
     expect(
       await lint(
         "admin/ui/index.ts",
         'export { value } from "#core/utils/own.ts";\n',
       ),
-    ).toEqual(["auaust/import-surfaces"]);
+    ).toEqual(["batiment/import-surfaces"]);
 
     expect(
       await lint("src/core/index.ts", 'export { value } from "#ui";\n'),
@@ -530,7 +536,7 @@ describe("structure boundaries", () => {
 
   test("orders the directories of one namespace by its root layers", async () => {
     const lint = await createLinter(
-      "auaust/import-",
+      "batiment/import-",
       createRuntimesProject("peers"),
     );
 
@@ -551,7 +557,7 @@ describe("structure boundaries", () => {
         "admin/ui/index.ts",
         'export { value } from "#core/utils/own.ts";\n',
       ),
-    ).toEqual(["auaust/import-surfaces"]);
+    ).toEqual(["batiment/import-surfaces"]);
 
     expect(
       await lint("admin/ui/index.ts", 'export { value } from "#cart";\n'),
@@ -559,7 +565,7 @@ describe("structure boundaries", () => {
 
     expect(
       await lint("src/entry.ts", 'export { value } from "#ui";\n'),
-    ).toEqual(["auaust/import-layers"]);
+    ).toEqual(["batiment/import-layers"]);
 
     expect(
       await lint("admin/entry.ts", 'export { value } from "#core";\n'),
@@ -568,7 +574,7 @@ describe("structure boundaries", () => {
 
   test("keeps the peer directories of an isolated namespace apart, root entries included", async () => {
     const lint = await createLinter(
-      "auaust/import-",
+      "batiment/import-",
       createRuntimesProject("isolated"),
     );
 
@@ -581,7 +587,7 @@ describe("structure boundaries", () => {
 
     expect(
       await lint("admin/entry.ts", 'export { value } from "#cart";\n'),
-    ).toEqual(["auaust/import-layers"]);
+    ).toEqual(["batiment/import-layers"]);
 
     expect(
       await lint("admin/ui/index.ts", 'export { value } from "#core";\n'),
@@ -589,7 +595,10 @@ describe("structure boundaries", () => {
   });
 
   test("tells apart same-named domains of qualified directories, one importing the other's entry as a public entry", async () => {
-    const lint = await createLinter("auaust/import-", createQualifiedProject());
+    const lint = await createLinter(
+      "batiment/import-",
+      createQualifiedProject(),
+    );
 
     expect(
       await lint(
@@ -682,14 +691,14 @@ describe("structure boundaries", () => {
         "tests/a.test.ts",
         'import { value } from "#foundation/base";\nexport { value };\n',
       ),
-    ).toEqual(["auaust/import-tests"]);
+    ).toEqual(["batiment/import-tests"]);
 
     expect(
       await lint(
         "tests/a.test.src.ts",
         'import { value } from "library";\nexport { value };\n',
       ),
-    ).toEqual(["auaust/import-tests"]);
+    ).toEqual(["batiment/import-tests"]);
 
     expect(
       await lint(
@@ -733,23 +742,26 @@ describe("structure boundaries", () => {
 `,
     );
 
-    const lint = await createLinter("auaust/import-tests", project);
+    const lint = await createLinter("batiment/import-tests", project);
 
     expect(
       await lint(
         "tests/a.test.dist.ts",
         'import { value } from "#foundation/base";\nexport { value };\n',
       ),
-    ).toEqual(["auaust/import-tests"]);
+    ).toEqual(["batiment/import-tests"]);
   });
 
   test("lets bin reach src only through domain surfaces, tests through their variant", async () => {
-    const lint = await createLinter("auaust/import-", createConsumerProject());
+    const lint = await createLinter(
+      "batiment/import-",
+      createConsumerProject(),
+    );
 
     const internal = 'export { value } from "#workflows/cli/operations/runProgram.ts";\n';
 
     expect(await lint("bin/command.ts", internal)).toEqual([
-      "auaust/import-surfaces",
+      "batiment/import-surfaces",
     ]);
 
     const [message] = await lint.messages("bin/command.ts", internal);
@@ -763,7 +775,7 @@ describe("structure boundaries", () => {
     expect(await lint("tests/a.test.src.ts", internal)).toEqual([]);
 
     const tests = await createLinter(
-      "auaust/import-tests",
+      "batiment/import-tests",
       createConsumerProject(),
     );
 
@@ -780,7 +792,7 @@ describe("structure boundaries", () => {
 
   test("lets a program's executable import its program, and the program a shared domain", async () => {
     const lint = await createLinter(
-      "auaust/import-",
+      "batiment/import-",
       createTemporaryProject({
         "package.json": JSON.stringify({
           name: "app",
@@ -811,7 +823,7 @@ describe("structure boundaries", () => {
 
   test("keeps code from importing the static environment", async () => {
     const lint = await createLinter(
-      "auaust/import-",
+      "batiment/import-",
       createTemporaryProject({
         "package.json": '{ "name": "app", "type": "module" }',
         "engrenage.config.ts": 'export default { traits: { disable: ["published"] }, src: { structure: { layers: ["feature"] } } };\n',
@@ -826,12 +838,12 @@ describe("structure boundaries", () => {
         "src/feature/index.ts",
         'import robots from "../../public/robots.txt";\n\nexport { robots };\n',
       ),
-    ).toEqual(["auaust/import-environments"]);
+    ).toEqual(["batiment/import-environments"]);
   });
 
   test("keeps a namespace granted some directories of another from importing the rest", async () => {
     const lint = await createLinter(
-      "auaust/import-environments",
+      "batiment/import-environments",
       createTemporaryProject({
         "package.json": JSON.stringify({
           name: "app",
@@ -867,7 +879,7 @@ describe("structure boundaries", () => {
 
   test("keeps bin from importing the data environment", async () => {
     const lint = await createLinter(
-      "auaust/import-environments",
+      "batiment/import-environments",
       createTemporaryProject({
         "package.json": '{ "name": "app", "type": "module" }',
         "engrenage.config.ts": 'export default { src: { structure: { layers: ["feature"] } } };\n',
@@ -883,11 +895,11 @@ describe("structure boundaries", () => {
         "bin/command.ts",
         'import value from "../data/value.json";\n\nexport { value };\n',
       ),
-    ).toEqual(["auaust/import-environments"]);
+    ).toEqual(["batiment/import-environments"]);
   });
 
   test("names the alias of a relative specifier and reports unknown paths", async () => {
-    const lint = await createLinter("auaust/import-specifiers");
+    const lint = await createLinter("batiment/import-specifiers");
 
     expect(
       await lint.messages(
@@ -920,7 +932,7 @@ describe("structure boundaries", () => {
 
   test("names the unclassified directory holding an unknown path", async () => {
     const lint = await createLinter(
-      "auaust/import-specifiers",
+      "batiment/import-specifiers",
       createTemporaryProject({
         "package.json": '{ "name": "app", "type": "module" }',
         "engrenage.config.ts": 'export default { traits: { disable: ["published"] }, src: { structure: { layers: ["feature"] } } };\n',
@@ -940,21 +952,21 @@ describe("structure boundaries", () => {
   });
 
   test("enforces role contracts", async () => {
-    const lint = await createLinter("auaust/role-");
+    const lint = await createLinter("batiment/role-");
 
     expect(
       await lint(
         "src/project/feature/utils/index.ts",
         "export const value = 1;\n",
       ),
-    ).toEqual(["auaust/role-exports"]);
+    ).toEqual(["batiment/role-exports"]);
 
     expect(
       await lint(
         "src/project/feature/utils/two.ts",
         "export const one = 1;\nexport const two = 2;\n",
       ),
-    ).toEqual(["auaust/role-exports"]);
+    ).toEqual(["batiment/role-exports"]);
 
     expect(
       await lint(
@@ -976,7 +988,7 @@ describe("structure boundaries", () => {
   test("treats a file named like the index file as a module of a role without index", async () => {
     const barrel = "If this file is intended as a barrel, enable `index` on the role.";
 
-    const lint = await createLinter("auaust/", createBarrelProject());
+    const lint = await createLinter("batiment/", createBarrelProject());
 
     const utils = "src/project/feature/utils/index.ts";
 
@@ -1008,21 +1020,21 @@ describe("structure boundaries", () => {
         "src/project/feature/conventions/index.ts",
         "export const value = 1;\n",
       ),
-    ).toEqual(["auaust/index-declarations"]);
+    ).toEqual(["batiment/index-declarations"]);
 
     expect(
       await lint(
         "src/project/other/index.ts",
         'export { index } from "#project/feature/utils/index.ts";\n',
       ),
-    ).toEqual(["auaust/import-surfaces"]);
+    ).toEqual(["batiment/import-surfaces"]);
 
     expect(await lint("src/project/feature/assets/index.ts", exported)).toEqual(
-      ["auaust/role-contracts"],
+      ["batiment/role-contracts"],
     );
 
     expect(await lint("src/project/feature/utils/entry.ts", exported)).toEqual([
-      "auaust/role-exports",
+      "batiment/role-exports",
     ]);
 
     expect(
@@ -1035,7 +1047,7 @@ describe("structure boundaries", () => {
 
   test("keeps domain indexes and role barrels free of work at import, entries exempt", async () => {
     const lint = await createLinter(
-      "auaust/index-declarations",
+      "batiment/index-declarations",
       createBarrelProject(),
     );
 
@@ -1053,7 +1065,7 @@ describe("structure boundaries", () => {
 
     expect(
       await lint("src/project/feature/conventions/index.ts", exported),
-    ).toEqual(["auaust/index-declarations"]);
+    ).toEqual(["batiment/index-declarations"]);
 
     expect(
       await lint(
@@ -1068,7 +1080,7 @@ describe("structure boundaries", () => {
     const schema = "src/feature/config/featureSchema.ts";
 
     const strict = await createLinter(
-      "auaust/role-contracts",
+      "batiment/role-contracts",
       createConfigRoleProject(true),
     );
 
@@ -1078,7 +1090,7 @@ describe("structure boundaries", () => {
     expect(await strict(schema, exported)).toEqual([]);
 
     const loose = await createLinter(
-      "auaust/role-contracts",
+      "batiment/role-contracts",
       createConfigRoleProject(false),
     );
 
@@ -1087,7 +1099,7 @@ describe("structure boundaries", () => {
 
   test("names in a strict message the root files a callback derives for the location", async () => {
     const strict = await createLinter(
-      "auaust/role-contracts",
+      "batiment/role-contracts",
       createDerivedDefinerProject(),
     );
 
@@ -1108,7 +1120,7 @@ describe("structure boundaries", () => {
 
     project.write("src/types/Shape.ts", "export type Shape = 1;\n");
 
-    const lint = await createLinter("auaust/import-", project);
+    const lint = await createLinter("batiment/import-", project);
 
     expect(
       await lint(
@@ -1131,6 +1143,6 @@ describe("structure boundaries", () => {
         "src/types/Shape.ts",
         'import type { value } from "#project/other/utils/priv.ts";\nexport type Shape = typeof value;\n',
       ),
-    ).toEqual(["auaust/import-surfaces"]);
+    ).toEqual(["batiment/import-surfaces"]);
   });
 });

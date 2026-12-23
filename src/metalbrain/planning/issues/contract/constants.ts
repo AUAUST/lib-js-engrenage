@@ -1,4 +1,4 @@
-/* eslint-disable auaust/max-lines -- contract constants hold every kind in one file, past the repository-wide length */
+/* eslint-disable engrenage/max-lines -- contract constants hold every kind in one file, past the repository-wide length */
 // @debt one file-length limit binds every role; per-role tuning (BL-30e730) would lift this exception
 import { freeze } from "@auaust/toolkit/object";
 

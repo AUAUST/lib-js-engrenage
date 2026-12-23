@@ -64,7 +64,7 @@ async function createProject(settings = 'preset: "library"') {
 
   const config = await loadConfig(project.root);
 
-  return async (file: string, rule = "auaust/documented") => {
+  return async (file: string, rule = "engrenage/documented") => {
     const messages = await listAdvisoryMessages(config, project.resolve(file));
 
     return messages
@@ -181,7 +181,10 @@ describe("docs.docRequired", () => {
       const list = await createProject();
 
       expect(
-        await list("src/project/feature/ports/Store.ts", "auaust/doc-required"),
+        await list(
+          "src/project/feature/ports/Store.ts",
+          "engrenage/doc-required",
+        ),
       ).toEqual([
         { line: 1, message: required("Store") },
         { line: 6, message: required("set") },
@@ -190,7 +193,7 @@ describe("docs.docRequired", () => {
       expect(
         await list(
           "src/project/feature/contracts/Cache.ts",
-          "auaust/doc-required",
+          "engrenage/doc-required",
         ),
       ).toEqual([
         { line: 1, message: required("Cache") },
@@ -198,27 +201,30 @@ describe("docs.docRequired", () => {
       ]);
 
       expect(
-        await list("src/project/feature/ports/Shop.ts", "auaust/doc-required"),
+        await list(
+          "src/project/feature/ports/Shop.ts",
+          "engrenage/doc-required",
+        ),
       ).toEqual([{ line: 8, message: required("name") }]);
 
       expect(
         await list(
           "src/project/feature/shapes/Point.ts",
-          "auaust/doc-required",
+          "engrenage/doc-required",
         ),
       ).toEqual([]);
 
       expect(
         await list(
           "src/project/feature/shapes/strict/Line.ts",
-          "auaust/doc-required",
+          "engrenage/doc-required",
         ),
       ).toEqual([{ line: 1, message: required("Line") }]);
 
       expect(
         await list(
           "src/project/feature/utils/exposed.ts",
-          "auaust/doc-required",
+          "engrenage/doc-required",
         ),
       ).toEqual([]);
     },

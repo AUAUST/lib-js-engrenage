@@ -26,7 +26,7 @@ export const defaultBuildClean = "all" as const;
 
 export const defaultSourcemap = true;
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 export const buildToolEntry: StandardSchemaV1 = looseObject({
   name: string(),
   package: string(),

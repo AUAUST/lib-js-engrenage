@@ -24,7 +24,7 @@ async function createLinter() {
   return async function lintImports(file: string, source: string) {
     const messages = await lint(
       file,
-      (ruleId) => ruleId.startsWith("auaust/import-"),
+      (ruleId) => ruleId.startsWith("batiment/import-"),
       source,
     );
 
@@ -47,7 +47,9 @@ describe("tsx module imports", () => {
         "src/project/other/index.ts",
         'export { value } from "#project/feature/CardView.tsx";\n',
       ),
-    ).toEqual([expect.objectContaining({ ruleId: "auaust/import-surfaces" })]);
+    ).toEqual([
+      expect.objectContaining({ ruleId: "batiment/import-surfaces" }),
+    ]);
 
     expect(
       await lint(
@@ -56,7 +58,7 @@ describe("tsx module imports", () => {
       ),
     ).toEqual([
       expect.objectContaining({
-        ruleId: "auaust/import-specifiers",
+        ruleId: "batiment/import-specifiers",
         message: expect.stringContaining("#project/feature/CardView.tsx"),
       }),
     ]);
@@ -72,7 +74,7 @@ describe("tsx module imports", () => {
       ),
     ).toEqual([
       expect.objectContaining({
-        ruleId: "auaust/import-specifiers",
+        ruleId: "batiment/import-specifiers",
         message: expect.stringContaining("#project/feature/utils/format.ts"),
       }),
     ]);
@@ -92,7 +94,7 @@ describe("tsx module imports", () => {
           `export { value } from "${specifier}";\n`,
         ),
       ).toContainEqual({
-        ruleId: "auaust/import-extensions",
+        ruleId: "batiment/import-extensions",
         message: `Import \`${fixed}\`: an \`imports\` pattern adds no extension to \`${specifier}\`.`,
         fix: `"${fixed}"`,
       });
@@ -111,7 +113,7 @@ describe("tsx module imports", () => {
         `export { value } from "${specifier}";\n`,
       ),
     ).toContainEqual({
-      ruleId: "auaust/import-extensions",
+      ruleId: "batiment/import-extensions",
       message: `Import \`${fixed}\`: the \`imports\` key naming \`${specifier}\` exactly.`,
       fix: `"${fixed}"`,
     });

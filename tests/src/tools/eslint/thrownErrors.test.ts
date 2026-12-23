@@ -5,7 +5,11 @@ import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 async function lintThrownErrors(source: string) {
   const { lint } = await createProjectLinter("export default {};\n");
 
-  const messages = await lint("src/example.ts", "auaust/thrown-errors", source);
+  const messages = await lint(
+    "src/example.ts",
+    "engrenage/thrown-errors",
+    source,
+  );
 
   return messages.map(({ line }) => line);
 }

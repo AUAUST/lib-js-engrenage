@@ -21,8 +21,8 @@ async function createLinter(config = "", roles: readonly Role[] = []) {
       filePath,
       (ruleId) => {
         return (
-          ruleId.startsWith("auaust/import-") ||
-          ruleId === "auaust/type-only-roles" ||
+          ruleId.startsWith("batiment/import-") ||
+          ruleId === "batiment/type-only-roles" ||
           ruleId === "@typescript-eslint/no-import-type-side-effects"
         );
       },
@@ -46,7 +46,7 @@ describe("type-only roles", () => {
 
     expect(
       await lint("src/project/feature/types/Own.ts", "export const Own = 1;\n"),
-    ).toEqual(["auaust/type-only-roles"]);
+    ).toEqual(["batiment/type-only-roles"]);
 
     expect(
       await lint(
@@ -68,16 +68,16 @@ describe("type-only roles", () => {
 
     expect(
       await lint(file, `export { type own } from ${source};\n`),
-    ).not.toContain("auaust/type-only-roles");
+    ).not.toContain("batiment/type-only-roles");
 
     expect(await lint(file, `export type * from ${source};\n`)).toEqual([]);
 
     expect(await lint(file, `export { own } from ${source};\n`)).toContain(
-      "auaust/type-only-roles",
+      "batiment/type-only-roles",
     );
 
     expect(await lint(file, `export * from ${source};\n`)).toContain(
-      "auaust/type-only-roles",
+      "batiment/type-only-roles",
     );
   });
 
@@ -98,7 +98,7 @@ describe("type-only roles", () => {
         file,
         "export namespace Own {\n  export const value = 1;\n}\n",
       ),
-    ).toContain("auaust/type-only-roles");
+    ).toContain("batiment/type-only-roles");
   });
 
   test("apply to a project role marked typeOnly", async () => {
@@ -115,7 +115,7 @@ describe("type-only roles", () => {
         "src/project/feature/shapes/Shape.ts",
         "export const Shape = 1;\n",
       ),
-    ).toEqual(["auaust/type-only-roles"]);
+    ).toEqual(["batiment/type-only-roles"]);
   });
 
   test("are off without verbatimModuleSyntax", async () => {

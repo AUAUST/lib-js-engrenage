@@ -17,7 +17,7 @@ import { freeze } from "@auaust/toolkit/object";
 
 import type { LanguageExtension } from "#batiment/languages/ports";
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `languages` slot.
  */
@@ -30,7 +30,7 @@ export const languageEntry: StandardSchemaV1 = looseObject({
   configure: optional(function_()),
 });
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `fields` slot.
  */

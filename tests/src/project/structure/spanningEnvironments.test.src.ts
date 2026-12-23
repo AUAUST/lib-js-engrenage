@@ -96,7 +96,7 @@ describe("namespaces spanning several environments", () => {
     );
 
     expect(result?.messages.map(({ ruleId }) => ruleId)).toContain(
-      "auaust/import-surfaces",
+      "batiment/import-surfaces",
     );
   });
 });

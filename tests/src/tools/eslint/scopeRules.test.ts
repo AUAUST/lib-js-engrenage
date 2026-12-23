@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 
-const typeImport = "auaust/consistent-type-imports";
+const typeImport = "engrenage/consistent-type-imports";
 
 const source = 'import { Shape } from "./shape.ts";\n\nexport type Copy = Shape;\n';
 

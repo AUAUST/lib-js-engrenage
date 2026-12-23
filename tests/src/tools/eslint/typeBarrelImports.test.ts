@@ -42,7 +42,7 @@ async function createFixer() {
       file,
       (ruleId) => {
         return (
-          ruleId === "auaust/import-type-barrels" ||
+          ruleId === "batiment/import-type-barrels" ||
           ruleId.endsWith("no-duplicates") ||
           ruleId.endsWith("no-import-type-side-effects")
         );

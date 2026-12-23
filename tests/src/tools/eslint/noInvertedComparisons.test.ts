@@ -4,7 +4,7 @@ import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 
 const file = "src/feature/utils/check.ts";
 
-const ruleId = "auaust/no-inverted-boolean-check";
+const ruleId = "engrenage/no-inverted-boolean-check";
 
 async function createLinter() {
   const {

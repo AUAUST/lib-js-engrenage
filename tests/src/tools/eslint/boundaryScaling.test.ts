@@ -54,7 +54,7 @@ async function timeLint(domains: number): Promise<number> {
     overrideConfig: await createEslintConfig(await loadConfig(project.root), {
       typeAware: false,
     }),
-    ruleFilter: ({ ruleId }) => ruleId.startsWith("auaust/import-"),
+    ruleFilter: ({ ruleId }) => ruleId.startsWith("batiment/import-"),
   });
 
   const start = performance.now();

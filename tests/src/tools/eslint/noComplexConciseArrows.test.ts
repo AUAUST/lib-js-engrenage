@@ -43,7 +43,7 @@ async function createLinter() {
 
     return (result?.messages ?? [])
       .filter(({ ruleId }) => {
-        return ruleId === "auaust/no-complex-concise-arrows";
+        return ruleId === "engrenage/no-complex-concise-arrows";
       })
       .map(({ line, fix }) => {
         return { line, fix: fix?.text };

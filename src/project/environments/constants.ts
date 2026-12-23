@@ -85,7 +85,7 @@ export const moduleFormats = freeze(["esm"] as const);
 /**
  * How an environment executes, as its preset and its registration both state it.
  */
-// eslint-disable-next-line auaust/readonly-constants -- the only mutable members are type-only, absent at runtime
+// eslint-disable-next-line batiment/readonly-constants -- the only mutable members are type-only, absent at runtime
 export const environmentExecutionFields = freeze({
   execution: optional(
     object({
@@ -260,7 +260,7 @@ export const javascriptComments = freeze({
   padding: "\n",
 } as const) satisfies CommentSyntaxEntry;
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 export const environmentPresetEntry: StandardSchemaV1 = looseObject({
   ...environmentPresetFields,
   ...environmentExecutionFields,
@@ -268,12 +268,12 @@ export const environmentPresetEntry: StandardSchemaV1 = looseObject({
   namespace: optional(string()),
 });
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 export const namespaceKindEntry: StandardSchemaV1 = looseObject(
   namespaceKindFields,
 );
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 export const environmentEntry: StandardSchemaV1 = looseObject({
   name: string(),
   title: string(),

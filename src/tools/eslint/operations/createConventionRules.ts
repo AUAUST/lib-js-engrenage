@@ -4,6 +4,7 @@ import { pluginName } from "#tools/eslint/constants";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { createRuleName } from "#tools/eslint/utils/createRuleName.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
+import { resolvePluginName } from "#tools/eslint/utils/resolvePluginName.ts";
 import type { ConfigContext } from "#project/config";
 import type {
   ConfigObject,
@@ -14,20 +15,25 @@ import type {
 } from "#tools/eslint/types";
 
 function createRules(
-  { name, convention: { delegates, rule, severity } }: SelectedConvention,
+  {
+    category,
+    name,
+    convention: { delegates, rule, severity },
+  }: SelectedConvention,
   sections: ResolvedSections,
   context: ConfigContext,
 ): Rules {
   const rules: Rules = {};
+  const owner = resolvePluginName(category, name);
 
   for (const delegate of delegates(sections, context)) {
     rules[delegate.upstream] = "off";
 
-    rules[`${pluginName}/${delegate.name}`] = severity;
+    rules[`${owner}/${delegate.name}`] = severity;
   }
 
   if (rule !== undefined) {
-    rules[`${pluginName}/${createRuleName(name)}`] = severity;
+    rules[`${owner}/${createRuleName(name)}`] = severity;
   }
 
   return rules;

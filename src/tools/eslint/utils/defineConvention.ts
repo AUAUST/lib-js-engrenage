@@ -46,7 +46,8 @@ export function defineConvention<
   >;
   /**
    * The convention's own rule, registered as
-   * `auaust/<kebab-case convention name>`.
+   * `<prefix>/<kebab-case convention name>`, `engrenage` prefixing every
+   * contributed convention.
    */
   rule?: ResolvableValue<
     RuleModule,

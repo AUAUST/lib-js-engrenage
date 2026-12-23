@@ -5,7 +5,7 @@ import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 async function lintDocTags(source: string, config = "export default {};\n") {
   const { lint } = await createProjectLinter(config);
 
-  const messages = await lint("src/example.ts", "auaust/doc-tags", source);
+  const messages = await lint("src/example.ts", "engrenage/doc-tags", source);
 
   return messages.map(({ line, message }) => {
     return { line, message };

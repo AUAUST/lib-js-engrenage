@@ -48,7 +48,9 @@ async function createLinter() {
     expect(result?.fatalErrorCount).toBe(0);
 
     return (result?.messages ?? [])
-      .filter(({ ruleId }) => ruleId === "auaust/no-pointless-dynamic-import")
+      .filter(({ ruleId }) => {
+        return ruleId === "engrenage/no-pointless-dynamic-import";
+      })
       .map(({ message }) => message);
   };
 }

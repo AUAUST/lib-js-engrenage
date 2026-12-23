@@ -40,7 +40,7 @@ entries:
     sites:
       - src/tools/eslint/utils/analyzeImports.ts:15
       - src/tools/eslint/utils/analyzeImports.ts:34
-      - src/tools/eslint/utils/createPlugin.ts:29
+      - src/tools/eslint/utils/createPlugins.ts:29
       - src/tools/eslint/utils/defineBoundaryRule.ts:86
       - src/tools/eslint/conventions/stylistic/preferValuedReturn.ts:143
       - src/tools/eslint/conventions/comparisons/noInvertedComparisons.ts:53
@@ -203,7 +203,7 @@ entries:
     want: Dropped in a minor release, with a changeset
     created: 2026-11-28T23:00:50Z
   - id: BL-8237ee
-    title: auaust/thrown-errors reads "throwing" or "raises" in any doc as error prose
+    title: engrenage/thrown-errors reads "throwing" or "raises" in any doc as error prose
     sites:
       - src/tools/eslint/conventions/docs/thrownErrors.ts:1
     why: flags member docs about warnings or callbacks

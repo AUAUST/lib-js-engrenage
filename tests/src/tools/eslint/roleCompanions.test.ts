@@ -17,7 +17,7 @@ async function createLinter(
   );
 
   return async (filePath: string) => {
-    return (await lint(filePath, "auaust/role-companions")).map(
+    return (await lint(filePath, "batiment/role-companions")).map(
       ({ line, message }) => `${line}:${message}`,
     );
   };

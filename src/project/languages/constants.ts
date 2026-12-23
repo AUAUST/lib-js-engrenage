@@ -19,7 +19,7 @@ import type {
   ToolchainNeed,
 } from "#project/languages/ports";
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `languages.comments` slot.
  */
@@ -51,7 +51,7 @@ export const toolchainNeeds = freeze({
   test: "testing",
 } as const) satisfies Readonly<Record<ToolchainNeed, string>>;
 
-// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
+// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `languages.toolchains` slot.
  */
