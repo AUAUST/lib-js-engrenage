@@ -370,6 +370,27 @@ describe("project map", () => {
     expect(overview).toContain("  - theme/src/**");
   });
 
+  test("maps a foreign namespace of a project without a structured one", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "engrenage.config.ts": `export default {
+        preset: "library",
+        agents: { preferred: ["claude"] },
+        tooling: { files: [] },
+      };`,
+      "data/.namespace.json": '{ "kind": "foreign", "purpose": "Builds the fonts." }',
+      "data/build.py": "",
+    });
+
+    await syncProject(project);
+
+    expect(project.read(".claude/rules/project-map/data.md")).toContain(
+      "# Project map: data",
+    );
+
+    expect(existsSync(project.resolve(overviewFile))).toBe(false);
+  });
+
   test("renders each environment's and workspace's purpose", async () => {
     const project = createTemporaryProject({
       "package.json": '{ "name": "project", "type": "module" }',

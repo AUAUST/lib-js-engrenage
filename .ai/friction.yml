@@ -232,6 +232,7 @@ taps:
   - {id: FR-8bd0ad, at: 2026-12-23T13:20:58Z, note: echo of a separator starting with = refused again (#807)}
   - {id: FR-98ed18, at: 2026-12-23T13:45:10Z, note: unmatched zsh globs abort the command}
   - {id: FR-fdcc37, at: 2026-12-23T13:53:55Z, note: zsh expands a word starting with =}
+  - {id: FR-98ed18, at: 2026-12-23T14:11:47Z, note: "unquoted --include=*.ts again, thrice in one session"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

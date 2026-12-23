@@ -25,29 +25,28 @@ function recordById<Value>(
 /**
  * Describes the directories of every scope: batiment's descriptions of the active
  * structured namespaces, then those of the foreign namespaces.
- *
- * @returns No description when no active namespace is structured.
  */
 export async function describeProjectDirectories(
   config: LoadedConfig,
   directory: Directory,
 ): Promise<readonly DirectoryDescription[]> {
-  const mapped = await listMappedNamespaces(config);
-
-  if (mapped.length === 0) {
-    return [];
-  }
-
-  const [tree, grants, patterns, effects, aliases, foreign] = await Promise.all(
-    [
-      config.resolve("scopes"),
-      config.resolve("importGrants"),
-      resolveTestPatterns(config),
-      config.resolve("effects"),
-      config.resolve("aliases.scopes"),
-      describeForeignNamespaces(config),
-    ],
-  );
+  const [
+    mapped,
+    tree,
+    grants,
+    patterns,
+    effects,
+    aliases,
+    foreign,
+  ] = await Promise.all([
+    listMappedNamespaces(config),
+    config.resolve("scopes"),
+    config.resolve("importGrants"),
+    resolveTestPatterns(config),
+    config.resolve("effects"),
+    config.resolve("aliases.scopes"),
+    describeForeignNamespaces(config),
+  ]);
 
   return [
     ...describeNamespaces({

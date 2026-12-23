@@ -564,3 +564,12 @@ entries:
       - src/batiment
     why: An engrenage script owning files inside batiment is an edge its split must cut
     created: 2026-12-22T18:50:25Z
+  - id: BL-558ab7
+    title: Overview "Test files" table merges every scope, reading as import rights the matrix refuses
+    sites:
+      - src/project/structure/operations/describeProjectDirectories.ts
+    why: Agents writing root tests in a project with workspaces may import workspace files the rights refuse.
+    done: Each test file pattern shows only what its own scope may import.
+    leads:
+      - "Seen 2026-12-23 in #732's closing review trial project: theme/src listed as importable by **/*.test.src.ts."
+    created: 2026-12-23T14:13:00Z
