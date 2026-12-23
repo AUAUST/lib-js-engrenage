@@ -10,10 +10,11 @@ import {
 } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
 import { validate } from "#foundation/options";
+import { resolveWithin } from "#metalbrain/files";
 import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import { matchesHookEntry } from "#metalbrain/runtimes/utils/matchesHookEntry.ts";
-import type { Filesystem } from "#metalbrain/files";
 import type { HookDefinition, HookRoots } from "#metalbrain/runtimes/types";
+import type { Workspace } from "#metalbrain/workspace";
 import type { File } from "#types";
 
 const hooksSchema = optional(
@@ -38,13 +39,7 @@ const hooksSchema = optional(
 );
 
 export async function syncHooks(
-  {
-    filesystem,
-    resolve,
-  }: {
-    filesystem: Filesystem;
-    resolve(...paths: string[]): string;
-  },
+  { root, filesystem }: Workspace,
   {
     file,
     hooks,
@@ -59,7 +54,7 @@ export async function syncHooks(
     indentation: JsonIndentation;
   },
 ) {
-  const path = resolve(file);
+  const path = resolveWithin(root, file);
 
   let content = (await filesystem.read(file)) ?? emptyObjectFile;
 

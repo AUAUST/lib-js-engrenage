@@ -10,7 +10,7 @@ import { writePackageJsonValue } from "#project/package";
 import { resolveTraits, type ResolvedTraits } from "#project/presets";
 import { filterAgents } from "#tools/metalbrain";
 import { createPnpmInvocation } from "#tools/pnpm";
-import type { Agent } from "#metalbrain/runtimes";
+import type { Agent } from "#metalbrain/workspace";
 import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
 import type { Invocation, Prompter, StepContext } from "#project/steps";
 import type { File, PackageName } from "#types";

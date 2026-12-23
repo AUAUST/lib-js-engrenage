@@ -17,6 +17,7 @@ import {
 } from "#metalbrain/runtimes/constants";
 import { jsonIndentation } from "#project/format/constants";
 import { hookRoots } from "#tools/metalbrain/constants";
+import { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LoadedConfig } from "#project/config";
 
@@ -124,7 +125,7 @@ async function syncSubagentCacheTtl(
  * or attribution is disabled.
  */
 export async function syncClaudeSettings(
-  { resolve, context }: LoadedConfig,
+  loaded: LoadedConfig,
   {
     settings = false,
   }: {
@@ -134,6 +135,8 @@ export async function syncClaudeSettings(
     settings?: boolean;
   } = {},
 ) {
+  const { resolve, context } = loaded;
+
   const config = {
     filesystem: context.filesystem,
     resolve: context.path,
@@ -155,7 +158,7 @@ export async function syncClaudeSettings(
     return;
   }
 
-  await syncHooks(config, {
+  await syncHooks(await loadWorkspace(loaded), {
     file: claudeSettingsFile,
     hooks: claudeHooks,
     markers: claudeHookMarkers,

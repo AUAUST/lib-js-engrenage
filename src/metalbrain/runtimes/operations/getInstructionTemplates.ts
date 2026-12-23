@@ -21,9 +21,9 @@ import type {
 import type {
   HookRoots,
   InstructionTemplate,
-  ResolvedAgents,
   SkillDefinition,
 } from "#metalbrain/runtimes/types";
+import type { Workspace } from "#metalbrain/workspace";
 import type { Directory } from "#types";
 
 const defaultFrontmatter: Pick<RuntimeFrontmatter, "skill"> = {
@@ -74,27 +74,28 @@ function renderSkill(
 }
 
 /**
- * The files each preferred runtime installs: those of each active skill, agents
- * sharing its body included, and those of each agent with a body of its own.
+ * The files the runtime of each agent of the workspace installs: those of each
+ * active skill, agents sharing its body included, and those of each agent
+ * with a body of its own.
  *
- * @throws {Error} The config prefers no agent.
+ * @throws {Error} The workspace has no agent.
  */
 export async function getInstructionTemplates({
-  agents: { preferred = [] },
+  workspace: { agents },
   fragments,
   instructions,
   renderer,
   runtimes,
   roots,
 }: {
-  agents: ResolvedAgents;
+  workspace: Workspace;
   fragments: FragmentSources;
   instructions: InstructionRegistry;
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
   roots: HookRoots;
 }) {
-  if (preferred.length === 0) {
+  if (agents.length === 0) {
     throw new Error("Skills need agents.preferred in the project's config");
   }
 
@@ -108,7 +109,7 @@ export async function getInstructionTemplates({
   const agentFiles = new Map<string, InstructionTemplate[]>();
 
   for (const runtime of runtimes) {
-    if (!preferred.some((name) => name === runtime.name)) {
+    if (!agents.some((name) => name === runtime.name)) {
       continue;
     }
 

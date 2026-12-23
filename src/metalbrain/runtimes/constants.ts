@@ -1,8 +1,5 @@
-import type {
-  Agent,
-  AgentTokens,
-  HookDefinition,
-} from "#metalbrain/runtimes/types";
+import type { AgentTokens, HookDefinition } from "#metalbrain/runtimes/types";
+import type { Agent } from "#metalbrain/workspace";
 import type { Directory, File } from "#types";
 
 export {

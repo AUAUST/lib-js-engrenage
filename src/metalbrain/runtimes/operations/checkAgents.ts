@@ -15,20 +15,12 @@ import { claudeFile, skillFileName } from "#metalbrain/runtimes/constants";
 import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks.ts";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import type { FragmentSources } from "#metalbrain/facts";
-import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
-import type {
-  Agent,
-  AgentCheckFinding,
-  HookRoots,
-  ResolvedAgents,
-} from "#metalbrain/runtimes/types";
-import type { Directory } from "#types";
+import type { AgentCheckFinding, HookRoots } from "#metalbrain/runtimes/types";
+import type { Agent, Workspace } from "#metalbrain/workspace";
 
 export async function checkAgents({
-  filesystem,
-  root,
-  agents,
+  workspace,
   fragments,
   instructions,
   renderer,
@@ -36,9 +28,7 @@ export async function checkAgents({
   roots,
   format,
 }: {
-  filesystem: Filesystem;
-  root: Directory;
-  agents: ResolvedAgents;
+  workspace: Workspace;
   fragments: FragmentSources;
   instructions: InstructionRegistry;
   renderer: FragmentRenderer;
@@ -46,11 +36,11 @@ export async function checkAgents({
   roots: HookRoots;
   format: InstructionFormatter;
 }): Promise<AgentCheckFinding[]> {
-  const preferred = agents.preferred ?? [];
+  const { root, filesystem, agents } = workspace;
 
   const findings: AgentCheckFinding[] = [];
 
-  if (preferred.length === 0) {
+  if (agents.length === 0) {
     return findings;
   }
 
@@ -67,7 +57,7 @@ export async function checkAgents({
   }
 
   const { skills, agents: ownBodied } = await getInstructionTemplates({
-    agents,
+    workspace,
     fragments,
     instructions,
     renderer,
@@ -75,7 +65,7 @@ export async function checkAgents({
     roots,
   });
 
-  for (const agent of preferred) {
+  for (const agent of agents) {
     // @debt requires Claude's CLAUDE.md of every runtime; the `agents.runtimes` contribution could name the file each reads
     for (const required of [agentsFile, claudeFile]) {
       const present = await filesystem.exists(required);

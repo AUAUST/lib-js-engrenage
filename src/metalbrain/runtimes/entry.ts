@@ -23,7 +23,6 @@ export {
   weighAgentUsage,
 } from "#metalbrain/runtimes";
 export type {
-  Agent,
   AgentCacheLoss,
   AgentCall,
   AgentCallGaps,

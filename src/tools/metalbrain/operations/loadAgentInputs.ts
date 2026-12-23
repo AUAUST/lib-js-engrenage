@@ -3,22 +3,25 @@ import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+import { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
  * The inputs metalbrain's rule, skill and agent operations take, read from
- * a loaded config: its filesystem and root, `agents` section, fragment
+ * a loaded config: its workspace, filesystem and `agents` section, fragment
  * sources, instruction registry, fragment renderer, contributed runtimes
  * and the hook roots.
  */
 export async function loadAgentInputs(config: LoadedConfig) {
   const [
+    workspace,
     agents,
     { fragments },
     instructions,
     renderer,
     runtimes,
   ] = await Promise.all([
+    loadWorkspace(config),
     config.resolve("agents"),
     loadMetalbrainFacts(config),
     loadInstructionRegistry(config),
@@ -27,8 +30,8 @@ export async function loadAgentInputs(config: LoadedConfig) {
   ]);
 
   return {
+    workspace,
     filesystem: config.context.filesystem,
-    root: config.context.root,
     agents,
     fragments,
     instructions,

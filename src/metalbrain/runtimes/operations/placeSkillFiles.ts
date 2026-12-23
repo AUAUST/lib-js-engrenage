@@ -17,10 +17,8 @@ import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDef
 import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
-import type {
-  ResolvedAgents,
-  SkillDefinition,
-} from "#metalbrain/runtimes/types";
+import type { SkillDefinition } from "#metalbrain/runtimes/types";
+import type { Workspace } from "#metalbrain/workspace";
 import type { Directory } from "#types";
 
 function isEngrenageReference(reference: string): boolean {
@@ -85,24 +83,21 @@ async function moveSkillDirectory(
 }
 
 /**
- * Places the skill directories and agent files of each preferred runtime under
- * the current names of the skill or agents whose reference they hold, and removes
- * those engrenage no longer ships or whose entry is inactive, and the supporting
- * files a skill no longer ships.
+ * Places the skill directories and agent files of the runtime of each agent of
+ * the workspace under the current names of the skill or agents whose reference
+ * they hold, and removes those engrenage no longer ships or whose entry is
+ * inactive, and the supporting files a skill no longer ships.
  */
 export async function placeSkillFiles(config: {
-  filesystem: Filesystem;
-  agents: ResolvedAgents;
+  workspace: Workspace;
   fragments: FragmentSources;
   instructions: InstructionRegistry;
   runtimes: readonly AgentRuntime[];
 }) {
-  const { filesystem } = config;
-
-  const preferred = config.agents.preferred ?? [];
+  const { filesystem, agents: working } = config.workspace;
 
   const runtimes = config.runtimes.filter(({ name }) => {
-    return preferred.some((agent) => agent === name);
+    return working.some((agent) => agent === name);
   });
 
   const definitions = new Map<string, SkillDefinition>();

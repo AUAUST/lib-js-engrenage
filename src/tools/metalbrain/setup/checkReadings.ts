@@ -17,8 +17,8 @@ export async function checkReadings(config: LoadedConfig): Promise<void> {
     agents,
     fragments,
     instructions,
-    root,
     runtimes,
+    workspace,
   } = await loadAgentInputs(config);
 
   if (!hasPreferredAgents(agents)) {
@@ -34,7 +34,7 @@ export async function checkReadings(config: LoadedConfig): Promise<void> {
         return skills ?? [];
       }),
       async isOwned(source) {
-        return isProjectFile(root, source);
+        return isProjectFile(workspace.root, source);
       },
     }),
   );

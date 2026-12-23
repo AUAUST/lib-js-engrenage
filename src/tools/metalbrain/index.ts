@@ -59,6 +59,7 @@ export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstr
 export { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 export { loadLoadPlans } from "#tools/metalbrain/operations/loadLoadPlans.ts";
 export { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+export { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
 export { locateInstruction } from "#tools/metalbrain/operations/locateInstruction.ts";
 export { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
 export { recordClaudeStop } from "#tools/metalbrain/operations/recordClaudeStop.ts";

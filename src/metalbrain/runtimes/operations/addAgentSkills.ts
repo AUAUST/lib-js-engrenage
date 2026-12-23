@@ -1,12 +1,12 @@
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import type { FragmentSources } from "#metalbrain/facts";
-import type { Filesystem } from "#metalbrain/files";
 import type {
   FragmentRenderer,
   InstructionRegistry,
 } from "#metalbrain/instructions";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
-import type { HookRoots, ResolvedAgents } from "#metalbrain/runtimes/types";
+import type { HookRoots } from "#metalbrain/runtimes/types";
+import type { Workspace } from "#metalbrain/workspace";
 
 /**
  * Writes the files of the named skills the project lacks.
@@ -14,12 +14,8 @@ import type { HookRoots, ResolvedAgents } from "#metalbrain/runtimes/types";
  * @throws {Error} A name is unknown.
  */
 export async function addAgentSkills(
-  {
-    filesystem,
-    ...sources
-  }: {
-    filesystem: Filesystem;
-    agents: ResolvedAgents;
+  sources: {
+    workspace: Workspace;
     fragments: FragmentSources;
     instructions: InstructionRegistry;
     renderer: FragmentRenderer;
@@ -28,6 +24,8 @@ export async function addAgentSkills(
   },
   names: readonly string[],
 ) {
+  const { filesystem } = sources.workspace;
+
   const { skills: templates } = await getInstructionTemplates(sources);
 
   for (const name of names) {

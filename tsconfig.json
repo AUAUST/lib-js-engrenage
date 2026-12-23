@@ -43,6 +43,12 @@
       "@auaust/engrenage/future/metalbrain/runtimes/constants": [
         "./src/metalbrain/runtimes/constants.ts"
       ],
+      "@auaust/engrenage/future/metalbrain/workspace": [
+        "./src/metalbrain/workspace/entry.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/workspace/constants": [
+        "./src/metalbrain/workspace/constants.ts"
+      ],
       "@auaust/engrenage/baseline": ["./src/project/baseline/entry.ts"],
       "@auaust/engrenage/baseline/constants": [
         "./src/project/baseline/constants.ts"

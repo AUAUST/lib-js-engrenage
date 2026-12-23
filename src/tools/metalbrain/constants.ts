@@ -13,11 +13,8 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage, pnpmWorkspaceFile } from "#constants";
-import {
-  metalbrain,
-  metalbrainStateDirectory,
-  readNeeds,
-} from "#metalbrain/instructions/constants";
+import { metalbrain, readNeeds } from "#metalbrain/instructions/constants";
+import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import { gitDirectory } from "#tools/git/constants";
 import type { HookRoots } from "#metalbrain/runtimes";
 import type { File } from "#types";

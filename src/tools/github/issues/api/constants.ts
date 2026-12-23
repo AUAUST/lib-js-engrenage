@@ -1,6 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { metalbrainStateDirectory } from "#metalbrain/instructions/constants";
+import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import type { File } from "#types";
 
 export const githubApiVersion = "2026-03-10";

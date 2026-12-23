@@ -1,6 +1,6 @@
 import type { WordCaps } from "#metalbrain/facts";
-import type { Agent } from "#metalbrain/runtimes/types/Agent.ts";
 import type { SubagentCacheTtl } from "#metalbrain/runtimes/types/SubagentCacheTtl.ts";
+import type { Agent } from "#metalbrain/workspace";
 import type { Directory, Globs } from "#types";
 
 /**
