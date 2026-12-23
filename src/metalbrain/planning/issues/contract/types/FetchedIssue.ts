@@ -1,3 +1,4 @@
+import type { LinkedIssue } from "#metalbrain/planning/issues/api";
 import type { GithubIssue } from "#metalbrain/planning/issues/contract/types/GithubIssue.ts";
 
 export interface FetchedIssue extends GithubIssue {
@@ -8,10 +9,6 @@ export interface FetchedIssue extends GithubIssue {
     Record<string, string | number | readonly string[]>
   >;
   readonly stateReason: string | undefined;
-  readonly subIssues: readonly (GithubIssue["subIssues"][number] & {
-    readonly id: number;
-  })[];
-  readonly blockedBy: readonly (GithubIssue["blockedBy"][number] & {
-    readonly id: number;
-  })[];
+  readonly subIssues: readonly LinkedIssue[];
+  readonly blockedBy: readonly LinkedIssue[];
 }

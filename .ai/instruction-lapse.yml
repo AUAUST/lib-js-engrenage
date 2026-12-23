@@ -541,3 +541,8 @@ entries:
     happened: "Merge review of #1308 read all of src/tools/metalbrain, passing the token limit with most of planning/issues unread"
     expected: Read the files the range changed first
     created: 2026-12-23T09:47:55Z
+  - id: IL-c2f787
+    subject: review run ending without its decided fixes applied
+    happened: read every reviewed file before editing; the thoroughness limit came with five decided fixes unapplied
+    expected: apply each decided fix per domain before reading the next
+    created: 2026-12-23T09:50:55Z

@@ -1,7 +1,7 @@
 import { isString } from "@auaust/toolkit";
 
 import { renderReference } from "#foundation/references";
-import { fetchSubIssues } from "#metalbrain/planning/issues/api";
+import { fetchLinkedIssues } from "#metalbrain/planning/issues/api";
 import {
   isSameIssue,
   parseIssueBody,
@@ -50,7 +50,7 @@ async function listMembers(
     return [];
   }
 
-  return fetchSubIssues(client, location);
+  return fetchLinkedIssues(client, location, "sub-issues");
 }
 
 function renderBodyHeader(

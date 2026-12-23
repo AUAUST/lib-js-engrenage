@@ -1,14 +1,10 @@
-import { renderReference } from "#foundation/references";
+import { toIssueKey } from "#metalbrain/planning/issues/contract/utils/toIssueKey.ts";
 import type {
   IssueCheckout,
   IssueLocation,
   LocalCommit,
   LocalCommits,
 } from "#metalbrain/planning/issues/contract/types";
-
-function toKey({ repository, number }: IssueLocation) {
-  return renderReference({ repository: repository.toLowerCase(), number });
-}
 
 /**
  * The commits of `checkouts` by the issues they close or advance, an issue
@@ -32,7 +28,7 @@ export async function listLocalCommits(
 
     for (const commit of listed.flat()) {
       for (const issue of commit[relation]) {
-        const key = toKey({
+        const key = toIssueKey({
           repository: issue.repository ?? commit.repository,
           number: issue.number,
         });
@@ -42,7 +38,7 @@ export async function listLocalCommits(
     }
 
     return (issue: IssueLocation): readonly LocalCommit[] => {
-      return [...(commits.get(toKey(issue)) ?? [])];
+      return [...(commits.get(toIssueKey(issue)) ?? [])];
     };
   }
 

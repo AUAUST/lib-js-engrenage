@@ -3,4 +3,5 @@
 export type * from "#metalbrain/planning/issues/api/types/GithubAccess.ts";
 export type * from "#metalbrain/planning/issues/api/types/GithubClient.ts";
 export type * from "#metalbrain/planning/issues/api/types/GithubSnapshot.ts";
+export type * from "#metalbrain/planning/issues/api/types/LinkedIssue.ts";
 export type * from "#metalbrain/planning/issues/api/types/RepositoryLabel.ts";

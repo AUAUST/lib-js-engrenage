@@ -1,4 +1,3 @@
-import { ShellSyntaxError } from "#foundation/shell";
 import {
   createGithubClient,
   resolveRepository,
@@ -90,20 +89,8 @@ export async function checkGithubWrite(
   cwd: Directory,
   citations: CitationPolicy,
 ): Promise<string | undefined> {
-  let writes;
-
-  try {
-    writes = parseGithubCommand(command);
-  } catch (error) {
-    if (error instanceof ShellSyntaxError) {
-      return `the command is not valid shell: ${error.message}`;
-    }
-
-    throw error;
-  }
-
   const reasons = await Promise.all(
-    writes.map(async (write) => {
+    parseGithubCommand(command).map(async (write) => {
       const reason = await checkWrite(host, write, cwd, citations);
 
       return reason === undefined ? undefined : `${write.label}: ${reason}`;

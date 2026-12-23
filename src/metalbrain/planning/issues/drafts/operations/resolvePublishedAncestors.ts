@@ -3,7 +3,7 @@ import {
   renderReference,
   toDraftReference,
 } from "#foundation/references";
-import { fetchSubIssues } from "#metalbrain/planning/issues/api";
+import { fetchLinkedIssues } from "#metalbrain/planning/issues/api";
 import {
   fetchIssueParent,
   findAncestors,
@@ -55,7 +55,7 @@ async function listDescendants(
 
     found.set(stem, location);
 
-    pending.push(...(await fetchSubIssues(client, location)));
+    pending.push(...(await fetchLinkedIssues(client, location, "sub-issues")));
   }
 
   return [...found]

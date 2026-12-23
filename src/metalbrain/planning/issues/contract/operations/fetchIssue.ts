@@ -1,18 +1,10 @@
-import {
-  array,
-  nullish,
-  number,
-  object,
-  picklist,
-  string,
-  type InferOutput,
-} from "valibot";
+import { array, nullish, number, object, picklist, string } from "valibot";
 
 import { isArray } from "@auaust/toolkit";
 
 import { validate } from "#foundation/options";
 import {
-  readApiRepository,
+  fetchLinkedIssues,
   splitRepository,
 } from "#metalbrain/planning/issues/api";
 import { fetchIssueParent } from "#metalbrain/planning/issues/contract/operations/fetchIssueParent.ts";
@@ -22,37 +14,13 @@ import type {
   IssueAccess,
 } from "#metalbrain/planning/issues/contract/types";
 
-const stateSchema = picklist(["open", "closed"]);
-
-const relatedSchema = array(
-  object({
-    id: number(),
-    number: number(),
-    state: stateSchema,
-    repository_url: string(),
-  }),
-);
-
-function toRelated(
-  related: InferOutput<typeof relatedSchema>,
-): FetchedIssue["subIssues"] {
-  return related.map(({ id, number, state, repository_url }) => {
-    return {
-      id,
-      number,
-      state,
-      repository: readApiRepository(repository_url),
-    };
-  });
-}
-
 const issueSchema = object({
   id: number(),
   node_id: string(),
   number: number(),
   title: string(),
   body: nullish(string()),
-  state: stateSchema,
+  state: picklist(["open", "closed"]),
   state_reason: nullish(string()),
   type: nullish(object({ name: string() })),
   labels: nullish(array(object({ name: string() })), []),
@@ -75,15 +43,9 @@ export async function fetchIssue(
       "GET /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values",
       route,
     ),
-    client.paginate(
-      "GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
-      route,
-    ),
+    fetchLinkedIssues(client, { repository, number }, "sub-issues"),
     fetchIssueParent(access, number),
-    client.paginate(
-      "GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by",
-      route,
-    ),
+    fetchLinkedIssues(client, { repository, number }, "blockers"),
   ]);
 
   const checked = validate(issueSchema, issue.data, `issue #${number}`);
@@ -104,12 +66,8 @@ export async function fetchIssue(
     labels: checked.labels.map(({ name }) => name),
     fields,
     blockers: isArray(blockers) ? blockers : [],
-    subIssues: toRelated(
-      validate(relatedSchema, subIssues, `sub-issues of #${number}`),
-    ),
+    subIssues,
     parent,
-    blockedBy: toRelated(
-      validate(relatedSchema, blockedBy, `blockers of #${number}`),
-    ),
+    blockedBy,
   };
 }

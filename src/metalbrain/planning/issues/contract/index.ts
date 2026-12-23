@@ -1,7 +1,3 @@
-// @barrel config/schemas
-
-// @end
-
 // @barrel operations
 export { checkGithubCommand } from "#metalbrain/planning/issues/contract/operations/checkGithubCommand.ts";
 export { checkGithubWrite } from "#metalbrain/planning/issues/contract/operations/checkGithubWrite.ts";
@@ -66,6 +62,7 @@ export { renderPlanningSheet } from "#metalbrain/planning/issues/contract/utils/
 export { renderRoadmap } from "#metalbrain/planning/issues/contract/utils/renderRoadmap.ts";
 export { stripExternalWriteMarker } from "#metalbrain/planning/issues/contract/utils/stripExternalWriteMarker.ts";
 export { stripHeaderChain } from "#metalbrain/planning/issues/contract/utils/stripHeaderChain.ts";
+export { toIssueKey } from "#metalbrain/planning/issues/contract/utils/toIssueKey.ts";
 // @end
 
 // @barrel types

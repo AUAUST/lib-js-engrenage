@@ -9,8 +9,7 @@ import {
 } from "#metalbrain/planning/issues/api";
 import { closeReasonParameters } from "#metalbrain/planning/issues/contract/constants";
 import {
-  findIssueStem,
-  locateDraft,
+  findIssueDraft,
   refreshAfterWrites,
   resolveIssueReadContext,
   resolveIssueReference,
@@ -90,11 +89,9 @@ export async function closeIssue(
 
   const location = resolveIssueReference(reference, "close", context);
 
-  const stem = findIssueStem(location, context);
+  const draft = await findIssueDraft(context, location);
 
-  const draft = stem === undefined ? undefined : locateDraft(stem);
-
-  if (draft !== undefined && (await context.filesystem.exists(draft))) {
+  if (draft !== undefined) {
     throw new Error(
       `${draft} exists: set its \`state\` and publish it to close ${reference}, or delete it first`,
     );

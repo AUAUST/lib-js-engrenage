@@ -5,17 +5,16 @@ import {
   splitRepository,
   type GithubClient,
 } from "#metalbrain/planning/issues/api";
-import type { IssueLocation } from "#metalbrain/planning/issues/contract";
+import {
+  toIssueKey,
+  type IssueLocation,
+} from "#metalbrain/planning/issues/contract";
 import type { IssueLookup } from "#metalbrain/planning/issues/drafts/apis";
 
 const issueSchema = object({
   id: number(),
   type: nullish(object({ name: string() })),
 });
-
-function toKey({ repository, number }: IssueLocation) {
-  return `${repository.toLowerCase()}#${number}`;
-}
 
 export function createIssueLookup(client: GithubClient): IssueLookup {
   const ids = new Map<string, number>();
@@ -28,15 +27,15 @@ export function createIssueLookup(client: GithubClient): IssueLookup {
       readonly type?: string | undefined;
     },
   ) {
-    ids.set(toKey(location), issue.id);
+    ids.set(toIssueKey(location), issue.id);
 
     if ("type" in issue) {
-      types.set(toKey(location), issue.type);
+      types.set(toIssueKey(location), issue.type);
     }
   }
 
   async function find(location: IssueLocation) {
-    const key = toKey(location);
+    const key = toIssueKey(location);
 
     const id = ids.get(key);
 

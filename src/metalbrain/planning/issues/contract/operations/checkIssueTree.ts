@@ -21,6 +21,7 @@ import { listOpenSections } from "#metalbrain/planning/issues/contract/utils/lis
 import { listOwnReferences } from "#metalbrain/planning/issues/contract/utils/listOwnReferences.ts";
 import { parseIssueBody } from "#metalbrain/planning/issues/contract/utils/parseIssueBody.ts";
 import { parseProvides } from "#metalbrain/planning/issues/contract/utils/parseProvides.ts";
+import { toIssueKey } from "#metalbrain/planning/issues/contract/utils/toIssueKey.ts";
 import type {
   BatchCandidate,
   ContractMeaning,
@@ -63,10 +64,6 @@ function listModelSections(
   );
 
   return [...new Set(named.filter(isModelSection))];
-}
-
-function toKey({ repository, number }: IssueLocation) {
-  return `${repository.toLowerCase()}#${number}`;
 }
 
 function placeInWalkOrder(
@@ -157,7 +154,7 @@ async function findMissing(
     for (const number of listOwnReferences(parsed, location.repository)) {
       const reference = { repository: location.repository, number };
 
-      if (known.has(toKey(reference))) {
+      if (known.has(toIssueKey(reference))) {
         continue;
       }
 
@@ -173,7 +170,7 @@ async function findMissing(
         ...numbers,
       ]);
 
-      return found.map((number) => toKey({ repository, number }));
+      return found.map((number) => toIssueKey({ repository, number }));
     }),
   );
 
@@ -229,14 +226,14 @@ export async function checkIssueTree(
         ...placed.map(({ location }) => {
           return location;
         }),
-      ].map(toKey),
+      ].map(toIssueKey),
     ),
   );
 
   function listMissing(location: IssueLocation, references: readonly number[]) {
     return references.filter((reference) => {
       return missing.has(
-        toKey({ repository: location.repository, number: reference }),
+        toIssueKey({ repository: location.repository, number: reference }),
       );
     });
   }

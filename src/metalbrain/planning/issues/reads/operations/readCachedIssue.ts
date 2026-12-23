@@ -1,7 +1,6 @@
 import { issueCacheLifetime } from "#metalbrain/planning/issues/reads/constants";
 import { createIssueCache } from "#metalbrain/planning/issues/reads/factories/createIssueCache.ts";
-import { findIssueStem } from "#metalbrain/planning/issues/reads/utils/findIssueStem.ts";
-import { locateDraft } from "#metalbrain/planning/issues/reads/utils/locateDraft.ts";
+import { findIssueDraft } from "#metalbrain/planning/issues/reads/operations/findIssueDraft.ts";
 import type { IssueLocation } from "#metalbrain/planning/issues/contract";
 import type {
   IssueRead,
@@ -26,16 +25,10 @@ export async function readCachedIssue(
     ? stored
     : await cache.refresh(location, stored, { conditional: true });
 
-  const stem = findIssueStem(location, context);
-
-  const draft = stem === undefined ? undefined : locateDraft(stem);
-
   return {
     ...cache.locate(location, copy),
     issue: copy.issue,
     body: copy.body,
-    draft: draft !== undefined && (await context.filesystem.exists(draft))
-      ? draft
-      : undefined,
+    draft: await findIssueDraft(context, location),
   };
 }

@@ -1,4 +1,5 @@
 // @barrel operations
+export { findIssueDraft } from "#metalbrain/planning/issues/reads/operations/findIssueDraft.ts";
 export { readCachedIssue } from "#metalbrain/planning/issues/reads/operations/readCachedIssue.ts";
 export { readIssue } from "#metalbrain/planning/issues/reads/operations/readIssue.ts";
 export { readIssueTree } from "#metalbrain/planning/issues/reads/operations/readIssueTree.ts";

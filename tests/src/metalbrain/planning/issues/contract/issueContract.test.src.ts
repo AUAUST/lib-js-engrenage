@@ -1464,11 +1464,11 @@ describe("parseGithubCommand shell constructs", () => {
     ]);
   });
 
-  test("checkGithubWrite denies an unterminated quote after a valid first line", async () => {
+  test("checkGithubCommand denies an unterminated quote after a valid first line", async () => {
     const project = createTemporaryProject({});
 
     await expect(
-      checkGithubWrite(
+      checkGithubCommand(
         {
           git: gitReader,
           options: { contract: contractNames, repositories: registry },
