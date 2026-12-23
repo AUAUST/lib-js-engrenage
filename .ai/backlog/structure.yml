@@ -160,10 +160,9 @@ entries:
       - src/batiment/scopes/types/NamespaceDeclaration.ts:6
       - src/batiment/scopes/types/DomainDeclaration.ts:4
       - src/batiment/structure/types/StructureNode.ts:28
-      - src/batiment/structure/types/StructureOptions.ts:20
       - src/batiment/structure/types/DeclaredStructure.ts:14
-    why: relation and `children` picklists repeat `declareStructureNodes` and `StructureRelation`; `childKind` differs in name from the `children` option; `DomainDeclaration`, `DeclaredStructure` and `StructureOptions` repeat the domain fields (jscpd).
-    want: types derived from the schemas; `StructureOptions` extends `DeclaredStructure` with `source`.
+    why: relation and `children` picklists repeat `declareStructureNodes` and `StructureRelation`; `childKind` differs in name from the `children` option; `DomainDeclaration` and `DeclaredStructure` repeat the domain fields (jscpd).
+    want: types derived from the schemas.
     created: 2026-11-22T00:00:00Z
   - id: BL-340c68
     title: Structure node records accept undefined children

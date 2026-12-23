@@ -590,3 +590,8 @@ entries:
     happened: changeset environment-execution.md called newly refused preset values non-breaking; two cases worked before
     expected: a `Change!` line on a minor bump, the claim checked against overridden and unused presets
     created: 2026-12-23T16:13:20Z
+  - id: IL-70d47d
+    subject: duplicate test left in landed work
+    happened: tests/src/tools/metalbrain/listedPackages.test.src.ts landed the same test twice, unnoticed before review
+    expected: each behavior tested once
+    created: 2026-12-23T20:54:22Z

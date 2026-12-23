@@ -199,21 +199,6 @@ describe("listed packages", () => {
     expect(project.read("AGENTS.md")).toBe("");
   });
 
-  test("lists the installed package a map names, taking what it states", async () => {
-    const project = createProject({
-      extensions: `{ "${name}": { "agents.instructions": { "skill/guide": false } } }`,
-    });
-
-    const { registry } = (await loadConfig(project.root)).context;
-
-    const names = registry
-      .registered("agents.instructions")
-      .filter(({ extension }) => extension.name === name)
-      .map(({ entry }) => entry.name);
-
-    expect(names).toEqual(["subject", "guide-agent"]);
-  });
-
   test.each([
     [
       "an entry holding a function",

@@ -65,6 +65,33 @@ async function createConfigs(root: string, typeAware = false) {
   return createEslintConfig(await loadConfig(root), { typeAware });
 }
 
+async function createLinter(
+  root: string,
+  {
+    typeAware = false,
+    added = [],
+  }: { typeAware?: boolean; added?: Linter.Config[] } = {},
+) {
+  return new ESLint({
+    cwd: root,
+    overrideConfigFile: true,
+    overrideConfig: [...(await createConfigs(root, typeAware)), ...added],
+  });
+}
+
+async function lintScopes(eslint: ESLint, rule: string): Promise<string[][]> {
+  const results = await eslint.lintFiles([
+    "src/index.ts",
+    "packages/inner/src/index.ts",
+  ]);
+
+  return results.map(({ messages }) => {
+    return messages
+      .filter(({ ruleId }) => ruleId === rule)
+      .map(({ message }) => message);
+  });
+}
+
 async function listRules(
   options: Parameters<typeof createProject>[0],
   typeAware = false,
@@ -80,6 +107,14 @@ async function listRules(
 
 function choose(choice: string): { extensions: string } {
   return { extensions: `{ "${name}": ${choice} }` };
+}
+
+function contributed(entry: string): string {
+  return `{ name: "local", contributes: { "eslint.packs": [{ ${entry} }] } }`;
+}
+
+function contribute(entry: string): { extensions: string } {
+  return { extensions: `[${contributed(entry)}]` };
 }
 
 describe("a listed package's packs", () => {
@@ -114,46 +149,28 @@ describe("a listed package's packs", () => {
 
     const { default: imported } = await import(file);
 
-    const eslint = new ESLint({
-      cwd: project.root,
-      overrideConfigFile: true,
-      overrideConfig: [
-        ...(await createConfigs(project.root)),
+    const eslint = await createLinter(project.root, {
+      added: [
         {
           plugins: { subject: imported },
         },
       ],
     });
 
-    const results = await eslint.lintFiles([
-      "src/index.ts",
-      "packages/inner/src/index.ts",
+    expect(await lintScopes(eslint, "subject/no-foo")).toEqual([
+      ["No foo"],
+      ["No foo"],
     ]);
-
-    expect(
-      results.map(({ messages }) => {
-        return messages.some(({ ruleId }) => ruleId === "subject/no-foo");
-      }),
-    ).toEqual([true, true]);
   });
 });
 
 test("an extension object contributes packs", async () => {
-  const extensions = `[{ name: "local", contributes: { "eslint.packs": [{ load: async () => (${plugin()}) }] } }]`;
-
-  expect(await listRules({ extensions })).toEqual([
-    "subject/no-bar",
-    "subject/no-foo",
-  ]);
+  expect(
+    await listRules(contribute(`load: async () => (${plugin()})`)),
+  ).toEqual(["subject/no-bar", "subject/no-foo"]);
 });
 
 describe("a plugin an extension object builds from the config", () => {
-  function contribute(entry: string): { extensions: string } {
-    return {
-      extensions: `[{ name: "local", contributes: { "eslint.packs": [{ ${entry} }] } }]`,
-    };
-  }
-
   const infoPacks = packs.replace('"error"', '"info"');
 
   test("judges each scope by that scope's own config", async () => {
@@ -169,24 +186,12 @@ describe("a plugin an extension object builds from the config", () => {
       }`),
     );
 
-    const eslint = new ESLint({
-      cwd: project.root,
-      overrideConfigFile: true,
-      overrideConfig: await createConfigs(project.root),
-    });
+    const eslint = await createLinter(project.root);
 
-    const results = await eslint.lintFiles([
-      "src/index.ts",
-      "packages/inner/src/index.ts",
+    expect(await lintScopes(eslint, "subject/scope")).toEqual([
+      ["sample"],
+      ["inner"],
     ]);
-
-    expect(
-      results.map(({ messages }) => {
-        return messages
-          .filter(({ ruleId }) => ruleId === "subject/scope")
-          .map(({ message }) => message);
-      }),
-    ).toEqual([["sample"], ["inner"]]);
   });
 
   test("may set rules to `info`, listed as info rules", async () => {
@@ -213,11 +218,7 @@ describe("a plugin an extension object builds from the config", () => {
       `),
     );
 
-    const eslint = new ESLint({
-      cwd: project.root,
-      overrideConfigFile: true,
-      overrideConfig: await createConfigs(project.root, true),
-    });
+    const eslint = await createLinter(project.root, { typeAware: true });
 
     async function listApplied(file: string): Promise<string[]> {
       const { rules: applied } = await eslint.calculateConfigForFile(file);
@@ -289,7 +290,7 @@ describe("a refused plugin names its package", () => {
   });
 
   test("a prefix another contributed plugin holds", async () => {
-    const extensions = `["${name}", { name: "local", contributes: { "eslint.packs": [{ load: async () => (${plugin()}) }] } }]`;
+    const extensions = `["${name}", ${contributed(`load: async () => (${plugin()})`)}]`;
 
     await expect(listRules({ extensions })).rejects.toThrow(
       /"local" claims the prefix "subject", which a plugin of "@fixtures\/subject"/,

@@ -80,6 +80,14 @@ function taken(
   });
 }
 
+function named(
+  contributions: ReturnType<ReturnType<typeof choose>["registered"]>,
+): readonly string[] {
+  return map(contributions, ({ extension, entry }) => {
+    return `${extension.name} ${entry.name ?? ""}`;
+  });
+}
+
 const everything = taken({});
 
 describe("collectExtensions choices", () => {
@@ -116,11 +124,11 @@ describe("collectExtensions choices", () => {
       ],
     );
 
-    expect(
-      map(registry.registered("packs"), ({ extension, entry }) => {
-        return `${extension.name} ${entry.name ?? ""}`;
-      }),
-    ).toEqual(["a recommended", "b extra", "c preferences"]);
+    expect(named(registry.registered("packs"))).toEqual([
+      "a recommended",
+      "b extra",
+      "c preferences",
+    ]);
   });
 
   test("puts an entry's choice before its slot's, and its slot's before `*`", () => {
@@ -167,11 +175,11 @@ describe("collectExtensions choices", () => {
     expect(registry.extensions[0]?.owns).toBe(extensions[0]?.owns);
     expect(registry.registered("packs")).toEqual([]);
 
-    expect(
-      map(registry.leftOut("packs"), ({ extension, entry }) => {
-        return `${extension.name} ${entry.name ?? ""}`;
-      }),
-    ).toEqual(["a recommended", "a preferences", "b extra"]);
+    expect(named(registry.leftOut("packs"))).toEqual([
+      "a recommended",
+      "a preferences",
+      "b extra",
+    ]);
   });
 
   test("reports every choice naming what does not exist, with what it could name", () => {
