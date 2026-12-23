@@ -3,6 +3,7 @@ export type * from "#tools/ruff/ports";
 // @end
 
 // @barrel operations
+export { checkPythonImports } from "#tools/ruff/operations/checkPythonImports.ts";
 export { checkWithRuff } from "#tools/ruff/operations/checkWithRuff.ts";
 export { createRuffCommand } from "#tools/ruff/operations/createRuffCommand.ts";
 export { fixWithRuff } from "#tools/ruff/operations/fixWithRuff.ts";

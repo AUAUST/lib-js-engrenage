@@ -8,6 +8,7 @@ export { listPythonDirectoryGlobs } from "#tools/uv/operations/listPythonDirecto
 export { runPythonTool } from "#tools/uv/operations/runPythonTool.ts";
 export { runPythonToolStep } from "#tools/uv/operations/runPythonToolStep.ts";
 export { runUv } from "#tools/uv/operations/runUv.ts";
+export { selectPythonDirectories } from "#tools/uv/operations/selectPythonDirectories.ts";
 export { spawnUv } from "#tools/uv/operations/spawnUv.ts";
 export { writePythonConfigFiles } from "#tools/uv/operations/writePythonConfigFiles.ts";
 // @end

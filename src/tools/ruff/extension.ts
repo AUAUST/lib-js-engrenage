@@ -9,9 +9,9 @@ import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Active while an active environment selects Python; owns the `ruff` config key,
- * the `ruff.ignores` slot, each Python directory's `ruff.toml`, which it syncs
- * with the slot's ignores, and Ruff's caches; contributes the `ruff` command,
- * its toolchain entries, its gate step and its VS Code integration.
+ * the `ruff.ignores` slot, each Python directory's `ruff.toml`, which it syncs,
+ * and Ruff's caches; contributes the `ruff` command, its toolchain entries, its
+ * gate steps, import cycles checked for agents only, and VS Code integration.
  */
 export default {
   name: "tools/ruff",
@@ -121,6 +121,27 @@ export default {
             } = await import("#tools/ruff/operations/checkWithRuff.ts");
 
             return checkWithRuff;
+          },
+        },
+      },
+      {
+        name: `${ruff} imports`,
+        stage: "checks",
+        audience: "agents",
+        async load() {
+          const {
+            checkPythonImports,
+          } = await import("#tools/ruff/operations/checkPythonImports.ts");
+
+          return checkPythonImports;
+        },
+        check: {
+          async load() {
+            const {
+              checkPythonImports,
+            } = await import("#tools/ruff/operations/checkPythonImports.ts");
+
+            return checkPythonImports;
           },
         },
       },

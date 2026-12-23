@@ -8,6 +8,7 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createPythonProject } from "#tests/helpers/createPythonProject.ts";
 import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
 import { fixWithRuff } from "#tools/ruff/operations/fixWithRuff.ts";
+import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
 
 const { run, printed } = useEngrenageProgram();
 
@@ -84,5 +85,49 @@ describe("ruff", { timeout: binaryTimeout }, () => {
     await expect(
       fixWithRuff(config, { files: ["fonts/build.py"], removed: [] }),
     ).rejects.toThrow(missingRuff);
+  });
+
+  test("fails agents' gate alone on two Python modules importing each other, naming both", async () => {
+    const { project, config } = await createProject(true);
+
+    stubUv(
+      project.resolve("fake-bin"),
+      `case "$*" in
+  tree*) echo "ruff v0.17.8" ;;
+  *"analyze graph"*) echo '{ "build.py": ["glyphs.py"], "glyphs.py": ["build.py"], "main.py": ["build.py"] }' ;;
+esac
+`,
+    );
+
+    async function runChecks(audience: "agents" | "everyone", file: string) {
+      const { fixes, checks } = await listStageSteps(config, audience);
+
+      const steps = [...fixes, ...checks].filter(({ name }) => {
+        return name.startsWith("ruff");
+      });
+
+      return Promise.all(
+        steps.map(({ run: runStep }) => {
+          return runStep({ files: [file], removed: [] });
+        }),
+      );
+    }
+
+    const failures = (await runChecks("agents", "fonts/build.py")).filter(
+      ({ ok }) => !ok,
+    );
+
+    expect(failures).toHaveLength(1);
+
+    expect(failures[0]?.output).toContain(
+      "fonts/build.py -> fonts/glyphs.py -> fonts/build.py",
+    );
+
+    for (const results of [
+      await runChecks("everyone", "fonts/build.py"),
+      await runChecks("agents", "src/index.ts"),
+    ]) {
+      expect(results.every(({ ok }) => ok)).toBe(true);
+    }
   });
 });

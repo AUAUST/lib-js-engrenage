@@ -1,9 +1,5 @@
-import { filterMap } from "@auaust/toolkit/array";
-
-import { findFileExtension } from "#batiment/languages";
-import { isWithin, relativeWithin, resolve } from "#foundation/filesystem";
 import { ensurePythonTool } from "#tools/uv/operations/ensurePythonTool.ts";
-import { listPythonDirectories } from "#tools/uv/operations/listPythonDirectories.ts";
+import { selectPythonDirectories } from "#tools/uv/operations/selectPythonDirectories.ts";
 import { spawnUv } from "#tools/uv/operations/spawnUv.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateResult } from "#project/gate";
@@ -34,30 +30,11 @@ export async function runPythonToolStep(
     passing?: readonly number[];
   },
 ): Promise<GateResult> {
-  const { root } = config.context;
-
-  const directories = await listPythonDirectories(config);
+  const directories = await selectPythonDirectories(config, files);
 
   const failures: string[] = [];
 
-  for (const { dir, extensions } of directories) {
-    const cwd = resolve(root, dir);
-
-    const own = files === undefined
-      ? undefined
-      : filterMap(files, (file) => {
-          const path = resolve(root, file);
-
-          return isWithin(cwd, path) &&
-            findFileExtension(file, extensions) !== undefined
-            ? relativeWithin(cwd, path)
-            : undefined;
-        });
-
-    if (own?.length === 0) {
-      continue;
-    }
-
+  for (const { dir, cwd, files: own } of directories) {
     await ensurePythonTool(cwd, tool, { version });
 
     for (const args of commands(own)) {

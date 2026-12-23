@@ -86,3 +86,7 @@ export { resolveDomainEntries } from "#batiment/structure/utils/resolveDomainEnt
 export { resolveNamespaceGrants } from "#batiment/structure/utils/resolveNamespaceGrants.ts";
 export { selectDirectoryDeclarations } from "#batiment/structure/utils/selectDirectoryDeclarations.ts";
 // @end
+
+// @barrel operations
+export { findImportCycles } from "#batiment/structure/operations/findImportCycles.ts";
+// @end

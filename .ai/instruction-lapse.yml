@@ -518,3 +518,8 @@ entries:
     happened: a module move broke the CLIs and hooks of the main checkout for several commands
     expected: the import and its alias added so that hooks keep running
     created: 2026-12-23T01:17:34Z
+  - id: IL-5edca7
+    subject: walker prompt overloaded
+    happened: autonomous walk prompt carried facts and leads its walker never uses
+    expected: prompt holds only what the walker acts on; the rest in a handoff for the consultant
+    created: 2026-12-23T02:28:15Z

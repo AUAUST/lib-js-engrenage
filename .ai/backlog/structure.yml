@@ -107,7 +107,7 @@ entries:
       - src/batiment/context/factories/createStructureRoleResolver.ts:133
       - src/batiment/structure/utils/createEntityIndex.ts:96
       - src/batiment/structure/utils/createEntityIndex.ts:101
-      - src/project/structure/operations/findImportCycles.ts:238
+      - src/project/structure/adapters/createTypescriptImportReader.ts:104
     why: a later `undefined` overrides an earlier glob's value; a directory role passes as a file role; public file roles stay out of the surface; child visibility misses a namespace's scoped roles; without `verbatimModuleSyntax`, a value re-export of a type-only module counts as a runtime edge.
     want: each rule fixed at its site.
     created: 2026-11-22T00:00:00Z

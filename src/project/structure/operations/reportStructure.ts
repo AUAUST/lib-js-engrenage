@@ -3,12 +3,13 @@ import { unique } from "@auaust/toolkit/iterable";
 import { values } from "@auaust/toolkit/object";
 
 import {
+  findImportCycles,
   listAddressCollisions,
   renderImportCycle,
   type StructureReport,
 } from "#batiment/structure";
 import { readSelectedLanguages } from "#project/environments";
-import { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
+import { createTypescriptImportReader } from "#project/structure/adapters/createTypescriptImportReader.ts";
 import type { LoadedConfig } from "#project/config";
 
 export async function reportStructure(
@@ -22,13 +23,15 @@ export async function reportStructure(
 
   const cycles = listAddressCollisions(structure).length > 0
     ? []
-    : await findImportCycles({
-        filesystem: config.context.filesystem,
-        structure,
-        resolveImport: await config.resolve("importResolver"),
-        verbatimModuleSyntax,
-        languages: await readSelectedLanguages(config),
-      });
+    : await findImportCycles(
+        createTypescriptImportReader({
+          filesystem: config.context.filesystem,
+          structure,
+          resolveImport: await config.resolve("importResolver"),
+          verbatimModuleSyntax,
+          languages: await readSelectedLanguages(config),
+        }),
+      );
 
   return {
     facts: { structure, cycles },

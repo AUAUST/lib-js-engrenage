@@ -12,6 +12,7 @@ export type * from "#batiment/structure/types/ImportCycle.ts";
 export type * from "#batiment/structure/types/ImportEdge.ts";
 export type * from "#batiment/structure/types/ImportGrants.ts";
 export type * from "#batiment/structure/types/ImportKind.ts";
+export type * from "#batiment/structure/types/ImportLinks.ts";
 export type * from "#batiment/structure/types/ImportRelation.ts";
 export type * from "#batiment/structure/types/LineageMember.ts";
 export type * from "#batiment/structure/types/LocatedEntity.ts";

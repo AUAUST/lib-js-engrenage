@@ -1,8 +1,9 @@
 import { describe, expect, test } from "vitest";
 
+import { findImportCycles } from "#batiment/structure";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { readSelectedLanguages } from "#project/environments";
-import { findImportCycles } from "#project/structure/operations/findImportCycles.ts";
+import { createTypescriptImportReader } from "#project/structure/adapters/createTypescriptImportReader.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { LanguageEntry } from "#batiment/languages";
 
@@ -24,13 +25,15 @@ async function cyclesOf(
 
   const { verbatimModuleSyntax } = await config.resolve("typescript");
 
-  return findImportCycles({
-    filesystem: config.context.filesystem,
-    structure: await config.resolve("structure"),
-    resolveImport: await config.resolve("importResolver"),
-    verbatimModuleSyntax,
-    languages: [...(await readSelectedLanguages(config)), ...fixtures],
-  });
+  return findImportCycles(
+    createTypescriptImportReader({
+      filesystem: config.context.filesystem,
+      structure: await config.resolve("structure"),
+      resolveImport: await config.resolve("importResolver"),
+      verbatimModuleSyntax,
+      languages: [...(await readSelectedLanguages(config)), ...fixtures],
+    }),
+  );
 }
 
 describe("findImportCycles", () => {
