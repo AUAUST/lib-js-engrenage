@@ -4,7 +4,6 @@ import { assemble } from "@auaust/toolkit/array";
 import { defined, entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
-import { listReexportModes, type ResolvedRoles } from "#batiment/roles";
 import {
   constrainsFileRole,
   getStructureCardinality,
@@ -14,13 +13,14 @@ import {
   type StructureNode,
   type StructureOptions,
 } from "#batiment/structure";
-import { defaultReexport } from "#batiment/structure/constants";
 import type { StructureDomainResolver } from "#batiment/context/apis";
 import type { ReadableFilesystem } from "#batiment/files";
 import type {
   StructureDiagnostic,
   StructureDiagnosticCode,
 } from "#batiment/report";
+import type { ResolvedRoles } from "#batiment/roles";
+import type { DomainContract } from "#batiment/scopes";
 import type { Directory, File } from "#types";
 
 type DomainDeclaration = StructureOptions["domains"][string];
@@ -34,6 +34,7 @@ export function createStructureDomainResolver({
   group,
   entryFile,
   internals,
+  domainContract,
   rolesFor,
   listStrays,
   report,
@@ -44,6 +45,7 @@ export function createStructureDomainResolver({
   group: boolean;
   entryFile: File | undefined;
   internals: boolean;
+  domainContract: DomainContract;
   rolesFor(scopes: readonly string[]): ResolvedRoles;
   listStrays(
     assigned: readonly (readonly [File, string | undefined])[],
@@ -83,7 +85,6 @@ export function createStructureDomainResolver({
               purpose: declared.purpose,
               debt: declared.debt,
               internals: declared.internals,
-              reexport: declared.reexport,
               collects: declared.collects,
               publicRoles: declared.publicRoles,
             }),
@@ -94,6 +95,10 @@ export function createStructureDomainResolver({
             ...defined({
               public: declared.public,
             }),
+            contributed: {
+              ...merged.contributed,
+              ...declared.contributed,
+            },
           };
         },
         {},
@@ -222,7 +227,7 @@ export function createStructureDomainResolver({
       }),
       ...resolveExports(path, isPublic, metadata),
       internals: metadata.internals ?? internals,
-      reexport: listReexportModes(metadata.reexport ?? defaultReexport),
+      contributed: domainContract.complete(metadata.contributed ?? {}, path),
       ...defined({
         collects: metadata.collects,
       }),

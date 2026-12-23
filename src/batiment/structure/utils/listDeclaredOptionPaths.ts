@@ -20,7 +20,12 @@ export function listDeclaredOptionPaths({
       return [];
     }
 
-    const fields = entries(node)
+    const { contributed = {}, ...own } = {
+      contributed: undefined,
+      ...node,
+    };
+
+    const fields = entries({ ...own, ...contributed })
       .filter(([, value]) => value !== undefined)
       .map(([field]): OptionPath => {
         return [...option, field];

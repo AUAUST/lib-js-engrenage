@@ -14,7 +14,7 @@ export interface FieldEntry extends EntryShape {
   /**
    * The kind of member taking the field.
    */
-  readonly member: "role";
+  readonly member: "role" | "domain";
   /**
    * Loads the field's declaration: its schema, description, default and merge,
    * resolved with the reporter its warnings go to.
@@ -29,5 +29,11 @@ declare global {
      * as `input` and its resolved contract holds as `value`.
      */
     interface RoleFields {}
+
+    /**
+     * The fields extensions add to the domain contract, by name: what a domain
+     * takes as `input` and its resolved node holds as `value`.
+     */
+    interface DomainFields {}
   }
 }

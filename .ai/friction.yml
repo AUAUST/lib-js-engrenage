@@ -2320,3 +2320,8 @@ entries:
     tried: finding a command reporting structure, aliases and config of a project with another checkout of engrenage
     stopped: none; exported the base commit and compared JSON from a script, sorting concurrent key order
     created: 2026-12-23T15:30:00Z
+  - id: FR-8331d6
+    subject: agent hook guard off while batiment source is mid-edit
+    tried: editing a barrel-exported module in several steps
+    stopped: the PreToolUse guard failed to import the half-edited source and skipped its checks; finished the barrels by hand
+    created: 2026-12-23T15:54:58Z

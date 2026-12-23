@@ -14,3 +14,7 @@ export type * from "#batiment/languages/types";
 export { collectLanguages } from "#batiment/languages/utils/collectLanguages.ts";
 export { findFileExtension } from "#batiment/languages/utils/findFileExtension.ts";
 // @end
+
+// @barrel operations
+export { loadMemberFields } from "#batiment/languages/operations/loadMemberFields.ts";
+// @end

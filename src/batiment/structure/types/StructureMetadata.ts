@@ -1,4 +1,3 @@
-import type { ReexportMode } from "#batiment/roles";
 import type { MetadataField } from "#batiment/structure/types/MetadataField.ts";
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
 import type { Directory, File } from "#types";
@@ -19,11 +18,13 @@ export interface StructureMetadata {
     readonly specifier: MetadataField<string> | undefined;
     readonly exports: MetadataField<Readonly<Record<string, File>>> | undefined;
     readonly internals: MetadataField<boolean> | undefined;
-    readonly reexport:
-      MetadataField<ReexportMode | readonly ReexportMode[]> | undefined;
     readonly collects: MetadataField<readonly string[]> | undefined;
     readonly publicRoles: MetadataField<readonly string[]> | undefined;
     readonly public: MetadataField<boolean> | undefined;
   };
+  /**
+   * The fields extensions contribute that the metafile sets, by name.
+   */
+  readonly contributed: Readonly<Record<string, MetadataField<unknown>>>;
   readonly files: readonly File[];
 }

@@ -6,10 +6,16 @@ import type { ConfigResolver } from "#project/config";
 
 export const referenceOptionsSection = declareSection({
   declaration: referenceSchema,
-  resolve(input, config: ConfigResolver): OutputOf<typeof referenceSchema> {
+  async resolve(
+    input,
+    config: ConfigResolver,
+  ): Promise<OutputOf<typeof referenceSchema>> {
     const option = referenceSchema.resolve(
       input,
-      { reporter: config.context.reporter },
+      {
+        domainContract: await config.resolve("structure.domainContract"),
+        reporter: config.context.reporter,
+      },
       "reference",
     );
 

@@ -3,12 +3,12 @@ import type { Extension } from "#project/config";
 
 /**
  * Owns the `layouts` slot and the `structure`, `structure.options`,
- * `structure.context`, `aliases`, `aliases.scopes`, `effects`, `entities`,
- * `entities.scopes`, `environmentRoles`, `files`, `importGrants`, `importResolver`
- * and `src.exports` config keys. Contributes the project map's directory
- * descriptions, the `batiment map --check` gate step run for agents only,
- * the effect doc tags of configured levels, and the `commands`, `programs`
- * and `mirror` layouts.
+ * `structure.context`, `structure.domainContract`, `aliases`, `aliases.scopes`,
+ * `effects`, `entities`, `entities.scopes`, `environmentRoles`, `files`,
+ * `importGrants`, `importResolver` and `src.exports` config keys. Contributes the
+ * project map's directory descriptions, the agents-only `batiment map --check`
+ * gate step, the effect doc tags of configured levels, and the `commands`,
+ * `programs` and `mirror` layouts.
  */
 export default {
   name: "project/structure",
@@ -45,6 +45,16 @@ export default {
           } = await import("#project/structure/config/sections/contextSection.ts");
 
           return contextSection;
+        },
+      },
+      "structure.domainContract": {
+        scope: "project",
+        async load() {
+          const {
+            domainContractSection,
+          } = await import("#project/structure/config/sections/domainContractSection.ts");
+
+          return domainContractSection;
         },
       },
       "aliases": {

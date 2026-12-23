@@ -229,10 +229,10 @@ describe("structure origins", () => {
             purpose: "Feature.",
             debt: undefined,
             internals: undefined,
-            reexport: undefined,
             collects: undefined,
             publicRoles: undefined,
             public: undefined,
+            contributed: { reexport: ["flat"] },
             namespaces: {},
             domains: {},
           },
@@ -254,6 +254,7 @@ describe("structure origins", () => {
         ["src", "structure", "children"],
         ["src", "structure", "domains", "feature"],
         ["src", "structure", "domains", "feature", "purpose"],
+        ["src", "structure", "domains", "feature", "reexport"],
       ]),
     );
   });

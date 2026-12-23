@@ -68,7 +68,7 @@ export function listRootReexports(
 
       return reexportAs(
         entry,
-        domain.reexport ?? [],
+        domain.contributed?.reexport ?? [],
         toNamespace(subpath),
         false,
       );

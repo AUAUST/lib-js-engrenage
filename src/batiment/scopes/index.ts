@@ -15,7 +15,6 @@ export type * from "#batiment/scopes/types";
 
 // @barrel config/schemas
 export { domainExportsSchema } from "#batiment/scopes/config/schemas/domainExportsSchema.ts";
-export { domainMetadataSchema } from "#batiment/scopes/config/schemas/domainMetadataSchema.ts";
 export { domainSchema } from "#batiment/scopes/config/schemas/domainSchema.ts";
 export { internalsSchema } from "#batiment/scopes/config/schemas/internalsSchema.ts";
 export { namespaceImportsSchema } from "#batiment/scopes/config/schemas/namespaceImportsSchema.ts";
@@ -41,4 +40,12 @@ export { reconcileEnvironmentDirs } from "#batiment/scopes/utils/reconcileEnviro
 export { resolveNamespaceGrant } from "#batiment/scopes/utils/resolveNamespaceGrant.ts";
 export { resolveNamespaceKind } from "#batiment/scopes/utils/resolveNamespaceKind.ts";
 export { resolveStatement } from "#batiment/scopes/utils/resolveStatement.ts";
+// @end
+
+// @barrel apis
+export type * from "#batiment/scopes/apis";
+// @end
+
+// @barrel operations
+export { loadDomainContract } from "#batiment/scopes/operations/loadDomainContract.ts";
 // @end

@@ -6,6 +6,7 @@ import {
   getOwn,
   hasOwn,
   keys,
+  mapValues,
   record,
 } from "@auaust/toolkit/object";
 
@@ -136,7 +137,7 @@ export function mergeStructureMetadata({
     }
   }
 
-  for (const { path, kind, fields, files } of metadata) {
+  for (const { path, kind, fields, contributed, files } of metadata) {
     const sources = files.join(", ");
 
     function pick<Value>(
@@ -227,7 +228,6 @@ export function mergeStructureMetadata({
       purpose: pick("purpose", existing?.purpose, fields.purpose),
       debt: pick("debt", existing?.debt, fields.debt),
       internals: pick("internals", existing?.internals, fields.internals),
-      reexport: pick("reexport", existing?.reexport, fields.reexport),
       collects: pick("collects", existing?.collects, fields.collects),
       publicRoles: pick(
         "publicRoles",
@@ -235,6 +235,16 @@ export function mergeStructureMetadata({
         fields.publicRoles,
       ),
       public: pick("public", existing?.public, fields.public),
+      contributed: freeze({
+        ...existing?.contributed,
+        ...mapValues(contributed, (located, field) => {
+          return pick(
+            field,
+            existing && Reflect.get(existing.contributed, field),
+            located,
+          );
+        }),
+      }),
       source: existing?.source ?? "metadata",
       sources: freeze({
         ...existing?.sources,

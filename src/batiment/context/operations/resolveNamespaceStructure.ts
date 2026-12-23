@@ -19,7 +19,7 @@ import {
   type ResolvedRoles,
   type RoleRegistry,
 } from "#batiment/roles";
-import { getNamespaceId } from "#batiment/scopes";
+import { getNamespaceId, type DomainContract } from "#batiment/scopes";
 import {
   collectStructureNodes,
   createMirrorClassifier,
@@ -89,6 +89,7 @@ export async function resolveNamespaceStructure({
   tests,
   layout,
   internals = false,
+  domainContract,
   classifyStray,
 }: {
   name: string;
@@ -103,6 +104,7 @@ export async function resolveNamespaceStructure({
     readonly qualified: boolean;
   }[];
   internals?: boolean;
+  domainContract: DomainContract;
   roles?: NamespaceRoles | undefined;
   directoryRoles: ReadonlyMap<Directory, NamespaceRoles>;
   defined?: RoleRegistry;
@@ -190,6 +192,7 @@ export async function resolveNamespaceStructure({
           group,
           entryFile,
           internals,
+          domainContract,
           rolesFor: directoryRolesFor,
           listStrays,
           report,

@@ -69,6 +69,7 @@
     "#batiment/roles/constants": "./src/batiment/roles/constants.ts",
     "#batiment/roles/types": "./src/batiment/roles/types/index.ts",
     "#batiment/scopes": "./src/batiment/scopes/index.ts",
+    "#batiment/scopes/apis": "./src/batiment/scopes/apis/index.ts",
     "#batiment/scopes/constants": "./src/batiment/scopes/constants.ts",
     "#batiment/scopes/ports": "./src/batiment/scopes/ports/index.ts",
     "#batiment/scopes/types": "./src/batiment/scopes/types/index.ts",

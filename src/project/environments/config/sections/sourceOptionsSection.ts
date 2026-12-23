@@ -12,6 +12,7 @@ export const sourceOptionsSection = declareSection({
       input,
       {
         roleContract: await config.resolve("roles.contract"),
+        domainContract: await config.resolve("structure.domainContract"),
         reporter: config.context.reporter,
       },
       "src",

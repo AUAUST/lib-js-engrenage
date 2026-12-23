@@ -325,11 +325,13 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
       entries,
       namespaces,
       { internals },
+      domainContract,
       { published },
     ] = await Promise.all([
       listEnvironmentEntries(scoped),
       readScopeNamespaces(scoped),
       scoped.resolve("structure.options"),
+      scoped.resolve("structure.domainContract"),
       scoped.resolve("traits"),
     ]);
 
@@ -343,6 +345,7 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
 
     return freeze({
       internals,
+      domainContract,
       namespaces: freeze(
         await Promise.all(
           structured.map(({ entry }) => {

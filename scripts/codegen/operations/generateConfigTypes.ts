@@ -3,6 +3,7 @@ import { getDescription, strictObject } from "valibot";
 import { iterable } from "@auaust/toolkit";
 
 import { roleGlobsSchema, roleSchema } from "#batiment/roles";
+import { domainSchema } from "#batiment/scopes";
 import { preferredSchema } from "#metalbrain/runtimes";
 import { buildToolNameSchema } from "#project/build";
 import { tagDeclarationSchema } from "#project/docs";
@@ -31,6 +32,7 @@ const externalTypes = new Map<string, TypeSource>([
   ["ManagedListOption", { domain: "foundation/options", specifier: undefined }],
   ["GlobalsFactory", { domain: "project/environments", specifier: undefined }],
   ["ExtensionOption", { domain: "project/config", specifier: undefined }],
+  ["DomainFieldInputs", { domain: "batiment/scopes", specifier: undefined }],
   ["RoleFieldInputs", { domain: "batiment/roles", specifier: undefined }],
   ["TagDeclaration", { domain: "project/docs", specifier: undefined }],
   ["Glob", { domain: undefined, specifier: "#types/Glob.ts" }],
@@ -48,6 +50,7 @@ const namedTypes = new Map<unknown, string>([
 
 const heritages = new Map<unknown, string>([
   [getCoreConfigSchema(roleSchema.schema), "RoleFieldInputs"],
+  [getCoreConfigSchema(domainSchema.schema), "DomainFieldInputs"],
 ]);
 
 function descriptionOf(schema: ConfigSchema): string | undefined {

@@ -27,6 +27,7 @@
     "#batiment/roles/constants",
     "#batiment/roles/types",
     "#batiment/scopes",
+    "#batiment/scopes/apis",
     "#batiment/scopes/constants",
     "#batiment/scopes/ports",
     "#batiment/scopes/types",

@@ -32,6 +32,7 @@ const boundaries = [
     imports: [
       "#batiment/files",
       "#batiment/languages",
+      "#batiment/roles",
       "#batiment/structure",
       "#foundation/options",
       "#types",

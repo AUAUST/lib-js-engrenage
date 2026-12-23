@@ -1,10 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import type { ReexportMode } from "#batiment/roles";
 import type { ImportCategory, ImportRelation } from "#batiment/structure/types";
 import type { Directory } from "#types";
-
-export const defaultReexport = "namespace" satisfies ReexportMode;
 
 export const fallbackLayer = "*";
 

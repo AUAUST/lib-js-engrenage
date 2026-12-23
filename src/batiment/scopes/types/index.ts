@@ -2,7 +2,9 @@
 
 export type * from "#batiment/scopes/types/DiscoveredNamespace.ts";
 export type * from "#batiment/scopes/types/DiscoveredWorkspace.ts";
+export type * from "#batiment/scopes/types/DomainContext.ts";
 export type * from "#batiment/scopes/types/DomainDeclaration.ts";
+export type * from "#batiment/scopes/types/DomainFieldInputs.ts";
 export type * from "#batiment/scopes/types/DomainInput.ts";
 export type * from "#batiment/scopes/types/InwardPolicy.ts";
 export type * from "#batiment/scopes/types/LayoutContext.ts";
@@ -14,6 +16,7 @@ export type * from "#batiment/scopes/types/NamespaceInput.ts";
 export type * from "#batiment/scopes/types/NamespaceInstance.ts";
 export type * from "#batiment/scopes/types/NamespaceKindPreset.ts";
 export type * from "#batiment/scopes/types/NamespaceRelation.ts";
+export type * from "#batiment/scopes/types/ResolvedDomainFields.ts";
 export type * from "#batiment/scopes/types/Scope.ts";
 export type * from "#batiment/scopes/types/ScopePackage.ts";
 export type * from "#batiment/scopes/types/ScopeTree.ts";

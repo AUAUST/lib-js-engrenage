@@ -1,5 +1,5 @@
 import type { OptionSource } from "#batiment/report";
-import type { ReexportMode } from "#batiment/roles";
+import type { ResolvedDomainFields } from "#batiment/scopes";
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
 import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";
 import type { Directory, File } from "#types";
@@ -29,10 +29,10 @@ export interface StructureOptions {
         readonly purpose: string | undefined;
         readonly debt: string | undefined;
         readonly internals: boolean | undefined;
-        readonly reexport: ReexportMode | readonly ReexportMode[] | undefined;
         readonly collects: readonly string[] | undefined;
         readonly publicRoles: readonly string[] | undefined;
         readonly public: boolean | undefined;
+        readonly contributed: Partial<ResolvedDomainFields>;
         readonly source: StructureSource;
         readonly sources: Readonly<
           Partial<

@@ -34,7 +34,7 @@ export const languageEntry: StandardSchemaV1 = looseObject({
  */
 export const fieldEntry: StandardSchemaV1 = looseObject({
   name: string(),
-  member: picklist(["role"]),
+  member: picklist(["role", "domain"]),
   load: function_(),
 });
 

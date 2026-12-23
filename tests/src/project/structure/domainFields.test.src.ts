@@ -1,0 +1,216 @@
+import { picklist } from "valibot";
+import { describe, expect, test } from "vitest";
+
+import { collectStructureNodes } from "#batiment/structure";
+import { declare } from "#foundation/options";
+import { createProjectConfig, type Extension } from "#project/config";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import type { FieldEntry } from "#batiment/languages/ports";
+
+function createField(
+  member: FieldEntry["member"],
+  name = "audience",
+): FieldEntry {
+  return {
+    name,
+    member,
+    load() {
+      return Promise.resolve(
+        declare(picklist(["staff", "partners", "public"]), {
+          optional: { value: "public" },
+        }),
+      );
+    },
+  };
+}
+
+function createExtension(
+  name: string,
+  fields: readonly FieldEntry[],
+): Extension {
+  return {
+    name,
+    batiment: {
+      name,
+      contributes: { fields },
+    },
+  };
+}
+
+function createConfig({
+  fields = [createField("domain")],
+  extensions = [createExtension("audiences", fields)],
+  src: source = {},
+  files = {},
+}: {
+  fields?: readonly FieldEntry[];
+  extensions?: readonly Extension[];
+  src?: object;
+  files?: Readonly<Record<string, string>>;
+}) {
+  return createProjectConfig({
+    root: createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "src/feature/index.ts": "",
+      "src/feature/nested/index.ts": "",
+      ...files,
+    }).root,
+    raw: { extensions, src: source },
+    configFile: undefined,
+    reporter: createTestReporter(),
+  });
+}
+
+async function readDomains(options: Parameters<typeof createConfig>[0]) {
+  const { src } = await createConfig(options).resolve("structure");
+
+  if (src === undefined) {
+    throw new Error("The project has no src structure");
+  }
+
+  return {
+    errors: src.diagnostics.filter(({ severity }) => severity === "error"),
+    audiences: Object.fromEntries(
+      collectStructureNodes(src.root)
+        .filter(({ kind }) => kind === "domain")
+        .map(({ path, contributed = {} }) => {
+          return [path, Reflect.get(contributed, "audience") as unknown];
+        }),
+    ),
+  };
+}
+
+describe("fields extensions add to domains", () => {
+  test("a field of the config applies to its domain, a sub-domain keeping the default", async () => {
+    const { audiences, errors } = await readDomains({
+      src: {
+        structure: {
+          domains: {
+            feature: { audience: "staff" },
+          },
+        },
+      },
+    });
+
+    expect(errors).toEqual([]);
+
+    expect(audiences).toEqual({
+      "src/feature": "staff",
+      "src/feature/nested": "public",
+    });
+  });
+
+  test("a metafile wins over the domain's name, which wins over a glob", async () => {
+    const source = {
+      structure: {
+        domains: {
+          "f*": { audience: "partners" },
+          "feature": { audience: "staff" },
+        },
+      },
+    };
+
+    const named = await readDomains({ src: source });
+
+    const described = await readDomains({
+      src: source,
+      files: { "src/feature/.domain.json": '{ "audience": "public" }' },
+    });
+
+    expect(named.audiences["src/feature"]).toBe("staff");
+    expect(named.errors).toEqual([]);
+    expect(described.audiences["src/feature"]).toBe("public");
+
+    expect(described.errors).toEqual([
+      expect.objectContaining({
+        code: "config-metafile-conflict",
+        message: expect.stringContaining("sets audience in both") as unknown,
+      }),
+    ]);
+  });
+
+  test.each([
+    ['{ "audience": "nobody" }', "audience"],
+    ['{ "audiense": "staff" }', "audiense"],
+  ])("the metafile %s is reported as invalid", async (metafile, key) => {
+    const { errors } = await readDomains({
+      files: { "src/feature/.domain.json": metafile },
+    });
+
+    expect(errors).toEqual([
+      expect.objectContaining({
+        code: "invalid-metafile",
+        message: expect.stringContaining(key) as unknown,
+      }),
+    ]);
+  });
+
+  test.each([{ audience: "nobody" }, { audiense: "staff" }])(
+    "a nested domain of the config setting %o fails, naming it",
+    async (domain) => {
+      const config = createConfig({
+        src: {
+          structure: {
+            domains: {
+              feature: {
+                domains: { nested: domain },
+              },
+            },
+          },
+        },
+      });
+
+      await expect(config.resolve("src.options")).rejects.toThrow(
+        new RegExp(
+          String.raw`feature\.domains\.nested[\s\S]*${Object.keys(domain).join("")}`,
+        ),
+      );
+    },
+  );
+
+  test("a field batiment declares is refused, naming the field and extension", async () => {
+    const config = createConfig({ fields: [createField("domain", "purpose")] });
+
+    await expect(config.resolve("structure.domainContract")).rejects.toThrow(
+      'audiences contributes the domain field "purpose", which batiment declares',
+    );
+  });
+
+  test("two extensions contributing one domain field are refused", () => {
+    expect(() => {
+      createConfig({
+        extensions: [
+          createExtension("first", [createField("domain")]),
+          createExtension("second", [createField("domain")]),
+        ],
+      });
+    }).toThrow(/(?=[\s\S]*audience)(?=[\s\S]*second)/);
+  });
+
+  test("one name contributed to roles and to domains applies to both", async () => {
+    const options = {
+      fields: [createField("role"), createField("domain")],
+      src: {
+        roles: [
+          {
+            name: "pages",
+            audience: "partners",
+          },
+        ],
+        structure: {
+          domains: {
+            feature: { audience: "staff" },
+          },
+        },
+      },
+    };
+
+    const { audiences } = await readDomains(options);
+
+    const { src } = await createConfig(options).resolve("environmentRoles");
+
+    expect(audiences["src/feature"]).toBe("staff");
+    expect(src?.roles).toHaveProperty("pages.audience", "partners");
+  });
+});

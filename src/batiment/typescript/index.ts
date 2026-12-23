@@ -4,6 +4,7 @@ export { typescriptExtension } from "#batiment/typescript/adapters/typescriptExt
 // @end
 
 // @barrel config/schemas
+export { domainReexportSchema } from "#batiment/typescript/config/schemas/domainReexportSchema.ts";
 export { typescriptOptionsSchema } from "#batiment/typescript/config/schemas/typescriptOptionsSchema.ts";
 // @end
 

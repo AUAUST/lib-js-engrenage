@@ -3,7 +3,7 @@ import { freeze, record } from "@auaust/toolkit/object";
 
 import { freezeNamespace } from "#batiment/context/operations/freezeNamespace.ts";
 import { resolveNamespaceStructure } from "#batiment/context/operations/resolveNamespaceStructure.ts";
-import { getNamespaceId } from "#batiment/scopes";
+import { getNamespaceId, type DomainContract } from "#batiment/scopes";
 import {
   listDirectoriesRootDiagnostics,
   listNamespaceDirectories,
@@ -35,6 +35,7 @@ async function resolveNamespace({
   scope,
   placements,
   internals,
+  domainContract,
   namespace,
   classifyStray,
   tests,
@@ -43,6 +44,7 @@ async function resolveNamespace({
   scope: Directory;
   placements: EnvironmentPlacements;
   internals: boolean;
+  domainContract: DomainContract;
   namespace: DeclaredNamespace;
   classifyStray: ReturnType<typeof createStrayClassifier>;
   tests?: TestsContext;
@@ -217,6 +219,7 @@ async function resolveNamespace({
     directoryRoles,
     defined,
     internals,
+    domainContract,
     layout,
     classifyStray,
     ...object.defined({ tests }),
@@ -293,6 +296,7 @@ export async function resolveStructure({
   scope,
   placements,
   internals,
+  domainContract,
   namespaces,
   classifyStray,
 }: {
@@ -300,6 +304,7 @@ export async function resolveStructure({
   scope: Directory;
   placements: EnvironmentPlacements;
   internals: boolean;
+  domainContract: DomainContract;
   namespaces: readonly DeclaredNamespace[];
   classifyStray: ReturnType<typeof createStrayClassifier>;
 }): Promise<ResolvedStructure> {
@@ -317,6 +322,7 @@ export async function resolveStructure({
         scope,
         placements,
         internals,
+        domainContract,
         namespace,
         classifyStray,
       }),
@@ -340,6 +346,7 @@ export async function resolveStructure({
           scope,
           placements,
           internals,
+          domainContract,
           namespace,
           classifyStray,
           tests: { mirror, namespaces: tests },

@@ -14,6 +14,7 @@ export const scriptsOptionsSection = declareSection({
       {
         ...(await readLayoutContext(config)),
         roleContract: await config.resolve("roles.contract"),
+        domainContract: await config.resolve("structure.domainContract"),
         reporter: config.context.reporter,
       },
       "scripts",

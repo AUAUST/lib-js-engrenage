@@ -3,7 +3,7 @@ import { array, boolean, picklist, string, union } from "valibot";
 import { freeze } from "@auaust/toolkit/object";
 
 import { debtSchema } from "#batiment/members";
-import { reexportSchema, roleSchema } from "#batiment/roles";
+import { roleSchema } from "#batiment/roles";
 import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind.ts";
 import { domainExportsSchema } from "#batiment/scopes/config/schemas/domainExportsSchema.ts";
 import { namespaceImportsSchema } from "#batiment/scopes/config/schemas/namespaceImportsSchema.ts";
@@ -18,11 +18,12 @@ import {
   type Declaration,
 } from "#foundation/options";
 import type {
+  DomainContext,
   DomainDeclaration,
   NamespaceDeclaration,
 } from "#batiment/scopes/types";
 
-type NodeDeclaration<Output> = Declaration<unknown, Output, unknown>;
+type NodeDeclaration<Output> = Declaration<unknown, Output, DomainContext>;
 
 function declareChildren() {
   return {
@@ -74,7 +75,7 @@ const namespaceFields = freeze({
   debt: debtSchema,
 });
 
-// @debt `specifier`, `exports`, `reexport`, `public`, `collects` and `publicRoles` are JavaScript package fields, split out with the language port (#740)
+// @debt `specifier`, `exports` and `internals` are JavaScript package fields, which `batiment/typescript` is to contribute (#1346)
 const domainFields = freeze({
   specifier: declare(string(), {
     description: "Public specifier of the domain, overriding the one derived from its path.",
@@ -92,10 +93,6 @@ const domainFields = freeze({
   debt: debtSchema,
   internals: declare(boolean(), {
     description: "Overrides `structure.internals` for this domain.",
-    optional: { value: undefined },
-  }),
-  reexport: declare(reexportSchema, {
-    description: "How the environment's generated root entry re-exports the domain's entry: as a `namespace` named after its package subpath, `flat`, its names spread among the root's, or both as a list. Unset, `namespace`.",
     optional: { value: undefined },
   }),
   collects: declare(array(string()), {
@@ -147,9 +144,32 @@ const namespaceNode = declareObject(
   },
 );
 
-const domainNode = declareObject({
-  ...domainFields,
-  ...declareChildren(),
+const declaredDomain = declareObject(
+  {
+    ...domainFields,
+    ...declareChildren(),
+  },
+  {
+    loose: true,
+  },
+);
+
+/**
+ * A domain, whose schema accepts any key: the domain contract, which knows the
+ * contributed fields, refuses the undeclared ones as each domain resolves.
+ */
+const domainNode = freeze({
+  ...declaredDomain,
+  resolve(
+    input: unknown,
+    context: DomainContext,
+    path: string,
+  ): DomainDeclaration {
+    return freeze({
+      contributed: context.domainContract.resolveDeclared(input, path),
+      ...declaredDomain.resolve(input, context, path),
+    });
+  },
 });
 
 const nodes = freeze({

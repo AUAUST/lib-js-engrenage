@@ -1,5 +1,5 @@
 import type { EffectCeilings } from "#batiment/effects";
-import type { ReexportMode } from "#batiment/roles";
+import type { ResolvedDomainFields } from "#batiment/scopes";
 import type { CardinalityViolation } from "#batiment/structure/types/CardinalityViolation.ts";
 import type { StrayFile } from "#batiment/structure/types/StrayFile.ts";
 import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
@@ -35,9 +35,13 @@ export interface StructureNode {
   readonly specifier?: string;
   readonly exports?: Readonly<Record<string, File>>;
   readonly internals?: boolean;
-  readonly reexport?: readonly ReexportMode[];
   readonly collects?: readonly string[];
   readonly publicRoles?: readonly string[];
+  /**
+   * The fields extensions contribute to the member, by name; only a
+   * domain takes some.
+   */
+  readonly contributed?: ResolvedDomainFields;
   readonly purpose?: string;
   readonly debt?: string;
   readonly effects?: EffectCeilings;
