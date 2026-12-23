@@ -25,10 +25,12 @@ export { createEntityIndex } from "#batiment/structure/utils/createEntityIndex.t
 export { createMirrorClassifier } from "#batiment/structure/utils/createMirrorClassifier.ts";
 export { createProjectEntityIndex } from "#batiment/structure/utils/createProjectEntityIndex.ts";
 export { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
+export { createStrayClassifier } from "#batiment/structure/utils/createStrayClassifier.ts";
 export { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
 export { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
 export { crossesScopes } from "#batiment/structure/utils/crossesScopes.ts";
 export { describeNamespaces } from "#batiment/structure/utils/describeNamespaces.ts";
+export { describeStray } from "#batiment/structure/utils/describeStray.ts";
 export { extendEntityLineage } from "#batiment/structure/utils/extendEntityLineage.ts";
 export { extendRoleLocation } from "#batiment/structure/utils/extendRoleLocation.ts";
 export { findStructureAliases } from "#batiment/structure/utils/findStructureAliases.ts";
@@ -46,6 +48,7 @@ export { getStructureCardinality } from "#batiment/structure/utils/getStructureC
 export { getStructureLayer } from "#batiment/structure/utils/getStructureLayer.ts";
 export { groupRoleFiles } from "#batiment/structure/utils/groupRoleFiles.ts";
 export { inheritPublicRoles } from "#batiment/structure/utils/inheritPublicRoles.ts";
+export { isCatchAllGlob } from "#batiment/structure/utils/isCatchAllGlob.ts";
 export { isEntryReference } from "#batiment/structure/utils/isEntryReference.ts";
 export { isPlaced } from "#batiment/structure/utils/isPlaced.ts";
 export { isPublicRole } from "#batiment/structure/utils/isPublicRole.ts";

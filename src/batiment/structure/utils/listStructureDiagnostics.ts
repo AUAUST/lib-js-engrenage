@@ -1,6 +1,7 @@
 import { assemble, flatMap } from "@auaust/toolkit/array";
 
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
+import { describeStray } from "#batiment/structure/utils/describeStray.ts";
 import { listSharedPathDiagnostics } from "#batiment/structure/utils/listSharedPathDiagnostics.ts";
 import { renderCardinalityViolation } from "#batiment/structure/utils/renderCardinalityViolation.ts";
 import type { StructureDiagnostic } from "#batiment/report";
@@ -32,13 +33,17 @@ function listNodeFindings(
           files: [],
         },
       ],
-    (node.strays ?? []).map((file) => {
+    (node.strays ?? []).map((stray) => {
+      const { code, file } = stray;
+      const cause = describeStray(stray);
+      const message = `${file} matches no role of ${id}`;
+
       return {
         severity: namespace.strictness === "strict"
           ? ("error" as const)
           : ("warning" as const),
-        code: "unclassified-file" as const,
-        message: `${file} matches no role of ${id}`,
+        code,
+        message: cause === undefined ? message : `${message}: ${cause}`,
         namespace: id,
         files: [file],
       };

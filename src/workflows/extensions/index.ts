@@ -37,6 +37,7 @@ export type {
   NamespaceFileNames,
   NamespaceStructure,
   ResolvedStructure,
+  StrayFile,
   StructureKind,
   StructureMirror,
   StructureNode,

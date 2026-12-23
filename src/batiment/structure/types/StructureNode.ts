@@ -1,6 +1,7 @@
 import type { EffectCeilings } from "#batiment/effects";
 import type { ReexportMode } from "#batiment/roles";
 import type { CardinalityViolation } from "#batiment/structure/types/CardinalityViolation.ts";
+import type { StrayFile } from "#batiment/structure/types/StrayFile.ts";
 import type { StructureKind } from "#batiment/structure/types/StructureKind.ts";
 import type { StructureMirror } from "#batiment/structure/types/StructureMirror.ts";
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
@@ -45,7 +46,7 @@ export interface StructureNode {
   /**
    * The files it holds that match no role, metafiles aside.
    */
-  readonly strays?: readonly File[];
+  readonly strays?: readonly StrayFile[];
   readonly roleFiles?: Readonly<Record<string, readonly File[]>>;
   readonly cardinality?: readonly CardinalityViolation[];
   readonly fileNames?: Readonly<Record<string, Globs>>;

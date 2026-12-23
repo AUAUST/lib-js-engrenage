@@ -62,6 +62,7 @@ export type {
   SettingsResolver,
   Step,
   StepContext,
+  StrayFile,
   StructureDiagnostic,
   StructureDiagnosticCode,
   StructureKind,

@@ -10,7 +10,7 @@ import {
   getStructureCardinality,
   groupRoleFiles,
   listNamedFileRoles,
-  listStrayFiles,
+  type StrayFile,
   type StructureNode,
   type StructureOptions,
 } from "#batiment/structure";
@@ -35,6 +35,7 @@ export function createStructureDomainResolver({
   entryFile,
   internals,
   rolesFor,
+  listStrays,
   report,
 }: {
   namespace: string;
@@ -44,6 +45,9 @@ export function createStructureDomainResolver({
   entryFile: File | undefined;
   internals: boolean;
   rolesFor(scopes: readonly string[]): ResolvedRoles;
+  listStrays(
+    assigned: readonly (readonly [File, string | undefined])[],
+  ): readonly StrayFile[];
   report(diagnostic: StructureDiagnostic): void;
 }): StructureDomainResolver {
   const { namespaces } = options;
@@ -192,7 +196,7 @@ export function createStructureDomainResolver({
 
     const files = await assignRoleFiles(filesystem, path, roles);
 
-    const strays = listStrayFiles(files);
+    const strays = listStrays(files);
     const assigned = group ? [] : files;
 
     const owned = listNamedFileRoles(

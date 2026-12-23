@@ -844,7 +844,11 @@ test("leaves an empty library no file outside every role", async () => {
 
   expect(
     diagnostics.filter(({ code }) => {
-      return code === "unclassified-file";
+      return (
+        code === "unclassified-file" ||
+        code === "mislocated-file" ||
+        code === "unselected-language"
+      );
     }),
   ).toEqual([]);
 });

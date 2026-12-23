@@ -675,12 +675,12 @@ describe("files outside any role", () => {
   }
 
   test("are each reported once, as an error under strict and a warning under loose", async () => {
-    const extra = { "src/feature/notes.md": "" };
+    const extra = { "src/feature/notes.txt": "" };
 
     const reported = {
       code: "unclassified-file",
       namespace: "src",
-      files: ["src/feature/notes.md"],
+      files: ["src/feature/notes.txt"],
     };
 
     expect(await listUnclassifiedFiles(extra)).toEqual([
@@ -728,6 +728,57 @@ describe("files outside any role", () => {
     ).toEqual([]);
 
     expect(src!.root.children.map(({ path }) => path)).toEqual(["src/feature"]);
+  });
+});
+
+describe("files outside any role, by cause", () => {
+  async function listFindings(project: { root: string }) {
+    const structure = await loadStructure(project.root);
+
+    return structure.src!.diagnostics.filter(({ files }) => {
+      return files.some((file) => file.startsWith("src/feature/"));
+    });
+  }
+
+  test("are of an unselected language when their environment does not select it", async () => {
+    const findings = await listFindings(
+      createProject(`{ src: { roles: ${sourceRoles} } }`, {
+        "src/feature/legacy.mjs": "",
+      }),
+    );
+
+    expect(findings).toEqual([
+      expect.objectContaining({
+        severity: "error",
+        code: "unselected-language",
+        namespace: "src",
+        message: "src/feature/legacy.mjs matches no role of src: its language is javascript, and its environment src selects only typescript",
+      }),
+    ]);
+  });
+
+  test("are mislocated when a role of another namespace names them, unless its glob is catch-all", async () => {
+    const findings = await listFindings(
+      createProject(`{ src: { roles: ${sourceRoles} } }`, {
+        "bin/tool/index.ts": "",
+        "bin/tool/executable.ts": "",
+        "src/feature/executable.ts": "",
+        "src/feature/other.ts": "",
+      }),
+    );
+
+    expect(findings).toEqual([
+      expect.objectContaining({
+        severity: "error",
+        code: "mislocated-file",
+        message: "src/feature/executable.ts matches no role of src: its name matches the role executable of bin",
+      }),
+      expect.objectContaining({
+        severity: "error",
+        code: "unclassified-file",
+        files: ["src/feature/other.ts"],
+      }),
+    ]);
   });
 });
 

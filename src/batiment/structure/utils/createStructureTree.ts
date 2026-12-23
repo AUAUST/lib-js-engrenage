@@ -5,14 +5,22 @@ import {
 } from "@auaust/extendo/reports";
 import { assemble } from "@auaust/toolkit/array";
 
+import { describeStray } from "#batiment/structure/utils/describeStray.ts";
 import { findStructureAliases } from "#batiment/structure/utils/findStructureAliases.ts";
 import { listNodeViolations } from "#batiment/structure/utils/listNodeViolations.ts";
 import { renderStructureLabel } from "#batiment/structure/utils/renderStructureLabel.ts";
 import type {
   Alias,
   NamespaceStructure,
+  StrayFile,
   StructureNode,
 } from "#batiment/structure/types";
+
+const strayLabels = {
+  "unselected-language": "unselected language",
+  "mislocated-file": "mislocated",
+  "unclassified-file": "unclassified",
+} as const satisfies Record<StrayFile["code"], string>;
 
 interface TreeRow {
   readonly line: string;
@@ -38,8 +46,8 @@ function renderGlobalRoles(
 
 function listDiagnostics(node: StructureNode): TreeRow[] {
   return [
-    ...(node.strays ?? []).map((file) => {
-      return `${file}  unclassified (file outside any role)`;
+    ...(node.strays ?? []).map((stray) => {
+      return `${stray.file}  ${strayLabels[stray.code]} (${describeStray(stray) ?? "file outside any role"})`;
     }),
     ...listNodeViolations(node),
   ].map((line) => {

@@ -8,6 +8,8 @@
 export type StructureDiagnosticCode =
   | "unclassified"
   | "unclassified-file"
+  | "mislocated-file"
+  | "unselected-language"
   | "cardinality"
   | "unreached"
   | "missing-purpose"

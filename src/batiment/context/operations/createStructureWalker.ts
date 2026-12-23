@@ -8,9 +8,9 @@ import { listStructureDirectories } from "#batiment/context/operations/listStruc
 import {
   extendRoleLocation,
   getStructureLayer,
-  listStrayFiles,
   type createMirrorClassifier,
   type StaticLayout,
+  type StrayFile,
   type StructureKind,
   type StructureNode,
   type StructureOptions,
@@ -36,6 +36,7 @@ export function createStructureWalker({
   roleResolver,
   domainResolver,
   classifyMirror,
+  listStrays,
   stops,
 }: {
   filesystem: ReadableFilesystem;
@@ -47,6 +48,9 @@ export function createStructureWalker({
   roleResolver: StructureRoleResolver;
   domainResolver: StructureDomainResolver;
   classifyMirror: ReturnType<typeof createMirrorClassifier> | undefined;
+  listStrays(
+    assigned: readonly (readonly [File, string | undefined])[],
+  ): readonly StrayFile[];
   stops: Directories;
 }) {
   const optOut = new Set(options.optOut);
@@ -65,7 +69,7 @@ export function createStructureWalker({
     path: Directory,
     scopes: readonly string[],
   ): Promise<Pick<StructureNode, "strays">> {
-    const strays = listStrayFiles(
+    const strays = listStrays(
       await assignRoleFiles(filesystem, path, rolesFor(scopes)),
     );
 

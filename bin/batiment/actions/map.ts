@@ -18,6 +18,8 @@ import type { StructureDiagnosticCode } from "#batiment/report";
 const printedCodes: ReadonlySet<StructureDiagnosticCode> = new Set([
   "unclassified",
   "unclassified-file",
+  "mislocated-file",
+  "unselected-language",
   "cardinality",
   "unreached",
   "import-cycle",

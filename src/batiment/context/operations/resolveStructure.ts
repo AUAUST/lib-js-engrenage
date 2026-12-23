@@ -12,6 +12,7 @@ import {
   mergeStructureMetadata,
   resolveDomainEntries,
   selectDirectoryDeclarations,
+  type createStrayClassifier,
   type DeclaredNamespace,
   type DeclaredStructure,
   type NamespaceStructure,
@@ -35,6 +36,7 @@ async function resolveNamespace({
   placements,
   internals,
   namespace,
+  classifyStray,
   tests,
 }: {
   filesystem: ReadableFilesystem;
@@ -42,6 +44,7 @@ async function resolveNamespace({
   placements: EnvironmentPlacements;
   internals: boolean;
   namespace: DeclaredNamespace;
+  classifyStray: ReturnType<typeof createStrayClassifier>;
   tests?: TestsContext;
 }): Promise<NamespaceStructure | undefined> {
   const {
@@ -215,6 +218,7 @@ async function resolveNamespace({
     defined,
     internals,
     layout,
+    classifyStray,
     ...object.defined({ tests }),
   });
 
@@ -290,12 +294,14 @@ export async function resolveStructure({
   placements,
   internals,
   namespaces,
+  classifyStray,
 }: {
   filesystem: ReadableFilesystem;
   scope: Directory;
   placements: EnvironmentPlacements;
   internals: boolean;
   namespaces: readonly DeclaredNamespace[];
+  classifyStray: ReturnType<typeof createStrayClassifier>;
 }): Promise<ResolvedStructure> {
   const counterparts = namespaces.filter((namespace) => {
     return mirrorOf(namespace) === undefined;
@@ -312,6 +318,7 @@ export async function resolveStructure({
         placements,
         internals,
         namespace,
+        classifyStray,
       }),
     );
   }
@@ -334,6 +341,7 @@ export async function resolveStructure({
           placements,
           internals,
           namespace,
+          classifyStray,
           tests: { mirror, namespaces: tests },
         }),
       );

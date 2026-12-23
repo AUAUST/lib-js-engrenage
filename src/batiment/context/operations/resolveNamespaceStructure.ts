@@ -30,8 +30,10 @@ import {
   listStructureRoles,
   listTestsRootDiagnostics,
   loosenStructureNode,
+  type createStrayClassifier,
   type Layout,
   type NamespaceStructure,
+  type StrayFile,
   type StructureNode,
   type StructureOptions,
   type TestsContext,
@@ -87,6 +89,7 @@ export async function resolveNamespaceStructure({
   tests,
   layout,
   internals = false,
+  classifyStray,
 }: {
   name: string;
   filesystem: ReadableFilesystem;
@@ -105,6 +108,7 @@ export async function resolveNamespaceStructure({
   defined?: RoleRegistry;
   tests?: TestsContext;
   layout?: Layout | undefined;
+  classifyStray: ReturnType<typeof createStrayClassifier>;
 }): Promise<{
   readonly structure: Omit<
     NamespaceStructure,
@@ -119,6 +123,12 @@ export async function resolveNamespaceStructure({
 
   function report(diagnostic: StructureDiagnostic) {
     diagnostics.push(diagnostic);
+  }
+
+  function listStrays(
+    assigned: Parameters<typeof listStrayFiles>[0],
+  ): readonly StrayFile[] {
+    return listStrayFiles(assigned).map((file) => classifyStray(name, file));
   }
 
   const roleResolver = createStructureRoleResolver({
@@ -181,6 +191,7 @@ export async function resolveNamespaceStructure({
           entryFile,
           internals,
           rolesFor: directoryRolesFor,
+          listStrays,
           report,
         });
 
@@ -196,6 +207,7 @@ export async function resolveNamespaceStructure({
           roleResolver: directoryRoleResolver,
           domainResolver,
           classifyMirror,
+          listStrays,
           stops: [
             ...listForeignPlacements(placements, directory).map(
               ({ dir }) => dir,
@@ -244,7 +256,7 @@ export async function resolveNamespaceStructure({
           domainResolver,
           children,
           roleFiles: groupRoleFiles(assigned),
-          strays: listStrayFiles(assigned),
+          strays: listStrays(assigned),
         };
       },
     ),

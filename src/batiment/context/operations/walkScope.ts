@@ -4,12 +4,16 @@ import { createUnignoredFilesystem } from "#batiment/context/factories/createUni
 import { readStructureMetadata } from "#batiment/context/operations/readStructureMetadata.ts";
 import { resolveStructure } from "#batiment/context/operations/resolveStructure.ts";
 import { getNamespaceId } from "#batiment/scopes";
+import {
+  createStrayClassifier,
+  type DeclaredNamespace,
+  type ResolvedStructure,
+} from "#batiment/structure";
 import type {
   ContextDiscovery,
   ScopeDeclarations,
 } from "#batiment/context/types";
 import type { ReadableFilesystem } from "#batiment/files";
-import type { DeclaredNamespace, ResolvedStructure } from "#batiment/structure";
 import type { Directory } from "#types";
 
 export async function walkScope({
@@ -66,5 +70,12 @@ export async function walkScope({
     placements: discovery.environments.placements,
     internals: declarations.internals,
     namespaces,
+    classifyStray: createStrayClassifier({
+      scope: dir,
+      namespaces,
+      languages: discovery.languages,
+      registered: discovery.environments.registered,
+      placements: discovery.environments.placements,
+    }),
   });
 }

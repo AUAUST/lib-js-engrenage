@@ -2271,3 +2271,13 @@ entries:
     tried: pnpm engrenage gate --worktree after changing default roles
     stopped: passed while tests/src/tools/agents/projectMap.test.ts failed; pnpm build showed it
     created: 2026-12-23T13:03:25Z
+  - id: FR-034aeb
+    subject: lazyLoading test timeouts under load
+    tried: run batiment, project, workflows and bin suites together
+    stopped: two lazyLoading tests hit the 5s timeout; passed when run alone
+    created: 2026-12-23T13:33:43Z
+  - id: FR-9d47a6
+    subject: extension entry type exports
+    tried: export a new structure type from src/workflows/extensions/entry.ts
+    stopped: its handwritten index.ts lists the types too; added there after a typecheck failure
+    created: 2026-12-23T13:33:46Z
