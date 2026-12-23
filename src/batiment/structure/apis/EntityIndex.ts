@@ -1,4 +1,4 @@
-import type { Entity } from "#batiment/structure/types";
+import type { Entity, NamespaceStructure } from "#batiment/structure/types";
 import type { File } from "#types";
 
 /**
@@ -13,6 +13,11 @@ export interface EntityIndex {
    * uncovered. Memoized per file.
    */
   entityOf(file: File): Entity | undefined;
+  /**
+   * The walked structure of the top-level namespace `entityOf` places `file` in;
+   * `undefined` when that namespace holds none.
+   */
+  structureOf(file: File): NamespaceStructure | undefined;
   /**
    * The `#…` alias specifier other modules import `file` by; `undefined` when
    * no alias targets it.

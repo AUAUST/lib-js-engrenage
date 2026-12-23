@@ -1,9 +1,8 @@
 import { fileURLToPath } from "node:url";
 
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { createRolePreset } from "#batiment/roles";
-import { createEntityIndex } from "#batiment/structure";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { constants, entrypoint, errors, index, utils } from "#project/roles";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -91,57 +90,21 @@ async function createIndex(indexFile = "index.ts", definers = staticDefiners) {
 async function indexProject(root: string) {
   const config = await loadConfig(root);
 
-  const [
-    structure,
-    source,
-    tests,
-    bin,
-    scripts,
-    tooling,
-    data,
-    aliases,
-    roles,
-    scopes,
-    context,
-  ] = await Promise.all([
-    config.resolve("structure"),
-    config.resolve("src"),
-    config.resolve("tests"),
-    config.resolve("bin"),
-    config.resolve("scripts"),
-    config.resolve("tooling"),
-    config.resolve("data"),
-    config.resolve("aliases"),
-    config.resolve("environmentRoles"),
-    config.resolve("scopes"),
-    config.resolve("structure.context"),
-  ]);
+  return config.resolve("entities");
+}
 
-  const { environments } = await context.discover();
-
-  return createEntityIndex({
-    root,
-    structure,
-    namespacePlacements: {
-      src: source,
-      tests,
-      bin,
-      scripts,
-      tooling,
-      data,
-    },
-    environments: environments.placements,
-    roles,
-    testPatterns: {
-      plain: tests.patterns.plain,
-      src: tests.patterns.source,
-      dist: tests.patterns.dist,
-    },
-    scopes,
-    outDir: "dist",
-    aliases,
-    extensions: [".ts"],
-    packageName: "library",
+function createWorkspaceProject() {
+  return createTemporaryProject({
+    "package.json": '{ "name": "project", "type": "module", "private": true }',
+    "tsconfig.json": "{}",
+    "engrenage.config.ts": 'export default { environments: { src: { execution: { globals: "node", syntax: 24 } } }, workspaces: { globs: { theme: { name: "theme" } } } };\n',
+    "src/feature/index.ts": "",
+    "theme/package.json": '{ "name": "theme", "type": "module", "private": true }',
+    "theme/.workspace.json": '{ "purpose": "The theme." }',
+    "theme/src/cart/index.ts": "",
+    "theme/src/cart/utils/total.ts": "",
+    "theme/vitest.config.ts": "",
+    "theme/tests/src/cart/utils/total.test.ts": "",
   });
 }
 
@@ -342,5 +305,61 @@ describe("createEntityIndex", () => {
     });
 
     expect(index.entityOf("root.ts")).toBeUndefined();
+  });
+
+  test("places a workspace's files in its scope, top-level namespaces and environments", async () => {
+    const index = await indexProject(createWorkspaceProject().root);
+
+    expect(index.entityOf("theme/src/cart/utils/total.ts")).toMatchObject({
+      scope: "theme",
+      namespace: "theme/src",
+      domain: "cart",
+      role: "utils",
+      environment: "src",
+    });
+
+    expect(index.structureOf("theme/src/cart/index.ts")?.dirs).toEqual([
+      "theme/src",
+    ]);
+
+    expect(index.specifierOf("theme/src/cart/index.ts")).toBe("#cart");
+
+    expect(
+      index.entityOf("theme/tests/src/cart/utils/total.test.ts"),
+    ).toMatchObject({
+      scope: "theme",
+      namespace: "theme/tests",
+      variant: "plain",
+    });
+
+    expect(index.entityOf("theme/vitest.config.ts")).toMatchObject({
+      scope: "theme",
+      namespace: "theme/tooling",
+      role: "evaluated",
+    });
+
+    expect(index.entityOf("src/feature/index.ts")).toMatchObject({
+      scope: ".",
+      namespace: "src",
+      domain: "feature",
+    });
+  });
+
+  test("walks only the scope of the file it describes", async () => {
+    const config = await loadConfig(createWorkspaceProject().root);
+
+    const context = await config.resolve("structure.context");
+
+    const walk = vi.spyOn(context, "walk");
+
+    const entities = await config.resolve("entities.scopes");
+
+    await entities.entityOf("src/feature/index.ts");
+
+    expect(walk.mock.calls.flat()).not.toContain("theme");
+
+    expect(await entities.entityOf("theme/src/cart/index.ts")).toMatchObject({
+      namespace: "theme/src",
+    });
   });
 });

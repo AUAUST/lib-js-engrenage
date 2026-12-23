@@ -38,7 +38,7 @@ async function partitionFiles(
 ): Promise<GateTests> {
   const [tests, entities, structure] = await Promise.all([
     config.resolve("tests"),
-    config.resolve("entities"),
+    config.resolve("entities.scopes"),
     config.resolve("structure"),
   ]);
 
@@ -48,8 +48,8 @@ async function partitionFiles(
 
   const mirrors = listMirrors(structure.tests);
 
-  function ownerOf(file: File): Iterable<string> | undefined {
-    const entity = entities.entityOf(file);
+  async function ownerOf(file: File): Promise<Iterable<string> | undefined> {
+    const entity = await entities.entityOf(file);
 
     if (entity?.variant !== undefined) {
       return [file];
@@ -81,7 +81,7 @@ async function partitionFiles(
   const related: File[] = [];
 
   for (const file of files) {
-    const owner = ownerOf(file);
+    const owner = await ownerOf(file);
 
     if (owner === undefined) {
       related.push(file);

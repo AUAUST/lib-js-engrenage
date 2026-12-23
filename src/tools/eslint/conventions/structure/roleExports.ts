@@ -2,8 +2,6 @@ import { basename, extname } from "node:path";
 
 import type { Scope } from "eslint";
 
-import { getOwn } from "@auaust/toolkit/object";
-
 import { indexRoleName } from "#batiment/roles/constants";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
@@ -33,8 +31,8 @@ function isTypeBinding(scope: Scope.Scope, name: string): boolean {
 
 export default defineConvention({
   // @debt a command group without an index.ts is accepted
-  sections: { entities: "entities", structure: "structure" },
-  rule: ({ entities, structure: structures }) => {
+  sections: { entities: "entities" },
+  rule: ({ entities }) => {
     return defineStructureRule({
       entities,
       description: "A module exports what its role's exports contract states, for values and types apart: only the file's name, named exports, one default export, or none.",
@@ -47,7 +45,7 @@ export default defineConvention({
         "types-none": "A module of {{role}} exports no type.{{hint}}",
         "missing": "A module of {{role}} exports `{{name}}`, named after the file, as a value or a type.{{hint}}",
       },
-      create(context, { namespace, role, contract, fileRole }) {
+      create(context, { role, contract, fileRole }) {
         if (
           role === undefined ||
           contract === undefined ||
@@ -66,9 +64,7 @@ export default defineConvention({
 
         const name = basename(file, extname(file));
 
-        const structure = namespace === undefined
-          ? undefined
-          : getOwn(structures, namespace);
+        const structure = entities.structureOf(context.filename);
 
         const hint = file === structure?.indexFile ? barrelHint : "";
 

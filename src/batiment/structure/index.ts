@@ -23,6 +23,7 @@ export { collectStructureNodes } from "#batiment/structure/utils/collectStructur
 export { constrainsFileRole } from "#batiment/structure/utils/constrainsFileRole.ts";
 export { createEntityIndex } from "#batiment/structure/utils/createEntityIndex.ts";
 export { createMirrorClassifier } from "#batiment/structure/utils/createMirrorClassifier.ts";
+export { createProjectEntityIndex } from "#batiment/structure/utils/createProjectEntityIndex.ts";
 export { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
 export { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
 export { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";

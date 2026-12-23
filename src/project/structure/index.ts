@@ -30,6 +30,7 @@ export { aliasScopesSection } from "#project/structure/config/sections/aliasScop
 export { contextSection } from "#project/structure/config/sections/contextSection.ts";
 export { effectsSection } from "#project/structure/config/sections/effectsSection.ts";
 export { entitiesSection } from "#project/structure/config/sections/entitiesSection.ts";
+export { entityScopesSection } from "#project/structure/config/sections/entityScopesSection.ts";
 export { environmentRolesSection } from "#project/structure/config/sections/environmentRolesSection.ts";
 export { filesSection } from "#project/structure/config/sections/filesSection.ts";
 export { importGrantsSection } from "#project/structure/config/sections/importGrantsSection.ts";

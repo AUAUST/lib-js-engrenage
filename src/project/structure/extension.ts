@@ -4,10 +4,11 @@ import type { Extension } from "#project/config";
 /**
  * Owns the `layouts` slot and the `structure`, `structure.options`,
  * `structure.context`, `aliases`, `aliases.scopes`, `effects`, `entities`,
- * `environmentRoles`, `files`, `importGrants`, `importResolver` and `src.exports`
- * config keys. Contributes the project map's directory descriptions, the
- * `batiment map --check` gate step run for agents only, the effect doc tags over
- * the configured levels, and the `commands`, `programs` and `mirror` layouts.
+ * `entities.scopes`, `environmentRoles`, `files`, `importGrants`, `importResolver`
+ * and `src.exports` config keys. Contributes the project map's directory
+ * descriptions, the `batiment map --check` gate step run for agents only,
+ * the effect doc tags of configured levels, and the `commands`, `programs`
+ * and `mirror` layouts.
  */
 export default {
   name: "project/structure",
@@ -85,6 +86,16 @@ export default {
           } = await import("#project/structure/config/sections/entitiesSection.ts");
 
           return entitiesSection;
+        },
+      },
+      "entities.scopes": {
+        scope: "project",
+        async load() {
+          const {
+            entityScopesSection,
+          } = await import("#project/structure/config/sections/entityScopesSection.ts");
+
+          return entityScopesSection;
         },
       },
       "environmentRoles": {

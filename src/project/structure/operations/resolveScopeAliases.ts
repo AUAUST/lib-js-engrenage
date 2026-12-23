@@ -1,0 +1,87 @@
+import { flatMap } from "@auaust/toolkit/array";
+import { freeze, getOwn, record } from "@auaust/toolkit/object";
+
+import { rootScope } from "#batiment/scopes/constants";
+import { aliasesSchema, createLanguageExtensions } from "#project/environments";
+import { dataNamespaceKind } from "#project/environments/constants";
+import { createTestFileMatcher } from "#project/structure/operations/createTestFileMatcher.ts";
+import { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
+import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";
+import { isModuleLanguage } from "#project/structure/utils/isModuleLanguage.ts";
+import { listModuleDeclarations } from "#project/structure/utils/listModuleDeclarations.ts";
+import type { Scope } from "#batiment/scopes";
+import type { ResolvedAliases } from "#batiment/structure";
+import type { ConfigResolver } from "#project/config";
+
+/**
+ * Resolves the `#…` aliases of `scope`, walking no other workspace.
+ *
+ * @throws When a workspace holds several namespaces of package entries.
+ */
+export async function resolveScopeAliases(
+  config: ConfigResolver,
+  scope: Scope,
+): Promise<ResolvedAliases> {
+  if (scope.key === rootScope) {
+    return config.resolve("aliases");
+  }
+
+  const entries = scope.namespaces.filter(({ kind }) => kind.entries === true);
+
+  if (entries.length > 1) {
+    throw new Error(
+      `Workspace ${scope.dir} holds several namespaces of package entries, ${entries
+        .map(({ name }) => {
+          return name;
+        })
+        .join(" and ")}, whose source aliases would share one table`,
+    );
+  }
+
+  const context = await config.resolve("structure.context");
+
+  const [scoped, structure, isTestFile] = await Promise.all([
+    config.context.scope(scope.dir),
+    context.walk(scope.dir),
+    createTestFileMatcher(config),
+  ]);
+
+  const [switches, { aliases }, extensionsOf] = await Promise.all([
+    scoped.input("aliases"),
+    // @debt the source aliases' options come from `src.options` whatever the name of the workspace's entries namespace
+    scoped.resolve("src.options"),
+    createLanguageExtensions(scoped, isModuleLanguage),
+  ]);
+
+  const source = entries.find(({ name }) => {
+    return getOwn(structure, name) !== undefined;
+  });
+
+  return resolveAliases({
+    filesystem: config.context.filesystem,
+    scope: scope.dir,
+    options: {
+      // @debt a workspace's own `aliases.define` is dropped with the root's it inherits
+      global: {
+        ...aliasesSchema.resolve(switches, undefined, "aliases"),
+        define: freeze({}),
+      },
+      src: aliases,
+    },
+    bundled: false,
+    namespaces: record(
+      scope.namespaces
+        .filter(({ kind }) => isAliasedNamespaceKind(kind))
+        .map(({ name, dirs }) => [name, dirs]),
+    ),
+    data: flatMap(scope.namespaces, ({ kind, dirs }) => {
+      return kind.name === dataNamespaceKind.name ? dirs : [];
+    }),
+    outDir: undefined,
+    structures: structure,
+    source: source?.name,
+    declarations: listModuleDeclarations(config.context.languages.languages),
+    extensionsOf,
+    isTestFile,
+  });
+}

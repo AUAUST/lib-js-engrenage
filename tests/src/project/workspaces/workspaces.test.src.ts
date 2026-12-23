@@ -292,7 +292,7 @@ describe("workspaces", () => {
 
     expect(entities.entityOf(project.resolve(actionA))).toMatchObject({
       scope: "extensions/action-a",
-      namespace: undefined,
+      namespace: "extensions/action-a/src",
     });
 
     expect(check(actionA, actionB)).toBeUndefined();

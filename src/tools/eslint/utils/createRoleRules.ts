@@ -50,7 +50,7 @@ export async function createRoleRules(
           return {};
         }
 
-        const environment = getOwn(structure, entity.namespace);
+        const environment = entities.structureOf(context.filename);
 
         if (environment === undefined) {
           return {};

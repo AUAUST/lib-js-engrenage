@@ -23,8 +23,8 @@ function findNode(
 }
 
 export default defineConvention({
-  sections: { entities: "entities", structure: "structure" },
-  rule: ({ entities, structure: structures }, { root }) => {
+  sections: { entities: "entities" },
+  rule: ({ entities }, { root }) => {
     return defineStructureRule({
       entities,
       description: "A file in a role directory follows the role's nesting, categories and accepted files; a strict role holds at its root only the files its nested roles name.",
@@ -46,7 +46,7 @@ export default defineConvention({
           return {};
         }
 
-        const structure = structures[namespace];
+        const structure = entities.structureOf(context.filename);
 
         const relativePath = relativeWithin(join(root, path), context.filename);
 

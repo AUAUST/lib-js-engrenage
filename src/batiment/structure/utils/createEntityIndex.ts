@@ -14,12 +14,7 @@ import {
   indexRoleName,
   noRoles,
 } from "#batiment/roles/constants";
-import {
-  listNamespaces,
-  type ScopeTree,
-  type TestVariant,
-} from "#batiment/scopes";
-import { rootScope } from "#batiment/scopes/constants";
+import { getNamespaceId, type Scope, type TestVariant } from "#batiment/scopes";
 import { projectRoot } from "#batiment/structure/constants";
 import { classifyEntityFile } from "#batiment/structure/utils/classifyEntityFile.ts";
 import { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
@@ -42,14 +37,9 @@ import type {
   NamespaceStructure,
   ResolvedAliases,
   ResolvedStructure,
-  RootFilesPlacement,
   StructureNode,
 } from "#batiment/structure/types";
-import type { Directories, Directory, File, Globs } from "#types";
-
-interface CodeNamespace extends RootFilesPlacement {
-  readonly dirs: Directories;
-}
+import type { Directory, File, Globs } from "#types";
 
 const selfSubpath = ".";
 const noNamedFileRoles: readonly NamedFileRole[] = freeze([]);
@@ -62,47 +52,52 @@ function sortVariants(
   });
 }
 
+/**
+ * Indexes the files of `scope` from its walked `structure`; `rootFiles` holds,
+ * by namespace name, the globs of root files relative to `root`.
+ */
 export function createEntityIndex({
   root,
+  scope,
   structure,
-  namespacePlacements,
+  rootFiles,
   environments,
   roles: namespaceRoles,
   testPatterns,
-  scopes,
   outDir,
   aliases,
   extensions,
   packageName,
 }: {
   root: Directory;
+  scope: Scope;
   structure: ResolvedStructure;
-  namespacePlacements: Readonly<Record<string, CodeNamespace>>;
+  rootFiles: Readonly<Partial<Record<string, Globs>>>;
   environments: EnvironmentPlacements;
   roles: Readonly<Partial<Record<string, ResolvedRoles>>>;
   testPatterns: Readonly<Partial<Record<string, Globs>>>;
-  scopes: ScopeTree;
   outDir: Directory | undefined;
   aliases: ResolvedAliases;
   extensions: readonly string[];
   packageName: string | undefined;
 }): EntityIndex {
   const directories = new Map<Directory, LocatedEntity>();
-  // @debt holds the root scope's aliases alone, so `specifierOf` never names the `#…` alias a workspace module is imported by
   const specifiers = [...aliases.src, ...aliases.global];
 
   function aliasSpecifierOf(path: string): string | undefined {
-    return getAliasSpecifier(specifiers, path, extensions);
+    return getAliasSpecifier(
+      specifiers,
+      posix.relative(scope.dir, path),
+      extensions,
+    );
   }
 
-  const namespaces = listNamespaces(scopes).filter(({ scope }) => {
-    return scope === rootScope;
-  });
+  const { namespaces } = scope;
 
   const publicEntries = new Map(
     namespaces
       .filter(({ kind }) => kind.entries === true)
-      .flatMap(({ id }) => entries(structure[id]?.entries ?? {}))
+      .flatMap(({ name }) => entries(getOwn(structure, name)?.entries ?? {}))
       .map(([subpath, file]) => [file, subpath] as const),
   );
 
@@ -253,12 +248,12 @@ export function createEntityIndex({
 
     for (const { directory, node, lineage } of lineages) {
       const entity: Entity = freeze({
-        ...createStructureEntity(name, directory, rootScope),
+        ...createStructureEntity(name, directory, scope.key),
         kind: node.kind,
         group: tree.group === true,
         lineage,
         location: extendRoleLocation(
-          createStructureEntity(name, directory, rootScope).location,
+          createStructureEntity(name, directory, scope.key).location,
           {
             kind: "namespace",
             name: posix.basename(directory),
@@ -282,40 +277,34 @@ export function createEntityIndex({
     }
   }
 
-  for (const [name, { active, dirs }] of entries(namespacePlacements)) {
-    if (active) {
-      for (const directory of dirs) {
-        register(directory, {
-          entity: createStructureEntity(name, directory, rootScope),
-          roles: rolesOf(name),
-          named: noNamedFileRoles,
-          covers: true,
-        });
-      }
-    }
-  }
-
-  for (const { key, dir } of values(scopes.scopes)) {
-    if (key !== rootScope) {
-      register(dir, {
-        entity: createStructureEntity(undefined, dir, key),
-        roles: undefined,
+  for (const { name, dirs } of namespaces) {
+    for (const directory of dirs) {
+      register(directory, {
+        entity: createStructureEntity(name, directory, scope.key),
+        roles: rolesOf(name),
         named: noNamedFileRoles,
         covers: true,
       });
     }
   }
 
+  register(scope.dir, {
+    entity: createStructureEntity(undefined, scope.dir, scope.key),
+    roles: undefined,
+    named: noNamedFileRoles,
+    covers: true,
+  });
+
   if (outDir !== undefined) {
     register(outDir, {
-      entity: createStructureEntity("dist", outDir, rootScope),
+      entity: createStructureEntity("dist", outDir, scope.key),
       roles: undefined,
       named: noNamedFileRoles,
       covers: true,
     });
   }
 
-  const locateRootFile = createRootFileLocator(namespacePlacements, rolesOf);
+  const locateRootFile = createRootFileLocator(scope, rootFiles, rolesOf);
 
   const nearest = memoize(
     (
@@ -384,8 +373,21 @@ export function createEntityIndex({
     });
   });
 
+  const structures = new Map(
+    values(structure).flatMap((namespace) => {
+      return namespace === undefined
+        ? []
+        : [[getNamespaceId(scope.key, namespace.name), namespace] as const];
+    }),
+  );
+
   return {
     entityOf: describe,
+    structureOf(file) {
+      const namespace = describe(file)?.namespace;
+
+      return namespace === undefined ? undefined : structures.get(namespace);
+    },
     specifierOf(file) {
       return aliasSpecifierOf(toProjectPath(file));
     },
