@@ -1,37 +1,20 @@
-import { flatMap, map } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
 import {
-  readEnvironmentLanguages,
   readScopeNamespaces,
+  type EnvironmentLanguage,
 } from "#project/environments";
 import type { Role } from "#batiment/roles";
 import type { ConfigResolver } from "#project/config";
 
-async function readLanguages(
-  config: ConfigResolver,
-  environments: readonly string[],
-): Promise<ReadonlySet<string>> {
-  const selections = await Promise.all(
-    map(environments, (environment) => {
-      return readEnvironmentLanguages(config, environment);
-    }),
-  );
-
-  return new Set(
-    flatMap(selections, (languages) => map(languages, ({ name }) => name)),
-  );
-}
-
 /**
- * Lists the default roles of the `namespace` kind for the languages
- * `environments` select.
+ * Lists the default roles of the `namespace` kind for `languages`.
  */
 export async function listDefaultRoles(
   config: ConfigResolver,
   namespace: string,
-  environments: readonly string[],
+  languages: readonly EnvironmentLanguage[],
 ): Promise<readonly Role[]> {
   const [contributions, traits, namespaces] = await Promise.all([
     config.context.registry.contributions("roles", config),
@@ -47,7 +30,7 @@ export async function listDefaultRoles(
 
   const kind = discovered.kind.name;
 
-  const languages = await readLanguages(config, environments);
+  const selected = new Set(languages.map(({ name }) => name));
 
   const entries = contributions
     .map(({ entry }) => entry)
@@ -56,7 +39,7 @@ export async function listDefaultRoles(
         return (
           kinds.includes(kind) &&
           required.every((trait) => traits[trait]) &&
-          (served === undefined || served.some((name) => languages.has(name)))
+          (served === undefined || served.some((name) => selected.has(name)))
         );
       },
     );

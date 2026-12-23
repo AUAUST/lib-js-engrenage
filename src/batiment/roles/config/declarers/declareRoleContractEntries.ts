@@ -30,7 +30,7 @@ function describedDefault(value: unknown) {
   return unset(describeDefault({ value }));
 }
 
-// @debt `exports`, `reexport`, `surface`, `typeOnly` and `aliases` describe JavaScript modules, not a language-agnostic role, until the language port splits them out (#740, #684)
+// @debt `exports`, `reexport` and `subpath` describe JavaScript modules and packages, which `batiment/typescript` is to contribute (#1343)
 export function declareRoleContractEntries<Nested>(
   nested: () => GenericSchema<Nested>,
 ) {

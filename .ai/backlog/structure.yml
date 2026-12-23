@@ -572,3 +572,11 @@ entries:
     why: Role lists replace each other whole and preset options replace preset fields, so the tree merge of exports, effects and rules has no effect.
     want: Role fields merge across layers and presets as declared, or declare no merge.
     created: 2026-12-23T14:37:19Z
+  - id: BL-2b457a
+    title: A contributed field named like an `Object.prototype` member fails on every member declaring other fields
+    sites:
+      - src/batiment/languages/operations/loadMemberFields.ts
+    want: Such a name is refused as its extension loads, or validates as unset
+    facts:
+      - "valibot reads object entries with `key in input`, so an unset `constructor` validates as a function. Source: `safeParse` run, 2026-12-23."
+    created: 2026-12-23T16:26:13Z

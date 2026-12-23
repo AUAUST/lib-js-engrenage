@@ -242,6 +242,7 @@ taps:
   - {id: FR-7db798, at: 2026-12-23T16:03:37Z, note: metalbrain commands while a worker edits src}
   - {id: FR-7db798, at: 2026-12-23T16:07:23Z, note: three barrels after moving and removing modules}
   - {id: FR-7c38b3, at: 2026-12-23T16:07:25Z, note: "whole call refused, rerun"}
+  - {id: FR-98ed18, at: 2026-12-23T16:26:25Z, note: unquoted glob in a grep option}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2343,3 +2344,8 @@ entries:
     tried: stripping a git revision suffix with ${c%~1}
     stopped: zsh read it as a directory stack entry; ran the script with sh
     created: 2026-12-23T16:13:22Z
+  - id: FR-f1d0f0
+    subject: worktree install repoints shared git hooks
+    tried: pnpm install in an agent worktree
+    stopped: prepare ran lefthook install, writing that worktree lefthook path into common .git/hooks; lefthook install from the main checkout restored it
+    created: 2026-12-23T16:23:04Z

@@ -87,14 +87,12 @@ export function createStructureDomainResolver({
               internals: declared.internals,
               collects: declared.collects,
               publicRoles: declared.publicRoles,
+              public: declared.public,
             }),
             sources: {
               ...merged.sources,
               ...declared.sources,
             },
-            ...defined({
-              public: declared.public,
-            }),
             contributed: {
               ...merged.contributed,
               ...declared.contributed,

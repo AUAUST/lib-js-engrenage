@@ -1,4 +1,10 @@
-import { freeze, fromEntries, hasOwn, keys } from "@auaust/toolkit/object";
+import {
+  freeze,
+  fromEntries,
+  getOwn,
+  hasOwn,
+  keys,
+} from "@auaust/toolkit/object";
 
 import type { LanguageRegistry, MemberFields } from "#batiment/languages/apis";
 import type { FieldEntry } from "#batiment/languages/ports";
@@ -48,14 +54,14 @@ export async function loadMemberFields({
     set: boolean,
   ): Readonly<Record<string, unknown>> {
     const names = keys(declarations).filter((name) => {
-      return (Reflect.get(source, name) !== undefined) === set;
+      return (getOwn(source, name) !== undefined) === set;
     });
 
     return freeze(
       fromEntries(
         names.map((name) => {
           const value = declarations[name]?.resolve(
-            Reflect.get(source, name),
+            getOwn(source, name),
             context,
             `${path}.${name}`,
           );

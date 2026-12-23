@@ -8,25 +8,10 @@ import {
 } from "#project/environments";
 import { listDefaultRoles } from "#project/structure/operations/listDefaultRoles.ts";
 import { readStructureOption } from "#project/structure/operations/readStructureOption.ts";
-import type { File } from "#types";
 
 const readsFor = memoizeByContext(() => {
   return new Map<string, Promise<NamespaceRoles | undefined>>();
 });
-
-async function readLanguageIndexFile(
-  config: ConfigResolver,
-  environments: readonly string[],
-): Promise<File | undefined> {
-  const selections = await Promise.all(
-    map(environments, (environment) => {
-      return readEnvironmentLanguages(config, environment);
-    }),
-  );
-
-  return selections.flat().find(({ indexFile }) => indexFile !== undefined)
-    ?.indexFile;
-}
 
 async function createEnvironmentRoles(
   config: ConfigResolver,
@@ -40,20 +25,25 @@ async function createEnvironmentRoles(
     return;
   }
 
+  const selections = await Promise.all(
+    map(environments, (name) => readEnvironmentLanguages(config, name)),
+  );
+
+  const languages = selections.flat();
+  const indexing = languages.find(({ indexFile }) => indexFile !== undefined);
+
   const [
     defaults,
     effects,
     { verbatimModuleSyntax: typeImports },
     { published },
     contract,
-    languageIndexFile,
   ] = await Promise.all([
-    listDefaultRoles(config, environment, environments),
+    listDefaultRoles(config, environment, languages),
     config.resolve("effects"),
     config.resolve("typescript.options"),
     config.resolve("traits"),
     config.resolve("roles.contract"),
-    readLanguageIndexFile(config, environments),
   ]);
 
   const omitRoles = scoped
@@ -79,7 +69,7 @@ async function createEnvironmentRoles(
   return {
     roles,
     contract,
-    languageIndexFile,
+    languageIndexFile: indexing?.indexFile,
     fallback: roles.find((role) => role === modules)?.name,
     effects,
     typeImports,

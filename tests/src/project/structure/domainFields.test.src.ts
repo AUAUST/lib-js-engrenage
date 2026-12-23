@@ -101,6 +101,19 @@ describe("fields extensions add to domains", () => {
     });
   });
 
+  test("a field named like an inherited object member keeps its default where unset", async () => {
+    const { src } = await createConfig({
+      fields: [createField("domain", "constructor")],
+    }).resolve("structure");
+
+    const [feature] = src?.root.children ?? [];
+
+    expect(Object.entries(feature?.contributed ?? {})).toContainEqual([
+      "constructor",
+      "public",
+    ]);
+  });
+
   test("a metafile wins over the domain's name, which wins over a glob", async () => {
     const source = {
       structure: {

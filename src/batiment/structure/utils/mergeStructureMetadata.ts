@@ -240,7 +240,7 @@ export function mergeStructureMetadata({
         ...mapValues(contributed, (located, field) => {
           return pick(
             field,
-            existing && Reflect.get(existing.contributed, field),
+            existing && getOwn(existing.contributed, field),
             located,
           );
         }),
