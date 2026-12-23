@@ -146,6 +146,25 @@ test("finds a file in a directory past skipped and removed ones", async () => {
   expect(await filesystem.hasFile("missing")).toBe(false);
 });
 
+test("lists neither the files nor the directories `skip` matches, on disk or staged", async () => {
+  const project = createTemporaryProject({
+    "dir/kept.ts": "",
+    "dir/run.log": "",
+    "dir/cache/out.ts": "",
+    "dir/nested/run.log": "",
+  });
+
+  const filesystem = createFilesystem(project.root);
+
+  await filesystem.write("dir/staged.log", "");
+
+  await filesystem.write("dir/staged.ts", "");
+
+  expect(
+    await filesystem.list("dir", { skip: ["**/*.log", "dir/cache"] }),
+  ).toEqual(["dir/kept.ts", "dir/staged.ts"]);
+});
+
 test("excludes the files a literal pattern names", async () => {
   const project = createTemporaryProject({
     "dir/kept.ts": "",

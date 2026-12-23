@@ -7,6 +7,7 @@ import type {
 
 const separators = {
   "unclassified": "  ",
+  "unclassified-file": "  ",
   "cardinality": "  ",
   "unreached": "  ",
   "missing-purpose": " ",

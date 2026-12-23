@@ -190,11 +190,10 @@ export function createStructureDomainResolver({
       return !unknown.includes(role);
     });
 
-    const assigned = group
-      ? []
-      : await assignRoleFiles(filesystem, path, roles);
+    const files = await assignRoleFiles(filesystem, path, roles);
 
-    const strays = listStrayFiles(assigned);
+    const strays = listStrayFiles(files);
+    const assigned = group ? [] : files;
 
     const owned = listNamedFileRoles(
       keys(contracts),

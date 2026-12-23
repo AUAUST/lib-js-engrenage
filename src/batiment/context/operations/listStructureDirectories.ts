@@ -10,15 +10,13 @@ import {
 } from "#batiment/files";
 import type { Directories, Directory } from "#types";
 
-const ignoredDirectories = ["**/node_modules"];
-
 export async function listStructureDirectories(
   filesystem: ReadableFilesystem,
   directory: Directory,
   stops: Directories,
 ): Promise<string[]> {
   const files = await filesystem.list(directory, {
-    skip: [...ignoredDirectories, ...stops.map(escapeGlob)],
+    skip: stops.map(escapeGlob),
   });
 
   const holding = flatMap(files, (file) => {

@@ -5,6 +5,7 @@ export type * from "#batiment/files/ports";
 // @barrel utils
 export { escapeGlob } from "#batiment/files/utils/escapeGlob.ts";
 export { filesIn } from "#batiment/files/utils/filesIn.ts";
+export { listSkipGlobs } from "#batiment/files/utils/listSkipGlobs.ts";
 export { toPosixPath } from "#batiment/files/utils/toPosixPath.ts";
 // @end
 

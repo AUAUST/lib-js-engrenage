@@ -3,10 +3,12 @@ import { join } from "node:path";
 import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze, getOwn } from "@auaust/toolkit/object";
 
+import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
 import { listStructureDirectories } from "#batiment/context/operations/listStructureDirectories.ts";
 import {
   extendRoleLocation,
   getStructureLayer,
+  listStrayFiles,
   type createMirrorClassifier,
   type StaticLayout,
   type StructureKind,
@@ -58,6 +60,17 @@ export function createStructureWalker({
   } = roleResolver;
 
   const { describe, metadataForDomain } = domainResolver;
+
+  async function straysOf(
+    path: Directory,
+    scopes: readonly string[],
+  ): Promise<Pick<StructureNode, "strays">> {
+    const strays = listStrayFiles(
+      await assignRoleFiles(filesystem, path, rolesFor(scopes)),
+    );
+
+    return strays.length === 0 ? {} : { strays };
+  }
 
   async function build(
     envDirectory: Directory,
@@ -146,6 +159,15 @@ export function createStructureWalker({
       );
     }
 
+    async function inferredNamespace(children?: readonly StructureNode[]) {
+      return node(
+        "namespace",
+        "inferred",
+        await straysOf(path, parent.scopes),
+        children === undefined ? {} : { children },
+      );
+    }
+
     const layoutEntry = parent.kind === "root" && layoutEntries !== undefined
       ? { listed: getOwn(layoutEntries, directory) }
       : undefined;
@@ -155,18 +177,23 @@ export function createStructureWalker({
     }
 
     if (namespace !== undefined) {
+      const scopes = [...parent.scopes, ...namespace.roles.enable];
+
       return node(
         "namespace",
         namespace.source,
-        defined({
-          layers: namespace.layers,
-          relation: namespace.relation,
-          childKind: namespace.children,
-          purpose: namespace.purpose,
-          debt: namespace.debt,
-        }),
         {
-          scopes: [...parent.scopes, ...namespace.roles.enable],
+          ...defined({
+            layers: namespace.layers,
+            relation: namespace.relation,
+            childKind: namespace.children,
+            purpose: namespace.purpose,
+            debt: namespace.debt,
+          }),
+          ...(await straysOf(path, scopes)),
+        },
+        {
+          scopes,
           owned: [...namespace.roles.enable, ...parent.owned],
         },
       );
@@ -193,7 +220,7 @@ export function createStructureWalker({
       : layoutEntry.listed?.role;
 
     if (layoutEntry !== undefined && role === undefined) {
-      return node("namespace", "inferred", {});
+      return inferredNamespace();
     }
 
     if (exact !== undefined) {
@@ -290,7 +317,7 @@ export function createStructureWalker({
     );
 
     return holdsOnlyNamespacesAndDomains
-      ? node("namespace", "inferred", {}, { children: probed })
+      ? inferredNamespace(probed)
       : node("unclassified", "inferred", {});
   }
 

@@ -19,7 +19,14 @@ import type { ModuleSource } from "#project/structure/types";
 import type { Directory, Files } from "#types";
 
 // @debt keeps its own skip list, apart from the structure walk's, so the cycle check skips neither git-ignored files nor the shared skip constants
-const ignoredDirectories = ["**/.*", "**/node_modules", "**/dist"];
+const ignoredDirectories = ["**/node_modules", "**/dist"];
+
+function isInHiddenDirectory(dir: Directory, file: string): boolean {
+  return posix
+    .relative(dir, posix.dirname(file))
+    .split("/")
+    .some((segment) => segment.startsWith("."));
+}
 
 /**
  * Lists the files `dir`'s placement covers: those no placement nested below it
@@ -38,7 +45,12 @@ async function listPlacedFiles(
     skip: [...ignoredDirectories, ...map(nested, escapeGlob)],
   });
 
-  return files.filter((file) => getOwn(placements.files, file) === undefined);
+  return files.filter((file) => {
+    return (
+      getOwn(placements.files, file) === undefined &&
+      !isInHiddenDirectory(dir, file)
+    );
+  });
 }
 
 function isModuleFile(

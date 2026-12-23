@@ -16,6 +16,7 @@ import type {
 import { scratchpadPlaceholder } from "#metalbrain/backlog/constants";
 import { findCurrentMonth } from "#project/baseline";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -828,6 +829,24 @@ export default defineConfig({
   agents: { preferred: [], attribution: false },
 });
 `);
+});
+
+test("leaves an empty library no file outside every role", async () => {
+  const project = createProject({
+    "package.json": '{\n  "name": "@scope/library",\n  "type": "module"\n}\n',
+  });
+
+  await run("init", "--yes");
+
+  expect(existsSync(project.resolve("src/tsconfig.json"))).toBe(true);
+
+  const { diagnostics } = await reportStructure(await loadConfig(project.root));
+
+  expect(
+    diagnostics.filter(({ code }) => {
+      return code === "unclassified-file";
+    }),
+  ).toEqual([]);
 });
 
 test("ranks the operations role of an empty library's project map as invoking effectful", async () => {

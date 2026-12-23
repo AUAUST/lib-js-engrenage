@@ -12,6 +12,7 @@ import {
 } from "@auaust/engrenage/roles";
 import { record } from "@auaust/toolkit/object";
 
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
@@ -655,6 +656,78 @@ describe("structure", () => {
         "tests/hello",
       ]);
     });
+  });
+});
+
+describe("files outside any role", () => {
+  async function listUnclassifiedFiles(
+    extra: Record<string, string>,
+    strictness = "strict",
+  ) {
+    const { structure } = await describeSource(
+      `{ src: { strictness: "${strictness}", roles: ${sourceRoles} } }`,
+      extra,
+    );
+
+    return structure.diagnostics.filter(({ code }) => {
+      return code === "unclassified-file";
+    });
+  }
+
+  test("are each reported once, as an error under strict and a warning under loose", async () => {
+    const extra = { "src/feature/notes.md": "" };
+
+    const reported = {
+      code: "unclassified-file",
+      namespace: "src",
+      files: ["src/feature/notes.md"],
+    };
+
+    expect(await listUnclassifiedFiles(extra)).toEqual([
+      expect.objectContaining({ ...reported, severity: "error" }),
+    ]);
+
+    expect(await listUnclassifiedFiles(extra, "loose")).toEqual([
+      expect.objectContaining({ ...reported, severity: "warning" }),
+    ]);
+  });
+
+  test("are reported at a namespace root, in a namespace and in a domain, whatever their language, but not in an unclassified directory", async () => {
+    const reported = await listUnclassifiedFiles({
+      "src/stray.ts": "",
+      "src/zone/stray.ts": "",
+      "src/feature/Widget.vue": "",
+    });
+
+    expect(reported.flatMap(({ files }) => files).sort()).toEqual([
+      "src/feature/Widget.vue",
+      "src/stray.ts",
+      "src/zone/stray.ts",
+    ]);
+  });
+
+  test("are not reported when git ignores them, a directory holding only such files yielding no node", async () => {
+    const { project } = await createGitRepository(
+      {
+        "package.json": files["package.json"],
+        ".gitignore": "node_modules\n*.log\n",
+        "engrenage.config.ts": "export default { src: {} };\n",
+        "src/feature/index.ts": "",
+        "src/feature/debug.log": "",
+        "src/logs/run.log": "",
+      },
+      [],
+    );
+
+    const { src } = await loadStructure(project.root);
+
+    expect(
+      src!.diagnostics.filter(({ severity }) => {
+        return severity === "error";
+      }),
+    ).toEqual([]);
+
+    expect(src!.root.children.map(({ path }) => path)).toEqual(["src/feature"]);
   });
 });
 

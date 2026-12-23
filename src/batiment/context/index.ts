@@ -17,4 +17,5 @@ export { load } from "#batiment/context/operations/load.ts";
 // @barrel factories
 export { createStructureDomainResolver } from "#batiment/context/factories/createStructureDomainResolver.ts";
 export { createStructureRoleResolver } from "#batiment/context/factories/createStructureRoleResolver.ts";
+export { createUnignoredFilesystem } from "#batiment/context/factories/createUnignoredFilesystem.ts";
 // @end

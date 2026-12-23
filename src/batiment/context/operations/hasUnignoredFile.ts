@@ -1,6 +1,6 @@
 import { isNonEmptyArray } from "@auaust/toolkit/array";
 
-import type { ReadableFilesystem } from "#batiment/files";
+import { listSkipGlobs, type ReadableFilesystem } from "#batiment/files";
 import type { Directories, Globs } from "#types";
 
 export async function hasUnignoredFile({
@@ -18,12 +18,7 @@ export async function hasUnignoredFile({
     return false;
   }
 
-  const skip = [
-    ...ignored,
-    ...ignored
-      .filter((glob) => glob.endsWith("/**"))
-      .map((glob) => glob.slice(0, -"/**".length)),
-  ];
+  const skip = listSkipGlobs(ignored);
 
   for (const directory of dirs) {
     if (await filesystem.hasFile(directory, { skip })) {

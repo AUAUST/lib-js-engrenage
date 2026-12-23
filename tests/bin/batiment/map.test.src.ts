@@ -33,6 +33,18 @@ afterEach(() => {
 });
 
 describe("batiment map", () => {
+  test("shows a file outside any role once, in the tree", async () => {
+    createProject('{ src: { strictness: "loose" } }', {
+      "src/feature/notes.md": "",
+    });
+
+    const { messages } = await runDefinition(batiment, "map");
+
+    expect(messages.filter(({ text }) => text.includes("notes.md"))).toEqual([
+      expect.objectContaining({ level: "log" }),
+    ]);
+  });
+
   test("prints each environment as the project map's tree, with classification details", async () => {
     createProject(
       '{ src: { strictness: "loose", structure: { domains: { feature: { purpose: "A configured feature." } } } } }',

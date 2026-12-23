@@ -81,12 +81,12 @@ describe("runGate generators", { timeout: binaryTimeout }, () => {
 
   test("fails --all under the name of a generator changing a tracked output", async () => {
     const { project, commit } = await createGeneratorRepository({
-      command: "cp schema/a.graphql src/schema.txt",
+      command: "cp schema/a.graphql generated/schema.txt",
       inputs: "schema/**",
-      outputs: "src/schema.txt",
+      outputs: "generated/schema.txt",
     });
 
-    project.write("src/schema.txt", "type Query { b: Int }\n");
+    project.write("generated/schema.txt", "type Query { b: Int }\n");
 
     commit("stale output");
 
@@ -96,18 +96,18 @@ describe("runGate generators", { timeout: binaryTimeout }, () => {
 
     expect(failures).toContainEqual({
       step: "schema",
-      output: "Outputs out of date with their inputs, regenerated; commit them:\nsrc/schema.txt",
+      output: "Outputs out of date with their inputs, regenerated; commit them:\ngenerated/schema.txt",
     });
   });
 
   test("restages the tracked output a staged run regenerates", async () => {
     const { project, git, commit } = await createGeneratorRepository({
-      command: "cp schema/a.graphql src/schema.txt",
+      command: "cp schema/a.graphql generated/schema.txt",
       inputs: "schema/**",
-      outputs: "src/schema.txt",
+      outputs: "generated/schema.txt",
     });
 
-    project.write("src/schema.txt", "type Query { a: Int }\n");
+    project.write("generated/schema.txt", "type Query { a: Int }\n");
 
     commit("output");
 
@@ -121,7 +121,9 @@ describe("runGate generators", { timeout: binaryTimeout }, () => {
 
     expect(failures).toEqual([]);
 
-    expect(git("show", ":src/schema.txt")).toBe("type Query { b: Int }\n");
+    expect(git("show", ":generated/schema.txt")).toBe(
+      "type Query { b: Int }\n",
+    );
 
     expect(git("diff", "--name-only")).toBe("");
   });

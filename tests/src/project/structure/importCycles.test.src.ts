@@ -72,6 +72,17 @@ describe("import cycles", () => {
     expect(cycles).toEqual([["src/a.ts", "src/b.ts", "src/a.ts"]]);
   });
 
+  test("reads a dot-named module, but none in a dot-named directory", async () => {
+    const cycles = await cyclesOf({
+      "src/.a.ts": 'import { b } from "./b";\nexport const a = b;\n',
+      "src/b.ts": 'import { a } from "./.a";\nexport const b = a;\n',
+      "src/.cache/.c.ts": 'import { d } from "./d";\nexport const c = d;\n',
+      "src/.cache/d.ts": 'import { c } from "./.c";\nexport const d = c;\n',
+    });
+
+    expect(cycles).toEqual([["src/.a.ts", "src/b.ts", "src/.a.ts"]]);
+  });
+
   test("counts an import used only as a type, without `import type`, as a runtime edge only under verbatimModuleSyntax", async () => {
     const files = {
       "src/a.ts": 'import { B } from "./b";\nexport type A = B;\n',

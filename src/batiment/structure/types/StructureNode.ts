@@ -42,7 +42,10 @@ export interface StructureNode {
   readonly effects?: EffectCeilings;
   readonly mirror?: StructureMirror;
   readonly reason?: UnclassifiedReason;
-  readonly strays?: readonly Directory[];
+  /**
+   * The files it holds that match no role, metafiles aside.
+   */
+  readonly strays?: readonly File[];
   readonly roleFiles?: Readonly<Record<string, readonly File[]>>;
   readonly cardinality?: readonly CardinalityViolation[];
   readonly fileNames?: Readonly<Record<string, Globs>>;

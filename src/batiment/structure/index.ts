@@ -58,6 +58,7 @@ export { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLi
 export { listDiscoveredFiles } from "#batiment/structure/utils/listDiscoveredFiles.ts";
 export { listImportableDirectories } from "#batiment/structure/utils/listImportableDirectories.ts";
 export { listKindConflictPaths } from "#batiment/structure/utils/listKindConflictPaths.ts";
+export { listLayoutDiagnostics } from "#batiment/structure/utils/listLayoutDiagnostics.ts";
 export { listMirrorRoots } from "#batiment/structure/utils/listMirrorRoots.ts";
 export { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles.ts";
 export { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";

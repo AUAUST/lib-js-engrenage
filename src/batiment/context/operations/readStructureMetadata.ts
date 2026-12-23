@@ -217,7 +217,6 @@ export async function readStructureMetadata({
         toPosixPath(directory),
         `**/{${namespaceMetadataFile},${domainMetadataFile}}`,
       ),
-      { exclude: ["**/node_modules"] },
     );
 
     const read = await Promise.all(

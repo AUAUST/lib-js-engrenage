@@ -275,13 +275,15 @@ export function createFilesystem(root: Directory): Filesystem {
       entries.map(async (entry): Promise<Files> => {
         const path = joinLocated(directory, entry.name);
 
+        if (skipped(path)) {
+          return [];
+        }
+
         if (!entry.isDirectory()) {
           return [path];
         }
 
-        return !recursive || skipped(path)
-          ? []
-          : listOnDisk(path, { skipped, recursive });
+        return recursive ? listOnDisk(path, { skipped, recursive }) : [];
       }),
     );
 
@@ -327,7 +329,7 @@ export function createFilesystem(root: Directory): Filesystem {
     const found = await listOnDisk(located, listing);
 
     const staged = contents.keys().filter((file) => {
-      return isListed(located, file, listing);
+      return isListed(located, file, listing) && !listing.skipped(file);
     });
 
     return sort(toArray(unique(concat(found, staged)))).filter(isPresent);

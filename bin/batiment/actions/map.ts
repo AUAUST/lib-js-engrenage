@@ -17,6 +17,7 @@ import type { StructureDiagnosticCode } from "#batiment/report";
 
 const printedCodes: ReadonlySet<StructureDiagnosticCode> = new Set([
   "unclassified",
+  "unclassified-file",
   "cardinality",
   "unreached",
   "import-cycle",
@@ -52,9 +53,13 @@ export default async function ({ check }: { check: boolean }): Promise<void> {
   );
 
   for (const diagnostic of report.diagnostics) {
+    if (printedCodes.has(diagnostic.code)) {
+      continue;
+    }
+
     if (diagnostic.severity === "warning") {
       reporter.warn(renderStructureDiagnostic(diagnostic));
-    } else if (!printedCodes.has(diagnostic.code)) {
+    } else {
       reporter.error(renderStructureDiagnostic(diagnostic));
     }
   }

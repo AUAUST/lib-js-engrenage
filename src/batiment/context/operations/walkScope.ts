@@ -1,5 +1,6 @@
 import { getOwn } from "@auaust/toolkit/object";
 
+import { createUnignoredFilesystem } from "#batiment/context/factories/createUnignoredFilesystem.ts";
 import { readStructureMetadata } from "#batiment/context/operations/readStructureMetadata.ts";
 import { resolveStructure } from "#batiment/context/operations/resolveStructure.ts";
 import { getNamespaceId } from "#batiment/scopes";
@@ -22,6 +23,8 @@ export async function walkScope({
   discovery: ContextDiscovery;
   filesystem: ReadableFilesystem;
 }): Promise<ResolvedStructure> {
+  const unignored = createUnignoredFilesystem(filesystem, discovery.ignored);
+
   const instances = getOwn(discovery.tree.scopes, dir)?.namespaces ?? [];
 
   const namespaces = await Promise.all(
@@ -43,7 +46,7 @@ export async function walkScope({
           ? undefined
           : await readStructureMetadata({
               namespace: getNamespaceId(dir, name),
-              filesystem,
+              filesystem: unignored,
               dirs,
             });
 
@@ -58,7 +61,7 @@ export async function walkScope({
   );
 
   return resolveStructure({
-    filesystem,
+    filesystem: unignored,
     scope: dir,
     placements: discovery.environments.placements,
     internals: declarations.internals,

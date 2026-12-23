@@ -2,7 +2,7 @@ import { basename, posix } from "node:path";
 
 import { object } from "@auaust/toolkit";
 import { assemble, flat, sort } from "@auaust/toolkit/array";
-import { entries, freeze, getOwn, keys, record } from "@auaust/toolkit/object";
+import { freeze, getOwn, keys, record } from "@auaust/toolkit/object";
 
 import { createStructureDomainResolver } from "#batiment/context/factories/createStructureDomainResolver.ts";
 import { createStructureRoleResolver } from "#batiment/context/factories/createStructureRoleResolver.ts";
@@ -25,6 +25,8 @@ import {
   createMirrorClassifier,
   getStructureLayer,
   groupRoleFiles,
+  listLayoutDiagnostics,
+  listStrayFiles,
   listStructureRoles,
   listTestsRootDiagnostics,
   loosenStructureNode,
@@ -229,8 +231,10 @@ export async function resolveNamespaceStructure({
 
         rolesIn.set(directory, rootRoles);
 
-        const roleFiles = groupRoleFiles(
-          await assignRoleFiles(filesystem, directory, rootRoles),
+        const assigned = await assignRoleFiles(
+          filesystem,
+          directory,
+          rootRoles,
         );
 
         return {
@@ -239,7 +243,8 @@ export async function resolveNamespaceStructure({
           declaration,
           domainResolver,
           children,
-          roleFiles,
+          roleFiles: groupRoleFiles(assigned),
+          strays: listStrayFiles(assigned),
         };
       },
     ),
@@ -248,40 +253,11 @@ export async function resolveNamespaceStructure({
   const children = flat(walked.map((each) => each.children));
 
   if (layout?.nature === "static") {
-    const present = new Set(children.map((child) => child.name));
-
-    for (const child of children) {
-      if (getOwn(layout.entries, child.name) === undefined) {
-        report(
-          freeze({
-            severity: "error",
-            code: "unlisted-layout-entry",
-            message: `${child.path} is no entry of the ${layout.name} layout of ${id}: ${keys(layout.entries).join(", ")}`,
-            blocking: true,
-            namespace: id,
-            files: freeze([]),
-          }),
-        );
-      }
-    }
-
-    for (const [entry, { required }] of entries(layout.entries)) {
-      if (required === true && !present.has(entry)) {
-        report(
-          freeze({
-            severity: "error",
-            code: "missing-layout-entry",
-            message: `${id} lacks ${entry}, a required entry of its ${layout.name} layout`,
-            blocking: true,
-            namespace: id,
-            files: freeze([]),
-          }),
-        );
-      }
-    }
+    diagnostics.push(...listLayoutDiagnostics(id, layout, children));
   }
 
   const rootRoleFiles = spansDirectories ? {} : (walked[0]?.roleFiles ?? {});
+  const rootStrays = spansDirectories ? [] : (walked[0]?.strays ?? []);
 
   const resolvedRoot: StructureNode = freeze({
     path: namespaceRoot,
@@ -291,6 +267,7 @@ export async function resolveNamespaceStructure({
     ...(group ? { group: true as const } : {}),
     ...describeNamespace(rootDeclaration),
     ...(keys(rootRoleFiles).length === 0 ? {} : { roleFiles: rootRoleFiles }),
+    ...(rootStrays.length === 0 ? {} : { strays: rootStrays }),
     children: spansDirectories
       ? walked.map((each): StructureNode => {
           const directoryName = posix.relative(scope, each.directory);
@@ -311,6 +288,7 @@ export async function resolveNamespaceStructure({
             ...(keys(each.roleFiles).length === 0
               ? {}
               : { roleFiles: each.roleFiles }),
+            ...(each.strays.length === 0 ? {} : { strays: each.strays }),
             children: each.children,
           });
         })

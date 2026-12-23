@@ -7,6 +7,7 @@
  */
 export type StructureDiagnosticCode =
   | "unclassified"
+  | "unclassified-file"
   | "cardinality"
   | "unreached"
   | "missing-purpose"

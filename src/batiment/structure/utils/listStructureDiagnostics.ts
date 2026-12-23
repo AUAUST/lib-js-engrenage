@@ -9,7 +9,7 @@ import type {
   StructureNode,
 } from "#batiment/structure/types";
 
-function listNodeErrors(
+function listNodeFindings(
   id: string,
   node: StructureNode,
   namespace: Omit<NamespaceStructure, "diagnostics">,
@@ -32,6 +32,17 @@ function listNodeErrors(
           files: [],
         },
       ],
+    (node.strays ?? []).map((file) => {
+      return {
+        severity: namespace.strictness === "strict"
+          ? ("error" as const)
+          : ("warning" as const),
+        code: "unclassified-file" as const,
+        message: `${file} matches no role of ${id}`,
+        namespace: id,
+        files: [file],
+      };
+    }),
     (node.cardinality ?? []).map((violation) => {
       return {
         ...located,
@@ -54,7 +65,7 @@ export function listStructureDiagnostics(
   const nodes = collectStructureNodes(namespace.root);
 
   return [
-    ...flatMap(nodes, (node) => listNodeErrors(id, node, namespace)),
+    ...flatMap(nodes, (node) => listNodeFindings(id, node, namespace)),
     ...listSharedPathDiagnostics(id, namespace),
     ...namespace.unreached.map(({ path, kind, config, files }) => {
       const sources = assemble(config && ["the config"], files);

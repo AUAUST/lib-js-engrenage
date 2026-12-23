@@ -45,10 +45,10 @@ export interface Filesystem {
    */
   hasFile(directory: Directory, options?: { skip?: Globs }): Promise<boolean>;
   /**
-   * Files in the directory on disk or staged, without those staged for
-   * removal, as sorted root-relative POSIX paths; empty when the directory is
-   * missing. Recurses unless `recursive` is `false`, skipping subdirectories
-   * matching `skip`.
+   * Files in the directory on disk or staged, without those staged for removal,
+   * as sorted root-relative POSIX paths; empty when the directory is missing.
+   * Recurses unless `recursive` is `false`. Files and subdirectories matching
+   * `skip` are left out.
    */
   list(
     directory: Directory,

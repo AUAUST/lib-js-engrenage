@@ -226,6 +226,10 @@ taps:
   - {id: FR-8bd0ad, at: 2026-12-23T11:38:27Z, note: "worker on #743: bare ====== separator"}
   - {id: FR-fd816b, at: 2026-12-23T11:52:49Z, note: sync cannot load a barrel lacking a new util}
   - {id: FR-8bd0ad, at: 2026-12-23T12:21:18Z, note: "merger on #1334: bare ======= separator"}
+  - {id: FR-3723a9, at: 2026-12-23T13:09:12Z, note: word cap per Decisions entry only known at check}
+  - {id: FR-8bd0ad, at: 2026-12-23T13:09:15Z, note: shell separator word starting with = refused in zsh}
+  - {id: FR-7db798, at: 2026-12-23T13:20:55Z, note: new util imported through a barrel}
+  - {id: FR-8bd0ad, at: 2026-12-23T13:20:58Z, note: echo of a separator starting with = refused again (#807)}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
