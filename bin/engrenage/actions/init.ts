@@ -1,4 +1,5 @@
 import { getRunContext } from "@auaust/extendo";
+import { createExecutable } from "@auaust/extendo/executables";
 import { flat } from "@auaust/toolkit/array";
 
 import {
@@ -6,7 +7,6 @@ import {
   renderStructureDiagnostic,
 } from "#batiment/structure";
 import { packageJsonFile } from "#constants";
-import { runProcess } from "#foundation/processes";
 import { loadConfig, type LoadedConfig } from "#project/config";
 import {
   formatChanges,
@@ -26,7 +26,7 @@ function describe({ command, args }: Invocation): string {
 
 async function invokeCommand(root: Directory, invocation: Invocation) {
   try {
-    await runProcess(invocation.command, invocation.args, {
+    await createExecutable(invocation.command)(invocation.args, {
       cwd: root,
       stdio: "inherit",
     });

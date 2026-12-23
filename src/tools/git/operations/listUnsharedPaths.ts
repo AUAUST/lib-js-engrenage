@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { filter } from "@auaust/toolkit/array";
 
 import { isMissingError, pathExists } from "#foundation/filesystem";
-import { spawnProcess } from "#foundation/processes";
 import { gitDirectory } from "#tools/git/constants";
 import { locateRepositoryRoot } from "#tools/git/operations/locateRepositoryRoot.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
@@ -69,21 +68,12 @@ async function listIgnored(
     }),
   );
 
-  const { status, stdout, stderr, error } = await spawnProcess(
-    "git",
-    ["check-ignore", "-z", "--stdin"],
-    { cwd: root, input: forms.flat().join("\0") },
-  );
+  const output = await runGit(root, ["check-ignore", "-z", "--stdin"], {
+    input: forms.flat().join("\0"),
+    passing: [0, 1],
+  });
 
-  if (error !== undefined) {
-    throw new Error("Cannot run git", { cause: error });
-  }
-
-  if (status !== 0 && status !== 1) {
-    throw new Error(`git check-ignore failed: ${stderr.trim()}`);
-  }
-
-  return new Set(splitNul(stdout));
+  return new Set(splitNul(output));
 }
 
 /**

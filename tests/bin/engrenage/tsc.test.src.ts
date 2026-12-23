@@ -1,7 +1,7 @@
 import { statSync, symlinkSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { captureAction } from "@auaust/extendo/testing";
 
@@ -15,8 +15,6 @@ import { loadValidatedConfig } from "#workflows/config";
 
 import engrenage from "#bin/engrenage";
 import tsc from "#bin/engrenage/actions/tsc.ts";
-
-vi.mock(import("node:child_process"), { spy: true });
 
 const repositoryModules = fileURLToPath(
   new URL("../../../node_modules", import.meta.url),
@@ -76,16 +74,16 @@ function createSolution(
 
 describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
   test("checks every project referenced by a solution tsconfig", async () => {
-    const output = await captureBinaryOutput();
-
     createSolution(
       'import { value } from "../src/index.ts";\n\nexport const text: string = value;\n',
     );
 
-    await runDefinition(engrenage, "typecheck");
+    const output = await captureBinaryOutput(() => {
+      return runDefinition(engrenage, "typecheck");
+    });
 
     expect(process.exitCode).not.toBe(0);
-    expect(output()).toContain("tests/index.ts(3,14): error TS2322");
+    expect(output).toContain("tests/index.ts(3,14): error TS2322");
   });
 
   test("passes a solution whose references check", async () => {
@@ -99,8 +97,6 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
   });
 
   test("reports a type error introduced after a passing incremental run", async () => {
-    const output = await captureBinaryOutput();
-
     const project = createSolution(
       'import { value } from "../src/index.ts";\n\nexport const number: number = value;\n',
     );
@@ -114,15 +110,15 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
       'import { value } from "../src/index.ts";\n\nexport const text: string = value;\n',
     );
 
-    await runDefinition(engrenage, "typecheck");
+    const output = await captureBinaryOutput(() => {
+      return runDefinition(engrenage, "typecheck");
+    });
 
     expect(process.exitCode).not.toBe(0);
-    expect(output()).toContain("tests/index.ts(3,14): error TS2322");
+    expect(output).toContain("tests/index.ts(3,14): error TS2322");
   });
 
   test("reports a type error another environment's change causes after a passing run", async () => {
-    const output = await captureBinaryOutput();
-
     const project = createSolution(
       'import { value } from "../src/index.ts";\n\nexport const number: number = value;\n',
     );
@@ -133,10 +129,12 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
 
     project.write("src/index.ts", 'export const value: string = "1";\n');
 
-    await runDefinition(engrenage, "typecheck");
+    const output = await captureBinaryOutput(() => {
+      return runDefinition(engrenage, "typecheck");
+    });
 
     expect(process.exitCode).not.toBe(0);
-    expect(output()).toContain("tests/index.ts(3,14): error TS2322");
+    expect(output).toContain("tests/index.ts(3,14): error TS2322");
 
     const result = await checkTypes(await loadValidatedConfig());
 
@@ -292,28 +290,26 @@ describe("engrenage typecheck environments", { timeout: binaryTimeout }, () => {
   });
 
   test("checks a project named in the arguments when no environment is checked", async () => {
-    const output = await captureBinaryOutput();
-
     const project = createSolution("export const text: string = 1;\n", {
       "engrenage.config.ts": "export default { environments: { src: { tsconfig: { check: false } }, tests: { tsconfig: { check: false } } }, tooling: false };\n",
     });
 
-    await runDefinition(
-      engrenage,
-      "typecheck",
-      "-p",
-      project.resolve("tsconfig.tests.json"),
-    );
+    const output = await captureBinaryOutput(() => {
+      return runDefinition(
+        engrenage,
+        "typecheck",
+        "-p",
+        project.resolve("tsconfig.tests.json"),
+      );
+    });
 
     expect(process.exitCode).not.toBe(0);
-    expect(output()).toContain("tests/index.ts(1,14): error TS2322");
+    expect(output).toContain("tests/index.ts(1,14): error TS2322");
   });
 });
 
 describe("engrenage typecheck:dist", { timeout: binaryTimeout }, () => {
   test("checks the tests.dist variant", async () => {
-    const output = await captureBinaryOutput();
-
     createSolution("export const text: string = 1;\n", {
       "engrenage.config.ts": 'export default { preset: "library" };\n',
       "tests/tsconfig.dist.json": JSON.stringify({
@@ -321,11 +317,13 @@ describe("engrenage typecheck:dist", { timeout: binaryTimeout }, () => {
       }),
     });
 
-    await runDefinition(engrenage, "typecheck:dist");
+    const output = await captureBinaryOutput(() => {
+      return runDefinition(engrenage, "typecheck:dist");
+    });
 
     expect(process.exitCode).not.toBe(0);
 
-    expect(output()).toContain("tests/index.ts(1,14): error TS2322");
+    expect(output).toContain("tests/index.ts(1,14): error TS2322");
   });
 
   test("fails clearly when the variant is disabled", async () => {

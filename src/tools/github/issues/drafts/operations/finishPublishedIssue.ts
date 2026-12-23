@@ -7,8 +7,8 @@ import { Document } from "yaml";
 import { isArray } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
-import { spawnProcess } from "#foundation/processes";
 import { renderReference } from "#foundation/references";
+import { runGit } from "#tools/git";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues.ts";
@@ -34,19 +34,13 @@ async function diffPublished(root: Directory, stem: string, body: string) {
   try {
     await writeFile(published, body);
 
-    const { status, stdout, stderr, error } = await spawnProcess(
-      "git",
+    const diff = await runGit(
+      root,
       ["diff", "--no-index", "--no-color", locateFetchedIssue(stem), published],
-      { cwd: root },
+      { passing: [0, 1] },
     );
 
-    if (error !== undefined || (status !== 0 && status !== 1)) {
-      throw new Error(`git diff of ${stem} failed: ${stderr.trim()}`, {
-        cause: error,
-      });
-    }
-
-    return stdout.trimEnd();
+    return diff.trimEnd();
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

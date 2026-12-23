@@ -15,41 +15,11 @@ import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
+import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
 import { loadRunConfig, resolveRunDebug } from "#tools/extendo";
 import { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks.ts";
 
 import engrenage from "#bin/engrenage";
-
-vi.mock(
-  import("#foundation/processes/operations/spawnProcess.ts"),
-  async (importOriginal) => {
-    const { spawnProcess } = await importOriginal();
-
-    const {
-      resolveClaudeVersion,
-    } = await import("#tests/helpers/resolveClaudeVersion.ts");
-
-    return {
-      spawnProcess: vi.fn(
-        (
-          command: string,
-          ...rest: Parameters<typeof spawnProcess> extends [
-            string,
-            ...infer Rest,
-          ]
-            ? Rest
-            : never
-        ) => {
-          if (command === "claude") {
-            return resolveClaudeVersion();
-          }
-
-          return spawnProcess(command, ...rest);
-        },
-      ),
-    };
-  },
-);
 
 const succeeding = command({
   name: "succeeding",
@@ -145,11 +115,11 @@ describe("sync --check", { timeout: workflowTimeout }, () => {
 
     vi.spyOn(process.stdout, "write").mockImplementation(() => true);
 
-    await run(createSyncProgram(), "sync");
+    await withClaudeVersion(() => run(createSyncProgram(), "sync"));
 
     stderr.mockClear();
 
-    await run(createSyncProgram(), "sync", "--check");
+    await withClaudeVersion(() => run(createSyncProgram(), "sync", "--check"));
 
     expect(stderr.mock.calls.map(String).join("")).not.toContain("claude · ");
 
@@ -157,7 +127,7 @@ describe("sync --check", { timeout: workflowTimeout }, () => {
 
     const config = await loadConfig(project.root, { reporter });
 
-    const findings = await reportAgentChecks(config);
+    const findings = await withClaudeVersion(() => reportAgentChecks(config));
 
     expect(findings).not.toEqual([]);
 

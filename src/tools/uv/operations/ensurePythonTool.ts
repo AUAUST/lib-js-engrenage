@@ -20,7 +20,7 @@ export async function ensurePythonTool(
   }: { version?: string | undefined; signal?: AbortSignal } = {},
 ): Promise<void> {
   const {
-    status,
+    exitCode,
     stdout,
     stderr,
   } = await spawnUv(["tree", "--quiet", "--package", tool, "--depth", "0"], {
@@ -28,7 +28,7 @@ export async function ensurePythonTool(
     signal,
   });
 
-  if (status !== 0) {
+  if (exitCode !== 0) {
     throw new Error(`uv cannot read the Python project in ${cwd}`, {
       cause: new Error(stderr.trim()),
     });

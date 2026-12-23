@@ -1,33 +1,34 @@
-import { spawn } from "node:child_process";
+import {
+  createExecutable,
+  type ExecutableCall,
+} from "@auaust/extendo/executables";
+import { fakeExecutables } from "@auaust/extendo/testing";
 
-import { onTestFinished, vi } from "vitest";
-
-export async function captureBinaryOutput(): Promise<() => string> {
-  const actual = await vi.importActual<{
-    spawn: typeof spawn;
-  }>("node:child_process");
-
+/**
+ * What the programs `run` starts print, each run for real with its terminal
+ * replaced by a capture.
+ */
+export async function captureBinaryOutput(
+  run: () => Promise<unknown>,
+): Promise<string> {
   let output = "";
 
-  vi.mocked(spawn).mockImplementation((command, args, options) => {
-    const child = actual.spawn(command, args, {
+  async function respond({
+    command,
+    args,
+    options: { stdio: _stdio, ...options },
+  }: ExecutableCall) {
+    const result = await createExecutable(command)(args, {
       ...options,
-      stdio: "pipe",
+      passing: "any",
     });
 
-    function record(chunk: Buffer) {
-      output += chunk.toString();
-    }
+    output += result.stdout + result.stderr;
 
-    child.stdout.on("data", record);
-    child.stderr.on("data", record);
+    return result;
+  }
 
-    return child;
-  });
+  await fakeExecutables(respond, run);
 
-  onTestFinished(() => {
-    vi.mocked(spawn).mockReset();
-  });
-
-  return () => output;
+  return output;
 }

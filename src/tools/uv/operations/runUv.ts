@@ -12,11 +12,11 @@ import { spawnUv } from "#tools/uv/operations/spawnUv.ts";
 export async function runUv(args: readonly string[]): Promise<void> {
   const { signal } = getRunContext();
 
-  const { status } = await spawnUv(args, {
+  const { exitCode = 1 } = await spawnUv(args, {
     cwd: resolveInvocationDirectory(process.env, process.cwd()),
     stdio: "inherit",
     signal,
   });
 
-  process.exitCode = status ?? 1;
+  process.exitCode = exitCode;
 }

@@ -194,6 +194,8 @@ taps:
   - {id: FR-261b1c, at: 2026-12-23T00:26:10Z, note: sync after adding a sub-domain}
   - {id: FR-da01ad, at: 2026-12-23T00:28:02Z, note: reading an issue with gh issue view}
   - {id: FR-98ed18, at: 2026-12-23T00:28:05Z, note: unquoted glob in zsh}
+  - {id: FR-2ff10d, at: 2026-12-23T00:39:52Z, note: engrenage sync cannot load after a module move}
+  - {id: FR-98ed18, at: 2026-12-23T00:39:55Z, note: unquoted --include glob under zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

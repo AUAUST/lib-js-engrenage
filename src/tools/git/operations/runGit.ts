@@ -1,23 +1,35 @@
-import { spawnProcess } from "#foundation/processes";
+import { createExecutable } from "@auaust/extendo/executables";
+
 import type { Directory } from "#types";
 
+const git = createExecutable("git");
+
+/**
+ * What git prints for `args`, run from `root` with `env` added to the process's
+ * environment and `input` on its stdin.
+ *
+ * @throws {ExecutableError} When git does not start, is killed, or exits with a
+ * code outside `passing`, `[0]` by default.
+ */
 export async function runGit(
   root: Directory,
   args: readonly string[],
-  env?: Record<string, string>,
+  {
+    env,
+    input,
+    passing,
+  }: {
+    env?: Record<string, string> | undefined;
+    input?: string;
+    passing?: readonly number[];
+  } = {},
 ): Promise<string> {
-  const { status, stdout, stderr, error } = await spawnProcess("git", args, {
+  const { stdout } = await git(args, {
     cwd: root,
     env: env === undefined ? undefined : { ...process.env, ...env },
+    input,
+    passing,
   });
-
-  if (error !== undefined) {
-    throw new Error("Cannot run git", { cause: error });
-  }
-
-  if (status !== 0) {
-    throw new Error(`git ${args.join(" ")} failed: ${stderr.trim()}`);
-  }
 
   return stdout;
 }

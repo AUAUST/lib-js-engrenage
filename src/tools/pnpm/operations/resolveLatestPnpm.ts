@@ -1,9 +1,9 @@
 import { array, pipe, regex, string, union } from "valibot";
 
+import { createExecutable } from "@auaust/extendo/executables";
 import { last, toArray, toSorted } from "@auaust/toolkit/array";
 
 import { validate } from "#foundation/options";
-import { runProcess } from "#foundation/processes";
 import { compareVersions } from "#project/package";
 import type { Directory } from "#types";
 
@@ -13,8 +13,7 @@ export async function resolveLatestPnpm(
   root: Directory,
   range: string,
 ): Promise<string> {
-  const { stdout } = await runProcess(
-    "pnpm",
+  const { stdout } = await createExecutable("pnpm")(
     ["view", `pnpm@${range}`, "version", "--json"],
     { cwd: root },
   );

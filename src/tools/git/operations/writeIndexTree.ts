@@ -10,7 +10,7 @@ export async function writeIndexTree(
   root: Directory,
   env?: Record<string, string>,
 ): Promise<string> {
-  const output = await runGit(root, ["write-tree"], env);
+  const output = await runGit(root, ["write-tree"], { env });
 
   return output.trim();
 }

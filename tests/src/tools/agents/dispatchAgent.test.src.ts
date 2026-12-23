@@ -3,6 +3,8 @@ import { delimiter, join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
+import { fakeExecutables } from "@auaust/extendo/testing";
+
 import { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
 import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -108,6 +110,33 @@ describe("dispatchClaudeAgent", () => {
       "--resume",
       "session-1",
     ]);
+  });
+
+  test("keeps the result of a client killed after printing it, as failed", async () => {
+    await expect(
+      fakeExecutables(
+        () => {
+          return {
+            signal: "SIGTERM",
+            stdout: JSON.stringify({
+              subtype: "success",
+              is_error: false,
+              session_id: "session-1",
+              result: "Done.",
+            }),
+          };
+        },
+        () => {
+          return dispatchClaudeAgent({
+            directory: "/checkout",
+            run: { session: "session-1" },
+            brief: "Continue.",
+            effort: undefined,
+            environment: {},
+          });
+        },
+      ),
+    ).resolves.toMatchObject({ report: "Done.", succeeded: false });
   });
 });
 

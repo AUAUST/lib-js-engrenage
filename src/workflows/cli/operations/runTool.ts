@@ -6,9 +6,10 @@ import { getRunContext } from "@auaust/extendo";
 import { successMessage } from "#constants";
 import { pathExists, resolve, toPosixPath } from "#foundation/filesystem";
 import { globCharacters } from "#foundation/filesystem/constants";
-import { resolveBinary, runNodeFile } from "#foundation/processes";
+import { resolveBinary } from "#foundation/processes";
 import { loadRunConfig } from "#tools/extendo";
 import { resolveInvocationDirectory } from "#tools/pnpm";
+import { runNodeFile } from "#workflows/cli/operations/runNodeFile.ts";
 import type { Directory, KnownPackageName } from "#types";
 import type { ToolAction, ToolRuns } from "#workflows/cli/types";
 

@@ -1,4 +1,5 @@
-import { runProcess } from "#foundation/processes";
+import { createExecutable } from "@auaust/extendo/executables";
+
 import { restoreLinks } from "#tools/pnpm/operations/restoreLinks.ts";
 import type { Directory } from "#types";
 
@@ -7,7 +8,7 @@ import type { Directory } from "#types";
  * replaced, as its synced `prepare` script would.
  */
 export async function installDependencies(root: Directory): Promise<void> {
-  await runProcess("pnpm", ["install"], {
+  await createExecutable("pnpm")(["install"], {
     cwd: root,
     stdio: "inherit",
   });

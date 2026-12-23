@@ -1,7 +1,7 @@
 import { symlinkSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -13,8 +13,6 @@ import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
 
 import engrenage from "#bin/engrenage";
-
-vi.mock(import("node:child_process"), { spy: true });
 
 const repositoryModules = fileURLToPath(
   new URL("../../../../node_modules", import.meta.url),
@@ -206,15 +204,15 @@ describe(
     });
 
     test("fails on a type error in a test", async () => {
-      const output = await captureBinaryOutput();
-
-      await typecheck(
-        'import { value } from "../src/index.ts";\n\nexport const text: string = value;\n',
-      );
+      const output = await captureBinaryOutput(() => {
+        return typecheck(
+          'import { value } from "../src/index.ts";\n\nexport const text: string = value;\n',
+        );
+      });
 
       expect(process.exitCode).not.toBe(0);
 
-      expect(output()).toContain("tests/index.ts(3,14): error TS2322");
+      expect(output).toContain("tests/index.ts(3,14): error TS2322");
     });
   },
 );

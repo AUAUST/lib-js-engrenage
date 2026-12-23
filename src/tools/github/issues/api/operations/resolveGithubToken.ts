@@ -1,4 +1,10 @@
-import { spawnProcess } from "#foundation/processes";
+import { createExecutable } from "@auaust/extendo/executables";
+
+async function readCliToken(): Promise<string> {
+  const { stdout } = await createExecutable("gh")(["auth", "token"]);
+
+  return stdout.trim();
+}
 
 export async function resolveGithubToken(): Promise<string> {
   const token = process.env["GH_TOKEN"] || process.env["GITHUB_TOKEN"];
@@ -7,20 +13,20 @@ export async function resolveGithubToken(): Promise<string> {
     return token;
   }
 
-  const {
-    status,
-    stdout,
-    error,
-  } = await spawnProcess("gh", ["auth", "token"], {});
+  let cause: unknown;
 
-  const fromCli = stdout.trim();
+  try {
+    const fromCli = await readCliToken();
 
-  if (error !== undefined || status !== 0 || fromCli === "") {
-    throw new Error(
-      "No GitHub token: set GH_TOKEN or GITHUB_TOKEN, or log in with `gh auth login`",
-      { cause: error },
-    );
+    if (fromCli !== "") {
+      return fromCli;
+    }
+  } catch (error) {
+    cause = error;
   }
 
-  return fromCli;
+  throw new Error(
+    "No GitHub token: set GH_TOKEN or GITHUB_TOKEN, or log in with `gh auth login`",
+    { cause },
+  );
 }

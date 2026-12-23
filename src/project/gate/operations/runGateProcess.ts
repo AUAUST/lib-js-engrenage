@@ -1,4 +1,5 @@
-import { spawnProcess } from "#foundation/processes";
+import { createExecutable, ExecutableError } from "@auaust/extendo/executables";
+
 import type { GateResult } from "#project/gate/ports";
 import type { Directory } from "#types";
 
@@ -7,12 +8,23 @@ export async function runGateProcess(
   command: string,
   args: readonly string[],
 ): Promise<GateResult> {
-  const { status, stdout, stderr, error } = await spawnProcess(command, args, {
-    cwd: root,
-  });
+  try {
+    const {
+      stdout,
+      stderr,
+    } = await createExecutable(command)(args, { cwd: root });
 
-  return {
-    ok: error === undefined && status === 0,
-    output: error === undefined ? stdout + stderr : error.message,
-  };
+    return { ok: true, output: stdout + stderr };
+  } catch (error) {
+    if (!(error instanceof ExecutableError)) {
+      throw error;
+    }
+
+    return {
+      ok: false,
+      output: error.reason === "unstarted"
+        ? error.message
+        : error.stdout + error.stderr,
+    };
+  }
 }

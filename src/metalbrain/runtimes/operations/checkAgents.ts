@@ -1,6 +1,7 @@
 import { posix } from "node:path";
 
-import { spawnProcess } from "#foundation/processes";
+import { createExecutable, ExecutableError } from "@auaust/extendo/executables";
+
 import {
   formatReferenceMarker,
   listStaleSkillFiles,
@@ -162,24 +163,28 @@ export async function checkAgents({
 
     findings.push(...(await checkAgentHooks(filesystem, agent, roots)));
 
-    const version = await spawnProcess(agent, ["--version"], {
-      cwd: root,
-    });
+    try {
+      const {
+        stdout,
+      } = await createExecutable(agent)(["--version"], { cwd: root });
 
-    if (version.status !== 0) {
-      add(
-        agent,
-        "unsupported",
-        `${agent}: client version unavailable (${version.error?.message ?? version.stderr.trim()}); install a supported local client`,
-      );
-    } else {
       // @debt hardcodes the inspected client versions, so every newer client reports runtime-unverified until someone edits them
-      const inspected = /\b2\.1\.318\b/.test(version.stdout);
+      const inspected = /\b2\.1\.318\b/.test(stdout);
 
       add(
         agent,
         inspected ? "configured" : "runtime-unverified",
-        `${version.stdout.trim()}: ${inspected ? "local capability inspection recorded; native hook execution remains unverified" : "no established compatibility evidence; run a disposable native dispatch/stop check"}`,
+        `${stdout.trim()}: ${inspected ? "local capability inspection recorded; native hook execution remains unverified" : "no established compatibility evidence; run a disposable native dispatch/stop check"}`,
+      );
+    } catch (error) {
+      if (!(error instanceof ExecutableError)) {
+        throw error;
+      }
+
+      add(
+        agent,
+        "unsupported",
+        `${agent}: client version unavailable (${error.message}); install a supported local client`,
       );
     }
 

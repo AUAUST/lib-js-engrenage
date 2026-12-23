@@ -10,10 +10,10 @@ import type { GateResult } from "#project/gate";
 import type { Files } from "#types";
 
 /**
- * Runs `tool` through `uv run` in each Python directory, once per argument list
- * `commands` returns, failing on a status outside `passing`, `[0]` by default.
- * Given `files`, from the project root, only directories holding one of their
- * Python files run, receiving those relative to themselves.
+ * Runs `tool` through `uv run` in each Python directory, once per argument
+ * list `commands` returns, failing on an exit code outside `passing`, `[0]` by
+ * default. Given `files`, from the project root, only directories holding one of
+ * their Python files run, receiving those relative to themselves.
  *
  * @throws When uv is not installed, or a running directory's project lacks `tool`
  * or locks it outside the semver range `version`.
@@ -62,12 +62,12 @@ export async function runPythonToolStep(
 
     for (const args of commands(own)) {
       const {
-        status,
+        exitCode,
         stdout,
         stderr,
       } = await spawnUv(["run", tool, ...args], { cwd });
 
-      if (status === null || !passing.includes(status)) {
+      if (exitCode === undefined || !passing.includes(exitCode)) {
         failures.push(`In ${dir}:\n${stdout}${stderr}`);
       }
     }

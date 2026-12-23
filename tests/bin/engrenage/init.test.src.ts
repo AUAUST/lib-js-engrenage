@@ -6,10 +6,14 @@ import { basename } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
+import { fakeExecutables } from "@auaust/extendo/testing";
 import { sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
+import type {
+  ExecutableAnswer,
+  ExecutableCall,
+} from "@auaust/extendo/executables";
 
-import { spawnProcess } from "#foundation/processes/operations/spawnProcess.ts";
 import { scratchpadPlaceholder } from "#metalbrain/backlog/constants";
 import { findCurrentMonth } from "#project/baseline";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -27,8 +31,6 @@ import engrenage from "#bin/engrenage";
 import manifest from "#package.json" with { type: "json" };
 
 vi.setConfig({ testTimeout: workflowTimeout });
-
-vi.mock(import("#foundation/processes/operations/spawnProcess.ts"));
 
 vi.mock(import("#tools/pnpm/operations/resolveLatestPnpm.ts"), () => {
   return {
@@ -62,8 +64,12 @@ let messages: Awaited<
   ReturnType<typeof runDefinition>
 >["messages"][number][] = [];
 
+const respond = vi.fn<(call: ExecutableCall) => ExecutableAnswer>();
+
 async function run(...args: string[]) {
-  const reporter = await runDefinition(engrenage, ...args);
+  const reporter = await fakeExecutables(respond, () => {
+    return runDefinition(engrenage, ...args);
+  });
 
   messages.push(...reporter.messages);
 }
@@ -79,13 +85,7 @@ function printed(level?: (typeof messages)[number]["level"]) {
 beforeEach(() => {
   messages = [];
 
-  vi.mocked(spawnProcess).mockResolvedValue({
-    stdout: "",
-    stderr: "",
-    status: 0,
-    signal: null,
-    error: undefined,
-  });
+  respond.mockReturnValue({});
 });
 
 afterEach(() => {
@@ -127,7 +127,7 @@ describe("engrenage init", () => {
       "package.json",
     ]);
 
-    expect(spawnProcess).not.toHaveBeenCalled();
+    expect(respond).not.toHaveBeenCalled();
     expect(process.exitCode ?? 0).toBe(0);
   });
 
@@ -197,7 +197,7 @@ describe("engrenage init", () => {
       });
 
       expect(project.read("engrenage.config.ts")).toBe(config);
-      expect(spawnProcess).not.toHaveBeenCalled();
+      expect(respond).not.toHaveBeenCalled();
       expect(process.exitCode ?? 0).toBe(0);
     },
   );
@@ -266,26 +266,33 @@ describe("engrenage init", () => {
       "export default defineVitestConfig.at(import.meta.url)();",
     );
 
-    expect(spawnProcess).toHaveBeenCalledTimes(3);
+    expect(respond).toHaveBeenCalledTimes(3);
 
-    expect(spawnProcess).toHaveBeenNthCalledWith(3, "claude", ["--version"], {
-      cwd: project.root,
+    expect(respond).toHaveBeenNthCalledWith(3, {
+      command: "claude",
+      args: ["--version"],
+      options: {
+        cwd: project.root,
+      },
     });
 
-    expect(spawnProcess).toHaveBeenNthCalledWith(1, "pnpm", ["install"], {
-      cwd: project.root,
-      stdio: "inherit",
-    });
-
-    expect(spawnProcess).toHaveBeenNthCalledWith(
-      2,
-      "pnpm",
-      ["exec", "lefthook", "install"],
-      {
+    expect(respond).toHaveBeenNthCalledWith(1, {
+      command: "pnpm",
+      args: ["install"],
+      options: {
         cwd: project.root,
         stdio: "inherit",
       },
-    );
+    });
+
+    expect(respond).toHaveBeenNthCalledWith(2, {
+      command: "pnpm",
+      args: ["exec", "lefthook", "install"],
+      options: {
+        cwd: project.root,
+        stdio: "inherit",
+      },
+    });
 
     expect(packageJson).toHaveProperty(
       "scripts.prepare",
@@ -395,7 +402,7 @@ describe("engrenage init", () => {
 
     await run("init", "--yes");
 
-    expect(spawnProcess).not.toHaveBeenCalled();
+    expect(respond).not.toHaveBeenCalled();
 
     expect(printed()).toStrictEqual([
       "Engrenage is set up, nothing is missing.",
@@ -436,12 +443,12 @@ describe("engrenage init", () => {
 
       mockCwd(project.root);
 
-      vi.mocked(spawnProcess).mockImplementation((command, args) => {
-        if (args?.[0] === "init") {
+      respond.mockImplementation(({ args }) => {
+        if (args[0] === "init") {
           project.write("package.json", '{\n  "type": "module"\n}\n');
         }
 
-        if (args?.[0] === "install") {
+        if (args[0] === "install") {
           expect(
             existsSync(project.resolve("node_modules/@auaust/engrenage")),
           ).toBe(false);
@@ -453,42 +460,42 @@ describe("engrenage init", () => {
           linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
         }
 
-        return Promise.resolve({
-          stdout: "",
-          stderr: "",
-          status: 0,
-          signal: null,
-          error: undefined,
-        });
+        return {};
       });
 
       await run("init", "--yes");
 
       const name = basename(project.root);
 
-      expect(vi.mocked(spawnProcess).mock.calls).toEqual([
+      expect(respond.mock.calls).toEqual([
         [
-          "pnpm",
-          ["init", "--bare"],
           {
-            cwd: project.root,
-            stdio: "inherit",
+            command: "pnpm",
+            args: ["init", "--bare"],
+            options: {
+              cwd: project.root,
+              stdio: "inherit",
+            },
           },
         ],
         [
-          "pnpm",
-          ["install"],
           {
-            cwd: project.root,
-            stdio: "inherit",
+            command: "pnpm",
+            args: ["install"],
+            options: {
+              cwd: project.root,
+              stdio: "inherit",
+            },
           },
         ],
         [
-          "pnpm",
-          ["exec", "lefthook", "install"],
           {
-            cwd: project.root,
-            stdio: "inherit",
+            command: "pnpm",
+            args: ["exec", "lefthook", "install"],
+            options: {
+              cwd: project.root,
+              stdio: "inherit",
+            },
           },
         ],
       ]);

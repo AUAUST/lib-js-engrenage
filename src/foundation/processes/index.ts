@@ -4,9 +4,6 @@ export type * from "#foundation/processes/types";
 
 // @barrel operations
 export { resolveBinary } from "#foundation/processes/operations/resolveBinary.ts";
-export { runNodeFile } from "#foundation/processes/operations/runNodeFile.ts";
-export { runProcess } from "#foundation/processes/operations/runProcess.ts";
-export { spawnProcess } from "#foundation/processes/operations/spawnProcess.ts";
 export { withProcessLock } from "#foundation/processes/operations/withProcessLock.ts";
 // @end
 

@@ -1,6 +1,7 @@
-import { afterEach, expect, test, vi } from "vitest";
+import { expect, test, vi } from "vitest";
 
-import { spawnProcess } from "#foundation/processes";
+import type { ExecutableAnswer } from "@auaust/extendo/executables";
+
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -8,24 +9,13 @@ import { formatChanges } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
+import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
 import { syncClaudeSettings } from "#tools/metalbrain/claude";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
-
-vi.mock("#foundation/processes/operations/spawnProcess.ts", async () => {
-  const {
-    resolveClaudeVersion,
-  } = await import("#tests/helpers/resolveClaudeVersion.ts");
-
-  return { spawnProcess: vi.fn(resolveClaudeVersion) };
-});
-
-afterEach(() => {
-  vi.clearAllMocks();
-});
 
 async function fixture(skills: readonly string[] = ["implement"]) {
   const project = createTemporaryProject({
@@ -51,13 +41,21 @@ async function fixture(skills: readonly string[] = ["implement"]) {
   return config;
 }
 
+async function check(
+  config: Awaited<ReturnType<typeof fixture>>,
+  answer?: ExecutableAnswer,
+) {
+  const inputs = await loadAgentInputs(config);
+
+  const format = await loadInstructionFormatter(config);
+
+  return withClaudeVersion(() => checkAgents({ ...inputs, format }), answer);
+}
+
 test("reports generated configuration without asserting runtime trust or changing files", async () => {
   const config = await fixture();
 
-  const findings = await checkAgents({
-    ...(await loadAgentInputs(config)),
-    format: await loadInstructionFormatter(config),
-  });
+  const findings = await check(config);
 
   expect(findings.some(({ status }) => status === "conflicting")).toBe(false);
 
@@ -80,20 +78,7 @@ test("reports generated configuration without asserting runtime trust or changin
 test("distinguishes an unavailable client from another unverified version", async () => {
   const config = await fixture();
 
-  vi.mocked(spawnProcess).mockResolvedValueOnce({
-    status: null,
-    stdout: "",
-    stderr: "",
-    error: new Error("ENOENT"),
-    signal: null,
-  });
-
-  expect(
-    await checkAgents({
-      ...(await loadAgentInputs(config)),
-      format: await loadInstructionFormatter(config),
-    }),
-  ).toEqual(
+  expect(await check(config, { unstarted: new Error("ENOENT") })).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
         status: "unsupported",
@@ -102,20 +87,7 @@ test("distinguishes an unavailable client from another unverified version", asyn
     ]),
   );
 
-  vi.mocked(spawnProcess).mockResolvedValueOnce({
-    status: 0,
-    stdout: "2.1.400 (Claude Code)",
-    stderr: "",
-    error: undefined,
-    signal: null,
-  });
-
-  expect(
-    await checkAgents({
-      ...(await loadAgentInputs(config)),
-      format: await loadInstructionFormatter(config),
-    }),
-  ).toEqual(
+  expect(await check(config, { stdout: "2.1.400 (Claude Code)" })).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
         status: "runtime-unverified",
@@ -138,18 +110,7 @@ test("recognizes inspected Claude capabilities while leaving effective overrides
 
   await syncClaudeSettings(config);
 
-  vi.mocked(spawnProcess).mockResolvedValueOnce({
-    status: 0,
-    stdout: "2.1.318 (Claude Code)",
-    stderr: "",
-    error: undefined,
-    signal: null,
-  });
-
-  const findings = await checkAgents({
-    ...(await loadAgentInputs(config)),
-    format: await loadInstructionFormatter(config),
-  });
+  const findings = await check(config, { stdout: "2.1.318 (Claude Code)" });
 
   expect(findings).toEqual(
     expect.arrayContaining([
@@ -174,12 +135,7 @@ test("reports a missing installed skill when its agent file remains", async () =
 
   await config.context.filesystem.remove(".claude/skills/implement/SKILL.md");
 
-  expect(
-    await checkAgents({
-      ...(await loadAgentInputs(config)),
-      format: await loadInstructionFormatter(config),
-    }),
-  ).toEqual(
+  expect(await check(config)).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
         status: "conflicting",
@@ -192,10 +148,7 @@ test("reports a missing installed skill when its agent file remains", async () =
 test("accepts a skill whose rendered table sync formats", async () => {
   const config = await fixture(["walking"]);
 
-  const findings = await checkAgents({
-    ...(await loadAgentInputs(config)),
-    format: await loadInstructionFormatter(config),
-  });
+  const findings = await check(config);
 
   expect(findings).toContainEqual(
     expect.objectContaining({

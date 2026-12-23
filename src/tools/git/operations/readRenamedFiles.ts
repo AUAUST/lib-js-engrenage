@@ -21,7 +21,7 @@ export async function readRenamedFiles(
   }
 
   const output = await withTemporaryIndex(root, async (env) => {
-    await runGit(root, ["add", "-A"], env);
+    await runGit(root, ["add", "-A"], { env });
 
     return runGit(
       root,

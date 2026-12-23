@@ -3,6 +3,7 @@ import { relative } from "node:path";
 
 import { array, boolean, number, object, optional, string } from "valibot";
 
+import { createExecutable, ExecutableError } from "@auaust/extendo/executables";
 import { includes } from "@auaust/toolkit/array";
 import type { Maybe } from "@auaust/toolkit/types";
 
@@ -10,7 +11,7 @@ import { packages } from "#constants";
 import { resolveWithin } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
-import { resolveBinary, spawnProcess } from "#foundation/processes";
+import { resolveBinary } from "#foundation/processes";
 import { baselineFile, type cloneDetection } from "#tools/jscpd/constants";
 import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles.ts";
 import { ensureCloneDetection } from "#tools/jscpd/utils/ensureCloneDetection.ts";
@@ -78,26 +79,34 @@ export async function reportClones(
 
   ensureCloneDetection(options, "files" in scope ? [] : scope.skipped);
 
-  const { status, stdout, stderr, error } = await spawnProcess(
-    process.execPath,
-    [
-      await resolveBinary(root, packages.jscpd, packages.jscpd),
-      ...options,
-      "--reporters",
-      "json",
-      "--output",
-      directory,
-      "--absolute",
-      "--fail-on-new-clones=0",
-      "--no-colors",
-      "--no-tips",
-      ...scanned,
-    ],
-    { cwd: root },
-  );
+  try {
+    await createExecutable(process.execPath)(
+      [
+        await resolveBinary(root, packages.jscpd, packages.jscpd),
+        ...options,
+        "--reporters",
+        "json",
+        "--output",
+        directory,
+        "--absolute",
+        "--fail-on-new-clones=0",
+        "--no-colors",
+        "--no-tips",
+        ...scanned,
+      ],
+      { cwd: root, passing: [0, newClonesStatus] },
+    );
+  } catch (error) {
+    if (!(error instanceof ExecutableError)) {
+      throw error;
+    }
 
-  if (error !== undefined || (status !== 0 && status !== newClonesStatus)) {
-    throw new Error(`jscpd failed:\n${error?.message ?? stdout + stderr}`);
+    const { reason, message, stdout, stderr } = error;
+
+    throw new Error(
+      `jscpd failed:\n${reason === "unstarted" ? message : stdout + stderr}`,
+      { cause: error },
+    );
   }
 
   const reportPath = resolveWithin(directory, reportFile);

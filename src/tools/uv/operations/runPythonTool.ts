@@ -23,11 +23,11 @@ export async function runPythonTool(
 
   await ensurePythonTool(cwd, tool, { version, signal });
 
-  const { status } = await spawnUv(["run", tool, ...args], {
+  const { exitCode = 1 } = await spawnUv(["run", tool, ...args], {
     cwd,
     stdio: "inherit",
     signal,
   });
 
-  process.exitCode = status ?? 1;
+  process.exitCode = exitCode;
 }

@@ -27,7 +27,7 @@ async function stage(
   env: Record<string, string>,
 ): Promise<void> {
   if (paths.length > 0) {
-    await runGit(root, ["add", "-f", "--", ...paths], env);
+    await runGit(root, ["add", "-f", "--", ...paths], { env });
   }
 }
 
@@ -41,7 +41,7 @@ async function unstage(
     ? ["reset", "-q", "HEAD", "--", ...paths]
     : ["rm", "--cached", "-q", "--ignore-unmatch", "--", ...paths];
 
-  await runGit(root, args, env);
+  await runGit(root, args, { env });
 }
 
 /**
@@ -70,7 +70,7 @@ export async function hashTrees(
         ? writeIndexTree(root)
         : stagedWithInclude,
       exclude.length === 0 ? false : isBorn(root),
-      runGit(root, ["add", "-A"], env),
+      runGit(root, ["add", "-A"], { env }),
     ]);
 
     await stage(root, include, env);

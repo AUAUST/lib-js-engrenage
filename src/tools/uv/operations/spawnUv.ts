@@ -1,6 +1,6 @@
+import { createExecutable, ExecutableError } from "@auaust/extendo/executables";
 import { get } from "@auaust/toolkit/object";
 
-import { spawnProcess, type ProcessResult } from "#foundation/processes";
 import { uv } from "#tools/uv/constants";
 import type { Directory } from "#types";
 
@@ -8,6 +8,7 @@ import type { Directory } from "#types";
  * Runs uv with `args` from `cwd`, capturing its output unless `stdio`
  * shares the terminal.
  *
+ * @returns How uv ended, without an exit code when a signal killed it.
  * @throws When uv is not installed, or cannot be spawned.
  */
 export async function spawnUv(
@@ -17,18 +18,25 @@ export async function spawnUv(
     stdio?: "inherit";
     signal?: AbortSignal | undefined;
   },
-): Promise<ProcessResult> {
-  const result = await spawnProcess(uv, args, options);
+): Promise<Pick<ExecutableError, "exitCode" | "stdout" | "stderr">> {
+  try {
+    return await createExecutable(uv)(args, options);
+  } catch (error) {
+    if (!(error instanceof ExecutableError)) {
+      throw error;
+    }
 
-  if (get(result.error, "code") === "ENOENT") {
-    throw new Error(
-      "uv is not installed: install it (https://docs.astral.sh/uv/getting-started/installation/) to run Python projects",
-    );
+    if (error.reason !== "unstarted") {
+      return error;
+    }
+
+    if (get(error.cause, "code") === "ENOENT") {
+      throw new Error(
+        "uv is not installed: install it (https://docs.astral.sh/uv/getting-started/installation/) to run Python projects",
+        { cause: error },
+      );
+    }
+
+    throw error;
   }
-
-  if (result.error !== undefined) {
-    throw result.error;
-  }
-
-  return result;
 }
