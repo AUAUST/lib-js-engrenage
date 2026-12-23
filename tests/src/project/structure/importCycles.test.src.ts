@@ -1,42 +1,48 @@
 import { describe, expect, test } from "vitest";
 
-import { findImportCycles } from "#batiment/structure";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { readSelectedLanguages } from "#project/environments";
-import { createTypescriptImportReader } from "#project/structure/adapters/createTypescriptImportReader.ts";
+import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createWorkspaceProject } from "#tests/helpers/createWorkspaceProject.ts";
 import type { LanguageEntry } from "#batiment/languages";
 
-async function cyclesOf(
+async function reportCycles(root: string) {
+  const { facts } = await reportStructure(await loadConfig(root));
+
+  return facts.cycles;
+}
+
+function cyclesOf(
   files: Record<string, string>,
   typescript = "{}",
   fixtures: readonly LanguageEntry[] = [],
   source = '{ execution: { globals: "node", syntax: 24 } }',
 ) {
-  const project = createTemporaryProject({
+  const extension = {
+    name: "fixture/languages",
+    batiment: {
+      name: "fixture/languages",
+      contributes: { languages: fixtures },
+    },
+  };
+
+  const languages = JSON.stringify([
+    "typescript",
+    ...fixtures.map(({ name }) => name),
+  ]);
+
+  const { root } = createTemporaryProject({
     "package.json": '{ "name": "project", "type": "module" }',
     "tsconfig.json": "{}",
-    "engrenage.config.ts": `export default { environments: { src: ${source} }, typescript: ${typescript} };\n`,
+    "engrenage.config.ts": `export default { extensions: [${JSON.stringify(extension)}], environments: { src: { languages: ${languages}, ...${source} } }, typescript: ${typescript} };\n`,
     "src/index.ts": "",
     ...files,
   });
 
-  const config = await loadConfig(project.root);
-
-  const { verbatimModuleSyntax } = await config.resolve("typescript");
-
-  return findImportCycles(
-    createTypescriptImportReader({
-      filesystem: config.context.filesystem,
-      structure: await config.resolve("structure"),
-      resolveImport: await config.resolve("importResolver"),
-      verbatimModuleSyntax,
-      languages: [...(await readSelectedLanguages(config)), ...fixtures],
-    }),
-  );
+  return reportCycles(root);
 }
 
-describe("findImportCycles", () => {
+describe("import cycles", () => {
   test("reports the path of two peer domains importing each other's index at runtime", async () => {
     const cycles = await cyclesOf({
       "src/a/index.ts": 'export { b } from "#b/index";\nexport const a = 1;\n',
@@ -119,12 +125,94 @@ describe("findImportCycles", () => {
       "src/b.liquid": 'import { a } from "./a";\nexport const b = a;\n',
     };
 
-    const liquid = { name: "liquid", extensions: [".liquid"] };
+    const liquid = { name: "liquid-fixture", extensions: [".liquid"] };
 
     expect(await cyclesOf(files, "{}", [liquid])).toEqual([]);
 
     expect(await cyclesOf(files, "{}", [{ ...liquid, modules: true }])).toEqual(
       [["src/a.ts", "src/b.liquid", "src/a.ts"]],
     );
+  });
+
+  test("reports a cycle inside a workspace through its own aliases", async () => {
+    const { root } = createWorkspaceProject({
+      "theme/.workspace.json": '{ "src": { "aliases": { "generated": false } } }',
+      "theme/src/a.ts": 'import { b } from "#src/b";\nexport const a = b;\n',
+      "theme/src/b.ts": 'import { a } from "#src/a";\nexport const b = a;\n',
+    });
+
+    expect(await reportCycles(root)).toEqual([
+      ["theme/src/a.ts", "theme/src/b.ts", "theme/src/a.ts"],
+    ]);
+  });
+
+  test("reports a cycle two workspaces close through relative imports", async () => {
+    const { root } = createWorkspaceProject({
+      "engrenage.config.ts": 'export default { workspaces: { globs: { "{lib,theme}": { name: "{dir}" } } } };\n',
+      "lib/.workspace.json": "{}",
+      "lib/package.json": '{ "name": "lib" }',
+      "lib/src/c.ts": 'import { d } from "../../theme/src/d";\nexport const c = d;\n',
+      "theme/src/d.ts": 'import { c } from "../../lib/src/c";\nexport const d = c;\n',
+    });
+
+    expect(await reportCycles(root)).toEqual([
+      ["lib/src/c.ts", "theme/src/d.ts", "lib/src/c.ts"],
+    ]);
+  });
+
+  test("reads each file in the languages of the environment placed nearest to it", async () => {
+    const files = {
+      "theme/src/legacy/a.ts": 'import { b } from "./b";\nexport const a = b;\n',
+      "theme/src/legacy/b.ts": 'import { a } from "./a";\nexport const b = a;\n',
+    };
+
+    function cyclesUnder(languages: readonly string[]) {
+      const { root } = createWorkspaceProject({
+        ...files,
+        "theme/.workspace.json": JSON.stringify({
+          environments: {
+            legacy: {
+              preset: "src",
+              dirs: ["src/legacy"],
+              languages,
+            },
+          },
+        }),
+      });
+
+      return reportCycles(root);
+    }
+
+    expect(await cyclesUnder([])).toEqual([]);
+
+    expect(await cyclesUnder(["typescript"])).toEqual([
+      [
+        "theme/src/legacy/a.ts",
+        "theme/src/legacy/b.ts",
+        "theme/src/legacy/a.ts",
+      ],
+    ]);
+  });
+
+  test("transpiles each file with its own scope's verbatimModuleSyntax", async () => {
+    const { root } = createWorkspaceProject({
+      "engrenage.config.ts": 'export default { typescript: { verbatimModuleSyntax: true }, workspaces: { globs: { theme: { name: "{dir}" } } } };\n',
+      "theme/.workspace.json": '{ "typescript": { "verbatimModuleSyntax": false } }',
+      ...Object.fromEntries(
+        ["src", "theme/src"].flatMap((dir) => {
+          return [
+            [`${dir}/a.ts`, 'import { B } from "./b";\nexport type A = B;\n'],
+            [
+              `${dir}/b.ts`,
+              'import { a } from "./a";\nexport type B = typeof a;\nexport const b = a;\n',
+            ],
+          ];
+        }),
+      ),
+    });
+
+    expect(await reportCycles(root)).toEqual([
+      ["src/a.ts", "src/b.ts", "src/a.ts"],
+    ]);
   });
 });

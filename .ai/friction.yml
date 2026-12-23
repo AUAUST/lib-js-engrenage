@@ -2242,3 +2242,8 @@ entries:
     tried: cat over a directory glob that did not exist
     stopped: zsh dropped the whole command; listed the domain instead
     created: 2026-12-23T12:29:58Z
+  - id: FR-dd5ecc
+    subject: "workspace #src/* alias"
+    tried: "test fixture importing through #src/b in a workspace, as the issue's case states"
+    stopped: "a flat src only gets #a and #b; #src/* needs src.aliases.generated false, set in the fixture"
+    created: 2026-12-23T12:36:35Z

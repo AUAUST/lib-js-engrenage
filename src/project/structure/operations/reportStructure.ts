@@ -2,8 +2,8 @@ import {
   assembleStructureReport,
   type StructureReport,
 } from "#batiment/structure";
-import { readSelectedLanguages } from "#project/environments";
 import { createTypescriptImportReader } from "#project/structure/adapters/createTypescriptImportReader.ts";
+import { listModuleSources } from "#project/structure/operations/listModuleSources.ts";
 import { readScopePackages } from "#project/workspaces";
 import type { LoadedConfig } from "#project/config";
 
@@ -23,14 +23,15 @@ export async function reportStructure(
     tree,
     packages,
     async readImports() {
-      const { verbatimModuleSyntax } = await config.resolve("typescript");
+      const [sources, resolveImport] = await Promise.all([
+        listModuleSources(config),
+        config.resolve("importResolver"),
+      ]);
 
       const readImports = createTypescriptImportReader({
         filesystem: config.context.filesystem,
-        structure: await config.resolve("structure"),
-        resolveImport: await config.resolve("importResolver"),
-        verbatimModuleSyntax,
-        languages: await readSelectedLanguages(config),
+        sources,
+        resolveImport,
       });
 
       return readImports();
