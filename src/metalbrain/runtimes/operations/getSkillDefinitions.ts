@@ -1,4 +1,3 @@
-import { createFragmentSources, type FragmentSources } from "#metalbrain/facts";
 import {
   getRegisteredTemplates,
   getSharedFiles,
@@ -6,12 +5,16 @@ import {
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import { skillFileName } from "#metalbrain/runtimes/constants";
+import type { FragmentSources } from "#metalbrain/facts";
 import type { Directory } from "#types";
 
 export async function getSkillDefinitions(config: {
   instructions: InstructionRegistry;
-  render?: { renderer: FragmentRenderer; skillsDirectory: Directory };
-  fragments?: FragmentSources | undefined;
+  render?: {
+    renderer: FragmentRenderer;
+    skillsDirectory: Directory;
+    fragments: FragmentSources;
+  };
 }) {
   const { instructions, render } = config;
 
@@ -22,7 +25,7 @@ export async function getSkillDefinitions(config: {
 
   const shared = render === undefined
     ? []
-    : await getSharedFiles(config.fragments ?? createFragmentSources([]));
+    : await getSharedFiles(render.fragments);
 
   return Promise.all(
     templates.map(async ({ invocation = "implicit", ...template }) => {

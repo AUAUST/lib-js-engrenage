@@ -1,18 +1,16 @@
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
+import { isString } from "@auaust/toolkit";
 import {
   assemble,
   flatMap,
   includes,
   isNonEmptyArray,
   map,
-  toSorted,
 } from "@auaust/toolkit/array";
-import { freeze, keys, values } from "@auaust/toolkit/object";
+import { freeze, keys } from "@auaust/toolkit/object";
 
 import { collectLanguages } from "#batiment/languages";
 import { rootScope } from "#batiment/scopes/constants";
-import { engrenage } from "#constants";
-import { resolvePackageRoot } from "#foundation/data";
 import {
   createFilesystem,
   createFilesystemView,
@@ -28,6 +26,7 @@ import {
 import { describeThrown } from "#foundation/thrown";
 import { collectExtensions } from "#nexus/extensions";
 import { unpresettable } from "#project/config/constants";
+import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
 import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
 import { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 import { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
@@ -47,40 +46,46 @@ import type {
   LoadedConfig,
   RawConfig,
 } from "#project/config/types";
-import type { Directory, File } from "#types";
-
-import * as builtins from "#workflows/builtins/entry.ts";
+import type { Directory, File, PackageName } from "#types";
 
 export function createProjectConfig({
   root,
   raw,
   configFile,
+  packages = new Map(),
   filesystem = createFilesystem(root),
   reporter = createConsoleReporter(),
 }: {
   root: Directory;
   raw: RawConfig;
   configFile: File | undefined;
+  /**
+   * The extension standing for each package `raw` lists by name.
+   */
+  packages?: ReadonlyMap<PackageName, Extension>;
   filesystem?: Filesystem;
   reporter?: Reporter;
 }): LoadedConfig {
   const source = configFile ?? root;
 
-  const extensions = readExtensions(raw, source);
+  const extensions = map(readExtensions(raw, source), (listed): Extension => {
+    if (!isString(listed)) {
+      return listed;
+    }
 
-  const builtinRoot = resolvePackageRoot(engrenage);
+    const loaded = packages.get(listed);
 
-  const builtinExtensions = map(
-    toSorted(values(builtins), (left, right) => {
-      return left.name < right.name ? -1 : 1;
-    }),
-    (extension): Extension => {
-      return { ...extension, root: builtinRoot };
-    },
-  );
+    if (loaded === undefined) {
+      throw new Error(
+        `Package "${listed}", listed in ${source}, was not loaded: load the config with loadConfig`,
+      );
+    }
+
+    return loaded;
+  });
 
   const registry = collectExtensions<Extension, ConfigResolver>(
-    [...builtinExtensions, ...extensions],
+    [...listBuiltinExtensions(), ...extensions],
     {
       slotKind: "slots",
       isActive: isExtensionActive,
@@ -204,6 +209,7 @@ export function createProjectConfig({
       root,
       raw,
       configFile,
+      packages,
       reporter: copied,
     });
   }

@@ -1,6 +1,5 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { engrenage } from "#constants";
 import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
 import type { WordCapKind } from "#metalbrain/facts";
@@ -75,11 +74,6 @@ export const mainSharedFiles = freeze([
   "request-analysis.md",
   "handoffs.md",
 ] as const);
-
-/**
- * Data file a new project's root instruction file starts from.
- */
-export const agentsTemplate = `${engrenage}/${metalbrain}/templates/${agentsFile}`;
 
 /**
  * Block fillers metalbrain provides, which no extension may contribute

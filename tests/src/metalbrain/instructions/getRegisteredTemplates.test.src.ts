@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  createFragmentSources,
-  resolveMetalbrainRoot,
-} from "#metalbrain/facts";
+import { createFragmentSources } from "#metalbrain/facts";
 import { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
 import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
 import { planningInstructions } from "#metalbrain/planning/constants";
+import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
+
+const metalbrain = resolveMetalbrainPackage();
 
 async function listTemplates(kind: "section" | "rule" | "skill") {
   const instructions = await createInstructionRegistry({
@@ -21,10 +21,10 @@ async function listTemplates(kind: "section" | "rule" | "skill") {
         logEntry: 1,
       },
       outputLimit: 1,
-      fragments: createFragmentSources([]),
+      fragments: createFragmentSources(metalbrain, []),
     },
     contributions: planningInstructions.map((entry) => {
-      return { entry, origin: resolveMetalbrainRoot() };
+      return { entry, origin: metalbrain.root };
     }),
   });
 

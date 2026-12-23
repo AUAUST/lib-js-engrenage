@@ -122,8 +122,11 @@ export async function getInstructionTemplates({
     if (runtime.skills !== undefined) {
       for (const skill of await getSkillDefinitions({
         instructions,
-        fragments,
-        render: { renderer, skillsDirectory: runtime.skills },
+        render: {
+          renderer,
+          skillsDirectory: runtime.skills,
+          fragments,
+        },
       })) {
         bodies.set(skill.reference, skill.body);
 

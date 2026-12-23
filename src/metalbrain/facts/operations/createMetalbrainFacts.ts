@@ -2,6 +2,7 @@ import { createFragmentSources } from "#metalbrain/facts/operations/createFragme
 import type {
   FragmentExtension,
   MetalbrainFacts,
+  MetalbrainPackage,
 } from "#metalbrain/facts/types";
 
 /**
@@ -11,8 +12,13 @@ import type {
 export function createMetalbrainFacts({
   wordCaps,
   outputLimit,
+  metalbrain,
   extensions,
 }: Omit<MetalbrainFacts, "fragments"> & {
+  /**
+   * Package shipping metalbrain's own instructions.
+   */
+  metalbrain: MetalbrainPackage;
   /**
    * Active extensions, whose fragments the manifest sources.
    */
@@ -21,6 +27,6 @@ export function createMetalbrainFacts({
   return {
     wordCaps,
     outputLimit,
-    fragments: createFragmentSources(extensions),
+    fragments: createFragmentSources(metalbrain, extensions),
   };
 }

@@ -5,11 +5,8 @@ import {
   formatReferenceMarker,
   getRegisteredTemplates,
 } from "#metalbrain/instructions";
-import {
-  agentsFile,
-  agentsTemplate,
-  endMarker,
-} from "#metalbrain/instructions/constants";
+import { agentsFile, endMarker } from "#metalbrain/instructions/constants";
+import { agentsTemplate } from "#tools/metalbrain/constants";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 import type { Step } from "#project/steps";

@@ -1,6 +1,7 @@
 import {
   agentLoaderEntry,
   agentRuntimeEntry,
+  agentsPackageSource,
   agentsTarget,
   compassFiller,
   instructionEntry,
@@ -32,6 +33,7 @@ export default {
       },
       "agents.instructions": {
         nameScope: "kind",
+        packages: agentsPackageSource,
         entry: instructionEntry,
       },
       "agents.fillers": {

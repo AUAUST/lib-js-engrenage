@@ -3,12 +3,12 @@ import { basename } from "node:path";
 import { values } from "@auaust/toolkit/object";
 
 import { listDataFiles } from "#foundation/data";
-import { resolveMetalbrainRoot, type MetalbrainFacts } from "#metalbrain/facts";
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
 import {
   instructionDirectories,
   metalbrain,
 } from "#metalbrain/instructions/constants";
+import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
   ContributedInstruction,
@@ -79,7 +79,7 @@ export async function createInstructionRegistry({
    */
   contributions: readonly ContributedInstruction[];
 }): Promise<InstructionRegistry> {
-  const root = resolveMetalbrainRoot();
+  const { root } = facts.fragments.metalbrain;
 
   const registered: readonly {
     readonly entry: InstructionEntry;

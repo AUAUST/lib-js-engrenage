@@ -1,16 +1,19 @@
 import { findRunContext } from "@auaust/extendo";
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
-import { isPlainObject } from "@auaust/toolkit";
+import { isPlainObject, isString } from "@auaust/toolkit";
+import { flatMap } from "@auaust/toolkit/array";
 import { assign } from "@auaust/toolkit/object";
 
 import { resolve } from "#foundation/filesystem";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createRawConfigLoader } from "#project/config/factories/createRawConfigLoader.ts";
 import { checkCompatibility } from "#project/config/operations/checkCompatibility.ts";
+import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
+import { loadPackageExtension } from "#project/config/operations/loadPackageExtension.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
 import type { FoundConfig } from "#foundation/config";
-import type { LoadedConfig, RawConfig } from "#project/config/types";
-import type { Directory } from "#types";
+import type { Extension, LoadedConfig, RawConfig } from "#project/config/types";
+import type { Directory, PackageName } from "#types";
 
 const defaultReporter = createConsoleReporter();
 
@@ -51,12 +54,34 @@ async function createConfig(
     warnMissingConfig(root, reporter);
   }
 
-  await checkCompatibility(readExtensions(input, file ?? root));
+  const source = file ?? root;
+
+  const listed = readExtensions(input, source);
+
+  const extensions = flatMap(listed, (option) => {
+    return isString(option) ? [] : [option];
+  });
+
+  await checkCompatibility(extensions);
+
+  const packages = new Map<PackageName, Extension>();
+
+  for (const name of listed.filter((option) => isString(option))) {
+    packages.set(
+      name,
+      await loadPackageExtension(name, {
+        root,
+        source,
+        extensions: [...listBuiltinExtensions(), ...extensions],
+      }),
+    );
+  }
 
   return createProjectConfig({
     root,
     raw: input,
     configFile: file,
+    packages,
     reporter,
   });
 }
@@ -127,7 +152,8 @@ function refresh(root: Directory): void {
  * only when resolved. Memoized per reporter for the roots last used.
  *
  * @throws When the config file exports no object, two config files are present,
- * or an extension is incompatible.
+ * an extension is incompatible, or a listed package is not installed or states
+ * no valid contributions.
  * @stable
  */
 export const loadConfig = assign(load, {

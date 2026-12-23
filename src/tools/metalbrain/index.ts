@@ -71,6 +71,7 @@ export { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentCheck
 export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissingCompass.ts";
 export { reportMissingExtensionRules } from "#tools/metalbrain/operations/reportMissingExtensionRules.ts";
 export { reportSyncedAgentChecks } from "#tools/metalbrain/operations/reportSyncedAgentChecks.ts";
+export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 export { resolveRecordWriteOptions } from "#tools/metalbrain/operations/resolveRecordWriteOptions.ts";
 export { startClaudeRun } from "#tools/metalbrain/operations/startClaudeRun.ts";
 // @end

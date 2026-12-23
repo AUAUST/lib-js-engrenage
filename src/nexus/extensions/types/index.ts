@@ -13,6 +13,7 @@ export type * from "#nexus/extensions/types/HookSlotDeclaration.ts";
 export type * from "#nexus/extensions/types/KindOf.ts";
 export type * from "#nexus/extensions/types/ListSlotDeclaration.ts";
 export type * from "#nexus/extensions/types/OwnedDeclaration.ts";
+export type * from "#nexus/extensions/types/PackageSource.ts";
 export type * from "#nexus/extensions/types/PayloadOf.ts";
 export type * from "#nexus/extensions/types/SlotDeclaration.ts";
 export type * from "#nexus/extensions/types/SlotOf.ts";

@@ -219,6 +219,7 @@ taps:
   - {id: FR-990e2d, at: 2026-12-23T10:05:12Z}
   - {id: FR-98ed18, at: 2026-12-23T10:18:31Z, note: zsh fails grep --include=*.ts unquoted}
   - {id: FR-990e2d, at: 2026-12-23T10:26:01Z, note: new batiment util imported by project/structure}
+  - {id: FR-fdcc37, at: 2026-12-23T10:27:19Z, note: also a quoted shell variable refused in a metalbrain command}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2225,3 +2226,8 @@ entries:
     tried: git stash show -p stash@{0} -- <paths>
     stopped: stash show takes no pathspec; printed the whole diff and read slices
     created: 2026-12-23T09:23:21Z
+  - id: FR-c7e722
+    subject: exsolve hides why a specifier fails
+    tried: telling an unexported path from a missing file by the error code of resolveModulePath
+    stopped: both give ERR_MODULE_NOT_FOUND; one message covers both cases
+    created: 2026-12-23T10:37:27Z

@@ -30,7 +30,6 @@ const boundaries = [
     name: "metalbrain",
     domains: ["metalbrain"],
     imports: [
-      "#constants", // @debt metalbrain reads engrenage's package name from the global constants; its host should give it
       "#foundation/blocks",
       "#foundation/data",
       "#foundation/json",

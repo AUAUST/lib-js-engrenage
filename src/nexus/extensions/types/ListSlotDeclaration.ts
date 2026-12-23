@@ -1,6 +1,7 @@
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import type { EdgeDeclaration } from "#nexus/extensions/types/EdgeDeclaration.ts";
+import type { PackageSource } from "#nexus/extensions/types/PackageSource.ts";
 
 export interface ListSlotDeclaration {
   readonly kind?: "data";
@@ -12,5 +13,10 @@ export interface ListSlotDeclaration {
    * the slot without it.
    */
   readonly nameScope?: string;
+  /**
+   * Opens the slot to listed packages, stating where each states its entries;
+   * only extensions contribute without it.
+   */
+  readonly packages?: PackageSource;
   readonly entry?: StandardSchemaV1;
 }

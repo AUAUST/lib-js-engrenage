@@ -519,7 +519,6 @@ structure:
     - BL-0c5b07
     - BL-74cba0
     - BL-8bc52b
-    - BL-a0120d
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

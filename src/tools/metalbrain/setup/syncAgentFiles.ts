@@ -7,6 +7,7 @@ import {
   getRuleReferences,
   getRuleTemplates,
   getSharedFiles,
+  isOrphanedReference,
   listStaleSkillFiles,
   removeReferenceBlock,
   syncFrontmatter,
@@ -92,7 +93,6 @@ async function removeRuleBlocks(
   }
 }
 
-// @debt finds only rules still registered, gated off by their condition: an extension removed from the config leaves the rules it contributed installed
 async function removeInactiveRules(config: {
   filesystem: Filesystem;
   instructions: InstructionRegistry;
@@ -101,6 +101,12 @@ async function removeInactiveRules(config: {
 
   for (const { entry, active, reference } of config.instructions) {
     if (entry.kind === "rule" && !active) {
+      await removeRuleBlocks(config.filesystem, references, reference);
+    }
+  }
+
+  for (const reference of references.keys()) {
+    if (isOrphanedReference(reference, "rule", config.instructions)) {
       await removeRuleBlocks(config.filesystem, references, reference);
     }
   }

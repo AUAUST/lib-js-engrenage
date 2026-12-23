@@ -1,7 +1,7 @@
 import { posix } from "node:path";
 
-import { engrenage } from "#constants";
 import {
+  isOrphanedReference,
   isSkillFileReference,
   isSupportingReference,
   listReferences,
@@ -21,13 +21,7 @@ import type { SkillDefinition } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";
 import type { Directory } from "#types";
 
-function isEngrenageReference(reference: string): boolean {
-  return [instructionDirectories.skill, instructionDirectories.agent].some(
-    (directory) => {
-      return reference.startsWith(`${engrenage}/${metalbrain}/${directory}/`);
-    },
-  );
-}
+const placedKinds = ["skill", "agent"] as const;
 
 async function removeSupportingFiles(
   filesystem: Filesystem,
@@ -83,10 +77,10 @@ async function moveSkillDirectory(
 }
 
 /**
- * Places the skill directories and agent files of the runtime of each agent of
- * the workspace under the current names of the skill or agents whose reference
- * they hold, and removes those engrenage no longer ships or whose entry is
- * inactive, and the supporting files a skill no longer ships.
+ * Places the skill directories and agent files of each workspace agent's runtime
+ * under the current names of the entries whose reference they hold; removes those
+ * no longer shipped, inactive or of a package registering nothing any more, and
+ * the supporting files a skill no longer ships.
  */
 export async function placeSkillFiles(config: {
   workspace: Workspace;
@@ -108,12 +102,20 @@ export async function placeSkillFiles(config: {
 
   const agents = getAgentDefinitions(config.instructions);
 
+  const { name: metalbrainPackage } = config.fragments.metalbrain;
+
   function findOwned(content: string) {
     return listReferences(content).find((reference) => {
       return (
         definitions.has(reference) ||
         agents.some((agent) => agent.reference === reference) ||
-        isEngrenageReference(reference)
+        placedKinds.some((kind) => {
+          return (
+            reference.startsWith(
+              `${metalbrainPackage}/${metalbrain}/${instructionDirectories[kind]}/`,
+            ) || isOrphanedReference(reference, kind, config.instructions)
+          );
+        })
       );
     });
   }

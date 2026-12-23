@@ -6,6 +6,7 @@ export type {
   FragmentExtension,
   FragmentSources,
   MetalbrainFacts,
+  MetalbrainPackage,
   WordCapKind,
   WordCapMode,
   WordCaps,

@@ -34,6 +34,7 @@ export { createWordCapsFiller } from "#metalbrain/instructions/utils/createWordC
 export { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
 export { formatLoads } from "#metalbrain/instructions/utils/formatLoads.ts";
 export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
+export { isOrphanedReference } from "#metalbrain/instructions/utils/isOrphanedReference.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
 export { listInstructionHints } from "#metalbrain/instructions/utils/listInstructionHints.ts";

@@ -13,10 +13,15 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage, pnpmWorkspaceFile } from "#constants";
-import { metalbrain, readNeeds } from "#metalbrain/instructions/constants";
+import {
+  agentsFile,
+  metalbrain,
+  readNeeds,
+} from "#metalbrain/instructions/constants";
 import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import { gitDirectory } from "#tools/git/constants";
 import type { HookRoots } from "#metalbrain/runtimes";
+import type { PackageSource } from "#nexus/extensions";
 import type { File } from "#types";
 
 /**
@@ -42,6 +47,11 @@ export const compassFiller = "compass";
  * `agents.compass`.
  */
 export const missingCompassTemplate = `${engrenage}/${metalbrain}/templates/compass.md`;
+
+/**
+ * Data file a new project's root instruction file starts from.
+ */
+export const agentsTemplate = `${engrenage}/${metalbrain}/templates/${agentsFile}`;
 
 /**
  * Markers where a hook command, run from any directory, finds the project root.
@@ -74,6 +84,14 @@ export const agentLoaderEntry: StandardSchemaV1 = looseObject({
   name: string(),
   load: function_(),
 });
+
+/**
+ * Where a listed package states its instructions.
+ */
+export const agentsPackageSource = freeze({
+  path: "agents",
+  key: "instructions",
+} as const) satisfies PackageSource;
 
 // @debt restates the `InstructionEntry` port as a schema, typed as StandardSchemaV1 to pass auaust/readonly-constants
 /**

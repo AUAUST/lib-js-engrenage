@@ -2,6 +2,7 @@ import { cache } from "@auaust/toolkit/function";
 
 import { createMetalbrainFacts, type MetalbrainFacts } from "#metalbrain/facts";
 import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
+import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { LoadedConfig } from "#project/config";
 
 async function buildFacts(config: LoadedConfig): Promise<MetalbrainFacts> {
@@ -13,6 +14,7 @@ async function buildFacts(config: LoadedConfig): Promise<MetalbrainFacts> {
   return createMetalbrainFacts({
     wordCaps,
     outputLimit,
+    metalbrain: resolveMetalbrainPackage(),
     extensions,
   });
 }

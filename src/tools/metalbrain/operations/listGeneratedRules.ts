@@ -5,9 +5,9 @@ import { looseObject, string } from "valibot";
 
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
-import { resolveMetalbrainRoot } from "#metalbrain/facts";
 import { rulesDirectory } from "#metalbrain/instructions/constants";
 import { isProjectFile } from "#tools/metalbrain/operations/isProjectFile.ts";
+import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 
@@ -30,7 +30,10 @@ export async function listGeneratedRules(
   )) {
     // @debt a listed extension declaring no root is taken for engrenage's, since nothing says which package registers it
     const manifest = fileURLToPath(
-      new URL("package.json", extension.root ?? resolveMetalbrainRoot()),
+      new URL(
+        "package.json",
+        extension.root ?? resolveMetalbrainPackage().root,
+      ),
     );
 
     const contributor = (await isProjectFile(root, manifest))

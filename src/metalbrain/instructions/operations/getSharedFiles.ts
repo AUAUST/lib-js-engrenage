@@ -11,8 +11,8 @@ import {
 import type { FragmentSources } from "#metalbrain/facts";
 
 /**
- * The supporting files several skills share, shipped by engrenage and the given
- * fragment sources under `metalbrain/shared/`, sorted by file name.
+ * The supporting files several skills share, shipped by the given fragment
+ * sources under `metalbrain/shared/`, sorted by file name.
  *
  * @throws {Error} Two origins ship a shared file of the same name.
  */
