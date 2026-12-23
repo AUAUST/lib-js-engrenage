@@ -1,5 +1,5 @@
 import { defineEffectConvention } from "#tools/eslint/operations/defineEffectConvention.ts";
-import type { EffectCharge } from "#tools/eslint/effects";
+import type { EffectCharge } from "#batiment/typescript";
 
 const moduleStates: ReadonlySet<string> = new Set([
   "unit-private",

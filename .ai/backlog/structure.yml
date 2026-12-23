@@ -513,7 +513,7 @@ entries:
   - id: BL-7811a1
     title: Pure higher-order helpers may sit in operations/ instead of utils/
     sites:
-      - src/tools/eslint/effects/operations/chargeThrough.ts
+      - src/batiment/typescript/effects/operations/chargeThrough.ts
     want: each pure higher-order helper in operations/ moved to utils/
     leads:
       - chargeAccesses linted confined once in utils (#1238 work, 2026-12-10); chargeThrough may also be confined

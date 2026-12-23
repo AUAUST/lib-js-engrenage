@@ -1,6 +1,6 @@
 import { defaultEffectLevels } from "#batiment/effects/constants";
 import { defineEffectConvention } from "#tools/eslint/operations/defineEffectConvention.ts";
-import type { EffectCharge, EffectDeclaration } from "#tools/eslint/effects";
+import type { EffectCharge, EffectDeclaration } from "#batiment/typescript";
 
 /**
  * @provisional Points code consumers run by importing it to an

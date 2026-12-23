@@ -66,7 +66,7 @@ entries:
   - id: BL-a132ac
     title: Toolkit could offer a map-append-to-list helper
     sites:
-      - src/tools/eslint/effects/utils/appendEntry.ts
+      - src/batiment/typescript/effects/utils/appendEntry.ts
     why: Effect charges are grouped by runner with a local appendEntry.
     want: A toolkit helper appending to a Map entry holding a list.
     facts:

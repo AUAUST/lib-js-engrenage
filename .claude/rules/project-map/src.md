@@ -18,7 +18,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ roles  Declare role contracts.
 │  ├─ scopes  Build the scope tree: the root workspace, the workspaces in it and the IDs of their namespaces; declare namespace kinds, their relations and the namespace and domain declarations structuring them.
 │  ├─ structure  The structure model a walk yields: its nodes, roles and boundaries, its metafiles merged over declarations, and the checks and renderings of its report.
-│  └─ typescript  Batiment's TypeScript extension: the TypeScript and JavaScript languages, the options TypeScript is selected with, the export style of roles, how a root entry re-exports a role or a domain, the package subpaths of domains and roles and the reader of both languages' imports, over batiment's public surface only.
+│  └─ typescript{effects}  Batiment's TypeScript extension: the TypeScript and JavaScript languages, the options TypeScript is selected with, the export style of roles, how a root entry re-exports a role or a domain, the package subpaths of domains and roles and the reader of both languages' imports, over batiment's public surface only.
+│     └─ effects  What effects mean for TypeScript and JavaScript modules: ranks of modules by import specifier, over the table a host ships, and the charges a file's syntax and types make.
 ├─ foundation/  #foundation/…  Primitives without project knowledge.
 │  ├─ accessors  Compute an object's fields once, each on its first read.
 │  ├─ blocks  Mark blocks in a text and fill their content.
@@ -90,8 +91,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ changesets*{changelog* migrations}  Configure release versioning and changelogs.
 │  │  ├─ changelog*  Engrenage's changelog format: render changesets' release lines in it and parse the changeset summaries and changelogs written in it.
 │  │  └─ migrations  List the migration notes between two versions of a package from its installed changelog, and show engrenage's after sync upgrades it.
-│  ├─ eslint*{effects roles*}  Configure lint rules and project-aware checks.
-│  │  ├─ effects  The ECMAScript application of the effects model: turning syntax into effect charges.
+│  ├─ eslint*{roles*}  Configure lint rules and project-aware checks.
 │  │  └─ roles*  Role presets with their own lint rules, and those rules' loaders by role name, loadable without ESLint.
 │  ├─ extendo  Engrenage's wrapper around `@auaust/extendo`: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
 │  ├─ git*  Configure Git conventions and repository files.

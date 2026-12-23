@@ -83,6 +83,7 @@ taps:
   - {id: IL-b7fceb, at: 2026-12-23T16:26:22Z, note: reading issues through gh}
   - {id: IL-b7ed25, at: 2026-12-23T18:44:34Z, note: GitHub issue read through gh}
   - {id: IL-9ec1ee, at: 2026-12-23T18:44:36Z, note: unquoted glob arguments in zsh}
+  - {id: IL-b7ed25, at: 2026-12-23T19:00:27Z, note: reading an issue with gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

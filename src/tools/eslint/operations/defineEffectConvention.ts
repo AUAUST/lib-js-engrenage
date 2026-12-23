@@ -1,8 +1,5 @@
 import type { Rule } from "eslint";
 
-import { assemble } from "@auaust/toolkit/array";
-import { getOwn } from "@auaust/toolkit/object";
-
 import {
   chargeEffect,
   type EffectCeilings,
@@ -12,7 +9,8 @@ import {
   collectEffectCharges,
   type EffectCharge,
   type EffectDeclaration,
-} from "#tools/eslint/effects";
+} from "#batiment/typescript";
+import { createEffectHost } from "#tools/eslint/adapters/createEffectHost.ts";
 import { defineConvention } from "#tools/eslint/utils/defineConvention.ts";
 import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
 import type { Convention } from "#tools/eslint/ports";
@@ -76,6 +74,13 @@ export function defineEffectConvention({
       tool: "build.tool",
     },
     rule: ({ entities, effects, docs, globals, execution, tool }, { root }) => {
+      const host = createEffectHost({
+        tags: docs.tags,
+        globals,
+        execution,
+        tool,
+      });
+
       return defineStructureRule({
         entities,
         hasSuggestions,
@@ -135,34 +140,13 @@ export function defineEffectConvention({
             bound,
           });
 
-          const host = environment === undefined
-            ? undefined
-            : getOwn(globals, environment);
-
-          const executed = environment === undefined
-            ? undefined
-            : getOwn(execution, environment);
-
-          const bundler = executed?.bundled === true && tool !== false
-            ? tool
-            : undefined;
-
-          const replaced = executed?.globals === undefined
-            ? undefined
-            : bundler?.globals?.[executed.globals];
-
           // @debt each effect convention collects the file's charges anew, so linting a file with both runs the collector twice
           return collectEffectCharges({
             context,
             entities,
             effects,
-            erased: bundler?.imports ?? {},
-            tags: docs.tags,
-            globals: assemble(
-              replaced !== undefined && [replaced],
-              host?.ranks,
-            ),
-            aliases: host?.aliases ?? [],
+            host,
+            environment,
             root,
             charge,
             declare(found) {

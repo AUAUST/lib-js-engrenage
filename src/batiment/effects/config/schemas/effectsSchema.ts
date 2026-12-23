@@ -2,7 +2,6 @@ import { string } from "valibot";
 
 import { effectGlobalsSchema } from "#batiment/effects/config/schemas/effectGlobalsSchema.ts";
 import { effectLevelsSchema } from "#batiment/effects/config/schemas/effectLevelsSchema.ts";
-import { effectRanksSchema } from "#batiment/effects/config/schemas/effectRanksSchema.ts";
 import { declare, declareObject, unset } from "#foundation/options";
 
 export const effectsSchema = declareObject(
@@ -13,18 +12,10 @@ export const effectsSchema = declareObject(
         "`pure`, `printing`, `confined`, `observing`, `effectful`",
       ),
     }),
-    // @debt the `modules` ranks, keyed by import specifier and ranking exports, describe JavaScript modules, unlike the level scale and the role ceilings, until the language port splits them out (#740, #684)
-    modules: declare(effectRanksSchema, {
-      merge: { kind: "tree" },
-      description: "Levels of external modules, as a record of specifier glob to entry. A `node:` key also ranks its bare specifier. An entry is a level or `{ level, evaluation?, symbols?: { [memberPath]: level } }`, each member path an export name followed by the dotted members below it; `symbols.default` ranks the default export. An export or a member below it takes the level of the longest member path starting it that an entry lists in `symbols`, the first entry listing it winning, configured entries before the shipped table, else the level of the first entry matching its module, an exact specifier before any glob, else `fallback.packages`. A member invoked through a namespace import takes its export's level. A module evaluates at the `evaluation` of the first entry stating one, configured entries before the shipped table, else at the purest level; a module nothing ranks evaluates at `fallback.packages`.",
-      optional: unset("none, so only the shipped table applies"),
-    }),
     globals: declare(effectGlobalsSchema, {
       merge: { kind: "tree" },
-      description: "Levels of globals, as a record of a global's name or dotted member path to entry, ranked before the bundler's and the host's tables. An entry is a level, `{ level, symbols?: { [memberPath]: level } }`, or `{ unit, member? }` standing for a module entry or a member of it. A member path takes the level of the longest key or `symbols` member path starting it.",
-      optional: unset(
-        "none, so only the bundler's and the shipped tables apply",
-      ),
+      description: "Levels of globals, as a record of a global's name or dotted member path to entry, ranked before the tables the host ships. An entry is a level, `{ level, symbols?: { [memberPath]: level } }`, or `{ unit, member? }` standing for a unit's entry or a member of it. A member path takes the level of the longest key or `symbols` member path starting it.",
+      optional: unset("none, so only the tables the host ships apply"),
     }),
     fallback: declareObject(
       {
@@ -35,18 +26,18 @@ export const effectsSchema = declareObject(
           ),
         }),
         packages: declare(string(), {
-          description: "Level of what a package declares that nothing else ranks: an external module.",
-          optional: unset("none, so unranked external modules are unchecked"),
+          description: "Level of what a package declares that nothing else ranks: an external unit.",
+          optional: unset("none, so unranked external units are unchecked"),
         }),
       },
       {
-        description: "Levels of what nothing else ranks, by who declares it. A global TypeScript's libraries or a package declares takes neither.",
+        description: "Levels of what nothing else ranks, by who declares it. A global the language's own libraries or a package declares takes neither.",
         optional: true,
       },
     ),
   },
   {
-    description: "Effect levels of roles and of the external modules and globals they use, shared by every environment.",
+    description: "Effect levels of roles and of the globals they use, shared by every environment.",
     optional: true,
   },
 );

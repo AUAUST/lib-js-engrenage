@@ -8,6 +8,7 @@ taps:
   - {id: BL-06830b, at: 2026-12-23T08:11:47Z, note: "lazyLoading.test.src.ts failed only under gate --all: #1326 made the ESLint definer load tools/git, and commit gates skipped it"}
   - {id: BL-06830b, at: 2026-12-23T13:05:08Z, note: worktree gate passed with a new default role while tests/src/tools/agents/projectMap.test.ts failed}
   - {id: BL-0dfc57, at: 2026-12-23T17:43:37Z, note: "extendo 0.2.0 adds defer(cleanup), awaited on a first signal: it could replace the signal listeners of withProcessLock inside a run"}
+  - {id: BL-06830b, at: 2026-12-23T19:13:55Z, note: "ignoreDirective.test.src.ts failed from 80ae194e6 to its fix with #1357: the gates of 80ae194e6 and 6754d69c8 did not select it"}
 entries:
   - id: BL-a5cebb
     title: Gate checks leave unchecked paths

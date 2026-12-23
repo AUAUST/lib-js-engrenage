@@ -8,6 +8,7 @@ taps:
   - {id: BL-1ef275, at: 2026-12-23T11:21:30Z, note: "a new export of an existing barrel, imported by a config section, also blocks sync until added by hand"}
   - {id: BL-e533a4, at: 2026-12-23T11:59:38Z, note: "Open choice: an opt-in per workspace, inward surface for the tests kind, or a separate helpers kind; #732 Decision 9 wants the access"}
   - {id: BL-1ef275, at: 2026-12-23T15:08:21Z, note: "Each new role alias of the domain (constants, types) fails too, and the metalbrain tool-use hooks fail to load meanwhile; seeding package.json imports by hand got past"}
+  - {id: BL-1ef275, at: 2026-12-23T18:59:22Z, note: "moving a domain also blocks sync: its new barrel must be written by hand before importers resolve"}
 entries:
   - id: BL-b3b18e
     title: Built-in `generate` targets run before extension ones, so one sync does not settle extension-generated domains

@@ -30,6 +30,7 @@ const boundaries = [
     name: "batiment/typescript",
     domains: ["batiment/typescript"],
     imports: [
+      "#batiment/effects",
       "#batiment/files",
       "#batiment/languages",
       "#batiment/report",
@@ -38,6 +39,7 @@ const boundaries = [
       "#foundation/options",
       "#types",
       "@auaust/toolkit",
+      "eslint",
       "node:path",
       "typescript",
       "valibot",
