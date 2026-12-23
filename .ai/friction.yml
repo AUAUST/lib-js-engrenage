@@ -222,6 +222,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-23T10:27:19Z, note: also a quoted shell variable refused in a metalbrain command}
   - {id: FR-b4501d, at: 2026-12-23T10:43:28Z, note: unquoted glob in a shell argument}
   - {id: FR-98ed18, at: 2026-12-23T10:58:51Z, note: zsh glob in grep --include}
+  - {id: FR-4c68c6, at: 2026-12-23T11:31:16Z, note: shell commands refused by hooks}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

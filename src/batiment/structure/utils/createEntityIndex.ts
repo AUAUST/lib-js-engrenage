@@ -247,19 +247,18 @@ export function createEntityIndex({
     const lineages = listDirectoryLineages(namespace);
 
     for (const { directory, node, lineage } of lineages) {
+      const base = createStructureEntity(name, directory, scope.key);
+
       const entity: Entity = freeze({
-        ...createStructureEntity(name, directory, scope.key),
+        ...base,
         kind: node.kind,
         group: tree.group === true,
         lineage,
-        location: extendRoleLocation(
-          createStructureEntity(name, directory, scope.key).location,
-          {
-            kind: "namespace",
-            name: posix.basename(directory),
-            path: directory,
-          },
-        ),
+        location: extendRoleLocation(base.location, {
+          kind: "namespace",
+          name: posix.basename(directory),
+          path: directory,
+        }),
       });
 
       register(directory, {

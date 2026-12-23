@@ -548,3 +548,8 @@ entries:
     happened: read every reviewed file before editing; the thoroughness limit came with five decided fixes unapplied
     expected: apply each decided fix per domain before reading the next
     created: 2026-12-23T09:50:55Z
+  - id: IL-9a9d52
+    subject: clone check before reductions
+    happened: a merger ran jscpd:new only after its reductions
+    expected: run before and after them
+    created: 2026-12-23T11:31:05Z

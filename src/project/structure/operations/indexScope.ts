@@ -36,6 +36,7 @@ export async function indexScope(
     context.walk(scope.dir),
     resolveTestPatterns(scoped),
     scoped.resolve("environmentRoles"),
+    // @debt `aliases.scopes` resolves the same aliases again when both keys are read, since only the tree-wide record is memoized
     resolveScopeAliases(config, scope),
     scoped.resolve("packageJson"),
     // @debt a workspace's build output reads as files outside its namespaces, since `build.outDir` resolves for the root alone
@@ -52,6 +53,7 @@ export async function indexScope(
         ([name, { rootFiles }]) => [name, rootFiles] as const,
       ),
     ),
+    // @debt a workspace directory that only a root placement encloses gets that placement's environment, of which its own scope has no instance
     environments: environments.placements,
     roles,
     testPatterns,

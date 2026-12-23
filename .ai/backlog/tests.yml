@@ -149,3 +149,10 @@ entries:
     why: "#1315's Done when asks every test answering for a program to use extendo's double; these predate it"
     want: The three use fakeExecutables and stubUv is gone; tests checking what a started program receives may keep a real script
     created: 2026-12-23T02:22:42Z
+  - id: BL-89522e
+    title: Unlisting one package keeping the shared files of others beside a common skill is untested
+    sites:
+      - src/metalbrain/runtimes/operations/placeSkillFiles.ts
+    why: Fixed in 98a0aef6f without a regression test
+    done: A test unlists one of two packages sharing a skill directory and finds the other files kept
+    created: 2026-12-23T11:31:18Z

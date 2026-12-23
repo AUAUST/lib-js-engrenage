@@ -69,36 +69,24 @@ export function defineEffectConvention({
     severity,
     sections: {
       entities: "entities",
-      roles: "environmentRoles",
+      effects: "effects",
       docs: "docs",
       globals: "environments.globals",
       execution: "environments.execution",
       tool: "build.tool",
     },
-    rule: ({ entities, roles, docs, globals, execution, tool }, { root }) => {
+    rule: ({ entities, effects, docs, globals, execution, tool }, { root }) => {
       return defineStructureRule({
         entities,
         hasSuggestions,
         description,
         messages,
         /** @effectful */
-        create(
-          context,
-          { namespace, role, effects: ceilings, environment, contract },
-        ) {
-          const environmentRoles = namespace === undefined
-            ? undefined
-            : getOwn(roles, namespace);
-
-          if (
-            environmentRoles === undefined ||
-            role === undefined ||
-            ceilings === undefined
-          ) {
+        create(context, { role, effects: ceilings, environment, contract }) {
+          if (role === undefined || ceilings === undefined) {
             return {};
           }
 
-          const { effects } = environmentRoles;
           const unitCeilings = ceilings;
           const { levels } = effects;
 

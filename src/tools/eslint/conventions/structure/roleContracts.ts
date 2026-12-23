@@ -34,15 +34,8 @@ export default defineConvention({
         accepts: "The role {{role}} accepts only {{accepts}}; move this file out.",
         strict: "The strict role {{role}} accepts at its root only {{accepts}}; rename this file or move it into a nested role's directory.",
       },
-      create(context, { namespace, kind, role, contract, path, fileRole }) {
-        if (
-          namespace === "data" ||
-          namespace === "dist" ||
-          namespace === undefined ||
-          kind !== "role" ||
-          role === undefined ||
-          contract === undefined
-        ) {
+      create(context, { kind, role, contract, path, fileRole }) {
+        if (kind !== "role" || role === undefined || contract === undefined) {
           return {};
         }
 

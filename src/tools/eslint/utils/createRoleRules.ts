@@ -43,16 +43,13 @@ export async function createRoleRules(
       create(context) {
         const entity = entities.entityOf(context.filename);
 
+        const namespace = entities.structureOf(context.filename);
+
         if (
-          entity?.namespace === undefined ||
-          entity.fileRole === indexRoleName
+          entity === undefined ||
+          entity.fileRole === indexRoleName ||
+          namespace === undefined
         ) {
-          return {};
-        }
-
-        const environment = entities.structureOf(context.filename);
-
-        if (environment === undefined) {
           return {};
         }
 
@@ -64,8 +61,8 @@ export async function createRoleRules(
           context,
           entity,
           {
-            indexFile: environment.indexFile,
-            entryFile: environment.entryFile,
+            indexFile: namespace.indexFile,
+            entryFile: namespace.entryFile,
           },
           {
             entityOf: entities.entityOf,

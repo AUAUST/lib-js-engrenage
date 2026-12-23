@@ -323,6 +323,25 @@ describe("workspaces", () => {
     ]);
   });
 
+  test("judges the effects of a workspace's modules by their role", async () => {
+    const file = "extensions/action-b/src/cart/utils/total.ts";
+
+    const { lint } = await createProjectLinter(
+      config,
+      {
+        ...files,
+        "extensions/action-b/src/cart/index.ts": "export {};\n",
+        "extensions/action-b/src/cart/operations/load.ts": "export function load() {}\n",
+        [file]: 'import { load } from "../operations/load.ts";\n\nexport function total() {\n  load();\n}\n',
+      },
+      {
+        typeAware: true,
+      },
+    );
+
+    expect(await lint(file, "auaust/import-effects")).not.toEqual([]);
+  });
+
   describe("from a workspace into another scope", () => {
     const declaring = {
       ...files,
