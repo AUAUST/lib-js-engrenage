@@ -10,6 +10,7 @@ taps:
   - {id: BL-0dfc57, at: 2026-12-23T17:43:37Z, note: "extendo 0.2.0 adds defer(cleanup), awaited on a first signal: it could replace the signal listeners of withProcessLock inside a run"}
   - {id: BL-06830b, at: 2026-12-23T19:13:55Z, note: "ignoreDirective.test.src.ts failed from 80ae194e6 to its fix with #1357: the gates of 80ae194e6 and 6754d69c8 did not select it"}
   - {id: BL-06830b, at: 2026-12-23T22:02:55Z, note: "worktree gate passed after a message change in importEffects.ts while tests/src/tools/eslint/importEffects.test.ts failed (#1310, 2026-12-23)"}
+  - {id: BL-06830b, at: 2026-12-23T23:33:54Z, note: "rules.test.src.ts fails on 4cb3ec0b9 under gate --all, landed through the commit gate (2026-12-24)"}
 entries:
   - id: BL-a5cebb
     title: Gate checks leave unchecked paths

@@ -18,6 +18,7 @@ taps:
   - {id: BL-adfd1d, at: 2026-12-23T19:49:07Z, note: structure.test.ts git-ignored files case and lazyLoading eslint definer time out at 5s in 3 of 7 runs of four suites}
   - {id: BL-adfd1d, at: 2026-12-23T19:56:36Z, note: "Three alternating runs of nexus, batiment, eslint and project tests at 0c1510b0f and 20c180d6e plus reductions take alike; a dozen tests reach 3 to 7 s against their 5 s limit in both"}
   - {id: BL-adfd1d, at: 2026-12-23T23:12:11Z, note: "pnpm build failed once in its dist tests at #1360, 376 passed on an immediate rerun; the failing test was not captured"}
+  - {id: BL-adfd1d, at: 2026-12-23T23:33:51Z, note: "2026-12-24 load 80: 5 tests of gate --all and 1 dist test timed out at 5 s; all pass alone"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps

@@ -263,6 +263,7 @@ taps:
   - {id: FR-b551a3, at: 2026-12-23T22:47:06Z, note: zsh expands an unquoted word starting with an equals sign}
   - {id: FR-98ed18, at: 2026-12-23T23:04:33Z, note: "git and plain grep, twice in one call"}
   - {id: FR-3723a9, at: 2026-12-23T23:04:36Z, note: a consent quoting its full question takes 32 of the 40 words}
+  - {id: FR-98ed18, at: 2026-12-23T23:32:32Z, note: unquoted glob in a grep option refused by zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

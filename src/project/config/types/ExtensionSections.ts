@@ -1,6 +1,5 @@
 import type { Lazy } from "#foundation/modules";
 import type { Section } from "#foundation/options";
-import type { Extension } from "#project/config/types/Extension.ts";
 
 /**
  * The resolved section of each config key `E` owns, by key; empty for an
@@ -8,7 +7,7 @@ import type { Extension } from "#project/config/types/Extension.ts";
  *
  * @stable
  */
-export type ExtensionSections<E extends Extension> = E extends {
+export type ExtensionSections<E> = E extends {
   readonly owns: { readonly keys: infer Keys };
 }
   ? {

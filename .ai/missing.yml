@@ -193,3 +193,8 @@ entries:
     need: project map renderers quote values as inline code, comma-separated
     instead: each renderer keeps its own code and list helpers, such as renderProjectMap.ts and describeForeignNamespaces.ts
     created: 2026-12-23T14:11:50Z
+  - id: MI-b73b4f
+    subject: trial of the packed package in a project
+    need: telling whether a release works in Interscript before publishing
+    instead: packed the build into a scratch copy of Interscript by hand, .ai/reports/analyser-release-readiness.md
+    created: 2026-12-23T23:16:15Z

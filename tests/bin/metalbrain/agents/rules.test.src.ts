@@ -5,6 +5,7 @@ import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 import { defineProperty, ownDescriptor } from "@auaust/toolkit/object";
 
+import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -37,43 +38,49 @@ function createProject(files: Record<string, string> = {}) {
 }
 
 describe("agents rules", () => {
-  test("installs by name and preserves existing files", async () => {
-    const project = createProject();
+  test(
+    "installs by name and preserves existing files",
+    { timeout: workflowTimeout },
+    async () => {
+      const project = createProject();
 
-    await runDefinition(rules, "add", "code-style");
+      await runDefinition(rules, "add", "code-style");
 
-    const installed = project.read(".claude/rules/code-style.md");
+      const installed = project.read(".claude/rules/code-style.md");
 
-    expect(installed).toContain(
-      "@reference @auaust/engrenage/metalbrain/rules/code-style.md",
-    );
+      expect(installed).toContain(
+        "@reference @auaust/engrenage/metalbrain/rules/code-style.md",
+      );
 
-    expect(installed).toContain('"**/*.ts"');
-    expect(installed).not.toContain("category:");
+      expect(installed).toContain('"**/*.ts"');
+      expect(installed).not.toContain("category:");
 
-    expect(project.read("AGENTS.md")).toBe("# Project instructions\n");
+      expect(project.read("AGENTS.md")).toBe("# Project instructions\n");
 
-    project.write(
-      ".claude/rules/code-style.md",
-      `${installed}\nProject note.\n`,
-    );
+      project.write(
+        ".claude/rules/code-style.md",
+        `${installed}\nProject note.\n`,
+      );
 
-    await runDefinition(rules, "add", "code-style");
+      await runDefinition(rules, "add", "code-style");
 
-    expect(project.read(".claude/rules/code-style.md")).toBe(
-      `${installed}\nProject note.\n`,
-    );
+      expect(project.read(".claude/rules/code-style.md")).toBe(
+        `${installed}\nProject note.\n`,
+      );
 
-    await expect(runDefinition(rules, "add", "unknown")).rejects.toThrow(
-      "Unknown agent rule",
-    );
+      await expect(runDefinition(rules, "add", "unknown")).rejects.toThrow(
+        "Unknown agent rule",
+      );
 
-    expect(existsSync(project.resolve(".claude/rules/unknown.md"))).toBe(false);
+      expect(existsSync(project.resolve(".claude/rules/unknown.md"))).toBe(
+        false,
+      );
 
-    await expect(runDefinition(rules, "add", "no-attribution")).rejects.toThrow(
-      "agents.attribution",
-    );
-  });
+      await expect(
+        runDefinition(rules, "add", "no-attribution"),
+      ).rejects.toThrow("agents.attribution");
+    },
+  );
 
   test("offers only missing rules, including non-default choices, and detects renamed references", async () => {
     const project = createProject({
@@ -106,11 +113,11 @@ describe("agents rules", () => {
           "git",
           "word-caps",
           "issues",
-          "structure",
-          "typescript",
           "agent-records",
           "debt",
           "tests",
+          "structure",
+          "typescript",
         ],
         options: [
           expect.objectContaining({
@@ -126,22 +133,22 @@ describe("agents rules", () => {
             value: "backlog",
           }),
           expect.objectContaining({
-            value: "structure",
-          }),
-          expect.objectContaining({
-            value: "typescript",
-          }),
-          expect.objectContaining({
             value: "agent-records",
           }),
           expect.objectContaining({
             value: "debt",
           }),
           expect.objectContaining({
-            value: "prefer-toolkit",
+            value: "tests",
           }),
           expect.objectContaining({
-            value: "tests",
+            value: "structure",
+          }),
+          expect.objectContaining({
+            value: "typescript",
+          }),
+          expect.objectContaining({
+            value: "prefer-toolkit",
           }),
         ],
       }),

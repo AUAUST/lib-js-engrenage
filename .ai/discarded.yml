@@ -1251,3 +1251,10 @@ entries:
     need: type library names in the extensions option
     reason: the option type then references itself through the builtins; generated the union in codegen config instead
     created: 2026-12-23T18:00:43Z
+  - id: DS-dcb079
+    subject: ESLint, Vite, Vitest and tsdown configuration in `.config`
+    need: Every tool configuration in one directory
+    reason: Direct runs and editors would fail or ignore the file
+    facts:
+      - "ESLint 10.13.0, Vite 8.3.5, Vitest 5.0.5 and tsdown 0.23.7 never look in `.config`, only taking `--config`. Source: their installed code."
+    created: 2026-12-23T23:38:42Z
