@@ -1,7 +1,116 @@
+import { boundaryImports } from "#tooling/eslint";
 import { defineEslintConfig } from "#tools/eslint";
 
 const markdownPattern = String.raw`/^\^(---|#+ |#\{\d)|\(\?=#+ |\x60{3}|~{3}|[\x60~]\\?\{3/`;
 const regexpCall = `:matches(NewExpression, CallExpression)[callee.name="RegExp"]`;
+
+const boundaries = [
+  {
+    name: "batiment",
+    domains: ["batiment"],
+    imports: [
+      "#foundation/json",
+      "#foundation/options",
+      "#nexus/extensions",
+      "#types",
+      "@auaust/extendo/reports",
+      "@auaust/toolkit",
+      "@standard-schema/spec",
+      "minimatch",
+      "node:path",
+      "node:util",
+      "valibot",
+    ],
+  },
+  {
+    name: "metalbrain",
+    domains: ["metalbrain"],
+    imports: [
+      "#constants", // @debt metalbrain reads engrenage's package name from the global constants; its host should give it
+      "#foundation/blocks",
+      "#foundation/data",
+      "#foundation/json",
+      "#foundation/markdown",
+      "#foundation/matching",
+      "#foundation/modules",
+      "#foundation/options",
+      "#foundation/references",
+      "#foundation/shell",
+      "#foundation/thrown",
+      "#nexus/extensions",
+      "#types",
+      "@auaust/extendo/executables",
+      "@auaust/extendo/reports",
+      "@auaust/toolkit",
+      "exsolve",
+      "node:crypto",
+      "node:fs",
+      "node:module",
+      "node:path",
+      "node:readline",
+      "node:url",
+      "node:util",
+      "valibot",
+      "yaml",
+    ],
+  },
+  {
+    name: "grammaire",
+    domains: [
+      "foundation/blocks",
+      "foundation/comments",
+      "foundation/json",
+      "foundation/markdown",
+      "foundation/shell",
+      "foundation/toml",
+    ],
+    imports: [
+      "#foundation/thrown",
+      "#types",
+      "@auaust/toolkit",
+      "confbox/toml",
+      "jsonc-parser",
+      "mdast-util-from-markdown",
+      "mdast-util-frontmatter",
+      "mdast-util-gfm-table",
+      "micromark-extension-frontmatter",
+      "micromark-extension-gfm-table",
+      "node:module",
+      "node:util",
+      "sh-syntax",
+      "valibot",
+    ],
+  },
+  {
+    name: "foundation/filesystem",
+    domains: ["foundation/filesystem"],
+    imports: [
+      "#types",
+      "@auaust/toolkit",
+      "node:crypto",
+      "node:fs",
+      "node:path",
+      "node:url",
+    ],
+  },
+  {
+    name: "nexus",
+    domains: ["nexus", "foundation/config", "foundation/options"],
+    imports: [
+      "#foundation/modules",
+      "#foundation/thrown",
+      "#types",
+      "@auaust/toolkit",
+      "@standard-schema/spec",
+      "c12",
+      "node:crypto",
+      "node:fs/promises",
+      "node:path",
+      "node:url",
+      "valibot",
+    ],
+  },
+];
 
 export default defineEslintConfig.at(import.meta.url)(
   {
@@ -45,4 +154,23 @@ export default defineEslintConfig.at(import.meta.url)(
       ],
     },
   },
+  boundaries.map(({ name, domains, imports }) => {
+    return {
+      files: domains.map((domain) => `src/${domain}/**/*.ts`),
+      plugins: {
+        tooling: {
+          rules: { "boundary-imports": boundaryImports },
+        },
+      },
+      rules: {
+        "tooling/boundary-imports": [
+          "error",
+          {
+            boundary: name,
+            imports: [...domains.map((domain) => `#${domain}`), ...imports],
+          },
+        ],
+      },
+    };
+  }),
 );

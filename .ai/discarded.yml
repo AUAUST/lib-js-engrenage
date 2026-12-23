@@ -1241,3 +1241,8 @@ entries:
     facts:
       - "tach map prints a JSON file dependency map; its documented check options hold no JSON output; source: docs.gauge.sh/usage/commands, 2026-12-22"
     created: 2026-12-22T20:48:17Z
+  - id: DS-44aefe
+    subject: standing-read marker argument on @skill-file and @shared-file
+    need: know which documents a role always reads (#1317)
+    reason: cannot name path rules no text links, and extends the marker language typed sections replace; entry field instead
+    created: 2026-12-23T01:01:06Z

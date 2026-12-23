@@ -196,6 +196,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T00:28:05Z, note: unquoted glob in zsh}
   - {id: FR-2ff10d, at: 2026-12-23T00:39:52Z, note: engrenage sync cannot load after a module move}
   - {id: FR-98ed18, at: 2026-12-23T00:39:55Z, note: unquoted --include glob under zsh}
+  - {id: FR-4c68c6, at: 2026-12-23T01:02:00Z}
+  - {id: FR-98ed18, at: 2026-12-23T01:03:30Z, note: zsh expands an unquoted glob in an option value}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2112,3 +2114,23 @@ entries:
     tried: backlog update --sites with shell-computed line numbers
     stopped: hook refused the whole command; reran with literal values
     created: 2026-12-23T00:27:44Z
+  - id: FR-2af10d
+    subject: issue read through gh
+    tried: gh issue view to read a planning issue
+    stopped: hook refuses it; used planning issue read
+    created: 2026-12-23T00:41:17Z
+  - id: FR-4489d1
+    subject: zsh expands a word starting with =
+    tried: echo ===== as an output separator
+    stopped: hook refused the command; dropped the separator
+    created: 2026-12-23T00:41:20Z
+  - id: FR-57d24c
+    subject: new repository ESLint rule breaks sync until its barrel lists it
+    tried: engrenage sync to regenerate the tooling/eslint barrel after eslint.config.ts imports the rule
+    stopped: sync loads eslint.config.ts, which fails on the missing export; wrote the barrel line by hand first
+    created: 2026-12-23T01:02:27Z
+  - id: FR-4f3361
+    subject: eslint run without engrenage
+    tried: pnpm exec eslint --print-config
+    stopped: config loading crashes on a circular import in listTypescriptExtensions; pnpm engrenage eslint works
+    created: 2026-12-23T01:02:30Z
