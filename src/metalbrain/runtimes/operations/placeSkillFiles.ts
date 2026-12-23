@@ -5,24 +5,25 @@ import {
   isSkillFileReference,
   isSupportingReference,
   listReferences,
+  readInstructionPath,
+  readPackageName,
   removeFileBlocks,
   type InstructionRegistry,
 } from "#metalbrain/instructions";
-import {
-  instructionDirectories,
-  metalbrain,
-} from "#metalbrain/instructions/constants";
+import { instructionDirectories } from "#metalbrain/instructions/constants";
 import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
-import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { SkillDefinition } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";
 import type { Directory } from "#types";
 
-const placedKinds = ["skill", "agent"] as const;
+const placedDirectories: ReadonlySet<string> = new Set([
+  instructionDirectories.skill,
+  instructionDirectories.agent,
+]);
 
 async function removeDirectoryBlocks(
   filesystem: Filesystem,
@@ -75,7 +76,6 @@ async function moveSkillDirectory(
  */
 export async function placeSkillFiles(config: {
   workspace: Workspace;
-  fragments: FragmentSources;
   instructions: InstructionRegistry;
   runtimes: readonly AgentRuntime[];
 }) {
@@ -93,10 +93,22 @@ export async function placeSkillFiles(config: {
 
   const agents = getAgentDefinitions(config.instructions);
 
-  const { name: metalbrainPackage } = config.fragments.metalbrain;
+  const packages = new Set(
+    config.instructions.map(({ reference }) => readPackageName(reference)),
+  );
 
   function isOrphaned(reference: string) {
     return isOrphanedReference(reference, config.instructions);
+  }
+
+  function isPlaced(reference: string) {
+    const path = readInstructionPath(reference);
+
+    return (
+      path !== undefined &&
+      placedDirectories.has(posix.dirname(path)) &&
+      packages.has(readPackageName(reference))
+    );
   }
 
   function findOwned(content: string) {
@@ -104,11 +116,7 @@ export async function placeSkillFiles(config: {
       return (
         definitions.has(reference) ||
         agents.some((agent) => agent.reference === reference) ||
-        placedKinds.some((kind) => {
-          return reference.startsWith(
-            `${metalbrainPackage}/${metalbrain}/${instructionDirectories[kind]}/`,
-          );
-        })
+        isPlaced(reference)
       );
     });
   }

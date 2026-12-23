@@ -257,6 +257,7 @@ taps:
   - {id: FR-1da0ed, at: 2026-12-23T21:41:03Z, note: backlog relocate with two stale sites}
   - {id: FR-98ed18, at: 2026-12-23T21:54:31Z, note: zsh expands unquoted = and glob arguments}
   - {id: FR-7c38b3, at: 2026-12-23T22:13:50Z, note: zsh expands words starting with =}
+  - {id: FR-7c38b3, at: 2026-12-23T22:22:12Z, note: zsh expands unquoted ==== separators}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2408,3 +2409,8 @@ entries:
     tried: lint the repository with plain ESLint for a JSON report
     stopped: without the native config flag jiti fails with undefined 'validate'; pnpm engrenage eslint works
     created: 2026-12-23T21:40:53Z
+  - id: FR-9c929e
+    subject: loadConfig.refresh keeps a package's cached payload and exports
+    tried: test a listed package changing its instructions between two syncs in one process
+    stopped: module and resolution caches served the former payload; wrote the installed files by hand instead
+    created: 2026-12-23T22:22:04Z

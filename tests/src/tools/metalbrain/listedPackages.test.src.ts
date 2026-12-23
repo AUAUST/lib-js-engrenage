@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { entries, keys } from "@auaust/toolkit/object";
+
 import { addAgentRules } from "#metalbrain/instructions";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { loadConfig } from "#project/config";
@@ -181,6 +183,74 @@ describe("listed packages", () => {
     for (const { file, after } of files) {
       expect(project.read(file)).toBe(after);
     }
+  });
+
+  test("removes a skill it dropped and an agent turned off while listed, keeping the rest", async () => {
+    const project = createProject({
+      extensions: `{ "${name}": { "agents.instructions": { "agent/helper": false } } }`,
+      payload: `export default { instructions: [...${instructions}, { kind: "agent", name: "helper", category: "fixture", description: "Helps." }] };`,
+      exports: {
+        "./agents": "./agents.js",
+        "./metalbrain/agents/*.md": "./metalbrain/agents/*.md",
+      },
+    });
+
+    const shipped = `${directory}/metalbrain`;
+
+    project.write(`${shipped}/agents/helper.md`, "Know the subject.\n");
+    project.write(`${shipped}/skills/guide/steps.md`, "Take the steps.\n");
+
+    const loaded = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
+
+    await addAgentSkills(await loadAgentInputs(loaded), ["guide"]);
+
+    await settleChanges(loaded, { check: false, failures: [] });
+
+    const skills = `${name}/metalbrain/skills`;
+    const header = "---\nname: tour\ndescription: A tour.\n---\n\n";
+    const dropped = ".claude/skills/tour/SKILL.md";
+    const own = ".claude/skills/ours/SKILL.md";
+
+    const removed = {
+      ".claude/skills/former/SKILL.md": `${skills}/former.md`,
+      ".claude/skills/tour/steps.md": `${skills}/tour/steps.md`,
+      ".claude/agents/helper.md": `${name}/metalbrain/agents/helper.md`,
+    };
+
+    for (const [file, reference] of entries(removed)) {
+      project.write(file, `${header}${block(reference)}${end}`);
+    }
+
+    project.write(
+      dropped,
+      `${header}${block(`${skills}/tour.md`)}${end}\nOurs.\n`,
+    );
+
+    project.write(
+      own,
+      `Ours.\n\n<!-- @reference ${skills}/guide/steps.md -->\n\nTake the steps.\n\n${end}`,
+    );
+
+    const unchanged = [
+      ".claude/skills/guide/SKILL.md",
+      ".claude/skills/guide/steps.md",
+      ".claude/agents/guide-agent.md",
+      own,
+    ];
+
+    const before = unchanged.map((file) => project.read(file));
+
+    await sync(project.root);
+
+    expect(
+      keys(removed).filter((file) => existsSync(project.resolve(file))),
+    ).toEqual([]);
+
+    expect(project.read(dropped)).toBe(`${header}Ours.\n`);
+
+    expect(unchanged.map((file) => project.read(file))).toEqual(before);
   });
 
   test("keeps AGENTS.md and its blocks while listed, and the file alone once unlisted", async () => {
