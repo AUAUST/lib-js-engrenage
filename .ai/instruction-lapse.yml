@@ -68,6 +68,7 @@ taps:
   - {id: IL-feda62, at: 2026-12-23T01:49:44Z, note: issues read through gh}
   - {id: IL-b7fceb, at: 2026-12-22T03:15:35Z, note: reading an issue through gh}
   - {id: IL-b7fceb, at: 2026-12-23T04:53:51Z, note: refused commands tried before their project form}
+  - {id: IL-5bb466, at: 2026-12-23T07:52:02Z, note: bulk file reads}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

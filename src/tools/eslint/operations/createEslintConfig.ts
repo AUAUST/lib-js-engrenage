@@ -20,14 +20,16 @@ import { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGl
 import { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";
 import { roleRuleLoaders } from "#tools/eslint/roles";
 import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
+import { readOriginUrl } from "#tools/git";
 import type { LoadedConfig } from "#project/config";
 import type { Config, Options } from "#tools/eslint/types";
 
 /**
  * Builds engrenage's ESLint config objects for a loaded config: ignores and
- * `package.json` rules, then each scope's recommended rules, import presets,
- * selected conventions and role rules from its own config, confined to its files;
- * each group is switched off by its option.
+ * `package.json` rules, `repository` required only under an `origin` remote,
+ * then each scope's recommended rules, import presets, selected conventions
+ * and role rules from its own config, confined to its files; each group is
+ * switched off by its option.
  *
  * @throws {Error} An option is invalid, a convention category or name is unknown,
  * or no extension contributes a language an environment selects.
@@ -105,7 +107,11 @@ export async function createEslintConfig(
   }
 
   if (packageJsonEnabled) {
-    configs.push(createPackageJsonRules());
+    configs.push(
+      createPackageJsonRules({
+        hasOrigin: (await readOriginUrl(context.root)) !== undefined,
+      }),
+    );
   }
 
   return defineConfig(

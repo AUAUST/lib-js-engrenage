@@ -14,6 +14,7 @@ import { packageJsonFile } from "#constants";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 import { infoRulesSetting } from "#tools/eslint/constants";
 import { createEslintConfig as createConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
@@ -605,6 +606,42 @@ export const values = [path, v, things, alias];
         packageJson: false,
       }),
     ).not.toContain("package-json/order-properties");
+  });
+
+  test("requires a published package's repository only where the checkout has an origin", async () => {
+    const content = '{ "name": "@scope/library", "type": "module" }\n';
+
+    const project = createTemporaryProject({ "package.json": content });
+
+    async function lint() {
+      const eslint = new ESLint({
+        cwd: project.root,
+        overrideConfigFile: true,
+        overrideConfig: await createEslintConfig(
+          await loadConfig(project.root),
+        ),
+      });
+
+      const [result] = await eslint.lintText(content, {
+        filePath: packageJsonFile,
+      });
+
+      return map(result?.messages ?? [], ({ ruleId }) => ruleId);
+    }
+
+    runGit(project.root, "init");
+
+    expect(await lint()).not.toContain("package-json/require-repository");
+
+    runGit(
+      project.root,
+      "remote",
+      "add",
+      "origin",
+      "https://git.example.com/library.git",
+    );
+
+    expect(await lint()).toContain("package-json/require-repository");
   });
 
   test("orders secondary package.json fields after scripts and dependencies", async () => {

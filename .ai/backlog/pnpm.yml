@@ -50,12 +50,3 @@ entries:
       - "the freshness check diffs consumed sources between the build's commit and HEAD through git; source: checkBuildSources.ts"
       - "bundled dependencies such as @auaust/toolkit are consumed from node_modules, which git ignores; source: build-sources.json lists node_modules paths"
     created: 2026-12-14T13:00:35Z
-  - id: BL-e94e91
-    title: A run never tells that a linked library other than the running package has a stale build
-    sites:
-      - src/workflows/cli/operations/resolveLinkedRun.ts
-    why: Since libraries without executables can be linked, a gate can judge an outdated build; only `engrenage link` says so
-    want: A run names each linked checkout whose build is stale
-    facts:
-      - "`resolveLinkedRun` checks the build only of the linked package matching the running manifest. Source: `src/workflows/cli/operations/resolveLinkedRun.ts`, 2026-12-23."
-    created: 2026-12-23T05:03:47Z

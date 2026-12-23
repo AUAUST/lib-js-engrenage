@@ -15,7 +15,6 @@ import {
   runSync,
   settleChanges,
 } from "#project/sync";
-import { createPnpmInvocation } from "#tools/pnpm";
 import { loadValidatedConfig } from "#workflows/config";
 import { createPrompter, listInitSteps, runSteps } from "#workflows/init";
 import type { Invocation, Prompter } from "#project/steps";
@@ -58,17 +57,12 @@ async function readPackage(
     return;
   }
 
-  await invokeCommand(
-    config.context.root,
-    createPnpmInvocation(["init", "--bare"]),
+  await config.context.filesystem.write(
+    packageJsonFile,
+    '{\n  "type": "module"\n}\n',
   );
 
-  loadConfig.refresh(config.context.root);
-
-  return loadValidatedConfig(config.context.root, {
-    searchParents: false,
-    reporter: getRunContext().reporter,
-  });
+  return config;
 }
 
 export default async function ({ yes }: { yes: boolean }): Promise<void> {

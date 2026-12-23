@@ -309,9 +309,8 @@ init:
     - BL-f3428c
     - BL-440f94
     - BL-f38e89
-    - BL-e5fc1b
     - BL-9a84ce
-    - BL-b3576a
+    - BL-1a3d77
 issues:
   purpose: GitHub issue drafts, checks and planning commands.
   entries:
@@ -394,7 +393,6 @@ pnpm:
     - BL-eaa159
     - BL-4063ba
     - BL-af1c7f
-    - BL-e94e91
 prettier:
   purpose: "The Prettier tool domain: layout plugin, layout conventions and formatting runs."
   entries:

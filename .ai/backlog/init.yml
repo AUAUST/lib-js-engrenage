@@ -56,15 +56,6 @@ entries:
     leads:
       - Seen setting up extendo with 0.30.1, 2026-12-22
     created: 2026-12-22T02:08:14Z
-  - id: BL-e5fc1b
-    title: init --yes makes an unscoped library public
-    sites:
-      - src/workflows/init/setup/createConfigFileStep.ts
-    why: A private library must be scoped, so the default follows the name
-    want: Libraries start private, or init asks for a scope
-    facts:
-      - "sync fails a private unscoped library: tests/bin/engrenage/init.test.src.ts"
-    created: 2026-12-23T05:37:13Z
   - id: BL-9a84ce
     title: No init step queues an interactive command any more
     sites:
@@ -73,10 +64,12 @@ entries:
     why: The changesets step was the only user; extensions may still queue one
     want: Drop Invocation.interactive or name a user
     created: 2026-12-23T05:37:16Z
-  - id: BL-b3576a
-    title: A library set up without an origin remote fails lint on repository
+  - id: BL-1a3d77
+    title: A library with a config file but no build tool gets none from init
     sites:
-      - src/tools/github/setup/createRepositoryStep.ts
-    why: Nothing names the repository, and package-json/require-repository fails until init reruns with an origin
-    want: Init or the lint rule covers a repository with no remote yet
-    created: 2026-12-23T05:37:19Z
+      - src/project/build/setup/createBuildToolStep.ts
+    why: The step is skipped once a config exists, then sync fails on the missing ci:build script
+    want: init offers the preset's build tool to a configured library lacking one
+    leads:
+      - init --yes on a config stating only preset and visibility failed so in a test, 2026-12-23
+    created: 2026-12-23T07:50:20Z

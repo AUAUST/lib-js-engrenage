@@ -1,6 +1,7 @@
 import { iterable } from "@auaust/toolkit";
 
 import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
+import { checkVisibility } from "#workflows/init/operations/checkVisibility.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Invocation, Prompter, Step } from "#project/steps";
 
@@ -59,6 +60,8 @@ export async function runSteps({
       await step.plan(context);
     }
   }
+
+  await checkVisibility(context);
 
   return context.getInvocations();
 }

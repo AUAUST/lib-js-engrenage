@@ -8,6 +8,7 @@ import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import {
   createPackageJson,
+  isScopedName,
   type PublishAccess,
   type Visibility,
 } from "#project/package";
@@ -54,7 +55,7 @@ function listPackageViolations(
     );
   }
 
-  if (visibility === "private" && !startsWith(name ?? "", "@")) {
+  if (visibility === "private" && !isScopedName(name)) {
     violations.push(
       `${file}: the package ${name ?? "without a name"} is unscoped, so npm cannot make it private`,
     );

@@ -1,7 +1,6 @@
 import "#bin/engrenage/actions/init.ts";
 
 import { existsSync, readdirSync } from "node:fs";
-import { basename } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { parse } from "yaml";
@@ -272,33 +271,27 @@ describe("engrenage init", () => {
       "export default defineVitestConfig.at(import.meta.url)();",
     );
 
-    expect(respond).toHaveBeenCalledTimes(3);
-
-    expect(respond).toHaveBeenNthCalledWith(3, {
-      command: "claude",
-      args: ["--version"],
-      options: {
-        cwd: project.root,
+    expect(
+      respond.mock.calls
+        .map(([call]) => call)
+        .filter(({ command }) => command !== "git"),
+    ).toEqual([
+      {
+        command: "pnpm",
+        args: ["install"],
+        options: { cwd: project.root, stdio: "inherit" },
       },
-    });
-
-    expect(respond).toHaveBeenNthCalledWith(1, {
-      command: "pnpm",
-      args: ["install"],
-      options: {
-        cwd: project.root,
-        stdio: "inherit",
+      {
+        command: "pnpm",
+        args: ["exec", "lefthook", "install"],
+        options: { cwd: project.root, stdio: "inherit" },
       },
-    });
-
-    expect(respond).toHaveBeenNthCalledWith(2, {
-      command: "pnpm",
-      args: ["exec", "lefthook", "install"],
-      options: {
-        cwd: project.root,
-        stdio: "inherit",
+      {
+        command: "claude",
+        args: ["--version"],
+        options: { cwd: project.root },
       },
-    });
+    ]);
 
     expect(packageJson).toHaveProperty(
       "scripts.prepare",
@@ -458,10 +451,6 @@ describe("engrenage init", () => {
           return { stdout: "git@github.com:owner/library.git\n" };
         }
 
-        if (args[0] === "init") {
-          project.write("package.json", '{\n  "type": "module"\n}\n');
-        }
-
         if (args[0] === "install") {
           expect(
             existsSync(project.resolve("node_modules/@auaust/engrenage")),
@@ -482,23 +471,24 @@ describe("engrenage init", () => {
         return {};
       });
 
-      await run("init", "--yes");
+      const name = "@scope/library";
 
-      const name = basename(project.root);
+      const prompter = prompts.createPrompter({ yes: true });
+
+      vi.spyOn(prompts, "createPrompter").mockReturnValue({
+        ...prompter,
+        text: (message, initial) => {
+          return message === "Package name?"
+            ? Promise.resolve(name)
+            : prompter.text(message, initial);
+        },
+      });
+
+      await run("init", "--yes");
 
       expect(
         respond.mock.calls.filter(([{ command }]) => command !== "git"),
       ).toEqual([
-        [
-          {
-            command: "pnpm",
-            args: ["init", "--bare"],
-            options: {
-              cwd: project.root,
-              stdio: "inherit",
-            },
-          },
-        ],
         [
           {
             command: "pnpm",
@@ -583,11 +573,11 @@ describe("engrenage init", () => {
       ]);
 
       expect(project.read(".config/engrenage.ts")).toContain(
-        'visibility: "public"',
+        'visibility: "private"',
       );
 
       expect(JSON.parse(project.read("package.json")).publishConfig).toEqual({
-        access: "public",
+        access: "restricted",
       });
 
       expect(existsSync(project.resolve("vite.config.ts"))).toBe(false);
@@ -698,41 +688,65 @@ describe("engrenage init", () => {
     });
   });
 
-  test("offers public by default to an unscoped library and reports its final sync check failing answering private", async () => {
+  test.each([
+    {
+      state: "without a config",
+      files: {},
+      wayOut: '`"publishConfig": { "access": "public" }` in package.json',
+    },
+    {
+      state: "whose config states no visibility",
+      files: {
+        "engrenage.config.ts": 'export default { preset: "library" };\n',
+      },
+      wayOut: '`visibility: "public"` in engrenage.config.ts',
+    },
+  ])(
+    "fails on an unscoped library $state, naming the ways out and changing no file",
+    async ({ files, wayOut }) => {
+      const packageJson = '{\n  "name": "library",\n  "type": "module"\n}\n';
+
+      const project = createProject({ "package.json": packageJson, ...files });
+
+      const before = sort(readdirSync(project.root));
+
+      const failure = await run("init", "--yes").catch(String);
+
+      expect(failure).toContain("The package library is unscoped");
+      expect(failure).toContain("scope its `name` in package.json");
+      expect(failure).toContain(wayOut);
+
+      expect(sort(readdirSync(project.root))).toEqual(before);
+      expect(project.read("package.json")).toBe(packageJson);
+    },
+  );
+
+  test("leaves an empty directory empty when its name cannot be private", async () => {
+    const project = createTemporaryProject({});
+
+    mockCwd(project.root);
+
+    await expect(run("init", "--yes")).rejects.toThrow("is unscoped");
+
+    expect(readdirSync(project.root)).toEqual([]);
+  });
+
+  test("sets up an unscoped library whose manifest states it public", async () => {
     const project = createProject({
-      "package.json": '{\n  "name": "library",\n  "type": "module"\n}\n',
+      "package.json": JSON.stringify({
+        name: "library",
+        type: "module",
+        publishConfig: { access: "public" },
+      }),
     });
-
-    const prompter = {
-      ...prompts.createPrompter({ yes: true }),
-      select: answerSelect(visibilityQuestion, "private"),
-    };
-
-    const select = vi.spyOn(prompter, "select");
-
-    vi.spyOn(prompts, "createPrompter").mockReturnValue(prompter);
 
     await run("init", "--yes");
 
-    expect(printed("error")).toContainEqual(
-      expect.stringContaining("the package library is unscoped"),
-    );
-
-    expect(process.exitCode).toBe(1);
-
-    expect(select).toHaveBeenCalledWith(
-      visibilityQuestion,
-      ["public", "private"],
-      "public",
-    );
+    expect(process.exitCode ?? 0).toBe(0);
 
     expect(project.read(".config/engrenage.ts")).toContain(
-      'visibility: "private"',
+      'visibility: "public"',
     );
-
-    expect(JSON.parse(project.read("package.json"))).toMatchObject({
-      license: "UNLICENSED",
-    });
   });
 
   test("asks no visibility of an other project", async () => {
@@ -801,7 +815,7 @@ test("defaults an app's build tool to vite and its source host to the browser", 
 
 test("writes an empty library's config without role lists", async () => {
   const project = createProject({
-    "package.json": '{\n  "name": "library",\n  "type": "module"\n}\n',
+    "package.json": '{\n  "name": "@scope/library",\n  "type": "module"\n}\n',
   });
 
   await run("init", "--yes");
@@ -811,7 +825,7 @@ test("writes an empty library's config without role lists", async () => {
 
 export default defineConfig({
   preset: "library",
-  visibility: "public",
+  visibility: "private",
   environments: { src: { execution: { syntax: "${findCurrentMonth()}" } } },
   agents: { preferred: [], attribution: false },
 });
@@ -820,7 +834,7 @@ export default defineConfig({
 
 test("ranks the operations role of an empty library's project map as invoking effectful", async () => {
   const project = createProject({
-    "package.json": '{\n  "name": "library",\n  "type": "module"\n}\n',
+    "package.json": '{\n  "name": "@scope/library",\n  "type": "module"\n}\n',
   });
 
   vi.spyOn(prompts, "createPrompter").mockReturnValue({

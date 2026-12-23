@@ -50,6 +50,7 @@ export { readCommittedFile } from "#tools/git/operations/readCommittedFile.ts";
 export { readHead } from "#tools/git/operations/readHead.ts";
 export { readIgnorePatterns } from "#tools/git/operations/readIgnorePatterns.ts";
 export { readObject } from "#tools/git/operations/readObject.ts";
+export { readOriginUrl } from "#tools/git/operations/readOriginUrl.ts";
 export { readRenamedFiles } from "#tools/git/operations/readRenamedFiles.ts";
 export { readStagedChanges } from "#tools/git/operations/readStagedChanges.ts";
 export { resolveDiffBase } from "#tools/git/operations/resolveDiffBase.ts";

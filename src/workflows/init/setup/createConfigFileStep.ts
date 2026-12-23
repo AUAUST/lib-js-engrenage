@@ -1,6 +1,4 @@
-import { isString } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
-import { startsWith } from "@auaust/toolkit/string";
 
 import { engrenage, engrenageConfigFile } from "#constants";
 import { findCurrentMonth } from "#project/baseline";
@@ -10,22 +8,21 @@ import {
   type Step,
   type StepContext,
 } from "#project/steps";
+import { checkVisibility } from "#workflows/init/operations/checkVisibility.ts";
 import type { Visibility } from "#project/package";
-
-async function isScoped(context: StepContext): Promise<boolean> {
-  const name = await context.readPackageJson(["name"]);
-
-  return isString(name) && startsWith(name, "@");
-}
 
 async function selectVisibility(context: StepContext): Promise<Visibility> {
   const visibility = await context.select(
     "Who can install the package?",
     visibilities,
-    (await isScoped(context)) ? "private" : "public",
+    await context.resolve("visibility"),
   );
 
   context.setKey("visibility", visibility);
+
+  if ((await context.readPackageJson(["name"])) !== undefined) {
+    await checkVisibility(context);
+  }
 
   return visibility;
 }
