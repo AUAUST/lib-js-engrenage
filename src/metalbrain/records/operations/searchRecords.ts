@@ -3,7 +3,7 @@ import {
   parseQuery,
   rankDocuments,
   type QueryNode,
-} from "#foundation/matching";
+} from "#metalbrain/records/matching";
 import { prepareRecordSearch } from "#metalbrain/records/operations/prepareRecordSearch.ts";
 import type { Filesystem } from "#metalbrain/files";
 import type {

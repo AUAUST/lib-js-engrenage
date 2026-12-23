@@ -4,17 +4,17 @@ import {
   stopwords,
   textQueryFrequencyLimit,
   textQueryLeafLimit,
-} from "#foundation/matching/constants";
-import { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf.ts";
-import { matchTiered } from "#foundation/matching/utils/matchTiered.ts";
-import { prepareText } from "#foundation/matching/utils/prepareText.ts";
-import { weighLeaf } from "#foundation/matching/utils/weighLeaf.ts";
+} from "#metalbrain/records/matching/constants";
+import { createLiteralLeaf } from "#metalbrain/records/matching/utils/createLiteralLeaf.ts";
+import { matchTiered } from "#metalbrain/records/matching/utils/matchTiered.ts";
+import { prepareText } from "#metalbrain/records/matching/utils/prepareText.ts";
+import { weighLeaf } from "#metalbrain/records/matching/utils/weighLeaf.ts";
 import type {
   Matcher,
   PreparedDocuments,
   QueryLeaf,
   QueryNode,
-} from "#foundation/matching/types";
+} from "#metalbrain/records/matching/types";
 
 const backtickSpan = /`([^`]*)`/gu;
 const whitespace = /\s+/u;

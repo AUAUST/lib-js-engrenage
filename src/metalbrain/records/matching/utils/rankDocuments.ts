@@ -1,8 +1,8 @@
 import { filterMap, toSortedBy } from "@auaust/toolkit/array";
 import { min } from "@auaust/toolkit/math";
 
-import { matchTiered } from "#foundation/matching/utils/matchTiered.ts";
-import { weighLeaf } from "#foundation/matching/utils/weighLeaf.ts";
+import { matchTiered } from "#metalbrain/records/matching/utils/matchTiered.ts";
+import { weighLeaf } from "#metalbrain/records/matching/utils/weighLeaf.ts";
 import type {
   LeafWeight,
   Matcher,
@@ -10,7 +10,7 @@ import type {
   QueryLeaf,
   QueryNode,
   RankedDocument,
-} from "#foundation/matching/types";
+} from "#metalbrain/records/matching/types";
 
 function collectLeaves(node: QueryNode, leaves: Set<QueryLeaf>) {
   if (node.kind === "all" || node.kind === "any") {

@@ -214,6 +214,7 @@ taps:
   - {id: FR-4c68c6, at: 2026-12-23T08:01:37Z}
   - {id: FR-98ed18, at: 2026-12-23T08:01:39Z}
   - {id: FR-3723a9, at: 2026-12-23T09:23:26Z, note: issue contract word cap per Decisions entry}
+  - {id: FR-fdcc37, at: 2026-12-23T09:39:09Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

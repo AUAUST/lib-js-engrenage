@@ -27,7 +27,6 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ jsdoc  Parse, print and measure JSDoc blocks.
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
 │  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose; render Markdown tables.
-│  ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
 │  ├─ modules  Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map.
 │  ├─ options  Declare and validate configuration options.
 │  ├─ processes  Prepare external processes: their binary, their arguments and the lock keeping two from running at once.
@@ -57,7 +56,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  │  ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
 │  │  │  └─ writes  Write issues of registered repositories outside drafts: comments and closing.
 │  │  └─ options  Declare the options planning acts on: whether it runs, the registered repositories and the issue contract's names.
-│  ├─ records*  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, and the generated index.
+│  ├─ records*{matching}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, and the generated index.
+│  │  └─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
 │  ├─ runtimes*{hooks}  Agent runtimes: the Claude runtime's constants and transcripts, agent runs and their stats, hook settings sync and checks, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
 │  │  └─ hooks  The cheap hook core: log each tool call with its duration, output size and dollar cost, share the reports agents write in worktrees, warn subagents past their thoroughness limit and write hook outputs, loading only Node builtins and the model facts so hooks fire cheaply.
 │  └─ workspace*  The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there.

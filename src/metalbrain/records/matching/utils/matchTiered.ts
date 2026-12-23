@@ -1,12 +1,12 @@
 import { cache } from "@auaust/toolkit/function";
 import { abs } from "@auaust/toolkit/math";
 
-import { prepareText } from "#foundation/matching/utils/prepareText.ts";
+import { prepareText } from "#metalbrain/records/matching/utils/prepareText.ts";
 import type {
   PreparedText,
   QueryLeaf,
   TextWord,
-} from "#foundation/matching/types";
+} from "#metalbrain/records/matching/types";
 
 const exactScore = 1;
 const wordScore = 0.8;

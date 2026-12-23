@@ -5,7 +5,7 @@ import type {
   Matcher,
   PreparedDocuments,
   QueryLeaf,
-} from "#foundation/matching/types";
+} from "#metalbrain/records/matching/types";
 
 const otherFieldShare = 0.1;
 

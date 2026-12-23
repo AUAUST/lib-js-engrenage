@@ -93,8 +93,8 @@ entries:
   - id: BL-166885
     title: Toolkit regex module for query parsing helpers
     sites:
-      - src/foundation/matching/utils/parseQuery.ts:47
-      - src/foundation/matching/utils/parseQuery.ts:54
+      - src/metalbrain/records/matching/utils/parseQuery.ts:47
+      - src/metalbrain/records/matching/utils/parseQuery.ts:54
     why: Two debt markers say these regex helpers belong in a toolkit regex module.
     want: A regex module hosting them.
     leads:

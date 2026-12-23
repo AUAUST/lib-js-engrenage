@@ -35,7 +35,6 @@ const boundaries = [
       "#foundation/data",
       "#foundation/json",
       "#foundation/markdown",
-      "#foundation/matching",
       "#foundation/modules",
       "#foundation/options",
       "#foundation/references",

@@ -1,8 +1,8 @@
-import { prepareText } from "#foundation/matching/utils/prepareText.ts";
+import { prepareText } from "#metalbrain/records/matching/utils/prepareText.ts";
 import type {
   DocumentField,
   PreparedDocuments,
-} from "#foundation/matching/types";
+} from "#metalbrain/records/matching/types";
 
 /**
  * `documents` with each of `fields` read and prepared once, ready for any number

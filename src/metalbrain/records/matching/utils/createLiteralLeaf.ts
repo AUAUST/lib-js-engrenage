@@ -1,5 +1,5 @@
-import { normalizeText } from "#foundation/matching/utils/normalizeText.ts";
-import type { QueryLeaf } from "#foundation/matching/types";
+import { normalizeText } from "#metalbrain/records/matching/utils/normalizeText.ts";
+import type { QueryLeaf } from "#metalbrain/records/matching/types";
 
 /**
  * A term or phrase leaf holding `value` normalized, restricted to `field` when

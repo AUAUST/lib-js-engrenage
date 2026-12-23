@@ -1,5 +1,5 @@
-import type { DocumentField } from "#foundation/matching/types/DocumentField.ts";
-import type { PreparedText } from "#foundation/matching/types/PreparedText.ts";
+import type { DocumentField } from "#metalbrain/records/matching/types/DocumentField.ts";
+import type { PreparedText } from "#metalbrain/records/matching/types/PreparedText.ts";
 
 export interface PreparedDocuments<Document> {
   readonly documents: readonly Document[];

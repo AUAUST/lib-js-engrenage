@@ -1,4 +1,4 @@
-import type { TextWord } from "#foundation/matching/types/TextWord.ts";
+import type { TextWord } from "#metalbrain/records/matching/types/TextWord.ts";
 
 export interface PreparedText {
   readonly source: string;

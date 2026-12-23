@@ -1,4 +1,4 @@
-import type { QueryLeaf } from "#foundation/matching/types";
+import type { QueryLeaf } from "#metalbrain/records/matching/types";
 
 /**
  * A leaf matching the case-insensitive JavaScript regex `source`, restricted to

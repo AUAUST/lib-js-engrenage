@@ -4,7 +4,7 @@ import {
   prepareDocuments,
   type DocumentField,
   type PreparedDocuments,
-} from "#foundation/matching";
+} from "#metalbrain/records/matching";
 import { listRecords } from "#metalbrain/records/operations/listRecords.ts";
 import type { Filesystem } from "#metalbrain/files";
 import type {

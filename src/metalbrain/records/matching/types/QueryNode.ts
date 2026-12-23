@@ -1,4 +1,4 @@
-import type { QueryLeaf } from "#foundation/matching/types/QueryLeaf.ts";
+import type { QueryLeaf } from "#metalbrain/records/matching/types/QueryLeaf.ts";
 
 export type QueryNode =
   | QueryLeaf

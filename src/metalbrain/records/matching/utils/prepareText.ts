@@ -1,5 +1,8 @@
-import { normalizeText } from "#foundation/matching/utils/normalizeText.ts";
-import type { PreparedText, TextWord } from "#foundation/matching/types";
+import { normalizeText } from "#metalbrain/records/matching/utils/normalizeText.ts";
+import type {
+  PreparedText,
+  TextWord,
+} from "#metalbrain/records/matching/types";
 
 const word = /[\p{L}\p{N}]+/gu;
 

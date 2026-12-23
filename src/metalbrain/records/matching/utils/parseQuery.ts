@@ -1,9 +1,9 @@
 import { min } from "@auaust/toolkit/math";
 
-import { stopwords } from "#foundation/matching/constants";
-import { createLiteralLeaf } from "#foundation/matching/utils/createLiteralLeaf.ts";
-import { createRegexLeaf } from "#foundation/matching/utils/createRegexLeaf.ts";
-import type { QueryLeaf, QueryNode } from "#foundation/matching/types";
+import { stopwords } from "#metalbrain/records/matching/constants";
+import { createLiteralLeaf } from "#metalbrain/records/matching/utils/createLiteralLeaf.ts";
+import { createRegexLeaf } from "#metalbrain/records/matching/utils/createRegexLeaf.ts";
+import type { QueryLeaf, QueryNode } from "#metalbrain/records/matching/types";
 
 type Operator = "AND" | "OR" | "NOT";
 

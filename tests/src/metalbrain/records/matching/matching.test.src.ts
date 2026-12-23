@@ -11,7 +11,7 @@ import {
   rankDocuments,
   type DocumentField,
   type QueryLeaf,
-} from "#foundation/matching";
+} from "#metalbrain/records/matching";
 
 interface Note {
   readonly title: string;
