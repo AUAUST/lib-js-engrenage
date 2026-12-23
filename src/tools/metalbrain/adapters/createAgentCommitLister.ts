@@ -1,6 +1,6 @@
 import { renderReference } from "#foundation/references";
+import { resolveIssueCheckouts } from "#metalbrain/planning";
 import { listIssueCommits } from "#tools/git";
-import { resolveIssueCheckouts } from "#tools/github";
 import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 import { readLinkedCheckouts } from "#tools/pnpm";
 import type { AgentCommitLister } from "#metalbrain/runtimes";

@@ -1,6 +1,6 @@
+import { createGithubClient, fetchGithubSnapshot } from "#metalbrain/planning";
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/extendo";
-import { createGithubClient, fetchGithubSnapshot } from "#tools/github";
 import { loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (): Promise<void> {

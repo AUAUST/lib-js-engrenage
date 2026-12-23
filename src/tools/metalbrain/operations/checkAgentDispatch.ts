@@ -1,10 +1,5 @@
 import { describeThrown } from "#foundation/thrown";
 import {
-  findBriefLevel,
-  readBriefLines,
-  thoroughnessLevels,
-} from "#metalbrain/runtimes";
-import {
   checkDraftFile,
   checkIssue,
   createGithubClient,
@@ -12,7 +7,12 @@ import {
   isMissingResource,
   resolveIssueCheckouts,
   type IssueAudience,
-} from "#tools/github";
+} from "#metalbrain/planning";
+import {
+  findBriefLevel,
+  readBriefLines,
+  thoroughnessLevels,
+} from "#metalbrain/runtimes";
 import { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
 import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 import { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";

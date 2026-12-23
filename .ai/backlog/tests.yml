@@ -55,8 +55,8 @@ entries:
       - tests/src/tools/prettier/resolvePrettierAllArguments.test.src.ts:60
       - tests/src/tools/vitest/createVitestConfig.test.src.ts:345
       - tests/src/tools/shopify/theme/theme.test.src.ts:101
-      - tests/src/tools/github/issues/contract/issueTree.test.src.ts:146
-      - tests/src/tools/github/issues/contract/issueContract.test.src.ts:831
+      - tests/src/metalbrain/planning/issues/contract/issueTree.test.src.ts:146
+      - tests/src/metalbrain/planning/issues/contract/issueContract.test.src.ts:831
       - tests/src/tools/git/hashTrees.test.src.ts:38
       - tests/src/tools/git/listExcludeFiles.test.src.ts:11
       - tests/src/tools/git/listIgnoredGlobs.test.src.ts:18
@@ -81,7 +81,7 @@ entries:
   - id: BL-456d16
     title: No test covers a resumed re-split logging once
     sites:
-      - tests/src/tools/github/issues/drafts/publish.test.src.ts:809
+      - tests/src/metalbrain/planning/issues/drafts/publish.test.src.ts:809
     why: the interrupted-publish test checked the Re-split log written once on resume through a child addition, which S.1 no longer counts as a re-split.
     want: one case resuming a failed publish of a genuine re-split, expecting a single log line.
     created: 2026-11-22T00:00:00Z
@@ -128,9 +128,9 @@ entries:
       - tests/bin/engrenage/migrations.test.src.ts:100-116
       - tests/bin/metalbrain/tap.test.src.ts:36-48
       - tests/bin/metalbrain/hook/claude/stop.test.src.ts:33-39
-      - tests/src/tools/github/issues/contract/issueContract.test.src.ts:1410-1430
-      - tests/src/tools/github/issues/contract/issueTree.test.src.ts:245-262
-      - tests/src/tools/github/issues/contract/issueTree.test.src.ts:835-845
+      - tests/src/metalbrain/planning/issues/contract/issueContract.test.src.ts:1410-1430
+      - tests/src/metalbrain/planning/issues/contract/issueTree.test.src.ts:245-262
+      - tests/src/metalbrain/planning/issues/contract/issueTree.test.src.ts:835-845
     want: Every test git call with an identity goes through runGit
     facts:
       - tests/helpers/runGit.ts runs git with the test identity and returns its output (tests/helpers/runGit.ts)

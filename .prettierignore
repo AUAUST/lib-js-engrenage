@@ -26,9 +26,6 @@ bun.lockb
 # ESLint
 /eslint-suppressions.json
 
-# GitHub snapshot
-/.config/metalbrain/github.json
-
 # Agent stats
 /.ai/stats
 
@@ -45,6 +42,9 @@ bun.lockb
 /.claude/rules/project-map/**/*.md
 /.claude/rules/planning-sheet.md
 /.claude/rules/planning-sheet/**/*.md
+
+# GitHub snapshot
+/.config/metalbrain/github.json
 
 # pnpm
 /pnpm-lock.yaml

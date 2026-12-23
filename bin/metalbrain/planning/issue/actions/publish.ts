@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { publishIssues } from "#metalbrain/planning";
 import { loadRunConfig } from "#tools/extendo";
-import { publishIssues } from "#tools/github";
 import { createCitationPolicy, loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (stems: readonly string[]): Promise<void> {

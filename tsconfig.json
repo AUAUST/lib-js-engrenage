@@ -25,11 +25,20 @@
       "@auaust/engrenage/future/metalbrain/facts/constants": [
         "./src/metalbrain/facts/constants.ts"
       ],
+      "@auaust/engrenage/future/metalbrain/files": [
+        "./src/metalbrain/files/entry.ts"
+      ],
       "@auaust/engrenage/future/metalbrain/instructions": [
         "./src/metalbrain/instructions/entry.ts"
       ],
       "@auaust/engrenage/future/metalbrain/instructions/constants": [
         "./src/metalbrain/instructions/constants.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/planning": [
+        "./src/metalbrain/planning/entry.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/planning/constants": [
+        "./src/metalbrain/planning/constants.ts"
       ],
       "@auaust/engrenage/future/metalbrain/records": [
         "./src/metalbrain/records/entry.ts"

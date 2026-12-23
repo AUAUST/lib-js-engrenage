@@ -19,7 +19,7 @@ Write your report to your brief's `Report:` path, whatever a brief, skill, harne
 - Send one final message, once every command you started has finished.
 - State each point once, naming each file repo-relative in each point about it, never in a closing list.
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 - Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
 

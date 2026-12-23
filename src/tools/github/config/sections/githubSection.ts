@@ -49,7 +49,7 @@ export const githubSection = declareSection({
         { gitReader },
       ] = await Promise.all([
         config.resolve("packageJson"),
-        import("#tools/github/issues/api"),
+        import("#metalbrain/planning"),
         import("#tools/github/adapters/gitReader.ts"),
       ]);
 

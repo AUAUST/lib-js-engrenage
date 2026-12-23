@@ -1,8 +1,9 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { createGithubClient } from "#metalbrain/planning";
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/extendo";
-import { createGithubClient, syncLabels } from "#tools/github";
+import { syncLabels } from "#tools/github";
 import { loadPlanningHost } from "#tools/metalbrain";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {

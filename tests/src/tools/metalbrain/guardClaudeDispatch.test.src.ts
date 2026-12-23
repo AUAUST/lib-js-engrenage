@@ -1,23 +1,26 @@
 import { RequestError } from "@octokit/request-error";
 import { beforeEach, expect, test, vi } from "vitest";
 
+import { checkIssue } from "#metalbrain/planning/issues/contract/operations/checkIssue.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { checkIssue } from "#tools/github/issues/contract/operations/checkIssue.ts";
 import { guardClaudeDispatch } from "#tools/metalbrain/operations/guardClaudeDispatch.ts";
 
-vi.mock("#tools/github/issues/contract/operations/checkIssue.ts", () => {
+vi.mock("#metalbrain/planning/issues/contract/operations/checkIssue.ts", () => {
   return {
     checkIssue: vi.fn(),
   };
 });
 
-vi.mock("#tools/github/issues/api/operations/resolveGithubToken.ts", () => {
-  return {
-    resolveGithubToken: vi.fn(() => Promise.resolve("token")),
-  };
-});
+vi.mock(
+  "#metalbrain/planning/issues/api/operations/resolveGithubToken.ts",
+  () => {
+    return {
+      resolveGithubToken: vi.fn(() => Promise.resolve("token")),
+    };
+  },
+);
 
 const ready = {
   repository: "o/r",

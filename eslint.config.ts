@@ -4,6 +4,10 @@ import { defineEslintConfig } from "#tools/eslint";
 const markdownPattern = String.raw`/^\^(---|#+ |#\{\d)|\(\?=#+ |\x60{3}|~{3}|[\x60~]\\?\{3/`;
 const regexpCall = `:matches(NewExpression, CallExpression)[callee.name="RegExp"]`;
 
+const tooling = {
+  rules: { "boundary-imports": boundaryImports },
+};
+
 const boundaries = [
   {
     name: "batiment",
@@ -50,6 +54,33 @@ const boundaries = [
       "node:readline",
       "node:url",
       "node:util",
+      "valibot",
+      "yaml",
+    ],
+  },
+  {
+    name: "metalbrain/planning",
+    domains: ["metalbrain/planning"],
+    imports: [
+      "#foundation/json",
+      "#foundation/markdown",
+      "#foundation/options",
+      "#foundation/references",
+      "#foundation/shell",
+      "#foundation/thrown",
+      "#metalbrain/facts",
+      "#metalbrain/files",
+      "#metalbrain/records",
+      "#metalbrain/workspace",
+      "#types",
+      "@auaust/extendo/executables",
+      "@auaust/extendo/reports",
+      "@auaust/toolkit",
+      "@octokit/core",
+      "@octokit/plugin-paginate-rest",
+      "@octokit/request-error",
+      "node:fs/promises",
+      "node:path",
       "valibot",
       "yaml",
     ],
@@ -158,9 +189,7 @@ export default defineEslintConfig.at(import.meta.url)(
     return {
       files: domains.map((domain) => `src/${domain}/**/*.ts`),
       plugins: {
-        tooling: {
-          rules: { "boundary-imports": boundaryImports },
-        },
+        tooling,
       },
       rules: {
         "tooling/boundary-imports": [

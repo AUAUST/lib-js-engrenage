@@ -1,4 +1,5 @@
-import { gitReader, resolveCurrentRepository } from "#tools/github";
+import { resolveCurrentRepository } from "#metalbrain/planning";
+import { gitReader } from "#tools/github";
 import type { ReferenceContext } from "#foundation/references";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";

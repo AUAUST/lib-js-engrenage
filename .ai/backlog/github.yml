@@ -16,7 +16,7 @@ entries:
   - id: BL-7166af
     title: The guard of direct gh issue writes ignores gh api calls given a full API URL
     sites:
-      - src/tools/github/issues/contract/utils/readIssueEndpoint.ts
+      - src/metalbrain/planning/issues/contract/utils/readIssueEndpoint.ts
     why: "`readIssueEndpoint` matches only paths starting with `repos/`, so a write through `https://api.github.com/repos/…` passes unchecked"
     leads:
       - "found reading the code in #1273, not run: gh api is believed to accept a full URL as its endpoint"
@@ -24,7 +24,7 @@ entries:
   - id: BL-1b3d98
     title: Repositories registered from package names can get a short name no reference reads
     sites:
-      - src/tools/github/issues/api/operations/resolveRegisteredRepositories.ts
+      - src/metalbrain/planning/issues/api/operations/resolveRegisteredRepositories.ts
     why: a name such as `lib.js` is registered, but `<short>.<n>` reads only slugs, and the config now refuses such a name
     created: 2026-12-19T20:40:23Z
   - id: BL-caff36

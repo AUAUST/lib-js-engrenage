@@ -1,6 +1,6 @@
 import { entries, keys } from "@auaust/toolkit/object";
 
-import type { RepositoryLabel } from "#tools/github/issues/api";
+import type { RepositoryLabel } from "#metalbrain/planning";
 import type {
   Label,
   LabelDiff,

@@ -44,7 +44,7 @@ K = 1: one worker, debugger or writer in flight, gatherers and read-only analyse
 - Edit files only for backlog entries, agent-log entries, issue drafts and the changes the last row names, and only while no agent changes files in the main checkout.
 - A gatherer's report missing what you asked: dispatch one more with a narrowed prompt; past that, tell the user what is still unknown.
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 - **A commit of yours closing a boundary, as the walking skill's §Boundary reviews defines it.** Dispatch a merger unasked, briefed as that section's step 1 states, with the range since the previous review run or the plan's start, never a commit list.
 
@@ -101,7 +101,7 @@ Given a walk record, `.ai/handoffs/walk-<walked issue>.md`, or asked to review a
 <!-- @skill-file walk-review.md -->
 <!-- @end -->
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 ## Drafting
 
@@ -116,7 +116,7 @@ Read this file once a request's scope is clear:
 
 Work needing several ordered tasks or a design several tasks share: keep clarifying it with the user and dispatching the groundwork and fixes found on the way, then leave a backlog entry needing planning, holding what was settled and found.
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 Then read this file, which replaces that backlog entry with a plan draft:
 

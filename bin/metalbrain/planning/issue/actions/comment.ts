@@ -3,8 +3,8 @@ import { text } from "node:stream/consumers";
 
 import { getRunContext } from "@auaust/extendo";
 
+import { commentIssue } from "#metalbrain/planning";
 import { loadRunConfig } from "#tools/extendo";
-import { commentIssue } from "#tools/github";
 import { createCitationPolicy, loadPlanningHost } from "#tools/metalbrain";
 
 async function readBody(

@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { closeIssue, type CloseReason } from "#metalbrain/planning";
 import { loadRunConfig } from "#tools/extendo";
-import { closeIssue, type CloseReason } from "#tools/github";
 import { createCitationPolicy, loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (

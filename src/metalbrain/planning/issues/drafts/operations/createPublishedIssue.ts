@@ -1,0 +1,168 @@
+import { nullish, number, object, string } from "valibot";
+import { Document, visit } from "yaml";
+
+import { isString } from "@auaust/toolkit";
+
+import { replaceOutsideCode } from "#foundation/markdown";
+import { validate } from "#foundation/options";
+import { parseWorkReference } from "#foundation/references";
+import { textReferenceSource } from "#foundation/references/constants";
+import { splitRepository } from "#metalbrain/planning/issues/api";
+import { writeFieldValue } from "#metalbrain/planning/issues/drafts/operations/writeFieldValue.ts";
+import { findBlockersField } from "#metalbrain/planning/issues/drafts/utils/findBlockersField.ts";
+import { locateFetchedIssue } from "#metalbrain/planning/issues/drafts/utils/locateFetchedIssue.ts";
+import { readIssueManifest } from "#metalbrain/planning/issues/drafts/utils/readIssueManifest.ts";
+import { renderDraft } from "#metalbrain/planning/issues/drafts/utils/renderDraft.ts";
+import { toLocalReference } from "#metalbrain/planning/issues/drafts/utils/toLocalReference.ts";
+import { toLocalStem } from "#metalbrain/planning/issues/drafts/utils/toLocalStem.ts";
+import { locateDraft, resolveStem } from "#metalbrain/planning/issues/reads";
+import type { FetchedIssue } from "#metalbrain/planning/issues/contract";
+import type {
+  DraftsContext,
+  Publication,
+  PublishedDraft,
+} from "#metalbrain/planning/issues/drafts/types";
+
+const createdSchema = object({
+  id: number(),
+  node_id: string(),
+  number: number(),
+  title: string(),
+  body: nullish(string()),
+});
+
+function rewriteReference(
+  draft: PublishedDraft,
+  context: DraftsContext,
+  stem: string,
+  to: string,
+) {
+  function names(reference: string) {
+    const parsed = parseWorkReference(reference);
+
+    return (
+      parsed?.kind === "draft" && resolveStem(parsed, context).stem === stem
+    );
+  }
+
+  function rewrite(text: string) {
+    return replaceOutsideCode(
+      text,
+      new RegExp(textReferenceSource, "g"),
+      (match) => {
+        return names(match) ? to : match;
+      },
+    );
+  }
+
+  visit(draft.draft.manifest, {
+    Scalar(_, node) {
+      if (isString(node.value)) {
+        node.value = rewrite(node.value);
+      }
+    },
+  });
+
+  draft.body = rewrite(draft.body);
+}
+
+export async function createPublishedIssue(
+  publication: Publication,
+  draft: PublishedDraft,
+): Promise<void> {
+  const { host, context, lookup, drafts, numbers } = publication;
+
+  const { filesystem } = host.workspace;
+
+  const { access, target } = draft;
+
+  const drafting = context.contractNames.options.drafting;
+
+  const created = await access.client.request(
+    "POST /repos/{owner}/{repo}/issues",
+    {
+      ...splitRepository(access.repository),
+      // @debt The issue is created under its raw draft title, references unrendered, until the update request that follows renders them.
+      title: draft.manifest.title,
+      type: draft.manifest.type,
+    },
+  );
+
+  const data = validate(createdSchema, created.data, `issue ${draft.stem}`);
+
+  const blockers = findBlockersField(target, context.contractNames);
+
+  const body = data.body ?? "";
+
+  const location = {
+    repository: access.repository,
+    number: data.number,
+  };
+
+  const stem = toLocalStem(location, context);
+
+  numbers.set(draft.stem, location);
+
+  lookup.remember(location, {
+    id: data.id,
+    type: draft.manifest.type,
+  });
+
+  for (const other of drafts) {
+    rewriteReference(
+      other,
+      context,
+      draft.stem,
+      toLocalReference(location, other.access.repository, context),
+    );
+  }
+
+  await filesystem.remove(locateDraft(draft.stem));
+
+  draft.stem = stem;
+
+  const remote: FetchedIssue = {
+    id: data.id,
+    nodeId: data.node_id,
+    number: data.number,
+    title: data.title,
+    body,
+    state: "open",
+    stateReason: undefined,
+    type: draft.manifest.type,
+    labels: [],
+    fields: { [blockers.name]: [] },
+    blockers: [],
+    subIssues: [],
+    parent: undefined,
+    blockedBy: [],
+  };
+
+  draft.remote = remote;
+
+  await filesystem.write(
+    locateFetchedIssue(stem),
+    renderDraft(new Document(readIssueManifest(remote, target, context)), body),
+  );
+
+  for (const other of drafts) {
+    await filesystem.write(
+      locateDraft(other.stem),
+      renderDraft(other.draft.manifest, other.body),
+    );
+  }
+
+  await host.settler.settle();
+
+  if (access.repository !== context.repository) {
+    return;
+  }
+
+  await writeFieldValue(access, data.number, blockers, [], [drafting]);
+
+  draft.remote = {
+    ...remote,
+    fields: { [blockers.name]: [drafting] },
+    blockers: [drafting],
+  };
+}

@@ -2204,3 +2204,13 @@ entries:
     tried: an unquoted `--include=*.ts` in grep and `echo =======`
     stopped: zsh globbing dropped the search and the hook refused the echo; quoted both
     created: 2026-12-23T08:35:39Z
+  - id: FR-eaa85c
+    subject: backlog relocate after a directory split
+    tried: relocating a moved directory whose one file went elsewhere
+    stopped: it refuses while the odd file misses at the new path; relocated that file first
+    created: 2026-12-23T08:56:01Z
+  - id: FR-d53b22
+    subject: package types reaching a new public entry
+    tried: building an entry whose types extend Octokit
+    stopped: the build refuses uninlined type packages, unseen by typecheck and lint; gave planning its own client type
+    created: 2026-12-23T08:56:04Z

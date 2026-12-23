@@ -331,8 +331,8 @@ entries:
     title: The dispatch hook refuses a brief whose later issue is blocked only by an earlier issue of that brief
     sites:
       - src/tools/metalbrain/operations/checkAgentDispatch.ts
-      - src/tools/github/issues/contract/utils/checkIssueReadiness.ts
-      - src/tools/github/issues/contract/utils/listFollowers.ts
+      - src/metalbrain/planning/issues/contract/utils/checkIssueReadiness.ts
+      - src/metalbrain/planning/issues/contract/utils/listFollowers.ts
       - data/metalbrain/skills/implement.md
     why: walk check lists such issues as followers to brief together, and a stopped remainder is to be briefed with the next issue
     want: An open blocker briefed earlier in the same brief refuses neither the dispatch nor the worker

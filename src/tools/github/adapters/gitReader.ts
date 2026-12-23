@@ -9,7 +9,7 @@ import {
   readOriginUrl,
   runGit,
 } from "#tools/git";
-import type { GitReader } from "#tools/github/issues/host";
+import type { GitReader } from "#metalbrain/planning";
 import type { Directory, File } from "#types";
 
 async function isCheckout(root: Directory) {

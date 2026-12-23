@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { releaseIssues } from "#metalbrain/planning";
 import { loadRunConfig } from "#tools/extendo";
-import { releaseIssues } from "#tools/github";
 import { loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (stems: readonly string[]): Promise<void> {

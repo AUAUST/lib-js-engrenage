@@ -157,5 +157,5 @@ export const readNeeds = freeze(["always", "sessions", "condition"] as const);
  * Whether the project plans on GitHub.
  */
 export function isPlanning({ fragments }: MetalbrainFacts): boolean {
-  return fragments.extensions.has("tools/github/issues/planning");
+  return fragments.extensions.has("tools/metalbrain/planning");
 }

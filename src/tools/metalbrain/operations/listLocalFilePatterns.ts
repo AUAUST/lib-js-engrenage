@@ -5,8 +5,8 @@ import {
   handoffsDirectory,
   reportsDirectory,
 } from "#metalbrain/instructions/constants";
+import { issueDraftsDirectory } from "#metalbrain/planning";
 import { readIgnorePatterns } from "#tools/git";
-import { issueDraftsDirectory } from "#tools/github";
 import type { LoadedConfig } from "#project/config";
 import type { Globs } from "#types";
 

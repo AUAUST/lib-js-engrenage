@@ -36,7 +36,7 @@ A sound fix corrects the cause at its owner and every site, with no special case
 
 Before deciding what to apply, read `.claude/rules/issues.md`; apply or write up by its Applying.
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, never fixing it. Under a `Walk:` line, create each issue by the first matching case:
 

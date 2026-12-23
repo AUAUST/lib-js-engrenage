@@ -1,13 +1,13 @@
 import { keys } from "@auaust/toolkit/object";
 
-import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import {
   fetchRepositoryLabels,
   requireCurrentRepository,
   resolveCurrentRepository,
   splitRepository,
   type GithubClient,
-} from "#tools/github/issues/api";
+} from "#metalbrain/planning";
+import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import { diffLabels } from "#tools/github/utils/diffLabels.ts";
 import type { LoadedConfig } from "#project/config";
 import type { LabelDiff } from "#tools/github/types";

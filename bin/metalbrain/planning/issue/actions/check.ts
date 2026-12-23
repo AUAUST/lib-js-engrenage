@@ -1,7 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { checkIssues } from "#metalbrain/planning";
 import { loadRunConfig } from "#tools/extendo";
-import { checkIssues } from "#tools/github";
 import { createCitationPolicy, loadPlanningHost } from "#tools/metalbrain";
 import { readLinkedCheckouts } from "#tools/pnpm";
 

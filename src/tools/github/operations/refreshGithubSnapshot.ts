@@ -2,8 +2,8 @@ import {
   fetchGithubSnapshot,
   readGithubSnapshot,
   type GithubClient,
-} from "#tools/github/issues/api";
-import type { PlanningHost } from "#tools/github/issues/host";
+  type PlanningHost,
+} from "#metalbrain/planning";
 
 export async function refreshGithubSnapshot(
   host: PlanningHost,

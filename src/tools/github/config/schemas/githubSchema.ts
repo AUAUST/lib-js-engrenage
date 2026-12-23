@@ -1,8 +1,6 @@
 import {
-  boolean,
   check,
   integer,
-  literal,
   minLength,
   minValue,
   number,
@@ -10,45 +8,31 @@ import {
   optional,
   picklist,
   pipe,
-  rawCheck,
-  rawTransform,
   record,
   regex,
   string,
   union,
 } from "valibot";
 
-import { entries, keys } from "@auaust/toolkit/object";
+import { keys } from "@auaust/toolkit/object";
 
 import { declare, declareObject } from "#foundation/options";
-import { isSlug, parseRepository } from "#foundation/references";
-import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
-import { workflowSetNames } from "#tools/github/constants";
-import { parseManifestRepository } from "#tools/github/utils/parseManifestRepository.ts";
+import { declarePlanningOptions } from "#metalbrain/planning";
+import {
+  planningSheetCommand,
+  workflowSetNames,
+} from "#tools/github/constants";
 import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 import type { ResolvedTraits } from "#project/presets";
 import type { PackageName } from "#types";
 
-const repositorySchema = pipe(
-  string(),
-  rawTransform(({ dataset, addIssue, NEVER }): string => {
-    const repository = parseRepository(dataset.value);
-
-    if (repository === undefined) {
-      addIssue({
-        message: "Expected a GitHub repository as `owner/repo` or its URL",
-      });
-
-      return NEVER;
-    }
-
-    return repository;
-  }),
-);
-
 function differBeyondCase(names: readonly string[]): boolean {
   return new Set(names.map((name) => name.toLowerCase())).size === names.length;
 }
+
+const planningOptions = declarePlanningOptions({
+  sheetCommand: planningSheetCommand,
+});
 
 export const githubSchema = declareObject(
   {
@@ -77,40 +61,7 @@ export const githubSchema = declareObject(
       ],
       optional: { value: 1 },
     }),
-    repositories: declare(
-      pipe(
-        record(
-          pipe(string(), regex(/^[^/]+$/u)),
-          union([repositorySchema, literal(false)]),
-        ),
-        rawCheck(({ dataset, addIssue }) => {
-          if (!dataset.typed) {
-            return;
-          }
-
-          for (const [short, repository] of entries(dataset.value)) {
-            if (repository !== false && !isSlug(short)) {
-              addIssue({
-                message: `Short name \`${short}\` cannot be read in a reference such as \`<short>.12\`: use lowercase letters and digits separated by single hyphens`,
-              });
-            }
-          }
-        }),
-      ),
-      {
-        merge: {
-          kind: "tree",
-        },
-        description: [
-          "Repositories reached by short name, as `owner/repo` or a GitHub URL; `false` drops one.",
-          "Adds to or replaces the current package and its installed same-scope dependencies, each registered under its unscoped name.",
-          "Every `--repo` option accepts a short name.",
-        ],
-        optional: {
-          value: {},
-        },
-      },
-    ),
+    repositories: planningOptions.repositories,
     labels: declare(
       pipe(
         record(
@@ -137,18 +88,8 @@ export const githubSchema = declareObject(
         },
       },
     ),
-    planning: declare(boolean(), {
-      description: "Turns GitHub planning on: the snapshot, the planning sheet and the issue skills.",
-      optional: {
-        explain: "whether `repository` in package.json names a GitHub repository",
-        compute(context: {
-          readonly repository: string | { url: string } | undefined;
-        }) {
-          return parseManifestRepository(context.repository) !== undefined;
-        },
-      },
-    }),
-    contract: contractNamesSchema,
+    planning: planningOptions.planning,
+    contract: planningOptions.contract,
   },
   {
     optional: true,

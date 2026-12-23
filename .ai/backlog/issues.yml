@@ -8,41 +8,41 @@ entries:
   - id: BL-756b4f
     title: Publishing a draft fails on a published ancestor in an unregistered repository
     sites:
-      - src/tools/github/issues/drafts/operations/resolvePublishedAncestors.ts:50
-      - src/tools/github/issues/drafts/operations/resolvePublishedAncestors.ts:181
-      - src/tools/github/issues/drafts/utils/toLocalStem.ts:24
+      - src/metalbrain/planning/issues/drafts/operations/resolvePublishedAncestors.ts:50
+      - src/metalbrain/planning/issues/drafts/operations/resolvePublishedAncestors.ts:181
+      - src/metalbrain/planning/issues/drafts/utils/toLocalStem.ts:24
     why: "`toLocalStem` throws for any repository missing from `github.repositories`; found publishing #677 and #680 under AUAUST/clients-intscr-shopify#49 before that repository was registered."
     want: an ancestor outside the registry kept as its full `owner/repo#n` reference instead of failing the publish.
     created: 2026-11-22T00:00:00Z
   - id: BL-cef515
     title: "`planning issue check` demands readiness sections of closed drafts"
     sites:
-      - src/tools/github/issues/drafts/operations/checkIssues.ts:143
-      - src/tools/github/issues/drafts/utils/checkDrafts.ts:363
+      - src/metalbrain/planning/issues/drafts/operations/checkIssues.ts:143
+      - src/metalbrain/planning/issues/drafts/utils/checkDrafts.ts:363
     why: "`complete` is one flag for every draft checked, whatever its `state`; #708 and #713, both `completed`, fail on missing **Steps** and **Tests**."
     want: a draft whose `state` is not `open` checked without the worker-readiness sections.
     created: 2026-11-22T00:00:00Z
   - id: BL-b74b6f
     title: GitHub snapshot errors and ordering lose information
     sites:
-      - src/tools/github/issues/api/operations/fetchGithubSnapshot.ts:242
-      - src/tools/github/issues/api/operations/fetchGithubSnapshot.ts:325
+      - src/metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts:242
+      - src/metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts:325
     why: a GraphQL error from a fine-grained token lacking a permission surfaces without naming it, unlike the REST reads; sorting by name drops GitHub's option priority and pinned order.
     want: the missing permission named; GitHub's order kept.
     created: 2026-11-22T00:00:00Z
   - id: BL-b02d39
     title: Manifest and remote reads treat any failure as missing
     sites:
-      - src/tools/github/issues/api/operations/readManifestRepository.ts:24
-      - src/tools/github/issues/api/operations/readOriginRepository.ts:13
+      - src/metalbrain/planning/issues/api/operations/readManifestRepository.ts:24
+      - src/metalbrain/planning/issues/api/operations/readOriginRepository.ts:13
     why: an unreadable manifest reads as a missing one; any git failure as a missing `origin` remote.
     want: a missing file or remote told from a failed read.
     created: 2026-11-22T00:00:00Z
   - id: BL-e25ae9
     title: The repository is carried as an unparsed string
     sites:
-      - src/tools/github/issues/api/types/GithubAccess.ts:3
-      - src/tools/github/issues/contract/types/ParsedIssueBody.ts:3
+      - src/metalbrain/planning/issues/api/types/GithubAccess.ts:3
+      - src/metalbrain/planning/issues/contract/types/ParsedIssueBody.ts:3
     why: "every route splits `<owner>/<repo>` again; a plain `#<n>` entry carries `repository: undefined`."
     want: owner and name parsed once; entries parsed against a base repository.
     created: 2026-11-22T00:00:00Z
@@ -50,30 +50,30 @@ entries:
     title: Planning vocabulary is restated by hand in schemas
     sites:
       - src/metalbrain/runtimes/config/schemas/agentSchema.ts:32
-      - src/tools/github/config/schemas/contractNamesSchema.ts:33
+      - src/metalbrain/planning/options/config/declarers/declareContractNames.ts:33
     why: complexity keys and each group's meaning keys repeat the GitHub contract's meanings.
     want: entries derived from the meaning constants.
     created: 2026-11-22T00:00:00Z
   - id: BL-fc8caf
     title: Roadmap links miss repeated-heading anchors
     sites:
-      - src/tools/github/issues/contract/utils/renderRoadmap.ts:4
+      - src/metalbrain/planning/issues/contract/utils/renderRoadmap.ts:4
     why: GitHub suffixes a repeated heading's anchor with `-<k>`.
     want: the suffixed anchor linked.
     created: 2026-11-22T00:00:00Z
   - id: BL-6bd2b4
     title: Publishing an unchanged draft can push formatter-only changes
     sites:
-      - src/tools/github/issues/drafts/operations/fetchPublishedDraft.ts:134
+      - src/metalbrain/planning/issues/drafts/operations/fetchPublishedDraft.ts:134
     why: the merge returns the formatted remote body, so an unchanged draft may rewrite GitHub's body.
     want: the remote body kept when the draft is unchanged.
     created: 2026-11-22T00:00:00Z
   - id: BL-a20920
     title: Issue commands duplicate resolution and requests
     sites:
-      - src/tools/github/issues/drafts/operations/releaseIssues.ts:20
-      - src/tools/github/issues/drafts/operations/resolvePublishedAncestors.ts:23
-      - src/tools/github/issues/contract/utils/formatIssueTreeCheck.ts:100
+      - src/metalbrain/planning/issues/drafts/operations/releaseIssues.ts:20
+      - src/metalbrain/planning/issues/drafts/operations/resolvePublishedAncestors.ts:23
+      - src/metalbrain/planning/issues/contract/utils/formatIssueTreeCheck.ts:100
       - bin/metalbrain/planning/issue/actions/claim.ts:1
     why: sub-issue paging repeats thrice; the tree check rebuilds a tree it flattened; claim, publish and release clone each other
     want: one sub-issue location fetch; the check returning its tree
@@ -81,22 +81,22 @@ entries:
   - id: BL-050e8b
     title: Draft checks and reads fail silently or on wording
     sites:
-      - src/tools/github/issues/drafts/utils/checkDrafts.ts:308
-      - src/tools/github/issues/drafts/operations/readDraft.ts:26
+      - src/metalbrain/planning/issues/drafts/utils/checkDrafts.ts:308
+      - src/metalbrain/planning/issues/drafts/operations/readDraft.ts:26
     why: a draft whose repository fails to resolve drops out of parent and cycle checks; the comment-separation error is detected by `yaml`'s message wording.
     want: the resolution failure reported in every check; detection by error code or structure.
     created: 2026-11-22T00:00:00Z
   - id: BL-4e0b2d
     title: "`planning issue check` passes trees `publish` refuses"
     sites:
-      - src/tools/github/issues/drafts/operations/publishIssues.ts:199
+      - src/metalbrain/planning/issues/drafts/operations/publishIssues.ts:199
     why: "friction ×4: a header line without ancestors and a Segment or new `subIssues` whose Plan is outside the published set pass `check`, then `publish` refuses them; a closed issue removed from its parent keeps its header (interscript FR-94e847). **Provides** lines now judge alike (#1130)."
     want: "`check` applies `publish`'s remaining tree preconditions (`checkNewSegments`, `resolvePublishedAncestors`) to the refs it checks."
     created: 2026-11-22T00:00:00Z
   - id: BL-0c220f
     title: "`publish` sends the skeleton's hint comments to GitHub"
     sites:
-      - src/tools/github/issues/drafts/operations/createDraft.ts:269
+      - src/metalbrain/planning/issues/drafts/operations/createDraft.ts:269
       - src/foundation/markdown/utils/stripComments.ts:3
     why: "`create problem` writes HTML hint comments above **Steps** and **Leads**; `check` strips them, `publish` keeps any the author left."
     want: hint comments stripped from the published body, or `check` failing on one left.
@@ -135,8 +135,8 @@ entries:
   - id: BL-fa7a6a
     title: Draft manifest field values are read by two readers
     sites:
-      - src/tools/github/issues/drafts/utils/checkDrafts.ts:192
-      - src/tools/github/issues/drafts/utils/listPublishedFieldValues.ts:7
+      - src/metalbrain/planning/issues/drafts/utils/checkDrafts.ts:192
+      - src/metalbrain/planning/issues/drafts/utils/listPublishedFieldValues.ts:7
     want: one manifest field value reader in drafts/utils both use
     leads:
       - readBlockers in checkDrafts and readFieldValue in listPublishedFieldValues each narrowed a manifest field value, the first a subset of the second (code at HEAD 3df41821d)
@@ -145,7 +145,7 @@ entries:
   - id: BL-e91cc1
     title: A draft closed as `duplicate` links no canonical issue
     sites:
-      - src/tools/github/issues/drafts/operations/updatePublishedIssue.ts
+      - src/metalbrain/planning/issues/drafts/operations/updatePublishedIssue.ts
     want: a draft closed as duplicate names its canonical issue, publish linking it
     facts:
       - REST issues/update takes duplicate_issue_id with state_reason duplicate (@octokit/openapi-types 29.0.1)
@@ -157,8 +157,8 @@ entries:
   - id: BL-945811
     title: closeIssue fetches an issue id with its own request, twin of createIssueLookup.find
     sites:
-      - src/tools/github/issues/writes/operations/closeIssue.ts
-      - src/tools/github/issues/drafts/factories/createIssueLookup.ts
+      - src/metalbrain/planning/issues/writes/operations/closeIssue.ts
+      - src/metalbrain/planning/issues/drafts/factories/createIssueLookup.ts
     want: One issue id lookup in a domain below writes, used by close and publish
     leads:
       - drafts imported writes (writePlanningLogs), so writes could not reach the lookup in drafts (layer order in project-map src, before 2026-12-06)
@@ -166,7 +166,7 @@ entries:
   - id: BL-071ccb
     title: An issue filed from another repository as a blocker becomes a sub-issue of the consumer issue, so its Planning gates local dispatch
     sites:
-      - src/tools/github/issues/contract/utils/checkIssueReadiness.ts
+      - src/metalbrain/planning/issues/contract/utils/checkIssueReadiness.ts
     want: A blocker filed from another repository blocks the consumer issue instead of nesting under it; a foreign ancestor never gates local readiness
     leads:
       - "interscript#146 held #1141 and #1142 as sub-issues, bodies saying blocker 1 and 2 (issues read 2026-12-04)"
@@ -175,8 +175,8 @@ entries:
   - id: BL-cb1518
     title: No planning command changes issue relations alone, and detaching or blocking needs the parent's whole draft to pass its contract
     sites:
-      - src/tools/github/issues/drafts/utils/checkExternalDraft.ts
-      - src/tools/github/issues/contract/operations/checkGithubCommand.ts
+      - src/metalbrain/planning/issues/drafts/utils/checkExternalDraft.ts
+      - src/metalbrain/planning/issues/contract/operations/checkGithubCommand.ts
     want: Sub-issue and blocked-by links edited by one command, across registered repositories, without republishing bodies
     leads:
       - "Publish of the interscript.146 draft was refused: an external draft keeps only Context, Leads, Done when (2026-12-04)"
@@ -191,7 +191,7 @@ entries:
   - id: BL-e10058
     title: No check flags a Facts entry pinned to a commit, date or session
     sites:
-      - src/tools/github/issues/contract
+      - src/metalbrain/planning/issues/contract
       - src/metalbrain/records
     want: planning issue check and backlog or log add warn on a facts entry holding a commit hash or a date, pointing to Leads
     facts:
@@ -228,7 +228,7 @@ entries:
   - id: BL-87b5f1
     title: A bare number opening a Prerequisites line passes the draft check as plain text
     sites:
-      - src/tools/github/issues/contract/utils/parseIssueBody.ts
+      - src/metalbrain/planning/issues/contract/utils/parseIssueBody.ts
       - src/foundation/references/constants.ts
     why: Running text takes only references with a marker, and no check tells an author who wrote the bare form elsewhere accepted
     want: The draft check refuses a Prerequisites line opening with no reference
@@ -241,10 +241,10 @@ entries:
     title: Reference resolution and issue keys are repeated across reference sites
     sites:
       - src/foundation/references/utils/locateIssue.ts
-      - src/tools/github/issues/api/operations/resolveRepository.ts
+      - src/metalbrain/planning/issues/api/operations/resolveRepository.ts
       - src/metalbrain/records/operations/resolveRecordSite.ts
-      - src/tools/github/issues/contract/operations/listLocalCommits.ts
-      - src/tools/github/issues/contract/operations/checkIssueTree.ts
+      - src/metalbrain/planning/issues/contract/operations/listLocalCommits.ts
+      - src/metalbrain/planning/issues/contract/operations/checkIssueTree.ts
       - src/tools/metalbrain/operations/checkAgentDispatch.ts
     want: One helper per lookup, reused at each site
     facts:
@@ -255,7 +255,7 @@ entries:
   - id: BL-9f6b7b
     title: Transient GitHub API failures fail planning issue commands with no retry
     sites:
-      - src/tools/github/issues/api/factories/createGithubClient.ts
+      - src/metalbrain/planning/issues/api/factories/createGithubClient.ts
     want: the GitHub client retries idempotent requests on network errors and 5xx answers, through @octokit/plugin-retry
     facts:
       - createGithubClient plugs only paginateRest; @octokit/plugin-retry is absent from the lockfile (pnpm-lock.yaml, 2026-12-20)
@@ -273,7 +273,7 @@ entries:
   - id: BL-d98182
     title: Durable decisions have no home outside issue Decisions sections
     sites:
-      - src/tools/github/issues/contract/constants.ts
+      - src/metalbrain/planning/issues/contract/constants.ts
     why: Issue Decisions accumulate long-lived rules agents reread whole each time
     want: A reference location holding durable decisions, issues citing them by link
     done: Durable decisions live in one documented home and issue Decisions only cite them

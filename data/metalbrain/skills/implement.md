@@ -7,7 +7,7 @@ description: Implement one specified change, designing the code that delivers th
 
 Implement one specified change: its specification, your caller's brief or the user's request, states the end state and the contracts it fixes; you design the code delivering them.
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 Each `Issue:` line opening your brief, or each issue a request names, specifies an issue you deliver whole, in their order; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. For each issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
 
@@ -34,7 +34,7 @@ Design the code by §Design criteria, reading the specification by the request a
 
 Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change (Environment table) other than a removal `compatibility.md` directs, or any choice past your picture;
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 it needs a contract change to a plan's Model section the issue does not state;
 
@@ -44,7 +44,7 @@ or a defect in a repository `pnpm engrenage link` lists blocks it: never work ar
 
 Open the report with `Linked defect: <repository>` and the defect, where it shows and your leads; otherwise with `Scope stop:` and what cannot hold, where, the options and the one you find sound with its premise, a missing home as the prerequisite item it needs.
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 Under a `Walk:` line, its repository counts as linked, and after either stop you keep the work applied and write no stop record.
 
@@ -58,7 +58,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 <!-- @shared-body delivery.md -->
 <!-- @end -->
 
-<!-- @extension tools/github/issues/planning -->
+<!-- @extension tools/metalbrain/planning -->
 
 - Never write to, close or publish an issue or draft.
 

@@ -1,5 +1,6 @@
 import { object, string } from "valibot";
 
+import { checkGithubCommand } from "#metalbrain/planning";
 import {
   findWordCapVerdict,
   resolveHookDirectory,
@@ -7,7 +8,6 @@ import {
   type HookVerdict,
 } from "#metalbrain/runtimes";
 import { loadValidatedConfig } from "#project/config";
-import { checkGithubCommand } from "#tools/github";
 import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
 import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";

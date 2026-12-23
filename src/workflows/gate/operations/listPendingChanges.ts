@@ -4,8 +4,8 @@ import {
   handoffsDirectory,
   reportsDirectory,
 } from "#metalbrain/instructions/constants";
+import { issueDraftsDirectory } from "#metalbrain/planning";
 import { listLocalFiles, listTreeChanges } from "#tools/git";
-import { issueDraftsDirectory } from "#tools/github";
 import { recordFiles } from "#tools/metalbrain/constants";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";

@@ -4,7 +4,7 @@ import {
   parseGithubCommand,
   readGithubBody,
   type GithubWrite,
-} from "#tools/github";
+} from "#metalbrain/planning";
 import type { WordCaps } from "#metalbrain/facts";
 import type { WordCapFinding } from "#metalbrain/records";
 import type { Directory } from "#types";

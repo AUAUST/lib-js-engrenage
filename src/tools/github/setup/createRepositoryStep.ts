@@ -1,5 +1,5 @@
+import { readOriginRepository } from "#metalbrain/planning";
 import { gitReader } from "#tools/github/adapters/gitReader.ts";
-import { readOriginRepository } from "#tools/github/issues/api";
 import type { Step } from "#project/steps";
 
 const field = "repository";

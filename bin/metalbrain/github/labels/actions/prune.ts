@@ -1,8 +1,9 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { createGithubClient } from "#metalbrain/planning";
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/extendo";
-import { createGithubClient, pruneLabels } from "#tools/github";
+import { pruneLabels } from "#tools/github";
 import { loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (): Promise<void> {

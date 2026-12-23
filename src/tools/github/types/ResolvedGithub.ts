@@ -1,4 +1,4 @@
-import type { ContractNames } from "#tools/github/issues/contract";
+import type { ContractNames } from "#metalbrain/planning";
 import type { Label } from "#tools/github/types/Label.ts";
 import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
 

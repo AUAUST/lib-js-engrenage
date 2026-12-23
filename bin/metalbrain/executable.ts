@@ -33,7 +33,7 @@ await launch(async () => {
             return;
           }
 
-          const { explainIssueBypass } = await import("#tools/github");
+          const { explainIssueBypass } = await import("#metalbrain/planning");
 
           const bypass = explainIssueBypass(name, error);
 

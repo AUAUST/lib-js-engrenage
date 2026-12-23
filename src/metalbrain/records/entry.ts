@@ -5,6 +5,7 @@ export {
   createRecordGroup,
   findRecord,
   findRecordViolations,
+  formatUncitableCitations,
   formatWordCapFinding,
   isRecordId,
   listRecords,
@@ -17,6 +18,7 @@ export {
   writeRecordIndex,
 } from "#metalbrain/records";
 export type {
+  CitationPolicy,
   FoundRecord,
   GroupedRecordKind,
   RecordField,

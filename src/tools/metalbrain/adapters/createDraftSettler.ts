@@ -1,7 +1,7 @@
 import { formatContent, loadFormatter } from "#project/format";
 import { formatChanges } from "#project/sync";
+import type { DraftSettler } from "#metalbrain/planning";
 import type { LoadedConfig } from "#project/config";
-import type { DraftSettler } from "#tools/github";
 
 /**
  * Formats planning's writes with the project's formatter and flushes

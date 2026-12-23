@@ -1,6 +1,5 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { loadRunConfig } from "#tools/extendo";
 import {
   checkIssueTree,
   createGithubClient,
@@ -8,7 +7,8 @@ import {
   resolveCurrentRepository,
   resolveIssueCheckouts,
   resolveIssueReference,
-} from "#tools/github";
+} from "#metalbrain/planning";
+import { loadRunConfig } from "#tools/extendo";
 import { loadPlanningHost } from "#tools/metalbrain";
 import { readLinkedCheckouts } from "#tools/pnpm";
 
