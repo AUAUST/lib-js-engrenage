@@ -1,5 +1,3 @@
-import { execFileSync } from "node:child_process";
-
 import { RequestError } from "@octokit/request-error";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -24,6 +22,7 @@ import { stripHeaderChain } from "#metalbrain/planning/issues/contract/utils/str
 import { declareContractNames } from "#metalbrain/planning/options/config/declarers/declareContractNames.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 import { gitReader } from "#tools/github/adapters/gitReader.ts";
 
 vi.stubEnv("GH_TOKEN", "t");
@@ -1488,21 +1487,7 @@ describe("formatIssueCheck", () => {
   });
 
   function commitIn(root: string, message: string) {
-    execFileSync(
-      "git",
-      [
-        "-c",
-        "user.name=Test",
-        "-c",
-        "user.email=test@example.com",
-        "commit",
-        "--quiet",
-        "--allow-empty",
-        "-m",
-        message,
-      ],
-      { cwd: root, stdio: "pipe" },
-    );
+    runGit(root, "commit", "--quiet", "--allow-empty", "-m", message);
   }
 
   function createWorkingCopy(repository: string) {
@@ -1510,10 +1495,7 @@ describe("formatIssueCheck", () => {
       "package.json": JSON.stringify({ repository }),
     });
 
-    execFileSync("git", ["init", "--quiet"], {
-      cwd: project.root,
-      stdio: "pipe",
-    });
+    runGit(project.root, "init", "--quiet");
 
     commitIn(project.root, "feat: a\n\nCloses #13\nCloses #15");
     commitIn(project.root, "cq: b\n\nTowards #11");
@@ -1553,17 +1535,10 @@ describe("formatIssueCheck", () => {
       checkouts: checkoutAt(root),
     });
 
-    const [closing, towards] = execFileSync(
-      "git",
-      ["log", "--format=%h", "--reverse"],
-      {
-        cwd: root,
-        encoding: "utf-8",
-        stdio: "pipe",
-      },
-    )
-      .trim()
-      .split("\n");
+    const [
+      closing,
+      towards,
+    ] = runGit(root, "log", "--format=%h", "--reverse").trim().split("\n");
 
     expect(formatIssueCheck(11, check)).toEqual([
       "#11 has open sub-issues to walk first: #14",
@@ -1611,10 +1586,7 @@ describe("formatIssueCheck", () => {
 
     const root = createWorkingCopy("o/r");
 
-    execFileSync("git", ["update-ref", "refs/remotes/origin/main", "HEAD"], {
-      cwd: root,
-      stdio: "pipe",
-    });
+    runGit(root, "update-ref", "refs/remotes/origin/main", "HEAD");
 
     const check = await checkIssue(access, 13, "worker", {
       checkouts: checkoutAt(root),

@@ -51,6 +51,7 @@ export { listManifestOptions } from "#metalbrain/planning/issues/drafts/utils/li
 export { listManifestTexts } from "#metalbrain/planning/issues/drafts/utils/listManifestTexts.ts";
 export { listPublishedFieldValues } from "#metalbrain/planning/issues/drafts/utils/listPublishedFieldValues.ts";
 export { listResplitLogs } from "#metalbrain/planning/issues/drafts/utils/listResplitLogs.ts";
+export { listTypeFields } from "#metalbrain/planning/issues/drafts/utils/listTypeFields.ts";
 export { localizeReferences } from "#metalbrain/planning/issues/drafts/utils/localizeReferences.ts";
 export { locateFetchedIssue } from "#metalbrain/planning/issues/drafts/utils/locateFetchedIssue.ts";
 export { mergeDraftBody } from "#metalbrain/planning/issues/drafts/utils/mergeDraftBody.ts";

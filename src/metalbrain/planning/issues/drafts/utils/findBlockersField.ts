@@ -1,10 +1,13 @@
 import type { ContractNames } from "#metalbrain/planning/issues/contract";
-import type { ManifestTarget } from "#metalbrain/planning/issues/drafts/types";
+import type {
+  ManifestField,
+  ManifestTarget,
+} from "#metalbrain/planning/issues/drafts/types";
 
 export function findBlockersField(
   target: ManifestTarget,
   contractNames: ContractNames,
-): ManifestTarget["types"][number]["fields"][number] {
+): ManifestField {
   const field = target.types
     .flatMap(({ fields }) => fields)
     .find(({ name }) => name === contractNames.fields.blockers);

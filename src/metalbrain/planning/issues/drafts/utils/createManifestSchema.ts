@@ -23,11 +23,11 @@ import { closedObjectSchema } from "#foundation/options";
 import { parseWorkReference } from "#foundation/references";
 import {
   findContractMeaning,
+  findIssueContract,
   findTypeMeaning,
   type ContractNames,
   type IssueType,
 } from "#metalbrain/planning/issues/contract";
-import { issueContracts } from "#metalbrain/planning/issues/contract/constants";
 import {
   claimStates,
   draftStates,
@@ -37,10 +37,8 @@ import { resolveManifestTarget } from "#metalbrain/planning/issues/drafts/utils/
 import type { GithubSnapshot } from "#metalbrain/planning/issues/api";
 import type {
   DraftManifest,
-  ManifestTarget,
+  ManifestField,
 } from "#metalbrain/planning/issues/drafts/types";
-
-type ManifestField = ManifestTarget["types"][number]["fields"][number];
 
 type FieldMeaning = keyof ContractNames["fields"];
 
@@ -193,8 +191,7 @@ export function createManifestSchema(
           ...common,
           subIssues: optional(
             array(
-              meaning !== undefined &&
-                issueContracts[meaning].subIssues === "roadmap"
+              findIssueContract(meaning)?.subIssues === "roadmap"
                 ? roadmapEntrySchema
                 : referenceSchema,
             ),

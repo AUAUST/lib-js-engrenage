@@ -5,10 +5,8 @@ import { splitRepository } from "#metalbrain/planning/issues/api";
 import type { IssueAccess } from "#metalbrain/planning/issues/contract";
 import type {
   FieldValue,
-  ManifestTarget,
+  ManifestField,
 } from "#metalbrain/planning/issues/drafts/types";
-
-type ManifestField = ManifestTarget["types"][number]["fields"][number];
 
 function isEmpty(value: FieldValue) {
   return value == null || (isArray(value) && value.length === 0);

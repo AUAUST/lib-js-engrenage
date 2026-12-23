@@ -27,7 +27,7 @@ import {
   writeFileAtomically,
 } from "#metalbrain/files";
 import {
-  isSameIssue,
+  includesIssue,
   type IssueLocation,
 } from "#metalbrain/planning/issues/contract";
 import { refreshIssue } from "#metalbrain/planning/issues/reads/operations/refreshIssue.ts";
@@ -364,7 +364,7 @@ export function createIssueCache(context: IssueReadContext): IssueCache {
       .map(({ manifest }) => manifest)
       .filter(({ subIssues, blockedBy }) => {
         return [...subIssues, ...blockedBy].some((relation) => {
-          return locations.some((location) => isSameIssue(location, relation));
+          return includesIssue(locations, relation);
         });
       })
       .map(({ repository, number }) => {

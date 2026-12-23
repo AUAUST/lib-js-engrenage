@@ -30,11 +30,13 @@ export { checkNesting } from "#metalbrain/planning/issues/contract/utils/checkNe
 export { explainIssueBypass } from "#metalbrain/planning/issues/contract/utils/explainIssueBypass.ts";
 export { findContractMeaning } from "#metalbrain/planning/issues/contract/utils/findContractMeaning.ts";
 export { findGhCommand } from "#metalbrain/planning/issues/contract/utils/findGhCommand.ts";
+export { findIssueContract } from "#metalbrain/planning/issues/contract/utils/findIssueContract.ts";
 export { findIssueShape } from "#metalbrain/planning/issues/contract/utils/findIssueShape.ts";
 export { findTypeMeaning } from "#metalbrain/planning/issues/contract/utils/findTypeMeaning.ts";
 export { formatIssueCheck } from "#metalbrain/planning/issues/contract/utils/formatIssueCheck.ts";
 export { formatIssueTreeCheck } from "#metalbrain/planning/issues/contract/utils/formatIssueTreeCheck.ts";
 export { hasSection } from "#metalbrain/planning/issues/contract/utils/hasSection.ts";
+export { includesIssue } from "#metalbrain/planning/issues/contract/utils/includesIssue.ts";
 export { isBlockingFinding } from "#metalbrain/planning/issues/contract/utils/isBlockingFinding.ts";
 export { isModelSection } from "#metalbrain/planning/issues/contract/utils/isModelSection.ts";
 export { isSameIssue } from "#metalbrain/planning/issues/contract/utils/isSameIssue.ts";

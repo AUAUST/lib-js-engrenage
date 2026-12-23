@@ -2,16 +2,15 @@ import { entries, record } from "@auaust/toolkit/object";
 
 import {
   findContractMeaning,
+  findIssueContract,
   isSameIssue,
   parseIssueBody,
   type FetchedIssue,
   type IssueContract,
   type RoadmapEntry,
 } from "#metalbrain/planning/issues/contract";
-import {
-  closeReasonParameters,
-  issueContracts,
-} from "#metalbrain/planning/issues/contract/constants";
+import { closeReasonParameters } from "#metalbrain/planning/issues/contract/constants";
+import { listTypeFields } from "#metalbrain/planning/issues/drafts/utils/listTypeFields.ts";
 import { localizeReferences } from "#metalbrain/planning/issues/drafts/utils/localizeReferences.ts";
 import { toLocalReference } from "#metalbrain/planning/issues/drafts/utils/toLocalReference.ts";
 import type {
@@ -69,19 +68,13 @@ export function readIssueManifest(
   target: ManifestTarget,
   context: DraftsContext,
 ): Readonly<Record<string, unknown>> {
-  const fields = (
-    target.types.find(({ name }) => {
-      return name === issue.type;
-    })?.fields ?? []
-  );
+  const fields = listTypeFields(target, issue.type);
 
   const { contractNames } = context;
 
-  const meaning = findContractMeaning(contractNames, issue.type);
-
-  const contract:
-    | IssueContract
-    | undefined = meaning === undefined ? undefined : issueContracts[meaning];
+  const contract = findIssueContract(
+    findContractMeaning(contractNames, issue.type),
+  );
 
   return {
     title: localizeReferences(issue.title, target.repository, context),

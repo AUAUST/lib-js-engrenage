@@ -1,3 +1,5 @@
+import { pathToFileURL } from "node:url";
+
 import { describe, expect, test } from "vitest";
 
 import { defined } from "@auaust/toolkit/object";
@@ -175,6 +177,64 @@ describe("GitHub planning activation", () => {
       ["git", true],
       ["git", false],
     ]);
+  });
+
+  test("an inactive extension contributes nothing without a root, and may ship a body no entry registers", async () => {
+    const project = createTemporaryProject({
+      "package.json": JSON.stringify({
+        name: "shipping",
+        exports: { "./metalbrain/rules/*.md": "./rules/*.md" },
+      }),
+      "rules/registered.md": "Registered.\n",
+      "rules/unregistered.md": "Unregistered.\n",
+    });
+
+    const when = { config: "github.planning" };
+
+    const config = createConfig({
+      planning: false,
+      extensions: [
+        {
+          name: "rootless",
+          when,
+          contributes: {
+            "agents.instructions": [
+              {
+                kind: "rule",
+                name: "rootless",
+                category: "fixture",
+              },
+            ],
+          },
+        },
+        {
+          name: "shipping",
+          root: pathToFileURL(`${project.root}/`),
+          when,
+          contributes: {
+            "agents.instructions": [
+              {
+                kind: "rule",
+                name: "registered",
+                category: "fixture",
+              },
+            ],
+          },
+        },
+      ],
+    });
+
+    const instructions = await loadInstructionRegistry(config);
+
+    expect(
+      instructions
+        .filter(({ entry }) => {
+          return ["rootless", "registered", "unregistered"].includes(
+            entry.name,
+          );
+        })
+        .map(({ entry, active }) => [entry.name, active]),
+    ).toEqual([["registered", false]]);
   });
 
   test("names github.planning when an extension requires inactive planning", async () => {

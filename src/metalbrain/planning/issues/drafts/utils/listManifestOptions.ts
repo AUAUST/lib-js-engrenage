@@ -1,8 +1,8 @@
-import type { ManifestTarget } from "#metalbrain/planning/issues/drafts/types";
+import type { ManifestField } from "#metalbrain/planning/issues/drafts/types";
 
 export function listManifestOptions(
   labels: readonly string[],
-  fields: ManifestTarget["types"][number]["fields"],
+  fields: readonly ManifestField[],
 ): ReadonlyMap<string, readonly string[]> {
   return new Map([
     ["labels", labels],

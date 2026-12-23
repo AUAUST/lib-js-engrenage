@@ -6,6 +6,7 @@ export type * from "#metalbrain/planning/issues/drafts/types/DraftManifest.ts";
 export type * from "#metalbrain/planning/issues/drafts/types/DraftsContext.ts";
 export type * from "#metalbrain/planning/issues/drafts/types/FieldValue.ts";
 export type * from "#metalbrain/planning/issues/drafts/types/IssuesCheck.ts";
+export type * from "#metalbrain/planning/issues/drafts/types/ManifestField.ts";
 export type * from "#metalbrain/planning/issues/drafts/types/ManifestTarget.ts";
 export type * from "#metalbrain/planning/issues/drafts/types/PlanLog.ts";
 export type * from "#metalbrain/planning/issues/drafts/types/Publication.ts";

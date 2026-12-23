@@ -216,6 +216,7 @@ taps:
   - {id: FR-3723a9, at: 2026-12-23T09:23:26Z, note: issue contract word cap per Decisions entry}
   - {id: FR-fdcc37, at: 2026-12-23T09:39:09Z}
   - {id: FR-fd816b, at: 2026-12-23T09:56:17Z, note: engrenage sync cannot repair a barrel listing a deleted module}
+  - {id: FR-990e2d, at: 2026-12-23T10:05:12Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

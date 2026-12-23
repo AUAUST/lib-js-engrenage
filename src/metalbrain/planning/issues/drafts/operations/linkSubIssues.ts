@@ -3,15 +3,12 @@ import {
   type GithubAccess,
 } from "#metalbrain/planning/issues/api";
 import {
+  includesIssue,
   isSameIssue,
   type IssueLocation,
 } from "#metalbrain/planning/issues/contract";
 import type { IssueLookup } from "#metalbrain/planning/issues/drafts/apis";
 import type { IssueWriteRecorder } from "#metalbrain/planning/issues/reads";
-
-function includes(list: readonly IssueLocation[], location: IssueLocation) {
-  return list.some((entry) => isSameIssue(entry, location));
-}
 
 export async function linkSubIssues(
   { repository, client }: GithubAccess,
@@ -27,11 +24,13 @@ export async function linkSubIssues(
   };
 
   const actual = [
-    ...current.filter((location) => includes(desired, location)),
-    ...desired.filter((location) => !includes(current, location)),
+    ...current.filter((location) => includesIssue(desired, location)),
+    ...desired.filter((location) => !includesIssue(current, location)),
   ];
 
-  for (const location of desired.filter((child) => !includes(current, child))) {
+  for (const location of desired.filter((child) => {
+    return !includesIssue(current, child);
+  })) {
     const { id } = await lookup.find(location);
 
     wrote(location);

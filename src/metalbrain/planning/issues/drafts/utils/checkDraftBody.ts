@@ -6,16 +6,15 @@ import {
   checkEntrySections,
   checkIssueAudience,
   checkIssueContract,
+  findIssueContract,
   listOpenSections,
   measureIssueWrite,
   parseIssueBody,
   type ContractMeaning,
   type ContractNames,
   type IssueAudience,
-  type IssueContract,
   type IssueFinding,
 } from "#metalbrain/planning/issues/contract";
-import { issueContracts } from "#metalbrain/planning/issues/contract/constants";
 import { formatWordCapFinding } from "#metalbrain/records";
 import type { WordCaps } from "#metalbrain/facts";
 
@@ -35,9 +34,7 @@ export function checkDraftBody(
     audience?: IssueAudience | undefined;
   },
 ): IssueFinding[] {
-  const contract:
-    | IssueContract
-    | undefined = meaning === undefined ? undefined : issueContracts[meaning];
+  const contract = findIssueContract(meaning);
 
   const generated = contract?.generated ?? {};
 

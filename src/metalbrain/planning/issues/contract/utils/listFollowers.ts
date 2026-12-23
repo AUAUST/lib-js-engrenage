@@ -1,3 +1,4 @@
+import { includesIssue } from "#metalbrain/planning/issues/contract/utils/includesIssue.ts";
 import { isSameIssue } from "#metalbrain/planning/issues/contract/utils/isSameIssue.ts";
 import type {
   BatchCandidate,
@@ -44,7 +45,7 @@ export function listFollowers(
       candidate.location.repository.toLowerCase() ===
         leaf.location.repository.toLowerCase() &&
       candidate.openBlockers.every((blocker) => {
-        return batch.some((earlier) => isSameIssue(earlier, blocker));
+        return includesIssue(batch, blocker);
       })
     );
 

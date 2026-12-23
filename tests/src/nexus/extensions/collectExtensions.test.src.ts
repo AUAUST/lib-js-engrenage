@@ -48,6 +48,10 @@ function collect(
   });
 }
 
+const scopedBucket = { cardinality: "one", nameScope: "stage" } as const;
+
+const scopedHook = { kind: "hook", nameScope: "stage" } as const;
+
 describe("collectExtensions", () => {
   test("reports every ownership finding in one error", () => {
     expect(() => {
@@ -507,6 +511,34 @@ describe("collectExtensions", () => {
         },
       ],
       'Slot "targets" has two entries named "git" in stage "check", from first and second',
+    ],
+    [
+      "a bucket slot declaring a name scope",
+      [
+        {
+          name: "host",
+          owns: {
+            slots: {
+              adapter: scopedBucket,
+            },
+          },
+        },
+      ],
+      'Slot "adapter" of host declares stages, edges or a name scope, which only a list slot can',
+    ],
+    [
+      "a hook slot declaring a name scope",
+      [
+        {
+          name: "host",
+          owns: {
+            slots: {
+              done: scopedHook,
+            },
+          },
+        },
+      ],
+      'Slot "done" of host declares stages, edges or a name scope, which only a list slot can',
     ],
     [
       "a read produced only in a later stage",

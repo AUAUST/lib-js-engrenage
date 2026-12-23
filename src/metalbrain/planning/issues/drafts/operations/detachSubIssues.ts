@@ -1,5 +1,5 @@
 import { splitRepository } from "#metalbrain/planning/issues/api";
-import { isSameIssue } from "#metalbrain/planning/issues/contract";
+import { includesIssue } from "#metalbrain/planning/issues/contract";
 import { findPublishedLocation } from "#metalbrain/planning/issues/drafts/utils/findPublishedLocation.ts";
 import { listDraftReferences } from "#metalbrain/planning/issues/drafts/utils/listDraftReferences.ts";
 import { resolveIssueLocation } from "#metalbrain/planning/issues/drafts/utils/resolveIssueLocation.ts";
@@ -25,7 +25,7 @@ export async function detachSubIssues(
   });
 
   for (const child of remote?.subIssues ?? []) {
-    if (desired.some((location) => isSameIssue(location, child))) {
+    if (includesIssue(desired, child)) {
       continue;
     }
 

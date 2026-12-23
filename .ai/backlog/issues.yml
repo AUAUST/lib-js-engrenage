@@ -69,14 +69,14 @@ entries:
     want: the remote body kept when the draft is unchanged.
     created: 2026-11-22T00:00:00Z
   - id: BL-a20920
-    title: Issue commands duplicate resolution and requests
+    title: Issue commands clone each other and the tree check rebuilds its tree
     sites:
       - src/metalbrain/planning/issues/drafts/operations/releaseIssues.ts:20
       - src/metalbrain/planning/issues/drafts/operations/resolvePublishedAncestors.ts:23
       - src/metalbrain/planning/issues/contract/utils/formatIssueTreeCheck.ts:100
       - bin/metalbrain/planning/issue/actions/claim.ts:1
-    why: sub-issue paging repeats thrice; the tree check rebuilds a tree it flattened; claim, publish and release clone each other
-    want: one sub-issue location fetch; the check returning its tree
+    why: the tree check rebuilds a tree it flattened; claim, publish and release clone each other
+    want: the check returning its tree; one flow shared by the three commands
     created: 2026-11-22T00:00:00Z
   - id: BL-050e8b
     title: Draft checks and reads fail silently or on wording

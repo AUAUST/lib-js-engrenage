@@ -1,5 +1,3 @@
-import { execFileSync } from "node:child_process";
-
 import { number, object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -10,6 +8,7 @@ import { formatIssueTreeCheck } from "#metalbrain/planning/issues/contract/utils
 import { declareContractNames } from "#metalbrain/planning/options/config/declarers/declareContractNames.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import type { IssueShapeAudience } from "#metalbrain/planning/issues/contract/types";
 
@@ -297,29 +296,19 @@ function mockGraphql() {
   );
 }
 
+function commitIn(root: string, message: string) {
+  runGit(root, "commit", "--quiet", "--allow-empty", "-m", message);
+}
+
 function createWorkingCopy(message?: string) {
   const { root } = createTemporaryProject({
     "package.json": JSON.stringify({ repository: "o/r" }),
   });
 
-  execFileSync("git", ["init", "--quiet"], { cwd: root, stdio: "pipe" });
+  runGit(root, "init", "--quiet");
 
   if (message !== undefined) {
-    execFileSync(
-      "git",
-      [
-        "-c",
-        "user.name=Test",
-        "-c",
-        "user.email=test@example.com",
-        "commit",
-        "--quiet",
-        "--allow-empty",
-        "-m",
-        message,
-      ],
-      { cwd: root, stdio: "pipe" },
-    );
+    commitIn(root, message);
   }
 
   return root;
@@ -581,11 +570,7 @@ describe("checkIssueTree", () => {
       checkouts: checkoutAt(root),
     });
 
-    const hash = execFileSync("git", ["log", "--format=%h", "-1"], {
-      cwd: root,
-      encoding: "utf-8",
-      stdio: "pipe",
-    }).trim();
+    const hash = runGit(root, "log", "--format=%h", "-1").trim();
 
     expect(formatIssueTreeCheck(check).slice(3, 6)).toEqual([
       `    #12 Task: closed by unpushed commit ${hash}`,
@@ -632,11 +617,7 @@ describe("checkIssueTree", () => {
       checkouts: checkoutAt(root, "x/y"),
     });
 
-    const hash = execFileSync("git", ["log", "--format=%h", "-1"], {
-      cwd: root,
-      encoding: "utf-8",
-      stdio: "pipe",
-    }).trim();
+    const hash = runGit(root, "log", "--format=%h", "-1").trim();
 
     expect(formatIssueTreeCheck(check).slice(3, 7)).toEqual([
       `    #12 Task: closed by unpushed commit x/y@${hash}`,
@@ -651,10 +632,7 @@ describe("checkIssueTree", () => {
 
     const root = createWorkingCopy("feat: twelve\n\nCloses #12");
 
-    execFileSync("git", ["update-ref", "refs/remotes/origin/main", "HEAD"], {
-      cwd: root,
-      stdio: "pipe",
-    });
+    runGit(root, "update-ref", "refs/remotes/origin/main", "HEAD");
 
     const check = await checkIssueTree(access, 10, {
       checkouts: checkoutAt(root),
@@ -914,18 +892,6 @@ describe("checkIssueTree with another repository's checkout", () => {
     );
   }
 
-  function git(root: string, args: readonly string[]) {
-    return execFileSync(
-      "git",
-      ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args],
-      {
-        cwd: root,
-        encoding: "utf-8",
-        stdio: "pipe",
-      },
-    ).trim();
-  }
-
   async function checkWith(
     requested: readonly string[],
     linked: Readonly<Record<string, { directory: string }>> = {},
@@ -957,13 +923,7 @@ describe("checkIssueTree with another repository's checkout", () => {
 
     const checkout = createCheckout(toolkit).root;
 
-    git(checkout, [
-      "commit",
-      "--quiet",
-      "--allow-empty",
-      "-m",
-      "feat: x\n\nCloses #45",
-    ]);
+    commitIn(checkout, "feat: x\n\nCloses #45");
 
     const check = await checkWith([`toolkit=${checkout}`]);
 
@@ -972,7 +932,7 @@ describe("checkIssueTree with another repository's checkout", () => {
         return number === 45;
       })?.closedBy,
     ).toMatchObject({
-      hash: git(checkout, ["log", "--format=%h", "-1"]),
+      hash: runGit(checkout, "log", "--format=%h", "-1").trim(),
     });
 
     expect(check.ready).toEqual([readyIssue(12, "worker", engrenage)]);
@@ -988,17 +948,11 @@ describe("checkIssueTree with another repository's checkout", () => {
 
     const checkout = createCheckout(toolkit).root;
 
-    git(checkout, ["switch", "--quiet", "-c", "plan"]);
+    runGit(checkout, "switch", "--quiet", "-c", "plan");
 
-    git(checkout, [
-      "commit",
-      "--quiet",
-      "--allow-empty",
-      "-m",
-      "feat: x\n\nCloses #45",
-    ]);
+    commitIn(checkout, "feat: x\n\nCloses #45");
 
-    git(checkout, ["switch", "--quiet", "main"]);
+    runGit(checkout, "switch", "--quiet", "main");
 
     const [head, branch] = await Promise.all([
       checkWith([`toolkit=${checkout}`]),
@@ -1025,13 +979,7 @@ describe("checkIssueTree with another repository's checkout", () => {
   function createClosingCheckout() {
     const checkout = createCheckout(toolkit).root;
 
-    git(checkout, [
-      "commit",
-      "--quiet",
-      "--allow-empty",
-      "-m",
-      "feat: x\n\nCloses #45",
-    ]);
+    commitIn(checkout, "feat: x\n\nCloses #45");
 
     return checkout;
   }

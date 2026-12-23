@@ -11,10 +11,9 @@ import {
 import {
   checkNesting,
   findContractMeaning,
+  findIssueContract,
   isBlockingFinding,
-  type IssueContract,
 } from "#metalbrain/planning/issues/contract";
-import { issueContracts } from "#metalbrain/planning/issues/contract/constants";
 import { createIssueLookup } from "#metalbrain/planning/issues/drafts/factories/createIssueLookup.ts";
 import { checkCitedDrafts } from "#metalbrain/planning/issues/drafts/operations/checkCitedDrafts.ts";
 import { createPublishedIssue } from "#metalbrain/planning/issues/drafts/operations/createPublishedIssue.ts";
@@ -109,9 +108,7 @@ function toPublished(
     isString(type) ? type : undefined,
   );
 
-  const contract:
-    | IssueContract
-    | undefined = meaning === undefined ? undefined : issueContracts[meaning];
+  const contract = findIssueContract(meaning);
 
   return {
     stem,

@@ -11,6 +11,7 @@ import {
 import { checkBlockersField } from "#metalbrain/planning/issues/contract/utils/checkBlockersField.ts";
 import { checkIssueAudience } from "#metalbrain/planning/issues/contract/utils/checkIssueAudience.ts";
 import { findContractMeaning } from "#metalbrain/planning/issues/contract/utils/findContractMeaning.ts";
+import { findIssueContract } from "#metalbrain/planning/issues/contract/utils/findIssueContract.ts";
 import { findIssueShape } from "#metalbrain/planning/issues/contract/utils/findIssueShape.ts";
 import { findTypeMeaning } from "#metalbrain/planning/issues/contract/utils/findTypeMeaning.ts";
 import { isSameIssue } from "#metalbrain/planning/issues/contract/utils/isSameIssue.ts";
@@ -114,9 +115,7 @@ export function checkIssueReadiness(
   const blockersField = fields.blockers;
   const questionsOption = options.questions;
 
-  const contract = contractMeaning === undefined
-    ? undefined
-    : issueContracts[contractMeaning];
+  const contract = findIssueContract(contractMeaning);
 
   if (audience === "debugger" && !ancestor) {
     if (type !== "problem") {

@@ -1,4 +1,4 @@
-import type { GithubSnapshot } from "#metalbrain/planning/issues/api";
+import type { ManifestField } from "#metalbrain/planning/issues/drafts/types/ManifestField.ts";
 
 export interface ManifestTarget {
   readonly repository: string;
@@ -6,6 +6,6 @@ export interface ManifestTarget {
   readonly types: readonly {
     readonly name: string;
     readonly nodeId: string;
-    readonly fields: readonly GithubSnapshot["organizations"][string]["fields"][number][];
+    readonly fields: readonly ManifestField[];
   }[];
 }

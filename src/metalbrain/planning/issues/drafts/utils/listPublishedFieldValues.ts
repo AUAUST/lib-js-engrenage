@@ -1,5 +1,6 @@
 import { isArray, isNumber, isString } from "@auaust/toolkit";
 
+import { listTypeFields } from "#metalbrain/planning/issues/drafts/utils/listTypeFields.ts";
 import type {
   FieldValue,
   Publication,
@@ -20,11 +21,7 @@ export function listPublishedFieldValues(
   { manifest, target }: PublishedDraft,
   drafting: boolean,
 ) {
-  const fields = (
-    target.types.find(({ name }) => {
-      return name === manifest.type;
-    })?.fields ?? []
-  );
+  const fields = listTypeFields(target, manifest.type);
 
   const option = context.contractNames.options.drafting;
 

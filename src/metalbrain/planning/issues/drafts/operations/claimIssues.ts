@@ -4,14 +4,14 @@ import { createGithubClient } from "#metalbrain/planning/issues/api";
 import {
   fetchIssue,
   findContractMeaning,
+  findIssueContract,
   type IssueAccess,
-  type IssueContract,
 } from "#metalbrain/planning/issues/contract";
-import { issueContracts } from "#metalbrain/planning/issues/contract/constants";
 import { resolveDraftsContext } from "#metalbrain/planning/issues/drafts/operations/resolveDraftsContext.ts";
 import { writeFieldValue } from "#metalbrain/planning/issues/drafts/operations/writeFieldValue.ts";
 import { findBlockersField } from "#metalbrain/planning/issues/drafts/utils/findBlockersField.ts";
 import { listManifestOptions } from "#metalbrain/planning/issues/drafts/utils/listManifestOptions.ts";
+import { listTypeFields } from "#metalbrain/planning/issues/drafts/utils/listTypeFields.ts";
 import { locateFetchedIssue } from "#metalbrain/planning/issues/drafts/utils/locateFetchedIssue.ts";
 import { readIssueManifest } from "#metalbrain/planning/issues/drafts/utils/readIssueManifest.ts";
 import { renderDraft } from "#metalbrain/planning/issues/drafts/utils/renderDraft.ts";
@@ -66,17 +66,9 @@ export async function claimIssues(
 
       const issue = await fetchIssue(access, number);
 
-      const fields = (
-        target.types.find(({ name }) => {
-          return name === issue.type;
-        })?.fields ?? []
+      const contract = findIssueContract(
+        findContractMeaning(context.contractNames, issue.type),
       );
-
-      const meaning = findContractMeaning(context.contractNames, issue.type);
-
-      const contract: IssueContract | undefined = meaning === undefined
-        ? undefined
-        : issueContracts[meaning];
 
       const manifest = readIssueManifest(issue, target, context);
 
@@ -90,7 +82,10 @@ export async function claimIssues(
         renderDraft(
           new Document(manifest),
           toDraftBody(issue.body, repository, context, contract),
-          listManifestOptions(target.labels, fields),
+          listManifestOptions(
+            target.labels,
+            listTypeFields(target, issue.type),
+          ),
         ),
       );
 

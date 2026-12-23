@@ -7,6 +7,7 @@ import {
   checkIssueSpec,
   checkNesting,
   findContractMeaning,
+  findIssueContract,
   parseIssueBody,
   type ContractMeaning,
   type ContractNames,
@@ -14,7 +15,6 @@ import {
   type IssueFinding,
   type ParsedIssueBody,
 } from "#metalbrain/planning/issues/contract";
-import { issueContracts } from "#metalbrain/planning/issues/contract/constants";
 import { checkDraftBody } from "#metalbrain/planning/issues/drafts/utils/checkDraftBody.ts";
 import { checkDraftHeader } from "#metalbrain/planning/issues/drafts/utils/checkDraftHeader.ts";
 import { checkDraftReferences } from "#metalbrain/planning/issues/drafts/utils/checkDraftReferences.ts";
@@ -35,13 +35,8 @@ import type {
   DraftsContext,
 } from "#metalbrain/planning/issues/drafts/types";
 
-function listRelations({ subIssues = [], blockedBy = [] }: DraftManifest) {
-  return [
-    ...subIssues.map((entry) => {
-      return isString(entry) ? entry : entry.ref;
-    }),
-    ...blockedBy,
-  ];
+function listRelations({ subIssues, blockedBy = [] }: DraftManifest) {
+  return [...listDraftReferences(subIssues), ...blockedBy];
 }
 
 function findDraftRepository(stem: string, context: DraftsContext) {
@@ -262,7 +257,7 @@ export function checkDrafts(
       }),
       ...checkDraftHeader(
         draft.body,
-        meaning === undefined ? undefined : issueContracts[meaning],
+        findIssueContract(meaning),
         parents.get(stem),
       ),
       ...checkDraftReferences(draft.body, manifest, named, repository, context),

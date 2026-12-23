@@ -7,14 +7,11 @@ import { isSlug, toDraftReference } from "#foundation/references";
 import { newDraftPrefix } from "#foundation/references/constants";
 import {
   findContractMeaning,
+  findIssueContract,
   type ContractNames,
-  type IssueContract,
   type RoadmapEntry,
 } from "#metalbrain/planning/issues/contract";
-import {
-  issueContracts,
-  typeMeanings,
-} from "#metalbrain/planning/issues/contract/constants";
+import { typeMeanings } from "#metalbrain/planning/issues/contract/constants";
 import { headerPlaceholder } from "#metalbrain/planning/issues/drafts/constants";
 import { readDraft } from "#metalbrain/planning/issues/drafts/operations/readDraft.ts";
 import { resolveDraftsContext } from "#metalbrain/planning/issues/drafts/operations/resolveDraftsContext.ts";
@@ -172,7 +169,7 @@ async function listInParent(
   const reference = toDraftReference(stem);
 
   const entry: RoadmapEntry | string = (
-    meaning !== undefined && issueContracts[meaning].subIssues === "roadmap"
+    findIssueContract(meaning)?.subIssues === "roadmap"
   )
     ? {
         ref: reference,
@@ -243,11 +240,9 @@ export async function createDraft(
 
   const stem = `${prefix}${await chooseSlug(filesystem, prefix, meaning, slug)}`;
 
-  const contractMeaning = findContractMeaning(contractNames, typeName);
-
-  const contract: IssueContract | undefined = contractMeaning === undefined
-    ? undefined
-    : issueContracts[contractMeaning];
+  const contract = findIssueContract(
+    findContractMeaning(contractNames, typeName),
+  );
 
   const manifest = new Document({
     title: "",

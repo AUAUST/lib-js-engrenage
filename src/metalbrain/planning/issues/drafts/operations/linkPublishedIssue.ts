@@ -1,5 +1,5 @@
 import { splitRepository } from "#metalbrain/planning/issues/api";
-import { isSameIssue } from "#metalbrain/planning/issues/contract";
+import { includesIssue } from "#metalbrain/planning/issues/contract";
 import { linkSubIssues } from "#metalbrain/planning/issues/drafts/operations/linkSubIssues.ts";
 import { findPublishedLocation } from "#metalbrain/planning/issues/drafts/utils/findPublishedLocation.ts";
 import { listDraftReferences } from "#metalbrain/planning/issues/drafts/utils/listDraftReferences.ts";
@@ -30,7 +30,7 @@ export async function linkPublishedIssue(
     });
 
     const current = (remote?.subIssues ?? []).filter((child) => {
-      return desired.some((location) => isSameIssue(location, child));
+      return includesIssue(desired, child);
     });
 
     await linkSubIssues(access, lookup, number, current, desired, wrote);
@@ -45,7 +45,7 @@ export async function linkPublishedIssue(
   });
 
   for (const blocker of remote?.blockedBy ?? []) {
-    if (!blocking.some((location) => isSameIssue(location, blocker))) {
+    if (!includesIssue(blocking, blocker)) {
       await access.client.request(
         "DELETE /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by/{issue_id}",
         { ...route, issue_id: blocker.id },
@@ -54,9 +54,7 @@ export async function linkPublishedIssue(
   }
 
   for (const blocker of blocking.filter((location) => {
-    return !(remote?.blockedBy ?? []).some((entry) => {
-      return isSameIssue(entry, location);
-    });
+    return !includesIssue(remote?.blockedBy ?? [], location);
   })) {
     const { id } = await lookup.find(blocker);
 

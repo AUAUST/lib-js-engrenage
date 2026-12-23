@@ -1,7 +1,7 @@
 import { renderReference } from "#foundation/references";
 import { describeThrown } from "#foundation/thrown";
 import { fetchIssue } from "#metalbrain/planning/issues/contract/operations/fetchIssue.ts";
-import { isSameIssue } from "#metalbrain/planning/issues/contract/utils/isSameIssue.ts";
+import { includesIssue } from "#metalbrain/planning/issues/contract/utils/includesIssue.ts";
 import type {
   GithubIssue,
   IssueAccess,
@@ -31,7 +31,7 @@ export async function findAncestors(
 
     const label = renderReference(current, access.repository);
 
-    if (seen.some((location) => isSameIssue(location, current))) {
+    if (includesIssue(seen, current)) {
       findings.push({
         rule: "ancestor-cycle",
         message: `Ancestor ${label}: cyclic nearest-plan chain.`,
