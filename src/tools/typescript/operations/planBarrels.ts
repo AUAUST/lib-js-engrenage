@@ -83,7 +83,8 @@ async function planEnvironment(
       const hasGeneratedEntry = (
         node.kind === "domain" &&
         node.public === true &&
-        !(await filesystem.exists(posix.join(node.path, indexFile))) &&
+        (indexFile === undefined ||
+          !(await filesystem.exists(posix.join(node.path, indexFile)))) &&
         !(await isHandWritten(filesystem, posix.join(node.path, entryFile)))
       );
 

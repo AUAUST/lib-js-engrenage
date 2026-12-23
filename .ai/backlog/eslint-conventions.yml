@@ -220,7 +220,7 @@ entries:
   - id: BL-cbb7bf
     title: Running ESLint directly on the repository fails while loading eslint.config.ts
     sites:
-      - src/tools/typescript/utils/listTypescriptExtensions.ts
+      - src/batiment/typescript/utils/listTypescriptExtensions.ts
     want: Editors and the plain ESLint CLI load the config as the engrenage command does
     leads:
       - '`pnpm exec eslint src/constants.ts` threw "Cannot read properties of undefined (reading typescriptOptionsSchema)" in listTypescriptExtensions, at d2bf597fb and with #1171 work (run 2026-12-05)'

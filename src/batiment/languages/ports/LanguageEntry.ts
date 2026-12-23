@@ -15,6 +15,11 @@ export interface LanguageEntry extends EntryShape {
    */
   readonly extensions: readonly string[];
   /**
+   * The file making the directory holding it a domain, in an environment whose
+   * roles name none; unset, the language has none.
+   */
+  readonly indexFile?: string;
+  /**
    * Whether the language's files are modules: workspace entries, code globs,
    * aliases and the import cycle check include them.
    */

@@ -10,20 +10,10 @@ import {
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the `namespaceKinds`, `environmentPresets` and `environments` slots, the
- * config keys of each built-in environment and its options, `namespaceKinds`,
- * `namespaceKinds.overrides`, `environmentPresets`, `environments`,
- * `environments.claims`, `environments.languages`, `environments.execution`,
- * `environments.tsconfig`, `environments.globals`, `define` and `runtime`,
- * the uncommitted coverage directory, the unlinted static directories and the
- * unformatted, unlinted namespaces of other toolchains' projects. Contributes
- * the `src`, `tests`, `bin`, `scripts`, `tooling`, `data`, `static` and
- * `reference` namespace kinds and environment presets, one environment of each,
- * named after it, the `shipped` namespace kind, and the `foreign` namespace kind
- * and language-neutral environment preset of another toolchain's project, each
- * registration of which places a namespace; its batiment language extension
- * contributes the `javascript` and `json` languages, and it contributes
- * JavaScript's comment syntax.
+ * Owns the namespace kind, environment preset and environment slots, their config
+ * keys, `define` and `runtime`, and the coverage, static and foreign files.
+ * Contributes the built-in kinds, presets and environments, those of other
+ * toolchains' projects, the `json` language and JavaScript's comment syntax.
  */
 export default {
   name: "project/environments",

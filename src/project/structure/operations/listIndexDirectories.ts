@@ -14,6 +14,10 @@ import type { Filesystem } from "#foundation/filesystem";
 import type { ModuleMatcher } from "#project/environments";
 import type { Directory } from "#types";
 
+interface IndexedStructure extends Pick<NamespaceStructure, "roles"> {
+  readonly indexFile: string;
+}
+
 function contains(directory: Directory, path: string): boolean {
   return path === directory || path.startsWith(`${directory}/`);
 }
@@ -46,7 +50,7 @@ function listBarrelDirectories(
 
 async function listOwnIndexDirectories(
   filesystem: Filesystem,
-  { indexFile, roles }: NamespaceStructure,
+  { indexFile, roles }: IndexedStructure,
   isModule: ModuleMatcher,
   { node, atRoot }: { node: StructureNode; atRoot: boolean },
 ): Promise<Directory[]> {
@@ -71,7 +75,7 @@ async function listOwnIndexDirectories(
 
 async function listNestedIndexDirectories(
   filesystem: Filesystem,
-  structure: NamespaceStructure,
+  structure: IndexedStructure,
   isModule: ModuleMatcher,
   located: { node: StructureNode; atRoot: boolean },
 ): Promise<Directory[]> {
@@ -92,7 +96,7 @@ async function listNestedIndexDirectories(
 
 async function listChildIndexDirectories(
   filesystem: Filesystem,
-  structure: NamespaceStructure,
+  structure: IndexedStructure,
   isModule: ModuleMatcher,
   child: StructureNode,
 ): Promise<Directory[]> {
@@ -110,15 +114,21 @@ async function listChildIndexDirectories(
 /**
  * The directories whose index file is a barrel among the top-level children
  * of `directory` and below: each child's index on disk, each namespace's and
- * domain's, and each barrel a role's `index` option generates, derived from the
- * role's modules so a barrel no sync wrote yet counts.
+ * domain's, and each one a role's `index` option generates, written yet or not.
+ * None when the namespace names no index file.
  */
 export async function listIndexDirectories(
   filesystem: Filesystem,
-  structure: NamespaceStructure,
+  { indexFile, roles }: NamespaceStructure,
   isModule: ModuleMatcher,
   { node }: NamespaceDirectory,
 ): Promise<Directory[]> {
+  if (indexFile === undefined) {
+    return [];
+  }
+
+  const structure = { indexFile, roles };
+
   const children = await Promise.all(
     node.children.map((child) => {
       return listChildIndexDirectories(filesystem, structure, isModule, child);

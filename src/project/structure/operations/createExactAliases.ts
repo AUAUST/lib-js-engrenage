@@ -33,20 +33,24 @@ export async function createExactAliases(
     label: string;
   },
 ): Promise<Alias[]> {
+  const { indexFile } = structure;
+
   const [indexes, files] = await Promise.all([
     listIndexDirectories(filesystem, structure, isModule, directory),
     listFixedRoleFiles(filesystem, structure, directory),
   ]);
 
   return [
-    ...indexes.map((path): Alias => {
-      return {
-        key: `#${keyOf(path)}`,
-        target: getAliasTarget(scope, join(path, structure.indexFile)),
-        source: `${label} ${path}`,
-        path,
-      };
-    }),
+    ...(indexFile === undefined
+      ? []
+      : indexes.map((path): Alias => {
+          return {
+            key: `#${keyOf(path)}`,
+            target: getAliasTarget(scope, join(path, indexFile)),
+            source: `${label} ${path}`,
+            path,
+          };
+        })),
     ...files.flatMap((path) => {
       return createFileAlias(scope, path, {
         key: keyOf(path),

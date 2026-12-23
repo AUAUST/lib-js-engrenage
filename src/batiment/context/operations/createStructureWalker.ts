@@ -43,7 +43,7 @@ export function createStructureWalker({
   options: StructureOptions;
   group: boolean;
   layoutEntries: StaticLayout["entries"] | undefined;
-  indexFile: File;
+  indexFile: File | undefined;
   rolesIn: Map<Directory, ResolvedRoles>;
   roleResolver: StructureRoleResolver;
   domainResolver: StructureDomainResolver;
@@ -295,7 +295,11 @@ export function createStructureWalker({
       );
     }
 
-    if (group || (await filesystem.exists(join(path, indexFile)))) {
+    if (
+      group ||
+      (indexFile !== undefined &&
+        (await filesystem.exists(join(path, indexFile))))
+    ) {
       return domain("inferred");
     }
 

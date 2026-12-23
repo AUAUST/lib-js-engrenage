@@ -181,7 +181,7 @@ describe("resolveRoles", () => {
       getIndexFile(resolve({ roles: [index({ file: ["main.ts"] })] })),
     ).toBe("main.ts");
 
-    expect(getIndexFile(resolve({ roles: [] }))).toBe("index.ts");
+    expect(getIndexFile(resolve({ roles: [] }))).toBeUndefined();
   });
 
   test("ranks roles against the effect levels", () => {

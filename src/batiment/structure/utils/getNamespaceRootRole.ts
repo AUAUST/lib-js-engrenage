@@ -10,7 +10,7 @@ export function getNamespaceRootRole(
     return { role: entryRoleName, file: entryFile };
   }
 
-  return roles[indexRoleName] === undefined
+  return roles[indexRoleName] === undefined || indexFile === undefined
     ? undefined
     : { role: indexRoleName, file: indexFile };
 }

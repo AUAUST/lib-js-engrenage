@@ -1,19 +1,19 @@
 import { map } from "@auaust/toolkit/array";
 
+import { typescriptOptionsSchema } from "#batiment/typescript";
 import { validate } from "#foundation/options";
 import { readEnvironmentLanguages } from "#project/environments";
 import {
   listImportableEnvironments,
   type ImportableEnvironment,
 } from "#project/structure";
-import { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema.ts";
-import { jsxFlavours, typescript } from "#tools/typescript/constants";
+import { jsxFlavourOptions, typescript } from "#tools/typescript/constants";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
 import type { JsonEdit } from "#foundation/json";
 import type { ConfigResolver, LoadedConfig } from "#project/config";
 import type { TsconfigTarget } from "#project/tsconfig";
 
-type JsxFlavour = keyof typeof jsxFlavours;
+type JsxFlavour = keyof typeof jsxFlavourOptions;
 
 async function readJsxFlavour(
   config: ConfigResolver,
@@ -92,7 +92,7 @@ export async function produceTsconfigJsx(
 
   const { jsx, jsxImportSource } = tsx === undefined
     ? { jsx: undefined, jsxImportSource: undefined }
-    : jsxFlavours[tsx];
+    : jsxFlavourOptions[tsx];
 
   return [
     { path: ["compilerOptions", "jsx"], value: jsx },

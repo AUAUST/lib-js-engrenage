@@ -70,6 +70,12 @@ function collectRoleBarrels(
   roles: Roles,
   atRoot = subpath === rootSubpath,
 ): (readonly [string, File])[] {
+  const { indexFile } = files;
+
+  if (indexFile === undefined) {
+    return [];
+  }
+
   return node.children.flatMap((child) => {
     const contract = child.kind === "role" && child.role !== undefined
       ? getOwn(roles, child.role)?.contract
@@ -84,7 +90,7 @@ function collectRoleBarrels(
     }
 
     return [
-      [`${subpath}/${child.name}`, `${child.path}/${files.indexFile}`] as const,
+      [`${subpath}/${child.name}`, `${child.path}/${indexFile}`] as const,
     ];
   });
 }
@@ -124,12 +130,13 @@ function collectEntries(
           ...collectRoleBarrels(subpath, child, files, roles),
           ...collectDeclaredExports(subpath, child),
         ],
-      child.internals === true && [
-        [
-          `${subpath}/${internalsSubpath}`,
-          `${child.path}/${files.indexFile}`,
-        ] as const,
-      ],
+      child.internals === true &&
+        files.indexFile !== undefined && [
+          [
+            `${subpath}/${internalsSubpath}`,
+            `${child.path}/${files.indexFile}`,
+          ] as const,
+        ],
       collectEntries(child, path, files, roles),
     );
   });

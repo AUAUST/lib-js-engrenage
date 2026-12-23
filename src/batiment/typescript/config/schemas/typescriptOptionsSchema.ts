@@ -1,11 +1,9 @@
 import { array, optional, picklist } from "valibot";
 
-import { keys } from "@auaust/toolkit/object";
-
+import { jsxFlavours, moduleExtensions } from "#batiment/typescript/constants";
 import { closedObjectSchema } from "#foundation/options";
-import { jsxFlavours, moduleExtensions } from "#tools/typescript/constants";
 
 export const typescriptOptionsSchema = closedObjectSchema({
-  tsx: optional(picklist(keys(jsxFlavours))),
+  tsx: optional(picklist(jsxFlavours)),
   moduleExtensions: optional(array(picklist(moduleExtensions))),
 });

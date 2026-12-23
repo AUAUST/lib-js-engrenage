@@ -1,7 +1,7 @@
+import { everyTypescriptExtension } from "#batiment/typescript/constants";
 import { withExtensions } from "#foundation/filesystem";
 import { hasOption } from "#foundation/processes";
 import {
-  everyTypescriptExtension,
   tscBuildOptions,
   tscProjectOptions,
 } from "#tools/typescript/constants";

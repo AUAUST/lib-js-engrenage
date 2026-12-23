@@ -1,14 +1,32 @@
-import { toSorted } from "@auaust/toolkit/array";
+import { map } from "@auaust/toolkit/array";
 
 import { listNamespaceRoles, type NamespaceRoles } from "#batiment/roles";
 import { memoizeByContext, type ConfigResolver } from "#project/config";
-import { listNamespaceEnvironments } from "#project/environments";
+import {
+  listNamespaceEnvironments,
+  readEnvironmentLanguages,
+} from "#project/environments";
 import { listDefaultRoles } from "#project/structure/operations/listDefaultRoles.ts";
 import { readStructureOption } from "#project/structure/operations/readStructureOption.ts";
+import type { File } from "#types";
 
 const readsFor = memoizeByContext(() => {
   return new Map<string, Promise<NamespaceRoles | undefined>>();
 });
+
+async function readLanguageIndexFile(
+  config: ConfigResolver,
+  environments: readonly string[],
+): Promise<File | undefined> {
+  const selections = await Promise.all(
+    map(environments, (environment) => {
+      return readEnvironmentLanguages(config, environment);
+    }),
+  );
+
+  return selections.flat().find(({ indexFile }) => indexFile !== undefined)
+    ?.indexFile;
+}
 
 async function createEnvironmentRoles(
   config: ConfigResolver,
@@ -28,12 +46,14 @@ async function createEnvironmentRoles(
     { verbatimModuleSyntax: typeImports },
     { published },
     contract,
+    languageIndexFile,
   ] = await Promise.all([
     listDefaultRoles(config, environment, environments),
     config.resolve("effects"),
     config.resolve("typescript.options"),
     config.resolve("traits"),
     config.resolve("roles.contract"),
+    readLanguageIndexFile(config, environments),
   ]);
 
   const omitRoles = scoped
@@ -59,6 +79,7 @@ async function createEnvironmentRoles(
   return {
     roles,
     contract,
+    languageIndexFile,
     fallback: roles.find((role) => role === modules)?.name,
     effects,
     typeImports,
@@ -67,11 +88,10 @@ async function createEnvironmentRoles(
 }
 
 /**
- * Reads the roles of an environment, its default role presets those of the
- * languages `environments` select, every environment its namespace covers
- * by default, loaded once per config context. Given `environments`, the
- * environment's `omitRoles` must name defaults of its whole namespace, and drops
- * only those of `environments`.
+ * Reads an environment's roles, once per config context, their default presets
+ * and fallback index file from the languages `environments` select, by default
+ * all its namespace covers. Given `environments`, `omitRoles` must name defaults
+ * of the whole namespace, and drops only those of `environments`.
  *
  * @returns Nothing when the environment's structure is disabled.
  */
@@ -88,7 +108,7 @@ export async function readEnvironmentRoles(
   );
 
   const reads = readsFor(config.context);
-  const key = [environment, ...toSorted(covered)].join("\0");
+  const key = [environment, ...covered].join("\0");
 
   if (environments !== undefined) {
     // @debt a scoped read runs the namespace-wide read only for its omitRoles check, discarding its roles, instead of one validation both reads share

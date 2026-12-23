@@ -202,7 +202,7 @@ export async function resolveNamespaceStructure({
           layoutEntries: layout?.nature === "static"
             ? layout.entries
             : undefined,
-          indexFile,
+          indexFile: getIndexFile(directoryRolesFor([])),
           rolesIn,
           roleResolver: directoryRoleResolver,
           domainResolver,

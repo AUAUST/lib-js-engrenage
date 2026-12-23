@@ -35,8 +35,10 @@ export type * from "#tools/typescript/ports";
 // @barrel types
 export type * from "#tools/typescript/types";
 // @end
+export type { TypescriptOptions } from "#batiment/typescript";
 export type { ApiGroup } from "#project/baseline";
 export type { SubpathImports } from "#project/package";
+
 export type {
   PathAlias,
   PathAliases,

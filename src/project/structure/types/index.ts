@@ -3,7 +3,6 @@
 export type * from "#project/structure/types/AliasesOption.ts";
 export type * from "#project/structure/types/ImportableEnvironment.ts";
 export type * from "#project/structure/types/MappedNamespace.ts";
-export type * from "#project/structure/types/ModuleSource.ts";
 export type * from "#project/structure/types/ResolvedFiles.ts";
 export type * from "#project/structure/types/ScopeImports.ts";
 export type * from "#project/structure/types/StructureInput.ts";

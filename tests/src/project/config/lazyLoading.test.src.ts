@@ -66,6 +66,20 @@ describe("lazy loading", () => {
     expect(files.filter((file) => engines.test(file))).toEqual([]);
   });
 
+  test("loads no TypeScript compiler while collecting its languages", async () => {
+    const files = await recordLoadedFiles(
+      `const { typescriptExtension } = await import("#batiment/typescript/adapters/typescriptExtension.ts");\nconst { collectLanguages } = await import("#batiment/languages");\nconst language = collectLanguages([typescriptExtension]).get("typescript");\nawait language.configure();`,
+    );
+
+    expect(files).toContain(
+      "src/batiment/typescript/utils/listTypescriptExtensions.ts",
+    );
+
+    expect(
+      files.filter((file) => /(?:^|\/)node_modules\/typescript\//u.test(file)),
+    ).toEqual([]);
+  });
+
   test("loads no ESLint module while importing the ESLint role presets", async () => {
     const files = await recordLoadedFiles(
       `await import("#tools/eslint/roles/entry.ts");`,

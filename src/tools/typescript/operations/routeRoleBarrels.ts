@@ -32,6 +32,10 @@ export async function routeRoleBarrels(
 ): Promise<Pick<BarrelPlan, "modules" | "reexports">> {
   const { roles, indexFile } = environment;
 
+  if (indexFile === undefined) {
+    return { modules, reexports: [] };
+  }
+
   const ownerBarrels = await planOwnerBarrels(
     filesystem,
     environment,

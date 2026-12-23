@@ -74,6 +74,10 @@ export function listRootReexports(
       );
     });
 
+  if (indexFile === undefined) {
+    return domainExports;
+  }
+
   const roleExports = owner.children.flatMap((node) => {
     const contract = node.kind === "role" && node.role !== undefined
       ? getOwn(roles, node.role)?.contract

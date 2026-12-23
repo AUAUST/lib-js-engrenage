@@ -156,3 +156,12 @@ entries:
     why: Fixed in 98a0aef6f without a regression test
     done: A test unlists one of two packages sharing a skill directory and finds the other files kept
     created: 2026-12-23T11:31:18Z
+  - id: BL-f23098
+    title: No test checks that an outside package can type a role field it contributes
+    sites:
+      - src/workflows/extensions/index.ts
+    why: Built declarations could stop carrying the augmentation unnoticed.
+    done: A dist test types defineConfig with a contributed field, on root and nested roles.
+    facts:
+      - Checked by hand once against the built package at d79411107 (#1336).
+    created: 2026-12-23T14:52:33Z

@@ -9,6 +9,7 @@ import {
   type EnvironmentPlacements,
 } from "#batiment/environments";
 import { toPosixPath } from "#batiment/files";
+import { getIndexFile, type ResolvedRoles } from "#batiment/roles";
 import {
   entryRoleName,
   indexRoleName,
@@ -28,7 +29,6 @@ import { isPublicRole } from "#batiment/structure/utils/isPublicRole.ts";
 import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
 import { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles.ts";
 import { qualifyPath } from "#batiment/structure/utils/qualifyPath.ts";
-import type { ResolvedRoles } from "#batiment/roles";
 import type { EntityIndex } from "#batiment/structure/apis";
 import type {
   Entity,
@@ -132,30 +132,29 @@ export function createEntityIndex({
     namespace: NamespaceStructure,
     publicRoles: readonly string[],
   ) {
-    const extension = extname(namespace.indexFile);
-    const contracts = getDirectoryRoles(namespace, node.path).roles;
+    const directoryRoles = getDirectoryRoles(namespace, node.path);
+    const contracts = directoryRoles.roles;
+    const indexFile = getIndexFile(directoryRoles);
 
+    const extension = extname(indexFile ?? "");
     const entry = publicEntries.get(`${node.path}/${namespace.entryFile}`);
+    const directories = node.children.filter(({ kind }) => kind === "role");
 
-    const roles = node.children
-      .filter((child) => {
+    const roles = directories
+      .filter(({ role }) => {
         return (
-          child.kind === "role" &&
-          child.role !== undefined &&
-          isPublicRole(child.role, contracts[child.role], publicRoles)
+          role !== undefined && isPublicRole(role, contracts[role], publicRoles)
         );
       })
-      .map((child) => {
-        return aliasSpecifierOf(`${child.path}/*${extension}`);
-      });
+      .map(({ path }) => aliasSpecifierOf(`${path}/*${extension}`));
 
     const roleFiles = entries(node.roleFiles ?? {}).flatMap(([role, files]) => {
       return isPublicRole(role, contracts[role], publicRoles) ? files : [];
     });
 
-    const barrels = node.children
-      .filter((child) => child.kind === "role")
-      .map((child) => posix.join(child.path, namespace.indexFile));
+    const [index, ...barrels] = indexFile === undefined
+      ? []
+      : [node, ...directories].map(({ path }) => posix.join(path, indexFile));
 
     const packaged = [...roleFiles, ...barrels].map((file) => {
       const subpath = publicEntries.get(file);
@@ -167,7 +166,7 @@ export function createEntityIndex({
 
     return freeze(
       [
-        aliasSpecifierOf(posix.join(node.path, namespace.indexFile)),
+        index === undefined ? undefined : aliasSpecifierOf(index),
         ...roles,
         ...roleFiles.map((file) => aliasSpecifierOf(file)),
         ...packaged,

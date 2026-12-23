@@ -176,7 +176,7 @@ entries:
   - id: BL-8d39de
     title: Bare ESLint crashes loading this repository's config, while engrenage eslint passes
     sites:
-      - src/tools/typescript/utils/listTypescriptExtensions.ts:19
+      - src/batiment/typescript/utils/listTypescriptExtensions.ts:19
     why: listTypescriptExtensions reads validate from an undefined module
     want: pnpm exec eslint and editors lint again
     done: pnpm exec eslint on any source file runs

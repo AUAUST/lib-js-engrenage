@@ -6,4 +6,3 @@ export type * from "#tools/typescript/types/BarrelPlan.ts";
 export type * from "#tools/typescript/types/DefineDeclarations.ts";
 export type * from "#tools/typescript/types/ImportTarget.ts";
 export type * from "#tools/typescript/types/SkippedInstance.ts";
-export type * from "#tools/typescript/types/TypescriptOptions.ts";

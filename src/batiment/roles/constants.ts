@@ -49,9 +49,6 @@ export const roleContractDefaults = freeze({
   subpath: false,
 } as const);
 
-// @debt a TypeScript file name hardcoded in the language-agnostic structure model; belongs to a language port
-export const defaultIndexFile = "index.ts";
-
 export const noRoles = freeze({
   roles: freeze({}),
   aliases: freeze({}),

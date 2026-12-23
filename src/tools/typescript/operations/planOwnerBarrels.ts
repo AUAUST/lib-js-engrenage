@@ -102,6 +102,11 @@ export async function planOwnerBarrels(
   isModule: ModuleMatcher,
 ): Promise<BarrelPlan[]> {
   const { roles, indexFile } = environment;
+
+  if (indexFile === undefined) {
+    return [];
+  }
+
   const domain = locateDomain(environment, owner);
 
   const atRoot = listNamespaceDirectories(environment).some(({ node }) => {

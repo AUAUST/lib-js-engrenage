@@ -19,7 +19,7 @@ export async function listBarrelCandidates(
     return filesIn(
       dirs,
       assemble(
-        [`**/${indexFile}`],
+        indexFile !== undefined && [`**/${indexFile}`],
         entryFile !== undefined && [`**/${entryFile}`],
       ),
     );

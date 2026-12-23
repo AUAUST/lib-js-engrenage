@@ -22,6 +22,7 @@ import type { LanguageExtension } from "#batiment/languages/ports";
 export const languageEntry: StandardSchemaV1 = looseObject({
   name: string(),
   extensions: pipe(array(string()), minLength(1)),
+  indexFile: optional(string()),
   modules: optional(boolean()),
   declarations: optional(string()),
   configure: optional(function_()),

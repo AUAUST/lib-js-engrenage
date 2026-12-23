@@ -235,6 +235,10 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T14:11:47Z, note: "unquoted --include=*.ts again, thrice in one session"}
   - {id: FR-b551a3, at: 2026-12-23T14:14:44Z, note: zsh expands an unquoted word starting with =}
   - {id: FR-7db798, at: 2026-12-23T14:27:41Z, note: sync blocked by a stale barrel}
+  - {id: FR-98ed18, at: 2026-12-23T14:57:25Z, note: unquoted glob in zsh}
+  - {id: FR-98ed18, at: 2026-12-23T15:28:30Z, note: unquoted --include=*.ts and a glob matching no suppressions file}
+  - {id: FR-84532a, at: 2026-12-23T15:29:38Z, note: zsh read :s in "$C:src/..." as a substitution modifier}
+  - {id: FR-20928b, at: 2026-12-23T15:29:42Z, note: "node command held in a variable, then a hook refused the = split flag"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2296,3 +2300,23 @@ entries:
     tried: resolve a shared test fixture at module level
     stopped: its onTestFinished hook throws outside a test; used import.meta.dirname as the root
     created: 2026-12-23T14:48:03Z
+  - id: FR-f7a8bd
+    subject: lazy loader in batiment language extension
+    tried: placing a LanguageExtension with configure in adapters, then constants, of a batiment domain
+    stopped: "extension-imports and import-effects reject both: only an engrenage extension.ts may hold a lazy loader; left open"
+    created: 2026-12-23T15:08:24Z
+  - id: FR-6f1205
+    subject: ESLint run without engrenage crashes on its config
+    tried: pnpm exec eslint on a source file, at d79411107 and with changes
+    stopped: TypeError reading 'validate' in listTypescriptExtensions; pnpm engrenage eslint works
+    created: 2026-12-23T15:21:54Z
+  - id: FR-c1c3a8
+    subject: eslint-typegen module augmentation under ESLint 10
+    tried: augment Linter.RulesRecord, then RulesConfig of @eslint/core, to type a plugin rule
+    stopped: RulesRecord is now an alias (TS2300) and the core augmentation has no effect from ESM; exported the rule interface instead
+    created: 2026-12-23T15:29:48Z
+  - id: FR-312f4b
+    subject: comparing structure report between two commits
+    tried: finding a command reporting structure, aliases and config of a project with another checkout of engrenage
+    stopped: none; exported the base commit and compared JSON from a script, sorting concurrent key order
+    created: 2026-12-23T15:30:00Z

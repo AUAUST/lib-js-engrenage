@@ -13,8 +13,8 @@ import type {
   EnvironmentInstance,
   EnvironmentPlacements,
 } from "#batiment/environments";
+import type { ModuleSource } from "#batiment/typescript";
 import type { ConfigResolver } from "#project/config";
-import type { ModuleSource } from "#project/structure/types";
 import type { Directory, Files } from "#types";
 
 // @debt keeps its own skip list, apart from the structure walk's, so the cycle check skips neither git-ignored files nor the shared skip constants

@@ -11,6 +11,7 @@ import { freeze, keys } from "@auaust/toolkit/object";
 
 import { collectLanguages } from "#batiment/languages";
 import { rootScope } from "#batiment/scopes/constants";
+import { typescriptExtension } from "#batiment/typescript/adapters/typescriptExtension.ts";
 import {
   createFilesystem,
   createFilesystemView,
@@ -96,11 +97,12 @@ export function createProjectConfig({
     },
   );
 
-  const languages = collectLanguages(
-    flatMap(registry.extensions, ({ batiment }) => {
+  const languages = collectLanguages([
+    typescriptExtension,
+    ...flatMap(registry.extensions, ({ batiment }) => {
       return batiment == null ? [] : [batiment];
     }),
-  );
+  ]);
 
   checkFileParts(registry);
 

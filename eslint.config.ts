@@ -27,6 +27,20 @@ const boundaries = [
     ],
   },
   {
+    name: "batiment/typescript",
+    domains: ["batiment/typescript"],
+    imports: [
+      "#batiment/files",
+      "#batiment/languages",
+      "#batiment/structure",
+      "#foundation/options",
+      "#types",
+      "@auaust/toolkit",
+      "typescript",
+      "valibot",
+    ],
+  },
+  {
     name: "metalbrain",
     domains: ["metalbrain"],
     imports: [

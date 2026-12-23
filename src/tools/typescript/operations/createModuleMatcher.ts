@@ -1,9 +1,10 @@
+import { declarationExtension } from "#batiment/typescript/constants";
 import {
   createLanguageFileMatcher,
   type ModuleMatcher,
 } from "#project/environments";
 import { createTestFileMatcher } from "#project/structure";
-import { declarationExtension, typescript } from "#tools/typescript/constants";
+import { typescript } from "#tools/typescript/constants";
 import type { ConfigResolver } from "#project/config";
 import type { File } from "#types";
 

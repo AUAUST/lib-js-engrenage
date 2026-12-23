@@ -1,6 +1,6 @@
 import type { InferInput } from "valibot";
 
-import type { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema.ts";
+import type { typescriptOptionsSchema } from "#batiment/typescript/config/schemas/typescriptOptionsSchema.ts";
 
 /**
  * The options an environment selects the TypeScript language with: `tsx` names

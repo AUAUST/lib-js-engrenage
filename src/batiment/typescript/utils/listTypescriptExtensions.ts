@@ -1,8 +1,8 @@
 import { assemble } from "@auaust/toolkit/array";
 
+import { typescriptOptionsSchema } from "#batiment/typescript/config/schemas/typescriptOptionsSchema.ts";
+import { tsxExtensions } from "#batiment/typescript/constants";
 import { validate } from "#foundation/options";
-import { typescriptOptionsSchema } from "#tools/typescript/config/schemas/typescriptOptionsSchema.ts";
-import { tsxExtensions } from "#tools/typescript/constants";
 
 /**
  * The extensions TypeScript's options add to its own: `.tsx` once `tsx` names a

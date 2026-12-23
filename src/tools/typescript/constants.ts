@@ -4,43 +4,17 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { freeze } from "@auaust/toolkit/object";
 
 import { typescript } from "#constants";
+import type { TypescriptOptions } from "#batiment/typescript";
 import type { CommentSyntaxEntry } from "#project/languages";
 import type { IntegrationEntry } from "#tools/vscode/ports";
 
 /**
- * Extensions of TypeScript files every project checks.
- */
-export const typescriptExtensions = freeze([".ts"] as const);
-
-/**
- * Extensions of TypeScript files holding JSX, checked when the config
- * sets a JSX flavour.
- */
-export const tsxExtensions = freeze([".tsx"] as const);
-
-/**
- * Extensions forcing a module format, which `typescript.moduleExtensions`
- * may opt in to.
- */
-export const moduleExtensions = freeze([".mts", ".cts"] as const);
-
-/**
- * Extensions any project may check as TypeScript.
- */
-export const everyTypescriptExtension = freeze([
-  ...typescriptExtensions,
-  ...tsxExtensions,
-  ...moduleExtensions,
-] as const);
-
-// @debt jsx flavours should be contributed by a typescript tsx extension that consumers can extend, not hard-coded
-/**
  * Compiler options each JSX flavour `typescript.tsx` may name sets.
  */
-export const jsxFlavours = freeze({
+export const jsxFlavourOptions = freeze({
   solid: freeze({ jsx: "preserve", jsxImportSource: "solid-js" } as const),
   preact: freeze({ jsx: "react-jsx", jsxImportSource: "preact" } as const),
-} as const);
+} as const) satisfies Readonly<Record<NonNullable<TypescriptOptions["tsx"]>, object>>;
 
 /**
  * `tsc` flags selecting build mode: given one, `tsc` runs once, as the
@@ -82,11 +56,6 @@ export const barrelExportsEntry: StandardSchemaV1 = looseObject({
   name: string(),
   load: function_(),
 });
-
-/**
- * Extension of type declaration files, which hold no module to check as code.
- */
-export const declarationExtension = ".d.ts";
 
 /**
  * Prefix of the `package.json` `imports` keys sync owns as path aliases.

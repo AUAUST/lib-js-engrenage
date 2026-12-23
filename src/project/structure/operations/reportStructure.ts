@@ -2,7 +2,7 @@ import {
   assembleStructureReport,
   type StructureReport,
 } from "#batiment/structure";
-import { createTypescriptImportReader } from "#project/structure/adapters/createTypescriptImportReader.ts";
+import { createTypescriptImportReader } from "#batiment/typescript";
 import { listModuleSources } from "#project/structure/operations/listModuleSources.ts";
 import { readScopePackages } from "#project/workspaces";
 import type { LoadedConfig } from "#project/config";

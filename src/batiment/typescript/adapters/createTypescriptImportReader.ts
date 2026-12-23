@@ -10,13 +10,13 @@ import {
 
 import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
 
+import type { ReadableFilesystem } from "#batiment/files";
 import type { ImportReader, ResolvedSpecifier } from "#batiment/structure";
-import type { Filesystem } from "#foundation/filesystem";
-import type { ModuleSource } from "#project/structure/types";
+import type { ModuleSource } from "#batiment/typescript/types";
 import type { File } from "#types";
 
 async function readRuntimeSpecifiers(
-  filesystem: Filesystem,
+  filesystem: ReadableFilesystem,
   { file, verbatimModuleSyntax }: ModuleSource,
 ): Promise<string[]> {
   const content = await filesystem.read(file);
@@ -59,7 +59,7 @@ export function createTypescriptImportReader({
   sources,
   resolveImport,
 }: {
-  filesystem: Filesystem;
+  filesystem: ReadableFilesystem;
   sources: readonly ModuleSource[];
   resolveImport(specifier: string, from: File): ResolvedSpecifier | undefined;
 }): ImportReader {

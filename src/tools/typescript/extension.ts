@@ -4,7 +4,6 @@ import {
   barrelsTarget,
   typescript,
   typescriptComments,
-  typescriptExtensions,
   typescriptIntegration,
 } from "#tools/typescript/constants";
 import type { Extension, FileLocation } from "#project/config";
@@ -12,34 +11,12 @@ import type { File } from "#types";
 
 /**
  * Owns the `barrels.exports` slot, the `declarations` config key, the TypeScript
- * cache, env file, environment tsconfigs and barrels, registers the TypeScript
- * language through its batiment language extension, contributes the `tsconfig`
- * role, its comment syntax, the `barrel` and `define` directives and the
- * TypeScript comment directives as line markers and its VS Code integration, and
- * syncs barrels, tsconfigs, aliases, globals and workspaces.
+ * cache, env file, environment tsconfigs and barrels, contributes the `tsconfig`
+ * role, its comment syntax, directives, line markers and VS Code integration,
+ * and syncs barrels, tsconfigs, aliases, globals and workspaces.
  */
 export default {
   name: "tools/typescript",
-  batiment: {
-    name: "tools/typescript",
-    contributes: {
-      languages: [
-        {
-          name: typescript,
-          extensions: typescriptExtensions,
-          modules: true,
-          declarations: ".d.ts",
-          async configure() {
-            const {
-              listTypescriptExtensions,
-            } = await import("#tools/typescript/utils/listTypescriptExtensions.ts");
-
-            return listTypescriptExtensions;
-          },
-        },
-      ],
-    },
-  },
   owns: {
     slots: {
       "barrels.exports": { entry: barrelExportsEntry },

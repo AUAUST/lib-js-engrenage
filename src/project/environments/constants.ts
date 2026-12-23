@@ -213,11 +213,6 @@ export const builtinLanguageExtension = freeze({
   contributes: freeze({
     languages: freeze([
       freeze({
-        name: "javascript",
-        extensions: freeze([".js", ".mjs", ".cjs"] as const),
-        modules: true,
-      } as const),
-      freeze({
         name: "json",
         extensions: freeze([".json"] as const),
       } as const),

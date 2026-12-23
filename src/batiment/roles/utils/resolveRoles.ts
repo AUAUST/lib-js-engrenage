@@ -14,6 +14,7 @@ export function resolveRoles({
   namespace,
   roles,
   contract: roleContract,
+  languageIndexFile,
   fallback,
   effects,
   typeImports,
@@ -73,7 +74,7 @@ export function resolveRoles({
 
   return freeze({
     roles: freeze(resolved),
-    ...object.defined({ fallback }),
+    ...object.defined({ languageIndexFile, fallback }),
     aliases: freeze(record(aliases)),
     effects,
   });

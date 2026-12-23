@@ -1,5 +1,5 @@
 {
-  "purpose": "The language- and tool-agnostic architectural model: walks the project, reads its metafiles and builds scopes, environments, namespaces, domains, roles and their boundaries from the facts it receives.",
+  "purpose": "The architectural model: a core knowing no language or tool, which walks the project, reads its metafiles and builds scopes, environments, namespaces, domains, roles and their boundaries from the facts it receives, and the language extensions giving it a language's facts.",
   "debt": "An architectural model standing apart from the tools engrenage orchestrates, hosted here by an earlier decision outside engrenage's Compass.",
   "layers": [
     "files",
@@ -11,6 +11,7 @@
     "scopes",
     "environments",
     "structure",
-    "context"
+    "context",
+    "typescript"
   ]
 }
