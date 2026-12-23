@@ -206,6 +206,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T03:50:57Z, note: zsh expansion in shell commands}
   - {id: FR-b4501d, at: 2026-12-23T04:30:02Z, note: unmatched glob in zsh}
   - {id: FR-b4501d, at: 2026-12-23T04:40:40Z, note: "unquoted globs aborted two inspection commands, checks included"}
+  - {id: FR-9d2135, at: 2026-12-23T05:11:43Z}
+  - {id: FR-b8db5e, at: 2026-12-23T05:11:45Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2182,3 +2184,13 @@ entries:
     tried: "`read 1295 decisions`"
     stopped: section names match by exact case; passed `Decisions`
     created: 2026-12-23T04:53:37Z
+  - id: FR-be9a8e
+    subject: engrenage tests reading the checkout own links
+    tried: full gate with extendo linked
+    stopped: three tests read the real links or copied the linked checkout with its node_modules; isolated them
+    created: 2026-12-23T05:03:51Z
+  - id: FR-ee693f
+    subject: build record in the former state directory
+    tried: engrenage link listing extendo build state
+    stopped: extendo, built by an older engrenage, records in `.engrenage/`, so its build shows as unrecorded; compared commits by hand
+    created: 2026-12-23T05:03:54Z

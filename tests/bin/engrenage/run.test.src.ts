@@ -67,9 +67,9 @@ export default program({
 
   const copy = project.resolve("node_modules/@auaust/extendo");
 
-  cpSync(extendoDirectory, copy, { recursive: true });
+  cpSync(`${extendoDirectory}dist`, `${copy}/dist`, { recursive: true });
 
-  const manifest = readFileSync(`${copy}/package.json`, "utf-8");
+  const manifest = readFileSync(`${extendoDirectory}package.json`, "utf-8");
 
   project.write(
     "node_modules/@auaust/extendo/package.json",

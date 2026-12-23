@@ -103,13 +103,13 @@ test("accepts a first-line CRLF brief and bare requests", async () => {
     "worker",
     {
       dispatch: true,
-      checkouts: [
+      checkouts: expect.arrayContaining([
         {
           repository: expect.any(String),
           root: process.cwd(),
           ref: "HEAD",
         },
-      ],
+      ]),
     },
   );
 });

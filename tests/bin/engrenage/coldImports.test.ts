@@ -64,12 +64,18 @@ test(
   "the eager command tree never imports Git, Prettier or prompt modules",
   { timeout: binaryTimeout },
   async () => {
-    const { stderr } = await run(process.execPath, [
-      "--import",
-      `data:text/javascript,${encodeURIComponent(recordResolutions)}`,
-      getExecutable(),
-      "--version",
-    ]);
+    const project = createTemporaryProject();
+
+    const { stderr } = await run(
+      process.execPath,
+      [
+        "--import",
+        `data:text/javascript,${encodeURIComponent(recordResolutions)}`,
+        getExecutable(),
+        "--version",
+      ],
+      { cwd: project.root },
+    );
 
     const urls = stderr.split("\n");
 

@@ -1,5 +1,5 @@
 import { readFile, realpath } from "node:fs/promises";
-import { join } from "node:path";
+import { join, normalize } from "node:path";
 
 import { looseObject, optional, record, string } from "valibot";
 
@@ -9,14 +9,16 @@ import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { findRegisteredRepository } from "#foundation/references";
 import { readOriginRepository } from "#tools/github";
-import { linkedExecutables, rebuildCommand } from "#tools/pnpm/constants";
+import { linkedOutput, rebuildCommand } from "#tools/pnpm/constants";
 import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
 import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
 import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
 import { writeLinks } from "#tools/pnpm/operations/writeLinks.ts";
+import { listExecutables } from "#tools/pnpm/utils/listExecutables.ts";
 import { readInstalledTarget } from "#tools/pnpm/utils/readInstalledTarget.ts";
+import type { PackageManifest } from "#tools/pnpm/types";
 import type { Directory } from "#types";
 
 const consumerSchema = looseObject({
@@ -39,14 +41,28 @@ async function isDependency(root: Directory, name: string) {
   );
 }
 
+async function requireBuild(checkout: Directory, manifest: PackageManifest) {
+  const executables = listExecutables(manifest).map(([, file]) => {
+    return normalize(file);
+  });
+
+  for (const path of [linkedOutput, ...executables]) {
+    if (!(await pathExists(join(checkout, path)))) {
+      throw new Error(
+        `The checkout ${checkout} has no built ${path}: run \`${rebuildCommand}\` in it`,
+      );
+    }
+  }
+}
+
 /**
  * Repoints the installed package of the registered repository `short` and its
  * executables at its checkout in `directory` and records the link with the
  * installed package's target.
  *
  * @throws {Error} When `reference` is unregistered, the checkout's `origin` is
- * another repository, its package is no dependency of `root`, it has no built
- * executables or its installed package is no symlink.
+ * another repository, its package is no dependency of `root`, it lacks its build
+ * or an executable its manifest declares, or its installed package is no symlink.
  */
 export async function linkCheckout(
   {
@@ -84,11 +100,7 @@ export async function linkCheckout(
     );
   }
 
-  if (!(await pathExists(join(checkout, linkedExecutables)))) {
-    throw new Error(
-      `The checkout ${checkout} has no built ${linkedExecutables}: run \`${rebuildCommand}\` in it`,
-    );
-  }
+  await requireBuild(checkout, manifest);
 
   const { path, target, resolved } = await readPackageSymlink(root, name);
 

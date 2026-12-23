@@ -102,11 +102,6 @@ export const executablesDirectory = `${modulesDirectory}/.bin` satisfies Directo
 export const linkedOutput = "dist" satisfies Directory;
 
 /**
- * Where a linked checkout's build puts the binaries a link exposes.
- */
-export const linkedExecutables = `${linkedOutput}/bin` satisfies Directory;
-
-/**
  * Command a linked checkout runs to rebuild the output its link needs.
  */
 export const rebuildCommand = "pnpm build";
