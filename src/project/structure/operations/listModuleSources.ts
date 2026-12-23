@@ -13,7 +13,6 @@ import type {
   EnvironmentInstance,
   EnvironmentPlacements,
 } from "#batiment/environments";
-import type { LanguageEntry } from "#batiment/languages";
 import type { ConfigResolver } from "#project/config";
 import type { ModuleSource } from "#project/structure/types";
 import type { Directory, Files } from "#types";
@@ -53,20 +52,8 @@ async function listPlacedFiles(
   });
 }
 
-function isModuleFile(
-  file: string,
-  languages: readonly LanguageEntry[],
-): boolean {
-  const name = posix.basename(file);
-
-  return (
-    listModuleExtensions(languages).some((extension) => {
-      return name.endsWith(extension);
-    }) &&
-    !listModuleDeclarations(languages).some((declaration) => {
-      return name.endsWith(declaration);
-    })
-  );
+function hasSuffix(file: string, suffixes: readonly string[]): boolean {
+  return suffixes.some((suffix) => file.endsWith(suffix));
 }
 
 async function listInstanceModules(
@@ -79,16 +66,20 @@ async function listInstanceModules(
     environment,
   );
 
-  if (listModuleExtensions(languages).length === 0) {
+  const extensions = listModuleExtensions(languages);
+
+  if (extensions.length === 0) {
     return [];
   }
+
+  const declarations = listModuleDeclarations(languages);
 
   const placed = await Promise.all(
     map(dirs, (dir) => listPlacedFiles(config, placements, dir)),
   );
 
   return [...placed.flat(), ...files].filter((file) => {
-    return isModuleFile(file, languages);
+    return hasSuffix(file, extensions) && !hasSuffix(file, declarations);
   });
 }
 

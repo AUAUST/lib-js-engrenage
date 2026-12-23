@@ -8,8 +8,7 @@ import {
   transpileModule,
 } from "typescript";
 
-import { iterable } from "@auaust/toolkit";
-import { flatMap, map } from "@auaust/toolkit/array";
+import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
 
 import type { ImportReader, ResolvedSpecifier } from "#batiment/structure";
 import type { Filesystem } from "#foundation/filesystem";
@@ -38,22 +37,15 @@ async function readRuntimeSpecifiers(
   const emitted = createSourceFile(file, outputText, ScriptTarget.Latest);
 
   return flatMap(emitted.statements, (statement): string[] => {
-    if (isImportDeclaration(statement)) {
-      return isStringLiteral(statement.moduleSpecifier)
-        ? [statement.moduleSpecifier.text]
-        : [];
+    if (!isImportDeclaration(statement) && !isExportDeclaration(statement)) {
+      return [];
     }
 
-    if (
-      isExportDeclaration(statement) &&
-      statement.moduleSpecifier !== undefined
-    ) {
-      return isStringLiteral(statement.moduleSpecifier)
-        ? [statement.moduleSpecifier.text]
-        : [];
-    }
+    const { moduleSpecifier } = statement;
 
-    return [];
+    return moduleSpecifier !== undefined && isStringLiteral(moduleSpecifier)
+      ? [moduleSpecifier.text]
+      : [];
   });
 }
 
@@ -88,18 +80,16 @@ export function createTypescriptImportReader({
         map(sources, async (source): Promise<[string, string[]]> => {
           const { file } = source;
 
-          const targets = new Set(
-            iterable.flatMap(
-              await readRuntimeSpecifiers(filesystem, source),
-              (specifier) => {
-                const target = resolve(file, specifier);
+          const targets = flatMap(
+            await readRuntimeSpecifiers(filesystem, source),
+            (specifier) => {
+              const target = resolve(file, specifier);
 
-                return target === undefined ? [] : [target];
-              },
-            ),
+              return target === undefined ? [] : [target];
+            },
           );
 
-          return [file, [...targets]];
+          return [file, toDeduplicated(targets)];
         }),
       ),
     );

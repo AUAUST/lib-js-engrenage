@@ -110,6 +110,27 @@ describe("reportStructure", () => {
     });
   });
 
+  test("reports a workspace's file outside any role under its namespace ID", async () => {
+    const project = createWorkspaceProject({
+      "theme/src/index.ts": "",
+      "theme/src/stray.ts": "",
+    });
+
+    const {
+      diagnostics,
+    } = await reportStructure(await loadConfig(project.root));
+
+    expect(
+      diagnostics.filter(({ severity }) => severity === "error"),
+    ).toMatchObject([
+      {
+        code: "unclassified-file",
+        namespace: "theme/src",
+        files: ["theme/src/stray.ts"],
+      },
+    ]);
+  });
+
   test("reports two members of a workspace's namespace sharing an address", async () => {
     const project = createWorkspaceProject({
       "theme/.workspace.json": JSON.stringify({

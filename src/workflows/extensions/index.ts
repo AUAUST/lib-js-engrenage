@@ -17,13 +17,11 @@ export type {
 } from "#batiment/report";
 export type {
   ReexportMode,
+  ResolvedRoleContract,
+  ResolvedRoleExports,
   RoleLocation,
   RoleLocationMember,
   RoleRules,
-} from "#batiment/roles";
-export type {
-  ResolvedRoleContract,
-  ResolvedRoleExports,
 } from "#batiment/roles";
 export type {
   InwardPolicy,

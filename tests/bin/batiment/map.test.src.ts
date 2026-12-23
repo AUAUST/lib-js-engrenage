@@ -33,16 +33,31 @@ afterEach(() => {
 });
 
 describe("batiment map", () => {
-  test("shows a file outside any role once, in the tree", async () => {
+  test("shows each file outside any role once, in the tree, under its cause", async () => {
     createProject('{ src: { strictness: "loose" } }', {
+      "bin/tool/index.ts": "",
+      "bin/tool/executable.ts": "",
+      "src/feature/executable.ts": "",
       "src/feature/notes.md": "",
+      "src/feature/other.ts": "",
     });
 
     const { messages } = await runDefinition(batiment, "map");
 
-    expect(messages.filter(({ text }) => text.includes("notes.md"))).toEqual([
-      expect.objectContaining({ level: "log" }),
-    ]);
+    const shown = messages.filter(({ text }) => text.includes("src/feature/"));
+
+    expect(shown).toEqual(
+      [
+        "src/feature/executable.ts  mislocated (",
+        "src/feature/notes.md  unselected language (",
+        "src/feature/other.ts  unclassified (",
+      ].map((text) => {
+        return expect.objectContaining({
+          level: "log",
+          text: expect.stringContaining(text),
+        });
+      }),
+    );
   });
 
   test("prints each environment as the project map's tree, with classification details", async () => {
