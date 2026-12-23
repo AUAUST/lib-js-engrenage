@@ -60,8 +60,9 @@ async function listShipped(origins: readonly URL[]) {
  * resolved to its Markdown body in the package shipping it and evaluated against
  * the facts, an agent sharing the body of an inactive skill being inactive too.
  *
- * @throws {Error} Two entries of a kind share a name, an entry's package ships
- * no body for it, or a package ships a body no entry registers.
+ * @throws {Error} Two entries of a kind share a name, an entry's package ships no
+ * body for it, an agent sharing a body declares `readings`, or a package ships
+ * a body no entry registers.
  */
 export async function createInstructionRegistry({
   facts,
@@ -128,6 +129,16 @@ export async function createInstructionRegistry({
     }
 
     names.set(`${kind} ${name}`, origin.href);
+
+    if (
+      kind === "agent" &&
+      entry.body !== undefined &&
+      entry.readings !== undefined
+    ) {
+      throw new Error(
+        `Agent "${name}" takes the readings of the entry whose body it shares and declares none`,
+      );
+    }
 
     const body = getBody(entry);
     const location = locate(origin, body);

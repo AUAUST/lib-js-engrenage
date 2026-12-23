@@ -512,3 +512,8 @@ entries:
     happened: "worker read about 70k tokens of whole files on #1305 before its first edit, using up the standard thoroughness limit"
     expected: read by search and line range only what the next edit needs
     created: 2026-12-22T23:33:21Z
+  - id: IL-374b5b
+    subject: main checkout left with broken hooks mid-task
+    happened: a module move broke the CLIs and hooks of the main checkout for several commands
+    expected: the import and its alias added so that hooks keep running
+    created: 2026-12-23T01:17:34Z

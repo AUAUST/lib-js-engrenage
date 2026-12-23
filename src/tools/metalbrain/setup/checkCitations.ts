@@ -1,22 +1,17 @@
-import { realpath } from "node:fs/promises";
-
 import { cache } from "@auaust/toolkit/function";
 
-import { isWithin } from "#foundation/filesystem";
 import { listNamedSections, type NamedSection } from "#foundation/markdown";
 import {
   findBrokenCitations,
   listReferenceBlocks,
   maskUncitingText,
-  resolveAgentReference,
 } from "#metalbrain/instructions";
 import { throwViolations } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
+import { locateInstruction } from "#tools/metalbrain/operations/locateInstruction.ts";
 import type { File } from "#types";
-
-const dependencies = /[\\/]node_modules[\\/]/u;
 
 /**
  * Checks the citations of the instructions the project wrote: its text outside
@@ -26,7 +21,7 @@ const dependencies = /[\\/]node_modules[\\/]/u;
  * does not exist.
  */
 export async function checkCitations(config: LoadedConfig): Promise<void> {
-  const { filesystem, path: resolve } = config.context;
+  const { filesystem } = config.context;
 
   const agents = await config.resolve("agents");
 
@@ -34,8 +29,7 @@ export async function checkCitations(config: LoadedConfig): Promise<void> {
     return;
   }
 
-  const [root, resources, contributed] = await Promise.all([
-    realpath(config.context.root),
+  const [resources, contributed] = await Promise.all([
     config.resolve("resources"),
     getAgentRuntimes(config),
   ]);
@@ -77,22 +71,6 @@ export async function checkCitations(config: LoadedConfig): Promise<void> {
     },
   );
 
-  async function isOwned(reference: string, file: File): Promise<boolean> {
-    try {
-      const source = await realpath(
-        await resolveAgentReference(
-          { resolve, agents },
-          reference,
-          resolve(file),
-        ),
-      );
-
-      return isWithin(root, source) && !dependencies.test(source);
-    } catch {
-      return false;
-    }
-  }
-
   function findRuntime(file: File, key: "agents" | "skills") {
     return runtimes.find(({ [key]: directory }) => {
       return directory !== undefined && file.startsWith(`${directory}/`);
@@ -125,7 +103,9 @@ export async function checkCitations(config: LoadedConfig): Promise<void> {
         agentRuntime !== undefined && skillReferences.has(reference)
       );
 
-      if (isCopy || !(await isOwned(reference, file))) {
+      const { contributor } = await locateInstruction(config, reference, file);
+
+      if (isCopy || contributor !== undefined) {
         skipped.push(block);
       }
     }

@@ -1,5 +1,6 @@
 import type { Lazy } from "#foundation/modules";
 import type { AgentDispatcher } from "#metalbrain/runtimes/ports/AgentDispatcher.ts";
+import type { RuntimeFiles } from "#metalbrain/runtimes/ports/RuntimeFiles.ts";
 import type { RuntimeFrontmatter } from "#metalbrain/runtimes/ports/RuntimeFrontmatter.ts";
 import type { EntryShape } from "#nexus/extensions";
 import type { Directory } from "#types";
@@ -39,6 +40,11 @@ export interface AgentRuntime extends EntryShape {
    * holds its name and description.
    */
   readonly frontmatter?: Lazy<RuntimeFrontmatter>;
+  /**
+   * The instruction files the runtime loads by itself; without it, no load
+   * plan covers the runtime.
+   */
+  readonly files?: Lazy<RuntimeFiles>;
 }
 
 declare global {

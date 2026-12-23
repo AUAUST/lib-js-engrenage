@@ -1,7 +1,9 @@
 // @barrel operations
 export { addAgentRules } from "#metalbrain/instructions/operations/addAgentRules.ts";
 export { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
+export { createLoadPlan } from "#metalbrain/instructions/operations/createLoadPlan.ts";
 export { findBrokenCitations } from "#metalbrain/instructions/operations/findBrokenCitations.ts";
+export { findReadingViolations } from "#metalbrain/instructions/operations/findReadingViolations.ts";
 export { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates.ts";
 export { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
 export { getRuleReferences } from "#metalbrain/instructions/operations/getRuleReferences.ts";
@@ -25,10 +27,12 @@ export type * from "#metalbrain/instructions/types";
 
 // @barrel utils
 export { bindAgentFillers } from "#metalbrain/instructions/utils/bindAgentFillers.ts";
+export { countLoadWords } from "#metalbrain/instructions/utils/countLoadWords.ts";
 export { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";
 export { createSkillFileFiller } from "#metalbrain/instructions/utils/createSkillFileFiller.ts";
 export { createWordCapsFiller } from "#metalbrain/instructions/utils/createWordCapsFiller.ts";
 export { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
+export { formatLoads } from "#metalbrain/instructions/utils/formatLoads.ts";
 export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
@@ -37,6 +41,9 @@ export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstr
 export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";
 export { listReferenceBlocks } from "#metalbrain/instructions/utils/listReferenceBlocks.ts";
 export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts";
+export { listTextSections } from "#metalbrain/instructions/utils/listTextSections.ts";
 export { maskUncitingText } from "#metalbrain/instructions/utils/maskUncitingText.ts";
+export { readInstructionPath } from "#metalbrain/instructions/utils/readInstructionPath.ts";
 export { renderFragment } from "#metalbrain/instructions/utils/renderFragment.ts";
+export { splitInstructionTexts } from "#metalbrain/instructions/utils/splitInstructionTexts.ts";
 // @end

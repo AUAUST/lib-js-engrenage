@@ -1,13 +1,9 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { builtInAgents } from "#metalbrain/instructions/builtins/agents/constants";
-import type { MetalbrainFacts } from "#metalbrain/facts";
+import { builtInSkills } from "#metalbrain/instructions/builtins/skills/constants";
+import { isPlanning } from "#metalbrain/instructions/constants";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
-
-// @debt metalbrain names engrenage's planning extension; a planning fact in the manifest would free the condition from it
-function isPlanning({ fragments }: MetalbrainFacts): boolean {
-  return fragments.extensions.has("tools/github/issues/planning");
-}
 
 // @debt fixed globs name the languages engrenage tools serve, missing code in another and loading on files outside every environment; the project map's environment paths would select it exactly, which needs facts-based rule paths
 const codePaths = freeze([
@@ -43,6 +39,9 @@ export const builtInInstructions = freeze([
     name: "writing",
     category: "workflow",
     default: true,
+    readings: {
+      "shared/handoffs": "condition",
+    },
   },
   {
     kind: "section",
@@ -55,6 +54,12 @@ export const builtInInstructions = freeze([
     name: "analysis",
     category: "workflow",
     default: true,
+    readings: {
+      "shared/request-analysis": "sessions",
+      "shared/analysis": "condition",
+      "shared/dispatching": "condition",
+      "shared/foreign-checkouts": "condition",
+    },
   },
   {
     kind: "section",
@@ -108,6 +113,9 @@ export const builtInInstructions = freeze([
     name: "git",
     category: "workflow",
     default: true,
+    readings: {
+      "rules/issue-drafts": "condition",
+    },
   },
   {
     kind: "rule",
@@ -129,6 +137,9 @@ export const builtInInstructions = freeze([
     category: "workflow",
     default: true,
     paths: [".ai/issues/**"],
+    readings: {
+      "rules/issue-drafts": "condition",
+    },
   },
   {
     kind: "rule",
@@ -169,6 +180,9 @@ export const builtInInstructions = freeze([
     name: "agent-records",
     category: "workflow",
     default: true,
+    readings: {
+      "rules/debt": "condition",
+    },
   },
   {
     kind: "rule",
@@ -201,72 +215,6 @@ export const builtInInstructions = freeze([
     // @debt fixed globs follow the tests environment's default `dirs` and `suffix`, missing a project configuring others; deriving them from the tests config needs facts-based rule paths
     paths: ["tests/**", "**/*.test.*"],
   },
-  {
-    kind: "skill",
-    name: "shape",
-    category: "workflow",
-    invocation: "explicit",
-  },
-  {
-    kind: "skill",
-    name: "gathering",
-    category: "workflow",
-    invocation: "explicit",
-  },
-  {
-    kind: "skill",
-    name: "analysis",
-    category: "workflow",
-    invocation: "explicit",
-  },
-  {
-    kind: "skill",
-    name: "planning",
-    category: "workflow",
-    when: isPlanning,
-  },
-  {
-    kind: "skill",
-    name: "debugging",
-    category: "workflow",
-    invocation: "explicit",
-  },
-  {
-    kind: "skill",
-    name: "implement",
-    category: "workflow",
-    invocation: "explicit",
-  },
-  {
-    kind: "skill",
-    name: "walking",
-    category: "workflow",
-    invocation: "explicit",
-    when: isPlanning,
-  },
-  {
-    kind: "skill",
-    name: "consultant",
-    category: "workflow",
-    invocation: "explicit",
-    when: isPlanning,
-  },
-  {
-    kind: "skill",
-    name: "merging",
-    category: "workflow",
-    invocation: "explicit",
-    when: isPlanning,
-  },
-  {
-    kind: "skill",
-    name: "curation",
-    category: "workflow",
-  },
-  {
-    kind: "skill",
-    name: "instruction-writing",
-    category: "workflow",
-  },
+  ...builtInSkills,
   ...builtInAgents,
 ] as const satisfies readonly InstructionEntry[]);

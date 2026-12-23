@@ -2134,3 +2134,13 @@ entries:
     tried: pnpm exec eslint --print-config
     stopped: config loading crashes on a circular import in listTypescriptExtensions; pnpm engrenage eslint works
     created: 2026-12-23T01:02:30Z
+  - id: FR-62f388
+    subject: sync cannot add a sub-domain constants module
+    tried: importing a new `<domain>/constants` alias, then `pnpm engrenage sync`
+    stopped: sync, the CLIs and hooks load that import before sync writes its `package.json` alias; imported the `.ts` path first
+    created: 2026-12-23T01:17:29Z
+  - id: FR-d39f6d
+    subject: "`reads` taken on extension slot entries"
+    tried: adding a `reads` record to instruction entries as issue 1317 states
+    stopped: "`EntryShape.reads` already names sync resources in `nexus/extensions`; named the field `readings`"
+    created: 2026-12-23T01:17:32Z

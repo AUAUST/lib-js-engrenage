@@ -1,4 +1,5 @@
 import type { MetalbrainFacts } from "#metalbrain/facts";
+import type { InstructionReadings } from "#metalbrain/instructions/types";
 import type { EntryShape } from "#nexus/extensions";
 
 /**
@@ -18,6 +19,11 @@ export interface InstructionMetadata extends EntryShape {
    * Whether init and selection prompts select the instruction by default.
    */
   readonly default?: boolean;
+  /**
+   * Each document the body links and each rule its readers always load beyond
+   * it; a rule has readers of its own, so it values what its text links itself.
+   */
+  readonly readings?: InstructionReadings;
   /**
    * Whether the instruction applies to the project the facts describe; it always
    * applies without one.

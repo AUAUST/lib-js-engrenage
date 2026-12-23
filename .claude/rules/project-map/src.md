@@ -40,9 +40,10 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ files  The port through which metalbrain reads and writes the project's files, and the path helpers it needs.
-│  ├─ instructions*{builtins{agents}}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, and hint at mechanical defects in their prose.
-│  │  └─ builtins{agents}  The built-in instruction entries: engrenage's own sections, rules, skills and agents.
-│  │     └─ agents  The built-in agent entries, each naming the skill body it shares.
+│  ├─ instructions*{builtins{agents skills}}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, and hint at mechanical defects in their prose.
+│  │  └─ builtins{agents skills}  The built-in instruction entries: engrenage's own sections, rules, skills and agents.
+│  │     ├─ agents  The built-in agent entries, each naming the skill body it shares.
+│  │     └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
 │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
 │  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.
 │  │  └─ lookup  Find a log kind by name from its declaration alone, so command declarations read the kinds without loading the record core.

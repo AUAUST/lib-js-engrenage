@@ -51,6 +51,7 @@ export type {
   HookProgram,
   ModelFacts,
   ResolvedAgents,
+  RuntimeFiles,
   RuntimeFrontmatter,
   SubagentCacheTtl,
 } from "#metalbrain/runtimes";

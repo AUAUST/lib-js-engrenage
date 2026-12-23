@@ -8,7 +8,7 @@ import skills from "#bin/metalbrain/agents/skills";
 
 export default command({
   name: "agents",
-  description: "Check agent integration, dispatch agents, report their runs, hint at defects in the instructions and install shared rules and skills.",
+  description: "Check agent integration, dispatch agents, report their runs, state what each agent loads, hint at defects in the instructions and install shared rules and skills.",
   subcommands: [
     command({
       name: "check",
@@ -99,6 +99,40 @@ export default command({
       ],
       action() {
         return import("#bin/metalbrain/agents/actions/hints.ts");
+      },
+    }),
+    command({
+      name: "load",
+      description: "State the instructions the session, or the agent or skill named, loads: the words of each section under its source and the package contributing it, by when it loads, those always read apart from those read on a condition, each text counted once in the totals. Read from the instruction files as `engrenage sync` last wrote them, for each preferred runtime stating what it loads.",
+      annotations: [
+        helpNotes({
+          consider: "Before adding, moving or cutting instructions, to see who loads them and at what cost.",
+        }),
+      ],
+      options: [
+        option({
+          name: "agent",
+          type: "string",
+          placeholder: "name",
+          description: "agent to report instead of the session",
+          conflicts: ["skill"],
+        }),
+        option({
+          name: "skill",
+          type: "string",
+          placeholder: "name",
+          description: "skill the session runs, reported with what the session loads at start",
+          conflicts: ["agent"],
+        }),
+        option({
+          name: "path",
+          type: "string",
+          placeholder: "file",
+          description: "file, from the current directory, whose path rules to add",
+        }),
+      ],
+      action() {
+        return import("#bin/metalbrain/agents/actions/load.ts");
       },
     }),
     rules,

@@ -113,6 +113,8 @@
     "#metalbrain/instructions/builtins/agents",
     "#metalbrain/instructions/builtins/agents/constants",
     "#metalbrain/instructions/builtins/constants",
+    "#metalbrain/instructions/builtins/skills",
+    "#metalbrain/instructions/builtins/skills/constants",
     "#metalbrain/instructions/constants",
     "#metalbrain/instructions/ports",
     "#metalbrain/instructions/types",

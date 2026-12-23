@@ -5,6 +5,7 @@ import {
   looseObject,
   optional,
   picklist,
+  record,
   string,
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
@@ -12,7 +13,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage, pnpmWorkspaceFile } from "#constants";
-import { metalbrain } from "#metalbrain/instructions/constants";
+import { metalbrain, readNeeds } from "#metalbrain/instructions/constants";
 import { gitDirectory } from "#tools/git/constants";
 import type { HookRoots } from "#metalbrain/runtimes";
 
@@ -53,6 +54,7 @@ export const agentRuntimeEntry: StandardSchemaV1 = looseObject({
   skills: optional(string()),
   agents: optional(string()),
   frontmatter: optional(looseObject({ load: function_() })),
+  files: optional(looseObject({ load: function_() })),
 });
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
@@ -79,6 +81,7 @@ export const instructionEntry: StandardSchemaV1 = looseObject({
   invocation: optional(picklist(["explicit", "implicit"])),
   description: optional(string()),
   body: optional(string()),
+  readings: optional(record(string(), picklist(readNeeds))),
 });
 
 /**

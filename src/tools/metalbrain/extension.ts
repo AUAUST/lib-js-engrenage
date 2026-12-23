@@ -199,6 +199,17 @@ export default {
           return checkCitations;
         },
       },
+      {
+        name: "readings",
+        stage: "check",
+        async load() {
+          const {
+            checkReadings,
+          } = await import("#tools/metalbrain/setup/checkReadings.ts");
+
+          return checkReadings;
+        },
+      },
     ],
     "sync.done": [
       {

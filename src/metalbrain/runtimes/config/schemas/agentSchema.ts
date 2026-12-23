@@ -9,10 +9,12 @@ import {
   optional,
   picklist,
   pipe,
+  record,
   strictObject,
   string,
 } from "valibot";
 
+import { readNeeds } from "#metalbrain/instructions/constants";
 import { efforts } from "#metalbrain/runtimes/constants";
 import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
 
@@ -25,6 +27,7 @@ export const agentSchema = strictObject({
   default: optional(boolean()),
   when: optional(function_()),
   body: optional(string()),
+  readings: optional(record(string(), picklist(readNeeds))),
   name: string(),
   description: string(),
   model: optional(string()),
