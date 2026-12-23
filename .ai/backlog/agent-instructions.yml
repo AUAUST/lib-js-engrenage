@@ -123,7 +123,7 @@ entries:
   - id: BL-f2991b
     title: Sync can write and grow word caps without a user decision
     sites:
-      - src/tools/metalbrain/claude/setup/checkWordCaps.ts:170
+      - src/tools/metalbrain/setup/checkWordCaps.ts:170
     want: Only a step the user takes raises a cap; sync only lowers caps
     created: 2026-11-22T00:00:00Z
   - id: BL-359cd9

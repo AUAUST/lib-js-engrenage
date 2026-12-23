@@ -7,6 +7,7 @@ import {
   recordFiles,
   rulesDirectory,
   statsDirectory,
+  wordCapsFile,
 } from "#tools/metalbrain/constants";
 import type {
   AgentFiller,
@@ -17,12 +18,10 @@ import type { Extension, FileLocation, LoadedConfig } from "#project/config";
 import type { File } from "#types";
 
 /**
- * Owns the `agents` config key, the `agents.runtimes`, `agents.instructions`,
- * `agents.fillers` and `agents.rules` slots, the `debt` line marker, the
- * instruction files, the agent record files, the generated rules, the agent stats
- * directory and the `reference` directive, through which the `blocks` target
- * fills the `@reference` blocks of instruction files, and syncs agent files.
- * Contributes the `@compass` filler.
+ * Owns the `agents` config key and slots, the `debt` line marker, the instruction
+ * and record files, the generated rules, the stats directory, the word caps and
+ * the `reference` directive filling instruction files. Syncs and checks agent
+ * files, and contributes the `@compass` filler.
  */
 export default {
   name: "tools/metalbrain",
@@ -55,6 +54,12 @@ export default {
         committed: false,
         locate(): FileLocation {
           return { directory: statsDirectory };
+        },
+      },
+      "state.wordCaps": {
+        title: "Word caps",
+        locate(): FileLocation {
+          return { file: wordCapsFile };
         },
       },
       "agents.instructions": {
@@ -208,6 +213,18 @@ export default {
           } = await import("#tools/metalbrain/setup/checkReadings.ts");
 
           return checkReadings;
+        },
+      },
+      {
+        name: "word-caps",
+        stage: "check",
+        reads: ["agents.instructions"],
+        async load() {
+          const {
+            checkWordCaps,
+          } = await import("#tools/metalbrain/setup/checkWordCaps.ts");
+
+          return checkWordCaps;
         },
       },
     ],

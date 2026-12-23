@@ -2,14 +2,11 @@ import {
   claudeFile,
   claudeSettingsFile,
   claudeTarget,
-  wordCapsFile,
 } from "#tools/metalbrain/claude/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns `CLAUDE.md`, `.claude/settings.json` and
- * `.config/metalbrain/word-caps.json`, syncs Claude's settings and checks
- * each role's word cap.
+ * Owns `CLAUDE.md` and `.claude/settings.json`, and syncs Claude's settings.
  */
 export default {
   name: "tools/metalbrain/claude",
@@ -25,12 +22,6 @@ export default {
         title: "Claude",
         locate(): FileLocation {
           return { file: claudeSettingsFile };
-        },
-      },
-      "state.wordCaps": {
-        title: "Word caps",
-        locate(): FileLocation {
-          return { file: wordCapsFile };
         },
       },
     },
@@ -49,18 +40,6 @@ export default {
           } = await import("#tools/metalbrain/claude/setup/syncClaudeSettings.ts");
 
           return syncClaudeSettings;
-        },
-      },
-      {
-        name: "word-caps",
-        stage: "check",
-        reads: ["agents.instructions"],
-        async load() {
-          const {
-            checkWordCaps,
-          } = await import("#tools/metalbrain/claude/setup/checkWordCaps.ts");
-
-          return checkWordCaps;
         },
       },
     ],

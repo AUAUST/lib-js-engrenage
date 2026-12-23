@@ -2144,3 +2144,8 @@ entries:
     tried: adding a `reads` record to instruction entries as issue 1317 states
     stopped: "`EntryShape.reads` already names sync resources in `nexus/extensions`; named the field `readings`"
     created: 2026-12-23T01:17:32Z
+  - id: FR-6d907a
+    subject: zsh word splitting
+    tried: passed ${r:+--agent "$r"} to agents load in a loop
+    stopped: zsh kept it one argument, unknown option; used --agent=<name>
+    created: 2026-12-23T01:48:47Z

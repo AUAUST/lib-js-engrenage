@@ -9,6 +9,7 @@ export { checkFragmentFiles } from "#tools/metalbrain/setup/checkFragmentFiles.t
 export { checkReadings } from "#tools/metalbrain/setup/checkReadings.ts";
 export { checkRecords } from "#tools/metalbrain/setup/checkRecords.ts";
 export { checkTableCells } from "#tools/metalbrain/setup/checkTableCells.ts";
+export { checkWordCaps } from "#tools/metalbrain/setup/checkWordCaps.ts";
 export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
 export { createAgentsStep } from "#tools/metalbrain/setup/createAgentsStep.ts";
 export { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep.ts";

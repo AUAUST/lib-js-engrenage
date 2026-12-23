@@ -13,14 +13,25 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage, pnpmWorkspaceFile } from "#constants";
-import { metalbrain, readNeeds } from "#metalbrain/instructions/constants";
+import {
+  metalbrain,
+  metalbrainStateDirectory,
+  readNeeds,
+} from "#metalbrain/instructions/constants";
 import { gitDirectory } from "#tools/git/constants";
 import type { HookRoots } from "#metalbrain/runtimes";
+import type { File } from "#types";
 
 /**
  * Sync target writing the agent instructions.
  */
 export const agentsTarget = "agents";
+
+/**
+ * State file holding each role's cap on the project's own words it always loads,
+ * which sync lowers as roles shrink.
+ */
+export const wordCapsFile = `${metalbrainStateDirectory}/word-caps.json` satisfies File;
 
 /**
  * Filler of each `@compass` marker: the project's `agents.compass`, or a

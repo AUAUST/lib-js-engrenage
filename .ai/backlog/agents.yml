@@ -190,7 +190,7 @@ entries:
   - id: BL-aab2db
     title: The word-cap check still treats caps as hard and raises none
     sites:
-      - src/tools/metalbrain/claude/setup/checkWordCaps.ts:164
+      - src/tools/metalbrain/setup/checkWordCaps.ts:164
     why: "user, 2026-11-22: growth a request needs is expected; instruction-writing step 7 now has the writer split into supporting files, cut what the request does not need, then raise the cap. The check's overrun message still says to raise a cap only on the user's decision, and raising means editing `.engrenage/word-caps.json` by hand."
     want: the overrun message asking for that weighing, and a command raising a role's cap to its measured count.
     created: 2026-11-22T00:00:00Z
@@ -278,9 +278,9 @@ entries:
   - id: BL-ceea23
     title: Installing shared skills after init leaves the gate failing on word caps
     sites:
-      - src/tools/metalbrain/claude/setup/checkWordCaps.ts
-    why: Init records caps for the skills it installs; a skill added later has none, and adding shape lengthens AGENTS.md past every recorded cap
-    want: Installing a shared skill records its caps and the growth it causes
+      - src/tools/metalbrain/setup/checkWordCaps.ts
+    why: Init records caps for the roles it installs; a skill or agent added later has none, which fails the check
+    want: Installing a shared skill or agent records its cap
     leads:
       - Thirteen caps failed sync --check; adding shape added 19 words to AGENTS.md; scaffolding admin-invoice with 0.28.3, 2026-12-17
     created: 2026-12-17T10:33:59Z
@@ -349,13 +349,6 @@ entries:
     leads:
       - "Interscript session, 2026-12-20, lapse IL-0f0fd4: a worker was dispatched for the remainder of #732 alone, #733 never weighed"
     created: 2026-12-20T18:35:22Z
-  - id: BL-9c57f5
-    title: Word caps miss growth in the files a skill has its role read
-    sites:
-      - src/tools/metalbrain/claude/setup/checkWordCaps.ts
-    why: the shared dispatching file grew 64 words in e95923d5b while every cap passed
-    want: A check reports per-role growth including the supporting and shared files its skill references
-    created: 2026-12-20T18:46:58Z
   - id: BL-000513
     title: Subagents get no notice that a shell command was slow
     sites:
