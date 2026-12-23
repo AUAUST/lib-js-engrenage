@@ -15,9 +15,9 @@ export { checkBoundary } from "#batiment/structure/utils/checkBoundary.ts";
 export { checkLayers } from "#batiment/structure/utils/checkLayers.ts";
 export { checkNamespaces } from "#batiment/structure/utils/checkNamespaces.ts";
 export { checkPeerOrder } from "#batiment/structure/utils/checkPeerOrder.ts";
+export { checkScopes } from "#batiment/structure/utils/checkScopes.ts";
 export { checkSurfaces } from "#batiment/structure/utils/checkSurfaces.ts";
 export { checkTests } from "#batiment/structure/utils/checkTests.ts";
-export { checkWorkspaces } from "#batiment/structure/utils/checkWorkspaces.ts";
 export { classifyEntityFile } from "#batiment/structure/utils/classifyEntityFile.ts";
 export { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 export { constrainsFileRole } from "#batiment/structure/utils/constrainsFileRole.ts";
@@ -27,6 +27,7 @@ export { createProjectEntityIndex } from "#batiment/structure/utils/createProjec
 export { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
 export { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
 export { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
+export { crossesScopes } from "#batiment/structure/utils/crossesScopes.ts";
 export { describeNamespaces } from "#batiment/structure/utils/describeNamespaces.ts";
 export { extendEntityLineage } from "#batiment/structure/utils/extendEntityLineage.ts";
 export { extendRoleLocation } from "#batiment/structure/utils/extendRoleLocation.ts";
@@ -43,7 +44,6 @@ export { getRootDirectory } from "#batiment/structure/utils/getRootDirectory.ts"
 export { getRootEntryFile } from "#batiment/structure/utils/getRootEntryFile.ts";
 export { getStructureCardinality } from "#batiment/structure/utils/getStructureCardinality.ts";
 export { getStructureLayer } from "#batiment/structure/utils/getStructureLayer.ts";
-export { getTargetScope } from "#batiment/structure/utils/getTargetScope.ts";
 export { groupRoleFiles } from "#batiment/structure/utils/groupRoleFiles.ts";
 export { inheritPublicRoles } from "#batiment/structure/utils/inheritPublicRoles.ts";
 export { isEntryReference } from "#batiment/structure/utils/isEntryReference.ts";

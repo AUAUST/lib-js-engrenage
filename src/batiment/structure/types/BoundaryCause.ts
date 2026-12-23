@@ -11,6 +11,7 @@ export type BoundaryCause =
   | "rootEntry"
   | "testVariant"
   | "scope"
+  | "innerScope"
   | "scopePath"
   | "unexportedSubpath"
   | "relativePath"

@@ -5,6 +5,7 @@ import {
   executableRoleName,
   indexRoleName,
 } from "#batiment/roles/constants";
+import { crossesScopes } from "#batiment/structure/utils/crossesScopes.ts";
 import { getImportCategory } from "#batiment/structure/utils/getImportCategory.ts";
 import { getLineageDirectory } from "#batiment/structure/utils/getLineageDirectory.ts";
 import type {
@@ -59,7 +60,7 @@ export function checkNamespaces(
 ): BoundaryViolation | undefined {
   const { importer, target } = edge;
 
-  if (importer === undefined) {
+  if (importer === undefined || crossesScopes(edge)) {
     return;
   }
 

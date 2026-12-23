@@ -7,6 +7,7 @@ import {
   workspaceMetadataFile,
 } from "#batiment/scopes/constants";
 import { getNamespaceId } from "#batiment/scopes/utils/getNamespaceId.ts";
+import { isInsideScope } from "#batiment/scopes/utils/isInsideScope.ts";
 import { resolveStatement } from "#batiment/scopes/utils/resolveStatement.ts";
 import type {
   OptionSource,
@@ -52,10 +53,6 @@ interface ScopeTreeWorkspace {
       { readonly value: string; readonly config: OptionSource }
     >
   >;
-}
-
-function isInside(dir: Directory, base: Directory): boolean {
-  return base === rootScope || dir.startsWith(`${base}/`);
 }
 
 function createDiagnostic(
@@ -150,7 +147,7 @@ export function createScopeTree({
   for (const [dir, workspace] of byDir) {
     const outer = dirs
       .filter((other) => {
-        return other !== dir && isInside(dir, other);
+        return other !== dir && isInsideScope(dir, other);
       })
       .sort((a, b) => a.length - b.length)[0];
 
@@ -168,7 +165,7 @@ export function createScopeTree({
 
     for (const { name, dirs: namespaceDirs } of namespaces) {
       const container = namespaceDirs.find((namespaceDir) => {
-        return dir === namespaceDir || isInside(dir, namespaceDir);
+        return dir === namespaceDir || isInsideScope(dir, namespaceDir);
       });
 
       // @debt the namespace keeps the workspace inside its `dirs`; only the entity index's nearest-directory lookup takes it out, so the scope tree's namespace dirs overstate its files

@@ -65,3 +65,13 @@ entries:
     leads:
       - "Walk of #1213, 2026-12-09: #1210's lintEdit hook failed on #metalbrain/debt until aliases were added by hand"
     created: 2026-12-09T11:55:19Z
+  - id: BL-e533a4
+    title: "A workspace's tests cannot reach a root test helper: sync exports no module of a sealed namespace"
+    sites:
+      - src/project/structure/operations/resolveScopeExports.ts
+    why: "#743 lets a workspace test import a root helper only by package name onto an exported subpath."
+    want: A declared way to export test helpers to workspaces
+    facts:
+      - An unpublished scope's synced exports hold only its src entries, replacing the field (resolveScopeExports.ts, syncPackageJson.ts)
+      - Lint counts only dependencies, never devDependencies, as declared (resolveWorkspaces.ts)
+    created: 2026-12-23T11:38:05Z

@@ -55,6 +55,7 @@ export function createProjectEntityIndex({
 
     return {
       entityOf: (file) => find(indexes, file).entityOf(file),
+      scopeOf: (file) => find(indexes, file).scopeOf(file),
       structureOf: (file) => find(indexes, file).structureOf(file),
       specifierOf: (file) => find(indexes, file).specifierOf(file),
       entrySubpathOf: (file) => find(indexes, file).entrySubpathOf(file),

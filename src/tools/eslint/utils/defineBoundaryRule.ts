@@ -4,7 +4,6 @@ import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import {
   getLineageDirectory,
-  getTargetScope,
   type BoundaryCause,
   type BoundaryViolation,
   type ImportCategory,
@@ -130,8 +129,8 @@ export function defineBoundaryRule({
       targetNamespace: target?.namespace ?? "",
       directories: directories.map((each) => `\`${each}\``).join(", "),
       category: category === undefined ? "" : labelCategory(category),
-      scope: importer?.scope ?? "",
-      targetScope: getTargetScope(edge) ?? "",
+      scope: edge.scope ?? "",
+      targetScope: edge.targetScope ?? "",
       variantReach: guidance?.reach ?? "",
       variantMove: guidance?.move ?? "",
       unknown: importer === undefined ? path : targetPath,

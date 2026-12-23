@@ -1,5 +1,5 @@
 import type { Entity, NamespaceStructure } from "#batiment/structure/types";
-import type { File } from "#types";
+import type { Directory, File } from "#types";
 
 /**
  * Answers where each project file sits in the structure and how other
@@ -13,6 +13,11 @@ export interface EntityIndex {
    * uncovered. Memoized per file.
    */
   entityOf(file: File): Entity | undefined;
+  /**
+   * The scope holding `file`, whether the structure covers it or not; `undefined`
+   * outside the project.
+   */
+  scopeOf(file: File): Directory | undefined;
   /**
    * The walked structure of the top-level namespace `entityOf` places `file` in;
    * `undefined` when that namespace holds none.

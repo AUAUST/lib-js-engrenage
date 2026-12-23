@@ -382,6 +382,9 @@ export function createEntityIndex({
 
   return {
     entityOf: describe,
+    scopeOf(file) {
+      return toProjectPath(file).startsWith("../") ? undefined : scope.dir;
+    },
     structureOf(file) {
       const namespace = describe(file)?.namespace;
 

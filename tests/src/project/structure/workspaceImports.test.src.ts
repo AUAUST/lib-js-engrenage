@@ -11,7 +11,7 @@ import {
 } from "typescript";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { checkWorkspaces } from "#batiment/structure";
+import { checkScopes } from "#batiment/structure";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
@@ -295,14 +295,16 @@ describe("root environments per runtime in one src namespace", () => {
     ]);
 
     function check(specifier: string, targetFile: string) {
-      return checkWorkspaces(
+      return checkScopes(
         {
           file: importer,
           importer: entities.entityOf(project.resolve(importer)),
+          scope: entities.scopeOf(project.resolve(importer)),
           specifier,
           resolved: resolveImport(specifier, importer),
           targetFile,
           target: entities.entityOf(project.resolve(targetFile)),
+          targetScope: entities.scopeOf(project.resolve(targetFile)),
           kind: "runtime",
         },
         grants,

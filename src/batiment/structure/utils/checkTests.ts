@@ -1,5 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
+import { crossesScopes } from "#batiment/structure/utils/crossesScopes.ts";
 import { getImportCategory } from "#batiment/structure/utils/getImportCategory.ts";
 import type {
   BoundaryViolation,
@@ -13,7 +14,7 @@ export function checkTests(
 ): BoundaryViolation | undefined {
   const variant = edge.importer?.variant;
 
-  if (variant === undefined) {
+  if (variant === undefined || crossesScopes(edge)) {
     return;
   }
 

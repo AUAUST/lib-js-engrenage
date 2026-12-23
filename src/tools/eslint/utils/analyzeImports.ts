@@ -12,6 +12,7 @@ interface ImportAnalysis {
 
 function createAnalysis(graph: ImportGraph, filename: string): ImportAnalysis {
   const importer = graph.entities.entityOf(filename);
+  const scope = graph.entities.scopeOf(filename);
   const edges = new Map<Rule.Node, ImportEdge>();
 
   function edgeOf(node: Rule.Node, specifier: string): ImportEdge {
@@ -32,12 +33,18 @@ function createAnalysis(graph: ImportGraph, filename: string): ImportAnalysis {
     const edge: ImportEdge = {
       file: filename,
       importer,
+      scope,
       specifier,
       resolved,
       targetFile,
       target: targetFile === undefined
         ? undefined
         : graph.entities.entityOf(targetFile),
+      targetScope: resolved?.kind === "scope"
+        ? resolved.scope
+        : targetFile === undefined
+          ? undefined
+          : graph.entities.scopeOf(targetFile),
       kind: isTypeOnlyNode(node) ? "type" : "runtime",
     };
 

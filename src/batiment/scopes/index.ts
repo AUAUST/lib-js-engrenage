@@ -34,6 +34,7 @@ export { createScopeFinder } from "#batiment/scopes/utils/createScopeFinder.ts";
 export { createScopeTree } from "#batiment/scopes/utils/createScopeTree.ts";
 export { findMetafileField } from "#batiment/scopes/utils/findMetafileField.ts";
 export { getNamespaceId } from "#batiment/scopes/utils/getNamespaceId.ts";
+export { isInsideScope } from "#batiment/scopes/utils/isInsideScope.ts";
 export { listNamespaces } from "#batiment/scopes/utils/listNamespaces.ts";
 export { reconcileEnvironmentDirs } from "#batiment/scopes/utils/reconcileEnvironmentDirs.ts";
 export { resolveNamespaceKind } from "#batiment/scopes/utils/resolveNamespaceKind.ts";
