@@ -1,7 +1,7 @@
 import { looseObject, optional, string } from "valibot";
 
 import {
-  getSkillDefinitions,
+  getAgentDefinitions,
   mainAgent,
   resolveHookDirectory,
   validateHookPayload,
@@ -22,12 +22,12 @@ async function isGatedAgent(
   config: LoadedConfig,
   name: string,
 ): Promise<boolean> {
-  const definitions = await getSkillDefinitions({
-    instructions: await loadInstructionRegistry(config),
-  });
+  const definitions = getAgentDefinitions(
+    await loadInstructionRegistry(config),
+  );
 
-  return definitions.some(({ agent }) => {
-    return agent?.name === name && agent.gate === true;
+  return definitions.some(({ entry }) => {
+    return entry.name === name && entry.gate === true;
   });
 }
 

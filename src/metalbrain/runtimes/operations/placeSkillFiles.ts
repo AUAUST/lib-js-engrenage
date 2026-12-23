@@ -7,8 +7,12 @@ import {
   listReferences,
   type InstructionRegistry,
 } from "#metalbrain/instructions";
-import { metalbrain } from "#metalbrain/instructions/constants";
+import {
+  instructionDirectories,
+  metalbrain,
+} from "#metalbrain/instructions/constants";
 import { skillFileName } from "#metalbrain/runtimes/constants";
+import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
@@ -19,8 +23,12 @@ import type {
 } from "#metalbrain/runtimes/types";
 import type { Directory } from "#types";
 
-function isEngrenageSkillReference(reference: string): boolean {
-  return reference.startsWith(`${engrenage}/${metalbrain}/skills/`);
+function isEngrenageReference(reference: string): boolean {
+  return [instructionDirectories.skill, instructionDirectories.agent].some(
+    (directory) => {
+      return reference.startsWith(`${engrenage}/${metalbrain}/${directory}/`);
+    },
+  );
 }
 
 async function removeSupportingFiles(
@@ -77,9 +85,10 @@ async function moveSkillDirectory(
 }
 
 /**
- * Places the skill directories and agent files of each preferred runtime under the
- * current name of the skill whose reference they hold, and removes those of skills
- * engrenage no longer ships and the supporting files a skill no longer ships.
+ * Places the skill directories and agent files of each preferred runtime under
+ * the current names of the skill or agents whose reference they hold, and removes
+ * those engrenage no longer ships or whose entry is inactive, and the supporting
+ * files a skill no longer ships.
  */
 export async function placeSkillFiles(config: {
   filesystem: Filesystem;
@@ -102,9 +111,15 @@ export async function placeSkillFiles(config: {
     definitions.set(definition.reference, definition);
   }
 
+  const agents = getAgentDefinitions(config.instructions);
+
   function findOwned(content: string) {
     return listReferences(content).find((reference) => {
-      return definitions.has(reference) || isEngrenageSkillReference(reference);
+      return (
+        definitions.has(reference) ||
+        agents.some((agent) => agent.reference === reference) ||
+        isEngrenageReference(reference)
+      );
     });
   }
 
@@ -156,9 +171,8 @@ export async function placeSkillFiles(config: {
     }
   }
 
-  // @debt branches on the runtime's name for its agent file pattern and ownership test, so a contributed runtime's agent files are never placed
-  for (const { name, agents: directory } of runtimes) {
-    if (directory === undefined || name !== "claude") {
+  for (const { agents: directory, frontmatter } of runtimes) {
+    if (directory === undefined || frontmatter === undefined) {
       continue;
     }
 
@@ -170,18 +184,18 @@ export async function placeSkillFiles(config: {
         continue;
       }
 
-      const definition = definitions.get(reference);
+      const targets = agents
+        .filter((agent) => agent.reference === reference)
+        .map(({ entry }) => `${directory}/${entry.name}.md`);
 
-      const target = definition?.agent === undefined
-        ? undefined
-        : `${directory}/${definition.agent.name}.md`;
-
-      if (file === target) {
+      if (targets.includes(file)) {
         continue;
       }
 
-      if (target !== undefined && !(await filesystem.exists(target))) {
-        await filesystem.write(target, content);
+      for (const target of targets) {
+        if (!(await filesystem.exists(target))) {
+          await filesystem.write(target, content);
+        }
       }
 
       await filesystem.remove(file);

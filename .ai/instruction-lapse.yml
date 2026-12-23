@@ -507,3 +507,8 @@ entries:
     happened: read some twenty source files whole in two calls before designing one task
     expected: reading only what the next edit needs, by search and line range
     created: 2026-12-22T22:41:58Z
+  - id: IL-5bb466
+    subject: whole files read in batches before designing
+    happened: "worker read about 70k tokens of whole files on #1305 before its first edit, using up the standard thoroughness limit"
+    expected: read by search and line range only what the next edit needs
+    created: 2026-12-22T23:33:21Z

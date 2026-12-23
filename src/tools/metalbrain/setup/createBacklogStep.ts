@@ -16,7 +16,7 @@ import {
   metalbrain,
 } from "#metalbrain/instructions/constants";
 import { writeRecordIndex } from "#metalbrain/records";
-import { addAgentSkills, getSkillTemplates } from "#metalbrain/runtimes";
+import { addAgentSkills, getInstructionTemplates } from "#metalbrain/runtimes";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 import type { Step } from "#project/steps";
@@ -50,9 +50,9 @@ export function createBacklogStep(): Step {
 
       const inputs = await loadAgentInputs(context);
 
-      const [missingRules, skillTemplates] = await Promise.all([
+      const [missingRules, { skills: skillTemplates }] = await Promise.all([
         getMissingRuleTemplates(inputs),
-        getSkillTemplates(inputs),
+        getInstructionTemplates(inputs),
       ]);
 
       if (missingRules.some(({ name }) => name === "backlog")) {

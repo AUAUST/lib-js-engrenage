@@ -2,27 +2,21 @@ import { expect, test } from "vitest";
 
 import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
 
-test("renders one row per agent skill with its limits", () => {
+test("renders one row per agent with its limits", () => {
   expect(
     renderAgentLimits([
       {
-        agent: {
-          name: "worker",
-          description: "Implements issues.",
-          effort: "low",
-          efforts: { involved: "medium", complex: "medium" },
-        },
+        name: "worker",
+        effort: "low",
+        efforts: { involved: "medium", complex: "medium" },
       },
       {
-        agent: undefined,
+        name: "consultant",
+        effort: "medium",
+        ceiling: 100_000,
       },
       {
-        agent: {
-          name: "consultant",
-          description: "Settles a walk's stops.",
-          effort: "medium",
-          ceiling: 100_000,
-        },
+        name: "helper",
       },
     ]),
   ).toBe(
@@ -31,12 +25,11 @@ test("renders one row per agent skill with its limits", () => {
       "| --- | --- | --- | --- |",
       "| `worker` | low | `involved`: medium, `complex`: medium | no limit |",
       "| `consultant` | medium | none | 100k context |",
+      "| `helper` | inherited | none | no limit |",
     ].join("\n"),
   );
 });
 
 test("reports that no agent skill is installed", () => {
-  expect(renderAgentLimits([{ agent: undefined }])).toBe(
-    "No agent skills are installed.",
-  );
+  expect(renderAgentLimits([])).toBe("No agent skills are installed.");
 });

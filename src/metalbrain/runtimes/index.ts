@@ -45,8 +45,9 @@ export { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks
 export { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResume.ts";
 export { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
 export { findShellTrap } from "#metalbrain/runtimes/operations/findShellTrap.ts";
+export { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
+export { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 export { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
-export { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
 export { listAgentSessions } from "#metalbrain/runtimes/operations/listAgentSessions.ts";
 export { placeSkillFiles } from "#metalbrain/runtimes/operations/placeSkillFiles.ts";
 export { readAgentProgress } from "#metalbrain/runtimes/operations/readAgentProgress.ts";
@@ -104,5 +105,5 @@ export type * from "#metalbrain/runtimes/ports";
 // @end
 
 // @barrel config/schemas
-export { skillSchema } from "#metalbrain/runtimes/config/schemas/skillSchema.ts";
+export { agentSchema } from "#metalbrain/runtimes/config/schemas/agentSchema.ts";
 // @end

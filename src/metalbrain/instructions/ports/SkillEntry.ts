@@ -1,5 +1,4 @@
 import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata.ts";
-import type { SkillAgent } from "#metalbrain/instructions/ports/SkillAgent.ts";
 
 /**
  * A skill of the instruction registry.
@@ -15,8 +14,4 @@ export interface SkillEntry extends InstructionMetadata {
    * also invokes it on its own; implicit without it.
    */
   readonly invocation?: "explicit" | "implicit";
-  /**
-   * The subagent the skill defines; none without it.
-   */
-  readonly agent?: SkillAgent;
 }

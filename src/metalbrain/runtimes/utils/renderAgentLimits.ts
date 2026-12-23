@@ -1,13 +1,12 @@
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
-import type { SkillDefinition } from "#metalbrain/runtimes/types";
+import type { AgentEntry } from "#metalbrain/instructions";
 
 export function renderAgentLimits(
-  definitions: readonly Pick<SkillDefinition, "agent">[],
+  agents: readonly Pick<
+    AgentEntry,
+    "name" | "effort" | "efforts" | "ceiling"
+  >[],
 ): string {
-  const agents = definitions.flatMap(({ agent }) => {
-    return agent === undefined ? [] : [agent];
-  });
-
   if (agents.length === 0) {
     return "No agent skills are installed.";
   }
@@ -17,7 +16,7 @@ export function renderAgentLimits(
     "| --- | --- | --- | --- |",
   ];
 
-  for (const { name, effort, efforts, ceiling } of agents) {
+  for (const { name, effort = "inherited", efforts, ceiling } of agents) {
     const byComplexity = Object.entries(efforts ?? {})
       .map(([complexity, value]) => {
         return `\`${complexity}\`: ${value}`;
@@ -25,7 +24,7 @@ export function renderAgentLimits(
       .join(", ");
 
     lines.push(
-      `| \`${name}\` | ${effort ?? "inherited"} | ${byComplexity || "none"} | ${
+      `| \`${name}\` | ${effort} | ${byComplexity || "none"} | ${
         ceiling === undefined ? "no limit" : `${formatCount(ceiling)} context`
       } |`,
     );

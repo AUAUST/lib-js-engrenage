@@ -1,5 +1,6 @@
 import type { Lazy } from "#foundation/modules";
 import type { AgentDispatcher } from "#metalbrain/runtimes/ports/AgentDispatcher.ts";
+import type { RuntimeFrontmatter } from "#metalbrain/runtimes/ports/RuntimeFrontmatter.ts";
 import type { EntryShape } from "#nexus/extensions";
 import type { Directory } from "#types";
 
@@ -28,10 +29,16 @@ export interface AgentRuntime extends EntryShape {
    */
   readonly skills?: Directory;
   /**
-   * Directory of agent files embedding skill bodies, rendered with the
+   * Directory of agent files, `<name>.md` each; without it or `frontmatter`,
+   * the runtime gets no agents. A body shared with a skill renders with the
    * paths of `skills`.
    */
   readonly agents?: Directory;
+  /**
+   * Frontmatter of the runtime's skill and agent files; without it, a skill's
+   * holds its name and description.
+   */
+  readonly frontmatter?: Lazy<RuntimeFrontmatter>;
 }
 
 declare global {

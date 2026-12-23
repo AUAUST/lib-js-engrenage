@@ -22,13 +22,13 @@ function read(file: string) {
 function listDefinedAgents() {
   return new Set<string>(
     builtInInstructions
-      .filter((entry) => "agent" in entry)
-      .map(({ agent }) => agent.name),
+      .filter(({ kind }) => kind === "agent")
+      .map(({ name }) => name),
   );
 }
 
 describe("agent names", () => {
-  test("every agent an instruction source names is a built-in skill's agent", () => {
+  test("every agent an instruction source names is a built-in agent", () => {
     const agents = listDefinedAgents();
 
     const sources = globSync(["data/metalbrain/**/*.md", "AGENTS.md"], {

@@ -3,9 +3,8 @@ import { describe, expect, test } from "vitest";
 import { createFragmentSources } from "#metalbrain/facts";
 import { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
 import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
-import type { InstructionKind } from "#metalbrain/instructions/types";
 
-async function listTemplates(kind: InstructionKind) {
+async function listTemplates(kind: "section" | "rule" | "skill") {
   const instructions = await createInstructionRegistry({
     facts: {
       wordCaps: {

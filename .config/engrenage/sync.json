@@ -110,6 +110,8 @@
     "#metalbrain/files/ports",
     "#metalbrain/instructions",
     "#metalbrain/instructions/builtins",
+    "#metalbrain/instructions/builtins/agents",
+    "#metalbrain/instructions/builtins/agents/constants",
     "#metalbrain/instructions/builtins/constants",
     "#metalbrain/instructions/constants",
     "#metalbrain/instructions/ports",

@@ -1,4 +1,4 @@
-import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
+import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type {
@@ -28,7 +28,7 @@ export async function addAgentSkills(
   },
   names: readonly string[],
 ) {
-  const templates = await getSkillTemplates(sources);
+  const { skills: templates } = await getInstructionTemplates(sources);
 
   for (const name of names) {
     if (!templates.some((template) => template.name === name)) {

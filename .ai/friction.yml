@@ -191,6 +191,9 @@ taps:
   - {id: FR-7c38b3, at: 2026-12-22T22:53:54Z, note: zsh expands a leading =}
   - {id: FR-7c38b3, at: 2026-12-22T23:05:30Z, note: zsh `=` separator in echo}
   - {id: FR-7db798, at: 2026-12-22T23:14:25Z}
+  - {id: FR-261b1c, at: 2026-12-23T00:26:10Z, note: sync after adding a sub-domain}
+  - {id: FR-da01ad, at: 2026-12-23T00:28:02Z, note: reading an issue with gh issue view}
+  - {id: FR-98ed18, at: 2026-12-23T00:28:05Z, note: unquoted glob in zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2092,3 +2095,18 @@ entries:
     tried: polling for a line starting with `gate <n>`
     stopped: output without a final newline glued the line to another, so the loop ran 30 minutes after the gate ended; stopped the task
     created: 2026-12-22T23:22:10Z
+  - id: FR-b4501d
+    subject: unquoted glob in a grep option under zsh
+    tried: grep with an unquoted --include pattern
+    stopped: zsh found no match; toolkit pick signature left unread, so pick was called wrongly
+    created: 2026-12-22T23:33:23Z
+  - id: FR-37b6a3
+    subject: fixture package exporting an absent instruction directory
+    tried: export ./metalbrain/agents/*.md without the directory
+    stopped: listDataFiles throws a bare ENOENT; exported only directories present
+    created: 2026-12-23T00:20:10Z
+  - id: FR-db4b55
+    subject: shell variables in metalbrain text arguments
+    tried: backlog update --sites with shell-computed line numbers
+    stopped: hook refused the whole command; reran with literal values
+    created: 2026-12-23T00:27:44Z

@@ -1,17 +1,17 @@
-import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
 import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import type { InstructionRegistry } from "#metalbrain/instructions";
 import type { Directory } from "#types";
 
-async function resolveCeiling(
+function resolveCeiling(
   instructions: InstructionRegistry,
   role: string,
-): Promise<number | undefined> {
-  const definitions = await getSkillDefinitions({ instructions });
-
-  return definitions.find(({ agent }) => agent?.name === role)?.agent?.ceiling;
+): number | undefined {
+  return getAgentDefinitions(instructions).find(({ entry }) => {
+    return entry.name === role;
+  })?.entry.ceiling;
 }
 
 /**
@@ -54,7 +54,7 @@ export async function checkAgentResume(
     return;
   }
 
-  const ceiling = await resolveCeiling(instructions, run.role);
+  const ceiling = resolveCeiling(instructions, run.role);
 
   if (ceiling === undefined || run.peakContext <= ceiling) {
     return;

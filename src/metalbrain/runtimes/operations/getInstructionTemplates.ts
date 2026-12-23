@@ -1,0 +1,196 @@
+import { readFile } from "node:fs/promises";
+
+import { loadLazy } from "#foundation/modules";
+import {
+  createInstructionFile,
+  parseInstruction,
+  type FragmentRenderer,
+  type InstructionRegistry,
+} from "#metalbrain/instructions";
+import {
+  skillFileName,
+  skillFrontmatterKeys,
+} from "#metalbrain/runtimes/constants";
+import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
+import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import type { FragmentSources } from "#metalbrain/facts";
+import type {
+  AgentRuntime,
+  RuntimeFrontmatter,
+} from "#metalbrain/runtimes/ports";
+import type {
+  HookRoots,
+  InstructionTemplate,
+  ResolvedAgents,
+  SkillDefinition,
+} from "#metalbrain/runtimes/types";
+import type { Directory } from "#types";
+
+const defaultFrontmatter: Pick<RuntimeFrontmatter, "skill"> = {
+  skill({ name, description }) {
+    return {
+      keys: skillFrontmatterKeys,
+      values: { name, description },
+    };
+  },
+};
+
+function renderSkill(
+  directory: Directory,
+  { skill: getFrontmatter }: Pick<RuntimeFrontmatter, "skill">,
+  skill: SkillDefinition,
+): readonly InstructionTemplate[] {
+  const { name, reference, body } = skill;
+
+  const skillFile = `${directory}/${name}/${skillFileName}`;
+
+  const frontmatter = getFrontmatter(skill);
+
+  return [
+    {
+      file: skillFile,
+      content: createInstructionFile({
+        frontmatter: frontmatter.values,
+        reference,
+        body,
+      }),
+      reference,
+      body,
+      frontmatter,
+    },
+    ...skill.supporting.map((supported) => {
+      return {
+        file: `${directory}/${name}/${supported.name}`,
+        content: createInstructionFile({
+          reference: supported.reference,
+          body: supported.body,
+        }),
+        reference: supported.reference,
+        body: supported.body,
+        skillFile,
+      };
+    }),
+  ];
+}
+
+/**
+ * The files each preferred runtime installs: those of each active skill, agents
+ * sharing its body included, and those of each agent with a body of its own.
+ *
+ * @throws {Error} The config prefers no agent.
+ */
+export async function getInstructionTemplates({
+  agents: { preferred = [] },
+  fragments,
+  instructions,
+  renderer,
+  runtimes,
+  roots,
+}: {
+  agents: ResolvedAgents;
+  fragments: FragmentSources;
+  instructions: InstructionRegistry;
+  renderer: FragmentRenderer;
+  runtimes: readonly AgentRuntime[];
+  roots: HookRoots;
+}) {
+  if (preferred.length === 0) {
+    throw new Error("Skills need agents.preferred in the project's config");
+  }
+
+  const definitions = getAgentDefinitions(instructions);
+
+  const skills = await getSkillDefinitions({ instructions });
+
+  const skillReferences = new Set(skills.map(({ reference }) => reference));
+
+  const skillFiles = new Map<string, InstructionTemplate[]>();
+  const agentFiles = new Map<string, InstructionTemplate[]>();
+
+  for (const runtime of runtimes) {
+    if (!preferred.some((name) => name === runtime.name)) {
+      continue;
+    }
+
+    const frontmatter = runtime.frontmatter === undefined
+      ? undefined
+      : await loadLazy(runtime.frontmatter);
+
+    const bodies = new Map<string, string>();
+
+    if (runtime.skills !== undefined) {
+      for (const skill of await getSkillDefinitions({
+        instructions,
+        fragments,
+        render: { renderer, skillsDirectory: runtime.skills },
+      })) {
+        bodies.set(skill.reference, skill.body);
+
+        skillFiles.set(skill.reference, [
+          ...(skillFiles.get(skill.reference) ?? []),
+          ...renderSkill(
+            runtime.skills,
+            frontmatter ?? defaultFrontmatter,
+            skill,
+          ),
+        ]);
+      }
+    }
+
+    if (runtime.agents === undefined || frontmatter === undefined) {
+      continue;
+    }
+
+    for (const { entry, source, reference } of definitions) {
+      const shared = bodies.get(reference);
+
+      if (shared === undefined && skillReferences.has(reference)) {
+        continue;
+      }
+
+      const body = (
+        shared ??
+        (await renderer.render(
+          parseInstruction(await readFile(source, "utf-8"), source).body,
+          source,
+        ))
+      );
+
+      const settings = frontmatter.agent(entry, roots);
+
+      const [files, key] = shared === undefined
+        ? ([agentFiles, entry.name] as const)
+        : ([skillFiles, reference] as const);
+
+      files.set(key, [
+        ...(files.get(key) ?? []),
+        {
+          file: `${runtime.agents}/${entry.name}.md`,
+          content: createInstructionFile({
+            frontmatter: settings.values,
+            reference,
+            body,
+          }),
+          reference,
+          body,
+          frontmatter: settings,
+        },
+      ]);
+    }
+  }
+
+  return {
+    skills: skills.map((skill) => {
+      return { ...skill, files: skillFiles.get(skill.reference) ?? [] };
+    }),
+    agents: definitions
+      .filter(({ entry }) => agentFiles.has(entry.name))
+      .map(({ entry, reference }) => {
+        return {
+          name: entry.name,
+          reference,
+          files: agentFiles.get(entry.name) ?? [],
+        };
+      }),
+  };
+}

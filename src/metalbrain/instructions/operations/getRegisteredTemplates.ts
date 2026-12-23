@@ -11,11 +11,11 @@ import {
 } from "#metalbrain/instructions/constants";
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 import type {
+  AgentEntry,
   FragmentRenderer,
   InstructionEntry,
 } from "#metalbrain/instructions/ports";
 import type {
-  InstructionKind,
   InstructionRegistry,
   RegisteredInstruction,
 } from "#metalbrain/instructions/types";
@@ -25,24 +25,28 @@ const frontmatterSchema = strictObject({
   description: string(),
 });
 
-function isKind<Kind extends InstructionKind>(kind: Kind) {
+type TemplateEntry = Exclude<InstructionEntry, AgentEntry>;
+
+function isKind<Kind extends TemplateEntry["kind"]>(kind: Kind) {
   return (
     registered: RegisteredInstruction,
   ): registered is RegisteredInstruction<
-    Extract<InstructionEntry, { kind: Kind }>
+    Extract<TemplateEntry, { kind: Kind }>
   > => {
     return registered.entry.kind === kind;
   };
 }
 
 /**
- * The active registry entries of a kind, in registry order, each with its
- * file's title and description and its body, rendered when a renderer is given.
- * `conditional` marks an entry a host contributed or a condition gates.
+ * The active registry entries of a kind but agents, in registry order, each with
+ * its file's title and description and its body, rendered when a renderer is
+ * given. `conditional` marks an entry a host contributed or a condition gates.
  *
  * @throws {Error} A body's frontmatter holds more than its title and description.
  */
-export async function getRegisteredTemplates<Kind extends InstructionKind>(
+export async function getRegisteredTemplates<
+  Kind extends TemplateEntry["kind"],
+>(
   kind: Kind,
   {
     instructions,

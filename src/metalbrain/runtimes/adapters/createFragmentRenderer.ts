@@ -8,7 +8,7 @@ import {
   type InstructionRegistry,
   type SkillRendering,
 } from "#metalbrain/instructions";
-import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
 import type { BlockFillers } from "#foundation/blocks";
 import type { MetalbrainFacts } from "#metalbrain/facts";
@@ -18,18 +18,14 @@ import type { File } from "#types";
 function createAgentLimitsFiller(
   instructions: InstructionRegistry,
 ): BlockFillers[string] {
-  let definitions: ReturnType<typeof getSkillDefinitions> | undefined;
-
-  return async (...names) => {
-    definitions ??= getSkillDefinitions({ instructions });
-
-    const all = await definitions;
+  return (...names) => {
+    const agents = getAgentDefinitions(instructions).map(({ entry }) => entry);
 
     return renderAgentLimits(
       names.length === 0
-        ? all
+        ? agents
         : names.flatMap((name) => {
-            return all.filter(({ agent }) => agent?.name === name);
+            return agents.filter((agent) => agent.name === name);
           }),
     );
   };

@@ -52,6 +52,7 @@ export const agentRuntimeEntry: StandardSchemaV1 = looseObject({
   dispatcher: optional(looseObject({ load: function_() })),
   skills: optional(string()),
   agents: optional(string()),
+  frontmatter: optional(looseObject({ load: function_() })),
 });
 
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
@@ -69,13 +70,15 @@ export const agentLoaderEntry: StandardSchemaV1 = looseObject({
  * Shape of each entry contributed to the `agents.instructions` slot.
  */
 export const instructionEntry: StandardSchemaV1 = looseObject({
-  kind: picklist(["section", "rule", "skill"]),
+  kind: picklist(["section", "rule", "skill", "agent"]),
   name: string(),
   category: string(),
   default: optional(boolean()),
   when: optional(function_()),
   paths: optional(array(string())),
   invocation: optional(picklist(["explicit", "implicit"])),
+  description: optional(string()),
+  body: optional(string()),
 });
 
 /**

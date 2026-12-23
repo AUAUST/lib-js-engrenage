@@ -152,6 +152,8 @@
     "#metalbrain/files/ports": "./src/metalbrain/files/ports/index.ts",
     "#metalbrain/instructions": "./src/metalbrain/instructions/index.ts",
     "#metalbrain/instructions/builtins": "./src/metalbrain/instructions/builtins/index.ts",
+    "#metalbrain/instructions/builtins/agents": "./src/metalbrain/instructions/builtins/agents/index.ts",
+    "#metalbrain/instructions/builtins/agents/constants": "./src/metalbrain/instructions/builtins/agents/constants.ts",
     "#metalbrain/instructions/builtins/constants": "./src/metalbrain/instructions/builtins/constants.ts",
     "#metalbrain/instructions/constants": "./src/metalbrain/instructions/constants.ts",
     "#metalbrain/instructions/ports": "./src/metalbrain/instructions/ports/index.ts",

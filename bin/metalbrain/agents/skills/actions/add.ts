@@ -3,7 +3,7 @@ import { cancel, isCancel, multiselect } from "@clack/prompts";
 import { getRunContext } from "@auaust/extendo";
 import { empty } from "@auaust/toolkit";
 
-import { addAgentSkills, getSkillTemplates } from "#metalbrain/runtimes";
+import { addAgentSkills, getInstructionTemplates } from "#metalbrain/runtimes";
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/extendo";
 import { loadAgentInputs } from "#tools/metalbrain";
@@ -17,7 +17,7 @@ async function getNames(inputs: AgentInputs, name: string | undefined) {
 
   const { filesystem } = inputs;
 
-  const templates = await getSkillTemplates(inputs);
+  const { skills: templates } = await getInstructionTemplates(inputs);
 
   const installed = await Promise.all(
     templates.map(async ({ files }) => {

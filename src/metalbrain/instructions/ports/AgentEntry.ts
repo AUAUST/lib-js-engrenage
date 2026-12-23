@@ -1,17 +1,26 @@
-// @debt `effort`, `efforts` and `thoroughness` are typed as strings, checked only by `skillSchema` in `metalbrain/runtimes`, which owns their vocabularies above this layer
+import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata.ts";
+
+// @debt `effort`, `efforts` and `thoroughness` are typed as strings, checked only by `agentSchema` in `metalbrain/runtimes`, which owns their vocabularies above this layer
 /**
- * The subagent a skill defines, whose agent file sync generates from the skill's
- * body in each preferred runtime's agents directory.
+ * A subagent of the instruction registry, whose agent file sync generates in
+ * each preferred runtime's agents directory.
  */
-export interface SkillAgent {
+export interface AgentEntry extends InstructionMetadata {
   /**
-   * The agent's name, its file stem in each runtime's agents directory.
+   * Marks the entry as an agent.
    */
-  readonly name: string;
+  readonly kind: "agent";
   /**
    * When the main session dispatches the agent, written to its agent file.
    */
   readonly description: string;
+  /**
+   * The body the agent shares with another entry of its package, as its path under
+   * the package's metalbrain directory without `.md`, such as `skills/guide`;
+   * `agents/<name>` without it. An agent sharing a skill's body applies only
+   * where the skill does.
+   */
+  readonly body?: string;
   /**
    * The model the agent runs on; the runtime's default without it.
    */

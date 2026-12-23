@@ -166,7 +166,7 @@ describe("fragment fillers", () => {
     ).toBe(false);
   });
 
-  test("removes the rules of an extension turned off, keeping project lines", async () => {
+  test("removes the rules and agents of an extension turned off, keeping project lines", async () => {
     const rules = "@auaust/engrenage/metalbrain/rules";
 
     const project = createTemporaryProject({
@@ -174,6 +174,7 @@ describe("fragment fillers", () => {
       "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] }, github: { planning: false } };',
       ".claude/rules/github.md": `<!-- @reference ${rules}/github.md -->\n<!-- @end -->\n`,
       ".claude/rules/issue-drafts.md": `<!-- @reference ${rules}/issue-drafts.md -->\n<!-- @end -->\n\nProject line\n`,
+      ".claude/agents/planner.md": "<!-- @reference @auaust/engrenage/metalbrain/skills/planning.md -->\n<!-- @end -->\n",
     });
 
     const config = await loadConfig(project.root);
@@ -183,6 +184,8 @@ describe("fragment fillers", () => {
     await syncAgentFiles(config);
 
     expect(await filesystem.exists(".claude/rules/github.md")).toBe(false);
+
+    expect(await filesystem.exists(".claude/agents/planner.md")).toBe(false);
 
     expect(await filesystem.read(".claude/rules/issue-drafts.md")).toBe(
       "Project line\n",

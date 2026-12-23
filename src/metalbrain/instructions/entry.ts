@@ -19,6 +19,7 @@ export {
   syncFrontmatter,
 } from "#metalbrain/instructions";
 export type {
+  AgentEntry,
   ContributedInstruction,
   FragmentConditions,
   FragmentRenderer,
@@ -31,6 +32,5 @@ export type {
   RegisteredInstruction,
   RuleEntry,
   SectionEntry,
-  SkillAgent,
   SkillEntry,
 } from "#metalbrain/instructions";

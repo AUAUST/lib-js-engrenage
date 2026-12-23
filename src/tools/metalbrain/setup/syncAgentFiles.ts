@@ -21,7 +21,7 @@ import {
 } from "#metalbrain/instructions/constants";
 import { writeRecordIndex } from "#metalbrain/records";
 import {
-  getSkillTemplates,
+  getInstructionTemplates,
   hasPreferredAgents,
   placeSkillFiles,
   type ResolvedAgents,
@@ -206,7 +206,19 @@ export async function syncAgentFiles(loaded: LoadedConfig) {
     });
   }
 
-  for (const template of await getSkillTemplates(config)) {
+  const templates = await getInstructionTemplates(config);
+
+  for (const { files } of templates.agents) {
+    for (const { file, content, reference, frontmatter } of files) {
+      if (!(await config.filesystem.exists(file))) {
+        await config.filesystem.write(file, content);
+      } else if (frontmatter !== undefined) {
+        generate(file, reference, frontmatter);
+      }
+    }
+  }
+
+  for (const template of templates.skills) {
     const { reference, files: skillFiles } = template;
 
     for (const { file, content, frontmatter, skillFile } of skillFiles) {

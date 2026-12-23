@@ -43,7 +43,7 @@ function createProject({
     "engrenage.config.ts": [
       "export default {",
       `  agents: { preferred: ${JSON.stringify(preferred)}, ${agents} },`,
-      `  extensions: [{ name: "fixture-skills", root: new URL("./skills/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture"${agent} }], ${contributes} } }],`,
+      `  extensions: [{ name: "fixture-skills", root: new URL("./skills/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture" }${agent} ], ${contributes} } }],`,
       "};",
     ].join("\n"),
     "AGENTS.md": "Instructions\n",
@@ -197,7 +197,7 @@ describe("skill supporting files", () => {
     const project = createProject({
       preferred: ["fixture"],
       contributes: '"agents.runtimes": [{ name: "fixture", skills: ".fixture/skills", agents: ".fixture/agents" }]',
-      agent: ', agent: { name: "guider", description: "Guider" }',
+      agent: ', { kind: "agent", name: "guider", category: "fixture", body: "skills/guide", description: "Guider" }',
       body: "Read this file first:\n\n<!-- @skill-file mode.md -->\n<!-- @end -->",
       supporting: "mode.md",
     });
@@ -257,7 +257,7 @@ function createSharedProject({
     "engrenage.config.ts": [
       "export default {",
       '  agents: { preferred: ["claude"] },',
-      '  extensions: [{ name: "fixture-skills", root: new URL("./skills/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture", agent: { name: "guider", description: "Guider" } }, { kind: "skill", name: "other", category: "fixture" }] } }],',
+      '  extensions: [{ name: "fixture-skills", root: new URL("./skills/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture" }, { kind: "agent", name: "guider", category: "fixture", body: "skills/guide", description: "Guider" }, { kind: "skill", name: "other", category: "fixture" }] } }],',
       "};",
     ].join("\n"),
     "AGENTS.md": "Instructions\n",
@@ -383,7 +383,7 @@ describe("shared skill files", () => {
 function createAgentProject(file: string, agents?: string) {
   return createProject({
     agents,
-    agent: ', agent: { name: "guider", description: "Guider" }',
+    agent: ', { kind: "agent", name: "guider", category: "fixture", body: "skills/guide", description: "Guider" }',
     body: `Read this file first:\n\n<!-- @skill-file ${file} -->\n<!-- @end -->`,
     supporting: "mode.md",
   });

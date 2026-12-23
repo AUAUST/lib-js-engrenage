@@ -1,6 +1,6 @@
 import { basename } from "node:path";
 
-import { entries } from "@auaust/toolkit/object";
+import { values } from "@auaust/toolkit/object";
 
 import { listDataFiles } from "#foundation/data";
 import { resolveMetalbrainRoot, type MetalbrainFacts } from "#metalbrain/facts";
@@ -12,7 +12,6 @@ import {
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
   ContributedInstruction,
-  InstructionKind,
   InstructionRegistry,
 } from "#metalbrain/instructions/types";
 import type { File } from "#types";
@@ -22,8 +21,14 @@ interface ShippedFile {
   readonly specifier: string;
 }
 
-function locate(origin: URL, kind: InstructionKind, name: string): string {
-  return `${origin.href} ${kind} ${name}`;
+function locate(origin: URL, body: string): string {
+  return `${origin.href} ${body}`;
+}
+
+function getBody(entry: InstructionEntry): string {
+  const own = `${instructionDirectories[entry.kind]}/${entry.name}`;
+
+  return entry.kind === "agent" ? (entry.body ?? own) : own;
 }
 
 async function listShipped(origins: readonly URL[]) {
@@ -32,14 +37,17 @@ async function listShipped(origins: readonly URL[]) {
   const unique = [...new Map(origins.map((url) => [url.href, url])).values()];
 
   for (const origin of unique) {
-    for (const [kind, directory] of entries(instructionDirectories)) {
+    for (const directory of values(instructionDirectories)) {
       const files = await listDataFiles(
         origin,
         `./${metalbrain}/${directory}/*.md`,
       );
 
       for (const found of files) {
-        shipped.set(locate(origin, kind, basename(found.file, ".md")), found);
+        shipped.set(
+          locate(origin, `${directory}/${basename(found.file, ".md")}`),
+          found,
+        );
       }
     }
   }
@@ -48,9 +56,9 @@ async function listShipped(origins: readonly URL[]) {
 }
 
 /**
- * The instruction registry: the built-in entries, then the contributed ones,
- * each resolved to its Markdown body in the package shipping it and evaluated
- * against the facts.
+ * The instruction registry: the built-in entries, then the contributed ones, each
+ * resolved to its Markdown body in the package shipping it and evaluated against
+ * the facts, an agent sharing the body of an inactive skill being inactive too.
  *
  * @throws {Error} Two entries of a kind share a name, an entry's package ships
  * no body for it, or a package ships a body no entry registers.
@@ -96,6 +104,16 @@ export async function createInstructionRegistry({
     ...registered.map(({ origin }) => origin),
   ]);
 
+  const inactiveSkills = new Set(
+    registered
+      .filter(({ entry }) => {
+        return entry.kind === "skill" && entry.when?.(facts) === false;
+      })
+      .map(({ entry, origin }) => locate(origin, getBody(entry))),
+  );
+
+  const registeredBodies = new Set<string>();
+
   const names = new Map<string, string>();
 
   const registry = registered.map(({ entry, origin, contributed }) => {
@@ -111,31 +129,32 @@ export async function createInstructionRegistry({
 
     names.set(`${kind} ${name}`, origin.href);
 
-    const location = locate(origin, kind, name);
+    const body = getBody(entry);
+    const location = locate(origin, body);
 
     const found = shipped.get(location);
 
     if (found === undefined) {
       throw new Error(
-        `Agent ${kind} "${name}" has no ./${metalbrain}/${instructionDirectories[kind]}/${name}.md export in ${origin.href}`,
+        `Agent ${kind} "${name}" has no ./${metalbrain}/${body}.md export in ${origin.href}`,
       );
     }
 
-    shipped.delete(location);
+    registeredBodies.add(location);
 
     return {
       entry,
       source: found.file,
       reference: found.specifier,
       origin,
-      active: entry.when?.(facts) ?? true,
+      active: !inactiveSkills.has(location) && (entry.when?.(facts) ?? true),
       contributed,
     };
   });
 
-  const unregistered = [...shipped.values()].map(({ specifier }) => {
-    return specifier;
-  });
+  const unregistered = [...shipped]
+    .filter(([location]) => !registeredBodies.has(location))
+    .map(([, { specifier }]) => specifier);
 
   if (unregistered.length > 0) {
     throw new Error(

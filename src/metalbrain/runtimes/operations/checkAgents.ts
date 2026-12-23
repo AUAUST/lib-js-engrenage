@@ -1,3 +1,5 @@
+import { posix } from "node:path";
+
 import { spawnProcess } from "#foundation/processes";
 import {
   formatReferenceMarker,
@@ -8,13 +10,9 @@ import {
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import { agentsFile } from "#metalbrain/instructions/constants";
-import {
-  claudeAgentsDir,
-  claudeFile,
-  claudeSkillsDir,
-} from "#metalbrain/runtimes/constants";
+import { claudeFile, skillFileName } from "#metalbrain/runtimes/constants";
 import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks.ts";
-import { getSkillTemplates } from "#metalbrain/runtimes/operations/getSkillTemplates.ts";
+import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
@@ -26,7 +24,6 @@ import type {
 } from "#metalbrain/runtimes/types";
 import type { Directory } from "#types";
 
-// @debt matches each runtime's skills and agents directories by hand instead of reading them from its `agents.runtimes` contribution
 export async function checkAgents({
   filesystem,
   root,
@@ -68,7 +65,7 @@ export async function checkAgents({
     });
   }
 
-  const templates = await getSkillTemplates({
+  const { skills, agents: ownBodied } = await getInstructionTemplates({
     agents,
     fragments,
     instructions,
@@ -78,6 +75,7 @@ export async function checkAgents({
   });
 
   for (const agent of preferred) {
+    // @debt requires Claude's CLAUDE.md of every runtime; the `agents.runtimes` contribution could name the file each reads
     for (const required of [agentsFile, claudeFile]) {
       add(
         agent,
@@ -94,48 +92,33 @@ export async function checkAgents({
       );
     }
 
-    for (const template of templates) {
-      const skillFile = template.files.find((entry) => {
-        return entry.file === `${claudeSkillsDir}/${template.name}/SKILL.md`;
+    const directories = runtimes
+      .filter(({ name }) => name === agent)
+      .flatMap((runtime) => [runtime.skills, runtime.agents])
+      .filter((directory) => directory !== undefined);
+
+    for (const template of [...skills, ...ownBodied]) {
+      const files = template.files.filter(({ file }) => {
+        return directories.some((directory) => {
+          return file.startsWith(`${directory}/`);
+        });
       });
 
-      if (skillFile === undefined) {
-        continue;
-      }
+      const marker = formatReferenceMarker(template.reference);
 
-      const installed = await filesystem.read(skillFile.file);
-
-      let owned = (
-        installed?.includes(formatReferenceMarker(template.reference)) === true
+      const installed = await Promise.all(
+        files.map(({ file }) => filesystem.read(file)),
       );
 
-      if (!owned) {
-        for (const output of template.files) {
-          if (!(
-            output.file.startsWith(`${claudeSkillsDir}/`) ||
-            output.file.startsWith(`${claudeAgentsDir}/`)
-          )) {
-            continue;
-          }
-
-          const current = await filesystem.read(output.file);
-
-          if (current?.includes(formatReferenceMarker(template.reference))) {
-            owned = true;
-          }
-        }
-      }
-
-      if (!owned) {
+      if (
+        !installed.some((content) => {
+          return content?.includes(marker);
+        })
+      ) {
         continue;
       }
 
-      for (const output of template.files.filter((entry) => {
-        return (
-          entry.file.startsWith(`${claudeSkillsDir}/`) ||
-          entry.file.startsWith(`${claudeAgentsDir}/`)
-        );
-      })) {
+      for (const output of files) {
         const current = await filesystem.read(output.file);
 
         const body = await format(output.body, output.file);
@@ -154,6 +137,14 @@ export async function checkAgents({
           valid ? "configured" : "conflicting",
           `${output.file}: ${valid ? "generated output current" : "missing or conflicting generated output; sync agents"}`,
         );
+      }
+
+      const skillFile = files.find(({ file }) => {
+        return posix.basename(file) === skillFileName;
+      });
+
+      if (skillFile === undefined) {
+        continue;
       }
 
       for (const file of await listStaleSkillFiles(
