@@ -9,7 +9,11 @@ import { flatMap } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { listSlotDeclarations } from "#nexus/extensions/utils/listSlotDeclarations.ts";
-import type { EntryShape, ExtensionShape } from "#nexus/extensions/types";
+import type {
+  EntryShape,
+  ExtensionShape,
+  ModuleEntry,
+} from "#nexus/extensions/types";
 
 function findNonData(value: unknown, path = ""): string | undefined {
   if (value == null || isString(value) || isBoolean(value) || isNumber(value)) {
@@ -75,7 +79,7 @@ export async function loadPackageContributions(
   {
     extensions,
     slotKind,
-    load,
+    locate,
   }: {
     extensions: readonly ExtensionShape[];
     /**
@@ -83,10 +87,10 @@ export async function loadPackageContributions(
      */
     slotKind: string;
     /**
-     * Loads the package's default export at a subpath, wrapped in an object;
-     * `undefined` when the package exports no file there.
+     * The package's module at a subpath, loading its default export; `undefined`
+     * when the package exports no file there.
      */
-    load(path: string): Promise<{ readonly payload: unknown } | undefined>;
+    locate(path: string): ModuleEntry | undefined;
   },
 ): Promise<Readonly<Record<string, readonly EntryShape[]>>> {
   const opened = flatMap(
@@ -106,15 +110,29 @@ export async function loadPackageContributions(
   let offered = false;
 
   for (const [path, opening] of sources) {
-    const loaded = await load(path);
+    const located = locate(path);
 
-    if (loaded === undefined) {
+    if (located === undefined) {
       continue;
     }
 
     offered = true;
 
-    const { payload } = loaded;
+    const keyed = flatMap(opening, ({ slot, key }) => {
+      return key === undefined ? [] : [{ slot, key }];
+    });
+
+    for (const { slot, key } of opening) {
+      if (key === undefined) {
+        contributes[slot] = [located];
+      }
+    }
+
+    if (keyed.length === 0) {
+      continue;
+    }
+
+    const payload = await located.load();
 
     if (!isPlainObject(payload)) {
       findings.push(`its ./${path} export has no object as default export`);
@@ -122,10 +140,10 @@ export async function loadPackageContributions(
       continue;
     }
 
-    const read = opening.filter(({ key }) => payload[key] !== undefined);
+    const read = keyed.filter(({ key }) => payload[key] !== undefined);
 
     if (read.length === 0) {
-      const keys = opening.map(({ key }) => key).join(", ");
+      const keys = keyed.map(({ key }) => key).join(", ");
 
       findings.push(`its ./${path} export holds none of: ${keys}`);
     }

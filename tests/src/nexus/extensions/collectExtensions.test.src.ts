@@ -529,7 +529,7 @@ describe("collectExtensions", () => {
           },
         },
       ],
-      'Slot "adapter" of host declares stages, edges, a name scope or packages, which only a list slot can',
+      'Slot "adapter" of host declares stages, edges, a name scope, loaded names or packages, which only a list slot can',
     ],
     [
       "a bucket slot opened to packages",
@@ -543,7 +543,7 @@ describe("collectExtensions", () => {
           },
         },
       ],
-      'Slot "adapter" of host declares stages, edges, a name scope or packages, which only a list slot can',
+      'Slot "adapter" of host declares stages, edges, a name scope, loaded names or packages, which only a list slot can',
     ],
     [
       "a hook slot declaring a name scope",
@@ -557,7 +557,7 @@ describe("collectExtensions", () => {
           },
         },
       ],
-      'Slot "done" of host declares stages, edges, a name scope or packages, which only a list slot can',
+      'Slot "done" of host declares stages, edges, a name scope, loaded names or packages, which only a list slot can',
     ],
     [
       "a read produced only in a later stage",

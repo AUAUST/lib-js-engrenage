@@ -14,6 +14,11 @@ export interface ListSlotDeclaration {
    */
   readonly nameScope?: string;
   /**
+   * Whether a project chooses by names only a loaded entry reveals, which the
+   * slot's reader passes to `chooseNames`.
+   */
+  readonly loadedNames?: boolean;
+  /**
    * Opens the slot to listed packages, stating where each states its entries;
    * only extensions contribute without it.
    */

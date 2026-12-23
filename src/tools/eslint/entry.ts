@@ -30,6 +30,7 @@ export type {
   NamespaceFileNames,
   Options,
   PackageJsonRules,
+  PackEntry,
   PerfectionistRules,
   Plugin,
   ReportDescriptor,

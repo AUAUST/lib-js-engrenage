@@ -11,6 +11,7 @@ import type { MetalbrainRules } from "#tools/eslint/types/rules/MetalbrainRules.
 import type { BatimentRules } from "#tools/eslint/types/rules/BatimentRules.ts";
 import type { TypescriptEslintRules } from "#tools/eslint/types/rules/TypescriptEslintRules.ts";
 import type { ImportXRules } from "#tools/eslint/types/rules/ImportXRules.ts";
+import type { LibraryRules } from "#tools/eslint/types/LibraryRules.ts";
 import type { Rule } from "#tools/eslint/types/Rule.ts";
 
 export interface Rules
@@ -26,4 +27,5 @@ export interface Rules
     MetalbrainRules,
     BatimentRules,
     TypescriptEslintRules,
-    ImportXRules {}
+    ImportXRules,
+    LibraryRules {}

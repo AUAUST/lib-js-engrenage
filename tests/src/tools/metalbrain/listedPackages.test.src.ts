@@ -241,14 +241,14 @@ describe("listed packages", () => {
       {
         exports: {},
       },
-      /"@fixtures\/subject"[\s\S]*exports none of the paths extensions read.*: \.\/agents/,
+      /"@fixtures\/subject"[\s\S]*exports none of the paths extensions read.*\.\/agents/,
     ],
     [
       "a payload file the package lacks",
       {
         exports: { "./agents": "./missing.js" },
       },
-      /maps them to missing files: \.\/agents/,
+      /maps them to missing files: .*\.\/agents/,
     ],
     [
       "a package not installed",

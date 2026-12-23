@@ -21,17 +21,26 @@ import { loadConventionCategories } from "#tools/eslint/operations/loadConventio
 import { roleRuleLoaders } from "#tools/eslint/roles";
 import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
 import type { LoadedConfig } from "#project/config";
-import type { Config, Options } from "#tools/eslint/types";
+import type { Config, Options, Plugin } from "#tools/eslint/types";
+
+const plugins: Readonly<Record<string, Plugin>> = {
+  "package-json": packageJson,
+  perfectionist,
+  sonarjs,
+  unicorn,
+  "unused-imports": unusedImports,
+};
 
 /**
  * Builds engrenage's ESLint config objects for a loaded config: ignores and
  * `package.json` rules, `repository` required only under an `origin` remote,
- * then each scope's recommended rules, import presets, selected conventions
- * and role rules from its own config, confined to its files; each group is
+ * then each scope's recommended rules, import presets, selected conventions,
+ * packs and role rules from its own config, confined to its files; each group is
  * switched off by its option.
  *
  * @throws {Error} An option is invalid, a convention category or name is unknown,
- * or no extension contributes a language an environment selects.
+ * a contributed plugin breaks the pack convention or claims a held prefix, or no
+ * extension contributes a language an environment selects.
  */
 export async function createEslintConfig(
   config: LoadedConfig,
@@ -83,6 +92,7 @@ export async function createEslintConfig(
         typeAware,
         recommended,
         roleRuleLoaders: loaders,
+        plugins,
       });
     }),
   );
@@ -118,13 +128,7 @@ export async function createEslintConfig(
   return defineConfig(
     {
       name: `${pluginName}/plugins`,
-      plugins: {
-        "package-json": packageJson,
-        perfectionist,
-        sonarjs,
-        unicorn,
-        "unused-imports": unusedImports,
-      },
+      plugins,
     },
     ...configs,
     ...scopeRules,

@@ -2370,3 +2370,8 @@ entries:
     tried: sync after adding a constants module and deleting a barrelled one
     stopped: the missing alias, then the stale barrel line, broke loading; edited package.json and the barrel by hand
     created: 2026-12-23T18:00:40Z
+  - id: FR-5ebfa0
+    subject: whole-repository lint test timing out under gate load
+    tried: worktree gate on a lint change
+    stopped: shippedDataImports exceeded 5 s; passed when rerun outside the gate
+    created: 2026-12-23T18:25:09Z

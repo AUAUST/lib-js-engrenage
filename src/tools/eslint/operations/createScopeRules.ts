@@ -9,6 +9,7 @@ import { filesIn, withExtensions } from "#foundation/filesystem";
 import { readSelectedLanguage } from "#project/environments";
 import { anyFile, pluginName, rolesPluginName } from "#tools/eslint/constants";
 import { createConventionRules } from "#tools/eslint/operations/createConventionRules.ts";
+import { createPackRules } from "#tools/eslint/operations/createPackRules.ts";
 import { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules.ts";
 import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections.ts";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
@@ -21,7 +22,7 @@ import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
 import { typescript } from "#tools/typescript/constants";
 import type { ConfigContext, LoadedConfig } from "#project/config";
 import type { Convention } from "#tools/eslint/ports";
-import type { Config, RoleRuleLoaders } from "#tools/eslint/types";
+import type { Config, Plugin, RoleRuleLoaders } from "#tools/eslint/types";
 import type { Directories, Directory, Glob } from "#types";
 
 async function readTypescriptFiles(
@@ -78,12 +79,13 @@ function confine(
 
 /**
  * Builds the ESLint config objects of one scope from its own config: its plugin
- * rules, recommended rules, import presets, selected conventions and role rules,
- * confined to its directory and leaving out the `nested` scopes' directories.
- * Rules resolve paths against `context`, the project root's.
+ * rules, recommended rules, import presets, selected conventions, packs and
+ * role rules, confined to its directory and leaving out the `nested` scopes'
+ * directories. Rules resolve paths against `context`, the project root's.
  *
- * @throws {Error} A convention category or name in `settings` is unknown, or no
- * extension contributes a language an environment selects.
+ * @throws {Error} A convention category or name in `settings` is unknown, or
+ * no extension contributes a language an environment selects, or a contributed
+ * plugin is refused.
  */
 export async function createScopeRules({
   config,
@@ -94,6 +96,7 @@ export async function createScopeRules({
   typeAware,
   recommended,
   roleRuleLoaders,
+  plugins,
 }: {
   config: LoadedConfig;
   nested: Directories;
@@ -105,6 +108,10 @@ export async function createScopeRules({
   typeAware: boolean;
   recommended: boolean;
   roleRuleLoaders: RoleRuleLoaders;
+  /**
+   * The plugins registered for every scope.
+   */
+  plugins: Readonly<Record<string, Plugin>>;
 }): Promise<Config[]> {
   const [
     scopes,
@@ -148,45 +155,61 @@ export async function createScopeRules({
   // @debt the project-only `files` key lists the root scope's published, private and discovered files alone, so references to them, type-aware recommended rules included, reach no workspace file
   const codeFiles = resolveScope(scopes, ["files.code"]);
 
-  return confine(
-    defineConfig(
-      {
-        name: `${pluginName}/plugins/${config.context.scopeDir}`,
-        plugins: {
-          ...createPlugins(categories, sections, context),
-          ...(roleRules.configs.length === 0
-            ? {}
-            : { [rolesPluginName]: roleRules.plugin }),
-        },
+  const engrenageConfigs = defineConfig(
+    {
+      name: `${pluginName}/plugins/${config.context.scopeDir}`,
+      plugins: {
+        ...createPlugins(categories, sections, context),
+        ...(roleRules.configs.length === 0
+          ? {}
+          : { [rolesPluginName]: roleRules.plugin }),
       },
-      {
-        files: codeFiles,
-        extends: [typescriptConfigs.base],
-      },
-      recommended
-        ? createRecommendedRules({
-            root: context.root,
-            scopes,
-            typeAware,
-          })
-        : [],
-      settings.imports === false
-        ? []
-        : createImportPresets({
-            codeFiles,
-            typescriptFiles: await readTypescriptFiles(config),
-            tsconfig: await config.resolve("tsconfigPath"),
-          }),
-      resolveInfoRules(
-        createConventionRules({
-          selected,
-          sections,
+    },
+    {
+      files: codeFiles,
+      extends: [typescriptConfigs.base],
+    },
+    recommended
+      ? createRecommendedRules({
+          root: context.root,
           scopes,
-          context,
+          typeAware,
+        })
+      : [],
+    settings.imports === false
+      ? []
+      : createImportPresets({
+          codeFiles,
+          typescriptFiles: await readTypescriptFiles(config),
+          tsconfig: await config.resolve("tsconfigPath"),
         }),
-      ),
-      ...roleRules.configs,
+    resolveInfoRules(
+      createConventionRules({
+        selected,
+        sections,
+        scopes,
+        context,
+      }),
     ),
+  );
+
+  const registered = Object.assign(
+    { ...plugins },
+    ...map(engrenageConfigs, (own) => {
+      return own.plugins ?? {};
+    }),
+  );
+
+  const packs = await createPackRules({
+    config,
+    root: context.root,
+    scopes,
+    typeAware,
+    registered,
+  });
+
+  return confine(
+    [...engrenageConfigs, ...packs, ...roleRules.configs],
     config.context.scopeDir,
     nested,
   );

@@ -1,4 +1,4 @@
-import { function_, looseObject, string } from "valibot";
+import { function_, looseObject, optional, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
@@ -345,6 +345,42 @@ export const unicornRules = freeze({
   "unicorn/require-proxy-trap-boolean-return": "error",
   "unicorn/throw-new-error": "error",
 } as const satisfies UnicornRules);
+
+/**
+ * The packs a project takes of a plugin without naming them: its rules reporting
+ * mistakes, then its suggested style.
+ */
+export const defaultPacks: readonly string[] = freeze([
+  "recommended",
+  "preferences",
+]);
+
+/**
+ * Ends the name of the pack holding the type-aware rules of the pack before it.
+ */
+export const typeCheckedSuffix = "-type-checked";
+
+/**
+ * Fields a pack may hold, `plugins` serving ESLint alone.
+ */
+export const packFields: readonly string[] = freeze([
+  "name",
+  "plugins",
+  "rules",
+]);
+
+/**
+ * File declaring the rule types of listed packages, beside the lint config.
+ */
+export const packRulesFile = ".config/eslint.d.ts" satisfies File;
+
+/**
+ * Validates an entry an extension contributes to the `eslint.packs` slot.
+ */
+export const packEntry: StandardSchemaV1 = looseObject({
+  specifier: optional(string()),
+  load: function_(),
+});
 
 // @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**

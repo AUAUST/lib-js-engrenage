@@ -72,9 +72,10 @@ function createRulesModule(sources: RuleSource[]): string {
   return [
     generatedHeader,
     ...imports,
+    `import type { LibraryRules } from "#tools/eslint/types/LibraryRules.ts";`,
     ruleImport,
     "",
-    `export interface Rules extends Partial<Record<string, Rule>>, ${iterable.join(names, ", ")} {}`,
+    `export interface Rules extends Partial<Record<string, Rule>>, ${iterable.join(names, ", ")}, LibraryRules {}`,
   ].join("\n");
 }
 

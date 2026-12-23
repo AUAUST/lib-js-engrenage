@@ -5,6 +5,7 @@ import { assemble } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import { chooseContributions } from "#nexus/extensions/utils/chooseContributions.ts";
+import { chooseLoadedNames } from "#nexus/extensions/utils/chooseLoadedNames.ts";
 import { createRegistry } from "#nexus/extensions/utils/createRegistry.ts";
 import { orderListSlot } from "#nexus/extensions/utils/orderListSlot.ts";
 import type { Registry } from "#nexus/extensions/apis";
@@ -65,7 +66,7 @@ export function collectExtensions<
     matches?(read: string, produced: string): boolean;
   },
 ): Registry<Extension, Scope> {
-  const { extensions, leftOut } = chooseContributions(listed, {
+  const { extensions, leftOut, unchecked } = chooseContributions(listed, {
     choices,
     slotKind,
   });
@@ -210,6 +211,20 @@ export function collectExtensions<
       kinds,
       slots: orders,
       leftOut,
+      chooseNames(slot, offered) {
+        const contributors = new Set(
+          [
+            ...(orders.get(slot)?.order ?? []),
+            ...(leftOut.get(slot) ?? []),
+          ].map(({ extension }) => extension.name),
+        );
+
+        return chooseLoadedNames(slot, offered, {
+          choices,
+          unchecked,
+          contributors,
+        });
+      },
     },
     activation,
   );
@@ -226,10 +241,11 @@ function readSlot<Extension extends ExtensionShape>(
       "stages" in declaration ||
       "edges" in declaration ||
       "nameScope" in declaration ||
+      "loadedNames" in declaration ||
       "packages" in declaration
     ) {
       findings.push(
-        `Slot "${slot}" of ${owner.name} declares stages, edges, a name scope or packages, which only a list slot can`,
+        `Slot "${slot}" of ${owner.name} declares stages, edges, a name scope, loaded names or packages, which only a list slot can`,
       );
     }
 

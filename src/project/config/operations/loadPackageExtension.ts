@@ -7,7 +7,7 @@ import { packageJsonFile } from "#constants";
 import { findInstalledManifest } from "#foundation/data";
 import { resolve } from "#foundation/filesystem";
 import { describeThrown } from "#foundation/thrown";
-import { loadPackageContributions } from "#nexus/extensions";
+import { loadPackageContributions, type ModuleEntry } from "#nexus/extensions";
 import { packageNamePattern } from "#project/config/constants";
 import type { Extension } from "#project/config/types";
 import type { Directory, PackageName } from "#types";
@@ -57,7 +57,7 @@ export async function loadPackageExtension(
 
   const project = pathToFileURL(resolve(root, packageJsonFile));
 
-  async function load(path: string) {
+  function locate(path: string): ModuleEntry | undefined {
     const specifier = `${name}/${path}`;
 
     const file = resolveModulePath(specifier, {
@@ -66,19 +66,22 @@ export async function loadPackageExtension(
       cache: false,
     });
 
-    if (file === undefined) {
-      return;
-    }
+    if (file !== undefined) {
+      return {
+        specifier,
+        async load() {
+          try {
+            const loaded: unknown = await import(pathToFileURL(file).href);
 
-    try {
-      const loaded: unknown = await import(pathToFileURL(file).href);
-
-      return { payload: get(loaded, "default") };
-    } catch (cause) {
-      throw new Error(
-        `Cannot load ${specifier}, which ${source} lists: ${describeThrown(cause)}`,
-        { cause },
-      );
+            return get(loaded, "default");
+          } catch (cause) {
+            throw new Error(
+              `Cannot load ${specifier}, which ${source} lists: ${describeThrown(cause)}`,
+              { cause },
+            );
+          }
+        },
+      };
     }
   }
 
@@ -88,7 +91,7 @@ export async function loadPackageExtension(
     contributes: await loadPackageContributions(name, {
       extensions,
       slotKind: "slots",
-      load,
+      locate,
     }),
   };
 }

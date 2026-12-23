@@ -3,16 +3,18 @@ import {
   defaultSuppressionsFile,
   eslint,
   eslintIntegration,
+  packEntry,
+  packRulesFile,
 } from "#tools/eslint/constants";
 import type { Extension, FileLocation } from "#project/config";
 import type { RoleRules } from "#tools/eslint/types";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
- * Active when `eslint` is installed; owns the `eslint.conventions` slot
- * and the suppressions file, contributes the `apis` role, the `rules` role
- * field and its VS Code integration, runs ESLint in the gate and refuses new
- * suppressions from agents.
+ * Active when `eslint` is installed; owns the `eslint.conventions` and
+ * `eslint.packs` slots, the suppressions file and the types of the rules packs
+ * hold, contributes the `apis` role, the `rules` role field and its VS Code
+ * integration, runs ESLint in the gate and refuses new suppressions from agents.
  */
 export default {
   name: "tools/eslint",
@@ -42,8 +44,22 @@ export default {
       "eslint.conventions": {
         entry: conventionEntry,
       },
+      "eslint.packs": {
+        loadedNames: true,
+        packages: { path: eslint },
+        entry: packEntry,
+      },
     },
     files: {
+      [packRulesFile]: {
+        title: "ESLint rule types",
+        generated: true,
+        formatted: false,
+        linted: false,
+        locate(): FileLocation {
+          return { file: packRulesFile };
+        },
+      },
       "eslint-suppressions.json": {
         title: "ESLint",
         formatted: false,
@@ -77,6 +93,19 @@ export default {
         stage: "main",
         load() {
           return () => Promise.resolve("engrenage eslint:suppress");
+        },
+      },
+    ],
+    "sync.targets": [
+      {
+        name: "eslint rule types",
+        stage: "write",
+        async load() {
+          const {
+            syncPackRuleTypes,
+          } = await import("#tools/eslint/setup/syncPackRuleTypes.ts");
+
+          return syncPackRuleTypes;
         },
       },
     ],

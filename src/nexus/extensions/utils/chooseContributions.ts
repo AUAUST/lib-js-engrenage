@@ -4,18 +4,24 @@ import { entries, getOwn, keys, mapValues } from "@auaust/toolkit/object";
 
 import { everyName } from "#nexus/extensions/constants";
 import { listSlotDeclarations } from "#nexus/extensions/utils/listSlotDeclarations.ts";
+import { readChoice } from "#nexus/extensions/utils/readChoice.ts";
 import type {
   Contribution,
   EntryShape,
   ExtensionChoice,
   ExtensionShape,
-  SlotChoice,
   StatedChoice,
+  UncheckedName,
 } from "#nexus/extensions/types";
 
 type Contributed = Readonly<Record<string, readonly EntryShape[]>>;
 
 type NameScopes = ReadonlyMap<string, string | undefined>;
+
+interface Checked {
+  readonly findings: readonly string[];
+  readonly unchecked: readonly UncheckedName[];
+}
 
 interface EntryNames {
   readonly name: string;
@@ -46,36 +52,30 @@ function readNames(
   }
 }
 
-function readSlotChoice(
-  choice: SlotChoice | undefined,
-  names: EntryNames | undefined,
-): boolean | undefined {
-  if (choice === undefined || isBoolean(choice)) {
-    return choice;
-  }
-
-  for (const key of [names?.scoped, names?.name, everyName]) {
-    const taken = key === undefined ? undefined : getOwn(choice, key);
-
-    if (taken !== undefined) {
-      return taken;
-    }
-  }
+function listKeys(names: EntryNames | undefined): readonly string[] {
+  return [names?.scoped, names?.name].filter((name) => name !== undefined);
 }
 
-function readChoice(
-  choice: ExtensionChoice | undefined,
+/**
+ * Whether the choices leave out all of `slot`, whatever its entries hold.
+ */
+function refusesSlot(
+  choices: readonly (ExtensionChoice | undefined)[],
   slot: string,
-  names: EntryNames | undefined,
-): boolean | undefined {
-  if (choice === undefined || isBoolean(choice)) {
-    return choice;
+): boolean {
+  for (const choice of choices) {
+    const stated = choice === undefined || isBoolean(choice)
+      ? [choice]
+      : [getOwn(choice, slot), getOwn(choice, everyName)];
+
+    const first = stated.find((candidate) => candidate !== undefined);
+
+    if (first !== undefined) {
+      return first === false;
+    }
   }
 
-  return (
-    readSlotChoice(getOwn(choice, slot), names) ??
-    readSlotChoice(getOwn(choice, everyName), names)
-  );
+  return false;
 }
 
 function formatNames(names: readonly string[]): string {
@@ -118,13 +118,17 @@ function checkEntryName(
 }
 
 function checkStatement(
+  covering: string,
   { statement, choice }: StatedChoice,
   extensions: readonly ExtensionShape[],
   nameScopes: NameScopes,
-): readonly string[] {
+  loadedSlots: ReadonlySet<string>,
+): Checked {
   if (isBoolean(choice)) {
-    return [];
+    return { findings: [], unchecked: [] };
   }
+
+  const unchecked: UncheckedName[] = [];
 
   const contributed = flatMap(extensions, (extension) => {
     return entries(readContributed(extension));
@@ -144,7 +148,7 @@ function checkStatement(
     }),
   );
 
-  return flatMap(entries(choice), ([slot, slotChoice]) => {
+  const findings = flatMap(entries(choice), ([slot, slotChoice]) => {
     const names = offered.get(slot);
 
     if (slot !== everyName && names === undefined) {
@@ -157,6 +161,9 @@ function checkStatement(
       return [];
     }
 
+    const covered = slot === everyName ? [...offered.keys()] : [slot];
+    const loaded = covered.filter((name) => loadedSlots.has(name));
+
     const slots = names === undefined ? [...offered.values()] : [names];
 
     return flatMap(keys(slotChoice), (key) => {
@@ -164,11 +171,29 @@ function checkStatement(
         ? undefined
         : checkEntryName(key, slots);
 
-      return finding === undefined
-        ? []
-        : [`${statement}["${slot}"] names "${key}": ${finding}`];
+      if (finding === undefined) {
+        return [];
+      }
+
+      if (isNonEmptyArray(loaded)) {
+        // @debt a name stated under `*` stays unchecked when several slots know their names once loaded, as each is read apart
+        if (loaded.length === 1) {
+          unchecked.push({
+            extension: covering,
+            slot: loaded[0],
+            name: key,
+            statement: `${statement}["${slot}"]`,
+          });
+        }
+
+        return [];
+      }
+
+      return [`${statement}["${slot}"] names "${key}": ${finding}`];
     });
   });
+
+  return { findings, unchecked };
 }
 
 /**
@@ -176,7 +201,8 @@ function checkStatement(
  * out; an extension's own choice beats that of `*`, and what none covers is taken.
  *
  * @throws {Error} A choice names an extension, slot or entry that does not exist,
- * or an entry by a name several scopes hold.
+ * or an entry by a name several scopes hold. Names known only once their entries
+ * load are left to `unchecked`, their entries kept unless their whole slot is out.
  */
 export function chooseContributions<Extension extends ExtensionShape>(
   extensions: readonly Extension[],
@@ -199,13 +225,31 @@ export function chooseContributions<Extension extends ExtensionShape>(
     string,
     readonly Contribution<Extension, EntryShape>[]
   >;
+  /**
+   * The names stated that only loaded entries can confirm.
+   */
+  readonly unchecked: readonly UncheckedName[];
 } {
   if (choices.size === 0) {
-    return { extensions, leftOut: new Map() };
+    return {
+      extensions,
+      leftOut: new Map(),
+      unchecked: [],
+    };
   }
 
+  const declarations = listSlotDeclarations(extensions, slotKind);
+
+  const loadedSlots = new Set(
+    flatMap(declarations, ([slot, declaration]) => {
+      return "loadedNames" in declaration && declaration.loadedNames
+        ? [slot]
+        : [];
+    }),
+  );
+
   const nameScopes: NameScopes = new Map(
-    map(listSlotDeclarations(extensions, slotKind), ([slot, declaration]) => {
+    map(declarations, ([slot, declaration]) => {
       return [
         slot,
         "nameScope" in declaration ? declaration.nameScope : undefined,
@@ -213,21 +257,26 @@ export function chooseContributions<Extension extends ExtensionShape>(
     }),
   );
 
-  const findings = flatMap([...choices], ([name, stated]) => {
+  const checked = map([...choices], ([name, stated]): Checked => {
     const covered = name === everyName
       ? extensions
       : extensions.filter((extension) => extension.name === name);
 
     return isNonEmptyArray(covered)
-      ? checkStatement(stated, covered, nameScopes)
-      : [
-          `${stated.statement} names no registered extension; extensions: ${formatNames(
-            map(extensions, (extension) => {
-              return extension.name;
-            }),
-          )}`,
-        ];
+      ? checkStatement(name, stated, covered, nameScopes, loadedSlots)
+      : {
+          findings: [
+            `${stated.statement} names no registered extension; extensions: ${formatNames(
+              map(extensions, (extension) => {
+                return extension.name;
+              }),
+            )}`,
+          ],
+          unchecked: [],
+        };
   });
+
+  const findings = flatMap(checked, (result) => result.findings);
 
   if (isNonEmptyArray(findings)) {
     throw new Error(`Invalid extension choices:\n${findings.join("\n")}`);
@@ -251,13 +300,12 @@ export function chooseContributions<Extension extends ExtensionShape>(
       readContributed(extension),
       (contributed, slot) => {
         return contributed.filter((entry) => {
-          const names = readNames(entry, nameScopes.get(slot));
+          const names = listKeys(readNames(entry, nameScopes.get(slot)));
 
-          const taken = (
-            readChoice(own, slot, names) ??
-            readChoice(shared, slot, names) ??
-            true
-          );
+          const taken = loadedSlots.has(slot)
+            ? !refusesSlot([own, shared], slot)
+            : ((readChoice(own, slot, names) ?? readChoice(shared, slot, names))
+                ?.taken ?? true);
 
           if (!taken) {
             refused.push({
@@ -286,5 +334,6 @@ export function chooseContributions<Extension extends ExtensionShape>(
         ] as const;
       }),
     ),
+    unchecked: flatMap(checked, (result) => result.unchecked),
   };
 }

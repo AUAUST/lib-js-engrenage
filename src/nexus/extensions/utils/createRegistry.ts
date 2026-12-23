@@ -11,6 +11,7 @@ import type {
   ExtensionShape,
   HookEntry,
   KindOf,
+  OfferedNames,
   OwnedDeclaration,
   PayloadOf,
   SlotOf,
@@ -22,6 +23,7 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
     kinds,
     slots,
     leftOut: excluded,
+    chooseNames: chooseLoaded,
   }: {
     extensions: readonly Extension[];
     kinds: ReadonlyMap<
@@ -40,6 +42,10 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
       string,
       readonly Contribution<Extension, EntryShape>[]
     >;
+    chooseNames(
+      slot: string,
+      offered: readonly OfferedNames[],
+    ): readonly (readonly string[])[];
   },
   {
     isActive: evaluateActivation,
@@ -213,6 +219,15 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
     );
   }
 
+  function chooseNames(
+    slot: SlotOf<Extension>,
+    offered: readonly OfferedNames[],
+  ): readonly (readonly string[])[] {
+    slotRecord(slot);
+
+    return chooseLoaded(slot, offered);
+  }
+
   async function contributions<Slot extends SlotOf<Extension>>(
     slot: Slot,
     scope: Scope,
@@ -289,6 +304,7 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
     list,
     registered,
     leftOut,
+    chooseNames,
     contributions,
     select,
     emit,

@@ -3,4 +3,5 @@
 export type * from "#tools/eslint/ports/Convention.ts";
 export type * from "#tools/eslint/ports/ConventionEntry.ts";
 export type * from "#tools/eslint/ports/Delegate.ts";
+export type * from "#tools/eslint/ports/PackEntry.ts";
 export type * from "#tools/eslint/ports/RoleRule.ts";

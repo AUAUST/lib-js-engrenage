@@ -3,6 +3,7 @@
 /.config/engrenage/sync.json linguist-generated
 /**/CHANGELOG.md linguist-generated
 /.config/engrenage/migrations.json linguist-generated
+/.config/eslint.d.ts linguist-generated
 /.claude/rules/project-map.md linguist-generated
 /.claude/rules/project-map/**/*.md linguist-generated
 /.claude/rules/planning-sheet.md linguist-generated

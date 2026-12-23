@@ -1,5 +1,6 @@
 // @barrel setup
 export { createEslintConfigStep } from "#tools/eslint/setup/createEslintConfigStep.ts";
+export { syncPackRuleTypes } from "#tools/eslint/setup/syncPackRuleTypes.ts";
 // @end
 
 // @barrel config/definers
@@ -13,6 +14,7 @@ export { checkWithEslint } from "#tools/eslint/operations/checkWithEslint.ts";
 export { createConventionRules } from "#tools/eslint/operations/createConventionRules.ts";
 export { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 export { createPackageJsonRules } from "#tools/eslint/operations/createPackageJsonRules.ts";
+export { createPackRules } from "#tools/eslint/operations/createPackRules.ts";
 export { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules.ts";
 export { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
 export { defineEffectConvention } from "#tools/eslint/operations/defineEffectConvention.ts";

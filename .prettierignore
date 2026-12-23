@@ -23,6 +23,9 @@ bun.lockb
 # Migration record
 /.config/engrenage/migrations.json
 
+# ESLint rule types
+/.config/eslint.d.ts
+
 # ESLint
 /eslint-suppressions.json
 

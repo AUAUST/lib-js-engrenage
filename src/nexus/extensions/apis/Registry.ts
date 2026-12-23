@@ -4,6 +4,7 @@ import type {
   EntryOf,
   ExtensionShape,
   KindOf,
+  OfferedNames,
   OwnedDeclaration,
   PayloadOf,
   SlotOf,
@@ -56,6 +57,17 @@ export interface Registry<Extension extends ExtensionShape, Scope = unknown> {
   leftOut<Slot extends SlotOf<Extension>>(
     slot: Slot,
   ): readonly Contribution<Extension, EntryOf<Extension, Slot>>[];
+  /**
+   * The names the project takes of each of `offered`, in order, in a slot
+   * declaring `loadedNames`.
+   *
+   * @throws When `slot` is unknown, or the project's choice states a name none
+   * of the entries it covers holds.
+   */
+  chooseNames(
+    slot: SlotOf<Extension>,
+    offered: readonly OfferedNames[],
+  ): readonly (readonly string[])[];
   /**
    * The contributions to `slot` whose extensions are active in `scope`, in the
    * slot's order: a list slot orders them by stage, then by edges; other slots
