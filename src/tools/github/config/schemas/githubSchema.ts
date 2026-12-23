@@ -29,9 +29,6 @@ import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 import type { ResolvedTraits } from "#project/presets";
 import type { PackageName } from "#types";
 
-// @debt `declare` infers a `{}` default as its own type, which empties the record's member type in consumers; this constant only widens it
-const noLabels: Readonly<Record<string, string>> = {};
-
 const repositorySchema = pipe(
   string(),
   rawTransform(({ dataset, addIssue, NEVER }): string => {
@@ -136,7 +133,7 @@ export const githubSchema = declareObject(
         },
         description: "Labels of the current repository, by name: a description, or `{ description, color }`. `metalbrain github labels sync` applies them.",
         optional: {
-          value: noLabels,
+          value: {},
         },
       },
     ),

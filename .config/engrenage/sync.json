@@ -56,6 +56,8 @@
     "#bin/metalbrain/planning/walk",
     "#constants",
     "#foundation/*",
+    "#foundation/accessors",
+    "#foundation/accessors/types",
     "#foundation/blocks",
     "#foundation/blocks/types",
     "#foundation/comments",

@@ -1,6 +1,6 @@
 import type { CompilerOptions } from "typescript";
 
-import type { Accessors } from "#foundation/options";
+import type { Accessors } from "#foundation/accessors";
 import type { Paths } from "#project/tsconfig/types/Paths.ts";
 import type { Directory, File } from "#types";
 

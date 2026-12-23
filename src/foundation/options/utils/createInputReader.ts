@@ -6,7 +6,7 @@ import { mergeLayers } from "#foundation/options/utils/mergeLayers.ts";
 import { renderOptionPath } from "#foundation/options/utils/renderOptionPath.ts";
 import { traceOrigin } from "#foundation/options/utils/traceOrigin.ts";
 import { validate } from "#foundation/options/utils/validate.ts";
-import type { InputReader, Resolver } from "#foundation/options/apis";
+import type { InputReader } from "#foundation/options/apis";
 import type { Declaration, WarningReporter } from "#foundation/options/ports";
 import type {
   InputLayer,
@@ -24,7 +24,7 @@ interface ValidatedInput {
  * Validates each named input of `input` against a declaration, caching the result
  * per declaration once valid.
  */
-export function createInputReader<Context>(
+export function createInputReader<Config>(
   input: Readonly<Record<string, unknown>>,
   {
     source,
@@ -40,26 +40,23 @@ export function createInputReader<Context>(
      * The default layers of an input name, highest precedence first.
      */
     defaults:
-      | ((
-          name: string,
-          reader: Resolver<Context>,
-        ) => Promise<readonly InputLayer[]>)
+      | ((name: string, reader: Config) => Promise<readonly InputLayer[]>)
       | undefined;
     /**
      * Receives the warnings from applying default layers.
      */
     reporter: WarningReporter;
   },
-): InputReader<Context> {
+): InputReader<Config> {
   const inputs = new Map<
     string,
-    Map<Declaration<unknown, unknown, unknown>, Promise<ValidatedInput>>
+    Map<Declaration<unknown, unknown, never>, Promise<ValidatedInput>>
   >();
 
   async function validateInput(
     name: string,
-    declaration: Declaration<unknown, unknown, unknown>,
-    reader: Resolver<Context>,
+    declaration: Declaration<unknown, unknown, never>,
+    reader: Config,
   ): Promise<ValidatedInput> {
     const lower = defaults === undefined ? [] : await defaults(name, reader);
 
@@ -101,8 +98,8 @@ export function createInputReader<Context>(
 
   function readValidated(
     name: string,
-    declaration: Declaration<unknown, unknown, unknown>,
-    reader: Resolver<Context>,
+    declaration: Declaration<unknown, unknown, never>,
+    reader: Config,
   ): Promise<ValidatedInput> {
     const validated = inputs.get(name) ?? new Map();
 
@@ -128,8 +125,8 @@ export function createInputReader<Context>(
 
   async function read(
     name: string,
-    declaration: Declaration<unknown, unknown, unknown>,
-    reader: Resolver<Context>,
+    declaration: Declaration<unknown, unknown, never>,
+    reader: Config,
   ): Promise<unknown> {
     const { value } = await readValidated(name, declaration, reader);
 
@@ -139,8 +136,8 @@ export function createInputReader<Context>(
   async function origin(
     name: string,
     path: OptionPath,
-    declaration: Declaration<unknown, unknown, unknown>,
-    reader: Resolver<Context>,
+    declaration: Declaration<unknown, unknown, never>,
+    reader: Config,
     item?: string,
   ): Promise<ValueOrigin> {
     const [under, ...rest] = path;

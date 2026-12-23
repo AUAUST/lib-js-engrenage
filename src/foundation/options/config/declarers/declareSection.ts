@@ -3,7 +3,6 @@ import { freeze } from "@auaust/toolkit/object";
 import type { Resolver } from "#foundation/options/apis";
 import type { Declaration, Section } from "#foundation/options/ports";
 
-// @debt `Config` takes the section's `config` annotation unchecked against the resolver `createResolver` passes, so no-unnecessary-type-parameters reports its single use; typing `config` as `Resolver` instead makes annotations that read `ConfigSections` circular, and the sound fix is sections typed by the resolver they receive
 /**
  * Declares a section computed from the input `declaration` validates.
  *
@@ -12,12 +11,12 @@ import type { Declaration, Section } from "#foundation/options/ports";
 export function declareSection<
   Input,
   Output,
-  Config extends Resolver<unknown, object> = Resolver,
+  Config extends Resolver<unknown, object> = Resolver<unknown, object>,
 >(options: {
   /**
    * Validates the input the section reads.
    */
-  declaration: Declaration<Input, unknown, unknown>;
+  declaration: Declaration<Input, unknown, never>;
   /**
    * Recomputes the value on each read instead of caching it.
    */
@@ -27,7 +26,7 @@ export function declareSection<
    * through `config`.
    */
   resolve(input: Input, config: Config): Output | Promise<Output>;
-}): Section<Output>;
+}): Section<Output, Config>;
 /**
  * Declares a section reading no input.
  *
@@ -35,7 +34,7 @@ export function declareSection<
  */
 export function declareSection<
   Output,
-  Config extends Resolver<unknown, object> = Resolver,
+  Config extends Resolver<unknown, object> = Resolver<unknown, object>,
 >(options: {
   /**
    * Recomputes the value on each read instead of caching it.
@@ -45,16 +44,16 @@ export function declareSection<
    * Computes the value, reading other sections through `config`.
    */
   resolve(input: undefined, config: Config): Output | Promise<Output>;
-}): Section<Output>;
+}): Section<Output, Config>;
 export function declareSection({
   declaration,
   live = false,
   resolve,
 }: {
-  declaration?: Declaration<unknown, unknown, unknown>;
+  declaration?: Declaration<unknown, unknown, never>;
   live?: boolean;
-  resolve(input: unknown, config: Resolver): unknown;
-}): Section {
+  resolve(input: unknown, config: never): unknown;
+}): Section<unknown, never> {
   return freeze({
     declaration,
     live,

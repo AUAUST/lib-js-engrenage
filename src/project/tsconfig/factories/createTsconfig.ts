@@ -13,13 +13,13 @@ import type {
 import { pluck } from "@auaust/toolkit/array";
 import { once } from "@auaust/toolkit/function";
 
+import { createAccessors } from "#foundation/accessors";
 import {
   isWithin,
   readTextFile,
   toPosixPath,
   type Filesystem,
 } from "#foundation/filesystem";
-import { createAccessors } from "#foundation/options";
 import { noInputsDiagnostic } from "#project/tsconfig/constants";
 import type { Paths, Tsconfig } from "#project/tsconfig/types";
 import type { Directory, File } from "#types";

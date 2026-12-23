@@ -2,9 +2,8 @@ import { composer, once } from "@auaust/toolkit";
 import { entries } from "@auaust/toolkit/object";
 import type { PropertyComposer } from "@auaust/toolkit/composer";
 
-import type { Accessors } from "#foundation/options/types";
+import type { Accessors } from "#foundation/accessors/types";
 
-// @debt misplaced: a generic accessor factory in the config entry, used by createTsconfig and the package.json model; it could live in foundation
 /**
  * Accessors over fields computed once, on their first read.
  */

@@ -1,15 +1,12 @@
 import type { Declaration } from "#foundation/options/ports";
 import type { DeclarationEntries } from "#foundation/options/types/DeclarationEntries.ts";
 
-// @debt a declaration contextually typed by the `DeclarationEntries` constraint infers a `never` context, read here as no requirement instead of inferring `unknown` at its declarer
 type ContextOf<Source> = Source extends Declaration<
   unknown,
   unknown,
   infer Context
 >
-  ? [Context] extends [never]
-    ? unknown
-    : Context
+  ? Context
   : unknown;
 
 /**

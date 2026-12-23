@@ -2175,3 +2175,8 @@ entries:
     tried: pass a file list held in a variable to eslint:fix
     stopped: command hook parser refuses the expansion as invalid shell; listed the files literally
     created: 2026-12-23T04:09:05Z
+  - id: FR-f3f9d5
+    subject: unmatched glob in zsh
+    tried: grep over optional paths written as unquoted globs, in a list of commands
+    stopped: zsh aborted the whole command line, later edits included; reran without the glob
+    created: 2026-12-23T04:26:51Z

@@ -1,0 +1,10 @@
+purpose: Ruff, Python's linter and formatter, as engrenage's tools/ruff runs it.
+entries:
+  - id: BL-a9b7a6
+    title: A project Ruff too old for the import check fails the agents gate with Ruff's own argument error
+    sites:
+      - src/tools/ruff/adapters/createRuffImportReader.ts
+    want: a minimum version passed to ensurePythonTool, as src/tools/pytest/operations/checkWithPytest.ts does
+    leads:
+      - "Suspected from reading, 2026-12-23: the reader passes --no-type-checking-imports with no minimum version; the first Ruff holding the flag is not established."
+    created: 2026-12-23T04:11:01Z

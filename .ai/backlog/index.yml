@@ -178,6 +178,9 @@ configuration:
     - BL-f66d9b
     - BL-eaff24
     - BL-df8c19
+    - BL-d37f55
+    - BL-8d39de
+    - BL-64c378
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:
@@ -429,6 +432,10 @@ records:
     - BL-cc5744
     - BL-c0c419
     - BL-ec0e5d
+ruff:
+  purpose: Ruff, Python's linter and formatter, as engrenage's tools/ruff runs it.
+  entries:
+    - BL-a9b7a6
 spec-migration:
   purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is expected to break and what must be handled before walks resume."
   entries:

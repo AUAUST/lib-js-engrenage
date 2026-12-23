@@ -98,6 +98,8 @@
     "#bin/metalbrain/planning/walk": "./bin/metalbrain/planning/walk/index.ts",
     "#constants": "./src/constants.ts",
     "#foundation/*": "./src/foundation/*",
+    "#foundation/accessors": "./src/foundation/accessors/index.ts",
+    "#foundation/accessors/types": "./src/foundation/accessors/types/index.ts",
     "#foundation/blocks": "./src/foundation/blocks/index.ts",
     "#foundation/blocks/types": "./src/foundation/blocks/types/index.ts",
     "#foundation/comments": "./src/foundation/comments/index.ts",

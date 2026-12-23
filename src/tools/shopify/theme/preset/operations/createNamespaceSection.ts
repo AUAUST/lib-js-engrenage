@@ -13,7 +13,7 @@ import type { ConfigResolver } from "#project/config";
  */
 export function createNamespaceSection(
   name: string,
-): Section<ResolvedEnvironment> {
+): Section<ResolvedEnvironment, ConfigResolver> {
   return declareSection({
     async resolve(
       _input,

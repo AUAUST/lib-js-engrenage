@@ -1,4 +1,3 @@
-import type { Resolver } from "#foundation/options/apis/Resolver.ts";
 import type { Declaration } from "#foundation/options/ports";
 import type { OptionPath, ValueOrigin } from "#foundation/options/types";
 
@@ -6,7 +5,7 @@ import type { OptionPath, ValueOrigin } from "#foundation/options/types";
  * Reads named inputs out of one input object, each with its default layers
  * applied, for the sections of a resolver.
  */
-export interface InputReader<Context = unknown> {
+export interface InputReader<Config> {
   /**
    * The input `name`, with its default layers applied and validated against
    * `declaration`; cached per declaration once valid.
@@ -15,8 +14,8 @@ export interface InputReader<Context = unknown> {
    */
   read(
     name: string,
-    declaration: Declaration<unknown, unknown, unknown>,
-    reader: Resolver<Context>,
+    declaration: Declaration<unknown, unknown, never>,
+    reader: Config,
   ): Promise<unknown>;
   /**
    * The source of the value at `path`, whose first key is `name`, as
@@ -27,8 +26,8 @@ export interface InputReader<Context = unknown> {
   origin(
     name: string,
     path: OptionPath,
-    declaration: Declaration<unknown, unknown, unknown>,
-    reader: Resolver<Context>,
+    declaration: Declaration<unknown, unknown, never>,
+    reader: Config,
     item?: string,
   ): Promise<ValueOrigin>;
 }

@@ -5,7 +5,7 @@ entries:
     sites:
       - scripts/codegen/operations/generateEditions.ts:60
       - scripts/codegen/operations/generateEditions.ts:85
-      - src/foundation/options/utils/createAccessors.ts:41
+      - src/foundation/accessors/utils/createAccessors.ts:41
     why: "`as Record<string, string | undefined>` in `generateEditions`, `as unknown as Accessors<Fields>` in `createAccessors`; ESLint rule casts: `BL-577bde`."
     want: each site typed without the cast or marked with `@debt` stating its invariant.
     created: 2026-11-22T00:00:00Z

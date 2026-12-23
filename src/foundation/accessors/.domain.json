@@ -1,0 +1,3 @@
+{
+  "purpose": "Compute an object's fields once, each on its first read."
+}

@@ -18,11 +18,11 @@ interface Reading {
   readonly live: ReadonlyMap<string, unknown>;
 }
 
-interface Chain<Context> {
+interface Chain<Config> {
   readonly key: string;
   readonly trail: readonly string[];
   readonly live: Map<string, unknown>;
-  readonly reader: Resolver<Context>;
+  readonly reader: Config;
   settled: boolean;
 }
 
@@ -52,13 +52,13 @@ export function createResolver<
     /**
      * Loads the section of each key, and refuses keys.
      */
-    sections: SectionSource<Context>;
+    sections: SectionSource<Resolver<NoInfer<Context>, NoInfer<Sections>>>;
     /**
      * The default layers of an input name, highest precedence first.
      */
     defaults?(
       name: string,
-      reader: Resolver<Context>,
+      reader: Resolver<Context, Sections>,
     ): Promise<readonly InputLayer[]>;
     /**
      * A line closing the unknown-key error.
@@ -75,7 +75,7 @@ export function createResolver<
       /**
        * The resolver answering the delegated keys.
        */
-      readonly resolver: Resolver<Context>;
+      readonly resolver: Resolver;
       /**
        * Whether `resolver` answers `key`.
        */
@@ -83,7 +83,9 @@ export function createResolver<
     };
   },
 ): InputResolver<Context, Sections> {
-  const loaded = new Map<string, Promise<KeyedSection>>();
+  type Config = Resolver<Context, Sections>;
+
+  const loaded = new Map<string, Promise<KeyedSection<Config>>>();
   const memos = new Map<string, Promise<Reading>>();
   const waits = new Map<string, Set<string>>();
 
@@ -96,7 +98,7 @@ export function createResolver<
   async function loadSection(
     key: string,
     reader: string | undefined,
-  ): Promise<KeyedSection> {
+  ): Promise<KeyedSection<Config>> {
     const keyed = await sections.load(key);
 
     if (keyed === undefined) {
@@ -122,7 +124,7 @@ export function createResolver<
     return keyed;
   }
 
-  function load(key: string, reader?: string): Promise<KeyedSection> {
+  function load(key: string, reader?: string): Promise<KeyedSection<Config>> {
     const cached = loaded.get(key);
 
     if (cached !== undefined) {
@@ -142,10 +144,7 @@ export function createResolver<
     return pending;
   }
 
-  async function readKeyInput(
-    key: string,
-    reader: Resolver<Context>,
-  ): Promise<unknown> {
+  async function readKeyInput(key: string, reader: Config): Promise<unknown> {
     if (parent?.delegates(key) === true) {
       return parent.resolver.input(key);
     }
@@ -162,7 +161,7 @@ export function createResolver<
   async function readKeyOrigin(
     key: string,
     path: OptionPath,
-    reader: Resolver<Context>,
+    reader: Config,
     item?: string,
   ): Promise<ValueOrigin> {
     if (parent?.delegates(key) === true) {
@@ -202,7 +201,7 @@ export function createResolver<
     return walk(from, [from]);
   }
 
-  function track(key: string, dependent: Chain<Context>) {
+  function track(key: string, dependent: Chain<Config>) {
     const cycle = findPath(key, dependent.key);
 
     if (cycle !== undefined) {
@@ -221,11 +220,15 @@ export function createResolver<
     waits.set(dependent.key, dependencies);
   }
 
-  // @debt sections and refusals receive the open `Resolver<Context>`, not `Resolver<Context, Sections>`: a generic `Sections` is not assignable to `Section.resolve`'s open resolver, so key reads inside sections are untyped
-  function createReader(
-    resolve: (key: string) => Promise<unknown>,
-  ): Resolver<Context> {
-    const reader: Resolver<Context> = {
+  function createReader(readKey: (key: string) => Promise<unknown>): Config {
+    function resolve<Key extends keyof Sections & string>(
+      key: Key,
+    ): Promise<Sections[Key]>;
+    function resolve(key: string): Promise<unknown> {
+      return readKey(key);
+    }
+
+    const reader: Config = {
       context,
       resolve,
       input(key) {
@@ -245,15 +248,15 @@ export function createResolver<
   ): Promise<Reading> {
     const { input: name, section } = await load(key);
 
-    async function resolve(dependency: string): Promise<unknown> {
+    async function readDependency(dependency: string): Promise<unknown> {
       const { value } = await read(dependency, chain);
 
       return value;
     }
 
-    const config = createReader(resolve);
+    const config = createReader(readDependency);
 
-    const chain: Chain<Context> = {
+    const chain: Chain<Config> = {
       key,
       trail,
       live: new Map(),
@@ -334,7 +337,7 @@ export function createResolver<
 
   async function read(
     key: string,
-    chain: Chain<Context> | undefined,
+    chain: Chain<Config> | undefined,
   ): Promise<Reading> {
     const active = chain === undefined || chain.settled ? undefined : chain;
 
@@ -436,16 +439,8 @@ export function createResolver<
 
   const reader = createReader(readValue);
 
-  function resolve<Key extends keyof Sections & string>(
-    key: Key,
-  ): Promise<Sections[Key]>;
-  async function resolve(key: string): Promise<unknown> {
-    return readValue(key);
-  }
-
   return {
     ...reader,
-    resolve,
     validate: validateKeys,
     forget,
   };

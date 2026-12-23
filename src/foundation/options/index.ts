@@ -20,7 +20,6 @@ export { managedListOptionSchema } from "#foundation/options/config/schemas/mana
 // @end
 
 // @barrel utils
-export { createAccessors } from "#foundation/options/utils/createAccessors.ts";
 export { createInputReader } from "#foundation/options/utils/createInputReader.ts";
 export { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 export { createResolver } from "#foundation/options/utils/createResolver.ts";

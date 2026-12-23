@@ -161,3 +161,32 @@ entries:
     leads:
       - "Seen 2026-12-17 sizing admin-bureau: whether custom environments plus electron-vite suffice without an extension is untested"
     created: 2026-12-17T10:52:13Z
+  - id: BL-d37f55
+    title: A workspace stating nothing would resolve an inherited object option with a default the root's own config discards
+    sites:
+      - src/project/config/factories/createProjectConfig.ts
+      - src/foundation/options/utils/markLayered.ts
+      - AUAUST/lib-js-engrenage#1321
+    why: The root's own config reaches the workspace as a default layer, so the option's default merges beneath it there only
+    want: What the root config itself sets counts as input in a workspace; what only its presets set stays a layer
+    done: Before an inherited option declares an object default
+    facts:
+      - "No option under runtime, aliases, structure or typescript declares an object default; source: every registered key declaration walked at c1904e913."
+    created: 2026-12-23T04:12:51Z
+  - id: BL-8d39de
+    title: Bare ESLint crashes loading this repository's config, while engrenage eslint passes
+    sites:
+      - src/tools/typescript/utils/listTypescriptExtensions.ts:19
+    why: listTypescriptExtensions reads validate from an undefined module
+    want: pnpm exec eslint and editors lint again
+    done: pnpm exec eslint on any source file runs
+    leads:
+      - Seen at c1904e913 on 2026-12-23, an untouched file included; an import cycle or loader difference is suspected, and when it began is unknown.
+    created: 2026-12-23T04:14:06Z
+  - id: BL-64c378
+    title: Extension authors have no named type for the `config` a section receives
+    sites:
+      - src/workflows/extensions/entry.ts
+    why: A section annotated `LoadedConfig` is refused, as its host gives no `validate` or `forget`; authors write `Omit<LoadedConfig, "forget" | "validate">`
+    want: "`ConfigResolver` exported from `extensions`"
+    created: 2026-12-23T04:26:36Z

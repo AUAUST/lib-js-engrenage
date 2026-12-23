@@ -7,7 +7,11 @@ import { createOptionSchema } from "#foundation/options/utils/createOptionSchema
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
 import { validate } from "#foundation/options/utils/validate.ts";
 import type { Declaration, Default } from "#foundation/options/ports";
-import type { Description, LayerMerge } from "#foundation/options/types";
+import type {
+  DefaultValue,
+  Description,
+  LayerMerge,
+} from "#foundation/options/types";
 
 type Unless<Flag, Value> = [Flag] extends [never] ? never : Value;
 
@@ -21,6 +25,7 @@ type Unless<Flag, Value> = [Flag] extends [never] ? never : Value;
 export function declare<
   Base extends GenericSchema,
   Resolved,
+  const Fallback,
   const Disabled = never,
   Context = unknown,
 >(
@@ -42,7 +47,7 @@ export function declare<
      * The value of a missing input, and the default `fallback` returns
      * to `adjust`.
      */
-    optional: Default<Resolved, Context>;
+    optional: Default<Fallback, Context>;
     /**
      * Lets a `false` input disable the option.
      */
@@ -57,14 +62,16 @@ export function declare<
      */
     adjust(
       input: InferOutput<Base>,
-      fallback: () => Resolved,
+      fallback: () => DefaultValue<Fallback, InferOutput<Base>>,
       context: Context,
       path: string,
     ): Resolved;
   },
 ): Declaration<
   InferInput<Base> | undefined | Unless<NoInfer<Disabled>, false>,
-  NoInfer<Resolved> | NoInfer<Disabled>,
+  | NoInfer<Resolved>
+  | DefaultValue<NoInfer<Fallback>, NoInfer<Resolved>>
+  | NoInfer<Disabled>,
   NoInfer<Context>
 >;
 /**
@@ -112,7 +119,9 @@ export function declare<
   | InferInput<Base>
   | Unless<NoInfer<Fallback>, undefined>
   | Unless<NoInfer<Disabled>, false>,
-  InferOutput<Base> | NoInfer<Fallback> | NoInfer<Disabled>,
+  | InferOutput<Base>
+  | DefaultValue<NoInfer<Fallback>, InferOutput<Base>>
+  | NoInfer<Disabled>,
   NoInfer<Context>
 >;
 export function declare(

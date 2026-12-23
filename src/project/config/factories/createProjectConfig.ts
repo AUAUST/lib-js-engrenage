@@ -125,7 +125,9 @@ export function createProjectConfig({
     return explanation === undefined ? refusal : `${refusal}: ${explanation}`;
   }
 
-  async function load(key: string): Promise<KeyedSection | undefined> {
+  async function load(
+    key: string,
+  ): Promise<KeyedSection<ConfigResolver> | undefined> {
     const declaration = registry.get("keys", key);
 
     if (declaration !== undefined) {
@@ -310,6 +312,7 @@ export function createProjectConfig({
       async defaults(name, reader): Promise<readonly InputLayer[]> {
         const scope = inputScopes.get(name);
 
+        // @debt entries the root config itself sets reach a workspace as a layer, not as input, so an inherited object option declaring a default would resolve with it beneath them here and without it at the root
         const shared = scope?.scope === "inherited"
           ? await project.input(scope.key)
           : undefined;

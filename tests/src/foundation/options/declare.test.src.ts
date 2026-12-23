@@ -1,10 +1,20 @@
 import { toJsonSchema } from "@valibot/to-json-schema";
-import { boolean, maxValue, number, pipe, safeParse, string } from "valibot";
+import {
+  array,
+  boolean,
+  maxValue,
+  number,
+  pipe,
+  record,
+  safeParse,
+  string,
+} from "valibot";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { declare } from "#foundation/options/config/declarers/declare.ts";
 import { declareObject } from "#foundation/options/config/declarers/declareObject.ts";
 import { declareRecord } from "#foundation/options/config/declarers/declareRecord.ts";
+import { declareReference } from "#foundation/options/config/declarers/declareReference.ts";
 import { gitSchema } from "#tools/git/config/schemas/gitSchema.ts";
 
 describe("declare", () => {
@@ -109,6 +119,57 @@ describe("declare", () => {
     });
 
     expectTypeOf(section.resolve).parameter(1).toBeUnknown();
+  });
+
+  test("infers no context for an entry declared in place", () => {
+    const section = declareObject({
+      plain: declare(boolean()),
+      members: declareRecord(string(), declare(string())),
+      reference: declareReference(() => declare(boolean())),
+    });
+
+    expectTypeOf(section.entries.plain.resolve).parameter(1).toBeUnknown();
+    expectTypeOf(section.entries.members.resolve).parameter(1).toBeUnknown();
+    expectTypeOf(section.entries.reference.resolve).parameter(1).toBeUnknown();
+  });
+
+  test("widens an empty default to the option's own type", () => {
+    const labels = declare(record(string(), number()), {
+      optional: {
+        value: {},
+      },
+    });
+
+    const merged = declare(record(string(), number()), {
+      optional: {
+        value: {},
+      },
+      adjust(input, fallback) {
+        return { ...fallback(), ...input };
+      },
+    });
+
+    const names = declare(array(string()), {
+      optional: { value: [] },
+    });
+
+    const disabled = declare(string(), {
+      optional: { value: [] },
+    });
+
+    expectTypeOf(labels.resolve({}, undefined, "o").a).toEqualTypeOf<number>();
+
+    expectTypeOf(merged.resolve({}, undefined, "o").a).toEqualTypeOf<number>();
+
+    expectTypeOf(names.resolve([], undefined, "o")).toExtend<
+      readonly string[]
+    >();
+
+    expectTypeOf(names.resolve([], undefined, "o")[0]).toEqualTypeOf<string>();
+
+    expectTypeOf(disabled.resolve("", undefined, "o")).toEqualTypeOf<
+      string | readonly []
+    >();
   });
 
   test("validates with the schema narrowed by the context", () => {

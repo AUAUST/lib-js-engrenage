@@ -13,9 +13,11 @@ import type { Resolver } from "#foundation/options/apis";
 import type { Section } from "#foundation/options/ports";
 import type { InputLayer, SectionSource } from "#foundation/options/types";
 
-function createSource(
-  sections: Readonly<Record<string, Section>>,
-): SectionSource {
+type Host<Sections extends object> = Resolver<undefined, Sections>;
+
+function createSource<Config>(
+  sections: Readonly<Record<string, Section<unknown, Config>>>,
+): SectionSource<Config> {
   function load(key: string) {
     const section = getOwn(sections, key);
 
@@ -25,8 +27,12 @@ function createSource(
   return { load };
 }
 
-function createSourceResolver(sections: Readonly<Record<string, Section>>) {
-  return createResolver({}, undefined, {
+function createSourceResolver<
+  Sections extends object = Readonly<Record<string, unknown>>,
+>(
+  sections: Readonly<Record<string, Section<unknown, Host<NoInfer<Sections>>>>>,
+) {
+  return createResolver<undefined, Sections>({}, undefined, {
     sections: createSource(sections),
     reporter: createTestReporter(),
   });
@@ -81,13 +87,13 @@ describe("createResolver", () => {
     });
 
     const left = declareSection({
-      async resolve(_input, config): Promise<number> {
+      async resolve(_input, config: Resolver): Promise<number> {
         return Number(await config.resolve("base")) + 1;
       },
     });
 
     const right = declareSection({
-      async resolve(_input, config): Promise<number> {
+      async resolve(_input, config: Resolver): Promise<number> {
         return Number(await config.resolve("base")) + 2;
       },
     });
@@ -107,19 +113,19 @@ describe("createResolver", () => {
 
   test("fails with the path of keys depending on each other", async () => {
     const first = declareSection({
-      resolve(_input, config): Promise<unknown> {
+      resolve(_input, config: Resolver): Promise<unknown> {
         return config.resolve("second");
       },
     });
 
     const second = declareSection({
-      resolve(_input, config): Promise<unknown> {
+      resolve(_input, config: Resolver): Promise<unknown> {
         return config.resolve("third");
       },
     });
 
     const third = declareSection({
-      resolve(_input, config): Promise<unknown> {
+      resolve(_input, config: Resolver): Promise<unknown> {
         return config.resolve("second");
       },
     });
@@ -137,7 +143,7 @@ describe("createResolver", () => {
 
   test("fails on an unknown key read by a section, naming both", async () => {
     const reader = declareSection({
-      resolve(_input, config): Promise<unknown> {
+      resolve(_input, config: Resolver): Promise<unknown> {
         return config.resolve("missing");
       },
     });
@@ -177,7 +183,10 @@ describe("createResolver", () => {
       },
     });
 
-    const { resolve } = createSourceResolver({ live, derived });
+    const { resolve } = createSourceResolver<{
+      live: { content: string };
+      derived: string;
+    }>({ live, derived });
 
     expect(await resolve("derived")).toBe("a");
 
@@ -200,7 +209,7 @@ describe("createResolver", () => {
     });
 
     const derived = declareSection({
-      async resolve(_input, config): Promise<unknown> {
+      async resolve(_input, config: Resolver): Promise<unknown> {
         calls += 1;
 
         return (await config.resolve("live")) === file;
