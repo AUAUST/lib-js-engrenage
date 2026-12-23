@@ -46,7 +46,7 @@ export interface DomainInput {
    */
   publicRoles?: (string[] | undefined)
   /**
-   * Whether the domain is a package entry, so `engrenage sync` creates the `entry.ts` of a domain without `index.ts`. Unset, whether its `entry.ts` exists; `false` fails when it does.
+   * Whether the domain is a package entry, so the `entry.ts` of a domain without `index.ts` is generated. Unset, whether its `entry.ts` exists; `false` fails when it does.
    * @default none
    */
   public?: (boolean | undefined)

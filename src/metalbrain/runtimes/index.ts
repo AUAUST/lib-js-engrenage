@@ -1,3 +1,7 @@
+// @barrel config/declarers
+export { declareAgentOptions } from "#metalbrain/runtimes/config/declarers/declareAgentOptions.ts";
+// @end
+
 export {
   checkThoroughness,
   findBriefLevel,
@@ -106,4 +110,6 @@ export type * from "#metalbrain/runtimes/ports";
 
 // @barrel config/schemas
 export { agentSchema } from "#metalbrain/runtimes/config/schemas/agentSchema.ts";
+export { limitSchema } from "#metalbrain/runtimes/config/schemas/limitSchema.ts";
+export { preferredSchema } from "#metalbrain/runtimes/config/schemas/preferredSchema.ts";
 // @end

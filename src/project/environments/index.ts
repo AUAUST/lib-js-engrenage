@@ -28,7 +28,6 @@ export { environmentsSchema } from "#project/environments/config/schemas/environ
 export { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
 export { executionSchema } from "#project/environments/config/schemas/executionSchema.ts";
 export { globalsSchema } from "#project/environments/config/schemas/globalsSchema.ts";
-export { namespaceKindsSchema } from "#project/environments/config/schemas/namespaceKindsSchema.ts";
 export { referenceSchema } from "#project/environments/config/schemas/referenceSchema.ts";
 export { runtimeSchema } from "#project/environments/config/schemas/runtimeSchema.ts";
 export { scriptsSchema } from "#project/environments/config/schemas/scriptsSchema.ts";

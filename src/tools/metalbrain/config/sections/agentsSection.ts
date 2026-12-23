@@ -4,12 +4,12 @@ import { freeze } from "@auaust/toolkit/object";
 import { declareSection } from "#foundation/options";
 import { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema.ts";
 import { filterAgents } from "#tools/metalbrain/utils/filterAgents.ts";
-import type { ResolvedAgents } from "#metalbrain/runtimes";
 import type { ConfigResolver } from "#project/config";
+import type { ProjectAgents } from "#tools/metalbrain/types";
 
 export const agentsSection = declareSection({
   declaration: agentsSchema,
-  async resolve(input, config: ConfigResolver): Promise<ResolvedAgents> {
+  async resolve(input, config: ConfigResolver): Promise<ProjectAgents> {
     const agents = agentsSchema.resolve(
       input,
       { reporter: config.context.reporter },

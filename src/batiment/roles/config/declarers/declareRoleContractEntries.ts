@@ -155,7 +155,7 @@ export function declareRoleContractEntries<Nested>(
       merge: { kind: "tree" },
       description: [
         "ESLint rules applied to the role's files only, never to the files of its nested roles.",
-        "Each value is a rule entry for a rule already registered; `defineEslintConfig`'s `roleRules` option gives a role its rule modules.",
+        "Each value is a rule entry for a rule already registered; the lint config's `roleRules` option gives a role its rule modules.",
       ],
       optional: { value: undefined },
     }),

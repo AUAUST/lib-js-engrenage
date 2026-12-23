@@ -1,9 +1,9 @@
 import { environmentPresetFields } from "#batiment/environments/constants";
-import { declare } from "#foundation/options";
+import { declare, unset } from "#foundation/options";
 
-export function declareLanguages(description: string) {
+export function declareLanguages(explain = "its kind's `languages`") {
   return declare(environmentPresetFields.languages.wrapped, {
-    description,
-    optional: { value: undefined },
+    description: "Registered languages the environment holds, each a name or a selection with options, `{ name, options }`.",
+    optional: unset(explain),
   });
 }

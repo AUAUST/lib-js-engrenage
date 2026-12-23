@@ -1,4 +1,5 @@
 // @barrel config/declarers
+export { declareEnvironmentOptions } from "#batiment/environments/config/declarers/declareEnvironmentOptions.ts";
 export { declareLanguages } from "#batiment/environments/config/declarers/declareLanguages.ts";
 // @end
 

@@ -32,6 +32,7 @@ export { createProjectCommentLister } from "#tools/metalbrain/adapters/createPro
 
 // @barrel operations
 export { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch.ts";
+export { checkProjectAgents } from "#tools/metalbrain/operations/checkProjectAgents.ts";
 export { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
 export { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
 export { fillCompass } from "#tools/metalbrain/operations/fillCompass.ts";
@@ -72,8 +73,6 @@ export { startClaudeRun } from "#tools/metalbrain/operations/startClaudeRun.ts";
 
 // @barrel config/schemas
 export { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema.ts";
-export { limitSchema } from "#tools/metalbrain/config/schemas/limitSchema.ts";
-export { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema.ts";
 // @end
 
 // @barrel types

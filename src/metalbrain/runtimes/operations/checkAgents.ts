@@ -87,14 +87,6 @@ export async function checkAgents({
       );
     }
 
-    if (agents.claudeSettings === false) {
-      add(
-        agent,
-        "disabled",
-        `${agent} hook synchronization is disabled in engrenage config`,
-      );
-    }
-
     const directories = runtimes
       .filter(({ name }) => name === agent)
       .flatMap((runtime) => [runtime.skills, runtime.agents])

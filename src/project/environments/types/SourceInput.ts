@@ -32,8 +32,8 @@ export interface SourceInput {
    */
   strictness?: (("strict" | "loose") | undefined)
   /**
-   * Registered languages the environment holds, each a name or a selection with options such as `typescript({ tsx: "solid" })`; defaults to its kind's `languages`.
-   * @default none
+   * Registered languages the environment holds, each a name or a selection with options, `{ name, options }`.
+   * @default its kind's `languages`
    */
   languages?: ((string | {
     name: string

@@ -6,6 +6,7 @@ export { effectLevelSchema } from "#batiment/effects/config/schemas/effectLevelS
 export { effectLevelsSchema } from "#batiment/effects/config/schemas/effectLevelsSchema.ts";
 export { effectRankSchema } from "#batiment/effects/config/schemas/effectRankSchema.ts";
 export { effectRanksSchema } from "#batiment/effects/config/schemas/effectRanksSchema.ts";
+export { effectsSchema } from "#batiment/effects/config/schemas/effectsSchema.ts";
 // @end
 
 // @barrel types

@@ -68,13 +68,13 @@ export interface BuiltinConfigInput {
      */
     [k: string]: {
       /**
-       * Name of the environment preset the environment tunes; defaults to the preset of a built-in environment's name, and is required for any other.
-       * @default none
+       * Name of the environment preset the environment tunes, required unless the environment is contributed.
+       * @default the contributed environment's
        */
       preset?: (string | undefined)
       /**
-       * Registered languages the environment holds instead of its preset's, each a name or a selection with options such as `typescript({ tsx: "solid" })`; a built-in environment defaults to its options' `languages`.
-       * @default none
+       * Registered languages the environment holds, each a name or a selection with options, `{ name, options }`.
+       * @default the contributed environment's, otherwise its preset's
        */
       languages?: ((string | {
         name: string
@@ -82,6 +82,26 @@ export interface BuiltinConfigInput {
           [k: string]: unknown
         }
       })[] | undefined)
+      /**
+       * Directories the environment is placed on, each covering its subtree, a workspace's included, a glob placing it on each directory it matches.
+       * @default the contributed environment's, otherwise none
+       */
+      dirs?: (string[] | undefined)
+      /**
+       * Globs, matched at the project root only, of the files the environment is placed on.
+       * @default the contributed environment's, otherwise none
+       */
+      files?: (string[] | undefined)
+      /**
+       * One line stating what the top-level namespace the environment places holds, when its preset names a namespace kind; its `.namespace.json` overrides it.
+       * @default none
+       */
+      purpose?: (string | undefined)
+      /**
+       * Why the member does not fit the project's Compass, such as the earlier decision it stands on: agents decouple it at each opportunity and never take it as precedent.
+       * @default none
+       */
+      debt?: (string | undefined)
       /**
        * How the environment's code executes, each field set instead of its preset's.
        */
@@ -116,16 +136,6 @@ export interface BuiltinConfigInput {
        * @default none
        */
       bundled?: (boolean | undefined)
-      /**
-       * Directories the environment is placed on, each covering its subtree, a workspace's included, a glob placing it on each directory it matches; a built-in environment defaults to its top-level namespace's resolved directories.
-       * @default none
-       */
-      dirs?: (string[] | undefined)
-      /**
-       * Globs, matched at the project root only, of the files the environment is placed on; a built-in environment defaults to its options' `files` when its `dirs` option includes `.`.
-       * @default none
-       */
-      files?: (string[] | undefined)
       /**
        * Options of the tsconfigs that sync writes, one per active instance of the environment in each scope, the root and each workspace, only when its preset has a tsconfig.
        * `false` manages none.
@@ -185,16 +195,6 @@ export interface BuiltinConfigInput {
          */
         check?: (boolean | undefined)
       }) | undefined)
-      /**
-       * One line stating what the top-level namespace the environment places holds, when its preset names a namespace kind, such as `foreign`'s for another toolchain's project; its `.namespace.json` overrides it.
-       * @default none
-       */
-      purpose?: (string | undefined)
-      /**
-       * Why the member does not fit the project's Compass, such as the earlier decision it stands on: agents decouple it at each opportunity and never take it as precedent.
-       * @default none
-       */
-      debt?: (string | undefined)
     }
   } | undefined)
   /**

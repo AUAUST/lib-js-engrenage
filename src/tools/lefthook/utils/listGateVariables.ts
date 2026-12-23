@@ -2,12 +2,12 @@ import { flatMap } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { agentShellVariables } from "#metalbrain/runtimes/constants";
-import type { ResolvedAgents } from "#metalbrain/runtimes";
+import type { ProjectAgents } from "#tools/metalbrain";
 
 export function listGateVariables({
   preferred = [],
   gate,
-}: Pick<ResolvedAgents, "preferred" | "gate">): readonly string[] {
+}: Pick<ProjectAgents, "preferred" | "gate">): readonly string[] {
   if (gate.hook === false) {
     return [];
   }

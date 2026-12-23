@@ -1,10 +1,5 @@
-import {
-  checkAgents,
-  formatAgentCheck,
-  type AgentCheckFinding,
-} from "#metalbrain/runtimes";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
-import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
+import { formatAgentCheck, type AgentCheckFinding } from "#metalbrain/runtimes";
+import { checkProjectAgents } from "#tools/metalbrain/operations/checkProjectAgents.ts";
 import type { LoadedConfig } from "#project/config";
 
 const levels = {
@@ -20,10 +15,7 @@ const levels = {
  * config's reporter, warning on those needing action.
  */
 export async function reportAgentChecks(config: LoadedConfig) {
-  const findings = await checkAgents({
-    ...(await loadAgentInputs(config)),
-    format: await loadInstructionFormatter(config),
-  });
+  const findings = await checkProjectAgents(config);
 
   const { reporter } = config.context;
 

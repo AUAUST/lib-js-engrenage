@@ -15,9 +15,7 @@ import {
 export const toolingSchema = declareObject(
   {
     ...declareStructureOptions(),
-    languages: declareLanguages(
-      'Registered languages the environment holds, each a name or a selection with options such as `typescript({ tsx: "solid" })`; defaults to its kind\'s `languages`.',
-    ),
+    languages: declareLanguages(),
     dirs: declareList(directorySchema, {
       description: "Directories of the tooling environment: all their files of the languages it selects (`languages`) are included and walked like `src`. `.` contributes only the files matched by `files`.",
       optional: { value: defaultToolingDirectories },

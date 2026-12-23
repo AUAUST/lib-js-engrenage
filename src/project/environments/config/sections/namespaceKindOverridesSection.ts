@@ -1,8 +1,8 @@
 import { flatMap } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
+import { namespaceKindsSchema } from "#batiment/scopes";
 import { declareSection } from "#foundation/options";
-import { namespaceKindsSchema } from "#project/environments/config/schemas/namespaceKindsSchema.ts";
 import type { ConfigResolver } from "#project/config";
 
 export const namespaceKindOverridesSection = declareSection({

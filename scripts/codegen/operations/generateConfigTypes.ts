@@ -3,6 +3,7 @@ import { getDescription, strictObject } from "valibot";
 import { iterable } from "@auaust/toolkit";
 
 import { roleGlobsSchema, roleRulesSchema } from "#batiment/roles";
+import { preferredSchema } from "#metalbrain/runtimes";
 import { buildToolNameSchema } from "#project/build";
 import { tagDeclarationSchema } from "#project/docs";
 import { formatterNameSchema } from "#project/format";
@@ -12,7 +13,6 @@ import { composeInputSchemas } from "#scripts/codegen/operations/composeInputSch
 import { renderConfigType } from "#scripts/codegen/operations/renderConfigType.ts";
 import { findConfigTypeImports } from "#scripts/codegen/utils/findConfigTypeImports.ts";
 import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
-import { preferredSchema } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
 import type { ConfigSchema, TypeSource } from "#scripts/codegen/types";
 import type { Directory, File } from "#types";

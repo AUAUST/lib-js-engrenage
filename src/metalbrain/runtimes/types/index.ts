@@ -28,7 +28,6 @@ export type * from "#metalbrain/runtimes/types/AgentUsage.ts";
 export type * from "#metalbrain/runtimes/types/AssistantMessage.ts";
 export type * from "#metalbrain/runtimes/types/Effort.ts";
 export type * from "#metalbrain/runtimes/types/FailOpenOutput.ts";
-export type * from "#metalbrain/runtimes/types/Gate.ts";
 export type * from "#metalbrain/runtimes/types/HookAction.ts";
 export type * from "#metalbrain/runtimes/types/HookContext.ts";
 export type * from "#metalbrain/runtimes/types/HookDefinition.ts";

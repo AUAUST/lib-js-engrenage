@@ -107,7 +107,7 @@ const domainFields = freeze({
     optional: { value: undefined },
   }),
   public: declare(boolean(), {
-    description: "Whether the domain is a package entry, so `engrenage sync` creates the `entry.ts` of a domain without `index.ts`. Unset, whether its `entry.ts` exists; `false` fails when it does.",
+    description: "Whether the domain is a package entry, so the `entry.ts` of a domain without `index.ts` is generated. Unset, whether its `entry.ts` exists; `false` fails when it does.",
     optional: { value: undefined },
   }),
 });

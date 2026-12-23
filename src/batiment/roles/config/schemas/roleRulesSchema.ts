@@ -28,6 +28,6 @@ export const roleRulesSchema = record(
   string(),
   custom<RuleEntry>(
     isRuleEntry,
-    "Expected a rule entry; give a role rule module to `defineEslintConfig`'s `roleRules` option, keyed by role name",
+    "Expected a rule entry; give a role rule module to the lint config's `roleRules` option, keyed by role name",
   ),
 );

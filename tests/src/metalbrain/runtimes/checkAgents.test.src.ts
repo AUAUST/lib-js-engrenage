@@ -148,3 +148,16 @@ test("accepts a skill whose rendered table sync formats", async () => {
     }),
   );
 });
+
+test("reports each preferred agent whose hook synchronization the project turns off", async () => {
+  const project = createTemporaryProject({
+    "package.json": '{"type":"module"}',
+    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], claudeSettings: false } };',
+  });
+
+  const findings = await checkInstalledAgents(await loadConfig(project.root));
+
+  expect(findings.filter(({ status }) => status === "disabled")).toEqual([
+    expect.objectContaining({ agent: "claude" }),
+  ]);
+});

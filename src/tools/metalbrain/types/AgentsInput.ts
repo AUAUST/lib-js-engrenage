@@ -7,32 +7,26 @@ import type { Globs } from "#types/Globs.ts";
 export interface AgentsInput {
   /**
    * The project's Compass: a paragraph stating what the project does, rendered into `AGENTS.md` by the shared `compass` section.
-   * Sync reports a project whose agents lack one.
+   * A project whose agents lack one is reported.
    * @default none, so the `compass` section asks agents to draft one with the user
    */
   compass?: (string | undefined)
   /**
    * Agents the project uses (`claude`).
-   * `engrenage sync agents` runs only when at least one is listed, and writes their files.
+   * Their files are written only when at least one is listed.
    * @default none
    */
   preferred?: ((keyof Engrenage.AgentRuntimes)[] | undefined)
   /**
-   * Globs of the agent instruction files whose `@reference` blocks sync fills.
+   * Globs of the agent instruction files whose `@reference` blocks are filled.
    * @default `AGENTS.md`, `.claude/rules/** /*.md`, `.claude/skills/* /*.md`, `.claude/agents/*.md`, `.claude/shared/*.md`
    */
   instructionFiles?: (Glob | Globs | undefined)
   /**
-   * Directory of project snippets that a non-relative `@reference` resolves to before the shared ones of engrenage.
+   * Directory of project snippets that a non-relative `@reference` resolves to before the shared ones.
    * @default none, so only the shared ones resolve
    */
   snippetsDir?: (string | undefined)
-  /**
-   * Whether `engrenage init` creates `.claude/settings.json` (hooks, permissions and attribution) for a project that prefers Claude.
-   * `false` leaves it alone.
-   * @default created by init, then kept by sync
-   */
-  claudeSettings?: (boolean | undefined)
   /**
    * Whether agents credit themselves in commits and pull requests.
    * It selects the `attribution` or `no-attribution` rule file and the Claude `attribution` setting.
@@ -57,7 +51,7 @@ export interface AgentsInput {
   citations?: ({
     /**
      * Files agents clear or delete, in project-root-relative .gitignore syntax, which no lasting text may cite.
-     * A path git ignores, a file of `git.local.files` and an absolute path under the project or home directory are uncitable without being listed.
+     * A path git ignores, a file kept local to its checkout and an absolute path under the project or home directory are uncitable without being listed.
      * @default `.ai/scratchpad.md`
      */
     transient?: (ListOption<string> | undefined)
@@ -68,28 +62,12 @@ export interface AgentsInput {
     lasting?: (ListOption<string> | undefined)
   } | undefined)
   /**
-   * The gate that fixes and checks the files an agent changed (`engrenage gate`).
-   */
-  gate?: ({
-    /**
-     * Shell commands the gate runs from the project root alongside its built-in checks.
-     * @default none
-     */
-    commands?: (string[] | undefined)
-    /**
-     * Whether `engrenage init` creates the lefthook pre-commit command that runs `engrenage gate --staged` for agent commits, and sync keeps it while `lefthook.yml` exists.
-     * `false` leaves it alone.
-     * @default created by init, then kept by sync
-     */
-    hook?: (boolean | undefined)
-  } | undefined)
-  /**
-   * Word caps of prose only, checked before `gh` writes issues and comments, by the `backlog` sync check for backlog entries, and by every record write.
+   * Word caps of prose only, checked before `gh` writes issues and comments, when the backlog is checked, and by every record write.
    * Sections such as **Prerequisites** and **Tests** have no word cap.
    */
   wordCaps?: ({
     /**
-     * `warn` reports a text over its word cap to the agent; `deny` also blocks the GitHub write it would make. The gate only ever warns.
+     * `warn` reports a text over its word cap to the agent; `deny` also blocks the GitHub write it would make, and nothing else.
      * @default `warn`
      */
     mode?: (("warn" | "deny") | undefined)
@@ -123,5 +101,27 @@ export interface AgentsInput {
      * @default 60
      */
     logEntry?: (number | undefined)
+  } | undefined)
+  /**
+   * Whether `engrenage init` creates `.claude/settings.json` (hooks, permissions and attribution) for a project that prefers Claude.
+   * `false` leaves it alone.
+   * @default created by init, then kept by sync
+   */
+  claudeSettings?: (boolean | undefined)
+  /**
+   * The gate that fixes and checks the files an agent changed (`engrenage gate`).
+   */
+  gate?: ({
+    /**
+     * Shell commands the gate runs from the project root alongside its built-in checks.
+     * @default none
+     */
+    commands?: (string[] | undefined)
+    /**
+     * Whether `engrenage init` creates the lefthook pre-commit command that runs `engrenage gate --staged` for agent commits, and sync keeps it while `lefthook.yml` exists.
+     * `false` leaves it alone.
+     * @default created by init, then kept by sync
+     */
+    hook?: (boolean | undefined)
   } | undefined)
 }

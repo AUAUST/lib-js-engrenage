@@ -9,9 +9,7 @@ export function declareCodeEnvironment(
 ) {
   return {
     ...declareStructureOptions(),
-    languages: declareLanguages(
-      'Registered languages the environment holds, each a name or a selection with options such as `typescript({ tsx: "solid" })`; defaults to its kind\'s `languages`.',
-    ),
+    languages: declareLanguages(),
     dirs: declareList(directorySchema, {
       description: [
         `Directories of the ${name} environment: its files of the languages it selects (\`languages\`) are included in its tsconfig, linted with its rules and, for \`src\` and \`bin\`, published.`,

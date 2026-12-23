@@ -203,6 +203,7 @@ taps:
   - {id: FR-7db798, at: 2026-12-23T02:56:42Z, note: sync cannot regenerate a barrel its own load needs}
   - {id: FR-2ad617, at: 2026-12-23T03:06:02Z, note: "metalbrain backlog has show, not read"}
   - {id: FR-62f388, at: 2026-12-23T03:19:01Z, note: new domain constants alias before sync}
+  - {id: FR-98ed18, at: 2026-12-23T03:50:57Z, note: zsh expansion in shell commands}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
