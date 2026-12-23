@@ -58,7 +58,7 @@ export async function indexScope(
     roles,
     testPatterns,
     outDir,
-    aliases,
+    aliases: [...aliases.src, ...aliases.global],
     extensions: listModuleExtensions(languages),
     packageName: packageJson.optional.name,
   });

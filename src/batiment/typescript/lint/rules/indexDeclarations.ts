@@ -8,8 +8,8 @@ const metadata = /^[A-Z][A-Z0-9_]*$/;
 
 /**
  * @provisional Points code consumers run by importing it to an
- * effectful-evaluation role exposed through `src.exports`, probing whether
- * a package subpath serves such a module as well as a package entry would;
+ * effectful-evaluation role exposed as a package subpath, probing whether
+ * such a subpath serves the module as well as a package entry would;
  * decided once a consumer's boot module evaluates effectfully through one
  * (AUAUST/lib-js-engrenage#1158 › Decision 1).
  */
@@ -18,7 +18,7 @@ export function indexDeclarations({ entities }: LintHost): Rule.RuleModule {
     entities,
     description: "A domain index or an enabled role barrel only re-exports: it declares no local value, except a SCREAMING_CASE constant of metadata, and default-exports no expression; the index.ts of a command group declares its commands.",
     messages: {
-      value: "An index.ts only re-exports; move this code into a module of the domain's roles, or, when consumers run it by importing it, into a module of an effectful-evaluation role that `src.exports` exposes as a package subpath.",
+      value: "An index.ts only re-exports; move this code into a module of the domain's roles, or, when consumers run it by importing it, into a module of an effectful-evaluation role the package exposes as a subpath.",
     },
     create(context, { fileRole, group }) {
       if (fileRole !== indexRoleName || group) {

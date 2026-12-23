@@ -31,11 +31,11 @@ import { listNamedFileRoles } from "#batiment/structure/utils/listNamedFileRoles
 import { qualifyPath } from "#batiment/structure/utils/qualifyPath.ts";
 import type { EntityIndex } from "#batiment/structure/apis";
 import type {
+  Alias,
   Entity,
   LocatedEntity,
   NamedFileRole,
   NamespaceStructure,
-  ResolvedAliases,
   ResolvedStructure,
   StructureNode,
 } from "#batiment/structure/types";
@@ -77,16 +77,18 @@ export function createEntityIndex({
   roles: Readonly<Partial<Record<string, ResolvedRoles>>>;
   testPatterns: Readonly<Partial<Record<string, Globs>>>;
   outDir: Directory | undefined;
-  aliases: ResolvedAliases;
+  /**
+   * The aliases naming its files, by preference.
+   */
+  aliases: readonly Alias[];
   extensions: readonly string[];
   packageName: string | undefined;
 }): EntityIndex {
   const directories = new Map<Directory, LocatedEntity>();
-  const specifiers = [...aliases.src, ...aliases.global];
 
   function aliasSpecifierOf(path: string): string | undefined {
     return getAliasSpecifier(
-      specifiers,
+      aliases,
       posix.relative(scope.dir, path),
       extensions,
     );

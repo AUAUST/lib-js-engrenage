@@ -22,6 +22,7 @@ const projectRoot = ".";
 
 const categoryLabels: Readonly<Record<ImportCategory, string>> = freeze({
   "public-entries": "the package name",
+  // @debt names the host's `src` namespace, though the category covers any namespace whose kind holds the package entries
   "internal-aliases": "`src` modules",
   "dist-artefacts": "the build output",
 });

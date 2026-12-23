@@ -9,7 +9,6 @@ import {
   listNamespaceDirectories,
   renderStructureDiagnostic,
   type Alias,
-  type ResolvedAliases,
   type ResolvedStructure,
 } from "#batiment/structure";
 import { createExactAliases } from "#project/structure/operations/createExactAliases.ts";
@@ -17,7 +16,7 @@ import { createSourceAliases } from "#project/structure/operations/createSourceA
 import { getAliasTarget } from "#project/structure/utils/getAliasTarget.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LanguageExtensions } from "#project/environments";
-import type { AliasesOption } from "#project/structure/types";
+import type { AliasesOption, ResolvedAliases } from "#project/structure/types";
 import type { Directories, Directory, File } from "#types";
 
 const bundlerPrefix = "#";

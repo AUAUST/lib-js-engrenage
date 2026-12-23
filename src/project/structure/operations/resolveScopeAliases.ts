@@ -10,8 +10,8 @@ import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamesp
 import { isModuleLanguage } from "#project/structure/utils/isModuleLanguage.ts";
 import { listModuleDeclarations } from "#project/structure/utils/listModuleDeclarations.ts";
 import type { Scope } from "#batiment/scopes";
-import type { ResolvedAliases } from "#batiment/structure";
 import type { ConfigResolver } from "#project/config";
+import type { ResolvedAliases } from "#project/structure/types";
 
 /**
  * Resolves the `#…` aliases of `scope`, walking no other workspace.

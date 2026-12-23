@@ -1055,7 +1055,7 @@ describe("structure boundaries", () => {
 
     expect(await lint.messages("src/project/feature/index.ts", work)).toEqual([
       expect.stringContaining(
-        "effectful-evaluation role that `src.exports` exposes",
+        "effectful-evaluation role the package exposes as a subpath",
       ),
     ]);
 

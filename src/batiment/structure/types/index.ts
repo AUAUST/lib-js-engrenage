@@ -24,7 +24,6 @@ export type * from "#batiment/structure/types/NamespaceDescription.ts";
 export type * from "#batiment/structure/types/NamespaceDirectory.ts";
 export type * from "#batiment/structure/types/NamespaceFileNames.ts";
 export type * from "#batiment/structure/types/NamespaceStructure.ts";
-export type * from "#batiment/structure/types/ResolvedAliases.ts";
 export type * from "#batiment/structure/types/ResolvedSpecifier.ts";
 export type * from "#batiment/structure/types/ResolvedStructure.ts";
 export type * from "#batiment/structure/types/StrayFile.ts";

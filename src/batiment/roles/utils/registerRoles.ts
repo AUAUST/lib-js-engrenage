@@ -39,7 +39,7 @@ function assertPlaceholders(
   }
 }
 
-// @debt an environment's positions count its default roles before its listed ones, so an error names `src.roles[9]` for the config's `src.roles[0]`
+// @debt an environment's positions count its default roles before its listed ones, so an error gives a listed role a position past its own in the config
 export function registerRoles({
   owner,
   path,

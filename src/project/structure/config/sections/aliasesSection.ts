@@ -13,8 +13,8 @@ import { resolveAliases } from "#project/structure/operations/resolveAliases.ts"
 import { isAliasedNamespaceKind } from "#project/structure/utils/isAliasedNamespaceKind.ts";
 import { isModuleLanguage } from "#project/structure/utils/isModuleLanguage.ts";
 import { listModuleDeclarations } from "#project/structure/utils/listModuleDeclarations.ts";
-import type { ResolvedAliases } from "#batiment/structure";
 import type { ConfigResolver } from "#project/config";
+import type { ResolvedAliases } from "#project/structure/types";
 
 export const aliasesSection = declareSection({
   declaration: aliasesSchema,

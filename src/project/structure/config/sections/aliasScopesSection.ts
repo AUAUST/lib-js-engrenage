@@ -3,8 +3,8 @@ import { freeze, record, values } from "@auaust/toolkit/object";
 import { declareSection } from "#foundation/options";
 import { aliasesSchema } from "#project/environments";
 import { resolveScopeAliases } from "#project/structure/operations/resolveScopeAliases.ts";
-import type { ResolvedAliases } from "#batiment/structure";
 import type { ConfigResolver } from "#project/config";
+import type { ResolvedAliases } from "#project/structure/types";
 
 export const aliasScopesSection = declareSection({
   declaration: aliasesSchema,

@@ -70,7 +70,7 @@ export interface RoleInput extends RoleFieldInputs {
   collected?: (boolean | undefined)
   /**
    * How other domains reach the public role's modules: `barrel` through the domain's index, `modules` directly, each module listed by no index. Only a public role takes it.
-   * Unset, `modules` for a public role without `file` or `index` in a project without the `published` trait, `barrel` otherwise.
+   * Unset, `modules` for a public role without `file` or `index` in a project publishing no package, `barrel` otherwise.
    * @default none
    */
   surface?: (("barrel" | "modules") | undefined)

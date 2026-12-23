@@ -624,7 +624,7 @@ describe("import effects", () => {
 
     expect(await lint(utility, polyfill)).toEqual([
       expect.stringMatching(
-        /imports bootstrap \(polyfill\.ts\) for its effect \(effectful evaluation\).*`src\.exports` can expose/,
+        /imports bootstrap \(polyfill\.ts\) for its effect \(effectful evaluation\).*the package can expose as a subpath/,
       ),
     ]);
   });

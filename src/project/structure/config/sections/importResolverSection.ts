@@ -16,9 +16,9 @@ import {
 } from "#project/package";
 import { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
 import { listModuleExtensions } from "#project/structure/utils/listModuleExtensions.ts";
-import type { Alias, ResolvedAliases } from "#batiment/structure";
+import type { Alias } from "#batiment/structure";
 import type { ConfigResolver } from "#project/config";
-import type { ScopeImports } from "#project/structure/types";
+import type { ResolvedAliases, ScopeImports } from "#project/structure/types";
 
 const sourceConditions: ReadonlySet<string> = new Set([
   "types",
