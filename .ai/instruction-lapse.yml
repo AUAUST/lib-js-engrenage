@@ -69,6 +69,7 @@ taps:
   - {id: IL-b7fceb, at: 2026-12-22T03:15:35Z, note: reading an issue through gh}
   - {id: IL-b7fceb, at: 2026-12-23T04:53:51Z, note: refused commands tried before their project form}
   - {id: IL-5bb466, at: 2026-12-23T07:52:02Z, note: bulk file reads}
+  - {id: IL-feda62, at: 2026-12-23T09:14:20Z, note: reading GitHub issues with gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -530,3 +531,8 @@ entries:
     happened: called gh issue view, refused by the hook
     expected: issues read through `metalbrain planning issue read`
     created: 2026-12-23T04:53:45Z
+  - id: IL-6dc7e2
+    subject: holding work whose tree cannot load the config
+    happened: a stopped worker left a tree where the commit gate cannot load; its work was stashed instead of committed as snap on a hold branch
+    expected: a stated way to hold work the commit gate cannot run on, never bypassing it
+    created: 2026-12-23T09:19:52Z

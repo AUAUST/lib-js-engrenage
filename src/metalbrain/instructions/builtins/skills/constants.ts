@@ -1,6 +1,5 @@
 import { freeze } from "@auaust/toolkit/object";
 
-import { isPlanning } from "#metalbrain/instructions/constants";
 import type { SkillEntry } from "#metalbrain/instructions/ports";
 
 const codeRules = freeze({
@@ -9,12 +8,6 @@ const codeRules = freeze({
   "rules/typescript": "always",
   "rules/code-style": "always",
   "rules/prefer-toolkit": "always",
-} as const);
-
-const issueRules = freeze({
-  "rules/issues": "always",
-  "rules/issue-drafts": "always",
-  "rules/word-caps": "always",
 } as const);
 
 const analysisMethod = freeze({
@@ -69,21 +62,6 @@ export const builtInSkills = freeze([
   },
   {
     kind: "skill",
-    name: "planning",
-    category: "workflow",
-    when: isPlanning,
-    readings: {
-      ...analysisMethod,
-      ...designCriteria,
-      ...issueRules,
-      "shared/issue-tree": "always",
-      "skills/planning/main-session": "sessions",
-      "shared/dispatching": "sessions",
-      "shared/architecture-review": "condition",
-    },
-  },
-  {
-    kind: "skill",
     name: "debugging",
     category: "workflow",
     invocation: "explicit",
@@ -107,48 +85,6 @@ export const builtInSkills = freeze([
       ...codeRules,
       "shared/request-analysis": "always",
       "shared/foreign-checkouts": "condition",
-    },
-  },
-  {
-    kind: "skill",
-    name: "walking",
-    category: "workflow",
-    invocation: "explicit",
-    when: isPlanning,
-    readings: {
-      "shared/dispatching": "always",
-      "shared/worktree-dispatch": "always",
-      "skills/walking/stops": "always",
-      "skills/walking/autonomous": "condition",
-      "skills/walking/cross-repository": "condition",
-      "shared/foreign-checkouts": "condition",
-      "shared/housekeeping": "condition",
-    },
-  },
-  {
-    kind: "skill",
-    name: "consultant",
-    category: "workflow",
-    invocation: "explicit",
-    when: isPlanning,
-    readings: {
-      ...analysisMethod,
-      ...designCriteria,
-      "rules/issues": "condition",
-      "shared/issue-tree": "condition",
-      "shared/architecture-review": "condition",
-    },
-  },
-  {
-    kind: "skill",
-    name: "merging",
-    category: "workflow",
-    invocation: "explicit",
-    when: isPlanning,
-    readings: {
-      ...designCriteria,
-      ...codeRules,
-      "shared/review": "always",
     },
   },
   {

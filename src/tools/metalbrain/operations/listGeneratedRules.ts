@@ -28,7 +28,7 @@ export async function listGeneratedRules(
     "agents.rules",
     config,
   )) {
-    // @debt an extension declaring no root is taken for one of engrenage's own, since the registry does not say which package registers it
+    // @debt a listed extension declaring no root is taken for engrenage's, since nothing says which package registers it
     const manifest = fileURLToPath(
       new URL("package.json", extension.root ?? resolveMetalbrainRoot()),
     );

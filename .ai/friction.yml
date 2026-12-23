@@ -213,6 +213,7 @@ taps:
   - {id: FR-b4501d, at: 2026-12-23T07:50:17Z, note: unquoted --include glob aborted a grep}
   - {id: FR-4c68c6, at: 2026-12-23T08:01:37Z}
   - {id: FR-98ed18, at: 2026-12-23T08:01:39Z}
+  - {id: FR-3723a9, at: 2026-12-23T09:23:26Z, note: issue contract word cap per Decisions entry}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2214,3 +2215,8 @@ entries:
     tried: building an entry whose types extend Octokit
     stopped: the build refuses uninlined type packages, unseen by typecheck and lint; gave planning its own client type
     created: 2026-12-23T08:56:04Z
+  - id: FR-e3d3b6
+    subject: git stash show with paths
+    tried: git stash show -p stash@{0} -- <paths>
+    stopped: stash show takes no pathspec; printed the whole diff and read slices
+    created: 2026-12-23T09:23:21Z

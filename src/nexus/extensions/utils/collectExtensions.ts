@@ -37,6 +37,7 @@ interface SlotRecord<Extension extends ExtensionShape> {
   readonly policy: "list" | "bucket" | "hook";
   readonly stages: readonly string[] | undefined;
   readonly edges: boolean | EdgeDeclaration;
+  readonly nameScope: string | undefined;
   readonly validator: StandardSchemaV1 | undefined;
   readonly registered: Registered<Extension>[];
 }
@@ -208,9 +209,13 @@ function readSlot<Extension extends ExtensionShape>(
   findings: string[],
 ): SlotRecord<Extension> {
   if (declaration.kind === "hook" || declaration.cardinality === "one") {
-    if ("stages" in declaration || "edges" in declaration) {
+    if (
+      "stages" in declaration ||
+      "edges" in declaration ||
+      "nameScope" in declaration
+    ) {
       findings.push(
-        `Slot "${slot}" of ${owner.name} declares stages or edges, which only a list slot can`,
+        `Slot "${slot}" of ${owner.name} declares stages, edges or a name scope, which only a list slot can`,
       );
     }
 
@@ -220,12 +225,13 @@ function readSlot<Extension extends ExtensionShape>(
       policy: declaration.kind === "hook" ? "hook" : "bucket",
       stages: undefined,
       edges: false,
+      nameScope: undefined,
       validator: declaration.entry,
       registered: [],
     };
   }
 
-  const { stages, edges = false, entry } = declaration;
+  const { stages, edges = false, nameScope, entry } = declaration;
 
   for (const [index, stage] of (stages ?? []).entries()) {
     if (stages?.indexOf(stage) !== index) {
@@ -241,6 +247,7 @@ function readSlot<Extension extends ExtensionShape>(
     policy: "list",
     stages,
     edges,
+    nameScope,
     validator: entry,
     registered: [],
   };
@@ -341,7 +348,7 @@ function validateEntries<Extension extends ExtensionShape>(
 }
 
 function checkNames<Extension extends ExtensionShape>(
-  { slot, registered }: SlotRecord<Extension>,
+  { slot, nameScope, registered }: SlotRecord<Extension>,
   findings: string[],
 ): void {
   const firsts = new Map<string, Extension>();
@@ -353,13 +360,19 @@ function checkNames<Extension extends ExtensionShape>(
       continue;
     }
 
-    const first = firsts.get(entry.name);
+    const scope = nameScope === undefined
+      ? ""
+      : ` in ${nameScope} "${String(Reflect.get(entry, nameScope))}"`;
+
+    const scoped = `"${entry.name}"${scope}`;
+
+    const first = firsts.get(scoped);
 
     if (first === undefined) {
-      firsts.set(entry.name, extension);
+      firsts.set(scoped, extension);
     } else {
       findings.push(
-        `Slot "${slot}" has two entries named "${entry.name}", from ${first.name} and ${extension.name}`,
+        `Slot "${slot}" has two entries named ${scoped}, from ${first.name} and ${extension.name}`,
       );
     }
   }

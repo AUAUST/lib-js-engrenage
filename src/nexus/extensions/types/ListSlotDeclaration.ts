@@ -7,5 +7,10 @@ export interface ListSlotDeclaration {
   readonly cardinality?: "many";
   readonly stages?: readonly string[];
   readonly edges?: boolean | EdgeDeclaration;
+  /**
+   * Entry field within each value of which entry names are unique; unique across
+   * the slot without it.
+   */
+  readonly nameScope?: string;
   readonly entry?: StandardSchemaV1;
 }

@@ -8,18 +8,20 @@ import type {
 
 /**
  * The fragment sources of the given active extensions: metalbrain's data root,
- * then each extension's package root.
+ * then each other package root of the extensions.
  */
 export function createFragmentSources(
   extensions: readonly FragmentExtension[],
 ): FragmentSources {
+  const roots = [
+    resolveMetalbrainRoot(),
+    ...filterMap(extensions, ({ root }) => {
+      return root;
+    }),
+  ];
+
   return {
     extensions: new Set(pluck(extensions, "name")),
-    origins: [
-      resolveMetalbrainRoot(),
-      ...filterMap(extensions, ({ root }) => {
-        return root;
-      }),
-    ],
+    origins: [...new Map(roots.map((root) => [root.href, root])).values()],
   };
 }

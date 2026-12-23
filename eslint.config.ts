@@ -70,6 +70,7 @@ const boundaries = [
       "#foundation/thrown",
       "#metalbrain/facts",
       "#metalbrain/files",
+      "#metalbrain/instructions",
       "#metalbrain/records",
       "#metalbrain/workspace",
       "#types",

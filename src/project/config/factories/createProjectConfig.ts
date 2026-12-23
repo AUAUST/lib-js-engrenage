@@ -11,6 +11,8 @@ import { freeze, keys, values } from "@auaust/toolkit/object";
 
 import { collectLanguages } from "#batiment/languages";
 import { rootScope } from "#batiment/scopes/constants";
+import { engrenage } from "#constants";
+import { resolvePackageRoot } from "#foundation/data";
 import {
   createFilesystem,
   createFilesystemView,
@@ -66,9 +68,16 @@ export function createProjectConfig({
 
   const extensions = readExtensions(raw, source);
 
-  const builtinExtensions = toSorted(values(builtins), (left, right) => {
-    return left.name < right.name ? -1 : 1;
-  });
+  const builtinRoot = resolvePackageRoot(engrenage);
+
+  const builtinExtensions = map(
+    toSorted(values(builtins), (left, right) => {
+      return left.name < right.name ? -1 : 1;
+    }),
+    (extension): Extension => {
+      return { ...extension, root: builtinRoot };
+    },
+  );
 
   const registry = collectExtensions<Extension, ConfigResolver>(
     [...builtinExtensions, ...extensions],

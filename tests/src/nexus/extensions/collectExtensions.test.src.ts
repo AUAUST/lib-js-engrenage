@@ -482,6 +482,33 @@ describe("collectExtensions", () => {
       'Slot "targets" has two entries named "git", from first and second',
     ],
     [
+      "a duplicate entry name in one value of the slot's name scope",
+      [
+        {
+          name: "host",
+          owns: {
+            slots: {
+              targets: { stages: ["write", "check"], nameScope: "stage" },
+            },
+          },
+        },
+        {
+          name: "first",
+          contributes: {
+            targets: [
+              { stage: "write", name: "git" },
+              { stage: "check", name: "git" },
+            ],
+          },
+        },
+        {
+          name: "second",
+          contributes: { targets: [{ stage: "check", name: "git" }] },
+        },
+      ],
+      'Slot "targets" has two entries named "git" in stage "check", from first and second',
+    ],
+    [
       "a read produced only in a later stage",
       [
         {

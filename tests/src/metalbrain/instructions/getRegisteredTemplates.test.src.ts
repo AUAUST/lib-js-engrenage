@@ -1,8 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { createFragmentSources } from "#metalbrain/facts";
+import {
+  createFragmentSources,
+  resolveMetalbrainRoot,
+} from "#metalbrain/facts";
 import { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
 import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
+import { planningInstructions } from "#metalbrain/planning/constants";
 
 async function listTemplates(kind: "section" | "rule" | "skill") {
   const instructions = await createInstructionRegistry({
@@ -19,7 +23,9 @@ async function listTemplates(kind: "section" | "rule" | "skill") {
       outputLimit: 1,
       fragments: createFragmentSources([]),
     },
-    contributions: [],
+    contributions: planningInstructions.map((entry) => {
+      return { entry, origin: resolveMetalbrainRoot() };
+    }),
   });
 
   return getRegisteredTemplates(kind, { instructions });

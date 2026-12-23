@@ -7,7 +7,11 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 
 async function check(
   directory: string,
-  { body, readings }: { body: string; readings?: Record<string, string> },
+  {
+    body,
+    readings,
+    active = true,
+  }: { body: string; readings?: Record<string, string>; active?: boolean },
 ) {
   const entry = {
     kind: "skill",
@@ -20,7 +24,8 @@ async function check(
     "package.json": '{"type":"module"}',
     "engrenage.config.ts": `export default {
       agents: { preferred: ["claude"] },
-      extensions: [{ name: "fixture", root: new URL("./${directory}/", import.meta.url), contributes: { "agents.instructions": [${JSON.stringify(entry)}] } }],
+      ${active ? "" : "github: { planning: false },"}
+      extensions: [{ name: "fixture", ${active ? "" : 'when: { config: "github.planning" },'} root: new URL("./${directory}/", import.meta.url), contributes: { "agents.instructions": [${JSON.stringify(entry)}] } }],
     };`,
     [`${directory}/package.json`]: JSON.stringify({
       name: "@fixtures/instructions",
@@ -54,6 +59,12 @@ describe("checkReadings", () => {
     await expect(check(owned, { body: link })).rejects.toThrow(
       /skills\/guide\.md: skills\/guide\/steps: linked/u,
     );
+  });
+
+  test("passes the same entry while its extension is inactive", async () => {
+    await expect(
+      check(owned, { body: link, active: false }),
+    ).resolves.toBeUndefined();
   });
 
   test("passes the same entry in a dependency", async () => {

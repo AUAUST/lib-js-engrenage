@@ -3,7 +3,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { engrenage } from "#constants";
 import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
-import type { MetalbrainFacts, WordCapKind } from "#metalbrain/facts";
+import type { WordCapKind } from "#metalbrain/facts";
 import type { InstructionKind } from "#metalbrain/instructions/types";
 import type { Directory, File, Globs } from "#types";
 
@@ -151,11 +151,3 @@ export const instructionDirectories = freeze({
  * When an instruction's readers may read a document or rule beyond its body.
  */
 export const readNeeds = freeze(["always", "sessions", "condition"] as const);
-
-// @debt metalbrain names engrenage's planning extension; a planning fact in the manifest would free the condition from it
-/**
- * Whether the project plans on GitHub.
- */
-export function isPlanning({ fragments }: MetalbrainFacts): boolean {
-  return fragments.extensions.has("tools/metalbrain/planning");
-}

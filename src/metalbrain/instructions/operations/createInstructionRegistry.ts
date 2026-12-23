@@ -17,6 +17,7 @@ import type {
 import type { File } from "#types";
 
 interface ShippedFile {
+  readonly origin: string;
   readonly file: File;
   readonly specifier: string;
 }
@@ -46,7 +47,7 @@ async function listShipped(origins: readonly URL[]) {
       for (const found of files) {
         shipped.set(
           locate(origin, `${directory}/${basename(found.file, ".md")}`),
-          found,
+          { ...found, origin: origin.href },
         );
       }
     }
@@ -59,6 +60,7 @@ async function listShipped(origins: readonly URL[]) {
  * The instruction registry: the built-in entries, then the contributed ones, each
  * resolved to its Markdown body in the package shipping it and evaluated against
  * the facts, an agent sharing the body of an inactive skill being inactive too.
+ * An inactive contribution without a body is left out.
  *
  * @throws {Error} Two entries of a kind share a name, an entry's package ships no
  * body for it, an agent sharing a body declares `readings`, or a package ships
@@ -83,19 +85,22 @@ export async function createInstructionRegistry({
     readonly entry: InstructionEntry;
     readonly origin: URL;
     readonly contributed: boolean;
+    readonly applied: boolean;
   }[] = [
     ...builtInInstructions.map((entry) => {
       return {
         entry,
         origin: root,
         contributed: false,
+        applied: true,
       };
     }),
-    ...contributions.map(({ entry, origin }) => {
+    ...contributions.map(({ entry, origin, active = true }) => {
       return {
         entry,
         origin,
         contributed: true,
+        applied: active,
       };
     }),
   ];
@@ -105,10 +110,21 @@ export async function createInstructionRegistry({
     ...registered.map(({ origin }) => origin),
   ]);
 
+  const checkedOrigins = new Set(
+    [
+      ...facts.fragments.origins,
+      ...registered.flatMap(({ origin, applied }) => {
+        return applied ? [origin] : [];
+      }),
+    ].map(({ href }) => href),
+  );
+
   const inactiveSkills = new Set(
     registered
-      .filter(({ entry }) => {
-        return entry.kind === "skill" && entry.when?.(facts) === false;
+      .filter(({ entry, applied }) => {
+        return (
+          entry.kind === "skill" && !(applied && (entry.when?.(facts) ?? true))
+        );
       })
       .map(({ entry, origin }) => locate(origin, getBody(entry))),
   );
@@ -117,54 +133,75 @@ export async function createInstructionRegistry({
 
   const names = new Map<string, string>();
 
-  const registry = registered.map(({ entry, origin, contributed }) => {
-    const { kind, name } = entry;
+  const registry = registered.flatMap(
+    ({ entry, origin, contributed, applied }) => {
+      const { kind, name } = entry;
 
-    const first = names.get(`${kind} ${name}`);
+      const body = getBody(entry);
+      const location = locate(origin, body);
 
-    if (first !== undefined) {
-      throw new Error(
-        `Agent ${kind} "${name}" is registered twice: by ${first} and ${origin.href}`,
-      );
-    }
+      const found = shipped.get(location);
 
-    names.set(`${kind} ${name}`, origin.href);
+      if (!applied) {
+        if (found === undefined) {
+          return [];
+        }
 
-    if (
-      kind === "agent" &&
-      entry.body !== undefined &&
-      entry.readings !== undefined
-    ) {
-      throw new Error(
-        `Agent "${name}" takes the readings of the entry whose body it shares and declares none`,
-      );
-    }
+        registeredBodies.add(location);
 
-    const body = getBody(entry);
-    const location = locate(origin, body);
+        return {
+          entry,
+          source: found.file,
+          reference: found.specifier,
+          origin,
+          active: false,
+          contributed,
+        };
+      }
 
-    const found = shipped.get(location);
+      const first = names.get(`${kind} ${name}`);
 
-    if (found === undefined) {
-      throw new Error(
-        `Agent ${kind} "${name}" has no ./${metalbrain}/${body}.md export in ${origin.href}`,
-      );
-    }
+      if (first !== undefined) {
+        throw new Error(
+          `Agent ${kind} "${name}" is registered twice: by ${first} and ${origin.href}`,
+        );
+      }
 
-    registeredBodies.add(location);
+      names.set(`${kind} ${name}`, origin.href);
 
-    return {
-      entry,
-      source: found.file,
-      reference: found.specifier,
-      origin,
-      active: !inactiveSkills.has(location) && (entry.when?.(facts) ?? true),
-      contributed,
-    };
-  });
+      if (
+        kind === "agent" &&
+        entry.body !== undefined &&
+        entry.readings !== undefined
+      ) {
+        throw new Error(
+          `Agent "${name}" takes the readings of the entry whose body it shares and declares none`,
+        );
+      }
+
+      if (found === undefined) {
+        throw new Error(
+          `Agent ${kind} "${name}" has no ./${metalbrain}/${body}.md export in ${origin.href}`,
+        );
+      }
+
+      registeredBodies.add(location);
+
+      return {
+        entry,
+        source: found.file,
+        reference: found.specifier,
+        origin,
+        active: !inactiveSkills.has(location) && (entry.when?.(facts) ?? true),
+        contributed,
+      };
+    },
+  );
 
   const unregistered = [...shipped]
-    .filter(([location]) => !registeredBodies.has(location))
+    .filter(([location, { origin }]) => {
+      return checkedOrigins.has(origin) && !registeredBodies.has(location);
+    })
     .map(([, { specifier }]) => specifier);
 
   if (unregistered.length > 0) {

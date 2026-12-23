@@ -154,8 +154,10 @@ export async function findReadingViolations({
     entry,
     source,
     reference,
+    active,
   }: RegisteredInstruction): Promise<readonly string[]> {
     if (
+      !active ||
       (entry.kind === "agent" && entry.body !== undefined) ||
       !(await isOwned(source))
     ) {

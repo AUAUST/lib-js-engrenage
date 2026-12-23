@@ -48,7 +48,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
 │  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.
 │  │  └─ lookup  Find a log kind by name from its declaration alone, so command declarations read the kinds without loading the record core.
-│  ├─ planning*{issues/{api contract drafts host reads writes} options}  Plan work as GitHub issues: the planning sheet, the options it acts on, and the namespace reading, checking and writing issues.
+│  ├─ planning*{issues/{api contract drafts host reads writes} options}  Plan work as GitHub issues: the planning sheet, the instructions of planning agents, the options it acts on, and the namespace reading, checking and writing issues.
 │  │  ├─ issues/  host < api < contract < reads < writes < drafts  GitHub issues: what planning needs from its host, API access, the issue contract, issue reads, direct writes and local drafts.
 │  │  │  ├─ api  Reach GitHub's API: token, repositories and requests.
 │  │  │  ├─ contract  Parse, fetch and check issues against the issue contract, including direct `gh` issue reads and writes.

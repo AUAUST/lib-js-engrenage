@@ -1,14 +1,9 @@
-import { pathToFileURL } from "node:url";
-
 import { engrenage } from "#constants";
-import { resolveDataFile } from "#foundation/data";
+import { resolvePackageRoot } from "#foundation/data";
 
 /**
  * The root of the package shipping metalbrain's own instruction fragments.
  */
 export function resolveMetalbrainRoot(): URL {
-  return new URL(
-    ".",
-    pathToFileURL(resolveDataFile(`${engrenage}/package.json`)),
-  );
+  return resolvePackageRoot(engrenage);
 }

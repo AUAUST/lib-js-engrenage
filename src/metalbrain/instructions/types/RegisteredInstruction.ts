@@ -21,7 +21,7 @@ export interface RegisteredInstruction<
    */
   readonly origin: URL;
   /**
-   * Whether the entry's condition holds.
+   * Whether the entry applies to the project.
    */
   readonly active: boolean;
   /**

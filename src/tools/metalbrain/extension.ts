@@ -27,10 +27,19 @@ export default {
   name: "tools/metalbrain",
   owns: {
     slots: {
-      "agents.runtimes": { entry: agentRuntimeEntry },
-      "agents.instructions": { entry: instructionEntry },
-      "agents.fillers": { entry: agentLoaderEntry },
-      "agents.rules": { entry: agentLoaderEntry },
+      "agents.runtimes": {
+        entry: agentRuntimeEntry,
+      },
+      "agents.instructions": {
+        nameScope: "kind",
+        entry: instructionEntry,
+      },
+      "agents.fillers": {
+        entry: agentLoaderEntry,
+      },
+      "agents.rules": {
+        entry: agentLoaderEntry,
+      },
     },
     keys: {
       agents: {

@@ -1,4 +1,4 @@
 {
   "specifier": "future/metalbrain/planning",
-  "purpose": "Plan work as GitHub issues: the planning sheet, the options it acts on, and the namespace reading, checking and writing issues."
+  "purpose": "Plan work as GitHub issues: the planning sheet, the instructions of planning agents, the options it acts on, and the namespace reading, checking and writing issues."
 }

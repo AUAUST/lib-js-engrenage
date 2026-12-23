@@ -7,4 +7,9 @@ import type { InstructionEntry } from "#metalbrain/instructions/ports";
 export interface ContributedInstruction {
   readonly entry: InstructionEntry;
   readonly origin: URL;
+  /**
+   * Whether the host applies the entry to the project, `true` without it; an
+   * inactive entry stays registered, installed nowhere.
+   */
+  readonly active?: boolean;
 }

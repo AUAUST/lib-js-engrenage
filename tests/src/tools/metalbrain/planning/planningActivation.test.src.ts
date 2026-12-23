@@ -2,8 +2,12 @@ import { describe, expect, test } from "vitest";
 
 import { defined } from "@auaust/toolkit/object";
 
+import { resolveMetalbrainRoot } from "#metalbrain/facts";
+import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncGeneratedRules } from "#tools/metalbrain";
@@ -49,9 +53,9 @@ async function describePlanning(config: ReturnType<typeof createConfig>) {
 
   await syncGeneratedRules(config);
 
-  const skills = await getSkillDefinitions({
-    instructions: await loadInstructionRegistry(config),
-  });
+  const instructions = await loadInstructionRegistry(config);
+
+  const skills = await getSkillDefinitions({ instructions });
 
   return {
     snapshot: resources.get("state.github") !== undefined,
@@ -64,6 +68,12 @@ async function describePlanning(config: ReturnType<typeof createConfig>) {
         return ["planning", "walking", "merging"].includes(name);
       })
       .toSorted(),
+    agents: getAgentDefinitions(instructions)
+      .map(({ entry }) => entry.name)
+      .filter((name) => {
+        return ["planner", "consultant", "merger"].includes(name);
+      })
+      .toSorted(),
   };
 }
 
@@ -71,12 +81,14 @@ const off = {
   snapshot: false,
   sheet: false,
   skills: [],
+  agents: [],
 };
 
 const on = {
   snapshot: true,
   sheet: true,
   skills: ["merging", "planning", "walking"],
+  agents: ["consultant", "merger", "planner"],
 };
 
 describe("GitHub planning activation", () => {
@@ -98,6 +110,71 @@ describe("GitHub planning activation", () => {
         createConfig({ repository: "github:o/app", planning: false }),
       ),
     ).toEqual(off);
+  });
+
+  test("a sync without planning removes its rules and installs none of its agents", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{"name":"app","type":"module"}',
+      "engrenage.config.ts": "export default { agents: { preferred: ['claude'] }, github: { planning: false } };",
+      "AGENTS.md": "Instructions\n",
+      ".claude/rules/issue-drafts.md": "<!-- @reference @auaust/engrenage/metalbrain/rules/issue-drafts.md -->\n<!-- @end -->\n",
+    });
+
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
+
+    expect(await runSync(config, { names: ["agents", "readings"] })).toEqual(
+      [],
+    );
+
+    const installed = await config.context.filesystem.glob([".claude/**"]);
+
+    expect(
+      installed.filter((file) => {
+        return /planning|issue-drafts|planner|consultant|merger/u.test(file);
+      }),
+    ).toEqual([]);
+  });
+
+  test("an inactive extension's instructions may repeat a built-in's name or lack a body", async () => {
+    const config = createConfig({
+      planning: false,
+      extensions: [
+        {
+          name: "inactive",
+          root: resolveMetalbrainRoot(),
+          when: {
+            config: "github.planning",
+          },
+          contributes: {
+            "agents.instructions": [
+              {
+                kind: "rule",
+                name: "git",
+                category: "fixture",
+              },
+              {
+                kind: "rule",
+                name: "absent",
+                category: "fixture",
+              },
+            ],
+          },
+        },
+      ],
+    });
+
+    const instructions = await loadInstructionRegistry(config);
+
+    expect(
+      instructions
+        .filter(({ entry }) => ["git", "absent"].includes(entry.name))
+        .map(({ entry, active }) => [entry.name, active]),
+    ).toEqual([
+      ["git", true],
+      ["git", false],
+    ]);
   });
 
   test("names github.planning when an extension requires inactive planning", async () => {

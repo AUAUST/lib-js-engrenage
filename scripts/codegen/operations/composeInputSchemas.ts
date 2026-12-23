@@ -11,12 +11,12 @@ import * as builtins from "#workflows/builtins/entry.ts";
 export async function composeInputSchemas(
   config: LoadedConfig,
 ): Promise<Record<string, ConfigSchema>> {
-  const owners = new Set<unknown>(values(builtins));
+  const owners = new Set(values(builtins).map(({ name }) => name));
 
   const declared = await Promise.all(
     config.context.registry
       .list("keys")
-      .filter(({ owner }) => owners.has(owner))
+      .filter(({ owner }) => owners.has(owner.name))
       .map(async ({ key, declaration: keyDeclaration }) => {
         const { input } = keyDeclaration;
 

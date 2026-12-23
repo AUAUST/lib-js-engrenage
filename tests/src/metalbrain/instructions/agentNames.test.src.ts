@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
+import { planningInstructions } from "#metalbrain/planning/constants";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
 
@@ -21,14 +22,14 @@ function read(file: string) {
 
 function listDefinedAgents() {
   return new Set<string>(
-    builtInInstructions
+    [...builtInInstructions, ...planningInstructions]
       .filter(({ kind }) => kind === "agent")
       .map(({ name }) => name),
   );
 }
 
 describe("agent names", () => {
-  test("every agent an instruction source names is a built-in agent", () => {
+  test("every agent an instruction source names is registered", () => {
     const agents = listDefinedAgents();
 
     const sources = globSync(["data/metalbrain/**/*.md", "AGENTS.md"], {

@@ -2,7 +2,6 @@ import { freeze } from "@auaust/toolkit/object";
 
 import { builtInAgents } from "#metalbrain/instructions/builtins/agents/constants";
 import { builtInSkills } from "#metalbrain/instructions/builtins/skills/constants";
-import { isPlanning } from "#metalbrain/instructions/constants";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 
 // @debt fixed globs name the languages engrenage tools serve, missing code in another and loading on files outside every environment; the project map's environment paths would select it exactly, which needs facts-based rule paths
@@ -119,13 +118,6 @@ export const builtInInstructions = freeze([
   },
   {
     kind: "rule",
-    name: "github",
-    category: "workflow",
-    default: true,
-    when: isPlanning,
-  },
-  {
-    kind: "rule",
     name: "word-caps",
     category: "workflow",
     default: true,
@@ -140,14 +132,6 @@ export const builtInInstructions = freeze([
     readings: {
       "rules/issue-drafts": "condition",
     },
-  },
-  {
-    kind: "rule",
-    name: "issue-drafts",
-    category: "workflow",
-    default: true,
-    paths: [".ai/issues/**"],
-    when: isPlanning,
   },
   {
     kind: "rule",

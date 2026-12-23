@@ -1,9 +1,12 @@
-import { planningSheetRule } from "#tools/metalbrain/planning/constants";
+import {
+  planningInstructions,
+  planningSheetRule,
+} from "#tools/metalbrain/planning/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the GitHub snapshot and generates the planning sheet rule while
- * `github.planning` is `true`.
+ * Owns the GitHub snapshot, generates the planning sheet rule and contributes
+ * planning's instructions while `github.planning` is `true`.
  */
 export default {
   name: "tools/metalbrain/planning",
@@ -26,6 +29,7 @@ export default {
     },
   },
   contributes: {
+    "agents.instructions": planningInstructions,
     "agents.fillers": [
       {
         name: planningSheetRule,
