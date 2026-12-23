@@ -6,13 +6,13 @@ import {
   pipe,
   readonly,
   record,
-  strictObject,
   string,
 } from "valibot";
 
+import { closedObjectSchema } from "#foundation/options";
 import { pluginNames } from "#tools/tsdown/constants";
 
-export const optionsSchema = strictObject({
+export const optionsSchema = closedObjectSchema({
   bundle: optional(pipe(array(string()), readonly())),
   plugins: optional(record(picklist(pluginNames), boolean()), {}),
 });

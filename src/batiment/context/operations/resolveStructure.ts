@@ -20,6 +20,7 @@ import {
   type TestsContext,
 } from "#batiment/structure";
 import { projectRoot } from "#batiment/structure/constants";
+import { getOptionKey, type OptionPath } from "#foundation/options";
 import type { EnvironmentPlacements } from "#batiment/environments";
 import type { ReadableFilesystem } from "#batiment/files";
 import type { StructureDiagnostic } from "#batiment/report";
@@ -89,7 +90,7 @@ async function resolveNamespace({
   function merge(
     declarations: DeclaredStructure,
     located: readonly StructureMetadata[],
-    paths: Readonly<Record<Directory, string>> = optionPaths,
+    paths: Readonly<Record<Directory, OptionPath>> = optionPaths,
   ) {
     const merged = mergeStructureMetadata({
       namespaceName: name,
@@ -128,8 +129,12 @@ async function resolveNamespace({
         placements,
         declaration: rootDeclaration,
         configOf(field) {
-          const path = `${optionPaths[namespaceRoot] ?? namespaceRoot}.${field}`;
-          const origin = origins.get(path);
+          const path = [
+            ...(optionPaths[namespaceRoot] ?? [namespaceRoot]),
+            field,
+          ];
+
+          const origin = origins.get(getOptionKey(path));
 
           return freeze(
             object.defined({

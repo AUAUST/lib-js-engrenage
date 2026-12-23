@@ -70,6 +70,7 @@ export function declareRoleContractEntries<Nested>(
       optional: { value: undefined },
     }),
     exports: declare(roleExportsSchema, {
+      merge: { kind: "tree" },
       description: [
         "Export style of its TypeScript and JavaScript modules, for runtime values and types apart: `named-match` exports only the file's name and needs it exported, `named` takes named exports, `default` one default export and no named value, `none` no export of the kind.",
         "A string sets both: `named-match` and `named` each axis, `default` the values with no type export. `typeOnly` sets `values` to `none` and accepts no other.",
@@ -119,6 +120,7 @@ export function declareRoleContractEntries<Nested>(
       optional: { value: undefined },
     }),
     effects: declare(effectCeilingsSchema, {
+      merge: { kind: "tree" },
       description: [
         "The effect ceilings of the role, each a name of `structure.effects.levels`: `{ evaluation, invocation }`, what its modules may do while they evaluate and once what they export is invoked, or a single level setting both; an unset ceiling leaves that position unranked.",
         "A module of a role with an invocation ceiling imports at runtime only bindings declared in roles of that invocation level or purer, and external modules ranked likewise; a role without one imports anything and is imported at runtime only by such roles. Type-only imports are exempt.",
@@ -150,6 +152,7 @@ export function declareRoleContractEntries<Nested>(
       optional: describedDefault(roleContractDefaults.docs),
     }),
     rules: declare(roleRulesSchema, {
+      merge: { kind: "tree" },
       description: [
         "ESLint rules applied to the role's files only, never to the files of its nested roles.",
         "Each value is a rule entry for a rule already registered; `defineEslintConfig`'s `roleRules` option gives a role its rule modules.",

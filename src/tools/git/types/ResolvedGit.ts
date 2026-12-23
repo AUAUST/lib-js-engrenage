@@ -1,5 +1,5 @@
 import type { Filesystem } from "#foundation/filesystem";
-import type { ListOption } from "#foundation/options";
+import type { ManagedListOption } from "#foundation/options";
 import type { Directory, File, Files, Glob, Globs } from "#types";
 
 /**
@@ -10,7 +10,7 @@ import type { Directory, File, Files, Glob, Globs } from "#types";
 export interface ResolvedGit {
   readonly local: {
     readonly gitignore: boolean;
-    readonly files: ListOption<Glob> | undefined;
+    readonly files: ManagedListOption<Glob> | undefined;
   };
   readonly gitignore: Promise<File | undefined>;
   readonly ignoreFiles: Promise<Files>;

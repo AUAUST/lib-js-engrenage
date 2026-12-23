@@ -1,12 +1,4 @@
-import {
-  array,
-  boolean,
-  lazy,
-  picklist,
-  string,
-  union,
-  type GenericSchema,
-} from "valibot";
+import { array, boolean, picklist, string, union } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
 
@@ -21,6 +13,7 @@ import {
   declare,
   declareObject,
   declareRecord,
+  declareReference,
   unset,
   type Declaration,
 } from "#foundation/options";
@@ -31,24 +24,13 @@ import type {
 
 type NodeDeclaration<Output> = Declaration<unknown, Output, unknown>;
 
-function refer<Output>(
-  target: () => NodeDeclaration<Output>,
-): NodeDeclaration<Output> {
-  function resolve(input: unknown, context: unknown, path: string): Output {
-    return target().resolve(input, context, path);
-  }
-
-  return freeze({
-    schema: lazy((): GenericSchema => target().schema),
-    resolve,
-  });
-}
-
 function declareChildren() {
   return {
     namespaces: declareRecord(
       structureKeySchema,
-      refer((): NodeDeclaration<NamespaceDeclaration> => namespaceNode),
+      declareReference((): NodeDeclaration<NamespaceDeclaration> => {
+        return namespaceNode;
+      }),
       {
         description: "Namespaces inside this node, keyed by directory name relative to it.",
         optional: {
@@ -58,7 +40,7 @@ function declareChildren() {
     ),
     domains: declareRecord(
       structureKeySchema,
-      refer((): NodeDeclaration<DomainDeclaration> => domainNode),
+      declareReference((): NodeDeclaration<DomainDeclaration> => domainNode),
       {
         description: [
           "Domains inside this node, keyed by directory name or one-segment glob relative to it.",
@@ -99,6 +81,7 @@ const domainFields = freeze({
     optional: { value: undefined },
   }),
   exports: declare(domainExportsSchema, {
+    merge: { kind: "tree" },
     description: "Extra package exports of a public domain, each subpath under the domain's specifier mapped to its file, relative to the domain's directory.",
     optional: { value: undefined },
   }),
@@ -179,6 +162,7 @@ const nodes = freeze({
         "its config `kind` at the root, its directory name in a workspace; ignored below a top-level namespace",
       ),
       imports: declare(namespaceImportsSchema, {
+        merge: { kind: "tree" },
         description: [
           "Top-level namespaces of the same scope the top-level namespace imports besides its kind's `imports`, by name, with a relation: `whole` any file, `surface` only a domain's `index`, `entry` and public roles.",
           "A relation stronger than its kind's replaces it; the target kind's `inward` caps it, and a sealed target is reported and ignored.",

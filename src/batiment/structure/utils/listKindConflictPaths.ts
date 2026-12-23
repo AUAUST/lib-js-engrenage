@@ -1,30 +1,34 @@
 import { entries, hasOwn, keys } from "@auaust/toolkit/object";
 
 import type { DomainDeclaration, NamespaceDeclaration } from "#batiment/scopes";
+import type { OptionPath } from "#foundation/options";
 
 export function listKindConflictPaths({
   root,
   structure,
 }: {
-  root: string;
+  root: OptionPath;
   structure: NamespaceDeclaration;
-}): string[] {
+}): OptionPath[] {
   function visit(
     node: NamespaceDeclaration | DomainDeclaration,
-    option: string,
-  ): string[] {
+    option: OptionPath,
+  ): OptionPath[] {
     const conflicts = keys(node.namespaces)
       .filter((name) => hasOwn(node.domains, name))
       .flatMap((name) => {
-        return [`${option}.namespaces.${name}`, `${option}.domains.${name}`];
+        return [
+          [...option, "namespaces", name],
+          [...option, "domains", name],
+        ];
       });
 
     const namespaces = entries(node.namespaces).flatMap(([name, child]) => {
-      return visit(child, `${option}.namespaces.${name}`);
+      return visit(child, [...option, "namespaces", name]);
     });
 
     const domains = entries(node.domains).flatMap(([name, child]) => {
-      return visit(child, `${option}.domains.${name}`);
+      return visit(child, [...option, "domains", name]);
     });
 
     return [...conflicts, ...namespaces, ...domains];

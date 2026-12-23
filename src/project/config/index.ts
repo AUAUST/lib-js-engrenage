@@ -33,7 +33,6 @@ export { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
 export { createResourceIgnores } from "#project/config/utils/createResourceIgnores.ts";
 export { explainInactive } from "#project/config/utils/explainInactive.ts";
 export { flattenExtensions } from "#project/config/utils/flattenExtensions.ts";
-export { flattenInput } from "#project/config/utils/flattenInput.ts";
 export { isDeclaration } from "#project/config/utils/isDeclaration.ts";
 export { isDefinition } from "#project/config/utils/isDefinition.ts";
 export { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";

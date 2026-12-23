@@ -6,6 +6,11 @@ import {
   listKindConflictPaths,
 } from "#batiment/structure";
 import {
+  getOptionKey,
+  type OptionPath,
+  type ValueOrigin,
+} from "#foundation/options";
+import {
   listEnvironmentEntries,
   readEnvironmentOptions,
   readScopeNamespaces,
@@ -14,6 +19,7 @@ import {
 } from "#project/environments";
 import { readDirectoryRoles } from "#project/structure/operations/readDirectoryRoles.ts";
 import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles.ts";
+import { readRegistrations } from "#project/structure/operations/readRegistrations.ts";
 import { readStructureOption } from "#project/structure/operations/readStructureOption.ts";
 import type {
   ContextPort,
@@ -25,9 +31,6 @@ import type {
   ScopeRegistry,
   WorkspaceExpectation,
 } from "#batiment/context";
-import type { EnvironmentRegistration } from "#batiment/environments";
-import type { OptionSource } from "#batiment/report";
-import type { ValueOrigin } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
 import type { Directory } from "#types";
 
@@ -37,7 +40,7 @@ async function readPlacement(
 ): Promise<NamespacePlacement> {
   const { key, option } = await readEnvironmentOptions(config, name);
 
-  const path = `${name}.kind`;
+  const path = [name, "kind"];
 
   return freeze({
     name,
@@ -57,60 +60,6 @@ async function readPlacement(
   });
 }
 
-/**
- * Finds the option the registration's `dirs` come from: its `environments` entry
- * when a layer sets it, else a built-in's options.
- */
-async function readDirsSource(
-  config: ConfigResolver,
-  name: string,
-  builtIn: boolean,
-): Promise<OptionSource> {
-  const path = `environments.${name}.dirs`;
-
-  const origin = await config.origin("environments", path);
-
-  if (origin.layer !== "declaration" || !builtIn) {
-    return freeze({
-      key: "environments",
-      path,
-      origin,
-    });
-  }
-
-  const { key } = await readEnvironmentOptions(config, name);
-
-  const option = `${name}.dirs`;
-
-  return freeze({
-    key,
-    path: option,
-    origin: await config.origin(key, option),
-  });
-}
-
-async function readRegistrations(
-  config: ConfigResolver,
-  entries: readonly ContributedEnvironmentEntry[],
-): Promise<readonly EnvironmentRegistration[]> {
-  const registrations = await config.resolve("environments");
-
-  const builtIns = new Set(entries.map(({ entry }) => entry.name));
-
-  return freeze(
-    await Promise.all(
-      registrations.map(async (registration) => {
-        const { name } = registration;
-
-        return freeze({
-          ...registration,
-          dirsSource: await readDirsSource(config, name, builtIns.has(name)),
-        });
-      }),
-    ),
-  );
-}
-
 async function readWorkspaceExpectations(
   config: ConfigResolver,
 ): Promise<readonly WorkspaceExpectation[]> {
@@ -128,14 +77,13 @@ async function readWorkspaceExpectations(
             return;
           }
 
-          const path = `workspaces.globs.${glob}.${field}`;
+          const path = ["workspaces", "globs", glob, field];
 
           return freeze({
             value,
             config: freeze({
               key: "workspaces.options",
               path,
-              // @debt the origin path splits on dots, so a glob holding one resolves another path's origin
               origin: await config.origin("workspaces.options", path),
             }),
           });
@@ -161,13 +109,11 @@ async function readWorkspaceExpectations(
 async function readOrigins(
   config: ConfigResolver,
   key: string,
-  paths: readonly string[],
+  paths: readonly OptionPath[],
 ): Promise<ReadonlyMap<string, ValueOrigin>> {
-  const unique = [...new Set(paths)];
-
   const origins = await Promise.all(
-    unique.map(async (path) => {
-      return [path, await config.origin(key, path)] as const;
+    paths.map(async (path) => {
+      return [getOptionKey(path), await config.origin(key, path)] as const;
     }),
   );
 
@@ -196,7 +142,7 @@ async function readNamespaceDeclarations(
     };
   }
 
-  const root = `${name}.structure`;
+  const root = [name, "structure"];
 
   const kindOrigins = await readOrigins(
     config,
@@ -245,7 +191,7 @@ async function readStatement(
     return;
   }
 
-  const path = `environments.${name}.${field}`;
+  const path = ["environments", name, field];
 
   return freeze({
     value,
@@ -291,7 +237,7 @@ async function readRegisteredPlacements(
         return;
       }
 
-      const path = `environments.${name}.preset`;
+      const path = ["environments", name, "preset"];
 
       return freeze(
         defined({

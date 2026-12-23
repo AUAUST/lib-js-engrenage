@@ -37,6 +37,7 @@ export function declareList<Item extends string, Context = unknown>(
 > {
   return declare(listOptionSchema(item), {
     ...options,
+    merge: { kind: "list" },
     adjust(input, fallback, context: Context & WarningContext, path) {
       return resolveListOption(input, fallback, path, context.reporter);
     },

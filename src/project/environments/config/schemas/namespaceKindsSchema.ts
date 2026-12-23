@@ -15,6 +15,7 @@ export const namespaceKindsSchema = declareRecord(
   declareObject(
     {
       imports: declare(namespaceKindFields.imports.wrapped, {
+        merge: { kind: "tree" },
         description: "The kinds whose namespaces in the same scope the kind's namespaces import, by relation, replacing the contributed kind's: `whole` any file, `surface` only a domain's `index`, `entry` and public roles.",
         optional: keepContributed,
       }),

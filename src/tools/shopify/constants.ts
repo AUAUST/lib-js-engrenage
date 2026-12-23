@@ -5,9 +5,7 @@ export { typescript } from "#constants";
 
 export const extensionsGlob = "extensions/*" satisfies Glob;
 
-export const extensionsWorkspaceKey = `workspaces.globs.${extensionsGlob}`;
-
-export const extensionsEnvironmentKey = `${extensionsWorkspaceKey}.environments.shopify-extensions`;
+export const extensionsEnvironment = "shopify-extensions";
 
 export const extensionTypesFile = "shopify.d.ts" satisfies File;
 

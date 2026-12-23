@@ -17,6 +17,7 @@ import {
   type NamespaceKind,
 } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
+import { renderOptionPath } from "#foundation/options";
 import type { ContextPort } from "#batiment/context/ports";
 import type {
   ContextDiscovery,
@@ -77,7 +78,7 @@ function resolveConfiguredKind(
 
   if (resolved === undefined) {
     throw new Error(
-      `The top-level namespace ${name} names the namespace kind "${kind.value}" in ${kind.config.path}, which no active extension contributes`,
+      `The top-level namespace ${name} names the namespace kind "${kind.value}" in ${renderOptionPath(kind.config.path)}, which no active extension contributes`,
     );
   }
 

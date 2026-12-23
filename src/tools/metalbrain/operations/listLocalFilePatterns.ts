@@ -21,7 +21,7 @@ export async function listLocalFilePatterns(
     ? await readIgnorePatterns(config.context.filesystem, file)
     : [];
 
-  return resolveListOption(
+  const patterns = resolveListOption(
     git.local.files,
     () => {
       return deduplicate([
@@ -34,4 +34,6 @@ export async function listLocalFilePatterns(
     "git.local.files",
     config.context.reporter,
   );
+
+  return patterns === false ? [] : patterns;
 }

@@ -19,6 +19,7 @@ import {
 
 import { record } from "@auaust/toolkit/object";
 
+import { closedObjectSchema } from "#foundation/options";
 import { parseWorkReference } from "#foundation/references";
 import {
   findContractMeaning,
@@ -80,7 +81,7 @@ const referenceSchema = pipe(
   }, "write a reference to an issue, such as `123`, `<repo>.123` or `<owner>/<repo>#123`, or to a draft, such as `new-<slug>`"),
 );
 
-const roadmapEntrySchema = strictObject({
+const roadmapEntrySchema = closedObjectSchema({
   ref: referenceSchema,
   gist: filled("write the gist of the Roadmap entry"),
   sections: array(string()),

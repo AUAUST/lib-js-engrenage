@@ -14,6 +14,7 @@ import {
 } from "#batiment/environments";
 import { createScopeFinder, type DiscoveredWorkspace } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
+import { renderOptionPath } from "#foundation/options";
 import type {
   DiscoveredScope,
   EnvironmentDiscovery,
@@ -40,7 +41,7 @@ function assertOwnPlacements(
 
       if (nested !== undefined) {
         throw new Error(
-          `The environment ${registration.name} of ${scope === rootScope ? "the root" : `the workspace ${scope}`} is placed on ${dir} by ${registration.dirsSource?.path ?? "its dirs"}, inside the workspace ${nested.dir}: register it in ${nested.file}`,
+          `The environment ${registration.name} of ${scope === rootScope ? "the root" : `the workspace ${scope}`} is placed on ${dir} by ${registration.dirsSource === undefined ? "its dirs" : renderOptionPath(registration.dirsSource.path)}, inside the workspace ${nested.dir}: register it in ${nested.file}`,
         );
       }
     }

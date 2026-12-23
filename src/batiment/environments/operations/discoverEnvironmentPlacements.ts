@@ -1,9 +1,10 @@
 import { Minimatch } from "minimatch";
 
-import { freeze, record } from "@auaust/toolkit/object";
+import { freeze, getOwn, record } from "@auaust/toolkit/object";
 
 import { findDirectories, type ReadableFilesystem } from "#batiment/files";
 import { createScopeFinder } from "#batiment/scopes";
+import { renderOptionPath } from "#foundation/options";
 import type {
   DiscoveredEnvironment,
   EnvironmentPlacements,
@@ -14,22 +15,34 @@ import type { Directories, Directory, File, Globs } from "#types";
 
 async function expandDirectories(
   dirs: Directories,
+  patterns: Directories,
   ignored: Globs,
   filesystem: ReadableFilesystem,
-): Promise<Directories> {
+): Promise<readonly { readonly dir: Directory; readonly pattern: string }[]> {
   const expanded = await Promise.all(
-    dirs.map(async (dir) => {
+    dirs.map(async (dir, index) => {
+      const pattern = patterns[index] ?? dir;
+
       if (!new Minimatch(dir).hasMagic()) {
-        return [dir];
+        return [{ dir, pattern }];
       }
 
       const matched = await filesystem.glob(dir, { exclude: ignored });
 
-      return findDirectories(filesystem, matched);
+      const found = await findDirectories(filesystem, matched);
+
+      return found.map((each) => {
+        return { dir: each, pattern };
+      });
     }),
   );
 
   return expanded.flat();
+}
+
+interface PlacedDirectory {
+  readonly registration: RegisteredEnvironment["registration"];
+  readonly pattern: string;
 }
 
 function createConflict(
@@ -59,7 +72,7 @@ function placeMetafiles({
   registered: readonly RegisteredEnvironment[];
   findScope(path: string): Directory;
   dirs: Map<Directory, string>;
-  sources: ReadonlyMap<Directory, RegisteredEnvironment>;
+  sources: ReadonlyMap<Directory, PlacedDirectory>;
   diagnostics: StructureDiagnostic[];
 }): void {
   for (const { dir, file, environment } of metafiles) {
@@ -85,14 +98,22 @@ function placeMetafiles({
       continue;
     }
 
-    const config = sources.get(dir)?.registration.dirsSource;
+    const placed = sources.get(dir);
+    const option = placed?.registration.dirsSource;
 
-    if (config?.origin?.layer === "input") {
+    const origin = getOwn(
+      placed?.registration.dirOrigins ?? {},
+      placed?.pattern ?? dir,
+    );
+
+    if (option !== undefined && origin?.layer === "input") {
+      const config = freeze({ ...option, origin });
+
       diagnostics.push(
         freeze({
           severity: "error",
           code: "config-metafile-conflict",
-          message: `${dir} is placed by both ${config.path} and ${file}; keeping the placement of ${file}`,
+          message: `${dir} is placed by both ${renderOptionPath(config.path)} and ${file}; keeping the placement of ${file}`,
           path: dir,
           files: freeze([file]),
           config,
@@ -129,10 +150,15 @@ export async function discoverEnvironmentPlacements({
   const findScope = createScopeFinder(scopes);
 
   const expanded = await Promise.all(
-    registered.map(async ({ scope, dirs }) => {
-      const matched = await expandDirectories(dirs, ignored, filesystem);
+    registered.map(async ({ scope, dirs, registration }) => {
+      const matched = await expandDirectories(
+        dirs,
+        registration.dirs,
+        ignored,
+        filesystem,
+      );
 
-      return matched.filter((dir) => findScope(dir) === scope);
+      return matched.filter(({ dir }) => findScope(dir) === scope);
     }),
   );
 
@@ -147,20 +173,20 @@ export async function discoverEnvironmentPlacements({
   );
 
   const dirs = new Map<Directory, string>();
-  const sources = new Map<Directory, RegisteredEnvironment>();
+  const sources = new Map<Directory, PlacedDirectory>();
   const files = new Map<File, string>();
   const diagnostics: StructureDiagnostic[] = [];
 
   for (const [index, environment] of registered.entries()) {
     const { name } = environment.registration;
 
-    for (const dir of expanded[index] ?? []) {
+    for (const { dir, pattern } of expanded[index] ?? []) {
       const kept = dirs.get(dir);
 
       if (kept === undefined) {
         dirs.set(dir, name);
 
-        sources.set(dir, environment);
+        sources.set(dir, { registration: environment.registration, pattern });
       } else if (kept !== name) {
         diagnostics.push(createConflict("directory", dir, kept, name));
       }

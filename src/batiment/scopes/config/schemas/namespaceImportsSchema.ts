@@ -1,14 +1,7 @@
-import {
-  array,
-  minLength,
-  pipe,
-  record,
-  strictObject,
-  string,
-  union,
-} from "valibot";
+import { array, minLength, pipe, record, string, union } from "valibot";
 
 import { namespaceKindFields } from "#batiment/scopes/constants";
+import { closedObjectSchema } from "#foundation/options";
 
 const relationSchema = namespaceKindFields.imports.wrapped.value;
 
@@ -16,7 +9,7 @@ export const namespaceImportsSchema = record(
   string(),
   union([
     relationSchema,
-    strictObject({
+    closedObjectSchema({
       relation: relationSchema,
       dirs: pipe(array(string()), minLength(1)),
     }),

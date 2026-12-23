@@ -28,6 +28,9 @@ export const typescriptSchema = declareObject(
           explain: "the `library` tsconfig of `@auaust/engrenage` with the `published` trait, its `base` tsconfig otherwise",
         }),
         compilerOptions: declare(record(string(), unknown()), {
+          merge: {
+            kind: "tree",
+          },
           description: "Options written into `compilerOptions` of the base tsconfig, after the ones engrenage derives.",
           optional: {
             value: {},

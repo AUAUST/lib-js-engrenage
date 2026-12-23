@@ -382,7 +382,7 @@ describe("structure", () => {
       },
     ]);
 
-    expect(conflicts[0]?.config?.path).toMatch(/\.purpose$/);
+    expect(conflicts[0]?.config?.path.at(-1)).toBe("purpose");
     expect(nodes.get("src/errors")?.purpose).toBe("Errors.");
   });
 
@@ -1175,7 +1175,7 @@ describe("namespaces spanning several directories", () => {
     ).toMatchObject([
       {
         blocking: true,
-        config: { path: "src.structure.children" },
+        config: { path: ["src", "structure", "children"] },
       },
     ]);
 
@@ -1203,7 +1203,7 @@ describe("namespaces spanning several directories", () => {
       {
         blocking: true,
         message: expect.stringContaining("naming shop,"),
-        config: { path: "src.structure.layers" },
+        config: { path: ["src", "structure", "layers"] },
       },
     ]);
   });

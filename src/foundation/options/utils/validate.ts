@@ -1,5 +1,4 @@
 import {
-  getDotPath,
   safeParse,
   summarize,
   type BaseIssue,
@@ -35,25 +34,13 @@ function expandUnionIssue(issue: BaseIssue<unknown>): BaseIssue<unknown>[] {
   return branchIssues.length === 0 ? [issue] : branchIssues;
 }
 
-function describeIssue(issue: BaseIssue<unknown>): BaseIssue<unknown> {
-  // @debt detects valibot's default key message by its wording to keep the messages a schema sets
-  if (
-    issue.type === "strict_object" &&
-    issue.expected === "never" &&
-    issue.message.startsWith("Invalid key:")
-  ) {
-    return {
-      ...issue,
-      message: `Unknown key ${issue.received}`,
-    };
-  }
-
-  return issue;
+function readKeys(issue: BaseIssue<unknown>): readonly string[] {
+  return (issue.path ?? []).map(({ key }) => String(key));
 }
 
 /**
- * Issues name `subject`, plus the source `locate` returns for each issue's dotted
- * path, `""` being the input itself.
+ * Issues name `subject`, plus the source `locate` returns for each issue's path,
+ * empty for the input itself.
  *
  * @throws Listing every issue, when `schema` rejects `input`.
  */
@@ -61,23 +48,23 @@ export function validate<Schema extends GenericSchema>(
   schema: Schema,
   input: unknown,
   subject: string,
-  locate?: (path: string) => string | undefined,
+  locate?: (path: readonly string[]) => string | undefined,
 ): InferOutput<Schema> {
   const result = safeParse(schema, input);
 
   if (!result.success) {
     const [issue, ...issues] = result.issues;
 
-    const [first = issue, ...others] = [issue, ...issues]
-      .flatMap(expandUnionIssue)
-      .map(describeIssue)
-      .map((described) => {
-        const source = locate?.(getDotPath(described) ?? "");
+    const [
+      first = issue,
+      ...others
+    ] = [issue, ...issues].flatMap(expandUnionIssue).map((described) => {
+      const source = locate?.(readKeys(described));
 
-        return source === undefined
-          ? described
-          : { ...described, message: `${described.message}, set by ${source}` };
-      });
+      return source === undefined
+        ? described
+        : { ...described, message: `${described.message}, set by ${source}` };
+    });
 
     throw new Error(`Invalid ${subject}:\n${summarize([first, ...others])}`);
   }

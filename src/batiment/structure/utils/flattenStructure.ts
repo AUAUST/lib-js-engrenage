@@ -1,9 +1,14 @@
 import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
 import { registerRoles, type RoleRegistry } from "#batiment/roles";
+import {
+  getOptionKey,
+  renderOptionPath,
+  type OptionPath,
+  type ValueOrigin,
+} from "#foundation/options";
 import type { DomainDeclaration, NamespaceDeclaration } from "#batiment/scopes";
 import type { DeclaredStructure } from "#batiment/structure/types";
-import type { ValueOrigin } from "#foundation/options";
 import type { Directory } from "#types";
 
 const namespaceRoot = ".";
@@ -23,13 +28,13 @@ export function flattenStructure({
   origins,
 }: {
   namespaceName: string;
-  root: string;
+  root: OptionPath;
   structure: NamespaceDeclaration;
   published: boolean;
   origins: ReadonlyMap<string, ValueOrigin>;
 }): DeclaredStructure & {
   readonly defined: RoleRegistry;
-  readonly optionPaths: Readonly<Record<Directory, string>>;
+  readonly optionPaths: Readonly<Record<Directory, OptionPath>>;
 } {
   const defined: RoleRegistry = {
     contracts: {},
@@ -43,19 +48,18 @@ export function flattenStructure({
 
   const domains: Record<string, DeclaredStructure["domains"][string]> = {};
 
-  // @debt a directory name holding a dot breaks the dotted option path `Resolver.origin` reads
-  const optionPaths: Record<Directory, string> = {};
+  const optionPaths: Record<Directory, OptionPath> = {};
 
   function childPath(parent: Directory, name: string): Directory {
     return parent === namespaceRoot ? name : `${parent}/${name}`;
   }
 
-  function rankOrigin(optionPath: string): number {
-    const origin = origins.get(optionPath);
+  function rankOrigin(optionPath: OptionPath): number {
+    const origin = origins.get(getOptionKey(optionPath));
 
     if (origin === undefined) {
       throw new Error(
-        `The origin of "${optionPath}" is missing, so its node kind cannot be decided`,
+        `The origin of "${renderOptionPath(optionPath)}" is missing, so its node kind cannot be decided`,
       );
     }
 
@@ -64,11 +68,11 @@ export function flattenStructure({
 
   function dropLowerKind(
     path: Directory,
-    option: string,
+    option: OptionPath,
     name: string,
   ): string {
-    const namespace = rankOrigin(`${option}.namespaces.${name}`);
-    const domain = rankOrigin(`${option}.domains.${name}`);
+    const namespace = rankOrigin([...option, "namespaces", name]);
+    const domain = rankOrigin([...option, "domains", name]);
 
     if (namespace === domain) {
       throw new Error(
@@ -82,7 +86,7 @@ export function flattenStructure({
   function visitChildren(
     path: Directory,
     node: NamespaceDeclaration | DomainDeclaration,
-    option: string,
+    option: OptionPath,
   ) {
     const dropped = new Set(
       keys(node.namespaces)
@@ -95,11 +99,11 @@ export function flattenStructure({
         continue;
       }
 
-      visitNamespace(
-        childPath(path, name),
-        namespace,
-        `${option}.namespaces.${name}`,
-      );
+      visitNamespace(childPath(path, name), namespace, [
+        ...option,
+        "namespaces",
+        name,
+      ]);
     }
 
     for (const [name, domain] of entries(node.domains)) {
@@ -108,7 +112,7 @@ export function flattenStructure({
       }
 
       const child = childPath(path, name);
-      const domainOption = `${option}.domains.${name}`;
+      const domainOption = [...option, "domains", name];
 
       optionPaths[child] = domainOption;
 
@@ -131,11 +135,11 @@ export function flattenStructure({
   function visitNamespace(
     path: Directory,
     namespace: NamespaceDeclaration,
-    option: string,
+    option: OptionPath,
   ) {
     const enable = registerRoles({
       owner: `${namespaceName}:${path}`,
-      path: `${option}.roles.enable`,
+      path: renderOptionPath([...option, "roles", "enable"]),
       roles: namespace.roles.enable,
       registry: defined,
       published,

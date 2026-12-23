@@ -1,10 +1,8 @@
 import { isPlainObject } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
-import type { Reporter } from "@auaust/extendo/reports";
 
-import { applyInputDefaults, type InputLayer } from "#foundation/options";
-import { flattenInput } from "#project/config/utils/flattenInput.ts";
+import type { InputLayer } from "#foundation/options";
 import type { InputScope, RawConfig } from "#project/config/types";
 import type { Glob } from "#types";
 
@@ -16,11 +14,7 @@ function pickInputs(
     return {};
   }
 
-  return record(
-    entries(entry)
-      .filter(([key]) => scopes.has(key))
-      .flatMap(([key, value]) => entries(flattenInput(key, value))),
-  );
+  return record(entries(entry).filter(([key]) => scopes.has(key)));
 }
 
 function readGlobEntry(workspaces: unknown, glob: Glob): unknown {
@@ -40,13 +34,11 @@ export function readGlobLayers({
   glob,
   defaults,
   scopes,
-  reporter,
 }: {
   raw: RawConfig;
   glob: Glob;
   defaults: readonly InputLayer[];
   scopes: ReadonlyMap<string, InputScope>;
-  reporter: Reporter;
 }): {
   readonly configured: InputLayer;
   readonly inherited: readonly InputLayer[];
@@ -56,13 +48,9 @@ export function readGlobLayers({
   const configured = readGlobEntry(raw.workspaces, glob);
 
   const inherited = map(defaults, (layer) => {
-    const {
-      value,
-    } = applyInputDefaults(undefined, "workspaces", [layer], reporter);
-
     return {
       name: `${layer.name} for ${label}`,
-      values: pickInputs(scopes, readGlobEntry(value, glob)),
+      values: pickInputs(scopes, readGlobEntry(layer.values.workspaces, glob)),
     };
   });
 

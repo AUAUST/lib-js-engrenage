@@ -10,10 +10,10 @@ import {
   picklist,
   pipe,
   record,
-  strictObject,
   string,
 } from "valibot";
 
+import { closedObjectSchema } from "#foundation/options";
 import { readNeeds } from "#metalbrain/instructions/constants";
 import { efforts } from "#metalbrain/runtimes/constants";
 import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
@@ -21,7 +21,7 @@ import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
 const effortSchema = picklist(efforts);
 
 // @debt validates an agent registry entry, which no option declares, so it sits outside its role's contract
-export const agentSchema = strictObject({
+export const agentSchema = closedObjectSchema({
   kind: literal("agent"),
   category: string(),
   default: optional(boolean()),
@@ -34,7 +34,7 @@ export const agentSchema = strictObject({
   effort: optional(effortSchema),
   // @debt the keys restate the `complexity` option meanings the GitHub issue contract owns.
   efforts: optional(
-    strictObject({
+    closedObjectSchema({
       trivial: optional(effortSchema),
       involved: optional(effortSchema),
       complex: optional(effortSchema),

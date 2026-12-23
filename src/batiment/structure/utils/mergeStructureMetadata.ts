@@ -9,6 +9,12 @@ import {
   record,
 } from "@auaust/toolkit/object";
 
+import {
+  getOptionKey,
+  renderOptionPath,
+  type OptionPath,
+  type ValueOrigin,
+} from "#foundation/options";
 import type { StructureDiagnostic } from "#batiment/report";
 import type {
   DeclaredStructure,
@@ -17,7 +23,6 @@ import type {
   StructureOptions,
   StructureSource,
 } from "#batiment/structure/types";
-import type { ValueOrigin } from "#foundation/options";
 import type { Directory } from "#types";
 
 const namespaceRoot = ".";
@@ -38,12 +43,12 @@ export function mergeStructureMetadata({
   key: string;
   declared: DeclaredStructure;
   metadata: readonly StructureMetadata[];
-  optionPaths: Readonly<Record<Directory, string>>;
+  optionPaths: Readonly<Record<Directory, OptionPath>>;
   origins: ReadonlyMap<string, ValueOrigin>;
 }): Pick<StructureOptions, "namespaces" | "domains"> & {
   readonly diagnostics: readonly StructureDiagnostic[];
 } {
-  function optionPath(path: string): string {
+  function optionPath(path: string): OptionPath {
     const option = getOwn(optionPaths, path);
 
     if (option === undefined) {
@@ -82,7 +87,7 @@ export function mergeStructureMetadata({
                       files: freeze([]),
                       config: freeze({
                         key,
-                        path: `${optionPath(path)}.${field}`,
+                        path: [...optionPath(path), field],
                       }),
                     }),
                   ] as const;
@@ -113,11 +118,13 @@ export function mergeStructureMetadata({
     );
   }
 
-  function reportInput(finding: Finding, option: string) {
-    const origin = origins.get(option);
+  function reportInput(finding: Finding, option: OptionPath) {
+    const origin = origins.get(getOptionKey(option));
 
     if (origin === undefined) {
-      throw new Error(`The origin of ${key} option ${option} was not read`);
+      throw new Error(
+        `The origin of ${key} option ${renderOptionPath(option)} was not read`,
+      );
     }
 
     if (origin.layer === "input") {
@@ -148,7 +155,7 @@ export function mergeStructureMetadata({
             message: `${namespaceName}:${path} sets ${field} in both the config and ${located.file}; keeping the value of ${located.file}`,
             files: [located.file],
           },
-          `${optionPath(path)}.${field}`,
+          [...optionPath(path), field],
         );
       }
 
@@ -269,7 +276,7 @@ export function mergeStructureMetadata({
     const declaring = metadataAt.get(parent)?.fields.children;
 
     if (declaring === undefined) {
-      reportInput({ ...finding, files }, `${optionPath(parent)}.children`);
+      reportInput({ ...finding, files }, [...optionPath(parent), "children"]);
     } else {
       addDiagnostic({ ...finding, files: [declaring.file, ...files] });
     }

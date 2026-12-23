@@ -125,6 +125,7 @@
     "#foundation/modules/types": "./src/foundation/modules/types/index.ts",
     "#foundation/options": "./src/foundation/options/index.ts",
     "#foundation/options/apis": "./src/foundation/options/apis/index.ts",
+    "#foundation/options/constants": "./src/foundation/options/constants.ts",
     "#foundation/options/ports": "./src/foundation/options/ports/index.ts",
     "#foundation/options/types": "./src/foundation/options/types/index.ts",
     "#foundation/processes": "./src/foundation/processes/index.ts",

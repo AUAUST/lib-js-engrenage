@@ -28,34 +28,13 @@ entries:
     why: "#141 added it, so `files.discovered` now includes role globs (for this repository `tests/**/setup.ts`). No changeset was added; consumers may see new discovered files."
     want: check whether consumers are affected and add a changeset if so.
     created: 2026-11-22T00:00:00Z
-  - id: BL-20f117
-    title: Generic accessor factory sits in the options domain
-    sites:
-      - src/foundation/options/utils/createAccessors.ts:7
-    why: used by `createTsconfig` and the package.json model.
-    want: its own `foundation` home.
-    created: 2026-11-22T00:00:00Z
   - id: BL-099e43
-    title: Option sections and tsconfig paths are cast or unchecked
+    title: Hand-written tsconfig paths are cast instead of validated
     sites:
-      - src/foundation/options/config/declarers/declareSection.ts:7
-      - src/foundation/options/ports/Section.ts:4
-      - src/foundation/options/utils/createResolver.ts:225
-      - src/foundation/options/utils/createAccessors.ts:40
       - src/project/tsconfig/utils/readTsconfigPaths.ts:19
-    why: "`Config` comes from the annotation, unchecked against the resolver; the resolver context is `unknown`, narrowed bivariantly; sections get the open resolver, so key reads are untyped; compose cannot type getters from a dynamic map; hand-written paths are cast."
-    want: section context typed through `Resolver<Context, Sections>`; paths validated against a schema.
-    created: 2026-11-22T00:00:00Z
-  - id: BL-c3460d
-    title: Options infer meaning from shape or wording, and defaults live elsewhere
-    sites:
-      - src/foundation/options/utils/applyInputDefaults.ts:26
-      - src/foundation/options/utils/applyInputDefaults.ts:62
-      - src/foundation/options/utils/validate.ts:37
-      - src/foundation/options/config/declarers/declareManagedList.ts:28
-      - src/tools/git/config/schemas/gitSchema.ts:25
-    why: a list adjustment is recognised by shape; creating a parent object skips an object option's computed default; valibot's default message detected by wording; some defaults are computed elsewhere and only documented.
-    want: the declared option decides; no wording matches; defaults computed at the declaration.
+      - AUAUST/lib-js-engrenage#1323
+    why: "sections typed by their resolver are #1323; the paths cast is what it leaves"
+    want: paths validated against a schema
     created: 2026-11-22T00:00:00Z
   - id: BL-c489b9
     title: Contributed environments are trusted past their checks
@@ -91,15 +70,6 @@ entries:
       - src/project/build/config/schemas/buildSchema.ts:55
     why: composing `gitSection` adds nothing over the plain object; `buildSchema` calls `resolveWithin` only for its throw, also in `cache()`.
     want: the object written directly; an explicit containment assertion.
-    created: 2026-11-22T00:00:00Z
-  - id: BL-f6f088
-    title: Option declarers infer narrow types and resolve synchronously
-    sites:
-      - src/foundation/options/types/ObjectContext.ts:4
-      - src/tools/github/config/schemas/githubSchema.ts:29
-      - src/project/environments/config/sections/sourceOptionsSection.ts:21
-    why: a declaration typed by the `DeclarationEntries` constraint infers `never`; `declare` infers a `{}` default as its type, emptying the record's members; `declareObject` resolves entries synchronously, so a section awaits its one async default.
-    want: "`unknown` inferred at the declarer; defaults widened by the declarer; `declareObject` awaiting entries."
     created: 2026-11-22T00:00:00Z
   - id: BL-d57350
     title: State resources locate themselves outside the resolver
@@ -140,21 +110,6 @@ entries:
     why: the source context restates the `BuildTool` port below `build`; the host union restates `sourceSchema`'s picklist; only `enforced` changes behaviour, so `foreign` versus `described` is unstated; preset entries take any slot though only `build.tools` reads them, typos ignored.
     want: the bundling capability in a lower shared domain; types inferred; each kind's effect stated; slots checked.
     created: 2026-11-22T00:00:00Z
-  - id: BL-1cd010
-    title: A config-input `environments` record replaces a preset's whole record instead of merging per entry
-    sites:
-      - src/foundation/options/utils/applyInputDefaults.ts:45
-    why: "Registering one environment in the input drops every environment a preset registers (found in #846)"
-    want: Record options merge per entry across layers, or the contract states replacement and presets register outside the record
-    created: 2026-11-24T00:00:00Z
-  - id: BL-40603c
-    title: An input list adjustment marks a whole list option as set by the input, so a metafile overriding a default item reports a false `config-metafile-conflict`
-    sites:
-      - src/project/structure/adapters/createResolverContext.ts:69
-      - src/foundation/options/utils/findValueOrigin.ts:7
-    why: 'Input `src: { dirs: { append: ["app"] } }` makes a `src/.environment.json` replacing the default `src` placement an error (#846)'
-    want: Origins per list item, or adjustments reported as their own layer
-    created: 2026-11-24T00:00:00Z
   - id: BL-bf98f4
     title: project/config imports the built-in extensions list from workflows, a layer above it
     sites:
@@ -189,14 +144,6 @@ entries:
     why: "Since #959, presets are the only path from root to workspace environments; each workspace restates environments.<name>.tsconfig"
     want: Decide whether presets carry shared tsconfig options, or state that workspaces write them
     created: 2026-11-26T14:54:38Z
-  - id: BL-9303dc
-    title: Option paths joined with dots cannot name a key holding a dot
-    sites:
-      - src/project/config/utils/flattenInput.ts:4
-      - src/foundation/options/utils/findValueOrigin.ts:37
-      - src/foundation/options/utils/applyInputDefaults.ts:121
-    want: option and layer paths held as segment arrays, so dotted keys merge per key across layers and trace to their origin
-    created: 2026-11-28T21:03:44Z
   - id: BL-eaff24
     title: Role doc tiers missing from docs.budgets fail only when lint reaches a file
     sites:
@@ -204,15 +151,6 @@ entries:
     why: auaust/documented throws per file; batiment cannot validate the tier, sitting below project/docs
     want: the composed config rejects a role naming an unknown tier at load
     created: 2026-11-28T21:49:08Z
-  - id: BL-781fa6
-    title: Recursive option declarations have no declarer in foundation/options
-    sites:
-      - src/batiment/scopes/config/declarers/declareStructureNodes.ts:33
-    want: a lazy declarer in foundation/options/config/declarers that declareStructureNodes uses
-    leads:
-      - declareStructureNodes held a private "refer" lazy Declaration, a generic options primitive outside batiment/scopes purpose (code at HEAD 3df41821d)
-      - Set aside as DS-7ac13a for having one consumer; design criteria Ownership and New structure › Scope placed it with foundation/options (#1087)
-    created: 2026-11-30T14:32:04Z
   - id: BL-df8c19
     title: A project building an Electron app gets no engrenage support for its several runtimes
     sites:

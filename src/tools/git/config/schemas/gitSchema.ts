@@ -4,10 +4,9 @@ import { gitignoreFile } from "#constants";
 import {
   declare,
   declareLocation,
+  declareManagedList,
   declareObject,
   globSchema,
-  listOptionSchema,
-  unset,
 } from "#foundation/options";
 
 export const gitSchema = declareObject(
@@ -21,12 +20,9 @@ export const gitSchema = declareObject(
         gitignore: declare(boolean(), {
           optional: { value: true },
         }),
-        // @debt the default is computed by agents/operations/listLocalFilePatterns, and the declaration only documents it
-        files: declare(listOptionSchema(globSchema), {
-          description: "Local files protected from additions and modifications in commits, using project-root-relative .gitignore syntax. Append adds globs; exclude removes exact matches; an array replaces the defaults.",
-          optional: unset(
-            "The .gitignore patterns when git.local.gitignore is true, followed by .ai/issues/, .ai/handoffs/ and .ai/reports/, deduplicated.",
-          ),
+        files: declareManagedList(globSchema, {
+          description: "Local files protected from additions and modifications in commits, using project-root-relative .gitignore syntax. Append adds globs; exclude removes exact matches; an array replaces the defaults; `false` protects none.",
+          explain: "the .gitignore patterns when git.local.gitignore is true, followed by .ai/issues/, .ai/handoffs/ and .ai/reports/, deduplicated",
         }),
       },
       {

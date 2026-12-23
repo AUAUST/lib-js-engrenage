@@ -21,9 +21,10 @@ export interface PresetEntry extends EntryShape {
    */
   readonly prefers?: Readonly<Record<string, string>>;
   /**
-   * Loads config defaults by dotted input path, under the project's own values;
-   * called once per preset. A path within `preset` or `extensions` fails the
-   * config. Without it, the preset sets no defaults.
+   * Loads config defaults, a partial config in its own shape, merged under
+   * the project's values as each option declares; called once per preset.
+   * Setting `preset` or `extensions` fails the config. Without it, the preset
+   * sets no defaults.
    */
   load?(): Promise<Readonly<Record<string, unknown>>>;
 }

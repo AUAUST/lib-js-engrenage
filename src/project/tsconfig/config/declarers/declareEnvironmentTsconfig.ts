@@ -62,6 +62,9 @@ export function declareEnvironmentTsconfig<Context = unknown>(options: {
         explain: "`node` for a Node runtime; for a baseline runtime, `@auaust/engrenage/apis/<group>` for each group of its environment's `execution.apis`, except library groups whose lib is already in `lib`, which are left out with a warning",
       }),
       compilerOptions: declare(record(string(), unknown()), {
+        merge: {
+          kind: "tree",
+        },
         description: "Options written into `compilerOptions` after the ones engrenage derives; it wins over them.",
         optional: {
           value: {},

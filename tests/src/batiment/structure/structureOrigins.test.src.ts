@@ -210,7 +210,7 @@ describe("structure origins", () => {
   test("every declared node and field has an option path to read its origin from", () => {
     const declared = flattenStructure({
       namespaceName: "src",
-      root: "src.structure",
+      root: ["src", "structure"],
       structure: {
         purpose: undefined,
         debt: undefined,
@@ -248,10 +248,10 @@ describe("structure origins", () => {
       }),
     ).toEqual(
       expect.arrayContaining([
-        "src.structure",
-        "src.structure.children",
-        "src.structure.domains.feature",
-        "src.structure.domains.feature.purpose",
+        ["src", "structure"],
+        ["src", "structure", "children"],
+        ["src", "structure", "domains", "feature"],
+        ["src", "structure", "domains", "feature", "purpose"],
       ]),
     );
   });

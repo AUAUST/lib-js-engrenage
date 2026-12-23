@@ -1,19 +1,11 @@
 import { basename, extname } from "node:path";
 
-import {
-  array,
-  boolean,
-  exactOptional,
-  pipe,
-  readonly,
-  strictObject,
-  string,
-} from "valibot";
+import { array, boolean, exactOptional, pipe, readonly, string } from "valibot";
 
 import { camel } from "@auaust/toolkit";
 import { toSorted } from "@auaust/toolkit/array";
 
-import { validate } from "#foundation/options";
+import { closedObjectSchema, validate } from "#foundation/options";
 import { relativeToScope, type LoadedConfig } from "#project/config";
 import { exportGroups } from "#project/format";
 import { identifierPattern } from "#tools/typescript/constants";
@@ -32,7 +24,7 @@ const defaultBinding = "default";
 
 const barrelExportsSchema = pipe(
   array(
-    strictObject({
+    closedObjectSchema({
       file: string(),
       binding: exactOptional(string()),
       name: exactOptional(string()),

@@ -20,5 +20,6 @@ export const schemaReferenceSchema: Declaration<
   unknown
 > = freeze({
   schema: schemaReference,
+  merge: { kind: "replace" } as const,
   resolve: resolveSchemaReference,
 });

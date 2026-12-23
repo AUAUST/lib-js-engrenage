@@ -17,6 +17,7 @@ export const sourceSchema = declareObject(
     omitRoles: omitRolesSchema,
     aliases: aliasesSchema,
     exports: declare(exposedFilesSchema, {
+      merge: { kind: "tree" },
       description: [
         "Subpaths the package exposes besides its public domains, mapped to their source file; both sides use the same single `*` or none.",
         "A public domain, one holding the entry role's file, exposes that file on its own, so only other files are listed here; a subpath a public domain already exposes fails.",

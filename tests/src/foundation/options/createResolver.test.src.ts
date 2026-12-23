@@ -1,9 +1,11 @@
-import { string, unknown } from "valibot";
+import { number, string } from "valibot";
 import { describe, expect, test } from "vitest";
 
 import { getOwn } from "@auaust/toolkit/object";
 
 import { declare } from "#foundation/options/config/declarers/declare.ts";
+import { declareList } from "#foundation/options/config/declarers/declareList.ts";
+import { declareObject } from "#foundation/options/config/declarers/declareObject.ts";
 import { declareSection } from "#foundation/options/config/declarers/declareSection.ts";
 import { createResolver } from "#foundation/options/utils/createResolver.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -35,7 +37,17 @@ function createLayeredResolver(
   layers: readonly InputLayer[],
 ) {
   const section = declareSection({
-    declaration: declare(unknown()),
+    declaration: declareObject({
+      b: declare(number(), {
+        optional: { value: undefined },
+      }),
+      c: declare(number(), {
+        optional: { value: undefined },
+      }),
+      list: declareList(string(), {
+        optional: { value: [] },
+      }),
+    }),
     resolve(value: unknown): unknown {
       return value;
     },
@@ -255,19 +267,23 @@ describe("createResolver", () => {
       [
         {
           name: "p",
-          values: { "a.c": 2 },
+          values: {
+            a: { c: 2 },
+          },
         },
       ],
     );
 
-    expect(await config.origin("a", "a.b")).toEqual({ layer: "input" });
+    expect(await config.origin("a", ["a", "b"])).toEqual({ layer: "input" });
 
-    expect(await config.origin("a", "a.c")).toEqual({
+    expect(await config.origin("a", ["a", "c"])).toEqual({
       layer: "default",
       name: "p",
     });
 
-    expect(await config.origin("a", "a.d")).toEqual({ layer: "declaration" });
+    expect(await config.origin("a", ["a", "d"])).toEqual({
+      layer: "declaration",
+    });
   });
 
   test("takes the first layer setting a path, under the input's list adjustments", async () => {
@@ -280,11 +296,15 @@ describe("createResolver", () => {
       [
         {
           name: "first",
-          values: { "a.c": 1, "a.list": ["first"] },
+          values: {
+            a: { c: 1, list: ["first"] },
+          },
         },
         {
           name: "second",
-          values: { "a.c": 2, "a.list": ["second"] },
+          values: {
+            a: { c: 2, list: ["second"] },
+          },
         },
       ],
     );
@@ -294,11 +314,11 @@ describe("createResolver", () => {
       list: ["first", "input"],
     });
 
-    expect(await config.origin("a", "a.c")).toEqual({
+    expect(await config.origin("a", ["a", "c"])).toEqual({
       layer: "default",
       name: "first",
     });
 
-    expect(await config.origin("a", "a.list")).toEqual({ layer: "input" });
+    expect(await config.origin("a", ["a", "list"])).toEqual({ layer: "input" });
   });
 });

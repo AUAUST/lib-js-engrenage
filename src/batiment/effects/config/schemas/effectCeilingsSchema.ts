@@ -1,8 +1,10 @@
-import { optional, strictObject, string, union } from "valibot";
+import { optional, string, union } from "valibot";
+
+import { closedObjectSchema } from "#foundation/options";
 
 export const effectCeilingsSchema = union([
   string(),
-  strictObject({
+  closedObjectSchema({
     evaluation: optional(string()),
     invocation: optional(string()),
   }),

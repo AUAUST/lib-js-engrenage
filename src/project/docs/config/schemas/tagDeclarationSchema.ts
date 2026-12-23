@@ -6,18 +6,19 @@ import {
   picklist,
   pipe,
   readonly,
-  strictObject,
   string,
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { isObject } from "@auaust/toolkit";
 
+import { closedObjectSchema } from "#foundation/options";
+
 function isStandardSchema(value: unknown): value is StandardSchemaV1<string> {
   return isObject(value) && "~standard" in value;
 }
 
-export const tagDeclarationSchema = strictObject({
+export const tagDeclarationSchema = closedObjectSchema({
   name: string(),
   type: exactOptional(picklist(["required", "optional"])),
   subject: exactOptional(picklist(["parameter", "typeParameter", "name"])),

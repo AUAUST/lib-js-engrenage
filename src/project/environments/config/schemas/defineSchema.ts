@@ -19,6 +19,9 @@ export const defineSchema = declareObject(
     values: declare(
       union([globalsSchema, custom<GlobalsFactory>(isFunction)]),
       {
+        merge: {
+          kind: "tree",
+        },
         description: [
           "Compile-time globals, by identifier or dotted path (such as `import.meta.env.NAME`) with a JSON-serializable value, optionally wrapped by `define()` for a type, scope and documentation, or `declare()` for one a build tool's own config sets.",
           "A function receives the `package.json` and the filesystem and returns them.",

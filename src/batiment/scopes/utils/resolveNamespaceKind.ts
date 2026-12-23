@@ -1,6 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import { findMetafileField } from "#batiment/scopes/utils/findMetafileField.ts";
+import { renderOptionPath } from "#foundation/options";
 import type { OptionSource, StructureDiagnostic } from "#batiment/report";
 import type { NamespaceKind } from "#batiment/scopes/ports";
 import type { Directory, File } from "#types";
@@ -71,7 +72,7 @@ export function resolveNamespaceKind({
   ) {
     report(diagnostics, {
       code: "config-metafile-conflict",
-      message: `${dir} sets kind in both ${declared.config.path} and ${named.file}; keeping the value of ${named.file}`,
+      message: `${dir} sets kind in both ${renderOptionPath(declared.config.path)} and ${named.file}; keeping the value of ${named.file}`,
       path: dir,
       files: freeze([named.file]),
       config: declared.config,

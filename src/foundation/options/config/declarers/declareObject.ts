@@ -1,13 +1,17 @@
-import { looseObject, strictObject } from "valibot";
+import { looseObject } from "valibot";
 
 import { isPlainObject, object } from "@auaust/toolkit";
 
+import { closedObjectSchema } from "#foundation/options/config/schemas/closedObjectSchema.ts";
+import { layered, replaced } from "#foundation/options/constants";
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
+import { mergeLayers } from "#foundation/options/utils/mergeLayers.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
 import type { Declaration, Default } from "#foundation/options/ports";
 import type {
   DeclarationEntries,
   Description,
+  LayerMerge,
   ObjectContext,
   ObjectDeclaration,
   ObjectInput,
@@ -100,7 +104,7 @@ export function declareObject(
   );
 
   const schema = createOptionSchema(
-    loose ? looseObject(shape) : strictObject(shape),
+    loose ? looseObject(shape) : closedObjectSchema(shape),
     {
       description: options.description,
       fallback: optional === true ? undefined : optional,
@@ -108,6 +112,26 @@ export function declareObject(
       disabled: disable !== undefined,
     },
   );
+
+  const merge: LayerMerge = {
+    kind: "object",
+    entries: object.mapValues(entries, (declaration) => {
+      return declaration.merge ?? replaced;
+    }),
+    defaulted: optional !== undefined && optional !== true,
+  };
+
+  // @debt a default layered under a list adjustment warns of no excluded item it lacks, as the resolve context promises no reporter
+  function applyDefault(input: unknown, context: unknown, path: string) {
+    return optional === undefined ||
+      optional === true ||
+      !isPlainObject(input) ||
+      !(layered in input)
+      ? input
+      : mergeLayers(merge, [input, resolveDefault(optional, context)], path, {
+          warn() {},
+        });
+  }
 
   function resolve(input: unknown, context: unknown, path: string): unknown {
     if (input === undefined && optional === undefined) {
@@ -118,7 +142,7 @@ export function declareObject(
       ? optional === true
         ? {}
         : resolveDefault(optional, context)
-      : input;
+      : applyDefault(input, context, path);
 
     if (disable !== undefined && source === false) {
       return object.freeze({ ...disable.value, enabled: false });
@@ -148,6 +172,7 @@ export function declareObject(
   return object.freeze({
     entries,
     schema,
+    merge,
     resolve,
   });
 }

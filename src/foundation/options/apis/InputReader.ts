@@ -1,6 +1,6 @@
 import type { Resolver } from "#foundation/options/apis/Resolver.ts";
 import type { Declaration } from "#foundation/options/ports";
-import type { ValueOrigin } from "#foundation/options/types";
+import type { OptionPath, ValueOrigin } from "#foundation/options/types";
 
 /**
  * Reads named inputs out of one input object, each with its default layers
@@ -19,15 +19,16 @@ export interface InputReader<Context = unknown> {
     reader: Resolver<Context>,
   ): Promise<unknown>;
   /**
-   * The source of the value at `path`, dotted under `name`, as `Resolver.origin`
-   * states it.
+   * The source of the value at `path`, whose first key is `name`, as
+   * `Resolver.origin` states it.
    *
    * @throws When the input is invalid, or `path` is not under `name`.
    */
   origin(
     name: string,
-    path: string,
+    path: OptionPath,
     declaration: Declaration<unknown, unknown, unknown>,
     reader: Resolver<Context>,
+    item?: string,
   ): Promise<ValueOrigin>;
 }

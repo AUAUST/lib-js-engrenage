@@ -13,7 +13,11 @@ const fixture = {
         traits: [],
         load() {
           return Promise.resolve({
-            "namespaceKinds.scripts.imports": {},
+            namespaceKinds: {
+              scripts: {
+                imports: {},
+              },
+            },
           });
         },
       },

@@ -6,7 +6,7 @@ import type {
 } from "#batiment/structure/ports";
 import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
 import type { StructureMetadata } from "#batiment/structure/types/StructureMetadata.ts";
-import type { ValueOrigin } from "#foundation/options";
+import type { OptionPath, ValueOrigin } from "#foundation/options";
 import type { Directories, Directory } from "#types";
 
 // @debt `declared` and `read` are undefined together for a disabled or inactive environment, checked at runtime; a union discriminated by state would type it
@@ -22,7 +22,7 @@ export interface DeclaredNamespace {
   readonly declared:
     | (DeclaredStructure & {
         readonly defined: RoleRegistry;
-        readonly optionPaths: Readonly<Record<Directory, string>>;
+        readonly optionPaths: Readonly<Record<Directory, OptionPath>>;
       })
     | undefined;
   readonly read:
@@ -31,5 +31,8 @@ export interface DeclaredNamespace {
         readonly diagnostics: readonly StructureDiagnostic[];
       }
     | undefined;
+  /**
+   * Origins by `getOptionKey` of the option path.
+   */
   readonly origins: ReadonlyMap<string, ValueOrigin>;
 }

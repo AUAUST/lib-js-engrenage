@@ -31,7 +31,6 @@ import { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 import { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
 import { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
 import { explainInactive } from "#project/config/utils/explainInactive.ts";
-import { flattenInput } from "#project/config/utils/flattenInput.ts";
 import { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";
 import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
@@ -147,10 +146,8 @@ export function createProjectConfig({
   }: ConfigSlots["presets"]): Promise<readonly InputLayer[]> {
     const loaded = (await loadValues?.()) ?? {};
 
-    const reserved = keys(loaded).filter((path) => {
-      return unpresettable.some((input) => {
-        return path === input || path.startsWith(`${input}.`);
-      });
+    const reserved = keys(loaded).filter((input) => {
+      return includes(unpresettable, input);
     });
 
     if (isNonEmptyArray(reserved)) {
@@ -302,7 +299,6 @@ export function createProjectConfig({
           glob,
           defaults: await presetDefaults("workspaces", project),
           scopes: inputScopes,
-          reporter,
         });
 
     const child = createConfig({
@@ -325,7 +321,7 @@ export function createProjectConfig({
           shared !== undefined && [
             {
               name: "root config",
-              values: flattenInput(name, shared),
+              values: { [name]: shared },
             },
           ],
         );

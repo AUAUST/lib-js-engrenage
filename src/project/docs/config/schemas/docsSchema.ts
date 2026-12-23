@@ -6,12 +6,12 @@ import {
   number,
   picklist,
   pipe,
-  strictObject,
   string,
   union,
 } from "valibot";
 
 import {
+  closedObjectSchema,
   declare,
   declareObject,
   declareRecord,
@@ -58,12 +58,13 @@ export const docsSchema = declareObject(
     tags: declare(
       union([
         array(tagDeclarationSchema),
-        strictObject({
+        closedObjectSchema({
           append: exactOptional(array(tagDeclarationSchema)),
           exclude: exactOptional(array(string())),
         }),
       ]),
       {
+        merge: { kind: "tree" },
         description: [
           "Doc tags the project uses, each built by a tag preset of `@auaust/engrenage/docs` or `createTagPreset`, in their canonical order.",
           "A list replaces the declarations active extensions contribute; `append` replaces a contributed declaration of the same name in place or adds it at the end, and `exclude` drops contributed names.",

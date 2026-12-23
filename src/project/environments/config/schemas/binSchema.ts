@@ -18,6 +18,7 @@ export const binSchema = declareObject(
     roles: rolesSchema,
     omitRoles: omitRolesSchema,
     entries: declare(record(string(), fileSchema), {
+      merge: { kind: "tree" },
       description: [
         "Commands the package exposes, mapped to their entry file.",
         "They feed the tsdown entries and the `bin` field of `package.json`.",

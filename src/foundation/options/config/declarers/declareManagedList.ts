@@ -32,6 +32,7 @@ export function declareManagedList<Item extends string>(
   // @debt the default is computed per tsconfig target by the produce functions of typescript/setup, and the declaration only documents it
   return declare(managedListOptionSchema(item), {
     description: options.description,
+    merge: { kind: "list" },
     optional: unset(options.explain),
   });
 }

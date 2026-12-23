@@ -1,9 +1,8 @@
 import {
   appConfigGlob,
   directoryPlaceholder,
-  extensionsEnvironmentKey,
+  extensionsEnvironment,
   extensionsGlob,
-  extensionsWorkspaceKey,
   extensionTypesFile,
   extensionTypesGlob,
   shopifyCli,
@@ -56,32 +55,44 @@ export default {
         traits: [],
         load() {
           return Promise.resolve({
-            [`${extensionsWorkspaceKey}.name`]: directoryPlaceholder,
-            [`${extensionsWorkspaceKey}.generated`]: [
-              "dist/**",
-              "generated/**",
-              "schema.graphql",
-              "manifest.json",
-              extensionTypesGlob,
-            ],
-            [`${extensionsEnvironmentKey}.preset`]: "src",
-            // @debt the selection repeats `typescript({ tsx: "preact" })` as untyped data, since an extension cannot import the factory, so a wrong option fails only at sync
-            [`${extensionsEnvironmentKey}.languages`]: [
-              {
-                name: typescript,
-                options: { tsx: "preact" },
+            workspaces: {
+              globs: {
+                [extensionsGlob]: {
+                  name: directoryPlaceholder,
+                  generated: [
+                    "dist/**",
+                    "generated/**",
+                    "schema.graphql",
+                    "manifest.json",
+                    extensionTypesGlob,
+                  ],
+                  environments: {
+                    src: {
+                      dirs: [],
+                    },
+                    [extensionsEnvironment]: {
+                      preset: "src",
+                      // @debt the selection repeats `typescript({ tsx: "preact" })` as untyped data, since an extension cannot import the factory, so a wrong option fails only at sync
+                      languages: [
+                        {
+                          name: typescript,
+                          options: { tsx: "preact" },
+                        },
+                      ],
+                      execution: {
+                        globals: "browser",
+                      },
+                      bundled: true,
+                      dirs: ["src"],
+                      tsconfig: {
+                        path: "tsconfig.json",
+                        types: { append: "@shopify/polaris-types" },
+                        include: { append: extensionTypesFile },
+                      },
+                    },
+                  },
+                },
               },
-            ],
-            [`${extensionsEnvironmentKey}.execution.globals`]: "browser",
-            [`${extensionsEnvironmentKey}.bundled`]: true,
-            [`${extensionsWorkspaceKey}.environments.src.dirs`]: [],
-            [`${extensionsEnvironmentKey}.dirs`]: ["src"],
-            [`${extensionsEnvironmentKey}.tsconfig.path`]: "tsconfig.json",
-            [`${extensionsEnvironmentKey}.tsconfig.types`]: {
-              append: "@shopify/polaris-types",
-            },
-            [`${extensionsEnvironmentKey}.tsconfig.include`]: {
-              append: extensionTypesFile,
             },
           });
         },

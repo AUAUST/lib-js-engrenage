@@ -8,6 +8,7 @@ import type { WarningReporter } from "#foundation/options/ports";
 import type {
   InputLayer,
   KeyedSection,
+  OptionPath,
   SectionSource,
   ValueOrigin,
 } from "#foundation/options/types";
@@ -160,18 +161,19 @@ export function createResolver<
 
   async function readKeyOrigin(
     key: string,
-    path: string,
+    path: OptionPath,
     reader: Resolver<Context>,
+    item?: string,
   ): Promise<ValueOrigin> {
     if (parent?.delegates(key) === true) {
-      return parent.resolver.origin(key, path);
+      return parent.resolver.origin(key, path, item);
     }
 
     const { input: name, section } = await load(key);
 
     return name === undefined || section.declaration === undefined
       ? { layer: "declaration" }
-      : inputs.origin(name, path, section.declaration, reader);
+      : inputs.origin(name, path, section.declaration, reader, item);
   }
 
   function findPath(from: string, to: string): string[] | undefined {
@@ -236,8 +238,12 @@ export function createResolver<
       return readKeyInput(dependency, config);
     }
 
-    function origin(dependency: string, path: string): Promise<ValueOrigin> {
-      return readKeyOrigin(dependency, path, config);
+    function origin(
+      dependency: string,
+      path: OptionPath,
+      item?: string,
+    ): Promise<ValueOrigin> {
+      return readKeyOrigin(dependency, path, config, item);
     }
 
     const config: Resolver<Context> = {
@@ -427,8 +433,12 @@ export function createResolver<
     return readKeyInput(key, reader);
   }
 
-  function origin(key: string, path: string): Promise<ValueOrigin> {
-    return readKeyOrigin(key, path, reader);
+  function origin(
+    key: string,
+    path: OptionPath,
+    item?: string,
+  ): Promise<ValueOrigin> {
+    return readKeyOrigin(key, path, reader, item);
   }
 
   function forget() {

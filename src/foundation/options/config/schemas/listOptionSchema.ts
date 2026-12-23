@@ -1,11 +1,6 @@
-import {
-  array,
-  exactOptional,
-  strictObject,
-  union,
-  type GenericSchema,
-} from "valibot";
+import { array, exactOptional, union, type GenericSchema } from "valibot";
 
+import { closedObjectSchema } from "#foundation/options/config/schemas/closedObjectSchema.ts";
 import type { ListOption } from "#foundation/options/types";
 
 /**
@@ -19,7 +14,7 @@ export function listOptionSchema<Item>(
 
   return union([
     items,
-    strictObject({
+    closedObjectSchema({
       prepend: exactOptional(items),
       append: exactOptional(items),
       exclude: exactOptional(items),

@@ -1,14 +1,22 @@
-import { applyInputDefaults } from "#foundation/options/utils/applyInputDefaults.ts";
-import { findValueOrigin } from "#foundation/options/utils/findValueOrigin.ts";
+import { getOwn } from "@auaust/toolkit/object";
+
+import { replaced } from "#foundation/options/constants";
+import { markLayered } from "#foundation/options/utils/markLayered.ts";
+import { mergeLayers } from "#foundation/options/utils/mergeLayers.ts";
+import { traceOrigin } from "#foundation/options/utils/traceOrigin.ts";
 import { validate } from "#foundation/options/utils/validate.ts";
 import type { InputReader, Resolver } from "#foundation/options/apis";
 import type { Declaration, WarningReporter } from "#foundation/options/ports";
-import type { InputLayer, ValueOrigin } from "#foundation/options/types";
+import type {
+  InputLayer,
+  OptionPath,
+  SourcedValue,
+  ValueOrigin,
+} from "#foundation/options/types";
 
 interface ValidatedInput {
   readonly value: unknown;
-  readonly layers: readonly InputLayer[];
-  readonly origins: ReadonlyMap<string, string>;
+  readonly layers: readonly SourcedValue[];
 }
 
 /**
@@ -52,37 +60,42 @@ export function createInputReader<Context>(
     declaration: Declaration<unknown, unknown, unknown>,
     reader: Resolver<Context>,
   ): Promise<ValidatedInput> {
-    const layers = defaults === undefined ? [] : await defaults(name, reader);
+    const lower = defaults === undefined ? [] : await defaults(name, reader);
 
-    const {
-      value,
-      origins,
-    } = applyInputDefaults(input[name], name, layers, reporter);
+    const layers: readonly SourcedValue[] = [
+      {
+        value: input[name],
+        origin: { layer: "input" },
+      },
+      ...lower.map((layer): SourcedValue => {
+        return {
+          value: getOwn(layer.values, name),
+          origin: { layer: "default", name: layer.name },
+        };
+      }),
+    ];
 
-    function locate(path: string): string | undefined {
-      const origin = findValueOrigin(
-        input[name],
-        name,
-        path === "" ? name : `${name}.${path}`,
-        layers,
-        origins,
-      );
+    const { merge = replaced, schema } = declaration;
+
+    function locate(path: readonly string[]): string | undefined {
+      const origin = traceOrigin(merge, layers, path);
 
       return origin.layer === "default" ? origin.name : undefined;
     }
 
     const validated = validate(
-      declaration.schema,
-      value,
+      schema,
+      mergeLayers(
+        merge,
+        layers.map(({ value }) => value),
+        name,
+        reporter,
+      ),
       source === undefined ? `${name} config` : `${name} config in ${source}`,
       locate,
     );
 
-    return {
-      value: validated,
-      layers,
-      origins,
-    };
+    return { value: markLayered(merge, validated, input[name]), layers };
   }
 
   function readValidated(
@@ -124,13 +137,22 @@ export function createInputReader<Context>(
 
   async function origin(
     name: string,
-    path: string,
+    path: OptionPath,
     declaration: Declaration<unknown, unknown, unknown>,
     reader: Resolver<Context>,
+    item?: string,
   ): Promise<ValueOrigin> {
-    const { layers, origins } = await readValidated(name, declaration, reader);
+    const [under, ...rest] = path;
 
-    return findValueOrigin(input[name], name, path, layers, origins);
+    if (under !== name) {
+      throw new Error(
+        `Option path "${path.join(".")}" is not under input "${name}"`,
+      );
+    }
+
+    const { layers } = await readValidated(name, declaration, reader);
+
+    return traceOrigin(declaration.merge ?? replaced, layers, rest, item);
   }
 
   return { read, origin };

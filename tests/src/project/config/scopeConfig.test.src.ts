@@ -110,7 +110,7 @@ describe("workspace child resolvers", () => {
     });
 
     await expect(
-      child.origin("traits.adjustments", "traits.enable"),
+      child.origin("traits.adjustments", ["traits", "enable"]),
     ).resolves.toEqual({ layer: "input" });
   });
 
@@ -180,7 +180,10 @@ describe("workspace child resolvers", () => {
     });
 
     await expect(
-      child.origin("typescript.options", "typescript.verbatimModuleSyntax"),
+      child.origin("typescript.options", [
+        "typescript",
+        "verbatimModuleSyntax",
+      ]),
     ).resolves.toEqual({ layer: "default", name: "root config" });
 
     await expect(child.resolve("traits")).resolves.toEqual({
@@ -353,9 +356,10 @@ describe("workspace child resolvers", () => {
                   traits: [],
                   load() {
                     return Promise.resolve({
-                      "environments.src.dirs": [],
-                      "environments.edge.preset": "src",
-                      "environments.edge.dirs": ["src"],
+                      environments: {
+                        src: { dirs: [] },
+                        edge: { preset: "src", dirs: ["src"] },
+                      },
                     });
                   },
                 },

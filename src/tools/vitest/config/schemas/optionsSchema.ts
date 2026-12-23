@@ -1,16 +1,9 @@
-import {
-  array,
-  boolean,
-  optional,
-  picklist,
-  record,
-  strictObject,
-  string,
-} from "valibot";
+import { array, boolean, optional, picklist, record, string } from "valibot";
 
+import { closedObjectSchema } from "#foundation/options";
 import { pluginNames } from "#tools/vitest/constants";
 
-export const optionsSchema = strictObject({
+export const optionsSchema = closedObjectSchema({
   isolate: optional(boolean(), true),
   restoreMocks: optional(boolean()),
   plugins: optional(record(picklist(pluginNames), boolean()), {}),

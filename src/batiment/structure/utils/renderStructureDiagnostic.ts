@@ -1,9 +1,9 @@
+import { renderOptionPath, type ValueOrigin } from "#foundation/options";
 import type {
   OptionSource,
   StructureDiagnostic,
   StructureDiagnosticCode,
 } from "#batiment/report";
-import type { ValueOrigin } from "#foundation/options";
 
 const separators = {
   "unclassified": "  ",
@@ -63,7 +63,9 @@ function renderOrigin(origin: ValueOrigin): string {
   }
 }
 
-function renderOptionSource({ path, origin }: OptionSource): string {
+function renderOptionSource({ path: keys, origin }: OptionSource): string {
+  const path = renderOptionPath(keys);
+
   return origin === undefined
     ? ` (config "${path}")`
     : ` (config "${path}", ${renderOrigin(origin)})`;

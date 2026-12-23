@@ -1,6 +1,7 @@
 import type { EnvironmentExecution } from "#batiment/environments/ports";
 import type { LanguageChoice } from "#batiment/environments/types/LanguageChoice.ts";
 import type { OptionSource } from "#batiment/report";
+import type { ValueOrigin } from "#foundation/options";
 import type { Directories, Globs } from "#types";
 
 export interface EnvironmentRegistration {
@@ -27,10 +28,14 @@ export interface EnvironmentRegistration {
    */
   readonly dirs: Directories;
   /**
-   * The option and layer setting `dirs`; unset, `dirs` yields silently to an
-   * `.environment.json`, as from a default layer.
+   * The option setting `dirs`.
    */
   readonly dirsSource?: OptionSource;
+  /**
+   * The source of each of `dirs`; a directory without one yields silently to an
+   * `.environment.json`, as from a default layer.
+   */
+  readonly dirOrigins?: Readonly<Record<string, ValueOrigin>>;
   /**
    * Globs, matched at the scope root, of the files the environment is placed on.
    */

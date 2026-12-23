@@ -1,6 +1,7 @@
 import { entries, getOwn } from "@auaust/toolkit/object";
 
 import type { DeclaredStructure } from "#batiment/structure/types";
+import type { OptionPath } from "#foundation/options";
 import type { Directory } from "#types";
 
 export function listDeclaredOptionPaths({
@@ -8,8 +9,8 @@ export function listDeclaredOptionPaths({
   optionPaths,
 }: {
   declared: DeclaredStructure;
-  optionPaths: Readonly<Record<Directory, string>>;
-}): string[] {
+  optionPaths: Readonly<Record<Directory, OptionPath>>;
+}): OptionPath[] {
   const nodes = [...entries(declared.namespaces), ...entries(declared.domains)];
 
   return nodes.flatMap(([path, node]) => {
@@ -21,7 +22,9 @@ export function listDeclaredOptionPaths({
 
     const fields = entries(node)
       .filter(([, value]) => value !== undefined)
-      .map(([field]) => `${option}.${field}`);
+      .map(([field]): OptionPath => {
+        return [...option, field];
+      });
 
     return [option, ...fields];
   });

@@ -1,22 +1,22 @@
-import { array, parse, record, strictObject, string } from "valibot";
+import { array, parse, record, string } from "valibot";
 
 import { freeze, getOwn, mapValues, values } from "@auaust/toolkit/object";
 
 import { effectGlobalsSchema } from "#batiment/effects";
 import { engrenage } from "#constants";
 import { readDataFile } from "#foundation/data";
-import { declareSection } from "#foundation/options";
+import { closedObjectSchema, declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
 import type { EnvironmentGlobals } from "#project/environments/types";
 
-const hostSchema = strictObject({
+const hostSchema = closedObjectSchema({
   aliases: array(string()),
   globals: effectGlobalsSchema,
 });
 
-const shippedGlobalsSchema = strictObject({
+const shippedGlobalsSchema = closedObjectSchema({
   apis: record(string(), effectGlobalsSchema),
-  hosts: strictObject({
+  hosts: closedObjectSchema({
     isomorphic: hostSchema,
     browser: hostSchema,
     node: hostSchema,

@@ -2,11 +2,12 @@ import type { GenericSchema, InferInput, InferOutput } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
 
+import { replaced } from "#foundation/options/constants";
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
 import { validate } from "#foundation/options/utils/validate.ts";
 import type { Declaration, Default } from "#foundation/options/ports";
-import type { Description } from "#foundation/options/types";
+import type { Description, LayerMerge } from "#foundation/options/types";
 
 type Unless<Flag, Value> = [Flag] extends [never] ? never : Value;
 
@@ -29,6 +30,10 @@ export function declare<
      * Describes the option in its schema, above the default's explanation.
      */
     description?: Description;
+    /**
+     * How the option's layers combine; `replace` by default.
+     */
+    merge?: LayerMerge;
     /**
      * Narrows the input against the resolve context, at resolve.
      */
@@ -82,6 +87,10 @@ export function declare<
      */
     description?: Description;
     /**
+     * How the option's layers combine; `replace` by default.
+     */
+    merge?: LayerMerge;
+    /**
      * Narrows the input against the resolve context, at resolve.
      */
     schema?(context: Context): GenericSchema<InferInput<Base>>;
@@ -110,6 +119,7 @@ export function declare(
   base: GenericSchema,
   options: {
     description?: Description;
+    merge?: LayerMerge;
     schema?(context: unknown): GenericSchema;
     optional?: Default<unknown, unknown>;
     disable?: { readonly value: unknown };
@@ -167,8 +177,11 @@ export function declare(
     );
   }
 
+  const { merge = replaced } = options;
+
   return freeze({
     schema: create(base),
+    merge,
     resolve,
   });
 }

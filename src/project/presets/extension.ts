@@ -58,7 +58,11 @@ export default {
         prefers: { "build.tools": "vite" },
         load() {
           return Promise.resolve({
-            "environments.src.execution.globals": "browser",
+            environments: {
+              src: {
+                execution: { globals: "browser" },
+              },
+            },
           });
         },
       },

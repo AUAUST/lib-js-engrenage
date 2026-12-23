@@ -16,6 +16,9 @@ export const dataSchema = declareObject(
       optional: { value: defaultDataDirectories },
     }),
     exports: declare(exposedFilesSchema, {
+      merge: {
+        kind: "tree",
+      },
       description: "Subpaths the package exposes, mapped to a data file; both sides use the same single `*` or none. tsdown adds them to the `exports` of `package.json`, and a subpath that `src.exports` also exposes fails.",
       optional: {
         value: {},

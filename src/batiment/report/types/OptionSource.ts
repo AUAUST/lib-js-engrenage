@@ -1,14 +1,13 @@
-import type { ValueOrigin } from "#foundation/options";
+import type { OptionPath, ValueOrigin } from "#foundation/options";
 
 /**
- * The config option a structure value comes from: the environment's options
- * `key`, the dotted option `path` under its input name, and the layer that
- * set it, when read.
+ * The config option a structure value comes from: the environment's options `key`,
+ * the option `path` from its input name, and the layer that set it, when read.
  *
  * @experimental
  */
 export interface OptionSource {
   readonly key: string;
-  readonly path: string;
+  readonly path: OptionPath;
   readonly origin?: ValueOrigin;
 }

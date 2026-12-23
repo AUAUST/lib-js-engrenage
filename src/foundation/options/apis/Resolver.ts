@@ -1,4 +1,4 @@
-import type { ValueOrigin } from "#foundation/options/types";
+import type { OptionPath, ValueOrigin } from "#foundation/options/types";
 
 /**
  * Resolves config sections by key over one input object, each section reading
@@ -32,13 +32,12 @@ export interface Resolver<
    */
   input(key: string): Promise<unknown>;
   /**
-   * The source of the value at `path`, dotted under the input name of the
-   * section of `key`: the highest-precedence source setting a value at `path`,
-   * at one of its ancestors or under it, the input above every default layer;
-   * `"declaration"` when none does.
+   * The highest source setting the value at `path`, one of its ancestors or a
+   * value under it, `path` opening with the section's input name; with `item`,
+   * the source placing it in the list at `path`.
    *
    * @throws When `key` is unknown, its input is invalid, or `path` is not
    * under its input name.
    */
-  origin(key: string, path: string): Promise<ValueOrigin>;
+  origin(key: string, path: OptionPath, item?: string): Promise<ValueOrigin>;
 }

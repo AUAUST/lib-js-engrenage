@@ -101,6 +101,9 @@ export const githubSchema = declareObject(
         }),
       ),
       {
+        merge: {
+          kind: "tree",
+        },
         description: [
           "Repositories reached by short name, as `owner/repo` or a GitHub URL; `false` drops one.",
           "Adds to or replaces the current package and its installed same-scope dependencies, each registered under its unscoped name.",
@@ -128,6 +131,9 @@ export const githubSchema = declareObject(
         }, "Label names must differ beyond case, which GitHub ignores"),
       ),
       {
+        merge: {
+          kind: "tree",
+        },
         description: "Labels of the current repository, by name: a description, or `{ description, color }`. `metalbrain github labels sync` applies them.",
         optional: {
           value: noLabels,

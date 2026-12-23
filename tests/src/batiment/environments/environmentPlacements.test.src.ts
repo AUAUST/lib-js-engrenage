@@ -392,6 +392,40 @@ describe("environment metafiles", () => {
     expect(getDirectoryEnvironment(placements, "app")).toBe("node");
   });
 
+  test.each([
+    {
+      placing: "adjusting the default directories",
+      dirs: { append: ["app"] },
+      reported: [],
+    },
+    {
+      placing: "listing the directory",
+      dirs: ["src"],
+      reported: [{ code: "config-metafile-conflict", path: "src" }],
+    },
+  ])(
+    "conflict with an input $placing only where it places them",
+    async ({ dirs, reported }) => {
+      const { diagnostics } = await discoverConfigured({
+        input: withSourceRuntime({
+          src: {
+            dirs,
+          },
+          environments: {
+            other: { preset: "src", dirs: ["other"] },
+          },
+        }),
+        files: {
+          "src/.environment.json": '{ "environment": "other" }',
+          "src/a.ts": "",
+          "app/a.ts": "",
+        },
+      });
+
+      expect(diagnostics).toEqual(reported);
+    },
+  );
+
   test("ignore a metafile holding anything but the environment, or at a scope's root", async () => {
     const { diagnostics } = await discoverConfigured({
       input: withSourceRuntime(),

@@ -597,7 +597,7 @@ export type * from "#modules/guard/utils/isNull.ts";
       message: "src/modules/guard collects the role types, which is not a public collected role of its environment; dropping it from its collects",
     });
 
-    expect(diagnostic?.config?.path).toMatch(/\.guard\.collects$/);
+    expect(diagnostic?.config?.path.slice(-2)).toEqual(["guard", "collects"]);
   });
 
   test("adds the aliases a contribution returns to the module's entry", async () => {

@@ -14,8 +14,21 @@ const fixture = {
         traits: [],
         load() {
           return Promise.resolve({
-            "src.roles": [constants()],
-            "src.generated": ["preset/**"],
+            src: {
+              roles: [constants()],
+              generated: ["preset/**"],
+            },
+            environments: {
+              a: {
+                preset: "node",
+                dirs: ["a"],
+                bundled: true,
+              },
+              b: {
+                preset: "node",
+                dirs: ["b"],
+              },
+            },
           });
         },
       },
@@ -74,13 +87,35 @@ describe("preset values", () => {
       src: { generated: ["config/**"] },
     });
 
-    expect(await preset.origin("src.options", "src.generated")).toEqual({
+    expect(await preset.origin("src.options", ["src", "generated"])).toEqual({
       layer: "default",
       name: 'preset "fixture"',
     });
 
-    expect(await configured.origin("src.options", "src.generated")).toEqual({
+    expect(
+      await configured.origin("src.options", ["src", "generated"]),
+    ).toEqual({
       layer: "input",
+    });
+  });
+
+  test("register their environments beside the config's, which tunes them by field", async () => {
+    const config = createFixtureConfig({
+      environments: {
+        a: { dirs: ["tuned"] },
+        c: { preset: "node", dirs: ["c"] },
+      },
+    });
+
+    const environments = await config.resolve("environments");
+
+    expect(environments.map(({ name }) => name)).toEqual(
+      expect.arrayContaining(["a", "b", "c"]),
+    );
+
+    expect(environments.find(({ name }) => name === "a")).toMatchObject({
+      dirs: ["tuned"],
+      bundled: true,
     });
   });
 });

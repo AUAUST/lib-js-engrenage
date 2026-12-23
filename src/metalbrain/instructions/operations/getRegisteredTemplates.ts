@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 
-import { strictObject, string } from "valibot";
+import { string } from "valibot";
 
 import { listDataFiles } from "#foundation/data";
-import { validate } from "#foundation/options";
+import { closedObjectSchema, validate } from "#foundation/options";
 import {
   instructionDirectories,
   metalbrain,
@@ -20,7 +20,7 @@ import type {
   RegisteredInstruction,
 } from "#metalbrain/instructions/types";
 
-const frontmatterSchema = strictObject({
+const frontmatterSchema = closedObjectSchema({
   title: string(),
   description: string(),
 });

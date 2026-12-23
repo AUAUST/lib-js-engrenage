@@ -6,6 +6,7 @@ import type {
   DeclaredStructure,
   StructureMetadata,
 } from "#batiment/structure/types";
+import type { OptionPath } from "#foundation/options";
 import type { Directories, Directory } from "#types";
 
 const namespaceRoot = ".";
@@ -30,7 +31,7 @@ export function selectDirectoryDeclarations({
   directories: Directories;
   metadata: readonly StructureMetadata[];
   declared: DeclaredStructure;
-  optionPaths: Readonly<Record<Directory, string>>;
+  optionPaths: Readonly<Record<Directory, OptionPath>>;
 }): readonly {
   readonly directory: Directory;
   /**
@@ -38,7 +39,7 @@ export function selectDirectoryDeclarations({
    */
   readonly qualifiedName: string | undefined;
   readonly declared: DeclaredStructure;
-  readonly optionPaths: Readonly<Record<Directory, string>>;
+  readonly optionPaths: Readonly<Record<Directory, OptionPath>>;
 }[] {
   const qualified = new Map(
     directories.flatMap((directory) => {
