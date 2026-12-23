@@ -2237,3 +2237,8 @@ entries:
     tried: telling an unexported path from a missing file by the error code of resolveModulePath
     stopped: both give ERR_MODULE_NOT_FOUND; one message covers both cases
     created: 2026-12-23T10:37:27Z
+  - id: FR-65d3f3
+    subject: zsh unmatched glob
+    tried: cat over a directory glob that did not exist
+    stopped: zsh dropped the whole command; listed the domain instead
+    created: 2026-12-23T12:29:58Z

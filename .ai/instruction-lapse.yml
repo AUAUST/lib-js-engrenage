@@ -74,6 +74,7 @@ taps:
   - {id: IL-feda62, at: 2026-12-23T10:58:50Z, note: issues read through gh}
   - {id: IL-feda62, at: 2026-12-23T11:38:29Z, note: "worker on #743"}
   - {id: IL-5bb466, at: 2026-12-23T12:21:21Z, note: "merger on #1334: a generated rules file read whole"}
+  - {id: IL-feda62, at: 2026-12-23T12:29:55Z, note: "merger on #1334, second run"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

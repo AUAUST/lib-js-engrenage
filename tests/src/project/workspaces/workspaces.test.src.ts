@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { checkScopes } from "#batiment/structure";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -249,70 +248,6 @@ describe("workspaces", () => {
     );
   });
 
-  test("checks workspace imports by package name against declared dependencies", async () => {
-    const project = createProject();
-
-    const config = await loadConfig(project.root);
-
-    const grants = await config.resolve("importGrants");
-
-    const entities = await config.resolve("entities");
-
-    function check(file: string, targetFile: string) {
-      const importer = entities.entityOf(project.resolve(file));
-      const target = entities.entityOf(project.resolve(targetFile));
-
-      expect(importer).toBeDefined();
-      expect(target).toBeDefined();
-
-      return checkScopes(
-        {
-          file,
-          importer,
-          scope: importer?.scope,
-          specifier: targetFile,
-          resolved: target?.scope === undefined
-            ? undefined
-            : {
-                kind: "scope",
-                scope: target.scope,
-                subpath: ".",
-                exported: true,
-              },
-          targetFile,
-          target,
-          targetScope: target?.scope,
-          kind: "runtime",
-        },
-        grants,
-      );
-    }
-
-    const actionA = "extensions/action-a/src/index.tsx";
-    const actionB = "extensions/action-b/src/index.ts";
-    const functionsC = "extensions/functions-c/src/index.ts";
-
-    expect(entities.entityOf(project.resolve(actionA))).toMatchObject({
-      scope: "extensions/action-a",
-      namespace: "extensions/action-a/src",
-    });
-
-    expect(check(actionA, actionB)).toBeUndefined();
-    expect(check(actionA, actionA)).toBeUndefined();
-
-    for (const [file, target] of [
-      [actionA, functionsC],
-      [actionB, actionA],
-      [actionB, functionsC],
-    ] as const) {
-      expect(check(file, target)?.cause).toBe("scope");
-    }
-
-    for (const target of [actionA, actionB, functionsC]) {
-      expect(check("src/index.ts", target)?.cause).toBe("innerScope");
-    }
-  });
-
   test("refuses with the scope message an import of a workspace from the root src", async () => {
     const { lint } = await createProjectLinter(config, {
       ...files,
@@ -454,6 +389,7 @@ describe("imports between scopes", () => {
       dependencies: { "app": "workspace:*", "@scope/lib": "workspace:*" },
     }),
     "theme/src/a.ts": "export {};\n",
+    "theme/src/b.ts": "export {};\n",
     "lib/.workspace.json": "{}",
     "lib/package.json": JSON.stringify({
       name: "@scope/lib",
@@ -473,6 +409,7 @@ describe("imports between scopes", () => {
     ["tests/src/a.test.ts", "../../theme/src/a.ts", [inner]],
     ["shared.config.ts", "./theme/src/a.ts", [inner]],
     ["src/core/index.ts", "@scope/theme", [inner]],
+    ["theme/src/a.ts", "#b", []],
     ["theme/src/a.ts", "app/core", []],
     [
       "theme/src/a.ts",

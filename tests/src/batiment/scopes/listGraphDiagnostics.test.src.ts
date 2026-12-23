@@ -5,6 +5,7 @@ import {
   listGraphDiagnostics,
   listNamespaces,
   type NamespaceKind,
+  type ScopePackage,
 } from "#batiment/scopes";
 import { builtinNamespaceKinds } from "#project/environments/constants";
 
@@ -23,6 +24,7 @@ function namespacesOf(kinds: readonly NamespaceKind[], scope?: string) {
 function rightsMessages(
   root: readonly NamespaceKind[],
   theme: readonly NamespaceKind[] = [],
+  packages: readonly ScopePackage[] = [],
 ) {
   const tree = createScopeTree({
     namespaces: namespacesOf(root),
@@ -31,7 +33,7 @@ function rightsMessages(
     unmatched: [],
   });
 
-  return listGraphDiagnostics(listNamespaces(tree), []).map(
+  return listGraphDiagnostics(listNamespaces(tree), packages).map(
     ({ code, message }) => `${code} ${message}`,
   );
 }
@@ -58,9 +60,16 @@ describe("listGraphDiagnostics", () => {
     ]);
   });
 
-  test("finds no rights cycle among the built-in kinds, in the root and a workspace", () => {
+  test("finds no rights cycle among the built-in kinds, in the root and a workspace depending on it", () => {
     expect(
-      rightsMessages(builtinNamespaceKinds, builtinNamespaceKinds),
+      rightsMessages(builtinNamespaceKinds, builtinNamespaceKinds, [
+        {
+          scope: "theme",
+          dependencies: ["."],
+          installed: [],
+          published: false,
+        },
+      ]),
     ).toEqual([]);
   });
 });

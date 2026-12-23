@@ -5,12 +5,17 @@ import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createWorkspaceProject } from "#tests/helpers/createWorkspaceProject.ts";
 import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
 import { runSyncCheck } from "#workflows/sync/operations/runSyncCheck.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
+
+function loadProject({ root }: ReturnType<typeof createTemporaryProject>) {
+  return loadConfig(root, { reporter: createTestReporter() });
+}
 
 describe("runSyncCheck", () => {
   test("passes with a pnpm warning without writing to the console", async () => {
@@ -36,9 +41,7 @@ describe("runSyncCheck", () => {
       "engrenage.config.ts": "export default {};",
     });
 
-    const config = await loadConfig(project.root, {
-      reporter: createTestReporter(),
-    });
+    const config = await loadProject(project);
 
     await settleChanges(config, {
       check: false,
@@ -64,9 +67,7 @@ describe("runSyncCheck", () => {
       "engrenage.config.ts": 'export default { src: { structure: { domains: { feature: { purpose: "From the config." } } } } };',
     });
 
-    const config = await loadConfig(project.root, {
-      reporter: createTestReporter(),
-    });
+    const config = await loadProject(project);
 
     const { ok, output } = await runSyncCheck(config);
 
@@ -75,20 +76,12 @@ describe("runSyncCheck", () => {
   });
 
   test("fails on a blocking structure diagnostic of a workspace", async () => {
-    const project = createTemporaryProject({
-      "package.json": '{ "name": "project", "type": "module" }',
-      "src/entry.ts": "",
-      "theme/.workspace.json": "{}",
-      "theme/package.json": '{ "name": "theme" }',
-      "theme/src/entry.ts": "",
+    const project = createWorkspaceProject({
       "theme/src/feature/index.ts": "",
       "theme/src/feature/.domain.json": "{ invalid",
-      "engrenage.config.ts": 'export default { workspaces: { globs: { theme: { name: "{dir}" } } } };',
     });
 
-    const config = await loadConfig(project.root, {
-      reporter: createTestReporter(),
-    });
+    const config = await loadProject(project);
 
     const { ok, output } = await runSyncCheck(config);
 
@@ -104,9 +97,7 @@ describe("runSyncCheck", () => {
       "engrenage.config.ts": "export default {};",
     });
 
-    const config = await loadConfig(project.root, {
-      reporter: createTestReporter(),
-    });
+    const config = await loadProject(project);
 
     const structure = await config.resolve("structure");
 
