@@ -9,7 +9,8 @@ import type { StructureDiagnostic } from "#batiment/report";
 import type { NamespaceStructure } from "#batiment/structure/types";
 
 export function listSharedPathDiagnostics(
-  namespace: Pick<NamespaceStructure, "name" | "dirs" | "root">,
+  id: string,
+  namespace: Pick<NamespaceStructure, "dirs" | "root">,
 ): readonly StructureDiagnostic[] {
   const directories = listNamespaceDirectories(namespace);
 
@@ -31,9 +32,9 @@ export function listSharedPathDiagnostics(
           return freeze({
             severity: "error" as const,
             code: "qualified-address-collision" as const,
-            message: `${member.path} is addressed as ${member.name}, which the qualified directory ${node.path} addresses its members under, in the ${namespace.name} namespace: rename or move ${member.path}`,
+            message: `${member.path} is addressed as ${member.name}, which the qualified directory ${node.path} addresses its members under, in the ${id} namespace: rename or move ${member.path}`,
             blocking: true as const,
-            namespace: namespace.name,
+            namespace: id,
             path: member.path,
             files: freeze(files),
           });
@@ -80,9 +81,9 @@ export function listSharedPathDiagnostics(
         return freeze({
           severity: "error" as const,
           code: "shared-structure-path" as const,
-          message: `${files.join(" and ")} hold the same path ${path} in several directories of the ${namespace.name} namespace, which address their members by name alone: rename or move all but one, or set \`qualified\` in the ${namespaceMetadataFile} of their directories to address each member under its directory name`,
+          message: `${files.join(" and ")} hold the same path ${path} in several directories of the ${id} namespace, which address their members by name alone: rename or move all but one, or set \`qualified\` in the ${namespaceMetadataFile} of their directories to address each member under its directory name`,
           blocking: true as const,
-          namespace: namespace.name,
+          namespace: id,
           path: files[0],
           files: freeze(files),
         });

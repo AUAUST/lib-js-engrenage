@@ -152,6 +152,35 @@ describe("batiment map", () => {
     expect(process.exitCode).toBe(1);
   });
 
+  test("prints each workspace's tree with its aliases, failing the check on its unclassified directory", async () => {
+    createProject(
+      '{ src: { strictness: "loose" }, workspaces: { globs: { theme: { name: "{dir}" } } } }',
+      {
+        "theme/.workspace.json": '{ "src": { "strictness": "strict" } }',
+        "theme/package.json": '{ "name": "theme" }',
+        "theme/src/index.ts": "",
+        "theme/src/feature/index.ts": "",
+        "theme/src/mystery/a.ts": "",
+      },
+    );
+
+    const { messages } = await runDefinition(batiment, "map", "--check");
+
+    const lines = messages.map(({ text }) => text);
+    const start = lines.findIndex((line) => line.startsWith("theme/src/"));
+
+    expect(lines[0]).toBe("src/  [config]  (loose)");
+
+    expect(lines.slice(start - 1, start + 3)).toEqual([
+      "",
+      "theme/src/  [config]  (strict)",
+      "├─ feature  #feature/…  domain  [inferred]",
+      "└─ mystery  #mystery/…  unclassified  [inferred]",
+    ]);
+
+    expect(process.exitCode).toBe(1);
+  });
+
   test("fails the check on two workspaces depending on each other, printing the cycle", async () => {
     createProject(
       '{ src: { strictness: "loose" }, workspaces: { globs: { "{lib,theme}": { name: "{dir}" } } } }',

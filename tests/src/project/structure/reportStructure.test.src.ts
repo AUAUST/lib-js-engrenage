@@ -79,6 +79,69 @@ describe("reportStructure", () => {
     expect(JSON.parse(serialized)).toEqual(facts);
   });
 
+  test("reports a workspace's unclassified directory under its namespace ID", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "src/index.ts": "",
+      "theme/.workspace.json": "{}",
+      "theme/package.json": '{ "name": "theme" }',
+      "theme/src/index.ts": "",
+      "theme/src/mystery/a.ts": "",
+      "engrenage.config.ts": 'export default { workspaces: { globs: { theme: { name: "{dir}" } } } };\n',
+    });
+
+    const config = await loadConfig(project.root);
+
+    const { facts, diagnostics } = await reportStructure(config);
+
+    expect(facts.structure["theme/src"]?.dirs).toEqual(["theme/src"]);
+    expect(facts.structure.src?.dirs).toEqual(["src"]);
+
+    expect(diagnostics.filter(({ severity }) => severity === "error")).toEqual([
+      {
+        severity: "error",
+        code: "unclassified",
+        message: "unclassified",
+        namespace: "theme/src",
+        path: "theme/src/mystery",
+        files: [],
+      },
+    ]);
+
+    expect(await runStructureCheck(config)).toMatchObject({
+      ok: false,
+      output: "theme/src/mystery  unclassified",
+    });
+  });
+
+  test("reports two members of a workspace's namespace sharing an address", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "src/index.ts": "",
+      "theme/.workspace.json": JSON.stringify({
+        src: { dirs: ["app", "lib"], strictness: "loose" },
+      }),
+      "theme/package.json": '{ "name": "theme" }',
+      "theme/app/feature/index.ts": "",
+      "theme/lib/feature/index.ts": "",
+      "engrenage.config.ts": 'export default { workspaces: { globs: { theme: { name: "{dir}" } } } };\n',
+    });
+
+    const {
+      diagnostics,
+    } = await reportStructure(await loadConfig(project.root));
+
+    expect(
+      diagnostics.filter(({ severity }) => severity === "error"),
+    ).toMatchObject([
+      {
+        code: "shared-structure-path",
+        namespace: "theme/src",
+        files: ["theme/app/feature", "theme/lib/feature"],
+      },
+    ]);
+  });
+
   test("reports two workspaces depending on each other besides the structure facts", async () => {
     const report = await reportStructure(
       await loadWorkspaces({

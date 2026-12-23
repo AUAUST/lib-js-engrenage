@@ -22,14 +22,15 @@ export default async function ({ check }: { check: boolean }): Promise<void> {
   const report = await reportStructure(config);
 
   const aliases = listAddressCollisions(report.facts.structure).length > 0
-    ? undefined
-    : await config.resolve("aliases");
+    ? []
+    : values(await config.resolve("aliases.scopes")).flatMap(
+        ({ global, src }) => {
+          return [...global, ...src];
+        },
+      );
 
   const lines = [
-    ...renderStructure(
-      report.facts.structure,
-      aliases === undefined ? [] : [...aliases.global, ...aliases.src],
-    ),
+    ...renderStructure(report.facts.structure, aliases),
     ...renderImportCycles(report.facts.cycles),
   ];
 

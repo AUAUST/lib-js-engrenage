@@ -6,6 +6,7 @@ taps:
   - {id: BL-61882c, at: 2026-12-09T16:10:29Z, note: "BL-09fde2 makes nexus the single owner of language identity, extensions and comment syntax"}
   - {id: BL-1ef275, at: 2026-12-19T18:39:04Z, note: met splitting the gate command out of bin/engrenage/builtins.ts}
   - {id: BL-1ef275, at: 2026-12-23T11:21:30Z, note: "a new export of an existing barrel, imported by a config section, also blocks sync until added by hand"}
+  - {id: BL-e533a4, at: 2026-12-23T11:59:38Z, note: "Open choice: an opt-in per workspace, inward surface for the tests kind, or a separate helpers kind; #732 Decision 9 wants the access"}
 entries:
   - id: BL-b3b18e
     title: Built-in `generate` targets run before extension ones, so one sync does not settle extension-generated domains
@@ -73,5 +74,5 @@ entries:
     want: A declared way to export test helpers to workspaces
     facts:
       - An unpublished scope's synced exports hold only its src entries, replacing the field (resolveScopeExports.ts, syncPackageJson.ts)
-      - Lint counts only dependencies, never devDependencies, as declared (resolveWorkspaces.ts)
+      - Lint counts every dependency field, devDependencies included, as declared (dependencyFields in project/package/constants.ts, read by resolveWorkspaces.ts)
     created: 2026-12-23T11:38:05Z

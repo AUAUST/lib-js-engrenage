@@ -231,13 +231,6 @@ entries:
     why: only `relative` and `alias` imports are checked; `@auaust/engrenage/...` counts as `public-entries`, granted to `src`, so a lower layer importing a workflows entry passes lint.
     want: self-references resolved to their source domain and checked like aliases.
     created: 2026-11-22T00:00:00Z
-  - id: BL-e432f0
-    title: No issue owns walking workspace environments' structure
-    sites:
-      - src/project/structure/config/sections/structureSection.ts:31
-    why: "the section resolves root environments only, yet #741 (`structure[id]`), #758, #760 and #761 assume a per-scope walk (#732 › Resolution)."
-    want: "one issue owns the per-scope walk, as a first leaf of #757 or an item under #732."
-    created: 2026-11-22T00:00:00Z
   - id: BL-185690
     title: The workspaces schema describes each glob as one environment
     sites:
@@ -248,11 +241,6 @@ entries:
     title: Workspace `imports` declared in two places
     why: "#675 › Decisions puts a workspace's `imports` in `.workspace.json` (#729, read by #714); #739 and #802 put per-environment opt-ins in `.environment.json`."
     want: "one owner; recommended: #802's opt-ins, #729 deriving from them, #675 and #714 updated."
-    created: 2026-11-22T00:00:00Z
-  - id: BL-fbce03
-    title: Workspace tests cannot reach root test helpers past sealed `tests`
-    why: "#675 › Decisions lets nested tests import root `tests` helpers; #800 and #743 › Decisions seal `tests` inward."
-    want: 'decide among an opt-in per workspace tests environment, `inward: "surface"` for `tests` (`tests/utils`, `tests/fixtures`, as #728 recommends), or a separate helpers kind.'
     created: 2026-11-22T00:00:00Z
   - id: BL-5687d8
     title: Extensions reach other domains' constants only through re-exports

@@ -10,12 +10,13 @@ import type {
 } from "#batiment/structure/types";
 
 function listNodeErrors(
+  id: string,
   node: StructureNode,
   namespace: Omit<NamespaceStructure, "diagnostics">,
 ): StructureDiagnostic[] {
   const located = {
     severity: "error",
-    namespace: namespace.name,
+    namespace: id,
     path: node.path,
   } as const;
 
@@ -42,14 +43,19 @@ function listNodeErrors(
   );
 }
 
+/**
+ * Lists the findings of the walked `namespace`, naming it by `id`, its
+ * namespace ID.
+ */
 export function listStructureDiagnostics(
+  id: string,
   namespace: Omit<NamespaceStructure, "diagnostics">,
 ): StructureDiagnostic[] {
   const nodes = collectStructureNodes(namespace.root);
 
   return [
-    ...flatMap(nodes, (node) => listNodeErrors(node, namespace)),
-    ...listSharedPathDiagnostics(namespace),
+    ...flatMap(nodes, (node) => listNodeErrors(id, node, namespace)),
+    ...listSharedPathDiagnostics(id, namespace),
     ...namespace.unreached.map(({ path, kind, config, files }) => {
       const sources = assemble(config && ["the config"], files);
 
@@ -57,7 +63,7 @@ export function listStructureDiagnostics(
         severity: "error" as const,
         code: "unreached" as const,
         message: `unreached ${kind}, declared by ${sources.join(", ")}`,
-        namespace: namespace.name,
+        namespace: id,
         path,
         files,
       };
@@ -78,8 +84,8 @@ export function listStructureDiagnostics(
           message: root
             ? "has no purpose: set one on its environment's `structure`."
             : "has no purpose: set one on its `domains` entry.",
-          namespace: namespace.name,
-          path: root ? (namespace.dirs[0] ?? namespace.name) : node.path,
+          namespace: id,
+          path: root ? (namespace.dirs[0] ?? id) : node.path,
           files: [],
         };
       }),

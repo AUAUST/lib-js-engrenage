@@ -554,3 +554,13 @@ entries:
     happened: a merger ran jscpd:new only after its reductions
     expected: run before and after them
     created: 2026-12-23T11:31:05Z
+  - id: IL-600ddd
+    subject: Unverified claim recorded as a backlog fact
+    happened: BL-e533a4 said lint ignores devDependencies as declared; the code counts every dependency field
+    expected: A fact checked in the source it cites
+    created: 2026-12-23T11:59:54Z
+  - id: IL-36b736
+    subject: Stop record missing after a user stop
+    happened: "The worker on #1334 was stopped with its diff uncommitted; the resume prompt cites a handoff never written"
+    expected: A stop record and a hold branch, or the missing handoff stated
+    created: 2026-12-23T12:08:10Z

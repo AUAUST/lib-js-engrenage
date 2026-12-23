@@ -10,8 +10,10 @@ import type { LoadedConfig } from "#project/config";
 export async function reportStructure(
   config: LoadedConfig,
 ): Promise<StructureReport> {
+  const context = await config.resolve("structure.context");
+
   const [structure, tree, packages] = await Promise.all([
-    config.resolve("structure"),
+    context.walkAll(),
     config.resolve("scopes"),
     readScopePackages(config),
   ]);
@@ -25,7 +27,7 @@ export async function reportStructure(
 
       const readImports = createTypescriptImportReader({
         filesystem: config.context.filesystem,
-        structure,
+        structure: await config.resolve("structure"),
         resolveImport: await config.resolve("importResolver"),
         verbatimModuleSyntax,
         languages: await readSelectedLanguages(config),

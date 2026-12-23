@@ -97,11 +97,13 @@ function listNodes(node: StructureNode, options: TreeOptions): TreeNode[] {
 
 export function createStructureTree({
   namespace,
+  id = namespace.name,
   aliases,
   globalRoles = new Map(),
   detailed = false,
 }: {
   namespace: NamespaceStructure;
+  id?: string;
   aliases: readonly Alias[];
   globalRoles?: ReadonlyMap<StructureNode, readonly string[]>;
   detailed?: boolean;
@@ -126,9 +128,7 @@ export function createStructureTree({
       label: renderStructureLabel({
         node: root,
         ...options,
-        name: spansDirectories
-          ? namespace.name
-          : `${namespace.dirs.join("/ ")}/`,
+        name: spansDirectories ? id : `${namespace.dirs.join("/ ")}/`,
         extras: assemble(
           detailed && [`(${namespace.strictness})`],
           renderGlobalRoles(root, options),

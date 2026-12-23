@@ -15,4 +15,9 @@ export interface LoadedContext {
    * Walks the scope at `dir` once, after discovery.
    */
   walk(dir: Directory): Promise<ResolvedStructure>;
+  /**
+   * Walks every scope, giving each top-level namespace's structure by
+   * its namespace ID.
+   */
+  walkAll(): Promise<ResolvedStructure>;
 }

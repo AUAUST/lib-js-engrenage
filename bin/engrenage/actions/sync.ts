@@ -25,7 +25,9 @@ export default async function (
 
   const config = await loadRunConfig();
 
-  const blocking = listBlockingDiagnostics(await config.resolve("structure"));
+  const context = await config.resolve("structure.context");
+
+  const blocking = listBlockingDiagnostics(await context.walkAll());
 
   if (blocking.length > 0) {
     for (const diagnostic of blocking) {

@@ -142,6 +142,35 @@ describe("engrenage sync", { timeout: workflowTimeout }, () => {
     expect(messages.at(-1)?.text).toBe("All good!");
   });
 
+  test("stops before writing on a blocking structure diagnostic of a workspace", async () => {
+    const project = createProject();
+
+    project.write(
+      "engrenage.config.ts",
+      'export default { agents: { preferred: ["claude"] }, workspaces: { globs: { theme: { name: "{dir}" } } } };\n',
+    );
+
+    project.write("theme/.workspace.json", "{}");
+    project.write("theme/package.json", '{ "name": "theme" }');
+    project.write("theme/src/feature/index.ts", "");
+    project.write("theme/src/feature/.domain.json", "{ invalid");
+
+    const { messages } = await runDefinition(engrenage, "sync");
+
+    expect(process.exitCode).toBe(1);
+
+    expect(messages).toMatchObject([
+      {
+        level: "error",
+        text: expect.stringContaining(
+          "theme/src/feature/.domain.json is ignored",
+        ),
+      },
+    ]);
+
+    expect(project.read("AGENTS.md")).toBe(emptyBlock);
+  });
+
   test("creates a missing VS Code file only when its flag is passed", async () => {
     const project = createTemporaryProject({
       "engrenage.config.ts": 'export default { environments: { src: { execution: { syntax: "2026-10" } } }, agents: { preferred: ["claude"] } };\n',

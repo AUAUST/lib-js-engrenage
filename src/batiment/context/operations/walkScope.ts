@@ -2,6 +2,7 @@ import { getOwn } from "@auaust/toolkit/object";
 
 import { readStructureMetadata } from "#batiment/context/operations/readStructureMetadata.ts";
 import { resolveStructure } from "#batiment/context/operations/resolveStructure.ts";
+import { getNamespaceId } from "#batiment/scopes";
 import type {
   ContextDiscovery,
   ScopeDeclarations,
@@ -41,7 +42,7 @@ export async function walkScope({
         const read = declared === undefined
           ? undefined
           : await readStructureMetadata({
-              namespace: name,
+              namespace: getNamespaceId(dir, name),
               filesystem,
               dirs,
             });

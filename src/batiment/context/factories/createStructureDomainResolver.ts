@@ -28,7 +28,7 @@ type DomainDeclaration = StructureOptions["domains"][string];
 type FieldSources = DomainDeclaration["sources"];
 
 export function createStructureDomainResolver({
-  name,
+  namespace,
   filesystem,
   options,
   group,
@@ -37,7 +37,7 @@ export function createStructureDomainResolver({
   rolesFor,
   report,
 }: {
-  name: string;
+  namespace: string;
   filesystem: ReadableFilesystem;
   options: StructureOptions;
   group: boolean;
@@ -112,7 +112,7 @@ export function createStructureDomainResolver({
           code: "private-domain-entry",
           message: `${entry} exists, but its domain is declared \`public: false\`; keeping \`public: false\``,
           blocking: true,
-          namespace: name,
+          namespace,
           files: freeze([entry]),
         }),
       );
@@ -133,7 +133,7 @@ export function createStructureDomainResolver({
         code,
         message,
         blocking: true,
-        namespace: name,
+        namespace,
         files: freeze(assemble(source?.files)),
         ...defined({ config: source?.config }),
       }),
@@ -181,7 +181,7 @@ export function createStructureDomainResolver({
     for (const role of unknown) {
       reportDroppedField(
         "unknown-public-role",
-        `${path} lists ${role} in its publicRoles, but ${name} has no such role there; dropping it`,
+        `${path} lists ${role} in its publicRoles, but ${namespace} has no such role there; dropping it`,
         metadata.sources?.publicRoles,
       );
     }

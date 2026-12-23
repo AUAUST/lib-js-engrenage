@@ -19,6 +19,7 @@ import {
   type ResolvedRoles,
   type RoleRegistry,
 } from "#batiment/roles";
+import { getNamespaceId } from "#batiment/scopes";
 import {
   collectStructureNodes,
   createMirrorClassifier,
@@ -109,6 +110,7 @@ export async function resolveNamespaceStructure({
   >;
   readonly diagnostics: readonly StructureDiagnostic[];
 }> {
+  const id = getNamespaceId(scope, name);
   const { strictness, namespaces } = options;
   const group = layout?.nature === "recursive";
   const diagnostics: StructureDiagnostic[] = [];
@@ -134,7 +136,7 @@ export async function resolveNamespaceStructure({
     : createMirrorClassifier(tests);
 
   if (tests !== undefined) {
-    diagnostics.push(...listTestsRootDiagnostics(name, tests));
+    diagnostics.push(...listTestsRootDiagnostics(id, tests));
   }
 
   const rootDeclaration = namespaces[namespaceRoot];
@@ -170,7 +172,7 @@ export async function resolveNamespaceStructure({
         const directoryRolesFor = directoryRoleResolver.rolesFor;
 
         const domainResolver = createStructureDomainResolver({
-          name,
+          namespace: id,
           filesystem,
           options: directoryOptions,
           group,
@@ -254,9 +256,9 @@ export async function resolveNamespaceStructure({
           freeze({
             severity: "error",
             code: "unlisted-layout-entry",
-            message: `${child.path} is no entry of the ${layout.name} layout of ${name}: ${keys(layout.entries).join(", ")}`,
+            message: `${child.path} is no entry of the ${layout.name} layout of ${id}: ${keys(layout.entries).join(", ")}`,
             blocking: true,
-            namespace: name,
+            namespace: id,
             files: freeze([]),
           }),
         );
@@ -269,9 +271,9 @@ export async function resolveNamespaceStructure({
           freeze({
             severity: "error",
             code: "missing-layout-entry",
-            message: `${name} lacks ${entry}, a required entry of its ${layout.name} layout`,
+            message: `${id} lacks ${entry}, a required entry of its ${layout.name} layout`,
             blocking: true,
-            namespace: name,
+            namespace: id,
             files: freeze([]),
           }),
         );
@@ -345,7 +347,7 @@ export async function resolveNamespaceStructure({
           code: "collected-role-not-public",
           message: `${path} collects the role ${role}, which is not a public collected role of its environment; dropping it from its collects`,
           blocking: true,
-          namespace: name,
+          namespace: id,
           files: freeze(assemble(source?.files)),
           ...object.defined({ config: source?.config }),
         }),

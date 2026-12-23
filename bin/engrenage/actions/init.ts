@@ -117,9 +117,9 @@ export default async function ({ yes }: { yes: boolean }): Promise<void> {
     reporter: getRunContext().reporter,
   });
 
-  const blocking = listBlockingDiagnostics(
-    await installed.resolve("structure"),
-  );
+  const context = await installed.resolve("structure.context");
+
+  const blocking = listBlockingDiagnostics(await context.walkAll());
 
   if (blocking.length > 0) {
     for (const diagnostic of blocking) {

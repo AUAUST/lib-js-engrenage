@@ -224,6 +224,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T10:58:51Z, note: zsh glob in grep --include}
   - {id: FR-4c68c6, at: 2026-12-23T11:31:16Z, note: shell commands refused by hooks}
   - {id: FR-8bd0ad, at: 2026-12-23T11:38:27Z, note: "worker on #743: bare ====== separator"}
+  - {id: FR-fd816b, at: 2026-12-23T11:52:49Z, note: sync cannot load a barrel lacking a new util}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2235,8 +2236,3 @@ entries:
     tried: telling an unexported path from a missing file by the error code of resolveModulePath
     stopped: both give ERR_MODULE_NOT_FOUND; one message covers both cases
     created: 2026-12-23T10:37:27Z
-  - id: FR-9b6528
-    subject: sync cannot load a barrel lacking a new util
-    tried: engrenage sync after moving a util to another domain
-    stopped: module loaded before barrels regenerate; added the export lines by hand
-    created: 2026-12-23T11:51:14Z

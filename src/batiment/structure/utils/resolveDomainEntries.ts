@@ -135,7 +135,12 @@ function collectEntries(
   });
 }
 
+/**
+ * Resolves the package entries of the walked `structure`, its findings naming it
+ * by `id`, its namespace ID.
+ */
 export function resolveDomainEntries(
+  id: string,
   structure: Omit<NamespaceStructure, "entries" | "unreached" | "diagnostics">,
 ): {
   readonly entries: Readonly<Record<string, File>>;
@@ -179,7 +184,7 @@ export function resolveDomainEntries(
           code: "shared-specifier",
           message: `${previous} and ${file} share the specifier '${subpath}': declare a distinct 'specifier' on the domain of one of them; keeping ${previous}`,
           blocking: true,
-          namespace: structure.name,
+          namespace: id,
           files: freeze([previous, file]),
         }),
       );

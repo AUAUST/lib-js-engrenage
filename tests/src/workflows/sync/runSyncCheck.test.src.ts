@@ -74,6 +74,28 @@ describe("runSyncCheck", () => {
     expect(output).toContain("src:feature sets purpose in both the config");
   });
 
+  test("fails on a blocking structure diagnostic of a workspace", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "src/entry.ts": "",
+      "theme/.workspace.json": "{}",
+      "theme/package.json": '{ "name": "theme" }',
+      "theme/src/entry.ts": "",
+      "theme/src/feature/index.ts": "",
+      "theme/src/feature/.domain.json": "{ invalid",
+      "engrenage.config.ts": 'export default { workspaces: { globs: { theme: { name: "{dir}" } } } };',
+    });
+
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
+
+    const { ok, output } = await runSyncCheck(config);
+
+    expect(ok).toBe(false);
+    expect(output).toContain("theme/src/feature/.domain.json is ignored");
+  });
+
   test("syncs past an unclassified directory", async () => {
     const project = createTemporaryProject({
       "package.json": '{ "name": "project", "type": "module" }',

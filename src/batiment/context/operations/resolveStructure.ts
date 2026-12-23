@@ -3,6 +3,7 @@ import { freeze, record } from "@auaust/toolkit/object";
 
 import { freezeNamespace } from "#batiment/context/operations/freezeNamespace.ts";
 import { resolveNamespaceStructure } from "#batiment/context/operations/resolveNamespaceStructure.ts";
+import { getNamespaceId } from "#batiment/scopes";
 import {
   listDirectoriesRootDiagnostics,
   listNamespaceDirectories,
@@ -65,6 +66,7 @@ async function resolveNamespace({
     );
   }
 
+  const id = getNamespaceId(scope, name);
   const { defined, optionPaths, ...declared } = namespace.declared;
   const { read } = namespace;
   const { optOut, strictness } = option;
@@ -75,9 +77,9 @@ async function resolveNamespace({
         return freeze({
           severity: "error" as const,
           code: "mirrored-metafile" as const,
-          message: `${files.join(", ")} describes the mirrored ${name} environment, whose structure follows its counterparts; ignoring every metafile of ${name}`,
+          message: `${files.join(", ")} describes the mirrored ${id} environment, whose structure follows its counterparts; ignoring every metafile of ${id}`,
           blocking: true as const,
-          namespace: name,
+          namespace: id,
           files,
         });
       });
@@ -93,7 +95,7 @@ async function resolveNamespace({
     paths: Readonly<Record<Directory, OptionPath>> = optionPaths,
   ) {
     const merged = mergeStructureMetadata({
-      namespaceName: name,
+      namespaceName: id,
       key,
       declared: declarations,
       metadata: located,
@@ -123,7 +125,7 @@ async function resolveNamespace({
   if (spansDirectories) {
     diagnostics.push(
       ...listDirectoriesRootDiagnostics({
-        namespace: name,
+        namespace: id,
         scope,
         directories,
         placements,
@@ -219,7 +221,7 @@ async function resolveNamespace({
   const {
     entries: domainEntries,
     diagnostics: entryDiagnostics,
-  } = resolveDomainEntries(walked.structure);
+  } = resolveDomainEntries(id, walked.structure);
 
   const structure = {
     ...walked.structure,
@@ -269,7 +271,7 @@ async function resolveNamespace({
       ...diagnostics,
       ...walked.diagnostics,
       ...entryDiagnostics,
-      ...listStructureDiagnostics(structure),
+      ...listStructureDiagnostics(id, structure),
     ],
   };
 }
