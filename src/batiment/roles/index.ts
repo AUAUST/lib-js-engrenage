@@ -4,7 +4,6 @@ export { reexportSchema } from "#batiment/roles/config/schemas/reexportSchema.ts
 export { roleExportsSchema } from "#batiment/roles/config/schemas/roleExportsSchema.ts";
 export { roleGlobsSchema } from "#batiment/roles/config/schemas/roleGlobsSchema.ts";
 export { roleNameSchema } from "#batiment/roles/config/schemas/roleNameSchema.ts";
-export { roleRulesSchema } from "#batiment/roles/config/schemas/roleRulesSchema.ts";
 export { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
 export { rolesSchema } from "#batiment/roles/config/schemas/rolesSchema.ts";
 // @end
@@ -33,4 +32,12 @@ export { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs.t
 export { registerRoles } from "#batiment/roles/utils/registerRoles.ts";
 export { resolveRoles } from "#batiment/roles/utils/resolveRoles.ts";
 export { role } from "#batiment/roles/utils/role.ts";
+// @end
+
+// @barrel apis
+export type * from "#batiment/roles/apis";
+// @end
+
+// @barrel operations
+export { loadRoleContract } from "#batiment/roles/operations/loadRoleContract.ts";
 // @end

@@ -2,7 +2,6 @@ import { isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 import { uncapitalize } from "@auaust/toolkit/string";
 
-import { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
 import {
   roleCompanionPlaceholders,
   roleFilePlaceholders,
@@ -10,6 +9,7 @@ import {
 import { completeRole } from "#batiment/roles/utils/completeRole.ts";
 import { isLocatedRoleFile } from "#batiment/roles/utils/isLocatedRoleFile.ts";
 import { listRolePlaceholders } from "#batiment/roles/utils/listRolePlaceholders.ts";
+import type { RoleContract } from "#batiment/roles/apis";
 import type { Role, RoleRegistry } from "#batiment/roles/types";
 import type { Glob, Globs } from "#types";
 
@@ -45,12 +45,14 @@ export function registerRoles({
   path,
   roles,
   registry,
+  contract,
   published,
 }: {
   owner: string | undefined;
   path: string;
   roles: readonly (string | Role)[];
   registry: RoleRegistry;
+  contract: RoleContract;
   published: boolean;
 }): string[] {
   const positions = new Map<string, number>();
@@ -71,11 +73,7 @@ export function registerRoles({
       return role;
     }
 
-    const declared = roleSchema.resolve(
-      role,
-      undefined,
-      `${path}[${position}]`,
-    );
+    const { declared, fields } = contract.resolve(role, `${path}[${position}]`);
 
     const registered = owner === undefined ? name : `${owner}/${name}`;
 
@@ -105,6 +103,7 @@ export function registerRoles({
             path: `${path}[${position}].roles`,
             roles: declared.roles,
             registry,
+            contract,
             published,
           }),
         );
@@ -118,6 +117,7 @@ export function registerRoles({
       },
       {
         published,
+        fields,
       },
     );
 

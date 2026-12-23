@@ -5,14 +5,27 @@ const codeEnvironments = ["src", "tests", "scripts", "tooling"];
 const typescript = ["typescript"];
 
 /**
- * Owns the `roles` slot and contributes the generic role presets, each a default
- * role of the environment kinds it lists, for TypeScript except `documents`.
+ * Owns the `roles` slot and the role contract, and contributes the generic
+ * role presets, each a default role of the environment kinds it lists, for
+ * TypeScript except `documents`.
  */
 export default {
   name: "project/roles",
   owns: {
     slots: {
       roles: { entry: rolePresetEntry },
+    },
+    keys: {
+      "roles.contract": {
+        scope: "project",
+        async load() {
+          const {
+            roleContractSection,
+          } = await import("#project/roles/config/sections/roleContractSection.ts");
+
+          return roleContractSection;
+        },
+      },
     },
   },
   contributes: {

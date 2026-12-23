@@ -5,17 +5,37 @@ import {
   eslintIntegration,
 } from "#tools/eslint/constants";
 import type { Extension, FileLocation } from "#project/config";
+import type { RoleRules } from "#tools/eslint/types";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
- * Active when `eslint` is installed; owns the `eslint.conventions` slot and the
- * suppressions file, contributes the `apis` role and its VS Code integration,
- * runs ESLint in the gate and refuses new suppressions from agents.
+ * Active when `eslint` is installed; owns the `eslint.conventions` slot
+ * and the suppressions file, contributes the `apis` role, the `rules` role
+ * field and its VS Code integration, runs ESLint in the gate and refuses new
+ * suppressions from agents.
  */
 export default {
   name: "tools/eslint",
   when: {
     installed: eslint,
+  },
+  batiment: {
+    name: "tools/eslint",
+    contributes: {
+      fields: [
+        {
+          name: "rules",
+          member: "role",
+          async load() {
+            const {
+              roleRulesSchema,
+            } = await import("#tools/eslint/config/schemas/roleRulesSchema.ts");
+
+            return roleRulesSchema;
+          },
+        },
+      ],
+    },
   },
   owns: {
     slots: {
@@ -122,3 +142,17 @@ export default {
     ],
   },
 } satisfies Extension;
+
+declare global {
+  namespace Batiment {
+    interface RoleFields {
+      /**
+       * ESLint rules applied to the role's files, never to those of its nested
+       * roles; each value is an entry of a registered rule.
+       *
+       * @default none
+       */
+      rules: { input: RoleRules | undefined; value: RoleRules | undefined };
+    }
+  }
+}

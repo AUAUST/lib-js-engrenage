@@ -4,6 +4,7 @@
   "layers": [
     "files",
     "report",
+    "members",
     "languages",
     "effects",
     "roles",

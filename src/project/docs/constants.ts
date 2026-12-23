@@ -3,8 +3,6 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { roleContractDefaults } from "#batiment/roles/constants";
-
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
 /**
  * Shape of a `docs.tags` contribution: a named loader of the tag
@@ -37,6 +35,11 @@ export const docRequirements = freeze(["off", "info", "warn"] as const);
 export const specDocTier = "spec";
 
 /**
+ * Tier of the modules whose role names none, and of those in no role.
+ */
+export const standardDocTier = "standard";
+
+/**
  * Default budget of each tier, which the `docs.budgets` option overrides.
  */
 export const docBudgets = freeze({
@@ -46,7 +49,7 @@ export const docBudgets = freeze({
     require: "warn",
     reach: "module",
   }),
-  [roleContractDefaults.docs]: freeze({
+  [standardDocTier]: freeze({
     declaration: 50,
     member: 25,
     require: "info",

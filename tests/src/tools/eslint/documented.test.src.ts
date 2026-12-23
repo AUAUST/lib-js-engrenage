@@ -26,7 +26,16 @@ async function createProject(settings = 'preset: "library"') {
       extends: sourcePath("data/tsconfig/base.json"),
       include: ["src"],
     }),
-    "engrenage.config.ts": `export default { ${settings}, src: { roles: ${renderCodeRoles(entrypoint(), operations(), ports({ name: "contracts" }), ports({ name: "shapes", docs: "standard" }))}, structure: { layers: ["project"] } } };\n`,
+    "engrenage.config.ts": `export default { ${settings}, src: { roles: ${renderCodeRoles(
+      entrypoint(),
+      operations(),
+      ports({ name: "contracts" }),
+      ports({
+        name: "shapes",
+        docs: "standard",
+        roles: [ports({ name: "strict", docs: "spec" })],
+      }),
+    )}, structure: { layers: ["project"] } } };\n`,
     "eslint.config.ts": `import { defineEslintConfig } from ${JSON.stringify(sourcePath("src/tools/eslint/index.ts"))};\n\nexport default defineEslintConfig();\n`,
     "src/project/feature/index.ts": 'export { exposed } from "#project/feature/utils/exposed.ts";\nexport { local, renamed } from "#project/feature/utils/local.ts";\nexport { bounds, upper } from "#project/feature/utils/bounds.ts";\nexport { default as fallback } from "#project/feature/utils/fallback.ts";\nexport { overloaded } from "#project/feature/utils/overloaded.ts";\nexport { bare } from "#project/feature/utils/bare.ts";\nexport { grouped } from "#project/feature/utils/grouped.ts";\nexport { asserted } from "#project/feature/utils/asserted.ts";\nexport { flagged } from "#project/feature/utils/flagged.ts";\nexport type * from "#project/feature/ports/Store.ts";\nexport { internal } from "#project/feature/operations/internal.ts";\nexport { configure } from "#project/feature/utils/configure.ts";\nexport type * from "#project/feature/types/Strings.ts";\nexport type * from "#project/feature/types/Moment.ts";\n',
     "src/project/feature/entry.ts": 'export { exposed, local, renamed, bounds, upper, fallback, overloaded, bare, grouped, asserted, flagged, configure } from "#project/feature/index.ts";\nexport type { Store, Strings, Moment } from "#project/feature/index.ts";\n',
@@ -36,6 +45,7 @@ async function createProject(settings = 'preset: "library"') {
     "src/project/feature/ports/Store.ts": "export interface Store {\n  /**\n   * Returns `undefined` when the key is missing.\n   */\n  get(key: string): string | undefined;\n  set(key: string, value: string): void;\n}\n",
     "src/project/feature/contracts/Cache.ts": "export interface Cache {\n  clear(): void;\n}\n",
     "src/project/feature/shapes/Point.ts": "export interface Point {\n  x: number;\n}\n",
+    "src/project/feature/shapes/strict/Line.ts": "export interface Line {}\n",
     "src/project/feature/utils/exposed.ts": "export function exposed(): number {\n  return 1;\n}\n",
     "src/project/feature/utils/overloaded.ts": "/**\n * Echoes its input.\n */\nexport function overloaded(value: string): string;\nexport function overloaded(value: number): number;\nexport function overloaded(value: boolean): boolean;\nexport function overloaded(value: unknown): unknown {\n  return value;\n}\n",
     "src/project/feature/utils/bare.ts": "export function bare(value: string): string;\nexport function bare(value: number): number;\nexport function bare(value: unknown): unknown {\n  return value;\n}\n",
@@ -197,6 +207,13 @@ describe("docs.docRequired", () => {
           "auaust/doc-required",
         ),
       ).toEqual([]);
+
+      expect(
+        await list(
+          "src/project/feature/shapes/strict/Line.ts",
+          "auaust/doc-required",
+        ),
+      ).toEqual([{ line: 1, message: required("Line") }]);
 
       expect(
         await list(

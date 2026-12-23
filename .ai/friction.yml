@@ -233,6 +233,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T13:45:10Z, note: unmatched zsh globs abort the command}
   - {id: FR-fdcc37, at: 2026-12-23T13:53:55Z, note: zsh expands a word starting with =}
   - {id: FR-98ed18, at: 2026-12-23T14:11:47Z, note: "unquoted --include=*.ts again, thrice in one session"}
+  - {id: FR-b551a3, at: 2026-12-23T14:14:44Z, note: zsh expands an unquoted word starting with =}
+  - {id: FR-7db798, at: 2026-12-23T14:27:41Z, note: sync blocked by a stale barrel}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2289,3 +2291,8 @@ entries:
     tried: three cases calling runDefinition as the first of tests/bin/batiment/map.test.src.ts, run beside two other files
     stopped: the first case passed 5s on the cold import; one case covering all three files takes 1.2s alone
     created: 2026-12-23T13:45:01Z
+  - id: FR-5f662d
+    subject: createTemporaryProject outside a test
+    tried: resolve a shared test fixture at module level
+    stopped: its onTestFinished hook throws outside a test; used import.meta.dirname as the root
+    created: 2026-12-23T14:48:03Z

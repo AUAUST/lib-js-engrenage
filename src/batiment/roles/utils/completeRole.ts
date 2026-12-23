@@ -8,6 +8,7 @@ import { listStaticFileGlobs } from "#batiment/roles/utils/listStaticFileGlobs.t
 import type {
   ResolvedRoleContract,
   ResolvedRoleExports,
+  ResolvedRoleFields,
   RoleDefinition,
 } from "#batiment/roles/types";
 
@@ -32,7 +33,13 @@ function resolveExports(
 export function completeRole(
   name: string,
   definition: Partial<RoleDefinition>,
-  { published }: { published: boolean },
+  {
+    published,
+    fields,
+  }: {
+    published: boolean;
+    fields: ResolvedRoleFields;
+  },
 ): ResolvedRoleContract {
   const typeOnly = definition.typeOnly ?? roleContractDefaults.typeOnly;
 
@@ -102,6 +109,7 @@ export function completeRole(
   }
 
   return freeze({
+    ...fields,
     file: definition.file,
     companions: definition.companions,
     accepts: definition.accepts,
@@ -111,7 +119,6 @@ export function completeRole(
     purpose: definition.purpose,
     debt: definition.debt,
     effects: resolveEffectCeilings(definition.effects),
-    rules: definition.rules,
     nesting: definition.nesting ?? roleContractDefaults.nesting,
     index,
     public: visible,
@@ -128,6 +135,5 @@ export function completeRole(
     stateful: definition.stateful ?? roleContractDefaults.stateful,
     unique: definition.unique ?? roleContractDefaults.unique,
     required: definition.required ?? roleContractDefaults.required,
-    docs: definition.docs ?? roleContractDefaults.docs,
   });
 }

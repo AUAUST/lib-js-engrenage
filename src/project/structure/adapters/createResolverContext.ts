@@ -154,6 +154,7 @@ async function readNamespaceDeclarations(
     namespaceName: name,
     root,
     structure: option.structure,
+    contract: await config.resolve("roles.contract"),
     published,
     origins: kindOrigins,
   });

@@ -2,7 +2,7 @@ import { getDescription, strictObject } from "valibot";
 
 import { iterable } from "@auaust/toolkit";
 
-import { roleGlobsSchema, roleRulesSchema } from "#batiment/roles";
+import { roleGlobsSchema, roleSchema } from "#batiment/roles";
 import { preferredSchema } from "#metalbrain/runtimes";
 import { buildToolNameSchema } from "#project/build";
 import { tagDeclarationSchema } from "#project/docs";
@@ -12,6 +12,7 @@ import { collectConfigInputs } from "#scripts/codegen/operations/collectConfigIn
 import { composeInputSchemas } from "#scripts/codegen/operations/composeInputSchemas.ts";
 import { renderConfigType } from "#scripts/codegen/operations/renderConfigType.ts";
 import { findConfigTypeImports } from "#scripts/codegen/utils/findConfigTypeImports.ts";
+import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.ts";
 import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
 import type { LoadedConfig } from "#project/config";
 import type { ConfigSchema, TypeSource } from "#scripts/codegen/types";
@@ -30,7 +31,7 @@ const externalTypes = new Map<string, TypeSource>([
   ["ManagedListOption", { domain: "foundation/options", specifier: undefined }],
   ["GlobalsFactory", { domain: "project/environments", specifier: undefined }],
   ["ExtensionOption", { domain: "project/config", specifier: undefined }],
-  ["RoleRules", { domain: "batiment/roles", specifier: undefined }],
+  ["RoleFieldInputs", { domain: "batiment/roles", specifier: undefined }],
   ["TagDeclaration", { domain: "project/docs", specifier: undefined }],
   ["Glob", { domain: undefined, specifier: "#types/Glob.ts" }],
   ["Globs", { domain: undefined, specifier: "#types/Globs.ts" }],
@@ -42,8 +43,11 @@ const namedTypes = new Map<unknown, string>([
   [presetNameSchema, "keyof Engrenage.Presets"],
   [preferredSchema, "(keyof Engrenage.AgentRuntimes)[]"],
   [roleGlobsSchema, "Glob | Globs"],
-  [roleRulesSchema, "RoleRules"],
   [tagDeclarationSchema, "TagDeclaration"],
+]);
+
+const heritages = new Map<unknown, string>([
+  [getCoreConfigSchema(roleSchema.schema), "RoleFieldInputs"],
 ]);
 
 function descriptionOf(schema: ConfigSchema): string | undefined {
@@ -111,6 +115,7 @@ export async function generateConfigTypes(
       names,
       types: namedTypes,
       description,
+      heritage: heritages.get(core),
     });
 
     const filesystem = config.context.filesystem;

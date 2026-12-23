@@ -37,6 +37,7 @@ function listNamedRoles(
     path: `${name}.roles`,
     roles: roles.roles,
     registry,
+    contract: roles.contract,
     published: roles.published,
   });
 

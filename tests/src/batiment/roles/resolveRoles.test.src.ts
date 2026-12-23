@@ -17,6 +17,9 @@ import {
   types,
   utils,
 } from "#project/roles";
+import { resolveBuiltinRoleContract } from "#tests/helpers/resolveBuiltinRoleContract.ts";
+
+const contract = await resolveBuiltinRoleContract();
 
 function resolve({
   roles,
@@ -34,6 +37,7 @@ function resolve({
   return resolveRoles({
     namespace: "src",
     roles,
+    contract,
     effects: resolveEffects({ levels }),
     typeImports,
     published,

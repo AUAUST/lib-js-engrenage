@@ -230,12 +230,14 @@ export async function renderConfigType({
   names,
   types,
   description,
+  heritage,
 }: {
   core: ConfigSchema;
   name: string;
   names: ReadonlyMap<ConfigSchema, string>;
   types: ReadonlyMap<unknown, string>;
   description: string | undefined;
+  heritage?: string | undefined;
 }): Promise<string> {
   const jsonSchema = toJsonSchema(
     {
@@ -265,6 +267,10 @@ export async function renderConfigType({
 
   delete jsonSchema.$defs;
 
+  if (heritage !== undefined) {
+    jsonSchema.additionalProperties = false;
+  }
+
   // @debt the draft 07 JSON schema of valibot is asserted to the draft 04 type of json-schema-to-typescript-lite, which only differs by numeric exclusive bounds that the config sections do not use
   const document = resolveNamedReferences(jsonSchema) as Parameters<
     typeof compile
@@ -275,5 +281,12 @@ export async function renderConfigType({
     unknownAny: true,
   });
 
-  return declarations.replaceAll("}\n/**", "}\n\n/**");
+  const spaced = declarations.replaceAll("}\n/**", "}\n\n/**");
+
+  return heritage === undefined
+    ? spaced
+    : spaced.replace(
+        `export interface ${name} {`,
+        () => `export interface ${name} extends ${heritage} {`,
+      );
 }

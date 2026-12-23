@@ -4,10 +4,16 @@ import type { ConfigResolver } from "#project/config";
 
 export const sourceOptionsSection = declareSection({
   declaration: sourceSchema,
-  resolve(input, config: ConfigResolver): OutputOf<typeof sourceSchema> {
+  async resolve(
+    input,
+    config: ConfigResolver,
+  ): Promise<OutputOf<typeof sourceSchema>> {
     return sourceSchema.resolve(
       input,
-      { reporter: config.context.reporter },
+      {
+        roleContract: await config.resolve("roles.contract"),
+        reporter: config.context.reporter,
+      },
       "src",
     );
   },

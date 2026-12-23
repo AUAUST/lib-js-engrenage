@@ -4,10 +4,16 @@ import type { ConfigResolver } from "#project/config";
 
 export const toolingOptionsSection = declareSection({
   declaration: toolingSchema,
-  resolve(input, config: ConfigResolver): OutputOf<typeof toolingSchema> {
+  async resolve(
+    input,
+    config: ConfigResolver,
+  ): Promise<OutputOf<typeof toolingSchema>> {
     return toolingSchema.resolve(
       input,
-      { reporter: config.context.reporter },
+      {
+        roleContract: await config.resolve("roles.contract"),
+        reporter: config.context.reporter,
+      },
       "tooling",
     );
   },

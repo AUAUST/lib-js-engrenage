@@ -2,16 +2,16 @@ import type { EffectCeilings } from "#batiment/effects";
 import type { roleSurfaces } from "#batiment/roles/constants";
 import type { ReexportMode } from "#batiment/roles/types/ReexportMode.ts";
 import type { ResolvedRoleExports } from "#batiment/roles/types/ResolvedRoleExports.ts";
-import type { RoleRules } from "#batiment/roles/types/RoleRules.ts";
+import type { ResolvedRoleFields } from "#batiment/roles/types/ResolvedRoleFields.ts";
 import type { Glob, Globs } from "#types";
 
 /**
  * A role's contract with every option of its preset and configuration resolved,
- * unset optional ones left `undefined`.
+ * unset optional ones left `undefined`, and the fields extensions contribute.
  *
  * @experimental
  */
-export interface ResolvedRoleContract {
+export interface ResolvedRoleContract extends ResolvedRoleFields {
   readonly file: Glob | Globs | undefined;
   readonly companions: Glob | Globs | undefined;
   readonly accepts: Glob | Globs | undefined;
@@ -35,6 +35,4 @@ export interface ResolvedRoleContract {
   readonly effects: EffectCeilings;
   readonly purpose: string | undefined;
   readonly debt: string | undefined;
-  readonly rules: RoleRules | undefined;
-  readonly docs: string;
 }

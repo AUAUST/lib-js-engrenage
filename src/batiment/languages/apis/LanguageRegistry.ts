@@ -1,14 +1,23 @@
-import type { LanguageEntry } from "#batiment/languages/ports";
+import type {
+  FieldEntry,
+  LanguageEntry,
+  LanguageExtension,
+} from "#batiment/languages/ports";
+import type { Contribution } from "#nexus/extensions";
 import type { File } from "#types";
 
 /**
- * The languages collected from a list of language extensions.
+ * The languages and member fields collected from a list of language extensions.
  */
 export interface LanguageRegistry {
   /**
    * Every registered language, in registration order.
    */
   readonly languages: readonly LanguageEntry[];
+  /**
+   * Every contributed member field with its extension, in registration order.
+   */
+  readonly fields: readonly Contribution<LanguageExtension, FieldEntry>[];
   /**
    * The language named `name`, or `undefined` when none is registered.
    */

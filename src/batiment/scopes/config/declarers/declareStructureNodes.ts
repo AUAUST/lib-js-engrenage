@@ -2,9 +2,9 @@ import { array, boolean, picklist, string, union } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
 
+import { debtSchema } from "#batiment/members";
 import { reexportSchema, roleSchema } from "#batiment/roles";
 import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind.ts";
-import { debtSchema } from "#batiment/scopes/config/schemas/debtSchema.ts";
 import { domainExportsSchema } from "#batiment/scopes/config/schemas/domainExportsSchema.ts";
 import { namespaceImportsSchema } from "#batiment/scopes/config/schemas/namespaceImportsSchema.ts";
 import { schemaReferenceSchema } from "#batiment/scopes/config/schemas/schemaReferenceSchema.ts";

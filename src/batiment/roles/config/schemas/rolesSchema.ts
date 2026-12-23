@@ -1,9 +1,16 @@
-import { array, pipe, readonly } from "valibot";
+import { array, pipe, readonly, type GenericSchema } from "valibot";
 
 import { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
 import { declare } from "#foundation/options";
+import type { RoleContract } from "#batiment/roles/apis";
+import type { Role } from "#batiment/roles/types";
 
-export const rolesSchema = declare(pipe(array(roleSchema.schema), readonly()), {
+const declaredRole: GenericSchema<Role> = roleSchema.schema;
+
+export const rolesSchema = declare(pipe(array(declaredRole), readonly()), {
   description: "Roles added to the environment's default roles, a role replacing the default of its name.",
+  schema({ roleContract }: { roleContract: RoleContract }) {
+    return array(roleContract.schema);
+  },
   optional: { value: [] },
 });

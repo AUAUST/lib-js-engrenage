@@ -13,6 +13,7 @@ export type * from "#tools/eslint/types/ReportDescriptor.ts";
 export type * from "#tools/eslint/types/ResolvedSections.ts";
 export type * from "#tools/eslint/types/RoleRuleLoader.ts";
 export type * from "#tools/eslint/types/RoleRuleLoaders.ts";
+export type * from "#tools/eslint/types/RoleRules.ts";
 export type * from "#tools/eslint/types/Rule.ts";
 export type * from "#tools/eslint/types/RuleModule.ts";
 export type * from "#tools/eslint/types/RuleOptions.ts";

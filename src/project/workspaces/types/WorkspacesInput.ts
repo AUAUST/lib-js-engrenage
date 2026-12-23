@@ -29,7 +29,7 @@ export interface WorkspacesInput {
        */
       purpose?: (string | undefined)
       /**
-       * Why the member does not fit the project's Compass, such as the earlier decision it stands on: agents decouple it at each opportunity and never take it as precedent.
+       * Why the member does not fit what the project is for, such as the earlier decision it stands on.
        * @default none
        */
       debt?: (string | undefined)

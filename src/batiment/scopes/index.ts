@@ -14,7 +14,6 @@ export type * from "#batiment/scopes/types";
 // @end
 
 // @barrel config/schemas
-export { debtSchema } from "#batiment/scopes/config/schemas/debtSchema.ts";
 export { domainExportsSchema } from "#batiment/scopes/config/schemas/domainExportsSchema.ts";
 export { domainMetadataSchema } from "#batiment/scopes/config/schemas/domainMetadataSchema.ts";
 export { domainSchema } from "#batiment/scopes/config/schemas/domainSchema.ts";

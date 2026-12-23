@@ -1,6 +1,6 @@
 import { string } from "valibot";
 
-import { debtSchema } from "#batiment/scopes";
+import { debtSchema } from "#batiment/members";
 import {
   declare,
   declareList,

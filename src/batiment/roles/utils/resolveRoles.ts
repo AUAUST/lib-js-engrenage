@@ -13,6 +13,7 @@ import type {
 export function resolveRoles({
   namespace,
   roles,
+  contract: roleContract,
   fallback,
   effects,
   typeImports,
@@ -34,6 +35,7 @@ export function resolveRoles({
     path: `${namespace}.roles`,
     roles,
     registry,
+    contract: roleContract,
     published,
   });
 

@@ -27,11 +27,13 @@ async function createEnvironmentRoles(
     effects,
     { verbatimModuleSyntax: typeImports },
     { published },
+    contract,
   ] = await Promise.all([
     listDefaultRoles(config, environment, environments),
     config.resolve("effects"),
     config.resolve("typescript.options"),
     config.resolve("traits"),
+    config.resolve("roles.contract"),
   ]);
 
   const omitRoles = scoped
@@ -56,6 +58,7 @@ async function createEnvironmentRoles(
 
   return {
     roles,
+    contract,
     fallback: roles.find((role) => role === modules)?.name,
     effects,
     typeImports,

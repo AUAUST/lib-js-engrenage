@@ -1,6 +1,10 @@
 import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
-import { registerRoles, type RoleRegistry } from "#batiment/roles";
+import {
+  registerRoles,
+  type RoleContract,
+  type RoleRegistry,
+} from "#batiment/roles";
 import {
   getOptionKey,
   renderOptionPath,
@@ -24,12 +28,14 @@ export function flattenStructure({
   namespaceName,
   root,
   structure,
+  contract,
   published,
   origins,
 }: {
   namespaceName: string;
   root: OptionPath;
   structure: NamespaceDeclaration;
+  contract: RoleContract;
   published: boolean;
   origins: ReadonlyMap<string, ValueOrigin>;
 }): DeclaredStructure & {
@@ -142,6 +148,7 @@ export function flattenStructure({
       path: renderOptionPath([...option, "roles", "enable"]),
       roles: namespace.roles.enable,
       registry: defined,
+      contract,
       published,
     });
 

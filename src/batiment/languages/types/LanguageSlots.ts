@@ -1,4 +1,4 @@
-import type { LanguageEntry } from "#batiment/languages/ports";
+import type { FieldEntry, LanguageEntry } from "#batiment/languages/ports";
 
 /**
  * The slots of batiment's language registry, by name, each with the entry
@@ -6,4 +6,5 @@ import type { LanguageEntry } from "#batiment/languages/ports";
  */
 export interface LanguageSlots {
   readonly languages: LanguageEntry;
+  readonly fields: FieldEntry;
 }

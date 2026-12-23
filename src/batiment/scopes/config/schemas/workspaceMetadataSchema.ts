@@ -1,6 +1,6 @@
 import { string } from "valibot";
 
-import { debtSchema } from "#batiment/scopes/config/schemas/debtSchema.ts";
+import { debtSchema } from "#batiment/members";
 import { schemaReferenceSchema } from "#batiment/scopes/config/schemas/schemaReferenceSchema.ts";
 import { declare, declareObject } from "#foundation/options";
 

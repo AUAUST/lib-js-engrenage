@@ -7,12 +7,13 @@ paths:
 
 ```
 src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  The published library: ESM-only Node tooling modules the package entries expose to the projects installing it, never browser runtime code.  (global roles: types constants.ts *.d.ts *.config.ts .config/*.ts tsconfig.json tsconfig.*.json extension.ts)
-├─ batiment/  #batiment/…  files < report < languages < effects < roles < scopes < environments < structure < context  The language- and tool-agnostic architectural model: walks the project, reads its metafiles and builds scopes, environments, namespaces, domains, roles and their boundaries from the facts it receives.  [debt: An architectural model standing apart from the tools engrenage orchestrates, hosted here by an earlier decision outside engrenage's Compass.]
+├─ batiment/  #batiment/…  files < report < members < languages < effects < roles < scopes < environments < structure < context  The language- and tool-agnostic architectural model: walks the project, reads its metafiles and builds scopes, environments, namespaces, domains, roles and their boundaries from the facts it receives.  [debt: An architectural model standing apart from the tools engrenage orchestrates, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ context  The context port a host answers with root and scope facts, and the driver running discovery and each scope's walk over its answers.
 │  ├─ effects  The effect model: the level scale and its purposes, ranks of units and their members, and the charges a use costs against a ceiling.
 │  ├─ environments  Declare environment presets, their registrations and placements, and resolve the environment of each file they cover.
 │  ├─ files  The port through which batiment reads the project's files, and the path helpers its walk needs.
-│  ├─ languages  The language extension contract and its registry: each language's identity, the registry collected from language extensions, and the language of a file.
+│  ├─ languages  The language extension contract and its registry: each language's identity, the fields extensions add to structure members, the registry collected from language extensions, and the language of a file.
+│  ├─ members  What every member of the structure declares alike, whatever its kind.
 │  ├─ report  The structure report's diagnostics and their codes, shared by every batiment domain.
 │  ├─ roles  Declare role contracts.
 │  ├─ scopes  Build the scope tree: the root workspace, the workspaces in it and the IDs of their namespaces; declare namespace kinds, their relations and the namespace and domain declarations structuring them.

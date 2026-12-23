@@ -5,9 +5,10 @@ import { keys } from "@auaust/toolkit/object";
 import { noEffects } from "#batiment/effects/constants";
 import { listNamespaceRoles, resolveRoles } from "#batiment/roles";
 import { actions, executable, index, utils } from "#project/roles";
+import { resolveBuiltinRoleContract } from "#tests/helpers/resolveBuiltinRoleContract.ts";
 
 describe("listNamespaceRoles", () => {
-  test("lets a listed role replace the layout's role of the same name", () => {
+  test("lets a listed role replace the layout's role of the same name", async () => {
     const resolved = resolveRoles({
       namespace: "scripts",
       roles: listNamespaceRoles({
@@ -16,6 +17,7 @@ describe("listNamespaceRoles", () => {
         roles: [index({ purpose: "The group." })],
         defaults: [],
       }),
+      contract: await resolveBuiltinRoleContract(),
       effects: noEffects,
       typeImports: true,
       published: true,

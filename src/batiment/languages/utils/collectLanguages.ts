@@ -12,12 +12,12 @@ import type {
 import type { File } from "#types";
 
 /**
- * Collects the languages `extensions` contribute, each extension once however
- * often it is listed.
+ * Collects the languages and member fields `extensions` contribute, each extension
+ * once however often it is listed.
  *
- * @throws When the extensions are invalid: two share a name, two languages share
- * a name, an entry fails its slot's validation or an extension contributes
- * to a slot none owns.
+ * @throws When the extensions are invalid: two share a name, two languages or two
+ * fields of one member kind share a name, an entry fails its slot's validation
+ * or an extension contributes to a slot none owns.
  */
 export function collectLanguages(
   extensions: readonly LanguageExtension[],
@@ -61,6 +61,7 @@ export function collectLanguages(
 
   return freeze({
     languages,
+    fields: registry.registered("fields"),
     get,
     languageOf,
   });

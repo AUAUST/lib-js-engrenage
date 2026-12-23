@@ -5,6 +5,7 @@ import {
   looseObject,
   minLength,
   optional,
+  picklist,
   pipe,
   string,
 } from "valibot";
@@ -26,15 +27,26 @@ export const languageEntry: StandardSchemaV1 = looseObject({
   configure: optional(function_()),
 });
 
+// @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
 /**
- * The language extension every language registry collects first, owning
- * the `languages` slot.
+ * Shape of each entry contributed to the `fields` slot.
+ */
+export const fieldEntry: StandardSchemaV1 = looseObject({
+  name: string(),
+  member: picklist(["role"]),
+  load: function_(),
+});
+
+/**
+ * The language extension every language registry collects first, owning the
+ * `languages` and `fields` slots.
  */
 export const languagesExtension = freeze({
   name: "batiment/languages",
   owns: freeze({
     slots: freeze({
       languages: freeze({ entry: languageEntry }),
+      fields: freeze({ entry: fieldEntry, nameScope: "member" }),
     }),
   }),
 }) satisfies LanguageExtension;

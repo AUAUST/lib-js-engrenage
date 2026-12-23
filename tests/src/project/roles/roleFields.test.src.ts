@@ -1,0 +1,181 @@
+import { picklist, string } from "valibot";
+import { describe, expect, test } from "vitest";
+
+import { noEffects } from "#batiment/effects/constants";
+import { resolveRoles } from "#batiment/roles";
+import { declare, declareList } from "#foundation/options";
+import { createProjectConfig, type Extension } from "#project/config";
+import { createRolePreset } from "#project/roles";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
+import type { FieldEntry } from "#batiment/languages/ports";
+
+const audience = {
+  name: "audience",
+  member: "role",
+  load() {
+    return Promise.resolve(
+      declare(picklist(["staff", "public"]), {
+        optional: { value: "public" },
+      }),
+    );
+  },
+} satisfies FieldEntry;
+
+const owners = {
+  name: "owners",
+  member: "role",
+  load() {
+    return Promise.resolve(
+      declareList(string(), {
+        optional: { value: [] },
+      }),
+    );
+  },
+} satisfies FieldEntry;
+
+function createExtension(
+  name: string,
+  fields: readonly FieldEntry[],
+  presetOptions: object = {},
+): Extension {
+  return {
+    name,
+    batiment: {
+      name,
+      contributes: { fields },
+    },
+    contributes: {
+      roles: [
+        {
+          name: `${name}-pages`,
+          load() {
+            return Promise.resolve(
+              createRolePreset({ name: `${name}-pages`, ...presetOptions }),
+            );
+          },
+          environments: ["src"],
+        },
+      ],
+    },
+  };
+}
+
+function createConfig(
+  extensions: readonly Extension[],
+  roles: readonly object[] = [],
+) {
+  const reporter = createTestReporter();
+
+  const config = createProjectConfig({
+    root: createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module" }',
+      "src/index.ts": "",
+    }).root,
+    raw: {
+      extensions,
+      ...withSourceRuntime({
+        src: { roles },
+      }),
+    },
+    configFile: undefined,
+    reporter,
+  });
+
+  return { config, reporter };
+}
+
+describe("contributed role fields", () => {
+  test("resolve on default and listed roles, a set value replacing the preset's", async () => {
+    const { config } = createConfig(
+      [createExtension("fixture", [audience], { audience: "staff" })],
+      [{ name: "forms" }, { name: "screens", audience: "staff" }],
+    );
+
+    const { src } = await config.resolve("environmentRoles");
+
+    expect(src?.roles).toMatchObject({
+      "fixture-pages": { audience: "staff" },
+      "forms": { audience: "public" },
+      "screens": { audience: "staff" },
+    });
+  });
+
+  test("resolve on nested roles and on a preset's, an option replacing the preset's value", async () => {
+    const { config } = createConfig([createExtension("fixture", [audience])]);
+
+    const defaults = { name: "views", audience: "staff" };
+    const options = { audience: "public", roles: [defaults] };
+
+    const { roles } = resolveRoles({
+      namespace: "src",
+      roles: [createRolePreset(defaults)(options)],
+      contract: await config.resolve("roles.contract"),
+      scopes: ["views/views"],
+      effects: noEffects,
+      typeImports: true,
+      published: true,
+    });
+
+    expect(roles).toMatchObject({
+      "views": { audience: "public" },
+      "views/views": { audience: "staff" },
+    });
+  });
+
+  test("refuse a value their schema rejects, naming its path", async () => {
+    const { config } = createConfig(
+      [createExtension("fixture", [audience])],
+      [{ name: "forms", roles: [{ name: "inputs", audience: "robots" }] }],
+    );
+
+    await expect(config.resolve("environmentRoles")).rejects.toThrow(
+      /src\.roles[\s\S]*robots[\s\S]*0\.roles\.0\.audience/v,
+    );
+  });
+
+  test("refuse a field no extension declares on a contributed preset, naming the role's path", async () => {
+    const {
+      config,
+    } = createConfig([createExtension("fixture", [], { audience: "staff" })]);
+
+    await expect(config.resolve("environmentRoles")).rejects.toThrow(
+      /src\.roles\[\d+\][\s\S]*audience/v,
+    );
+  });
+
+  test("warn of a duplicated list item through the project's reporter", async () => {
+    const { config, reporter } = createConfig(
+      [createExtension("fixture", [owners])],
+      [{ name: "forms", owners: ["ada", "ada"] }],
+    );
+
+    await config.resolve("environmentRoles");
+
+    expect(reporter.warnings).toEqual([
+      expect.stringMatching(
+        /src\.roles\[\d+\]\.owners lists ada more than once/v,
+      ),
+    ]);
+  });
+
+  test("refuse a name batiment declares, naming the field and the extension", async () => {
+    const { config } = createConfig([
+      createExtension("fixture", [{ ...audience, name: "purpose" }]),
+    ]);
+
+    await expect(config.resolve("environmentRoles")).rejects.toThrow(
+      'fixture contributes the role field "purpose", which batiment declares',
+    );
+  });
+
+  test("refuse a name two extensions contribute, naming the field and both", () => {
+    expect(() => {
+      return createConfig([
+        createExtension("first", [audience]),
+        createExtension("second", [audience]),
+      ]);
+    }).toThrow(/(?=[\s\S]*first)(?=[\s\S]*second)[\s\S]*audience/v);
+  });
+});

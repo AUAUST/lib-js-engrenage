@@ -1,7 +1,7 @@
 import { array, string } from "valibot";
 
 import { declareLanguages } from "#batiment/environments/config/declarers/declareLanguages.ts";
-import { debtSchema } from "#batiment/scopes";
+import { debtSchema } from "#batiment/members";
 import {
   declare,
   directorySchema,

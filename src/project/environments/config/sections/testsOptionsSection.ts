@@ -12,7 +12,11 @@ export const testsOptionsSection = declareSection({
 
     return testsSchema.resolve(
       input,
-      { published, reporter: config.context.reporter },
+      {
+        published,
+        roleContract: await config.resolve("roles.contract"),
+        reporter: config.context.reporter,
+      },
       "tests",
     );
   },

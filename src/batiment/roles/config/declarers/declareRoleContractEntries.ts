@@ -1,6 +1,7 @@
 import {
   array,
   boolean,
+  lazy,
   literal,
   number,
   picklist,
@@ -12,10 +13,11 @@ import {
 } from "valibot";
 
 import { effectCeilingsSchema } from "#batiment/effects";
+import { debtSchema } from "#batiment/members";
 import { reexportSchema } from "#batiment/roles/config/schemas/reexportSchema.ts";
 import { roleExportsSchema } from "#batiment/roles/config/schemas/roleExportsSchema.ts";
 import { roleGlobsSchema } from "#batiment/roles/config/schemas/roleGlobsSchema.ts";
-import { roleRulesSchema } from "#batiment/roles/config/schemas/roleRulesSchema.ts";
+import { roleNameSchema } from "#batiment/roles/config/schemas/roleNameSchema.ts";
 import { roleContractDefaults, roleSurfaces } from "#batiment/roles/constants";
 import {
   declare,
@@ -30,19 +32,17 @@ function describedDefault(value: unknown) {
 
 // @debt `exports`, `reexport`, `surface`, `typeOnly` and `aliases` describe JavaScript modules, not a language-agnostic role, until the language port splits them out (#740, #684)
 export function declareRoleContractEntries<Nested>(
-  nested: GenericSchema<Nested>,
+  nested: () => GenericSchema<Nested>,
 ) {
   return {
+    name: declare(roleNameSchema, {
+      description: "Name of the role, unique in its list. A role nested in another is registered as `<owner>/<name>` and shadows a root role of the same name inside its owner only.",
+    }),
     purpose: declare(string(), {
       description: "One line stating what the role holds.",
       optional: { value: undefined },
     }),
-    // @debt `debt` is a `tools/metalbrain` concept declared here because batiment's role schema is closed to contributed fields
-    // @debt the declaration repeats `batiment/scopes`' `debtSchema`, which sits above roles
-    debt: declare(string(), {
-      description: "Why the member does not fit the project's Compass, such as the earlier decision it stands on: agents decouple it at each opportunity and never take it as precedent.",
-      optional: { value: undefined },
-    }),
+    debt: debtSchema,
     file: declare(roleGlobsSchema, {
       description: "Makes the role a file role, matched by these names or globs; a nested role's also match files at its owner's root. `<domain>` stands for the name of the nearest enclosing namespace or domain, `<Domain>` for it in PascalCase, which only a nested role takes.",
       optional: { value: undefined },
@@ -61,7 +61,7 @@ export function declareRoleContractEntries<Nested>(
         `${describeDefault({ value: roleContractDefaults.nesting })}, so the role is flat`,
       ),
     }),
-    roles: declare(pipe(array(nested), readonly()), {
+    roles: declare(pipe(array(lazy(nested)), readonly()), {
       description: "Structured role: the roles it contains, each registered as `<owner>/<name>`, active inside it only and shadowing a root role of the same name there.",
       optional: { value: undefined },
     }),
@@ -146,18 +146,6 @@ export function declareRoleContractEntries<Nested>(
     required: declare(boolean(), {
       description: "Holds at least one file in each owning location: each domain where it is active, each directory of its owner role for a nested file role, each of its directories for a directory role.",
       optional: describedDefault(roleContractDefaults.required),
-    }),
-    docs: declare(string(), {
-      description: "The doc tier of its modules, a name of `docs.budgets`: the budget their docs keep to.",
-      optional: describedDefault(roleContractDefaults.docs),
-    }),
-    rules: declare(roleRulesSchema, {
-      merge: { kind: "tree" },
-      description: [
-        "ESLint rules applied to the role's files only, never to the files of its nested roles.",
-        "Each value is a rule entry for a rule already registered; the lint config's `roleRules` option gives a role its rule modules.",
-      ],
-      optional: { value: undefined },
     }),
   };
 }

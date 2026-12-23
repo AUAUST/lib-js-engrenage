@@ -1,6 +1,6 @@
 import { getOwn } from "@auaust/toolkit/object";
 
-import { roleContractDefaults } from "#batiment/roles/constants";
+import { standardDocTier } from "#project/docs/constants";
 import type { Entity } from "#batiment/structure";
 import type { DocBudget } from "#project/docs";
 
@@ -13,7 +13,7 @@ export function readDocBudget(
   budgets: Readonly<Record<string, DocBudget>>,
   { role, contract }: Entity,
 ): { readonly tier: string; readonly budget: DocBudget } {
-  const tier = contract?.docs ?? roleContractDefaults.docs;
+  const tier = contract?.docs ?? standardDocTier;
   const budget = getOwn(budgets, tier);
 
   if (budget === undefined) {

@@ -1,20 +1,17 @@
-import { lazy, type GenericSchema } from "valibot";
+import type { GenericSchema } from "valibot";
 
 import { declareRoleContractEntries } from "#batiment/roles/config/declarers/declareRoleContractEntries.ts";
-import { roleNameSchema } from "#batiment/roles/config/schemas/roleNameSchema.ts";
-import { declare, declareObject } from "#foundation/options";
+import { declareObject } from "#foundation/options";
 import type { Role } from "#batiment/roles/types";
 
+/**
+ * The options batiment itself declares on a role, accepting any other key: the
+ * role contract, which knows the contributed fields, refuses the undeclared ones.
+ */
 export const roleSchema = declareObject(
-  {
-    name: declare(roleNameSchema, {
-      description: "Name of the role, unique in its list. A role nested in another is registered as `<owner>/<name>` and shadows a root role of the same name inside its owner only.",
-    }),
-    ...declareRoleContractEntries(
-      lazy((): GenericSchema<Role> => roleSchema.schema),
-    ),
-  },
+  declareRoleContractEntries((): GenericSchema<Role> => roleSchema.schema),
   {
     description: "A role: its `name` and contract, usually built by a role preset.",
+    loose: true,
   },
 );

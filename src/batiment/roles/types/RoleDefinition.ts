@@ -3,6 +3,7 @@ import type { RoleInput } from "#batiment/roles/types/RoleInput.ts";
 
 export interface RoleDefinition extends Omit<
   ResolvedRoleContract,
+  | keyof Batiment.RoleFields
   | "effects"
   | "exports"
   | "reexport"
@@ -19,7 +20,6 @@ export interface RoleDefinition extends Omit<
   | "stateful"
   | "unique"
   | "required"
-  | "docs"
 > {
   readonly effects: RoleInput["effects"];
   readonly exports: RoleInput["exports"];
@@ -37,5 +37,4 @@ export interface RoleDefinition extends Omit<
   readonly stateful: boolean | undefined;
   readonly unique: boolean | undefined;
   readonly required: boolean | undefined;
-  readonly docs: string | undefined;
 }

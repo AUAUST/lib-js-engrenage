@@ -60,6 +60,7 @@ export type * from "#project/docs/ports";
 
 // @barrel config/schemas
 export { docsSchema } from "#project/docs/config/schemas/docsSchema.ts";
+export { roleDocsSchema } from "#project/docs/config/schemas/roleDocsSchema.ts";
 export { tagDeclarationSchema } from "#project/docs/config/schemas/tagDeclarationSchema.ts";
 // @end
 
