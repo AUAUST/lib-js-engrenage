@@ -217,6 +217,8 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-23T09:39:09Z}
   - {id: FR-fd816b, at: 2026-12-23T09:56:17Z, note: engrenage sync cannot repair a barrel listing a deleted module}
   - {id: FR-990e2d, at: 2026-12-23T10:05:12Z}
+  - {id: FR-98ed18, at: 2026-12-23T10:18:31Z, note: zsh fails grep --include=*.ts unquoted}
+  - {id: FR-990e2d, at: 2026-12-23T10:26:01Z, note: new batiment util imported by project/structure}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -3,6 +3,7 @@
 export type * from "#metalbrain/instructions/ports/AgentEntry.ts";
 export type * from "#metalbrain/instructions/ports/AgentFiller.ts";
 export type * from "#metalbrain/instructions/ports/AgentRuleGenerator.ts";
+export type * from "#metalbrain/instructions/ports/DirectoryDescription.ts";
 export type * from "#metalbrain/instructions/ports/FragmentRenderer.ts";
 export type * from "#metalbrain/instructions/ports/GeneratedRule.ts";
 export type * from "#metalbrain/instructions/ports/InstructionEntry.ts";

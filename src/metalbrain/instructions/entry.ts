@@ -21,6 +21,7 @@ export {
 export type {
   AgentEntry,
   ContributedInstruction,
+  DirectoryDescription,
   FragmentConditions,
   FragmentRenderer,
   GeneratedFrontmatter,

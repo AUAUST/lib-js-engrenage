@@ -19,6 +19,7 @@ export type * from "#batiment/structure/types/LocatedEntity.ts";
 export type * from "#batiment/structure/types/MetadataField.ts";
 export type * from "#batiment/structure/types/MirrorRoot.ts";
 export type * from "#batiment/structure/types/NamedFileRole.ts";
+export type * from "#batiment/structure/types/NamespaceDescription.ts";
 export type * from "#batiment/structure/types/NamespaceDirectory.ts";
 export type * from "#batiment/structure/types/NamespaceFileNames.ts";
 export type * from "#batiment/structure/types/NamespaceStructure.ts";

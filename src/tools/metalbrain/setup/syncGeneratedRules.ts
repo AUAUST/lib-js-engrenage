@@ -55,7 +55,9 @@ export async function syncGeneratedRules(config: LoadedConfig) {
 
       const file = `${rulesDirectory}/${rule.name}.md`;
 
-      const body = await renderer.render(createFragment(rule), file);
+      const body = "text" in rule
+        ? rule.text
+        : await renderer.render(createFragment(rule), file);
 
       const header = rule.paths === undefined
         ? ""

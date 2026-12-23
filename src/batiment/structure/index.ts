@@ -26,6 +26,7 @@ export { createMirrorClassifier } from "#batiment/structure/utils/createMirrorCl
 export { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
 export { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
 export { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
+export { describeNamespaces } from "#batiment/structure/utils/describeNamespaces.ts";
 export { extendEntityLineage } from "#batiment/structure/utils/extendEntityLineage.ts";
 export { extendRoleLocation } from "#batiment/structure/utils/extendRoleLocation.ts";
 export { findStructureAliases } from "#batiment/structure/utils/findStructureAliases.ts";

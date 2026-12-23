@@ -3,9 +3,7 @@ import { describe, expect, test } from "vitest";
 import { assemble } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { fillEnvironmentMap } from "#project/structure/operations/fillEnvironmentMap.ts";
-import { fillProjectMap } from "#project/structure/operations/fillProjectMap.ts";
-import { generateProjectMapRules } from "#project/structure/operations/generateProjectMapRules.ts";
+import { describeProjectDirectories } from "#project/structure/operations/describeProjectDirectories.ts";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import { runStructureCheck } from "#project/structure/operations/runStructureCheck.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -40,26 +38,23 @@ describe("reference environment", () => {
 
     expect(await runStructureCheck(config)).toEqual({ ok: true, output: "" });
 
-    const map = await fillEnvironmentMap(config, "reference");
-
-    expect(map).toContain("reference/  [domains]");
-    expect(map).toMatch(/shopify\/?\s+The Shopify platform\./u);
-
-    expect(await fillProjectMap(config, ".claude/rules")).toContain(
-      "| `reference` | Outside platforms. |",
+    const descriptions = await describeProjectDirectories(
+      config,
+      ".claude/rules",
     );
 
-    const rules = await generateProjectMapRules(config, ".claude/rules");
-
-    expect(rules).toContainEqual({
-      name: "project-map/reference",
-      paths: ["reference/**"],
-      directives: ["environment-map reference"],
+    const map = descriptions.find(({ name }) => {
+      return name === "project-map/reference";
     });
 
-    expect(rules.find(({ name }) => name === "project-map")?.paths).toContain(
-      "reference/**",
-    );
+    expect(map?.paths).toEqual(["reference/**"]);
+    expect(map?.text).toContain("reference/  [domains]");
+    expect(map?.text).toMatch(/shopify\/?\s+The Shopify platform\./u);
+
+    const overview = descriptions.find(({ name }) => name === "project-map");
+
+    expect(overview?.paths).toContain("reference/**");
+    expect(overview?.text).toContain("| `reference` | Outside platforms. |");
   });
 
   test("warns about a domain without purpose and passes", async () => {
@@ -84,14 +79,11 @@ describe("reference environment", () => {
     expect(facts.structure.reference).toBeUndefined();
     expect(diagnostics).toEqual([]);
 
-    expect(await fillProjectMap(config, ".claude/rules")).not.toContain(
-      "reference",
+    const descriptions = await describeProjectDirectories(
+      config,
+      ".claude/rules",
     );
 
-    const rules = await generateProjectMapRules(config, ".claude/rules");
-
-    expect(rules.flatMap(({ paths = [] }) => paths)).not.toContain(
-      "reference/**",
-    );
+    expect(JSON.stringify(descriptions)).not.toContain("reference");
   });
 });

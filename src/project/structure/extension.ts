@@ -5,10 +5,9 @@ import type { Extension } from "#project/config";
  * Owns the `layouts` slot and the `structure`, `structure.options`,
  * `structure.context`, `aliases`, `aliases.scopes`, `effects`, `entities`,
  * `environmentRoles`, `files`, `importGrants`, `importResolver` and `src.exports`
- * config keys. Contributes the project map and environment map agent fillers, the
- * project map rule files, the `batiment map --check` gate step run for agents
- * only, the effect doc tags over the configured levels, and the `commands`,
- * `programs` and `mirror` layouts.
+ * config keys. Contributes the project map's directory descriptions, the
+ * `batiment map --check` gate step run for agents only, the effect doc tags over
+ * the configured levels, and the `commands`, `programs` and `mirror` layouts.
  */
 export default {
   name: "project/structure",
@@ -183,47 +182,15 @@ export default {
         },
       },
     ],
-    "agents.fillers": [
-      {
-        name: "project-map",
-        async load() {
-          const {
-            fillProjectMap,
-          } = await import("#project/structure/operations/fillProjectMap.ts");
-
-          return fillProjectMap;
-        },
-      },
-      {
-        name: "environment-map",
-        async load() {
-          const {
-            fillEnvironmentMap,
-          } = await import("#project/structure/operations/fillEnvironmentMap.ts");
-
-          return fillEnvironmentMap;
-        },
-      },
-      {
-        name: "foreign-map",
-        async load() {
-          const {
-            fillForeignMap,
-          } = await import("#project/structure/operations/fillForeignMap.ts");
-
-          return fillForeignMap;
-        },
-      },
-    ],
     "agents.rules": [
       {
         name: projectMapRule,
         async load() {
           const {
-            generateProjectMapRules,
-          } = await import("#project/structure/operations/generateProjectMapRules.ts");
+            describeProjectDirectories,
+          } = await import("#project/structure/operations/describeProjectDirectories.ts");
 
-          return generateProjectMapRules;
+          return describeProjectDirectories;
         },
       },
     ],

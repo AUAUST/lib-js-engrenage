@@ -9,11 +9,10 @@ import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 
-function createProject(instructions: string, fragment = "") {
+function createProject(instructions: string, fragment = "", extensions = "[]") {
   return createTemporaryProject({
     "package.json": '{"type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], instructionFiles: ["AGENTS.md"] } };',
-    "src/feature/index.ts": "",
+    "engrenage.config.ts": `export default { agents: { preferred: ["claude"], instructionFiles: ["AGENTS.md"] }, extensions: ${extensions} };`,
     "fragment.md": fragment,
     "AGENTS.md": instructions,
   });
@@ -57,7 +56,8 @@ describe("reference directive", () => {
   test("renders a filler directive inside the referenced fragment", async () => {
     const project = createProject(
       "<!-- @reference ./fragment.md -->\n<!-- @end -->\n",
-      "# Shared\n\n<!-- @environment-map src -->\n<!-- @end -->\n\nAfter.\n",
+      "# Shared\n\n<!-- @greeting reader -->\n<!-- @end -->\n\nAfter.\n",
+      '[{ name: "fixture", contributes: { "agents.fillers": [{ name: "greeting", load: async () => (config, name) => `Hello ${name}.` }] } }]',
     );
 
     const content = await fillBlocks(
@@ -65,10 +65,8 @@ describe("reference directive", () => {
       "AGENTS.md",
     );
 
-    expect(content).toContain("# Shared\n\n# Project map: src\n");
-    expect(content).toContain("feature");
-    expect(content).toContain("\n\nAfter.\n");
-    expect(content).not.toContain("@environment-map");
+    expect(content).toContain("# Shared\n\nHello reader.\n\nAfter.\n");
+    expect(content).not.toContain("@greeting");
   });
 
   test("fails on an unknown directive, naming it", async () => {

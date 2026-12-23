@@ -3,8 +3,8 @@ import { syncGeneratedRules } from "#tools/metalbrain/setup/syncGeneratedRules.t
 import type { LoadedConfig } from "#project/config";
 
 /**
- * Writes the rules `agents.rules` generators return, then syncs agent files
- * through `syncAgentFiles`.
+ * Writes the rules and directory descriptions `agents.rules` generators return,
+ * then syncs agent files through `syncAgentFiles`.
  */
 export async function syncAgents(config: LoadedConfig) {
   await syncGeneratedRules(config);
