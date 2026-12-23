@@ -1,4 +1,4 @@
-import type { ResolvedDomainFields } from "#batiment/scopes";
+import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
 import type { FieldSources } from "#batiment/structure/types/FieldSources.ts";
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
 import type { StructureSource } from "#batiment/structure/types/StructureSource.ts";
@@ -19,17 +19,10 @@ export interface StructureOptions {
       }
     >
   >;
-  // @debt the domain fields repeat those of `DeclaredStructure`, which this type could extend with `source`
   readonly domains: Readonly<
     Record<
       string,
-      {
-        readonly purpose: string | undefined;
-        readonly debt: string | undefined;
-        readonly collects: readonly string[] | undefined;
-        readonly publicRoles: readonly string[] | undefined;
-        readonly public: boolean | undefined;
-        readonly contributed: Partial<ResolvedDomainFields>;
+      DeclaredStructure["domains"][string] & {
         readonly source: StructureSource;
         readonly sources: FieldSources;
       }

@@ -2388,3 +2388,8 @@ entries:
     tried: pnpm exec eslint on a batiment/typescript file
     stopped: "listTypescriptExtensions: 'validate' of undefined at HEAD; pnpm engrenage eslint works"
     created: 2026-12-23T19:20:44Z
+  - id: FR-dcef66
+    subject: toolkit defined keeps undefined beside a contributed record
+    tried: mapValues over defined() of optional metadata fields and a contributed record
+    stopped: type check still saw undefined, twice; restored the former code
+    created: 2026-12-23T20:41:45Z
