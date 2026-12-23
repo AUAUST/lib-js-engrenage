@@ -6,16 +6,13 @@ import { map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { infoRulesSetting } from "#tools/eslint/constants";
+import { isInfoRule } from "#tools/eslint/utils/isInfoRule.ts";
 import type {
   ConfigObject,
   ConfigWithExtends,
   Rule,
   Rules,
 } from "#tools/eslint/types";
-
-function isInfo(rule: Rule): boolean {
-  return rule === "info" || (isArray(rule) && rule[0] === "info");
-}
 
 function toEslintRule(rule: Rule): Linter.RuleEntry {
   if (rule === "info") {
@@ -45,7 +42,7 @@ function resolveConfigObject({ rules, ...config }: ConfigObject) {
 
     eslintRules[name] = toEslintRule(rule);
 
-    if (isInfo(rule)) {
+    if (isInfoRule(rule)) {
       infoRules.push(name);
     }
   }

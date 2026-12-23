@@ -1,7 +1,11 @@
-import { flatMap, includes, map } from "@auaust/toolkit/array";
-import { entries, keys, record } from "@auaust/toolkit/object";
+import { defineConfig } from "eslint/config";
+
+import { isFunction } from "@auaust/toolkit";
+import { flatMap, includes, isNonEmptyArray, map } from "@auaust/toolkit/array";
+import { entries, getOwn, hasOwn, keys, record } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
+import { isModuleEntry } from "#nexus/extensions";
 import {
   defaultPacks,
   pluginName,
@@ -10,16 +14,108 @@ import {
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
 import { readLintLibrary } from "#tools/eslint/utils/readLintLibrary.ts";
+import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
 import type { LoadedConfig } from "#project/config";
+import type { PackEntry } from "#tools/eslint/ports";
 import type {
   Config,
+  ConfigObject,
   LintLibrary,
   Plugin,
+  RuleFiles,
+  Rules,
+  ScopeReferences,
   ScopeSources,
 } from "#tools/eslint/types";
 import type { Directory } from "#types";
 
 const packsSlot = "eslint.packs";
+
+async function loadLibrary(
+  extension: string,
+  entry: PackEntry,
+  config: LoadedConfig,
+): Promise<LintLibrary> {
+  const { ruleFiles } = entry;
+
+  const loaded = await loadLazy(entry);
+
+  if (!isFunction(loaded)) {
+    return readLintLibrary(extension, loaded, { built: false, ruleFiles });
+  }
+
+  if (isModuleEntry(entry)) {
+    throw new Error(
+      `Invalid lint plugin of "${extension}": its default export is a function, while a listed package exports the ESLint plugin itself`,
+    );
+  }
+
+  return readLintLibrary(extension, await loaded(config), {
+    built: true,
+    ruleFiles,
+  });
+}
+
+function createPackConfigs({
+  name,
+  rules,
+  files,
+  ruleFiles,
+  scopes,
+  languageOptions,
+}: {
+  name: string;
+  rules: Rules;
+  /**
+   * The files of the rules `ruleFiles` states none for.
+   */
+  files: ScopeReferences;
+  ruleFiles: Readonly<Record<string, RuleFiles>>;
+  scopes: ScopeSources;
+  languageOptions?: ConfigObject["languageOptions"];
+}): ConfigObject[] {
+  const shared = entries<Rules>(rules).filter(([rule]) => {
+    return !hasOwn(ruleFiles, rule);
+  });
+
+  const placed = flatMap(entries<Rules>(rules), ([rule, entry]) => {
+    const stated = getOwn(ruleFiles, rule);
+
+    return stated === undefined
+      ? []
+      : [
+          {
+            rule,
+            entry,
+            stated,
+          },
+        ];
+  });
+
+  const base = languageOptions === undefined ? {} : { languageOptions };
+
+  return [
+    ...(isNonEmptyArray(shared)
+      ? [
+          {
+            ...base,
+            name,
+            files: resolveScope(scopes, files),
+            rules: record(shared),
+          },
+        ]
+      : []),
+    ...map(placed, ({ rule, entry, stated }) => {
+      return {
+        ...base,
+        name: `${name}/${rule}`,
+        files: resolveScope(scopes, stated.files ?? files),
+        ignores: resolveScope(scopes, stated.ignores ?? []),
+        rules: { [rule]: entry },
+      };
+    }),
+  ];
+}
 
 function registerPlugins(
   libraries: readonly LintLibrary[],
@@ -50,12 +146,14 @@ function registerPlugins(
 
 /**
  * Builds the config objects running, in the scope of `config`, the packs its
- * active extensions contribute and the project takes: type-aware rules only on
- * the files linted with types, and only under `typeAware`.
+ * active extensions contribute and the project takes: each rule on the files its
+ * entry states, by default code files, or for type-aware rules, which run only
+ * under `typeAware`, those linted with types.
  *
- * @throws {Error} A plugin breaks the pack convention or claims a prefix
- * another holds, `registered` ones included, or the project's choice names
- * an unknown pack.
+ * @throws {Error} A plugin breaks the pack convention or claims a prefix another
+ * holds, `registered` ones included, an entry states files for a rule its
+ * plugin lacks, a listed package exports a function, or the project's choice
+ * names an unknown pack.
  */
 export async function createPackRules({
   config,
@@ -79,8 +177,8 @@ export async function createPackRules({
   }
 
   const libraries = await Promise.all(
-    map(contributions, async ({ entry, extension }) => {
-      return readLintLibrary(extension.name, await loadLazy(entry));
+    map(contributions, ({ entry, extension }) => {
+      return loadLibrary(extension.name, entry, config);
     }),
   );
 
@@ -100,7 +198,7 @@ export async function createPackRules({
     }),
   );
 
-  const configs = flatMap(libraries, ({ prefix, packs }, index) => {
+  const configs = flatMap(libraries, ({ prefix, packs, ruleFiles }, index) => {
     return flatMap(entries(packs), ([name, { rules, typeChecked }]) => {
       if (!taken[index]?.includes(name)) {
         return [];
@@ -109,24 +207,29 @@ export async function createPackRules({
       const pack = `${pluginName}/packs/${prefix}/${name}`;
 
       return [
-        {
+        ...createPackConfigs({
           name: pack,
-          files: resolveScope(scopes, ["files.code"]),
           rules,
-        },
-        ...(typeAware && keys(typeChecked).length > 0
-          ? [
-              {
-                name: `${pack}/type-aware`,
-                files: resolveScope(scopes, typeAwareFiles),
-                languageOptions: createTypeAwareLanguageOptions(root),
-                rules: typeChecked,
-              },
-            ]
+          files: ["files.code"],
+          ruleFiles,
+          scopes,
+        }),
+        ...(typeAware
+          ? createPackConfigs({
+              name: `${pack}/type-aware`,
+              rules: typeChecked,
+              files: typeAwareFiles,
+              ruleFiles,
+              scopes,
+              languageOptions: createTypeAwareLanguageOptions(root),
+            })
           : []),
       ];
     });
   });
 
-  return [{ name: `${pluginName}/packs/plugins`, plugins }, ...configs];
+  return defineConfig(
+    { name: `${pluginName}/packs/plugins`, plugins },
+    resolveInfoRules(configs),
+  );
 }

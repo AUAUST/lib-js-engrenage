@@ -9,6 +9,8 @@ import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
+import { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
+import { loadInfoRules } from "#tools/eslint/operations/loadInfoRules.ts";
 import type { Rules } from "#tools/eslint/types";
 
 declare global {
@@ -145,6 +147,107 @@ test("an extension object contributes packs", async () => {
   ]);
 });
 
+describe("a plugin an extension object builds from the config", () => {
+  function contribute(entry: string): { extensions: string } {
+    return {
+      extensions: `[{ name: "local", contributes: { "eslint.packs": [{ ${entry} }] } }]`,
+    };
+  }
+
+  const infoPacks = packs.replace('"error"', '"info"');
+
+  test("judges each scope by that scope's own config", async () => {
+    const project = createProject(
+      contribute(`load: () => async (config) => {
+        const name = await config.resolve("name");
+
+        return {
+          meta: { namespace: "subject" },
+          rules: { scope: { create: (context) => ({ Program(node) { context.report({ node, message: name }); } }) } },
+          configs: { recommended: { rules: { "subject/scope": "error" } } },
+        };
+      }`),
+    );
+
+    const eslint = new ESLint({
+      cwd: project.root,
+      overrideConfigFile: true,
+      overrideConfig: await createConfigs(project.root),
+    });
+
+    const results = await eslint.lintFiles([
+      "src/index.ts",
+      "packages/inner/src/index.ts",
+    ]);
+
+    expect(
+      results.map(({ messages }) => {
+        return messages
+          .filter(({ ruleId }) => ruleId === "subject/scope")
+          .map(({ message }) => message);
+      }),
+    ).toEqual([["sample"], ["inner"]]);
+  });
+
+  test("may set rules to `info`, listed as info rules", async () => {
+    const project = createProject(
+      contribute(`load: () => () => (${plugin(infoPacks)})`),
+    );
+
+    const configs = await createConfigs(project.root);
+
+    expect(deriveInfoRules(configs)).toContain("subject/no-foo");
+
+    expect(await loadInfoRules(project.root)).toContain("subject/no-foo");
+  });
+
+  test("runs each rule on the files its entry states", async () => {
+    const project = createProject(
+      contribute(`
+        load: () => () => (${plugin()}),
+        ruleFiles: {
+          "subject/no-foo": { files: ["files.test"] },
+          "subject/no-bar": { ignores: ["files.test"] },
+          "subject/typed": { files: ["files.test"] },
+        },
+      `),
+    );
+
+    const eslint = new ESLint({
+      cwd: project.root,
+      overrideConfigFile: true,
+      overrideConfig: await createConfigs(project.root, true),
+    });
+
+    async function listApplied(file: string): Promise<string[]> {
+      const { rules: applied } = await eslint.calculateConfigForFile(file);
+
+      return Object.keys(applied)
+        .filter((rule) => rule.startsWith("subject/"))
+        .sort();
+    }
+
+    expect(await listApplied("src/index.ts")).toEqual(["subject/no-bar"]);
+
+    expect(await listApplied("tests/index.test.ts")).toEqual([
+      "subject/no-foo",
+      "subject/typed",
+    ]);
+  });
+
+  test("fails on files stated for a rule it lacks", async () => {
+    await expect(
+      listRules(
+        contribute(
+          `load: () => (${plugin()}), ruleFiles: { "subject/missing": {} }`,
+        ),
+      ),
+    ).rejects.toThrow(
+      /"local":\nits entry states files for "subject\/missing"/,
+    );
+  });
+});
+
 describe("a refused plugin names its package", () => {
   test.each([
     ["no prefix", "{ rules: {} }", /meta\.namespace/],
@@ -169,6 +272,12 @@ describe("a refused plugin names its package", () => {
         '{ recommended: { rules: { "subject/no-foo": "error" } }, preferences: { rules: { "subject/no-foo": "warn" } } }',
       ),
       /both set/,
+    ],
+    ["a function", `() => (${plugin()})`, /default export is a function/],
+    [
+      "an `info` rule",
+      plugin('{ recommended: { rules: { "subject/no-foo": "info" } } }'),
+      /to "info", which only/,
     ],
     ["a held prefix", plugin("{}", "engrenage"), /claims the prefix/],
   ])("%s", async (_case, module, message) => {

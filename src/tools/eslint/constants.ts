@@ -1,4 +1,12 @@
-import { function_, looseObject, optional, string } from "valibot";
+import {
+  array,
+  function_,
+  looseObject,
+  optional,
+  record,
+  strictObject,
+  string,
+} from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
@@ -379,6 +387,15 @@ export const packRulesFile = ".config/eslint.d.ts" satisfies File;
  */
 export const packEntry: StandardSchemaV1 = looseObject({
   specifier: optional(string()),
+  ruleFiles: optional(
+    record(
+      string(),
+      strictObject({
+        files: optional(array(string())),
+        ignores: optional(array(string())),
+      }),
+    ),
+  ),
   load: function_(),
 });
 

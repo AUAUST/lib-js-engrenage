@@ -1,12 +1,12 @@
-import type { Linter } from "eslint";
+import type { Rules } from "#tools/eslint/types/Rules.ts";
 
 /**
  * A pack of a plugin, with its type-checked one.
  */
 export interface LintPack {
-  readonly rules: Linter.RulesRecord;
+  readonly rules: Rules;
   /**
    * The rules needing type information.
    */
-  readonly typeChecked: Linter.RulesRecord;
+  readonly typeChecked: Rules;
 }

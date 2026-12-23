@@ -68,6 +68,7 @@ export async function loadPackageExtension(
 
     if (file !== undefined) {
       return {
+        package: name,
         specifier,
         async load() {
           try {

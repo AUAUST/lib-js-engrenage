@@ -2375,3 +2375,8 @@ entries:
     tried: worktree gate on a lint change
     stopped: shippedDataImports exceeded 5 s; passed when rerun outside the gate
     created: 2026-12-23T18:25:09Z
+  - id: FR-87c401
+    subject: reading several issues in one call
+    tried: a shell loop passing each issue number to planning issue read
+    stopped: the hook refuses variables in metalbrain arguments and read takes one issue; repeated the command per issue
+    created: 2026-12-23T18:36:19Z

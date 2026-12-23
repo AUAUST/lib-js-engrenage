@@ -1,5 +1,3 @@
-import type { Linter } from "eslint";
-
 import { isObject, isPlainObject, isString } from "@auaust/toolkit";
 import { flatMap, isNonEmptyArray } from "@auaust/toolkit/array";
 import { entries, getOwn, hasOwn, keys } from "@auaust/toolkit/object";
@@ -9,7 +7,14 @@ import {
   packFields,
   typeCheckedSuffix,
 } from "#tools/eslint/constants";
-import type { LintLibrary, LintPack, Plugin } from "#tools/eslint/types";
+import { isInfoRule } from "#tools/eslint/utils/isInfoRule.ts";
+import type {
+  LintLibrary,
+  LintPack,
+  Plugin,
+  RuleFiles,
+  Rules,
+} from "#tools/eslint/types";
 
 function isTypeAware(plugin: Plugin, rule: string): boolean {
   const { meta } = plugin.rules?.[rule] ?? {};
@@ -20,37 +25,71 @@ function isTypeAware(plugin: Plugin, rule: string): boolean {
   return "requiresTypeChecking" in docs && docs.requiresTypeChecking === true;
 }
 
-function checkRules(
+function findRule(
   plugin: Plugin,
   prefix: string,
-  name: string,
-  rules: Readonly<Record<string, unknown>>,
-): readonly string[] {
-  return flatMap(keys(rules), (id) => {
-    const rule = id.startsWith(`${prefix}/`)
-      ? id.slice(prefix.length + 1)
-      : undefined;
+  id: string,
+): string | undefined {
+  const rule = id.startsWith(`${prefix}/`)
+    ? id.slice(prefix.length + 1)
+    : undefined;
 
-    if (rule === undefined || !hasOwn(plugin.rules ?? {}, rule)) {
+  return rule !== undefined && hasOwn(plugin.rules ?? {}, rule)
+    ? rule
+    : undefined;
+}
+
+function checkRules(
+  plugin: Plugin,
+  {
+    prefix,
+    name,
+    rules,
+    built,
+  }: { prefix: string; name: string; rules: Rules; built: boolean },
+): readonly string[] {
+  return flatMap(entries<Rules>(rules), ([id, entry]) => {
+    const rule = findRule(plugin, prefix, id);
+
+    if (rule === undefined) {
       return [`its pack "${name}" sets "${id}", which is no rule of it`];
     }
 
-    return isTypeAware(plugin, rule) && !name.endsWith(typeCheckedSuffix)
-      ? [
-          `its pack "${name}" sets the type-aware rule "${id}", which only "${name}${typeCheckedSuffix}" can`,
-        ]
-      : [];
+    const findings: string[] = [];
+
+    if (isTypeAware(plugin, rule) && !name.endsWith(typeCheckedSuffix)) {
+      findings.push(
+        `its pack "${name}" sets the type-aware rule "${id}", which only "${name}${typeCheckedSuffix}" can`,
+      );
+    }
+
+    if (!built && isInfoRule(entry)) {
+      findings.push(
+        `its pack "${name}" sets "${id}" to "info", which only a plugin an extension object builds from the config can`,
+      );
+    }
+
+    return findings;
   });
 }
 
 /**
- * Reads the plugin `extension` contributes by the pack convention.
+ * Reads the plugin `extension` contributes by the pack convention, `built` from
+ * a scope's config or loaded as is.
  *
- * @throws {Error} The plugin breaks the convention.
+ * @throws {Error} The plugin breaks the convention, or `ruleFiles` names
+ * a rule it lacks.
  */
 export function readLintLibrary(
   extension: string,
   loaded: unknown,
+  {
+    built,
+    ruleFiles = {},
+  }: {
+    built: boolean;
+    ruleFiles?: Readonly<Record<string, RuleFiles>> | undefined;
+  },
 ): LintLibrary {
   const findings: string[] = [];
 
@@ -84,10 +123,17 @@ export function readLintLibrary(
       );
     }
 
-    findings.push(...checkRules(plugin, prefix, name, config.rules));
-
     // @debt ESLint validates each rule entry when it receives the config
-    const rules = config.rules as Linter.RulesRecord;
+    const rules = config.rules as Rules;
+
+    findings.push(
+      ...checkRules(plugin, {
+        prefix,
+        name,
+        rules,
+        built,
+      }),
+    );
 
     const isTypeChecked = name.endsWith(typeCheckedSuffix);
 
@@ -114,6 +160,14 @@ export function readLintLibrary(
     findings.push(`its packs ${defaultPacks.join(" and ")} both set "${rule}"`);
   }
 
+  for (const id of keys(ruleFiles)) {
+    if (findRule(plugin, prefix, id) === undefined) {
+      findings.push(
+        `its entry states files for "${id}", which is no rule of it`,
+      );
+    }
+  }
+
   if (isNonEmptyArray(findings)) {
     throw new Error(
       `Invalid lint plugin of "${extension}":\n${findings.join("\n")}`,
@@ -125,5 +179,6 @@ export function readLintLibrary(
     prefix,
     plugin,
     packs,
+    ruleFiles,
   };
 }

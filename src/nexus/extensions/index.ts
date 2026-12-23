@@ -7,4 +7,5 @@ export type * from "#nexus/extensions/types";
 // @end
 
 export { collectExtensions } from "#nexus/extensions/utils/collectExtensions.ts";
+export { isModuleEntry } from "#nexus/extensions/utils/isModuleEntry.ts";
 export { loadPackageContributions } from "#nexus/extensions/utils/loadPackageContributions.ts";
