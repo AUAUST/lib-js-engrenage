@@ -94,7 +94,7 @@ export async function discoverWorkspaces({
 }> {
   const files = await filesystem.glob(
     [`*/**/${workspaceMetadataFile}`, `**/${environmentMetadataFile}`],
-    { exclude: [...ignored, "**/node_modules"] },
+    { exclude: ignored },
   );
 
   const read = await Promise.all(

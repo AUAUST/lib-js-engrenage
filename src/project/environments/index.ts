@@ -56,6 +56,7 @@ export { readEnvironment } from "#project/environments/operations/readEnvironmen
 export { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
 export { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
 export { readEnvironments } from "#project/environments/operations/readEnvironments.ts";
+export { readIgnoredGlobs } from "#project/environments/operations/readIgnoredGlobs.ts";
 export { readLayoutContext } from "#project/environments/operations/readLayoutContext.ts";
 export { readScopeNamespaces } from "#project/environments/operations/readScopeNamespaces.ts";
 export { readSelectedLanguage } from "#project/environments/operations/readSelectedLanguage.ts";

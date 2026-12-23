@@ -2,6 +2,7 @@ import { discoverNamespace } from "#batiment/context";
 import { rootScope } from "#batiment/scopes/constants";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
+import { readIgnoredGlobs } from "#project/environments/operations/readIgnoredGlobs.ts";
 import type { ConfigResolver } from "#project/config";
 
 /**
@@ -22,21 +23,21 @@ export async function discoverEnvironment(
     );
   }
 
-  const [{ option }, claims, { ignored }, root] = await Promise.all([
+  const [{ option }, claims, ignored, root] = await Promise.all([
     readEnvironmentOptions(config, name),
     config.resolve("environments.claims"),
-    config.resolve("git"),
+    readIgnoredGlobs(config),
     config.context.scope(rootScope),
   ]);
 
-  // @debt reads the placement, claims and ignored files discovery's port reads in `createResolverContext`, a second reading of those inputs kept in step only by its test
+  // @debt reads the placement and claims discovery's port reads in `createResolverContext`, a second reading of those inputs kept in step only by its test
   return discoverNamespace({
     scope: config.context.scopeDir,
     name,
     dirs: option.dirs,
     files: option.files ?? [],
     claims,
-    ignored: await ignored,
+    ignored,
     filesystem: root.context.filesystem,
   });
 }

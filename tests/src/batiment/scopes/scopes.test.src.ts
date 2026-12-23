@@ -195,6 +195,7 @@ describe("scopes", () => {
     const { scopes, diagnostics } = await resolveScopes({
       "extensions/b/src/index.ts": "",
       "tools/c/.workspace.json": "{}",
+      "node_modules/d/.workspace.json": "{}",
     });
 
     expect(summarize(diagnostics)).toEqual([

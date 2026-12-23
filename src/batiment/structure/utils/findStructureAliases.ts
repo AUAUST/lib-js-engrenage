@@ -1,8 +1,34 @@
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
-import { qualifyPath } from "#batiment/structure/utils/qualifyPath.ts";
 import type { Alias, NamespaceStructure } from "#batiment/structure/types";
+import type { Directory } from "#types";
 
-// @debt matches only the `#<name>/*` alias shape of the TypeScript binding, so another language's aliases get no tree label
+const placeholder = "*";
+
+/**
+ * The text the shortest pattern alias of `directory` puts before its placeholder,
+ * whatever syntax the alias's language gives it.
+ */
+function findPrefix(
+  aliases: readonly Alias[],
+  directory: Directory,
+): string | undefined {
+  let found: string | undefined;
+
+  for (const { key, path } of aliases) {
+    if (path !== directory || !key.endsWith(placeholder)) {
+      continue;
+    }
+
+    const prefix = key.slice(0, -placeholder.length);
+
+    if (found === undefined || prefix.length < found.length) {
+      found = prefix;
+    }
+  }
+
+  return found;
+}
+
 export function findStructureAliases(
   namespace: NamespaceStructure,
   aliases: readonly Alias[],
@@ -11,20 +37,18 @@ export function findStructureAliases(
 
   for (const { node } of listNamespaceDirectories(namespace)) {
     for (const child of node.children) {
-      const address = qualifyPath(node, child.name);
+      const prefix = findPrefix(aliases, child.path);
 
-      const alias = aliases.find(({ key, path }) => {
-        return key === `#${address}/*` && path === child.path;
-      });
-
-      if (alias === undefined) {
+      if (prefix === undefined) {
         continue;
       }
 
-      found.set(child.path, `#${address}/…`);
+      found.set(child.path, `${prefix}…`);
 
-      if (node.qualified === true) {
-        found.set(node.path, `#${node.name}/…`);
+      const nameStart = prefix.lastIndexOf(child.name);
+
+      if (node.qualified === true && nameStart !== -1) {
+        found.set(node.path, `${prefix.slice(0, nameStart)}…`);
       }
     }
   }

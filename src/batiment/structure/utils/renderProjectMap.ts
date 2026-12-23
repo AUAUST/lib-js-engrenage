@@ -169,7 +169,7 @@ export function renderProjectMap({
     "",
     "## Notation",
     "",
-    "Trees: `name*` public domain, `{…}` sub-domains, `#alias/…` import alias, `[isolated]` peers never import each other, `[domains]` every child directory is a domain, `[collects: …]` entry re-exporting those roles from every domain, `[public: …]` roles public in that domain's subtree, `[debt: …]` why that member does not fit the project's Compass, beside its purpose.",
+    "Trees: `name*` public domain, `{…}` sub-domains, `<alias>…` import alias, `[isolated]` peers never import each other, `[domains]` every child directory is a domain, `[collects: …]` entry re-exporting those roles from every domain, `[public: …]` roles public in that domain's subtree, `[debt: …]` why that member does not fit the project's Compass, beside its purpose.",
     "",
     "| Relation | A domain may import |",
     "| --- | --- |",

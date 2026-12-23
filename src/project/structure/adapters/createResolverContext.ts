@@ -14,6 +14,7 @@ import {
 import {
   listEnvironmentEntries,
   readEnvironmentOptions,
+  readIgnoredGlobs,
   readScopeNamespaces,
   type ContributedEnvironmentEntry,
   type EnvironmentPresetEntry,
@@ -295,8 +296,8 @@ async function readScopeRegistry(
  */
 export function createResolverContext(config: ConfigResolver): ContextPort {
   async function root(): Promise<RootFacts> {
-    const [repository, registry, workspaces, { extra }] = await Promise.all([
-      config.resolve("git"),
+    const [ignored, registry, workspaces, { extra }] = await Promise.all([
+      readIgnoredGlobs(config),
       readScopeRegistry(config),
       readWorkspaceExpectations(config),
       config.resolve("workspaces.options"),
@@ -304,7 +305,7 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
 
     return freeze({
       ...registry,
-      ignored: await repository.ignored,
+      ignored: freeze(ignored),
       workspaces: freeze(workspaces),
       extraWorkspaces: extra,
       languages: config.context.languages,

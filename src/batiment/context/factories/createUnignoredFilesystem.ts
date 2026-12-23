@@ -1,17 +1,15 @@
 import { listSkipGlobs, type ReadableFilesystem } from "#batiment/files";
 import type { Globs } from "#types";
 
-const dependencies = "**/node_modules";
-
 /**
- * Creates a view of `filesystem` whose listings and globs leave out installed
- * dependencies and what `ignored` matches; its other reads are unchanged.
+ * Creates a view of `filesystem` whose listings and globs leave out what `ignored`
+ * matches; its other reads are unchanged.
  */
 export function createUnignoredFilesystem(
   filesystem: ReadableFilesystem,
   ignored: Globs,
 ): ReadableFilesystem {
-  const skip = [dependencies, ...listSkipGlobs(ignored)];
+  const skip = listSkipGlobs(ignored);
 
   return {
     read: (file) => filesystem.read(file),

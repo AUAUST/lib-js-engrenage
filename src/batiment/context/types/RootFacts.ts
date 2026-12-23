@@ -5,6 +5,10 @@ import type { LanguageRegistry } from "#batiment/languages";
 import type { Globs } from "#types";
 
 export interface RootFacts extends ScopeRegistry {
+  /**
+   * What discovery and the walks leave out, the directories installed
+   * dependencies lie in included.
+   */
   readonly ignored: Globs;
   readonly workspaces: readonly WorkspaceExpectation[];
   readonly extraWorkspaces: ExtraWorkspaces;

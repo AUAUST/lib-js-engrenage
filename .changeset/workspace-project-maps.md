@@ -4,5 +4,6 @@
 
 - Add a project map for each top-level namespace of a workspace, `.claude/rules/project-map/<workspace>/<namespace>.md`, linked from the overview with its import rights
 - Change the project map to describe import categories by top-level namespace, such as `the src namespace's files`, no longer by environment
+- Change the project map's notation of an import alias from `#alias/…` to `<alias>…`
 - Change the map of a workspace's foreign namespace to `.claude/rules/project-map/<workspace>/<namespace>.md`, apart from those of the same name in other scopes
 - Fix the missing project map of a foreign namespace in a project without a structured namespace

@@ -1,7 +1,7 @@
 import type { NamespaceDeclaration } from "#batiment/scopes/types/NamespaceDeclaration.ts";
 import type { ResolvedDomainFields } from "#batiment/scopes/types/ResolvedDomainFields.ts";
 
-// @debt the declared fields repeat the domain fields of `DeclaredStructure` and `StructureOptions`, so each new field lands in three lists
+// @debt the declared fields repeat the domain fields of `DeclaredStructure`, so each new field lands in two lists
 export interface DomainDeclaration {
   readonly purpose: string | undefined;
   readonly debt: string | undefined;

@@ -50,7 +50,7 @@ export async function discoverNamespaceMetafiles({
   readonly diagnostics: readonly StructureDiagnostic[];
 }> {
   const files = await filesystem.glob(filesIn(dirs, namespaceMetadataFile), {
-    exclude: [...ignored, "**/node_modules"],
+    exclude: ignored,
   });
 
   const namespaces: DiscoveredNamespace[] = [];
