@@ -4,6 +4,7 @@ import {
   declare,
   declareSection,
   defineExtension,
+  type ConfigResolver,
   type FileLocation,
   type LoadedConfig,
   type StructureNode,
@@ -37,8 +38,8 @@ const fixtureSchema = declare(
 
 const fixtureSection = declareSection({
   declaration: fixtureSchema,
-  resolve(input) {
-    return { label: input?.label ?? "fixture" };
+  resolve(input, config: ConfigResolver) {
+    return { label: input?.label ?? config.context.scopeDir };
   },
 });
 

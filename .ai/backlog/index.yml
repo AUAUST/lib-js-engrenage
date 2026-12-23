@@ -180,7 +180,6 @@ configuration:
     - BL-df8c19
     - BL-d37f55
     - BL-8d39de
-    - BL-64c378
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:
@@ -277,7 +276,6 @@ gate:
     - BL-7d65f9
     - BL-e894f4
     - BL-e62fbf
-    - BL-05af17
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -287,7 +285,6 @@ git:
     - BL-2a11e3
     - BL-8f4cd0
     - BL-92b68b
-    - BL-49e8c8
 github:
   purpose: Generated GitHub workflows and templates.
   entries:
@@ -311,10 +308,7 @@ init:
     - BL-420767
     - BL-f3428c
     - BL-440f94
-    - BL-684372
-    - BL-68a001
     - BL-f38e89
-    - BL-71bec0
 issues:
   purpose: GitHub issue drafts, checks and planning commands.
   entries:

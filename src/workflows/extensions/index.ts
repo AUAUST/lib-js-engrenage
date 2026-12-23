@@ -51,6 +51,7 @@ export type { Section } from "#foundation/options";
 export type { HookEntry } from "#nexus/extensions";
 export type { CommandContribution } from "#project/commands";
 export type {
+  ConfigResolver,
   Extension,
   ExtensionSections,
   FileLocation,

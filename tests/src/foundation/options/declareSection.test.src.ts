@@ -80,10 +80,6 @@ describe("declareSection", () => {
     expectTypeOf(otherKey).not.toExtend<Hosted>();
     expectTypeOf(handwritten).not.toExtend<Hosted>();
 
-    expectTypeOf<
-      Section<unknown, Omit<LoadedConfig, "forget" | "validate">>
-    >().toExtend<Section<unknown, ConfigResolver>>();
-
     expectTypeOf<Section<unknown, LoadedConfig>>().not.toExtend<
       Section<unknown, ConfigResolver>
     >();

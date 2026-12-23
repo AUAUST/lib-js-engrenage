@@ -149,9 +149,3 @@ entries:
     why: A consumer merger wrote @debt markers through a double-quoted perl string, leaving comments opening with two spaces (lead from another project, 2026-12-19)
     want: The commit gate flags a comment opening with two spaces, whatever tool wrote it
     created: 2026-12-19T17:51:16Z
-  - id: BL-05af17
-    title: The commit gate fails on a repository without a commit
-    want: The first commit of a new project passes the gate
-    leads:
-      - '`git diff HEAD` fails with "unknown revision" on the first commit; setting up extendo with 0.30.1, 2026-12-22'
-    created: 2026-12-22T02:08:09Z

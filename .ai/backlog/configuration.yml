@@ -183,10 +183,3 @@ entries:
     leads:
       - Seen at c1904e913 on 2026-12-23, an untouched file included; an import cycle or loader difference is suspected, and when it began is unknown.
     created: 2026-12-23T04:14:06Z
-  - id: BL-64c378
-    title: Extension authors have no named type for the `config` a section receives
-    sites:
-      - src/workflows/extensions/entry.ts
-    why: A section annotated `LoadedConfig` is refused, as its host gives no `validate` or `forget`; authors write `Omit<LoadedConfig, "forget" | "validate">`
-    want: "`ConfigResolver` exported from `extensions`"
-    created: 2026-12-23T04:26:36Z

@@ -204,6 +204,8 @@ taps:
   - {id: FR-2ad617, at: 2026-12-23T03:06:02Z, note: "metalbrain backlog has show, not read"}
   - {id: FR-62f388, at: 2026-12-23T03:19:01Z, note: new domain constants alias before sync}
   - {id: FR-98ed18, at: 2026-12-23T03:50:57Z, note: zsh expansion in shell commands}
+  - {id: FR-b4501d, at: 2026-12-23T04:30:02Z, note: unmatched glob in zsh}
+  - {id: FR-b4501d, at: 2026-12-23T04:40:40Z, note: "unquoted globs aborted two inspection commands, checks included"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2175,8 +2177,3 @@ entries:
     tried: pass a file list held in a variable to eslint:fix
     stopped: command hook parser refuses the expansion as invalid shell; listed the files literally
     created: 2026-12-23T04:09:05Z
-  - id: FR-f3f9d5
-    subject: unmatched glob in zsh
-    tried: grep over optional paths written as unquoted globs, in a list of commands
-    stopped: zsh aborted the whole command line, later edits included; reran without the glob
-    created: 2026-12-23T04:26:51Z

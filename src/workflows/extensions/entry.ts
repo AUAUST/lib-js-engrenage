@@ -19,6 +19,7 @@ export type {
   CardinalityViolation,
   CommandContribution,
   CommentSyntaxEntry,
+  ConfigResolver,
   EnvironmentPreset,
   Extension,
   ExtensionSections,

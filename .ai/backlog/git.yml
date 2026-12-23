@@ -48,14 +48,3 @@ entries:
     leads:
       - "the git test #1257 adds may serve the gate's local-file detection too"
     created: 2026-12-16T15:41:14Z
-  - id: BL-49e8c8
-    title: The commit gate crashes on a repository's first commit
-    sites:
-      - src/tools/git/operations/listChangedFiles.ts:30
-    want: A repository engrenage init just set up takes its first commit through the gate
-    facts:
-      - "git diff HEAD fails in a repository without commits: HEAD names no revision (git)"
-    leads:
-      - gate --staged exited 1 on ambiguous argument 'HEAD'; scaffolding admin-invoice with 0.28.3, 2026-12-17
-      - The agent hook also refused --no-verify after the user consented, leaving the first commit to the user; scaffolding admin-invoice with 0.28.3, 2026-12-17
-    created: 2026-12-17T10:33:56Z
