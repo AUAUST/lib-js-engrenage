@@ -21,7 +21,6 @@ import type {
   PublishedDraft,
 } from "#metalbrain/planning/issues/drafts/types";
 
-// @debt Pages an issue's sub-issues into locations as `renderPublishedBody` and `fetchIssue` do; a contract operation fetching sub-issue locations would own the request.
 async function listDescendants(
   publication: Publication,
   references: Iterable<string>,

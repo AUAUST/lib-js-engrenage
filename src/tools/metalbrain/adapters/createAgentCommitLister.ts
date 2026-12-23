@@ -1,8 +1,6 @@
 import { renderReference } from "#foundation/references";
-import { resolveIssueCheckouts } from "#metalbrain/planning";
 import { listIssueCommits } from "#tools/git";
-import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
-import { readLinkedCheckouts } from "#tools/pnpm";
+import { loadIssueCheckouts } from "#tools/metalbrain/operations/loadIssueCheckouts.ts";
 import type { AgentCommitLister } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
@@ -16,20 +14,7 @@ export function createAgentCommitLister(
   config: LoadedConfig,
 ): AgentCommitLister {
   return async () => {
-    const {
-      git,
-      options: { repositories },
-    } = await loadPlanningHost(config);
-
-    const checkouts = await resolveIssueCheckouts(
-      {
-        git,
-        root,
-        repositories,
-        linked: await readLinkedCheckouts(root),
-      },
-      [],
-    );
+    const checkouts = await loadIssueCheckouts(config, root);
 
     const listed = await Promise.all(
       checkouts.map(async (checkout) => {

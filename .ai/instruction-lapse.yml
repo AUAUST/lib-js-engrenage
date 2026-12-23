@@ -536,3 +536,8 @@ entries:
     happened: a stopped worker left a tree where the commit gate cannot load; its work was stashed instead of committed as snap on a hold branch
     expected: a stated way to hold work the commit gate cannot run on, never bypassing it
     created: 2026-12-23T09:19:52Z
+  - id: IL-00bd9a
+    subject: merger read unchanged files before the reviewed ones
+    happened: "Merge review of #1308 read all of src/tools/metalbrain, passing the token limit with most of planning/issues unread"
+    expected: Read the files the range changed first
+    created: 2026-12-23T09:47:55Z

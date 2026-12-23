@@ -58,6 +58,7 @@ export { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts
 export { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
 export { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+export { loadIssueCheckouts } from "#tools/metalbrain/operations/loadIssueCheckouts.ts";
 export { loadLoadPlans } from "#tools/metalbrain/operations/loadLoadPlans.ts";
 export { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
 export { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";

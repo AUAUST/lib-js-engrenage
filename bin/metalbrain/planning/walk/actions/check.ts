@@ -5,40 +5,27 @@ import {
   createGithubClient,
   formatIssueTreeCheck,
   resolveCurrentRepository,
-  resolveIssueCheckouts,
   resolveIssueReference,
 } from "#metalbrain/planning";
 import { loadRunConfig } from "#tools/extendo";
-import { loadPlanningHost } from "#tools/metalbrain";
-import { readLinkedCheckouts } from "#tools/pnpm";
+import { loadIssueCheckouts, loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (
   reference: string,
   { depth, checkout }: { depth: number; checkout: readonly string[] },
 ): Promise<void> {
-  const host = await loadPlanningHost(await loadRunConfig());
-
-  const { root } = host.workspace;
+  const config = await loadRunConfig();
 
   const {
     git,
+    workspace: { root },
     options: { contract: contractNames, repositories },
-  } = host;
+  } = await loadPlanningHost(config);
 
   const [current, registry, checkouts] = await Promise.all([
     resolveCurrentRepository(git, root),
     repositories(),
-    readLinkedCheckouts(root).then((linked) => {
-      return resolveIssueCheckouts(
-        {
-          git,
-          root,
-          repositories,
-          linked,
-        },
-        checkout,
-      );
-    }),
+    loadIssueCheckouts(config, root, checkout),
   ]);
 
   const { repository, number } = resolveIssueReference(

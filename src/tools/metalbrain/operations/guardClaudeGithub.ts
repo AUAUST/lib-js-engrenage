@@ -21,8 +21,7 @@ const payloadSchema = object({
 
 /**
  * PreToolUse on a Bash command naming `gh` and issues: denies it for what
- * the issue gate of `tools/github` finds, else judges the written text
- * against the word caps.
+ * planning's issue gate finds, else judges the written text against the word caps.
  */
 export async function guardClaudeGithub(
   payload: unknown,

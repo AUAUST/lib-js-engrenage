@@ -5,7 +5,6 @@ import {
   createGithubClient,
   isBlockingFinding,
   isMissingResource,
-  resolveIssueCheckouts,
   type IssueAudience,
 } from "#metalbrain/planning";
 import {
@@ -14,9 +13,9 @@ import {
   thoroughnessLevels,
 } from "#metalbrain/runtimes";
 import { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
+import { loadIssueCheckouts } from "#tools/metalbrain/operations/loadIssueCheckouts.ts";
 import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 import { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";
-import { readLinkedCheckouts } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
 
@@ -62,21 +61,10 @@ async function createIssueChecker(
   root: Directory,
 ) {
   const {
-    git,
     options: { contract: contractNames, repositories },
   } = await loadPlanningHost(config);
 
-  const linked = await readLinkedCheckouts(root);
-
-  const checkouts = await resolveIssueCheckouts(
-    {
-      git,
-      root,
-      repositories,
-      linked,
-    },
-    [],
-  );
+  const checkouts = await loadIssueCheckouts(config, root);
 
   // @debt short names resolve against the caller's registry, while the stop hook of an agent dispatched to another checkout reads that checkout's
   const parseIssue = createIssueParser(
