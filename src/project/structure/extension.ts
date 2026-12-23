@@ -7,8 +7,8 @@ import type { Extension } from "#project/config";
  * `effects`, `entities`, `entities.scopes`, `environmentRoles`, `files`,
  * `importGrants`, `importResolver` and `src.exports` config keys. Contributes the
  * project map's directory descriptions, the agents-only `batiment map --check`
- * gate step, the effect doc tags of configured levels, and the `commands`,
- * `programs` and `mirror` layouts.
+ * gate step, structure lint, the effect doc tags of configured levels, and the
+ * `commands`, `programs` and `mirror` layouts.
  */
 export default {
   name: "@auaust/batiment",
@@ -159,6 +159,35 @@ export default {
     },
   },
   contributes: {
+    "eslint.packs": [
+      {
+        ruleFiles: {
+          "batiment/import-effect-hints": {
+            files: ["files.code"],
+          },
+          "batiment/import-effects": {
+            files: ["files.code"],
+          },
+          "batiment/module-state": {
+            files: ["files.code"],
+          },
+          "batiment/no-misplaced-tests": {
+            files: ["files.test"],
+            ignores: ["files.tests"],
+          },
+          "batiment/readonly-constants": {
+            files: ["files.code"],
+          },
+        },
+        async load() {
+          const {
+            createStructureLint,
+          } = await import("#project/structure/operations/createStructureLint.ts");
+
+          return createStructureLint;
+        },
+      },
+    ],
     "docs.tags": [
       {
         name: "effects",

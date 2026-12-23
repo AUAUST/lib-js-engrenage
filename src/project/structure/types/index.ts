@@ -6,3 +6,4 @@ export type * from "#project/structure/types/MappedNamespace.ts";
 export type * from "#project/structure/types/ResolvedFiles.ts";
 export type * from "#project/structure/types/ScopeImports.ts";
 export type * from "#project/structure/types/StructureInput.ts";
+export type * from "#project/structure/types/StructureLint.ts";

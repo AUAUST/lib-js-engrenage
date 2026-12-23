@@ -29,13 +29,15 @@ import type { Config, Options } from "#tools/eslint/types";
 
 const root = getFixture("eslint");
 
-const contractsOff = {
-  domainContent: false,
-  indexDeclarations: false,
-  roleContracts: false,
-  roleExports: false,
-  readonlyConstants: false,
-  typeOnlyRoles: false,
+const contractsOff: Config = {
+  rules: {
+    "batiment/domain-content": "off",
+    "batiment/index-declarations": "off",
+    "batiment/role-contracts": "off",
+    "batiment/role-exports": "off",
+    "batiment/readonly-constants": "off",
+    "batiment/type-only-roles": "off",
+  },
 };
 
 function overrideSections(
@@ -58,10 +60,7 @@ async function createEslintConfig(
   config: LoadedConfig,
   options?: Maybe<Options>,
 ) {
-  return createConfig(config, {
-    ...options,
-    structure: options?.structure ?? contractsOff,
-  });
+  return [...(await createConfig(config, options)), contractsOff];
 }
 
 const prettierOptions = await createPrettierConfig(await loadConfig(root));

@@ -73,7 +73,7 @@ function renderSurface({ surface }: ImportGrants): string {
 
   return [...importers]
     .map(([target, names]) => {
-      return `${list(names)} import ${code(target)} only through a domain's \`index.ts\`, \`entry.ts\` and public roles.`;
+      return `${list(names)} import ${code(target)} only through a domain's index, entry and public roles.`;
     })
     .join(" ");
 }
@@ -84,7 +84,7 @@ function listCategories(
 ): readonly (readonly [ImportCategory, string])[] {
   return [
     ["public-entries", importCategories["public-entries"]],
-    ["internal-aliases", `\`#…\` aliases into ${list(entryNamespaces)}`],
+    ["internal-aliases", `import aliases into ${list(entryNamespaces)}`],
     ...namespaces
       .filter(({ id }) => !entryNamespaces.includes(id))
       .map(({ id, title }) => [id, title] as const),
@@ -202,7 +202,7 @@ export function renderProjectMap({
       ];
     }),
     "",
-    `The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root \`executable.ts\` may import a root index or entry file of ${list(grants.elements)}. ${renderSurface(grants)}`.trimEnd(),
+    `The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root \`executable\` file may import a root index or entry file of ${list(grants.elements)}. ${renderSurface(grants)}`.trimEnd(),
     "",
     "| Category | Meaning |",
     "| --- | --- |",

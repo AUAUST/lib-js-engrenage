@@ -296,7 +296,7 @@ describe("project map", () => {
       expect(overview.includes("## Test files")).toBe(published);
       expect(overview).toContain("the package name and its subpaths");
 
-      expect(overview).toContain("the target's `index.ts` and public roles");
+      expect(overview).toContain("the target's index and public roles");
 
       expect(overview).not.toContain("⚠");
       expect(overview).not.toContain("Lint enforces every rule");

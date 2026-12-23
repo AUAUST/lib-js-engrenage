@@ -11,10 +11,10 @@ import { accessesOf } from "#batiment/typescript/effects/utils/accessesOf.ts";
 import { accessOf } from "#batiment/typescript/effects/utils/accessOf.ts";
 import { chargeAccesses } from "#batiment/typescript/effects/utils/chargeAccesses.ts";
 import { isCallableType } from "#batiment/typescript/effects/utils/isCallableType.ts";
-import { isTypeOnlyNode } from "#batiment/typescript/effects/utils/isTypeOnlyNode.ts";
 import { localName } from "#batiment/typescript/effects/utils/localName.ts";
 import { runnerOf } from "#batiment/typescript/effects/utils/runnerOf.ts";
 import { staticKeyName } from "#batiment/typescript/effects/utils/staticKeyName.ts";
+import { isTypeOnlyNode } from "#batiment/typescript/utils/isTypeOnlyNode.ts";
 import type { EffectHost } from "#batiment/typescript/effects/ports";
 import type {
   HintedUnit,

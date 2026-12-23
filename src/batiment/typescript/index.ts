@@ -1,14 +1,28 @@
 export {
-  collectEffectCharges,
   moduleRanksSchema,
   resolveModuleEffects,
 } from "#batiment/typescript/effects";
+export { analyzeImports } from "#batiment/typescript/utils/analyzeImports.ts";
+export { defineStructureRule } from "#batiment/typescript/utils/defineStructureRule.ts";
+export { isTypeOnlyNode } from "#batiment/typescript/utils/isTypeOnlyNode.ts";
+export { visitImportSources } from "#batiment/typescript/utils/visitImportSources.ts";
 export type {
-  EffectCharge,
-  EffectDeclaration,
   EffectHost,
   EnvironmentEffects,
 } from "#batiment/typescript/effects";
+export type {
+  BatimentRules,
+  LintHost,
+  StructurePlugin,
+} from "#batiment/typescript/lint";
+
+// @barrel apis
+export type * from "#batiment/typescript/apis";
+// @end
+
+// @barrel operations
+export { loadStructurePlugin } from "#batiment/typescript/operations/loadStructurePlugin.ts";
+// @end
 
 // @barrel adapters
 export { createPackageAddressResolver } from "#batiment/typescript/adapters/createPackageAddressResolver.ts";

@@ -60,11 +60,11 @@ const namespaceFields = freeze({
     optional: { value: undefined },
   }),
   relation: declare(picklist(["peers", "isolated"]), {
-    description: "How children of one layer reach each other: `peers` through their `index.ts`, or `isolated`, never. Children of a namespace without `layers` all count as one layer. Unset, `peers`.",
+    description: "How children of one layer reach each other: `peers` through their index, or `isolated`, never. Children of a namespace without `layers` all count as one layer. Unset, `peers`.",
     optional: { value: undefined },
   }),
   children: declare(picklist(["domains"]), {
-    description: "What every child directory of the namespace is: `domains` makes each one a domain, without an `index.ts` or a `domains` entry. Unset, children are classified from their contents.",
+    description: "What every child directory of the namespace is: `domains` makes each one a domain, without an index or a `domains` entry. Unset, children are classified from their contents.",
     optional: { value: undefined },
   }),
   purpose: declare(string(), {
@@ -89,7 +89,7 @@ const domainFields = freeze({
     optional: { value: undefined },
   }),
   public: declare(boolean(), {
-    description: "Whether the domain is a package entry, so the `entry.ts` of a domain without `index.ts` is generated. Unset, whether its `entry.ts` exists; `false` fails when it does.",
+    description: "Whether the domain is a package entry, so the entry file of a domain without an index is generated. Unset, whether its entry file exists; `false` fails when it does.",
     optional: { value: undefined },
   }),
 });
@@ -117,7 +117,7 @@ const namespaceNode = declareObject(
   },
   {
     description: [
-      "A grouping directory: no `index.ts` and no roles, it holds domains and namespaces and orders them with `layers`.",
+      "A grouping directory: no index and no roles, it holds domains and namespaces and orders them with `layers`.",
       "An environment's `structure` is its root namespace, the environment directory itself.",
     ],
     optional: {
@@ -179,7 +179,7 @@ const nodes = freeze({
       }),
       qualified: declare(boolean(), {
         description: [
-          "Whether a directory of a namespace spanning several addresses everything it holds under its directory name: `storefront/ui` is the `#storefront/ui` alias, the `storefront/ui` domain in boundaries and config keys, and the `./storefront/ui` export subpath.",
+          "Whether a directory of a namespace spanning several addresses everything it holds under its directory name: `storefront/ui` names its alias, its domain in boundaries and config keys, and the path its package exposes it at.",
           "Unqualified directories address their members by name alone; a member of one whose address equals a qualified directory's fails.",
         ],
         optional: unset(

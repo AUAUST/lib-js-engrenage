@@ -15,6 +15,7 @@
 /data/schemas/*.schema.json linguist-generated
 /src/tools/eslint/types/Rules.ts linguist-generated
 /src/tools/eslint/types/rules/*.ts linguist-generated
+/src/batiment/typescript/lint/types/BatimentRules.ts linguist-generated
 /src/workflows/config/types/ConfigInput.ts linguist-generated
 /src/batiment/roles/types/RoleInput.ts linguist-generated
 /src/batiment/scopes/types/DomainInput.ts linguist-generated

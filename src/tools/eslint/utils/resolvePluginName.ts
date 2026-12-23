@@ -1,18 +1,10 @@
-import {
-  batimentPluginName,
-  metalbrainPluginName,
-  pluginName,
-} from "#tools/eslint/constants";
+import { metalbrainPluginName, pluginName } from "#tools/eslint/constants";
 
 export function resolvePluginName(
   category: string,
   convention: string,
 ): string {
-  if (category !== "structure") {
-    return pluginName;
-  }
-
-  return convention === "debtMarkers"
+  return category === "docs" && convention === "debtMarkers"
     ? metalbrainPluginName
-    : batimentPluginName;
+    : pluginName;
 }

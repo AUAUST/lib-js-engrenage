@@ -53,7 +53,7 @@
     },
     "qualified": {
       "type": "boolean",
-      "description": "Whether a directory of a namespace spanning several addresses everything it holds under its directory name: `storefront/ui` is the `#storefront/ui` alias, the `storefront/ui` domain in boundaries and config keys, and the `./storefront/ui` export subpath.\nUnqualified directories address their members by name alone; a member of one whose address equals a qualified directory's fails.\n@default addressed by name alone; ignored outside a directory of a namespace spanning several"
+      "description": "Whether a directory of a namespace spanning several addresses everything it holds under its directory name: `storefront/ui` names its alias, its domain in boundaries and config keys, and the path its package exposes it at.\nUnqualified directories address their members by name alone; a member of one whose address equals a qualified directory's fails.\n@default addressed by name alone; ignored outside a directory of a namespace spanning several"
     },
     "layers": {
       "type": "array",
@@ -68,14 +68,14 @@
         "isolated"
       ],
       "type": "string",
-      "description": "How children of one layer reach each other: `peers` through their `index.ts`, or `isolated`, never. Children of a namespace without `layers` all count as one layer. Unset, `peers`.\n@default none"
+      "description": "How children of one layer reach each other: `peers` through their index, or `isolated`, never. Children of a namespace without `layers` all count as one layer. Unset, `peers`.\n@default none"
     },
     "children": {
       "enum": [
         "domains"
       ],
       "type": "string",
-      "description": "What every child directory of the namespace is: `domains` makes each one a domain, without an `index.ts` or a `domains` entry. Unset, children are classified from their contents.\n@default none"
+      "description": "What every child directory of the namespace is: `domains` makes each one a domain, without an index or a `domains` entry. Unset, children are classified from their contents.\n@default none"
     },
     "purpose": {
       "type": "string",

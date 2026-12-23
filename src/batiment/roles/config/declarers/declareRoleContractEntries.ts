@@ -72,8 +72,8 @@ export function declareRoleContractEntries<Nested>(
     }),
     public: declare(boolean(), {
       description: [
-        "Whether its modules are importable one by one from other domains of the project, without going through `index.ts`: a non-public role's modules are reached outside their domain only through its barrels, in apps as in published projects.",
-        "Package exports come only from the domain's visibility.",
+        "Whether its modules are importable one by one from other domains of the project, without going through its index: a non-public role's modules are reached outside their domain only through its barrels, in apps as in published projects.",
+        "What the package exposes comes only from the domain's visibility.",
       ],
       optional: describedDefault(roleContractDefaults.public),
     }),
@@ -89,7 +89,7 @@ export function declareRoleContractEntries<Nested>(
       optional: { value: undefined },
     }),
     typeOnly: declare(boolean(), {
-      description: "Whether its modules declare and export no runtime value and import only through top-level `import type`, from anything their domain may import and its own modules. Needs the namespace's type imports kept apart from runtime ones as written.",
+      description: "Whether its modules declare and export no runtime value and import only through top-level type imports, from anything their domain may import and its own modules. Needs the namespace's type imports kept apart from runtime ones as written.",
       optional: describedDefault(roleContractDefaults.typeOnly),
     }),
     stateful: declare(boolean(), {
@@ -109,7 +109,7 @@ export function declareRoleContractEntries<Nested>(
       optional: { value: undefined },
     }),
     discovered: declare(boolean(), {
-      description: "Whether a consumer discovers its files, so they may export defaults.",
+      description: "Whether a consumer discovers its files, so they may export a value without naming it.",
       optional: describedDefault(roleContractDefaults.discovered),
     }),
     optIn: declare(boolean(), {

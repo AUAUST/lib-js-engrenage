@@ -87,7 +87,7 @@ entries:
     title: Role and domain names are hardcoded or collide
     sites:
       - src/batiment/roles/constants.ts:3
-      - src/tools/eslint/conventions/structure/readonlyConstants.ts:19
+      - src/batiment/typescript/lint/rules/readonlyConstants.ts:19
       - src/tools/eslint/conventions/docs/documented.ts:21
       - src/tools/eslint/constants.ts:232
       - src/foundation/data/index.ts:1
@@ -430,10 +430,10 @@ entries:
   - id: BL-9a8829
     title: Language-agnostic role placement checks run only as ESLint rules
     sites:
-      - src/tools/eslint/conventions/structure/roleContracts.ts
-      - src/tools/eslint/conventions/structure/domainContent.ts
-      - src/tools/eslint/conventions/structure/roleCompanions.ts
-      - src/tools/eslint/conventions/structure/noMisplacedTests.ts
+      - src/batiment/typescript/lint/rules/roleContracts.ts
+      - src/batiment/typescript/lint/rules/domainContent.ts
+      - src/batiment/typescript/lint/rules/roleCompanions.ts
+      - src/batiment/typescript/lint/rules/noMisplacedTests.ts
     want: batiment's walk diagnostics run them for every file
     facts:
       - "They report on Program from the path alone, so files ESLint skips (Liquid, JSON, Python) escape them; source: the four rule files"

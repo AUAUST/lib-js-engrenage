@@ -17,7 +17,6 @@ export { createPackageJsonRules } from "#tools/eslint/operations/createPackageJs
 export { createPackRules } from "#tools/eslint/operations/createPackRules.ts";
 export { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules.ts";
 export { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
-export { defineEffectConvention } from "#tools/eslint/operations/defineEffectConvention.ts";
 export { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 export { fixWithEslint } from "#tools/eslint/operations/fixWithEslint.ts";
 export { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
@@ -58,9 +57,7 @@ export { defineReplacement } from "#tools/eslint/utils/defineReplacement.ts";
 export { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
 export { delegateRule } from "#tools/eslint/utils/delegateRule.ts";
 export { formatAdvisoryMessages } from "#tools/eslint/utils/formatAdvisoryMessages.ts";
-export { isTypeOnlyNode } from "#tools/eslint/utils/isTypeOnlyNode.ts";
 export { normalizeRuleSchema } from "#tools/eslint/utils/normalizeRuleSchema.ts";
-export { visitImportSources } from "#tools/eslint/utils/visitImportSources.ts";
 export type {
   Entity,
   ImportEdge,

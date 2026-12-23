@@ -47,7 +47,7 @@ entries:
       - src/batiment/context/factories/createStructureDomainResolver.ts:211
       - src/tools/eslint/operations/createScopeRules.ts:77
       - src/tools/typescript/config/sections/declarationsSection.ts:161
-      - src/tools/eslint/conventions/structure/roleContracts.ts:106
+      - src/batiment/typescript/lint/rules/roleContracts.ts:106
     want: These sites use the toolkit helpers, behavior unchanged
     facts:
       - "toolkit whenNonEmptyArray returns undefined for an empty array, so defined({ strays: whenNonEmptyArray(strays) }) replaces length-guarded spreads (toolkit 0.10.1 source)"

@@ -48,8 +48,8 @@ export interface NamespaceKind {
   readonly inward?: InwardPolicy;
   /**
    * Whether the kind's root-scope namespaces hold the package entries: their
-   * files are imported through `#…` aliases, the `internal-aliases` import
-   * category, and from outside the package through its name.
+   * files are imported through aliases, the `internal-aliases` import category,
+   * and from outside the package through its name.
    */
   readonly entries?: boolean;
   /**

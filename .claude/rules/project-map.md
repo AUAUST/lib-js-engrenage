@@ -23,9 +23,9 @@ Trees: `name*` public domain, `{…}` sub-domains, `#alias/…` import alias, `[
 | `own-roles` | its own roles and files, excluding its index and entry |
 | `global-roles` | the global roles of the top-level namespace root |
 | `ancestor-roles` | the roles of its ancestor domains, as a sub-domain |
-| `sub-domain` | the target's `index.ts` and public roles, through its nearest sub-domain's surface |
-| `lower-layer` | the target's `index.ts` and public roles, through a domain in a lower layer |
-| `peer` | the target's `index.ts` and public roles, through a peer domain (same layer, unless isolated) |
+| `sub-domain` | the target's index and public roles, through its nearest sub-domain's surface |
+| `lower-layer` | the target's index and public roles, through a domain in a lower layer |
+| `peer` | the target's index and public roles, through a peer domain (same layer, unless isolated) |
 | `root-entry` | any public surface, from the top-level namespace root file |
 
 ## Namespaces
@@ -39,12 +39,12 @@ Trees: `name*` public domain, `{…}` sub-domains, `#alias/…` import alias, `[
 | `tooling` | Code only this repository's tools load, such as its own ESLint rules: never published. |
 | `data` | Static files published with the package for its code and the user's tools to read: JSON, Markdown, YAML and type declarations, no executable code. |
 
-The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root `executable.ts` may import a root index or entry file of `src`, `scripts`, `tooling`. `bin`, `scripts`, `tooling` import `src` only through a domain's `index.ts`, `entry.ts` and public roles.
+The matrix states top-level namespace grants; domain and role boundaries still apply. No importer but its namespace's root `executable` file may import a root index or entry file of `src`, `scripts`, `tooling`. `bin`, `scripts`, `tooling` import `src` only through a domain's index, entry and public roles.
 
 | Category | Meaning |
 | --- | --- |
 | `public-entries` | the package name and its subpaths |
-| `internal-aliases` | `#…` aliases into `src` |
+| `internal-aliases` | import aliases into `src` |
 | `tests` | the tests namespace's files |
 | `bin` | the bin namespace's files |
 | `scripts` | the scripts namespace's files |
@@ -70,7 +70,7 @@ The matrix states top-level namespace grants; domain and role boundaries still a
 
 ## Roles
 
-Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `effectful`. A role's level caps both what its modules do while they evaluate and what their exports do once invoked, unless it states its `evaluation` and `invocation` ceilings apart. A role with an invocation ceiling imports at runtime only roles whose invocation ceiling is that level or a purer one. Global roles import each other, and domains only with `import type`. Other domains import a role's modules one by one only when it is `public`, otherwise only through its domain's index. They import a `collected` role's modules inside sub-domains too, past their parent domains' surfaces, and a `modules` role's directly; no index lists them. Only a `stateful` role's modules keep state across calls of their exports, writing state their module declares once invoked; state a module writes only while it evaluates passes in every role.
+Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `effectful`. A role's level caps both what its modules do while they evaluate and what their exports do once invoked, unless it states its `evaluation` and `invocation` ceilings apart. A role with an invocation ceiling imports at runtime only roles whose invocation ceiling is that level or a purer one. Global roles import each other, and domains only by type imports. Other domains import a role's modules one by one only when it is `public`, otherwise only through its domain's index. They import a `collected` role's modules inside sub-domains too, past their parent domains' surfaces, and a `modules` role's directly; no index lists them. Only a `stateful` role's modules keep state across calls of their exports, writing state their module declares once invoked; state a module writes only while it evaluates passes in every role.
 
 - `pure`: Compute from arguments only, without observable changes.
 - `printing`: Do what `pure` does, and append to an output channel the runtime gives the program no way to read: the console, stdout or stderr.
@@ -101,7 +101,7 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `setup` | Init steps and sync targets of the domain. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
 | `plugins` | The tool's own plugins, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tests` |
 | `conventions` | Formatting conventions, discovered by category. |  |  | `index`, values `default`, types `none` | evaluation confined, invocation effectful |  | `src`, `tests` |
-| `rules` | ESLint rules lint runs on the files of a role, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tooling` |
+| `rules` | ESLint rules, one per module. |  |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src`, `tooling` |
 | `presets` | Presets of the domain's declarations, one per module. |  |  | values `named-match`, types `none` | confined |  | `src` |
 | `config/definers` | The domain's `define…Config` definer. | `define<Domain>Config.ts`, `defineConfig.ts` |  | values `named-match`, types `named-match` | evaluation confined, invocation effectful |  | `src` |
 | `config/schemas` | Validation schemas of the option declarations. |  |  | values `named-match`, types `named-match` | confined |  | `src` |

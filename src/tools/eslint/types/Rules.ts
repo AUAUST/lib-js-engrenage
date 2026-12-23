@@ -8,9 +8,9 @@ import type { UnicornRules } from "#tools/eslint/types/rules/UnicornRules.ts";
 import type { UnusedImportsRules } from "#tools/eslint/types/rules/UnusedImportsRules.ts";
 import type { EngrenageRules } from "#tools/eslint/types/rules/EngrenageRules.ts";
 import type { MetalbrainRules } from "#tools/eslint/types/rules/MetalbrainRules.ts";
-import type { BatimentRules } from "#tools/eslint/types/rules/BatimentRules.ts";
 import type { TypescriptEslintRules } from "#tools/eslint/types/rules/TypescriptEslintRules.ts";
 import type { ImportXRules } from "#tools/eslint/types/rules/ImportXRules.ts";
+import type { BatimentRules } from "#tools/eslint/types/BatimentRules.ts";
 import type { LibraryRules } from "#tools/eslint/types/LibraryRules.ts";
 import type { Rule } from "#tools/eslint/types/Rule.ts";
 
@@ -25,7 +25,7 @@ export interface Rules
     UnusedImportsRules,
     EngrenageRules,
     MetalbrainRules,
-    BatimentRules,
     TypescriptEslintRules,
     ImportXRules,
+    BatimentRules,
     LibraryRules {}

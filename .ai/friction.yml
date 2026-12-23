@@ -253,6 +253,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T19:31:50Z, note: unquoted glob in zsh}
   - {id: FR-b551a3, at: 2026-12-23T19:38:38Z, note: zsh equals expansion}
   - {id: FR-76cacf, at: 2026-12-23T20:58:21Z, note: gate --all before gate --worktree}
+  - {id: FR-10397a, at: 2026-12-23T21:11:00Z, note: sync fails when the lint config imports a new domain}
+  - {id: FR-1da0ed, at: 2026-12-23T21:41:03Z, note: backlog relocate with two stale sites}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2394,3 +2396,13 @@ entries:
     tried: mapValues over defined() of optional metadata fields and a contributed record
     stopped: type check still saw undefined, twice; restored the former code
     created: 2026-12-23T20:41:45Z
+  - id: FR-f7ad42
+    subject: backlog relocate on an entry with two stale sites
+    tried: relocating each moved file in turn
+    stopped: each call refuses the entry for its other stale site; not passed, reported
+    created: 2026-12-23T21:10:51Z
+  - id: FR-34468d
+    subject: pnpm exec eslint on eslint.config.ts
+    tried: lint the repository with plain ESLint for a JSON report
+    stopped: without the native config flag jiti fails with undefined 'validate'; pnpm engrenage eslint works
+    created: 2026-12-23T21:40:53Z

@@ -16,7 +16,7 @@ export interface TestVariant {
   readonly against: readonly ("source" | "dist")[];
   /**
    * How the variant's files reach the package entries' namespaces in a published
-   * package: by package name, or `#…` aliases.
+   * package: by package name, or aliases.
    */
   readonly through: "public-entries" | "internal-aliases";
 }

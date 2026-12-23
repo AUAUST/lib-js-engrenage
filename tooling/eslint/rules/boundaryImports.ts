@@ -1,4 +1,5 @@
-import { visitImportSources, type RuleModule } from "#tools/eslint";
+import { visitImportSources } from "#batiment/typescript";
+import type { RuleModule } from "#tools/eslint";
 
 interface BoundaryOptions {
   boundary: string;

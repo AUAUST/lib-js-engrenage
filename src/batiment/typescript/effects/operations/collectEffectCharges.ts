@@ -16,9 +16,9 @@ import { createImportCharger } from "#batiment/typescript/effects/utils/createIm
 import { createStateCharger } from "#batiment/typescript/effects/utils/createStateCharger.ts";
 import { isCallableType } from "#batiment/typescript/effects/utils/isCallableType.ts";
 import { isCollectionMutator } from "#batiment/typescript/effects/utils/isCollectionMutator.ts";
-import { isTypeOnlyNode } from "#batiment/typescript/effects/utils/isTypeOnlyNode.ts";
 import { runnerOf } from "#batiment/typescript/effects/utils/runnerOf.ts";
 import { staticKeyName } from "#batiment/typescript/effects/utils/staticKeyName.ts";
+import { isTypeOnlyNode } from "#batiment/typescript/utils/isTypeOnlyNode.ts";
 import type { ResolvedEffects } from "#batiment/effects";
 import type { EntityIndex } from "#batiment/structure";
 import type { EffectHost } from "#batiment/typescript/effects/ports";

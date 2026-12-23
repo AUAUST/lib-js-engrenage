@@ -27,7 +27,7 @@ entries:
     title: The @debt marker form has two definitions and no owner in metalbrain
     sites:
       - src/workflows/gate/operations/listRelatedRecords.ts:12
-      - src/tools/eslint/conventions/structure/debtMarkers.ts:49
+      - src/tools/eslint/conventions/docs/debtMarkers.ts:49
       - src/tools/eslint/constants.ts:32
     want: metalbrain owns the marker form and its parser; lint and commit hints read it from there
     facts:

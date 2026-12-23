@@ -15,7 +15,7 @@ export interface TestsInput {
    */
   kind?: (string | undefined)
   /**
-   * A grouping directory: no `index.ts` and no roles, it holds domains and namespaces and orders them with `layers`.
+   * A grouping directory: no index and no roles, it holds domains and namespaces and orders them with `layers`.
    * An environment's `structure` is its root namespace, the environment directory itself.
    * @default an empty namespace, so the tree is inferred
    */

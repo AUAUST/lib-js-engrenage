@@ -14,9 +14,9 @@ export const importRelations = freeze({
   "own-roles": "its own roles and files, excluding its index and entry",
   "global-roles": "the global roles of the top-level namespace root",
   "ancestor-roles": "the roles of its ancestor domains, as a sub-domain",
-  "sub-domain": "the target's `index.ts` and public roles, through its nearest sub-domain's surface",
-  "lower-layer": "the target's `index.ts` and public roles, through a domain in a lower layer",
-  "peer": "the target's `index.ts` and public roles, through a peer domain (same layer, unless isolated)",
+  "sub-domain": "the target's index and public roles, through its nearest sub-domain's surface",
+  "lower-layer": "the target's index and public roles, through a domain in a lower layer",
+  "peer": "the target's index and public roles, through a peer domain (same layer, unless isolated)",
   "root-entry": "any public surface, from the top-level namespace root file",
   "scope": "another scope, only by package name through a declared dependency, onto a subpath it exports",
 } as const satisfies Record<ImportRelation, string>);

@@ -4,10 +4,9 @@ import { isFunction, isObject } from "@auaust/toolkit";
 import { defined, entries, getOwn, keys, values } from "@auaust/toolkit/object";
 
 import { indexRoleName } from "#batiment/roles/constants";
+import { analyzeImports, type ImportGraph } from "#batiment/typescript";
 import { pluginName, rolesPluginName } from "#tools/eslint/constants";
-import { analyzeImports } from "#tools/eslint/utils/analyzeImports.ts";
 import type { ImportEdge } from "#batiment/structure";
-import type { ImportGraph } from "#tools/eslint/apis";
 import type { RoleRule } from "#tools/eslint/ports";
 import type {
   Config,

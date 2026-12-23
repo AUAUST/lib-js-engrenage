@@ -1,0 +1,3 @@
+{
+  "purpose": "The ESLint plugin holding files of TypeScript and JavaScript modules to the structure a host resolved: its rules, the packs grouping them and their types."
+}

@@ -64,7 +64,6 @@ export const optionsSchema = objectWithRest(
     stylistic: categorySchema<typeof conventionCategories.stylistic>(),
     imports: categorySchema<typeof conventionCategories.imports>(),
     promises: categorySchema<typeof conventionCategories.promises>(),
-    structure: categorySchema<typeof conventionCategories.structure>(),
     performance: categorySchema<typeof conventionCategories.performance>(),
     docs: categorySchema<typeof conventionCategories.docs>(),
   },

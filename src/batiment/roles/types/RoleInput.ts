@@ -58,8 +58,8 @@ export interface RoleInput extends RoleFieldInputs {
    */
   index?: ((boolean | "root") | undefined)
   /**
-   * Whether its modules are importable one by one from other domains of the project, without going through `index.ts`: a non-public role's modules are reached outside their domain only through its barrels, in apps as in published projects.
-   * Package exports come only from the domain's visibility.
+   * Whether its modules are importable one by one from other domains of the project, without going through its index: a non-public role's modules are reached outside their domain only through its barrels, in apps as in published projects.
+   * What the package exposes comes only from the domain's visibility.
    * @default false
    */
   public?: (boolean | undefined)
@@ -75,7 +75,7 @@ export interface RoleInput extends RoleFieldInputs {
    */
   surface?: (("barrel" | "modules") | undefined)
   /**
-   * Whether its modules declare and export no runtime value and import only through top-level `import type`, from anything their domain may import and its own modules. Needs the namespace's type imports kept apart from runtime ones as written.
+   * Whether its modules declare and export no runtime value and import only through top-level type imports, from anything their domain may import and its own modules. Needs the namespace's type imports kept apart from runtime ones as written.
    * @default false
    */
   typeOnly?: (boolean | undefined)
@@ -99,7 +99,7 @@ export interface RoleInput extends RoleFieldInputs {
     invocation?: (string | undefined)
   }) | undefined)
   /**
-   * Whether a consumer discovers its files, so they may export defaults.
+   * Whether a consumer discovers its files, so they may export a value without naming it.
    * @default false
    */
   discovered?: (boolean | undefined)

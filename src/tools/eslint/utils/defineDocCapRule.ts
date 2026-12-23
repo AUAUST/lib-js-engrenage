@@ -1,8 +1,8 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Rule } from "eslint";
 
+import { defineStructureRule } from "#batiment/typescript";
 import { countDocWords } from "#tools/eslint/utils/countDocWords.ts";
-import { defineStructureRule } from "#tools/eslint/utils/defineStructureRule.ts";
 import { findJsdocBlock } from "#tools/eslint/utils/findJsdocBlock.ts";
 import { readDocBudget } from "#tools/eslint/utils/readDocBudget.ts";
 import { readJsdocBlock } from "#tools/eslint/utils/readJsdocBlock.ts";

@@ -5,5 +5,4 @@ export * as docs from "#tools/eslint/conventions/docs";
 export * as imports from "#tools/eslint/conventions/imports";
 export * as performance from "#tools/eslint/conventions/performance";
 export * as promises from "#tools/eslint/conventions/promises";
-export * as structure from "#tools/eslint/conventions/structure";
 export * as stylistic from "#tools/eslint/conventions/stylistic";

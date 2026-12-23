@@ -41,6 +41,7 @@ const boundaries = [
       "@auaust/toolkit",
       "eslint",
       "node:path",
+      "ts-api-utils",
       "typescript",
       "valibot",
     ],

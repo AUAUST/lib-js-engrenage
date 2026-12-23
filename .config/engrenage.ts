@@ -65,7 +65,7 @@ const plugins = role({
 
 const rules = role({
   name: "rules",
-  purpose: "ESLint rules lint runs on the files of a role, one per module.",
+  purpose: "ESLint rules, one per module.",
   exports: "named-match",
   effects: { evaluation: "confined", invocation: "effectful" },
 });
@@ -144,6 +144,7 @@ export default defineConfig({
         "data/schemas/*.schema.json",
         "src/tools/eslint/types/Rules.ts",
         "src/tools/eslint/types/rules/*.ts",
+        "src/batiment/typescript/lint/types/BatimentRules.ts",
         "src/workflows/config/types/ConfigInput.ts",
         // @debt the config input types are listed one by one: their names come from the config schemas' export names, which no glob matches apart from the hand-written `ObjectInput.ts`
         "src/batiment/roles/types/RoleInput.ts",

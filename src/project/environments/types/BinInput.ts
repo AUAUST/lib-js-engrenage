@@ -15,7 +15,7 @@ export interface BinInput {
    */
   kind?: (string | undefined)
   /**
-   * A grouping directory: no `index.ts` and no roles, it holds domains and namespaces and orders them with `layers`.
+   * A grouping directory: no index and no roles, it holds domains and namespaces and orders them with `layers`.
    * An environment's `structure` is its root namespace, the environment directory itself.
    * @default an empty namespace, so the tree is inferred
    */
@@ -60,8 +60,8 @@ export interface BinInput {
   discovered?: (ListOption<string> | undefined)
   /**
    * The layout shaping the environment's tree, by name: one the `layouts` slot holds, or `domains` for the namespace and domain walk.
-   * `commands` makes the environment root and every directory that is not a role a command group: its `index.ts` declares it, the root group's `executable.ts` runs it and `actions/` holds one action module per command; any other module holds a command, several or a group, which a group's `index.ts` declares or loads.
-   * `programs` makes every directory of the environment root holding a `program.ts` a program a directory source mounts, which that file default-exports and whose optional `executable.ts` imports it and hands it to extendo's `launch`, every other directory there a domain the programs share, and every directory below a program that is not a role a command group, as `commands` shapes them.
+   * `commands` makes the environment root and every directory that is not a role a command group: its index declares it, the root group's `executable` file runs it and `actions/` holds one action module per command; any other module holds a command, several or a group, which a group's index declares or loads.
+   * `programs` makes every directory of the environment root holding a `program` file a program a directory source mounts, which that file default-exports and whose optional `executable` file imports it and hands it to extendo's `launch`, every other directory there a domain the programs share, and every directory below a program that is not a role a command group, as `commands` shapes them.
    * @default the layout of the environment's namespace kind, otherwise `domains`
    */
   layout?: (string | undefined)

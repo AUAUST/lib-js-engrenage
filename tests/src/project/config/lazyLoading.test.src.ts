@@ -66,17 +66,24 @@ describe("lazy loading", () => {
     expect(files.filter((file) => engines.test(file))).toEqual([]);
   });
 
-  test("loads no TypeScript compiler while collecting its languages", async () => {
+  test("loads neither structure lint nor the TypeScript compiler while resolving a project's structure", async () => {
     const files = await recordLoadedFiles(
-      `const { typescriptExtension } = await import("#batiment/typescript/adapters/typescriptExtension.ts");\nconst { collectLanguages } = await import("#batiment/languages");\nconst language = collectLanguages([typescriptExtension]).get("typescript");\nawait language.configure();`,
+      `const { loadConfig } = await import("#project/config");\nconst config = await loadConfig(${JSON.stringify(getFixture("eslint"))}, { searchParents: false });\nawait Promise.all([config.resolve("environments"), config.resolve("effects"), config.resolve("structure")]);\nawait config.context.registry.contributions("eslint.packs", config);`,
     );
 
-    expect(files).toContain(
-      "src/batiment/typescript/utils/listTypescriptExtensions.ts",
+    expect(files).toEqual(
+      expect.arrayContaining([
+        "src/batiment/typescript/index.ts",
+        "src/batiment/typescript/utils/listTypescriptExtensions.ts",
+      ]),
     );
 
     expect(
-      files.filter((file) => /(?:^|\/)node_modules\/typescript\//u.test(file)),
+      files.filter((file) => {
+        return /^src\/batiment\/typescript\/lint\/|(?:^|\/)node_modules\/typescript\//u.test(
+          file,
+        );
+      }),
     ).toEqual([]);
   });
 

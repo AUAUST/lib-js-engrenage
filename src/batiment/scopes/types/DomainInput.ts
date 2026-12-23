@@ -25,7 +25,7 @@ export interface DomainInput extends DomainFieldInputs {
    */
   publicRoles?: (string[] | undefined)
   /**
-   * Whether the domain is a package entry, so the `entry.ts` of a domain without `index.ts` is generated. Unset, whether its `entry.ts` exists; `false` fails when it does.
+   * Whether the domain is a package entry, so the entry file of a domain without an index is generated. Unset, whether its entry file exists; `false` fails when it does.
    * @default none
    */
   public?: (boolean | undefined)

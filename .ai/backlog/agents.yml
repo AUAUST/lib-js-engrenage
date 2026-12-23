@@ -263,7 +263,7 @@ entries:
   - id: BL-c19525
     title: Hooks importing project source break silently on mid-edit or unsynced states
     sites:
-      - src/tools/eslint/conventions/structure/debtMarkers.ts
+      - src/tools/eslint/conventions/docs/debtMarkers.ts
     want: Hooks stay functional, or fail loudly, while project source is mid-edit
     leads:
       - "Walk of #1213, 2026-12-09: limitOutput failed on missing modules mid-edit (#1218, #1222), its checks off meanwhile"

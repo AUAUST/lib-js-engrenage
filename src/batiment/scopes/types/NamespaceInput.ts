@@ -4,7 +4,7 @@ import type { RoleInput } from "#batiment/roles";
 import type { DomainInput } from "#batiment/scopes/types/DomainInput.ts";
 
 /**
- * A grouping directory: no `index.ts` and no roles, it holds domains and namespaces and orders them with `layers`.
+ * A grouping directory: no index and no roles, it holds domains and namespaces and orders them with `layers`.
  * An environment's `structure` is its root namespace, the environment directory itself.
  * @default an empty namespace, so the tree is inferred
  */
@@ -15,12 +15,12 @@ export interface NamespaceInput {
    */
   layers?: (string[] | undefined)
   /**
-   * How children of one layer reach each other: `peers` through their `index.ts`, or `isolated`, never. Children of a namespace without `layers` all count as one layer. Unset, `peers`.
+   * How children of one layer reach each other: `peers` through their index, or `isolated`, never. Children of a namespace without `layers` all count as one layer. Unset, `peers`.
    * @default none
    */
   relation?: (("peers" | "isolated") | undefined)
   /**
-   * What every child directory of the namespace is: `domains` makes each one a domain, without an `index.ts` or a `domains` entry. Unset, children are classified from their contents.
+   * What every child directory of the namespace is: `domains` makes each one a domain, without an index or a `domains` entry. Unset, children are classified from their contents.
    * @default none
    */
   children?: ("domains" | undefined)

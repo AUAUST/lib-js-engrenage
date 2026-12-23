@@ -24,7 +24,6 @@ describe("defineEslintConfig", () => {
     const callback = vi.fn((config: LoadedConfig) => {
       return {
         stylistic: config.context.root === root,
-        structure: { domainContent: false },
       };
     });
 
@@ -37,6 +36,7 @@ describe("defineEslintConfig", () => {
             return `${directory}/restricted.ts`;
           }),
           rules: {
+            "batiment/domain-content": "off",
             "engrenage/no-typeof-undefined": "off",
           },
         };

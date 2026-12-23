@@ -41,7 +41,5 @@ export async function createRuleDeclarations({
     },
   );
 
-  return declarations
-    .replaceAll("Linter.RuleEntry<", "Rule<")
-    .replaceAll(redundantIndexUndefined, "$1");
+  return declarations.replaceAll(redundantIndexUndefined, "$1");
 }
