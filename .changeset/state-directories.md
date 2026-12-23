@@ -8,4 +8,4 @@
   2. Run `find .engrenage -name github.json -exec mv {} .config/metalbrain/ ';'`.
   3. Run `find .engrenage -name word-caps.json -exec mv {} .config/metalbrain/ ';'`.
   4. Run `find .engrenage -name '*.json' -exec mv {} .config/engrenage/ ';'`.
-  5. Run `rm -r .engrenage`, then `pnpm engrenage sync`.
+  5. Run `rm -r .engrenage`.

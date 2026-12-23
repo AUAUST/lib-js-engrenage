@@ -1,18 +1,12 @@
 import { isWithin, relativeWithin } from "#foundation/filesystem";
 import {
+  readPackageName,
   resolveAgentReference,
   type InstructionOrigin,
 } from "#metalbrain/instructions";
 import { isProjectFile } from "#tools/metalbrain/operations/isProjectFile.ts";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
-
-function readPackageName(specifier: string): string {
-  return specifier
-    .split("/")
-    .slice(0, specifier.startsWith("@") ? 2 : 1)
-    .join("/");
-}
 
 /**
  * Where the text of the `@reference` block naming `reference` in `file` comes

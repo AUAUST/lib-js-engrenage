@@ -1,4 +1,5 @@
 import { metalbrain } from "#metalbrain/instructions/constants";
+import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 
 const extension = ".md";
 
@@ -7,11 +8,9 @@ const extension = ".md";
  * without `.md`, as `readings` names it; none for any other reference.
  */
 export function readInstructionPath(reference: string): string | undefined {
-  const directory = `/${metalbrain}/`;
+  const directory = `${readPackageName(reference)}/${metalbrain}/`;
 
-  const start = reference.indexOf(directory);
-
-  return start === -1 || !reference.endsWith(extension)
-    ? undefined
-    : reference.slice(start + directory.length, -extension.length);
+  return reference.startsWith(directory) && reference.endsWith(extension)
+    ? reference.slice(directory.length, -extension.length)
+    : undefined;
 }

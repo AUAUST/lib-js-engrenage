@@ -134,8 +134,8 @@ export const builtInSkills = freeze([
     readings: {
       ...analysisMethod,
       ...designCriteria,
-      ...issueRules,
-      "shared/issue-tree": "always",
+      "rules/issues": "condition",
+      "shared/issue-tree": "condition",
       "shared/architecture-review": "condition",
     },
   },

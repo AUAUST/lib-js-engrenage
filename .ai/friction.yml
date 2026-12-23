@@ -198,6 +198,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T00:39:55Z, note: unquoted --include glob under zsh}
   - {id: FR-4c68c6, at: 2026-12-23T01:02:00Z}
   - {id: FR-98ed18, at: 2026-12-23T01:03:30Z, note: zsh expands an unquoted glob in an option value}
+  - {id: FR-b551a3, at: 2026-12-23T02:06:07Z, note: separator lines in zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

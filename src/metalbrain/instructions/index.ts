@@ -44,6 +44,7 @@ export { listReferences } from "#metalbrain/instructions/utils/listReferences.ts
 export { listTextSections } from "#metalbrain/instructions/utils/listTextSections.ts";
 export { maskUncitingText } from "#metalbrain/instructions/utils/maskUncitingText.ts";
 export { readInstructionPath } from "#metalbrain/instructions/utils/readInstructionPath.ts";
+export { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 export { renderFragment } from "#metalbrain/instructions/utils/renderFragment.ts";
 export { splitInstructionTexts } from "#metalbrain/instructions/utils/splitInstructionTexts.ts";
 // @end

@@ -78,10 +78,12 @@ export async function checkAgents({
   for (const agent of preferred) {
     // @debt requires Claude's CLAUDE.md of every runtime; the `agents.runtimes` contribution could name the file each reads
     for (const required of [agentsFile, claudeFile]) {
+      const present = await filesystem.exists(required);
+
       add(
         agent,
-        (await filesystem.exists(required)) ? "configured" : "conflicting",
-        `${required}: ${(await filesystem.exists(required)) ? "present" : "missing required instructions"}`,
+        present ? "configured" : "conflicting",
+        `${required}: ${present ? "present" : "missing required instructions"}`,
       );
     }
 
