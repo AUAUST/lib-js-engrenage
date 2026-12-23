@@ -574,3 +574,13 @@ entries:
       - src/batiment
     why: An engrenage script owning files inside batiment is an edge its split must cut
     created: 2026-12-22T18:50:25Z
+  - id: BL-a0120d
+    title: Metalbrain finds its shipped fragments through engrenage's package name
+    sites:
+      - src/metalbrain/facts/operations/resolveMetalbrainRoot.ts
+      - src/metalbrain/instructions/constants.ts
+      - src/metalbrain/runtimes/operations/placeSkillFiles.ts
+      - AUAUST/lib-js-engrenage#1309
+    want: its host gives metalbrain the package and its files, so its core leaves engrenage unchanged
+    done: "#constants is off the metalbrain list of eslint.config.ts"
+    created: 2026-12-23T01:04:51Z

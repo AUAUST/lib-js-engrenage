@@ -35,7 +35,7 @@ export async function readRenamedFiles(
         "--relative",
         "-z",
       ],
-      env,
+      { env },
     );
   });
 
