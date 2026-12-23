@@ -40,18 +40,16 @@ async function loadLibrary(
 
   const loaded = await loadLazy(entry);
 
-  if (!isFunction(loaded)) {
-    return readLintLibrary(extension, loaded, { built: false, ruleFiles });
-  }
+  const built = isFunction(loaded);
 
-  if (isModuleEntry(entry)) {
+  if (built && isModuleEntry(entry)) {
     throw new Error(
       `Invalid lint plugin of "${extension}": its default export is a function, while a listed package exports the ESLint plugin itself`,
     );
   }
 
-  return readLintLibrary(extension, await loaded(config), {
-    built: true,
+  return readLintLibrary(extension, built ? await loaded(config) : loaded, {
+    built,
     ruleFiles,
   });
 }
@@ -78,20 +76,6 @@ function createPackConfigs({
     return !hasOwn(ruleFiles, rule);
   });
 
-  const placed = flatMap(entries<Rules>(rules), ([rule, entry]) => {
-    const stated = getOwn(ruleFiles, rule);
-
-    return stated === undefined
-      ? []
-      : [
-          {
-            rule,
-            entry,
-            stated,
-          },
-        ];
-  });
-
   const base = languageOptions === undefined ? {} : { languageOptions };
 
   return [
@@ -105,14 +89,20 @@ function createPackConfigs({
           },
         ]
       : []),
-    ...map(placed, ({ rule, entry, stated }) => {
-      return {
-        ...base,
-        name: `${name}/${rule}`,
-        files: resolveScope(scopes, stated.files ?? files),
-        ignores: resolveScope(scopes, stated.ignores ?? []),
-        rules: { [rule]: entry },
-      };
+    ...flatMap(entries<Rules>(rules), ([rule, entry]) => {
+      const stated = getOwn(ruleFiles, rule);
+
+      return stated === undefined
+        ? []
+        : [
+            {
+              ...base,
+              name: `${name}/${rule}`,
+              files: resolveScope(scopes, stated.files ?? files),
+              ignores: resolveScope(scopes, stated.ignores ?? []),
+              rules: { [rule]: entry },
+            },
+          ];
     }),
   ];
 }

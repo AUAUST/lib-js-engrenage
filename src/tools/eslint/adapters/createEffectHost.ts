@@ -48,13 +48,16 @@ export function createEffectHost({
       return read.ok ? readEffectLevel(read.tag) : undefined;
     },
     effectsOf(environment) {
-      const host = environment === undefined
-        ? undefined
-        : getOwn(globals, environment);
+      if (environment === undefined) {
+        return {
+          globals: [],
+          aliases: [],
+          erased: {},
+        };
+      }
 
-      const executed = environment === undefined
-        ? undefined
-        : getOwn(execution, environment);
+      const host = getOwn(globals, environment);
+      const executed = getOwn(execution, environment);
 
       const bundler = executed?.bundled === true && tool !== false
         ? tool

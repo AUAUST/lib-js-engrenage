@@ -1,8 +1,10 @@
-import { flatMap, isNonEmptyArray, map } from "@auaust/toolkit/array";
+import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
 import { everyName } from "#nexus/extensions/constants";
+import { formatNames } from "#nexus/extensions/utils/formatNames.ts";
 import { readChoice } from "#nexus/extensions/utils/readChoice.ts";
+import { refuseChoices } from "#nexus/extensions/utils/refuseChoices.ts";
 import type {
   OfferedNames,
   StatedChoice,
@@ -18,20 +20,16 @@ function checkName(
 
   const loaded = offered.filter((entry) => covered.has(entry.extension));
 
-  const names = new Set(flatMap(loaded, (entry) => keys(entry.names)));
+  const names = flatMap(loaded, (entry) => keys(entry.names));
 
-  const isComplete = (
-    new Set(
-      loaded.map((entry) => {
-        return entry.extension;
-      }),
-    ).size === covered.size
+  const isComplete = covered.isSubsetOf(
+    new Set(map(offered, (entry) => entry.extension)),
   );
 
-  return names.has(name) || !isComplete
+  return names.includes(name) || !isComplete
     ? []
     : [
-        `${statement} names "${name}": no entry has that name; entries: ${[...names].join(", ") || "none"}`,
+        `${statement} names "${name}": no entry has that name; entries: ${formatNames(names)}`,
       ];
 }
 
@@ -63,9 +61,7 @@ export function chooseLoadedNames(
     (stated) => checkName(stated, offered, contributors),
   );
 
-  if (isNonEmptyArray(findings)) {
-    throw new Error(`Invalid extension choices:\n${findings.join("\n")}`);
-  }
+  refuseChoices(findings);
 
   const shared = choices.get(everyName)?.choice;
 

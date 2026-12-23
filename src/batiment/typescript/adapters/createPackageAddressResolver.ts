@@ -102,55 +102,6 @@ function collectRoleBarrels(
   });
 }
 
-function collectEntries(
-  node: StructureNode,
-  segments: readonly string[],
-  files: NamespaceFileNames,
-  roles: Roles,
-  internals: boolean,
-): (readonly [string, File])[] {
-  return node.children.flatMap((child) => {
-    if (child.kind === "namespace") {
-      return collectEntries(child, segments, files, roles, internals);
-    }
-
-    if (child.kind === "directory") {
-      return collectEntries(
-        child,
-        child.qualified === true ? [...segments, child.name] : segments,
-        files,
-        roles,
-        internals,
-      );
-    }
-
-    if (child.kind !== "domain") {
-      return [];
-    }
-
-    const path = [...segments, child.name];
-    const subpath = toSubpath(path, child);
-
-    return assemble(
-      child.public === true &&
-        files.entryFile !== undefined && [
-          [subpath, `${child.path}/${files.entryFile}`] as const,
-          ...collectRoleSubpaths(subpath, child, roles),
-          ...collectRoleBarrels(subpath, child, files, roles),
-          ...collectDeclaredExports(subpath, child),
-        ],
-      (child.contributed?.internals ?? internals) &&
-        files.indexFile !== undefined && [
-          [
-            `${subpath}/${internalsSubpath}`,
-            `${child.path}/${files.indexFile}`,
-          ] as const,
-        ],
-      collectEntries(child, path, files, roles, internals),
-    );
-  });
-}
-
 function listPrivateExports({
   id,
   root,
@@ -186,7 +137,7 @@ export function createPackageAddressResolver({
   internals: boolean;
 }): AddressResolver {
   return (namespace) => {
-    const { id, root, roles } = namespace;
+    const { id, root, roles, entryFile, indexFile } = namespace;
     const found = new Map<string, File>();
     const diagnostics = listPrivateExports(namespace);
     const rootEntry = getRootEntryFile(namespace);
@@ -195,6 +146,49 @@ export function createPackageAddressResolver({
     const rootEntries = directories.flatMap(({ node }) => {
       return getOwn(node.roleFiles ?? {}, entryRoleName) ?? [];
     });
+
+    function collectEntries(
+      node: StructureNode,
+      segments: readonly string[],
+    ): (readonly [string, File])[] {
+      return node.children.flatMap((child) => {
+        if (child.kind === "namespace") {
+          return collectEntries(child, segments);
+        }
+
+        if (child.kind === "directory") {
+          return collectEntries(
+            child,
+            child.qualified === true ? [...segments, child.name] : segments,
+          );
+        }
+
+        if (child.kind !== "domain") {
+          return [];
+        }
+
+        const path = [...segments, child.name];
+        const subpath = toSubpath(path, child);
+
+        return assemble(
+          child.public === true &&
+            entryFile !== undefined && [
+              [subpath, `${child.path}/${entryFile}`] as const,
+              ...collectRoleSubpaths(subpath, child, roles),
+              ...collectRoleBarrels(subpath, child, namespace, roles),
+              ...collectDeclaredExports(subpath, child),
+            ],
+          (child.contributed?.internals ?? internals) &&
+            indexFile !== undefined && [
+              [
+                `${subpath}/${internalsSubpath}`,
+                `${child.path}/${indexFile}`,
+              ] as const,
+            ],
+          collectEntries(child, path),
+        );
+      });
+    }
 
     for (const [subpath, file] of [
       ...rootEntries
@@ -210,7 +204,7 @@ export function createPackageAddressResolver({
           ...collectRoleBarrels(subpath, node, namespace, roles, true),
         ];
       }),
-      ...collectEntries(root, [], namespace, roles, internals),
+      ...collectEntries(root, []),
     ]) {
       const previous = found.get(subpath);
 

@@ -17,8 +17,6 @@ export function completeRole(
   definition: Partial<RoleDefinition>,
   { published }: { published: boolean },
 ): ResolvedRoleOptions {
-  const typeOnly = definition.typeOnly ?? roleContractDefaults.typeOnly;
-
   const index = definition.index ?? roleContractDefaults.index;
 
   if (
@@ -45,8 +43,6 @@ export function completeRole(
       : "barrel")
   );
 
-  const optIn = definition.optIn ?? roleContractDefaults.optIn;
-
   return freeze({
     file: definition.file,
     companions: definition.companions,
@@ -62,9 +58,9 @@ export function completeRole(
     collected: definition.collected ?? roleContractDefaults.collected,
     surface,
     discovered: definition.discovered ?? roleContractDefaults.discovered,
-    optIn,
+    optIn: definition.optIn ?? roleContractDefaults.optIn,
     strict: definition.strict ?? roleContractDefaults.strict,
-    typeOnly,
+    typeOnly: definition.typeOnly ?? roleContractDefaults.typeOnly,
     stateful: definition.stateful ?? roleContractDefaults.stateful,
     unique: definition.unique ?? roleContractDefaults.unique,
     required: definition.required ?? roleContractDefaults.required,

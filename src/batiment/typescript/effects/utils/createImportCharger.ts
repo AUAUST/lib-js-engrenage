@@ -79,6 +79,22 @@ export function createImportCharger({
     return isCallableType(checker.getTypeOfSymbol(resolved));
   }
 
+  function hintUnit(
+    ranked: ReturnType<typeof rankAccess>,
+    binding: string,
+    hint?: HintedUnit["hint"],
+  ): HintedUnit[] {
+    return ranked === undefined
+      ? []
+      : [
+          {
+            ...ranked,
+            binding,
+            hint,
+          },
+        ];
+  }
+
   function passOf({
     symbol,
     specifier,
@@ -102,17 +118,7 @@ export function createImportCharger({
       return [];
     }
 
-    const ranked = rankAccess(symbol, specifier, path, true);
-
-    return ranked === undefined
-      ? []
-      : [
-          {
-            ...ranked,
-            binding,
-            hint: "pass",
-          },
-        ];
+    return hintUnit(rankAccess(symbol, specifier, path, true), binding, "pass");
   }
 
   function chargeBinding({
@@ -139,17 +145,10 @@ export function createImportCharger({
         });
       }
 
-      const ranked = rankAccess(symbol, specifier, [name, ...members], invoked);
-
-      return ranked === undefined
-        ? []
-        : [
-            {
-              ...ranked,
-              binding: invoked ? local : bindingOf(local, members),
-              hint: undefined,
-            },
-          ];
+      return hintUnit(
+        rankAccess(symbol, specifier, [name, ...members], invoked),
+        invoked ? local : bindingOf(local, members),
+      );
     });
   }
 
@@ -197,17 +196,10 @@ export function createImportCharger({
         });
       }
 
-      const ranked = rankAccess(exported, specifier, members, invoked);
-
-      return ranked === undefined
-        ? []
-        : [
-            {
-              ...ranked,
-              binding: bindingOf(local, invoked ? [member] : members),
-              hint: undefined,
-            },
-          ];
+      return hintUnit(
+        rankAccess(exported, specifier, members, invoked),
+        bindingOf(local, invoked ? [member] : members),
+      );
     });
   }
 
@@ -296,7 +288,10 @@ export function createImportCharger({
         ? localName(property.argument)
         : localName(property.value);
 
-      if (local === undefined) {
+      if (
+        local === undefined ||
+        (name === undefined && property.type !== "RestElement")
+      ) {
         chargeNamespace({
           specifier,
           accesses: [escape(property)],
@@ -312,23 +307,12 @@ export function createImportCharger({
         variablesNamed(declarator, local),
       );
 
-      if (property.type === "RestElement") {
+      if (name === undefined) {
         chargeNamespace({
           specifier,
           accesses,
           module,
           local,
-        });
-
-        continue;
-      }
-
-      if (name === undefined) {
-        chargeNamespace({
-          specifier,
-          accesses: [escape(property)],
-          module,
-          local: undefined,
         });
 
         continue;

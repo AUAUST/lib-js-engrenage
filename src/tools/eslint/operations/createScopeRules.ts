@@ -3,6 +3,7 @@ import { configs as typescriptConfigs } from "typescript-eslint";
 
 import { isArray } from "@auaust/toolkit";
 import { assemble, flatMap, map } from "@auaust/toolkit/array";
+import { entries, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { filesIn, withExtensions } from "#foundation/filesystem";
@@ -193,12 +194,10 @@ export async function createScopeRules({
     ),
   );
 
-  const registered = Object.assign(
-    { ...plugins },
-    ...map(engrenageConfigs, (own) => {
-      return own.plugins ?? {};
-    }),
-  );
+  const registered = record([
+    ...entries(plugins),
+    ...flatMap(engrenageConfigs, (own) => entries(own.plugins ?? {})),
+  ]);
 
   const packs = await createPackRules({
     config,

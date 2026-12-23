@@ -3,8 +3,10 @@ import { flatMap, isNonEmptyArray, map } from "@auaust/toolkit/array";
 import { entries, getOwn, keys, mapValues } from "@auaust/toolkit/object";
 
 import { everyName } from "#nexus/extensions/constants";
+import { formatNames } from "#nexus/extensions/utils/formatNames.ts";
 import { listSlotDeclarations } from "#nexus/extensions/utils/listSlotDeclarations.ts";
 import { readChoice } from "#nexus/extensions/utils/readChoice.ts";
+import { refuseChoices } from "#nexus/extensions/utils/refuseChoices.ts";
 import type {
   Contribution,
   EntryShape,
@@ -63,23 +65,13 @@ function refusesSlot(
   choices: readonly (ExtensionChoice | undefined)[],
   slot: string,
 ): boolean {
-  for (const choice of choices) {
-    const stated = choice === undefined || isBoolean(choice)
+  const stated = flatMap(choices, (choice) => {
+    return choice === undefined || isBoolean(choice)
       ? [choice]
       : [getOwn(choice, slot), getOwn(choice, everyName)];
+  });
 
-    const first = stated.find((candidate) => candidate !== undefined);
-
-    if (first !== undefined) {
-      return first === false;
-    }
-  }
-
-  return false;
-}
-
-function formatNames(names: readonly string[]): string {
-  return isNonEmptyArray(names) ? [...new Set(names)].join(", ") : "none";
+  return stated.find((candidate) => candidate !== undefined) === false;
 }
 
 function checkEntryName(
@@ -278,9 +270,7 @@ export function chooseContributions<Extension extends ExtensionShape>(
 
   const findings = flatMap(checked, (result) => result.findings);
 
-  if (isNonEmptyArray(findings)) {
-    throw new Error(`Invalid extension choices:\n${findings.join("\n")}`);
-  }
+  refuseChoices(findings);
 
   const shared = choices.get(everyName)?.choice;
 

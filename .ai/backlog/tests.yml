@@ -15,6 +15,8 @@ taps:
   - {id: BL-adfd1d, at: 2026-12-22T14:50:34Z, note: "Two full gates on 2026-12-22 timed out 3 then 4 other tests at 5000ms, load average up to 50; all pass alone"}
   - {id: BL-adfd1d, at: 2026-12-22T15:21:43Z, note: "gate --worktree on 2026-12-22 for #1287: 7 then 1 tests timed out at 5000 ms, all passing alone"}
   - {id: BL-adfd1d, at: 2026-12-23T18:28:31Z, note: "shippedDataImports.test.src.ts passed 5 s in the worktree gate, 1.5 s alone before and after #1351 (8ed5874a5)"}
+  - {id: BL-adfd1d, at: 2026-12-23T19:49:07Z, note: structure.test.ts git-ignored files case and lazyLoading eslint definer time out at 5s in 3 of 7 runs of four suites}
+  - {id: BL-adfd1d, at: 2026-12-23T19:56:36Z, note: "Three alternating runs of nexus, batiment, eslint and project tests at 0c1510b0f and 20c180d6e plus reductions take alike; a dozen tests reach 3 to 7 s against their 5 s limit in both"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps

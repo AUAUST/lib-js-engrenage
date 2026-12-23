@@ -250,6 +250,8 @@ taps:
   - {id: FR-fdc8ce, at: 2026-12-23T17:13:23Z, note: echo ===== separator refused again (2026-12-23)}
   - {id: FR-202547, at: 2026-12-23T17:43:21Z, note: "extendo 0.2.0 update: same two traps, both retried quoted"}
   - {id: FR-fd816b, at: 2026-12-23T19:00:30Z, note: sync loads barrels of a moved domain}
+  - {id: FR-98ed18, at: 2026-12-23T19:31:50Z, note: unquoted glob in zsh}
+  - {id: FR-b551a3, at: 2026-12-23T19:38:38Z, note: zsh equals expansion}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2381,3 +2383,8 @@ entries:
     tried: a shell loop passing each issue number to planning issue read
     stopped: the hook refuses variables in metalbrain arguments and read takes one issue; repeated the command per issue
     created: 2026-12-23T18:36:19Z
+  - id: FR-816674
+    subject: bare eslint binary fails loading engrenage config
+    tried: pnpm exec eslint on a batiment/typescript file
+    stopped: "listTypescriptExtensions: 'validate' of undefined at HEAD; pnpm engrenage eslint works"
+    created: 2026-12-23T19:20:44Z
