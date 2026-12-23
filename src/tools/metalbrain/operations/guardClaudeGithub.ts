@@ -9,6 +9,7 @@ import {
 import { loadValidatedConfig } from "#project/config";
 import { checkGithubCommand } from "#tools/github";
 import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
 
 const payloadSchema = object({
@@ -33,16 +34,12 @@ export async function guardClaudeGithub(
 
   const config = await loadValidatedConfig(resolveHookDirectory(cwd));
 
-  const {
-    repositories,
-    contract: contractNames,
-  } = await config.resolve("github");
+  const host = await loadPlanningHost(config);
 
   const reason = await checkGithubCommand(
+    host,
     command,
     cwd,
-    repositories,
-    contractNames,
     createCitationPolicy(config),
   );
 
@@ -53,7 +50,7 @@ export async function guardClaudeGithub(
     };
   }
 
-  const { wordCaps } = await config.resolve("agents");
+  const { wordCaps } = host;
 
   return findWordCapVerdict(
     await measureGithubCommand(command, cwd, wordCaps),

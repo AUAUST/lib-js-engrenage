@@ -14,21 +14,20 @@ import { map, sort } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
 import type { Reporter } from "@auaust/extendo/reports";
 
-import { resolveWithin } from "#foundation/filesystem";
 import { validate } from "#foundation/options";
-import { jsonIndentation } from "#project/format/constants";
-import {
-  githubSnapshotFile,
-  scopesHeader,
-} from "#tools/github/issues/api/constants";
+import { resolveWithin } from "#metalbrain/files";
+import { scopesHeader } from "#tools/github/issues/api/constants";
 import { fetchRepositoryLabels } from "#tools/github/issues/api/operations/fetchRepositoryLabels.ts";
 import { checkTokenScopes } from "#tools/github/issues/api/utils/checkTokenScopes.ts";
+import { locateGithubSnapshot } from "#tools/github/issues/api/utils/locateGithubSnapshot.ts";
 import { splitRepository } from "#tools/github/issues/api/utils/splitRepository.ts";
-import type { ConfigResolver } from "#project/config";
 import type {
   GithubClient,
   GithubSnapshot,
 } from "#tools/github/issues/api/types";
+import type { PlanningHost } from "#tools/github/issues/host";
+
+const snapshotIndentation = 2;
 
 type RepositorySnapshot = GithubSnapshot["repositories"][string];
 
@@ -358,10 +357,10 @@ async function readOrganizations(
 }
 
 export async function fetchGithubSnapshot(
-  config: ConfigResolver,
+  { workspace, options, reporter }: PlanningHost,
   client: GithubClient,
 ): Promise<void> {
-  const { repositories } = await config.resolve("github");
+  const { repositories } = options;
 
   const registered = [...(await repositories())];
 
@@ -395,13 +394,11 @@ export async function fetchGithubSnapshot(
         return [short, repository] as const;
       }),
     ),
-    organizations: sortByKey(
-      await readOrganizations(reader, config.context.reporter, owners),
-    ),
+    organizations: sortByKey(await readOrganizations(reader, reporter, owners)),
   };
 
-  await config.context.filesystem.write(
-    resolveWithin(config.context.root, githubSnapshotFile),
-    `${JSON.stringify(snapshot, undefined, jsonIndentation.tabSize)}\n`,
+  await workspace.filesystem.write(
+    resolveWithin(workspace.root, locateGithubSnapshot(workspace)),
+    `${JSON.stringify(snapshot, undefined, snapshotIndentation)}\n`,
   );
 }

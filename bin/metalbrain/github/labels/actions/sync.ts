@@ -3,16 +3,19 @@ import { getRunContext } from "@auaust/extendo";
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/extendo";
 import { createGithubClient, syncLabels } from "#tools/github";
+import { loadPlanningHost } from "#tools/metalbrain";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const { reporter } = getRunContext();
 
   const config = await loadRunConfig();
 
+  const host = await loadPlanningHost(config);
+
   const {
     diff: { create, update, extra },
     refreshed,
-  } = await syncLabels(config, await createGithubClient(), { check });
+  } = await syncLabels(config, host, await createGithubClient(), { check });
 
   if (check) {
     for (const { name } of create) {

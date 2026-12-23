@@ -14,6 +14,7 @@ import {
   type IssueAudience,
 } from "#tools/github";
 import { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
+import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 import { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";
 import { readLinkedCheckouts } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
@@ -61,14 +62,15 @@ async function createIssueChecker(
   root: Directory,
 ) {
   const {
-    contract: contractNames,
-    repositories,
-  } = await config.resolve("github");
+    git,
+    options: { contract: contractNames, repositories },
+  } = await loadPlanningHost(config);
 
   const linked = await readLinkedCheckouts(root);
 
   const checkouts = await resolveIssueCheckouts(
     {
+      git,
       root,
       repositories,
       linked,
@@ -137,7 +139,11 @@ async function checkBriefedDraft(
   role: IssueAudience,
   value: string,
 ): Promise<string | undefined> {
-  const findings = await checkDraftFile(config, value, role);
+  const findings = await checkDraftFile(
+    await loadPlanningHost(config),
+    value,
+    role,
+  );
 
   return findings.length === 0
     ? undefined

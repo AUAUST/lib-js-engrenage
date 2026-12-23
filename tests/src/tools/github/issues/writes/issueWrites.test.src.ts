@@ -11,6 +11,7 @@ import { readIssue } from "#tools/github/issues/reads/operations/readIssue.ts";
 import { closeIssue } from "#tools/github/issues/writes/operations/closeIssue.ts";
 import { commentIssue } from "#tools/github/issues/writes/operations/commentIssue.ts";
 import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -232,11 +233,14 @@ test("comments and closing comments citing a report file are refused before any 
   const refusal = "11: the comment cites `.ai/reports/run.md`,";
 
   await expect(
-    commentIssue(config, citations, "11", { body, edit: undefined }),
+    commentIssue(await loadPlanningHost(config), citations, "11", {
+      body,
+      edit: undefined,
+    }),
   ).rejects.toThrow(refusal);
 
   await expect(
-    closeIssue(config, citations, "11", {
+    closeIssue(await loadPlanningHost(config), citations, "11", {
       reason: "completed",
       duplicateOf: undefined,
       comment: body,
@@ -250,11 +254,11 @@ describe("closeIssue", () => {
   test("closes as duplicate after its comment, then serves its copy and its cached parent's as closed with no request", async () => {
     const config = await createProject();
 
-    await readIssue(config, "10");
+    await readIssue(await loadPlanningHost(config), "10");
 
-    await readIssue(config, "11");
+    await readIssue(await loadPlanningHost(config), "11");
 
-    await closeIssue(config, citeAnything, "11", {
+    await closeIssue(await loadPlanningHost(config), citeAnything, "11", {
       reason: "duplicate",
       duplicateOf: "12",
       comment: "Duplicate of #12",
@@ -275,7 +279,7 @@ describe("closeIssue", () => {
 
     requests = [];
 
-    const closed = await readIssue(config, "11");
+    const closed = await readIssue(await loadPlanningHost(config), "11");
 
     expect([closed.issue.state, closed.issue.stateReason]).toEqual([
       "closed",
@@ -287,7 +291,9 @@ describe("closeIssue", () => {
       "Duplicate of #12",
     ]);
 
-    expect((await readIssue(config, "10")).issue.subIssues).toEqual([
+    expect(
+      (await readIssue(await loadPlanningHost(config), "10")).issue.subIssues,
+    ).toEqual([
       {
         repository: "AUAUST/app",
         number: 11,
@@ -305,7 +311,7 @@ describe("closeIssue", () => {
     });
 
     await expect(
-      closeIssue(config, citeAnything, "11", {
+      closeIssue(await loadPlanningHost(config), citeAnything, "11", {
         reason: "completed",
         duplicateOf: undefined,
         comment: undefined,
@@ -319,7 +325,7 @@ describe("closeIssue", () => {
     const config = await createProject();
 
     await expect(
-      closeIssue(config, citeAnything, "11", {
+      closeIssue(await loadPlanningHost(config), citeAnything, "11", {
         reason: "completed",
         duplicateOf: "12",
         comment: undefined,
@@ -327,7 +333,7 @@ describe("closeIssue", () => {
     ).rejects.toThrow("--duplicate-of takes the `duplicate` reason");
 
     await expect(
-      closeIssue(config, citeAnything, "11", {
+      closeIssue(await loadPlanningHost(config), citeAnything, "11", {
         reason: "duplicate",
         duplicateOf: undefined,
         comment: undefined,
@@ -342,10 +348,10 @@ describe("commentIssue", () => {
   test("replaces a comment of the issue, then serves the edited comment with no request", async () => {
     const config = await createProject();
 
-    await readIssue(config, "11");
+    await readIssue(await loadPlanningHost(config), "11");
 
     expect(
-      await commentIssue(config, citeAnything, "11", {
+      await commentIssue(await loadPlanningHost(config), citeAnything, "11", {
         body: "edited",
         edit: 5,
       }),
@@ -359,9 +365,11 @@ describe("commentIssue", () => {
     requests = [];
 
     expect(
-      (await readIssue(config, "11")).comments.map(({ id, body }) => {
-        return [id, body];
-      }),
+      (await readIssue(await loadPlanningHost(config), "11")).comments.map(
+        ({ id, body }) => {
+          return [id, body];
+        },
+      ),
     ).toEqual([[5, "edited"]]);
 
     expect(requests).toEqual([]);
@@ -373,7 +381,10 @@ describe("commentIssue", () => {
     findIssue(12).comments.push({ id: 9, body: "elsewhere" });
 
     await expect(
-      commentIssue(config, citeAnything, "11", { body: "edited", edit: 9 }),
+      commentIssue(await loadPlanningHost(config), citeAnything, "11", {
+        body: "edited",
+        edit: 9,
+      }),
     ).rejects.toThrow("AUAUST/app#11 holds no comment 9");
 
     expect(listWrites()).toEqual([]);
@@ -384,9 +395,11 @@ describe("commentIssue", () => {
   test("posts a comment over the comment word cap with its notice", async () => {
     const config = await createProject();
 
-    await readIssue(config, "11");
+    await readIssue(await loadPlanningHost(config), "11");
 
-    const { warnings } = await commentIssue(config, citeAnything, "11", {
+    const {
+      warnings,
+    } = await commentIssue(await loadPlanningHost(config), citeAnything, "11", {
       body: "w ".repeat(151),
       edit: 5,
     });

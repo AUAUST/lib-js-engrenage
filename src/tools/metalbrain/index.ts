@@ -27,6 +27,7 @@ export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.t
 export { claudeHostChecks } from "#tools/metalbrain/adapters/claudeHostChecks.ts";
 export { createAgentCommitLister } from "#tools/metalbrain/adapters/createAgentCommitLister.ts";
 export { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+export { createDraftSettler } from "#tools/metalbrain/adapters/createDraftSettler.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 // @end
 
@@ -59,6 +60,7 @@ export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstr
 export { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 export { loadLoadPlans } from "#tools/metalbrain/operations/loadLoadPlans.ts";
 export { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+export { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 export { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
 export { locateInstruction } from "#tools/metalbrain/operations/locateInstruction.ts";
 export { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";

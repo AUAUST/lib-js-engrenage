@@ -46,9 +46,8 @@ import {
   resolveStem,
   type IssueWriteRecorder,
 } from "#tools/github/issues/reads";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { CitationPolicy } from "#metalbrain/records";
-import type { LoadedConfig } from "#project/config";
 import type {
   Draft,
   DraftsContext,
@@ -57,6 +56,7 @@ import type {
   PublishedDraft,
   Resplit,
 } from "#tools/github/issues/drafts/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 
 function failed(lines: readonly string[]): IssuesCheck {
   return { lines, passed: false };
@@ -197,13 +197,13 @@ async function checkNestedSegments({ drafts, context, lookup }: Publication) {
 }
 
 export async function publishIssues(
-  config: LoadedConfig,
+  host: PlanningHost,
   citations: CitationPolicy,
   references: readonly string[],
 ): Promise<IssuesCheck> {
-  const { filesystem } = config.context;
+  const { filesystem } = host.workspace;
 
-  const context = await resolveDraftsContext(config);
+  const context = await resolveDraftsContext(host);
 
   const resolved = resolveStemArguments(references, context);
 
@@ -236,13 +236,13 @@ export async function publishIssues(
 
   const { lines, passed } = findings.length > 0
     ? failed(findings)
-    : await publishChecked(config, context, read.drafts);
+    : await publishChecked(host, context, read.drafts);
 
   return { lines: [...notes, ...lines], passed };
 }
 
 async function publishChecked(
-  config: LoadedConfig,
+  host: PlanningHost,
   context: DraftsContext,
   checked: ReadonlyMap<string, Draft>,
 ): Promise<IssuesCheck> {
@@ -259,7 +259,7 @@ async function publishChecked(
   }
 
   const publication: Publication = {
-    config,
+    host,
     context,
     client,
     drafts,
@@ -315,7 +315,7 @@ async function publishChecked(
   }
 
   try {
-    return await refreshAfterWrites(config, (wrote) => {
+    return await refreshAfterWrites(host, (wrote) => {
       return writeDrafts(publication, resplits, wrote);
     });
   } catch (error) {

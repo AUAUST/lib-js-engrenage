@@ -9,6 +9,7 @@ import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts
 import { respondJson } from "#tests/helpers/respondJson.ts";
 import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
 import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot.ts";
+import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 const client = await createTestGithubClient();
 
@@ -129,13 +130,13 @@ describe("fetchGithubSnapshot", () => {
 
     const { project, config } = createRegistry();
 
-    await fetchGithubSnapshot(config, client);
+    await fetchGithubSnapshot(await loadPlanningHost(config), client);
 
     await settleChanges(config, { check: false });
 
     const written = project.read(".config/metalbrain/github.json");
 
-    expect(await readGithubSnapshot(config)).toEqual({
+    expect(await readGithubSnapshot(await loadPlanningHost(config))).toEqual({
       repositories: {
         a: {
           repository: "o/a",
@@ -216,7 +217,7 @@ describe("fetchGithubSnapshot", () => {
       },
     });
 
-    await fetchGithubSnapshot(config, client);
+    await fetchGithubSnapshot(await loadPlanningHost(config), client);
 
     expect(config.context.filesystem.changes()).toEqual([]);
 
@@ -231,7 +232,7 @@ describe("fetchGithubSnapshot", () => {
 
     const { project, config } = createRegistry({ planning: false });
 
-    await fetchGithubSnapshot(config, client);
+    await fetchGithubSnapshot(await loadPlanningHost(config), client);
 
     await settleChanges(config, { check: false });
 
@@ -247,7 +248,9 @@ describe("fetchGithubSnapshot", () => {
 
     const { config } = createRegistry();
 
-    await expect(fetchGithubSnapshot(config, client)).rejects.toThrow(
+    await expect(
+      fetchGithubSnapshot(await loadPlanningHost(config), client),
+    ).rejects.toThrow(
       "lacks the read:org scope: run `gh auth refresh -s read:org`",
     );
 
@@ -269,9 +272,9 @@ describe("fetchGithubSnapshot", () => {
       configFile: undefined,
     });
 
-    await expect(fetchGithubSnapshot(config, client)).rejects.toThrow(
-      "add `github.repositories`",
-    );
+    await expect(
+      fetchGithubSnapshot(await loadPlanningHost(config), client),
+    ).rejects.toThrow("add `github.repositories`");
 
     expect(fetch).not.toHaveBeenCalled();
 

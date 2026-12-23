@@ -23,20 +23,20 @@ import { resolveDraftsContext } from "#tools/github/issues/drafts/operations/res
 import { resolveStemArguments } from "#tools/github/issues/drafts/utils/resolveStemArguments.ts";
 import { locateDraft, resolveStem } from "#tools/github/issues/reads";
 import type { CitationPolicy } from "#metalbrain/records";
-import type { LoadedConfig } from "#project/config";
 import type {
   Draft,
   DraftsContext,
   IssuesCheck,
 } from "#tools/github/issues/drafts/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 
 async function checkPublished(
-  config: LoadedConfig,
+  host: PlanningHost,
   locations: readonly IssueLocation[],
   audience: IssueAudience,
   checkouts: readonly IssueCheckout[],
 ) {
-  const { contract: contractNames } = await config.resolve("github");
+  const { contract: contractNames } = host.options;
 
   const client = await createGithubClient();
 
@@ -87,7 +87,7 @@ function locatePublished(
 }
 
 export async function checkIssues(
-  config: LoadedConfig,
+  host: PlanningHost,
   citations: CitationPolicy,
   references: readonly string[],
   audience: IssueAudience,
@@ -99,15 +99,18 @@ export async function checkIssues(
     linked?: Readonly<Record<string, LinkedCheckout>>;
   } = {},
 ): Promise<IssuesCheck> {
-  const { root } = config.context;
+  const { git, options, workspace } = host;
 
-  const { repositories } = await config.resolve("github");
+  const { root } = workspace;
+
+  const { repositories } = options;
 
   const [repository, registry, checkouts] = await Promise.all([
-    resolveCurrentRepository(root),
+    resolveCurrentRepository(git, root),
     repositories(),
     resolveIssueCheckouts(
       {
+        git,
         root,
         repositories,
         linked,
@@ -126,7 +129,7 @@ export async function checkIssues(
   const lines = [...resolved.lines];
 
   for (const stem of resolved.stems) {
-    const draft = await readDraft(config.context.filesystem, locateDraft(stem));
+    const draft = await readDraft(workspace.filesystem, locateDraft(stem));
 
     const location = draft === undefined
       ? locatePublished(stem, { repository, registry })
@@ -145,8 +148,8 @@ export async function checkIssues(
 
   if (drafts.size > 0) {
     const [context, known] = await Promise.all([
-      resolveDraftsContext(config),
-      readLocalDrafts(config.context.filesystem),
+      resolveDraftsContext(host),
+      readLocalDrafts(workspace.filesystem),
     ]);
 
     const checked = await checkCitedDrafts(drafts, citations, context, {
@@ -174,7 +177,7 @@ export async function checkIssues(
   }
 
   if (published.length > 0) {
-    const check = await checkPublished(config, published, audience, checkouts);
+    const check = await checkPublished(host, published, audience, checkouts);
 
     lines.push(...check.lines);
 

@@ -3,23 +3,23 @@ import {
   resolveCurrentRepository,
   type GithubClient,
 } from "#tools/github/issues/api";
-import { issueCache } from "#tools/github/issues/reads/constants";
-import type { LoadedConfig } from "#project/config";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type { IssueReadContext } from "#tools/github/issues/reads/types";
 
 /**
- * What reads need from `config`, with one GitHub client created on first use.
+ * What reads need from `host`, with one GitHub client created on first use.
  */
 export async function resolveIssueReadContext(
-  config: LoadedConfig,
+  host: PlanningHost,
 ): Promise<IssueReadContext> {
-  const { root, filesystem } = config.context;
+  const {
+    cache,
+    git,
+    options,
+    workspace: { root, filesystem },
+  } = host;
 
-  const [{ repositories }, cache, repository] = await Promise.all([
-    config.resolve("github"),
-    config.resolve("cache"),
-    resolveCurrentRepository(root),
-  ]);
+  const repository = await resolveCurrentRepository(git, root);
 
   let created: Promise<GithubClient> | undefined;
 
@@ -32,9 +32,9 @@ export async function resolveIssueReadContext(
   return {
     root,
     filesystem,
-    cache: cache.for(issueCache),
+    cache,
     repository,
-    registry: await repositories(),
+    registry: await options.repositories(),
     client,
   };
 }

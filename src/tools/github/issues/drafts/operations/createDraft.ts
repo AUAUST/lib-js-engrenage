@@ -24,9 +24,9 @@ import { renderDraft } from "#tools/github/issues/drafts/utils/renderDraft.ts";
 import { resolveManifestTarget } from "#tools/github/issues/drafts/utils/resolveManifestTarget.ts";
 import { resolveReferenceStem } from "#tools/github/issues/drafts/utils/resolveReferenceStem.ts";
 import { locateDraft, resolveStemRepository } from "#tools/github/issues/reads";
-import type { Filesystem } from "#foundation/filesystem";
-import type { LoadedConfig } from "#project/config";
+import type { Filesystem } from "#metalbrain/files";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type { File } from "#types";
 
 interface Placement {
@@ -200,7 +200,7 @@ async function listInParent(
 }
 
 export async function createDraft(
-  config: LoadedConfig,
+  host: PlanningHost,
   type: string,
   {
     slug,
@@ -211,9 +211,9 @@ export async function createDraft(
     readonly repo?: string | undefined;
   },
 ): Promise<File> {
-  const { filesystem } = config.context;
+  const { filesystem } = host.workspace;
 
-  const context = await resolveDraftsContext(config);
+  const context = await resolveDraftsContext(host);
 
   const { snapshot, contractNames } = context;
 

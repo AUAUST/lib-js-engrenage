@@ -1,6 +1,7 @@
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/extendo";
 import { createDraft } from "#tools/github";
+import { loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (
   type: string,
@@ -13,7 +14,7 @@ export default async function (
 ): Promise<void> {
   const config = await loadRunConfig();
 
-  await createDraft(config, type, options);
+  await createDraft(await loadPlanningHost(config), type, options);
 
   await settleChanges(config, { check: false });
 }

@@ -3,24 +3,23 @@ import {
   resolveCurrentRepository,
 } from "#tools/github/issues/api";
 import { backlogFallbackHint } from "#tools/github/issues/drafts/constants";
-import type { LoadedConfig } from "#project/config";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 
 export async function resolveDraftsContext(
-  config: LoadedConfig,
+  host: PlanningHost,
 ): Promise<DraftsContext> {
-  const [
-    { contract: contractNames, repositories },
-    { wordCaps },
-    snapshot,
-  ] = await Promise.all([
-    config.resolve("github"),
-    config.resolve("agents"),
-    ensureGithubSnapshot(config),
-  ]);
+  const {
+    git,
+    wordCaps,
+    workspace,
+    options: { contract: contractNames, repositories },
+  } = host;
+
+  const snapshot = await ensureGithubSnapshot(host);
 
   const [repository, registry] = await Promise.all([
-    resolveCurrentRepository(config.context.root),
+    resolveCurrentRepository(git, workspace.root),
     repositories(),
   ]);
 

@@ -45,12 +45,20 @@ export {
   searchIssues,
   type IssueSearchState,
 } from "#tools/github/issues/reads";
-export { issueDraftsDirectory } from "#tools/github/issues/reads/constants";
+export {
+  issueCache,
+  issueDraftsDirectory,
+} from "#tools/github/issues/reads/constants";
 export {
   closeIssue,
   commentIssue,
   type CloseReason,
 } from "#tools/github/issues/writes";
+export type {
+  DraftSettler,
+  GitReader,
+  PlanningHost,
+} from "#tools/github/issues/host";
 
 // @barrel setup
 export { createRepositoryStep } from "#tools/github/setup/createRepositoryStep.ts";
@@ -85,4 +93,8 @@ export { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
 
 // @barrel types
 export type * from "#tools/github/types";
+// @end
+
+// @barrel adapters
+export { gitReader } from "#tools/github/adapters/gitReader.ts";
 // @end

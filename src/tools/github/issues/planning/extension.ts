@@ -17,10 +17,10 @@ export default {
         generated: true,
         async locate(): Promise<FileLocation> {
           const {
-            locateGithubSnapshot,
-          } = await import("#tools/github/issues/planning/operations/locateGithubSnapshot.ts");
+            locateSnapshotResource,
+          } = await import("#tools/github/issues/planning/operations/locateSnapshotResource.ts");
 
-          return locateGithubSnapshot();
+          return locateSnapshotResource();
         },
       },
     },
@@ -31,10 +31,10 @@ export default {
         name: planningSheetRule,
         async load() {
           const {
-            fillPlanningSheet,
-          } = await import("#tools/github/issues/planning/operations/fillPlanningSheet.ts");
+            loadPlanningSheet,
+          } = await import("#tools/github/issues/planning/operations/loadPlanningSheet.ts");
 
-          return fillPlanningSheet;
+          return loadPlanningSheet;
         },
       },
     ],

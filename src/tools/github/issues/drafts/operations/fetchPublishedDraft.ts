@@ -4,7 +4,6 @@ import { entries } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/options";
 import { parseStem } from "#foundation/references";
-import { formatContent, loadFormatter } from "#project/format";
 import { fetchIssue, isSameIssue } from "#tools/github/issues/contract";
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { createManifestSchema } from "#tools/github/issues/drafts/utils/createManifestSchema.ts";
@@ -37,26 +36,13 @@ function listClaimedReferences(value: unknown) {
   });
 }
 
-async function createBodyNormalizer(
-  { config }: Publication,
-  draft: PublishedDraft,
-) {
-  const formatter = await loadFormatter(config);
-
+function createBodyNormalizer({ host }: Publication, draft: PublishedDraft) {
   const path = locateDraft(draft.stem);
 
   return async (body: string) => {
-    if (formatter === undefined) {
-      return body;
-    }
+    const formatted = await host.settler.formatContent(body, path);
 
-    const formatted = await formatContent(body, {
-      path,
-      config,
-      formatter,
-    });
-
-    return formatted.trim();
+    return formatted === undefined ? body : formatted.trim();
   };
 }
 
@@ -109,7 +95,7 @@ export async function fetchPublishedDraft(
   publication: Publication,
   draft: PublishedDraft,
 ): Promise<readonly string[]> {
-  const { config, context, numbers } = publication;
+  const { host, context, numbers } = publication;
 
   const { access, target } = draft;
 
@@ -117,7 +103,7 @@ export async function fetchPublishedDraft(
 
   const file = locateFetchedIssue(draft.stem);
 
-  const fetched = await readDraft(config.context.filesystem, file);
+  const fetched = await readDraft(host.workspace.filesystem, file);
 
   if (fetched === undefined) {
     return [
@@ -131,7 +117,7 @@ export async function fetchPublishedDraft(
 
   const base = toManifest(fetched.manifest.toJS());
 
-  const normalize = await createBodyNormalizer(publication, draft);
+  const normalize = createBodyNormalizer(publication, draft);
 
   // @debt The merge returns the formatted remote body, so publishing a draft whose body is unchanged can rewrite GitHub's body with formatter-only changes.
 

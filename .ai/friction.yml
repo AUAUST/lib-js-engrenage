@@ -2199,3 +2199,8 @@ entries:
     tried: engrenage link listing extendo build state
     stopped: extendo, built by an older engrenage, records in `.engrenage/`, so its build shows as unrecorded; compared commits by hand
     created: 2026-12-23T05:03:54Z
+  - id: FR-202547
+    subject: zsh traps in search commands
+    tried: an unquoted `--include=*.ts` in grep and `echo =======`
+    stopped: zsh globbing dropped the search and the hook refused the echo; quoted both
+    created: 2026-12-23T08:35:39Z

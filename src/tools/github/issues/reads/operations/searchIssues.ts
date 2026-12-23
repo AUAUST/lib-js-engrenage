@@ -17,7 +17,7 @@ import { parseIssueBody } from "#tools/github/issues/contract";
 import { listPageSize } from "#tools/github/issues/reads/constants";
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
 import { resolveStemRepository } from "#tools/github/issues/reads/utils/resolveStemRepository.ts";
-import type { LoadedConfig } from "#project/config";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type {
   IssueSearch,
   IssueSearchState,
@@ -175,7 +175,7 @@ function toSummary(node: IssueNode): IssueSummary {
  * a query; results are not cached, since they lack the lists a cached copy holds.
  */
 export async function searchIssues(
-  config: LoadedConfig,
+  host: PlanningHost,
   {
     query,
     state,
@@ -186,7 +186,7 @@ export async function searchIssues(
     short: string | undefined;
   },
 ): Promise<IssueSearch> {
-  const context = await resolveIssueReadContext(config);
+  const context = await resolveIssueReadContext(host);
 
   const { repository } = resolveStemRepository(short, "search", context);
 

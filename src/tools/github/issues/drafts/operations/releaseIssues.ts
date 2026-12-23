@@ -12,11 +12,11 @@ import {
   refreshAfterWrites,
   resolveIssueReference,
 } from "#tools/github/issues/reads";
-import type { LoadedConfig } from "#project/config";
 import type {
   DraftsContext,
   ReleasedIssue,
 } from "#tools/github/issues/drafts/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 
 function toReleasedNumber(
   reference: string,
@@ -38,12 +38,12 @@ function toReleasedNumber(
 }
 
 export async function releaseIssues(
-  config: LoadedConfig,
+  host: PlanningHost,
   references: readonly string[],
 ): Promise<readonly ReleasedIssue[]> {
-  const { filesystem } = config.context;
+  const { filesystem } = host.workspace;
 
-  const context = await resolveDraftsContext(config);
+  const context = await resolveDraftsContext(host);
 
   const current = requireCurrentRepository(context.repository, "Release");
 
@@ -73,7 +73,7 @@ export async function releaseIssues(
 
   const released: ReleasedIssue[] = [];
 
-  await refreshAfterWrites(config, async (wrote) => {
+  await refreshAfterWrites(host, async (wrote) => {
     for (const number of numbers) {
       const issue = await fetchIssue(access, number);
 

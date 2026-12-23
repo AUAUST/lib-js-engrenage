@@ -7,6 +7,7 @@ import { assemble } from "@auaust/toolkit/array";
 
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
 import { createGithubClient } from "#tools/github/issues/api/factories/createGithubClient.ts";
 import { checkGithubCommand } from "#tools/github/issues/contract/operations/checkGithubCommand.ts";
@@ -1464,10 +1465,13 @@ describe("parseGithubCommand shell constructs", () => {
 
     await expect(
       checkGithubWrite(
+        {
+          git: gitReader,
+          options: { contract: contractNames, repositories: registry },
+        },
         "gh issue list\necho 'y",
         project.root,
-        registry,
-        contractNames,
+
         citeAnything,
       ),
     ).resolves.toContain("the command is not valid shell:");
@@ -1519,6 +1523,7 @@ describe("formatIssueCheck", () => {
         repository,
         root,
         ref: "HEAD",
+        listCommits: () => gitReader.listIssueCommits(root, "HEAD"),
       },
     ];
   }
@@ -1641,10 +1646,13 @@ describe("checkGithubWrite", () => {
 
     await expect(
       checkGithubWrite(
+        {
+          git: gitReader,
+          options: { contract: contractNames, repositories: registry },
+        },
         command,
         project.root,
-        registry,
-        contractNames,
+
         citeAnything,
       ),
     ).resolves.toContain("Scope");
@@ -1653,10 +1661,13 @@ describe("checkGithubWrite", () => {
 
     await expect(
       checkGithubWrite(
+        {
+          git: gitReader,
+          options: { contract: contractNames, repositories: registry },
+        },
         command,
         project.root,
-        registry,
-        contractNames,
+
         citeAnything,
       ),
     ).resolves.toBeUndefined();
@@ -1671,10 +1682,13 @@ describe("checkGithubWrite", () => {
     });
 
     await checkGithubWrite(
+      {
+        git: gitReader,
+        options: { contract: contractNames, repositories: registry },
+      },
       `gh issue edit https://github.com/x/y/issues/5 --body-file ${draft}`,
       project.root,
-      registry,
-      contractNames,
+
       citeAnything,
     );
 
@@ -1690,10 +1704,13 @@ describe("checkGithubWrite", () => {
 
     await expect(
       checkGithubWrite(
+        {
+          git: gitReader,
+          options: { contract: contractNames, repositories: registry },
+        },
         "cd sub && gh issue edit 5 --repo o/r --body-file body.md",
         project.root,
-        registry,
-        contractNames,
+
         citeAnything,
       ),
     ).resolves.toBeUndefined();
@@ -1702,10 +1719,13 @@ describe("checkGithubWrite", () => {
   test("names a missing draft", async () => {
     await expect(
       checkGithubWrite(
+        {
+          git: gitReader,
+          options: { contract: contractNames, repositories: registry },
+        },
         command,
         createTemporaryProject().root,
-        registry,
-        contractNames,
+
         citeAnything,
       ),
     ).resolves.toContain(`\`${draft}\` does not exist`);
@@ -1720,10 +1740,13 @@ describe("checkGithubCommand", () => {
 
   function check(command: string) {
     return checkGithubCommand(
+      {
+        git: gitReader,
+        options: { contract: contractNames, repositories: registry },
+      },
       command,
       createTemporaryProject().root,
-      registry,
-      contractNames,
+
       citeAnything,
     );
   }
@@ -1854,10 +1877,13 @@ describe("checkGithubCommand", () => {
       });
 
       return checkGithubCommand(
+        {
+          git: gitReader,
+          options: { contract: contractNames, repositories: registry },
+        },
         `METALBRAIN_ISSUE_BYPASS='planning issue publish' ${command}`,
         project.root,
-        registry,
-        contractNames,
+
         citeAnything,
       );
     }

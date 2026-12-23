@@ -6,6 +6,7 @@ import {
   searchIssues,
   type IssueSearchState,
 } from "#tools/github";
+import { loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (
   query: string | undefined,
@@ -13,11 +14,11 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const host = await loadPlanningHost(await loadRunConfig());
 
   reporter.log(
     renderIssueSearch(
-      await searchIssues(config, {
+      await searchIssues(host, {
         query,
         state,
         short: repo,

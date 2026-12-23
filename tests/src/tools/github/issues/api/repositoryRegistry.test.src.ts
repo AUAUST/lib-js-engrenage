@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import { resolveRepository } from "#tools/github/issues/api/operations/resolveRepository.ts";
 
 function createRegistry(repositories?: Record<string, string | false>) {
@@ -61,11 +62,25 @@ describe("repository registry", () => {
     const { repositories } = await config.resolve("github");
 
     await expect(
-      resolveRepository({ root, repositories }, "lib"),
+      resolveRepository(
+        {
+          git: gitReader,
+          root,
+          repositories,
+        },
+        "lib",
+      ),
     ).resolves.toBe("scope/lib-js-lib");
 
     await expect(
-      resolveRepository({ root, repositories }, "nope"),
+      resolveRepository(
+        {
+          git: gitReader,
+          root,
+          repositories,
+        },
+        "nope",
+      ),
     ).rejects.toThrow("registered: app (scope/app), lib (scope/lib-js-lib)");
   });
 
@@ -76,6 +91,7 @@ describe("repository registry", () => {
 
     await expect(
       resolveRepository({
+        git: gitReader,
         root,
         repositories: async () => {
           return new Map();
@@ -92,6 +108,7 @@ describe("repository registry", () => {
     await expect(
       resolveRepository(
         {
+          git: gitReader,
           root,
           repositories: () => {
             throw new Error("registry built");

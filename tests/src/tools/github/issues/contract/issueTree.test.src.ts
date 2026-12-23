@@ -5,6 +5,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
 import { createGithubClient } from "#tools/github/issues/api/factories/createGithubClient.ts";
 import { checkIssueTree } from "#tools/github/issues/contract/operations/checkIssueTree.ts";
@@ -326,6 +327,7 @@ function checkoutAt(root: string, repository = "o/r") {
       repository,
       root,
       ref: "HEAD",
+      listCommits: () => gitReader.listIssueCommits(root, "HEAD"),
     },
   ];
 }
@@ -926,6 +928,7 @@ describe("checkIssueTree with another repository's checkout", () => {
   ) {
     const checkouts = await resolveIssueCheckouts(
       {
+        git: gitReader,
         root: createCheckout(engrenage).root,
         repositories,
         linked,

@@ -1,4 +1,4 @@
-import type { IssueCommit } from "#tools/git";
+import type { IssueCommit } from "#tools/github/issues/host";
 
 /**
  * A commit of the checkout of `repository`.

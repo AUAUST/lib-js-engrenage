@@ -6,6 +6,7 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { respondJson } from "#tests/helpers/respondJson.ts";
 import { searchIssues } from "#tools/github/issues/reads/operations/searchIssues.ts";
 import { renderIssueSearch } from "#tools/github/issues/reads/utils/renderIssueSearch.ts";
+import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -62,7 +63,7 @@ async function search(query: string | undefined) {
   });
 
   return renderIssueSearch(
-    await searchIssues(await loadConfig(project.root), {
+    await searchIssues(await loadPlanningHost(await loadConfig(project.root)), {
       query,
       state: "open",
       short: undefined,

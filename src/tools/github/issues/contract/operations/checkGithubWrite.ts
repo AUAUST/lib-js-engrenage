@@ -12,19 +12,20 @@ import { parseGithubCommand } from "#tools/github/issues/contract/operations/par
 import { readGithubBody } from "#tools/github/issues/contract/operations/readGithubBody.ts";
 import { checkIssueBody } from "#tools/github/issues/contract/utils/checkIssueBody.ts";
 import { findContractMeaning } from "#tools/github/issues/contract/utils/findContractMeaning.ts";
-import type {
-  ContractNames,
-  GithubWrite,
-} from "#tools/github/issues/contract/types";
+import type { GithubWrite } from "#tools/github/issues/contract/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type { Directory } from "#types";
 
+type PlanningWriteHost = Pick<PlanningHost, "git" | "options">;
+
 async function checkWrite(
+  { git, options }: PlanningWriteHost,
   write: GithubWrite,
   cwd: Directory,
-  repositories: () => Promise<ReadonlyMap<string, string>>,
-  contractNames: ContractNames,
   citations: CitationPolicy,
 ): Promise<string | undefined> {
+  const { contract: contractNames, repositories } = options;
+
   if (write.body === undefined) {
     return;
   }
@@ -53,7 +54,11 @@ async function checkWrite(
     ? await fetchIssue(
         {
           repository: await resolveRepository(
-            { root: cwd, repositories },
+            {
+              git,
+              root: cwd,
+              repositories,
+            },
             write.repository,
           ),
           client: await createGithubClient(),
@@ -80,10 +85,9 @@ async function checkWrite(
 }
 
 export async function checkGithubWrite(
+  host: PlanningWriteHost,
   command: string,
   cwd: Directory,
-  repositories: () => Promise<ReadonlyMap<string, string>>,
-  contractNames: ContractNames,
   citations: CitationPolicy,
 ): Promise<string | undefined> {
   let writes;
@@ -100,13 +104,7 @@ export async function checkGithubWrite(
 
   const reasons = await Promise.all(
     writes.map(async (write) => {
-      const reason = await checkWrite(
-        write,
-        cwd,
-        repositories,
-        contractNames,
-        citations,
-      );
+      const reason = await checkWrite(host, write, cwd, citations);
 
       return reason === undefined ? undefined : `${write.label}: ${reason}`;
     }),

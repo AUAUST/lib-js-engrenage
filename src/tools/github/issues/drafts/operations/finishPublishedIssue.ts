@@ -1,14 +1,9 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
 import { Document } from "yaml";
 
 import { isArray } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 
 import { renderReference } from "#foundation/references";
-import { runGit } from "#tools/git";
 import { writeFieldValue } from "#tools/github/issues/drafts/operations/writeFieldValue.ts";
 import { findPublishedLocation } from "#tools/github/issues/drafts/utils/findPublishedLocation.ts";
 import { listPublishedFieldValues } from "#tools/github/issues/drafts/utils/listPublishedFieldValues.ts";
@@ -19,31 +14,10 @@ import type {
   Publication,
   PublishedDraft,
 } from "#tools/github/issues/drafts/types";
-import type { Directory } from "#types";
 
 interface PublishedIssueReport {
   readonly diff: readonly string[];
   readonly summary: string;
-}
-
-async function diffPublished(root: Directory, stem: string, body: string) {
-  const directory = await mkdtemp(join(tmpdir(), "engrenage-publish-"));
-
-  const published = join(directory, `${stem}.md`);
-
-  try {
-    await writeFile(published, body);
-
-    const diff = await runGit(
-      root,
-      ["diff", "--no-index", "--no-color", locateFetchedIssue(stem), published],
-      { passing: [0, 1] },
-    );
-
-    return diff.trimEnd();
-  } finally {
-    await rm(directory, { recursive: true, force: true });
-  }
 }
 
 export async function finishPublishedIssue(
@@ -51,9 +25,9 @@ export async function finishPublishedIssue(
   draft: PublishedDraft,
   body: string,
 ): Promise<PublishedIssueReport> {
-  const { config, context, numbers } = publication;
+  const { host, context, numbers } = publication;
 
-  const { filesystem, root } = config.context;
+  const { filesystem, root } = host.workspace;
 
   const location = findPublishedLocation(draft, context, numbers);
 
@@ -82,17 +56,19 @@ export async function finishPublishedIssue(
     }
   }
 
-  const diff = await diffPublished(
+  const printed = await host.git.diffContent(
     root,
-    draft.stem,
+    locateFetchedIssue(draft.stem),
     renderDraft(new Document(draft.draft.manifest.toJS()), body),
   );
+
+  const diff = printed.trimEnd();
 
   await filesystem.remove(locateDraft(draft.stem));
 
   await filesystem.remove(locateFetchedIssue(draft.stem));
 
-  await filesystem.flush();
+  await host.settler.settle();
 
   return {
     diff: diff === "" ? [] : diff.split("\n"),

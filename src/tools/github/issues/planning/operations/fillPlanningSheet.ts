@@ -1,21 +1,22 @@
-import { readGithubSnapshot } from "#tools/github/issues/api";
-import { githubSnapshotFile } from "#tools/github/issues/api/constants";
+import {
+  locateGithubSnapshot,
+  readGithubSnapshot,
+} from "#tools/github/issues/api";
 import {
   checkContractNames,
   renderPlanningSheet,
 } from "#tools/github/issues/contract";
-import type { LoadedConfig } from "#project/config";
+import type { PlanningHost } from "#tools/github/issues/host";
 
-export async function fillPlanningSheet(config: LoadedConfig): Promise<string> {
-  const [
-    { contract: contractNames, repositories },
-    snapshot,
-  ] = await Promise.all([config.resolve("github"), readGithubSnapshot(config)]);
+export async function fillPlanningSheet(host: PlanningHost): Promise<string> {
+  const { contract: contractNames, repositories } = host.options;
 
-  const file = githubSnapshotFile;
+  const snapshot = await readGithubSnapshot(host);
+
+  const file = locateGithubSnapshot(host.workspace);
 
   if (snapshot === undefined) {
-    config.context.reporter.warn(
+    host.reporter.warn(
       `No GitHub snapshot at ${file}: the planning sheet describes meanings without their GitHub names`,
       { fix: "run `metalbrain github fetch`" },
     );

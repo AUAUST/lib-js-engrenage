@@ -10,6 +10,7 @@ import { publishIssues } from "#tools/github/issues/drafts/operations/publishIss
 import { readDraft } from "#tools/github/issues/drafts/operations/readDraft.ts";
 import { splitBodySections } from "#tools/github/issues/drafts/utils/splitBodySections.ts";
 import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 function entity(name: string) {
   return {
@@ -133,8 +134,8 @@ vi.mock(
   import("#tools/github/issues/api/operations/fetchGithubSnapshot.ts"),
   () => {
     return {
-      fetchGithubSnapshot: vi.fn(async (config) => {
-        await config.context.filesystem.write(
+      fetchGithubSnapshot: vi.fn(async ({ workspace }) => {
+        await workspace.filesystem.write(
           ".config/metalbrain/github.json",
           JSON.stringify(snapshot),
         );
@@ -189,7 +190,7 @@ describe("createDraft", () => {
 
     const config = await createProject({}, { withSnapshot: false });
 
-    expect(await createDraft(config, "plan", {})).toBe(
+    expect(await createDraft(await loadPlanningHost(config), "plan", {})).toBe(
       ".ai/issues/new-plan-1.draft.md",
     );
 
@@ -201,7 +202,7 @@ describe("createDraft", () => {
 
     const config = await createProject({});
 
-    await createDraft(config, "plan", {});
+    await createDraft(await loadPlanningHost(config), "plan", {});
 
     expect(fetchGithubSnapshot).not.toHaveBeenCalled();
   });
@@ -211,7 +212,7 @@ describe("createDraft", () => {
       ".ai/issues/new-plan.draft.md": plan,
     });
 
-    const file = await createDraft(config, "task", {
+    const file = await createDraft(await loadPlanningHost(config), "task", {
       parent: "new-plan",
     });
 
@@ -310,7 +311,7 @@ blockedBy: []
     });
 
     await expect(
-      createDraft(config, "task", {
+      createDraft(await loadPlanningHost(config), "task", {
         parent,
         after,
         slug,
@@ -333,12 +334,12 @@ blockedBy: []
     });
 
     await expect(
-      createDraft(config, "task", { parent: "#{Bad}" }),
+      createDraft(await loadPlanningHost(config), "task", { parent: "#{Bad}" }),
     ).rejects.toThrow("`#{Bad}` names neither an issue");
 
-    await expect(createDraft(config, "task", { slug: "123" })).rejects.toThrow(
-      "a bare `123` names issue #123",
-    );
+    await expect(
+      createDraft(await loadPlanningHost(config), "task", { slug: "123" }),
+    ).rejects.toThrow("a bare `123` names issue #123");
   });
 
   test("resolves a type by its meaning or its GitHub name, in any case", async () => {
@@ -365,25 +366,25 @@ blockedBy: []
       }),
     });
 
-    await expect(createDraft(config, "Resource", {})).resolves.toBe(
-      ".ai/issues/new-resource-1.draft.md",
-    );
+    await expect(
+      createDraft(await loadPlanningHost(config), "Resource", {}),
+    ).resolves.toBe(".ai/issues/new-resource-1.draft.md");
 
-    await expect(createDraft(config, "suggestion", {})).resolves.toBe(
-      ".ai/issues/new-idea-1.draft.md",
-    );
+    await expect(
+      createDraft(await loadPlanningHost(config), "suggestion", {}),
+    ).resolves.toBe(".ai/issues/new-idea-1.draft.md");
 
-    await expect(createDraft(config, "Feature", {})).rejects.toThrow(
-      "idea (Suggestion)",
-    );
+    await expect(
+      createDraft(await loadPlanningHost(config), "Feature", {}),
+    ).rejects.toThrow("idea (Suggestion)");
   });
 
   test("names the claim command when the parent has no draft", async () => {
     const config = await createProject({});
 
-    await expect(createDraft(config, "task", { parent: "12" })).rejects.toThrow(
-      "metalbrain planning issue claim 12",
-    );
+    await expect(
+      createDraft(await loadPlanningHost(config), "task", { parent: "12" }),
+    ).rejects.toThrow("metalbrain planning issue claim 12");
   });
 });
 
@@ -398,10 +399,12 @@ describe("a draft citing a report file as a source", () => {
         ),
       });
 
-      const {
-        lines,
-        passed,
-      } = await run(config, createCitationPolicy(config), ["new-x"], "worker");
+      const { lines, passed } = await run(
+        await loadPlanningHost(config),
+        createCitationPolicy(config),
+        ["new-x"],
+        "worker",
+      );
 
       expect(passed).toBe(false);
 
@@ -428,9 +431,12 @@ describe("checkIssues", () => {
       ),
     });
 
-    const {
-      lines,
-    } = await checkIssues(config, citeAnything, ["new-x"], "worker");
+    const { lines } = await checkIssues(
+      await loadPlanningHost(config),
+      citeAnything,
+      ["new-x"],
+      "worker",
+    );
 
     const refused = lines.filter((line) => line.includes("another owner's"));
 
@@ -445,9 +451,12 @@ describe("checkIssues", () => {
       ),
     });
 
-    const {
-      lines,
-    } = await checkIssues(config, citeAnything, ["new-x"], "worker");
+    const { lines } = await checkIssues(
+      await loadPlanningHost(config),
+      citeAnything,
+      ["new-x"],
+      "worker",
+    );
 
     expect(lines).toContainEqual(
       expect.stringContaining("YAML reads an unquoted `#` as a comment"),
@@ -463,7 +472,12 @@ describe("checkIssues", () => {
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-x"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-x"],
+        "worker",
+      ),
     ).rejects.toThrow("YAML reads an unquoted `#` as a comment");
   });
 
@@ -476,7 +490,12 @@ describe("checkIssues", () => {
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-x"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-x"],
+        "worker",
+      ),
     ).rejects.toThrow(/at line 1, column 8:[\s\S]*write the value quoted/u);
   });
 
@@ -487,10 +506,12 @@ describe("checkIssues", () => {
         .replace("- Done.", "- Done after #{new-missing}."),
     });
 
-    const {
-      lines,
-      passed,
-    } = await checkIssues(config, citeAnything, ["new-x"], "worker");
+    const { lines, passed } = await checkIssues(
+      await loadPlanningHost(config),
+      citeAnything,
+      ["new-x"],
+      "worker",
+    );
 
     expect(passed).toBe(false);
 
@@ -516,7 +537,12 @@ describe("checkIssues", () => {
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-x"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-x"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "new-x: labels: set at least one label: use Tests, Tooling",
@@ -544,9 +570,12 @@ Compass: the segment
 `,
     });
 
-    const {
-      lines,
-    } = await checkIssues(config, citeAnything, ["new-s"], "worker");
+    const { lines } = await checkIssues(
+      await loadPlanningHost(config),
+      citeAnything,
+      ["new-s"],
+      "worker",
+    );
 
     expect(lines.filter((line) => line.includes("Complexity"))).toEqual([]);
   });
@@ -556,10 +585,12 @@ Compass: the segment
 
     const { filesystem } = config.context;
 
-    const file = await createDraft(config, "task", { slug: "fresh" });
+    const file = await createDraft(await loadPlanningHost(config), "task", {
+      slug: "fresh",
+    });
 
     const empty = await checkIssues(
-      config,
+      await loadPlanningHost(config),
       citeAnything,
       ["new-fresh"],
       "worker",
@@ -616,7 +647,12 @@ Compass: the segment
     );
 
     await expect(
-      checkIssues(config, citeAnything, ["new-fresh"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-fresh"],
+        "worker",
+      ),
     ).resolves.toEqual({ lines: ["new-fresh: ready"], passed: true });
   });
 
@@ -633,7 +669,12 @@ Compass: the segment
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-x", "new-y"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-x", "new-y"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "new-x: **Decisions** holds no entry: rewrite it as a list, each item one decision with its premise.",
@@ -652,7 +693,12 @@ Compass: the segment
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-x"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-x"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "new-x: ready",
@@ -665,7 +711,9 @@ Compass: the segment
   test("writes a fresh Problem with both Leads and Fix, each under its comment, which check reads as empty and accepts together", async () => {
     const config = await createProject({});
 
-    const file = await createDraft(config, "problem", { slug: "fresh" });
+    const file = await createDraft(await loadPlanningHost(config), "problem", {
+      slug: "fresh",
+    });
 
     const content = await config.context.filesystem.read(file);
 
@@ -673,9 +721,12 @@ Compass: the segment
       /## Leads\n\n<!-- Leads only for statements steering[^\n]*-->\n\n## Assumptions\n\n<!-- Assumptions only[^\n]*-->\n\n## Decisions\n[\s\S]*## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
     );
 
-    const {
-      lines,
-    } = await checkIssues(config, citeAnything, ["new-fresh"], "worker");
+    const { lines } = await checkIssues(
+      await loadPlanningHost(config),
+      citeAnything,
+      ["new-fresh"],
+      "worker",
+    );
 
     expect(lines).toEqual(
       expect.arrayContaining([
@@ -706,7 +757,12 @@ o
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-idea"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-idea"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "new-idea: Blockers has `Open questions` although no **Planning** or **Questions** is open: clear the field.",
@@ -720,7 +776,12 @@ o
     );
 
     await expect(
-      checkIssues(config, citeAnything, ["new-idea"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-idea"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: ["new-idea: ready"],
       passed: true,
@@ -737,7 +798,7 @@ o
     });
 
     const { lines, passed } = await checkIssues(
-      config,
+      await loadPlanningHost(config),
       citeAnything,
       ["new-plan", "new-first"],
       "worker",
@@ -761,7 +822,7 @@ o
     });
 
     const { lines } = await checkIssues(
-      config,
+      await loadPlanningHost(config),
       citeAnything,
       ["new-plan", "new-first"],
       "worker",
@@ -785,7 +846,12 @@ o
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-first"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-first"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "new-first: **Done when** is missing: write it.",
@@ -815,7 +881,7 @@ o
 
     await expect(
       checkIssues(
-        passing,
+        await loadPlanningHost(passing),
         citeAnything,
         ["#{new-first}", "new-first", "first"],
         "worker",
@@ -835,11 +901,16 @@ o
     };
 
     await expect(
-      checkIssues(failing, citeAnything, ["new-first"], "worker"),
+      checkIssues(
+        await loadPlanningHost(failing),
+        citeAnything,
+        ["new-first"],
+        "worker",
+      ),
     ).resolves.toEqual(refused);
 
     await expect(
-      publishIssues(failing, citeAnything, ["first"]),
+      publishIssues(await loadPlanningHost(failing), citeAnything, ["first"]),
     ).resolves.toEqual(refused);
 
     const unclaimedPlan = await createProject({
@@ -847,7 +918,12 @@ o
     });
 
     await expect(
-      checkIssues(unclaimedPlan, citeAnything, ["12"], "worker"),
+      checkIssues(
+        await loadPlanningHost(unclaimedPlan),
+        citeAnything,
+        ["12"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "12: ready",
@@ -863,7 +939,12 @@ o
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-x"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-x"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "new-x: ready",
@@ -886,7 +967,12 @@ o
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-plan"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-plan"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "new-plan: **Roadmap** is missing: list its issues in `subIssues`, which publish generates it from.",
@@ -895,7 +981,12 @@ o
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-first"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-first"],
+        "worker",
+      ),
     ).resolves.toEqual({ lines: ["new-first: ready"], passed: true });
   });
 
@@ -909,7 +1000,7 @@ o
     });
 
     const { lines } = await checkIssues(
-      config,
+      await loadPlanningHost(config),
       citeAnything,
       ["new-plan", "new-first"],
       "worker",
@@ -947,10 +1038,15 @@ describe("without a current repository", () => {
     const config = await createDetachedProject({});
 
     await expect(
-      createDraft(config, "task", { slug: "x", repo: "toolkit" }),
+      createDraft(await loadPlanningHost(config), "task", {
+        slug: "x",
+        repo: "toolkit",
+      }),
     ).resolves.toBe(".ai/issues/toolkit.new-x.draft.md");
 
-    await expect(createDraft(config, "task", { slug: "y" })).rejects.toThrow(
+    await expect(
+      createDraft(await loadPlanningHost(config), "task", { slug: "y" }),
+    ).rejects.toThrow(
       "A draft without --repo needs the current repository: set `repository` in package.json or add an `origin` remote; record the finding as a backlog entry naming its owner instead",
     );
   });
@@ -959,7 +1055,10 @@ describe("without a current repository", () => {
     const config = await createDetachedProject({});
 
     await expect(
-      createDraft(config, "task", { slug: "x", repo: "unknown" }),
+      createDraft(await loadPlanningHost(config), "task", {
+        slug: "x",
+        repo: "unknown",
+      }),
     ).rejects.toThrow(
       "Unknown repository `unknown`; registered: toolkit (AUAUST/toolkit); record the finding as a backlog entry naming its owner instead",
     );
@@ -972,11 +1071,21 @@ describe("without a current repository", () => {
     });
 
     await expect(
-      checkIssues(config, citeAnything, ["toolkit.new-x"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["toolkit.new-x"],
+        "worker",
+      ),
     ).resolves.toEqual({ lines: ["toolkit.new-x: ready"], passed: true });
 
     await expect(
-      checkIssues(config, citeAnything, ["new-y"], "worker"),
+      checkIssues(
+        await loadPlanningHost(config),
+        citeAnything,
+        ["new-y"],
+        "worker",
+      ),
     ).resolves.toEqual({
       lines: [
         "new-y: new-y needs the current repository: set `repository` in package.json or add an `origin` remote",

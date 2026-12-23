@@ -1,4 +1,4 @@
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { GithubClient } from "#tools/github/issues/api";
 import type { StemContext } from "#tools/github/issues/reads/types/StemContext.ts";
 import type { Directory } from "#types";

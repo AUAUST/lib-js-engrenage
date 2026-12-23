@@ -1,5 +1,6 @@
 import { keys } from "@auaust/toolkit/object";
 
+import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import {
   fetchRepositoryLabels,
   requireCurrentRepository,
@@ -27,7 +28,7 @@ export async function fetchLabelDiff(
   }
 
   const repository = requireCurrentRepository(
-    await resolveCurrentRepository(config.context.root),
+    await resolveCurrentRepository(gitReader, config.context.root),
     "Reading labels",
   );
 

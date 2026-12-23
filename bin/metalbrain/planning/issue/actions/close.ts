@@ -2,7 +2,7 @@ import { getRunContext } from "@auaust/extendo";
 
 import { loadRunConfig } from "#tools/extendo";
 import { closeIssue, type CloseReason } from "#tools/github";
-import { createCitationPolicy } from "#tools/metalbrain";
+import { createCitationPolicy, loadPlanningHost } from "#tools/metalbrain";
 
 export default async function (
   reference: string,
@@ -20,7 +20,9 @@ export default async function (
 
   const config = await loadRunConfig();
 
-  await closeIssue(config, createCitationPolicy(config), reference, {
+  const host = await loadPlanningHost(config);
+
+  await closeIssue(host, createCitationPolicy(config), reference, {
     reason,
     duplicateOf,
     comment,

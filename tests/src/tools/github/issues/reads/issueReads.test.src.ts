@@ -23,6 +23,7 @@ import { renderIssueGist } from "#tools/github/issues/reads/utils/renderIssueGis
 import { renderIssueRead } from "#tools/github/issues/reads/utils/renderIssueRead.ts";
 import { renderIssueTree } from "#tools/github/issues/reads/utils/renderIssueTree.ts";
 import { selectIssueSections } from "#tools/github/issues/reads/utils/selectIssueSections.ts";
+import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -195,13 +196,15 @@ describe("readIssue", () => {
   test("serves a copy younger than 5 minutes with no request, outside .ai/issues", async () => {
     const { root, config } = await createProject();
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     expect(read.file).toBe(copy);
 
     requests = [];
 
-    expect((await readIssue(config, "10")).issue).toEqual(read.issue);
+    expect(
+      (await readIssue(await loadPlanningHost(config), "10")).issue,
+    ).toEqual(read.issue);
 
     expect(requests).toEqual([]);
 
@@ -211,7 +214,7 @@ describe("readIssue", () => {
   test("keeps an older copy every conditional request answers 304 for, resetting its age", async () => {
     const { root, config } = await createProject();
 
-    await readIssue(config, "10");
+    await readIssue(await loadPlanningHost(config), "10");
 
     const before = readFileSync(join(root, copy), "utf-8");
 
@@ -219,7 +222,7 @@ describe("readIssue", () => {
 
     requests = [];
 
-    await readIssue(config, "10");
+    await readIssue(await loadPlanningHost(config), "10");
 
     expect(requests.toSorted()).toEqual([
       "/repos/AUAUST/app/issues/10 304",
@@ -236,7 +239,7 @@ describe("readIssue", () => {
   test("rewrites an older copy whose sub-issue list changed while the issue answers 304", async () => {
     const { root, config } = await createProject();
 
-    await readIssue(config, "10");
+    await readIssue(await loadPlanningHost(config), "10");
 
     age(root);
 
@@ -244,7 +247,7 @@ describe("readIssue", () => {
 
     requests = [];
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     expect(requests.toSorted()).toEqual([
       "/repos/AUAUST/app/issues/10 304",
@@ -261,16 +264,18 @@ describe("readIssue", () => {
   test("leaves one complete copy after two concurrent reads of a stale issue", async () => {
     const { root, config } = await createProject();
 
-    await readIssue(config, "10");
+    await readIssue(await loadPlanningHost(config), "10");
 
     age(root);
 
     subIssues = [12, 11];
 
+    const host = await loadPlanningHost(config);
+
     const [
       first,
       second,
-    ] = await Promise.all([readIssue(config, "10"), readIssue(config, "10")]);
+    ] = await Promise.all([readIssue(host, "10"), readIssue(host, "10")]);
 
     expect(second.issue).toEqual(first.issue);
 
@@ -278,7 +283,9 @@ describe("readIssue", () => {
 
     requests = [];
 
-    expect((await readIssue(config, "10")).issue).toEqual(first.issue);
+    expect(
+      (await readIssue(await loadPlanningHost(config), "10")).issue,
+    ).toEqual(first.issue);
 
     expect(requests).toEqual([]);
   });
@@ -288,7 +295,7 @@ describe("readIssue", () => {
 
     issueBody = `${issueBody}\n## Model\n\n### Vocabulary\n\n- v\n\n### Flow\n\n- f\n`;
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     expect(selectIssueSections(read, ["Done when", "Vocabulary"])).toBe(
       "## Done when\n\n- d\n\n### Vocabulary\n\n- v",
@@ -308,7 +315,7 @@ describe("readIssue", () => {
 
     issueBody = `${issueBody}\n## Model\n\n${"m".repeat(200)}\n`;
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     const gist = renderIssueGist(read);
 
@@ -347,7 +354,7 @@ describe("readIssue", () => {
 
     issueBody = `${issueBody}\n## Re-split log\n\n- 2026-12-01 · #11: old\n`;
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     expect(selectIssueSections(read, ["Re-split log"])).toBe(
       `## Re-split log\n\n- 2026-12-01 · #11: old\n\n${copyDirectory}/10/comments/2.md\n\nRe-split log\n\n- 2026-12-02 · #12: new`,
@@ -361,7 +368,7 @@ describe("readIssue", () => {
 
     comments = [{ id: 1, body: "first" }];
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     const comment = `### 1, ana, 2026-12-02T10:00:00Z\n\n${copyDirectory}/10/comments/1.md\n\nfirst`;
 
@@ -393,7 +400,7 @@ describe("readIssue", () => {
       { id: 3, body: "third" },
     ];
 
-    await readIssue(config, "10");
+    await readIssue(await loadPlanningHost(config), "10");
 
     expect(
       readFileSync(join(root, copyDirectory, "10/comments/1.md"), "utf-8"),
@@ -405,7 +412,7 @@ describe("readIssue", () => {
 
     requests = [];
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     expect(requests).toContain("/repos/AUAUST/app/issues/10/comments 200");
 
@@ -427,7 +434,7 @@ describe("readIssue", () => {
       { id: 2, body: "second" },
     ];
 
-    await readIssue(config, "10");
+    await readIssue(await loadPlanningHost(config), "10");
 
     age(root);
 
@@ -436,10 +443,12 @@ describe("readIssue", () => {
       { id: 3, body: "third" },
     ];
 
+    const host = await loadPlanningHost(config);
+
     const [
       first,
       second,
-    ] = await Promise.all([readIssue(config, "10"), readIssue(config, "10")]);
+    ] = await Promise.all([readIssue(host, "10"), readIssue(host, "10")]);
 
     expect(second.comments).toEqual(first.comments);
 
@@ -447,7 +456,7 @@ describe("readIssue", () => {
 
     requests = [];
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     expect(requests).toEqual([]);
 
@@ -459,7 +468,7 @@ describe("readIssue", () => {
 
     comments = [{ id: 1, body: "first" }];
 
-    await readIssue(config, "10");
+    await readIssue(await loadPlanningHost(config), "10");
 
     const content = readFileSync(join(root, copy), "utf-8").replace(
       "comments:\n  - 1",
@@ -472,7 +481,7 @@ describe("readIssue", () => {
 
     rmSync(join(root, copyDirectory, "10"), { recursive: true });
 
-    const read = await readIssue(config, "10");
+    const read = await readIssue(await loadPlanningHost(config), "10");
 
     expect(read.comments.map(({ id }) => id)).toEqual([1]);
 
@@ -488,7 +497,7 @@ describe("readIssueTree", () => {
 
     routes = { "/repos/AUAUST/app/issues/11": renderLeaf("Open leaf") };
 
-    const tree = await readIssueTree(config, "10");
+    const tree = await readIssueTree(await loadPlanningHost(config), "10");
 
     expect(requests.filter((request) => request.includes("/12"))).toEqual([]);
 
@@ -521,7 +530,7 @@ describe("readIssueTree", () => {
       "/repos/AUAUST/lib-js-toolkit/issues/11": renderLeaf("Toolkit leaf"),
     };
 
-    const tree = await readIssueTree(config, "10");
+    const tree = await readIssueTree(await loadPlanningHost(config), "10");
 
     const [sub] = tree.subIssues;
 

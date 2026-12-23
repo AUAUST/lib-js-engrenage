@@ -5,7 +5,7 @@ import {
   quoteReferenceHint,
   quoteValueHint,
 } from "#tools/github/issues/drafts/constants";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { Draft } from "#tools/github/issues/drafts/types";
 import type { File } from "#types";
 

@@ -75,8 +75,8 @@ entries:
     title: State resources locate themselves outside the resolver
     sites:
       - src/project/config/extension.ts:33
-      - src/tools/github/issues/planning/operations/locateGithubSnapshot.ts:4
-    why: "`locate` cannot read `resources`, so each `state.<artefact>` recomputes its place from `stateDirectory`; the snapshot readers resolve `githubSnapshotFile` directly instead of `state.github`."
+      - src/tools/github/issues/planning/extension.ts
+    why: "`locate` cannot read `resources`, so each `state.<artefact>` recomputes its place from `stateDirectory`; the snapshot readers call `locateGithubSnapshot` instead of `state.github`."
     want: the resolver locates a dotted resource inside its parent's directory, and every reader goes through it.
     created: 2026-11-22T00:00:00Z
   - id: BL-758327

@@ -108,6 +108,7 @@ test("accepts a first-line CRLF brief and bare requests", async () => {
           repository: expect.any(String),
           root: process.cwd(),
           ref: "HEAD",
+          listCommits: expect.any(Function),
         },
       ]),
     },
@@ -269,6 +270,7 @@ test("passes the checkouts the project links with the local one", async () => {
         repository: "acme/tool",
         root: checkout.root,
         ref: "HEAD",
+        listCommits: expect.any(Function),
       },
     ],
   });

@@ -15,8 +15,8 @@ import {
 import { checkCommentCitations } from "#tools/github/issues/writes/operations/checkCommentCitations.ts";
 import { writeIssueComment } from "#tools/github/issues/writes/operations/writeIssueComment.ts";
 import type { CitationPolicy } from "#metalbrain/records";
-import type { LoadedConfig } from "#project/config";
 import type { IssueLocation } from "#tools/github/issues/contract";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type { CloseReason } from "#tools/github/issues/writes/types";
 
 const issueSchema = object({ id: number() });
@@ -50,7 +50,7 @@ async function fetchIssueId(
  * `publish` sends.
  */
 export async function closeIssue(
-  config: LoadedConfig,
+  host: PlanningHost,
   citations: CitationPolicy,
   reference: string,
   {
@@ -83,7 +83,7 @@ export async function closeIssue(
     await checkCommentCitations(citations, reference, comment);
   }
 
-  const context = await resolveIssueReadContext(config);
+  const context = await resolveIssueReadContext(host);
 
   const location = resolveIssueReference(reference, "close", context);
 
@@ -111,7 +111,7 @@ export async function closeIssue(
     issue_number: location.number,
   };
 
-  return refreshAfterWrites(config, async (wrote) => {
+  return refreshAfterWrites(host, async (wrote) => {
     wrote(location);
 
     if (comment !== undefined) {

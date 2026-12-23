@@ -1,4 +1,3 @@
-import type { OutputOf } from "#foundation/options";
-import type { contractNamesSchema } from "#tools/github/config/schemas/contractNamesSchema.ts";
+import type { PlanningOptions } from "#tools/github/issues/host";
 
-export type ContractNames = OutputOf<typeof contractNamesSchema>;
+export type ContractNames = PlanningOptions["contract"];

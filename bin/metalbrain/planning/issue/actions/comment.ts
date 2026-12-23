@@ -5,7 +5,7 @@ import { getRunContext } from "@auaust/extendo";
 
 import { loadRunConfig } from "#tools/extendo";
 import { commentIssue } from "#tools/github";
-import { createCitationPolicy } from "#tools/metalbrain";
+import { createCitationPolicy, loadPlanningHost } from "#tools/metalbrain";
 
 async function readBody(
   body: string | undefined,
@@ -58,8 +58,10 @@ export default async function (
 
   const config = await loadRunConfig();
 
+  const host = await loadPlanningHost(config);
+
   const written = await commentIssue(
-    config,
+    host,
     createCitationPolicy(config),
     reference,
     {

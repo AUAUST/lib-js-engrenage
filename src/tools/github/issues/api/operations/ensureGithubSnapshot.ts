@@ -1,31 +1,29 @@
-import { githubSnapshotFile } from "#tools/github/issues/api/constants";
 import { createGithubClient } from "#tools/github/issues/api/factories/createGithubClient.ts";
 import { fetchGithubSnapshot } from "#tools/github/issues/api/operations/fetchGithubSnapshot.ts";
 import { readGithubSnapshot } from "#tools/github/issues/api/operations/readGithubSnapshot.ts";
-import type { ConfigResolver } from "#project/config";
+import { locateGithubSnapshot } from "#tools/github/issues/api/utils/locateGithubSnapshot.ts";
 import type { GithubSnapshot } from "#tools/github/issues/api/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 
 export async function ensureGithubSnapshot(
-  config: ConfigResolver,
+  host: PlanningHost,
 ): Promise<GithubSnapshot> {
-  const existing = await readGithubSnapshot(config);
+  const file = locateGithubSnapshot(host.workspace);
+
+  const existing = await readGithubSnapshot(host);
 
   if (existing !== undefined) {
     return existing;
   }
 
-  config.context.reporter.info(
-    `No GitHub snapshot at ${githubSnapshotFile}: fetching it`,
-  );
+  host.reporter.info(`No GitHub snapshot at ${file}: fetching it`);
 
-  await fetchGithubSnapshot(config, await createGithubClient());
+  await fetchGithubSnapshot(host, await createGithubClient());
 
-  const fetched = await readGithubSnapshot(config);
+  const fetched = await readGithubSnapshot(host);
 
   if (fetched === undefined) {
-    throw new Error(
-      `Fetching the GitHub snapshot wrote nothing at ${githubSnapshotFile}`,
-    );
+    throw new Error(`Fetching the GitHub snapshot wrote nothing at ${file}`);
   }
 
   return fetched;

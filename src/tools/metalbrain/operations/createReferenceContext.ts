@@ -1,4 +1,4 @@
-import { resolveCurrentRepository } from "#tools/github";
+import { gitReader, resolveCurrentRepository } from "#tools/github";
 import type { ReferenceContext } from "#foundation/references";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
@@ -13,7 +13,7 @@ export function createReferenceContext(
   loadConfig: () => LoadedConfig | Promise<LoadedConfig>,
 ): ReferenceContext {
   async function repository() {
-    return resolveCurrentRepository(root);
+    return resolveCurrentRepository(gitReader, root);
   }
 
   async function registry() {

@@ -18,14 +18,14 @@ import { parse, stringify } from "yaml";
 
 import { isNotUndefined } from "@auaust/toolkit";
 
+import { splitFrontmatter } from "#foundation/markdown";
 import {
   isMissingError,
   readTextFile,
   relativeWithin,
   resolveWithin,
   writeFileAtomically,
-} from "#foundation/filesystem";
-import { splitFrontmatter } from "#foundation/markdown";
+} from "#metalbrain/files";
 import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import { refreshIssue } from "#tools/github/issues/reads/operations/refreshIssue.ts";
 import type { IssueCache } from "#tools/github/issues/reads/apis";

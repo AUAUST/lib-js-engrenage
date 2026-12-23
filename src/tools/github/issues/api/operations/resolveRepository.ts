@@ -3,13 +3,16 @@ import {
   parseRepository,
 } from "#foundation/references";
 import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository.ts";
+import type { GitReader } from "#tools/github/issues/host";
 import type { Directory } from "#types";
 
 export async function resolveRepository(
   {
+    git,
     root,
     repositories,
   }: {
+    git: GitReader;
     root: Directory;
     repositories(): Promise<ReadonlyMap<string, string>>;
   },
@@ -22,7 +25,7 @@ export async function resolveRepository(
     );
   }
 
-  const current = await resolveCurrentRepository(root);
+  const current = await resolveCurrentRepository(git, root);
 
   if (current === undefined) {
     throw new Error(

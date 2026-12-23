@@ -5,7 +5,7 @@ import {
   draftExtension,
   issueDraftsDirectory,
 } from "#tools/github/issues/reads/constants";
-import type { Filesystem } from "#foundation/filesystem";
+import type { Filesystem } from "#metalbrain/files";
 import type { Draft } from "#tools/github/issues/drafts/types";
 
 async function readKnownDraft(filesystem: Filesystem, file: string) {

@@ -2,8 +2,8 @@ import { readCachedIssue } from "#tools/github/issues/reads/operations/readCache
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
 import { findIssueStem } from "#tools/github/issues/reads/utils/findIssueStem.ts";
 import { resolveIssueReference } from "#tools/github/issues/reads/utils/resolveIssueReference.ts";
-import type { LoadedConfig } from "#project/config";
 import type { IssueLocation } from "#tools/github/issues/contract";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type {
   IssueReadContext,
   IssueTreeEntry,
@@ -54,10 +54,10 @@ async function readBranch(
  * stays as its parent's copy holds it, unread with everything below it.
  */
 export async function readIssueTree(
-  config: LoadedConfig,
+  host: PlanningHost,
   reference: string,
 ): Promise<IssueTreeRead> {
-  const context = await resolveIssueReadContext(config);
+  const context = await resolveIssueReadContext(host);
 
   return readBranch(context, resolveIssueReference(reference, "read", context));
 }

@@ -4,6 +4,7 @@ import { entries } from "@auaust/toolkit/object";
 
 import { readManifestRepository } from "#tools/github/issues/api/operations/readManifestRepository.ts";
 import { resolveCurrentRepository } from "#tools/github/issues/api/operations/resolveCurrentRepository.ts";
+import type { GitReader } from "#tools/github/issues/host";
 import type { Directory, PackageName, PackageNames } from "#types";
 
 function splitPackageName(name: PackageName) {
@@ -16,11 +17,13 @@ function splitPackageName(name: PackageName) {
 }
 
 export async function resolveRegisteredRepositories({
+  git,
   root,
   name,
   dependencies,
   configured,
 }: {
+  git: GitReader;
   root: Directory;
   name: PackageName | undefined;
   dependencies: PackageNames | undefined;
@@ -29,7 +32,7 @@ export async function resolveRegisteredRepositories({
   const repositories = new Map<string, string>();
 
   if (name !== undefined) {
-    const current = await resolveCurrentRepository(root);
+    const current = await resolveCurrentRepository(git, root);
 
     if (current !== undefined) {
       repositories.set(splitPackageName(name).unscoped, current);

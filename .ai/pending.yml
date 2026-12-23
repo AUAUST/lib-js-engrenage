@@ -17,3 +17,9 @@ entries:
     why: waits on when a fact file is deleted, asked 2026-12-22
     owner: a8eb84bf3
     created: 2026-12-22T17:49:24Z
+  - id: PD-dfbf53
+    subject: "rewrite of #617 and #312"
+    what: "rewrite both around code that is gone, comparing #617 with what is delivered; #312 around the guard #1127 describes"
+    why: "outside the walk, best after #1331 moves planning"
+    owner: "#617, #312"
+    created: 2026-12-23T08:29:26Z

@@ -1,6 +1,5 @@
 import { Document } from "yaml";
 
-import { formatChanges } from "#project/sync";
 import { createGithubClient } from "#tools/github/issues/api";
 import {
   fetchIssue,
@@ -24,15 +23,15 @@ import {
   refreshAfterWrites,
   resolveIssueReference,
 } from "#tools/github/issues/reads";
-import type { LoadedConfig } from "#project/config";
+import type { PlanningHost } from "#tools/github/issues/host";
 
 export async function claimIssues(
-  config: LoadedConfig,
+  host: PlanningHost,
   references: readonly string[],
 ): Promise<readonly string[]> {
-  const { filesystem } = config.context;
+  const { filesystem } = host.workspace;
 
-  const context = await resolveDraftsContext(config);
+  const context = await resolveDraftsContext(host);
 
   const claimed = references.map((reference) => {
     const location = resolveIssueReference(reference, "claim", context);
@@ -55,7 +54,7 @@ export async function claimIssues(
 
   const drafting = context.contractNames.options.drafting;
 
-  await refreshAfterWrites(config, async (wrote) => {
+  await refreshAfterWrites(host, async (wrote) => {
     for (const { repository, stem, number } of claimed) {
       const access: IssueAccess = {
         repository,
@@ -110,9 +109,9 @@ export async function claimIssues(
         );
       }
 
-      await formatChanges(config);
+      await host.settler.formatWrites();
 
-      await filesystem.flush();
+      await host.settler.settle();
     }
   });
 

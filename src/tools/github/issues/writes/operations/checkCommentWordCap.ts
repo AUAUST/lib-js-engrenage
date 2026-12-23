@@ -1,18 +1,16 @@
 import { formatWordCapFinding } from "#metalbrain/records";
 import { measureIssueWrite } from "#tools/github/issues/contract";
-import type { LoadedConfig } from "#project/config";
+import type { PlanningHost } from "#tools/github/issues/host";
 
 /**
  * The word-cap notices on the comment `body` for the issue `reference` names,
- * failing instead when the agents config sets the word caps to `deny`.
+ * failing instead when the host sets the word caps to `deny`.
  */
-export async function checkCommentWordCap(
-  config: LoadedConfig,
+export function checkCommentWordCap(
+  { wordCaps }: PlanningHost,
   reference: string,
   body: string,
-): Promise<string[]> {
-  const { wordCaps } = await config.resolve("agents");
-
+): string[] {
   const messages = measureIssueWrite(reference, "comment", body, wordCaps).map(
     formatWordCapFinding,
   );

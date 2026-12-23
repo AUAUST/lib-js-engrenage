@@ -21,7 +21,6 @@ export type * from "#foundation/filesystem/apis";
 export { findDirectories } from "#foundation/filesystem/operations/findDirectories.ts";
 export { pathExists } from "#foundation/filesystem/operations/pathExists.ts";
 export { readTextFile } from "#foundation/filesystem/operations/readTextFile.ts";
-export { writeFileAtomically } from "#foundation/filesystem/operations/writeFileAtomically.ts";
 // @end
 
 // @barrel factories

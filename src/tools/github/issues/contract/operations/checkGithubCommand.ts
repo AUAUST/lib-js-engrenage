@@ -2,10 +2,8 @@ import { ShellSyntaxError } from "#foundation/shell";
 import { checkGithubWrite } from "#tools/github/issues/contract/operations/checkGithubWrite.ts";
 import { parseDirectIssueCalls } from "#tools/github/issues/contract/operations/parseDirectIssueCalls.ts";
 import type { CitationPolicy } from "#metalbrain/records";
-import type {
-  ContractNames,
-  DirectIssueCall,
-} from "#tools/github/issues/contract/types";
+import type { DirectIssueCall } from "#tools/github/issues/contract/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type { Directory } from "#types";
 
 const tool = "pnpm metalbrain planning issue";
@@ -53,10 +51,9 @@ function describeRefusal({
  * @returns The reason to deny the command, or `undefined` to let it run.
  */
 export async function checkGithubCommand(
+  host: Pick<PlanningHost, "git" | "options">,
   command: string,
   cwd: Directory,
-  repositories: () => Promise<ReadonlyMap<string, string>>,
-  contractNames: ContractNames,
   citations: CitationPolicy,
 ): Promise<string | undefined> {
   let calls;
@@ -83,5 +80,5 @@ export async function checkGithubCommand(
     return `${unjudged.label}: the issue contract and word caps judge an issue body, title or comment only when \`${unjudged.judgedForm}\` writes it: write it that way`;
   }
 
-  return checkGithubWrite(command, cwd, repositories, contractNames, citations);
+  return checkGithubWrite(host, command, cwd, citations);
 }

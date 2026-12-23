@@ -1,13 +1,13 @@
 import { resolve } from "node:path";
 
 import { findRegisteredRepository } from "#foundation/references";
-import { readCommit } from "#tools/git";
 import { readOriginRepository } from "#tools/github/issues/api";
 import { resolveLocalCheckout } from "#tools/github/issues/contract/operations/resolveLocalCheckout.ts";
 import type {
   IssueCheckout,
   LinkedCheckout,
 } from "#tools/github/issues/contract/types";
+import type { GitReader } from "#tools/github/issues/host";
 import type { Directory } from "#types";
 
 interface CheckoutRequest {
@@ -40,6 +40,7 @@ function parseCheckout(value: string): CheckoutRequest {
 
 async function resolveCheckout(
   { short, directory, ref, label }: CheckoutRequest,
+  git: GitReader,
   root: Directory,
   registry: ReadonlyMap<string, string>,
 ): Promise<IssueCheckout> {
@@ -50,7 +51,7 @@ async function resolveCheckout(
   let commit: string | undefined;
 
   try {
-    commit = await readCommit(checkout, ref);
+    commit = await git.readCommit(checkout, ref);
   } catch (error) {
     throw new Error(`Cannot read the checkout ${label}`, { cause: error });
   }
@@ -59,7 +60,7 @@ async function resolveCheckout(
     throw new Error(`\`${ref}\` names no commit in ${checkout}`);
   }
 
-  const origin = await readOriginRepository(checkout);
+  const origin = await readOriginRepository(git, checkout);
 
   if (origin?.toLowerCase() !== repository.toLowerCase()) {
     throw new Error(
@@ -71,6 +72,7 @@ async function resolveCheckout(
     repository,
     root: checkout,
     ref,
+    listCommits: () => git.listIssueCommits(checkout, ref),
   };
 }
 
@@ -81,10 +83,12 @@ async function resolveCheckout(
  */
 export async function resolveIssueCheckouts(
   {
+    git,
     root,
     repositories,
     linked = {},
   }: {
+    git: GitReader;
     root: Directory;
     repositories(): Promise<ReadonlyMap<string, string>>;
     linked?: Readonly<Record<string, LinkedCheckout>> | undefined;
@@ -94,7 +98,7 @@ export async function resolveIssueCheckouts(
   const links = Object.entries(linked);
 
   const [local, registry] = await Promise.all([
-    resolveLocalCheckout(root),
+    resolveLocalCheckout(git, root),
     requested.length === 0 && links.length === 0
       ? new Map<string, string>()
       : repositories(),
@@ -102,7 +106,7 @@ export async function resolveIssueCheckouts(
 
   const explicit = await Promise.all(
     requested.map((value) => {
-      return resolveCheckout(parseCheckout(value), root, registry);
+      return resolveCheckout(parseCheckout(value), git, root, registry);
     }),
   );
 
@@ -137,6 +141,7 @@ export async function resolveIssueCheckouts(
             ref: "HEAD",
             label: `${directory} linked to ${short}`,
           },
+          git,
           root,
           registry,
         );

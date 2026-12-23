@@ -1,5 +1,4 @@
 import { renderReference } from "#foundation/references";
-import { listIssueCommits } from "#tools/git";
 import type {
   IssueCheckout,
   IssueLocation,
@@ -19,8 +18,8 @@ export async function listLocalCommits(
   checkouts: readonly IssueCheckout[],
 ): Promise<LocalCommits> {
   const listed = await Promise.all(
-    checkouts.map(async ({ repository, root, ref }) => {
-      const commits = await listIssueCommits(root, ref);
+    checkouts.map(async ({ repository, listCommits }) => {
+      const commits = await listCommits();
 
       return commits.map((commit): LocalCommit => {
         return { ...commit, repository };

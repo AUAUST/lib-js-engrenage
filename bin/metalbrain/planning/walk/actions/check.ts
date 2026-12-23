@@ -9,27 +9,29 @@ import {
   resolveIssueCheckouts,
   resolveIssueReference,
 } from "#tools/github";
+import { loadPlanningHost } from "#tools/metalbrain";
 import { readLinkedCheckouts } from "#tools/pnpm";
 
 export default async function (
   reference: string,
   { depth, checkout }: { depth: number; checkout: readonly string[] },
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const host = await loadPlanningHost(await loadRunConfig());
 
-  const { root } = config.context;
+  const { root } = host.workspace;
 
   const {
-    repositories,
-    contract: contractNames,
-  } = await config.resolve("github");
+    git,
+    options: { contract: contractNames, repositories },
+  } = host;
 
   const [current, registry, checkouts] = await Promise.all([
-    resolveCurrentRepository(root),
+    resolveCurrentRepository(git, root),
     repositories(),
     readLinkedCheckouts(root).then((linked) => {
       return resolveIssueCheckouts(
         {
+          git,
           root,
           repositories,
           linked,

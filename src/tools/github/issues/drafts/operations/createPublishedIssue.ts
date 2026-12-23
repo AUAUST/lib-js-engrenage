@@ -70,9 +70,9 @@ export async function createPublishedIssue(
   publication: Publication,
   draft: PublishedDraft,
 ): Promise<void> {
-  const { config, context, lookup, drafts, numbers } = publication;
+  const { host, context, lookup, drafts, numbers } = publication;
 
-  const { filesystem } = config.context;
+  const { filesystem } = host.workspace;
 
   const { access, target } = draft;
 
@@ -152,7 +152,7 @@ export async function createPublishedIssue(
     );
   }
 
-  await filesystem.flush();
+  await host.settler.settle();
 
   if (access.repository !== context.repository) {
     return;

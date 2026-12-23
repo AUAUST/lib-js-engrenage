@@ -11,12 +11,12 @@ import {
   draftExtension,
   issueDraftsDirectory,
 } from "#tools/github/issues/reads/constants";
-import type { LoadedConfig } from "#project/config";
 import type {
   IssueAudience,
   IssueFinding,
 } from "#tools/github/issues/contract";
 import type { DraftsContext } from "#tools/github/issues/drafts/types";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type { File } from "#types";
 
 function findDraftStem(root: string, file: File) {
@@ -57,13 +57,13 @@ function resolveDraftStem(
  * checks it, once it names one of the project's own drafts directory.
  */
 export async function checkDraftFile(
-  config: LoadedConfig,
+  host: PlanningHost,
   draft: string,
   audience: IssueAudience,
 ): Promise<readonly IssueFinding[]> {
-  const { root, filesystem } = config.context;
+  const { root, filesystem } = host.workspace;
 
-  const context = await resolveDraftsContext(config);
+  const context = await resolveDraftsContext(host);
 
   let stem: string;
 

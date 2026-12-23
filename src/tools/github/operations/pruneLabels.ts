@@ -2,9 +2,11 @@ import { fetchLabelDiff } from "#tools/github/operations/fetchLabelDiff.ts";
 import { refreshGithubSnapshot } from "#tools/github/operations/refreshGithubSnapshot.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GithubClient } from "#tools/github/issues/api";
+import type { PlanningHost } from "#tools/github/issues/host";
 
 export async function pruneLabels(
   config: LoadedConfig,
+  host: PlanningHost,
   client: GithubClient,
 ): Promise<{
   readonly deleted: readonly string[];
@@ -23,7 +25,7 @@ export async function pruneLabels(
     });
   }
 
-  const refreshed = await refreshGithubSnapshot(config, client);
+  const refreshed = await refreshGithubSnapshot(host, client);
 
   return { deleted: diff.extra, refreshed };
 }

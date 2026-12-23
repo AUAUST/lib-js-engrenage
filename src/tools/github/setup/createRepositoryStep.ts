@@ -1,3 +1,4 @@
+import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import { readOriginRepository } from "#tools/github/issues/api";
 import type { Step } from "#project/steps";
 
@@ -13,11 +14,11 @@ export function createRepositoryStep(): Step {
       return (
         published &&
         (await readPackageJson([field])) === undefined &&
-        (await readOriginRepository(context.root)) !== undefined
+        (await readOriginRepository(gitReader, context.root)) !== undefined
       );
     },
     async plan({ context, writePackageJson }) {
-      const repository = await readOriginRepository(context.root);
+      const repository = await readOriginRepository(gitReader, context.root);
 
       if (repository === undefined) {
         return;

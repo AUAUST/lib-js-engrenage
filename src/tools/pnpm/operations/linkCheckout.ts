@@ -8,7 +8,7 @@ import { pathExists, resolve } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { findRegisteredRepository } from "#foundation/references";
-import { readOriginRepository } from "#tools/github";
+import { gitReader, readOriginRepository } from "#tools/github";
 import { linkedOutput, rebuildCommand } from "#tools/pnpm/constants";
 import { pointPackageExecutables } from "#tools/pnpm/operations/pointPackageExecutables.ts";
 import { pointSymlink } from "#tools/pnpm/operations/pointSymlink.ts";
@@ -82,7 +82,7 @@ export async function linkCheckout(
 
   const checkout = await realpath(resolve(root, directory));
 
-  const origin = await readOriginRepository(checkout);
+  const origin = await readOriginRepository(gitReader, checkout);
 
   if (origin?.toLowerCase() !== repository.toLowerCase()) {
     throw new Error(

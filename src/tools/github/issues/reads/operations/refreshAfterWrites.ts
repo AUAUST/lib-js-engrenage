@@ -1,7 +1,7 @@
 import { isSameIssue, type IssueLocation } from "#tools/github/issues/contract";
 import { createIssueCache } from "#tools/github/issues/reads/factories/createIssueCache.ts";
 import { resolveIssueReadContext } from "#tools/github/issues/reads/operations/resolveIssueReadContext.ts";
-import type { LoadedConfig } from "#project/config";
+import type { PlanningHost } from "#tools/github/issues/host";
 import type { IssueWriteRecorder } from "#tools/github/issues/reads/types";
 
 /**
@@ -10,7 +10,7 @@ import type { IssueWriteRecorder } from "#tools/github/issues/reads/types";
  * them after a related issue's write is unverified.
  */
 async function refreshWritten(
-  config: LoadedConfig,
+  host: PlanningHost,
   written: readonly IssueLocation[],
 ): Promise<void> {
   if (written.length === 0) {
@@ -18,7 +18,7 @@ async function refreshWritten(
   }
 
   // @debt resolves a read context and GitHub client of its own, though `comment` and `close` already hold both
-  const cache = createIssueCache(await resolveIssueReadContext(config));
+  const cache = createIssueCache(await resolveIssueReadContext(host));
 
   const listing = await cache.findListing(written);
 
@@ -43,7 +43,7 @@ async function refreshWritten(
  * @throws {AggregateError} When `write` fails and the refresh after it fails too.
  */
 export async function refreshAfterWrites<Result>(
-  config: LoadedConfig,
+  host: PlanningHost,
   write: (wrote: IssueWriteRecorder) => Promise<Result>,
 ): Promise<Result> {
   const written: IssueLocation[] = [];
@@ -58,7 +58,7 @@ export async function refreshAfterWrites<Result>(
     result = await write(wrote);
   } catch (error) {
     try {
-      await refreshWritten(config, written);
+      await refreshWritten(host, written);
     } catch (refreshError) {
       throw new AggregateError(
         [error, refreshError],
@@ -70,7 +70,7 @@ export async function refreshAfterWrites<Result>(
     throw error;
   }
 
-  await refreshWritten(config, written);
+  await refreshWritten(host, written);
 
   return result;
 }
