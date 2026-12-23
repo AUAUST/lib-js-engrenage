@@ -181,6 +181,30 @@ describe("batiment map", () => {
     expect(process.exitCode).toBe(1);
   });
 
+  test("prints a workspace's blocking error its tree does not show", async () => {
+    createProject(
+      '{ src: { strictness: "loose" }, workspaces: { globs: { theme: { name: "{dir}" } } } }',
+      {
+        "theme/.workspace.json": '{ "src": { "dirs": ["app", "lib"], "strictness": "loose" } }',
+        "theme/package.json": '{ "name": "theme" }',
+        "theme/app/feature/index.ts": "",
+        "theme/lib/feature/index.ts": "",
+      },
+    );
+
+    const { messages } = await runDefinition(batiment, "map", "--check");
+
+    expect(messages.filter(({ level }) => level === "error")).toMatchObject([
+      {
+        text: expect.stringContaining(
+          "theme/app/feature and theme/lib/feature hold the same path",
+        ),
+      },
+    ]);
+
+    expect(process.exitCode).toBe(1);
+  });
+
   test("fails the check on two workspaces depending on each other, printing the cycle", async () => {
     createProject(
       '{ src: { strictness: "loose" }, workspaces: { globs: { "{lib,theme}": { name: "{dir}" } } } }',

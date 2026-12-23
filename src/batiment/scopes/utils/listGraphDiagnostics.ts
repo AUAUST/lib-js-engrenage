@@ -54,9 +54,8 @@ export function listGraphDiagnostics(
     }),
   );
 
-  const published = new Set(
-    packages.filter((entry) => entry.published).map(({ scope }) => scope),
-  );
+  const published = packages.filter((entry) => entry.published);
+  const publishedScopes = new Set(map(published, ({ scope }) => scope));
 
   return freeze([
     ...map(findGraphCycles(dependencies), (cycle) => {
@@ -73,18 +72,16 @@ export function listGraphDiagnostics(
         cycle,
       );
     }),
-    ...flatMap(packages, ({ scope, installed }) => {
-      return published.has(scope)
-        ? installed
-            .filter((dependency) => !published.has(dependency))
-            .map((dependency) => {
-              return createDiagnostic(
-                "published-on-private",
-                "published scope depending on an unpublished one",
-                [scope, dependency],
-              );
-            })
-        : [];
+    ...flatMap(published, ({ scope, installed }) => {
+      return installed
+        .filter((dependency) => !publishedScopes.has(dependency))
+        .map((dependency) => {
+          return createDiagnostic(
+            "published-on-private",
+            "published scope depending on an unpublished one",
+            [scope, dependency],
+          );
+        });
     }),
   ]);
 }

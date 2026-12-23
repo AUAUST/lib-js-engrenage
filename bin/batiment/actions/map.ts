@@ -11,8 +11,16 @@ import { values } from "@auaust/toolkit/object";
 
 import { reportStructure } from "#project/structure";
 import { loadRunConfig } from "#tools/extendo";
+import type { StructureDiagnosticCode } from "#batiment/report";
 
 // @debt loads engrenage's config until a split CLI finds its host (BL-efac74)
+
+const printedCodes: ReadonlySet<StructureDiagnosticCode> = new Set([
+  "unclassified",
+  "cardinality",
+  "unreached",
+  "import-cycle",
+] as const);
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
   const { reporter } = getRunContext();
@@ -43,19 +51,10 @@ export default async function ({ check }: { check: boolean }): Promise<void> {
     ),
   );
 
-  const structural = new Set(
-    values(report.facts.structure).flatMap((namespace) => {
-      return namespace?.diagnostics ?? [];
-    }),
-  );
-
   for (const diagnostic of report.diagnostics) {
     if (diagnostic.severity === "warning") {
       reporter.warn(renderStructureDiagnostic(diagnostic));
-    } else if (
-      !structural.has(diagnostic) &&
-      diagnostic.code !== "import-cycle"
-    ) {
+    } else if (!printedCodes.has(diagnostic.code)) {
       reporter.error(renderStructureDiagnostic(diagnostic));
     }
   }

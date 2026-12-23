@@ -225,6 +225,7 @@ taps:
   - {id: FR-4c68c6, at: 2026-12-23T11:31:16Z, note: shell commands refused by hooks}
   - {id: FR-8bd0ad, at: 2026-12-23T11:38:27Z, note: "worker on #743: bare ====== separator"}
   - {id: FR-fd816b, at: 2026-12-23T11:52:49Z, note: sync cannot load a barrel lacking a new util}
+  - {id: FR-8bd0ad, at: 2026-12-23T12:21:18Z, note: "merger on #1334: bare ======= separator"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

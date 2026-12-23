@@ -136,7 +136,7 @@ export async function resolveNamespaceStructure({
     : createMirrorClassifier(tests);
 
   if (tests !== undefined) {
-    diagnostics.push(...listTestsRootDiagnostics(id, tests));
+    diagnostics.push(...listTestsRootDiagnostics(scope, name, tests));
   }
 
   const rootDeclaration = namespaces[namespaceRoot];
