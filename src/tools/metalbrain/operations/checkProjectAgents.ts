@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { map } from "@auaust/toolkit/array";
 
 import { checkAgents, type AgentCheckFinding } from "#metalbrain/runtimes";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
@@ -17,14 +17,12 @@ export async function checkProjectAgents(
   const disabled = claudeSettings === false ? preferred : [];
 
   return [
-    ...flatMap(disabled, (agent): AgentCheckFinding[] => {
-      return [
-        {
-          agent,
-          status: "disabled",
-          message: `${agent} hook synchronization is disabled in engrenage config`,
-        },
-      ];
+    ...map(disabled, (agent): AgentCheckFinding => {
+      return {
+        agent,
+        status: "disabled",
+        message: `${agent} hook synchronization is disabled in engrenage config`,
+      };
     }),
     ...(await checkAgents({
       ...(await loadAgentInputs(config)),

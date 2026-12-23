@@ -2165,3 +2165,13 @@ entries:
     tried: editing a test while the gate ran in the background
     stopped: gate refused its result as files changed; reran it whole, 3 minutes
     created: 2026-12-23T03:39:56Z
+  - id: FR-3723a9
+    subject: planning issue check word cap on Decisions entries
+    tried: a Decisions entry holding its premise and dropped alternative
+    stopped: refused over 40 words, a cap the issue-drafts rule does not list; split it into two entries
+    created: 2026-12-23T04:00:10Z
+  - id: FR-a62913
+    subject: zsh ${=VAR} word splitting in agent commands
+    tried: pass a file list held in a variable to eslint:fix
+    stopped: command hook parser refuses the expansion as invalid shell; listed the files literally
+    created: 2026-12-23T04:09:05Z

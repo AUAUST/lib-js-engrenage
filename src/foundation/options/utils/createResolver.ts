@@ -221,6 +221,24 @@ export function createResolver<
     waits.set(dependent.key, dependencies);
   }
 
+  // @debt sections and refusals receive the open `Resolver<Context>`, not `Resolver<Context, Sections>`: a generic `Sections` is not assignable to `Section.resolve`'s open resolver, so key reads inside sections are untyped
+  function createReader(
+    resolve: (key: string) => Promise<unknown>,
+  ): Resolver<Context> {
+    const reader: Resolver<Context> = {
+      context,
+      resolve,
+      input(key) {
+        return readKeyInput(key, reader);
+      },
+      origin(key, path, item) {
+        return readKeyOrigin(key, path, reader, item);
+      },
+    };
+
+    return reader;
+  }
+
   async function compute(
     key: string,
     trail: readonly string[],
@@ -233,25 +251,7 @@ export function createResolver<
       return value;
     }
 
-    // @debt sections and refusals receive the open `Resolver<Context>`, not `Resolver<Context, Sections>`: a generic `Sections` is not assignable to `Section.resolve`'s open resolver, so key reads inside sections are untyped
-    function input(dependency: string): Promise<unknown> {
-      return readKeyInput(dependency, config);
-    }
-
-    function origin(
-      dependency: string,
-      path: OptionPath,
-      item?: string,
-    ): Promise<ValueOrigin> {
-      return readKeyOrigin(dependency, path, config, item);
-    }
-
-    const config: Resolver<Context> = {
-      context,
-      resolve,
-      input,
-      origin,
-    };
+    const config = createReader(resolve);
 
     const chain: Chain<Context> = {
       key,
@@ -429,29 +429,12 @@ export function createResolver<
     return value;
   }
 
-  function readValueInput(key: string): Promise<unknown> {
-    return readKeyInput(key, reader);
-  }
-
-  function origin(
-    key: string,
-    path: OptionPath,
-    item?: string,
-  ): Promise<ValueOrigin> {
-    return readKeyOrigin(key, path, reader, item);
-  }
-
   function forget() {
     memos.clear();
     waits.clear();
   }
 
-  const reader: Resolver<Context> = {
-    context,
-    resolve: readValue,
-    input: readValueInput,
-    origin,
-  };
+  const reader = createReader(readValue);
 
   function resolve<Key extends keyof Sections & string>(
     key: Key,
@@ -461,10 +444,8 @@ export function createResolver<
   }
 
   return {
-    context,
+    ...reader,
     resolve,
-    input: readValueInput,
-    origin,
     validate: validateKeys,
     forget,
   };

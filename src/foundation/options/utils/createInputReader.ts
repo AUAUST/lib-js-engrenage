@@ -3,6 +3,7 @@ import { getOwn } from "@auaust/toolkit/object";
 import { replaced } from "#foundation/options/constants";
 import { markLayered } from "#foundation/options/utils/markLayered.ts";
 import { mergeLayers } from "#foundation/options/utils/mergeLayers.ts";
+import { renderOptionPath } from "#foundation/options/utils/renderOptionPath.ts";
 import { traceOrigin } from "#foundation/options/utils/traceOrigin.ts";
 import { validate } from "#foundation/options/utils/validate.ts";
 import type { InputReader, Resolver } from "#foundation/options/apis";
@@ -146,7 +147,7 @@ export function createInputReader<Context>(
 
     if (under !== name) {
       throw new Error(
-        `Option path "${path.join(".")}" is not under input "${name}"`,
+        `Option path "${renderOptionPath(path)}" is not under input "${name}"`,
       );
     }
 

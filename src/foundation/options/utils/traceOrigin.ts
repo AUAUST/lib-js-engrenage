@@ -88,20 +88,16 @@ export function traceOrigin(
     return highest.origin;
   }
 
-  const objects = takeObjects(set, ({ value }) => value);
+  const objects = set.slice(0, takeObjects(set, ({ value }) => value).length);
   const [head, ...rest] = path;
 
   if (head === undefined) {
-    const setting = set.slice(0, objects.length).find(({ value }) => {
-      return sets(value);
-    });
-
-    return setting?.origin ?? undeclared;
+    return objects.find(({ value }) => sets(value))?.origin ?? undeclared;
   }
 
   return traceOrigin(
     getMemberMerge(merge, head) ?? replaced,
-    set.slice(0, objects.length).map(({ value, origin }) => {
+    objects.map(({ value, origin }) => {
       return {
         value: isPlainObject(value) ? getOwn(value, head) : undefined,
         origin,
