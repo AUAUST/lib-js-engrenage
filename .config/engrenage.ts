@@ -164,6 +164,7 @@ export default defineConfig({
         "src/project/environments/types/ToolingInput.ts",
         "src/project/format/types/FormatInput.ts",
         "src/project/presets/types/TraitsInput.ts",
+        "src/project/config/types/BuiltinExtensionName.ts",
         "src/project/structure/types/StructureInput.ts",
         "src/project/tsconfig/types/TypescriptInput.ts",
         "src/project/workspaces/types/WorkspacesInput.ts",

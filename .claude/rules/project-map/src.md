@@ -87,8 +87,6 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ tsconfig  Compose TypeScript project configurations.
 │  └─ workspaces  Resolve workspace groups and their projects.
 ├─ tools/  #tools/…  One domain per external tool, holding its adapters.
-│  ├─ agents{claude}  Holds the Claude runtime registration until it joins `tools/metalbrain/claude`.
-│  │  └─ claude  The Claude runtime: its constants and headless dispatch.
 │  ├─ changesets*{changelog* migrations}  Configure release versioning and changelogs.
 │  │  ├─ changelog*  Engrenage's changelog format: render changesets' release lines in it and parse the changeset summaries and changelogs written in it.
 │  │  └─ migrations  List the migration notes between two versions of a package from its installed changelog, and show engrenage's after sync upgrades it.
@@ -101,7 +99,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ jscpd  Detect duplicate code.
 │  ├─ lefthook  Configure local Git hooks.
 │  ├─ metalbrain*{claude* planning}  Engrenage's wrapper around metalbrain: the agents config section, init steps, sync targets and the host checks agent hooks call.  [debt: Wraps metalbrain beyond the agent setup engrenage syncs, such as the host checks agent hooks call, only because metalbrain lives here by an earlier decision outside engrenage's Compass.]
-│  │  ├─ claude*  Engrenage's Claude glue: Claude's init steps and settings sync.
+│  │  ├─ claude*  Engrenage's Claude glue: its runtime, headless dispatch included, init steps and settings sync.
 │  │  └─ planning  Engrenage's planning glue: the GitHub snapshot it owns, the planning sheet and the skills gated on `github.planning`.
 │  ├─ pnpm*  Configure package management and dependency policies.
 │  ├─ prettier*  Configure code formatting.

@@ -2365,3 +2365,8 @@ entries:
     tried: sync after moving a module
     stopped: records failed on the stale site; ran backlog relocate
     created: 2026-12-23T16:44:03Z
+  - id: FR-d2889f
+    subject: engrenage sync after hand-moving a module
+    tried: sync after adding a constants module and deleting a barrelled one
+    stopped: the missing alias, then the stale barrel line, broke loading; edited package.json and the barrel by hand
+    created: 2026-12-23T18:00:40Z

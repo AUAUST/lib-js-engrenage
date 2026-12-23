@@ -113,6 +113,7 @@ agents:
     - BL-279ef3
     - BL-552da1
     - BL-09cb2f
+    - BL-bacc0a
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:

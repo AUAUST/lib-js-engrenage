@@ -1,5 +1,6 @@
 import { pathToFileURL } from "node:url";
 
+import { map } from "@auaust/toolkit/array";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
@@ -7,6 +8,7 @@ import { findInstalledManifest } from "#foundation/data";
 import { resolve } from "#foundation/filesystem";
 import { describeThrown } from "#foundation/thrown";
 import { loadPackageContributions } from "#nexus/extensions";
+import { packageNamePattern } from "#project/config/constants";
 import type { Extension } from "#project/config/types";
 import type { Directory, PackageName } from "#types";
 
@@ -23,6 +25,7 @@ export async function loadPackageExtension(
     root,
     source,
     extensions,
+    statement,
   }: {
     root: Directory;
     /**
@@ -30,13 +33,23 @@ export async function loadPackageExtension(
      */
     source: string;
     extensions: readonly Extension[];
+    /**
+     * Where the config states what it takes of the package, if it does.
+     */
+    statement: string | undefined;
   },
 ): Promise<Extension> {
-  const manifest = findInstalledManifest(root, name);
+  const manifest = packageNamePattern.test(name)
+    ? findInstalledManifest(root, name)
+    : undefined;
 
   if (manifest === undefined) {
+    const names = map(extensions, (extension) => extension.name);
+
     throw new Error(
-      `Package "${name}", listed in the extensions of ${source}, is not installed`,
+      statement === undefined
+        ? `Package "${name}", listed in the extensions of ${source}, is not installed`
+        : `${statement} in ${source} names neither a registered extension nor an installed package; registered extensions: ${names.join(", ")}`,
     );
   }
 

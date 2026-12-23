@@ -4,6 +4,7 @@ import { isMethod, isObject, isPromise } from "@auaust/toolkit";
 import { assemble } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
+import { chooseContributions } from "#nexus/extensions/utils/chooseContributions.ts";
 import { createRegistry } from "#nexus/extensions/utils/createRegistry.ts";
 import { orderListSlot } from "#nexus/extensions/utils/orderListSlot.ts";
 import type { Registry } from "#nexus/extensions/apis";
@@ -15,6 +16,7 @@ import type {
   KindOf,
   OwnedDeclaration,
   SlotDeclaration,
+  StatedChoice,
 } from "#nexus/extensions/types";
 
 type Owned = Readonly<Record<string, Readonly<Record<string, unknown>>>>;
@@ -46,18 +48,28 @@ export function collectExtensions<
   Extension extends ExtensionShape,
   Scope = unknown,
 >(
-  extensions: readonly Extension[],
+  listed: readonly Extension[],
   {
     slotKind,
+    choices = new Map(),
     matches = (read, produced) => read === produced,
     ...activation
   }: {
     slotKind: KindOf<Extension>;
+    /**
+     * What the project takes of each extension, by name; `*` serves those silent.
+     */
+    choices?: ReadonlyMap<string, StatedChoice>;
     isActive(extension: Extension, scope: Scope): boolean | Promise<boolean>;
     explainInactive?(extension: Extension): string | undefined;
     matches?(read: string, produced: string): boolean;
   },
 ): Registry<Extension, Scope> {
+  const { extensions, leftOut } = chooseContributions(listed, {
+    choices,
+    slotKind,
+  });
+
   const findings: string[] = [];
   const names = new Set<string>();
 
@@ -197,6 +209,7 @@ export function collectExtensions<
       extensions,
       kinds,
       slots: orders,
+      leftOut,
     },
     activation,
   );

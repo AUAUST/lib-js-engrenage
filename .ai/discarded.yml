@@ -1246,3 +1246,8 @@ entries:
     need: know which documents a role always reads (#1317)
     reason: cannot name path rules no text links, and extends the marker language typed sections replace; entry field instead
     created: 2026-12-23T01:01:06Z
+  - id: DS-67a316
+    subject: typeof builtins for built-in extension names
+    need: type library names in the extensions option
+    reason: the option type then references itself through the builtins; generated the union in codegen config instead
+    created: 2026-12-23T18:00:43Z

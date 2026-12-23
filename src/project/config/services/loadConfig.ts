@@ -56,7 +56,12 @@ async function createConfig(
 
   const source = file ?? root;
 
-  const listed = readExtensions(input, source);
+  const builtins = listBuiltinExtensions();
+
+  const { extensions: listed, choices } = readExtensions(input, {
+    source,
+    builtins,
+  });
 
   const extensions = flatMap(listed, (option) => {
     return isString(option) ? [] : [option];
@@ -64,7 +69,7 @@ async function createConfig(
 
   await checkCompatibility(extensions);
 
-  const registered = [...listBuiltinExtensions(), ...extensions];
+  const registered = [...builtins, ...extensions];
 
   const packages = new Map<PackageName, Extension>();
 
@@ -75,6 +80,7 @@ async function createConfig(
         root,
         source,
         extensions: registered,
+        statement: choices.get(name)?.statement,
       }),
     );
   }

@@ -25,7 +25,7 @@ import type { File } from "#types";
  * files, and contributes the `@compass` filler.
  */
 export default {
-  name: "tools/metalbrain",
+  name: "@auaust/metalbrain",
   owns: {
     slots: {
       "agents.runtimes": {

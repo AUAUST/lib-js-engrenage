@@ -39,11 +39,21 @@ export interface Registry<Extension extends ExtensionShape, Scope = unknown> {
     kind: Kind,
   ): readonly OwnedDeclaration<Extension, DeclarationOf<Extension, Kind>>[];
   /**
-   * Every contribution to `slot`, in the slot's order, active or not.
+   * Every contribution to `slot` the project takes, in the slot's order,
+   * active or not.
    *
    * @throws When `slot` is unknown.
    */
   registered<Slot extends SlotOf<Extension>>(
+    slot: Slot,
+  ): readonly Contribution<Extension, EntryOf<Extension, Slot>>[];
+  /**
+   * The contributions to `slot` the project's choices leave out, in registration
+   * order, active or not, unvalidated.
+   *
+   * @throws When `slot` is unknown.
+   */
+  leftOut<Slot extends SlotOf<Extension>>(
     slot: Slot,
   ): readonly Contribution<Extension, EntryOf<Extension, Slot>>[];
   /**
@@ -63,9 +73,9 @@ export interface Registry<Extension extends ExtensionShape, Scope = unknown> {
    * The entry named `name` in the bucket `slot`, contributed by an extension
    * active in `scope`.
    *
-   * @throws When `slot` is unknown or not a bucket, no entry has that
-   * name, its extension is inactive, or an active contributor requires an
-   * inactive extension.
+   * @throws When `slot` is unknown or not a bucket, no entry has that name or the
+   * project leaves it out, its extension is inactive, or an active contributor
+   * requires an inactive extension.
    */
   select<Slot extends SlotOf<Extension>>(
     slot: Slot,

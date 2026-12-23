@@ -73,15 +73,37 @@ describe("defineConfig", () => {
     });
 
     defineConfig({
+      // @ts-expect-error: entry of the wrong shape
       extensions: [
         {
           name: "test",
           contributes: {
-            // @ts-expect-error: entry of the wrong shape
             "test.entries": [{ title: "entry" }],
           },
         },
       ],
+    });
+  });
+
+  test("types the slots of a library choice", () => {
+    expectTypeOf(defineConfig).toBeCallableWith({
+      extensions: {
+        "tools/eslint": {
+          "test.entries": { entry: false },
+          "*": true,
+        },
+        "@fixtures/library": false,
+        "*": {
+          "test.entries": false,
+        },
+      },
+    });
+
+    defineConfig({
+      extensions: {
+        // @ts-expect-error: a slot no extension declares
+        "tools/eslint": { "test.entry": false },
+      },
     });
   });
 

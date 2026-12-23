@@ -69,7 +69,14 @@ export function createProjectConfig({
 }): LoadedConfig {
   const source = configFile ?? root;
 
-  const extensions = map(readExtensions(raw, source), (listed): Extension => {
+  const builtins = listBuiltinExtensions();
+
+  const { extensions: listedOptions, choices } = readExtensions(raw, {
+    source,
+    builtins,
+  });
+
+  const listedExtensions = map(listedOptions, (listed): Extension => {
     if (!isString(listed)) {
       return listed;
     }
@@ -85,17 +92,17 @@ export function createProjectConfig({
     return loaded;
   });
 
-  const registry = collectExtensions<Extension, ConfigResolver>(
-    [...listBuiltinExtensions(), ...extensions],
-    {
-      slotKind: "slots",
-      isActive: isExtensionActive,
-      explainInactive,
-      matches(read, produced): boolean {
-        return produced === read || produced.startsWith(`${read}#`);
-      },
+  const extensions = [...builtins, ...listedExtensions];
+
+  const registry = collectExtensions<Extension, ConfigResolver>(extensions, {
+    choices,
+    slotKind: "slots",
+    isActive: isExtensionActive,
+    explainInactive,
+    matches(read, produced): boolean {
+      return produced === read || produced.startsWith(`${read}#`);
     },
-  );
+  });
 
   const languages = collectLanguages([
     typescriptExtension,
@@ -108,7 +115,7 @@ export function createProjectConfig({
 
   checkDirectiveNames(registry);
 
-  checkPresetActivations(registry);
+  checkPresetActivations(extensions);
 
   async function refuse(
     key: string,

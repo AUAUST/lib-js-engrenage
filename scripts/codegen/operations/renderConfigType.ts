@@ -10,7 +10,7 @@ import { map } from "@auaust/toolkit/array";
 import { mapValues } from "@auaust/toolkit/object";
 
 import { globsSchema } from "#foundation/options";
-import { extensionOptionSchema } from "#project/config";
+import { extensionsOptionSchema } from "#project/config";
 import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.ts";
 import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema.ts";
 import { isListAdjustmentSchema } from "#scripts/codegen/utils/isListAdjustmentSchema.ts";
@@ -174,8 +174,8 @@ function overrideSchema(
   }: Pick<OverrideSchemaContext, "valibotSchema" | "jsonSchema">,
   types: ReadonlyMap<unknown, string>,
 ) {
-  if (valibotSchema === extensionOptionSchema) {
-    return withType({}, "ExtensionOption");
+  if (valibotSchema === extensionsOptionSchema) {
+    return withType({}, "ExtensionsOption");
   }
 
   const tsType = resolveType(valibotSchema, types);
@@ -248,8 +248,8 @@ export async function renderConfigType({
       typeMode: "input",
       overrideSchema: createOverride(names, types),
       overrideRef({ valibotSchema }) {
-        if (valibotSchema === extensionOptionSchema) {
-          return `${namedReference}ExtensionOption`;
+        if (valibotSchema === extensionsOptionSchema) {
+          return `${namedReference}ExtensionsOption`;
         }
 
         const referenced = names.get(getCoreConfigSchema(valibotSchema));

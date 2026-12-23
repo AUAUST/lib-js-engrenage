@@ -9,7 +9,7 @@ Analysers read, match and investigate; you, the main session, decide and write. 
 
 Write only backlog entries and categories, agent-log entries, `.ai/scratchpad.md`, new `@debt` markers, and a configuration value or trivial edit a note explicitly asks for; anything more, GitHub actions included, stays in an entry you report.
 
-<!-- @extension tools/metalbrain/planning -->
+<!-- @extension @auaust/metalbrain/planning -->
 
 Stage 0 also loads `.ai/issues/` and the open-issue index (`.claude/rules/issue-drafts.md` › Filing) into a temporary file every brief names; an open issue covering a note, group or subject counts as its entry.
 
@@ -38,7 +38,7 @@ Read beyond the stage-0 files only what a report points to, and check each findi
 3. **Logs.** Rename variant entries to the report's name with their log's `update`. Turn each subject `stats` flags as recurring in the `friction` or `missing` log into a backlog entry, or extend the one tracking it; report recurring discarded and instruction-lapse subjects without filing work.
 4. **Triage.** Dispatch the triage analyser. Apply only what it found; keep as a question what it could not settle, with its findings.
 
-<!-- @extension tools/metalbrain/planning -->
+<!-- @extension @auaust/metalbrain/planning -->
 
 5. **Overlaps.** The triage analyser also finds duplicates, overlaps, misplaced parents and issues the pushed default branch satisfies, grepping the issue file for cited paths and names.
 6. **File**, under the issue-drafts rule where the git rule allows GitHub writes, a draft for each entry needing no further decision, for the target repository's maintainers; report work needing several ordered tasks as needing planning. Stage-5 findings become draft edits: `state: completed` only when **Done when** holds on `origin/<default branch>`, `duplicate` linking the duplicate, parent moves through `subIssues`.
@@ -55,7 +55,7 @@ Debt: +<n> entries, <n> merged · Logs: <log> <subject> ×<n> → <ref>
 Open: <questions, and what remains with the kind of work it needs, or "none">
 ```
 
-<!-- @extension tools/metalbrain/planning -->
+<!-- @extension @auaust/metalbrain/planning -->
 
 Add `Issues: published <refs> · closed <refs> · overlap <ref>≈<ref>` before `Open`, in place of reporting claimed issues' diffs before publishing and of the diffs `publish` prints.
 

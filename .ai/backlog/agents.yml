@@ -387,3 +387,11 @@ entries:
     why: It writes the whole file where SKILL.md, rules and agents get only their block and frontmatter synced
     want: Text outside the block survives
     created: 2026-12-23T10:57:31Z
+  - id: BL-bacc0a
+    title: An @extension directive naming an unregistered extension drops its block silently
+    sites:
+      - data/metalbrain/rules/git.md
+    want: Sync fails, naming the directive and the registered extensions
+    leads:
+      - "After renaming the planning extension, sync removed 73 instruction lines and lowered word caps without an error (worker on #1350, 2026-12-23)."
+    created: 2026-12-23T18:00:55Z

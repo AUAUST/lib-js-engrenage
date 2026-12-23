@@ -2,7 +2,7 @@ import { boolean } from "valibot";
 import { describe, expect, test } from "vitest";
 
 import { map, toSorted } from "@auaust/toolkit/array";
-import { values } from "@auaust/toolkit/object";
+import { keys } from "@auaust/toolkit/object";
 
 import { declare, declareSection, type Resolver } from "#foundation/options";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
@@ -124,13 +124,17 @@ describe("createProjectConfig", () => {
     expect(await config.resolve("packageName")).toBe("after");
   });
 
-  test("registers the built-ins ordered by name, whatever their module order", () => {
+  test("registers the built-ins in the order of their export names", () => {
     const names = map(
       createConfig({}).context.registry.extensions,
       ({ name }) => name,
     );
 
-    expect(names).toEqual(toSorted(map(values(builtins), ({ name }) => name)));
+    const ordered = map(toSorted(keys(builtins)), (exported) => {
+      return builtins[exported].name;
+    });
+
+    expect(names).toEqual(ordered);
   });
 
   test("collects nested extension lists flattened in listed order", () => {
@@ -143,6 +147,89 @@ describe("createProjectConfig", () => {
     }).context.registry.extensions.slice(-3);
 
     expect(listed).toEqual([a, b, c]);
+  });
+
+  test("steers built-ins and listed extensions from the top-level map and from maps in lists", () => {
+    const builtin = createConfig({
+      extensions: {
+        "tools/vscode": { "sync.targets": false },
+      },
+    }).context.registry;
+
+    expect(
+      builtin
+        .registered("sync.targets")
+        .filter(({ extension }) => extension.name === "tools/vscode"),
+    ).toEqual([]);
+
+    expect(builtin.get("keys", "vscode")).toBeDefined();
+
+    const listed = createConfig({
+      extensions: [
+        [
+          {
+            "external-fixture": {
+              "docs.tags": { left: false },
+            },
+          },
+        ],
+        {
+          name: "external-fixture",
+          contributes: {
+            "docs.tags": [
+              { name: "left", load: () => Promise.resolve(() => []) },
+              { name: "kept", load: () => Promise.resolve(() => []) },
+            ],
+          },
+        },
+      ],
+    }).context.registry;
+
+    expect(
+      listed
+        .registered("docs.tags")
+        .filter(({ extension }) => extension.name === "external-fixture")
+        .map(({ entry }) => entry.name),
+    ).toEqual(["kept"]);
+  });
+
+  test("keeps an extension activating on a preset the project leaves out", () => {
+    expect(() => {
+      return createConfig({
+        extensions: {
+          "tools/shopify/theme": { presets: false },
+        },
+      });
+    }).not.toThrow();
+  });
+
+  test("rejects two maps stating one library, naming both", () => {
+    expect(() => {
+      return createConfig({
+        extensions: [
+          {
+            "tools/eslint": false,
+          },
+          [
+            {
+              "tools/eslint": { "gate.steps": true },
+            },
+          ],
+        ],
+      });
+    }).toThrow(
+      'extensions[0]["tools/eslint"] and extensions[1][0]["tools/eslint"] both state what to take of "tools/eslint"',
+    );
+  });
+
+  test("rejects a choice that is neither a flag nor a map, naming its path", () => {
+    expect(() => {
+      return createConfig({
+        extensions: {
+          "tools/eslint": { "gate.steps": "none" },
+        },
+      });
+    }).toThrow(/Invalid extensions config[\s\S]*tools\/eslint\.gate\.steps/u);
   });
 
   test("rejects an extension listed twice", () => {

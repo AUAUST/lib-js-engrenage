@@ -1,3 +1,0 @@
-{
-  "purpose": "Holds the Claude runtime registration until it joins `tools/metalbrain/claude`."
-}

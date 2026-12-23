@@ -8,7 +8,7 @@ import { fakeExecutables } from "@auaust/extendo/testing";
 import { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
 import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { dispatchClaudeAgent } from "#tools/agents/claude/adapters/dispatchClaudeAgent.ts";
+import { dispatchClaudeAgent } from "#tools/metalbrain/claude/adapters/dispatchClaudeAgent.ts";
 import { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
 import { removePnpmRunEnvironment } from "#tools/pnpm";
 

@@ -21,6 +21,7 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
     extensions,
     kinds,
     slots,
+    leftOut: excluded,
   }: {
     extensions: readonly Extension[];
     kinds: ReadonlyMap<
@@ -34,6 +35,10 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
         readonly policy: "list" | "bucket" | "hook";
         readonly order: readonly Contribution<Extension, EntryShape>[];
       }
+    >;
+    leftOut: ReadonlyMap<
+      string,
+      readonly Contribution<Extension, EntryShape>[]
     >;
   },
   {
@@ -193,6 +198,21 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
     );
   }
 
+  function leftOut<Slot extends SlotOf<Extension>>(
+    slot: Slot,
+  ): readonly Contribution<Extension, EntryOf<Extension, Slot>>[] {
+    slotRecord(slot);
+
+    const contributed = excluded.get(slot) ?? [];
+
+    return freeze(
+      contributed as readonly Contribution<
+        Extension,
+        EntryOf<Extension, Slot>
+      >[],
+    );
+  }
+
   async function contributions<Slot extends SlotOf<Extension>>(
     slot: Slot,
     scope: Scope,
@@ -216,6 +236,14 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
       ?.order.find(({ entry }) => entry.name === name);
 
     if (selected === undefined) {
+      const refused = leftOut(slot).find(({ entry }) => entry.name === name);
+
+      if (refused !== undefined) {
+        throw new Error(
+          `Entry "${name}" of slot "${slot}" belongs to ${refused.extension.name}, of which the project leaves it out`,
+        );
+      }
+
       const active = order.map(({ entry }) => entry.name);
 
       throw new Error(
@@ -260,6 +288,7 @@ export function createRegistry<Extension extends ExtensionShape, Scope>(
     get,
     list,
     registered,
+    leftOut,
     contributions,
     select,
     emit,

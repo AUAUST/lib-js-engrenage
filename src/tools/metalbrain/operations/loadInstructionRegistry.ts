@@ -1,3 +1,4 @@
+import { flatMap } from "@auaust/toolkit/array";
 import { cache } from "@auaust/toolkit/function";
 
 import {
@@ -21,33 +22,52 @@ async function buildRegistry(
 
   const registered = registry.registered("agents.instructions");
 
-  return createInstructionRegistry({
-    facts,
-    contributions: registered.flatMap(({ entry, extension }) => {
-      const active = activeExtensions.has(extension);
+  const refused = flatMap(
+    registry.leftOut("agents.instructions"),
+    ({ entry, extension: { root } }) => {
+      return root === undefined
+        ? []
+        : [
+            {
+              entry,
+              origin: root,
+              active: false,
+            },
+          ];
+    },
+  );
 
-      if (extension.root === undefined) {
-        if (!active) {
-          return [];
-        }
+  const taken = flatMap(registered, ({ entry, extension }) => {
+    const active = activeExtensions.has(extension);
 
-        throw new Error(
-          `${extension.name} contributes the agent ${entry.kind} "${entry.name}" but declares no root shipping its body`,
-        );
+    if (extension.root === undefined) {
+      if (!active) {
+        return [];
       }
 
-      return {
+      throw new Error(
+        `${extension.name} contributes the agent ${entry.kind} "${entry.name}" but declares no root shipping its body`,
+      );
+    }
+
+    return [
+      {
         entry,
         origin: extension.root,
         active,
-      };
-    }),
+      },
+    ];
+  });
+
+  return createInstructionRegistry({
+    facts,
+    contributions: [...taken, ...refused],
   });
 }
 
 /**
  * The instruction registry of a loaded config, built once from metalbrain's
  * built-in entries and the `agents.instructions` contributions of its extensions,
- * each shipped under its extension's root and inactive with it.
+ * each shipped under its extension's root and inactive with it or once left out.
  */
 export const loadInstructionRegistry = cache(buildRegistry);

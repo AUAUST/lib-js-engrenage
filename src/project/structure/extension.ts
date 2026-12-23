@@ -11,7 +11,7 @@ import type { Extension } from "#project/config";
  * `programs` and `mirror` layouts.
  */
 export default {
-  name: "project/structure",
+  name: "@auaust/batiment",
   owns: {
     slots: {
       layouts: { entry: layoutEntry, cardinality: "one" },

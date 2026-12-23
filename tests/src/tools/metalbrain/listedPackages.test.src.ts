@@ -81,6 +81,21 @@ async function unlist(project: ReturnType<typeof createProject>) {
 }
 
 describe("listed packages", () => {
+  test("lists the installed package a map names, taking what it states", async () => {
+    const project = createProject({
+      extensions: `{ "${name}": { "agents.instructions": { "skill/guide": false } } }`,
+    });
+
+    const { registry } = (await loadConfig(project.root)).context;
+
+    const names = registry
+      .registered("agents.instructions")
+      .filter(({ extension }) => extension.name === name)
+      .map(({ entry }) => entry.name);
+
+    expect(names).toEqual(["subject", "guide-agent"]);
+  });
+
   test.each([
     ["package", JSON.stringify(name)],
     ["extension", extension],
@@ -184,6 +199,21 @@ describe("listed packages", () => {
     expect(project.read("AGENTS.md")).toBe("");
   });
 
+  test("lists the installed package a map names, taking what it states", async () => {
+    const project = createProject({
+      extensions: `{ "${name}": { "agents.instructions": { "skill/guide": false } } }`,
+    });
+
+    const { registry } = (await loadConfig(project.root)).context;
+
+    const names = registry
+      .registered("agents.instructions")
+      .filter(({ extension }) => extension.name === name)
+      .map(({ entry }) => entry.name);
+
+    expect(names).toEqual(["subject", "guide-agent"]);
+  });
+
   test.each([
     [
       "an entry holding a function",
@@ -226,6 +256,13 @@ describe("listed packages", () => {
         extensions: '"@fixtures/absent"',
       },
       /"@fixtures\/absent".* is not installed/,
+    ],
+    [
+      "a choice naming neither an extension nor an installed package",
+      {
+        extensions: '{ "tools/eslnt": false }',
+      },
+      /extensions\[0\]\["tools\/eslnt"\] in .* names neither a registered extension nor an installed package; registered extensions: .*tools\/eslint/,
     ],
     [
       "a package listed beside an extension of its name",

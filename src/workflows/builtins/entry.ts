@@ -16,7 +16,6 @@ export { default as projectStructure } from "#project/structure/extension";
 export { default as projectSync } from "#project/sync/extension";
 export { default as projectTsconfig } from "#project/tsconfig/extension";
 export { default as projectWorkspaces } from "#project/workspaces/extension";
-export { default as toolsAgentsClaude } from "#tools/agents/claude/extension";
 export { default as toolsChangesets } from "#tools/changesets/extension";
 export { default as toolsChangesetsMigrations } from "#tools/changesets/migrations/extension";
 export { default as toolsEslint } from "#tools/eslint/extension";

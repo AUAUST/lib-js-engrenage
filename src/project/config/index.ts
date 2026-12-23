@@ -34,7 +34,6 @@ export { checkPresetActivations } from "#project/config/utils/checkPresetActivat
 export { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
 export { createResourceIgnores } from "#project/config/utils/createResourceIgnores.ts";
 export { explainInactive } from "#project/config/utils/explainInactive.ts";
-export { flattenExtensions } from "#project/config/utils/flattenExtensions.ts";
 export { isDeclaration } from "#project/config/utils/isDeclaration.ts";
 export { isDefinition } from "#project/config/utils/isDefinition.ts";
 export { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";
@@ -60,7 +59,9 @@ export { resourcesSection } from "#project/config/config/sections/resourcesSecti
 // @end
 
 // @barrel config/schemas
+export { extensionChoicesSchema } from "#project/config/config/schemas/extensionChoicesSchema.ts";
 export { extensionOptionSchema } from "#project/config/config/schemas/extensionOptionSchema.ts";
 export { extensionSchema } from "#project/config/config/schemas/extensionSchema.ts";
+export { extensionsOptionSchema } from "#project/config/config/schemas/extensionsOptionSchema.ts";
 export { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
 // @end

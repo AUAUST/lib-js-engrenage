@@ -9,7 +9,7 @@ import type { Extension, FileLocation } from "#project/config";
  * planning's instructions while `github.planning` is `true`.
  */
 export default {
-  name: "tools/metalbrain/planning",
+  name: "@auaust/metalbrain/planning",
   when: {
     config: "github.planning",
   },

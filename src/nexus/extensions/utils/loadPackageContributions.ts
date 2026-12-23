@@ -5,13 +5,11 @@ import {
   isPlainObject,
   isString,
 } from "@auaust/toolkit";
-import { entries, getOwn } from "@auaust/toolkit/object";
+import { flatMap } from "@auaust/toolkit/array";
+import { entries } from "@auaust/toolkit/object";
 
-import type {
-  EntryShape,
-  ExtensionShape,
-  SlotDeclaration,
-} from "#nexus/extensions/types";
+import { listSlotDeclarations } from "#nexus/extensions/utils/listSlotDeclarations.ts";
+import type { EntryShape, ExtensionShape } from "#nexus/extensions/types";
 
 function findNonData(value: unknown, path = ""): string | undefined {
   if (value == null || isString(value) || isBoolean(value) || isNumber(value)) {
@@ -91,20 +89,14 @@ export async function loadPackageContributions(
     load(path: string): Promise<{ readonly payload: unknown } | undefined>;
   },
 ): Promise<Readonly<Record<string, readonly EntryShape[]>>> {
-  // @debt `ExtensionShape` types `owns` as `object`, so its slot declarations are read through a cast
-  const opened = extensions.flatMap(({ owns = {} }) => {
-    const slots = (
-      (getOwn(owns, slotKind) ?? {}) as Readonly<
-        Record<string, SlotDeclaration>
-      >
-    );
-
-    return entries(slots).flatMap(([slot, declaration]) => {
+  const opened = flatMap(
+    listSlotDeclarations(extensions, slotKind),
+    ([slot, declaration]) => {
       return "packages" in declaration && declaration.packages !== undefined
-        ? { slot, ...declaration.packages }
+        ? [{ slot, ...declaration.packages }]
         : [];
-    });
-  });
+    },
+  );
 
   const sources = Map.groupBy(opened, ({ path }) => path);
 

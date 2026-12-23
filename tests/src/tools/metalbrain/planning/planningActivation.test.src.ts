@@ -102,6 +102,27 @@ describe("GitHub planning activation", () => {
     ).toEqual(off);
   });
 
+  test("leaves out a skill the project refuses, with the agent sharing its body", async () => {
+    const described = await describePlanning(
+      createConfig({
+        planning: true,
+        extensions: [
+          {
+            "@auaust/metalbrain/planning": {
+              "agents.instructions": { "skill/planning": false },
+            },
+          },
+        ],
+      }),
+    );
+
+    expect(described).toEqual({
+      ...on,
+      skills: ["merging", "walking"],
+      agents: ["consultant", "merger"],
+    });
+  });
+
   test("follows github.planning over the repository", async () => {
     expect(await describePlanning(createConfig({ planning: true }))).toEqual(
       on,
@@ -242,7 +263,7 @@ describe("GitHub planning activation", () => {
       extensions: [
         {
           name: "needs-planning",
-          requires: ["tools/metalbrain/planning"],
+          requires: ["@auaust/metalbrain/planning"],
           owns: {
             keys: {
               needsPlanning: {

@@ -38,21 +38,23 @@ function* findLoaders(value: unknown, path: string): Generator<Loader> {
 }
 
 describe("builtins", () => {
-  test("exports each extension, sub-domains included, under its domain path", () => {
-    const names = entries(builtins).map(([exported, { name }]) => {
-      expect(camel(name.replaceAll("/", " "))).toBe(exported);
-
-      return name;
+  test("exports each extension, sub-domains included, named after its domain path or its future library", () => {
+    const renamed = entries(builtins).filter(([exported, { name }]) => {
+      return camel(name.replaceAll("/", " ")) !== exported;
     });
 
-    expect(names).toEqual(
-      expect.arrayContaining([
-        "tools/agents/claude",
-        "tools/metalbrain",
-        "tools/metalbrain/claude",
-        "tools/shopify/theme",
-      ]),
-    );
+    expect(builtins).toHaveProperty("toolsShopifyTheme");
+
+    expect(
+      Object.fromEntries(
+        renamed.map(([exported, { name }]) => [exported, name]),
+      ),
+    ).toEqual({
+      projectStructure: "@auaust/batiment",
+      toolsMetalbrain: "@auaust/metalbrain",
+      toolsMetalbrainClaude: "@auaust/metalbrain/claude",
+      toolsMetalbrainPlanning: "@auaust/metalbrain/planning",
+    });
 
     expect(
       values(builtins).flatMap((extension) => {

@@ -30,7 +30,7 @@ Types, by main purpose: `feat` new feature; `fix` bug fix; `imp` improvement to 
 - Pass `--repo <owner>/<repo>` to `gh` only for another repository than the current one.
 - An issue a commit resolves closes when that commit, with its `Closes` line, reaches the default branch on GitHub, never by hand. As the session dispatching an issue's work, close it by hand only when no commit resolves it, or, judged per issue, when leaving it open until then would block other work.
 
-<!-- @extension tools/metalbrain/planning -->
+<!-- @extension @auaust/metalbrain/planning -->
 
 - Other issue writes: a draft (`.claude/rules/issue-drafts.md` › Drafts).
 
