@@ -151,4 +151,24 @@ describe("batiment map", () => {
 
     expect(process.exitCode).toBe(1);
   });
+
+  test("fails the check on two workspaces depending on each other, printing the cycle", async () => {
+    createProject(
+      '{ src: { strictness: "loose" }, workspaces: { globs: { "{lib,theme}": { name: "{dir}" } } } }',
+      {
+        "lib/.workspace.json": "{}",
+        "lib/package.json": '{ "name": "lib", "dependencies": { "theme": "workspace:*" } }',
+        "theme/.workspace.json": "{}",
+        "theme/package.json": '{ "name": "theme", "dependencies": { "lib": "workspace:*" } }',
+      },
+    );
+
+    const { messages } = await runDefinition(batiment, "map", "--check");
+
+    expect(messages.filter(({ level }) => level === "error")).toMatchObject([
+      { text: "scopes depending on each other: lib → theme → lib" },
+    ]);
+
+    expect(process.exitCode).toBe(1);
+  });
 });

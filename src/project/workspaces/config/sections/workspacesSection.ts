@@ -3,7 +3,7 @@ import {
   listLanguageFiles,
   readSelectedLanguages,
 } from "#project/environments";
-import { listScopeConfigs } from "#project/workspaces/operations/listScopeConfigs.ts";
+import { readScopeNames } from "#project/workspaces/operations/readScopeNames.ts";
 import { resolveWorkspaces } from "#project/workspaces/operations/resolveWorkspaces.ts";
 import type { ConfigResolver } from "#project/config";
 import type { ResolvedWorkspaceGroup } from "#project/workspaces/types";
@@ -25,22 +25,12 @@ export const workspacesSection = declareSection({
 
     const [
       { expected },
-      configs,
-    ] = await Promise.all([context.discover(), listScopeConfigs(config)]);
-
-    const names = await Promise.all(
-      configs.map(async (scoped) => {
-        return [scoped.context.scopeDir, await scoped.resolve("name")] as const;
-      }),
-    );
+      names,
+    ] = await Promise.all([context.discover(), readScopeNames(config)]);
 
     return resolveWorkspaces({
       root,
-      names: new Map(
-        names.flatMap(([dir, name]) => {
-          return name === undefined ? [] : [[dir, name] as const];
-        }),
-      ),
+      names,
       filesystem,
       globs: options.globs,
       // @debt a workspace's globs take every registered environment's languages, not its own environments' selections, until its environments resolve in its child resolver (#745)

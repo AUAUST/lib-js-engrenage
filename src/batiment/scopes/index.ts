@@ -32,11 +32,14 @@ export { workspaceMetadataSchema } from "#batiment/scopes/config/schemas/workspa
 export { createNamespaceKindPreset } from "#batiment/scopes/utils/createNamespaceKindPreset.ts";
 export { createScopeFinder } from "#batiment/scopes/utils/createScopeFinder.ts";
 export { createScopeTree } from "#batiment/scopes/utils/createScopeTree.ts";
+export { findGraphCycles } from "#batiment/scopes/utils/findGraphCycles.ts";
 export { findMetafileField } from "#batiment/scopes/utils/findMetafileField.ts";
 export { getNamespaceId } from "#batiment/scopes/utils/getNamespaceId.ts";
 export { isInsideScope } from "#batiment/scopes/utils/isInsideScope.ts";
+export { listGraphDiagnostics } from "#batiment/scopes/utils/listGraphDiagnostics.ts";
 export { listNamespaces } from "#batiment/scopes/utils/listNamespaces.ts";
 export { reconcileEnvironmentDirs } from "#batiment/scopes/utils/reconcileEnvironmentDirs.ts";
+export { resolveNamespaceGrant } from "#batiment/scopes/utils/resolveNamespaceGrant.ts";
 export { resolveNamespaceKind } from "#batiment/scopes/utils/resolveNamespaceKind.ts";
 export { resolveStatement } from "#batiment/scopes/utils/resolveStatement.ts";
 // @end

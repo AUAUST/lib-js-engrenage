@@ -7,6 +7,7 @@ import {
 // @debt reports through engrenage's `project/structure` binding until a split CLI finds its host (BL-efac74)
 import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
+import { values } from "@auaust/toolkit/object";
 
 import { reportStructure } from "#project/structure";
 import { loadRunConfig } from "#tools/extendo";
@@ -23,9 +24,6 @@ export default async function ({ check }: { check: boolean }): Promise<void> {
   const aliases = listAddressCollisions(report.facts.structure).length > 0
     ? undefined
     : await config.resolve("aliases");
-
-  // @debt the report's facts lack the scope tree, so the action resolves it again to tell its diagnostics apart from the others
-  const scopes = await config.resolve("scopes");
 
   const lines = [
     ...renderStructure(
@@ -44,13 +42,20 @@ export default async function ({ check }: { check: boolean }): Promise<void> {
     ),
   );
 
-  for (const diagnostic of scopes.diagnostics) {
-    reporter.error(renderStructureDiagnostic(diagnostic));
-  }
+  const structural = new Set(
+    values(report.facts.structure).flatMap((namespace) => {
+      return namespace?.diagnostics ?? [];
+    }),
+  );
 
   for (const diagnostic of report.diagnostics) {
     if (diagnostic.severity === "warning") {
       reporter.warn(renderStructureDiagnostic(diagnostic));
+    } else if (
+      !structural.has(diagnostic) &&
+      diagnostic.code !== "import-cycle"
+    ) {
+      reporter.error(renderStructureDiagnostic(diagnostic));
     }
   }
 

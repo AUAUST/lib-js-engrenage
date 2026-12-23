@@ -4,6 +4,7 @@ import { defined, freeze, getOwn } from "@auaust/toolkit/object";
 
 import { filesIn, type Filesystem } from "#foundation/filesystem";
 import { createPackageJson } from "#project/package";
+import { listNamedScopes } from "#project/workspaces/utils/listNamedScopes.ts";
 import type { ExpectedWorkspaces } from "#batiment/context";
 import type { OutputOf } from "#foundation/options";
 import type { workspacesSchema } from "#project/workspaces/config/schemas/workspacesSchema.ts";
@@ -61,13 +62,7 @@ export async function resolveWorkspaces({
       name: names.get(dir) ?? "",
       packageJson,
       globs: filesIn(dir, typescriptFiles),
-      dependencies: names
-        .entries()
-        .filter(([other, name]) => {
-          return other !== dir && (dependencies ?? []).includes(name);
-        })
-        .map(([other]) => other)
-        .toArray(),
+      dependencies: listNamedScopes(names, dir, dependencies),
     });
   }
 

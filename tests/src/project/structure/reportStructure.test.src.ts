@@ -4,6 +4,46 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import { runStructureCheck } from "#project/structure/operations/runStructureCheck.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import type { StructureReport } from "#batiment/structure";
+
+function graphDiagnostics(report: StructureReport) {
+  const codes = new Set([
+    "scope-cycle",
+    "rights-cycle",
+    "published-on-private",
+  ]);
+
+  return report.diagnostics
+    .filter(({ code }) => codes.has(code))
+    .map(({ severity, code, message }) => {
+      return {
+        severity,
+        code,
+        message,
+      };
+    });
+}
+
+function loadWorkspaces(
+  packages: Readonly<Record<string, object>>,
+  preset: Readonly<Record<string, object>> = {},
+) {
+  const files = Object.entries(packages).flatMap(([dir, manifest]) => {
+    return [
+      [`${dir}/.workspace.json`, JSON.stringify(preset[dir] ?? {})],
+      [`${dir}/package.json`, JSON.stringify({ name: dir, ...manifest })],
+    ] as const;
+  });
+
+  const project = createTemporaryProject({
+    "package.json": '{ "name": "project", "type": "module" }',
+    "src/index.ts": "",
+    "engrenage.config.ts": 'export default { workspaces: { globs: { "{lib,theme}": { name: "{dir}" } } } };\n',
+    ...Object.fromEntries(files),
+  });
+
+  return loadConfig(project.root);
+}
 
 async function loadProject() {
   const project = createTemporaryProject({
@@ -37,5 +77,80 @@ describe("reportStructure", () => {
     const serialized = JSON.stringify(facts);
 
     expect(JSON.parse(serialized)).toEqual(facts);
+  });
+
+  test("reports two workspaces depending on each other besides the structure facts", async () => {
+    const report = await reportStructure(
+      await loadWorkspaces({
+        lib: {
+          dependencies: { theme: "workspace:*" },
+        },
+        theme: {
+          devDependencies: { lib: "workspace:*" },
+        },
+      }),
+    );
+
+    expect(graphDiagnostics(report)).toEqual([
+      {
+        severity: "error",
+        code: "scope-cycle",
+        message: "scopes depending on each other: lib → theme → lib",
+      },
+    ]);
+
+    expect(report.facts.structure.src?.name).toBe("src");
+  });
+
+  test("reports a cycle between the root and a workspace", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{ "name": "project", "type": "module", "devDependencies": { "theme": "workspace:*" } }',
+      "src/index.ts": "",
+      "theme/.workspace.json": "{}",
+      "theme/package.json": '{ "name": "theme", "dependencies": { "project": "workspace:*" } }',
+      "engrenage.config.ts": 'export default { workspaces: { globs: { theme: { name: "{dir}" } } } };\n',
+    });
+
+    const report = await reportStructure(await loadConfig(project.root));
+
+    expect(graphDiagnostics(report)).toMatchObject([
+      { message: "scopes depending on each other: . → theme → ." },
+    ]);
+  });
+
+  test("reports a published workspace installing a private one, not one only its development needs", async () => {
+    const published = {
+      lib: { preset: "library" },
+    };
+
+    const installing = await loadWorkspaces(
+      {
+        lib: {
+          dependencies: { theme: "workspace:*" },
+        },
+        theme: {},
+      },
+      published,
+    );
+
+    expect(graphDiagnostics(await reportStructure(installing))).toEqual([
+      {
+        severity: "error",
+        code: "published-on-private",
+        message: "published scope depending on an unpublished one: lib → theme",
+      },
+    ]);
+
+    const developing = await loadWorkspaces(
+      {
+        lib: {
+          devDependencies: { theme: "workspace:*" },
+        },
+        theme: {},
+      },
+      published,
+    );
+
+    expect(graphDiagnostics(await reportStructure(developing))).toEqual([]);
   });
 });

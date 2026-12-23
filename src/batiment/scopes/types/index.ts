@@ -15,5 +15,6 @@ export type * from "#batiment/scopes/types/NamespaceInstance.ts";
 export type * from "#batiment/scopes/types/NamespaceKindPreset.ts";
 export type * from "#batiment/scopes/types/NamespaceRelation.ts";
 export type * from "#batiment/scopes/types/Scope.ts";
+export type * from "#batiment/scopes/types/ScopePackage.ts";
 export type * from "#batiment/scopes/types/ScopeTree.ts";
 export type * from "#batiment/scopes/types/TestVariant.ts";

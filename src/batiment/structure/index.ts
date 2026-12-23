@@ -90,5 +90,6 @@ export { selectDirectoryDeclarations } from "#batiment/structure/utils/selectDir
 // @end
 
 // @barrel operations
+export { assembleStructureReport } from "#batiment/structure/operations/assembleStructureReport.ts";
 export { findImportCycles } from "#batiment/structure/operations/findImportCycles.ts";
 // @end

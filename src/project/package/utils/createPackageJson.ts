@@ -21,11 +21,12 @@ import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import {
   dependencyFields,
+  installedDependencyFields,
   packageTypes,
   publishAccess,
 } from "#project/package/constants";
 import type { PackageJson } from "#project/package/types";
-import type { Directory, File } from "#types";
+import type { Directory, File, PackageName } from "#types";
 
 const devEngineSchema = looseObject({
   name: string(),
@@ -61,6 +62,24 @@ export function createPackageJson({
     return path === undefined
       ? `No ${packageJsonFile} found in ${root}`
       : `${path} does not declare "${field}"`;
+  }
+
+  function readDependencies(
+    names: readonly (typeof dependencyFields)[number][],
+  ): PackageName[] | undefined {
+    const fields = manifest();
+
+    if (fields !== undefined) {
+      return flatMap(names, (field) => {
+        const versions = validate(
+          optional(record(string(), string()), {}),
+          fields[field],
+          `${path} ${field}`,
+        );
+
+        return keys(versions);
+      });
+    }
   }
 
   function read<Output>(
@@ -157,19 +176,10 @@ export function createPackageJson({
         return read("workspaces", array(string()));
       },
       dependencies() {
-        const fields = manifest();
-
-        if (fields !== undefined) {
-          return flatMap(dependencyFields, (field) => {
-            const versions = validate(
-              optional(record(string(), string()), {}),
-              fields[field],
-              `${path} ${field}`,
-            );
-
-            return keys(versions);
-          });
-        }
+        return readDependencies(dependencyFields);
+      },
+      installedDependencies() {
+        return readDependencies(installedDependencyFields);
       },
       inlinedDependencies() {
         const versions = read(

@@ -10,6 +10,8 @@ export { workspacesSchema } from "#project/workspaces/config/schemas/workspacesS
 
 // @barrel operations
 export { listScopeConfigs } from "#project/workspaces/operations/listScopeConfigs.ts";
+export { readScopeNames } from "#project/workspaces/operations/readScopeNames.ts";
+export { readScopePackages } from "#project/workspaces/operations/readScopePackages.ts";
 export { resolveWorkspaces } from "#project/workspaces/operations/resolveWorkspaces.ts";
 // @end
 

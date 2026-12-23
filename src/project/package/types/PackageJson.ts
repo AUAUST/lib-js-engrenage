@@ -43,6 +43,11 @@ export type PackageJson = Accessors<{
    * `peerDependencies` declare.
    */
   dependencies: PackageNames | undefined;
+  /**
+   * Those of `dependencies` installed with the package: all but its
+   * `devDependencies`.
+   */
+  installedDependencies: PackageNames | undefined;
   inlinedDependencies: PackageNames | undefined;
   sideEffects: boolean | Globs | undefined;
   packageManager: string | undefined;

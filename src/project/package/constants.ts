@@ -57,6 +57,15 @@ export const dependencyFields = freeze([
 ] as const);
 
 /**
+ * Manifest fields listing the dependencies installed with the package.
+ */
+export const installedDependencyFields = freeze([
+  "dependencies",
+  "optionalDependencies",
+  "peerDependencies",
+] as const);
+
+/**
  * Manifest fields tuning how dependencies install, in their canonical order.
  */
 export const dependencyOptionFields = freeze([

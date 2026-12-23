@@ -17,7 +17,8 @@ export interface StructureDiagnostic {
    */
   readonly blocking?: true;
   /**
-   * The top-level namespace of the finding, absent on an import cycle.
+   * The top-level namespace of the finding, absent on a finding concerning
+   * several or none.
    */
   readonly namespace?: string;
   /**

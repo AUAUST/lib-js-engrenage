@@ -1,53 +1,12 @@
 import { freeze, keys, record } from "@auaust/toolkit/object";
 
+import {
+  resolveNamespaceGrant,
+  type NamespaceInstance,
+} from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
 import { getNamespaceCategory } from "#batiment/structure/utils/getNamespaceCategory.ts";
-import type {
-  NamespaceGrant,
-  NamespaceInstance,
-  NamespaceRelation,
-} from "#batiment/scopes";
 import type { ImportCategory, ImportGrants } from "#batiment/structure/types";
-
-function capRelation(
-  relation: NamespaceRelation | undefined,
-  target: NamespaceInstance,
-): NamespaceRelation | undefined {
-  switch (target.kind.inward) {
-    case "open": {
-      return relation;
-    }
-
-    case "surface": {
-      return relation === undefined ? undefined : "surface";
-    }
-
-    default:
-  }
-}
-
-function resolveGrant(
-  importer: NamespaceInstance,
-  target: NamespaceInstance,
-): NamespaceGrant | undefined {
-  if (importer.scope !== target.scope) {
-    return;
-  }
-
-  const granted = importer.kind.imports?.[target.kind.name];
-  const optedIn = importer.imports?.[target.name];
-
-  const relation = capRelation(
-    granted === "whole" ? granted : (optedIn?.relation ?? granted),
-    target,
-  );
-
-  if (relation !== undefined) {
-    return optedIn?.dirs === undefined
-      ? { relation }
-      : { relation, dirs: optedIn.dirs };
-  }
-}
 
 export function resolveNamespaceGrants(
   published: boolean,
@@ -69,7 +28,7 @@ export function resolveNamespaceGrants(
     const targets = namespaces
       .filter((target) => target.id !== importer.id)
       .map((target) => {
-        return [target, resolveGrant(importer, target)] as const;
+        return [target, resolveNamespaceGrant(importer, target)] as const;
       });
 
     const forbidden = targets

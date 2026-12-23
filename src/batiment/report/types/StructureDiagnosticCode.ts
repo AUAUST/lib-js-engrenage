@@ -1,7 +1,7 @@
 /**
- * The violation a structure diagnostic reports, each code named after it: those
- * of the structure check, the walk, the scope tree and environment placements.
- * The diagnostic's `message` states the case.
+ * The violation a structure diagnostic reports, each code named after it:
+ * those of the structure check, the walk, the scope tree, its graphs and
+ * environment placements.
  *
  * @experimental
  */
@@ -11,6 +11,9 @@ export type StructureDiagnosticCode =
   | "unreached"
   | "missing-purpose"
   | "import-cycle"
+  | "scope-cycle"
+  | "rights-cycle"
+  | "published-on-private"
   | "unreadable-metafile"
   | "invalid-metafile"
   | "metafile-field-conflict"
