@@ -1,3 +1,4 @@
+import { object } from "@auaust/toolkit";
 import { entries, freeze, record } from "@auaust/toolkit/object";
 
 import { registerRoles } from "#batiment/roles/utils/registerRoles.ts";
@@ -12,6 +13,7 @@ import type {
 export function resolveRoles({
   namespace,
   roles,
+  fallback,
   effects,
   typeImports,
   published,
@@ -69,6 +71,7 @@ export function resolveRoles({
 
   return freeze({
     roles: freeze(resolved),
+    ...object.defined({ fallback }),
     aliases: freeze(record(aliases)),
     effects,
   });

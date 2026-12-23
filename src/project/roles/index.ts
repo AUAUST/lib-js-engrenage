@@ -8,10 +8,12 @@ export type * from "#project/roles/ports";
 // @barrel presets
 export { actions } from "#project/roles/presets/actions.ts";
 export { adapters } from "#project/roles/presets/adapters.ts";
+export { commands } from "#project/roles/presets/commands.ts";
 export { components } from "#project/roles/presets/components.ts";
 export { constants } from "#project/roles/presets/constants.ts";
 export { contexts } from "#project/roles/presets/contexts.ts";
 export { declarations } from "#project/roles/presets/declarations.ts";
+export { documents } from "#project/roles/presets/documents.ts";
 export { entrypoint } from "#project/roles/presets/entrypoint.ts";
 export { enums } from "#project/roles/presets/enums.ts";
 export { errors } from "#project/roles/presets/errors.ts";

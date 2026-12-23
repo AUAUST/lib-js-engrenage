@@ -566,3 +566,8 @@ entries:
     happened: "The worker on #1334 was stopped with its diff uncommitted; the resume prompt cites a handoff never written"
     expected: A stop record and a hold branch, or the missing handoff stated
     created: 2026-12-23T12:08:10Z
+  - id: IL-f58ec2
+    subject: whole files read in batches
+    happened: read some thirty structure files in full before the first edit, reaching the token ceiling
+    expected: search and line ranges for what the next edit needs
+    created: 2026-12-23T12:44:15Z

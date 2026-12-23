@@ -6,7 +6,7 @@ const typescript = ["typescript"];
 
 /**
  * Owns the `roles` slot and contributes the generic role presets, each a default
- * role of the environment kinds it lists, for TypeScript.
+ * role of the environment kinds it lists, for TypeScript except `documents`.
  */
 export default {
   name: "project/roles",
@@ -50,6 +50,17 @@ export default {
         },
         environments: codeEnvironments,
         languages: typescript,
+      },
+      {
+        name: "documents",
+        async load() {
+          const {
+            documents,
+          } = await import("#project/roles/presets/documents.ts");
+
+          return documents;
+        },
+        environments: ["reference"],
       },
       {
         name: "types",

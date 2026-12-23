@@ -40,14 +40,23 @@ async function createEnvironmentRoles(
       })
     : option.omitRoles;
 
+  const { roles: layoutRoles, modules } = layout?.nature === "recursive"
+    ? layout
+    : { roles: [], modules: undefined };
+
+  const roles = listNamespaceRoles({
+    ...option,
+    omitRoles,
+    namespace: environment,
+    defaults,
+    layoutRoles: modules === undefined
+      ? layoutRoles
+      : [...layoutRoles, modules],
+  });
+
   return {
-    roles: listNamespaceRoles({
-      ...option,
-      omitRoles,
-      namespace: environment,
-      defaults,
-      layoutRoles: layout?.nature === "recursive" ? layout.roles : [],
-    }),
+    roles,
+    fallback: roles.find((role) => role === modules)?.name,
     effects,
     typeImports,
     published,

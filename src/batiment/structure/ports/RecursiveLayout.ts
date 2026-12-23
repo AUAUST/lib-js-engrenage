@@ -20,6 +20,12 @@ export interface RecursiveLayout {
    */
   readonly roles: readonly Role[];
   /**
+   * The role of any module of a node no other role matches. It names these
+   * modules without bounding them: lint and import checks treat each as a
+   * module of no role.
+   */
+  readonly modules?: Role;
+  /**
    * What maps call a node (`label`) and how they describe the tree
    * (`description`).
    */

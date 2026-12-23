@@ -1,11 +1,13 @@
 export {
   actions,
   adapters,
+  commands,
   components,
   constants,
   contexts,
   createRolePreset,
   declarations,
+  documents,
   entrypoint as entry,
   enums,
   errors,

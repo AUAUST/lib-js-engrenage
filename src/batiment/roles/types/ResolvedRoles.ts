@@ -3,6 +3,7 @@ import type { ResolvedRoleContract } from "#batiment/roles/types/ResolvedRoleCon
 
 export interface ResolvedRoles {
   readonly roles: Readonly<Record<string, ResolvedRoleContract>>;
+  readonly fallback?: string | undefined;
   readonly aliases: Readonly<Record<string, string>>;
   readonly effects: ResolvedEffects;
 }

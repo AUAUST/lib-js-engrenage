@@ -94,6 +94,7 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `entrypoint` | The package entry of a public domain, re-exporting the public subset of its surface. | `entry.ts` |  |  | evaluation confined |  | `src` |
 | `evaluated` | A module whose evaluation is its behavior. | `*.config.ts`, `.config/*.ts` |  |  | effectful |  | `src`, `tooling` |
 | `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | values `none`, types `named-match`, `index` | pure | type-only, public | `src`, `tests`, `scripts`, `tooling` |
+| `tsconfig` | TypeScript configuration of the directory's environments. | `tsconfig.json`, `tsconfig.*.json` |  |  |  |  | `src`, `tests`, `bin`, `scripts`, `tooling` |
 | `extension` | The domain's extension: data and lazy loaders, read without loading the domain. | `extension.ts` |  | values `default`, types `none` | evaluation pure, invocation effectful | public, collected | `src` |
 | `utils` | Confined functions, one per module. |  |  | values `named-match`, types `none` | confined |  | `src`, `scripts`, `tooling` |
 | `config` | Everything that configures the domain: its definer, option declarations and sections. |  |  | values `named-match`, types `named-match` |  |  | `src`, `tests` |
@@ -112,4 +113,5 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `testsetup` | Test runner setup file. | `setup.ts` |  |  | effectful, stateful |  | `tests` |
 | `executable` | A program's executable, whose importing is its behavior: it loads its domain's program and runs it. | `executable.ts` |  |  | effectful |  | `bin`, `scripts` |
 | `actions` | The behavior of one command, without its name, aliases or argument structure, loaded when it runs. |  |  | values `default`, types `none` | evaluation confined, invocation effectful |  | `bin`, `scripts` |
+| `commands` | Modules beside a command group's index, each holding a command, several or a group. | `*.ts` |  |  |  |  | `bin`, `scripts` |
 | `program` | A program a directory source mounts, default-exported unexecuted; a directory without one is a domain the programs share. | `program.ts` |  | values `default`, types `none` | evaluation confined |  | `scripts` |

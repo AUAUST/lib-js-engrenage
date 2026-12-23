@@ -17,8 +17,9 @@ const roleless = freeze({
 });
 
 /**
- * The role of the file at `path`, none for a test file, whose `variant` is set.
- * Outside every walked directory, roles match its whole path in its scope.
+ * The role of the file at `path`, none for a test file; the fallback role
+ * shows only as `fileRole`. Outside walked directories, roles match its
+ * path in its scope.
  */
 export function classifyEntityFile(
   path: File,
@@ -66,6 +67,10 @@ export function classifyEntityFile(
       contract: entity.contract,
       effects: entity.effects,
     };
+  }
+
+  if (matched !== undefined && matched === roles?.fallback) {
+    return freeze({ ...roleless, fileRole: matched });
   }
 
   const role = atRoot ? matched : undefined;

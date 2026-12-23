@@ -13,10 +13,10 @@ import type { File } from "#types";
 /**
  * Owns the `barrels.exports` slot, the `declarations` config key, the TypeScript
  * cache, env file, environment tsconfigs and barrels, registers the TypeScript
- * language through its batiment language extension, contributes its comment
- * syntax, the `barrel` and `define` directives and the TypeScript comment
- * directives as line markers and its VS Code integration, and syncs barrels,
- * tsconfigs, aliases, globals and workspaces.
+ * language through its batiment language extension, contributes the `tsconfig`
+ * role, its comment syntax, the `barrel` and `define` directives and the
+ * TypeScript comment directives as line markers and its VS Code integration, and
+ * syncs barrels, tsconfigs, aliases, globals and workspaces.
  */
 export default {
   name: "tools/typescript",
@@ -153,6 +153,20 @@ export default {
     },
   },
   contributes: {
+    "roles": [
+      {
+        name: "tsconfig",
+        async load() {
+          const {
+            tsconfig,
+          } = await import("#tools/typescript/presets/tsconfig.ts");
+
+          return tsconfig;
+        },
+        environments: ["src", "tests", "bin", "scripts", "tooling"],
+        languages: [typescript],
+      },
+    ],
     "languages.comments": [typescriptComments],
     "vscode.integrations": [typescriptIntegration],
     "sync.targets": [

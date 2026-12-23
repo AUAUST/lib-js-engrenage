@@ -3,6 +3,7 @@ import type { Role } from "#batiment/roles/types/Role.ts";
 
 export interface NamespaceRoles {
   readonly roles: readonly Role[];
+  readonly fallback?: string | undefined;
   readonly effects: ResolvedEffects;
   readonly typeImports: boolean;
   readonly published: boolean;

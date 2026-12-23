@@ -2247,3 +2247,23 @@ entries:
     tried: "test fixture importing through #src/b in a workspace, as the issue's case states"
     stopped: "a flat src only gets #a and #b; #src/* needs src.aliases.generated false, set in the fixture"
     created: 2026-12-23T12:36:35Z
+  - id: FR-152696
+    subject: issue command stale
+    tried: "`pnpm engrenage batiment map --check`, as #755 Housekeeping writes it"
+    stopped: unknown command; it is `pnpm batiment map --check`
+    created: 2026-12-23T12:44:09Z
+  - id: FR-bc49f9
+    subject: issue premise stale
+    tried: "deliver #807 on its decision that roles classify non-code and command files"
+    stopped: no role matches synced tsconfigs or command modules, the commands role being gone since af0345a1b; stopped for a decision
+    created: 2026-12-23T12:44:12Z
+  - id: FR-781c44
+    subject: issues claimed unneeded
+    tried: "claimed #732 and #742 with the issues to edit"
+    stopped: neither needed an edit; drafts deleted and claims released
+    created: 2026-12-23T12:51:26Z
+  - id: FR-8f9487
+    subject: worktree gate test selection
+    tried: pnpm engrenage gate --worktree after changing default roles
+    stopped: passed while tests/src/tools/agents/projectMap.test.ts failed; pnpm build showed it
+    created: 2026-12-23T13:03:25Z
