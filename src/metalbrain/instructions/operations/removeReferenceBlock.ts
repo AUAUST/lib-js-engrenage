@@ -15,23 +15,20 @@ export function removeReferenceBlock(
   const lines = content.split("\n");
   const dropped = new Set<number>();
 
+  let isKeptOpen = false;
+
   for (const [position, marker] of markers.entries()) {
     if (marker.directive !== "reference" || marker.args[0] !== reference) {
+      isKeptOpen = marker.directive !== "end";
+
       continue;
     }
 
-    const previous = markers[position - 1];
     const next = markers[position + 1];
-
-    const isChained = (
-      previous !== undefined &&
-      previous.directive !== "end" &&
-      !dropped.has(previous.line)
-    );
 
     const last = next === undefined
       ? lines.length
-      : next.directive === "end" && !isChained
+      : next.directive === "end" && !isKeptOpen
         ? next.line
         : next.line - 1;
 

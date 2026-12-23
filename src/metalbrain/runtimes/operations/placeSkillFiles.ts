@@ -24,32 +24,24 @@ import type { Directory } from "#types";
 
 const placedKinds = ["skill", "agent"] as const;
 
-async function removeSupportingFiles(
+async function removeDirectoryBlocks(
   filesystem: Filesystem,
   directory: Directory,
   isRemoved: (reference: string) => boolean,
 ) {
   for (const file of await filesystem.glob(`${directory}/*.md`)) {
-    if (posix.basename(file) !== skillFileName) {
-      await removeFileBlocks(filesystem, file, isRemoved);
-    }
+    await removeFileBlocks(filesystem, file, isRemoved);
   }
 }
 
-async function removeSkillFiles(
+function removeSkillBlocks(
   filesystem: Filesystem,
   directory: Directory,
   reference: string,
 ) {
-  await removeSupportingFiles(filesystem, directory, (found) => {
-    return isSkillFileReference(found, reference);
+  return removeDirectoryBlocks(filesystem, directory, (found) => {
+    return found === reference || isSkillFileReference(found, reference);
   });
-
-  await removeFileBlocks(
-    filesystem,
-    `${directory}/${skillFileName}`,
-    (found) => found === reference,
-  );
 }
 
 async function moveSkillDirectory(
@@ -61,7 +53,7 @@ async function moveSkillDirectory(
   }: { from: Directory; to: Directory; reference: string },
 ) {
   if (await filesystem.isDirectory(to)) {
-    return removeSkillFiles(filesystem, from, reference);
+    return removeSkillBlocks(filesystem, from, reference);
   }
 
   for (const file of await filesystem.list(from)) {
@@ -104,9 +96,7 @@ export async function placeSkillFiles(config: {
   const { name: metalbrainPackage } = config.fragments.metalbrain;
 
   function isOrphaned(reference: string) {
-    return placedKinds.some((kind) => {
-      return isOrphanedReference(reference, kind, config.instructions);
-    });
+    return isOrphanedReference(reference, config.instructions);
   }
 
   function findOwned(content: string) {
@@ -128,19 +118,13 @@ export async function placeSkillFiles(config: {
       continue;
     }
 
+    await removeDirectoryBlocks(filesystem, `${directory}/*`, isOrphaned);
+
     for (const file of await filesystem.glob(
       `${directory}/*/${skillFileName}`,
     )) {
-      const content = (await filesystem.read(file)) ?? "";
       const from = posix.dirname(file);
-
-      for (const orphan of listReferences(content).filter(isOrphaned)) {
-        await removeSkillFiles(filesystem, from, orphan);
-      }
-
-      await removeSupportingFiles(filesystem, from, isOrphaned);
-
-      const reference = findOwned(content);
+      const reference = findOwned((await filesystem.read(file)) ?? "");
 
       if (reference === undefined) {
         continue;
@@ -149,7 +133,7 @@ export async function placeSkillFiles(config: {
       const definition = definitions.get(reference);
 
       if (definition === undefined) {
-        await removeSkillFiles(filesystem, from, reference);
+        await removeSkillBlocks(filesystem, from, reference);
 
         continue;
       }
@@ -170,7 +154,7 @@ export async function placeSkillFiles(config: {
         }),
       );
 
-      await removeSupportingFiles(filesystem, to, (found) => {
+      await removeDirectoryBlocks(filesystem, to, (found) => {
         return (
           isSupportingReference(found, definition.reference) &&
           !shipped.has(found)
@@ -184,9 +168,9 @@ export async function placeSkillFiles(config: {
       continue;
     }
 
-    for (const file of await filesystem.glob(`${directory}/*.md`)) {
-      await removeFileBlocks(filesystem, file, isOrphaned);
+    await removeDirectoryBlocks(filesystem, directory, isOrphaned);
 
+    for (const file of await filesystem.glob(`${directory}/*.md`)) {
       const content = (await filesystem.read(file)) ?? "";
       const reference = findOwned(content);
 

@@ -21,6 +21,7 @@ import {
   attributionRules,
   mainSharedDirectory,
   mainSharedFiles,
+  rulesDirectory,
 } from "#metalbrain/instructions/constants";
 import { writeRecordIndex } from "#metalbrain/records";
 import {
@@ -91,19 +92,16 @@ async function removeInactiveBlocks(config: {
       .map(({ reference }) => reference),
   );
 
-  const references = await getRuleReferences(config);
-
-  for (const file of new Set([...references.values()].flat())) {
+  for (const file of await filesystem.glob(`${rulesDirectory}/**/*.md`)) {
     await removeFileBlocks(filesystem, file, (reference) => {
       return (
-        inactive.has(reference) ||
-        isOrphanedReference(reference, "rule", instructions)
+        inactive.has(reference) || isOrphanedReference(reference, instructions)
       );
     });
   }
 
   await removeFileBlocks(filesystem, agentsFile, (reference) => {
-    return isOrphanedReference(reference, "section", instructions);
+    return isOrphanedReference(reference, instructions);
   });
 }
 

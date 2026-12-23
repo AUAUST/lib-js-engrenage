@@ -210,6 +210,43 @@ describe("fragment fillers", () => {
     ).toBe("Intro\n\nProject line\n");
   });
 
+  test("keeps project lines around the blocks it removes from skills, agents and attribution rules", async () => {
+    const source = "@auaust/engrenage/metalbrain";
+
+    const files = {
+      ".claude/rules/attribution.md": "rules/attribution.md",
+      ".claude/skills/planning/SKILL.md": "skills/planning.md",
+      ".claude/agents/planner.md": "skills/planning.md",
+      ".claude/skills/analysis/retired.md": "skills/analysis/retired.md",
+      ".claude/agents/former-worker.md": "skills/implement.md",
+    };
+
+    const project = createTemporaryProject({
+      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
+      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], attribution: false }, github: { planning: false } };',
+      ".claude/skills/analysis/SKILL.md": `<!-- @reference ${source}/skills/analysis.md -->\n<!-- @end -->\n`,
+      ".claude/agents/worker.md": `<!-- @reference ${source}/skills/implement.md -->\n<!-- @end -->\n`,
+      ...Object.fromEntries(
+        Object.entries(files).map(([file, reference]) => {
+          return [
+            file,
+            `<!-- @reference ${source}/${reference} -->\n<!-- @end -->\n\nProject line\n`,
+          ];
+        }),
+      ),
+    });
+
+    const config = await loadConfig(project.root);
+
+    await syncAgentFiles(config);
+
+    for (const file of Object.keys(files)) {
+      expect(await config.context.filesystem.read(file), file).toBe(
+        "Project line\n",
+      );
+    }
+  });
+
   test("moves the generated files of a skill to the directories named after it", async () => {
     const reference = "@auaust/engrenage/metalbrain/skills/planning.md";
 

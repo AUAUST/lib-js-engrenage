@@ -72,6 +72,14 @@ async function sync(root: string) {
   await settleChanges(loaded, { check: false, failures });
 }
 
+async function unlist(project: ReturnType<typeof createProject>) {
+  project.write(".config/engrenage.ts", config(""));
+
+  loadConfig.refresh(project.root);
+
+  await sync(project.root);
+}
+
 describe("listed packages", () => {
   test.each([
     ["package", JSON.stringify(name)],
@@ -105,11 +113,7 @@ describe("listed packages", () => {
         expect(project.read(file)).toContain("Know the subject.");
       }
 
-      project.write(".config/engrenage.ts", config(""));
-
-      loadConfig.refresh(project.root);
-
-      await sync(project.root);
+      await unlist(project);
 
       expect(
         installed.filter((file) => existsSync(project.resolve(file))),
@@ -128,7 +132,7 @@ describe("listed packages", () => {
     const files = [
       {
         file: ".claude/rules/subject.md",
-        before: `Ours.\n\n${block(`${name}/metalbrain/rules/subject.md`)}${end}\nAlso ours.\n`,
+        before: `Ours.\n\n${block(`${name}/metalbrain/rules/subject.md`)}${block(section)}${end}\nAlso ours.\n`,
         after: "Ours.\n\nAlso ours.\n",
       },
       {
@@ -148,7 +152,7 @@ describe("listed packages", () => {
       },
       {
         file: "AGENTS.md",
-        before: `Ours.\n\n${kept}${block(section)}${end}\nAlso ours.\n`,
+        before: `Ours.\n\n${kept}${block(section)}${block(section)}${end}\nAlso ours.\n`,
         after: `Ours.\n\n${kept}${end}\nAlso ours.\n`,
       },
     ];
@@ -157,9 +161,7 @@ describe("listed packages", () => {
       project.write(file, before);
     }
 
-    project.write(".config/engrenage.ts", config(""));
-
-    await sync(project.root);
+    await unlist(project);
 
     for (const { file, after } of files) {
       expect(project.read(file)).toBe(after);
@@ -177,11 +179,7 @@ describe("listed packages", () => {
 
     expect(project.read("AGENTS.md")).toBe(content);
 
-    project.write(".config/engrenage.ts", config(""));
-
-    loadConfig.refresh(project.root);
-
-    await sync(project.root);
+    await unlist(project);
 
     expect(project.read("AGENTS.md")).toBe("");
   });
