@@ -12,6 +12,7 @@ export { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFil
 export { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
 export { listStaleSkillFiles } from "#metalbrain/instructions/operations/listStaleSkillFiles.ts";
 export { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
+export { removeFileBlocks } from "#metalbrain/instructions/operations/removeFileBlocks.ts";
 export { removeReferenceBlock } from "#metalbrain/instructions/operations/removeReferenceBlock.ts";
 export { resolveAgentReference } from "#metalbrain/instructions/operations/resolveAgentReference.ts";
 export { syncFrontmatter } from "#metalbrain/instructions/operations/syncFrontmatter.ts";

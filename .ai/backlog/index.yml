@@ -112,6 +112,8 @@ agents:
     - BL-47e6cb
     - BL-279ef3
     - BL-552da1
+    - BL-9d5fc7
+    - BL-09cb2f
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:

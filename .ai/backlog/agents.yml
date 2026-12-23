@@ -380,3 +380,16 @@ entries:
       - src/metalbrain/runtimes/utils/createHookCommand.ts
     want: A metalbrain split keeps hooks running until each consumer installs the package
     created: 2026-12-22T18:50:16Z
+  - id: BL-9d5fc7
+    title: "An inactive or dropped skill or agent of a still listed package stays installed: placement owns only engrenage entries and packages registering nothing"
+    sites:
+      - src/metalbrain/runtimes/operations/placeSkillFiles.ts
+    want: It leaves as an inactive engrenage skill does
+    created: 2026-12-23T10:57:30Z
+  - id: BL-09cb2f
+    title: Sync overwrites project text added to a skill supporting file or a main session shared file it installs
+    sites:
+      - src/tools/metalbrain/setup/syncAgentFiles.ts
+    why: It writes the whole file where SKILL.md, rules and agents get only their block and frontmatter synced
+    want: Text outside the block survives
+    created: 2026-12-23T10:57:31Z

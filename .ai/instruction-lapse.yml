@@ -71,6 +71,7 @@ taps:
   - {id: IL-5bb466, at: 2026-12-23T07:52:02Z, note: bulk file reads}
   - {id: IL-feda62, at: 2026-12-23T09:14:20Z, note: reading GitHub issues with gh}
   - {id: IL-5bb466, at: 2026-12-23T10:37:24Z, note: reading files whole in batches}
+  - {id: IL-feda62, at: 2026-12-23T10:58:50Z, note: issues read through gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

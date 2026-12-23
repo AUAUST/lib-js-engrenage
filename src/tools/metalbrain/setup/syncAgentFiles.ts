@@ -8,14 +8,16 @@ import {
   getRuleTemplates,
   getSharedFiles,
   isOrphanedReference,
+  isSkillFileReference,
   listStaleSkillFiles,
-  removeReferenceBlock,
+  removeFileBlocks,
   syncFrontmatter,
   type FragmentRenderer,
   type GeneratedFrontmatter,
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import {
+  agentsFile,
   attributionRules,
   mainSharedDirectory,
   mainSharedFiles,
@@ -61,7 +63,9 @@ async function syncAttributionRules(config: {
 
     if (name === unwanted) {
       for (const found of files) {
-        await config.filesystem.remove(found);
+        await removeFileBlocks(config.filesystem, found, (block) => {
+          return block === reference;
+        });
       }
     } else if (
       name === wanted &&
@@ -73,43 +77,34 @@ async function syncAttributionRules(config: {
   }
 }
 
-async function removeRuleBlocks(
-  filesystem: Filesystem,
-  references: ReadonlyMap<string, readonly File[]>,
-  reference: string,
-) {
-  for (const file of references.get(reference) ?? []) {
-    const content = await filesystem.read(file);
-
-    if (content === undefined) {
-      continue;
-    }
-
-    const remaining = removeReferenceBlock(content, reference);
-
-    await (remaining === undefined
-      ? filesystem.remove(file)
-      : filesystem.write(file, remaining));
-  }
-}
-
-async function removeInactiveRules(config: {
+async function removeInactiveBlocks(config: {
   filesystem: Filesystem;
   instructions: InstructionRegistry;
 }) {
+  const { filesystem, instructions } = config;
+
+  const inactive = new Set(
+    instructions
+      .filter(({ entry, active }) => {
+        return entry.kind === "rule" && !active;
+      })
+      .map(({ reference }) => reference),
+  );
+
   const references = await getRuleReferences(config);
 
-  for (const { entry, active, reference } of config.instructions) {
-    if (entry.kind === "rule" && !active) {
-      await removeRuleBlocks(config.filesystem, references, reference);
-    }
+  for (const file of new Set([...references.values()].flat())) {
+    await removeFileBlocks(filesystem, file, (reference) => {
+      return (
+        inactive.has(reference) ||
+        isOrphanedReference(reference, "rule", instructions)
+      );
+    });
   }
 
-  for (const reference of references.keys()) {
-    if (isOrphanedReference(reference, "rule", config.instructions)) {
-      await removeRuleBlocks(config.filesystem, references, reference);
-    }
-  }
+  await removeFileBlocks(filesystem, agentsFile, (reference) => {
+    return isOrphanedReference(reference, "section", instructions);
+  });
 }
 
 async function removeStaleSkillFiles(
@@ -124,7 +119,9 @@ async function removeStaleSkillFiles(
   }
 
   for (const file of await listStaleSkillFiles(filesystem, skillFile, skill)) {
-    await filesystem.remove(file);
+    await removeFileBlocks(filesystem, file, (reference) => {
+      return isSkillFileReference(reference, skill.reference);
+    });
   }
 }
 
@@ -188,7 +185,7 @@ export async function syncAgentFiles(loaded: LoadedConfig) {
 
   await syncAttributionRules(config);
 
-  await removeInactiveRules(config);
+  await removeInactiveBlocks(config);
 
   await installMainSharedFiles(config);
 

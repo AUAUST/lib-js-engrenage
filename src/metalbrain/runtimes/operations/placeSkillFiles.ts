@@ -5,6 +5,7 @@ import {
   isSkillFileReference,
   isSupportingReference,
   listReferences,
+  removeFileBlocks,
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import {
@@ -29,14 +30,8 @@ async function removeSupportingFiles(
   isRemoved: (reference: string) => boolean,
 ) {
   for (const file of await filesystem.glob(`${directory}/*.md`)) {
-    if (posix.basename(file) === skillFileName) {
-      continue;
-    }
-
-    const references = listReferences((await filesystem.read(file)) ?? "");
-
-    if (references.some(isRemoved)) {
-      await filesystem.remove(file);
+    if (posix.basename(file) !== skillFileName) {
+      await removeFileBlocks(filesystem, file, isRemoved);
     }
   }
 }
@@ -50,7 +45,11 @@ async function removeSkillFiles(
     return isSkillFileReference(found, reference);
   });
 
-  await filesystem.remove(`${directory}/${skillFileName}`);
+  await removeFileBlocks(
+    filesystem,
+    `${directory}/${skillFileName}`,
+    (found) => found === reference,
+  );
 }
 
 async function moveSkillDirectory(
@@ -78,9 +77,9 @@ async function moveSkillDirectory(
 
 /**
  * Places the skill directories and agent files of each workspace agent's runtime
- * under the current names of the entries whose reference they hold; removes those
- * no longer shipped, inactive or of a package registering nothing any more, and
- * the supporting files a skill no longer ships.
+ * under the current names of the entries whose reference they hold, and removes
+ * the blocks of those no longer shipped, inactive or of an unlisted package; a
+ * file goes whole when no other text remains.
  */
 export async function placeSkillFiles(config: {
   workspace: Workspace;
@@ -104,16 +103,20 @@ export async function placeSkillFiles(config: {
 
   const { name: metalbrainPackage } = config.fragments.metalbrain;
 
+  function isOrphaned(reference: string) {
+    return placedKinds.some((kind) => {
+      return isOrphanedReference(reference, kind, config.instructions);
+    });
+  }
+
   function findOwned(content: string) {
     return listReferences(content).find((reference) => {
       return (
         definitions.has(reference) ||
         agents.some((agent) => agent.reference === reference) ||
         placedKinds.some((kind) => {
-          return (
-            reference.startsWith(
-              `${metalbrainPackage}/${metalbrain}/${instructionDirectories[kind]}/`,
-            ) || isOrphanedReference(reference, kind, config.instructions)
+          return reference.startsWith(
+            `${metalbrainPackage}/${metalbrain}/${instructionDirectories[kind]}/`,
           );
         })
       );
@@ -128,14 +131,22 @@ export async function placeSkillFiles(config: {
     for (const file of await filesystem.glob(
       `${directory}/*/${skillFileName}`,
     )) {
-      const reference = findOwned((await filesystem.read(file)) ?? "");
+      const content = (await filesystem.read(file)) ?? "";
+      const from = posix.dirname(file);
+
+      for (const orphan of listReferences(content).filter(isOrphaned)) {
+        await removeSkillFiles(filesystem, from, orphan);
+      }
+
+      await removeSupportingFiles(filesystem, from, isOrphaned);
+
+      const reference = findOwned(content);
 
       if (reference === undefined) {
         continue;
       }
 
       const definition = definitions.get(reference);
-      const from = posix.dirname(file);
 
       if (definition === undefined) {
         await removeSkillFiles(filesystem, from, reference);
@@ -174,6 +185,8 @@ export async function placeSkillFiles(config: {
     }
 
     for (const file of await filesystem.glob(`${directory}/*.md`)) {
+      await removeFileBlocks(filesystem, file, isOrphaned);
+
       const content = (await filesystem.read(file)) ?? "";
       const reference = findOwned(content);
 
@@ -189,13 +202,21 @@ export async function placeSkillFiles(config: {
         continue;
       }
 
+      let isMoved = false;
+
       for (const target of targets) {
-        if (!(await filesystem.exists(target))) {
-          await filesystem.write(target, content);
+        if (await filesystem.exists(target)) {
+          continue;
         }
+
+        await filesystem.write(target, content);
+
+        isMoved = true;
       }
 
-      await filesystem.remove(file);
+      await (isMoved
+        ? filesystem.remove(file)
+        : removeFileBlocks(filesystem, file, (found) => found === reference));
     }
   }
 }

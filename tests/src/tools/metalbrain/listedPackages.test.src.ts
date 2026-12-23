@@ -56,6 +56,14 @@ function createProject({
   });
 }
 
+function block(reference: string): string {
+  return `<!-- @reference ${reference} -->\n\nKnow the subject.\n\n`;
+}
+
+const end = "<!-- @end -->\n";
+
+const section = `${name}/metalbrain/sections/subject.md`;
+
 async function sync(root: string) {
   const loaded = await loadConfig(root, { reporter: createTestReporter() });
 
@@ -108,6 +116,75 @@ describe("listed packages", () => {
       ).toEqual([]);
     },
   );
+
+  test("removes only its blocks from files holding project text once unlisted", async () => {
+    const project = createProject();
+
+    const skill = `${name}/metalbrain/skills/guide.md`;
+    const shared = `${name}/metalbrain/shared/steps.md`;
+    const kept = block("@auaust/engrenage/metalbrain/sections/shell.md");
+    const header = "---\nname: guide\ndescription: Ours.\n---\n\n";
+
+    const files = [
+      {
+        file: ".claude/rules/subject.md",
+        before: `Ours.\n\n${block(`${name}/metalbrain/rules/subject.md`)}${end}\nAlso ours.\n`,
+        after: "Ours.\n\nAlso ours.\n",
+      },
+      {
+        file: ".claude/skills/guide/SKILL.md",
+        before: `${header}${block(skill)}${end}\nOurs.\n`,
+        after: `${header}Ours.\n`,
+      },
+      {
+        file: ".claude/skills/guide/steps.md",
+        before: `${block(shared)}${end}\nOurs.\n`,
+        after: "Ours.\n",
+      },
+      {
+        file: ".claude/agents/guide-agent.md",
+        before: `${header}Ours.\n\n${block(skill)}${end}`,
+        after: `${header}Ours.\n`,
+      },
+      {
+        file: "AGENTS.md",
+        before: `Ours.\n\n${kept}${block(section)}${end}\nAlso ours.\n`,
+        after: `Ours.\n\n${kept}${end}\nAlso ours.\n`,
+      },
+    ];
+
+    for (const { file, before } of files) {
+      project.write(file, before);
+    }
+
+    project.write(".config/engrenage.ts", config(""));
+
+    await sync(project.root);
+
+    for (const { file, after } of files) {
+      expect(project.read(file)).toBe(after);
+    }
+  });
+
+  test("keeps AGENTS.md and its blocks while listed, and the file alone once unlisted", async () => {
+    const project = createProject();
+
+    const content = `${block(section)}${end}`;
+
+    project.write("AGENTS.md", content);
+
+    await sync(project.root);
+
+    expect(project.read("AGENTS.md")).toBe(content);
+
+    project.write(".config/engrenage.ts", config(""));
+
+    loadConfig.refresh(project.root);
+
+    await sync(project.root);
+
+    expect(project.read("AGENTS.md")).toBe("");
+  });
 
   test.each([
     [
