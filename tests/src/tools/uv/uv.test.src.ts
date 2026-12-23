@@ -3,6 +3,8 @@ import { delimiter, join } from "node:path";
 
 import { describe, expect, test, vi } from "vitest";
 
+import { fakeExecutables } from "@auaust/extendo/testing";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -98,5 +100,22 @@ describe("uv", { timeout: binaryTimeout }, () => {
     process.exitCode = undefined;
 
     vi.unstubAllEnvs();
+  });
+
+  test("fails when a signal kills uv", async () => {
+    const { project } = await createProject('["python"]');
+
+    mockCwd(project.root);
+
+    await fakeExecutables(
+      () => {
+        return { signal: "SIGKILL" };
+      },
+      () => run("uv", "sync"),
+    );
+
+    expect(process.exitCode).toBe(1);
+
+    process.exitCode = undefined;
   });
 });

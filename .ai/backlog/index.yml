@@ -300,7 +300,6 @@ github:
     - BL-7166af
     - BL-1b3d98
     - BL-caff36
-    - BL-93f3e7
     - BL-a85fe3
 grammaire:
   purpose: "The planned @auaust/grammaire library: parses and composes text formats by their own grammar (Markdown, JSON, TOML, shell words and commands, comments), text in and text out, never paths, files, syntax trees or generated source code."
@@ -551,6 +550,7 @@ tests:
     - BL-9f2b2c
     - BL-4b97dc
     - BL-b75584
+    - BL-369d3b
 toolkit:
   purpose: Upstream @auaust/toolkit decisions that may affect engrenage.
   entries:

@@ -141,3 +141,11 @@ entries:
     leads:
       - Extendo's `createTestReporter` and `createTemporaryProject` returned five unused members (audit at 2f8cd1a, 2026-12-22)
     created: 2026-12-22T03:15:56Z
+  - id: BL-369d3b
+    title: Ruff, ty and pytest tests put a fake uv on PATH instead of using extendo's double
+    sites:
+      - tests/doubles/stubUv.ts
+      - tests/src/tools/uv/uv.test.src.ts
+    why: "#1315's Done when asks every test answering for a program to use extendo's double; these predate it"
+    want: The three use fakeExecutables and stubUv is gone; tests checking what a started program receives may keep a real script
+    created: 2026-12-23T02:22:42Z

@@ -3,13 +3,11 @@ import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
-import { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { checkInstalledAgents } from "#tests/helpers/checkInstalledAgents.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
 import { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
-import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
 import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 
 const reference = "@fixtures/skills/metalbrain/skills/guide/notes.md";
@@ -79,14 +77,6 @@ async function sync(project: ReturnType<typeof createProject>) {
   return config;
 }
 
-async function check(config: Awaited<ReturnType<typeof sync>>) {
-  const inputs = await loadAgentInputs(config);
-
-  const format = await loadInstructionFormatter(config);
-
-  return withClaudeVersion(() => checkAgents({ ...inputs, format }));
-}
-
 describe("skill supporting files", () => {
   test("syncs beside each runtime's SKILL.md, filled through its reference marker, and checks current", async () => {
     const project = createProject();
@@ -107,7 +97,7 @@ describe("skill supporting files", () => {
       );
     }
 
-    const findings = await check(config);
+    const findings = await checkInstalledAgents(config);
 
     expect(
       findings
@@ -152,7 +142,7 @@ describe("skill supporting files", () => {
       expect(project.read(file)).toContain("`.claude/skills/guide/mode.md`");
     }
 
-    const findings = await check(config);
+    const findings = await checkInstalledAgents(config);
 
     expect(
       findings

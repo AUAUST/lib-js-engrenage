@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-
 import { parse } from "valibot";
 import { describe, expect, test } from "vitest";
 
@@ -12,15 +10,12 @@ import {
   resolveEffects,
 } from "#batiment/effects";
 import { defaultEffectLevels } from "#batiment/effects/constants";
-import { resolveDataFile } from "#foundation/data";
-import { parseJson } from "#foundation/json";
+import { readDataFile } from "#foundation/data";
 
 async function readShippedRanks() {
-  const file = resolveDataFile("@auaust/engrenage/effects/modules.json");
+  const ranks = await readDataFile("@auaust/engrenage/effects/modules.json");
 
-  const content = await readFile(file, "utf-8");
-
-  return parse(effectRanksSchema, parseJson(content, file));
+  return parse(effectRanksSchema, ranks);
 }
 
 describe("effect levels", () => {

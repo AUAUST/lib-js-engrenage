@@ -1,13 +1,10 @@
-import { readFile } from "node:fs/promises";
-
 import { array, parse, record, strictObject, string } from "valibot";
 
 import { freeze, getOwn, mapValues, values } from "@auaust/toolkit/object";
 
 import { effectGlobalsSchema } from "#batiment/effects";
 import { engrenage } from "#constants";
-import { resolveDataFile } from "#foundation/data";
-import { parseJson } from "#foundation/json";
+import { readDataFile } from "#foundation/data";
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
 import type { EnvironmentGlobals } from "#project/environments/types";
@@ -27,11 +24,9 @@ const shippedGlobalsSchema = strictObject({
 });
 
 async function readShippedGlobals() {
-  const file = resolveDataFile(`${engrenage}/effects/globals.json`);
+  const globals = await readDataFile(`${engrenage}/effects/globals.json`);
 
-  const content = await readFile(file, "utf-8");
-
-  return parse(shippedGlobalsSchema, parseJson(content, file));
+  return parse(shippedGlobalsSchema, globals);
 }
 
 export const environmentGlobalsSection = declareSection({

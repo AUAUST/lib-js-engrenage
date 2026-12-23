@@ -14,6 +14,7 @@ taps:
   - {id: BL-57cf45, at: 2026-12-09T16:10:29Z, note: "BL-09fde2 makes nexus the single owner of language identity, extensions and comment syntax"}
   - {id: BL-7811a1, at: 2026-12-22T03:13:55Z}
   - {id: BL-c24c01, at: 2026-12-23T01:03:33Z, note: "import() of a template literal without substitution, and import() type annotations, pass visitImportSources unseen"}
+  - {id: BL-130ddf, at: 2026-12-23T02:17:15Z, note: "since #1315 a pure util calling createExecutable of @auaust/extendo/executables passes lint, where importing spawnProcess from an operations module was ranked"}
 entries:
   - id: BL-8a4f63
     title: Naming rules of the roles are broken by many modules (#141 findings).

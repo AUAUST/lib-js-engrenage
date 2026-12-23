@@ -36,14 +36,13 @@ export function createInstructionProject({
       name: "@fixtures/instructions",
       exports: Object.fromEntries(
         ["skills", "agents"]
-          .map((kind) => `./metalbrain/${kind}/`)
-          .filter((directory) => {
-            return keys(bodies).some((name) => {
-              return `./metalbrain/${name}`.startsWith(directory);
-            });
+          .filter((kind) => {
+            return keys(bodies).some((name) => name.startsWith(`${kind}/`));
           })
-          .map((directory) => {
-            return [`${directory}*.md`, `${directory}*.md`];
+          .map((kind) => {
+            const pattern = `./metalbrain/${kind}/*.md`;
+
+            return [pattern, pattern];
           }),
       ),
     }),

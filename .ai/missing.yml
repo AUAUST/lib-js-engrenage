@@ -173,3 +173,8 @@ entries:
     need: cache loaded configs without growing for the process's lifetime
     instead: createRecencyMap in src/foundation/config/utils/createRecencyMap.ts
     created: 2026-12-22T21:47:38Z
+  - id: MI-9433a9
+    subject: text telling why a program failed
+    need: show a failed tool output, or why it did not start
+    instead: the same ternary on ExecutableError.reason in runGateProcess.ts and reportClones.ts
+    created: 2026-12-23T02:14:11Z
