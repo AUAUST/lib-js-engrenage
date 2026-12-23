@@ -2,7 +2,7 @@ import { execFile, execFileSync } from "node:child_process";
 import { symlinkSync } from "node:fs";
 import { promisify } from "node:util";
 
-import { object, optional, parse, string } from "valibot";
+import { number, object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -117,7 +117,7 @@ await launch(() => loadEngrenageProgram("cli", import.meta.url, async () => {
 // @debt builds the linked-checkout fixture `prepareLinkedRun.test.src.ts` builds too, which jscpd reports as a clone
 async function runInstalled(
   linked: boolean,
-  { command = "other", stale = false } = {},
+  { command = "other", stale = false, library = false } = {},
 ) {
   const { checkout, commit } = await createBuiltCheckout(
     {
@@ -149,26 +149,58 @@ async function runInstalled(
 
   symlinkSync(installed, consumer.resolve("node_modules/fixture"));
 
+  if (library) {
+    const { root } = createTemporaryProject({
+      "package.json": JSON.stringify({ name: "library" }),
+    });
+
+    consumer.write(
+      ".config/engrenage/links.json",
+      JSON.stringify({
+        library: {
+          package: "library",
+          directory: root,
+          installed,
+        },
+      }),
+    );
+
+    symlinkSync(root, consumer.resolve("node_modules/library"));
+  }
+
   if (stale) {
     checkout.write("src/index.ts", "export const changed = true;\n");
 
     commit();
   }
 
-  const { stdout, stderr } = await execute(
+  const { stdout, stderr, code } = await execute(
     process.execPath,
     [consumer.resolve(`${store}/dist/bin/cli.mjs`), command],
     {
       cwd: consumer.root,
       env: { ...process.env, NODE_OPTIONS: undefined },
     },
-  ).catch((error: unknown) => {
-    return parse(object({ stdout: string(), stderr: string() }), error);
-  });
+  ).then(
+    (output) => {
+      return { ...output, code: 0 };
+    },
+    (error: unknown) => {
+      return parse(
+        object({
+          stdout: string(),
+          stderr: string(),
+          code: number(),
+        }),
+        error,
+      );
+    },
+  );
 
   return {
     printed: stdout.trim().split("\n").at(-1),
     stderr,
+    code,
     checkout,
   };
 }
@@ -285,6 +317,29 @@ describe("loadEngrenageProgram", () => {
       );
 
       expect(stderr).not.toContain("    at ");
+    },
+  );
+
+  test(
+    "warns once of another linked checkout whose build is unrecorded and runs on, link management reporting it itself",
+    { timeout: binaryTimeout },
+    async () => {
+      const {
+        printed,
+        stderr,
+        code,
+      } = await runInstalled(false, { library: true });
+
+      expect({ printed, code }).toEqual({
+        printed: "installed build",
+        code: 0,
+      });
+
+      expect(stderr.match(/linked to library has no record/gu)).toHaveLength(1);
+
+      expect(
+        (await runInstalled(false, { command: "link", library: true })).stderr,
+      ).toBe("");
     },
   );
 

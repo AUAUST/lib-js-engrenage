@@ -3,11 +3,12 @@ import type { LinkedRun } from "#workflows/cli/types";
 
 /**
  * Resolves what a run does when the working project records links, restoring
- * them and checking the linked checkout's build; loads nothing more without
+ * them and checking the linked checkouts' builds; loads nothing more without
  * recorded links.
  *
- * @returns `run` to run this copy's program, `defer` with the checkout
- * executable's URL to run instead, or `blocked` with the error naming the fix.
+ * @returns `run` to run this copy's program with what to warn of, `defer`
+ * with the checkout executable's URL to run instead, or `blocked` with the
+ * error naming the fix.
  */
 export async function prepareLinkedRun(
   executableUrl: string,
@@ -15,7 +16,7 @@ export async function prepareLinkedRun(
   const consumer = await findLinkedConsumer();
 
   if (consumer === undefined) {
-    return { kind: "run" };
+    return { kind: "run", warnings: [] };
   }
 
   const {

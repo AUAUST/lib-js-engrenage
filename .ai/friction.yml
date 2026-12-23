@@ -211,6 +211,8 @@ taps:
   - {id: FR-b551a3, at: 2026-12-23T05:47:23Z, note: zsh expands unquoted = separators}
   - {id: FR-990e2d, at: 2026-12-23T07:50:15Z, note: again for tools/git and project/package}
   - {id: FR-b4501d, at: 2026-12-23T07:50:17Z, note: unquoted --include glob aborted a grep}
+  - {id: FR-4c68c6, at: 2026-12-23T08:01:37Z}
+  - {id: FR-98ed18, at: 2026-12-23T08:01:39Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

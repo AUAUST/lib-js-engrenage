@@ -50,3 +50,12 @@ entries:
       - "the freshness check diffs consumed sources between the build's commit and HEAD through git; source: checkBuildSources.ts"
       - "bundled dependencies such as @auaust/toolkit are consumed from node_modules, which git ignores; source: build-sources.json lists node_modules paths"
     created: 2026-12-14T13:00:35Z
+  - id: BL-860f84
+    title: A linked checkout with a malformed build record fails every run, `engrenage link --remove` included
+    sites:
+      - src/project/build/operations/checkBuildSources.ts
+      - src/workflows/cli/operations/resolveLinkedRun.ts
+    want: The run warns and goes on, as for an unrecorded build
+    facts:
+      - "`readRecord` throws on a record that is invalid JSON or lacks `sources`, and `loadEngrenageProgram` rethrows it. Source: both files, 2026-12-23."
+    created: 2026-12-23T08:01:25Z

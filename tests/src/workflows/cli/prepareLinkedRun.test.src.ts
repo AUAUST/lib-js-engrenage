@@ -92,7 +92,10 @@ describe("prepareLinkedRun", () => {
 
     stderr.mockClear();
 
-    expect(await prepareLinkedRun(deferred)).toEqual({ kind: "run" });
+    expect(await prepareLinkedRun(deferred)).toEqual({
+      kind: "run",
+      warnings: [],
+    });
 
     expect(stderr).not.toHaveBeenCalled();
   });
@@ -104,7 +107,10 @@ describe("prepareLinkedRun", () => {
 
     checkout.write("src/cli.ts", "export const changed = true;\n");
 
-    expect(await prepareLinkedRun(deferred)).toEqual({ kind: "run" });
+    expect(await prepareLinkedRun(deferred)).toEqual({
+      kind: "run",
+      warnings: [],
+    });
 
     commit();
 
@@ -142,12 +148,75 @@ describe("prepareLinkedRun", () => {
     });
   });
 
+  test("runs on with a warning per other linked checkout whose build is stale or unrecorded", async () => {
+    vi.spyOn(process.stderr, "write").mockReturnValue(true);
+
+    const { checkout, consumer, deferred } = await createFixture(true);
+
+    const library = await createBuiltCheckout(
+      {
+        "package.json": JSON.stringify({ name: "library" }),
+        "src/index.ts": "export {};\n",
+      },
+      ["src/index.ts"],
+    );
+
+    consumer.write(
+      ".config/engrenage/links.json",
+      JSON.stringify({
+        fixture: {
+          package: "fixture",
+          directory: checkout.root,
+          installed,
+        },
+        library: {
+          package: "library",
+          directory: library.checkout.root,
+          installed: "../.pnpm/library/node_modules/library",
+        },
+      }),
+    );
+
+    symlinkSync(
+      library.checkout.root,
+      consumer.resolve("node_modules/library"),
+    );
+
+    expect(await prepareLinkedRun(deferred)).toEqual({
+      kind: "run",
+      warnings: [],
+    });
+
+    library.checkout.write("src/index.ts", "export const changed = true;\n");
+
+    library.commit();
+
+    const fixes = "run `pnpm build` in it, or `engrenage link --remove library` to run the installed package";
+
+    expect(await prepareLinkedRun(deferred)).toEqual({
+      kind: "run",
+      warnings: [expect.stringMatching(/linked to library, .* is older than/u)],
+    });
+
+    rmSync(library.checkout.resolve(".config/engrenage/build-sources.json"));
+
+    expect(await prepareLinkedRun(deferred)).toEqual({
+      kind: "run",
+      warnings: [
+        `The checkout ${library.checkout.root} linked to library has no record of the commit its build ran at, so its build may be stale: ${fixes}`,
+      ],
+    });
+  });
+
   test("runs on silently without a link, and warns when the checkout is missing", async () => {
     const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
     expect(
       await prepareLinkedRun((await createFixture(false)).executable),
-    ).toEqual({ kind: "run" });
+    ).toEqual({
+      kind: "run",
+      warnings: [],
+    });
 
     expect(stderr).not.toHaveBeenCalled();
 
@@ -155,7 +224,10 @@ describe("prepareLinkedRun", () => {
 
     rmSync(checkout.root, { recursive: true, force: true });
 
-    expect(await prepareLinkedRun(executable)).toEqual({ kind: "run" });
+    expect(await prepareLinkedRun(executable)).toEqual({
+      kind: "run",
+      warnings: [],
+    });
 
     expect(stderr).toHaveBeenCalledWith(
       expect.stringContaining("engrenage link --remove fixture"),

@@ -21,21 +21,12 @@ import {
   readLinks,
   restoreLinks,
   type Link,
-  type Links,
 } from "#tools/pnpm";
 import { rebuildCommand, unlinkCommand } from "#tools/pnpm/constants";
 import type { Directory } from "#types";
 import type { LinkedRun } from "#workflows/cli/types";
 
 const manifestSchema = looseObject({ name: string() });
-
-async function readRealpath(directory: Directory) {
-  try {
-    return await realpath(directory);
-  } catch {
-    return;
-  }
-}
 
 async function warnRestored(
   restored: readonly string[],
@@ -83,37 +74,43 @@ async function findCheckoutExecutable(
   return pathToFileURL(target).href;
 }
 
-// @debt checks the build on each run, and twice when the run defers to the checkout's executable, which checks again
-async function checkFreshBuild(
+// @debt checks every linked build on each run, and the running package's twice when the run defers to the checkout's executable, which checks again
+async function describeStaleBuild(
   checkout: string,
   [short, { directory }]: readonly [string, Link],
 ) {
-  const blocked = describeLinkedBuild(
+  return describeLinkedBuild(
     { short, directory },
     await checkBuildSources(checkout, gitSourceHistory),
   );
-
-  return blocked === undefined ? undefined : new Error(blocked);
 }
 
-async function findLinkedPackage(manifest: string, links: Links) {
+async function listStaleBuilds(linked: readonly (readonly [string, Link])[]) {
+  const described = await Promise.all(
+    linked.map((entry) => describeStaleBuild(entry[1].directory, entry)),
+  );
+
+  return described.filter((stale) => stale !== undefined);
+}
+
+async function readPackageName(manifest: string) {
   const content = await readFile(manifest, "utf-8");
 
   const {
     name,
   } = validate(manifestSchema, parseJson(content, manifest), manifest);
 
-  return entries(links).find(([, { package: linked }]) => {
-    return linked === name;
-  });
+  return name;
 }
 
 /**
  * Restores the links `consumer` records, which an install may have replaced;
  * when the running package is linked, checks the checkout's build is fresh and
- * finds its executable to run in place of this other copy.
+ * finds its executable to run in place of this other copy. The builds of the
+ * other linked checkouts never keep the run from going on.
  *
- * @returns `run` to run this copy's program, `defer` with the checkout
+ * @returns `run` to run this copy's program, with a warning per other linked
+ * checkout whose build is stale or unrecorded, `defer` with the checkout
  * executable's URL to run instead, or `blocked` with the error naming the fix when
  * the checkout's build is older than its committed sources, ran on uncommitted
  * changes to them, is unrecorded or lacks the running executable's file.
@@ -122,44 +119,41 @@ export async function resolveLinkedRun(
   executableUrl: string,
   consumer: Directory,
 ): Promise<LinkedRun> {
-  const run = { kind: "run" } as const;
-
   const { restored, missing } = await restoreLinks(consumer);
 
   await warnRestored(restored, missing);
 
+  const present = entries(await readLinks(consumer)).filter(([short]) => {
+    return !missing.includes(short);
+  });
+
   const manifest = findPackageJSON(executableUrl);
 
-  if (manifest === undefined) {
-    return run;
+  const name = manifest === undefined
+    ? undefined
+    : await readPackageName(manifest);
+
+  const linked = present.find(([, link]) => link.package === name);
+
+  const others = present.filter((entry) => entry !== linked);
+
+  if (manifest === undefined || linked === undefined) {
+    return { kind: "run", warnings: await listStaleBuilds(others) };
   }
 
-  const [
-    links,
-    running,
-  ] = await Promise.all([readLinks(consumer), realpath(dirname(manifest))]);
-
-  const linked = await findLinkedPackage(manifest, links);
-
-  if (linked === undefined) {
-    return run;
-  }
-
-  const checkout = await readRealpath(linked[1].directory);
-
-  if (checkout === undefined) {
-    return run;
-  }
+  const checkout = await realpath(linked[1].directory);
 
   // @debt link management on a blocked build runs this copy, which is the stale checkout itself when its executables point at it; running the recorded installed package instead would free it from the checkout's state
-  const stale = await checkFreshBuild(checkout, linked);
+  const stale = await describeStaleBuild(checkout, linked);
 
   if (stale !== undefined) {
-    return { kind: "blocked", error: stale };
+    return { kind: "blocked", error: new Error(stale) };
   }
 
+  const running = await realpath(dirname(manifest));
+
   if (checkout === running) {
-    return run;
+    return { kind: "run", warnings: await listStaleBuilds(others) };
   }
 
   const found = await findCheckoutExecutable(

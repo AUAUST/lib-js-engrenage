@@ -56,7 +56,24 @@ async function reportLoadFailure(
   process.exitCode = 1;
 }
 
-// @debt when a linked build is blocked, resolves outside the run, whose memory of the sources read it cannot share: a generator object among a program's commands would be consumed before the run reads it
+// @debt prints before the run resolves its options, so `--silent` and `--output` do not reach it, as extendo offers no hook reporting before an invocation
+async function reportWarnings(
+  output: Output,
+  warnings: readonly string[],
+): Promise<void> {
+  const { reporter, finish } = await output.open({
+    verbosity: () => "default",
+    readStart: () => 0,
+  });
+
+  for (const warning of warnings) {
+    reporter.warn(warning);
+  }
+
+  finish();
+}
+
+// @debt when a linked build is blocked or warned of, resolves outside the run, whose memory of the sources read it cannot share: a generator object among a program's commands would be consumed before the run reads it
 // @debt resolves the process's arguments a second time, beside the run's own resolution, and reads `process.argv` apart from the argv the run takes
 /**
  * Whether every invocation of the process's arguments resolves, in `declaration`,
@@ -87,11 +104,10 @@ async function invokesOnly(
 
 // @debt takes the program's name apart from its root declaration's, since a stale barrel can keep that declaration from loading
 /**
- * Loads the engrenage program named `name` for extendo's `launch`: the linked
- * checkout's executable when the working project links another copy, else
- * the program `load` declares. A linked build that cannot run lets only
- * link management run, here; other runs report its fix, as a stale barrel
- * reports its hand fix.
+ * Loads the engrenage program `name` for extendo's `launch`: the linked checkout's
+ * executable when the project links another copy, else `load`'s. Outside link
+ * management, a linked build that cannot run ends the run with its fix, and other
+ * stale linked builds only warn.
  *
  * @returns The program to launch, or `undefined` once the run is over.
  * @throws {unknown} What `load` throws other than a stale barrel.
@@ -131,14 +147,17 @@ export async function loadEngrenageProgram(
 
     const declaration = program({ root });
 
-    if (
-      linked.kind === "blocked" &&
-      !(await invokesOnly(declaration, linkManagement, {
-        output,
-        extensions,
-      }))
-    ) {
-      return void (await reportLoadFailure(output, name, linked.error));
+    const reportsLinks = (
+      (linked.kind === "blocked" || linked.warnings.length > 0) &&
+      !(await invokesOnly(declaration, linkManagement, { output, extensions }))
+    );
+
+    if (reportsLinks) {
+      if (linked.kind === "blocked") {
+        return void (await reportLoadFailure(output, name, linked.error));
+      }
+
+      await reportWarnings(output, linked.warnings);
     }
 
     return {
