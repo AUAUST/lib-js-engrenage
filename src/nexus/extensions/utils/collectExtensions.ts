@@ -212,10 +212,11 @@ function readSlot<Extension extends ExtensionShape>(
     if (
       "stages" in declaration ||
       "edges" in declaration ||
-      "nameScope" in declaration
+      "nameScope" in declaration ||
+      "packages" in declaration
     ) {
       findings.push(
-        `Slot "${slot}" of ${owner.name} declares stages, edges or a name scope, which only a list slot can`,
+        `Slot "${slot}" of ${owner.name} declares stages, edges, a name scope or packages, which only a list slot can`,
       );
     }
 

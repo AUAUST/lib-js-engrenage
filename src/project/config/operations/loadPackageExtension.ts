@@ -1,28 +1,14 @@
-import { findPackageJSON } from "node:module";
 import { pathToFileURL } from "node:url";
 
-import { isError } from "@auaust/toolkit/error";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
+import { findInstalledManifest } from "#foundation/data";
 import { resolve } from "#foundation/filesystem";
 import { describeThrown } from "#foundation/thrown";
 import { loadPackageContributions } from "#nexus/extensions";
 import type { Extension } from "#project/config/types";
-import type { Directory, File, PackageName } from "#types";
-
-// @debt restates `resolveInstalledPackage` of `tools/changesets`, which sits above `project/config`; a lower domain should own locating a project's installed package
-function findManifest(project: URL, name: PackageName): File | undefined {
-  try {
-    return findPackageJSON(name, project);
-  } catch (error) {
-    if (isError(error) && get(error, "code") === "ERR_MODULE_NOT_FOUND") {
-      return;
-    }
-
-    throw error;
-  }
-}
+import type { Directory, PackageName } from "#types";
 
 /**
  * The extension standing for the package `name` a project lists: its name and
@@ -46,9 +32,7 @@ export async function loadPackageExtension(
     extensions: readonly Extension[];
   },
 ): Promise<Extension> {
-  const project = pathToFileURL(resolve(root, packageJsonFile));
-
-  const manifest = findManifest(project, name);
+  const manifest = findInstalledManifest(root, name);
 
   if (manifest === undefined) {
     throw new Error(
@@ -57,6 +41,8 @@ export async function loadPackageExtension(
   }
 
   const { resolveModulePath } = await import("exsolve");
+
+  const project = pathToFileURL(resolve(root, packageJsonFile));
 
   async function load(path: string) {
     const specifier = `${name}/${path}`;

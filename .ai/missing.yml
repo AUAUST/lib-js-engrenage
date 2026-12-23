@@ -183,3 +183,8 @@ entries:
     need: warn of stale linked builds through the run reporter, honouring --silent and --output
     instead: printed ahead of the run in src/workflows/cli/operations/loadEngrenageProgram.ts
     created: 2026-12-23T08:01:23Z
+  - id: MI-bd58ec
+    subject: split a list by a type guard
+    need: extensions and package names listed together, taken apart by type
+    instead: flatMap keeping non-strings, then a string filter, in loadConfig.ts
+    created: 2026-12-23T10:52:08Z

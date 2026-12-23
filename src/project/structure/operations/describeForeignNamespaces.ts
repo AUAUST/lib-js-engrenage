@@ -19,29 +19,28 @@ async function renderForeignMap(
   name: string,
   placed: readonly ForeignNamespace[],
 ): Promise<string> {
-  const rows = flatMap(
-    await Promise.all(
-      placed.map(async ({ scope, languages }) => {
-        const contributions = await config.context.registry.contributions(
-          "languages.toolchains",
-          await config.context.scope(scope),
-        );
+  const scoped = await Promise.all(
+    placed.map(async ({ scope, languages }) => {
+      const contributions = await config.context.registry.contributions(
+        "languages.toolchains",
+        await config.context.scope(scope),
+      );
 
-        return flatMap(contributions, ({ entry }) => {
-          return languages.includes(entry.language)
-            ? [
-                [
-                  `\`${entry.language}\``,
-                  toolchainNeeds[entry.need],
-                  `\`pnpm engrenage ${entry.command}\``,
-                ] as const,
-              ]
-            : [];
-        });
-      }),
-    ),
-    (scoped) => scoped,
+      return flatMap(contributions, ({ entry }) => {
+        return languages.includes(entry.language)
+          ? [
+              [
+                `\`${entry.language}\``,
+                toolchainNeeds[entry.need],
+                `\`pnpm engrenage ${entry.command}\``,
+              ] as const,
+            ]
+          : [];
+      });
+    }),
   );
+
+  const rows = scoped.flat();
 
   const languages = toDeduplicated(
     flatMap(placed, (namespace) => namespace.languages),

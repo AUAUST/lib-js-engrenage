@@ -15,7 +15,8 @@ export interface DirectoryDescription {
    */
   readonly paths: Globs;
   /**
-   * The finished Markdown body, written without filling any directive in it.
+   * The finished Markdown body, holding no block directive: the file is an
+   * instruction file, in which sync fills references and refuses other directives.
    */
   readonly text: string;
 }

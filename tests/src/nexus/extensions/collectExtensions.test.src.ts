@@ -50,6 +50,11 @@ function collect(
 
 const scopedBucket = { cardinality: "one", nameScope: "stage" } as const;
 
+const packagedBucket = {
+  cardinality: "one",
+  packages: { path: "agents", key: "adapters" },
+} as const;
+
 const scopedHook = { kind: "hook", nameScope: "stage" } as const;
 
 describe("collectExtensions", () => {
@@ -524,7 +529,21 @@ describe("collectExtensions", () => {
           },
         },
       ],
-      'Slot "adapter" of host declares stages, edges or a name scope, which only a list slot can',
+      'Slot "adapter" of host declares stages, edges, a name scope or packages, which only a list slot can',
+    ],
+    [
+      "a bucket slot opened to packages",
+      [
+        {
+          name: "host",
+          owns: {
+            slots: {
+              adapter: packagedBucket,
+            },
+          },
+        },
+      ],
+      'Slot "adapter" of host declares stages, edges, a name scope or packages, which only a list slot can',
     ],
     [
       "a hook slot declaring a name scope",
@@ -538,7 +557,7 @@ describe("collectExtensions", () => {
           },
         },
       ],
-      'Slot "done" of host declares stages, edges or a name scope, which only a list slot can',
+      'Slot "done" of host declares stages, edges, a name scope or packages, which only a list slot can',
     ],
     [
       "a read produced only in a later stage",

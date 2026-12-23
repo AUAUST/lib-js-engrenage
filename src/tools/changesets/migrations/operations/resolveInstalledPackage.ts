@@ -1,38 +1,16 @@
 import { readFile } from "node:fs/promises";
-import { findPackageJSON } from "node:module";
 import { dirname, join } from "node:path";
-import { pathToFileURL } from "node:url";
 
 import { looseObject, string } from "valibot";
 
-import { isError } from "@auaust/toolkit/error";
-import { get } from "@auaust/toolkit/object";
-
-import { packageJsonFile } from "#constants";
-import { resolve } from "#foundation/filesystem";
+import { findInstalledManifest } from "#foundation/data";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { changelogFile } from "#tools/changesets/constants";
 import type { InstalledPackage } from "#tools/changesets/migrations/types";
-import type { Directory, File } from "#types";
+import type { Directory } from "#types";
 
 const versionSchema = looseObject({ version: string() });
-
-function isModuleNotFound(error: unknown): boolean {
-  return isError(error) && get(error, "code") === "ERR_MODULE_NOT_FOUND";
-}
-
-function findManifest(root: Directory, name: string): File | undefined {
-  try {
-    return findPackageJSON(name, pathToFileURL(resolve(root, packageJsonFile)));
-  } catch (error) {
-    if (isModuleNotFound(error)) {
-      return;
-    }
-
-    throw error;
-  }
-}
 
 /**
  * The package `name` as the project at `root` resolves it, its own package
@@ -45,7 +23,7 @@ export async function resolveInstalledPackage(
   root: Directory,
   name: string,
 ): Promise<InstalledPackage | undefined> {
-  const manifest = findManifest(root, name);
+  const manifest = findInstalledManifest(root, name);
 
   if (manifest == null) {
     return;

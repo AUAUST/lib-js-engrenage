@@ -23,9 +23,3 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
-  - id: PD-2175d2
-    subject: "correction of #760 after #1332"
-    what: "have the #732 consultant correct the Context of #760, which says the map fillers stay in project/structure, before its dispatch"
-    why: "#1332 replaces the fillers and must land first"
-    owner: "#732"
-    created: 2026-12-23T10:18:55Z

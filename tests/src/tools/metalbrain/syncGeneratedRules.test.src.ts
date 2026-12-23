@@ -6,7 +6,7 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { syncGeneratedRules } from "#tools/metalbrain";
 
 test("writes the directory description an extension contributes as given", async () => {
-  const text = "# Design\n\n<!-- @word-caps -->\n<!-- @end -->";
+  const text = "# Design\n\nUse the tokens.";
 
   const description = {
     name: "design/tokens",

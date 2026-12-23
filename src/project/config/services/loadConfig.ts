@@ -64,6 +64,8 @@ async function createConfig(
 
   await checkCompatibility(extensions);
 
+  const registered = [...listBuiltinExtensions(), ...extensions];
+
   const packages = new Map<PackageName, Extension>();
 
   for (const name of listed.filter((option) => isString(option))) {
@@ -72,7 +74,7 @@ async function createConfig(
       await loadPackageExtension(name, {
         root,
         source,
-        extensions: [...listBuiltinExtensions(), ...extensions],
+        extensions: registered,
       }),
     );
   }

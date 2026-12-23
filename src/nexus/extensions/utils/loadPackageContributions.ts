@@ -106,14 +106,14 @@ export async function loadPackageContributions(
     });
   });
 
-  const paths = [...new Set(opened.map(({ path }) => path))];
+  const sources = Map.groupBy(opened, ({ path }) => path);
 
   const contributes: Record<string, readonly EntryShape[]> = {};
   const findings: string[] = [];
 
   let offered = false;
 
-  for (const path of paths) {
+  for (const [path, opening] of sources) {
     const loaded = await load(path);
 
     if (loaded === undefined) {
@@ -130,16 +130,12 @@ export async function loadPackageContributions(
       continue;
     }
 
-    const read = opened.filter((source) => {
-      return source.path === path && payload[source.key] !== undefined;
-    });
+    const read = opening.filter(({ key }) => payload[key] !== undefined);
 
     if (read.length === 0) {
-      const keys = opened
-        .filter((source) => source.path === path)
-        .map(({ key }) => key);
+      const keys = opening.map(({ key }) => key).join(", ");
 
-      findings.push(`its ./${path} export holds none of: ${keys.join(", ")}`);
+      findings.push(`its ./${path} export holds none of: ${keys}`);
     }
 
     for (const { slot, key } of read) {
@@ -152,12 +148,10 @@ export async function loadPackageContributions(
   }
 
   if (!offered) {
+    const paths = [...sources.keys()].map((path) => `./${path}`).join(", ");
+
     findings.push(
-      `it exports none of the paths extensions read, or maps them to missing files: ${paths
-        .map((path) => {
-          return `./${path}`;
-        })
-        .join(", ")}`,
+      `it exports none of the paths extensions read, or maps them to missing files: ${paths}`,
     );
   }
 
