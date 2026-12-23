@@ -1,6 +1,5 @@
-import type { EnvironmentPreset } from "#batiment/environments";
 import type { EntryShape } from "#nexus/extensions";
-import type { Execution } from "#project/environments/types";
+import type { EnvironmentPreset } from "#project/environments/types";
 
 /**
  * An environment preset, contributed to the `environmentPresets` slot: the
@@ -23,11 +22,6 @@ export interface EnvironmentPresetEntry extends EntryShape, EnvironmentPreset {
    * environment is named like it; unset, a registration places none.
    */
   readonly namespace?: string;
-  /**
-   * How the preset's environments execute, each field kept unless their
-   * registration tunes it.
-   */
-  readonly execution?: Execution;
 }
 
 declare global {

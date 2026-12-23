@@ -1,14 +1,3 @@
-import {
-  array,
-  exactOptional,
-  is,
-  number,
-  object,
-  picklist,
-  string,
-  union,
-} from "valibot";
-
 import { composer, isNumber, isString } from "@auaust/toolkit";
 import { once } from "@auaust/toolkit/function";
 import { freeze, record } from "@auaust/toolkit/object";
@@ -21,32 +10,9 @@ import {
   resolveNodeRuntime,
   type Runtime,
 } from "#project/baseline";
-import { apiGroups } from "#project/baseline/constants";
-import {
-  executionGlobals,
-  moduleFormats,
-} from "#project/environments/constants";
 import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
 import type { ConfigResolver } from "#project/config";
 import type { Execution, ResolvedExecution } from "#project/environments/types";
-
-const execution = object({
-  globals: exactOptional(picklist(executionGlobals)),
-  apis: exactOptional(array(picklist(apiGroups))),
-  syntax: exactOptional(union([number(), string()])),
-  module: exactOptional(picklist(moduleFormats)),
-});
-
-// @debt a second definition of the execution shape beside `executionSchema.ts`, kept because extension presets bypass the config schema; the two can drift apart
-function readExecution(name: string, value: unknown): Execution {
-  if (!is(execution, value)) {
-    throw new Error(
-      `The environment ${name} states an execution engrenage does not know: \`globals\` takes ${executionGlobals.join(", ")}, \`module\` takes ${moduleFormats.join(", ")} and \`apis\` takes API group names`,
-    );
-  }
-
-  return value;
-}
 
 function assertExecution(
   name: string,
@@ -121,11 +87,22 @@ export const executionSection = declareSection({
       listNamespaceEnvironments(config, (kind) => kind.entries === true),
     ]);
 
-    const registered = resolveRegisteredEnvironments(
+    const executed = resolveRegisteredEnvironments(
       presets,
       registrations,
       config.context.scopeDir,
-    );
+    ).map(({ registration, preset }) => {
+      const execution: Execution = {
+        ...preset.execution,
+        ...registration.execution,
+      };
+
+      return {
+        name: registration.name,
+        execution,
+        bundled: registration.bundled ?? preset.bundled,
+      };
+    });
 
     // @debt `build.tool` is read structurally because `environments` sits below `build`; the bundling capability could live in a lower shared domain
     async function readToolBundled(): Promise<boolean> {
@@ -135,8 +112,8 @@ export const executionSection = declareSection({
     }
 
     const toolBundled = (
-      registered.some(({ registration, bundled }) => {
-        return bundled === undefined && entries.includes(registration.name);
+      executed.some(({ name, bundled }) => {
+        return bundled === undefined && entries.includes(name);
       })
     )
       ? await readToolBundled()
@@ -144,37 +121,33 @@ export const executionSection = declareSection({
 
     return freeze(
       record(
-        registered.map(
-          ({ registration: { name }, execution: stated, bundled }) => {
-            const resolved = readExecution(name, stated);
+        executed.map(({ name, execution, bundled }) => {
+          assertExecution(name, execution);
 
-            assertExecution(name, resolved);
-
-            return [
-              name,
-              freeze(
-                composer.compose(
-                  {
-                    globals: resolved.globals,
-                    apis: resolved.apis ?? [],
-                    module: resolved.module,
-                    bundled: bundled ?? (entries.includes(name) && toolBundled),
-                  },
-                  composer.getters({
-                    runtime: once(() => {
-                      return resolveRuntime(
-                        name,
-                        resolved,
-                        node,
-                        config.context.reporter,
-                      );
-                    }),
+          return [
+            name,
+            freeze(
+              composer.compose(
+                {
+                  globals: execution.globals,
+                  apis: execution.apis ?? [],
+                  module: execution.module,
+                  bundled: bundled ?? (entries.includes(name) && toolBundled),
+                },
+                composer.getters({
+                  runtime: once(() => {
+                    return resolveRuntime(
+                      name,
+                      execution,
+                      node,
+                      config.context.reporter,
+                    );
                   }),
-                ),
+                }),
               ),
-            ] as const;
-          },
-        ),
+            ),
+          ] as const;
+        }),
       ),
     );
   },

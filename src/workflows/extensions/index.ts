@@ -1,4 +1,3 @@
-export { createEnvironmentPreset } from "#batiment/environments";
 export { createNamespaceKindPreset } from "#batiment/scopes";
 export {
   declare,
@@ -10,7 +9,7 @@ export {
   declareSection,
 } from "#foundation/options";
 export { loadConfig, loadValidatedConfig } from "#project/config";
-export type { EnvironmentPreset } from "#batiment/environments";
+export { createEnvironmentPreset } from "#project/environments";
 export type {
   StructureDiagnostic,
   StructureDiagnosticCode,
@@ -56,6 +55,7 @@ export type {
   FileResource,
   LoadedConfig,
 } from "#project/config";
+export type { EnvironmentPreset } from "#project/environments";
 export type {
   GateChanges,
   GateCheck,

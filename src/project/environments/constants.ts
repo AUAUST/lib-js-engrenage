@@ -1,13 +1,26 @@
-import { array, boolean, looseObject, optional, string } from "valibot";
+import {
+  array,
+  boolean,
+  exactOptional,
+  looseObject,
+  object,
+  optional,
+  picklist,
+  string,
+  union,
+  type GenericSchema,
+} from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
 import { environmentPresetFields } from "#batiment/environments/constants";
 import { namespaceKindFields } from "#batiment/scopes/constants";
+import { apiGroups, nodeMajorSchema } from "#project/baseline/constants";
 import type { LanguageExtension } from "#batiment/languages";
 import type { NamespaceKind, TestVariant } from "#batiment/scopes";
 import type { EnvironmentPresetEntry } from "#project/environments/ports";
+import type { Execution } from "#project/environments/types";
 import type { CommentSyntaxEntry } from "#project/languages";
 import type { Directories, Directory, Glob, Globs } from "#types";
 
@@ -67,6 +80,23 @@ export const executionGlobals = freeze([
 ] as const);
 
 export const moduleFormats = freeze(["esm"] as const);
+
+// @debt valibot's schema types hold mutable arrays in their type-only `~types` and `~standard.types` members, so the read-only check is disabled instead of passing on the schema types
+/**
+ * How an environment executes, as its preset and its registration both state it.
+ */
+// eslint-disable-next-line auaust/readonly-constants -- the only mutable members are type-only, absent at runtime
+export const environmentExecutionFields = freeze({
+  execution: optional(
+    object({
+      globals: exactOptional(picklist(executionGlobals)),
+      apis: exactOptional(array(picklist(apiGroups))),
+      syntax: exactOptional(union([string(), nodeMajorSchema])),
+      module: exactOptional(picklist(moduleFormats)),
+    }) satisfies GenericSchema<unknown, Execution>,
+  ),
+  bundled: optional(boolean()),
+});
 
 export const disabledCodeEnvironment = freeze({
   dirs: [],
@@ -233,6 +263,7 @@ export const javascriptComments = freeze({
 // @debt typed as StandardSchemaV1 to pass auaust/readonly-constants, erasing the validator's output type
 export const environmentPresetEntry: StandardSchemaV1 = looseObject({
   ...environmentPresetFields,
+  ...environmentExecutionFields,
   tsconfig: optional(boolean()),
   namespace: optional(string()),
 });

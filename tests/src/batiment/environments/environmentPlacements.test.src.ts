@@ -3,7 +3,6 @@ import { describe, expect, test } from "vitest";
 import { entries, keys, record } from "@auaust/toolkit/object";
 
 import {
-  createEnvironmentPreset,
   discoverEnvironmentPlacements,
   getDirectoryEnvironment,
   getFileEnvironment,
@@ -17,8 +16,8 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 const presets = [
-  createEnvironmentPreset({ name: "web", languages: ["typescript", "css"] }),
-  createEnvironmentPreset({ name: "node", languages: ["typescript"] }),
+  { name: "web", languages: ["typescript", "css"] },
+  { name: "node", languages: ["typescript"] },
 ];
 
 function register(

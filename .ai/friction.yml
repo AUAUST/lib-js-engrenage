@@ -239,6 +239,9 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T15:28:30Z, note: unquoted --include=*.ts and a glob matching no suppressions file}
   - {id: FR-84532a, at: 2026-12-23T15:29:38Z, note: zsh read :s in "$C:src/..." as a substitution modifier}
   - {id: FR-20928b, at: 2026-12-23T15:29:42Z, note: "node command held in a variable, then a hook refused the = split flag"}
+  - {id: FR-7db798, at: 2026-12-23T16:03:37Z, note: metalbrain commands while a worker edits src}
+  - {id: FR-7db798, at: 2026-12-23T16:07:23Z, note: three barrels after moving and removing modules}
+  - {id: FR-7c38b3, at: 2026-12-23T16:07:25Z, note: "whole call refused, rerun"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2325,3 +2328,13 @@ entries:
     tried: editing a barrel-exported module in several steps
     stopped: the PreToolUse guard failed to import the half-edited source and skipped its checks; finished the barrels by hand
     created: 2026-12-23T15:54:58Z
+  - id: FR-d91dd7
+    subject: Bash cwd carried between calls
+    tried: repository-relative paths after a cd in an earlier call
+    stopped: paths missed; reran from the root
+    created: 2026-12-23T16:03:29Z
+  - id: FR-eb638e
+    subject: empty barrel section after a role directory is removed
+    tried: engrenage sync barrels after deleting the only module of a role directory
+    stopped: sync kept the empty section markers in the index; deleted them by hand
+    created: 2026-12-23T16:07:15Z

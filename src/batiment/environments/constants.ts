@@ -1,7 +1,5 @@
 import {
   array,
-  boolean,
-  number,
   object,
   optional,
   record,
@@ -27,15 +25,6 @@ export const environmentPresetFields = freeze({
       ]),
     ),
   ),
-  execution: optional(
-    object({
-      globals: optional(string()),
-      apis: optional(array(string())),
-      syntax: optional(union([number(), string()])),
-      module: optional(string()),
-    }),
-  ),
-  bundled: optional(boolean()),
 });
 
 export const environmentMetadataFile = ".environment.json";

@@ -2,10 +2,6 @@
 export { resolveBaselineRuntime } from "#project/baseline/operations/resolveBaselineRuntime.ts";
 // @end
 
-// @barrel config/schemas
-export { nodeMajorSchema } from "#project/baseline/config/schemas/nodeMajorSchema.ts";
-// @end
-
 // @barrel utils
 export { addMonths } from "#project/baseline/utils/addMonths.ts";
 export { assertBaselineSnapshot } from "#project/baseline/utils/assertBaselineSnapshot.ts";

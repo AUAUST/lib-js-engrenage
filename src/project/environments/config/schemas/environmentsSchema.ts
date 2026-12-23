@@ -1,9 +1,10 @@
-import { boolean, string } from "valibot";
+import { string } from "valibot";
 
 import { declareEnvironmentOptions } from "#batiment/environments";
 import { declare, declareObject, declareRecord } from "#foundation/options";
 import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
 import { executionSchema } from "#project/environments/config/schemas/executionSchema.ts";
+import { environmentExecutionFields } from "#project/environments/constants";
 
 export const environmentsSchema = declareRecord(
   string(),
@@ -11,7 +12,7 @@ export const environmentsSchema = declareRecord(
     {
       ...declareEnvironmentOptions(),
       execution: executionSchema,
-      bundled: declare(boolean(), {
+      bundled: declare(environmentExecutionFields.bundled.wrapped, {
         description: "Whether the environment's code only runs through a bundler pass, instead of its preset's; unset in both, the build tool's for the environments on the package entries, else `false`. It sets the tsconfig `module` and `moduleResolution` to the bundler ones and, on `src`, writes the src aliases to the tsconfig `paths` and allows bundler aliases in `aliases.define`.",
         optional: { value: undefined },
       }),

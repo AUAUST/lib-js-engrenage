@@ -11,6 +11,7 @@ export type * from "#project/environments/types/DefineContext.ts";
 export type * from "#project/environments/types/DefineInput.ts";
 export type * from "#project/environments/types/EnvironmentGlobals.ts";
 export type * from "#project/environments/types/EnvironmentLanguage.ts";
+export type * from "#project/environments/types/EnvironmentPreset.ts";
 export type * from "#project/environments/types/EnvironmentRuntime.ts";
 export type * from "#project/environments/types/Execution.ts";
 export type * from "#project/environments/types/ExecutionGlobals.ts";

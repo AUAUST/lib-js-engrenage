@@ -12,7 +12,6 @@ export type * from "#batiment/environments/types";
 // @end
 
 // @barrel utils
-export { createEnvironmentPreset } from "#batiment/environments/utils/createEnvironmentPreset.ts";
 export { getDirectoryEnvironment } from "#batiment/environments/utils/getDirectoryEnvironment.ts";
 export { getEnvironmentCoverage } from "#batiment/environments/utils/getEnvironmentCoverage.ts";
 export { getFileEnvironment } from "#batiment/environments/utils/getFileEnvironment.ts";
