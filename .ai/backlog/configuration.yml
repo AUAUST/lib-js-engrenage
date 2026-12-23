@@ -181,5 +181,6 @@ entries:
     want: pnpm exec eslint and editors lint again
     done: pnpm exec eslint on any source file runs
     leads:
-      - Seen at c1904e913 on 2026-12-23, an untouched file included; an import cycle or loader difference is suspected, and when it began is unknown.
+      - "Same crash at e57bd5fff, 936ea14dd, 335348622 and 71e5e643c on 2026-12-23, so older than #1307; its start is unknown."
+      - "With --flag unstable_native_nodejs_ts_config, eslint src/constants.ts passed at 71e5e643c on 2026-12-23: the default TypeScript config loader is suspected, not the code."
     created: 2026-12-23T04:14:06Z

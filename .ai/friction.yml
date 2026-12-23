@@ -2177,3 +2177,8 @@ entries:
     tried: pass a file list held in a variable to eslint:fix
     stopped: command hook parser refuses the expansion as invalid shell; listed the files literally
     created: 2026-12-23T04:09:05Z
+  - id: FR-810673
+    subject: metalbrain planning issue read section names
+    tried: "`read 1295 decisions`"
+    stopped: section names match by exact case; passed `Decisions`
+    created: 2026-12-23T04:53:37Z

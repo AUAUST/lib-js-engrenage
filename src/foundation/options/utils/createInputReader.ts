@@ -1,3 +1,4 @@
+import { cacheAsync, memoize } from "@auaust/toolkit/function";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { replaced } from "#foundation/options/constants";
@@ -48,11 +49,6 @@ export function createInputReader<Config>(
     reporter: WarningReporter;
   },
 ): InputReader<Config> {
-  const inputs = new Map<
-    string,
-    Map<Declaration<unknown, unknown, never>, Promise<ValidatedInput>>
-  >();
-
   async function validateInput(
     name: string,
     declaration: Declaration<unknown, unknown, never>,
@@ -96,39 +92,20 @@ export function createInputReader<Config>(
     return { value: markLayered(merge, validated, input[name]), layers };
   }
 
-  function readValidated(
-    name: string,
-    declaration: Declaration<unknown, unknown, never>,
-    reader: Config,
-  ): Promise<ValidatedInput> {
-    const validated = inputs.get(name) ?? new Map();
-
-    const cached = validated.get(declaration);
-
-    if (cached !== undefined) {
-      return cached;
-    }
-
-    const pending = validateInput(name, declaration, reader);
-
-    validated.set(declaration, pending);
-    inputs.set(name, validated);
-
-    pending.catch(() => {
-      if (validated.get(declaration) === pending) {
-        validated.delete(declaration);
-      }
-    });
-
-    return pending;
-  }
+  const validations = memoize((name: string) => {
+    return cacheAsync(
+      (declaration: Declaration<unknown, unknown, never>, reader: Config) => {
+        return validateInput(name, declaration, reader);
+      },
+    );
+  });
 
   async function read(
     name: string,
     declaration: Declaration<unknown, unknown, never>,
     reader: Config,
   ): Promise<unknown> {
-    const { value } = await readValidated(name, declaration, reader);
+    const { value } = await validations(name)(declaration, reader);
 
     return value;
   }
@@ -148,7 +125,7 @@ export function createInputReader<Config>(
       );
     }
 
-    const { layers } = await readValidated(name, declaration, reader);
+    const { layers } = await validations(name)(declaration, reader);
 
     return traceOrigin(declaration.merge ?? replaced, layers, rest, item);
   }

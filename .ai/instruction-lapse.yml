@@ -57,7 +57,6 @@ taps:
   - {id: IL-9ec1ee, at: 2026-12-21T22:30:08Z, note: unquoted glob argument in zsh}
   - {id: IL-0eb5f0, at: 2026-12-21T22:33:41Z, note: gh issue view instead of the planning command}
   - {id: IL-8c3e47, at: 2026-12-22T00:40:16Z, note: command output left unbounded}
-  - {id: IL-80ad80, at: 2026-12-22T03:15:35Z, note: reading an issue through gh}
   - {id: IL-0eb5f0, at: 2026-12-22T18:08:42Z, note: "shape main session, first turn"}
   - {id: IL-8c3e47, at: 2026-12-22T18:08:48Z, note: "shape first turn: backlog, structure and handoff reads unbounded"}
   - {id: IL-0eb5f0, at: 2026-12-22T18:14:12Z, note: reading issues through gh}
@@ -67,6 +66,8 @@ taps:
   - {id: IL-feda62, at: 2026-12-22T20:30:27Z, note: issue read through gh instead of metalbrain}
   - {id: IL-feda62, at: 2026-12-22T23:05:32Z, note: issue read through gh}
   - {id: IL-feda62, at: 2026-12-23T01:49:44Z, note: issues read through gh}
+  - {id: IL-b7fceb, at: 2026-12-22T03:15:35Z, note: reading an issue through gh}
+  - {id: IL-b7fceb, at: 2026-12-23T04:53:51Z, note: refused commands tried before their project form}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -473,11 +474,6 @@ entries:
     happened: A merger edited reviewed files while its opening full gate still ran, so the gate failed on its half-made edits
     expected: Wait for the gate before editing, its result being the baseline
     created: 2026-12-22T01:41:41Z
-  - id: IL-80ad80
-    subject: refused commands tried before their project form
-    happened: Ran `gh issue view` and `npm view`, both refused by hooks
-    expected: Issues read through `metalbrain planning issue read`, npm run through pnpm
-    created: 2026-12-22T03:03:48Z
   - id: IL-9bea75
     subject: work reported done on a check older than its last change
     happened: Extendo 2f8cd1a committed and reported within 125 lines; the commit gate reformatted `runProgram` to 127 after the full gate ran, and lint was not rerun
@@ -528,3 +524,8 @@ entries:
     happened: a consultant dispatch omitted the line and the hook refused it, costing a retry
     expected: every brief opens with a Thoroughness line
     created: 2026-12-23T02:59:39Z
+  - id: IL-b7fceb
+    subject: reading issues through gh
+    happened: called gh issue view, refused by the hook
+    expected: issues read through `metalbrain planning issue read`
+    created: 2026-12-23T04:53:45Z

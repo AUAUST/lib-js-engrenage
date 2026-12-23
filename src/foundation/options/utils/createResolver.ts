@@ -1,5 +1,6 @@
 import { isSelf } from "@auaust/toolkit";
 import { isError } from "@auaust/toolkit/error";
+import { cacheAsync } from "@auaust/toolkit/function";
 import { keys } from "@auaust/toolkit/object";
 
 import { createInputReader } from "#foundation/options/utils/createInputReader.ts";
@@ -85,8 +86,6 @@ export function createResolver<
 ): InputResolver<Context, Sections> {
   type Config = Resolver<Context, Sections>;
 
-  const loaded = new Map<string, Promise<KeyedSection<Config>>>();
-  const memos = new Map<string, Promise<Reading>>();
   const waits = new Map<string, Set<string>>();
 
   const inputs = createInputReader(input, {
@@ -97,7 +96,7 @@ export function createResolver<
 
   async function loadSection(
     key: string,
-    reader: string | undefined,
+    reader?: string,
   ): Promise<KeyedSection<Config>> {
     const keyed = await sections.load(key);
 
@@ -124,25 +123,7 @@ export function createResolver<
     return keyed;
   }
 
-  function load(key: string, reader?: string): Promise<KeyedSection<Config>> {
-    const cached = loaded.get(key);
-
-    if (cached !== undefined) {
-      return cached;
-    }
-
-    const pending = loadSection(key, reader);
-
-    loaded.set(key, pending);
-
-    pending.catch(() => {
-      if (loaded.get(key) === pending) {
-        loaded.delete(key);
-      }
-    });
-
-    return pending;
-  }
+  const load = cacheAsync(loadSection);
 
   async function readKeyInput(key: string, reader: Config): Promise<unknown> {
     if (parent?.delegates(key) === true) {
@@ -280,19 +261,7 @@ export function createResolver<
     }
   }
 
-  function memoize(key: string, trail: readonly string[]): Promise<Reading> {
-    const pending = compute(key, trail);
-
-    memos.set(key, pending);
-
-    pending.catch(() => {
-      if (memos.get(key) === pending) {
-        memos.delete(key);
-      }
-    });
-
-    return pending;
-  }
+  const readings = cacheAsync(compute);
 
   async function isStale({ live }: Reading): Promise<boolean> {
     for (const [key, value] of live) {
@@ -320,19 +289,17 @@ export function createResolver<
       return compute(key, trail);
     }
 
-    const pending = memos.get(key) ?? memoize(key, trail);
-
-    const reading = await pending;
+    const reading = await readings(key, trail);
 
     if (!(await isStale(reading))) {
       return reading;
     }
 
-    const current = memos.get(key);
+    if (readings.value(key) === reading) {
+      readings.delete(key);
+    }
 
-    return current !== undefined && current !== pending
-      ? current
-      : memoize(key, trail);
+    return readings(key, trail);
   }
 
   async function read(
@@ -433,7 +400,7 @@ export function createResolver<
   }
 
   function forget() {
-    memos.clear();
+    readings.clear();
     waits.clear();
   }
 
