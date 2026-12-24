@@ -129,7 +129,6 @@ changesets:
     - BL-84c924
     - BL-c738b6
     - BL-7aec83
-    - BL-7f24e9
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
