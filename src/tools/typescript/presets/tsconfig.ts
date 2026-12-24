@@ -5,6 +5,6 @@ import { createRolePreset } from "#batiment/roles";
  */
 export const tsconfig = createRolePreset({
   name: "tsconfig",
-  purpose: "TypeScript configuration of the directory's environments.",
+  purpose: "TypeScript configuration of the directory's files.",
   file: ["tsconfig.json", "tsconfig.*.json"],
 });

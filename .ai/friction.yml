@@ -278,6 +278,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-24T06:59:29Z, note: "unquoted --include glob in zsh, unmatched, dropped the command"}
   - {id: FR-816674, at: 2026-12-24T07:14:25Z, note: "ESLint class in a script at 810e7c04a: crash in declareObject.ts:102; the unstable_native_nodejs_ts_config flag got past"}
   - {id: FR-7db798, at: 2026-12-24T07:21:38Z, note: deleting a module a generated barrel lists}
+  - {id: FR-fdcc37, at: 2026-12-24T07:33:16Z}
+  - {id: FR-da01ad, at: 2026-12-24T07:33:18Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -33,7 +33,7 @@ Trees: `name*` public domain, `{…}` sub-domains, `<alias>…` import alias, `[
 | Namespace | Purpose |
 | --- | --- |
 | `src` | The published library: ESM-only Node tooling modules the package entries expose to the projects installing it, never browser runtime code. |
-| `tests` | Vitest suites run in Node against the source and the built package, mirroring the environments they test. |
+| `tests` | Vitest suites run in Node against the source and the built package, mirroring the namespaces they test. |
 | `bin` | The `engrenage`, `metalbrain` and `batiment` CLIs: Node programs published with the package and run in the user's project, each command thin over `src` domains. |
 | `scripts` | The repository's own maintenance programs, which engrenage runs as project scripts: Node programs run only in this repository, never published. |
 | `tooling` | Code only this repository's tools load, such as its own ESLint rules: never published. |
@@ -94,7 +94,7 @@ Effect levels, purest first: `pure` < `printing` < `confined` < `observing` < `e
 | `entrypoint` | The package entry of a public domain, re-exporting the public subset of its surface. | `entry.ts` |  |  | evaluation confined |  | `src` |
 | `evaluated` | A module whose evaluation is its behavior. | `*.config.ts`, `.config/*.ts` |  |  | effectful |  | `src`, `tooling` |
 | `apis` | Interfaces of the objects the domain creates and hands out, one per module. |  |  | `index`, values `none`, types `named-match` | pure | type-only, public | `src`, `tests`, `scripts`, `tooling` |
-| `tsconfig` | TypeScript configuration of the directory's environments. | `tsconfig.json`, `tsconfig.*.json` |  |  |  |  | `src`, `tests`, `bin`, `scripts`, `tooling` |
+| `tsconfig` | TypeScript configuration of the directory's files. | `tsconfig.json`, `tsconfig.*.json` |  |  |  |  | `src`, `tests`, `bin`, `scripts`, `tooling` |
 | `extension` | The domain's extension: data and lazy loaders, read without loading the domain. | `extension.ts` |  | values `default`, types `none` | evaluation pure, invocation effectful | public, collected | `src` |
 | `utils` | Confined functions, one per module. |  |  | values `named-match`, types `none` | confined |  | `src`, `scripts`, `tooling` |
 | `config` | Everything that configures the domain: its definer, option declarations and sections. |  |  | values `named-match`, types `named-match` |  |  | `src`, `tests` |
