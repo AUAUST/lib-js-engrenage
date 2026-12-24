@@ -15,6 +15,11 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { commandHost } from "#tools/metalbrain";
 
+const frictionLog = defineLogGroup(commandHost, {
+  name: "friction",
+  taps: true,
+});
+
 const friction1 = "entries:\n  - id: FR-0a0a0a\n    subject: git add\n    tried: ran it\n    stopped: it failed\n    created: 2026-11-20T00:00:00Z\n";
 
 function createProject() {
@@ -52,7 +57,7 @@ function git(root: string, ...args: string[]) {
 function addFriction(subject: string) {
   return runCommand(
     "friction",
-    defineLogGroup(commandHost, { name: "friction", taps: true }),
+    frictionLog,
     "add",
     "--subject",
     subject,
@@ -69,37 +74,27 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
+      frictionLog,
       "tap",
       "FR-0a0a0a",
       "--note",
       "again",
     );
 
-    await runCommand(
-      "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
-      "tap",
-      "FR-0a0a0a",
-    );
+    await runCommand("friction", frictionLog, "tap", "FR-0a0a0a");
 
-    const { messages: listed } = await runCommand(
-      "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
-      "list",
-    );
+    const {
+      messages: listed,
+    } = await runCommand("friction", frictionLog, "list");
 
     expect(listed.map(({ text }) => text)).toEqual([
       "friction:",
       "└ FR-0a0a0a git add: ran it — it failed (2 taps)",
     ]);
 
-    const { messages: shown } = await runCommand(
-      "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
-      "show",
-      "FR-0a0a0a",
-    );
+    const {
+      messages: shown,
+    } = await runCommand("friction", frictionLog, "show", "FR-0a0a0a");
 
     expect(shown.slice(-3).map(({ text }) => text)).toEqual([
       "  taps:",
@@ -107,22 +102,15 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
       expect.stringMatching(/^ {2}└ \S+Z$/u),
     ]);
 
-    const { messages: counted } = await runCommand(
-      "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
-      "stats",
-    );
+    const {
+      messages: counted,
+    } = await runCommand("friction", frictionLog, "stats");
 
     expect(counted.map(({ text }) => text)).toEqual(["3 git add (recurring)"]);
 
     await addFriction("zsh");
 
-    await runCommand(
-      "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
-      "close",
-      "FR-0a0a0a",
-    );
+    await runCommand("friction", frictionLog, "close", "FR-0a0a0a");
 
     expect(project.read(".ai/friction.yml")).not.toContain("taps");
   });
@@ -131,14 +119,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
     const project = createProject();
 
     await expect(
-      runCommand(
-        "friction",
-        defineLogGroup(commandHost, { name: "friction", taps: true }),
-        "tap",
-        "FR-0a0a0a",
-        "--note",
-        "a\nb",
-      ),
+      runCommand("friction", frictionLog, "tap", "FR-0a0a0a", "--note", "a\nb"),
     ).rejects.toThrow("A tap note is one line of text");
 
     expect(project.read(".ai/friction.yml")).toBe(friction1);
@@ -193,7 +174,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
+      frictionLog,
       "tap",
       "FR-0a0a0a",
       "--note",
@@ -210,7 +191,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
+      frictionLog,
       "tap",
       "FR-0a0a0a",
       "--note",

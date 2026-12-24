@@ -6,17 +6,7 @@ const unitMilliseconds: Readonly<Record<string, number>> = {
 
 const duration = /^(\d+)([dhw])$/u;
 
-const isoTime = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/u;
-
-function isExistingDay(year: string, month: string, day: string): boolean {
-  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
-
-  return (
-    date.getUTCFullYear() === Number(year) &&
-    date.getUTCMonth() === Number(month) - 1 &&
-    date.getUTCDate() === Number(day)
-  );
-}
+const isoTime = /^(\d{4}-\d{2}-\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/u;
 
 /**
  * The point in time `text` names: `<n>h`, `<n>d` or `<n>w` before `now`, or an
@@ -31,18 +21,16 @@ export function parsePointInTime(text: string, now: Date): Date | undefined {
     );
   }
 
-  const [, year, month, day] = isoTime.exec(text) ?? [];
+  const [, day] = isoTime.exec(text) ?? [];
+  const time = Date.parse(text);
 
   if (
-    year === undefined ||
-    month === undefined ||
     day === undefined ||
-    !isExistingDay(year, month, day)
+    Number.isNaN(time) ||
+    !new Date(day).toISOString().startsWith(day)
   ) {
     return;
   }
 
-  const time = Date.parse(text);
-
-  return Number.isNaN(time) ? undefined : new Date(time);
+  return new Date(time);
 }

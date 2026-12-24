@@ -8,6 +8,11 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { commandHost } from "#tools/metalbrain";
 
+const frictionLog = defineLogGroup(commandHost, {
+  name: "friction",
+  taps: true,
+});
+
 const backlog = createBacklog(commandHost);
 
 const { search } = createLogCommands(commandHost);
@@ -65,12 +70,7 @@ describe("metalbrain search", { timeout: binaryTimeout }, () => {
     createProject();
 
     const lines = await readLines(
-      runCommand(
-        "friction",
-        defineLogGroup(commandHost, { name: "friction", taps: true }),
-        "search",
-        '"git ls-files"',
-      ),
+      runCommand("friction", frictionLog, "search", '"git ls-files"'),
     );
 
     expect(lines).toEqual([
@@ -105,13 +105,7 @@ describe("metalbrain search", { timeout: binaryTimeout }, () => {
     createProject();
 
     const lines = await readLines(
-      runCommand(
-        "friction",
-        defineLogGroup(commandHost, { name: "friction", taps: true }),
-        "search",
-        "add",
-        "nowhere",
-      ),
+      runCommand("friction", frictionLog, "search", "add", "nowhere"),
     );
 
     expect(lines).toEqual([
@@ -127,7 +121,7 @@ describe("metalbrain search", { timeout: binaryTimeout }, () => {
     const lines = await readLines(
       runCommand(
         "friction",
-        defineLogGroup(commandHost, { name: "friction", taps: true }),
+        frictionLog,
         "search",
         "--text",
         "listed `git ls-files --others` (OR",

@@ -15,6 +15,10 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { commandHost } from "#tools/metalbrain";
 
+const friction = defineLogGroup(commandHost, { name: "friction", taps: true });
+
+const pending = defineLogGroup(commandHost, { name: "pending", taps: true });
+
 const builtins = listBuiltins(commandHost);
 
 const { search } = createLogCommands(commandHost);
@@ -35,7 +39,7 @@ function createProject(files: Readonly<Record<string, string>> = {}) {
 function addFriction(subject: string) {
   return runCommand(
     "friction",
-    defineLogGroup(commandHost, { name: "friction", taps: true }),
+    friction,
     "add",
     "--subject",
     subject,
@@ -88,7 +92,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
+      friction,
       "add",
       "--subject",
       "git add",
@@ -124,7 +128,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand(
         "friction",
-        defineLogGroup(commandHost, { name: "friction", taps: true }),
+        friction,
         "add",
         "--subject",
         "git add",
@@ -162,11 +166,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     await addFriction("zsh globs");
 
-    const { messages } = await runCommand(
-      "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
-      "stats",
-    );
+    const { messages } = await runCommand("friction", friction, "stats");
 
     expect(messages.map(({ text }) => text)).toEqual([
       "3 git add (recurring)",
@@ -181,14 +181,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     const id = messages.at(-1)?.text ?? "";
 
-    await runCommand(
-      "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
-      "update",
-      id,
-      "--stopped",
-      "c",
-    );
+    await runCommand("friction", friction, "update", id, "--stopped", "c");
 
     expect(parse(project.read(".ai/friction.yml"))).toEqual({
       entries: [
@@ -202,12 +195,9 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
       ],
     });
 
-    const { messages: shown } = await runCommand(
-      "friction",
-      defineLogGroup(commandHost, { name: "friction", taps: true }),
-      "show",
-      id,
-    );
+    const {
+      messages: shown,
+    } = await runCommand("friction", friction, "show", id);
 
     expect(shown.map(({ text }) => text)).toEqual([
       "friction:",
@@ -223,23 +213,14 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
       ".ai/pending.yml": "entries:\n  - id: PD-0a0a0a\n    created: 2026-11-20T00:00:00Z\n    subject: docs\n    what: write them\n    why: out of scope\n",
     });
 
-    const { messages } = await runCommand(
-      "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
-      "list",
-    );
+    const { messages } = await runCommand("pending", pending, "list");
 
     expect(messages.map(({ text }) => text)).toEqual([
       "pending:",
       "└ PD-0a0a0a docs: write them — out of scope",
     ]);
 
-    await runCommand(
-      "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
-      "close",
-      "PD-0a0a0a",
-    );
+    await runCommand("pending", pending, "close", "PD-0a0a0a");
 
     expect(existsSync(project.resolve(".ai/pending.yml"))).toBe(false);
   });
@@ -253,7 +234,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
+      pending,
       "add",
       "--subject",
       "changeset",
@@ -278,7 +259,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const listed = await runCommand(
       "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
+      pending,
       "list",
       "--owner",
       "AUAUST/lib-js-engrenage#913",
@@ -291,7 +272,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const searched = await runCommand(
       "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
+      pending,
       "search",
       "owner:BL-0c0c0c",
     );
@@ -313,7 +294,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand(
         "pending",
-        defineLogGroup(commandHost, { name: "pending", taps: true }),
+        pending,
         "add",
         "--subject",
         "a",
@@ -334,7 +315,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
+      pending,
       "update",
       "PD-0a0a0a",
       "--what",
@@ -352,14 +333,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
     });
 
     await expect(
-      runCommand(
-        "pending",
-        defineLogGroup(commandHost, { name: "pending", taps: true }),
-        "update",
-        "PD-0a0a0a",
-        "--unset",
-        "what",
-      ),
+      runCommand("pending", pending, "update", "PD-0a0a0a", "--unset", "what"),
     ).rejects.toThrow(CommandUsageError);
   });
 
@@ -378,7 +352,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
+      pending,
       "tap",
       "PD-0b0b0b",
       "--note",
@@ -393,26 +367,17 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
       },
     ]);
 
-    const { messages } = await runCommand(
-      "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
-      "list",
-    );
+    const { messages } = await runCommand("pending", pending, "list");
 
     expect(messages.map(({ text }) => text)).toContain(
       "└ PD-0b0b0b tests: add them — out of scope (1 tap)",
     );
 
-    const full = await runCommand(
-      "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
-      "list",
-      "--full",
-    );
+    const full = await runCommand("pending", pending, "list", "--full");
 
     const shown = await runCommand(
       "pending",
-      defineLogGroup(commandHost, { name: "pending", taps: true }),
+      pending,
       "show",
       "PD-0a0a0a,PD-0b0b0b",
     );
