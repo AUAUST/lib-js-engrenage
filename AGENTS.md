@@ -95,7 +95,7 @@ Sources whose premises both apply rank as below; settle other conflicts by what 
 
 Take the smallest step toward the ideal that meets the current need and that no later step must undo, sized by the work it takes, never by the structure it adds.
 
-- **A session's first request, and any that may belong to another repository.** Check where it belongs; elsewhere, unless it explicitly spans repositories, ask the user to confirm the location before any change, or, as a subagent, stop and report it.
+- **On a session's first request, and any later one that may belong to another repository.** Check where it belongs; when elsewhere, unless it explicitly works across repositories, ask the user to confirm the location before any change, or, as a subagent, stop and report it.
 - **A premise no settled record holds.** Verify it before building on it, a request's root belief before its symptoms.
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** State your reading and the one you suspect to whoever receives your work, with any verification; until it is settled, work only on what it cannot affect.
 - **A request, draft or decision missing its premise.** Settle it before work starts, asking whoever knows it in the main session, before dispatching as a dispatcher. Dispatched, infer it and mark it inferred, unless it would shift your whole work: then stop and report it.
@@ -143,20 +143,20 @@ Settle each choice your picture lets you weigh soundly; raise one reaching past 
 
 ## Environment
 
-- Run tools through pnpm, never `npx` or `npm`: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`, taking arguments from `--help` after the command path, never from memory.
+- Run tools through pnpm, never `npx` or `npm`: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`, taking a command's arguments from `--help` after its command path, never from memory.
 - After changing entries, exports or bundling: `pnpm build`, then test the output.
 - After adding, renaming or removing a module, or changing what engrenage syncs, agent instructions included: `pnpm engrenage sync`.
-- With a change to what a published package gives its users, where the project uses changesets: a changeset in `.changeset/`, by the changesets rule where it exists.
-- After upgrading `@auaust/engrenage`, or a package whose changelog follows its format: apply each note `pnpm engrenage migrations` prints.
-- For linked repositories, used from their local checkout: `pnpm engrenage link`.
+- With a change altering what a published package gives its users, where the project uses changesets: a changeset in `.changeset/`, reading the changesets rule first where it exists.
+- After upgrading `@auaust/engrenage`, or a package whose changelog follows its format: apply each note `pnpm engrenage migrations` prints for it.
+- For linked repositories, used from their local checkout: `pnpm engrenage link`, which without arguments lists them with their directories.
 - For code clones, where the project has jscpd: `pnpm engrenage jscpd`, or `pnpm engrenage jscpd:new <commit> --min-tokens 25` for those added since a commit.
-- Before planning commits in another repository's checkout: `pnpm engrenage sync --check` in it. On an outdated migration record, its gate refuses every commit until its engrenage upgrade: plan that first, with all its migration notes and checks force.
+- Before planning commits in another repository's checkout: `pnpm engrenage sync --check` in it. An outdated migration record means its engrenage is newer than the one it is synced for, and its gate refuses every commit until the upgrade: plan that upgrade, with all its migration notes and checks force, as the first commit.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/project-structure.md -->
 
 ## Project structure
 
-Before placing code or judging, planning or changing structure, read `.claude/rules/structure.md` and the project maps it names, which hold each member's `purpose`.
+Before placing code or judging, planning or changing structure, read `.claude/rules/structure.md` and, of the project maps it names, the root one and each touched environment's, which hold each member's `purpose`.
 
 <!-- @end -->
 <!-- @reference @auaust/engrenage/metalbrain/sections/shell.md -->
@@ -199,16 +199,16 @@ Record out-of-scope findings and user-deferred work in the shared backlog throug
 
 ## AUAUST libraries
 
-Extend the builders and presets of `@auaust/engrenage` locally; never copy or redefine them.
+Extend the builders and presets of `@auaust/engrenage`, which provides shared tooling configuration, locally; never copy or redefine them.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/verification.md -->
 
 ## Verification
 
-- **During implementation.** `pnpm engrenage vitest` on the test files, `pnpm engrenage typecheck`, and `pnpm engrenage eslint:fix` on the files you changed by hand.
+- **During implementation.** Targeted checks: `pnpm engrenage vitest` on the test files, `pnpm engrenage typecheck`, and `pnpm engrenage eslint:fix` on the files you changed by hand.
 - **Before delivery, having changed files.** Review against architectural boundaries and quality requirements, not only behavior; run `pnpm engrenage gate --worktree` once on the uncommitted work, adding only checks it lacks.
-- **Full gate or whole test suite, only where your skill, brief or the user asks.** `pnpm engrenage gate --all`; the worktree gate then checks only later changes.
-- **Each commit.** The commit gate, never bypassed, formats, lints and checks the changed files: never format by hand.
+- **Only where your skill, brief or the user asks for the full gate or the whole test suite.** Run `pnpm engrenage gate --all`; the worktree gate then checks only later changes.
+- **Each commit.** Enforced by tooling: the commit gate, never bypassed, formats, lints and checks the changed files; never format by hand.
 
 Write the fewest tests covering each behavior you add or alter, a meaningful edge case included, reusing existing tests first. Report actual results, what blocked you and each check you skipped.
 

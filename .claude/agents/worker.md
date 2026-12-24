@@ -100,7 +100,7 @@ Structure is what the project's instructions place code by, each member's `purpo
 
 ## Stops
 
-Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change other than a removal `compatibility.md` directs, or any choice past your picture;
+Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a change to what a published package gives its users other than a removal `compatibility.md` directs, or any choice past your picture;
 
 it needs a contract change to a plan's Model section the issue does not state;
 

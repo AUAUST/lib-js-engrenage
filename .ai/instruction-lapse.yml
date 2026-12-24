@@ -85,6 +85,8 @@ taps:
   - {id: IL-9ec1ee, at: 2026-12-23T18:44:36Z, note: unquoted glob arguments in zsh}
   - {id: IL-b7ed25, at: 2026-12-23T19:00:27Z, note: reading an issue with gh}
   - {id: IL-9a3a90, at: 2026-12-24T00:53:05Z, note: "sentences of host sections shortened too, against an issue no-go, and left unreported"}
+  - {id: IL-9a3a90, at: 2026-12-24T01:05:05Z, note: "sentences of the same change also shortened, two when moved or renamed, unreported"}
+  - {id: IL-feda62, at: 2026-12-24T01:05:16Z, note: issue read through gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

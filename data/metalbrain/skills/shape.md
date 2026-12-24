@@ -85,7 +85,7 @@ Review each returned diff by this file, from `git diff --stat` against its dispa
 
 Commit each agent's work by `worktree-dispatch.md` › Committing work, its step 2 being one commit under the git rules through the commit gate, then tell the user its consequences in one line.
 
-- Run the project's gate on the uncommitted work only when the commit holds several agents' work, or an agent's with your own edits, in place of its checks before delivery.
+- Run the project's gate on the uncommitted work before committing only when the commit holds several agents' work, or an agent's with your own edits, in place of its checks before delivery.
 - The commit gate failing on what §Agents lets you change: fix it and commit again, in place of step 3; send any other failure back to the agent by step 3.
 
 ## Holding

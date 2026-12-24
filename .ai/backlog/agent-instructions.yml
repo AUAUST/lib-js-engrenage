@@ -466,3 +466,12 @@ entries:
       - tests/src/metalbrain/instructions/getRegisteredTemplates.test.src.ts
     want: A test failing on such a name in the built-in and planning entries' bodies, shared and supporting files, markers aside
     created: 2026-12-24T00:45:03Z
+  - id: BL-87d6ae
+    title: Metalbrain's design criteria and issue drafts rest on batiment's structure vocabulary
+    sites:
+      - data/metalbrain/shared/design.md
+      - data/metalbrain/rules/issue-drafts.md
+      - data/metalbrain/skills/merging.md
+    why: Without batiment, a planner must name a domain, role and `purpose` nothing defines, so it records new structure for each item.
+    want: Metalbrain texts judge and place work in a project without batiment too
+    created: 2026-12-24T01:01:44Z
