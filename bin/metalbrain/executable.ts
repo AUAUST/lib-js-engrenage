@@ -28,6 +28,17 @@ await launch(async () => {
     return {
       root,
       onError: reportFailure,
+      async resolveDebug(context) {
+        const { loadConfig } = await import("#metalbrain/config");
+
+        if ((await loadConfig(process.cwd(), context)) !== undefined) {
+          return;
+        }
+
+        const { resolveRunDebug } = await import("#tools/extendo");
+
+        await resolveRunDebug(context);
+      },
     };
   });
 });

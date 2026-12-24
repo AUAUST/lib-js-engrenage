@@ -38,5 +38,8 @@ export async function loadInstructionInputs(
     runtimes,
     roots: hookRoots,
     syncCommand: source.syncCommand,
+    describeOption(name) {
+      return source.describeOption(name);
+    },
   };
 }

@@ -4,17 +4,38 @@ import { isFunction } from "@auaust/toolkit";
 import { cacheAsync } from "@auaust/toolkit/function";
 import { fromEntries, keys } from "@auaust/toolkit/object";
 
-import { validate, type WarningContext } from "#foundation/options";
-import { metalbrainSchema } from "#metalbrain/config/config/schemas/metalbrainSchema.ts";
-import { resolveLabels } from "#metalbrain/planning";
+import {
+  declareObject,
+  validate,
+  type WarningContext,
+} from "#foundation/options";
+import { hostSchema } from "#metalbrain/config/config/schemas/hostSchema.ts";
 import type { MetalbrainConfig } from "#metalbrain/config/apis";
 import type { Directory, File } from "#types";
 
 const inputSchema = optional(looseObject({}), {});
 
-const agentNames = keys(metalbrainSchema.entries).filter((name) => {
-  return name !== "github" && name !== "host";
-});
+/**
+ * The `host` key alone, as the hooks reading it on every shell command must not
+ * load what the other keys take.
+ */
+const hostKeySchema = declareObject(
+  {
+    host: hostSchema,
+  },
+  {
+    optional: true,
+  },
+);
+
+/** @effectful */
+async function loadSchema() {
+  const {
+    metalbrainSchema,
+  } = await import("#metalbrain/config/config/schemas/metalbrainSchema.ts");
+
+  return metalbrainSchema;
+}
 
 /**
  * Creates the config `file` exports as `input`, its options warning through
@@ -49,7 +70,7 @@ export function createMetalbrainConfig(
   const readValue = cacheAsync(computeValue);
 
   /** @effectful */
-  async function resolve(names: readonly string[]) {
+  async function readValues(names: readonly string[]) {
     const values = await Promise.all(
       names
         .filter((name) => name in stated)
@@ -58,8 +79,18 @@ export function createMetalbrainConfig(
         }),
     );
 
-    return metalbrainSchema.resolve(
-      validate(metalbrainSchema.schema, fromEntries(values), file),
+    return fromEntries(values);
+  }
+
+  /** @effectful */
+  async function resolve(names: readonly string[]) {
+    const [
+      schema,
+      values,
+    ] = await Promise.all([loadSchema(), readValues(names)]);
+
+    return schema.resolve(
+      validate(schema.schema, values, file),
       { ...context, repository: undefined },
       file,
     );
@@ -72,25 +103,34 @@ export function createMetalbrainConfig(
 
   /** @effectful */
   async function loadAgents() {
-    const {
-      github: _github,
-      host: _host,
-      ...agents
-    } = await resolve(agentNames);
+    const { entries } = await loadSchema();
+
+    const names = keys(entries).filter((name) => {
+      return name !== "github" && name !== "host";
+    });
+
+    const { github: _github, host: _host, ...agents } = await resolve(names);
 
     return agents;
   }
 
   /** @effectful */
   async function loadGithub() {
-    const { github } = await resolve(["github"]);
+    const [{ github }, { resolveLabels }] = await Promise.all([
+      resolve(["github"]),
+      import("#metalbrain/planning"),
+    ]);
 
     return { ...github, labels: resolveLabels(github.labels) };
   }
 
   /** @effectful */
   async function loadHost() {
-    const { host } = await resolve(["host"]);
+    const { host } = hostKeySchema.resolve(
+      validate(hostKeySchema.schema, await readValues(["host"]), file),
+      context,
+      file,
+    );
 
     return host;
   }

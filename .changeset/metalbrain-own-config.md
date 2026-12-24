@@ -3,9 +3,16 @@
 ---
 
 - Add `future/metalbrain/config`, defining and loading `.config/metalbrain.ts`, its `host` key taking the answers only a host can give and every other one a value or a function computing it
-- Change `metalbrain` commands to run on `.config/metalbrain.ts` where one is found, up to the Git root, and on the engrenage config elsewhere; hooks still take their guards and the stated repository from engrenage
+- Change `metalbrain` commands and hooks to run on `.config/metalbrain.ts` where one is found, up to the Git root, and on the engrenage config elsewhere
+- Change `metalbrain` errors to name an option to set where the config in use states it
 - Add `createConfigProvider` to `future/metalbrain/commands`, finding the projects metalbrain's own config states
 - Add `selectPreferredAgents` to `future/metalbrain/runtimes`
 - Change `ProjectSource.loadCodeFiles` to allow answering `undefined` for rules on code to load whatever the file
 - Remove! `defaultLabelColor` from `github/constants`
   Migrate: read a label's color from the loaded config, which fills it in.
+- Change! `requireCurrentRepository` of `future/metalbrain/planning` to take `{ option, hint }`, and `formatUncitableCitations` of `future/metalbrain/records` the option listing lasting paths
+  Migrate: pass where the project states its repository as `option`, the former third argument as `hint`, and `citations.lastingOption` to `formatUncitableCitations`.
+- Change! `PlanningHost` to require `repositoryOption`, `CitationPolicy` to require `lastingOption`, and the operations of `future/metalbrain/runtimes` reading skill templates to require `describeOption`
+  Migrate: state in each where the project sets the option, as messages say it.
+- Change! `resolveHookDirectory` to be exported by `future/metalbrain/hooks`, no longer by `future/metalbrain/runtimes`
+  Migrate: import it from `@auaust/engrenage/future/metalbrain/hooks`.

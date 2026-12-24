@@ -17,6 +17,7 @@ export default async function (
 
   const {
     git,
+    repositoryOption,
     workspace: { root },
     options: { contract: contractNames, repositories },
   } = await project.loadPlanning();
@@ -27,11 +28,14 @@ export default async function (
     project.loadCheckouts(checkout),
   ]);
 
-  const { repository, number } = resolveIssueReference(
-    reference,
-    "walk check",
-    { repository: current, registry },
-  );
+  const {
+    repository,
+    number,
+  } = resolveIssueReference(reference, "walk check", {
+    repository: current,
+    registry,
+    repositoryOption,
+  });
 
   const check = await checkIssueTree(
     {

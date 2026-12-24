@@ -18,10 +18,13 @@ import { readDraft } from "#metalbrain/planning/issues/drafts/operations/readDra
 import { readLocalDrafts } from "#metalbrain/planning/issues/drafts/operations/readLocalDrafts.ts";
 import { resolveDraftsContext } from "#metalbrain/planning/issues/drafts/operations/resolveDraftsContext.ts";
 import { resolveStemArguments } from "#metalbrain/planning/issues/drafts/utils/resolveStemArguments.ts";
-import { locateDraft, resolveStem } from "#metalbrain/planning/issues/reads";
+import {
+  locateDraft,
+  resolveStem,
+  type StemContext,
+} from "#metalbrain/planning/issues/reads";
 import type {
   Draft,
-  DraftsContext,
   IssuesCheck,
 } from "#metalbrain/planning/issues/drafts/types";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
@@ -63,10 +66,7 @@ async function checkPublished(
   return { lines, passed };
 }
 
-function locatePublished(
-  stem: string,
-  context: Pick<DraftsContext, "repository" | "registry">,
-) {
+function locatePublished(stem: string, context: StemContext) {
   const parsed = parseStem(stem);
 
   if (parsed?.kind !== "issue") {
@@ -96,7 +96,7 @@ export async function checkIssues(
     linked?: Readonly<Record<string, LinkedCheckout>>;
   } = {},
 ): Promise<IssuesCheck> {
-  const { git, options, workspace } = host;
+  const { git, options, repositoryOption, workspace } = host;
 
   const { root } = workspace;
 
@@ -116,10 +116,13 @@ export async function checkIssues(
     ),
   ]);
 
-  const resolved = resolveStemArguments(references, {
+  const context = {
     repository,
     registry,
-  });
+    repositoryOption,
+  };
+
+  const resolved = resolveStemArguments(references, context);
 
   const drafts = new Map<string, Draft>();
   const published: IssueLocation[] = [];
@@ -129,7 +132,7 @@ export async function checkIssues(
     const draft = await readDraft(workspace.filesystem, locateDraft(stem));
 
     const location = draft === undefined
-      ? locatePublished(stem, { repository, registry })
+      ? locatePublished(stem, context)
       : undefined;
 
     if (draft !== undefined) {

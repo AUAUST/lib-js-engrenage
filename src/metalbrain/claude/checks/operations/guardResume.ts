@@ -2,10 +2,13 @@ import { join } from "node:path";
 
 import { object, string } from "valibot";
 
-import { resolveMainWorktree, statsDirectory } from "#metalbrain/hooks";
+import {
+  resolveHookDirectory,
+  resolveMainWorktree,
+  statsDirectory,
+} from "#metalbrain/hooks";
 import {
   checkAgentResume,
-  resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";

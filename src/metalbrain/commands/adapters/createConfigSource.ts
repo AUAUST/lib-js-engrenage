@@ -16,7 +16,7 @@ import {
 } from "#metalbrain/planning/constants";
 import { selectPreferredAgents } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
-import type { SourceAgents } from "#metalbrain/commands/types";
+import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
 import type { HostFunctions, MetalbrainConfig } from "#metalbrain/config";
 
 /**
@@ -77,7 +77,7 @@ export async function createConfigSource(
     ];
   }
 
-  function describeOption(name: string): string {
+  function describeOption(name: SourceOption): string {
     return `\`${name}\` in \`${relative(root, configFile)}\``;
   }
 

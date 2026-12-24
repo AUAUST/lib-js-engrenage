@@ -76,7 +76,7 @@ export default async function (
 
   if (plans.size === 0) {
     throw new Error(
-      "No runtime of agents.preferred states the instructions it loads",
+      `No runtime of ${project.describeOption("preferred")} states the instructions it loads`,
     );
   }
 

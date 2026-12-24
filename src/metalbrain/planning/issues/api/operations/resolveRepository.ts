@@ -10,10 +10,15 @@ export async function resolveRepository(
     git,
     root,
     repositories,
+    repositoryOption,
   }: {
     git: GitReader;
     root: Directory;
     repositories(): Promise<ReadonlyMap<string, string>>;
+    /**
+     * Where the host states the current repository, as messages say it.
+     */
+    repositoryOption: string;
   },
   explicit?: string,
 ): Promise<string> {
@@ -28,7 +33,7 @@ export async function resolveRepository(
 
   if (current === undefined) {
     throw new Error(
-      "Cannot tell the GitHub repository: pass --repo <owner/repo or short name>, set `repository` in package.json or add an `origin` remote",
+      `Cannot tell the GitHub repository: pass --repo <owner/repo or short name>, set ${repositoryOption} or add an \`origin\` remote`,
     );
   }
 

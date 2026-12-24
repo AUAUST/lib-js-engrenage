@@ -357,7 +357,7 @@ async function readOrganizations(
 }
 
 export async function fetchGithubSnapshot(
-  { workspace, options, reporter }: PlanningHost,
+  { workspace, options, repositoryOption, reporter }: PlanningHost,
   client: GithubClient,
 ): Promise<void> {
   const { repositories } = options;
@@ -368,7 +368,7 @@ export async function fetchGithubSnapshot(
 
   if (first === undefined) {
     throw new Error(
-      "No GitHub repository is registered: set `name` and `repository` in package.json, or add `github.repositories`",
+      `No GitHub repository is registered: set ${repositoryOption}, or add \`github.repositories\``,
     );
   }
 

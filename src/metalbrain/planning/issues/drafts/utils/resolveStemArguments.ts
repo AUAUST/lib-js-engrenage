@@ -1,6 +1,6 @@
 import { describeThrown } from "#foundation/thrown";
 import { resolveReferenceStem } from "#metalbrain/planning/issues/drafts/utils/resolveReferenceStem.ts";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
+import type { StemContext } from "#metalbrain/planning/issues/reads";
 
 /**
  * The stem each of a command's arguments names, as `resolveReferenceStem` reads
@@ -8,7 +8,7 @@ import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
  */
 export function resolveStemArguments(
   values: readonly string[],
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
 ): { readonly stems: readonly string[]; readonly lines: readonly string[] } {
   const stems = new Set<string>();
   const lines: string[] = [];

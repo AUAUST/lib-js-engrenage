@@ -1,9 +1,9 @@
 import { object, string } from "valibot";
 
+import { resolveHookDirectory } from "#metalbrain/hooks";
 import { checkGithubCommand, measureGithubCommand } from "#metalbrain/planning";
 import {
   findWordCapVerdict,
-  resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";

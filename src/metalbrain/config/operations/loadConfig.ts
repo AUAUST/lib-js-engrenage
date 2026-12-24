@@ -1,5 +1,4 @@
 import { createConfigLoader } from "#foundation/config";
-import { createMetalbrainConfig } from "#metalbrain/config/factories/createMetalbrainConfig.ts";
 import { findCheckout } from "#metalbrain/hooks";
 import type { WarningContext } from "#foundation/options";
 import type { MetalbrainConfig } from "#metalbrain/config/apis";
@@ -35,14 +34,20 @@ export async function loadConfig(
 ): Promise<MetalbrainConfig | undefined> {
   const { root, file, input } = await loader.load(start);
 
-  return file === undefined
-    ? undefined
-    : createMetalbrainConfig(
-        {
-          root,
-          file,
-          input,
-        },
-        context,
-      );
+  if (file === undefined) {
+    return;
+  }
+
+  const {
+    createMetalbrainConfig,
+  } = await import("#metalbrain/config/factories/createMetalbrainConfig.ts");
+
+  return createMetalbrainConfig(
+    {
+      root,
+      file,
+      input,
+    },
+    context,
+  );
 }

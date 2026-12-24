@@ -4,12 +4,12 @@ import { textReferenceSource } from "#foundation/references/constants";
 import { isForeignReference } from "#metalbrain/planning/issues/drafts/utils/isForeignReference.ts";
 import { resolveIssueLocation } from "#metalbrain/planning/issues/drafts/utils/resolveIssueLocation.ts";
 import type { IssueLocation } from "#metalbrain/planning/issues/contract";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
+import type { StemContext } from "#metalbrain/planning/issues/reads";
 
 export function renderDraftReferences(
   text: string,
   target: string,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
   numbers: ReadonlyMap<string, IssueLocation>,
 ): string {
   return replaceOutsideCode(

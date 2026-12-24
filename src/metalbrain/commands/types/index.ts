@@ -2,3 +2,4 @@
 
 export type * from "#metalbrain/commands/types/InstructionInputs.ts";
 export type * from "#metalbrain/commands/types/SourceAgents.ts";
+export type * from "#metalbrain/commands/types/SourceOption.ts";

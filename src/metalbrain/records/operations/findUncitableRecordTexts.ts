@@ -52,7 +52,13 @@ export async function findUncitableRecordTexts(
       : await citations.findUncitableCitations(items.join("\n\n"));
 
     if (found.length > 0) {
-      violations.push(formatUncitableCitations(`${subject}: ${key}`, found));
+      violations.push(
+        formatUncitableCitations(
+          `${subject}: ${key}`,
+          found,
+          citations.lastingOption,
+        ),
+      );
     }
   }
 

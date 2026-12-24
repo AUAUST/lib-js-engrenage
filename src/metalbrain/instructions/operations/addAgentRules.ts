@@ -10,7 +10,7 @@ import type { InstructionRegistry } from "#metalbrain/instructions/types";
 /**
  * Writes the named rule templates the project lacks.
  *
- * @throws {Error} A name is unknown or follows the `agents.attribution` option.
+ * @throws {Error} A name is unknown or follows the `attribution` option.
  */
 export async function addAgentRules(
   {
@@ -18,6 +18,7 @@ export async function addAgentRules(
     instructions,
     renderer,
     syncCommand,
+    describeOption,
   }: {
     filesystem: Filesystem;
     instructions: InstructionRegistry;
@@ -26,6 +27,10 @@ export async function addAgentRules(
      * The host's command applying a changed option to the instruction files.
      */
     syncCommand: string;
+    /**
+     * Where the host sets the option `name`, as messages say it.
+     */
+    describeOption(name: "attribution"): string;
   },
   names: readonly string[],
 ) {
@@ -36,7 +41,7 @@ export async function addAgentRules(
   for (const name of names) {
     if (owned.has(name)) {
       throw new Error(
-        `The "${name}" agent rule follows the agents.attribution option; set that option and run ${syncCommand} instead`,
+        `The "${name}" agent rule follows ${describeOption("attribution")}; set that option and run ${syncCommand} instead`,
       );
     }
 

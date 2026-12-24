@@ -1,10 +1,7 @@
 import { looseObject, string } from "valibot";
 
-import {
-  resolveHookDirectory,
-  validateHookPayload,
-  type HookVerdict,
-} from "#metalbrain/runtimes";
+import { resolveHookDirectory } from "#metalbrain/hooks";
+import { validateHookPayload, type HookVerdict } from "#metalbrain/runtimes";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = looseObject({

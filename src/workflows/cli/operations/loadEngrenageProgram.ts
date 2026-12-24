@@ -4,6 +4,7 @@ import {
   type CommandPath,
   type ExtensionDeclaration,
   type ProgramDeclaration,
+  type RunContext,
   type RunFailure,
 } from "@auaust/extendo";
 import { splitInvocations } from "@auaust/extendo/chain";
@@ -127,6 +128,11 @@ export async function loadEngrenageProgram(
      */
     linkManagement?: readonly CommandPath[];
     onError?(error: unknown, failure: RunFailure): Promise<void> | void;
+    /**
+     * Settles a failing run's debug level, by default from the `debug` key of
+     * the engrenage config.
+     */
+    resolveDebug?(context: RunContext): Promise<void>;
   }>,
 ): Promise<ProgramLaunch | undefined> {
   const output = scenarioOutput();
@@ -142,6 +148,7 @@ export async function loadEngrenageProgram(
       root,
       extensions = defaultExtensions,
       linkManagement = [],
+      resolveDebug = resolveRunDebug,
       ...settings
     } = await load();
 
@@ -165,7 +172,7 @@ export async function loadEngrenageProgram(
       program: declaration,
       output,
       extensions,
-      resolveDebug: resolveRunDebug,
+      resolveDebug,
       explain: explainStaleBarrel,
     };
   } catch (error) {

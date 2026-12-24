@@ -16,12 +16,20 @@ import type { StemContext } from "#metalbrain/planning/issues/reads/types";
 export function resolveStemRepository(
   reference: string | undefined,
   subject: string,
-  { repository: current, registry, unresolvedHint }: StemContext,
+  {
+    repository: current,
+    registry,
+    repositoryOption,
+    unresolvedHint,
+  }: StemContext,
 ): Omit<RegisteredRepository, "short"> & {
   readonly short: string | undefined;
 } {
   const full = reference === undefined
-    ? requireCurrentRepository(current, subject, unresolvedHint)
+    ? requireCurrentRepository(current, subject, {
+        option: repositoryOption,
+        hint: unresolvedHint,
+      })
     : parseRepository(reference);
 
   if (current !== undefined && full?.toLowerCase() === current.toLowerCase()) {

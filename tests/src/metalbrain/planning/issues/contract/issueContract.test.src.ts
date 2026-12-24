@@ -1471,6 +1471,7 @@ describe("parseGithubCommand shell constructs", () => {
         {
           git: gitReader,
           options: { contract: contractNames, repositories: registry },
+          repositoryOption: "`github.repository`",
         },
         "gh issue list\necho 'y",
         project.root,
@@ -1625,6 +1626,7 @@ describe("checkGithubWrite", () => {
         {
           git: gitReader,
           options: { contract: contractNames, repositories: registry },
+          repositoryOption: "`github.repository`",
         },
         command,
         project.root,
@@ -1640,6 +1642,7 @@ describe("checkGithubWrite", () => {
         {
           git: gitReader,
           options: { contract: contractNames, repositories: registry },
+          repositoryOption: "`github.repository`",
         },
         command,
         project.root,
@@ -1661,6 +1664,7 @@ describe("checkGithubWrite", () => {
       {
         git: gitReader,
         options: { contract: contractNames, repositories: registry },
+        repositoryOption: "`github.repository`",
       },
       `gh issue edit https://github.com/x/y/issues/5 --body-file ${draft}`,
       project.root,
@@ -1683,6 +1687,7 @@ describe("checkGithubWrite", () => {
         {
           git: gitReader,
           options: { contract: contractNames, repositories: registry },
+          repositoryOption: "`github.repository`",
         },
         "cd sub && gh issue edit 5 --repo o/r --body-file body.md",
         project.root,
@@ -1698,6 +1703,7 @@ describe("checkGithubWrite", () => {
         {
           git: gitReader,
           options: { contract: contractNames, repositories: registry },
+          repositoryOption: "`github.repository`",
         },
         command,
         createTemporaryProject().root,
@@ -1719,6 +1725,7 @@ describe("checkGithubCommand", () => {
       {
         git: gitReader,
         options: { contract: contractNames, repositories: registry },
+        repositoryOption: "`github.repository`",
       },
       command,
       createTemporaryProject().root,
@@ -1856,6 +1863,7 @@ describe("checkGithubCommand", () => {
         {
           git: gitReader,
           options: { contract: contractNames, repositories: registry },
+          repositoryOption: "`github.repository`",
         },
         `METALBRAIN_ISSUE_BYPASS='planning issue publish' ${command}`,
         project.root,

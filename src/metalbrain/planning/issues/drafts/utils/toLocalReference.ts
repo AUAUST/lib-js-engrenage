@@ -5,7 +5,7 @@ import {
 } from "#foundation/references";
 import { toLocalStem } from "#metalbrain/planning/issues/drafts/utils/toLocalStem.ts";
 import type { IssueLocation } from "#metalbrain/planning/issues/contract";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
+import type { StemContext } from "#metalbrain/planning/issues/reads";
 
 /**
  * The canonical reference to an issue in a draft of `source`: `#<n>` in the
@@ -16,7 +16,7 @@ import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
 export function toLocalReference(
   location: IssueLocation,
   source: string | undefined,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
 ): string {
   const stem = toLocalStem(location, context);
 

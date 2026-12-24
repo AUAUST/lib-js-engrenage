@@ -23,6 +23,7 @@ import { resolveReferenceStem } from "#metalbrain/planning/issues/drafts/utils/r
 import {
   locateDraft,
   resolveStemRepository,
+  type StemContext,
 } from "#metalbrain/planning/issues/reads";
 import type { Filesystem } from "#metalbrain/files";
 import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
@@ -108,7 +109,7 @@ function findInsertion(
   items: readonly unknown[],
   after: string | undefined,
   file: File,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
 ) {
   if (after === undefined) {
     return items.length;
@@ -133,7 +134,7 @@ function findInsertion(
 
 async function listInParent(
   filesystem: Filesystem,
-  context: Pick<DraftsContext, "contractNames" | "repository" | "registry">,
+  context: StemContext & Pick<DraftsContext, "contractNames">,
   stem: string,
   { parent, after }: Placement,
 ) {

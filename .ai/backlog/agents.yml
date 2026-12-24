@@ -50,7 +50,7 @@ entries:
     title: The hook directory is resolved twice, in shell and in Node
     sites:
       - src/metalbrain/claude/utils/createHookCommand.ts:5
-      - src/metalbrain/runtimes/utils/resolveHookDirectory.ts:5
+      - src/metalbrain/hooks/utils/resolveHookDirectory.ts:5
     why: the shell walk restates `findRepositoryRoot` and bounds the root by markers; both cut at `node_modules` by hand.
     want: the config lookup skipping dependencies, read by both.
     created: 2026-11-22T00:00:00Z

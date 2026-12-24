@@ -1,7 +1,7 @@
 import type { Reporter } from "@auaust/extendo/reports";
 
 import type { HookGuards } from "#metalbrain/claude";
-import type { SourceAgents } from "#metalbrain/commands/types";
+import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
 import type { HostFunctions } from "#metalbrain/config";
 import type { MetalbrainPackage } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
@@ -58,9 +58,9 @@ export interface ProjectSource {
    */
   readonly host: Omit<HostFunctions, keyof HookGuards>;
   /**
-   * Where the project sets the agent option `name`, as messages say it.
+   * Where the project sets the option `name`, as messages say it.
    */
-  describeOption(name: keyof SourceAgents): string;
+  describeOption(name: SourceOption): string;
   /**
    * The options on agents, their defaults applied.
    */

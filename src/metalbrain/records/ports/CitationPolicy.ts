@@ -4,6 +4,10 @@
  */
 export interface CitationPolicy {
   /**
+   * Where the host lists the paths every checkout holds, as messages say it.
+   */
+  readonly lastingOption: string;
+  /**
    * Those of `paths`, relative to the project root, a lasting text may
    * not cite, as given.
    */

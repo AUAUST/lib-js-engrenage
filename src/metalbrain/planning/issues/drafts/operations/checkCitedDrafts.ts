@@ -30,7 +30,11 @@ export async function checkCitedDrafts(
         ...(checked.get(stem) ?? []),
         {
           rule: "citations",
-          message: formatUncitableCitations("the body", uncitable),
+          message: formatUncitableCitations(
+            "the body",
+            uncitable,
+            citations.lastingOption,
+          ),
         },
       ]);
     }

@@ -1,6 +1,8 @@
 import { parseRepository, type WorkReference } from "#foundation/references";
-import { findIssueStem } from "#metalbrain/planning/issues/reads";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
+import {
+  findIssueStem,
+  type StemContext,
+} from "#metalbrain/planning/issues/reads";
 
 /**
  * Whether `reference` names by its full name a repository neither current nor
@@ -8,7 +10,7 @@ import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
  */
 export function isForeignReference(
   reference: WorkReference,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
 ): boolean {
   if (reference.kind === "draft" || reference.repository === undefined) {
     return false;

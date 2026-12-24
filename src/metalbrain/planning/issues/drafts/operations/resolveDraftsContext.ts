@@ -8,6 +8,7 @@ export async function resolveDraftsContext(
 ): Promise<DraftsContext> {
   const {
     git,
+    repositoryOption,
     wordCaps,
     workspace,
     options: { contract: contractNames, repositories },
@@ -26,6 +27,7 @@ export async function resolveDraftsContext(
     wordCaps,
     repository,
     registry,
+    repositoryOption,
     unresolvedHint: backlogFallbackHint,
   };
 }

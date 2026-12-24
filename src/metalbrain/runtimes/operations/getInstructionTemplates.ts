@@ -87,6 +87,7 @@ export async function getInstructionTemplates({
   renderer,
   runtimes,
   roots,
+  describeOption,
 }: {
   workspace: Workspace;
   fragments: FragmentSources;
@@ -94,9 +95,13 @@ export async function getInstructionTemplates({
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
   roots: HookRoots;
+  /**
+   * Where the host sets the option `name`, as messages say it.
+   */
+  describeOption(name: "preferred"): string;
 }) {
   if (agents.length === 0) {
-    throw new Error("Skills need agents.preferred in the project's config");
+    throw new Error(`Skills need ${describeOption("preferred")}`);
   }
 
   const definitions = getAgentDefinitions(instructions);

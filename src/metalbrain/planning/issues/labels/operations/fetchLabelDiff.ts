@@ -14,7 +14,7 @@ import type {
 } from "#metalbrain/planning/issues/labels/types";
 
 export async function fetchLabelDiff(
-  { git, workspace }: PlanningHost,
+  { git, workspace, repositoryOption }: PlanningHost,
   client: GithubClient,
   declared: Readonly<Record<string, DeclaredLabel>>,
 ): Promise<{
@@ -30,6 +30,7 @@ export async function fetchLabelDiff(
   const repository = requireCurrentRepository(
     await git.readRepository(workspace.root),
     "Reading labels",
+    { option: repositoryOption },
   );
 
   const existing = await fetchRepositoryLabels(client, repository);

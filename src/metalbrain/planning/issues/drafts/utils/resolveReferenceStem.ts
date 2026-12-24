@@ -1,6 +1,8 @@
 import { parseWorkReference } from "#foundation/references";
-import { resolveStem } from "#metalbrain/planning/issues/reads";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
+import {
+  resolveStem,
+  type StemContext,
+} from "#metalbrain/planning/issues/reads";
 
 /**
  * The stem of the draft file of the issue or draft `reference` names, in any
@@ -10,7 +12,7 @@ import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
  */
 export function resolveReferenceStem(
   reference: string,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
 ): string {
   const parsed = parseWorkReference(reference);
 

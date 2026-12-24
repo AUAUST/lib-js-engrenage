@@ -8,12 +8,12 @@ import {
 } from "#metalbrain/planning/issues/contract";
 import { localizeReferences } from "#metalbrain/planning/issues/drafts/utils/localizeReferences.ts";
 import { splitBodySections } from "#metalbrain/planning/issues/drafts/utils/splitBodySections.ts";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
+import type { StemContext } from "#metalbrain/planning/issues/reads";
 
 export function toDraftBody(
   body: string,
   source: string | undefined,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
   contract: IssueContract | undefined,
 ): string {
   const dropped = new Set(

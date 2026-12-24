@@ -66,6 +66,7 @@ describe("repository registry", () => {
         {
           git: gitReader,
           root,
+          repositoryOption: "`repository` in package.json",
           repositories,
         },
         "lib",
@@ -77,6 +78,7 @@ describe("repository registry", () => {
         {
           git: gitReader,
           root,
+          repositoryOption: "`repository` in package.json",
           repositories,
         },
         "nope",
@@ -93,6 +95,7 @@ describe("repository registry", () => {
       resolveRepository({
         git: gitReader,
         root,
+        repositoryOption: "`repository` in package.json",
         repositories: async () => {
           return new Map();
         },
@@ -110,6 +113,7 @@ describe("repository registry", () => {
         {
           git: gitReader,
           root,
+          repositoryOption: "`repository` in package.json",
           repositories: () => {
             throw new Error("registry built");
           },

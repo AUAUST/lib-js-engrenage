@@ -1,6 +1,7 @@
 import { cacheAsync } from "@auaust/toolkit/function";
 import type { Reporter } from "@auaust/extendo/reports";
 
+import { resolveHookDirectory } from "#metalbrain/hooks";
 import type { ProjectSource, SourceProvider } from "#metalbrain/commands/ports";
 import type { MetalbrainConfig } from "#metalbrain/config";
 import type { Directory, File } from "#types";
@@ -102,11 +103,29 @@ export function createConfigProvider({
         : { ...source, reporter };
     },
     async loadGuards(directory) {
+      const config = await findConfig(resolveHookDirectory(directory));
+
+      if (config !== undefined) {
+        return config.loadHost();
+      }
+
       const fallback = await loadFallback();
 
       return fallback.loadGuards(directory);
     },
     async readRepository(root) {
+      const config = await findConfig(root);
+
+      if (config?.root === root) {
+        const { repository } = await config.loadGithub();
+
+        return repository;
+      }
+
+      if (config !== undefined) {
+        return;
+      }
+
       const fallback = await loadFallback();
 
       return fallback.readRepository(root);

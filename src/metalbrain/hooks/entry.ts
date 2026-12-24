@@ -6,6 +6,7 @@ export {
   parseThoroughnessState,
   readModelFacts,
   readThoroughnessLimits,
+  resolveHookDirectory,
   thoroughnessExtension,
   thoroughnessLevels,
 } from "#metalbrain/hooks";

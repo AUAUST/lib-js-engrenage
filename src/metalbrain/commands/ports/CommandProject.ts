@@ -1,5 +1,8 @@
 import type { ReferenceContext } from "#foundation/references";
-import type { InstructionInputs } from "#metalbrain/commands/types";
+import type {
+  InstructionInputs,
+  SourceOption,
+} from "#metalbrain/commands/types";
 import type { SourceComment } from "#metalbrain/debt";
 import type { WordCaps } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
@@ -41,6 +44,10 @@ export interface CommandProject extends BriefHost {
    * Formats the pending writes, applies them and reports them.
    */
   settle(): Promise<void>;
+  /**
+   * Where the project sets the option `name`, as messages say it.
+   */
+  describeOption(name: SourceOption): string;
 
   /**
    * The `agents.wordCaps` option, its defaults applied.

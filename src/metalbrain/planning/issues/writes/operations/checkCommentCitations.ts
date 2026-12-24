@@ -16,7 +16,7 @@ export async function checkCommentCitations(
 
   if (uncitable.length > 0) {
     throw new Error(
-      `${reference}: ${formatUncitableCitations("the comment", uncitable)}`,
+      `${reference}: ${formatUncitableCitations("the comment", uncitable, citations.lastingOption)}`,
     );
   }
 }

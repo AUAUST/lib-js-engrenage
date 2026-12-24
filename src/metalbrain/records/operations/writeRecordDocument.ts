@@ -61,7 +61,13 @@ export async function writeRecordDocument(
   const noted = await citations.findUncitableCitations(note);
 
   if (noted.length > 0) {
-    uncitable.push(formatUncitableCitations(`${subject}: tap note`, noted));
+    uncitable.push(
+      formatUncitableCitations(
+        `${subject}: tap note`,
+        noted,
+        citations.lastingOption,
+      ),
+    );
   }
 
   throwViolations(

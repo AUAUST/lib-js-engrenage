@@ -26,6 +26,7 @@ async function buildPlanningHost(source: ProjectSource): Promise<PlanningHost> {
   return {
     workspace,
     options: { contract, repositories },
+    repositoryOption: source.describeOption("github.repository"),
     wordCaps,
     sheetCommand: syncCommand,
     cache: located ?? join(root, "node_modules", ".cache", issueCache),

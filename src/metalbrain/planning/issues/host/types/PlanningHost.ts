@@ -18,6 +18,10 @@ export interface PlanningHost {
    */
   readonly workspace: Workspace;
   readonly options: PlanningOptions;
+  /**
+   * Where the host states the current repository, as messages say it.
+   */
+  readonly repositoryOption: string;
   readonly wordCaps: WordCaps;
   /**
    * The host's command generating the planning sheet.

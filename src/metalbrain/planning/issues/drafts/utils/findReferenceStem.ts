@@ -1,5 +1,5 @@
 import { resolveReferenceStem } from "#metalbrain/planning/issues/drafts/utils/resolveReferenceStem.ts";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
+import type { StemContext } from "#metalbrain/planning/issues/reads";
 
 /**
  * The stem `resolveReferenceStem` gives `reference`; `undefined` when it names
@@ -7,7 +7,7 @@ import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
  */
 export function findReferenceStem(
   reference: string,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
 ): string | undefined {
   try {
     return resolveReferenceStem(reference, context);

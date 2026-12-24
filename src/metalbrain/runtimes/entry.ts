@@ -13,7 +13,6 @@ export {
   parseAgentRunFile,
   preferredSchema,
   priceAgentUsage,
-  resolveHookDirectory,
   selectPreferredAgents,
   updateInstructionFiles,
   weighAgentUsage,

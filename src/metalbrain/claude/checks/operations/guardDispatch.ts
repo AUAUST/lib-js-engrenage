@@ -2,11 +2,11 @@ import { normalize } from "node:path";
 
 import { object, optional, string } from "valibot";
 
+import { resolveHookDirectory } from "#metalbrain/hooks";
 import { reportsDirectory } from "#metalbrain/instructions/constants";
 import { checkAgentDispatch } from "#metalbrain/planning";
 import {
   readBriefLines,
-  resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";

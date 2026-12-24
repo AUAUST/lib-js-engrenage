@@ -15,6 +15,7 @@ export async function resolveIssueReadContext(
     cache,
     git,
     options,
+    repositoryOption,
     workspace: { root, filesystem },
   } = host;
 
@@ -34,6 +35,7 @@ export async function resolveIssueReadContext(
     cache,
     repository,
     registry: await options.repositories(),
+    repositoryOption,
     client,
   };
 }

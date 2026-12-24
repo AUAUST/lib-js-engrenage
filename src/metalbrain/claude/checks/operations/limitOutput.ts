@@ -1,8 +1,8 @@
 import { looseObject, optional, string } from "valibot";
 
+import { resolveHookDirectory } from "#metalbrain/hooks";
 import {
   findOutputOverrun,
-  resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";

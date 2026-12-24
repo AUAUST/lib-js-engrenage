@@ -21,6 +21,10 @@ export async function addAgentSkills(
     renderer: FragmentRenderer;
     runtimes: readonly AgentRuntime[];
     roots: HookRoots;
+    /**
+     * Where the host sets the option `name`, as messages say it.
+     */
+    describeOption(name: "preferred"): string;
   },
   names: readonly string[],
 ) {

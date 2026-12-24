@@ -15,10 +15,13 @@ import type { GithubWrite } from "#metalbrain/planning/issues/contract/types";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
 import type { Directory } from "#types";
 
-type PlanningWriteHost = Pick<PlanningHost, "git" | "options">;
+type PlanningWriteHost = Pick<
+  PlanningHost,
+  "git" | "options" | "repositoryOption"
+>;
 
 async function checkWrite(
-  { git, options }: PlanningWriteHost,
+  { git, options, repositoryOption }: PlanningWriteHost,
   write: GithubWrite,
   cwd: Directory,
   citations: CitationPolicy,
@@ -42,7 +45,11 @@ async function checkWrite(
   const uncitable = await citations.findUncitableCitations(body);
 
   if (uncitable.length > 0) {
-    return formatUncitableCitations("the body", uncitable);
+    return formatUncitableCitations(
+      "the body",
+      uncitable,
+      citations.lastingOption,
+    );
   }
 
   if (write.action === "comment") {
@@ -57,6 +64,7 @@ async function checkWrite(
               git,
               root: cwd,
               repositories,
+              repositoryOption,
             },
             write.repository,
           ),

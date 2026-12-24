@@ -3,7 +3,7 @@ import { parseIssueReference } from "#foundation/references";
 import { textReferenceSource } from "#foundation/references/constants";
 import { isForeignReference } from "#metalbrain/planning/issues/drafts/utils/isForeignReference.ts";
 import { toLocalReference } from "#metalbrain/planning/issues/drafts/utils/toLocalReference.ts";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
+import type { StemContext } from "#metalbrain/planning/issues/reads";
 
 /**
  * `text` published in `source`, each reference to an issue of the current or a
@@ -12,7 +12,7 @@ import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
 export function localizeReferences(
   text: string,
   source: string | undefined,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
 ): string {
   return replaceOutsideCode(
     text,

@@ -304,6 +304,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-24T20:31:51Z, note: zsh unquoted glob in grep options}
   - {id: FR-fdcc37, at: 2026-12-24T21:14:02Z}
   - {id: FR-98ed18, at: 2026-12-24T21:20:54Z, note: unquoted ===== separator and unquoted --include glob}
+  - {id: FR-10397a, at: 2026-12-24T21:56:05Z, note: moving formatSyncResult and filterAgents broke sync and the hooks until barrels were edited by hand}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2615,3 +2616,8 @@ entries:
     tried: metalbrain tap <id>
     stopped: unknown command; it follows the log name
     created: 2026-12-24T20:27:17Z
+  - id: FR-93a7a3
+    subject: worktree gate flaking on listLocalFilePatterns
+    tried: gate --worktree on a change to metalbrain's config and hooks
+    stopped: one test of listLocalFilePatterns.test.src.ts failed, then passed alone and on a second gate; cause unread, a timeout under load suspected
+    created: 2026-12-24T22:11:43Z

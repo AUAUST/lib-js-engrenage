@@ -77,6 +77,7 @@ export function createCitationPolicy(source: ProjectSource): CitationPolicy {
   }
 
   return {
+    lastingOption: source.describeOption("citations.lasting"),
     findUncitablePaths,
     findUncitableCitations,
     isLasting,

@@ -51,7 +51,7 @@ function describeRefusal({
  * @returns The reason to deny the command, or `undefined` to let it run.
  */
 export async function checkGithubCommand(
-  host: Pick<PlanningHost, "git" | "options">,
+  host: Pick<PlanningHost, "git" | "options" | "repositoryOption">,
   command: string,
   cwd: Directory,
   citations: CitationPolicy,

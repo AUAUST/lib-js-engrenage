@@ -35,7 +35,9 @@ function buildSource(config: LoadedConfig): ProjectSource {
       await renderInstructions(config);
     },
     describeOption(name) {
-      return `\`agents.${name}\` in the engrenage config`;
+      return name === "github.repository"
+        ? "`repository` in package.json"
+        : `\`agents.${name}\` in the engrenage config`;
     },
     async loadAgents() {
       return config.resolve("agents");

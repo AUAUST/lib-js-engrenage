@@ -168,6 +168,10 @@ export async function updateInstructionFiles(config: {
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
   roots: HookRoots;
+  /**
+   * Where the host sets the option `name`, as messages say it.
+   */
+  describeOption(name: "preferred"): string;
 }): Promise<void> {
   const { root, filesystem } = config.workspace;
 

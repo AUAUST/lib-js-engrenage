@@ -1,11 +1,13 @@
 import { parseWorkReference } from "#foundation/references";
-import { resolveStem } from "#metalbrain/planning/issues/reads";
+import {
+  resolveStem,
+  type StemContext,
+} from "#metalbrain/planning/issues/reads";
 import type { IssueLocation } from "#metalbrain/planning/issues/contract";
-import type { DraftsContext } from "#metalbrain/planning/issues/drafts/types";
 
 export function resolveIssueLocation(
   reference: string,
-  context: Pick<DraftsContext, "repository" | "registry">,
+  context: StemContext,
   numbers: ReadonlyMap<string, IssueLocation>,
 ): IssueLocation {
   const parsed = parseWorkReference(reference);

@@ -36,6 +36,9 @@ async function createHost() {
     runtimes: [claudeRuntime],
     roots: { repository: ".git", workspace: "workspace.yaml" },
     syncCommand: "host update",
+    describeOption(name: string) {
+      return `\`${name}\` in the host's config`;
+    },
   } as const;
 }
 
@@ -68,5 +71,7 @@ test("installs, updates and fills instruction files for a host whose engrenage c
 test("names the host's command for a rule following an option", async () => {
   await expect(
     addAgentRules(await createHost(), ["attribution"]),
-  ).rejects.toThrow("run host update instead");
+  ).rejects.toThrow(
+    "`attribution` in the host's config; set that option and run host update instead",
+  );
 });

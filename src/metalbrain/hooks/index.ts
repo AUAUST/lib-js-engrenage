@@ -30,6 +30,7 @@ export { parseThoroughnessLimits } from "#metalbrain/hooks/utils/parseThoroughne
 export { parseThoroughnessState } from "#metalbrain/hooks/utils/parseThoroughnessState.ts";
 export { priceMessage } from "#metalbrain/hooks/utils/priceMessage.ts";
 export { priceTokens } from "#metalbrain/hooks/utils/priceTokens.ts";
+export { resolveHookDirectory } from "#metalbrain/hooks/utils/resolveHookDirectory.ts";
 // @end
 
 // @barrel types

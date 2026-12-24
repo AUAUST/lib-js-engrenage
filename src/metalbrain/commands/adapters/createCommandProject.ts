@@ -17,6 +17,9 @@ export function createCommandProject(source: ProjectSource): CommandProject {
     async settle() {
       await source.settleWrites();
     },
+    describeOption(name) {
+      return source.describeOption(name);
+    },
     async loadWordCaps() {
       const { wordCaps } = await source.loadAgents();
 

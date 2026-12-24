@@ -48,7 +48,9 @@ export async function releaseIssues(
 
   const context = await resolveDraftsContext(host);
 
-  const current = requireCurrentRepository(context.repository, "Release");
+  const current = requireCurrentRepository(context.repository, "Release", {
+    option: context.repositoryOption,
+  });
 
   const numbers = references.map((reference) => {
     return toReleasedNumber(reference, context, current);

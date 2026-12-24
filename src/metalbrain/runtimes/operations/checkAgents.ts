@@ -26,6 +26,7 @@ export async function checkAgents({
   renderer,
   runtimes,
   roots,
+  describeOption,
   format,
 }: {
   workspace: Workspace;
@@ -34,6 +35,10 @@ export async function checkAgents({
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
   roots: HookRoots;
+  /**
+   * Where the host sets the option `name`, as messages say it.
+   */
+  describeOption(name: "preferred"): string;
   format: InstructionFormatter;
 }): Promise<AgentCheckFinding[]> {
   const { root, filesystem, agents } = workspace;
@@ -63,6 +68,7 @@ export async function checkAgents({
     renderer,
     runtimes,
     roots,
+    describeOption,
   });
 
   for (const agent of agents) {

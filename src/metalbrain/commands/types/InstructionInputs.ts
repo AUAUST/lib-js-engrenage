@@ -1,3 +1,4 @@
+import type { SourceOption } from "#metalbrain/commands/types/SourceOption.ts";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type {
@@ -27,4 +28,8 @@ export interface InstructionInputs {
    * The host's command applying a changed option to the instruction files.
    */
   readonly syncCommand: string;
+  /**
+   * Where the project sets the option `name`, as messages say it.
+   */
+  describeOption(name: SourceOption): string;
 }

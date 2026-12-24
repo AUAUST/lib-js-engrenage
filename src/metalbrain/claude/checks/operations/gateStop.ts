@@ -1,9 +1,8 @@
 import { looseObject, optional, string } from "valibot";
 
-import { mainAgent } from "#metalbrain/hooks";
+import { mainAgent, resolveHookDirectory } from "#metalbrain/hooks";
 import {
   getAgentDefinitions,
-  resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";
