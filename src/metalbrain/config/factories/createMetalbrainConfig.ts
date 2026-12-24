@@ -1,7 +1,7 @@
 import { looseObject, optional } from "valibot";
 
 import { isFunction } from "@auaust/toolkit";
-import { cacheAsync } from "@auaust/toolkit/function";
+import { cacheAsync, once } from "@auaust/toolkit/function";
 import { fromEntries, keys } from "@auaust/toolkit/object";
 
 import {
@@ -98,11 +98,18 @@ export function createMetalbrainConfig(
 
   /** @effectful */
   async function validateOptions() {
-    await resolve(keys(stated));
+    const [
+      { schema },
+      values,
+    ] = await Promise.all([loadSchema(), readValues(keys(stated))]);
+
+    validate(schema, values, file);
+
+    await Promise.all([loadAgents(), loadGithub()]);
   }
 
   /** @effectful */
-  async function loadAgents() {
+  const loadAgents = once(async () => {
     const { entries } = await loadSchema();
 
     const names = keys(entries).filter((name) => {
@@ -112,17 +119,17 @@ export function createMetalbrainConfig(
     const { github: _github, host: _host, ...agents } = await resolve(names);
 
     return agents;
-  }
+  });
 
   /** @effectful */
-  async function loadGithub() {
+  const loadGithub = once(async () => {
     const [{ github }, { resolveLabels }] = await Promise.all([
       resolve(["github"]),
       import("#metalbrain/planning"),
     ]);
 
     return { ...github, labels: resolveLabels(github.labels) };
-  }
+  });
 
   /** @effectful */
   async function loadHost() {

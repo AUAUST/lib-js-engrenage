@@ -45,7 +45,10 @@ export function createConfigProvider({
     return config;
   }
 
-  async function buildSource(config: MetalbrainConfig): Promise<ProjectSource> {
+  async function buildSource(
+    config: MetalbrainConfig,
+    reporter = getReporter(),
+  ): Promise<ProjectSource> {
     await config.validate();
 
     const [{ createConfigSource }, host] = await Promise.all([
@@ -55,7 +58,7 @@ export function createConfigProvider({
 
     const source = await createConfigSource(config, {
       host,
-      reporter: getReporter(),
+      reporter,
     });
 
     await source.loadAgents();
@@ -63,7 +66,9 @@ export function createConfigProvider({
     return source;
   }
 
-  const loadSource = cacheAsync(buildSource);
+  const loadSource = cacheAsync((config: MetalbrainConfig) => {
+    return buildSource(config);
+  });
 
   /**
    * The source of a config left unchecked, without its host's answers, whose
@@ -100,7 +105,7 @@ export function createConfigProvider({
 
       return reporter === undefined || reporter === source.reporter
         ? source
-        : { ...source, reporter };
+        : buildSource(config, reporter);
     },
     async loadGuards(directory) {
       const config = await findConfig(resolveHookDirectory(directory));

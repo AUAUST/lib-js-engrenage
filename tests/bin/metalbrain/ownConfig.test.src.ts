@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 import {
   createClaudeHost,
@@ -132,6 +132,25 @@ test("a project named by its directory runs on its own config, whichever that is
 
   expect(await ownProject.loadOutputLimit()).toBe(11);
   expect(await hostedProject.loadOutputLimit()).toBe(12);
+});
+
+test("a project named by its directory reports where asked", async () => {
+  const { root } = createOwnProject("{}");
+
+  const provider = createProvider();
+
+  await provider.load(root);
+
+  const reporter = createTestReporter();
+  const log = vi.spyOn(reporter, "log");
+
+  const source = await provider.load(root, { reporter });
+
+  await source.filesystem.write("note.md", "Note\n");
+
+  await source.settleWrites();
+
+  expect(log).toHaveBeenCalledOnce();
 });
 
 test("states planning's instructions, repositories and sheet from its options", async () => {

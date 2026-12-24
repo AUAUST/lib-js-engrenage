@@ -90,6 +90,31 @@ test.each([
   await expect(config?.validate()).rejects.toThrow(message);
 });
 
+test("warns of an option once, however often it is read", async () => {
+  const warn = vi.fn();
+
+  const config = createMetalbrainConfig(
+    {
+      root: "/project",
+      file: "/project/.config/metalbrain.ts",
+      input: {
+        citations: { lasting: ["a.md", "a.md"] },
+      },
+    },
+    {
+      reporter: { warn },
+    },
+  );
+
+  await config.validate();
+
+  await config.loadAgents();
+
+  await config.loadAgents();
+
+  expect(warn).toHaveBeenCalledOnce();
+});
+
 test("computes only the options asked for, each once", async () => {
   const computeCompass = vi.fn(() => "Sells shoes.");
   const computeGithub = vi.fn();
