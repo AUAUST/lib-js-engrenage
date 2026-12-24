@@ -45,6 +45,11 @@ export interface CommandProject extends BriefHost {
    */
   settle(): Promise<void>;
   /**
+   * Formats the pending writes, reports each as outdated and drops them, answering
+   * whether there was any.
+   */
+  checkWrites(): Promise<boolean>;
+  /**
    * Where the project sets the option `name`, as messages say it.
    */
   describeOption(name: SourceOption): string;
@@ -92,6 +97,11 @@ export interface CommandProject extends BriefHost {
    * What installing rules and skills reads.
    */
   loadInstructionInputs(): Promise<InstructionInputs>;
+  /**
+   * Stages every agent file the project calls for, `settings` creating the
+   * harness settings when they are missing.
+   */
+  writeAgentFiles(options: { readonly settings: boolean }): Promise<void>;
   /**
    * Renders the instruction files from their sources, writing those it changes.
    */

@@ -104,11 +104,6 @@ test(
     expect(debt.stdout + debt.stderr).toContain("`host.listComments`");
     expect(debt.stdout + debt.stderr).not.toContain("engrenage config");
 
-    const hints = run(project.root, "agents", "hints");
-
-    expect(hints.status).not.toBe(0);
-    expect(hints.stdout + hints.stderr).toContain("`renderInstructions`");
-
     const invalid = createOwnProject('{ host: { format: "prettier" } }');
 
     expect(run(invalid.root, "backlog", "list").status).not.toBe(0);

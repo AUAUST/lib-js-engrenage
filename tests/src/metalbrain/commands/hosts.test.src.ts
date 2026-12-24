@@ -20,10 +20,7 @@ async function createBareProvider() {
     "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], outputLimit: 10 }, github: { planning: false } };',
   });
 
-  const {
-    renderInstructions,
-    ...source
-  } = createProjectSource(await loadConfig(project.root));
+  const source = createProjectSource(await loadConfig(project.root));
 
   const bare = {
     ...source,
@@ -48,10 +45,6 @@ test("answers every command without any host function, but listing comments and 
   const project = await host.loadProject();
 
   await expect(project.listComments()).rejects.toThrow("`host.listComments`");
-
-  await expect(project.renderInstructions()).rejects.toThrow(
-    "`renderInstructions`",
-  );
 
   expect(await host.loadWordCaps()).toEqual(await project.loadWordCaps());
   expect(await project.loadOutputLimit()).toBe(10);

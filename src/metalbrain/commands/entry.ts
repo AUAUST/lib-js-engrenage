@@ -20,6 +20,8 @@ export {
   loadWorkspace,
   locateInstruction,
   resolveRecordWriteOptions,
+  writeAgentFiles,
+  writeSettings,
 } from "#metalbrain/commands";
 export type {
   CommandHost,

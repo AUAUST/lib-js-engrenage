@@ -2,6 +2,7 @@ import {
   metalbrainHook,
   metalbrainProgram,
 } from "#metalbrain/runtimes/constants";
+import type { JsonIndentation } from "#foundation/json";
 import type { HookDefinition } from "#metalbrain/claude/types";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { Directory, File } from "#types";
@@ -220,3 +221,12 @@ export const subagentCacheTtls = ["5m", "1h"] as const;
  * Prompt cache lifetime of a subagent's runs when the config sets none.
  */
 export const defaultSubagentCacheTtl = "5m" as const;
+
+/**
+ * Indentation of the values written to Claude Code's settings, before the
+ * project's formatter prints them.
+ */
+export const settingsIndentation = {
+  insertSpaces: true,
+  tabSize: 2,
+} as const satisfies JsonIndentation;

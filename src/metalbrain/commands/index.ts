@@ -32,6 +32,9 @@ export { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts"
 export { locateInstruction } from "#metalbrain/commands/operations/locateInstruction.ts";
 export { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
 export { resolveRecordWriteOptions } from "#metalbrain/commands/operations/resolveRecordWriteOptions.ts";
+export { writeAgentFiles } from "#metalbrain/commands/operations/writeAgentFiles.ts";
+export { writeInstructionFiles } from "#metalbrain/commands/operations/writeInstructionFiles.ts";
+export { writeSettings } from "#metalbrain/commands/operations/writeSettings.ts";
 // @end
 
 // @barrel ports

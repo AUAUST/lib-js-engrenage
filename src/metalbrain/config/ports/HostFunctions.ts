@@ -59,4 +59,9 @@ export interface HostFunctions extends HookGuards {
    */
   listRuleGenerators?():
     readonly HostRuleGenerator[] | Promise<readonly HostRuleGenerator[]>;
+  /**
+   * The permission rules the harness settings deny, added to the settings' own.
+   * Without it, none is added.
+   */
+  listDeniedPermissions?(): readonly string[] | Promise<readonly string[]>;
 }

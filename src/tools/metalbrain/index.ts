@@ -43,7 +43,6 @@ export { listRuleGenerators } from "#tools/metalbrain/operations/listRuleGenerat
 export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
-export { renderInstructions } from "#tools/metalbrain/operations/renderInstructions.ts";
 export { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks.ts";
 export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissingCompass.ts";
 export { reportMissingExtensionRules } from "#tools/metalbrain/operations/reportMissingExtensionRules.ts";

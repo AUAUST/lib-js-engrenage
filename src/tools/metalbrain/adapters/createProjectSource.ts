@@ -1,5 +1,6 @@
 import { cache } from "@auaust/toolkit/function";
 
+import { claudePermissions } from "#tools/metalbrain/claude/constants";
 import { syncCommand } from "#tools/metalbrain/constants";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { ProjectSource } from "#metalbrain/commands";
@@ -27,12 +28,17 @@ function buildSource(config: LoadedConfig): ProjectSource {
 
       await settleChanges(config, { check: false });
     },
-    async renderInstructions() {
+    async checkWrites() {
       const {
-        renderInstructions,
-      } = await import("#tools/metalbrain/operations/renderInstructions.ts");
+        collectChanges,
+        reportSyncResults,
+      } = await import("#project/sync");
 
-      await renderInstructions(config);
+      const outdated = await collectChanges(config, { check: true });
+
+      reportSyncResults(outdated, reporter);
+
+      return outdated.length > 0;
     },
     describeOption(name) {
       return name === "github.repository"
@@ -148,6 +154,9 @@ function buildSource(config: LoadedConfig): ProjectSource {
         } = await import("#tools/metalbrain/operations/listRuleGenerators.ts");
 
         return listRuleGenerators(config);
+      },
+      listDeniedPermissions() {
+        return claudePermissions.deny;
       },
     },
   };

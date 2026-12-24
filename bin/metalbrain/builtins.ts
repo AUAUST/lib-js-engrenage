@@ -1,4 +1,9 @@
-import { argument, command, type CommandDeclaration } from "@auaust/extendo";
+import {
+  argument,
+  command,
+  option,
+  type CommandDeclaration,
+} from "@auaust/extendo";
 
 import { createAgents } from "#bin/metalbrain/agents";
 import { createBacklog } from "#bin/metalbrain/backlog";
@@ -13,6 +18,31 @@ import type { CommandHost } from "#metalbrain/commands";
  */
 export function listBuiltins(host: CommandHost): readonly CommandDeclaration[] {
   return [
+    command({
+      name: "sync",
+      description: "Write every agent file the project's config calls for, naming each one changed.",
+      options: [
+        option({
+          name: "check",
+          type: "boolean",
+          description: "write nothing, and fail on outdated files, naming them",
+          default: false,
+        }),
+        option({
+          name: "settings",
+          type: "boolean",
+          description: "create .claude/settings.json when it is missing",
+          default: false,
+        }),
+      ],
+      async action() {
+        const {
+          default: run,
+        } = await import("#bin/metalbrain/actions/sync.ts");
+
+        return run.bind(undefined, host);
+      },
+    }),
     createAgents(host),
     createPlanning(host),
     createGithub(host),

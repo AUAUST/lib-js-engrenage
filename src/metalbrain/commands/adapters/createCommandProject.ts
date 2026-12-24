@@ -17,6 +17,9 @@ export function createCommandProject(source: ProjectSource): CommandProject {
     async settle() {
       await source.settleWrites();
     },
+    async checkWrites() {
+      return source.checkWrites();
+    },
     describeOption(name) {
       return source.describeOption(name);
     },
@@ -75,14 +78,21 @@ export function createCommandProject(source: ProjectSource): CommandProject {
 
       return loadInstructionInputs(source);
     },
-    async renderInstructions() {
-      if (source.renderInstructions === undefined) {
-        throw new Error(
-          "Nothing renders the project's agent files from their sources before this reads them: what runs metalbrain here gives it no `renderInstructions`",
-        );
-      }
+    async writeAgentFiles(options) {
+      const {
+        writeAgentFiles,
+      } = await import("#metalbrain/commands/operations/writeAgentFiles.ts");
 
-      await source.renderInstructions();
+      await writeAgentFiles(source, options);
+    },
+    async renderInstructions() {
+      const {
+        writeInstructionFiles,
+      } = await import("#metalbrain/commands/operations/writeInstructionFiles.ts");
+
+      await writeInstructionFiles(source);
+
+      await source.settleWrites();
     },
     async hintInstructions(options) {
       const {

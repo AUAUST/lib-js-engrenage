@@ -180,6 +180,17 @@ export async function createConfigSource(
         reporter.log(formatSyncResult(result));
       }
     },
+    async checkWrites() {
+      await formatWrites();
+
+      const outdated = filesystem.discard();
+
+      for (const { file } of outdated) {
+        reporter.log(formatSyncResult({ file, status: "outdated" }));
+      }
+
+      return outdated.length > 0;
+    },
     describeOption,
     loadAgents,
     loadGithub,

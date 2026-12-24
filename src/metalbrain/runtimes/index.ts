@@ -8,6 +8,7 @@ export { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResu
 export { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
 export { createLoadPlans } from "#metalbrain/runtimes/operations/createLoadPlans.ts";
 export { createReferenceFiller } from "#metalbrain/runtimes/operations/createReferenceFiller.ts";
+export { fillReferenceBlocks } from "#metalbrain/runtimes/operations/fillReferenceBlocks.ts";
 export { findShellTrap } from "#metalbrain/runtimes/operations/findShellTrap.ts";
 export { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 export { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";

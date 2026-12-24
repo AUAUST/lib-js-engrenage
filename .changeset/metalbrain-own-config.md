@@ -9,6 +9,9 @@
 - Change `metalbrain` commands and hooks to run on `.config/metalbrain.ts` where one is found, up to the Git root, and on the engrenage config elsewhere
 - Change `metalbrain` errors to name an option to set where the config in use states it
 - Add `createConfigProvider` to `future/metalbrain/commands`, finding the projects metalbrain's own config states
+- Add `metalbrain sync`, writing the agent files the project's config calls for, `--check` failing on outdated ones and `--settings` creating `.claude/settings.json`, with its writing step `writeAgentFiles` in `future/metalbrain/commands`
+- Add `host.listDeniedPermissions` to `.config/metalbrain.ts`, the permissions `.claude/settings.json` denies
+- Change `metalbrain agents hints` to run on either config, rendering the instruction files alone, without the reports and checks of `engrenage sync`
 - Add `selectPreferredAgents` to `future/metalbrain/runtimes`
 - Change `ProjectSource.loadCodeFiles` to allow answering `undefined` for rules on code to load whatever the file
 - Remove! `defaultLabelColor` from `github/constants`

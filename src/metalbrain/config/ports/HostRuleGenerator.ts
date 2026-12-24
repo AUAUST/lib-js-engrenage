@@ -17,7 +17,7 @@ export interface HostRuleGenerator {
    */
   readonly package?: string | undefined;
   /**
-   * What it generates for the project at `directory`, an absolute path.
+   * What it generates, given the `directory` holding the project's rules.
    */
   generate(
     directory: Directory,

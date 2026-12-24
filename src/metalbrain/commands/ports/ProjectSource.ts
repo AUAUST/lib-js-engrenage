@@ -36,10 +36,10 @@ export interface ProjectSource {
    */
   settleWrites(): Promise<void>;
   /**
-   * Renders the agent files from their sources, writing those it changes. Without
-   * it, `agents hints` fails.
+   * Formats the pending writes, reports each as outdated and drops them, answering
+   * whether there was any.
    */
-  renderInstructions?(): Promise<void>;
+  checkWrites(): Promise<boolean>;
   /**
    * Where answers report what they skip or warn of.
    */
