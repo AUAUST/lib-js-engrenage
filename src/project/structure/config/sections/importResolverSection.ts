@@ -2,6 +2,7 @@ import { statSync } from "node:fs";
 import { posix } from "node:path";
 
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
+import { toDeduplicated } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -26,34 +27,20 @@ const sourceConditions: ReadonlySet<string> = new Set([
   "default",
 ]);
 
-function selectTarget(target: unknown): string | undefined {
+function listTargets(target: unknown): string[] {
   if (isString(target)) {
-    return target;
+    return [target];
   }
 
   if (isArray(target)) {
-    for (const candidate of target) {
-      const selected = selectTarget(candidate);
-
-      if (selected !== undefined) {
-        return selected;
-      }
-    }
-
-    return;
+    return target.flatMap(listTargets);
   }
 
-  if (isPlainObject(target)) {
-    for (const [condition, candidate] of entries(target)) {
-      const selected = sourceConditions.has(condition)
-        ? selectTarget(candidate)
-        : undefined;
-
-      if (selected !== undefined) {
-        return selected;
-      }
-    }
-  }
+  return isPlainObject(target)
+    ? entries(target).flatMap(([condition, candidate]) => {
+        return sourceConditions.has(condition) ? listTargets(candidate) : [];
+      })
+    : [];
 }
 
 // @debt drops a key whose target is `null`, so a specifier Node blocks still resolves through a broader pattern
@@ -66,17 +53,15 @@ function listDeclaredAliases(
   );
 
   return entries(imports ?? {}).flatMap(([key, target]): Alias[] => {
-    const selected = known.has(key) ? undefined : selectTarget(target);
-
-    return selected === undefined
+    return known.has(key)
       ? []
-      : [
-          {
+      : toDeduplicated(listTargets(target)).map((candidate) => {
+          return {
             key,
-            target: selected,
+            target: candidate,
             source: `${packageJsonFile} imports`,
-          },
-        ];
+          };
+        });
   });
 }
 

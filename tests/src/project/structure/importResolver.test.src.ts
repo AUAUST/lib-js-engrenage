@@ -214,6 +214,7 @@ describe("createImportResolver", () => {
         },
       }),
       "extensions/home/src/index.ts": "",
+      "extensions/home/src/components/Badge.tsx": "",
     });
 
     const config = await loadConfig(project.root);
@@ -226,6 +227,18 @@ describe("createImportResolver", () => {
       kind: "alias",
       path: "extensions/home/src/components/Card.ts",
     });
+
+    for (const specifier of [
+      "#self/components/Badge",
+      "#self/components/Badge.tsx",
+    ]) {
+      expect(
+        resolveScoped(specifier, "extensions/home/src/index.ts"),
+      ).toMatchObject({
+        kind: "alias",
+        path: "extensions/home/src/components/Badge.tsx",
+      });
+    }
 
     expect(
       resolveScoped("#node/fs", "extensions/home/src/index.ts"),

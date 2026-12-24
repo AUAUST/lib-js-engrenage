@@ -31,14 +31,6 @@ function matchPattern(key: string, specifier: string): string | undefined {
     : undefined;
 }
 
-function expandAlias(alias: Alias, specifier: string): string | undefined {
-  const captured = matchPattern(alias.key, specifier);
-
-  return captured === undefined
-    ? undefined
-    : alias.target.replace("*", () => captured);
-}
-
 function listModuleCandidates(
   path: string,
   extensions: readonly string[],
@@ -113,9 +105,8 @@ function packageNameOf(specifier: string): string {
 }
 
 /**
- * Resolves a relative or `#` alias specifier to the first of its expanded
- * path and the candidates `extensions` give that `isFile` accepts, else to
- * the expanded path.
+ * Resolves a relative or `#` alias specifier to the first module file its targets
+ * give under `extensions`, else to its first expanded path.
  */
 export function createImportResolver({
   root,
@@ -147,53 +138,68 @@ export function createImportResolver({
   );
 
   const classify = memoize(
-    (scope: Directory, specifier: string) => {
+    (scope: Directory, specifier: string): readonly ResolvedSpecifier[] => {
       const imports = getOwn(scopes, scope);
 
-      for (const alias of ordered.get(scope) ?? []) {
-        const expanded = expandAlias(alias, specifier);
+      const aliases = ordered.get(scope) ?? [];
 
-        if (expanded !== undefined) {
-          const path = posix.join(scope, expanded);
+      for (const { key } of aliases) {
+        const captured = matchPattern(key, specifier);
 
-          return {
-            kind: "alias",
-            path,
-            alias,
-            expanded: path,
-          } satisfies ResolvedSpecifier;
+        if (captured !== undefined) {
+          return aliases
+            .filter((alias) => alias.key === key)
+            .map((alias) => {
+              const path = posix.join(
+                scope,
+                alias.target.replace("*", () => captured),
+              );
+
+              return {
+                kind: "alias",
+                path,
+                alias,
+                expanded: path,
+              };
+            });
         }
       }
 
       if (specifier.startsWith(aliasPrefix)) {
-        return;
+        return [];
       }
 
       const name = packageNameOf(specifier);
       const subpath = `${selfSubpath}${specifier.slice(name.length)}`;
 
       if (name === imports?.packageName) {
-        return {
-          kind: "self",
-          subpath,
-        } satisfies ResolvedSpecifier;
+        return [
+          {
+            kind: "self",
+            subpath,
+          },
+        ];
       }
 
       const owner = owners.get(name);
 
       if (owner !== undefined) {
-        return {
-          kind: "scope",
-          scope: owner,
-          subpath,
-          exported: isExported(getOwn(scopes, owner)?.exports, subpath),
-        } satisfies ResolvedSpecifier;
+        return [
+          {
+            kind: "scope",
+            scope: owner,
+            subpath,
+            exported: isExported(getOwn(scopes, owner)?.exports, subpath),
+          },
+        ];
       }
 
-      return {
-        kind: "package",
-        name: specifier.startsWith("node:") ? specifier : name,
-      } satisfies ResolvedSpecifier;
+      return [
+        {
+          kind: "package",
+          name: specifier.startsWith("node:") ? specifier : name,
+        },
+      ];
     },
     (scope, specifier) => `${scope}\0${specifier}`,
   );
@@ -208,25 +214,33 @@ export function createImportResolver({
     (directory, specifier) => `${directory}\0${specifier}`,
   );
 
-  function toModuleFile(resolved: ResolvedSpecifier): ResolvedSpecifier {
+  function toModuleFile(
+    resolved: ResolvedSpecifier,
+  ): ResolvedSpecifier | undefined {
     if (resolved.kind !== "relative" && resolved.kind !== "alias") {
-      return resolved;
+      return;
     }
 
     const path = listModuleCandidates(resolved.path, extensions).find(isFile);
 
-    return path === undefined || path === resolved.path
-      ? resolved
-      : { ...resolved, path };
+    return path === undefined ? undefined : { ...resolved, path };
   }
 
   return function resolveImport(specifier, from) {
     const file = toPosixPath(relative(root, resolve(root, from)));
 
-    const resolved = specifier.startsWith(".")
-      ? expandRelative(posix.dirname(file), specifier)
+    const candidates = specifier.startsWith(".")
+      ? [expandRelative(posix.dirname(file), specifier)]
       : classify(findScope(file), specifier);
 
-    return resolved === undefined ? undefined : toModuleFile(resolved);
+    for (const candidate of candidates) {
+      const found = toModuleFile(candidate);
+
+      if (found !== undefined) {
+        return found;
+      }
+    }
+
+    return candidates[0];
   };
 }
