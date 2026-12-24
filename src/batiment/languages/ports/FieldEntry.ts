@@ -18,8 +18,9 @@ export interface FieldEntry extends EntryShape {
    */
   readonly member: "role" | "domain" | "namespace";
   /**
-   * Loads the field's declaration: its schema, description, default and merge,
-   * resolved with the reporter its warnings go to.
+   * Loads the field's declaration: its schema, description and default, resolved
+   * with the reporter its warnings go to. Config layers replace the field whole,
+   * whatever merge it declares.
    */
   load(): Promise<Declaration<unknown, unknown, WarningContext>>;
   /**

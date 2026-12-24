@@ -101,7 +101,6 @@ export function declareRoleContractEntries<Nested>(
       optional: { value: undefined },
     }),
     effects: declare(effectCeilingsSchema, {
-      merge: { kind: "tree" },
       description: [
         "The effect ceilings of the role, each a name of `structure.effects.levels`: `{ evaluation, invocation }`, what its modules may do while they evaluate and once what they export is invoked, or a single level setting both; an unset ceiling leaves that position unranked.",
         "A module of a role with an invocation ceiling imports at runtime only bindings declared in roles of that invocation level or purer, and external modules ranked likewise; a role without one imports anything and is imported at runtime only by such roles. Type-only imports are exempt.",

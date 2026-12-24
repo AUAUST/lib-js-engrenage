@@ -14,8 +14,6 @@ taps:
   - {id: BL-7811a1, at: 2026-12-22T03:13:55Z}
   - {id: BL-c24c01, at: 2026-12-23T01:03:33Z, note: "import() of a template literal without substitution, and import() type annotations, pass visitImportSources unseen"}
   - {id: BL-130ddf, at: 2026-12-23T02:17:15Z, note: "since #1315 a pure util calling createExecutable of @auaust/extendo/executables passes lint, where importing spawnProcess from an operations module was ranked"}
-  - {id: BL-1a580a, at: 2026-12-23T15:41:51Z, note: "#1344 › Decision 4 leaves contributed domain fields unmerged too"}
-  - {id: BL-1a580a, at: 2026-12-23T16:51:16Z, note: "#1346 › Decision 9 stops config layers joining a domain's `exports`, a breaking change this entry may lift"}
   - {id: BL-ea3b49, at: 2026-12-23T17:13:26Z, note: '#1340 closes with role field `discovered` still in batiment: no lint convention reads it, so its description "may export defaults" is untrue; only `files.discovered` scope references use it (0c1510b0f)'}
 entries:
   - id: BL-8a4f63
@@ -557,14 +555,6 @@ entries:
     leads:
       - "Seen 2026-12-23 in #732's closing review trial project: theme/src listed as importable by **/*.test.src.ts."
     created: 2026-12-23T14:13:00Z
-  - id: BL-1a580a
-    title: Role options declare a merge nothing applies
-    sites:
-      - src/batiment/roles/config/declarers/declareRoleContractEntries.ts
-      - src/batiment/roles/config/schemas/rolesSchema.ts
-    why: Role lists replace each other whole and preset options replace preset fields, so the tree merge of exports, effects and rules has no effect.
-    want: Role fields merge across layers and presets as declared, or declare no merge.
-    created: 2026-12-23T14:37:19Z
   - id: BL-2b457a
     title: A contributed field named like an `Object.prototype` member fails on every member declaring other fields
     sites:
