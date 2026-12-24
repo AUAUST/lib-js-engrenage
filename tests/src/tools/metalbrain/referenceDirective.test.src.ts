@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
@@ -7,7 +8,7 @@ import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 function createProject(instructions: string, fragment = "", extensions = "[]") {
   return createTemporaryProject({
@@ -102,7 +103,10 @@ describe("reference directive", () => {
 
       const config = await loadConfig(project.root);
 
-      await addAgentSkills(await loadAgentInputs(config), ["debugging"]);
+      await addAgentSkills(
+        await loadInstructionInputs(createProjectSource(config)),
+        ["debugging"],
+      );
 
       const skill = await config.context.filesystem.read(
         ".claude/skills/debugging/SKILL.md",

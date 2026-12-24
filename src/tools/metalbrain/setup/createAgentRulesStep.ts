@@ -1,11 +1,12 @@
 import { filterMap, pluck } from "@auaust/toolkit/array";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import {
   addAgentRules,
   getMissingRuleTemplates,
 } from "#metalbrain/instructions";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { Step } from "#project/steps";
 
 export function createAgentRulesStep(): Step {
@@ -20,7 +21,7 @@ export function createAgentRulesStep(): Step {
       }
 
       const missing = await getMissingRuleTemplates(
-        await loadAgentInputs(context),
+        await loadInstructionInputs(createProjectSource(context)),
       );
 
       return missing.some((template) => template.default);
@@ -28,7 +29,7 @@ export function createAgentRulesStep(): Step {
     async plan(context) {
       const { multiselect } = context;
 
-      const inputs = await loadAgentInputs(context);
+      const inputs = await loadInstructionInputs(createProjectSource(context));
 
       const templates = await getMissingRuleTemplates(inputs);
 

@@ -1,7 +1,8 @@
 import { map } from "@auaust/toolkit/array";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { checkAgents, type AgentCheckFinding } from "#metalbrain/runtimes";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
 import type { LoadedConfig } from "#project/config";
 
@@ -25,7 +26,7 @@ export async function checkProjectAgents(
       };
     }),
     ...(await checkAgents({
-      ...(await loadAgentInputs(config)),
+      ...(await loadInstructionInputs(createProjectSource(config))),
       format: await loadInstructionFormatter(config),
     })),
   ];

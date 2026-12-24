@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 
 import { defined } from "@auaust/toolkit/object";
 
+import { loadInstructionRegistry } from "#metalbrain/commands";
 import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
@@ -12,7 +13,7 @@ import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncGeneratedRules } from "#tools/metalbrain";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { Resolver } from "#foundation/options";
 import type { ConfigContext } from "#project/config/types";
@@ -55,7 +56,9 @@ async function describePlanning(config: ReturnType<typeof createConfig>) {
 
   await syncGeneratedRules(config);
 
-  const instructions = await loadInstructionRegistry(config);
+  const instructions = await loadInstructionRegistry(
+    createProjectSource(config),
+  );
 
   const skills = await getSkillDefinitions({ instructions });
 
@@ -188,7 +191,9 @@ describe("GitHub planning activation", () => {
       ],
     });
 
-    const instructions = await loadInstructionRegistry(config);
+    const instructions = await loadInstructionRegistry(
+      createProjectSource(config),
+    );
 
     expect(
       instructions
@@ -245,7 +250,9 @@ describe("GitHub planning activation", () => {
       ],
     });
 
-    const instructions = await loadInstructionRegistry(config);
+    const instructions = await loadInstructionRegistry(
+      createProjectSource(config),
+    );
 
     expect(
       instructions

@@ -1,6 +1,5 @@
 import { createFragmentSources } from "#metalbrain/facts/operations/createFragmentSources.ts";
 import type {
-  FragmentExtension,
   MetalbrainFacts,
   MetalbrainPackage,
 } from "#metalbrain/facts/types";
@@ -15,7 +14,8 @@ export function createMetalbrainFacts({
   codeFiles,
   owners,
   metalbrain,
-  extensions,
+  features,
+  packages,
 }: Omit<MetalbrainFacts, "fragments"> & {
   /**
    * Package shipping metalbrain's own instructions.
@@ -24,13 +24,17 @@ export function createMetalbrainFacts({
   /**
    * Active extensions, whose fragments the manifest sources.
    */
-  extensions: readonly FragmentExtension[];
+  features: Iterable<string>;
+  /**
+   * The package roots fragments are also sought in.
+   */
+  packages: readonly URL[];
 }): MetalbrainFacts {
   return {
     wordCaps,
     outputLimit,
     codeFiles,
     owners,
-    fragments: createFragmentSources(metalbrain, extensions),
+    fragments: createFragmentSources(metalbrain, { features, packages }),
   };
 }

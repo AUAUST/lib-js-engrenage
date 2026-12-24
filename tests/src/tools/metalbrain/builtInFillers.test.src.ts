@@ -1,15 +1,16 @@
 import { describe, expect, test } from "vitest";
 
+import { loadFragmentRenderer } from "#metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 const planningConfig = 'export default { agents: { preferred: ["claude"] }, github: { planning: true } };';
 
 async function render(root: string, body: string) {
   const config = await loadConfig(root);
 
-  const renderer = await loadFragmentRenderer(config);
+  const renderer = await loadFragmentRenderer(createProjectSource(config));
 
   return renderer.render(body, "fixture.md");
 }

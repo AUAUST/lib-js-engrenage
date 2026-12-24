@@ -299,6 +299,8 @@ taps:
   - {id: FR-db4b55, at: 2026-12-24T19:20:48Z, note: variables in metalbrain arguments}
   - {id: FR-10397a, at: 2026-12-24T19:57:06Z, note: engrenage sync loading moved modules}
   - {id: FR-10397a, at: 2026-12-24T20:07:47Z, note: "also when deleting a module: the old barrel line fails sync at load"}
+  - {id: FR-98ed18, at: 2026-12-24T20:19:32Z, note: unquoted glob or = argument in zsh}
+  - {id: FR-98ed18, at: 2026-12-24T20:27:15Z, note: "unquoted ===== as an echo separator, and --include=*.ts"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2605,3 +2607,8 @@ entries:
     tried: moved barrel-listed modules and imported a new constants file from eslint.config.ts, then ran sync
     stopped: sync loads the stale barrel and the unaliased import before regenerating them; edited the barrel and package.json imports by hand
     created: 2026-12-24T19:34:33Z
+  - id: FR-c498b1
+    subject: metalbrain tap at the top level
+    tried: metalbrain tap <id>
+    stopped: unknown command; it follows the log name
+    created: 2026-12-24T20:27:17Z

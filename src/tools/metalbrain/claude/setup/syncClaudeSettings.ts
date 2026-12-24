@@ -1,10 +1,10 @@
 import { writeClaudeSettings } from "#metalbrain/claude";
 import { claudeSettingsFile } from "#metalbrain/claude/constants";
 import { loadWorkspace } from "#metalbrain/commands";
+import { hookRoots } from "#metalbrain/commands/constants";
 import { jsonIndentation } from "#project/format/constants";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { claudePermissions } from "#tools/metalbrain/claude/constants";
-import { hookRoots } from "#tools/metalbrain/constants";
 import type { LoadedConfig } from "#project/config";
 
 /**

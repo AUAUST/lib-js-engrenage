@@ -1,7 +1,8 @@
 import { loadLazy } from "#foundation/modules";
+import { loadFragmentRenderer } from "#metalbrain/commands";
 import { hasPreferredAgents, writeGeneratedRules } from "#metalbrain/runtimes";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { Directory } from "#types";
 
 export async function syncGeneratedRules(config: LoadedConfig) {
@@ -18,7 +19,7 @@ export async function syncGeneratedRules(config: LoadedConfig) {
 
   const [contributions, renderer] = await Promise.all([
     registry.contributions("agents.rules", config),
-    loadFragmentRenderer(config),
+    loadFragmentRenderer(createProjectSource(config)),
   ]);
 
   const located = resources.get("agents.generatedRules");

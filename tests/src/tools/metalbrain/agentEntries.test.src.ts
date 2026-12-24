@@ -2,11 +2,12 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createInstructionProject } from "#tests/helpers/createInstructionProject.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 
 type Project = ReturnType<typeof createInstructionProject>;
@@ -39,7 +40,10 @@ async function sync(project: Project) {
 async function addGuide(project: Project) {
   const config = await loadConfig(project.root);
 
-  await addAgentSkills(await loadAgentInputs(config), ["guide"]);
+  await addAgentSkills(
+    await loadInstructionInputs(createProjectSource(config)),
+    ["guide"],
+  );
 
   await config.context.filesystem.flush();
 }

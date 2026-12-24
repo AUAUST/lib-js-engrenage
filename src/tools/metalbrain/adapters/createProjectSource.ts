@@ -1,6 +1,7 @@
 import { cache } from "@auaust/toolkit/function";
 
 import { syncCommand } from "#tools/metalbrain/constants";
+import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { ProjectSource } from "#metalbrain/commands";
 import type { LoadedConfig } from "#project/config";
 
@@ -12,6 +13,7 @@ function buildSource(config: LoadedConfig): ProjectSource {
     filesystem,
     reporter,
     syncCommand,
+    textPackage: resolveMetalbrainPackage(),
     async formatWrites() {
       const { formatChanges } = await import("#project/sync");
 
@@ -26,7 +28,10 @@ function buildSource(config: LoadedConfig): ProjectSource {
     async loadGithub() {
       const { readManifestRepository } = await import("#tools/github");
 
-      const [{ contract, repositories }, repository] = await Promise.all([
+      const [
+        { contract, repositories, owners, labels, planning },
+        repository,
+      ] = await Promise.all([
         config.resolve("github"),
         readManifestRepository(root),
       ]);
@@ -35,7 +40,32 @@ function buildSource(config: LoadedConfig): ProjectSource {
         contract,
         repositories,
         repository,
+        owners,
+        labels,
+        planning,
       };
+    },
+    async loadCodeFiles() {
+      const {
+        loadCodeFiles,
+      } = await import("#tools/metalbrain/operations/loadCodeFiles.ts");
+
+      return loadCodeFiles(config);
+    },
+    async loadContributions() {
+      const {
+        loadContributions,
+      } = await import("#tools/metalbrain/operations/loadContributions.ts");
+
+      return loadContributions(config);
+    },
+    async loadRuntimes() {
+      const contributions = await config.context.registry.contributions(
+        "agents.runtimes",
+        config,
+      );
+
+      return contributions.map(({ entry }) => entry);
     },
     host: {
       async format(content, file) {
@@ -63,6 +93,30 @@ function buildSource(config: LoadedConfig): ProjectSource {
         const caches = await config.resolve("cache");
 
         return caches.for(name);
+      },
+      async listFeatures() {
+        const {
+          listActiveExtensions,
+        } = await import("#tools/metalbrain/operations/listActiveExtensions.ts");
+
+        const active = await listActiveExtensions(config);
+
+        return active.map(({ name }) => name);
+      },
+      async listFillers() {
+        const { bindAgentFillers } = await import("#metalbrain/instructions");
+
+        return bindAgentFillers(
+          await config.context.registry.contributions("agents.fillers", config),
+          config,
+        );
+      },
+      async listRuleGenerators() {
+        const {
+          listRuleGenerators,
+        } = await import("#tools/metalbrain/operations/listRuleGenerators.ts");
+
+        return listRuleGenerators(config);
       },
     },
   };

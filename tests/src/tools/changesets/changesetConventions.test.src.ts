@@ -4,9 +4,10 @@ import { expect, test } from "vitest";
 
 import { resolveDataFile } from "#foundation/data";
 import { splitFrontmatter } from "#foundation/markdown";
+import { loadFragmentRenderer } from "#metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 async function loadRenderer(installed: boolean) {
   const project = createTemporaryProject({
@@ -22,7 +23,9 @@ async function loadRenderer(installed: boolean) {
       : {}),
   });
 
-  return await loadFragmentRenderer(await loadConfig(project.root));
+  return await loadFragmentRenderer(
+    createProjectSource(await loadConfig(project.root)),
+  );
 }
 
 test("renders a rule's `@changesets` block as the changelog verbs, bump levels, breaking marks and note caps", async () => {

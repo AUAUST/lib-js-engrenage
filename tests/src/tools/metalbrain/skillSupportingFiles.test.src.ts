@@ -2,12 +2,13 @@ import { existsSync, rmSync, writeFileSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { checkInstalledAgents } from "#tests/helpers/checkInstalledAgents.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 
 const reference = "@fixtures/skills/metalbrain/skills/guide/notes.md";
@@ -60,7 +61,10 @@ function createProject({
 async function install(project: ReturnType<typeof createProject>) {
   const config = await loadConfig(project.root);
 
-  await addAgentSkills(await loadAgentInputs(config), ["guide"]);
+  await addAgentSkills(
+    await loadInstructionInputs(createProjectSource(config)),
+    ["guide"],
+  );
 
   await config.context.filesystem.flush();
 
@@ -271,7 +275,10 @@ describe("shared skill files", () => {
 
     const config = await loadConfig(project.root);
 
-    await addAgentSkills(await loadAgentInputs(config), ["guide", "other"]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["guide", "other"],
+    );
 
     await config.context.filesystem.flush();
 
@@ -299,7 +306,10 @@ describe("shared skill files", () => {
 
     const config = await loadConfig(project.root);
 
-    await addAgentSkills(await loadAgentInputs(config), ["guide"]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["guide"],
+    );
 
     await config.context.filesystem.flush();
 
@@ -331,7 +341,10 @@ describe("shared skill files", () => {
 
     const config = await loadConfig(project.root);
 
-    await addAgentSkills(await loadAgentInputs(config), ["guide", "other"]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["guide", "other"],
+    );
 
     await config.context.filesystem.flush();
 

@@ -23,3 +23,9 @@ entries:
     why: "both issues are deepened later, once #1373 to #1375 land"
     owner: "#1377, #1379"
     created: 2026-12-24T18:12:23Z
+  - id: PD-9c50a6
+    subject: "consultant pass before #1374"
+    what: "Settle the tests of #1377 and #1379, and whether engrenage uses codeFiles outside its metalbrain adapter"
+    why: "waits on #1381, #1373, #1382 and #1380"
+    owner: "#1371"
+    created: 2026-12-24T20:19:23Z

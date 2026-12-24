@@ -68,16 +68,14 @@ export function createCommandProject(config: LoadedConfig): CommandProject {
       return readLinkedCheckouts(root);
     },
     async loadLabels() {
-      const { labels } = await config.resolve("github");
+      const { labels } = await source.loadGithub();
 
       return labels;
     },
     async loadInstructionInputs() {
-      const {
-        loadAgentInputs,
-      } = await import("#tools/metalbrain/operations/loadAgentInputs.ts");
+      const { loadInstructionInputs } = await import("#metalbrain/commands");
 
-      return loadAgentInputs(config);
+      return loadInstructionInputs(source);
     },
     async renderInstructions() {
       const {
@@ -92,18 +90,12 @@ export function createCommandProject(config: LoadedConfig): CommandProject {
       return hintInstructions(source, options);
     },
     async loadLoadPlans() {
-      const {
-        loadLoadPlans,
-      } = await import("#tools/metalbrain/operations/loadLoadPlans.ts");
+      const { loadLoadPlans } = await import("#metalbrain/commands");
 
-      return loadLoadPlans(config);
+      return loadLoadPlans(source);
     },
     async loadRuntimes() {
-      const {
-        getAgentRuntimes,
-      } = await import("#tools/metalbrain/operations/getAgentRuntimes.ts");
-
-      return getAgentRuntimes(config);
+      return source.loadRuntimes();
     },
     async checkAgents() {
       const {

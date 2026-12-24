@@ -25,7 +25,7 @@ async function listTemplates(kind: "section" | "rule" | "skill") {
       outputLimit: 1,
       codeFiles: undefined,
       owners: [],
-      fragments: createFragmentSources(metalbrain, []),
+      fragments: createFragmentSources(metalbrain),
     },
     contributions: [
       ...planningInstructions,

@@ -13,15 +13,12 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { pnpmWorkspaceFile } from "#constants";
 import {
   readNeeds,
   wordCapsFileName,
 } from "#metalbrain/instructions/constants";
 import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
-import { gitDirectory } from "#tools/git/constants";
 import type { InstructionEntry } from "#metalbrain/instructions";
-import type { HookRoots } from "#metalbrain/runtimes";
 import type { PackageSource } from "#nexus/extensions";
 import type { File } from "#types";
 
@@ -51,14 +48,6 @@ export const missingCompass = "The project states no Compass yet. In the main se
  * Command applying a changed option to the project's instruction files.
  */
 export const syncCommand = "engrenage sync";
-
-/**
- * Markers where a hook command, run from any directory, finds the project root.
- */
-export const hookRoots: HookRoots = freeze({
-  repository: gitDirectory,
-  workspace: pnpmWorkspaceFile,
-});
 
 // @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**

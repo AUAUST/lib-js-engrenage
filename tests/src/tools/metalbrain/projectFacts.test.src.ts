@@ -1,10 +1,13 @@
 import { describe, expect, test } from "vitest";
 
+import {
+  loadFragmentRenderer,
+  loadInstructionRegistry,
+} from "#metalbrain/commands";
 import { getRuleTemplates } from "#metalbrain/instructions";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 async function renderRules(config: string) {
   const project = createTemporaryProject({
@@ -18,8 +21,8 @@ async function renderRules(config: string) {
   const loaded = await loadConfig(project.root);
 
   const templates = await getRuleTemplates({
-    renderer: await loadFragmentRenderer(loaded),
-    instructions: await loadInstructionRegistry(loaded),
+    renderer: await loadFragmentRenderer(createProjectSource(loaded)),
+    instructions: await loadInstructionRegistry(createProjectSource(loaded)),
   });
 
   return new Map(templates.map((template) => [template.name, template]));

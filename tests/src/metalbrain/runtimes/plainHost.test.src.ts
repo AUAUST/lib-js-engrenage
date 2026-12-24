@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 
 import { claudeRuntime } from "#metalbrain/claude/constants";
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentRules, installAgentsFile } from "#metalbrain/instructions";
 import {
   createReferenceFiller,
@@ -8,7 +9,7 @@ import {
 } from "#metalbrain/runtimes";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 async function createHost() {
   const { root } = createTemporaryProject({
@@ -23,7 +24,7 @@ async function createHost() {
     fragments,
     instructions,
     renderer,
-  } = await loadAgentInputs(await loadConfig(root));
+  } = await loadInstructionInputs(createProjectSource(await loadConfig(root)));
 
   return {
     workspace: { ...workspace, agents: ["claude"] },

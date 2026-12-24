@@ -13,7 +13,7 @@ import {
 import { listLefthookFiles } from "#tools/lefthook/operations/listLefthookFiles.ts";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
-import { getAgentRuntimes } from "#tools/metalbrain";
+import { createProjectSource } from "#tools/metalbrain";
 import { createPnpmInvocation } from "#tools/pnpm";
 import type { Step, StepContext } from "#project/steps";
 
@@ -22,7 +22,7 @@ const prepareLocation: [string, string] = ["scripts", "prepare"];
 async function renderHooks(context: StepContext) {
   const variables = listGateVariables(
     await context.resolve("agents"),
-    await getAgentRuntimes(context),
+    await createProjectSource(context).loadRuntimes(),
   );
 
   return record(

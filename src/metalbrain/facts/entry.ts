@@ -3,7 +3,6 @@ export {
   createMetalbrainFacts,
 } from "#metalbrain/facts";
 export type {
-  FragmentExtension,
   FragmentSources,
   MetalbrainFacts,
   MetalbrainPackage,

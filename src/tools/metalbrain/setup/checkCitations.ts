@@ -4,7 +4,6 @@ import { throwViolations } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
-import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
 
 /**
  * Checks the citations of the instructions the project wrote: its text outside
@@ -24,7 +23,7 @@ export async function checkCitations(config: LoadedConfig): Promise<void> {
 
   const [resources, contributed] = await Promise.all([
     config.resolve("resources"),
-    getAgentRuntimes(config),
+    createProjectSource(config).loadRuntimes(),
   ]);
 
   const runtimes = contributed.filter(({ name }) => {

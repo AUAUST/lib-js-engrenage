@@ -1,21 +1,25 @@
-import { flatMap } from "@auaust/toolkit/array";
-import { cache } from "@auaust/toolkit/function";
+import { filterMap, flatMap } from "@auaust/toolkit/array";
 
-import {
-  createInstructionRegistry,
-  type InstructionRegistry,
-} from "#metalbrain/instructions";
-import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
+import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
+import type { ContributedInstruction } from "#metalbrain/instructions";
 import type { LoadedConfig } from "#project/config";
 
-async function buildRegistry(
-  config: LoadedConfig,
-): Promise<InstructionRegistry> {
+/**
+ * What the extensions of a loaded config contribute to agents: the active ones'
+ * package roots, and the `agents.instructions` entries, each shipped under its
+ * extension's root and inactive with it or once left out.
+ *
+ * @throws {Error} When an active extension contributes one but declares no root.
+ */
+export async function loadContributions(config: LoadedConfig): Promise<{
+  readonly packages: readonly URL[];
+  readonly instructions: readonly ContributedInstruction[];
+}> {
   const { registry } = config.context;
 
-  const [facts, applied] = await Promise.all([
-    loadMetalbrainFacts(config),
+  const [active, applied] = await Promise.all([
+    listActiveExtensions(config),
     registry.contributions("agents.instructions", config),
   ]);
 
@@ -65,15 +69,8 @@ async function buildRegistry(
     ];
   });
 
-  return createInstructionRegistry({
-    facts,
-    contributions: [...taken, ...refused],
-  });
+  return {
+    packages: filterMap(active, ({ root }) => root),
+    instructions: [...taken, ...refused],
+  };
 }
-
-/**
- * The instruction registry of a loaded config, built once from metalbrain's
- * built-in entries and the `agents.instructions` contributions of its extensions,
- * each shipped under its extension's root and inactive with it or once left out.
- */
-export const loadInstructionRegistry = cache(buildRegistry);

@@ -5,12 +5,13 @@ import {
   claudeStopHook,
   claudeThoroughnessHookArgs,
 } from "#metalbrain/claude/constants";
+import { loadInstructionInputs } from "#metalbrain/commands";
+import { hookRoots } from "#metalbrain/commands/constants";
 import { metalbrainHook } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createInstructionProject } from "#tests/helpers/createInstructionProject.ts";
-import { hookRoots } from "#tools/metalbrain/constants";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 const thoroughnessHook = [
   {
@@ -45,7 +46,9 @@ async function render(agent: object) {
 
   const config = await loadConfig(project.root);
 
-  return getInstructionTemplates(await loadAgentInputs(config));
+  return getInstructionTemplates(
+    await loadInstructionInputs(createProjectSource(config)),
+  );
 }
 
 async function renderFrontmatter(agent: object) {

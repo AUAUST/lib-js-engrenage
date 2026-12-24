@@ -1,11 +1,14 @@
 import { cache } from "@auaust/toolkit/function";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { createReferenceFiller } from "#metalbrain/runtimes";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { DirectiveFill, LoadedConfig } from "#project/config";
 
 async function buildFiller(config: LoadedConfig) {
-  return createReferenceFiller(await loadAgentInputs(config));
+  return createReferenceFiller(
+    await loadInstructionInputs(createProjectSource(config)),
+  );
 }
 
 const loadFiller = cache(buildFiller);

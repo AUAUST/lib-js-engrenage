@@ -1,10 +1,11 @@
 import { describe, expect, test } from "vitest";
 
+import { loadLoadPlans } from "#metalbrain/commands";
 import { countLoadWords } from "#metalbrain/instructions/utils/countLoadWords.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadLoadPlans } from "#tools/metalbrain";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 const engrenage = "@auaust/engrenage/metalbrain";
 
@@ -45,7 +46,7 @@ async function plan(files: Record<string, string> = {}, extensions = "[]") {
     reporter: createTestReporter(),
   });
 
-  return (await loadLoadPlans(config)).get("claude") ?? [];
+  return (await loadLoadPlans(createProjectSource(config))).get("claude") ?? [];
 }
 
 describe("loadLoadPlans", () => {

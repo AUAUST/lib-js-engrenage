@@ -1,8 +1,9 @@
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { findMissingFragmentFiles } from "#metalbrain/instructions";
 import { throwViolations } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { addRuleCommand } from "#tools/metalbrain/constants";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -19,7 +20,7 @@ export async function checkFragmentFiles(config: LoadedConfig): Promise<void> {
   throwViolations(
     "Instruction fragments reference project files that do not exist; create each file or remove its fragment:",
     await findMissingFragmentFiles({
-      ...(await loadAgentInputs(config)),
+      ...(await loadInstructionInputs(createProjectSource(config))),
       instructionFiles: agents.instructionFiles,
       addRuleCommand,
     }),

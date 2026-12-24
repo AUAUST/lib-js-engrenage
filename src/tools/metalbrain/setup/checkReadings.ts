@@ -1,8 +1,8 @@
-import { isProjectFile } from "#metalbrain/commands";
+import { isProjectFile, loadInstructionInputs } from "#metalbrain/commands";
 import { findReadingViolations } from "#metalbrain/instructions";
 import { throwViolations } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -20,7 +20,7 @@ export async function checkReadings(config: LoadedConfig): Promise<void> {
     instructions,
     runtimes,
     workspace,
-  } = await loadAgentInputs(config);
+  } = await loadInstructionInputs(createProjectSource(config));
 
   if (!hasPreferredAgents(agents)) {
     return;

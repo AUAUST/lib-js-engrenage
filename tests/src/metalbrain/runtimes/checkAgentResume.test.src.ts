@@ -1,11 +1,12 @@
 import { expect, test } from "vitest";
 
+import { loadInstructionRegistry } from "#metalbrain/commands";
 import { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResume.ts";
 import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
 import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 function usage(startContext: number, peakContext: number) {
   return {
@@ -28,7 +29,7 @@ async function setUp() {
   });
 
   const instructions = await loadInstructionRegistry(
-    await loadConfig(project.root),
+    createProjectSource(await loadConfig(project.root)),
   );
 
   const directory = project.resolve(".ai/stats");

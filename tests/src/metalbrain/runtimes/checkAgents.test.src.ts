@@ -1,5 +1,6 @@
 import { expect, test, vi } from "vitest";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { formatChanges } from "#project/sync";
@@ -7,8 +8,8 @@ import { workflowTimeout } from "#tests/constants.ts";
 import { checkInstalledAgents } from "#tests/helpers/checkInstalledAgents.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { syncClaudeSettings } from "#tools/metalbrain/claude";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -26,7 +27,10 @@ async function fixture(skills: readonly string[] = ["implement"]) {
 
   const config = await loadConfig(project.root);
 
-  await addAgentSkills(await loadAgentInputs(config), skills);
+  await addAgentSkills(
+    await loadInstructionInputs(createProjectSource(config)),
+    skills,
+  );
 
   await syncClaudeSettings(config);
 

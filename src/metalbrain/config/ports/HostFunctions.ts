@@ -1,5 +1,18 @@
+import type { BlockFillers } from "#foundation/blocks";
+import type {
+  DirectoryDescription,
+  GeneratedRule,
+} from "#metalbrain/instructions";
 import type { LinkedCheckout } from "#metalbrain/planning";
 import type { Directory, File, Globs } from "#types";
+
+interface HostRuleGenerator {
+  readonly name: string;
+  readonly package?: string | undefined;
+  generate(
+    directory: Directory,
+  ): Promise<readonly (DirectoryDescription | GeneratedRule)[]>;
+}
 
 /**
  * The answers only the program hosting metalbrain can give, each optional.
@@ -29,4 +42,20 @@ export interface HostFunctions {
    * in `.cache`, in `node_modules`.
    */
   locateCache?(name: string): Directory | Promise<Directory>;
+  /**
+   * The names `@extension` blocks test, beside metalbrain's own. Without
+   * it, only those.
+   */
+  listFeatures?(): readonly string[] | Promise<readonly string[]>;
+  /**
+   * The content of each directive the host fills, by its name without `@`, none
+   * being one of metalbrain's own. Without it, only those are filled.
+   */
+  listFillers?(): Readonly<BlockFillers> | Promise<Readonly<BlockFillers>>;
+  /**
+   * The host's generators of rules and directory descriptions, `package` naming
+   * the one contributing it. Without it, there is none beside metalbrain's own.
+   */
+  listRuleGenerators?():
+    readonly HostRuleGenerator[] | Promise<readonly HostRuleGenerator[]>;
 }

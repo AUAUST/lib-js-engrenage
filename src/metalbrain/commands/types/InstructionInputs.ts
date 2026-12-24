@@ -4,7 +4,11 @@ import type {
   FragmentRenderer,
   InstructionRegistry,
 } from "#metalbrain/instructions";
-import type { AgentRuntime, HookRoots } from "#metalbrain/runtimes";
+import type {
+  AgentRuntime,
+  HookRoots,
+  ResolvedAgents,
+} from "#metalbrain/runtimes";
 import type { Workspace } from "#metalbrain/workspace";
 
 /**
@@ -13,6 +17,7 @@ import type { Workspace } from "#metalbrain/workspace";
 export interface InstructionInputs {
   readonly workspace: Workspace;
   readonly filesystem: Filesystem;
+  readonly agents: ResolvedAgents;
   readonly fragments: FragmentSources;
   readonly instructions: InstructionRegistry;
   readonly renderer: FragmentRenderer;

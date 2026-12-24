@@ -4,7 +4,10 @@ import { expect, test } from "vitest";
 
 import {
   createCitationPolicy,
+  loadFragmentRenderer,
   loadIssueCheckouts,
+  loadLoadPlans,
+  loadMetalbrainFacts,
   loadPlanningHost,
 } from "#metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -59,4 +62,64 @@ test("keeps metalbrain's own files uncitable without `listLocalFiles`", async ()
       host: {},
     }).findUncitablePaths(paths),
   ).toEqual([".ai/issues/1.draft.md"]);
+});
+
+test("renders with metalbrain's own names and directives alone without a host's", async () => {
+  const project = createTemporaryProject({
+    "package.json": '{"type":"module"}',
+    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+  });
+
+  const source = {
+    ...createProjectSource(await loadConfig(project.root)),
+    host: {},
+  };
+
+  const { fragments } = await loadMetalbrainFacts(source);
+
+  expect([...fragments.extensions]).toEqual([
+    "@auaust/metalbrain",
+    "@auaust/metalbrain/claude",
+  ]);
+
+  expect((await loadLoadPlans(source)).has("claude")).toBe(true);
+
+  const { render } = await loadFragmentRenderer(source);
+
+  await expect(
+    render("<!-- @greeting -->\n<!-- @end -->", "note.md"),
+  ).rejects.toThrow(/word-caps/u);
+});
+
+test("names a host's directives among the known ones, refusing metalbrain's own", async () => {
+  const project = createTemporaryProject({
+    "package.json": '{"type":"module"}',
+    "engrenage.config.ts": "export default {};",
+  });
+
+  const source = createProjectSource(await loadConfig(project.root));
+
+  const { render } = await loadFragmentRenderer({
+    ...source,
+    host: {
+      listFillers: () => {
+        return { greeting: () => "Hello" };
+      },
+    },
+  });
+
+  await expect(
+    render("<!-- @unknown -->\n<!-- @end -->", "note.md"),
+  ).rejects.toThrow(/greeting/u);
+
+  await expect(
+    loadFragmentRenderer({
+      ...source,
+      host: {
+        listFillers: () => {
+          return { owners: () => "Hello" };
+        },
+      },
+    }),
+  ).rejects.toThrow("@owners");
 });

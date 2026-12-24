@@ -1,29 +1,34 @@
-import { filterMap, pluck } from "@auaust/toolkit/iterable";
-
 import type {
-  FragmentExtension,
   FragmentSources,
   MetalbrainPackage,
 } from "#metalbrain/facts/types";
 
 /**
- * The fragment sources of the given active extensions: the root of metalbrain's
- * own package, then each other package root of the extensions.
+ * Where a project's instruction fragments come from: metalbrain's package,
+ * then the roots of the active `packages`, each once, with the names of the
+ * active `features`.
  */
 export function createFragmentSources(
   metalbrain: MetalbrainPackage,
-  extensions: readonly FragmentExtension[],
+  {
+    features = [],
+    packages = [],
+  }: {
+    /**
+     * The names `@extension` blocks keep their content for.
+     */
+    features?: Iterable<string>;
+    /**
+     * The package roots fragments are also sought in.
+     */
+    packages?: readonly URL[];
+  } = {},
 ): FragmentSources {
-  const roots = [
-    metalbrain.root,
-    ...filterMap(extensions, ({ root }) => {
-      return root;
-    }),
-  ];
+  const roots = [metalbrain.root, ...packages];
 
   return {
     metalbrain,
-    extensions: new Set(pluck(extensions, "name")),
+    extensions: new Set(features),
     origins: [...new Map(roots.map((root) => [root.href, root])).values()],
   };
 }

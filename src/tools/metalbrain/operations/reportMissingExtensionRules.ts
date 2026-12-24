@@ -1,9 +1,10 @@
 import { includes } from "@auaust/toolkit/array";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { getMissingDefaultRules } from "#metalbrain/instructions";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { addRuleCommand, agentsTarget } from "#tools/metalbrain/constants";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import type { SyncDone } from "#project/sync";
 
 export async function reportMissingExtensionRules({
@@ -17,7 +18,9 @@ export async function reportMissingExtensionRules({
     return;
   }
 
-  const missing = await getMissingDefaultRules(await loadAgentInputs(config));
+  const missing = await getMissingDefaultRules(
+    await loadInstructionInputs(createProjectSource(config)),
+  );
 
   if (missing.length === 0) {
     return;

@@ -1,4 +1,8 @@
-import { createBriefHost, createCitationPolicy } from "#metalbrain/commands";
+import {
+  createBriefHost,
+  createCitationPolicy,
+  loadInstructionRegistry,
+} from "#metalbrain/commands";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { ClaudeProject } from "#metalbrain/claude";
 import type { LoadedConfig } from "#project/config";
@@ -23,11 +27,7 @@ export function createClaudeProject(config: LoadedConfig): ClaudeProject {
       return createCitationPolicy(source);
     },
     async loadInstructions() {
-      const {
-        loadInstructionRegistry,
-      } = await import("#tools/metalbrain/operations/loadInstructionRegistry.ts");
-
-      return loadInstructionRegistry(config);
+      return loadInstructionRegistry(source);
     },
     async lintEdit(file) {
       const {

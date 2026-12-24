@@ -4,13 +4,14 @@ import { describe, expect, test } from "vitest";
 
 import { entries, keys } from "@auaust/toolkit/object";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentRules } from "#metalbrain/instructions";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { loadConfig } from "#project/config";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 const name = "@fixtures/subject";
 
@@ -110,7 +111,7 @@ describe("listed packages", () => {
         reporter: createTestReporter(),
       });
 
-      const inputs = await loadAgentInputs(loaded);
+      const inputs = await loadInstructionInputs(createProjectSource(loaded));
 
       await addAgentRules(inputs, ["subject"]);
 
@@ -204,7 +205,10 @@ describe("listed packages", () => {
       reporter: createTestReporter(),
     });
 
-    await addAgentSkills(await loadAgentInputs(loaded), ["guide"]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(loaded)),
+      ["guide"],
+    );
 
     await settleChanges(loaded, { check: false, failures: [] });
 

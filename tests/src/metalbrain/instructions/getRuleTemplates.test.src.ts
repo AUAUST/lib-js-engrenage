@@ -1,10 +1,13 @@
 import { describe, expect, test } from "vitest";
 
+import {
+  loadFragmentRenderer,
+  loadInstructionRegistry,
+} from "#metalbrain/commands";
 import { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 async function renderFixtureRule(options: string, directive: string) {
   const project = createTemporaryProject({
@@ -43,8 +46,8 @@ async function renderFixtureRule(options: string, directive: string) {
   const config = await loadConfig(project.root);
 
   const templates = await getRuleTemplates({
-    renderer: await loadFragmentRenderer(config),
-    instructions: await loadInstructionRegistry(config),
+    renderer: await loadFragmentRenderer(createProjectSource(config)),
+    instructions: await loadInstructionRegistry(createProjectSource(config)),
   });
 
   return templates.find(({ name }) => name === "filled-rule")?.content;

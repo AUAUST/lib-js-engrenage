@@ -1,9 +1,8 @@
-import { loadWorkspace } from "#metalbrain/commands";
+import { loadLoadPlans, loadWorkspace } from "#metalbrain/commands";
 import { settleWordCaps } from "#metalbrain/instructions";
 import { throwViolations } from "#metalbrain/records";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { wordCapsFile } from "#tools/metalbrain/constants";
-import { loadLoadPlans } from "#tools/metalbrain/operations/loadLoadPlans.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -13,7 +12,7 @@ import type { LoadedConfig } from "#project/config";
  * @throws {Error} When a role or rule exceeds its word cap, or a role has none.
  */
 export async function checkWordCaps(config: LoadedConfig): Promise<void> {
-  const plans = await loadLoadPlans(config);
+  const plans = await loadLoadPlans(createProjectSource(config));
 
   if (plans.size === 0) {
     return;

@@ -1,9 +1,10 @@
 import { describe, expect, test } from "vitest";
 
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 async function loadConsumer() {
   const project = createTemporaryProject({
@@ -18,7 +19,10 @@ describe("addAgentSkills", () => {
   test("installs an explicit skill and its agent", async () => {
     const config = await loadConsumer();
 
-    await addAgentSkills(await loadAgentInputs(config), ["debugging"]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["debugging"],
+    );
 
     expect(config.context.filesystem.changes()).toEqual(
       expect.arrayContaining(
@@ -42,7 +46,10 @@ describe("addAgentSkills", () => {
   test("writes the agent model and effort to the Claude Code agent", async () => {
     const config = await loadConsumer();
 
-    await addAgentSkills(await loadAgentInputs(config), ["implement"]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["implement"],
+    );
 
     expect(
       await config.context.filesystem.read(".claude/agents/worker.md"),
@@ -54,7 +61,10 @@ describe("addAgentSkills", () => {
   test("lets the curation skill be invoked implicitly", async () => {
     const config = await loadConsumer();
 
-    await addAgentSkills(await loadAgentInputs(config), ["curation"]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["curation"],
+    );
 
     expect(
       await config.context.filesystem.read(".claude/skills/curation/SKILL.md"),
@@ -68,17 +78,19 @@ describe("addAgentSkills", () => {
   test("installs agents selectively, once", async () => {
     const config = await loadConsumer();
 
-    await addAgentSkills(await loadAgentInputs(config), ["implement"]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["implement"],
+    );
 
     expect(await config.context.filesystem.glob(".claude/agents/*.md")).toEqual(
       [".claude/agents/worker.md"],
     );
 
-    await addAgentSkills(await loadAgentInputs(config), [
-      "debugging",
-      "planning",
-      "curation",
-    ]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["debugging", "planning", "curation"],
+    );
 
     expect(await config.context.filesystem.glob(".claude/agents/*.md")).toEqual(
       [
@@ -90,12 +102,10 @@ describe("addAgentSkills", () => {
 
     await config.context.filesystem.flush();
 
-    await addAgentSkills(await loadAgentInputs(config), [
-      "implement",
-      "debugging",
-      "planning",
-      "curation",
-    ]);
+    await addAgentSkills(
+      await loadInstructionInputs(createProjectSource(config)),
+      ["implement", "debugging", "planning", "curation"],
+    );
 
     expect(config.context.filesystem.changes()).toEqual([]);
   });
@@ -109,7 +119,9 @@ describe("addAgentSkills", () => {
     const config = await loadConfig(project.root);
 
     await expect(
-      addAgentSkills(await loadAgentInputs(config), ["planning"]),
+      addAgentSkills(await loadInstructionInputs(createProjectSource(config)), [
+        "planning",
+      ]),
     ).rejects.toThrow("agents.preferred");
   });
 });

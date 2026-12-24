@@ -1,6 +1,7 @@
+import { loadInstructionInputs } from "#metalbrain/commands";
 import { installAgentsFile } from "#metalbrain/instructions";
 import { agentsFile } from "#metalbrain/instructions/constants";
-import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 import type { Step } from "#project/steps";
 
@@ -14,7 +15,9 @@ export function createAgentsStep(): Step {
       );
     },
     async plan(context) {
-      await installAgentsFile(await loadAgentInputs(context));
+      await installAgentsFile(
+        await loadInstructionInputs(createProjectSource(context)),
+      );
 
       await syncAgentFiles(context);
     },

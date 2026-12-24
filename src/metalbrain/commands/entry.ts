@@ -5,7 +5,13 @@ export {
   createReferenceContext,
   hintInstructions,
   isProjectFile,
+  listGeneratedRules,
+  loadFragmentRenderer,
+  loadInstructionInputs,
+  loadInstructionRegistry,
   loadIssueCheckouts,
+  loadLoadPlans,
+  loadMetalbrainFacts,
   loadPlanningHost,
   loadWorkspace,
   locateInstruction,
@@ -14,5 +20,6 @@ export {
 export type {
   CommandHost,
   CommandProject,
+  InstructionInputs,
   ProjectSource,
 } from "#metalbrain/commands";

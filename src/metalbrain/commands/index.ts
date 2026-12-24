@@ -10,7 +10,14 @@ export { createProjectGitReader } from "#metalbrain/commands/adapters/createProj
 export { createReferenceContext } from "#metalbrain/commands/operations/createReferenceContext.ts";
 export { hintInstructions } from "#metalbrain/commands/operations/hintInstructions.ts";
 export { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
+export { listFeatures } from "#metalbrain/commands/operations/listFeatures.ts";
+export { listGeneratedRules } from "#metalbrain/commands/operations/listGeneratedRules.ts";
+export { loadFragmentRenderer } from "#metalbrain/commands/operations/loadFragmentRenderer.ts";
+export { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
+export { loadInstructionRegistry } from "#metalbrain/commands/operations/loadInstructionRegistry.ts";
 export { loadIssueCheckouts } from "#metalbrain/commands/operations/loadIssueCheckouts.ts";
+export { loadLoadPlans } from "#metalbrain/commands/operations/loadLoadPlans.ts";
+export { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
 export { loadPlanningHost } from "#metalbrain/commands/operations/loadPlanningHost.ts";
 export { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
 export { locateInstruction } from "#metalbrain/commands/operations/locateInstruction.ts";
