@@ -17,10 +17,15 @@ export async function addAgentRules(
     filesystem,
     instructions,
     renderer,
+    syncCommand,
   }: {
     filesystem: Filesystem;
     instructions: InstructionRegistry;
     renderer: FragmentRenderer;
+    /**
+     * The host's command applying a changed option to the instruction files.
+     */
+    syncCommand: string;
   },
   names: readonly string[],
 ) {
@@ -31,7 +36,7 @@ export async function addAgentRules(
   for (const name of names) {
     if (owned.has(name)) {
       throw new Error(
-        `The "${name}" agent rule follows the agents.attribution option; set that option and run engrenage sync instead`,
+        `The "${name}" agent rule follows the agents.attribution option; set that option and run ${syncCommand} instead`,
       );
     }
 

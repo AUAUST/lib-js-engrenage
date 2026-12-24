@@ -1,4 +1,4 @@
-import { hookRoots } from "#tools/metalbrain/constants";
+import { hookRoots, syncCommand } from "#tools/metalbrain/constants";
 import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
@@ -9,8 +9,8 @@ import type { LoadedConfig } from "#project/config";
 /**
  * The inputs metalbrain's rule, skill and agent operations take, read from
  * a loaded config: its workspace, filesystem and `agents` section, fragment
- * sources, instruction registry, fragment renderer, contributed runtimes
- * and the hook roots.
+ * sources, instruction registry, fragment renderer, contributed runtimes, the
+ * hook roots and the sync command.
  */
 export async function loadAgentInputs(config: LoadedConfig) {
   const [
@@ -38,5 +38,6 @@ export async function loadAgentInputs(config: LoadedConfig) {
     renderer,
     runtimes,
     roots: hookRoots,
+    syncCommand,
   };
 }

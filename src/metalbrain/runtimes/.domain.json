@@ -1,4 +1,4 @@
 {
   "specifier": "future/metalbrain/runtimes",
-  "purpose": "Agent runtimes, whatever the harness: the port a harness fills, agent runs and their stats, the check of synced agent files, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core."
+  "purpose": "Agent runtimes, whatever the harness: the port a harness fills, the instruction files installed, updated, filled and checked in its directories, agent runs and their stats, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core."
 }

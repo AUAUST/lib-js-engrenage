@@ -2,14 +2,13 @@ import { homedir } from "node:os";
 
 import { filter } from "@auaust/toolkit/array";
 
+import { listCitations, type CitationPolicy } from "#metalbrain/records";
 import {
   createIgnoreMatcher,
   listUnsharedPaths,
   normalizeInnerPath,
 } from "#tools/git";
 import { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
-import { listCitations } from "#tools/metalbrain/utils/listCitations.ts";
-import type { CitationPolicy } from "#metalbrain/records";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
 

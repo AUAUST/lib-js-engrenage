@@ -6,6 +6,8 @@ export { declareAgentOptions } from "#metalbrain/runtimes/config/declarers/decla
 export { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
 export { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResume.ts";
 export { checkAgents } from "#metalbrain/runtimes/operations/checkAgents.ts";
+export { createLoadPlans } from "#metalbrain/runtimes/operations/createLoadPlans.ts";
+export { createReferenceFiller } from "#metalbrain/runtimes/operations/createReferenceFiller.ts";
 export { findShellTrap } from "#metalbrain/runtimes/operations/findShellTrap.ts";
 export { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
 export { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
@@ -17,8 +19,10 @@ export { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun.ts";
 export { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
 export { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
 export { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
+export { updateInstructionFiles } from "#metalbrain/runtimes/operations/updateInstructionFiles.ts";
 export { validateHookPayload } from "#metalbrain/runtimes/operations/validateHookPayload.ts";
 export { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
+export { writeGeneratedRules } from "#metalbrain/runtimes/operations/writeGeneratedRules.ts";
 // @end
 
 // @barrel types

@@ -4,6 +4,7 @@ export type * from "#metalbrain/files/ports";
 
 // @barrel utils
 export { isMissingError } from "#metalbrain/files/utils/isMissingError.ts";
+export { isWithin } from "#metalbrain/files/utils/isWithin.ts";
 export { relativeWithin } from "#metalbrain/files/utils/relativeWithin.ts";
 export { resolveWithin } from "#metalbrain/files/utils/resolveWithin.ts";
 // @end

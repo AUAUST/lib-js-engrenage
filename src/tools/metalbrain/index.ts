@@ -54,7 +54,6 @@ export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExt
 export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles.ts";
 export { listGeneratedRules } from "#tools/metalbrain/operations/listGeneratedRules.ts";
 export { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
-export { listMissingExtensionRules } from "#tools/metalbrain/operations/listMissingExtensionRules.ts";
 export { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 export { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
@@ -88,5 +87,4 @@ export type * from "#tools/metalbrain/types";
 // @barrel utils
 export { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";
 export { filterAgents } from "#tools/metalbrain/utils/filterAgents.ts";
-export { listCitations } from "#tools/metalbrain/utils/listCitations.ts";
 // @end

@@ -1,83 +1,46 @@
-import { stringify } from "yaml";
-
-import { formatBlockMarker } from "#foundation/blocks";
 import { loadLazy } from "#foundation/modules";
-import {
-  endMarker,
-  markdownBlocks,
-  rulesDirectory,
-} from "#metalbrain/instructions/constants";
-import { hasPreferredAgents } from "#metalbrain/runtimes";
+import { hasPreferredAgents, writeGeneratedRules } from "#metalbrain/runtimes";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
-import type { GeneratedRule } from "#metalbrain/instructions/ports";
-import type { File } from "#types";
-
-function createFragment({ directives }: GeneratedRule): string {
-  return directives
-    .map((directive) => {
-      return `${formatBlockMarker(markdownBlocks, directive)}\n${endMarker}`;
-    })
-    .join("\n\n");
-}
+import type { Directory } from "#types";
 
 export async function syncGeneratedRules(config: LoadedConfig) {
-  const { resolve, context } = config;
+  const { filesystem, registry } = config.context;
 
-  const [filesystem, agents, resources] = await Promise.all([
-    context.filesystem,
-    resolve("agents"),
-    resolve("resources"),
+  const [agents, resources] = await Promise.all([
+    config.resolve("agents"),
+    config.resolve("resources"),
   ]);
 
   if (!hasPreferredAgents(agents)) {
     return;
   }
 
-  const [generators, renderer] = await Promise.all([
-    context.registry.contributions("agents.rules", config),
+  const [contributions, renderer] = await Promise.all([
+    registry.contributions("agents.rules", config),
     loadFragmentRenderer(config),
   ]);
 
-  const written = new Set<File>();
-
-  for (const { entry, extension } of generators) {
-    const generate = await loadLazy(entry);
-
-    const rules = await generate(config, rulesDirectory);
-
-    for (const rule of rules) {
-      if (rule.name !== entry.name && !rule.name.startsWith(`${entry.name}/`)) {
-        throw new Error(
-          `Generated rule "${rule.name}" of ${extension.name} lies outside the "${entry.name}" rules it owns`,
-        );
-      }
-
-      const file = `${rulesDirectory}/${rule.name}.md`;
-
-      const body = "text" in rule
-        ? rule.text
-        : await renderer.render(createFragment(rule), file);
-
-      const header = rule.paths === undefined
-        ? ""
-        : `---\n${stringify({ paths: rule.paths })}---\n\n`;
-
-      await filesystem.write(file, `${header}${body.trim()}\n`);
-
-      written.add(file);
-    }
-  }
-
   const located = resources.get("agents.generatedRules");
 
-  const owned = located === undefined
-    ? []
-    : await filesystem.glob(listLocationGlobs(located.location));
+  await writeGeneratedRules({
+    filesystem,
+    renderer,
+    generators: contributions.map(({ entry, extension }) => {
+      return {
+        name: entry.name,
+        owner: extension.name,
+        async generate(directory: Directory) {
+          const generate = await loadLazy(entry);
 
-  for (const file of owned) {
-    if (!written.has(file)) {
-      await filesystem.remove(file);
-    }
-  }
+          return generate(config, directory);
+        },
+      };
+    }),
+    async installed() {
+      return located === undefined
+        ? []
+        : filesystem.glob(listLocationGlobs(located.location));
+    },
+  });
 }

@@ -29,6 +29,7 @@ export type * from "#metalbrain/runtimes/types/HookProgram.ts";
 export type * from "#metalbrain/runtimes/types/HookRoots.ts";
 export type * from "#metalbrain/runtimes/types/HookVerdict.ts";
 export type * from "#metalbrain/runtimes/types/InstructionTemplate.ts";
+export type * from "#metalbrain/runtimes/types/ReferenceFill.ts";
 export type * from "#metalbrain/runtimes/types/ResolvedAgents.ts";
 export type * from "#metalbrain/runtimes/types/RuntimeVariables.ts";
 export type * from "#metalbrain/runtimes/types/SkillDefinition.ts";

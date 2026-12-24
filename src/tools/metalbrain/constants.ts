@@ -12,11 +12,10 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import { engrenage, pnpmWorkspaceFile } from "#constants";
+import { pnpmWorkspaceFile } from "#constants";
 import {
-  agentsFile,
-  metalbrain,
   readNeeds,
+  wordCapsFileName,
 } from "#metalbrain/instructions/constants";
 import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import { gitDirectory } from "#tools/git/constants";
@@ -34,7 +33,7 @@ export const agentsTarget = "agents";
  * State file holding each role's cap on the project's own words it always loads,
  * which sync lowers as roles shrink.
  */
-export const wordCapsFile = `${metalbrainStateDirectory}/word-caps.json` satisfies File;
+export const wordCapsFile = `${metalbrainStateDirectory}/${wordCapsFileName}` satisfies File;
 
 /**
  * Filler of each `@compass` marker: the project's `agents.compass`, or a
@@ -42,17 +41,15 @@ export const wordCapsFile = `${metalbrainStateDirectory}/word-caps.json` satisfi
  */
 export const compassFiller = "compass";
 
-// @debt the missing-Compass text sits in `templates/`, which holds the starting content of agent files, because fragment conditions know only extensions and files, not config values
 /**
- * Data path of the text filling the Compass block when the config sets no
- * `agents.compass`.
+ * Text filling the Compass block when the config sets no `agents.compass`.
  */
-export const missingCompassTemplate = `${engrenage}/${metalbrain}/templates/compass.md`;
+export const missingCompass = "The project states no Compass yet. In the main session, before acting on the first request, draft with the user a paragraph stating what the project does, set it as `agents.compass` in the engrenage config, then run `pnpm engrenage sync`.";
 
 /**
- * Data file a new project's root instruction file starts from.
+ * Command applying a changed option to the project's instruction files.
  */
-export const agentsTemplate = `${engrenage}/${metalbrain}/templates/${agentsFile}`;
+export const syncCommand = "engrenage sync";
 
 /**
  * Markers where a hook command, run from any directory, finds the project root.

@@ -266,6 +266,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-23T23:32:32Z, note: unquoted glob in a grep option refused by zsh}
   - {id: FR-fdcc37, at: 2026-12-24T01:05:36Z}
   - {id: FR-6f1205, at: 2026-12-24T01:28:23Z, note: bare pnpm exec eslint crash}
+  - {id: FR-7db798, at: 2026-12-24T02:10:02Z}
+  - {id: FR-990e2d, at: 2026-12-24T02:10:05Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

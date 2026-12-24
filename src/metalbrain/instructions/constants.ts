@@ -145,3 +145,14 @@ export const instructionDirectories = freeze({
  * When an instruction's readers may read a document or rule beyond its body.
  */
 export const readNeeds = freeze(["always", "sessions", "condition"] as const);
+
+/**
+ * Word cap role of the main session, beside each agent's `agent:<name>`.
+ */
+export const mainRole = "main";
+
+/**
+ * State file, in a workspace's state directory, holding each role's cap on the
+ * project's own words it always loads, lowered as roles shrink.
+ */
+export const wordCapsFileName = "word-caps.json";

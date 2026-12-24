@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { listCitations } from "#tools/metalbrain/utils/listCitations.ts";
+import { listCitations } from "#metalbrain/records/utils/listCitations.ts";
 
 test("lists only path-shaped spans without a glob character, their line suffix stripped", () => {
   expect([

@@ -3,18 +3,25 @@ export { addAgentRules } from "#metalbrain/instructions/operations/addAgentRules
 export { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
 export { createLoadPlan } from "#metalbrain/instructions/operations/createLoadPlan.ts";
 export { findBrokenCitations } from "#metalbrain/instructions/operations/findBrokenCitations.ts";
+export { findCitationViolations } from "#metalbrain/instructions/operations/findCitationViolations.ts";
+export { findMissingFragmentFiles } from "#metalbrain/instructions/operations/findMissingFragmentFiles.ts";
 export { findReadingViolations } from "#metalbrain/instructions/operations/findReadingViolations.ts";
+export { findTableCellViolations } from "#metalbrain/instructions/operations/findTableCellViolations.ts";
+export { getMissingDefaultRules } from "#metalbrain/instructions/operations/getMissingDefaultRules.ts";
 export { getMissingRuleTemplates } from "#metalbrain/instructions/operations/getMissingRuleTemplates.ts";
 export { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
 export { getRuleReferences } from "#metalbrain/instructions/operations/getRuleReferences.ts";
 export { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
 export { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFiles.ts";
+export { installAgentsFile } from "#metalbrain/instructions/operations/installAgentsFile.ts";
 export { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
 export { listStaleSkillFiles } from "#metalbrain/instructions/operations/listStaleSkillFiles.ts";
+export { locateInstruction } from "#metalbrain/instructions/operations/locateInstruction.ts";
 export { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 export { removeFileBlocks } from "#metalbrain/instructions/operations/removeFileBlocks.ts";
 export { removeReferenceBlock } from "#metalbrain/instructions/operations/removeReferenceBlock.ts";
 export { resolveAgentReference } from "#metalbrain/instructions/operations/resolveAgentReference.ts";
+export { settleWordCaps } from "#metalbrain/instructions/operations/settleWordCaps.ts";
 export { syncFrontmatter } from "#metalbrain/instructions/operations/syncFrontmatter.ts";
 // @end
 

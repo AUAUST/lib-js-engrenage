@@ -47,7 +47,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ files*  The port through which metalbrain reads and writes the project's files, and the path helpers it needs.
 │  ├─ hooks*  The cheap core any harness's hooks share: thoroughness limits and warnings, model facts and prices, and the main worktree lookup, loading only Node builtins and the facts it ships so hooks fire cheaply.
-│  ├─ instructions*{builtins{agents skills}}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, and hint at mechanical defects in their prose.
+│  ├─ instructions*{builtins{agents skills}}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, check their citations, readings, named files, table cells and word caps, and hint at mechanical defects in their prose.
 │  │  └─ builtins{agents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
 │  │     ├─ agents  The built-in agent entries, each naming the skill body it shares.
 │  │     └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
@@ -63,9 +63,9 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  │  ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
 │  │  │  └─ writes  Write issues of registered repositories outside drafts: comments and closing.
 │  │  └─ options  Declare the options planning acts on: whether it runs, the registered repositories and the issue contract's names.
-│  ├─ records*{matching}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, and the generated index.
+│  ├─ records*{matching}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, the paths a text cites, and the generated index.
 │  │  └─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
-│  ├─ runtimes*  Agent runtimes, whatever the harness: the port a harness fills, agent runs and their stats, the check of synced agent files, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
+│  ├─ runtimes*  Agent runtimes, whatever the harness: the port a harness fills, the instruction files installed, updated, filled and checked in its directories, agent runs and their stats, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
 │  └─ workspace*  The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there.
 ├─ nexus/  #nexus/…  The extension registry each host instantiates with its own slots.
 │  └─ extensions  The extension registry each host instantiates with its own extension shape, slot map and activation: collect its extensions, check their ownership and order their contributions.

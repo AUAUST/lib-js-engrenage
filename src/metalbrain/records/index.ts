@@ -51,6 +51,7 @@ export { formatWordCapFinding } from "#metalbrain/records/utils/formatWordCapFin
 export { isCreatedIn } from "#metalbrain/records/utils/isCreatedIn.ts";
 export { isRecordId } from "#metalbrain/records/utils/isRecordId.ts";
 export { joinRecordSites } from "#metalbrain/records/utils/joinRecordSites.ts";
+export { listCitations } from "#metalbrain/records/utils/listCitations.ts";
 export { listRecordTaps } from "#metalbrain/records/utils/listRecordTaps.ts";
 export { orderRecordEntry } from "#metalbrain/records/utils/orderRecordEntry.ts";
 export { parseRecordGroup } from "#metalbrain/records/utils/parseRecordGroup.ts";

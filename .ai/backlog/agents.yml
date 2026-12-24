@@ -61,13 +61,11 @@ entries:
     want: the config lookup skipping dependencies, read by both.
     created: 2026-11-22T00:00:00Z
   - id: BL-cb6b12
-    title: Runtime behaviour hand-codes Claude
+    title: Agent tool names are hand-coded for Claude
     sites:
-      - src/metalbrain/runtimes/operations/checkAgents.ts:78
-      - src/metalbrain/runtimes/utils/createDispatchEnvironment.ts:5
-      - src/metalbrain/runtimes/config/schemas/agentSchema.ts:40
-    why: the required CLAUDE.md, session variables and agent tool names are Claude's, so a contributed runtime fails its check and leaks its variables.
-    want: the `agents.runtimes` contribution declares each.
+      - src/metalbrain/runtimes/config/schemas/agentSchema.ts
+    why: The agent tool names are Claude's, so a contributed runtime cannot state its own.
+    want: The `agents.runtimes` contribution declares them.
     created: 2026-11-22T00:00:00Z
   - id: BL-19804d
     title: Agent usage records rest on undocumented Claude transcripts

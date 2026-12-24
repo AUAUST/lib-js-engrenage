@@ -105,11 +105,6 @@ export const skillFrontmatterKeys = ["name", "description"] as const;
 export const defaultSubagentCacheTtl = "5m" as const;
 
 /**
- * Word cap role of the main session, beside each agent's `agent:<name>`.
- */
-export const mainRole = "main";
-
-/**
  * How `agents stats` attributes commits to runs, stated beside its
  * progress figures.
  */
