@@ -1,5 +1,6 @@
 import { globSync } from "node:fs";
 
+import { rootScope } from "#batiment/scopes/constants";
 import { loadStructurePlugin } from "#batiment/typescript";
 import { createGlobMatcher } from "#foundation/filesystem";
 import { readEnvironments } from "#project/environments";
@@ -14,7 +15,9 @@ import type { StructureLint } from "#project/structure/types";
 export async function createStructureLint(
   config: ConfigResolver,
 ): Promise<StructureLint> {
-  const { root } = config.context;
+  const {
+    context: { root },
+  } = await config.context.scope(rootScope);
 
   const [
     createStructurePlugin,

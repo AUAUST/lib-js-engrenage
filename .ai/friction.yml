@@ -2430,3 +2430,8 @@ entries:
     tried: parse({ check }) without the trailing invocation parameter
     stopped: overload error naming neither the missing parameter nor the fix; called the action module directly
     created: 2026-12-23T22:39:21Z
+  - id: FR-ebfb5e
+    subject: linked package refuses a build of uncommitted sources
+    tried: lint a project copy linked to this checkout before committing the fix
+    stopped: the link requires a committed build; packed the build into the copy instead
+    created: 2026-12-24T00:17:35Z

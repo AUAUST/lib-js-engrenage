@@ -581,14 +581,3 @@ entries:
     facts:
       - "valibot reads object entries with `key in input`, so an unset `constructor` validates as a function. Source: `safeParse` run, 2026-12-23."
     created: 2026-12-23T16:26:13Z
-  - id: BL-06c82a
-    title: "`batiment/import-specifiers` reports each import of a workspace test as unmapped"
-    sites:
-      - src/batiment/typescript/lint/rules/importSpecifiers.ts
-    why: Blocks lint in Interscript once upgraded; the notes would have users suppress errors that may be engrenage's.
-    want: Tests of a structured workspace are placed as its sources are
-    facts:
-      - "Packed 4cb3ec0b9 plus release fixes gives 57 such errors in Interscript, all in nine files of `home/tests`, named `tests/…`. Source: `engrenage eslint`, 2026-12-24."
-    leads:
-      - The message names the path relative to `home`, so the lint host root may differ from the entity index root (release trial, 2026-12-24).
-    created: 2026-12-23T23:28:24Z

@@ -14,3 +14,13 @@ entries:
     why: the command runs every `everyone` gate step.
     done: "needs planning: renaming makes sync remove the old key from existing `lefthook.yml` files."
     created: 2026-11-22T00:00:00Z
+  - id: BL-ba691b
+    title: A project keeping `.config/lefthook.yml` never has its gate commands synced
+    sites:
+      - src/tools/lefthook
+    why: "`init` also offers a second file at the root, which lefthook then prefers."
+    want: "`init` creates `.config/lefthook.yml` and offers nothing when either form exists; `sync` updates the form present and fails naming both when both exist"
+    done: This repository uses the new place; root files keep working
+    facts:
+      - "lefthook 2.2.2 finds `.config/lefthook.yml` itself and silently prefers the root file. Source: its docs and a run, 2026-12-24."
+    created: 2026-12-24T00:00:41Z

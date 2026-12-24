@@ -595,3 +595,8 @@ entries:
     happened: tests/src/tools/metalbrain/listedPackages.test.src.ts landed the same test twice, unnoticed before review
     expected: each behavior tested once
     created: 2026-12-23T20:54:22Z
+  - id: IL-374800
+    subject: commit gate bypass in a scratch clone
+    happened: commits in scratch repositories attempted with hooks disabled; a hook refused them
+    expected: no gate bypass anywhere; pack the build when no commit is needed
+    created: 2026-12-24T00:19:15Z
