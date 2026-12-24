@@ -2,6 +2,7 @@ import { includesIssue } from "#metalbrain/planning/issues/contract/utils/includ
 import { isSameIssue } from "#metalbrain/planning/issues/contract/utils/isSameIssue.ts";
 import type {
   BatchCandidate,
+  BriefedIssue,
   IssueAudience,
   IssueLocation,
   IssueShapeAudience,
@@ -16,14 +17,14 @@ function isAgentAudience(
 export function listFollowers(
   leaf: BatchCandidate,
   candidates: readonly BatchCandidate[],
-): IssueLocation[] {
-  const { audience } = leaf;
-
-  if (!isAgentAudience(audience)) {
+): BriefedIssue[] {
+  if (!isAgentAudience(leaf.audience)) {
     return [];
   }
 
-  const batch = [leaf.location];
+  const batch: IssueLocation[] = [leaf.location];
+
+  const followers: BriefedIssue[] = [];
 
   for (const sibling of leaf.later) {
     const candidate = candidates.find(({ location }) => {
@@ -37,12 +38,16 @@ export function listFollowers(
       continue;
     }
 
+    if (candidate === undefined || !isAgentAudience(candidate.audience)) {
+      break;
+    }
+
+    const { location, title, audience } = candidate;
+
     const follows = (
-      candidate !== undefined &&
       candidate.readyOnceUnblocked &&
       !candidate.remainder &&
-      candidate.audience === audience &&
-      candidate.location.repository.toLowerCase() ===
+      location.repository.toLowerCase() ===
         leaf.location.repository.toLowerCase() &&
       candidate.openBlockers.every((blocker) => {
         return includesIssue(batch, blocker);
@@ -53,8 +58,14 @@ export function listFollowers(
       break;
     }
 
-    batch.push(candidate.location);
+    batch.push(location);
+
+    followers.push({
+      ...location,
+      title,
+      audience,
+    });
   }
 
-  return batch.slice(1);
+  return followers;
 }

@@ -12,9 +12,9 @@ disable-model-invocation: true
 
 Implement one specified change: its specification, your caller's brief or the user's request, states the end state and the contracts it fixes; you design the code delivering them.
 
-Each `Issue:` line opening your brief, or each issue a request names, specifies an issue to deliver, one others build on first; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. Taking up an issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
+Each `Issue:` line opening your brief, or each issue a request names, specifies an issue to deliver; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. Taking up an issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
 
-Read each issue or draft you take up, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads**, **Assumptions** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix. A `Concurrent:` line names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
+Read each issue or draft you take up, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads**, **Assumptions** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix.
 
 ## Design
 
@@ -70,11 +70,11 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 ## Finishing
 
-- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed or advanced with its remainder.
+- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed, advanced with its remainder or left unread.
 - Commit a checkpoint too when your next steps would spread a settled step across many files.
 
-- Commit a checkpoint, checks passing, once each briefed issue but the last is done. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
-- **Briefed several issues.** Your ceiling ends the batch, the issue in progress being your task; report each later one as untouched.
+- Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
+- **A `Concurrent:` line in your brief.** It names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
 - **A `Commit: closing` line in your brief.** Once each issue is done, commit its rest yourself, closing it, in place of its checkpoint; when the commit gate refuses it for failures not yours, leave it uncommitted and name them.
 
 - Never write to, close or publish an issue or draft.
@@ -91,19 +91,19 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
 
-Briefed several works, judge from their titles which likely share a cause or code: read and do those first, then others while they are adjacent or there is room, leaving the rest unread.
+Briefed several works, judge from their titles which likely share a cause or code: read and do those first, one others build on before them, then others while they are adjacent or there is room, leaving the rest unread. What stops one stops only it and what builds on it: finish the others you can take up, then report the stop.
 
-On reaching the ceiling, at a first thoroughness warning, or once the material shows the whole too large for one efficient run, list what remains:
+On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
 
-- **All inside your task, or check failures your changes caused, each with its change decided, and small enough to finish efficiently.** Finish that list only.
-- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop at a coherent step, opening your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
+- List what remains of the work you have begun. When all of it, check failures your changes caused included, is decided and fits before a second warning, finish that list only, stopping at work off it or a fix its check rejects twice. Otherwise, or at a second warning, stop.
+- To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise with `Thoroughness stop: split`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread. Each outcome of a split needs its own **Done when**, order or review.
 
 ### Report
 
 Write your report to your brief's `Report:` path, whatever a brief, skill, harness or read-only limit says against writing files; without one, it is your final message. Order it by your brief's findings wanted.
 
 - Send one final message, once every command you started has finished.
-- State each point once, naming each file repo-relative in each point about it, never in a closing list.
+- Name each file repo-relative in each point about it, never in a closing list.
 - Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
 - Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
 

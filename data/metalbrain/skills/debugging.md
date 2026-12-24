@@ -52,7 +52,7 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 - Raise questions batched, with your diagnosis so far.
 - Run the full gate once before your report. Fix each failure your changes caused, and each other whose fix needs no choice of structure, contract or decision nor several ordered changes; record the rest under Backlog, investigating each only until you know it needs design.
 - Remove the backlog entries and debt markers your fix resolves.
-- Report **Fixed** with the cause, sites, invariant enforced and debt markers left; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong. Briefed several issues, report each so; one is done once Fixed.
+- Report **Fixed** with the cause, sites, invariant enforced and debt markers left, or, for work that is no defect, how its end state holds; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong. Briefed several issues, report each so; one is done once Fixed.
 
 <!-- @shared-body delivery.md -->
 <!-- @end -->

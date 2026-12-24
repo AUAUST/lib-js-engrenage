@@ -40,15 +40,21 @@ function readyIssue(
   number: number,
   audience: IssueShapeAudience = "worker",
   repository = "o/r",
-  followers: readonly number[] = [],
+  followers: readonly (readonly [number, IssueShapeAudience])[] = [],
 ) {
   return {
     repository,
     number,
+    title: `Title ${number}`,
     audience,
     remainder: false,
-    followers: followers.map((follower) => {
-      return { repository, number: follower };
+    followers: followers.map(([follower, role]) => {
+      return {
+        repository,
+        number: follower,
+        title: `Title ${follower}`,
+        audience: role,
+      };
     }),
   };
 }
@@ -244,7 +250,7 @@ function renderIssue(number: number, levels: number): Record<string, unknown> {
     id: `I${number}`,
     number,
     repository: { nameWithOwner: "o/r" },
-    title: "t",
+    title: `Title ${number}`,
     body: issue.body,
     state: issue.state ?? "OPEN",
     issueType: { name: issue.type },
@@ -358,7 +364,7 @@ describe("checkIssueTree", () => {
     ]);
 
     expect(formatIssueTreeCheck(check)).toContain(
-      "Ready: #42 debugger, #43 worker, #44 worker",
+      'Ready: #42 debugger "Title 42", #43 worker "Title 43", #44 worker "Title 44"',
     );
   });
 
@@ -370,14 +376,16 @@ describe("checkIssueTree", () => {
     });
 
     expect(formatIssueTreeCheck(housekeeping)).toContain(
-      "Ready: #51 orchestrator",
+      'Ready: #51 orchestrator "Title 51"',
     );
 
     const plain = await checkIssueTree(access, 60, {
       checkouts: checkoutAt(createWorkingCopy()),
     });
 
-    expect(formatIssueTreeCheck(plain)).toContain("Ready: #61 worker");
+    expect(formatIssueTreeCheck(plain)).toContain(
+      'Ready: #61 worker "Title 61"',
+    );
   });
 
   test("lists only the first open task of a plan as ready, the next as its follower, until a local commit closes it", async () => {
@@ -387,7 +395,9 @@ describe("checkIssueTree", () => {
       checkouts: checkoutAt(createWorkingCopy()),
     });
 
-    expect(open.ready).toEqual([readyIssue(21, "worker", "o/r", [22])]);
+    expect(open.ready).toEqual([
+      readyIssue(21, "worker", "o/r", [[22, "worker"]]),
+    ]);
 
     const closed = await checkIssueTree(access, 20, {
       checkouts: checkoutAt(
@@ -398,7 +408,7 @@ describe("checkIssueTree", () => {
     expect(closed.ready).toEqual([readyIssue(22)]);
   });
 
-  test("offers as followers the open ordered siblings routed to the same agent, each blocked only within the batch", async () => {
+  test("offers as followers the open ordered siblings a worker or debugger takes, with title and role, each blocked only within the batch", async () => {
     mockGraphql();
 
     const [skipping, blocked] = await Promise.all([
@@ -410,9 +420,17 @@ describe("checkIssueTree", () => {
       }),
     ]);
 
-    expect(skipping.ready).toEqual([readyIssue(101, "worker", "o/r", [102])]);
+    expect(skipping.ready).toEqual([
+      readyIssue(101, "worker", "o/r", [
+        [102, "worker"],
+        [103, "debugger"],
+        [104, "worker"],
+      ]),
+    ]);
 
-    expect(formatIssueTreeCheck(skipping)).toContain("Followers of #101: #102");
+    expect(formatIssueTreeCheck(skipping)).toContain(
+      'Followers of #101: #102 worker "Title 102", #103 debugger "Title 103", #104 worker "Title 104"',
+    );
 
     expect(blocked.ready).toEqual([readyIssue(111)]);
   });
@@ -427,11 +445,18 @@ describe("checkIssueTree", () => {
     });
 
     expect(check.ready).toEqual([
-      { ...readyIssue(101, "worker", "o/r", [102]), remainder: true },
+      {
+        ...readyIssue(101, "worker", "o/r", [
+          [102, "worker"],
+          [103, "debugger"],
+          [104, "worker"],
+        ]),
+        remainder: true,
+      },
     ]);
 
     expect(formatIssueTreeCheck(check)).toContain(
-      "Ready: #101 worker remainder",
+      'Ready: #101 worker remainder "Title 101"',
     );
   });
 
@@ -493,7 +518,7 @@ describe("checkIssueTree", () => {
       "    #12 Task: open",
       "    #13 Task: open",
       "    #14 Task: open",
-      "Ready: #12 worker, #13 worker, #14 worker",
+      'Ready: #12 worker "Title 12", #13 worker "Title 13", #14 worker "Title 14"',
       "Next: #12",
     ]);
   });
@@ -687,7 +712,7 @@ describe("formatIssueTreeCheck", () => {
       "    Warning: closed with open sub-issues #13",
       "    Closed sub-issues: 1 (#12)",
       "  #14 Task: open",
-      "Ready: #14 worker",
+      'Ready: #14 worker "Title 14"',
       "Next: #14",
     ]);
   });
@@ -714,7 +739,7 @@ describe("formatIssueTreeCheck", () => {
       "    Warning: closed with open sub-issues #13",
       "    #12 Task: closed",
       "    #13 Task: open",
-      "Ready: #13 worker",
+      'Ready: #13 worker "Title 13"',
       "Next: #13",
     ]);
   });
@@ -748,7 +773,7 @@ function renderCrossIssue(
     repository: {
       nameWithOwner: repository,
     },
-    title: "t",
+    title: `Title ${number}`,
     body,
     state: "OPEN",
     issueType: {
@@ -870,7 +895,7 @@ describe("checkIssueTree across repositories", () => {
       "  #11 Segment: open",
       "    #12 Task: open",
       `    ${toolkit}#45 Task: open`,
-      `Ready: #12 worker, ${toolkit}#45 worker`,
+      `Ready: #12 worker "Title 12", ${toolkit}#45 worker "Title 45"`,
       "Next: #12",
     ]);
   });

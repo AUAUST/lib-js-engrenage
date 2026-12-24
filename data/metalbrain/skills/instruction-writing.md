@@ -81,7 +81,7 @@ Refines the Writing section for instructions.
 
 - Words before and after per role, and for each rule or role that grew, the two names Growth asks for.
 - Each file changed with the behavior each target agent now gets; each rule added with the failure it prevents; deliberate drops; each catch or gap left unresolved with why; proposed checks, backlog entries and refreshed facts.
-- Unless your brief applies a review's findings, end your final message with `Review suggested: series <parent issue>` when your brief says your change ends a series or your issue is its parent's last open sub-issue changing instructions; otherwise with `Review suggested: large` when it rewrites rules in two or more source files or a whole section.
+- Unless your brief asks for a review, end your final message with `Review suggested: series <parent issue>` when your brief says your change ends a series or your issue is its parent's last open sub-issue changing instructions; otherwise with `Review suggested: large` when it rewrites rules in two or more source files or a whole section.
 
 <!-- @shared-body dispatched.md -->
 <!-- @end -->

@@ -41,7 +41,7 @@ The walker runs a segment's members at once and a sequence's one at a time. Orde
 - **An item needs of another only a piece the other does not use itself.** Move the piece into it, both then in one segment, when each stays one feature, verifiable without the other.
 - **It needs more.** Order it after all its dependencies, after their segment when they are in one, or merge it with the one it forms one feature with.
 - **Housekeeping (issue-drafts rule › Bodies) needs other work first.** That work becomes sub-issues of an issue holding it under **Housekeeping**, applied after them without a dispatch, never an item.
-- Never add or split an item only to run work concurrently: each item adds a dispatch, a merge and a review.
+- Never add or split an item only to run work concurrently.
 
 ## Deepening an item
 

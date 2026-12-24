@@ -3,6 +3,7 @@ import { assemble } from "@auaust/toolkit/array";
 import { renderReference } from "#foundation/references";
 import { renderLocalCommit } from "#metalbrain/planning/issues/contract/utils/renderLocalCommit.ts";
 import type {
+  BriefedIssue,
   IssueLocation,
   IssueTreeCheck,
   WalkedIssue,
@@ -35,6 +36,16 @@ function formatClosedDescendant(issue: WalkedIssue, repository: string) {
   return issue.closedBy === undefined
     ? reference
     : `${reference} (unpushed ${renderLocalCommit(issue.closedBy, issue)})`;
+}
+
+function formatBriefed(
+  issue: BriefedIssue,
+  repository: string,
+  remainder = false,
+) {
+  const role = remainder ? `${issue.audience} remainder` : issue.audience;
+
+  return `${renderReference(issue, repository)} ${role} "${issue.title}"`;
 }
 
 function isReady(issue: WalkedIssue, ready: readonly IssueLocation[]) {
@@ -162,16 +173,14 @@ export function formatIssueTreeCheck({
       : [
           `Ready: ${ready
             .map((issue) => {
-              const reference = `${renderReference(issue, repository)} ${issue.audience}`;
-
-              return issue.remainder ? `${reference} remainder` : reference;
+              return formatBriefed(issue, repository, issue.remainder);
             })
             .join(", ")}`,
           ...ready
             .filter(({ followers }) => followers.length > 0)
             .map((issue) => {
               return `Followers of ${renderReference(issue, repository)}: ${issue.followers
-                .map((follower) => renderReference(follower, repository))
+                .map((follower) => formatBriefed(follower, repository))
                 .join(", ")}`;
             }),
           `Next: ${renderReference(next, repository)}`,

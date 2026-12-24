@@ -328,6 +328,7 @@ export async function checkIssueTree(
 
       const candidate: BatchCandidate = {
         location,
+        title: issue.title,
         closed,
         audience: shapeAudience,
         readyOnceUnblocked: (
@@ -371,6 +372,7 @@ export async function checkIssueTree(
         ? [
             {
               ...candidate.location,
+              title: candidate.title,
               audience: candidate.audience,
               remainder: candidate.remainder,
               followers: listFollowers(candidate, candidates),

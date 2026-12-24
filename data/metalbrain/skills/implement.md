@@ -9,9 +9,9 @@ Implement one specified change: its specification, your caller's brief or the us
 
 <!-- @extension @auaust/metalbrain/planning -->
 
-Each `Issue:` line opening your brief, or each issue a request names, specifies an issue to deliver, one others build on first; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. Taking up an issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
+Each `Issue:` line opening your brief, or each issue a request names, specifies an issue to deliver; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. Taking up an issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
 
-Read each issue or draft you take up, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads**, **Assumptions** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix. A `Concurrent:` line names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
+Read each issue or draft you take up, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads**, **Assumptions** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix.
 
 <!-- @end -->
 
@@ -52,7 +52,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 ## Finishing
 
-- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed or advanced with its remainder.
+- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed, advanced with its remainder or left unread.
 - Commit a checkpoint too when your next steps would spread a settled step across many files.
 
 <!-- @shared-body delivery.md -->

@@ -1,8 +1,6 @@
-import type { IssueLocation } from "#metalbrain/planning/issues/contract/types/IssueLocation.ts";
-import type { IssueShapeAudience } from "#metalbrain/planning/issues/contract/types/IssueShapeAudience.ts";
+import type { BriefedIssue } from "#metalbrain/planning/issues/contract/types/BriefedIssue.ts";
 
-export interface ReadyIssue extends IssueLocation {
-  readonly audience: IssueShapeAudience;
+export interface ReadyIssue extends BriefedIssue {
   readonly remainder: boolean;
-  readonly followers: readonly IssueLocation[];
+  readonly followers: readonly BriefedIssue[];
 }

@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
@@ -6,11 +6,25 @@ import { assemble } from "@auaust/toolkit/array";
 
 import { checkThoroughness, parseToolPayload } from "#metalbrain/claude/hooks";
 import { readThoroughnessLimits } from "#metalbrain/hooks";
+import { finishRule, stopRule } from "#metalbrain/hooks/constants";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const session = "session-1";
 
 const agent = "a1";
+
+test("the dispatched agents' instructions state the rules the warnings give", () => {
+  const instructions = readFileSync(
+    new URL(
+      "../../../../data/metalbrain/shared/dispatched.md",
+      import.meta.url,
+    ),
+    "utf-8",
+  );
+
+  expect(instructions).toContain(finishRule);
+  expect(instructions).toContain(stopRule);
+});
 
 const stateFile = `.ai/stats/${session}/${agent}.thoroughness.json`;
 

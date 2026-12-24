@@ -3,6 +3,7 @@ import { beforeEach, expect, test, vi } from "vitest";
 
 import { guardDispatch } from "#metalbrain/claude/checks/operations/guardDispatch.ts";
 import { checkIssue } from "#metalbrain/planning/issues/contract/operations/checkIssue.ts";
+import { checkDraftFile } from "#metalbrain/planning/issues/drafts/operations/checkDraftFile.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -20,6 +21,17 @@ vi.mock(
     return {
       resolveGithubToken: vi.fn(() => Promise.resolve("token")),
     };
+  },
+);
+
+vi.mock(
+  "#metalbrain/planning/issues/drafts/operations/checkDraftFile.ts",
+  async (importOriginal) => {
+    const actual = await importOriginal<{
+      checkDraftFile: typeof checkDraftFile;
+    }>();
+
+    return { checkDraftFile: vi.fn(actual.checkDraftFile) };
   },
 );
 
@@ -154,7 +166,7 @@ test("checks each issue the opening lines name, denying with every one not ready
   );
 });
 
-test("lets a debugger take a worker's issue only beside other work", async () => {
+test("lets a debugger take a worker's issue or draft only beside other work", async () => {
   vi.mocked(checkIssue).mockImplementation((_, number, role) => {
     return Promise.resolve({
       ...ready,
@@ -182,6 +194,31 @@ test("lets a debugger take a worker's issue only beside other work", async () =>
 
   await expect(
     guard(process.cwd(), "debugger", "Issue: o/r#2\nThoroughness: standard"),
+  ).resolves.toEqual(denial(/goes to a worker/));
+
+  const draftFindings = (_: unknown, __: string, role: string) => {
+    return Promise.resolve(
+      role === "debugger"
+        ? [{ rule: "audience", message: "goes to a worker" }]
+        : [],
+    );
+  };
+
+  vi.mocked(checkDraftFile)
+    .mockImplementationOnce(draftFindings)
+    .mockImplementationOnce(draftFindings)
+    .mockImplementationOnce(draftFindings);
+
+  await expect(
+    guard(
+      process.cwd(),
+      "debugger",
+      "Issue: o/r#2\nDraft: x\nThoroughness: standard",
+    ),
+  ).resolves.toBeUndefined();
+
+  await expect(
+    guard(process.cwd(), "debugger", "Draft: x\nThoroughness: standard"),
   ).resolves.toEqual(denial(/goes to a worker/));
 });
 

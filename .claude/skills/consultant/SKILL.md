@@ -60,7 +60,7 @@ Structure is what the project's instructions place code by, each member's `purpo
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan.
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
   - **Scope stop or plan findings.** Settle each under §Changes, then edit the issues it changes so a new worker delivers each, adding one for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
-  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the stopped issue, each with its `complexity`, the parent keeping its **Done when**, its `complexity` reset to the work left on it.
+  - **`Thoroughness stop: split`.** Write the outcomes the report lists as sub-issues of the issue each belongs to, each with its `complexity`, the parent keeping its **Done when**, its `complexity` reset to the work left on it.
   - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
 - Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
   - **Shows a stated fact, assumption, lead or decision premise wrong.** Correct or drop it where written, citing the finding; mark `outdated` each issue you cannot refresh now; handle each decision it defeats by §Defeated premises.
@@ -108,19 +108,19 @@ Review the plan's structure by this file:
 
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
 
-Briefed several works, judge from their titles which likely share a cause or code: read and do those first, then others while they are adjacent or there is room, leaving the rest unread.
+Briefed several works, judge from their titles which likely share a cause or code: read and do those first, one others build on before them, then others while they are adjacent or there is room, leaving the rest unread. What stops one stops only it and what builds on it: finish the others you can take up, then report the stop.
 
-On reaching the ceiling, at a first thoroughness warning, or once the material shows the whole too large for one efficient run, list what remains:
+On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
 
-- **All inside your task, or check failures your changes caused, each with its change decided, and small enough to finish efficiently.** Finish that list only.
-- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop at a coherent step, opening your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
+- List what remains of the work you have begun. When all of it, check failures your changes caused included, is decided and fits before a second warning, finish that list only, stopping at work off it or a fix its check rejects twice. Otherwise, or at a second warning, stop.
+- To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise with `Thoroughness stop: split`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread. Each outcome of a split needs its own **Done when**, order or review.
 
 ### Report
 
 Write your report to your brief's `Report:` path, whatever a brief, skill, harness or read-only limit says against writing files; without one, it is your final message. Order it by your brief's findings wanted.
 
 - Send one final message, once every command you started has finished.
-- State each point once, naming each file repo-relative in each point about it, never in a closing list.
+- Name each file repo-relative in each point about it, never in a closing list.
 - Briefed a `Walk:` line, or as a merger: one line per point, without the commands you ran, checks that passed or commit hashes.
 - Last, unless your brief or skill orders the parts: what remains and the kind of work it needs, or that nothing does.
 

@@ -4,6 +4,7 @@ import type { IssueTree } from "#metalbrain/planning/issues/contract/types/Issue
 
 export interface BatchCandidate {
   readonly location: IssueLocation;
+  readonly title: string;
   readonly closed: boolean;
   readonly audience: IssueShapeAudience | undefined;
   readonly readyOnceUnblocked: boolean;

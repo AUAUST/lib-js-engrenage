@@ -2545,3 +2545,8 @@ entries:
     tried: agents load with an unquoted shell variable holding option and value
     stopped: the hook refused it; passed the option literally and quoted the value
     created: 2026-12-24T13:35:18Z
+  - id: FR-cc9bff
+    subject: backlog show refuses pending IDs
+    tried: pnpm metalbrain backlog show with a PD- ID
+    stopped: it accepts BL- IDs only without naming the pending log; used pending show
+    created: 2026-12-24T13:40:11Z

@@ -52,6 +52,26 @@ async function explainReadFailure(
     : `${reason}; \`${repository}\` is not a registered repository: ${registered.join(", ") || "none"}`;
 }
 
+/**
+ * The findings for the briefed role, none when a debugger's work beside other
+ * work is ready for a worker.
+ */
+async function listRoleFindings(
+  role: IssueAudience,
+  takesWorkerIssues: boolean,
+  list: (audience: IssueAudience) => Promise<readonly { message: string }[]>,
+) {
+  const findings = await list(role);
+
+  if (findings.length === 0 || !takesWorkerIssues) {
+    return findings;
+  }
+
+  const workerFindings = await list("worker");
+
+  return workerFindings.length === 0 ? [] : findings;
+}
+
 async function createIssueChecker(
   host: BriefHost,
   role: IssueAudience,
@@ -102,13 +122,13 @@ async function createIssueChecker(
         return findings.filter(isBlockingFinding);
       };
 
-      const findings = await listBlockingFindings(role);
+      const findings = await listRoleFindings(
+        role,
+        takesWorkerIssues,
+        listBlockingFindings,
+      );
 
-      const deciding = findings.length > 0 && takesWorkerIssues
-        ? await listBlockingFindings("worker")
-        : findings;
-
-      return deciding.length === 0
+      return findings.length === 0
         ? undefined
         : formatFindings(
             subject,
@@ -130,9 +150,18 @@ async function createIssueChecker(
 async function checkBriefedDraft(
   host: BriefHost,
   role: IssueAudience,
+  takesWorkerIssues: boolean,
   value: string,
 ): Promise<string | undefined> {
-  const findings = await checkDraftFile(await host.loadPlanning(), value, role);
+  const planning = await host.loadPlanning();
+
+  const findings = await listRoleFindings(
+    role,
+    takesWorkerIssues,
+    (audience) => {
+      return checkDraftFile(planning, value, audience);
+    },
+  );
 
   return findings.length === 0
     ? undefined
@@ -185,20 +214,21 @@ export async function checkAgentDispatch(
     return `move each \`${misplaced}:\` line among the opening \`<Name>:\` lines of the brief, which alone are checked, or reword it when it names no work of the agent`;
   }
 
+  const works = named.length + readBriefLines(brief, "Backlog").length;
+
+  const takesWorkerIssues = role === "debugger" && works > 1;
+
   const checkBriefedIssue = issues.length === 0
     ? undefined
-    : await createIssueChecker(
-        host,
-        role,
-        role === "debugger" &&
-          issues.length + readBriefLines(brief, "Backlog").length > 1,
-      );
+    : await createIssueChecker(host, role, takesWorkerIssues);
 
   const reasons = await Promise.all([
     ...issues.map((value) => {
       return checkBriefedIssue?.(value);
     }),
-    ...drafts.map((value) => checkBriefedDraft(host, role, value)),
+    ...drafts.map((value) => {
+      return checkBriefedDraft(host, role, takesWorkerIssues, value);
+    }),
   ]);
 
   const denials = reasons.filter((reason) => reason !== undefined);

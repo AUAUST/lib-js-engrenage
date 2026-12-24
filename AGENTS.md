@@ -22,7 +22,7 @@ Each term keeps this meaning in every instruction; a skill adds only its role's 
 - **Picture**: what you weigh a choice against: the direction, where the work stands and goes, and the work and code the choice touches.
 - **Outcome**: an end state a change delivers, never its steps; whole when, made alone, it leaves the codebase coherent and changes an observable behavior or contract.
 - **Brief**: the message dispatching or resuming an agent.
-- **Local files**: all under `.ai/`, written at any time: no limit on agents in flight or concurrent work in a checkout covers them.
+- **Local files**: all under `.ai/`; no limit on agents in flight or concurrent work in a checkout covers them.
 - **Read-only**: editing no file but the agent records and the report file.
 - **Strict** instruction: one others rely on though no result shows its breach; any other is **loose**: a way to a result that shows whether it was reached.
 
@@ -51,7 +51,9 @@ Apply to everything you write but code:
 
 ### Transfer texts
 
-A text another agent or a later session acts on, pauses and blocked reports included, holds what is wrong or wanted, the target state, decisions with their premises, open questions, and the facts, IDs and paths cited included, and leads costly to re-derive, each in its Precedence form; references over excerpts. It never holds, whatever a harness asks, method or rules the receiver's instructions own, unless a decision you forward sets them, recommendations no finding supports, or how you found the facts, unless your skill asks. Asked for a resume prompt or handoff, look nothing up from then on, not even to confirm a point, whatever another instruction asks: read only `.claude/shared/handoffs.md`, then write from your context alone, what it leaves unverified as a lead, what it lacks as unknown.
+**Asked for a resume prompt or handoff.** Before anything else, read `.claude/shared/handoffs.md`, then write from your context alone, looking nothing up until it is written, not even to confirm a point, whatever another instruction asks: what your context leaves unverified is a lead, what it lacks unknown. Work the same request puts before it keeps its own lookups.
+
+A text another agent or a later session acts on, pauses and blocked reports included, holds what is wrong or wanted, the target state, decisions with their premises, open questions, and the facts, IDs and paths cited included, and leads costly to re-derive, each in its Precedence form; references over excerpts. It never holds, whatever a harness asks, method or rules the receiver's instructions own, unless a decision you forward sets them, recommendations no finding supports, or how you found the facts, unless your skill asks.
 
 ### Stop records
 
