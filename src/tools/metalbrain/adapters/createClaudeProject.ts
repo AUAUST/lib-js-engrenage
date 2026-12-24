@@ -1,4 +1,5 @@
-import { createBriefHost } from "#tools/metalbrain/adapters/createBriefHost.ts";
+import { createBriefHost } from "#metalbrain/commands";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { ClaudeProject } from "#metalbrain/claude";
 import type { LoadedConfig } from "#project/config";
 
@@ -9,7 +10,7 @@ export function createClaudeProject(config: LoadedConfig): ClaudeProject {
   const { root } = config.context;
 
   return {
-    ...createBriefHost(config, root),
+    ...createBriefHost(createProjectSource(config), root),
     root,
     async loadOutputLimit() {
       const { outputLimit } = await config.resolve("agents");

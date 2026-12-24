@@ -43,7 +43,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
 │  │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
 │  │  └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, metalbrain's hook core and the facts it ships.
-│  ├─ commands*  What metalbrain's command line asks of its host: the project its commands run in, and the answers its hooks need, types alone.
+│  ├─ commands*  The host answering metalbrain's commands and hooks, from the source a config states a project through.
 │  ├─ config*  Metalbrain's own config file: its definer, its options with their defaults, and its loading, none read from the project's other files.
 │  ├─ debt*  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.

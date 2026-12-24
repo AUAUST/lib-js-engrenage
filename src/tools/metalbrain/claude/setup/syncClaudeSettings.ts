@@ -1,9 +1,10 @@
 import { writeClaudeSettings } from "#metalbrain/claude";
 import { claudeSettingsFile } from "#metalbrain/claude/constants";
+import { loadWorkspace } from "#metalbrain/commands";
 import { jsonIndentation } from "#project/format/constants";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { claudePermissions } from "#tools/metalbrain/claude/constants";
 import { hookRoots } from "#tools/metalbrain/constants";
-import { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -46,7 +47,7 @@ export async function syncClaudeSettings(
     return;
   }
 
-  await writeClaudeSettings(await loadWorkspace(loaded), {
+  await writeClaudeSettings(await loadWorkspace(createProjectSource(loaded)), {
     permissions: claudePermissions,
     roots: hookRoots,
     indentation: jsonIndentation,

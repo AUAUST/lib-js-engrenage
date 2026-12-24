@@ -1,8 +1,9 @@
+import { loadWorkspace } from "#metalbrain/commands";
 import { settleWordCaps } from "#metalbrain/instructions";
 import { throwViolations } from "#metalbrain/records";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { wordCapsFile } from "#tools/metalbrain/constants";
 import { loadLoadPlans } from "#tools/metalbrain/operations/loadLoadPlans.ts";
-import { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -20,6 +21,8 @@ export async function checkWordCaps(config: LoadedConfig): Promise<void> {
 
   throwViolations(
     `Roles and rules over their word caps in ${wordCapsFile}:`,
-    await settleWordCaps(await loadWorkspace(config), [...plans.values()]),
+    await settleWordCaps(await loadWorkspace(createProjectSource(config)), [
+      ...plans.values(),
+    ]),
   );
 }

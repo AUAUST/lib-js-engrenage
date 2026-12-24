@@ -3,3 +3,4 @@
 export type * from "#metalbrain/commands/ports/CommandHost.ts";
 export type * from "#metalbrain/commands/ports/CommandProject.ts";
 export type * from "#metalbrain/commands/ports/HookHost.ts";
+export type * from "#metalbrain/commands/ports/ProjectSource.ts";

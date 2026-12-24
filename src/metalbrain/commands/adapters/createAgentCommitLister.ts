@@ -1,8 +1,8 @@
 import { renderReference } from "#foundation/references";
-import { gitReader } from "#tools/github";
-import { loadIssueCheckouts } from "#tools/metalbrain/operations/loadIssueCheckouts.ts";
+import { loadIssueCheckouts } from "#metalbrain/commands/operations/loadIssueCheckouts.ts";
+import { gitReader } from "#metalbrain/planning";
+import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { AgentCommitLister } from "#metalbrain/runtimes";
-import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
 
 /**
@@ -11,10 +11,10 @@ import type { Directory } from "#types";
  */
 export function createAgentCommitLister(
   root: Directory,
-  config: LoadedConfig,
+  source: ProjectSource,
 ): AgentCommitLister {
   return async () => {
-    const checkouts = await loadIssueCheckouts(config, root);
+    const checkouts = await loadIssueCheckouts(source, root);
 
     const listed = await Promise.all(
       checkouts.map(async (checkout) => {

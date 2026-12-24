@@ -1,4 +1,4 @@
-import { createBriefHost } from "#tools/metalbrain/adapters/createBriefHost.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { CommandProject } from "#metalbrain/commands";
 import type { LoadedConfig } from "#project/config";
 
@@ -8,8 +8,9 @@ import type { LoadedConfig } from "#project/config";
 export function createCommandProject(config: LoadedConfig): CommandProject {
   const { root, filesystem } = config.context;
 
+  const source = createProjectSource(config);
+
   return {
-    ...createBriefHost(config, root),
     root,
     filesystem,
     async settle() {
@@ -26,6 +27,16 @@ export function createCommandProject(config: LoadedConfig): CommandProject {
       const { outputLimit } = await config.resolve("agents");
 
       return outputLimit;
+    },
+    async loadReferences() {
+      const { createBriefHost } = await import("#metalbrain/commands");
+
+      return createBriefHost(source, root).loadReferences();
+    },
+    async loadPlanning() {
+      const { loadPlanningHost } = await import("#metalbrain/commands");
+
+      return loadPlanningHost(source);
     },
     async loadCitations() {
       const {
@@ -49,11 +60,9 @@ export function createCommandProject(config: LoadedConfig): CommandProject {
       return createProjectCommentLister(config)();
     },
     async loadCheckouts(named) {
-      const {
-        loadIssueCheckouts,
-      } = await import("#tools/metalbrain/operations/loadIssueCheckouts.ts");
+      const { loadIssueCheckouts } = await import("#metalbrain/commands");
 
-      return loadIssueCheckouts(config, root, named);
+      return loadIssueCheckouts(source, root, named);
     },
     async loadLinkedCheckouts() {
       const { readLinkedCheckouts } = await import("#tools/pnpm");
@@ -120,11 +129,9 @@ export function createCommandProject(config: LoadedConfig): CommandProject {
       return resources.path("agents.stats");
     },
     async listCommits() {
-      const {
-        createAgentCommitLister,
-      } = await import("#tools/metalbrain/adapters/createAgentCommitLister.ts");
+      const { createAgentCommitLister } = await import("#metalbrain/commands");
 
-      return createAgentCommitLister(root, config)();
+      return createAgentCommitLister(root, source)();
     },
   };
 }

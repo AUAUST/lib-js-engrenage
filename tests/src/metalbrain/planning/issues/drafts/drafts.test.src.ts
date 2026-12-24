@@ -9,8 +9,8 @@ import { splitBodySections } from "#metalbrain/planning/issues/drafts/utils/spli
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
 import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
-import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 function entity(name: string) {
   return {

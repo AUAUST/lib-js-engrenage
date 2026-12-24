@@ -9,9 +9,9 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
 import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
-import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });

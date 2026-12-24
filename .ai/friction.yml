@@ -295,6 +295,8 @@ taps:
   - {id: FR-434fc2, at: 2026-12-24T16:52:27Z, note: "run 51620047698, exit 0 with empty output"}
   - {id: FR-610558, at: 2026-12-24T18:07:37Z, note: unquoted glob or = argument in zsh}
   - {id: FR-fdc8ce, at: 2026-12-24T18:46:10Z, note: zsh = expansion}
+  - {id: FR-610558, at: 2026-12-24T19:20:45Z, note: zsh globs}
+  - {id: FR-db4b55, at: 2026-12-24T19:20:48Z, note: variables in metalbrain arguments}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2596,3 +2598,8 @@ entries:
     tried: committing 552d7f855 on a passing gate --worktree
     stopped: four init tests failed at that commit, found by the next worker running the gate on another change; fixed the tests
     created: 2026-12-24T18:54:11Z
+  - id: FR-612371
+    subject: engrenage sync after moving modules
+    tried: moved barrel-listed modules and imported a new constants file from eslint.config.ts, then ran sync
+    stopped: sync loads the stale barrel and the unaliased import before regenerating them; edited the barrel and package.json imports by hand
+    created: 2026-12-24T19:34:33Z

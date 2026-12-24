@@ -1,3 +1,4 @@
+import { createReferenceContext as createContext } from "#metalbrain/commands";
 import { gitReader } from "#tools/github";
 import type { ReferenceContext } from "#foundation/references";
 import type { LoadedConfig } from "#project/config";
@@ -12,17 +13,9 @@ export function createReferenceContext(
   root: Directory,
   loadConfig: () => LoadedConfig | Promise<LoadedConfig>,
 ): ReferenceContext {
-  async function repository() {
-    return gitReader.readRepository(root);
-  }
-
-  async function registry() {
+  return createContext(gitReader, root, async () => {
     const config = await loadConfig();
 
-    const { repositories } = await config.resolve("github");
-
-    return repositories();
-  }
-
-  return { repository, registry };
+    return config.resolve("github");
+  });
 }

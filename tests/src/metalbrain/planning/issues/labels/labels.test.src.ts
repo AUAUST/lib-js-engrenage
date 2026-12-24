@@ -6,8 +6,8 @@ import { diffLabels } from "#metalbrain/planning/issues/labels/utils/diffLabels.
 import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts";
+import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
-import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 const client = await createTestGithubClient();
 

@@ -1,9 +1,10 @@
+import { loadWorkspace } from "#metalbrain/commands";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { hookRoots, syncCommand } from "#tools/metalbrain/constants";
 import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
 import { loadFragmentRenderer } from "#tools/metalbrain/operations/loadFragmentRenderer.ts";
 import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 import { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
-import { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -21,7 +22,7 @@ export async function loadAgentInputs(config: LoadedConfig) {
     renderer,
     runtimes,
   ] = await Promise.all([
-    loadWorkspace(config),
+    loadWorkspace(createProjectSource(config)),
     config.resolve("agents"),
     loadMetalbrainFacts(config),
     loadInstructionRegistry(config),

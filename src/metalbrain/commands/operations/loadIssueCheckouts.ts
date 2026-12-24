@@ -1,7 +1,6 @@
+import { loadPlanningHost } from "#metalbrain/commands/operations/loadPlanningHost.ts";
 import { resolveIssueCheckouts } from "#metalbrain/planning";
-import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
-import { readLinkedCheckouts } from "#tools/pnpm";
-import type { LoadedConfig } from "#project/config";
+import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { Directory } from "#types";
 
 /**
@@ -9,7 +8,7 @@ import type { Directory } from "#types";
  * to it and those `named`, as `<repo>=<directory>[@<ref>]`.
  */
 export async function loadIssueCheckouts(
-  config: LoadedConfig,
+  source: ProjectSource,
   root: Directory,
   named: readonly string[] = [],
 ) {
@@ -18,8 +17,8 @@ export async function loadIssueCheckouts(
       git,
       options: { repositories },
     },
-    linked,
-  ] = await Promise.all([loadPlanningHost(config), readLinkedCheckouts(root)]);
+    linked = {},
+  ] = await Promise.all([loadPlanningHost(source), source.host.listLinkedCheckouts?.(root)]);
 
   return resolveIssueCheckouts(
     {

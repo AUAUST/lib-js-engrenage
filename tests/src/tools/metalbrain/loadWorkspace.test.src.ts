@@ -1,8 +1,9 @@
 import { expect, test } from "vitest";
 
+import { loadWorkspace } from "#metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 test.each([
   ["export default {};", []],
@@ -15,7 +16,7 @@ test.each([
 
   const config = await loadConfig(project.root);
 
-  const workspace = await loadWorkspace(config);
+  const workspace = await loadWorkspace(createProjectSource(config));
 
   expect(workspace).toEqual({
     root: config.context.root,
@@ -24,5 +25,5 @@ test.each([
     agents,
   });
 
-  expect(await loadWorkspace(config)).toBe(workspace);
+  expect(await loadWorkspace(createProjectSource(config))).toBe(workspace);
 });

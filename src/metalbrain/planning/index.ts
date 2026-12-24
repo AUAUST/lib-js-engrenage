@@ -79,6 +79,7 @@ export type {
   DraftSettler,
   GitReader,
   PlanningHost,
+  PlanningOptions,
 } from "#metalbrain/planning/issues/host";
 
 // @barrel operations

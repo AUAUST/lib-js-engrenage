@@ -24,7 +24,7 @@ import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
+import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
 
 const metalbrain = bindMetalbrain();
 

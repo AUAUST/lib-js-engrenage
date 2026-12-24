@@ -11,3 +11,7 @@ export { metalbrainSchema } from "#metalbrain/config/config/schemas/metalbrainSc
 // @barrel operations
 export { loadConfig } from "#metalbrain/config/operations/loadConfig.ts";
 // @end
+
+// @barrel ports
+export type * from "#metalbrain/config/ports";
+// @end
