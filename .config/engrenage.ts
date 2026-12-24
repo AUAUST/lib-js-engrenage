@@ -145,6 +145,7 @@ export default defineConfig({
         "src/tools/eslint/types/Rules.ts",
         "src/tools/eslint/types/rules/*.ts",
         "src/batiment/typescript/lint/types/BatimentRules.ts",
+        "src/metalbrain/lint/types/MetalbrainRules.ts",
         "src/workflows/config/types/ConfigInput.ts",
         // @debt the config input types are listed one by one: their names come from the config schemas' export names, which no glob matches apart from the hand-written `ObjectInput.ts`
         "src/batiment/roles/types/RoleInput.ts",

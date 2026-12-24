@@ -38,7 +38,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
-├─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < instructions < runtimes < planning < claude < commands  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
+├─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < instructions < runtimes < planning < claude < lint < commands  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
 │  ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
 │  │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
@@ -53,6 +53,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │     ├─ agents  The built-in agent entries, each naming the skill body it shares.
 │  │     └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
 │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
+│  ├─ lint  Metalbrain's ESLint plugin: the rules holding files to the formats metalbrain defines, the packs grouping them and their types.
 │  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.
 │  │  └─ lookup  Find a log kind by name from its declaration alone, so command declarations read the kinds without loading the record core.
 │  ├─ planning*{issues/{api contract drafts host labels reads writes} options}  Plan work as GitHub issues: the planning sheet, the instructions of planning agents, the options it acts on, whether a brief's issues and drafts are ready, and the namespace reading, checking and writing issues.

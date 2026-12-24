@@ -11,6 +11,7 @@ export type * from "#tools/eslint/types/InfoRules.ts";
 export type * from "#tools/eslint/types/LibraryRules.ts";
 export type * from "#tools/eslint/types/LintLibrary.ts";
 export type * from "#tools/eslint/types/LintPack.ts";
+export type * from "#tools/eslint/types/MetalbrainRules.ts";
 export type * from "#tools/eslint/types/ModuleExport.ts";
 export type * from "#tools/eslint/types/Options.ts";
 export type * from "#tools/eslint/types/PackPlugin.ts";

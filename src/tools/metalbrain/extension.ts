@@ -18,13 +18,14 @@ import type {
 } from "#metalbrain/instructions";
 import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Extension, FileLocation, LoadedConfig } from "#project/config";
+import type { Plugin } from "#tools/eslint";
 import type { File } from "#types";
 
 /**
  * Owns the `agents` config key and slots, the `debt` line marker, the instruction
  * and record files, the generated rules, the stats directory, the word caps and
- * the `reference` directive filling instruction files. Syncs and checks agent
- * files, and contributes the `@compass` filler and engrenage's own instructions.
+ * the `reference` directive. Syncs and checks agent files, and contributes the
+ * `@compass` filler, engrenage's own instructions and metalbrain's lint plugin.
  */
 export default {
   name: "@auaust/metalbrain",
@@ -144,6 +145,17 @@ export default {
     },
   },
   contributes: {
+    "eslint.packs": [
+      {
+        async load(): Promise<Plugin> {
+          const {
+            lintPlugin,
+          } = await import("#tools/metalbrain/adapters/lintPlugin.ts");
+
+          return lintPlugin;
+        },
+      },
+    ],
     "agents.instructions": engrenageInstructions,
     "agents.fillers": [
       {

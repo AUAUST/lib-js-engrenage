@@ -298,6 +298,25 @@ describe("a refused plugin names its package", () => {
   });
 });
 
+describe("metalbrain's packs", () => {
+  test.each([
+    ["[]", [1]],
+    ['{ "@auaust/metalbrain": { "eslint.packs": false } }', []],
+  ])("under `extensions: %s`", async (extensions, lines) => {
+    const eslint = await createLinter(createProject({ extensions }).root);
+
+    const [result] = await eslint.lintText("// see @debt below\nexport {};\n", {
+      filePath: "src/index.ts",
+    });
+
+    const reported = result?.messages.filter(({ ruleId, severity }) => {
+      return ruleId === "metalbrain/debt-markers" && severity === 2;
+    });
+
+    expect(reported?.map(({ line }) => line)).toEqual(lines);
+  });
+});
+
 describe("batiment's packs", () => {
   async function createBatimentConfigs(extensions: string) {
     return createConfigs(createProject({ extensions }).root, true);

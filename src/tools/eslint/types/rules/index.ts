@@ -3,7 +3,6 @@
 export type * from "#tools/eslint/types/rules/CoreRules.ts";
 export type * from "#tools/eslint/types/rules/EngrenageRules.ts";
 export type * from "#tools/eslint/types/rules/ImportXRules.ts";
-export type * from "#tools/eslint/types/rules/MetalbrainRules.ts";
 export type * from "#tools/eslint/types/rules/PackageJsonRules.ts";
 export type * from "#tools/eslint/types/rules/PerfectionistRules.ts";
 export type * from "#tools/eslint/types/rules/SonarjsRules.ts";

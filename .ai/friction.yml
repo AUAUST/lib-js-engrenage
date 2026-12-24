@@ -2503,3 +2503,13 @@ entries:
     tried: extending the namespace metafile schema only where the structure walk reads it
     stopped: discovery validates .namespace.json too (discoverNamespaceMetafiles.ts), so the contract moved to the root facts
     created: 2026-12-24T05:40:35Z
+  - id: FR-8cee66
+    subject: Sync cannot run once a module it loads itself moves
+    tried: Moving a lint convention and adding a domain a built-in extension loads, then `engrenage sync`
+    stopped: Sync loads the lint config first, so it failed on the old barrel, then on the missing `imports` keys; edited `conventions/docs/index.ts` and `package.json` by hand
+    created: 2026-12-24T05:55:17Z
+  - id: FR-72f22c
+    subject: Build fails where typecheck passes on an unnameable inferred type
+    tried: An extension loading a value typed by the `Plugin` alias of `tools/eslint`
+    stopped: TS2883 only in `pnpm build`; annotated the `load` return type in `src/tools/metalbrain/extension.ts`
+    created: 2026-12-24T05:55:19Z

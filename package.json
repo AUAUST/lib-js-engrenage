@@ -189,6 +189,8 @@
     "#metalbrain/instructions/types": "./src/metalbrain/instructions/types/index.ts",
     "#metalbrain/kinds": "./src/metalbrain/kinds/index.ts",
     "#metalbrain/kinds/constants": "./src/metalbrain/kinds/constants.ts",
+    "#metalbrain/lint": "./src/metalbrain/lint/index.ts",
+    "#metalbrain/lint/types": "./src/metalbrain/lint/types/index.ts",
     "#metalbrain/logs": "./src/metalbrain/logs/index.ts",
     "#metalbrain/logs/constants": "./src/metalbrain/logs/constants.ts",
     "#metalbrain/logs/lookup": "./src/metalbrain/logs/lookup/index.ts",

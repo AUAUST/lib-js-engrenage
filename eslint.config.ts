@@ -139,6 +139,11 @@ const boundaries = [
     ],
   },
   {
+    name: "metalbrain/lint",
+    directories: ["src/metalbrain/lint"],
+    imports: ["#metalbrain/debt", "eslint"],
+  },
+  {
     name: "metalbrain/commands",
     directories: ["src/metalbrain/commands"],
     imports: [

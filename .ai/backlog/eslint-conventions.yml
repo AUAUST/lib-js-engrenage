@@ -40,7 +40,7 @@ entries:
     sites:
       - src/batiment/typescript/utils/analyzeImports.ts:33
       - src/batiment/typescript/utils/analyzeImports.ts:60
-      - src/tools/eslint/utils/createPlugins.ts:29
+      - src/tools/eslint/utils/createConventionPlugin.ts:29
       - src/batiment/typescript/lint/utils/defineBoundaryRule.ts:94
       - src/tools/eslint/conventions/stylistic/preferValuedReturn.ts:143
       - src/tools/eslint/conventions/comparisons/noInvertedComparisons.ts:53

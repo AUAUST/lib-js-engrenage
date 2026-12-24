@@ -20,9 +20,12 @@ import type { Directory, File, Files } from "#types";
 const ruleSourcesDirectory: Directory = "src/tools/eslint/types/rules";
 
 /**
- * Where the types of the plugin batiment ships go, beside its rules.
+ * Where the types of each plugin a library ships go, beside its rules, by prefix.
  */
-const pluginTypesDirectory: Directory = "src/batiment/typescript/lint/types";
+const pluginTypesDirectories: ReadonlyMap<string, Directory> = new Map([
+  ["batiment", "src/batiment/typescript/lint/types"],
+  ["metalbrain", "src/metalbrain/lint/types"],
+]);
 
 const ruleEntry = "Linter.RuleEntry<";
 
@@ -64,7 +67,7 @@ async function readRuleSources(config: LoadedConfig): Promise<RuleSource[]> {
 }
 
 function ownsTypes({ prefix }: RuleSource): boolean {
-  return prefix === "batiment";
+  return pluginTypesDirectories.has(prefix);
 }
 
 async function createSourceModule(source: RuleSource): Promise<string> {
@@ -124,9 +127,9 @@ export async function generateRuleTypes({
   ]);
 
   for (const source of sources) {
-    const directory = ownsTypes(source)
-      ? pluginTypesDirectory
-      : ruleSourcesDirectory;
+    const directory = (
+      pluginTypesDirectories.get(source.prefix) ?? ruleSourcesDirectory
+    );
 
     modules.set(
       `${directory}/${source.name}.ts`,

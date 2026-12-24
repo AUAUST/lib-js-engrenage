@@ -65,6 +65,7 @@ bun.lockb
 /src/tools/eslint/types/Rules.ts
 /src/tools/eslint/types/rules/*.ts
 /src/batiment/typescript/lint/types/BatimentRules.ts
+/src/metalbrain/lint/types/MetalbrainRules.ts
 /src/workflows/config/types/ConfigInput.ts
 /src/batiment/roles/types/RoleInput.ts
 /src/batiment/scopes/types/DomainInput.ts

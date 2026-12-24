@@ -16,8 +16,8 @@ import { resolveConventionSections } from "#tools/eslint/operations/resolveConve
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
 import { selectConventions } from "#tools/eslint/operations/selectConventions.ts";
+import { createConventionPlugin } from "#tools/eslint/utils/createConventionPlugin.ts";
 import { createImportPresets } from "#tools/eslint/utils/createImportPresets.ts";
-import { createPlugins } from "#tools/eslint/utils/createPlugins.ts";
 import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
 import { createStructureRules } from "#tools/eslint/utils/createStructureRules.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
@@ -164,7 +164,7 @@ export async function createScopeRules({
     {
       name: `${pluginName}/plugins/${config.context.scopeDir}`,
       plugins: {
-        ...createPlugins(categories, sections, context),
+        [pluginName]: createConventionPlugin(categories, sections, context),
         ...(roleRules.configs.length === 0
           ? {}
           : { [rolesPluginName]: roleRules.plugin }),

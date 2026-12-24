@@ -35,6 +35,7 @@ export { createDraftSettler } from "#tools/metalbrain/adapters/createDraftSettle
 export { createEslintFixFinder } from "#tools/metalbrain/adapters/createEslintFixFinder.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
+export { lintPlugin } from "#tools/metalbrain/adapters/lintPlugin.ts";
 // @end
 
 // @barrel operations

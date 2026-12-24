@@ -32,11 +32,6 @@ export const anyFile = "**" satisfies Glob;
 export const pluginName = "engrenage";
 
 /**
- * Prefix of the rules checking metalbrain's formats.
- */
-export const metalbrainPluginName = "metalbrain";
-
-/**
  * The files type-aware rules check: those a tsconfig includes.
  */
 export const typeAwareFiles = freeze([
