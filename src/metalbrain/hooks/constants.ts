@@ -41,4 +41,4 @@ export const finishRule = "List what remains of the work you have begun. When al
  * How an agent stops on a thoroughness warning, as the dispatched agents'
  * instructions state it.
  */
-export const stopRule = "To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise with `Thoroughness stop: split`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread.";
+export const stopRule = "To stop, bring your changes to a first coherent step, then open your report with `Thoroughness stop: split` when one work you took up still needs several whole outcomes, even if only together they reach its end state, otherwise with `Thoroughness stop: remainder`; then give the changes settled, each half-done one with its files and failing checks, what remains as whole outcomes and, apart, the briefed work left unread.";
