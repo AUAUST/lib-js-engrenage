@@ -7,6 +7,7 @@ import {
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell";
+import type { BinaryTrap } from "#metalbrain/runtimes/ports";
 
 const pnpmRunners = new Set(["exec", "run"]);
 
@@ -126,18 +127,6 @@ function readPnpmBinary(args: readonly ShellWord[]) {
   return { name: readShellLiteral(args[start]), args: args.slice(start + 1) };
 }
 
-function isEslintFix({ name, args }: ReturnType<typeof readPnpmBinary>) {
-  const [command, ...files] = args;
-
-  return (
-    name === "engrenage" &&
-    readShellLiteral(command) === "eslint:fix" &&
-    files.every((arg) => {
-      return readShellLiteral(arg)?.startsWith("-");
-    })
-  );
-}
-
 function findMetalbrainTrap(args: readonly ShellWord[]) {
   for (const arg of args) {
     if (arg.kind !== "literal") {
@@ -146,7 +135,10 @@ function findMetalbrainTrap(args: readonly ShellWord[]) {
   }
 }
 
-function findCommandTrap({ words }: ShellCommand) {
+function findCommandTrap(
+  { words }: ShellCommand,
+  binaryTraps: readonly BinaryTrap[],
+) {
   for (const word of words) {
     const trap = findWordTrap(word);
 
@@ -188,22 +180,33 @@ function findCommandTrap({ words }: ShellCommand) {
 
   const binary = readPnpmBinary(args);
 
+  if (binary.name === undefined) {
+    return;
+  }
+
   if (binary.name === "metalbrain") {
     return findMetalbrainTrap(binary.args);
   }
 
-  if (isEslintFix(binary)) {
-    return "`pnpm engrenage eslint:fix` without files lints the whole project: name the files to lint";
+  for (const findBinaryTrap of binaryTraps) {
+    const trap = findBinaryTrap(binary.name, binary.args);
+
+    if (trap !== undefined) {
+      return trap;
+    }
   }
 }
 
 /**
  * Finds the first shell trap the Bash `command` falls into under zsh on macOS,
- * `npx` and `npm`, a `metalbrain` argument the shell expands and a signal
- * reaching processes beyond one PID included, returning its fix, or `undefined`
- * when it falls into none or is no valid Bash.
+ * `npx`, `npm`, a `metalbrain` argument the shell expands, a signal beyond one
+ * PID and those `binaryTraps` find included, returning its fix, or `undefined`
+ * when it has none or is no valid Bash.
  */
-export function findShellTrap(command: string) {
+export function findShellTrap(
+  command: string,
+  binaryTraps: readonly BinaryTrap[] = [],
+) {
   let commands;
 
   try {
@@ -217,7 +220,7 @@ export function findShellTrap(command: string) {
   }
 
   for (const shellCommand of commands) {
-    const trap = findCommandTrap(shellCommand);
+    const trap = findCommandTrap(shellCommand, binaryTraps);
 
     if (trap !== undefined) {
       return trap;

@@ -29,9 +29,8 @@ hooks:
             node_modules/.bin/metalbrain hook claude thoroughness --level
             standard; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node
             bin/metalbrain/executable.ts hook claude thoroughness --level
-            standard; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks
-            are off: metalbrain is not installed in this project; run pnpm
-            install\"}'"
+            standard; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off:
+            metalbrain is not installed in this project; run pnpm install\"}'"
   Stop:
     - hooks:
         - type: command
@@ -45,8 +44,8 @@ hooks:
             node_modules/.bin/metalbrain hook claude Stop gateStop; fi; if [ -f
             bin/metalbrain/executable.ts ]; then exec node
             bin/metalbrain/executable.ts hook claude Stop gateStop; fi; printf
-            '%s\\n' '{\"systemMessage\":\"engrenage hooks are off: metalbrain is
-            not installed in this project; run pnpm install\"}'"
+            '%s\\n' '{\"systemMessage\":\"hooks are off: metalbrain is not
+            installed in this project; run pnpm install\"}'"
 ---
 
 <!-- @reference @auaust/engrenage/metalbrain/skills/merging.md -->

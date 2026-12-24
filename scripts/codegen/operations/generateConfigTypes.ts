@@ -46,7 +46,7 @@ const namedTypes = new Map<unknown, string>([
   [buildToolNameSchema, "keyof Engrenage.BuildTools"],
   [formatterNameSchema, "keyof Engrenage.Formatters"],
   [presetNameSchema, "keyof Engrenage.Presets"],
-  [preferredSchema, "(keyof Engrenage.AgentRuntimes)[]"],
+  [preferredSchema, "(keyof Metalbrain.AgentRuntimes)[]"],
   [roleGlobsSchema, "Glob | Globs"],
   [tagDeclarationSchema, "TagDeclaration"],
 ]);

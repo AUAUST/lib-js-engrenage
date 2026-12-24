@@ -102,7 +102,7 @@ test("the generated command stops at a nested worktree before its install", asyn
   expect(result.status, result.stderr).toBe(0);
 
   expect(result.stdout).toBe(
-    '{"systemMessage":"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install"}\n',
+    '{"systemMessage":"hooks are off: metalbrain is not installed in this project; run pnpm install"}\n',
   );
 });
 
@@ -119,7 +119,7 @@ test("the generated command stops at the workspace root before its install", asy
   expect(result.status, result.stderr).toBe(0);
 
   expect(result.stdout).toBe(
-    '{"systemMessage":"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install"}\n',
+    '{"systemMessage":"hooks are off: metalbrain is not installed in this project; run pnpm install"}\n',
   );
 });
 
@@ -175,7 +175,7 @@ test("the generated command asks for an install without bin or source", async ()
   expect(result.status, result.stderr).toBe(0);
 
   expect(result.stdout).toBe(
-    '{"systemMessage":"engrenage hooks are off: metalbrain is not installed in this project; run pnpm install"}\n',
+    '{"systemMessage":"hooks are off: metalbrain is not installed in this project; run pnpm install"}\n',
   );
 });
 
@@ -279,4 +279,32 @@ test("sync replaces the old entries with one per event, keeping the user's, idem
   await syncClaudeSettings(config);
 
   expect(config.context.filesystem.discard()).toEqual([]);
+});
+
+test("sync replaces each hook command holding the former message", async () => {
+  async function sync(settings: string) {
+    const project = createTemporaryProject({
+      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+      "package.json": '{"type":"module"}',
+      ".claude/settings.json": settings,
+    });
+
+    const config = await loadConfig(project.root);
+
+    await syncClaudeSettings(config);
+
+    await config.context.filesystem.flush();
+
+    return project.read(".claude/settings.json");
+  }
+
+  const current = await sync("{}");
+
+  const installed = current.replaceAll(
+    "hooks are off",
+    "engrenage hooks are off",
+  );
+
+  expect(installed).not.toBe(current);
+  expect(JSON.parse(await sync(installed))).toEqual(JSON.parse(current));
 });

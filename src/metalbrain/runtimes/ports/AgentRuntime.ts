@@ -11,8 +11,8 @@ import type { Directory } from "#types";
  */
 export interface AgentRuntime extends EntryShape {
   /**
-   * Agent name `agents.preferred` accepts; declare it in `Engrenage.AgentRuntimes`
-   * to type it.
+   * Agent name `agents.preferred` accepts; declare it in
+   * `Metalbrain.AgentRuntimes` to type it.
    */
   readonly name: string;
   /**
@@ -45,14 +45,4 @@ export interface AgentRuntime extends EntryShape {
    * plan covers the runtime.
    */
   readonly files?: Lazy<RuntimeFiles>;
-}
-
-declare global {
-  namespace Engrenage {
-    interface Slots {
-      "agents.runtimes": AgentRuntime;
-    }
-
-    interface AgentRuntimes {}
-  }
 }

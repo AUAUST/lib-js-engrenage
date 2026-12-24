@@ -29,6 +29,7 @@ export { createAgentCommitLister } from "#tools/metalbrain/adapters/createAgentC
 export { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
 export { createDraftSettler } from "#tools/metalbrain/adapters/createDraftSettler.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
+export { findEslintFixTrap } from "#tools/metalbrain/adapters/findEslintFixTrap.ts";
 // @end
 
 // @barrel operations

@@ -86,7 +86,7 @@ export default {
 } satisfies Extension;
 
 declare global {
-  namespace Engrenage {
+  namespace Metalbrain {
     interface AgentRuntimes {
       claude: true;
     }

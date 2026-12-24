@@ -2,7 +2,7 @@ import { includes } from "@auaust/toolkit/array";
 
 import type { Agent } from "#metalbrain/workspace";
 
-// @debt narrowing a contributed name to `Agent` holds only while every contribution to `agents.runtimes` augments `Engrenage.AgentRuntimes`
+// @debt narrowing a contributed name to `Agent` holds only while every contribution to `agents.runtimes` augments `Metalbrain.AgentRuntimes`
 export function filterAgents(
   names: readonly string[],
   runtimes: readonly string[],

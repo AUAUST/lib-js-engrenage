@@ -16,6 +16,7 @@ import type {
   AgentRuleGenerator,
   InstructionEntry,
 } from "#metalbrain/instructions";
+import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Extension, FileLocation, LoadedConfig } from "#project/config";
 import type { File } from "#types";
 
@@ -276,6 +277,7 @@ export default {
 declare global {
   namespace Engrenage {
     interface Slots {
+      "agents.runtimes": AgentRuntime;
       "agents.instructions": InstructionEntry;
       "agents.fillers": AgentFiller<LoadedConfig>;
       "agents.rules": AgentRuleGenerator<LoadedConfig>;

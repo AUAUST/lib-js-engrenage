@@ -16,7 +16,7 @@ export interface AgentsInput {
    * Their files are written only when at least one is listed.
    * @default none
    */
-  preferred?: ((keyof Engrenage.AgentRuntimes)[] | undefined)
+  preferred?: ((keyof Metalbrain.AgentRuntimes)[] | undefined)
   /**
    * Globs of the agent instruction files whose `@reference` blocks are filled.
    * @default `AGENTS.md`, `.claude/rules/** /*.md`, `.claude/skills/* /*.md`, `.claude/agents/*.md`, `.claude/shared/*.md`

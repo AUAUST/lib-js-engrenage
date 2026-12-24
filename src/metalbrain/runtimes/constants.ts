@@ -245,23 +245,6 @@ export const claudeStopHook = {
  */
 export const claudeThoroughnessHookArgs = "hook claude thoroughness --level";
 
-// @debt permission entries are add-only: one engrenage stops producing stays in consumers' settings until sync records what it wrote (#229, #105)
-// @debt the deny list names lefthook and engrenage's commit policy, which a host should contribute instead of metalbrain stating them
-/**
- * Permission rules sync adds to Claude Code's settings, keeping agents from
- * bypassing git hooks or pushing.
- */
-export const claudePermissions = {
-  deny: [
-    "Bash(git commit --no-verify*)",
-    "Bash(git commit -n*)",
-    "Bash(LEFTHOOK=0 *)",
-    "Bash(LEFTHOOK=false *)",
-    "Bash(git config core.hooksPath*)",
-    "Bash(git push*)",
-  ],
-} as const;
-
 /**
  * Claude Code's attribution settings, emptied so commits and pull requests
  * credit no tool.

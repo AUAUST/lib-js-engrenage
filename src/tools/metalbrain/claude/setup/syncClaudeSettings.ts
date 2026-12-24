@@ -12,10 +12,10 @@ import {
   claudeHiddenAttribution,
   claudeHookMarkers,
   claudeHooks,
-  claudePermissions,
   claudeSettingsFile,
 } from "#metalbrain/runtimes/constants";
 import { jsonIndentation } from "#project/format/constants";
+import { claudePermissions } from "#tools/metalbrain/claude/constants";
 import { hookRoots } from "#tools/metalbrain/constants";
 import { loadWorkspace } from "#tools/metalbrain/operations/loadWorkspace.ts";
 import type { Filesystem } from "#foundation/filesystem";

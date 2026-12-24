@@ -1,7 +1,9 @@
-import type { Directory } from "#types";
+import type { Directory, File } from "#types";
 
-// @debt restates the package name `#constants` owns, as importing it would load `@auaust/toolkit` into the hook
-export const modelFactsSpecifier = "@auaust/engrenage/metalbrain/models.json";
+/**
+ * Model facts, from the root of the package shipping the hooks.
+ */
+export const modelFactsFile = "data/metalbrain/models.json" satisfies File;
 
 /**
  * Where hooks keep each session's agent stats, one directory per session.
@@ -17,8 +19,10 @@ export const callsExtension = ".calls.jsonl";
 
 export const startsDirectory = "starts";
 
-// @debt restates the package name `#constants` owns, as importing it would load `@auaust/toolkit` into the hook
-export const thoroughnessLimitsSpecifier = "@auaust/engrenage/metalbrain/thoroughness.json";
+/**
+ * Thoroughness limits, from the root of the package shipping the hooks.
+ */
+export const thoroughnessLimitsFile = "data/metalbrain/thoroughness.json" satisfies File;
 
 // @debt restates the level names `data/metalbrain/thoroughness.json` › `levels` owns, so a level added there alone is dropped by `parseThoroughnessLimits`
 /**

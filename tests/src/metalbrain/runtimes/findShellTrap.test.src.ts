@@ -8,12 +8,6 @@ describe("findShellTrap", () => {
     ["sed -i with quotes glued to it", "sed -Ei'' 's/a/b/' x.md", "suffix"],
     ["timeout", "timeout 5 pnpm test", "timeout"],
     ["a word starting with =", "[ a == b ]", "command path"],
-    ["eslint:fix without files", "pnpm engrenage eslint:fix", "whole project"],
-    [
-      "eslint:fix with flags only",
-      "pnpm exec engrenage eslint:fix --cache",
-      "whole project",
-    ],
     [
       "backticks in a metalbrain argument",
       "metalbrain friction add --subject \"`git ls-files`\" --tried 'x' --stopped 'y'",
@@ -65,7 +59,6 @@ describe("findShellTrap", () => {
     ["timeout as an argument", "pnpm vitest --timeout 5"],
     ["a lone =", "[ a = b ]"],
     ["= inside a word", "git log --format=%H"],
-    ["eslint:fix with files", "pnpm engrenage eslint:fix src/a.ts"],
     ["zsh-only syntax", "echo ${(f)x}"],
     [
       "a single-quoted metalbrain argument",

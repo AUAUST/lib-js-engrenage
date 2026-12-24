@@ -13,6 +13,7 @@ export { readFirstPrompt } from "#metalbrain/runtimes/hooks/operations/readFirst
 export { readIssuingMessage } from "#metalbrain/runtimes/hooks/operations/readIssuingMessage.ts";
 export { readLatestContext } from "#metalbrain/runtimes/hooks/operations/readLatestContext.ts";
 export { readModelFacts } from "#metalbrain/runtimes/hooks/operations/readModelFacts.ts";
+export { readShippedJson } from "#metalbrain/runtimes/hooks/operations/readShippedJson.ts";
 export { readThoroughnessLimits } from "#metalbrain/runtimes/hooks/operations/readThoroughnessLimits.ts";
 export { recordCallStart } from "#metalbrain/runtimes/hooks/operations/recordCallStart.ts";
 export { resolveMainWorktree } from "#metalbrain/runtimes/hooks/operations/resolveMainWorktree.ts";

@@ -34,9 +34,8 @@ hooks:
             node_modules/.bin/metalbrain hook claude thoroughness --level
             scoped; fi; if [ -f bin/metalbrain/executable.ts ]; then exec node
             bin/metalbrain/executable.ts hook claude thoroughness --level
-            scoped; fi; printf '%s\\n' '{\"systemMessage\":\"engrenage hooks are
-            off: metalbrain is not installed in this project; run pnpm
-            install\"}'"
+            scoped; fi; printf '%s\\n' '{\"systemMessage\":\"hooks are off:
+            metalbrain is not installed in this project; run pnpm install\"}'"
 ---
 
 <!-- @reference @auaust/engrenage/metalbrain/skills/analysis.md -->

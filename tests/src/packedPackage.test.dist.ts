@@ -93,7 +93,7 @@ export default defineEslintConfig({}, async (config) => {
 }
 
 test(
-  "the packed package runs a command and types the config a project's lint config resolves",
+  "the packed package runs a command, reads the hooks' data and types the config a project's lint config resolves",
   { timeout: workflowTimeout },
   async () => {
     const { root, installed } = await createConsumer();
@@ -105,6 +105,20 @@ test(
         "migrations",
         "--from",
         manifest.version,
+      ],
+      { cwd: root },
+    );
+
+    await run(
+      process.execPath,
+      [
+        "--input-type=module",
+        "--eval",
+        `import { readModelFacts, readThoroughnessLimits } from "${manifest.name}/future/metalbrain/runtimes";
+
+await readModelFacts();
+await readThoroughnessLimits();
+`,
       ],
       { cwd: root },
     );
