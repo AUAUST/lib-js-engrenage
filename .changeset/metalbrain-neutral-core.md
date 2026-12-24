@@ -13,3 +13,6 @@
   Migrate: import them from there.
 - Change! `ResolvedAgents` of `future/metalbrain/runtimes` to leave out `subagentCacheTtl`
   Migrate: read it from the `agents` section of the loaded config.
+- Change! `paths` of `RuleEntry` in `future/metalbrain/instructions` to also take a function answering the globs from the project's facts
+  Migrate: where you read `paths` of a contributed entry, call it when it is a function; a `RegisteredInstruction` holds the globs already answered.
+- Change `declarePlanningOptions` of `future/metalbrain/planning` to declare `labels` and `owners`, and to take as `registeredBase` and `planningDefault` what the host registers and turns on by itself

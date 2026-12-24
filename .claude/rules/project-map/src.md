@@ -26,7 +26,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ blocks  Mark blocks in a text and fill their content.
 │  ├─ comments  Read the comments of a text from the delimiters its caller gives.
 │  ├─ config  Find, import and cache the config file of a tool named by its caller.
-│  ├─ data  Resolve files shipped with the package.
+│  ├─ data  Resolve files shipped with the package, and find the packages a project has installed.
 │  ├─ filesystem  Read, stage and write project files.
 │  ├─ jsdoc  Parse, print and measure JSDoc blocks.
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.

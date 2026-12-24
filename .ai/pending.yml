@@ -23,3 +23,9 @@ entries:
     why: "The definer rests on code #1380 still changes"
     owner: "#1391"
     created: 2026-12-24T23:11:17Z
+  - id: PD-4f895e
+    subject: seven new test files unreviewed
+    what: "Brief the merger at the close of #1380 also with the seven new test files .ai/reports/merger-1371-third.md › Reviewed and left lists"
+    why: "Only overlap and shared fixtures are at stake; #1387 to #1390 add tests beside them"
+    owner: "#1380"
+    created: 2026-12-24T23:31:11Z

@@ -116,7 +116,7 @@ describe("the packages metalbrain's config lists", () => {
     );
   });
 
-  test("leaves planning's instructions and sheet to the choices on it", async () => {
+  test("leave planning's instructions and sheet to the choices on it", async () => {
     const planning = "@auaust/metalbrain/planning";
     const sheet = ".claude/rules/planning-sheet.md";
 

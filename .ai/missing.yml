@@ -203,3 +203,8 @@ entries:
     need: a rule sentence naming a config value
     instead: fillOwners renders the whole list item, leaving a blank line in the list
     created: 2026-12-24T18:22:38Z
+  - id: MI-0fcf64
+    subject: comparing public exports with the last release
+    need: finding removed or changed exports no changeset names
+    instead: a throwaway script on names, signature diffs read by hand
+    created: 2026-12-24T23:30:23Z

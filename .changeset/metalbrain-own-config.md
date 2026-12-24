@@ -15,7 +15,7 @@
   Migrate: read a label's color from the loaded config, which fills it in.
 - Change! `requireCurrentRepository` of `future/metalbrain/planning` to take `{ option, hint }`, and `formatUncitableCitations` of `future/metalbrain/records` the option listing lasting paths
   Migrate: pass where the project states its repository as `option`, the former third argument as `hint`, and `citations.lastingOption` to `formatUncitableCitations`.
-- Change! `PlanningHost` to require `repositoryOption`, `CitationPolicy` to require `lastingOption`, and the operations of `future/metalbrain/runtimes` reading skill templates to require `describeOption`
+- Change! `PlanningHost`, and the host `checkGithubCommand` takes, to require `repositoryOption`, `CitationPolicy` to require `lastingOption`, and the operations of `future/metalbrain/runtimes` reading skill templates to require `describeOption`
   Migrate: state in each where the project sets the option, as messages say it.
 - Change! `resolveHookDirectory` to be exported by `future/metalbrain/hooks`, no longer by `future/metalbrain/runtimes`
   Migrate: import it from `@auaust/engrenage/future/metalbrain/hooks`.
