@@ -361,17 +361,6 @@ entries:
     facts:
       - Opus 5.6 is the default Opus on most plans since Claude Code 2.1.354, at $4/$20 per Mtok (Claude Code changelog).
     created: 2026-12-22T00:39:49Z
-  - id: BL-279ef3
-    title: No metalbrain command writes agent files alone
-    why: Only engrenage sync writes them
-    want: Agent files synced through the metalbrain binary
-    created: 2026-12-22T18:50:13Z
-  - id: BL-552da1
-    title: Consumer hooks stop working silently if engrenage drops its metalbrain command
-    sites:
-      - src/metalbrain/claude/utils/createHookCommand.ts
-    want: A metalbrain split keeps hooks running until each consumer installs the package
-    created: 2026-12-22T18:50:16Z
   - id: BL-09cb2f
     title: Sync overwrites project text added to a skill supporting file or a main session shared file it installs
     sites:
@@ -395,13 +384,3 @@ entries:
     facts:
       - "findShellTrap compares the subcommand to eslint:fix alone, while bin/engrenage/builtins.ts aliases it lint:fix; source: code at aeeb5bbb8"
     created: 2026-12-24T05:12:08Z
-  - id: BL-1a9bd6
-    title: Metalbrain's core still holds values belonging to a host or to Claude Code
-    sites:
-      - src/metalbrain/instructions/builtins/constants.ts
-      - src/metalbrain/runtimes/constants.ts
-    why: "`codePaths` follows the languages engrenage serves; `subagentCacheTtl` and the tool names of `agentSchema` are Claude Code vocabulary"
-    want: Each comes from its host or harness extension, weighed at metalbrain's split
-    leads:
-      - "Left outside #1311 by its consultants, 2026-12-24; bears on the first Done when clause of #1295."
-    created: 2026-12-24T12:37:54Z

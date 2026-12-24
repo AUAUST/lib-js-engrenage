@@ -10,7 +10,7 @@ entries:
     title: Create the library of files under a root, read, staged and written; its name is open
     why: Metalbrain on its own command line would stage and check writes as engrenage does, with rollback
     want: Paths, globs, reads and staged writes under a root the caller gives; no process, format or parser
-    done: Published with the metalbrain split, its trigger, or obsolete if metalbrain stays
+    done: Published once engrenage's and metalbrain's copies need the same fix (#1371), or obsolete if neither does
     facts:
       - Scratchpad note, 2026-12-05 (user)
     leads:

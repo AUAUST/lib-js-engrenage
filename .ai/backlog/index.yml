@@ -58,7 +58,6 @@ agent-instructions:
     - BL-a8da00
     - BL-9fcc03
     - BL-c6706e
-    - BL-511832
     - BL-87d6ae
     - BL-30f712
     - BL-18ccc5
@@ -112,12 +111,9 @@ agents:
     - BL-2815e8
     - BL-000513
     - BL-47e6cb
-    - BL-279ef3
-    - BL-552da1
     - BL-09cb2f
     - BL-bacc0a
     - BL-e2ac03
-    - BL-1a9bd6
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:

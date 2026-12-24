@@ -10,7 +10,7 @@ entries:
       - src/foundation/comments
     why: Engrenage, metalbrain and issue tooling read and write the same formats through local helpers
     want: One library reading what a text shows by its format, its callers owning paths and writes
-    done: Published with the metalbrain split, its trigger, or obsolete if metalbrain stays
+    done: Published once engrenage's and metalbrain's copies need the same fix (#1371), or obsolete if neither does
     facts:
       - foundation/blocks marks blocks in a text and fills their content (src/foundation/blocks/.domain.json)
       - foundation/comments reads comments from given delimiters (src/foundation/comments/.domain.json)
