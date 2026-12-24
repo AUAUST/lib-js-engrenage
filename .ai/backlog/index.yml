@@ -116,6 +116,7 @@ agents:
     - BL-09cb2f
     - BL-bacc0a
     - BL-e2ac03
+    - BL-1a9bd6
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -128,6 +129,7 @@ changesets:
     - BL-84c924
     - BL-c738b6
     - BL-7aec83
+    - BL-7f24e9
 claude-code:
   purpose: Upstream Claude Code harness behavior.
   entries:
@@ -239,6 +241,7 @@ eslint:
   purpose: Upstream ESLint API limitations.
   entries:
     - BL-21a8d8
+    - BL-7989b3
 extensions:
   purpose: The extension registry and extension declarations.
   entries:
@@ -524,6 +527,7 @@ structure:
     - BL-558ab7
     - BL-1a580a
     - BL-2b457a
+    - BL-251da4
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

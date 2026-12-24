@@ -31,4 +31,13 @@ export interface NamespacePlacement {
    * `.namespace.json` overrides.
    */
   readonly debt?: { readonly value: string; readonly config: OptionSource };
+  /**
+   * The fields extensions contribute that the config sets for an unstructured
+   * namespace, by name, each overridden by its `.namespace.json`.
+   */
+  readonly contributed?: Readonly<
+    Partial<
+      Record<string, { readonly value: unknown; readonly config: OptionSource }>
+    >
+  >;
 }

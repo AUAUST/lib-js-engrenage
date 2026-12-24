@@ -129,6 +129,7 @@ function selectInputs(
   sections: Readonly<Record<string, ConfigSchema>>,
   root: ConfigSchema,
   named: ReadonlySet<unknown>,
+  extended: Iterable<ConfigSchema>,
 ): Map<ConfigSchema, DeclaredInput> {
   const counts = countObjects(root);
 
@@ -137,6 +138,7 @@ function selectInputs(
   const wanted = [
     ...values(sections).map(getCoreConfigSchema),
     ...[...counts].filter(([, count]) => count > 1).map(([core]) => core),
+    ...extended,
   ];
 
   for (const core of wanted) {
@@ -168,6 +170,13 @@ export function collectConfigInputs(
   sections: Readonly<Record<string, ConfigSchema>>,
   root: ConfigSchema,
   named: ReadonlySet<unknown>,
+  extended: Iterable<ConfigSchema>,
 ) {
-  return selectInputs(collectDeclaredInputs(modules), sections, root, named);
+  return selectInputs(
+    collectDeclaredInputs(modules),
+    sections,
+    root,
+    named,
+    extended,
+  );
 }

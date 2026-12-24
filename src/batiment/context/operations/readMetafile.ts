@@ -1,12 +1,9 @@
 import { posix } from "node:path";
 
-import type { GenericSchema, InferOutput } from "valibot";
-
 import { isError } from "@auaust/toolkit/error";
 import { freeze } from "@auaust/toolkit/object";
 
 import { parseJson } from "#foundation/json";
-import { validate } from "#foundation/options";
 import type { ReadableFilesystem } from "#batiment/files";
 import type {
   StructureDiagnostic,
@@ -29,16 +26,15 @@ function createDiagnostic(
 }
 
 /**
- * Reads the metafile `file` against `schema`, or the diagnostic ignoring it when
- * it cannot be read, parsed or validated.
+ * Reads the metafile `file` through `resolve`, or the diagnostic ignoring it
+ * when it cannot be read or parsed, or `resolve` refuses its content.
  */
-export async function readMetafile<Schema extends GenericSchema>(
+export async function readMetafile<Metadata>(
   filesystem: ReadableFilesystem,
   file: File,
-  schema: Schema,
+  resolve: (content: unknown, file: File) => Metadata,
 ): Promise<
-  | { readonly metadata: InferOutput<Schema> }
-  | { readonly diagnostic: StructureDiagnostic }
+  { readonly metadata: Metadata } | { readonly diagnostic: StructureDiagnostic }
 > {
   const text = await filesystem.read(file);
 
@@ -71,7 +67,7 @@ export async function readMetafile<Schema extends GenericSchema>(
   }
 
   try {
-    return { metadata: validate(schema, content, file) };
+    return { metadata: resolve(content, file) };
   } catch (error) {
     if (!isError(error)) {
       throw error;

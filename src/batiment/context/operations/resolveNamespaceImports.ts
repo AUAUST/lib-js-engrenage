@@ -101,6 +101,7 @@ export function resolveNamespaceImports({
   const optIn = findMetafileField({
     metafiles,
     field: "imports",
+    read: ({ imports }) => imports,
     diagnostics,
   });
 

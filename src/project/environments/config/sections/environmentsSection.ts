@@ -7,6 +7,7 @@ import { declareSection, type OutputOf } from "#foundation/options";
 import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
+import { readStructureContext } from "#project/environments/operations/readStructureContext.ts";
 import type { EnvironmentRegistration } from "#batiment/environments";
 import type { ConfigResolver } from "#project/config";
 import type {
@@ -70,7 +71,7 @@ function registerEnvironment(
     module,
   });
 
-  const { bundled, purpose, debt } = input ?? {};
+  const { bundled, purpose, debt, contributed = {} } = input ?? {};
 
   return freeze({
     name,
@@ -81,6 +82,7 @@ function registerEnvironment(
     dirs: input?.dirs ?? fallback?.dirs ?? freeze([]),
     files: input?.files ?? fallback?.files ?? freeze([]),
     ...defined({ purpose, debt }),
+    ...(keys(contributed).length === 0 ? {} : { contributed }),
   });
 }
 
@@ -92,7 +94,7 @@ export const environmentsSection = declareSection({
   ): Promise<readonly ConfiguredRegistration[]> {
     const registered = environmentsSchema.resolve(
       input,
-      { reporter: config.context.reporter },
+      await readStructureContext(config),
       "environments",
     );
 

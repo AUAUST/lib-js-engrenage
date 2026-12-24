@@ -12,15 +12,16 @@ import type { Directories, File, Globs } from "#types";
 async function readNamespace(
   filesystem: ReadableFilesystem,
   file: File,
-  { metadataSchema }: StructureContract["namespace"],
+  contract: StructureContract["namespace"],
 ): Promise<DiscoveredNamespace | StructureDiagnostic> {
-  const read = await readMetafile(filesystem, file, metadataSchema);
+  const read = await readMetafile(filesystem, file, contract.resolveMetadata);
 
   if ("diagnostic" in read) {
     return read.diagnostic;
   }
 
-  const { kind, imports, purpose, debt } = read.metadata;
+  const { declared, contributed } = read.metadata;
+  const { kind, imports, purpose, debt } = declared;
 
   return freeze({
     dir: posix.dirname(file),
@@ -28,12 +29,13 @@ async function readNamespace(
     ...defined({ kind }),
     ...(imports === undefined ? {} : { imports: freeze(imports) }),
     ...defined({ purpose, debt }),
+    contributed,
   });
 }
 
 /**
  * Discovers the `.namespace.json` metafiles of the top-level namespaces placed
- * on `dirs`, validated by `contract`.
+ * on `dirs`, resolved by `contract`.
  */
 export async function discoverNamespaceMetafiles({
   filesystem,

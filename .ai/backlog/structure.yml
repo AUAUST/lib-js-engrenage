@@ -573,3 +573,13 @@ entries:
     facts:
       - "valibot reads object entries with `key in input`, so an unset `constructor` validates as a function. Source: `safeParse` run, 2026-12-23."
     created: 2026-12-23T16:26:13Z
+  - id: BL-251da4
+    title: Registered environment of a structured namespace kind drops its purpose, debt and contributed fields silently
+    sites:
+      - src/batiment/context/operations/discoverContext.ts
+      - src/project/structure/adapters/createResolverContext.ts
+    why: Only contributed environments get a structure, and discovery describes only unstructured kinds
+    want: The kind is refused there, or the namespace is described as an unstructured one
+    leads:
+      - "Read in code while fixing #1370 on 2026-12-24, never run: a foreign registration whose .namespace.json sets kind to src"
+    created: 2026-12-24T12:35:39Z

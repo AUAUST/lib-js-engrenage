@@ -16,6 +16,7 @@ import {
   type DiscoveredWorkspace,
 } from "#batiment/scopes";
 import { rootScope, workspaceMetadataFile } from "#batiment/scopes/constants";
+import { validate } from "#foundation/options";
 import type { ReadableFilesystem } from "#batiment/files";
 import type { StructureDiagnostic } from "#batiment/report";
 import type { Directory, File, Globs } from "#types";
@@ -28,7 +29,9 @@ async function readWorkspace(
   filesystem: ReadableFilesystem,
   file: File,
 ): Promise<DiscoveredWorkspace | StructureDiagnostic> {
-  const read = await readMetafile(filesystem, file, metadataSchema);
+  const read = await readMetafile(filesystem, file, (content) => {
+    return validate(metadataSchema, content, file);
+  });
 
   if ("diagnostic" in read) {
     return read.diagnostic;
@@ -64,7 +67,9 @@ async function readEnvironment(
     });
   }
 
-  const read = await readMetafile(filesystem, file, environmentMetadataSchema);
+  const read = await readMetafile(filesystem, file, (content) => {
+    return validate(environmentMetadataSchema, content, file);
+  });
 
   if ("diagnostic" in read) {
     return read.diagnostic;

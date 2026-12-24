@@ -42,11 +42,13 @@ function createConfig({
   fields = [createField("domain")],
   extensions = [createExtension("audiences", fields)],
   src: source = {},
+  environments = {},
   files = {},
 }: {
   fields?: readonly FieldEntry[];
   extensions?: readonly Extension[];
   src?: object;
+  environments?: object;
   files?: Readonly<Record<string, string>>;
 }) {
   return createProjectConfig({
@@ -56,7 +58,11 @@ function createConfig({
       "src/feature/nested/index.ts": "",
       ...files,
     }).root,
-    raw: { extensions, src: source },
+    raw: {
+      extensions,
+      src: source,
+      environments,
+    },
     configFile: undefined,
     reporter: createTestReporter(),
   });
@@ -261,6 +267,108 @@ describe("fields extensions add to domains and namespaces", () => {
       "src/inferred": "public",
     });
   });
+
+  test.each([
+    [undefined, {}, "public", []],
+    ["partners", {}, "partners", []],
+    [
+      undefined,
+      {
+        "fonts/.namespace.json": '{ "audience": "staff" }',
+      },
+      "staff",
+      [],
+    ],
+    [
+      "partners",
+      {
+        "fonts/.namespace.json": '{ "audience": "staff" }',
+      },
+      "staff",
+      ["config-metafile-conflict"],
+    ],
+    [
+      undefined,
+      {
+        "fonts/.namespace.json": '{ "audience": "staff" }',
+        "glyphs/.namespace.json": '{ "audience": "partners" }',
+      },
+      "staff",
+      ["metafile-field-conflict"],
+    ],
+    [
+      undefined,
+      {
+        "fonts/.namespace.json": '{ "audience": "nobody" }',
+      },
+      "public",
+      ["invalid-metafile"],
+    ],
+  ])(
+    "a namespace without a structure, set %o in the config and %o in metafiles, takes %o",
+    async (audience, files, expected, codes) => {
+      const { tree } = await createConfig({
+        fields: [createField("namespace")],
+        environments: {
+          fonts: {
+            preset: "foreign",
+            dirs: ["fonts", "glyphs"],
+            audience,
+          },
+        },
+        files: {
+          "fonts/build.py": "",
+          "glyphs/build.py": "",
+          ...files,
+        },
+      })
+        .resolve("structure.context")
+        .then((context) => context.discover());
+
+      const namespace = tree.scopes["."]?.namespaces.find(({ name }) => {
+        return name === "fonts";
+      });
+
+      expect(Reflect.get(namespace?.contributed ?? {}, "audience")).toBe(
+        expected,
+      );
+
+      expect(
+        tree.diagnostics
+          .filter(({ severity }) => severity === "error")
+          .map(({ code }) => code),
+      ).toEqual(codes);
+    },
+  );
+
+  test.each([
+    [
+      "fonts",
+      {
+        preset: "foreign",
+        dirs: ["fonts"],
+        audiense: "staff",
+      },
+      "audiense",
+    ],
+    [
+      "src",
+      {
+        audience: "staff",
+      },
+      "sets audience for a top-level namespace",
+    ],
+  ])(
+    "the registration of %s setting %o fails, naming the field",
+    async (name, registration, message) => {
+      const context = await createConfig({
+        fields: [createField("namespace")],
+        environments: { [name]: registration },
+      }).resolve("structure.context");
+
+      await expect(context.discover()).rejects.toThrow(message);
+    },
+  );
 
   test.each(["src/.namespace.json", "src/group/.namespace.json"])(
     "the metafile %s setting a field no extension contributes is reported",

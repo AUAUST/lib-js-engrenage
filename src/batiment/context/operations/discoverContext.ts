@@ -6,13 +6,12 @@ import { discoverNamespace } from "#batiment/context/operations/discoverNamespac
 import { discoverNamespaceMetafiles } from "#batiment/context/operations/discoverNamespaceMetafiles.ts";
 import { discoverWorkspaces } from "#batiment/context/operations/discoverWorkspaces.ts";
 import { resolveNamespaceImports } from "#batiment/context/operations/resolveNamespaceImports.ts";
+import { describeUnstructuredNamespace } from "#batiment/context/utils/describeUnstructuredNamespace.ts";
 import { findDirectories, type ReadableFilesystem } from "#batiment/files";
 import {
   createScopeTree,
-  findMetafileField,
   getNamespaceId,
   resolveNamespaceKind,
-  resolveStatement,
   type DiscoveredWorkspace,
   type NamespaceKind,
 } from "#batiment/scopes";
@@ -259,26 +258,15 @@ export async function discoverContext(
     return namespaces
       .filter(({ discovery }) => discovery.active)
       .map(({ placement, discovery, metafiles }) => {
-        function describe(field: "purpose" | "debt") {
-          if (discovery.kind.structure !== undefined) {
-            return;
-          }
-
-          return resolveStatement({
-            field,
-            dir: discovery.dirs[0] ?? getNamespaceId(dir, placement.name),
-            stated: findMetafileField({
+        const statements = discovery.kind.structure === undefined
+          ? describeUnstructuredNamespace({
+              dir: discovery.dirs[0] ?? getNamespaceId(dir, placement.name),
+              placement,
               metafiles,
-              field,
+              contract: root.structureContract.namespace,
               diagnostics,
-            }),
-            declared: placement[field],
-            diagnostics,
-          });
-        }
-
-        const purpose = describe("purpose");
-        const debt = describe("debt");
+            })
+          : {};
 
         return {
           placement,
@@ -292,7 +280,7 @@ export async function discoverContext(
               scope,
               diagnostics,
             }),
-            ...defined({ purpose, debt }),
+            ...statements,
           },
         };
       });

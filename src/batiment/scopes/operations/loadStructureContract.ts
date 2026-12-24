@@ -42,6 +42,18 @@ async function loadMemberContract<Metadata extends object, Fields>({
   });
 
   const { schema } = declareObject({ ...options, ...fields.declarations });
+  const { schema: fieldsSchema } = declareObject(fields.declarations);
+
+  function resolveSet(
+    validated: GenericSchema<object>,
+    values: unknown,
+    path: string,
+  ) {
+    return fields.resolveSet(
+      validate(validated, values, path),
+      path,
+    ) as Partial<Fields>;
+  }
 
   // @debt contributed fields are typed by their owners' `Batiment` augmentations, which no check ties to the declarations they load
   const metadataSchema = declareObject({
@@ -52,10 +64,10 @@ async function loadMemberContract<Metadata extends object, Fields>({
   return freeze({
     metadataSchema,
     resolveDeclared(declared: unknown, path: string) {
-      return fields.resolveSet(
-        validate(schema, declared, path),
-        path,
-      ) as Partial<Fields>;
+      return resolveSet(schema, declared, path);
+    },
+    resolveFields(values: unknown, path: string) {
+      return resolveSet(fieldsSchema, values, path);
     },
     resolveMetadata(content: unknown, path: string) {
       const declared = validate(metadataSchema, content, path);

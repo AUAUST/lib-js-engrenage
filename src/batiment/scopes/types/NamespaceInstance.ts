@@ -1,5 +1,6 @@
 import type { NamespaceKind } from "#batiment/scopes/ports";
 import type { NamespaceGrant } from "#batiment/scopes/types/NamespaceGrant.ts";
+import type { ResolvedNamespaceFields } from "#batiment/scopes/types/ResolvedNamespaceFields.ts";
 import type { Directories } from "#types";
 
 /**
@@ -36,5 +37,10 @@ export interface NamespaceInstance {
    * `.namespace.json` of an unstructured kind's namespace.
    */
   readonly debt?: string;
+  /**
+   * The fields extensions contribute, on an unstructured kind's namespace; a
+   * structured one's are on its nodes.
+   */
+  readonly contributed?: ResolvedNamespaceFields;
   readonly dirs: Directories;
 }

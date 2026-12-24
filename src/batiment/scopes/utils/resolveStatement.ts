@@ -8,7 +8,7 @@ import type { Directory, File } from "#types";
  * Resolves a statement a metafile and the config may both set for the member at
  * `dir`: the metafile's wins, a config input setting it too reported.
  */
-export function resolveStatement({
+export function resolveStatement<Value>({
   field,
   dir,
   stated,
@@ -18,11 +18,11 @@ export function resolveStatement({
   field: string;
   dir: Directory;
   stated:
-    { readonly value: string | undefined; readonly file: File } | undefined;
+    { readonly value: Value | undefined; readonly file: File } | undefined;
   declared:
-    { readonly value: string; readonly config: OptionSource } | undefined;
+    { readonly value: Value; readonly config: OptionSource } | undefined;
   diagnostics: StructureDiagnostic[];
-}): string | undefined {
+}): Value | undefined {
   if (stated?.value === undefined) {
     return declared?.value;
   }

@@ -146,12 +146,44 @@ describe("rules set on namespaces and domains", () => {
     });
   });
 
-  test("the lint config's own rules win over a domain's, whose other rules still apply", async () => {
+  test("an environment without a structure reaches every file of its directories but those of others nested in it", async () => {
+    const lint = await createLinter(
+      'data: { dirs: ["data", "assets"] }, tests: { dirs: ["data/tests"] }',
+      {
+        "src/index.ts": "export {};\n",
+        "data/.namespace.json": '{ "rules": { "no-console": "error", "no-alert": "warn" } }',
+        "data/one.js": "export {};\n",
+        "data/nested/two.js": "export {};\n",
+        "data/tests/three.ts": "export {};\n",
+        "assets/four.js": "export {};\n",
+      },
+    );
+
+    const applied = { console: error, alert: warn };
+
+    expect(await lint("data/one.js")).toEqual(applied);
+    expect(await lint("data/nested/two.js")).toEqual(applied);
+    expect(await lint("assets/four.js")).toEqual(applied);
+
+    expect(await lint("data/tests/three.ts")).toEqual({
+      console: off,
+      alert: off,
+    });
+
+    expect(await lint("src/index.ts")).toEqual({
+      console: off,
+      alert: off,
+    });
+  });
+
+  test("the lint config's own rules win over a domain's or namespace's, whose other rules still apply", async () => {
     const {
       project,
     } = await createProjectLinter('export default { preset: "library" };\n', {
       "src/feature/.domain.json": '{ "rules": { "no-console": "error", "no-alert": "error" } }',
       "src/feature/index.ts": "export {};\n",
+      "data/.namespace.json": '{ "rules": { "no-console": "error", "no-alert": "error" } }',
+      "data/one.js": "export {};\n",
     });
 
     const eslint = new ESLint({
@@ -167,11 +199,13 @@ describe("rules set on namespaces and domains", () => {
       ),
     });
 
-    const { rules } = await eslint.calculateConfigForFile(
-      project.resolve("src/feature/index.ts"),
-    );
+    for (const file of ["src/feature/index.ts", "data/one.js"]) {
+      const {
+        rules,
+      } = await eslint.calculateConfigForFile(project.resolve(file));
 
-    expect(rules["no-console"][0]).toBe(off);
-    expect(rules["no-alert"][0]).toBe(error);
+      expect(rules["no-console"][0]).toBe(off);
+      expect(rules["no-alert"][0]).toBe(error);
+    }
   });
 });

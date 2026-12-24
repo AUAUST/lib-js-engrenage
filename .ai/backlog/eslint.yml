@@ -5,3 +5,12 @@ entries:
     why: "`builtinRules` from `eslint/use-at-your-own-risk` is deprecated and `eslint/rules` only ships types, so no supported way loads a core rule module to delegate it or generate its types (`src/tools/eslint/utils/findUpstreamRule.ts`, `scripts/codegen/generateRuleTypes.ts`)."
     want: the supported accessor, once ESLint provides one.
     created: 2026-11-22T00:00:00Z
+  - id: BL-7989b3
+    title: No lint rule refuses an import placed below code
+    sites:
+      - src/tools/eslint/defaults/rules
+    why: Seven modules held one unseen until a review moved them
+    want: An import below other code is reported
+    leads:
+      - Found by the merge review of a8781dec9..810e7c04a, 2026-12-24; ef39736e2 moved the seven imports.
+    created: 2026-12-24T12:37:52Z

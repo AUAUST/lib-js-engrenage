@@ -394,3 +394,13 @@ entries:
     facts:
       - "findShellTrap compares the subcommand to eslint:fix alone, while bin/engrenage/builtins.ts aliases it lint:fix; source: code at aeeb5bbb8"
     created: 2026-12-24T05:12:08Z
+  - id: BL-1a9bd6
+    title: Metalbrain's core still holds values belonging to a host or to Claude Code
+    sites:
+      - src/metalbrain/instructions/builtins/constants.ts
+      - src/metalbrain/runtimes/constants.ts
+    why: "`codePaths` follows the languages engrenage serves; `subagentCacheTtl` and the tool names of `agentSchema` are Claude Code vocabulary"
+    want: Each comes from its host or harness extension, weighed at metalbrain's split
+    leads:
+      - "Left outside #1311 by its consultants, 2026-12-24; bears on the first Done when clause of #1295."
+    created: 2026-12-24T12:37:54Z

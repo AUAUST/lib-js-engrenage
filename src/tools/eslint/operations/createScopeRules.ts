@@ -172,9 +172,8 @@ export async function createScopeRules({
     registered,
   });
 
-  const placed = flatMap(
-    getOwn(tree.scopes, config.context.scopeDir)?.namespaces ?? [],
-    ({ dirs }) => dirs,
+  const namespaces = (
+    getOwn(tree.scopes, config.context.scopeDir)?.namespaces ?? []
   );
 
   return confine(
@@ -182,7 +181,7 @@ export async function createScopeRules({
       ...engrenageConfigs,
       ...packs,
       ...roleRules.configs,
-      ...createStructureRules(structure, placed),
+      ...createStructureRules(structure, namespaces),
     ],
     config.context.scopeDir,
     nested,

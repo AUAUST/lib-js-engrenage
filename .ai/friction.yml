@@ -280,6 +280,7 @@ taps:
   - {id: FR-7db798, at: 2026-12-24T07:21:38Z, note: deleting a module a generated barrel lists}
   - {id: FR-fdcc37, at: 2026-12-24T07:33:16Z}
   - {id: FR-da01ad, at: 2026-12-24T07:33:18Z}
+  - {id: FR-da01ad, at: 2026-12-24T12:17:23Z, note: reading GitHub issues with gh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2526,3 +2527,8 @@ entries:
     tried: activating engrenage packs where eslint is installed
     stopped: the condition reads declared dependencies per scope, so projects without eslint declared lost the rules; dropped it
     created: 2026-12-24T06:22:53Z
+  - id: FR-1afd2e
+    subject: Lint of TypeScript files in data environments
+    tried: Test rules on data/one.ts
+    stopped: ESLint config covers no .ts file outside code environments; switched the test to .js
+    created: 2026-12-24T12:35:30Z

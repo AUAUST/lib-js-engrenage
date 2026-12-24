@@ -1,4 +1,11 @@
-import { defined, entries, freeze, getOwn } from "@auaust/toolkit/object";
+import {
+  defined,
+  entries,
+  freeze,
+  getOwn,
+  keys,
+  record,
+} from "@auaust/toolkit/object";
 
 import {
   flattenStructure,
@@ -33,6 +40,7 @@ import type {
   ScopeRegistry,
   WorkspaceExpectation,
 } from "#batiment/context";
+import type { OptionSource } from "#batiment/report";
 import type { ConfigResolver } from "#project/config";
 import type { Directory } from "#types";
 
@@ -184,12 +192,14 @@ async function readNamespaceDeclarations(
   };
 }
 
-async function readStatement(
+async function readStatement<Value>(
   config: ConfigResolver,
   name: string,
-  field: "purpose" | "debt",
-  value: string | undefined,
-): Promise<NamespacePlacement[typeof field]> {
+  field: string,
+  value: Value | undefined,
+): Promise<
+  { readonly value: Value; readonly config: OptionSource } | undefined
+> {
   if (value === undefined) {
     return;
   }
@@ -206,12 +216,26 @@ async function readStatement(
   });
 }
 
+async function readContributedStatements(
+  config: ConfigResolver,
+  name: string,
+  contributed: object,
+): Promise<NamespacePlacement["contributed"]> {
+  const statements = await Promise.all(
+    entries(contributed).map(async ([field, value]: [string, unknown]) => {
+      return [field, await readStatement(config, name, field, value)] as const;
+    }),
+  );
+
+  return freeze(defined(record(statements)));
+}
+
 // @debt placing a namespace per registration of a preset naming a namespace kind is a model rule batiment's discovery could own, with the preset's `namespace` field on batiment's `EnvironmentPreset`
 /**
  * Places a top-level namespace for each `environments` registration that no
  * contributed environment names, of the namespace kind its preset names.
  *
- * @throws When a registration states a purpose or debt but places no namespace.
+ * @throws When a registration describes a namespace but places none.
  */
 async function readRegisteredPlacements(
   config: ConfigResolver,
@@ -224,16 +248,18 @@ async function readRegisteredPlacements(
 
   const placements = await Promise.all(
     registrations.map(async (registration) => {
-      const { name, purpose, debt } = registration;
+      const { name, purpose, debt, contributed: fields = {} } = registration;
 
       const kind = presets.find((preset) => {
         return preset.name === registration.preset;
       })?.namespace;
 
       if (contributed.has(name) || kind === undefined) {
-        if (purpose !== undefined || debt !== undefined) {
+        const stated = keys({ ...defined({ purpose, debt }), ...fields });
+
+        if (stated.length > 0) {
           throw new Error(
-            `environments.${name} states the purpose or debt of a top-level namespace, which it places none of: its preset "${registration.preset}" names no namespace kind or an environment named ${name} is contributed`,
+            `environments.${name} sets ${stated.join(", ")} for a top-level namespace, which it places none of: its preset "${registration.preset}" names no namespace kind or an environment named ${name} is contributed`,
           );
         }
 
@@ -257,6 +283,7 @@ async function readRegisteredPlacements(
           files: registration.files,
           purpose: await readStatement(config, name, "purpose", purpose),
           debt: await readStatement(config, name, "debt", debt),
+          contributed: await readContributedStatements(config, name, fields),
         }),
       );
     }),

@@ -30,6 +30,7 @@ interface ScopeTreeNamespace {
   readonly imports?: NamespaceInstance["imports"];
   readonly purpose?: string;
   readonly debt?: string;
+  readonly contributed?: NamespaceInstance["contributed"];
   readonly dirs: Directories;
 }
 
@@ -74,23 +75,26 @@ function createNamespaces(
   namespaces: readonly ScopeTreeRootNamespace[],
 ): readonly NamespaceInstance[] {
   return freeze(
-    namespaces.map(({ name, title, kind, imports, purpose, debt, dirs }) => {
-      const id = getNamespaceId(scope, name);
+    namespaces.map(
+      ({ name, title, kind, imports, purpose, debt, contributed, dirs }) => {
+        const id = getNamespaceId(scope, name);
 
-      return freeze(
-        defined({
-          id,
-          scope,
-          name,
-          title: title ?? `the ${id} namespace's files`,
-          kind,
-          imports,
-          purpose,
-          debt,
-          dirs,
-        }),
-      );
-    }),
+        return freeze(
+          defined({
+            id,
+            scope,
+            name,
+            title: title ?? `the ${id} namespace's files`,
+            kind,
+            imports,
+            purpose,
+            debt,
+            contributed,
+            dirs,
+          }),
+        );
+      },
+    ),
   );
 }
 

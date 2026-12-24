@@ -25,6 +25,7 @@ export { aliasesSchema } from "#project/environments/config/schemas/aliasesSchem
 export { binSchema } from "#project/environments/config/schemas/binSchema.ts";
 export { dataSchema } from "#project/environments/config/schemas/dataSchema.ts";
 export { defineSchema } from "#project/environments/config/schemas/defineSchema.ts";
+export { environmentRegistrationSchema } from "#project/environments/config/schemas/environmentRegistrationSchema.ts";
 export { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
 export { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
 export { executionSchema } from "#project/environments/config/schemas/executionSchema.ts";

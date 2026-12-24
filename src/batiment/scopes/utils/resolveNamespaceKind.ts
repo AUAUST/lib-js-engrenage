@@ -46,6 +46,7 @@ export function resolveNamespaceKind({
   const named = findMetafileField({
     metafiles,
     field: "kind",
+    read: ({ kind }) => kind,
     diagnostics,
   });
 

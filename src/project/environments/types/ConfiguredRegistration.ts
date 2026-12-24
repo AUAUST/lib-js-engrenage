@@ -1,4 +1,5 @@
 import type { EnvironmentRegistration } from "#batiment/environments";
+import type { ResolvedNamespaceFields } from "#batiment/scopes";
 import type { Execution } from "#project/environments/types/Execution.ts";
 
 /**
@@ -23,4 +24,9 @@ export interface ConfiguredRegistration extends EnvironmentRegistration {
    * The debt of the top-level namespace the registration places.
    */
   readonly debt?: string;
+  /**
+   * The fields extensions contribute to namespaces that the registration sets
+   * for the top-level namespace it places.
+   */
+  readonly contributed?: Partial<ResolvedNamespaceFields>;
 }

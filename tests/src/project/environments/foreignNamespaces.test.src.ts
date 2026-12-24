@@ -116,7 +116,7 @@ describe("foreign namespaces", { timeout: binaryTimeout }, () => {
     );
 
     await expect(config.resolve("scopes")).rejects.toThrow(
-      "environments.fonts states the purpose or debt of a top-level namespace",
+      "environments.fonts sets purpose for a top-level namespace",
     );
   });
 });

@@ -4,42 +4,39 @@ import { deepEquals } from "@auaust/toolkit/general";
 import { freeze } from "@auaust/toolkit/object";
 
 import type { StructureDiagnostic } from "#batiment/report";
-import type { DiscoveredNamespace } from "#batiment/scopes/types";
 import type { File } from "#types";
 
-type MetafileField = Exclude<keyof DiscoveredNamespace, "dir" | "file">;
+interface StatedField<Value> {
+  readonly value: Value;
+  readonly file: File;
+}
 
 /**
- * Finds the value a top-level namespace's `.namespace.json` files set for a
- * field: the first file setting it wins, and another setting a different value
- * is reported as a `metafile-field-conflict`.
+ * Finds the value `metafiles` set for the field `read` takes from each:
+ * the first one setting it wins, another differing is reported as a
+ * `metafile-field-conflict`.
  */
-export function findMetafileField<Field extends MetafileField>({
+export function findMetafileField<
+  Metafile extends { readonly file: File },
+  Value,
+>({
   metafiles,
   field,
+  read,
   diagnostics,
 }: {
-  metafiles: readonly Pick<DiscoveredNamespace, "file" | Field>[];
-  field: Field;
+  metafiles: readonly Metafile[];
+  field: string;
+  read(metafile: Metafile): Value | undefined;
   diagnostics: StructureDiagnostic[];
-}):
-  | {
-      readonly value: NonNullable<DiscoveredNamespace[Field]>;
-      readonly file: File;
-    }
-  | undefined {
-  let found:
-    | {
-        readonly value: NonNullable<DiscoveredNamespace[Field]>;
-        readonly file: File;
-      }
-    | undefined;
+}): StatedField<Value> | undefined {
+  let found: StatedField<Value> | undefined;
 
   for (const metafile of metafiles) {
     const { file } = metafile;
-    const value = metafile[field];
+    const value = read(metafile);
 
-    if (value == null) {
+    if (value === undefined) {
       continue;
     }
 

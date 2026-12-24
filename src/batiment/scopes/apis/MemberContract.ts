@@ -17,6 +17,13 @@ export interface MemberContract<Metadata, Fields> {
    */
   resolveDeclared(member: unknown, path: string): Partial<Fields>;
   /**
+   * Validates the contributed fields a member without options of batiment's own
+   * sets, refusing any other key, and resolves them; errors name `path`.
+   *
+   * @throws {Error} When `fields` breaks the contract.
+   */
+  resolveFields(fields: unknown, path: string): Partial<Fields>;
+  /**
    * Validates the content of the metafile at `path`, and resolves the contributed
    * fields it sets apart from its own options.
    *

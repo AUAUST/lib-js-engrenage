@@ -9,6 +9,7 @@ import { preferredSchema } from "#metalbrain/runtimes";
 import { buildToolNameSchema } from "#project/build";
 import { listBuiltinExtensions, type LoadedConfig } from "#project/config";
 import { tagDeclarationSchema } from "#project/docs";
+import { environmentRegistrationSchema } from "#project/environments";
 import { formatterNameSchema } from "#project/format";
 import { presetNameSchema } from "#project/presets";
 import { collectConfigInputs } from "#scripts/codegen/operations/collectConfigInputs.ts";
@@ -52,10 +53,14 @@ const namedTypes = new Map<unknown, string>([
   [tagDeclarationSchema, "TagDeclaration"],
 ]);
 
-const heritages = new Map<unknown, string>([
+const heritages = new Map<ConfigSchema, string>([
   [getCoreConfigSchema(roleSchema.schema), "RoleFieldInputs"],
   [getCoreConfigSchema(namespaceSchema.schema), "NamespaceFieldInputs"],
   [getCoreConfigSchema(domainSchema.schema), "DomainFieldInputs"],
+  [
+    getCoreConfigSchema(environmentRegistrationSchema.schema),
+    "NamespaceFieldInputs",
+  ],
 ]);
 
 function descriptionOf(schema: ConfigSchema): string | undefined {
@@ -74,7 +79,14 @@ export async function generateConfigTypes(
 
   const root = strictObject(sections);
   const named = new Set(namedTypes.keys());
-  const inputs = collectConfigInputs(modules, sections, root, named);
+
+  const inputs = collectConfigInputs(
+    modules,
+    sections,
+    root,
+    named,
+    heritages.keys(),
+  );
 
   const names = new Map(
     iterable.map([...inputs], ([core, { name }]) => [core, name] as const),
