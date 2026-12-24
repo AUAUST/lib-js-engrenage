@@ -9,7 +9,7 @@ The working branch: the main checkout's branch your skill commits to. An agent's
 ## Dispatch
 
 - Dispatch from the working branch's `HEAD`, its dispatch base, briefed as `Base: <dispatch base>`: at K = 1 in the main checkout, whatever else uses it; past it, each in the background with `isolation: "worktree"`.
-- Resume the same agent with an answer, its review's gaps, a gate's failing output or a conflict (§Committing work, step 3), at most twice per cause; instead of a third, dispatch a new agent to continue its work as a remainder (`dispatching.md`), or hold it (§Holding work) while it waits on a decision.
+- Resume the same agent with an answer, its review's gaps, a gate's failing output or a conflict (§Committing work, step 3), at most twice per cause; instead of a third, dispatch a new agent to continue its work as after a `Thoroughness stop:` (`dispatching.md`), or hold it (§Holding work) while it waits on a decision.
 - Complete an agent's work on its final report. Between agent events, end your turn or wait with the longest timeout; never poll.
 
 ## Committing work
@@ -27,7 +27,7 @@ The working branch: the main checkout's branch your skill commits to. An agent's
 
 ## Dropping work
 
-Hold work continuing a remainder first (§Holding work), so its predecessor's part is kept.
+Hold work continuing another agent's first (§Holding work), keeping that agent's part.
 
 1. Run `pnpm metalbrain <log> list` for each agent log and the backlog in the agent's checkout, on its hold branch when held, and keep the output.
 2. Return the main checkout to the working branch as it stood before the agent:

@@ -288,6 +288,9 @@ taps:
   - {id: FR-884402, at: 2026-12-24T15:21:23Z, note: same agents load loop refused again; agents load on 16 roles took over 120 s in one command}
   - {id: FR-fdcc37, at: 2026-12-24T15:38:57Z, note: "2026-12-24 writer session, three calls refused at once"}
   - {id: FR-98ed18, at: 2026-12-24T15:38:58Z, note: 2026-12-24 grep --include unquoted}
+  - {id: FR-34cbae, at: 2026-12-24T15:53:12Z, note: "same rejection for set -- ${=w}"}
+  - {id: FR-760dde, at: 2026-12-24T15:53:15Z, note: cd into data/metalbrain/skills kept as cwd broke a parallel call reading by relative path}
+  - {id: FR-98ed18, at: 2026-12-24T15:56:55Z, note: unquoted packages/*/src pathspec aborted a git diff}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
