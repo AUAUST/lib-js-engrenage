@@ -221,6 +221,7 @@ describe("structure origins", () => {
         roles: {
           enable: [],
         },
+        contributed: {},
         namespaces: {},
         domains: {
           feature: {

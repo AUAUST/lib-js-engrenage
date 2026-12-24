@@ -82,6 +82,52 @@
         }
       ],
       "description": "How the environment's generated root entry re-exports the domain's entry: as a `namespace` named after its package subpath, `flat`, its names spread among the root's, or both as a list.\n@default `namespace`"
+    },
+    "rules": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "enum": [
+              "off",
+              "warn",
+              "error",
+              0,
+              1,
+              2
+            ],
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          {
+            "type": "array",
+            "items": [
+              {
+                "enum": [
+                  "off",
+                  "warn",
+                  "error",
+                  0,
+                  1,
+                  2
+                ],
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "additionalItems": {}
+          }
+        ]
+      },
+      "description": "ESLint rules applied to every file the member holds, those of the namespaces and domains inside it included; they win over the rules of roles.\nEach value is a rule entry for a rule already registered; the innermost member setting a rule wins, rule by rule.\n@default none"
     }
   },
   "required": [],

@@ -13,7 +13,7 @@ export const referenceOptionsSection = declareSection({
     const option = referenceSchema.resolve(
       input,
       {
-        domainContract: await config.resolve("structure.domainContract"),
+        structureContract: await config.resolve("structure.contract"),
         reporter: config.context.reporter,
       },
       "reference",

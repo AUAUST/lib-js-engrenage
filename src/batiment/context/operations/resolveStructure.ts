@@ -3,7 +3,7 @@ import { freeze, record } from "@auaust/toolkit/object";
 
 import { freezeNamespace } from "#batiment/context/operations/freezeNamespace.ts";
 import { resolveNamespaceStructure } from "#batiment/context/operations/resolveNamespaceStructure.ts";
-import { getNamespaceId, type DomainContract } from "#batiment/scopes";
+import { getNamespaceId, type StructureContract } from "#batiment/scopes";
 import {
   listDirectoriesRootDiagnostics,
   listNamespaceDirectories,
@@ -35,7 +35,7 @@ async function resolveNamespace({
   scope,
   placements,
   addresses,
-  domainContract,
+  structureContract,
   namespace,
   classifyStray,
   tests,
@@ -44,7 +44,7 @@ async function resolveNamespace({
   scope: Directory;
   placements: EnvironmentPlacements;
   addresses: AddressResolver | undefined;
-  domainContract: DomainContract;
+  structureContract: StructureContract;
   namespace: DeclaredNamespace;
   classifyStray: ReturnType<typeof createStrayClassifier>;
   tests?: TestsContext;
@@ -218,7 +218,7 @@ async function resolveNamespace({
     roles,
     directoryRoles,
     defined,
-    domainContract,
+    structureContract,
     layout,
     classifyStray,
     ...object.defined({ tests }),
@@ -296,7 +296,7 @@ export async function resolveStructure({
   scope,
   placements,
   addresses,
-  domainContract,
+  structureContract,
   namespaces,
   classifyStray,
 }: {
@@ -304,7 +304,7 @@ export async function resolveStructure({
   scope: Directory;
   placements: EnvironmentPlacements;
   addresses: AddressResolver | undefined;
-  domainContract: DomainContract;
+  structureContract: StructureContract;
   namespaces: readonly DeclaredNamespace[];
   classifyStray: ReturnType<typeof createStrayClassifier>;
 }): Promise<ResolvedStructure> {
@@ -322,7 +322,7 @@ export async function resolveStructure({
         scope,
         placements,
         addresses,
-        domainContract,
+        structureContract,
         namespace,
         classifyStray,
       }),
@@ -346,7 +346,7 @@ export async function resolveStructure({
           scope,
           placements,
           addresses,
-          domainContract,
+          structureContract,
           namespace,
           classifyStray,
           tests: { mirror, namespaces: tests },

@@ -1,4 +1,7 @@
-import type { ResolvedDomainFields } from "#batiment/scopes";
+import type {
+  ResolvedDomainFields,
+  ResolvedNamespaceFields,
+} from "#batiment/scopes";
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
 import type { Directory } from "#types";
 
@@ -13,6 +16,7 @@ export interface DeclaredStructure {
         readonly purpose: string | undefined;
         readonly debt: string | undefined;
         readonly roles: { readonly enable: readonly string[] };
+        readonly contributed: Partial<ResolvedNamespaceFields>;
       }
     >
   >;

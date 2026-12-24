@@ -158,6 +158,7 @@ export function flattenStructure({
       purpose: namespace.purpose,
       debt: namespace.debt,
       roles: freeze({ enable: freeze(enable) }),
+      contributed: namespace.contributed,
     });
 
     visitChildren(path, namespace, option);

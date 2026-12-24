@@ -20,10 +20,7 @@ export function listDeclaredOptionPaths({
       return [];
     }
 
-    const { contributed = {}, ...own } = {
-      contributed: undefined,
-      ...node,
-    };
+    const { contributed, ...own } = node;
 
     const fields = entries({ ...own, ...contributed })
       .filter(([, value]) => value !== undefined)

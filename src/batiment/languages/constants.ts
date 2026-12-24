@@ -7,6 +7,7 @@ import {
   minLength,
   never,
   optional,
+  picklist,
   pipe,
   string,
   variant,
@@ -44,7 +45,7 @@ export const fieldEntry: StandardSchemaV1 = variant("member", [
   }),
   looseObject({
     name: string(),
-    member: literal("domain"),
+    member: picklist(["domain", "namespace"]),
     load: function_(),
     complete: optional(never("Only a role field takes `complete`")),
     print: optional(never("Only a role field takes `print`")),

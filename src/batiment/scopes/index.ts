@@ -45,5 +45,5 @@ export type * from "#batiment/scopes/apis";
 // @end
 
 // @barrel operations
-export { loadDomainContract } from "#batiment/scopes/operations/loadDomainContract.ts";
+export { loadStructureContract } from "#batiment/scopes/operations/loadStructureContract.ts";
 // @end

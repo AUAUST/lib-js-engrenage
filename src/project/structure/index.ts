@@ -29,7 +29,6 @@ export { listModuleExtensions } from "#project/structure/utils/listModuleExtensi
 export { aliasesSection } from "#project/structure/config/sections/aliasesSection.ts";
 export { aliasScopesSection } from "#project/structure/config/sections/aliasScopesSection.ts";
 export { contextSection } from "#project/structure/config/sections/contextSection.ts";
-export { domainContractSection } from "#project/structure/config/sections/domainContractSection.ts";
 export { effectsSection } from "#project/structure/config/sections/effectsSection.ts";
 export { entitiesSection } from "#project/structure/config/sections/entitiesSection.ts";
 export { entityScopesSection } from "#project/structure/config/sections/entityScopesSection.ts";
@@ -38,6 +37,7 @@ export { filesSection } from "#project/structure/config/sections/filesSection.ts
 export { importGrantsSection } from "#project/structure/config/sections/importGrantsSection.ts";
 export { importResolverSection } from "#project/structure/config/sections/importResolverSection.ts";
 export { sourceExportsSection } from "#project/structure/config/sections/sourceExportsSection.ts";
+export { structureContractSection } from "#project/structure/config/sections/structureContractSection.ts";
 export { structureOptionsSection } from "#project/structure/config/sections/structureOptionsSection.ts";
 export { structureSection } from "#project/structure/config/sections/structureSection.ts";
 // @end

@@ -1,0 +1,37 @@
+import type { GenericSchema } from "valibot";
+
+/**
+ * The contract of one kind of structure member: batiment's own options, `Metadata`
+ * in its metafile, and the fields extensions contribute to it.
+ */
+export interface MemberContract<Metadata, Fields> {
+  /**
+   * Validates the member's metafile, refusing any key no one declares.
+   */
+  readonly metadataSchema: GenericSchema<Metadata>;
+  /**
+   * Validates a member of the config, which errors name `path`, and resolves the
+   * contributed fields it sets.
+   *
+   * @throws {Error} When `member` breaks the contract.
+   */
+  resolveDeclared(member: unknown, path: string): Partial<Fields>;
+  /**
+   * Validates the content of the metafile at `path`, and resolves the contributed
+   * fields it sets apart from its own options.
+   *
+   * @throws {Error} When `content` breaks the contract.
+   */
+  resolveMetadata(
+    content: unknown,
+    path: string,
+  ): {
+    readonly declared: Metadata;
+    readonly contributed: Partial<Fields>;
+  };
+  /**
+   * Adds to `contributed` the default of each field it lacks, which
+   * errors name `path`.
+   */
+  complete(contributed: Partial<Fields>, path: string): Fields;
+}

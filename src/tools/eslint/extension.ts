@@ -7,14 +7,23 @@ import {
   packRulesFile,
 } from "#tools/eslint/constants";
 import type { Extension, FileLocation } from "#project/config";
-import type { RoleRules } from "#tools/eslint/types";
+import type { RoleRules, StructureRules } from "#tools/eslint/types";
+
+async function loadStructureRules() {
+  const {
+    structureRulesSchema,
+  } = await import("#tools/eslint/config/schemas/structureRulesSchema.ts");
+
+  return structureRulesSchema;
+}
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
  * Active when `eslint` is installed; owns the `eslint.conventions` and
  * `eslint.packs` slots, the suppressions file and the types of the rules packs
- * hold, contributes the `apis` role, the `rules` role field and its VS Code
- * integration, runs ESLint in the gate and refuses new suppressions from agents.
+ * hold, contributes the `apis` role, the `rules` field of roles, namespaces and
+ * domains and its VS Code integration, runs ESLint in the gate and refuses new
+ * suppressions from agents.
  */
 export default {
   name: "tools/eslint",
@@ -35,6 +44,16 @@ export default {
 
             return roleRulesSchema;
           },
+        },
+        {
+          name: "rules",
+          member: "namespace",
+          load: loadStructureRules,
+        },
+        {
+          name: "rules",
+          member: "domain",
+          load: loadStructureRules,
         },
       ],
     },
@@ -182,6 +201,32 @@ declare global {
        * @default none
        */
       rules: { input: RoleRules | undefined; value: RoleRules | undefined };
+    }
+
+    interface NamespaceFields {
+      /**
+       * ESLint rules applied to every file the namespace holds, the rules of its
+       * domains winning; each value is an entry of a registered rule.
+       *
+       * @default none
+       */
+      rules: {
+        input: StructureRules | undefined;
+        value: StructureRules | undefined;
+      };
+    }
+
+    interface DomainFields {
+      /**
+       * ESLint rules applied to every file of the domain and its sub-domains,
+       * whose own win; each value is an entry of a registered rule.
+       *
+       * @default none
+       */
+      rules: {
+        input: StructureRules | undefined;
+        value: StructureRules | undefined;
+      };
     }
   }
 }

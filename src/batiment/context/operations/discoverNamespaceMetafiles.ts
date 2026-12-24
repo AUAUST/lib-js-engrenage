@@ -4,19 +4,17 @@ import { defined, freeze } from "@auaust/toolkit/object";
 
 import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
 import { filesIn, type ReadableFilesystem } from "#batiment/files";
-import {
-  namespaceMetadataSchema,
-  type DiscoveredNamespace,
-} from "#batiment/scopes";
 import { namespaceMetadataFile } from "#batiment/scopes/constants";
 import type { StructureDiagnostic } from "#batiment/report";
+import type { DiscoveredNamespace, StructureContract } from "#batiment/scopes";
 import type { Directories, File, Globs } from "#types";
 
 async function readNamespace(
   filesystem: ReadableFilesystem,
   file: File,
+  { metadataSchema }: StructureContract["namespace"],
 ): Promise<DiscoveredNamespace | StructureDiagnostic> {
-  const read = await readMetafile(filesystem, file, namespaceMetadataSchema);
+  const read = await readMetafile(filesystem, file, metadataSchema);
 
   if ("diagnostic" in read) {
     return read.diagnostic;
@@ -34,17 +32,19 @@ async function readNamespace(
 }
 
 /**
- * Discovers the `.namespace.json` metafiles of the top-level namespaces
- * placed on `dirs`.
+ * Discovers the `.namespace.json` metafiles of the top-level namespaces placed
+ * on `dirs`, validated by `contract`.
  */
 export async function discoverNamespaceMetafiles({
   filesystem,
   ignored,
   dirs,
+  contract,
 }: {
   filesystem: ReadableFilesystem;
   ignored: Globs;
   dirs: Directories;
+  contract: StructureContract["namespace"];
 }): Promise<{
   readonly namespaces: readonly DiscoveredNamespace[];
   readonly diagnostics: readonly StructureDiagnostic[];
@@ -57,7 +57,7 @@ export async function discoverNamespaceMetafiles({
   const diagnostics: StructureDiagnostic[] = [];
 
   for (const result of await Promise.all(
-    files.map((file) => readNamespace(filesystem, file)),
+    files.map((file) => readNamespace(filesystem, file, contract)),
   )) {
     if ("code" in result) {
       diagnostics.push(result);

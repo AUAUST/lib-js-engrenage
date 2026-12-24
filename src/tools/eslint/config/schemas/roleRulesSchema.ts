@@ -1,36 +1,8 @@
-import {
-  custom,
-  is,
-  picklist,
-  record,
-  string,
-  tupleWithRest,
-  union,
-  unknown,
-  type InferInput,
-} from "valibot";
-
 import { declare } from "#foundation/options";
+import { createRuleEntriesSchema } from "#tools/eslint/utils/createRuleEntriesSchema.ts";
 
-const severitySchema = picklist(["off", "warn", "error", 0, 1, 2]);
-
-const ruleEntrySchema = union([
-  severitySchema,
-  tupleWithRest([severitySchema], unknown()),
-]);
-
-type RuleEntry = InferInput<typeof ruleEntrySchema>;
-
-function isRuleEntry(value: unknown): value is RuleEntry {
-  return is(ruleEntrySchema, value);
-}
-
-const ruleEntriesSchema = record(
-  string(),
-  custom<RuleEntry>(
-    isRuleEntry,
-    "Expected a rule entry; give a role rule module to the lint config's `roleRules` option, keyed by role name",
-  ),
+const ruleEntriesSchema = createRuleEntriesSchema(
+  "Expected a rule entry; give a role rule module to the lint config's `roleRules` option, keyed by role name",
 );
 
 export const roleRulesSchema = declare(ruleEntriesSchema, {

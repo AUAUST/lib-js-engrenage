@@ -55,9 +55,9 @@ function withoutAddresses(port: ContextPort): ContextPort {
   return {
     ...port,
     async scope(dir) {
-      const { domainContract, namespaces } = await port.scope(dir);
+      const { namespaces } = await port.scope(dir);
 
-      return { domainContract, namespaces };
+      return { namespaces };
     },
   };
 }

@@ -101,6 +101,52 @@
       ],
       "additionalProperties": false,
       "description": "Scoped roles the namespace enables. In a directory of a namespace spanning several, the only place that directory's roles are enabled."
+    },
+    "rules": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "enum": [
+              "off",
+              "warn",
+              "error",
+              0,
+              1,
+              2
+            ],
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          {
+            "type": "array",
+            "items": [
+              {
+                "enum": [
+                  "off",
+                  "warn",
+                  "error",
+                  0,
+                  1,
+                  2
+                ],
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "additionalItems": {}
+          }
+        ]
+      },
+      "description": "ESLint rules applied to every file the member holds, those of the namespaces and domains inside it included; they win over the rules of roles.\nEach value is a rule entry for a rule already registered; the innermost member setting a rule wins, rule by rule.\n@default none"
     }
   },
   "required": [],

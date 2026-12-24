@@ -1,5 +1,4 @@
 import type { NamespaceDeclarations } from "#batiment/context/types/NamespaceDeclarations.ts";
-import type { DomainContract } from "#batiment/scopes";
 import type { AddressResolver } from "#batiment/structure";
 
 export interface ScopeDeclarations {
@@ -8,6 +7,5 @@ export interface ScopeDeclarations {
    * they have none.
    */
   readonly addresses?: AddressResolver;
-  readonly domainContract: DomainContract;
   readonly namespaces: readonly NamespaceDeclarations[];
 }

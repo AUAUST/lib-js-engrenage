@@ -17,12 +17,12 @@ import {
   type Declaration,
 } from "#foundation/options";
 import type {
-  DomainContext,
   DomainDeclaration,
   NamespaceDeclaration,
+  NodeContext,
 } from "#batiment/scopes/types";
 
-type NodeDeclaration<Output> = Declaration<unknown, Output, DomainContext>;
+type NodeDeclaration<Output> = Declaration<unknown, Output, NodeContext>;
 
 function declareChildren() {
   return {
@@ -95,7 +95,7 @@ const domainFields = freeze({
 });
 
 // @debt the root `structure` needs the optionality, so child records also accept `undefined` values, resolved as empty namespaces
-const namespaceNode = declareObject(
+const declaredNamespace = declareObject(
   {
     ...namespaceFields,
     roles: declareObject(
@@ -116,6 +116,7 @@ const namespaceNode = declareObject(
     ...declareChildren(),
   },
   {
+    loose: true,
     description: [
       "A grouping directory: no index and no roles, it holds domains and namespaces and orders them with `layers`.",
       "An environment's `structure` is its root namespace, the environment directory itself.",
@@ -128,6 +129,27 @@ const namespaceNode = declareObject(
     },
   },
 );
+
+/**
+ * A namespace, whose schema accepts any key: the namespace contract, which knows
+ * the contributed fields, refuses the undeclared ones as each namespace resolves.
+ */
+const namespaceNode = freeze({
+  ...declaredNamespace,
+  resolve(
+    input: unknown,
+    context: NodeContext,
+    path: string,
+  ): NamespaceDeclaration {
+    return freeze({
+      contributed: context.structureContract.namespace.resolveDeclared(
+        input ?? {},
+        path,
+      ),
+      ...declaredNamespace.resolve(input, context, path),
+    });
+  },
+});
 
 const declaredDomain = declareObject(
   {
@@ -147,11 +169,14 @@ const domainNode = freeze({
   ...declaredDomain,
   resolve(
     input: unknown,
-    context: DomainContext,
+    context: NodeContext,
     path: string,
   ): DomainDeclaration {
     return freeze({
-      contributed: context.domainContract.resolveDeclared(input, path),
+      contributed: context.structureContract.domain.resolveDeclared(
+        input,
+        path,
+      ),
       ...declaredDomain.resolve(input, context, path),
     });
   },

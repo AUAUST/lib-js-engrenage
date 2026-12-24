@@ -2498,3 +2498,8 @@ entries:
     tried: removing @effectful from bin/metalbrain/index.ts, linting only the edited files
     stopped: the gate failed in tests/helpers, which may call only ranked functions; restored the tag
     created: 2026-12-24T04:37:58Z
+  - id: FR-21fb5f
+    subject: metafile validated in two places
+    tried: extending the namespace metafile schema only where the structure walk reads it
+    stopped: discovery validates .namespace.json too (discoverNamespaceMetafiles.ts), so the contract moved to the root facts
+    created: 2026-12-24T05:40:35Z

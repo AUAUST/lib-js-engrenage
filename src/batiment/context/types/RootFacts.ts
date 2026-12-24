@@ -2,6 +2,7 @@ import type { ExtraWorkspaces } from "#batiment/context/types/ExtraWorkspaces.ts
 import type { ScopeRegistry } from "#batiment/context/types/ScopeRegistry.ts";
 import type { WorkspaceExpectation } from "#batiment/context/types/WorkspaceExpectation.ts";
 import type { LanguageRegistry } from "#batiment/languages";
+import type { StructureContract } from "#batiment/scopes";
 import type { Globs } from "#types";
 
 export interface RootFacts extends ScopeRegistry {
@@ -17,4 +18,8 @@ export interface RootFacts extends ScopeRegistry {
    * among them.
    */
   readonly languages: LanguageRegistry;
+  /**
+   * What every scope's namespaces and domains may set.
+   */
+  readonly structureContract: StructureContract;
 }

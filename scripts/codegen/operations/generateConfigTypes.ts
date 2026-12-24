@@ -4,7 +4,7 @@ import { iterable } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 
 import { roleGlobsSchema, roleSchema } from "#batiment/roles";
-import { domainSchema } from "#batiment/scopes";
+import { domainSchema, namespaceSchema } from "#batiment/scopes";
 import { preferredSchema } from "#metalbrain/runtimes";
 import { buildToolNameSchema } from "#project/build";
 import { listBuiltinExtensions, type LoadedConfig } from "#project/config";
@@ -35,6 +35,7 @@ const externalTypes = new Map<string, TypeSource>([
   ["ManagedListOption", { domain: "foundation/options", specifier: undefined }],
   ["GlobalsFactory", { domain: "project/environments", specifier: undefined }],
   ["ExtensionsOption", { domain: "project/config", specifier: undefined }],
+  ["NamespaceFieldInputs", { domain: "batiment/scopes", specifier: undefined }],
   ["DomainFieldInputs", { domain: "batiment/scopes", specifier: undefined }],
   ["RoleFieldInputs", { domain: "batiment/roles", specifier: undefined }],
   ["TagDeclaration", { domain: "project/docs", specifier: undefined }],
@@ -53,6 +54,7 @@ const namedTypes = new Map<unknown, string>([
 
 const heritages = new Map<unknown, string>([
   [getCoreConfigSchema(roleSchema.schema), "RoleFieldInputs"],
+  [getCoreConfigSchema(namespaceSchema.schema), "NamespaceFieldInputs"],
   [getCoreConfigSchema(domainSchema.schema), "DomainFieldInputs"],
 ]);
 

@@ -14,7 +14,7 @@ export const binOptionsSection = declareSection({
       {
         ...(await readLayoutContext(config)),
         roleContract: await config.resolve("roles.contract"),
-        domainContract: await config.resolve("structure.domainContract"),
+        structureContract: await config.resolve("structure.contract"),
         reporter: config.context.reporter,
       },
       "bin",

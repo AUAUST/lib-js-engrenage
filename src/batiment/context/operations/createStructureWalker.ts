@@ -5,6 +5,7 @@ import { defined, freeze, getOwn } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
 import { listStructureDirectories } from "#batiment/context/operations/listStructureDirectories.ts";
+import { describeNamespace } from "#batiment/context/utils/describeNamespace.ts";
 import {
   extendRoleLocation,
   getStructureLayer,
@@ -22,6 +23,7 @@ import type {
 } from "#batiment/context/apis";
 import type { ReadableFilesystem } from "#batiment/files";
 import type { ResolvedRoles, RoleLocation } from "#batiment/roles";
+import type { StructureContract } from "#batiment/scopes";
 import type { Directories, Directory, File } from "#types";
 
 const namespaceRoot = ".";
@@ -35,6 +37,7 @@ export function createStructureWalker({
   rolesIn,
   roleResolver,
   domainResolver,
+  structureContract,
   classifyMirror,
   listStrays,
   stops,
@@ -47,6 +50,7 @@ export function createStructureWalker({
   rolesIn: Map<Directory, ResolvedRoles>;
   roleResolver: StructureRoleResolver;
   domainResolver: StructureDomainResolver;
+  structureContract: StructureContract;
   classifyMirror: ReturnType<typeof createMirrorClassifier> | undefined;
   listStrays(
     assigned: readonly (readonly [File, string | undefined])[],
@@ -187,13 +191,7 @@ export function createStructureWalker({
         "namespace",
         namespace.source,
         {
-          ...defined({
-            layers: namespace.layers,
-            relation: namespace.relation,
-            childKind: namespace.children,
-            purpose: namespace.purpose,
-            debt: namespace.debt,
-          }),
+          ...describeNamespace(namespace, structureContract.namespace, path),
           ...(await straysOf(path, scopes)),
         },
         {

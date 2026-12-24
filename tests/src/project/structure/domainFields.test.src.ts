@@ -81,7 +81,7 @@ async function readDomains(options: Parameters<typeof createConfig>[0]) {
   };
 }
 
-describe("fields extensions add to domains", () => {
+describe("fields extensions add to domains and namespaces", () => {
   test("a field of the config applies to its domain, a sub-domain keeping the default", async () => {
     const { audiences, errors } = await readDomains({
       src: {
@@ -185,7 +185,7 @@ describe("fields extensions add to domains", () => {
   test("a field batiment declares is refused, naming the field and extension", async () => {
     const config = createConfig({ fields: [createField("domain", "purpose")] });
 
-    await expect(config.resolve("structure.domainContract")).rejects.toThrow(
+    await expect(config.resolve("structure.contract")).rejects.toThrow(
       'audiences contributes the domain field "purpose", which batiment declares',
     );
   });
@@ -226,4 +226,54 @@ describe("fields extensions add to domains", () => {
     expect(audiences["src/feature"]).toBe("staff");
     expect(src?.roles).toHaveProperty("pages.audience", "partners");
   });
+
+  test("a namespace takes the fields contributed to namespaces, its metafile winning, a domain it holds taking none", async () => {
+    const { src } = await createConfig({
+      fields: [createField("namespace")],
+      src: {
+        structure: {
+          audience: "staff",
+          namespaces: {
+            group: { audience: "staff" },
+          },
+        },
+      },
+      files: {
+        "src/group/.namespace.json": '{ "audience": "partners" }',
+        "src/group/member/index.ts": "",
+      },
+    }).resolve("structure");
+
+    const audiences = (
+      src === undefined ? [] : collectStructureNodes(src.root)
+    ).map((node) => {
+      return [
+        node.path,
+        Reflect.get(node.contributed ?? {}, "audience") as unknown,
+      ];
+    });
+
+    expect(Object.fromEntries(audiences)).toMatchObject({
+      ".": "staff",
+      "src/group": "partners",
+      "src/group/member": undefined,
+    });
+  });
+
+  test.each(["src/.namespace.json", "src/group/.namespace.json"])(
+    "the metafile %s setting a field no extension contributes is reported",
+    async (file) => {
+      const { errors } = await readDomains({
+        fields: [createField("namespace")],
+        files: { [file]: '{ "audiense": "staff" }' },
+      });
+
+      expect(errors).toContainEqual(
+        expect.objectContaining({
+          code: "invalid-metafile",
+          message: expect.stringContaining("audiense") as unknown,
+        }),
+      );
+    },
+  );
 });

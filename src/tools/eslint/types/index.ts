@@ -32,4 +32,5 @@ export type * from "#tools/eslint/types/ScopeReferences.ts";
 export type * from "#tools/eslint/types/ScopeSources.ts";
 export type * from "#tools/eslint/types/SelectedConvention.ts";
 export type * from "#tools/eslint/types/SourceComment.ts";
+export type * from "#tools/eslint/types/StructureRules.ts";
 export type * from "#tools/eslint/types/SurfaceReach.ts";

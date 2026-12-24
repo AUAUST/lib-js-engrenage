@@ -7,7 +7,7 @@ import type { Extension } from "#project/config";
 
 /**
  * Owns the `layouts` slot and the `structure`, `structure.options`,
- * `structure.context`, `structure.domainContract`, `aliases`, `aliases.scopes`,
+ * `structure.context`, `structure.contract`, `aliases`, `aliases.scopes`,
  * `effects`, `entities`, `entities.scopes`, `environmentRoles`, `files`,
  * `importGrants`, `importResolver` and `src.exports` config keys. Contributes the
  * structure section and rule, the project map's descriptions, the agents-only
@@ -51,14 +51,14 @@ export default {
           return contextSection;
         },
       },
-      "structure.domainContract": {
+      "structure.contract": {
         scope: "project",
         async load() {
           const {
-            domainContractSection,
-          } = await import("#project/structure/config/sections/domainContractSection.ts");
+            structureContractSection,
+          } = await import("#project/structure/config/sections/structureContractSection.ts");
 
-          return domainContractSection;
+          return structureContractSection;
         },
       },
       "aliases": {

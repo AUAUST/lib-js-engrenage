@@ -2,13 +2,14 @@
 
 import type { RoleInput } from "#batiment/roles";
 import type { DomainInput } from "#batiment/scopes/types/DomainInput.ts";
+import type { NamespaceFieldInputs } from "#batiment/scopes/types/NamespaceFieldInputs.ts";
 
 /**
  * A grouping directory: no index and no roles, it holds domains and namespaces and orders them with `layers`.
  * An environment's `structure` is its root namespace, the environment directory itself.
  * @default an empty namespace, so the tree is inferred
  */
-export interface NamespaceInput {
+export interface NamespaceInput extends NamespaceFieldInputs {
   /**
    * Order of the namespace's children, lowest first, with `*` for every child not listed. Unset, the children are unordered peers.
    * @default none

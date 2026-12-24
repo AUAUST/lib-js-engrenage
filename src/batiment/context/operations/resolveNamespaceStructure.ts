@@ -8,6 +8,7 @@ import { createStructureDomainResolver } from "#batiment/context/factories/creat
 import { createStructureRoleResolver } from "#batiment/context/factories/createStructureRoleResolver.ts";
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
 import { createStructureWalker } from "#batiment/context/operations/createStructureWalker.ts";
+import { describeNamespace } from "#batiment/context/utils/describeNamespace.ts";
 import {
   listForeignPlacements,
   type EnvironmentPlacements,
@@ -19,7 +20,7 @@ import {
   type ResolvedRoles,
   type RoleRegistry,
 } from "#batiment/roles";
-import { getNamespaceId, type DomainContract } from "#batiment/scopes";
+import { getNamespaceId, type StructureContract } from "#batiment/scopes";
 import {
   collectStructureNodes,
   createMirrorClassifier,
@@ -60,22 +61,6 @@ function dropCollects(
   });
 }
 
-type NamespaceDeclaration = StructureOptions["namespaces"][string];
-
-function describeNamespace(
-  declaration: NamespaceDeclaration | undefined,
-): Partial<StructureNode> {
-  return {
-    ...object.defined({ layers: declaration?.layers }),
-    ...(declaration === undefined ? {} : { relation: declaration.relation }),
-    ...object.defined({
-      childKind: declaration?.children,
-      purpose: declaration?.purpose,
-      debt: declaration?.debt,
-    }),
-  };
-}
-
 export async function resolveNamespaceStructure({
   name,
   filesystem,
@@ -89,7 +74,7 @@ export async function resolveNamespaceStructure({
   defined,
   tests,
   layout,
-  domainContract,
+  structureContract,
   classifyStray,
 }: {
   name: string;
@@ -103,7 +88,7 @@ export async function resolveNamespaceStructure({
     readonly options: StructureOptions;
     readonly qualified: boolean;
   }[];
-  domainContract: DomainContract;
+  structureContract: StructureContract;
   roles?: NamespaceRoles | undefined;
   directoryRoles: ReadonlyMap<Directory, NamespaceRoles>;
   defined?: RoleRegistry;
@@ -191,7 +176,7 @@ export async function resolveNamespaceStructure({
           options: directoryOptions,
           group,
           entryFile,
-          domainContract,
+          structureContract,
           rolesFor: directoryRolesFor,
           listStrays,
           report,
@@ -208,6 +193,7 @@ export async function resolveNamespaceStructure({
           rolesIn,
           roleResolver: directoryRoleResolver,
           domainResolver,
+          structureContract,
           classifyMirror,
           listStrays,
           stops: [
@@ -285,7 +271,11 @@ export async function resolveNamespaceStructure({
     kind: "namespace",
     source: rootDeclaration?.source ?? "inferred",
     ...(group ? { group: true as const } : {}),
-    ...describeNamespace(rootDeclaration),
+    ...describeNamespace(
+      rootDeclaration,
+      structureContract.namespace,
+      namespaceRoot,
+    ),
     ...(keys(rootRoleFiles).length === 0 ? {} : { roleFiles: rootRoleFiles }),
     ...(rootStrays.length === 0 ? {} : { strays: rootStrays }),
     children: spansDirectories
@@ -304,7 +294,11 @@ export async function resolveNamespaceStructure({
             source: each.declaration?.source ?? "inferred",
             ...object.defined({ layer }),
             ...(each.qualified ? { qualified: true as const } : {}),
-            ...describeNamespace(each.declaration),
+            ...describeNamespace(
+              each.declaration,
+              structureContract.namespace,
+              each.directory,
+            ),
             ...(keys(each.roleFiles).length === 0
               ? {}
               : { roleFiles: each.roleFiles }),

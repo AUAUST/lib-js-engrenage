@@ -3,7 +3,7 @@ import { configs as typescriptConfigs } from "typescript-eslint";
 
 import { isArray } from "@auaust/toolkit";
 import { assemble, flatMap, map } from "@auaust/toolkit/array";
-import { entries, record } from "@auaust/toolkit/object";
+import { entries, getOwn, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { filesIn, withExtensions } from "#foundation/filesystem";
@@ -19,6 +19,7 @@ import { selectConventions } from "#tools/eslint/operations/selectConventions.ts
 import { createImportPresets } from "#tools/eslint/utils/createImportPresets.ts";
 import { createPlugins } from "#tools/eslint/utils/createPlugins.ts";
 import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
+import { createStructureRules } from "#tools/eslint/utils/createStructureRules.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
 import { typescript } from "#tools/typescript/constants";
 import type { ConfigContext, LoadedConfig } from "#project/config";
@@ -80,9 +81,10 @@ function confine(
 
 /**
  * Builds the ESLint config objects of one scope from its own config: its plugin
- * rules, recommended rules, import presets, selected conventions, packs and
- * role rules, confined to its directory and leaving out the `nested` scopes'
- * directories. Rules resolve paths against `context`, the project root's.
+ * rules, recommended rules, import presets, selected conventions, packs, role
+ * rules and those of namespaces and domains, confined to its directory and
+ * leaving out the `nested` scopes' directories. Rules resolve paths against
+ * `context`, the project root's.
  *
  * @throws {Error} A convention category or name in `settings` is unknown, or
  * no extension contributes a language an environment selects, or a contributed
@@ -121,6 +123,7 @@ export async function createScopeRules({
     structure,
     entities,
     resolveImport,
+    tree,
   ] = await Promise.all([
     resolveScopeSources(config),
     config.resolve("traits"),
@@ -128,6 +131,7 @@ export async function createScopeRules({
     config.resolve("structure"),
     config.resolve("entities"),
     config.resolve("importResolver"),
+    config.resolve("scopes"),
   ]);
 
   const selected = selectConventions({
@@ -207,8 +211,18 @@ export async function createScopeRules({
     registered,
   });
 
+  const placed = flatMap(
+    getOwn(tree.scopes, config.context.scopeDir)?.namespaces ?? [],
+    ({ dirs }) => dirs,
+  );
+
   return confine(
-    [...engrenageConfigs, ...packs, ...roleRules.configs],
+    [
+      ...engrenageConfigs,
+      ...packs,
+      ...roleRules.configs,
+      ...createStructureRules(structure, placed),
+    ],
     config.context.scopeDir,
     nested,
   );

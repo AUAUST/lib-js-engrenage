@@ -20,7 +20,7 @@ import type {
   StructureDiagnosticCode,
 } from "#batiment/report";
 import type { ResolvedRoles } from "#batiment/roles";
-import type { DomainContract } from "#batiment/scopes";
+import type { StructureContract } from "#batiment/scopes";
 import type { Directory, File } from "#types";
 
 type DomainDeclaration = StructureOptions["domains"][string];
@@ -31,7 +31,7 @@ export function createStructureDomainResolver({
   options,
   group,
   entryFile,
-  domainContract,
+  structureContract,
   rolesFor,
   listStrays,
   report,
@@ -41,7 +41,7 @@ export function createStructureDomainResolver({
   options: StructureOptions;
   group: boolean;
   entryFile: File | undefined;
-  domainContract: DomainContract;
+  structureContract: StructureContract;
   rolesFor(scopes: readonly string[]): ResolvedRoles;
   listStrays(
     assigned: readonly (readonly [File, string | undefined])[],
@@ -191,7 +191,10 @@ export function createStructureDomainResolver({
       ...cardinality,
       ...(keys(roleFiles).length === 0 ? {} : { roleFiles }),
       public: isPublic,
-      contributed: domainContract.complete(metadata.contributed ?? {}, path),
+      contributed: structureContract.domain.complete(
+        metadata.contributed ?? {},
+        path,
+      ),
       ...defined({
         collects: metadata.collects,
       }),

@@ -581,3 +581,11 @@ entries:
     facts:
       - "valibot reads object entries with `key in input`, so an unset `constructor` validates as a function. Source: `safeParse` run, 2026-12-23."
     created: 2026-12-23T16:26:13Z
+  - id: BL-e4ac8c
+    title: Rules and other fields set in the `.namespace.json` of an unstructured environment are dropped silently
+    sites:
+      - src/batiment/context/operations/discoverNamespaceMetafiles.ts
+      - src/batiment/context/operations/resolveStructure.ts
+    why: Without `structure`, only its kind, imports, purpose and debt are read, so lint never sees its `rules` (#1352, read in the code).
+    want: Contributed fields apply there, or setting one is reported.
+    created: 2026-12-24T05:40:32Z

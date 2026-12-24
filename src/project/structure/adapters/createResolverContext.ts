@@ -296,11 +296,18 @@ async function readScopeRegistry(
  */
 export function createResolverContext(config: ConfigResolver): ContextPort {
   async function root(): Promise<RootFacts> {
-    const [ignored, registry, workspaces, { extra }] = await Promise.all([
+    const [
+      ignored,
+      registry,
+      workspaces,
+      { extra },
+      structureContract,
+    ] = await Promise.all([
       readIgnoredGlobs(config),
       readScopeRegistry(config),
       readWorkspaceExpectations(config),
       config.resolve("workspaces.options"),
+      config.resolve("structure.contract"),
     ]);
 
     return freeze({
@@ -309,6 +316,7 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
       workspaces: freeze(workspaces),
       extraWorkspaces: extra,
       languages: config.context.languages,
+      structureContract,
     });
   }
 
@@ -327,13 +335,11 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
       entries,
       namespaces,
       { internals },
-      domainContract,
       { published },
     ] = await Promise.all([
       listEnvironmentEntries(scoped),
       readScopeNamespaces(scoped),
       scoped.resolve("structure.options"),
-      scoped.resolve("structure.domainContract"),
       scoped.resolve("traits"),
     ]);
 
@@ -347,7 +353,6 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
 
     return freeze({
       addresses: createPackageAddressResolver({ internals }),
-      domainContract,
       namespaces: freeze(
         await Promise.all(
           structured.map(({ entry }) => {

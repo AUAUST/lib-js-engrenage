@@ -166,6 +166,15 @@ export function mergeStructureMetadata({
       return located.value;
     }
 
+    function pickContributed(existing: object | undefined) {
+      return freeze({
+        ...existing,
+        ...mapValues(contributed, (located, field) => {
+          return pick(field, existing && getOwn(existing, field), located);
+        }),
+      });
+    }
+
     const other = kind === "namespace" ? "domain" : "namespace";
 
     const conflicting = kind === "namespace"
@@ -217,6 +226,7 @@ export function mergeStructureMetadata({
           pick("roles", existing?.roles, fields.roles) ??
           freeze({ enable: freeze([]) })
         ),
+        contributed: pickContributed(existing?.contributed),
         source: existing?.source ?? "metadata",
       });
 
@@ -235,16 +245,7 @@ export function mergeStructureMetadata({
         fields.publicRoles,
       ),
       public: pick("public", existing?.public, fields.public),
-      contributed: freeze({
-        ...existing?.contributed,
-        ...mapValues(contributed, (located, field) => {
-          return pick(
-            field,
-            existing && getOwn(existing.contributed, field),
-            located,
-          );
-        }),
-      }),
+      contributed: pickContributed(existing?.contributed),
       source: existing?.source ?? "metadata",
       sources: freeze({
         ...existing?.sources,

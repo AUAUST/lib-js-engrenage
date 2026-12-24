@@ -3,7 +3,11 @@ import type { ExpectedWorkspaces } from "#batiment/context/types/ExpectedWorkspa
 import type { NamespaceDiscovery } from "#batiment/context/types/NamespaceDiscovery.ts";
 import type { LanguageRegistry } from "#batiment/languages";
 import type { StructureDiagnostic } from "#batiment/report";
-import type { DiscoveredWorkspace, ScopeTree } from "#batiment/scopes";
+import type {
+  DiscoveredWorkspace,
+  ScopeTree,
+  StructureContract,
+} from "#batiment/scopes";
 import type { Directory, Globs } from "#types";
 
 export interface ContextDiscovery {
@@ -23,4 +27,8 @@ export interface ContextDiscovery {
    * The registered languages, as the root facts give them.
    */
   readonly languages: LanguageRegistry;
+  /**
+   * The contracts of namespaces and domains, as the root facts give them.
+   */
+  readonly structureContract: StructureContract;
 }

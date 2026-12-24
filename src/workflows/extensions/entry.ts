@@ -71,6 +71,7 @@ export type {
   StructureRelation,
   StructureReport,
   StructureRole,
+  StructureRules,
   StructureSource,
   SyncDone,
   SyncFlags,

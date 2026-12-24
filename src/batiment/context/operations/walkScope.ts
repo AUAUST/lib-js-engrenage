@@ -52,7 +52,7 @@ export async function walkScope({
               namespace: getNamespaceId(dir, name),
               filesystem: unignored,
               dirs,
-              domainContract: declarations.domainContract,
+              structureContract: discovery.structureContract,
             });
 
         return {
@@ -70,7 +70,7 @@ export async function walkScope({
     scope: dir,
     placements: discovery.environments.placements,
     addresses: declarations.addresses,
-    domainContract: declarations.domainContract,
+    structureContract: discovery.structureContract,
     namespaces,
     classifyStray: createStrayClassifier({
       scope: dir,

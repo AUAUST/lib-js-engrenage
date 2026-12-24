@@ -35,8 +35,8 @@ const plugins: Readonly<Record<string, Plugin>> = {
  * Builds engrenage's ESLint config objects for a loaded config: ignores and
  * `package.json` rules, `repository` required only under an `origin` remote,
  * then each scope's recommended rules, import presets, selected conventions,
- * packs and role rules from its own config, confined to its files; each group is
- * switched off by its option.
+ * packs, and role, namespace and domain rules from its own config, confined to
+ * its files; options switch groups off.
  *
  * @throws {Error} An option is invalid, a convention category or name is unknown,
  * a contributed plugin breaks the pack convention or claims a held prefix, or no

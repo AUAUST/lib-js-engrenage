@@ -15,7 +15,7 @@ export const testsOptionsSection = declareSection({
       {
         published,
         roleContract: await config.resolve("roles.contract"),
-        domainContract: await config.resolve("structure.domainContract"),
+        structureContract: await config.resolve("structure.contract"),
         reporter: config.context.reporter,
       },
       "tests",

@@ -77,7 +77,7 @@ export type {
 } from "#project/package";
 export type { Prompter, Step, StepContext } from "#project/steps";
 export type { SyncDone, SyncFlags, SyncRun, SyncTarget } from "#project/sync";
-export type { RoleRules } from "#tools/eslint";
+export type { RoleRules, StructureRules } from "#tools/eslint";
 export type { IgnoredFilesResolver, PerFileIgnoreEntry } from "#tools/ruff";
 export type {
   BarrelExport,

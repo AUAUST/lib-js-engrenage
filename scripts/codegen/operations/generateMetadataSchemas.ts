@@ -4,10 +4,7 @@ import { optional, strictObject, type GenericSchema } from "valibot";
 import { keys, mapValues, omit } from "@auaust/toolkit/object";
 
 import { environmentMetadataSchema } from "#batiment/environments";
-import {
-  namespaceMetadataSchema,
-  workspaceMetadataSchema,
-} from "#batiment/scopes";
+import { workspaceMetadataSchema } from "#batiment/scopes";
 import { createProjectConfig, type LoadedConfig } from "#project/config";
 import { workspaceSchema } from "#project/workspaces";
 
@@ -36,11 +33,11 @@ export async function generateMetadataSchemas(
     reporter,
   });
 
-  const domainContract = await shipped.resolve("structure.domainContract");
+  const { namespace, domain } = await shipped.resolve("structure.contract");
 
   const schemas = [
-    ["data/schemas/namespace.schema.json", namespaceMetadataSchema],
-    ["data/schemas/domain.schema.json", domainContract.metadataSchema],
+    ["data/schemas/namespace.schema.json", namespace.metadataSchema],
+    ["data/schemas/domain.schema.json", domain.metadataSchema],
     ["data/schemas/environment.schema.json", environmentMetadataSchema],
     ["data/schemas/workspace.schema.json", createWorkspaceFileSchema()],
   ] as const;

@@ -202,6 +202,7 @@ export async function discoverContext(
   const namespaceMetafiles = await discoverNamespaceMetafiles({
     filesystem,
     ignored,
+    contract: root.structureContract.namespace,
     dirs: flatMap(placed, ({ namespaces }) => {
       return flatMap(namespaces, ({ discovery }) => discovery.dirs);
     }),
@@ -361,5 +362,6 @@ export async function discoverContext(
     diagnostics: freeze(diagnostics),
     ignored,
     languages: root.languages,
+    structureContract: root.structureContract,
   });
 }

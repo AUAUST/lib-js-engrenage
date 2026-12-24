@@ -1,21 +1,18 @@
 import { posix } from "node:path";
 
-import type { InferOutput } from "valibot";
-
 import { sort } from "@auaust/toolkit/array";
 import { isError } from "@auaust/toolkit/error";
 import { freeze, mapValues } from "@auaust/toolkit/object";
 
 import { filesIn, toPosixPath, type ReadableFilesystem } from "#batiment/files";
-import { namespaceMetadataSchema, type DomainContract } from "#batiment/scopes";
 import {
   domainMetadataFile,
   namespaceMetadataFile,
 } from "#batiment/scopes/constants";
 import { projectRoot } from "#batiment/structure/constants";
 import { parseJson } from "#foundation/json";
-import { validate } from "#foundation/options";
 import type { StructureDiagnostic } from "#batiment/report";
+import type { StructureContract } from "#batiment/scopes";
 import type { MetadataField, StructureMetadata } from "#batiment/structure";
 import type { Directories, Directory, File } from "#types";
 
@@ -34,6 +31,12 @@ function createNamespaceMetadata(
   directory: Directory,
   path: Directory,
   {
+    declared,
+    contributed,
+  }: ReturnType<StructureContract["namespace"]["resolveMetadata"]>,
+  file: File,
+): StructureMetadata {
+  const {
     purpose,
     debt,
     layers,
@@ -41,9 +44,8 @@ function createNamespaceMetadata(
     children,
     qualified,
     roles,
-  }: Omit<InferOutput<typeof namespaceMetadataSchema>, "$schema">,
-  file: File,
-): StructureMetadata {
+  } = declared;
+
   return {
     directory,
     path,
@@ -60,7 +62,7 @@ function createNamespaceMetadata(
       publicRoles: undefined,
       public: undefined,
     },
-    contributed: {},
+    contributed: mapValues(contributed, (value) => freeze({ value, file })),
     files: [file],
   };
 }
@@ -69,7 +71,7 @@ function parseFileMetadata(
   text: string,
   directory: Directory,
   file: File,
-  domainContract: DomainContract,
+  structureContract: StructureContract,
 ): StructureMetadata {
   const content = parseJson(text, file);
   const match = posix.relative(toPosixPath(directory), file);
@@ -79,7 +81,7 @@ function parseFileMetadata(
     return createNamespaceMetadata(
       directory,
       path,
-      validate(namespaceMetadataSchema, content, file),
+      structureContract.namespace.resolveMetadata(content, file),
       file,
     );
   }
@@ -87,7 +89,7 @@ function parseFileMetadata(
   const {
     declared,
     contributed,
-  } = domainContract.resolveMetadata(content, file);
+  } = structureContract.domain.resolveMetadata(content, file);
 
   const { purpose, debt, collects, publicRoles, public: isPublic } = declared;
 
@@ -116,7 +118,7 @@ async function readFileMetadata(
   filesystem: ReadableFilesystem,
   directory: Directory,
   file: File,
-  domainContract: DomainContract,
+  structureContract: StructureContract,
 ): Promise<StructureMetadata | Finding> {
   const text = await filesystem.read(file);
 
@@ -129,7 +131,7 @@ async function readFileMetadata(
   }
 
   try {
-    return parseFileMetadata(text, directory, file, domainContract);
+    return parseFileMetadata(text, directory, file, structureContract);
   } catch (error) {
     if (!isError(error)) {
       throw error;
@@ -176,12 +178,12 @@ export async function readStructureMetadata({
   namespace,
   filesystem,
   dirs,
-  domainContract,
+  structureContract,
 }: {
   namespace: string;
   filesystem: ReadableFilesystem;
   dirs: Directories;
-  domainContract: DomainContract;
+  structureContract: StructureContract;
 }): Promise<{
   readonly metadata: readonly StructureMetadata[];
   readonly diagnostics: readonly StructureDiagnostic[];
@@ -211,7 +213,7 @@ export async function readStructureMetadata({
 
     const read = await Promise.all(
       matches.map((file) => {
-        return readFileMetadata(filesystem, directory, file, domainContract);
+        return readFileMetadata(filesystem, directory, file, structureContract);
       }),
     );
 

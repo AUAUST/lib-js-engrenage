@@ -1,3 +1,4 @@
+import type { ResolvedNamespaceFields } from "#batiment/scopes";
 import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
 import type { FieldSources } from "#batiment/structure/types/FieldSources.ts";
 import type { StructureRelation } from "#batiment/structure/types/StructureRelation.ts";
@@ -15,6 +16,7 @@ export interface StructureOptions {
         readonly purpose: string | undefined;
         readonly debt: string | undefined;
         readonly roles: { readonly enable: readonly string[] };
+        readonly contributed: Partial<ResolvedNamespaceFields>;
         readonly source: StructureSource;
       }
     >
