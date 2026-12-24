@@ -9,3 +9,5 @@
   3. Run `find .engrenage -name word-caps.json -exec mv {} .config/metalbrain/ ';'`.
   4. Run `find .engrenage -name '*.json' -exec mv {} .config/engrenage/ ';'`.
   5. Run `rm -r .engrenage`.
+- Change! backlog sites naming a file of `.engrenage/` to fail sync once it moved
+  Migrate: For each site sync names, run `pnpm metalbrain backlog relocate <old path> <new path>`, such as `.engrenage/sync.json .config/engrenage/sync.json`.
