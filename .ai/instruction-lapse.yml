@@ -628,3 +628,23 @@ entries:
     happened: dispatched a debugger to make migrations and link refuse the former state directory; the user corrected it
     expected: a migration note, code only when cheap and worth more maintained
     created: 2026-12-24T12:46:51Z
+  - id: IL-62508c
+    subject: local files held back while agents are in flight
+    happened: agents took K = 1 and the ban on concurrent checkout work as barring drafts, agent records, handoffs and reports
+    expected: local files and records are written with agents in flight
+    created: 2026-12-24T13:16:21Z
+  - id: IL-d6f960
+    subject: research before writing a handoff
+    happened: agents asked for a handoff keep checking just a bit more first; the user repeats the ban
+    expected: a handoff is written only from what is already known
+    created: 2026-12-24T13:16:22Z
+  - id: IL-faf010
+    subject: work split by guess before dispatch
+    happened: dispatchers eyeball splits, sending several small dispatches where one agent could take everything at hand
+    expected: one dispatch takes all work at hand; its findings ground the next split
+    created: 2026-12-24T13:16:22Z
+  - id: IL-920f22
+    subject: four analysers in flight at once
+    happened: legal agents in Interscript tend to run four analysers in parallel, burning the quota
+    expected: two expensive agents in flight by default, later ones building on their findings
+    created: 2026-12-24T13:16:22Z

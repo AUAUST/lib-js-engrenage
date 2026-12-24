@@ -8,5 +8,4 @@
   2. `structure: { importLayers: false }`: turn `batiment/import-layers` off in ESLint's `rules`; likewise for any other rule.
 - Remove! `debtMarkers` from the lint option `structure`: `metalbrain/debt-markers` now runs as a pack of `@auaust/metalbrain`
   Migrate: Where `structure` or its `debtMarkers` is `false`, set `{ "@auaust/metalbrain": { "eslint.packs": false } }` in `extensions`, or turn `metalbrain/debt-markers` off in ESLint's `rules`.
-- Change! `extensions` to switch structure lint too: `false` for `eslint.packs` of `@auaust/batiment` turns it off, and `{ "*": { "eslint.packs": { preferences: false } } }` turns `batiment/import-type-barrels` off
 - Remove! `boundaryMessages` from `@auaust/engrenage/eslint/constants`

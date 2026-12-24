@@ -2,7 +2,7 @@
 "@auaust/engrenage": minor
 ---
 
-- Add maps to `extensions`, alone or in its lists, stating what the project takes of each library, built-in ones included, by library, slot and entry name, `*` standing for the others: `{ "@auaust/toolkit": { "sync.targets": false } }`
+- Add maps to `extensions`, alone or in its lists, stating what the project takes of each library, built-in ones included, by library, slot and entry name, `*` standing for the others: `{ "@auaust/toolkit": { "sync.targets": false } }`; `false` for a whole library drops its instructions too
 - Add `leftOut` to the extension registry, listing the contributions to a slot the project leaves out
 - Add completion of built-in extension and slot names in those maps
 - Change! the names of the built-in extensions holding a future library's content to its package name
