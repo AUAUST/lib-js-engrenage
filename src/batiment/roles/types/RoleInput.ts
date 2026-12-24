@@ -99,11 +99,6 @@ export interface RoleInput extends RoleFieldInputs {
     invocation?: (string | undefined)
   }) | undefined)
   /**
-   * Whether a consumer discovers its files, so they may export a value without naming it.
-   * @default false
-   */
-  discovered?: (boolean | undefined)
-  /**
    * Whether the role is active only where a structured role or a namespace enables it.
    * @default false
    */

@@ -68,10 +68,6 @@ function resolveScopeReference(
       );
     }
 
-    case "files.discovered": {
-      return files.discovered;
-    }
-
     case "files.generated": {
       return files.generated;
     }

@@ -57,7 +57,6 @@ export function completeRole(
     public: visible,
     collected: definition.collected ?? roleContractDefaults.collected,
     surface,
-    discovered: definition.discovered ?? roleContractDefaults.discovered,
     optIn: definition.optIn ?? roleContractDefaults.optIn,
     strict: definition.strict ?? roleContractDefaults.strict,
     typeOnly: definition.typeOnly ?? roleContractDefaults.typeOnly,

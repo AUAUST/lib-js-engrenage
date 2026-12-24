@@ -5,7 +5,6 @@
  */
 export type ScopeReference =
   | "files.code"
-  | "files.discovered"
   | "files.generated"
   | "files.test"
   | "files.test.public"

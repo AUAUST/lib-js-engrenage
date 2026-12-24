@@ -124,7 +124,7 @@ export async function createScopeRules({
     roleRuleLoaders,
   );
 
-  // @debt the project-only `files` key lists the root scope's published, private and discovered files alone, so references to them, type-aware recommended rules included, reach no workspace file
+  // @debt the project-only `files` key lists the root scope's published and private files alone, so references to them, type-aware recommended rules included, reach no workspace file
   const codeFiles = resolveScope(scopes, ["files.code"]);
 
   const engrenageConfigs = defineConfig(

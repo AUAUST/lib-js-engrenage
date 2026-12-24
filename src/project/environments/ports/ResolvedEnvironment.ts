@@ -24,11 +24,6 @@ export interface ResolvedEnvironment {
    */
   readonly generated?: Globs;
   /**
-   * Globs, inside `dirs`, of the files tools discover by path, which may
-   * export defaults.
-   */
-  readonly discovered?: Globs;
-  /**
    * The files at the project root the environment holds when the root is one of
    * its directories, which `dirs` then leaves out so the root is not walked.
    */

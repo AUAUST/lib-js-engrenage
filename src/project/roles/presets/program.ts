@@ -11,6 +11,5 @@ export const program = createRolePreset({
   purpose: "A program a directory source mounts, default-exported unexecuted; a directory without one is a domain the programs share.",
   file: ["program.ts"],
   exports: "default",
-  discovered: true,
   effects: { evaluation: "confined" },
 });

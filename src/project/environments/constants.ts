@@ -101,7 +101,6 @@ export const environmentExecutionFields = freeze({
 export const disabledCodeEnvironment = freeze({
   dirs: [],
   generated: [],
-  discovered: [],
 } as const);
 
 export const testVariants = freeze([

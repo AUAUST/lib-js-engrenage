@@ -24,12 +24,5 @@ export function declareCodeEnvironment(
       ],
       optional: { value: [] },
     }),
-    discovered: declareList(globSchema, {
-      description: [
-        `Globs, inside the ${name} directories, of files that tools discover by path and that may export defaults.`,
-        "ESLint lifts its default-export restriction for them.",
-      ],
-      optional: { value: [] },
-    }),
   };
 }

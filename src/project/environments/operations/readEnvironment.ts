@@ -11,7 +11,6 @@ const resolvedEnvironment = object({
   dirs: array(string()),
   globs,
   generated: globs,
-  discovered: globs,
   rootFiles: globs,
 });
 
@@ -23,7 +22,7 @@ export async function readEnvironment(
 
   if (!is(resolvedEnvironment, resolved)) {
     throw new Error(
-      `Config key "${name}" resolves to no environment: it lacks a boolean \`active\` or a \`dirs\` list, or holds a \`globs\`, \`generated\`, \`discovered\` or \`rootFiles\` that is not a list`,
+      `Config key "${name}" resolves to no environment: it lacks a boolean \`active\` or a \`dirs\` list, or holds a \`globs\`, \`generated\` or \`rootFiles\` that is not a list`,
     );
   }
 

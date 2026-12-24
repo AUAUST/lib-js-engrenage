@@ -9,7 +9,6 @@ export interface RoleDefinition extends Omit<
   | "public"
   | "collected"
   | "surface"
-  | "discovered"
   | "optIn"
   | "strict"
   | "typeOnly"
@@ -23,7 +22,6 @@ export interface RoleDefinition extends Omit<
   readonly public: boolean | undefined;
   readonly collected: boolean | undefined;
   readonly surface: ResolvedRoleOptions["surface"] | undefined;
-  readonly discovered: boolean | undefined;
   readonly optIn: boolean | undefined;
   readonly strict: boolean | undefined;
   readonly typeOnly: boolean | undefined;

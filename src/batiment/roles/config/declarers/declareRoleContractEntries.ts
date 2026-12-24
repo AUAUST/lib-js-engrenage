@@ -108,10 +108,6 @@ export function declareRoleContractEntries<Nested>(
       ],
       optional: { value: undefined },
     }),
-    discovered: declare(boolean(), {
-      description: "Whether a consumer discovers its files, so they may export a value without naming it.",
-      optional: describedDefault(roleContractDefaults.discovered),
-    }),
     optIn: declare(boolean(), {
       description: "Whether the role is active only where a structured role or a namespace enables it.",
       optional: describedDefault(roleContractDefaults.optIn),

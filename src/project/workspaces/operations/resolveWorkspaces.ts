@@ -69,7 +69,7 @@ export async function resolveWorkspaces({
   return freeze(
     await Promise.all(
       iterable.map(matched, async ({ glob, option, dirs, missing }) => {
-        const { purpose, generated, discovered } = option;
+        const { purpose, generated } = option;
 
         return freeze(
           defined({
@@ -79,7 +79,6 @@ export async function resolveWorkspaces({
             dirs,
             missing,
             generated,
-            discovered,
             globs: flatMap(dirs, (dir) => filesIn(dir, typescriptFiles)),
             workspaces: await Promise.all(iterable.map(dirs, describe)),
           }),

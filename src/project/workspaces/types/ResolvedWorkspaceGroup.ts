@@ -9,7 +9,6 @@ export interface ResolvedWorkspaceGroup {
   readonly dirs: Directories;
   readonly missing: Directories;
   readonly generated: Globs;
-  readonly discovered: Globs;
   readonly globs: Globs;
   readonly workspaces: readonly ResolvedWorkspace[];
 }

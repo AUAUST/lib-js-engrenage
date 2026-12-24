@@ -1,7 +1,6 @@
-import { assemble, flatMap } from "@auaust/toolkit/array";
-import { freeze, getOwn } from "@auaust/toolkit/object";
+import { flatMap } from "@auaust/toolkit/array";
+import { freeze } from "@auaust/toolkit/object";
 
-import { listDiscoveredFiles } from "#batiment/structure";
 import { filesIn } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
 import { listLocationGlobs, type ConfigResolver } from "#project/config";
@@ -41,14 +40,12 @@ export const filesSection = declareSection({
       environments,
       scopes,
       groups,
-      structure,
       resources,
       generators,
     ] = await Promise.all([
       readEnvironments(config),
       listScopeConfigs(config),
       config.resolve("workspaces"),
-      config.resolve("structure"),
       config.resolve("resources"),
       listGenerators(config),
     ]);
@@ -63,19 +60,6 @@ export const filesSection = declareSection({
           return listLocationGlobs(location);
         }),
         ...flatMap(generators, ({ outputs }) => outputs),
-      ],
-      discovered: [
-        ...flatMap(environments, ({ entry, environment }) => {
-          const namespace = getOwn(structure, entry.name);
-
-          return assemble(
-            filesIn(environment.dirs, environment.discovered ?? []),
-            namespace !== undefined && listDiscoveredFiles(namespace),
-          );
-        }),
-        ...flatMap(groups, ({ dirs, discovered }) => {
-          return filesIn(dirs, discovered);
-        }),
       ],
       fixtures: await listFixtures(scopes),
       published: shippedGlobs(environments, "published"),

@@ -53,12 +53,6 @@ export interface BinInput {
    */
   generated?: (ListOption<string> | undefined)
   /**
-   * Globs, inside the bin directories, of files that tools discover by path and that may export defaults.
-   * ESLint lifts its default-export restriction for them.
-   * @default none
-   */
-  discovered?: (ListOption<string> | undefined)
-  /**
    * The layout shaping the environment's tree, by name: one the `layouts` slot holds, or `domains` for the namespace and domain walk.
    * `commands` makes the environment root and every directory that is not a role a command group: its index declares it, the root group's `executable` file runs it and `actions/` holds one action module per command; any other module holds a command, several or a group, which a group's index declares or loads.
    * `programs` makes every directory of the environment root holding a `program` file a program a directory source mounts, which that file provides and whose optional `executable` file imports it and hands it to extendo's `launch`, every other directory there a domain the programs share, and every directory below a program that is not a role a command group, as `commands` shapes them.

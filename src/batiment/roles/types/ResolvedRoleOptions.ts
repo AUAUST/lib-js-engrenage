@@ -19,7 +19,6 @@ export interface ResolvedRoleOptions {
   readonly public: boolean;
   readonly collected: boolean;
   readonly surface: (typeof roleSurfaces)[number];
-  readonly discovered: boolean;
   readonly optIn: boolean;
   readonly strict: boolean;
   readonly typeOnly: boolean;

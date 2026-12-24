@@ -77,7 +77,6 @@ const conventions = role({
   exports: "default",
   // @debt conventions rank effectful because they import section values, which only the creator resolves (#231)
   effects: { evaluation: "confined", invocation: "effectful" },
-  discovered: true,
   index: true,
 });
 

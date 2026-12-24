@@ -3,7 +3,7 @@ import type { Globs } from "#types";
 
 export interface ResolvedTooling extends Omit<
   ResolvedCodeEnvironment,
-  "generated" | "discovered"
+  "generated"
 > {
   readonly rootFiles: Globs;
 }

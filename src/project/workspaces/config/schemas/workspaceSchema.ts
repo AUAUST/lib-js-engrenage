@@ -27,10 +27,6 @@ export const workspaceSchema = declareObject(
       description: "Globs, inside each workspace, of files produced by tools, handled as `src.generated` is.",
       optional: { value: [] },
     }),
-    discovered: declareList(globSchema, {
-      description: "Globs, inside each workspace, of files that tools discover by path and that may export defaults, handled as `src.discovered` is.",
-      optional: { value: [] },
-    }),
   },
   {
     description: [

@@ -11,7 +11,6 @@ export const extension = createRolePreset({
   file: ["extension.ts"],
   unique: true,
   exports: "default",
-  discovered: true,
   public: true,
   collected: true,
   effects: { evaluation: "pure", invocation: "effectful" },

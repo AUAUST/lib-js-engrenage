@@ -9,7 +9,6 @@ export async function resolveEnvironment(
   config: ConfigResolver,
   option: {
     generated: Globs;
-    discovered: Globs;
   },
   name: string,
 ) {
@@ -21,7 +20,6 @@ export async function resolveEnvironment(
     active,
     dirs,
     generated: option.generated,
-    discovered: option.discovered,
     globs,
   });
 }

@@ -38,11 +38,6 @@ export interface WorkspacesInput {
        * @default none
        */
       generated?: (ListOption<string> | undefined)
-      /**
-       * Globs, inside each workspace, of files that tools discover by path and that may export defaults, handled as `src.discovered` is.
-       * @default none
-       */
-      discovered?: (ListOption<string> | undefined)
       [k: string]: unknown
     }
   } | undefined)

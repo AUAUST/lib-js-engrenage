@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
-import { role, testsetup } from "@auaust/engrenage/roles";
 
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -30,7 +29,6 @@ describe("environments", () => {
       active: true,
       dirs: ["src"],
       generated: [],
-      discovered: [],
       globs: ["src/**/*.ts"],
     });
 
@@ -38,7 +36,6 @@ describe("environments", () => {
       active: true,
       dirs: ["tests"],
       generated: [],
-      discovered: [],
       globs: ["tests/**/*.ts"],
       files: ["**/*.test.ts", "**/*.test.src.ts", "**/*.test.dist.ts"],
       fixtures: ["**/fixtures/**"],
@@ -92,7 +89,6 @@ describe("environments", () => {
       active: false,
       dirs: [],
       generated: [],
-      discovered: [],
       globs: [],
     });
 
@@ -113,17 +109,12 @@ describe("environments", () => {
     expect((await config.resolve("files")).published).toEqual(["src/**/*.ts"]);
   });
 
-  test("prefix the generated and discovered globs of every environment by its dirs, and list discovered roles in each directory its walk classifies", async () => {
+  test("prefix the generated globs of every environment by its dirs", async () => {
     const project = createProject(
       `{
         src: { dirs: ["lib", "src"], generated: "types/**" },
-        tests: { generated: ["snapshots/**"], roles: ${JSON.stringify([testsetup()])} },
-        scripts: { discovered: { append: "**/*.ts" } },
+        tests: { generated: ["snapshots/**"] },
       }`,
-      {
-        "tests/setup.ts": "",
-        "scripts/make/program.ts": "",
-      },
     );
 
     const config = await loadConfig(project.root);
@@ -135,39 +126,6 @@ describe("environments", () => {
         return /^(?:lib|src|tests|scripts)\//u.test(glob);
       }),
     ).toEqual(["lib/types/**", "src/types/**", "tests/snapshots/**"]);
-
-    expect((await config.resolve("files")).discovered).toEqual([
-      "tests/setup.ts",
-      "scripts/**/*.ts",
-      "scripts/program.ts",
-      "scripts/make/program.ts",
-    ]);
-  });
-
-  test("list the files of an opt-in discovered role only where a namespace enables it", async () => {
-    const element = role({
-      name: "element",
-      file: "*-*.ts",
-      discovered: true,
-      optIn: true,
-    });
-
-    const project = createProject(
-      `{ src: { roles: ${JSON.stringify([element])}, structure: { layers: ["base", "ui"] } } }`,
-      {
-        "src/base/core/index.ts": "",
-        "src/ui/.namespace.json": '{ "roles": { "enable": ["element"] } }',
-        "src/ui/card/index.ts": "",
-        "src/ui/card/my-card.ts": "",
-      },
-    );
-
-    const config = await loadConfig(project.root);
-
-    expect((await config.resolve("files")).discovered).toEqual([
-      "src/ui/*-*.ts",
-      "src/ui/card/*-*.ts",
-    ]);
   });
 
   test("deactivate an environment whose dirs are missing", async () => {

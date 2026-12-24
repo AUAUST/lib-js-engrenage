@@ -65,9 +65,9 @@ entries:
     done: the command runs, reporting like the structure report.
     created: 2026-11-22T00:00:00Z
   - id: BL-ea3b49
-    title: "`discovered` (role, `<env>.discovered`, `files.discovered`) loses its only lint consumer in #150"
-    why: '#150 step 3 removes `noDefaultExport`, the sole reader, and enforces `exports`; `discovered` then only feeds the project map, duplicating `exports: "default"` (`setup.ts`, loaded by path, is the exception). `BL-38066b` concerns the widening. `stylistic/naming`, `padded*` and `debtMarkers` derive from no structure.'
-    want: decide whether `discovered` goes from roles and config; state a reason for each non-structure rule.
+    title: Lint rules and conventions deriving from no structure state no reason
+    why: "`stylistic/naming`, `debtMarkers` and the `padded*` layout conventions derive from no structure, and none says why it exists."
+    want: State a reason for each non-structure rule and convention.
     created: 2026-11-22T00:00:00Z
   - id: BL-bb0739
     title: Packages built with engrenage publish no effect levels for their exports

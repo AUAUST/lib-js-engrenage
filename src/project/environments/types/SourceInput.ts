@@ -54,12 +54,6 @@ export interface SourceInput {
    */
   generated?: (ListOption<string> | undefined)
   /**
-   * Globs, inside the src directories, of files that tools discover by path and that may export defaults.
-   * ESLint lifts its default-export restriction for them.
-   * @default none
-   */
-  discovered?: (ListOption<string> | undefined)
-  /**
    * Roles added to the environment's default roles, a role replacing the default of its name.
    * @default none
    */
